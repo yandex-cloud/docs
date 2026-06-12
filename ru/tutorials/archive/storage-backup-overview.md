@@ -20,3 +20,5 @@ alternate:
 * [Резервное копирование в {{ objstorage-full-name }} с помощью Veritas Backup Exec](object-storage-veritas.md)
 * [Резервное копирование в {{ objstorage-full-name }} с помощью Veeam Backup](./backup-with-veeam.md)
 * [Резервное копирование кластера {{ managed-k8s-name }} в {{ objstorage-full-name }}](kubernetes-backup.md)
+
+Чтобы защитить созданные резервные копии от случайного или намеренного удаления, в том числе при атаках вирусов-шифровальщиков, настройте блокировки версий объектов — см. [{#T}](storage-backup-object-lock.md).
