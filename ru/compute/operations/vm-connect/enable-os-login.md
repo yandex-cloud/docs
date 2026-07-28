@@ -112,7 +112,7 @@ alternate:
       Выполните команду:
 
       ```bash
-      yc compute instance update
+      yc compute instance update \
         --name <имя_ВМ> \
         --folder-id <идентификатор_каталога> \
         --metadata enable-oslogin=false
@@ -121,7 +121,7 @@ alternate:
       Убедитесь, что доступ по {{ oslogin }} выключен:
 
       ```bash
-      yc compute ssh
+      yc compute ssh \
         --name <имя_ВМ> \
         --folder-id <идентификатор_каталога>
       ```

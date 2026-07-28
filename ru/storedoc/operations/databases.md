@@ -27,7 +27,7 @@ alternate:
   Чтобы получить список баз данных в кластере, выполните команду:
 
   ```bash
-  {{ yc-mdb-mg }} database list
+  {{ yc-mdb-mg }} database list \
      --cluster-name <имя_кластера>
   ```
 
@@ -481,7 +481,7 @@ alternate:
   Чтобы удалить базу данных, выполните команду:
 
   ```bash
-  {{ yc-mdb-mg }} database delete <имя_БД>
+  {{ yc-mdb-mg }} database delete <имя_БД> \
      --cluster-name <имя_кластера>
   ```
 
