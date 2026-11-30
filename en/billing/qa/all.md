@@ -1,6 +1,6 @@
 ---
 title: FAQ about {{ billing-name }}
-description: This page covers questions and answers about {{ billing-name }}.
+description: This page provides answers to questions about {{ billing-name }}.
 alternate:
   - href: en/billing/qa/all.md
     type: text/markdown
@@ -9,7 +9,7 @@ alternate:
 
 # All questions about {{ billing-name }}
 
-## General questions about {#common}
+## Common questions {#common}
 
 {% include notitle [common](../../_qa/billing/common.md) %}
 
@@ -17,9 +17,13 @@ alternate:
 
 {% include notitle [contract](../../_qa/billing/contract.md) %}
 
-## Questions about payment {#payment}
+## Questions about payments {#payment}
 
 {% include notitle [payment](../../_qa/billing/payment.md) %}
+
+## Questions about charges {#charges}
+
+{% include notitle [charges](../../_qa/billing/charges.md) %}
 
 ## Questions about the billing account {#billing-account}
 

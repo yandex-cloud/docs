@@ -10,9 +10,9 @@ description:
     возможность защиты от DDoS-атак с помощью компонента <a
     href="/docs/vpc/ddos-protection/">DDoS-Protection.</a>
   - >-
-    Инфраструктура Yandex Cloud <a
-    href="https://storage.yandexcloud.net/yc-compliance/conformance_ru_pdp.pdf">защищена</a>
-    в соответствии с Федеральным законом Российской Федерации «О персональных
+    Инфраструктура Yandex Cloud <a href="{{ cloud-link-site
+    }}/security/standards/152-fz#security-compliance-152fz-form">защищена</a> в
+    соответствии с Федеральным законом Российской Федерации «О персональных
     данных» № 152-ФЗ.
   - >-
     Для сервиса действует <a href="https://yandex.ru/legal/cloud_sla">соглашение

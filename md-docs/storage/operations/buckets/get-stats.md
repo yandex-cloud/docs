@@ -2,9 +2,9 @@
 
 # Посмотреть метрики бакета
 
-Object Storage автоматически отправляет метрики работы бакетов в сервис [Yandex Monitoring](../../../monitoring/index.md).
+Object Storage автоматически отправляет метрики работы бакетов на платформу [Yandex Monium](../../../monium/metrics/overview.md).
 
-Вы можете посмотреть общую статистику работы на [странице бакета](#storage-ui) или подробно в [интерфейсе Monitoring](#monitoring).
+Вы можете посмотреть общую статистику работы на [странице бакета](#storage-ui) или подробно в [интерфейсе Monium](#monitoring).
 
 Полный список метрик представлен в [справочнике](../../metrics.md).
 
@@ -31,18 +31,32 @@ Object Storage автоматически отправляет метрики р
 
 {% endlist %}
 
-## Посмотреть подробную статистику в Monitoring {#monitoring}
+## Посмотреть подробную статистику в Yandex Monium {#monitoring}
 
 {% list tabs group=instructions %}
 
-- Консоль управления {#console}
+- Интерфейс Monium {#console}
 
-  1. [Перейдите](https://monitoring.yandex.cloud) в сервис **Monitoring**.
-  1. В меню сверху выберите каталог.
-  1. На панели слева выберите ![rectangle-pulse](../../../_assets/console-icons/rectangle-pulse.svg) **Метрики**.
-  1. В строке запроса выберите параметры:
-      1. Сервис **Object Storage**.
-      1. Метрику, значения которой вы хотите визуализировать.
-      1. Метку для метрики.
+  1. [Перейдите](https://monium.yandex.cloud) в **Monium**.
+  1. На панели сверху выберите [проект](../../../monium/concepts/glossary.md#project) каталога, в котором находится бакет: `folder__<идентификатор_каталога>`.
+  1. На панели слева выберите ![compass](../../../_assets/console-icons/compass.svg) **Обзор** → ![rectangle-pulse](../../../_assets/console-icons/rectangle-pulse.svg) **Метрики**.
+  1. Вверху на шкале времени задайте промежуток поиска данных.
+  1. В строке запроса укажите метки:
+
+      * `project = folder__<идентификатор_каталога>`.
+
+          {% note info %}
+          
+          По умолчанию в запрос подставляется идентификатор текущего [проекта](../../../monium/concepts/glossary.md#project). Если метрики находятся в другом проекте, укажите его идентификатор.
+          
+          {% endnote %}
+
+      * `cluster = default`.
+      * `service = __storage__`.
+      * `name` — имя метрики из [справочника](../../metrics.md).
+      * `resource_type = bucket`.
+      * `resource_id = <имя_бакета>`.
+
+  1. Нажмите **Выполнить**.
 
 {% endlist %}

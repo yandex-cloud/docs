@@ -4,8 +4,14 @@
 
 # Получение статистики запросов к объектам Yandex Object Storage с использованием Yandex Query
 
+{% note warning %}
 
-Из этого руководства вы узнаете, как получить статистику запросов к объектам [Yandex Object Storage](../index.md) с использованием [Yandex Query](../../query/index.md). Вы создадите бакет и настроите логирование в Object Storage, создадите соединение в Query и получите статистику с помощью SQL-запросов.
+Сервис Yandex Query отключен 1 декабря 2026 года. Описанный сценарий с использованием Query больше недоступен. Для перехода на другое решение используйте [руководство по миграции](../../query/tutorials/migration.md).
+
+{% endnote %}
+
+
+Из этого руководства вы узнаете, как получить статистику запросов к объектам [Yandex Object Storage](../index.md) с использованием Yandex Query. Вы создадите бакет и настроите логирование в Object Storage, создадите соединение в Query и получите статистику с помощью SQL-запросов.
 
 Чтобы получить статистику:
 
@@ -31,8 +37,7 @@
 
 В стоимость поддержки инфраструктуры входят:
 
-* плата за хранение данных ([тарифы Yandex Object Storage](../pricing.md));
-* плата за объем считанных данных ([тарифы Yandex Query](../../query/pricing.md)).
+* плата за хранение данных ([тарифы Yandex Object Storage](../pricing.md)).
 
 ### Создайте сервисный аккаунт {#create-sa}
 
@@ -84,7 +89,7 @@
 
 ## Настройте подключения в Query {#create-connection}
 
-Чтобы получать данные из Object Storage, создайте [соединение](../../query/concepts/glossary.md#connection) и [привязку](../../query/concepts/glossary.md#binding):
+Чтобы получать данные из Object Storage, создайте соединение и привязку:
 
 {% list tabs group=instructions %}
 
@@ -166,7 +171,7 @@ SELECT AVG(request_time) AS `avg` FROM `bucket-logs-binding`
 
 Чтобы остановить работу инфраструктуры и перестать платить за созданные ресурсы:
 
-1. [Удалите](../../query/operations/binding.md#delete) привязку.
-1. [Удалите](../../query/operations/connection.md#delete) соединение.
+1. Удалите привязку.
+1. Удалите соединение.
 1. [Удалите](../operations/objects/delete.md) объекты в бакетах.
 1. [Удалите](../operations/buckets/delete.md) бакеты.

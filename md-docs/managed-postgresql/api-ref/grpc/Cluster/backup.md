@@ -114,7 +114,8 @@ The maximum string length in characters is 50. ||
       },
       "managed_repack": {
         "enabled": "google.protobuf.BoolValue"
-      }
+      },
+      "client_tls_mode": "ClientTLSMode"
     },
     "network_id": "string",
     "health": "Health",
@@ -488,6 +489,13 @@ Cluster-wide Connection Manager integration configuration ||
 || managed_repack | **[ManagedRepack](#yandex.cloud.mdb.postgresql.v1.ManagedRepack)**
 
 Configuration of managed pg_repack. ||
+|| client_tls_mode | enum **ClientTLSMode**
+
+TLS mode for client connections to Odyssey.
+
+- `CLIENT_TLS_MODE_ALLOW`: Default TLS rules: connections to hosts with public access require TLS,
+other client connections are accepted with or without TLS.
+- `CLIENT_TLS_MODE_REQUIRE`: Require TLS for client connections. ||
 |#
 
 ## ConnectionPoolerConfig {#yandex.cloud.mdb.postgresql.v1.ConnectionPoolerConfig}

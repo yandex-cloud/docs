@@ -2,6 +2,12 @@
 
 # Визуализация данных из Yandex Object Storage в Yandex DataLens
 
+{% note warning %}
+
+Сервис Yandex Query отключен 1 декабря 2026 года. Описанный сценарий с использованием Query больше недоступен. Для перехода на другое решение используйте [руководство по миграции](../../query/tutorials/migration.md).
+
+{% endnote %}
+
 
 С помощью интеграции Yandex Query и Yandex DataLens можно визуализировать данные, хранимые в Yandex Object Storage. DataLens формирует запрос на языке YQL, Yandex Query исполняет запрос и возвращает результаты, которые визуализируются с помощью чартов.
 
@@ -48,7 +54,7 @@ NYC Taxi and Limousine Commission (TLC):
 
 ## Подключитесь к данным в Object Storage {#create_connection}
 
-1. В [консоли управления](https://console.yandex.cloud) выберите каталог, в котором нужно создать [соединение](../../query/concepts/glossary.md#connection).
+1. В [консоли управления](https://console.yandex.cloud) выберите каталог, в котором нужно создать соединение.
 
    ![select-catalog](../../_assets/datalens/yandex-query-visualization/select-catalog.png)
 
@@ -57,7 +63,7 @@ NYC Taxi and Limousine Commission (TLC):
    ![select-yq](../../_assets/datalens/yandex-query-visualization/select-yq.png)
 
 1. На панели слева выберите ![study](../../_assets/console-icons/graduation-cap.svg) **Учебник**.
-1. Нажмите кнопку **Создать соединение**. В блоке создания соединения все поля ввода параметров уже заполнены — введите описание (опционально) и нажмите кнопку **Создать**. Вы перейдете на экран создания [привязки](../../query/concepts/glossary.md#binding) к данным.
+1. Нажмите кнопку **Создать соединение**. В блоке создания соединения все поля ввода параметров уже заполнены — введите описание (опционально) и нажмите кнопку **Создать**. Вы перейдете на экран создания привязки к данным.
 1. Введите описание привязки к данным (опционально) и нажмите кнопку **Создать**. Будут созданы нужные для обучения ресурсы.
 
 ## Создайте подключение в Yandex DataLens {#create_connection_lens}

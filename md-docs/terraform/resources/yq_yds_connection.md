@@ -2,7 +2,7 @@
 
 # yandex_yq_yds_connection (Resource)
 
-Manages Yandex DataStreams connection in Yandex Query service. For more information, see [the official documentation](../../query/concepts/glossary.md#connection).
+Manages Yandex DataStreams connection in Yandex Query service. For more information, see [the official documentation](../../query/sunset.md#connection).
 
 ## Example usage
 

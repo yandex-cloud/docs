@@ -8,7 +8,7 @@ Yandex Managed Service for YDB помогает разворачивать и п
 
 Данная документация описывает особенности работы YDB в инфраструктуре Yandex Cloud. Основная документация YDB находится по адресу <a href="https://ydb.tech/docs/">https://ydb.tech/docs/</a>.
 
-Инфраструктура Yandex Cloud <a href="https://storage.yandexcloud.net/yc-compliance/conformance_ru_pdp.pdf">защищена</a> в соответствии с Федеральным законом Российской Федерации «О персональных данных» № 152-ФЗ.
+Инфраструктура Yandex Cloud <a href="https://yandex.cloud/ru/security/standards/152-fz#security-compliance-152fz-form">защищена</a> в соответствии с Федеральным законом Российской Федерации «О персональных данных» № 152-ФЗ.
 
 # Yandex Managed Service for YDB
 

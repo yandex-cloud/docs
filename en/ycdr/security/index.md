@@ -1,6 +1,6 @@
 ---
 title: Access management in {{ ycdr-full-name }}
-description: Access management in {{ ycdr-full-name }}, a monitoring and incident response service. This section describes the resources for which you can assign a role and the roles existing in the service.
+description: Access management in {{ ycdr-full-name }}, a monitoring and incident response service. This section describes the resources you can assign a role for and the roles existing in the service.
 alternate:
   - href: en/ycdr/security/index.md
     type: text/markdown
@@ -11,7 +11,7 @@ alternate:
 
 In this section, you will learn about:
 * [Resources you can assign a role for](#resources).
-* [Roles existing in this service](#roles-list).
+* [Roles this service has](#roles-list).
 
 {% include [about-access-management](../../_includes/iam/about-access-management.md) %}
 

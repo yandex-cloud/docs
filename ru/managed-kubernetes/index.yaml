@@ -17,9 +17,9 @@ description:
     командную оболочку <a
     href="https://kubernetes.io/ru/docs/tasks/tools/install-kubectl">kubectl</a>.
   - >-
-    Инфраструктура Yandex Cloud <a
-    href="https://storage.yandexcloud.net/yc-compliance/conformance_ru_pdp.pdf">защищена</a>
-    в соответствии с Федеральным законом Российской Федерации «О персональных
+    Инфраструктура Yandex Cloud <a href="{{ cloud-link-site
+    }}/security/standards/152-fz#security-compliance-152fz-form">защищена</a> в
+    соответствии с Федеральным законом Российской Федерации «О персональных
     данных» № 152-ФЗ. Для сервиса действует <a
     href="https://yandex.ru/legal/cloud_sla">соглашение об уровне
     обслуживания</a>. Уровень обслуживания сервиса определен в документе <a

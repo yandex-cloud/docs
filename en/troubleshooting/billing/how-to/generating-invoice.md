@@ -16,7 +16,7 @@ You need to generate a payment invoice for the previous reporting period of your
 
 The invoice is automatically sent at the end of the month to the billing account owner's email address, specified by the owner in the [management console settings]({{ link-console-settings }}).
 
-You can also generate an invoice yourself [in the **{{ ui-key.yacloud_billing.billing.label_service }}** section]({{ link-console-billing }}). To top up your account balance, use [this guide](../../../billing/operations/pay-the-bill#legal-entities.md).
+You can also generate an invoice yourself [in the **{{ ui-key.yacloud_billing.billing.label_service }}** section]({{ link-console-billing }}). To top up your account balance, use [this guide](../../../billing/operations/pay-the-bill.md#legal-entities).
 
 {% note info %}
 

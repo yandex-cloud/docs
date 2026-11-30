@@ -223,7 +223,7 @@
 * [просматривать детализацию](../billing/operations/check-charges.md);
 * [выполнять API-запросы](../billing/operations/get-charges-via-api.md) для получения детализации расходов;
 * создавать [экспорт детализации](../billing/operations/get-folder-report.md);
-* создавать [бюджеты](../billing/concepts/budget.md);
+* создавать [уведомления о потреблении](../billing/concepts/budget.md);
 * пополнять [лицевой счет](../billing/concepts/personal-account.md) с помощью расчетного счета;
 * пополнять лицевой счет с помощью банковской карты;
 * привязывать [облака](../resource-manager/concepts/resources-hierarchy.md#cloud) к платежному аккаунту;
@@ -328,7 +328,7 @@
 
 #### billing.accounts.editor {#billing-accounts-editor}
 
-Роль `billing.accounts.editor` назначается на платежный аккаунт. Позволяет получать счета на оплату, активировать промокоды, привязывать облака и сервисы к платежному аккаунту, создавать экспорт детализации, создавать бюджеты и генерировать акты сверки.
+Роль `billing.accounts.editor` назначается на платежный аккаунт. Позволяет получать счета на оплату, активировать промокоды, привязывать облака и сервисы к платежному аккаунту, создавать экспорт детализации, создавать уведомления о потреблении и генерировать акты сверки.
 
 {% cut "В сервисе Yandex Cloud Billing пользователи с этой ролью могут:" %}
 
@@ -343,7 +343,7 @@
 * [просматривать детализацию](../billing/operations/check-charges.md);
 * [выполнять API-запросы](../billing/operations/get-charges-via-api.md) для получения детализации расходов;
 * создавать [экспорт детализации](../billing/operations/get-folder-report.md);
-* создавать [бюджеты](../billing/concepts/budget.md);
+* создавать [уведомления о потреблении](../billing/concepts/budget.md);
 * пополнять [лицевой счет](../billing/concepts/personal-account.md) с помощью расчетного счета;
 * привязывать [облака](../resource-manager/concepts/resources-hierarchy.md#cloud) к платежному аккаунту;
 * переименовывать платежные аккаунты;
@@ -385,7 +385,7 @@
 * [просматривать детализацию](../billing/operations/check-charges.md);
 * [выполнять API-запросы](../billing/operations/get-charges-via-api.md) для получения детализации расходов;
 * создавать [экспорт детализации](../billing/operations/get-folder-report.md);
-* создавать [бюджеты](../billing/concepts/budget.md);
+* создавать [уведомления о потреблении](../billing/concepts/budget.md);
 * пополнять [лицевой счет](../billing/concepts/personal-account.md) с помощью расчетного счета;
 * привязывать [облака](../resource-manager/concepts/resources-hierarchy.md#cloud) к платежному аккаунту;
 * переименовывать платежные аккаунты;
@@ -435,7 +435,7 @@
 * [просматривать детализацию](../billing/operations/check-charges.md);
 * [выполнять API-запросы](../billing/operations/get-charges-via-api.md) для получения детализации расходов;
 * создавать [экспорт детализации](../billing/operations/get-folder-report.md);
-* создавать [бюджеты](../billing/concepts/budget.md);
+* создавать [уведомления о потреблении](../billing/concepts/budget.md);
 * пополнять [лицевой счет](../billing/concepts/personal-account.md) с помощью расчетного счета;
 * привязывать [облака](../resource-manager/concepts/resources-hierarchy.md#cloud) к платежному аккаунту;
 * переименовывать платежные аккаунты;
@@ -1750,7 +1750,7 @@
 * [просматривать детализацию](../billing/operations/check-charges.md);
 * [выполнять API-запросы](../billing/operations/get-charges-via-api.md) для получения детализации расходов;
 * создавать [экспорт детализации](../billing/operations/get-folder-report.md);
-* создавать [бюджеты](../billing/concepts/budget.md);
+* создавать [уведомления о потреблении](../billing/concepts/budget.md);
 * пополнять [лицевой счет](../billing/concepts/personal-account.md) с помощью расчетного счета;
 * пополнять лицевой счет с помощью банковской карты;
 * привязывать [облака](../resource-manager/concepts/resources-hierarchy.md#cloud) к платежному аккаунту;
@@ -1855,7 +1855,7 @@
 
 #### billing.accounts.editor {#billing-accounts-editor}
 
-Роль `billing.accounts.editor` назначается на платежный аккаунт. Позволяет получать счета на оплату, активировать промокоды, привязывать облака и сервисы к платежному аккаунту, создавать экспорт детализации, создавать бюджеты и генерировать акты сверки.
+Роль `billing.accounts.editor` назначается на платежный аккаунт. Позволяет получать счета на оплату, активировать промокоды, привязывать облака и сервисы к платежному аккаунту, создавать экспорт детализации, создавать уведомления о потреблении и генерировать акты сверки.
 
 {% cut "В сервисе Yandex Cloud Billing пользователи с этой ролью могут:" %}
 
@@ -1870,7 +1870,7 @@
 * [просматривать детализацию](../billing/operations/check-charges.md);
 * [выполнять API-запросы](../billing/operations/get-charges-via-api.md) для получения детализации расходов;
 * создавать [экспорт детализации](../billing/operations/get-folder-report.md);
-* создавать [бюджеты](../billing/concepts/budget.md);
+* создавать [уведомления о потреблении](../billing/concepts/budget.md);
 * пополнять [лицевой счет](../billing/concepts/personal-account.md) с помощью расчетного счета;
 * привязывать [облака](../resource-manager/concepts/resources-hierarchy.md#cloud) к платежному аккаунту;
 * переименовывать платежные аккаунты;
@@ -1914,7 +1914,7 @@
 * [просматривать детализацию](../billing/operations/check-charges.md);
 * [выполнять API-запросы](../billing/operations/get-charges-via-api.md) для получения детализации расходов;
 * создавать [экспорт детализации](../billing/operations/get-folder-report.md);
-* создавать [бюджеты](../billing/concepts/budget.md);
+* создавать [уведомления о потреблении](../billing/concepts/budget.md);
 * пополнять [лицевой счет](../billing/concepts/personal-account.md) с помощью расчетного счета;
 * привязывать [облака](../resource-manager/concepts/resources-hierarchy.md#cloud) к платежному аккаунту;
 * переименовывать платежные аккаунты;
@@ -1965,7 +1965,7 @@
 * [просматривать детализацию](../billing/operations/check-charges.md);
 * [выполнять API-запросы](../billing/operations/get-charges-via-api.md) для получения детализации расходов;
 * создавать [экспорт детализации](../billing/operations/get-folder-report.md);
-* создавать [бюджеты](../billing/concepts/budget.md);
+* создавать [уведомления о потреблении](../billing/concepts/budget.md);
 * пополнять [лицевой счет](../billing/concepts/personal-account.md) с помощью расчетного счета;
 * привязывать [облака](../resource-manager/concepts/resources-hierarchy.md#cloud) к платежному аккаунту;
 * переименовывать платежные аккаунты;
@@ -2734,15 +2734,18 @@
 
 Пользователи с этой ролью могут:
 * просматривать информацию об [адресах](../postbox/concepts/glossary.md#address) и их [конфигурациях](../postbox/concepts/glossary.md#configuration);
-* получать списки адресов и их конфигураций.
+* получать списки адресов и их конфигураций;
+* просматривать информацию о [выделенных IP-адресах](../postbox/concepts/glossary.md#dedicated-ip) и их [пулах](../postbox/concepts/glossary.md#dedicated-ip-pool), а также получать их списки.
 
 #### postbox.viewer {#postbox-viewer}
 
-Роль `postbox.viewer` позволяет просматривать информацию об адресах Yandex Cloud Postbox.
+Роль `postbox.viewer` позволяет просматривать информацию об адресах Yandex Cloud Postbox и пользовательский стоп-лист.
 
 Пользователи с этой ролью могут:
 * просматривать информацию об [адресах](../postbox/concepts/glossary.md#address) и их [конфигурациях](../postbox/concepts/glossary.md#configuration);
-* получать списки адресов и их конфигураций.
+* получать списки адресов и их конфигураций;
+* просматривать информацию о [выделенных IP-адресах](../postbox/concepts/glossary.md#dedicated-ip) и их [пулах](../postbox/concepts/glossary.md#dedicated-ip-pool), а также получать их списки;
+* просматривать [пользовательский стоп-лист](../postbox/concepts/suppression-list.md#user).
 
 Включает разрешения, предоставляемые ролью `postbox.auditor`.
 
@@ -2754,6 +2757,9 @@
 * создавать, изменять и удалять [адреса](../postbox/concepts/glossary.md#address) и их [конфигурации](../postbox/concepts/glossary.md#configuration);
 * просматривать информацию об адресах и их конфигурациях;
 * получать список адресов и их конфигураций;
+* создавать и удалять [пулы выделенных IP-адресов](../postbox/concepts/glossary.md#dedicated-ip-pool), а также перемещать [выделенные IP-адреса](../postbox/concepts/glossary.md#dedicated-ip) между пулами;
+* просматривать информацию о выделенных IP-адресах и их пулах, а также получать их списки;
+* просматривать [пользовательский стоп-лист](../postbox/concepts/suppression-list.md#user);
 * отправлять письма.
 
 Включает разрешения, предоставляемые ролью `postbox.viewer`.
@@ -2768,17 +2774,20 @@
 
 #### postbox.admin {#postbox-admin}
 
-Роль `postbox.admin` позволяет управлять адресами Yandex Cloud Postbox, отправлять письма, а также просматривать информацию об отправленных письмах и статистику по ним.
+Роль `postbox.admin` позволяет управлять адресами и пользовательским стоп-листом Yandex Cloud Postbox, отправлять письма, а также просматривать информацию об отправленных письмах и статистику по ним.
 
 Пользователи с этой ролью могут:
 * создавать, изменять и удалять [адреса](../postbox/concepts/glossary.md#address) и их [конфигурации](../postbox/concepts/glossary.md#configuration);
 * просматривать информацию об адресах и их конфигурациях;
 * получать список адресов и их конфигураций;
+* создавать и удалять [пулы выделенных IP-адресов](../postbox/concepts/glossary.md#dedicated-ip-pool), а также перемещать [выделенные IP-адреса](../postbox/concepts/glossary.md#dedicated-ip) между пулами;
+* просматривать информацию о выделенных IP-адресах и их пулах, а также получать их списки;
 * отправлять письма;
+* просматривать [пользовательский стоп-лист](../postbox/concepts/suppression-list.md#user), а также добавлять в него адреса и удалять их;
 * просматривать [статистику](../postbox/concepts/statistics.md) по отправленным письмам в разделе **Статистика** [консоли управления](https://console.yandex.cloud);
 * просматривать в разделе **Отправленные письма** консоли управления информацию об отправленных письмах, включая сведения об отправителе, получателях, теме, дате отправки, а также о [метриках](../postbox/concepts/statistics.md#metrics) доставки и вовлеченности, жалобах и отписках.
 
-Включает разрешения, предоставляемые ролями `postbox.editor`, `postbox.messages.reader` и `postbox.statistics.reader`.
+Включает разрешения, предоставляемые ролями `postbox.editor`, `postbox.messages.reader`, `postbox.statistics.reader` и `postbox.suppressedDestinations.moderator`.
 
 Подробнее в [Управление доступом в Yandex Cloud Postbox](../postbox/security/index.md).
 
@@ -7649,53 +7658,6 @@
 Включает разрешения, предоставляемые ролями `storage.editor`, `storage.configViewer` и `storage.configurer`.
 
 Подробнее в [Управление доступом с помощью Yandex Identity and Access Management](../storage/security/index.md).
-
-
-## Yandex Query {#query-roles}
-
-#### yq.auditor {#query-auditor}
-
-Роль `yq.auditor` позволяет просматривать метаданные сервиса, в том числе информацию о [каталоге](../resource-manager/concepts/resources-hierarchy.md#folder), [соединениях](../query/concepts/glossary.md#connection), [привязках](../query/concepts/glossary.md#binding), [запросах](../query/concepts/glossary.md#query) и [запусках](../query/concepts/glossary.md#jobs).
-
-#### yq.viewer {#query-viewer}
-
-Роль `yq.auditor` позволяет просматривать метаданные сервиса, в том числе информацию о [каталоге](../resource-manager/concepts/resources-hierarchy.md#folder), [соединениях](../query/concepts/glossary.md#connection), [привязках](../query/concepts/glossary.md#binding), [запросах](../query/concepts/glossary.md#query) и [запусках](../query/concepts/glossary.md#jobs), включая текст запросов и их результаты.
-
-Включает разрешения, предоставляемые ролью `yq.auditor`.
-
-#### yq.editor {#query-editor}
-
-Пользователь с ролью `yq.editor` может управлять соединениями и запросами, созданными им. 
-
-Пользователи с этой ролью могут:
-* просматривать информацию о [запросах](../query/concepts/glossary.md#query), созданных этими пользователями, и [запусках](../query/concepts/glossary.md#jobs) таких запросов, в том числе просматривать текст запросов и их результаты;
-* создавать запросы, а также запускать и отменять выполнение запросов, созданных этими пользователями;
-* просматривать информацию о [соединениях](../query/concepts/glossary.md#connection), а также создавать, использовать, изменять и удалять их;
-* просматривать информацию о [привязках](../query/concepts/glossary.md#binding), а также создавать, использовать, изменять и удалять их;
-* просматривать информацию о [каталоге](../resource-manager/concepts/resources-hierarchy.md#folder).
-
-Включает разрешения, предоставляемые ролями `yq.viewer` и `yq.invoker`.
-
-#### yq.admin {#query-admin}
-
-Роль `yq.admin` позволяет управлять любыми ресурсами Yandex Query, в том числе помеченными как приватные.
-
-Пользователи с этой ролью могут:
-* просматривать информацию о [запросах](../query/concepts/glossary.md#query) и [запусках](../query/concepts/glossary.md#jobs) запросов, в том числе просматривать текст запросов и их результаты;
-* создавать запросы, а также запускать их и отменять запуски;
-* просматривать информацию о [соединениях](../query/concepts/glossary.md#connection), а также создавать, использовать, изменять и удалять их;
-* просматривать информацию о [привязках](../query/concepts/glossary.md#binding), а также создавать, использовать, изменять и удалять их;
-* просматривать информацию о [каталоге](../resource-manager/concepts/resources-hierarchy.md#folder).
-
-Включает разрешения, предоставляемые ролью `yq.editor`.
-
-#### yq.invoker {#query-invoker}
-
-Роль `yq.invoker` позволяет создавать и запускать [запросы](../query/concepts/glossary.md#query), использовать [соединения](../query/concepts/glossary.md#connection) и [привязки](../query/concepts/glossary.md#binding), а также просматривать информацию о [каталоге](../resource-manager/concepts/resources-hierarchy.md#folder) и запросах, включая их текст и результаты.
-
-Роль предназначена для автоматизации выполнения запросов сервисными аккаунтами. Например, для запуска запросов по событию или по расписанию.
-
-Подробнее в [Управление доступом в Query](../query/security/index.md).
 
 
 ## Yandex Resource Manager {#resource-manager-roles}

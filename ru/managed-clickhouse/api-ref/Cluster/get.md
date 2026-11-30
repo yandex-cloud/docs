@@ -151,6 +151,7 @@ The maximum string length in characters is 50. ||
           "geobaseEnabled": "boolean",
           "geobaseUri": "string",
           "defaultDatabase": "string",
+          "defaultReplicaPath": "string",
           "totalMemoryProfilerStep": "string",
           "totalMemoryTrackerSampleProbability": "number",
           "asyncInsertThreads": "string",
@@ -539,6 +540,7 @@ The maximum string length in characters is 50. ||
           "geobaseEnabled": "boolean",
           "geobaseUri": "string",
           "defaultDatabase": "string",
+          "defaultReplicaPath": "string",
           "totalMemoryProfilerStep": "string",
           "totalMemoryTrackerSampleProbability": "number",
           "asyncInsertThreads": "string",
@@ -927,6 +929,7 @@ The maximum string length in characters is 50. ||
           "geobaseEnabled": "boolean",
           "geobaseUri": "string",
           "defaultDatabase": "string",
+          "defaultReplicaPath": "string",
           "totalMemoryProfilerStep": "string",
           "totalMemoryTrackerSampleProbability": "number",
           "asyncInsertThreads": "string",
@@ -2286,6 +2289,13 @@ Default value: **default**.
 Change of the setting is applied with restart.
 
 For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/server-configuration-parameters/settings#default_database). ||
+|| defaultReplicaPath | **string**
+
+Default table path in ZooKeeper or ClickHouse Keeper when ReplicatedMergeTree engine arguments are omitted.
+
+Change of the setting is applied with restart.
+
+For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/server-configuration-parameters/settings#default_replica_path). ||
 || totalMemoryProfilerStep | **string** (int64)
 
 Whenever server memory usage becomes larger than every next step in number of bytes the memory profiler will collect

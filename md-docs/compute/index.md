@@ -6,7 +6,7 @@
 
 Вы можете подключать к виртуальным машинам диски с образами на базе OC Linux, доступные в <a href="https://yandex.cloud/ru/marketplace">Marketplace</a>. Каждый диск автоматически реплицируется внутри своей зоны доступности, что обеспечивает надежное хранение данных. Также, для удобного переноса данных с одного диска на другой, Compute Cloud поддерживает <a href="concepts/snapshot.md">снимки дисков</a>.
 
-Инфраструктура Yandex Cloud <a href="https://storage.yandexcloud.net/yc-compliance/conformance_ru_pdp.pdf">защищена</a> в соответствии с Федеральным законом Российской Федерации «О персональных данных» № 152-ФЗ.
+Инфраструктура Yandex Cloud <a href="https://yandex.cloud/ru/security/standards/152-fz#security-compliance-152fz-form">защищена</a> в соответствии с Федеральным законом Российской Федерации «О персональных данных» № 152-ФЗ.
 
 Для сервиса действует <a href="https://yandex.ru/legal/cloud_sla">соглашение об уровне обслуживания</a>.  Уровень обслуживания сервиса определен в документе <a href="https://yandex.ru/legal/cloud_sla_compute">Уровень обслуживания Yandex Compute Cloud</a>.
 

@@ -93,7 +93,7 @@ alternate:
 
 ## Сентябрь 2024 {#sep-2024}
 
-В настройках кластера стала доступна опция **{{ ui-key.yacloud.mdb.forms.additional-field-yandex-query_ru }}** — она разрешает выполнять YQL-запросы из сервиса [{{ yq-full-name }}](../query/concepts/index.md) к базе данных {{ mgp-name }}.
+В настройках кластера стала доступна опция **{{ ui-key.yacloud.mdb.forms.additional-field-yandex-query_ru }}** — она разрешает выполнять YQL-запросы из сервиса {{ yq-full-name }} к базе данных {{ mgp-name }}.
 
 
 ## Май 2024 {#may-2024}

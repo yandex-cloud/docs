@@ -109,6 +109,9 @@ webhooks:
     pull_request_comment.create:
       - hooks:
           - "<hook-slug>"
+    pull_request_comment.delete:
+      - hooks:
+          - "<hook-slug>"
     pull_request_comment.create_bulk:
       - hooks:
           - "<hook-slug>"
@@ -342,6 +345,11 @@ Required. ||
 **Type:** array of objects.
 
 **Items:** **Required fields:** `hooks`. Additional fields are prohibited. ||
+|| [pull_request_comment.delete](#webhooks-on-event-hooks) | Comment deleted from a pull request in a repository.
+
+**Type:** array of objects.
+
+**Items:** **Required fields:** `hooks`. Additional fields are prohibited. ||
 || [pull_request_comment.create_bulk](#webhooks-on-event-hooks) | New comments created for a pull request in a repository.
 
 **Type:** array of objects.
@@ -563,6 +571,9 @@ Required. ||
                         },
                         "pull_request_comment.create": {
                             "$ref": "#/$defs/eventPullRequestCommentCreate"
+                        },
+                        "pull_request_comment.delete": {
+                            "$ref": "#/$defs/eventPullRequestCommentDelete"
                         },
                         "pull_request_comment.create_bulk": {
                             "$ref": "#/$defs/eventPullRequestCommentCreateBulk"
@@ -833,6 +844,17 @@ Required. ||
             "additionalProperties": false,
             "title": "Pull request comment create",
             "description": "New comment created for a pull request in a repository.",
+            "type": "array",
+            "items": {
+                "title": "List of triggered hooks",
+                "type": "object",
+                "$ref": "#/$defs/eventHooks"
+            }
+        },
+        "eventPullRequestCommentDelete": {
+            "additionalProperties": false,
+            "title": "Pull request comment delete",
+            "description": "Comment deleted from a pull request in a repository.",
             "type": "array",
             "items": {
                 "title": "List of triggered hooks",

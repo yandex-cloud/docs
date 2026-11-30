@@ -48,6 +48,10 @@ alternate:
 
 {% include [postbox.statistics.reader](../../_roles/postbox/statistics/reader.md) %}
 
+#### postbox.suppressedDestinations.moderator {#postbox-suppressedDestinations-moderator}
+
+{% include [postbox.suppressedDestinations.moderator](../../_roles/postbox/suppressedDestinations/moderator.md) %}
+
 #### postbox.admin {#postbox-admin}
 
 {% include [postbox.admin](../../_roles/postbox/admin.md) %}

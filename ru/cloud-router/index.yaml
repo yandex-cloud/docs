@@ -8,9 +8,9 @@ description:
     {{ cr-full-name }} — сервис для управления сетевыми топологиями гибридного
     облака в {{ yandex-cloud }}. 
   - >-
-    Инфраструктура Yandex Cloud <a
-    href="https://storage.yandexcloud.net/yc-compliance/conformance_ru_pdp.pdf">защищена</a>
-    в соответствии с ФЗ-152.
+    Инфраструктура Yandex Cloud <a href="{{ cloud-link-site
+    }}/security/standards/152-fz#security-compliance-152fz-form">защищена</a> в
+    соответствии с ФЗ-152.
 meta:
   title: Yandex Cloud Router
   description: >-

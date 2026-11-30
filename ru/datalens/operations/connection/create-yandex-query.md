@@ -7,11 +7,17 @@ alternate:
     title: Markdown version
 ---
 
+
+{% note warning %}
+
+Сервис {{ yq-full-name }} отключен 1 декабря 2026 года. Создание подключений к нему больше недоступно. Подробнее о переходе на другие решения читайте в [руководстве по миграции]({{ link-docs }}/query/tutorials/migration).
+
+{% endnote %}
 # Создание подключения к {{ yq-full-name }}
 
 {% note info %}
 
-Для создания подключения требуется [сервисный аккаунт]({{ link-docs }}/iam/concepts/users/service-accounts) с [ролью]({{ link-docs }}/iam/operations/sa/assign-role-for-sa) `yq.editor` (или `{{ roles-editor }}`) на каталог, в котором создано [соединение]({{ link-docs }}/query/concepts/glossary#connection) {{ yq-full-name }}.
+Для создания подключения требуется [сервисный аккаунт]({{ link-docs }}/iam/concepts/users/service-accounts) с [ролью]({{ link-docs }}/iam/operations/sa/assign-role-for-sa) `yq.editor` (или `{{ roles-editor }}`) на каталог, в котором создано соединение {{ yq-full-name }}.
 
 {% endnote %}
 

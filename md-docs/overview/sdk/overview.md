@@ -18,7 +18,7 @@ SDK поддерживают работу с большинством серви
 Для некоторых сервисов доступны специальные SDK:
 * [Yandex AI Studio SDK](https://aistudio.yandex.ru/docs/ru/ai-studio/sdk/index) — для сервисов [Yandex AI Studio](https://yandex.cloud/ru/ai-studio).
 * [SDK видеоплеера](../../video/sdk/index.md) — для [Yandex Cloud Video](../../video/index.md).
-* [YDB SDK](https://ydb.tech/docs/ru/reference/ydb-sdk/) — для [Yandex Managed Service for YDB](../../ydb/index.md) и [Yandex Query](../../query/index.md).
+* [YDB SDK](https://ydb.tech/docs/ru/reference/ydb-sdk/) — для [Yandex Managed Service for YDB](../../ydb/index.md).
 
 ## AWS SDK {#aws-sdk}
 

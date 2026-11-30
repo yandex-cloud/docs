@@ -110,7 +110,10 @@
       "enabled": "boolean",
       "certificateId": "string",
       "port": "string",
-      "enableHttp1": "boolean"
+      "enableHttp1": "boolean",
+      // Includes only one of the fields `doNotRewriteRequestId`
+      "doNotRewriteRequestId": "boolean"
+      // end of the list of possible fields
     },
     "httpListener": {
       "enabled": "boolean",
@@ -331,6 +334,9 @@ A list of messages that carry the error details. ||
 || certificateId | **string** ||
 || port | **string** (int64) ||
 || enableHttp1 | **boolean** ||
+|| doNotRewriteRequestId | **boolean**
+
+Includes only one of the fields `doNotRewriteRequestId`. ||
 |#
 
 ## HttpListener {#yandex.cloud.audit.smartwebsecurity.HttpListener}

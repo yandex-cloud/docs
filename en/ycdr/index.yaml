@@ -1,35 +1,76 @@
-title: '{{ ycdr-full-name }}'
-description:
-  - >-
-    {{ ycdr-full-name }} enables monitoring and responding to {{ yandex-cloud }}
-    infrastructure incidents.  {{ ycdr-name }} is built around {{ yandex-cloud
-    }}'s in-house Security Operations Center (SOC).  It collects data from the
-    cloud infrastructure to detect anomalies. When {{ ycdr-name }} detects an
-    anomaly, it creates an <a
-    href="https://yandex.cloud/en/docs/security-deck/concepts/alerts">alert</a>
-    indicating a potential incident.
 meta:
-  title: '{{ ycdr-full-name }}'
+  title: Yandex Cloud Detection and Response
   description: >-
-    {{ ycdr-full-name }} collects the infrastructure settings data of your {{
-    yandex-cloud }} services.
+    Yandex Cloud Detection and Response collects the infrastructure settings
+    data of your Yandex Cloud services.
   alternate:
     - href: en/ycdr/index.yaml
       type: application/yaml
       title: Yaml version
-links:
-  - title: Getting started
-    description: Create your first investigation and run a KQL query
-    href: quickstart
-  - title: Concepts
-    description: Learn about its concepts and resources
-    href: concepts/
-  - title: Step-by-step guides
-    description: How to create investigations and work with queries
-    href: operations/
-  - title: KQL reference
-    description: KQL (Kusto Query Language) syntax description
-    href: kql-reference
-  - title: Access management
-    description: Configure access permissions to use this service
-    href: security/
+blocks:
+  - type: card-layout-block
+    title: Yandex Cloud Detection and Response
+    description: >2-
+       Yandex Cloud Detection and Response enables monitoring and response to Yandex Cloud infrastructure incidents.
+
+      YCDR is built around Yandex Cloud's in-house Security Operations Center
+      (SOC).
+
+
+      It collects data from the cloud infrastructure to detect anomalies. When
+      YCDR detects an anomaly, it creates an
+      [alert](https://yandex.cloud/ru/docs/security-deck/concepts/alerts)
+      indicating a potential incident.
+    colSizes:
+      all: 12
+      lg: 6
+      sm: 6
+    children:
+      - type: basic-card
+        title: Getting started
+        text: Create your first investigation and run a KQL query
+        size: s
+        urlTitle: Getting started with Yandex Cloud Detection and Response
+        url: quickstart
+        icon: ../_assets/console-icons/rocket.svg
+        controlPosition: content
+        animated: false
+      - type: basic-card
+        title: Step-by-step guides
+        text: How to create investigations and work with queries
+        size: s
+        urlTitle: How to work with Yandex Cloud Detection and Response
+        url: operations/index
+        icon: ../_assets/console-icons/list-ol.svg
+        controlPosition: content
+        animated: false
+      - type: basic-card
+        title: Concepts
+        text: Key terms and concepts
+        size: s
+        urlTitle: Yandex Cloud Detection and Response overview
+        url: concepts/index
+        icon: ../_assets/console-icons/bookmark.svg
+        controlPosition: content
+        animated: false
+      - type: basic-card
+        title: KQL reference
+        text: KQL (Kusto Query Language) syntax description
+        size: s
+        urlTitle: >-
+          Reference of KQL functions and operators in Yandex Cloud Detection and
+          Response.
+        url: kql-reference
+        icon: ../_assets/console-icons/book-open.svg
+        controlPosition: content
+        animated: false
+      - type: basic-card
+        title: Access management
+        text: Configure access permissions to use this service
+        urlTitle: Access management in Yandex Cloud Detection and Response
+        size: s
+        url: security/index
+        icon: ../_assets/console-icons/persons.svg
+        controlPosition: content
+        animated: false
+links: []

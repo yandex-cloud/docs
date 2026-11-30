@@ -2,7 +2,7 @@
 
 # yandex_yq_monitoring_connection (Resource)
 
-Manages Monitoring connection in Yandex Query service. For more information, see [the official documentation](../../query/concepts/glossary.md#connection).
+Manages Monitoring connection in Yandex Query service. For more information, see [the official documentation](../../query/sunset.md#connection).
 
 ## Example usage
 

@@ -92,6 +92,8 @@ items:
         href: concepts/organization.md
       - name: Reporting period
         href: concepts/reporting-period.md
+      - name: Pay as you go
+        href: concepts/payg.md
       - name: Committed volume of services (CVoS)
         href: concepts/cvos.md
       - name: Free tier
@@ -162,8 +164,10 @@ items:
         href: qa/common.md
       - name: Questions about an agreement
         href: qa/contract.md
-      - name: Questions about payment
+      - name: Questions about payments
         href: qa/payment.md
+      - name: Questions about charges
+        href: qa/charges.md
       - name: Questions about the billing account
         href: qa/billing-account.md
       - name: Questions about regular export of details

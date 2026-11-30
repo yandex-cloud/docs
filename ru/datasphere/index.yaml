@@ -10,9 +10,9 @@ description:
     обучения по сравнению с вычислениями на собственном оборудовании или на
     других облачных платформах.
   - >-
-    Инфраструктура Yandex Cloud <a
-    href="https://storage.yandexcloud.net/yc-compliance/conformance_ru_pdp.pdf">защищена</a>
-    в соответствии с Федеральным законом Российской Федерации «О персональных
+    Инфраструктура Yandex Cloud <a href="{{ cloud-link-site
+    }}/security/standards/152-fz#security-compliance-152fz-form">защищена</a> в
+    соответствии с Федеральным законом Российской Федерации «О персональных
     данных» № 152-ФЗ.
   - >-
     Для сервиса действует <a href="https://yandex.ru/legal/cloud_sla">соглашение

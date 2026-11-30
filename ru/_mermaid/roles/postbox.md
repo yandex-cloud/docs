@@ -11,4 +11,5 @@ flowchart BT
     postbox.auditor --> postbox.viewer
     postbox.messages.reader --> postbox.admin
     postbox.statistics.reader --> postbox.admin
+    postbox.suppressedDestinations.moderator --> postbox.admin
 ```

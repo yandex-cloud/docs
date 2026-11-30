@@ -20,7 +20,7 @@
 || Number of search indexes | 150 ||
 || **{{ model-gallery-name }}** {#model-gallery-quotas} | > ||
 || [Text generation]({{ link-docs-ai }}ai-studio/concepts/generation/index) {#text-generation-quotas} |  ||
-|| Number of concurrent generations in synchronous mode when consuming without a subscription | 5 ||
+|| Number of concurrent generations in synchronous mode when consuming without a subscription | 10 ||
 || Number of requests per second, asynchronous mode (request) | 10 ||
 || Number of requests per second, asynchronous mode (getting a response) | 50 ||
 || Number of requests per hour, asynchronous mode (request) | 5,000 ||

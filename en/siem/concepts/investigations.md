@@ -46,7 +46,7 @@ Multiple analysts can co-edit an investigation in real-time. Changes are saved a
 * Modify its description and labels.
 * Delete the investigation.
 
-Access to investigations is governed by user roles. For more information, see [{#T}](../security/index.md).
+Access to investigations is governed by user roles. For details, see [{#T}](../security/index.md).
 
 ## Query templates {#query-templates}
 

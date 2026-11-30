@@ -60,7 +60,6 @@ alternate:
 | {{ monitoring-full-name }}              | [gRPC](../monitoring/api-ref/api-ref-grpc/)<br>[REST](../monitoring/api-ref/) |
 | {{ network-load-balancer-full-name }}   | [gRPC](../network-load-balancer/api-ref/grpc/)<br>[REST](../network-load-balancer/api-ref/) |
 | {{ objstorage-full-name }}              | [gRPC](../storage/api-ref/grpc/)<br>[REST](../storage/api-ref/)<br>[S3 REST](../storage/s3/) |
-| {{ yq-full-name }}                      | [REST](../query/api/) |
 | {{ resmgr-full-name }}                  | [gRPC](../resource-manager/api-ref/grpc/)<br>[REST](../resource-manager/api-ref/) |
 | {{ serverless-containers-full-name }}   | [Containers gRPC](../serverless-containers/containers/api-ref/grpc/)<br>[Containers REST](../serverless-containers/containers/api-ref/)<br>[Triggers gRPC](../serverless-containers/triggers/api-ref/grpc/)<br>[Triggers REST](../serverless-containers/triggers/api-ref/) |
 | {{ captcha-full-name }}                 | [gRPC](../smartcaptcha/api-ref/grpc/)<br>[REST](../smartcaptcha/api-ref/) |

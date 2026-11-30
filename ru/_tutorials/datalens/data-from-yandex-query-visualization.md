@@ -1,5 +1,7 @@
 # Визуализация данных из {{ objstorage-full-name }} в {{ datalens-full-name }}
 
+{% include [retired-scenario](../../_includes/query/retired-scenario.md) %}
+
 
 С помощью интеграции {{ yq-full-name }} и {{ datalens-full-name }} можно визуализировать данные, хранимые в {{ objstorage-full-name }}. {{ datalens-short-name }} формирует запрос на языке YQL, {{ yq-full-name }} исполняет запрос и возвращает результаты, которые визуализируются с помощью чартов.
 
@@ -34,7 +36,7 @@
 
 ## Подключитесь к данным в {{ objstorage-name }} {#create_connection}
 
-1. В [консоли управления]({{ link-console-main }}) выберите каталог, в котором нужно создать [соединение](../../query/concepts/glossary.md#connection).
+1. В [консоли управления]({{ link-console-main }}) выберите каталог, в котором нужно создать соединение.
 
    ![select-catalog](../../_assets/datalens/yandex-query-visualization/select-catalog.png)
 
@@ -43,7 +45,7 @@
    ![select-yq](../../_assets/datalens/yandex-query-visualization/select-yq.png)
 
 1. На панели слева выберите ![study](../../_assets/console-icons/graduation-cap.svg) **{{ ui-key.yql.yq-navigation.tutorial.menu-text }}**.
-1. Нажмите кнопку **{{ ui-key.yql.yq-tutorial.create-connection.button-label }}**. В блоке создания соединения все поля ввода параметров уже заполнены — введите описание (опционально) и нажмите кнопку **{{ ui-key.yql.yq-connection-form.create.button-text }}**. Вы перейдете на экран создания [привязки](../../query/concepts/glossary.md#binding) к данным.
+1. Нажмите кнопку **{{ ui-key.yql.yq-tutorial.create-connection.button-label }}**. В блоке создания соединения все поля ввода параметров уже заполнены — введите описание (опционально) и нажмите кнопку **{{ ui-key.yql.yq-connection-form.create.button-text }}**. Вы перейдете на экран создания привязки к данным.
 1. Введите описание привязки к данным (опционально) и нажмите кнопку **{{ ui-key.yql.yq-binding-form.binding-create.button-text }}**. Будут созданы нужные для обучения ресурсы.
 
 ## Создайте подключение в {{ datalens-full-name }} {#create_connection_lens}

@@ -36,7 +36,7 @@ vCloud Director and {{ yandex-cloud }} provide a high level of fault tolerance a
 If a node fails, the VM running on it will immediately restart on another node without losing time to transfer data, being located in a storage accessible to all cluster nodes.
 
 An ESXi hypervisor group is, therefore, not an HA solution because it lacks an orchestrator to automatically select a node to run the load on. It is vCenter that provides dynamic load balancing across cluster nodes. 
-| {{ yandex-cloud }} network and server hardware is deployed in three [availability zones](../../concepts/geo-scope.md). These host the platform's basic infrastructure: virtual networks, VMs, and network block storages.
+| {{ yandex-cloud }} network and server hardware is deployed in multiple [availability zones](../../concepts/geo-scope.md). These host the platform's basic infrastructure: virtual networks, VMs, and network block storages.
 
 Each availability zone is an infrastructure independent of other zones for all basic components: networks, storage resources, and computing resources.
 

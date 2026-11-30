@@ -13,7 +13,7 @@
 * [просматривать детализацию](../../../billing/operations/check-charges.md);
 * [выполнять API-запросы](../../../billing/operations/get-charges-via-api.md) для получения детализации расходов;
 * создавать [экспорт детализации](../../../billing/operations/get-folder-report.md);
-* создавать [бюджеты](../../../billing/concepts/budget.md);
+* создавать [уведомления о потреблении](../../../billing/concepts/budget.md);
 * пополнять [лицевой счет](../../../billing/concepts/personal-account.md) с помощью расчетного счета;
 * привязывать [облака](../../../resource-manager/concepts/resources-hierarchy.md#cloud) к платежному аккаунту;
 * переименовывать платежные аккаунты;

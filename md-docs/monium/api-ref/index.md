@@ -1,17 +1,10 @@
 [Документация Yandex Cloud](../../index.md) > [Monium](../index.md) > Справочник API > Метрики > REST > Обзор
 
-# Cloud Logging Service: REST reference
+# Yandex Cloud Monitoring API
 
-This API reference is organized by resource. Actions are performed by sending HTTP requests to resource URLs or making RPC calls. For more information about API architecture, see [API Concepts](../../api-design-guide/index.md).
+Методы справочника API сгруппированы по ресурсам. Чтобы выполнить операцию над ресурсом, отправьте HTTP-запрос к соответствующему URL. Подробнее об архитектуре API Yandex Cloud в [Концепциях API Yandex Cloud](../../api-design-guide/index.md).
 
-**Interface definitions** available at [GitHub](https://github.com/yandex-cloud/cloudapi/tree/master/yandex/cloud/logging/v1).
-
-**Service URL**: `https://logging.api.cloud.yandex.net`
-
-#|
-||Service | Description ||
-|| [Export](Export/index.md) | A set of methods for managing log exports. ||
-|| [LogGroup](LogGroup/index.md) | A set of methods for managing log groups. ||
-|| [Operation](Operation/index.md) | A set of methods for managing operations for asynchronous API requests. ||
-|| [Sink](Sink/index.md) | A set of methods for managing log sinks. ||
-|#
+Ресурс | Описание
+--- | ---
+[MetricsData](MetricsData/index.md) | Набор методов для управления данными метрик.
+[MetricsMeta](MetricsMeta/index.md) | Набор методов для получения информации о метаданных метрик.

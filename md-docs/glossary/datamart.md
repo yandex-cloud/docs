@@ -97,7 +97,6 @@ Data Mart или витрина данных — база данных, пред
    * [Yandex Managed Service for PostgreSQL](https://yandex.cloud/ru/services/managed-postgresql/) — для развертывания кластера одной из самых популярных СУБД по обработке и структурированию полученной информации. Подробнее в [документации](../managed-postgresql/index.md).
    * [Yandex MPP Analytics for PostgreSQL](https://yandex.cloud/ru/services/managed-greenplum/) — для работы с популярной массивно-параллельной СУБД для аналитики больших объемов данных. Подробнее в [документации](../managed-greenplum/index.md).
    * [Yandex Managed Service for ClickHouse®](https://yandex.cloud/ru/services/managed-clickhouse/) — для создания витрины данных на базе высокопроизводительной колоночной СУБД. Подробнее в [документации](../managed-clickhouse/index.md).
-   * Сервис [Yandex Query](https://yandex.cloud/ru/services/query/) — для создания аналитических и потоковых SQL-запросов в реальном времени к собранным данным. Подробнее в [документации](../query/index.md).
 
 1. Создайте удобные инструменты для анализа данных.
 

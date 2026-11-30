@@ -331,7 +331,7 @@ Security group enpxxxxxxxxxxxxxxxxx has reference to VM network interface
 
 #### Соответствует ли сервис требованиям Федерального закона Российской Федерации № 152-ФЗ <q>О персональных данных</q>? {#fz-152}
 
-Да, вы можете ознакомиться с полным [заключением](https://storage.yandexcloud.net/yc-compliance/conformance_ru_pdp.pdf) по результатам аудита системы защиты.
+Да, вы можете ознакомиться с полным [заключением](https://yandex.cloud/ru/security/standards/152-fz#security-compliance-152fz-form) по результатам аудита системы защиты.
 
 #### Я могу получить логи моей работы в сервисах? {#logs}
 

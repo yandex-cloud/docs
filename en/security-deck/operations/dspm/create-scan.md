@@ -9,6 +9,8 @@ alternate:
 
 # Creating a {{ dspm-name }} scan
 
+{% include [note-interface-v1](../../../_includes/security-deck/note-interface-v1.md) %}
+
 [{{ dspm-full-name }}](../../concepts/dspm.md) scans {{ objstorage-full-name }} [buckets](../../../storage/concepts/bucket.md) and {{ yandex-360 }} [Yandex Disks]({{ link-yandex }}/support/yandex-360/business/disk/web/{{ lang }}/index.html) for sensitive information in storage.
 
 

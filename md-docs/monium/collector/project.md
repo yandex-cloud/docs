@@ -46,4 +46,6 @@
 
 На вкладке **Ключи приложений** можно [создать ключ](../security/application-keys.md#create) для записи телеметрии из приложений и агентов в проект.
 
+На вкладке **Настройка чувствительных данных в трейсах** можно [ограничить доступ к значениям отдельных атрибутов спанов](../traces/operations/sensitive-attributes.md#configure), сохранив доступ к остальным данным трейса.
+
 Для перехода к связанным ресурсам настройте [быстрые ссылки](../concepts/visualization/context-links.md#quick-links) в меню проекта или [контекстные ссылки](../concepts/visualization/context-links.md#context-links) на графиках.

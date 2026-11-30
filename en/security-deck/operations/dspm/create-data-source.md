@@ -31,6 +31,8 @@ Before [creating](create-scan.md#cloud-sd-v1) a regular scan in {{ dspm-name }},
 
 - Interface v1.0 {#cloud-sd-v1}
 
+  {% include [note-interface-v1](../../../_includes/security-deck/note-interface-v1.md) %}
+
   A [data source](../../concepts/dspm.md#data-source) contains information about the storages to scan and additional settings. The available storages are {{ objstorage-full-name }} [buckets](../../../storage/concepts/bucket.md) and [disks]({{ link-yandex }}/support/yandex-360/business/disk/web/{{ lang }}/index.html) in {{ yandex-360 }}. You cannot use both [{{ objstorage-name }}](../../../storage/) and [{{ yandex-360 }}]({{ link-yandex }}/support/yandex-360/business/admin/{{ lang }}/) storage in the same data source.
 
   To create a data source for {{ objstorage-name }} and {{ yandex-360 }}:

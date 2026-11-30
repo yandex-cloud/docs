@@ -1,5 +1,7 @@
 # Автоматизация задач {{ yq-full-name }} с помощью {{ maf-full-name }}
 
+{% include [retired-scenario](../../_includes/query/retired-scenario.md) %}
+
 
 {% include [af-restriction-version](../../_includes/mdb/maf/af-restriction-version.md) %}
 

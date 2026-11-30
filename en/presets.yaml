@@ -113,6 +113,7 @@ default:
   cloud-center-link: https://center.yandex.cloud
   cloud-desktop-full-name: Yandex Cloud Desktop
   cloud-desktop-name: Cloud Desktop
+  cloud-link-site: https://yandex.cloud/en
   cloud-logging-full-name: Yandex Cloud Logging
   cloud-logging-name: Cloud Logging
   cloud-logging-short-name: Cloud Logging

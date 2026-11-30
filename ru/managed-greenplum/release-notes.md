@@ -80,7 +80,7 @@ alternate:
 * На вкладке ![monitoring.svg](../_assets/console-icons/display-pulse.svg) **{{ ui-key.yacloud.common.monitoring }}** в консоли управления добавлены разделы **{{ ui-key.yacloud.mdb.cluster.switch_network }}** и **{{ ui-key.yacloud.greenplum.cluster.pxf.value_pxf }}** с графиками соответствующих метрик. Подробнее читайте в разделе [Мониторинг состояния кластера и хостов](operations/monitoring.md).
 
 
-* В настройках кластера стала доступна опция **{{ ui-key.yacloud.mdb.forms.additional-field-yandex-query_ru }}** — она разрешает выполнять YQL-запросы из сервиса [{{ yq-full-name }}](../query/concepts/index.md) к базе данных в сервисе {{ mgp-name }}.
+* В настройках кластера стала доступна опция **{{ ui-key.yacloud.mdb.forms.additional-field-yandex-query_ru }}** — она разрешает выполнять YQL-запросы из сервиса {{ yq-full-name }} к базе данных в сервисе {{ mgp-name }}.
 
 
 ## Июнь 2024 {#jun-2024}

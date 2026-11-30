@@ -1,10 +1,15 @@
 [Документация Yandex Cloud](../../../index.md) > [Yandex DataLens](../../index.md) > Подключения > Файлы и сервисы > Создание подключения к Yandex Query
 
+{% note warning %}
+
+Сервис Yandex Query отключен 1 декабря 2026 года. Создание подключений к нему больше недоступно. Подробнее о переходе на другие решения читайте в [руководстве по миграции](../../../query/tutorials/migration.md).
+
+{% endnote %}
 # Создание подключения к Yandex Query
 
 {% note info %}
 
-Для создания подключения требуется [сервисный аккаунт](../../../iam/concepts/users/service-accounts.md) с [ролью](../../../iam/operations/sa/assign-role-for-sa.md) `yq.editor` (или `editor`) на каталог, в котором создано [соединение](../../../query/concepts/glossary.md#connection) Yandex Query.
+Для создания подключения требуется [сервисный аккаунт](../../../iam/concepts/users/service-accounts.md) с [ролью](../../../iam/operations/sa/assign-role-for-sa.md) `yq.editor` (или `editor`) на каталог, в котором создано соединение Yandex Query.
 
 {% endnote %}
 

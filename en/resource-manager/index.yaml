@@ -20,16 +20,19 @@ meta:
       type: application/yaml
       title: Yaml version
 blocks:
+  - type: header-block
+    title: "Yandex\_Resource\_Manager"
+  - type: content-layout-block
+    textContent:
+      text: >-
+        Yandex Resource Manager defines the Yandex Cloud resource model and
+        allows you to use folders to structure your resources.
+
+
+        The Yandex Cloud infrastructure is
+        [protected](https://yandex.cloud/en/security/standards/152-fz#security-compliance-152fz-form)
+        pursuant to the Russian Federal Law No. 152-FZ on Personal Data.
   - type: card-layout-block
-    title: "Yandex\_Identity\_and\_Access\_Management"
-    description: >-
-      Yandex Resource Manager defines the Yandex Cloud resource model and allows
-      you to use folders to structure your resources.
-
-
-      The Yandex Cloud infrastructure is
-      [protected](https://storage.yandexcloud.net/yc-compliance/conformance_en_pdp.pdf)
-      pursuant to the Russian Federal Law No. 152-FZ on Personal Data.
     colSizes:
       all: 12
       sm: 6

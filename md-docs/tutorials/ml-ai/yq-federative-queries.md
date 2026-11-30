@@ -2,6 +2,13 @@
 
 # Федеративные запросы к данным
 
+{% note warning %}
+
+Сервис Yandex Query отключен 1 декабря 2026 года. Описанный сценарий с использованием Query больше недоступен. Для перехода на другое решение используйте [руководство по миграции](../../query/tutorials/migration.md).
+
+{% endnote %}
+
+
 Yandex Query — это интерактивный сервис для бессерверного анализа данных. С его помощью можно обрабатывать информацию из различных хранилищ без необходимости создания выделенного кластера. Поддерживается работа с хранилищами данных [Yandex Object Storage](../../storage/index.md), [Yandex Managed Service for PostgreSQL](../../managed-postgresql/index.md), [Yandex Managed Service for ClickHouse®](../../managed-clickhouse/index.md).
 
 Данные из этих систем можно обрабатывать как по отдельности, так и в рамках одного общего запроса — такие запросы называются _федеративными_.
@@ -37,7 +44,6 @@ Yandex Query — это интерактивный сервис для бесс�
 * Кластер Managed Service for PostgreSQL: выделенные хостам вычислительные ресурсы, объем хранилища и резервных копий ([тарифы Managed Service for PostgreSQL](../../managed-postgresql/pricing.md)).
 * Кластер Managed Service for ClickHouse®: выделенные хостам вычислительные ресурсы, объем хранилища и резервных копий ([тарифы Managed Service for ClickHouse®](../../managed-clickhouse/pricing.md)).
 * Бакет Object Storage: использование хранилища и выполнение операций с данными ([тарифы Object Storage](../../storage/pricing.md)).
-* Сервис Query: объем считанных данных при исполнении запросов ([тарифы Query](../../query/pricing.md)).
 
 ## Подготовьте инфраструктуру {#infra}
 
@@ -173,7 +179,7 @@ Yandex Query — это интерактивный сервис для бесс�
 
 ## Подключитесь к данным Object Storage {#storage-connect}
 
-Для работы с данными Object Storage вам понадобится бакет с таблицей, [подключение](../../query/concepts/glossary.md#connection) Query и [привязка](../../query/concepts/glossary.md#binding) к данным.
+Для работы с данными Object Storage вам понадобится бакет с таблицей, подключение Query и привязка к данным.
 
 ### Создайте бакет с данными {#storage-data}
 
@@ -247,7 +253,7 @@ Yandex Query — это интерактивный сервис для бесс�
   1. В блоке **Параметры привязки к данным**:
   
      1. Введите имя привязки, например `visits`.
-     1. В поле **Путь** укажите [путь к таблице](../../query/sources-and-sinks/object-storage.md#path-format) в бакете — `/visits.csv`.
+     1. В поле **Путь** укажите путь к таблице в бакете — `/visits.csv`.
   
   1. В блоке **Настройки формата**:
      

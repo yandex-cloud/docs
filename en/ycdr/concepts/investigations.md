@@ -39,12 +39,12 @@ Tags help group investigations by categories, e.g., threat type, event source, i
 
 Multiple analysts can co-edit an investigation in real-time. Changes are saved automatically and synchronized across users. Here is what you can do:
 
-* Create an investigation copy for independed work.
+* Create an investigation copy for independent work.
 * Rename the investigation.
 * Modify its description and tags.
 * Delete the investigation.
 
-Access to investigations is governed by user roles. For more information, see [{#T}](../security/index.md).
+Access to investigations is governed by user roles. For details, see [{#T}](../security/index.md).
 
 ## Query templates {#query-templates}
 

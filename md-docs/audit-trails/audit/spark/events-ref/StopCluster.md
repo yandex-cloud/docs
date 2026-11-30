@@ -158,9 +158,10 @@
       "serviceAccountId": "string",
       "logging": {
         "enabled": "boolean",
-        // Includes only one of the fields `folderId`, `logGroupId`
+        // Includes only one of the fields `folderId`, `logGroupId`, `monium`
         "folderId": "string",
-        "logGroupId": "string"
+        "logGroupId": "string",
+        "monium": "object"
         // end of the list of possible fields
       },
       "health": "string",
@@ -536,12 +537,15 @@ The maximum string length in characters is 50. ||
 
 Value must match the regular expression ` ([a-zA-Z][-a-zA-Z0-9_.]{0,63})? `.
 
-Includes only one of the fields `folderId`, `logGroupId`. ||
+Includes only one of the fields `folderId`, `logGroupId`, `monium`. ||
 || logGroupId | **string**
 
 Value must match the regular expression ` ([a-zA-Z][-a-zA-Z0-9_.]{0,63})? `.
 
-Includes only one of the fields `folderId`, `logGroupId`. ||
+Includes only one of the fields `folderId`, `logGroupId`, `monium`. ||
+|| monium | **object**
+
+Includes only one of the fields `folderId`, `logGroupId`, `monium`. ||
 |#
 
 ## UILink {#yandex.cloud.spark.v1.UILink}

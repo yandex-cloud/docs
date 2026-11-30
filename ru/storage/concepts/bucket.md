@@ -105,11 +105,11 @@ _Бакет_ — это выделенная часть хранилища {{ ob
 
 ## Статистика {#stats}
 
-{{ objstorage-name }} автоматически отправляет метрики работы бакетов в сервис [{{ monitoring-full-name }}](../../monitoring/).
+{{ objstorage-name }} автоматически отправляет метрики работы бакетов на платформу [{{ monium-full-name }}](../../monium/metrics/overview.md).
 
-Вы можете посмотреть статистику работы на [странице бакета](../operations/buckets/get-stats.md#storage-ui) или в [интерфейсе {{ monitoring-name }}](../operations/buckets/get-stats.md#monitoring).
+Вы можете посмотреть статистику работы на [странице бакета](../operations/buckets/get-stats.md#storage-ui) или в [интерфейсе {{ monium-name }}](../operations/buckets/get-stats.md#monitoring).
 
-Список метрик, передаваемых в {{ monitoring-name }}, представлен в [справочнике](../metrics.md).
+Список метрик, передаваемых в {{ monium-name }}, представлен в [справочнике](../metrics.md).
 
 Также общую статистику бакета можно [посмотреть с помощью {{ yandex-cloud }} CLI](../operations/buckets/get-info.md#get-statistics).
 

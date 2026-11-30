@@ -86,7 +86,7 @@
 
 ## Сентябрь 2024 {#sep-2024}
 
-В настройках кластера стала доступна опция **Доступ из Yandex Query** — она разрешает выполнять YQL-запросы из сервиса [Yandex Query](../query/concepts/index.md) к базе данных Yandex MPP Analytics for PostgreSQL.
+В настройках кластера стала доступна опция **Доступ из Yandex Query** — она разрешает выполнять YQL-запросы из сервиса Yandex Query к базе данных Yandex MPP Analytics for PostgreSQL.
 
 
 ## Май 2024 {#may-2024}

@@ -1,5 +1,7 @@
 # Обработка потока изменений Debezium
 
+{% include [retired-scenario](../../_includes/query/retired-scenario.md) %}
+
 [Debezium](https://debezium.io) — это сервис для захвата изменений в базах данных и отправки их на обработку в другие системы. С помощью {{ yds-full-name }} можно захватывать эти изменения, а с помощью {{ yq-full-name }} выполнять их обработку. Обработанные данные можно:
 
 * отправить в {{ monium-full-name }} для построения графика и алертинга;
@@ -51,7 +53,7 @@
 
 ## Подключите {{ yq-name }} к потоку данных {#connect-query}
 
-1. [Создайте соединение](../../query/operations/connection.md#create) с именем `yds-connection` и типом `{{ ui-key.yql.yq-connection.action_datastreams }}`.
+1. Создайте соединение с именем `yds-connection` и типом `{{ ui-key.yql.yq-connection.action_datastreams }}`.
 1. На странице создания привязки:
     * Введите имя привязки `debezium`.
     * Укажите поток данных `cdebezium`.
@@ -80,8 +82,4 @@ GROUP BY
 LIMIT 2;
 ```
 
-{% include [limit](../../query/_includes/select-limit.md) %}
-
-## Полезные ссылки {#see-also}
-
-* [{#T}](../../query/sources-and-sinks/data-streams.md).
+{% include [limit](../../_includes/query/select-limit.md) %}

@@ -20,8 +20,8 @@ description:
     practices. You only pay for the actual space used to store your
     artifacts.</li></ul>
   - >-
-    The Yandex Cloud infrastructure is <a
-    href="https://storage.yandexcloud.net/yc-compliance/conformance_ru_pdp.pdf">protected</a>
+    The Yandex Cloud infrastructure is <a href="{{ cloud-link-site
+    }}/security/standards/152-fz#security-compliance-152fz-form">protected</a>
     pursuant to the Russian Federal Law 152-FZ on Personal Data and complies
     with international (ISO, GDPR, PCI DSS) and Russian (GOST R 57580) national
     standards.

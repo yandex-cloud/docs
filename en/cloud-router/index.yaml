@@ -8,8 +8,8 @@ description:
     {{ cr-full-name }} allows you to manage network topologies of a hybrid cloud
     in {{ yandex-cloud }}.
   - >-
-    Yandex Cloud infrastructure is <a
-    href="https://storage.yandexcloud.net/yc-compliance/conformance_ru_pdp.pdf">protected</a>
+    Yandex Cloud infrastructure is <a href="{{ cloud-link-site
+    }}/security/standards/152-fz#security-compliance-152fz-form">protected</a>
     pursuant to Russian Federal Law 152-FZ.
 meta:
   title: Yandex Cloud Router

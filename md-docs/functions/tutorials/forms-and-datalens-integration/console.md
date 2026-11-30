@@ -4,6 +4,12 @@
 
 # Поставка данных из Яндекс Формы в Yandex DataLens с использованием Yandex Cloud Functions и Yandex Query при помощи консоли управления
 
+{% note warning %}
+
+Сервис Yandex Query отключен 1 декабря 2026 года. Описанный сценарий с использованием Query больше недоступен. Для перехода на другое решение используйте [руководство по миграции](../../../query/tutorials/migration.md).
+
+{% endnote %}
+
 
 Чтобы настроить интеграцию Формы и DataLens через консоль управления:
 
@@ -33,7 +39,6 @@
 * плата за использование бакета Yandex Object Storage ([тарифы Object Storage](../../../storage/pricing.md));
 * плата за хранение и запросы секретов Yandex Lockbox ([тарифы Yandex Lockbox](../../../lockbox/pricing.md));
 * плата за вызовы функций и вычислительные ресурсы, выделенные для выполнения функций ([тарифы Cloud Functions](../../pricing.md));
-* плата за объем считанных из источников данных при исполнении запросов Query ([тарифы Query](../../../query/pricing.md));
 * плата за использование DataLens в соответствии с тарифным планом ([тарифы DataLens](../../../datalens/pricing.md)).
 
 ## Подготовьте инфраструктуру {#prepare-infrastructure}
@@ -52,7 +57,6 @@
       * [lockbox.payloadViewer](../../../iam/roles-reference.md#lockbox-payloadViewer) — для чтения секретов Yandex Lockbox.
       * [functions.functionInvoker](../../../iam/roles-reference.md#functions-functionInvoker) — для вызова функции Cloud Functions.
       * [storage.editor](../../../iam/roles-reference.md#storage-editor) — для чтения и записи данных в бакет Object Storage.
-      * [yq.viewer](../../../iam/roles-reference.md#query-viewer) и [yq.invoker](../../../iam/roles-reference.md#query-invoker) — для интеграции DataLens и Query.
   1. Нажмите кнопку **Создать**.
 
 {% endlist %}
@@ -390,8 +394,8 @@
 1. Чарт DataLens.
 1. Датасет DataLens.
 1. Подключение DataLens.
-1. [Привязку Query](../../../query/operations/binding.md#delete).
-1. [Соединение Query](../../../query/operations/connection.md#delete).
+1. Привязку Query.
+1. Соединение Query.
 1. [Функцию Cloud Functions](../../operations/function/function-delete.md).
 1. [Секрет Yandex Lockbox](../../../lockbox/operations/secret-delete.md).
 1. [Бакеты Object Storage](../../../storage/operations/buckets/delete.md).

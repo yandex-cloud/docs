@@ -6,18 +6,11 @@ alternate:
     title: Markdown version
 ---
 
-# Cloud Logging Service: REST reference
+# {{ yandex-cloud }} Monitoring API
 
-This API reference is organized by resource. Actions are performed by sending HTTP requests to resource URLs or making RPC calls. For more information about API architecture, see [API Concepts]({{ api-url-prefix }}/api-design-guide/).
+Методы справочника API сгруппированы по ресурсам. Чтобы выполнить операцию над ресурсом, отправьте HTTP-запрос к соответствующему URL. Подробнее об архитектуре API {{ yandex-cloud }} в [Концепциях API {{ yandex-cloud }}](../../api-design-guide/index.yaml).
 
-**Interface definitions** available at [GitHub](https://github.com/yandex-cloud/cloudapi/tree/master/yandex/cloud/logging/v1).
-
-**Service URL**: `https://logging.{{ api-host }}`
-
-#|
-||Service | Description ||
-|| [Export](Export/index.md) | A set of methods for managing log exports. ||
-|| [LogGroup](LogGroup/index.md) | A set of methods for managing log groups. ||
-|| [Operation](Operation/index.md) | A set of methods for managing operations for asynchronous API requests. ||
-|| [Sink](Sink/index.md) | A set of methods for managing log sinks. ||
-|#
+Ресурс | Описание
+--- | ---
+[MetricsData](MetricsData/index.md) | Набор методов для управления данными метрик.
+[MetricsMeta](MetricsMeta/index.md) | Набор методов для получения информации о метаданных метрик.

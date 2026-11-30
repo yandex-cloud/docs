@@ -36,7 +36,7 @@ You can now use a service agent to work with {{ yandex-cloud }} services from {{
 
 ## Release as of 30/07/24 {#300724}
 
-* Added a feature to [create communities](operations/community/create.md) in different [availability zones](../overview/concepts/geo-scope.md): `{{ region-id }}-a` and `{{ region-id }}-b`.
+* Added a feature to [create communities](operations/community/create.md) in different [availability zones](../overview/concepts/geo-scope.md).
 * You can now connect to your [nodes](concepts/deploy/index.md#node) an additional disk of 10 to 4,096 GB.
 * Fixed some bugs and added minor performance improvements.
 
@@ -49,7 +49,7 @@ You can now use a service agent to work with {{ yandex-cloud }} services from {{
 
 ## Release as of 18/06/24 {#180624}
 
-* Now you can [deploy node instances](operations/deploy/node-create.md) in different [availability zones](../overview/concepts/geo-scope.md): `{{ region-id }}-a` and `{{ region-id }}-b`.
+* Now you can [deploy node instances](operations/deploy/node-create.md) in different [availability zones](../overview/concepts/geo-scope.md).
 * Now you can [rerun](concepts/jobs/fork.md) jobs.
 * Python 3.7 is no longer supported.
 * Fixed some bugs and added minor performance improvements.

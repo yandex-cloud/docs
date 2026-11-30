@@ -2,6 +2,12 @@
 
 # Обработка логов Yandex Cloud Logging
 
+{% note warning %}
+
+Сервис Yandex Query отключен 1 декабря 2026 года. Описанный сценарий с использованием Query больше недоступен. Для перехода на другое решение используйте [руководство по миграции](../../query/tutorials/migration.md).
+
+{% endnote %}
+
 
 [Yandex Cloud Logging](../index.md) — сервис для чтения и записи логов сервисов Yandex Cloud и пользовательских приложений.
 
@@ -79,7 +85,7 @@ done
 
 ## Подключите Query к потоку данных {#connect-query}
 
-1. [Создайте соединение](../../query/operations/connection.md#create) с именем `cloud-logging-connection` и типом `Data Streams`.
+1. Создайте соединение с именем `cloud-logging-connection` и типом `Data Streams`.
 1. На странице создания привязки:
     * Выберите **Автоматически заполнить настройки для** ![image](../../_assets/console-icons/chevron-down.svg) → `Cloud Logging`.
     * Введите имя привязки `cloud-logging-binding`.
@@ -122,8 +128,3 @@ LIMIT 2;
 Данные из потокового источника передаются в виде бесконечного потока. Чтобы остановить обработку и получить результат в консоли, данные в примере ограничены с помощью оператора `LIMIT`, который задает количество строк результата.
 
 {% endnote %}
-
-
-#### Полезные ссылки {#see-also}
-
-* [Чтение данных из Data Streams с помощью соединений в Query](../../query/sources-and-sinks/data-streams.md).

@@ -4,7 +4,7 @@
 
 Yandex Virtual Private Cloud служит для управления облачными сетями и связи облачных ресурсов между собой и с интернетом. Virtual Private Cloud позволяет создавать <a href="concepts/network.md#network">сети</a>, <a href="concepts/network.md#subnet">подсети</a> в зонах доступности Yandex Cloud, назначать облачным ресурсам внутренние и публичные <a href="concepts/address.md">IP-адреса</a>,  а также предоставляет возможность защиты от DDoS-атак с помощью компонента <a href="ddos-protection/index.md">DDoS-Protection.</a>
 
-Инфраструктура Yandex Cloud <a href="https://storage.yandexcloud.net/yc-compliance/conformance_ru_pdp.pdf">защищена</a> в соответствии с Федеральным законом Российской Федерации «О персональных данных» № 152-ФЗ.
+Инфраструктура Yandex Cloud <a href="https://yandex.cloud/ru/security/standards/152-fz#security-compliance-152fz-form">защищена</a> в соответствии с Федеральным законом Российской Федерации «О персональных данных» № 152-ФЗ.
 
 Для сервиса действует <a href="https://yandex.ru/legal/cloud_sla">соглашение об уровне обслуживания</a>. Уровень обслуживания сервиса определен в документе <a href="https://yandex.ru/legal/cloud_sla_yvpc">Уровень обслуживания Yandex Virtual Private Cloud</a>.
 

@@ -6,7 +6,7 @@
 
 Yandex Cloud Router — сервис для управления сетевыми топологиями гибридного облака в Yandex Cloud. 
 
-Инфраструктура Yandex Cloud <a href="https://storage.yandexcloud.net/yc-compliance/conformance_ru_pdp.pdf">защищена</a> в соответствии с ФЗ-152.
+Инфраструктура Yandex Cloud <a href="https://yandex.cloud/ru/security/standards/152-fz#security-compliance-152fz-form">защищена</a> в соответствии с ФЗ-152.
 
 # Yandex Cloud Router
 

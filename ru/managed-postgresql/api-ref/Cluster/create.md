@@ -13419,6 +13419,12 @@ apiPlayground:
               Acceptable values are 0 to 2147483647, inclusive.
             type: string
             format: int64
+          syncReplicationSlots:
+            description: |-
+              **boolean**
+              Enables a physical standby to synchronize logical failover slots from the primary server
+              so that logical subscribers can resume replication from the new primary server after failover.
+            type: boolean
       PostgresqlConfig17_1C:
         type: object
         properties:
@@ -14695,6 +14701,12 @@ apiPlayground:
               Acceptable values are 0 to 2147483647, inclusive.
             type: string
             format: int64
+          syncReplicationSlots:
+            description: |-
+              **boolean**
+              Enables a physical standby to synchronize logical failover slots from the primary server
+              so that logical subscribers can resume replication from the new primary server after failover.
+            type: boolean
       PostgresqlConfig18:
         type: object
         properties:
@@ -15973,6 +15985,12 @@ apiPlayground:
               Acceptable values are 20 to 100, inclusive.
             type: string
             format: int64
+          syncReplicationSlots:
+            description: |-
+              **boolean**
+              Enables a physical standby to synchronize logical failover slots from the primary server
+              so that logical subscribers can resume replication from the new primary server after failover.
+            type: boolean
       PostgresqlConfig18_1C:
         type: object
         properties:
@@ -17261,6 +17279,12 @@ apiPlayground:
               Acceptable values are 20 to 100, inclusive.
             type: string
             format: int64
+          syncReplicationSlots:
+            description: |-
+              **boolean**
+              Enables a physical standby to synchronize logical failover slots from the primary server
+              so that logical subscribers can resume replication from the new primary server after failover.
+            type: boolean
       PostgresqlConfig19:
         type: object
         properties:
@@ -18557,6 +18581,12 @@ apiPlayground:
               Controls whether I/O usage statistics are printed when an execution plan is logged;
               it's equivalent to the IO option of EXPLAIN. This parameter has no effect unless
               auto_explain.log_analyze is enabled. This parameter is off by default.
+            type: boolean
+          syncReplicationSlots:
+            description: |-
+              **boolean**
+              Enables a physical standby to synchronize logical failover slots from the primary server
+              so that logical subscribers can resume replication from the new primary server after failover.
             type: boolean
       PostgresqlConfig19_1C:
         type: object
@@ -19865,6 +19895,12 @@ apiPlayground:
               it's equivalent to the IO option of EXPLAIN. This parameter has no effect unless
               auto_explain.log_analyze is enabled. This parameter is off by default.
             type: boolean
+          syncReplicationSlots:
+            description: |-
+              **boolean**
+              Enables a physical standby to synchronize logical failover slots from the primary server
+              so that logical subscribers can resume replication from the new primary server after failover.
+            type: boolean
       ConnectionPoolerConfig:
         type: object
         properties:
@@ -20218,6 +20254,18 @@ apiPlayground:
               **[ManagedRepack](#yandex.cloud.mdb.postgresql.v1.ManagedRepack)**
               Configuration of managed pg_repack.
             $ref: '#/definitions/ManagedRepack'
+          clientTlsMode:
+            description: |-
+              **enum** (ClientTLSMode)
+              TLS mode for client connections to Odyssey.
+              - `CLIENT_TLS_MODE_ALLOW`: Default TLS rules: connections to hosts with public access require TLS,
+              other client connections are accepted with or without TLS.
+              - `CLIENT_TLS_MODE_REQUIRE`: Require TLS for client connections.
+            type: string
+            enum:
+              - CLIENT_TLS_MODE_UNSPECIFIED
+              - CLIENT_TLS_MODE_ALLOW
+              - CLIENT_TLS_MODE_REQUIRE
         oneOf:
           - required:
               - postgresqlConfig_11
@@ -31304,7 +31352,8 @@ POST https://{{ api-host-mdb }}/managed-postgresql/v1/clusters
       "idleSessionTimeout": "string",
       "checkpointWarning": "string",
       "autovacuumVacuumThreshold": "string",
-      "autovacuumAnalyzeThreshold": "string"
+      "autovacuumAnalyzeThreshold": "string",
+      "syncReplicationSlots": "boolean"
     },
     "postgresqlConfig_17_1c": {
       "maxConnections": "string",
@@ -31478,7 +31527,8 @@ POST https://{{ api-host-mdb }}/managed-postgresql/v1/clusters
       "idleSessionTimeout": "string",
       "checkpointWarning": "string",
       "autovacuumVacuumThreshold": "string",
-      "autovacuumAnalyzeThreshold": "string"
+      "autovacuumAnalyzeThreshold": "string",
+      "syncReplicationSlots": "boolean"
     },
     "postgresqlConfig_18": {
       "maxConnections": "string",
@@ -31652,7 +31702,8 @@ POST https://{{ api-host-mdb }}/managed-postgresql/v1/clusters
       "vacuumTruncate": "boolean",
       "autovacuumVacuumThreshold": "string",
       "autovacuumAnalyzeThreshold": "string",
-      "maxActiveReplicationOrigins": "string"
+      "maxActiveReplicationOrigins": "string",
+      "syncReplicationSlots": "boolean"
     },
     "postgresqlConfig_18_1c": {
       "maxConnections": "string",
@@ -31828,7 +31879,8 @@ POST https://{{ api-host-mdb }}/managed-postgresql/v1/clusters
       "vacuumTruncate": "boolean",
       "autovacuumVacuumThreshold": "string",
       "autovacuumAnalyzeThreshold": "string",
-      "maxActiveReplicationOrigins": "string"
+      "maxActiveReplicationOrigins": "string",
+      "syncReplicationSlots": "boolean"
     },
     "postgresqlConfig_19": {
       "maxConnections": "string",
@@ -32004,7 +32056,8 @@ POST https://{{ api-host-mdb }}/managed-postgresql/v1/clusters
       "autovacuumMaxParallelWorkers": "string",
       "logAutoanalyzeMinDuration": "string",
       "maxRepackReplicationSlots": "string",
-      "autoExplainLogIo": "boolean"
+      "autoExplainLogIo": "boolean",
+      "syncReplicationSlots": "boolean"
     },
     "postgresqlConfig_19_1c": {
       "maxConnections": "string",
@@ -32182,7 +32235,8 @@ POST https://{{ api-host-mdb }}/managed-postgresql/v1/clusters
       "autovacuumMaxParallelWorkers": "string",
       "logAutoanalyzeMinDuration": "string",
       "maxRepackReplicationSlots": "string",
-      "autoExplainLogIo": "boolean"
+      "autoExplainLogIo": "boolean",
+      "syncReplicationSlots": "boolean"
     },
     // end of the list of possible fields
     "poolerConfig": {
@@ -32226,7 +32280,8 @@ POST https://{{ api-host-mdb }}/managed-postgresql/v1/clusters
     },
     "managedRepack": {
       "enabled": "boolean"
-    }
+    },
+    "clientTlsMode": "string"
   },
   "databaseSpecs": [
     {
@@ -33677,6 +33732,13 @@ Cluster-wide Connection Manager integration configuration ||
 || managedRepack | **[ManagedRepack](#yandex.cloud.mdb.postgresql.v1.ManagedRepack)**
 
 Configuration of managed pg_repack. ||
+|| clientTlsMode | **enum** (ClientTLSMode)
+
+TLS mode for client connections to Odyssey.
+
+- `CLIENT_TLS_MODE_ALLOW`: Default TLS rules: connections to hosts with public access require TLS,
+other client connections are accepted with or without TLS.
+- `CLIENT_TLS_MODE_REQUIRE`: Require TLS for client connections. ||
 |#
 
 ## PostgresqlConfig11 {#yandex.cloud.mdb.postgresql.v1.config.PostgresqlConfig11}
@@ -41647,6 +41709,10 @@ Acceptable values are 0 to 2147483647, inclusive. ||
 Minimum number of tuple inserts, updates, or deletes prior to analyze.
 
 Acceptable values are 0 to 2147483647, inclusive. ||
+|| syncReplicationSlots | **boolean**
+
+Enables a physical standby to synchronize logical failover slots from the primary server
+so that logical subscribers can resume replication from the new primary server after failover. ||
 |#
 
 ## PostgresqlConfig17_1C {#yandex.cloud.mdb.postgresql.v1.config.PostgresqlConfig17_1C}
@@ -42421,6 +42487,10 @@ Acceptable values are 0 to 2147483647, inclusive. ||
 Minimum number of tuple inserts, updates, or deletes prior to analyze.
 
 Acceptable values are 0 to 2147483647, inclusive. ||
+|| syncReplicationSlots | **boolean**
+
+Enables a physical standby to synchronize logical failover slots from the primary server
+so that logical subscribers can resume replication from the new primary server after failover. ||
 |#
 
 ## PostgresqlConfig18 {#yandex.cloud.mdb.postgresql.v1.config.PostgresqlConfig18}
@@ -43197,6 +43267,10 @@ Acceptable values are 0 to 2147483647, inclusive. ||
 Sets the maximum number of active replication origins.
 
 Acceptable values are 20 to 100, inclusive. ||
+|| syncReplicationSlots | **boolean**
+
+Enables a physical standby to synchronize logical failover slots from the primary server
+so that logical subscribers can resume replication from the new primary server after failover. ||
 |#
 
 ## PostgresqlConfig18_1C {#yandex.cloud.mdb.postgresql.v1.config.PostgresqlConfig18_1C}
@@ -43979,6 +44053,10 @@ Acceptable values are 0 to 2147483647, inclusive. ||
 Sets the maximum number of active replication origins.
 
 Acceptable values are 20 to 100, inclusive. ||
+|| syncReplicationSlots | **boolean**
+
+Enables a physical standby to synchronize logical failover slots from the primary server
+so that logical subscribers can resume replication from the new primary server after failover. ||
 |#
 
 ## PostgresqlConfig19 {#yandex.cloud.mdb.postgresql.v1.config.PostgresqlConfig19}
@@ -44770,6 +44848,10 @@ Acceptable values are 0 to 100, inclusive. ||
 Controls whether I/O usage statistics are printed when an execution plan is logged;
 it's equivalent to the IO option of EXPLAIN. This parameter has no effect unless
 auto_explain.log_analyze is enabled. This parameter is off by default. ||
+|| syncReplicationSlots | **boolean**
+
+Enables a physical standby to synchronize logical failover slots from the primary server
+so that logical subscribers can resume replication from the new primary server after failover. ||
 |#
 
 ## PostgresqlConfig19_1C {#yandex.cloud.mdb.postgresql.v1.config.PostgresqlConfig19_1C}
@@ -45567,6 +45649,10 @@ Acceptable values are 0 to 100, inclusive. ||
 Controls whether I/O usage statistics are printed when an execution plan is logged;
 it's equivalent to the IO option of EXPLAIN. This parameter has no effect unless
 auto_explain.log_analyze is enabled. This parameter is off by default. ||
+|| syncReplicationSlots | **boolean**
+
+Enables a physical standby to synchronize logical failover slots from the primary server
+so that logical subscribers can resume replication from the new primary server after failover. ||
 |#
 
 ## ConnectionPoolerConfig {#yandex.cloud.mdb.postgresql.v1.ConnectionPoolerConfig}
@@ -56561,7 +56647,8 @@ Allows maintenance operations that may cause temporary write unavailability. ||
           "idleSessionTimeout": "string",
           "checkpointWarning": "string",
           "autovacuumVacuumThreshold": "string",
-          "autovacuumAnalyzeThreshold": "string"
+          "autovacuumAnalyzeThreshold": "string",
+          "syncReplicationSlots": "boolean"
         },
         "userConfig": {
           "maxConnections": "string",
@@ -56733,7 +56820,8 @@ Allows maintenance operations that may cause temporary write unavailability. ||
           "idleSessionTimeout": "string",
           "checkpointWarning": "string",
           "autovacuumVacuumThreshold": "string",
-          "autovacuumAnalyzeThreshold": "string"
+          "autovacuumAnalyzeThreshold": "string",
+          "syncReplicationSlots": "boolean"
         },
         "defaultConfig": {
           "maxConnections": "string",
@@ -56905,7 +56993,8 @@ Allows maintenance operations that may cause temporary write unavailability. ||
           "idleSessionTimeout": "string",
           "checkpointWarning": "string",
           "autovacuumVacuumThreshold": "string",
-          "autovacuumAnalyzeThreshold": "string"
+          "autovacuumAnalyzeThreshold": "string",
+          "syncReplicationSlots": "boolean"
         }
       },
       "postgresqlConfig_17_1c": {
@@ -57081,7 +57170,8 @@ Allows maintenance operations that may cause temporary write unavailability. ||
           "idleSessionTimeout": "string",
           "checkpointWarning": "string",
           "autovacuumVacuumThreshold": "string",
-          "autovacuumAnalyzeThreshold": "string"
+          "autovacuumAnalyzeThreshold": "string",
+          "syncReplicationSlots": "boolean"
         },
         "userConfig": {
           "maxConnections": "string",
@@ -57255,7 +57345,8 @@ Allows maintenance operations that may cause temporary write unavailability. ||
           "idleSessionTimeout": "string",
           "checkpointWarning": "string",
           "autovacuumVacuumThreshold": "string",
-          "autovacuumAnalyzeThreshold": "string"
+          "autovacuumAnalyzeThreshold": "string",
+          "syncReplicationSlots": "boolean"
         },
         "defaultConfig": {
           "maxConnections": "string",
@@ -57429,7 +57520,8 @@ Allows maintenance operations that may cause temporary write unavailability. ||
           "idleSessionTimeout": "string",
           "checkpointWarning": "string",
           "autovacuumVacuumThreshold": "string",
-          "autovacuumAnalyzeThreshold": "string"
+          "autovacuumAnalyzeThreshold": "string",
+          "syncReplicationSlots": "boolean"
         }
       },
       "postgresqlConfig_18": {
@@ -57605,7 +57697,8 @@ Allows maintenance operations that may cause temporary write unavailability. ||
           "vacuumTruncate": "boolean",
           "autovacuumVacuumThreshold": "string",
           "autovacuumAnalyzeThreshold": "string",
-          "maxActiveReplicationOrigins": "string"
+          "maxActiveReplicationOrigins": "string",
+          "syncReplicationSlots": "boolean"
         },
         "userConfig": {
           "maxConnections": "string",
@@ -57779,7 +57872,8 @@ Allows maintenance operations that may cause temporary write unavailability. ||
           "vacuumTruncate": "boolean",
           "autovacuumVacuumThreshold": "string",
           "autovacuumAnalyzeThreshold": "string",
-          "maxActiveReplicationOrigins": "string"
+          "maxActiveReplicationOrigins": "string",
+          "syncReplicationSlots": "boolean"
         },
         "defaultConfig": {
           "maxConnections": "string",
@@ -57953,7 +58047,8 @@ Allows maintenance operations that may cause temporary write unavailability. ||
           "vacuumTruncate": "boolean",
           "autovacuumVacuumThreshold": "string",
           "autovacuumAnalyzeThreshold": "string",
-          "maxActiveReplicationOrigins": "string"
+          "maxActiveReplicationOrigins": "string",
+          "syncReplicationSlots": "boolean"
         }
       },
       "postgresqlConfig_18_1c": {
@@ -58131,7 +58226,8 @@ Allows maintenance operations that may cause temporary write unavailability. ||
           "vacuumTruncate": "boolean",
           "autovacuumVacuumThreshold": "string",
           "autovacuumAnalyzeThreshold": "string",
-          "maxActiveReplicationOrigins": "string"
+          "maxActiveReplicationOrigins": "string",
+          "syncReplicationSlots": "boolean"
         },
         "userConfig": {
           "maxConnections": "string",
@@ -58307,7 +58403,8 @@ Allows maintenance operations that may cause temporary write unavailability. ||
           "vacuumTruncate": "boolean",
           "autovacuumVacuumThreshold": "string",
           "autovacuumAnalyzeThreshold": "string",
-          "maxActiveReplicationOrigins": "string"
+          "maxActiveReplicationOrigins": "string",
+          "syncReplicationSlots": "boolean"
         },
         "defaultConfig": {
           "maxConnections": "string",
@@ -58483,7 +58580,8 @@ Allows maintenance operations that may cause temporary write unavailability. ||
           "vacuumTruncate": "boolean",
           "autovacuumVacuumThreshold": "string",
           "autovacuumAnalyzeThreshold": "string",
-          "maxActiveReplicationOrigins": "string"
+          "maxActiveReplicationOrigins": "string",
+          "syncReplicationSlots": "boolean"
         }
       },
       "postgresqlConfig_19": {
@@ -58661,7 +58759,8 @@ Allows maintenance operations that may cause temporary write unavailability. ||
           "autovacuumMaxParallelWorkers": "string",
           "logAutoanalyzeMinDuration": "string",
           "maxRepackReplicationSlots": "string",
-          "autoExplainLogIo": "boolean"
+          "autoExplainLogIo": "boolean",
+          "syncReplicationSlots": "boolean"
         },
         "userConfig": {
           "maxConnections": "string",
@@ -58837,7 +58936,8 @@ Allows maintenance operations that may cause temporary write unavailability. ||
           "autovacuumMaxParallelWorkers": "string",
           "logAutoanalyzeMinDuration": "string",
           "maxRepackReplicationSlots": "string",
-          "autoExplainLogIo": "boolean"
+          "autoExplainLogIo": "boolean",
+          "syncReplicationSlots": "boolean"
         },
         "defaultConfig": {
           "maxConnections": "string",
@@ -59013,7 +59113,8 @@ Allows maintenance operations that may cause temporary write unavailability. ||
           "autovacuumMaxParallelWorkers": "string",
           "logAutoanalyzeMinDuration": "string",
           "maxRepackReplicationSlots": "string",
-          "autoExplainLogIo": "boolean"
+          "autoExplainLogIo": "boolean",
+          "syncReplicationSlots": "boolean"
         }
       },
       "postgresqlConfig_19_1c": {
@@ -59193,7 +59294,8 @@ Allows maintenance operations that may cause temporary write unavailability. ||
           "autovacuumMaxParallelWorkers": "string",
           "logAutoanalyzeMinDuration": "string",
           "maxRepackReplicationSlots": "string",
-          "autoExplainLogIo": "boolean"
+          "autoExplainLogIo": "boolean",
+          "syncReplicationSlots": "boolean"
         },
         "userConfig": {
           "maxConnections": "string",
@@ -59371,7 +59473,8 @@ Allows maintenance operations that may cause temporary write unavailability. ||
           "autovacuumMaxParallelWorkers": "string",
           "logAutoanalyzeMinDuration": "string",
           "maxRepackReplicationSlots": "string",
-          "autoExplainLogIo": "boolean"
+          "autoExplainLogIo": "boolean",
+          "syncReplicationSlots": "boolean"
         },
         "defaultConfig": {
           "maxConnections": "string",
@@ -59549,7 +59652,8 @@ Allows maintenance operations that may cause temporary write unavailability. ||
           "autovacuumMaxParallelWorkers": "string",
           "logAutoanalyzeMinDuration": "string",
           "maxRepackReplicationSlots": "string",
-          "autoExplainLogIo": "boolean"
+          "autoExplainLogIo": "boolean",
+          "syncReplicationSlots": "boolean"
         }
       },
       // end of the list of possible fields
@@ -59595,7 +59699,8 @@ Allows maintenance operations that may cause temporary write unavailability. ||
       },
       "managedRepack": {
         "enabled": "boolean"
-      }
+      },
+      "clientTlsMode": "string"
     },
     "networkId": "string",
     "health": "string",
@@ -60052,6 +60157,13 @@ Cluster-wide Connection Manager integration configuration ||
 || managedRepack | **[ManagedRepack](#yandex.cloud.mdb.postgresql.v1.ManagedRepack2)**
 
 Configuration of managed pg_repack. ||
+|| clientTlsMode | **enum** (ClientTLSMode)
+
+TLS mode for client connections to Odyssey.
+
+- `CLIENT_TLS_MODE_ALLOW`: Default TLS rules: connections to hosts with public access require TLS,
+other client connections are accepted with or without TLS.
+- `CLIENT_TLS_MODE_REQUIRE`: Require TLS for client connections. ||
 |#
 
 ## PostgresqlConfigSet11 {#yandex.cloud.mdb.postgresql.v1.config.PostgresqlConfigSet11}
@@ -68198,6 +68310,10 @@ Acceptable values are 0 to 2147483647, inclusive. ||
 Minimum number of tuple inserts, updates, or deletes prior to analyze.
 
 Acceptable values are 0 to 2147483647, inclusive. ||
+|| syncReplicationSlots | **boolean**
+
+Enables a physical standby to synchronize logical failover slots from the primary server
+so that logical subscribers can resume replication from the new primary server after failover. ||
 |#
 
 ## PostgresqlConfigSet17_1C {#yandex.cloud.mdb.postgresql.v1.config.PostgresqlConfigSet17_1C}
@@ -68988,6 +69104,10 @@ Acceptable values are 0 to 2147483647, inclusive. ||
 Minimum number of tuple inserts, updates, or deletes prior to analyze.
 
 Acceptable values are 0 to 2147483647, inclusive. ||
+|| syncReplicationSlots | **boolean**
+
+Enables a physical standby to synchronize logical failover slots from the primary server
+so that logical subscribers can resume replication from the new primary server after failover. ||
 |#
 
 ## PostgresqlConfigSet18 {#yandex.cloud.mdb.postgresql.v1.config.PostgresqlConfigSet18}
@@ -69780,6 +69900,10 @@ Acceptable values are 0 to 2147483647, inclusive. ||
 Sets the maximum number of active replication origins.
 
 Acceptable values are 20 to 100, inclusive. ||
+|| syncReplicationSlots | **boolean**
+
+Enables a physical standby to synchronize logical failover slots from the primary server
+so that logical subscribers can resume replication from the new primary server after failover. ||
 |#
 
 ## PostgresqlConfigSet18_1C {#yandex.cloud.mdb.postgresql.v1.config.PostgresqlConfigSet18_1C}
@@ -70578,6 +70702,10 @@ Acceptable values are 0 to 2147483647, inclusive. ||
 Sets the maximum number of active replication origins.
 
 Acceptable values are 20 to 100, inclusive. ||
+|| syncReplicationSlots | **boolean**
+
+Enables a physical standby to synchronize logical failover slots from the primary server
+so that logical subscribers can resume replication from the new primary server after failover. ||
 |#
 
 ## PostgresqlConfigSet19 {#yandex.cloud.mdb.postgresql.v1.config.PostgresqlConfigSet19}
@@ -71385,6 +71513,10 @@ Acceptable values are 0 to 100, inclusive. ||
 Controls whether I/O usage statistics are printed when an execution plan is logged;
 it's equivalent to the IO option of EXPLAIN. This parameter has no effect unless
 auto_explain.log_analyze is enabled. This parameter is off by default. ||
+|| syncReplicationSlots | **boolean**
+
+Enables a physical standby to synchronize logical failover slots from the primary server
+so that logical subscribers can resume replication from the new primary server after failover. ||
 |#
 
 ## PostgresqlConfigSet19_1C {#yandex.cloud.mdb.postgresql.v1.config.PostgresqlConfigSet19_1C}
@@ -72198,6 +72330,10 @@ Acceptable values are 0 to 100, inclusive. ||
 Controls whether I/O usage statistics are printed when an execution plan is logged;
 it's equivalent to the IO option of EXPLAIN. This parameter has no effect unless
 auto_explain.log_analyze is enabled. This parameter is off by default. ||
+|| syncReplicationSlots | **boolean**
+
+Enables a physical standby to synchronize logical failover slots from the primary server
+so that logical subscribers can resume replication from the new primary server after failover. ||
 |#
 
 ## ConnectionPoolerConfig {#yandex.cloud.mdb.postgresql.v1.ConnectionPoolerConfig2}

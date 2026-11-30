@@ -22,9 +22,9 @@ description:
     платите только за фактически используемое пространство для хранения
     артефактов.</li></ul>
   - >-
-    Инфраструктура Yandex Cloud <a
-    href="https://storage.yandexcloud.net/yc-compliance/conformance_ru_pdp.pdf">защищена</a>
-    в соответствии с Федеральным законом Российской Федерации «О персональных
+    Инфраструктура Yandex Cloud <a href="{{ cloud-link-site
+    }}/security/standards/152-fz#security-compliance-152fz-form">защищена</a> в
+    соответствии с Федеральным законом Российской Федерации «О персональных
     данных» № 152-ФЗ и отвечает требованиям международных и национальных
     стандартов ISO, GDPR, PCI DSS и ГОСТ Р 57580.
 meta:

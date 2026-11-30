@@ -15,7 +15,6 @@ All terms provided in this Glossary are for information only. If there is a conf
 
 {% endnote %}
 
-
 #### Report {#report}
 
 Primary accounting document confirming the provision of services.
@@ -60,7 +59,7 @@ For more information, see [Personal account](personal-account.md).
 
 #### Organization {#organization}
 
-Organization in {{ org-full-name }} used to access the billing account. This only applies to billing accounts added to organizations.
+{{ org-full-name }} organization used to access a billing account. This only applies to billing accounts added to organizations.
 
 For more information, see  [this{{ org-full-name }} guide](../../organization/).
 
@@ -119,3 +118,11 @@ Tax document delivered to the customer at the end of a reporting period.
 For more information, see [Invoice](invoice.md).
 
 
+
+#### Pay as you go {#payg}
+
+A payment model in which the user pays for resources based on their actual consumption.
+
+Unlike fixed-fee billing, the PAYG model has you pay for resources as you use them, rather than making pre-payments through periodic charges.
+
+For more details, see the [Pay as you go](payg.md) section.

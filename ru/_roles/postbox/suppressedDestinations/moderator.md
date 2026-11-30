@@ -1,0 +1,1 @@
+Роль `postbox.suppressedDestinations.moderator` позволяет просматривать [пользовательский стоп-лист](../../../postbox/concepts/suppression-list.md#user) {{ postbox-name }}, а также добавлять в него адреса и удалять их.

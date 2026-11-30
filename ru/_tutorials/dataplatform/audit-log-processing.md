@@ -1,5 +1,7 @@
 # Обработка аудитных логов {{ at-full-name }}
 
+{% include [retired-scenario](../../_includes/query/retired-scenario.md) %}
+
 {{ at-full-name }} — сервис для сбора и выгрузки аудитных логов ресурсов {{ yandex-cloud }} в различные принимающие системы, в том числе в {{ objstorage-full-name }} и в {{ yds-full-name }}. {{ at-name }} и {{ yq-full-name }} интегрированы между собой, что позволяет решать задачи поиска в аудитных логах.
 
 ![image](../../_assets/query/audit-trails-query.png)
@@ -11,7 +13,7 @@
 * кто изменил права на доступ к бакету {{ objstorage-name }};
 * кто получил права администратора.
 
-Заранее подготовленные запросы для таких сценариев доступны [в репозитории на GitHub](https://github.com/yandex-cloud/yc-solution-library-for-security/tree/master/auditlogs/_use_cases_and_searches). Также вы можете создавать свои собственные [запросы на языке YQL](../../query/yql-tutorials/index.md).
+Заранее подготовленные запросы для таких сценариев доступны [в репозитории на GitHub](https://github.com/yandex-cloud/yc-solution-library-for-security/tree/master/auditlogs/_use_cases_and_searches). Также вы можете создавать свои собственные запросы на языке YQL.
 
 В этом руководстве вы создадите [трейлы](../../audit-trails/concepts/trail.md), которые будут загружать аудитные логи всех ресурсов [каталога](../../resource-manager/concepts/resources-hierarchy.md#folder) в [бакет](../../storage/concepts/bucket.md) {{ objstorage-name }}, а также отправлять их в [поток](../../data-streams/concepts/glossary.md#stream-concepts) {{ yds-name }}. Далее вы выполните аналитический и потоковый запросы к данным логов с помощью {{ yq-name }}.
 
@@ -45,25 +47,25 @@
 
 Чтобы выполнить запрос к аналитическим данным {{ at-name }}, которые хранятся в {{ objstorage-name }}:
 
-1. На панели **{{ ui-key.yql.yq-audit-trails.audit-trails.title }}** интерфейса {{ yq-name }} выберите тип анализа данных **{{ ui-key.yql.yq-audit-trails.audit-trails-type-toggle.option-analytical }}**, а в списке [привязок к данным](../../query/concepts/glossary.md#binding) выберите созданную привязку (например, `audit-trails-test-object_storage`).
+1. На панели **{{ ui-key.yql.yq-audit-trails.audit-trails.title }}** интерфейса {{ yq-name }} выберите тип анализа данных **{{ ui-key.yql.yq-audit-trails.audit-trails-type-toggle.option-analytical }}**, а в списке привязок к данным выберите созданную привязку (например, `audit-trails-test-object_storage`).
 1. Выберите нужный запрос к данным из {{ objstorage-name }} из списка и нажмите кнопку **{{ ui-key.yql.yq-query-actions.run-query.button-text }}**.
 
 Результаты аналитического запроса можно:
 
 * скачать через интерфейс пользователя {{ yq-name }} с помощью кнопки **Экспорт**;
-* [сохранить в бакет](../../query/sources-and-sinks/object-storage-write.md) {{ objstorage-name }};
-* получить и обработать через [{{ yq-name }} HTTP API](../../query/api/index.md).
-<!-- * [визуализировать](../../query/tutorials/datalens.md) в {{ datalens-full-name }}; -->
+* сохранить в бакет {{ objstorage-name }};
+* получить и обработать через {{ yq-name }} HTTP API.
+<!-- * визуализировать в {{ datalens-full-name }}; -->
 
 ## Потоковые запросы к данным из {{ yds-name }} {#streaming-queries}
 
 
 Чтобы выполнить запрос к потоковым данным {{ at-name }}, которые передаются через {{ yds-name }}:
 
-1. В разделе **{{ ui-key.yql.yq-audit-trails.audit-trails.title }}** в интерфейсе {{ yq-full-name }} выберите тип анализа данных **{{ ui-key.yql.yq-audit-trails.audit-trails-type-toggle.option-streaming }}**, а в списке [привязок к данным](../../query/concepts/glossary.md#binding) выберите созданную привязку.
+1. В разделе **{{ ui-key.yql.yq-audit-trails.audit-trails.title }}** в интерфейсе {{ yq-full-name }} выберите тип анализа данных **{{ ui-key.yql.yq-audit-trails.audit-trails-type-toggle.option-streaming }}**, а в списке привязок к данным выберите созданную привязку.
 1. Выберите нужный запрос к данным из потока {{ yds-name }} из списка и нажмите кнопку **{{ ui-key.yql.yq-query-actions.run-query.button-text }}**.
 
-Результаты потокового запроса можно [отправить в выходной поток {{ yds-name }}](../../query/sources-and-sinks/data-streams-write.md) в виде данных, а далее обработать с помощью [триггеров {{ sf-full-name }}](../../functions/operations/trigger/data-streams-trigger-create.md).
+Результаты потокового запроса можно отправить в выходной поток {{ yds-name }} в виде данных, а далее обработать с помощью [триггеров {{ sf-full-name }}](../../functions/operations/trigger/data-streams-trigger-create.md).
 
 #### Полезные ссылки {#see-also}
 

@@ -155,6 +155,7 @@ The maximum string length in characters is 1000. ||
               "geobase_enabled": "google.protobuf.BoolValue",
               "geobase_uri": "string",
               "default_database": "google.protobuf.StringValue",
+              "default_replica_path": "google.protobuf.StringValue",
               "total_memory_profiler_step": "google.protobuf.Int64Value",
               "total_memory_tracker_sample_probability": "google.protobuf.DoubleValue",
               "async_insert_threads": "google.protobuf.Int64Value",
@@ -543,6 +544,7 @@ The maximum string length in characters is 1000. ||
               "geobase_enabled": "google.protobuf.BoolValue",
               "geobase_uri": "string",
               "default_database": "google.protobuf.StringValue",
+              "default_replica_path": "google.protobuf.StringValue",
               "total_memory_profiler_step": "google.protobuf.Int64Value",
               "total_memory_tracker_sample_probability": "google.protobuf.DoubleValue",
               "async_insert_threads": "google.protobuf.Int64Value",
@@ -931,6 +933,7 @@ The maximum string length in characters is 1000. ||
               "geobase_enabled": "google.protobuf.BoolValue",
               "geobase_uri": "string",
               "default_database": "google.protobuf.StringValue",
+              "default_replica_path": "google.protobuf.StringValue",
               "total_memory_profiler_step": "google.protobuf.Int64Value",
               "total_memory_tracker_sample_probability": "google.protobuf.DoubleValue",
               "async_insert_threads": "google.protobuf.Int64Value",
@@ -2291,6 +2294,13 @@ Default value: **default**.
 Change of the setting is applied with restart.
 
 For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/server-configuration-parameters/settings#default_database). ||
+|| default_replica_path | **[google.protobuf.StringValue](https://developers.google.com/protocol-buffers/docs/reference/csharp/class/google/protobuf/well-known-types/string-value)**
+
+Default table path in ZooKeeper or ClickHouse Keeper when ReplicatedMergeTree engine arguments are omitted.
+
+Change of the setting is applied with restart.
+
+For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/server-configuration-parameters/settings#default_replica_path). ||
 || total_memory_profiler_step | **[google.protobuf.Int64Value](https://developers.google.com/protocol-buffers/docs/reference/csharp/class/google/protobuf/well-known-types/int64-value)**
 
 Whenever server memory usage becomes larger than every next step in number of bytes the memory profiler will collect

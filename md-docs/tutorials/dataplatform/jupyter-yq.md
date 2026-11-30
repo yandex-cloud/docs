@@ -2,6 +2,12 @@
 
 # Анализ данных с помощью Jupyter
 
+{% note warning %}
+
+Сервис Yandex Query отключен 1 декабря 2026 года. Описанный сценарий с использованием Query больше недоступен. Для перехода на другое решение используйте [руководство по миграции](../../query/tutorials/migration.md).
+
+{% endnote %}
+
 Yandex Query поддерживает интеграцию с [Jupyter](https://jupyter.org) и [VSCode](https://code.visualstudio.com/docs/datascience/jupyter-notebooks) через магические команды Python `cell` (`%%yq`) и `line` (`%yq`). Интеграция позволяет упростить рабочие процессы сбора и анализа данных, делая их более эффективными и удобными.
 
 ![jupyter-screenshot](../../_assets/query/jupyter-screenshot.png)
@@ -130,7 +136,7 @@ GROUP BY col1
 * `--folder-id` — идентификатор каталога для выполнения запроса Query. По умолчанию используется каталог, указанный ранее через `%yq_settings`. Если он не указан, то используется каталог, в котором запущена виртуальная машина.
 * `--name` — имя запроса.
 * `--description` — описание запроса.
-* `--raw-results` — возвращает необработанные результаты выполнения запроса в Query. Спецификация формата доступна в разделе [Соответствие YQL и Json-типов](../../query/api/yql-json-conversion-rules.md).
+* `--raw-results` — возвращает необработанные результаты выполнения запроса в Query.
 
 ## Шаблонизация запросов с помощью mustache-синтаксиса {#templating}
 
@@ -414,7 +420,7 @@ output2 << SELECT 'Two' as column2, 3 as column3
 output
 ```
 
-По умолчанию результатом выполнения команд `%yq` и `%%yq` является [Pandas DataFrame](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html) с колонками, совпадающими с названиями колонок из SQL-запроса и со строками, содержащими результаты запроса. Конвертацию в `Pandas DataFrame` можно отключить с помощью [аргумента --raw-results](../../query/tutorials/jupyter.md#check-installation).
+По умолчанию результатом выполнения команд `%yq` и `%%yq` является [Pandas DataFrame](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html) с колонками, совпадающими с названиями колонок из SQL-запроса и со строками, содержащими результаты запроса. Конвертацию в `Pandas DataFrame` можно отключить с помощью параметра `--raw-results`.
 
 В примере выше переменная `output` будет обладать следующей структурой:
 

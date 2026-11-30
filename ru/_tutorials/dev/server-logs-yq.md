@@ -1,7 +1,9 @@
 # Получение статистики запросов к объектам {{ objstorage-full-name }} с использованием {{ yq-full-name }}
 
+{% include [retired-scenario](../../_includes/query/retired-scenario.md) %}
 
-Из этого руководства вы узнаете, как получить статистику запросов к объектам [{{ objstorage-full-name }}](../../storage/) с использованием [{{ yq-full-name }}](../../query/). Вы создадите бакет и настроите логирование в {{ objstorage-name }}, создадите соединение в {{ yq-name }} и получите статистику с помощью SQL-запросов.
+
+Из этого руководства вы узнаете, как получить статистику запросов к объектам [{{ objstorage-full-name }}](../../storage/) с использованием {{ yq-full-name }}. Вы создадите бакет и настроите логирование в {{ objstorage-name }}, создадите соединение в {{ yq-name }} и получите статистику с помощью SQL-запросов.
 
 Чтобы получить статистику:
 
@@ -21,8 +23,7 @@
 
 В стоимость поддержки инфраструктуры входят:
 
-* плата за хранение данных ([тарифы {{ objstorage-full-name }}](../../storage/pricing.md));
-* плата за объем считанных данных ([тарифы {{ yq-full-name }}](../../query/pricing.md)).
+* плата за хранение данных ([тарифы {{ objstorage-full-name }}](../../storage/pricing.md)).
 
 ### Создайте сервисный аккаунт {#create-sa}
 
@@ -74,7 +75,7 @@
 
 ## Настройте подключения в {{ yq-name }} {#create-connection}
 
-Чтобы получать данные из {{ objstorage-name }}, создайте [соединение](../../query/concepts/glossary.md#connection) и [привязку](../../query/concepts/glossary.md#binding):
+Чтобы получать данные из {{ objstorage-name }}, создайте соединение и привязку:
 
 {% list tabs group=instructions %}
 
@@ -156,7 +157,7 @@ SELECT AVG(request_time) AS `avg` FROM `bucket-logs-binding`
 
 Чтобы остановить работу инфраструктуры и перестать платить за созданные ресурсы:
 
-1. [Удалите](../../query/operations/binding.md#delete) привязку.
-1. [Удалите](../../query/operations/connection.md#delete) соединение.
+1. Удалите привязку.
+1. Удалите соединение.
 1. [Удалите](../../storage/operations/objects/delete.md) объекты в бакетах.
 1. [Удалите](../../storage/operations/buckets/delete.md) бакеты.

@@ -276,12 +276,6 @@ alternate:
 
 {% include notitle [storage-quotas](../_includes/storage-limits.md#storage-quotas) %}
 
-## {{ yq-full-name }} {#yq}
-
-Сервис — `query`, тип ресурса — `resource-manager.cloud`.
-
-{% include notitle [limits.md](../query/_includes/limits.md#yq-quotas) %}
-
 ## {{ resmgr-full-name }} {#resource-manager}
 
 Сервис — `resource-manager`, тип ресурса — `organization-manager.organization`.

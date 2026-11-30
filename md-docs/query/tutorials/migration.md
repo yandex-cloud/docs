@@ -1,10 +1,10 @@
-[Документация Yandex Cloud](../../index.md) > [Yandex Query](../index.md) > [Практические руководства](index.md) > Миграция с Yandex Query
+[Документация Yandex Cloud](../../index.md) > [Yandex Query](../index.md) > Миграция с Yandex Query
 
 # Миграция с Yandex Query
 
 {% note warning %}
 
-Сервис Yandex Query будет отключен 1 декабря 2026 года и станет недоступен. Подробнее о закрытии сервиса и переходе на другие решения читайте в разделе [Закрытие сервиса Yandex Query](../sunset.md).
+Сервис Yandex Query отключен 1 декабря 2026 года и больше недоступен. Подробнее о закрытии сервиса читайте в разделе [Закрытие сервиса Yandex Query](../sunset.md).
 
 {% endnote %}
 

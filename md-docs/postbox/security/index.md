@@ -26,6 +26,7 @@ flowchart BT
     postbox.auditor --> postbox.viewer
     postbox.messages.reader --> postbox.admin
     postbox.statistics.reader --> postbox.admin
+    postbox.suppressedDestinations.moderator --> postbox.admin
 ```
 
 ### Сервисные роли {#service-roles}
@@ -40,15 +41,18 @@ flowchart BT
 
 Пользователи с этой ролью могут:
 * просматривать информацию об [адресах](../concepts/glossary.md#address) и их [конфигурациях](../concepts/glossary.md#configuration);
-* получать списки адресов и их конфигураций.
+* получать списки адресов и их конфигураций;
+* просматривать информацию о [выделенных IP-адресах](../concepts/glossary.md#dedicated-ip) и их [пулах](../concepts/glossary.md#dedicated-ip-pool), а также получать их списки.
 
 #### postbox.viewer {#postbox-viewer}
 
-Роль `postbox.viewer` позволяет просматривать информацию об адресах Yandex Cloud Postbox.
+Роль `postbox.viewer` позволяет просматривать информацию об адресах Yandex Cloud Postbox и пользовательский стоп-лист.
 
 Пользователи с этой ролью могут:
 * просматривать информацию об [адресах](../concepts/glossary.md#address) и их [конфигурациях](../concepts/glossary.md#configuration);
-* получать списки адресов и их конфигураций.
+* получать списки адресов и их конфигураций;
+* просматривать информацию о [выделенных IP-адресах](../concepts/glossary.md#dedicated-ip) и их [пулах](../concepts/glossary.md#dedicated-ip-pool), а также получать их списки;
+* просматривать [пользовательский стоп-лист](../concepts/suppression-list.md#user).
 
 Включает разрешения, предоставляемые ролью `postbox.auditor`.
 
@@ -60,6 +64,9 @@ flowchart BT
 * создавать, изменять и удалять [адреса](../concepts/glossary.md#address) и их [конфигурации](../concepts/glossary.md#configuration);
 * просматривать информацию об адресах и их конфигурациях;
 * получать список адресов и их конфигураций;
+* создавать и удалять [пулы выделенных IP-адресов](../concepts/glossary.md#dedicated-ip-pool), а также перемещать [выделенные IP-адреса](../concepts/glossary.md#dedicated-ip) между пулами;
+* просматривать информацию о выделенных IP-адресах и их пулах, а также получать их списки;
+* просматривать [пользовательский стоп-лист](../concepts/suppression-list.md#user);
 * отправлять письма.
 
 Включает разрешения, предоставляемые ролью `postbox.viewer`.
@@ -72,19 +79,26 @@ flowchart BT
 
 Роль `postbox.statistics.reader` позволяет просматривать [статистику](../concepts/statistics.md) по отправленным письмам в разделе **Статистика** [консоли управления](https://console.yandex.cloud).
 
+#### postbox.suppressedDestinations.moderator {#postbox-suppressedDestinations-moderator}
+
+Роль `postbox.suppressedDestinations.moderator` позволяет просматривать [пользовательский стоп-лист](../concepts/suppression-list.md#user) Yandex Cloud Postbox, а также добавлять в него адреса и удалять их.
+
 #### postbox.admin {#postbox-admin}
 
-Роль `postbox.admin` позволяет управлять адресами Yandex Cloud Postbox, отправлять письма, а также просматривать информацию об отправленных письмах и статистику по ним.
+Роль `postbox.admin` позволяет управлять адресами и пользовательским стоп-листом Yandex Cloud Postbox, отправлять письма, а также просматривать информацию об отправленных письмах и статистику по ним.
 
 Пользователи с этой ролью могут:
 * создавать, изменять и удалять [адреса](../concepts/glossary.md#address) и их [конфигурации](../concepts/glossary.md#configuration);
 * просматривать информацию об адресах и их конфигурациях;
 * получать список адресов и их конфигураций;
+* создавать и удалять [пулы выделенных IP-адресов](../concepts/glossary.md#dedicated-ip-pool), а также перемещать [выделенные IP-адреса](../concepts/glossary.md#dedicated-ip) между пулами;
+* просматривать информацию о выделенных IP-адресах и их пулах, а также получать их списки;
 * отправлять письма;
+* просматривать [пользовательский стоп-лист](../concepts/suppression-list.md#user), а также добавлять в него адреса и удалять их;
 * просматривать [статистику](../concepts/statistics.md) по отправленным письмам в разделе **Статистика** [консоли управления](https://console.yandex.cloud);
 * просматривать в разделе **Отправленные письма** консоли управления информацию об отправленных письмах, включая сведения об отправителе, получателях, теме, дате отправки, а также о [метриках](../concepts/statistics.md#metrics) доставки и вовлеченности, жалобах и отписках.
 
-Включает разрешения, предоставляемые ролями `postbox.editor`, `postbox.messages.reader` и `postbox.statistics.reader`.
+Включает разрешения, предоставляемые ролями `postbox.editor`, `postbox.messages.reader`, `postbox.statistics.reader` и `postbox.suppressedDestinations.moderator`.
 
 ### Примитивные роли {#primitive-roles}
 

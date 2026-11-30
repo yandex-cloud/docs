@@ -229,7 +229,6 @@ alternate:
 
 {% include [mch-events](../../_includes/audit-trails/events/mch-events.md) %}
 
-
 ## {{ mgl-full-name }} {#managed-service-for-gitlab}
 
 Имя сервиса — `gitlab`.

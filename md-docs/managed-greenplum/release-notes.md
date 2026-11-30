@@ -73,7 +73,7 @@
 * На вкладке ![monitoring.svg](../_assets/console-icons/display-pulse.svg) **Мониторинг** в консоли управления добавлены разделы **Сеть** и **PXF** с графиками соответствующих метрик. Подробнее читайте в разделе [Мониторинг состояния кластера и хостов](operations/monitoring.md).
 
 
-* В настройках кластера стала доступна опция **Доступ из Yandex Query** — она разрешает выполнять YQL-запросы из сервиса [Yandex Query](../query/concepts/index.md) к базе данных в сервисе Yandex MPP Analytics for PostgreSQL.
+* В настройках кластера стала доступна опция **Доступ из Yandex Query** — она разрешает выполнять YQL-запросы из сервиса Yandex Query к базе данных в сервисе Yandex MPP Analytics for PostgreSQL.
 
 
 ## Июнь 2024 {#jun-2024}

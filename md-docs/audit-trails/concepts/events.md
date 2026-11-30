@@ -1233,7 +1233,6 @@ yandex.cloud.audit.<имя_сервиса>.<имя_события>
 `UpdateClusterShard` | Изменение шарда в кластере
 `UpdateShardGroup` | Изменение группы шардов
 
-
 ## Yandex Managed Service for GitLab {#managed-service-for-gitlab}
 
 Имя сервиса — `gitlab`.

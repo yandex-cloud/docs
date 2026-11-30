@@ -102,10 +102,11 @@ The tool ensures operations are transparent and provides control over actions by
 
 For details, see [{#T}](./concepts/access-transparency.md).
 
+
+
 ## What's next {#whats-next}
 
-* Learn [how to view the {{ cspm-name }} module's security control rules and related violations](./operations/cspm/view-rules.md).
-* Learn [how to scan buckets for sensitive information](./operations/dspm/create-scan.md) in {{ sd-name }}.
-* Learn [how to view a subject's access list](./operations/access-analyzer/analyze-permissions.md#view) in {{ sd-name }}.
-* Learn about the [required access permissions](./security/index.md) to work with {{ sd-name }}.
-
+* [View {{ cspm-name }} security control rules and related violations](./operations/cspm/view-rules.md)
+* [Scan buckets for sensitive information](./operations/dspm/create-scan.md)
+* [View a list of a subject's accesses](./operations/access-analyzer/analyze-permissions.md)
+* [Find out the required access permissions](./security/index.md)

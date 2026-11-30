@@ -5187,7 +5187,8 @@ The maximum string length in characters is 253. ||
           "idleSessionTimeout": "string",
           "checkpointWarning": "string",
           "autovacuumVacuumThreshold": "string",
-          "autovacuumAnalyzeThreshold": "string"
+          "autovacuumAnalyzeThreshold": "string",
+          "syncReplicationSlots": "boolean"
         },
         "userConfig": {
           "maxConnections": "string",
@@ -5359,7 +5360,8 @@ The maximum string length in characters is 253. ||
           "idleSessionTimeout": "string",
           "checkpointWarning": "string",
           "autovacuumVacuumThreshold": "string",
-          "autovacuumAnalyzeThreshold": "string"
+          "autovacuumAnalyzeThreshold": "string",
+          "syncReplicationSlots": "boolean"
         },
         "defaultConfig": {
           "maxConnections": "string",
@@ -5531,7 +5533,8 @@ The maximum string length in characters is 253. ||
           "idleSessionTimeout": "string",
           "checkpointWarning": "string",
           "autovacuumVacuumThreshold": "string",
-          "autovacuumAnalyzeThreshold": "string"
+          "autovacuumAnalyzeThreshold": "string",
+          "syncReplicationSlots": "boolean"
         }
       },
       "postgresqlConfig_17_1c": {
@@ -5707,7 +5710,8 @@ The maximum string length in characters is 253. ||
           "idleSessionTimeout": "string",
           "checkpointWarning": "string",
           "autovacuumVacuumThreshold": "string",
-          "autovacuumAnalyzeThreshold": "string"
+          "autovacuumAnalyzeThreshold": "string",
+          "syncReplicationSlots": "boolean"
         },
         "userConfig": {
           "maxConnections": "string",
@@ -5881,7 +5885,8 @@ The maximum string length in characters is 253. ||
           "idleSessionTimeout": "string",
           "checkpointWarning": "string",
           "autovacuumVacuumThreshold": "string",
-          "autovacuumAnalyzeThreshold": "string"
+          "autovacuumAnalyzeThreshold": "string",
+          "syncReplicationSlots": "boolean"
         },
         "defaultConfig": {
           "maxConnections": "string",
@@ -6055,7 +6060,8 @@ The maximum string length in characters is 253. ||
           "idleSessionTimeout": "string",
           "checkpointWarning": "string",
           "autovacuumVacuumThreshold": "string",
-          "autovacuumAnalyzeThreshold": "string"
+          "autovacuumAnalyzeThreshold": "string",
+          "syncReplicationSlots": "boolean"
         }
       },
       "postgresqlConfig_18": {
@@ -6231,7 +6237,8 @@ The maximum string length in characters is 253. ||
           "vacuumTruncate": "boolean",
           "autovacuumVacuumThreshold": "string",
           "autovacuumAnalyzeThreshold": "string",
-          "maxActiveReplicationOrigins": "string"
+          "maxActiveReplicationOrigins": "string",
+          "syncReplicationSlots": "boolean"
         },
         "userConfig": {
           "maxConnections": "string",
@@ -6405,7 +6412,8 @@ The maximum string length in characters is 253. ||
           "vacuumTruncate": "boolean",
           "autovacuumVacuumThreshold": "string",
           "autovacuumAnalyzeThreshold": "string",
-          "maxActiveReplicationOrigins": "string"
+          "maxActiveReplicationOrigins": "string",
+          "syncReplicationSlots": "boolean"
         },
         "defaultConfig": {
           "maxConnections": "string",
@@ -6579,7 +6587,8 @@ The maximum string length in characters is 253. ||
           "vacuumTruncate": "boolean",
           "autovacuumVacuumThreshold": "string",
           "autovacuumAnalyzeThreshold": "string",
-          "maxActiveReplicationOrigins": "string"
+          "maxActiveReplicationOrigins": "string",
+          "syncReplicationSlots": "boolean"
         }
       },
       "postgresqlConfig_18_1c": {
@@ -6757,7 +6766,8 @@ The maximum string length in characters is 253. ||
           "vacuumTruncate": "boolean",
           "autovacuumVacuumThreshold": "string",
           "autovacuumAnalyzeThreshold": "string",
-          "maxActiveReplicationOrigins": "string"
+          "maxActiveReplicationOrigins": "string",
+          "syncReplicationSlots": "boolean"
         },
         "userConfig": {
           "maxConnections": "string",
@@ -6933,7 +6943,8 @@ The maximum string length in characters is 253. ||
           "vacuumTruncate": "boolean",
           "autovacuumVacuumThreshold": "string",
           "autovacuumAnalyzeThreshold": "string",
-          "maxActiveReplicationOrigins": "string"
+          "maxActiveReplicationOrigins": "string",
+          "syncReplicationSlots": "boolean"
         },
         "defaultConfig": {
           "maxConnections": "string",
@@ -7109,7 +7120,8 @@ The maximum string length in characters is 253. ||
           "vacuumTruncate": "boolean",
           "autovacuumVacuumThreshold": "string",
           "autovacuumAnalyzeThreshold": "string",
-          "maxActiveReplicationOrigins": "string"
+          "maxActiveReplicationOrigins": "string",
+          "syncReplicationSlots": "boolean"
         }
       },
       "postgresqlConfig_19": {
@@ -7287,7 +7299,8 @@ The maximum string length in characters is 253. ||
           "autovacuumMaxParallelWorkers": "string",
           "logAutoanalyzeMinDuration": "string",
           "maxRepackReplicationSlots": "string",
-          "autoExplainLogIo": "boolean"
+          "autoExplainLogIo": "boolean",
+          "syncReplicationSlots": "boolean"
         },
         "userConfig": {
           "maxConnections": "string",
@@ -7463,7 +7476,8 @@ The maximum string length in characters is 253. ||
           "autovacuumMaxParallelWorkers": "string",
           "logAutoanalyzeMinDuration": "string",
           "maxRepackReplicationSlots": "string",
-          "autoExplainLogIo": "boolean"
+          "autoExplainLogIo": "boolean",
+          "syncReplicationSlots": "boolean"
         },
         "defaultConfig": {
           "maxConnections": "string",
@@ -7639,7 +7653,8 @@ The maximum string length in characters is 253. ||
           "autovacuumMaxParallelWorkers": "string",
           "logAutoanalyzeMinDuration": "string",
           "maxRepackReplicationSlots": "string",
-          "autoExplainLogIo": "boolean"
+          "autoExplainLogIo": "boolean",
+          "syncReplicationSlots": "boolean"
         }
       },
       "postgresqlConfig_19_1c": {
@@ -7819,7 +7834,8 @@ The maximum string length in characters is 253. ||
           "autovacuumMaxParallelWorkers": "string",
           "logAutoanalyzeMinDuration": "string",
           "maxRepackReplicationSlots": "string",
-          "autoExplainLogIo": "boolean"
+          "autoExplainLogIo": "boolean",
+          "syncReplicationSlots": "boolean"
         },
         "userConfig": {
           "maxConnections": "string",
@@ -7997,7 +8013,8 @@ The maximum string length in characters is 253. ||
           "autovacuumMaxParallelWorkers": "string",
           "logAutoanalyzeMinDuration": "string",
           "maxRepackReplicationSlots": "string",
-          "autoExplainLogIo": "boolean"
+          "autoExplainLogIo": "boolean",
+          "syncReplicationSlots": "boolean"
         },
         "defaultConfig": {
           "maxConnections": "string",
@@ -8175,7 +8192,8 @@ The maximum string length in characters is 253. ||
           "autovacuumMaxParallelWorkers": "string",
           "logAutoanalyzeMinDuration": "string",
           "maxRepackReplicationSlots": "string",
-          "autoExplainLogIo": "boolean"
+          "autoExplainLogIo": "boolean",
+          "syncReplicationSlots": "boolean"
         }
       },
       // end of the list of possible fields
@@ -8221,7 +8239,8 @@ The maximum string length in characters is 253. ||
       },
       "managedRepack": {
         "enabled": "boolean"
-      }
+      },
+      "clientTlsMode": "string"
     },
     "networkId": "string",
     "health": "string",
@@ -8635,6 +8654,13 @@ Cluster-wide Connection Manager integration configuration ||
 || managedRepack | **[ManagedRepack](#yandex.cloud.mdb.postgresql.v1.ManagedRepack)**
 
 Configuration of managed pg_repack. ||
+|| clientTlsMode | **enum** (ClientTLSMode)
+
+TLS mode for client connections to Odyssey.
+
+- `CLIENT_TLS_MODE_ALLOW`: Default TLS rules: connections to hosts with public access require TLS,
+other client connections are accepted with or without TLS.
+- `CLIENT_TLS_MODE_REQUIRE`: Require TLS for client connections. ||
 |#
 
 ## PostgresqlConfigSet11 {#yandex.cloud.mdb.postgresql.v1.config.PostgresqlConfigSet11}
@@ -16781,6 +16807,10 @@ Acceptable values are 0 to 2147483647, inclusive. ||
 Minimum number of tuple inserts, updates, or deletes prior to analyze.
 
 Acceptable values are 0 to 2147483647, inclusive. ||
+|| syncReplicationSlots | **boolean**
+
+Enables a physical standby to synchronize logical failover slots from the primary server
+so that logical subscribers can resume replication from the new primary server after failover. ||
 |#
 
 ## PostgresqlConfigSet17_1C {#yandex.cloud.mdb.postgresql.v1.config.PostgresqlConfigSet17_1C}
@@ -17571,6 +17601,10 @@ Acceptable values are 0 to 2147483647, inclusive. ||
 Minimum number of tuple inserts, updates, or deletes prior to analyze.
 
 Acceptable values are 0 to 2147483647, inclusive. ||
+|| syncReplicationSlots | **boolean**
+
+Enables a physical standby to synchronize logical failover slots from the primary server
+so that logical subscribers can resume replication from the new primary server after failover. ||
 |#
 
 ## PostgresqlConfigSet18 {#yandex.cloud.mdb.postgresql.v1.config.PostgresqlConfigSet18}
@@ -18363,6 +18397,10 @@ Acceptable values are 0 to 2147483647, inclusive. ||
 Sets the maximum number of active replication origins.
 
 Acceptable values are 20 to 100, inclusive. ||
+|| syncReplicationSlots | **boolean**
+
+Enables a physical standby to synchronize logical failover slots from the primary server
+so that logical subscribers can resume replication from the new primary server after failover. ||
 |#
 
 ## PostgresqlConfigSet18_1C {#yandex.cloud.mdb.postgresql.v1.config.PostgresqlConfigSet18_1C}
@@ -19161,6 +19199,10 @@ Acceptable values are 0 to 2147483647, inclusive. ||
 Sets the maximum number of active replication origins.
 
 Acceptable values are 20 to 100, inclusive. ||
+|| syncReplicationSlots | **boolean**
+
+Enables a physical standby to synchronize logical failover slots from the primary server
+so that logical subscribers can resume replication from the new primary server after failover. ||
 |#
 
 ## PostgresqlConfigSet19 {#yandex.cloud.mdb.postgresql.v1.config.PostgresqlConfigSet19}
@@ -19968,6 +20010,10 @@ Acceptable values are 0 to 100, inclusive. ||
 Controls whether I/O usage statistics are printed when an execution plan is logged;
 it's equivalent to the IO option of EXPLAIN. This parameter has no effect unless
 auto_explain.log_analyze is enabled. This parameter is off by default. ||
+|| syncReplicationSlots | **boolean**
+
+Enables a physical standby to synchronize logical failover slots from the primary server
+so that logical subscribers can resume replication from the new primary server after failover. ||
 |#
 
 ## PostgresqlConfigSet19_1C {#yandex.cloud.mdb.postgresql.v1.config.PostgresqlConfigSet19_1C}
@@ -20781,6 +20827,10 @@ Acceptable values are 0 to 100, inclusive. ||
 Controls whether I/O usage statistics are printed when an execution plan is logged;
 it's equivalent to the IO option of EXPLAIN. This parameter has no effect unless
 auto_explain.log_analyze is enabled. This parameter is off by default. ||
+|| syncReplicationSlots | **boolean**
+
+Enables a physical standby to synchronize logical failover slots from the primary server
+so that logical subscribers can resume replication from the new primary server after failover. ||
 |#
 
 ## ConnectionPoolerConfig {#yandex.cloud.mdb.postgresql.v1.ConnectionPoolerConfig}

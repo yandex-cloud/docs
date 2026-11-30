@@ -4,14 +4,20 @@
 
 # Настройка работы с Yandex Query
 
+{% note warning %}
 
-В [Yandex Query](../../../query/index.md) интегрирована поддержка Audit Trails. Вы можете анализировать события ресурсов Yandex Cloud, выполняя [аналитические](../../../query/concepts/batch-processing.md) и [потоковые](../../../query/concepts/stream-processing.md) запросы на языке YQL.
+Сервис Yandex Query отключен 1 декабря 2026 года. Описанный сценарий с использованием Query больше недоступен. Для перехода на другое решение используйте [руководство по миграции](../../../query/tutorials/migration.md).
+
+{% endnote %}
+
+
+В Yandex Query интегрирована поддержка Audit Trails. Вы можете анализировать события ресурсов Yandex Cloud, выполняя аналитические и потоковые запросы на языке YQL.
 
 Аналитические запросы можно выполнять для логов, которые хранятся в бакете, а потоковые — для логов в потоке данных Yandex Data Streams.
 
 ![](../../../_assets/audit-trails/tutorials/audit-trails-query.png)
 
-Чтобы подключить бакет с [аудитными логами](../../../audit-trails/concepts/events.md) к Yandex Query и выполнить запросы на языке [YQL](../../../query/yql-tutorials/index.md):
+Чтобы подключить бакет с [аудитными логами](../../../audit-trails/concepts/events.md) к Yandex Query и выполнить запросы на языке YQL:
 
 1. [Подготовьте окружение](#prepare-environment).
 1. [Создайте соединение между трейлом и YQ](#trail-yq).

@@ -19,23 +19,26 @@ meta:
       type: application/yaml
       title: Yaml version
 blocks:
-  - type: card-layout-block
+  - type: header-block
     title: Yandex Identity Hub
-    description: >-
-      Yandex Identity Hub is a cloud service for managing user accounts and
-      access to corporate apps in a centralized way over SAML and OpenID Connect
-      (identity provider) protocols.
+  - type: content-layout-block
+    textContent:
+      text: >-
+        Yandex Identity Hub is a cloud service for managing user accounts and
+        access to corporate apps in a centralized way over SAML and OpenID
+        Connect (identity provider) protocols.
 
 
-      The Yandex Cloud infrastructure is
-      [protected](https://storage.yandexcloud.net/yc-compliance/conformance_en_pdp.pdf)
-      pursuant to the Russian Federal Law No. 152-FZ on Personal Data.
+        The Yandex Cloud infrastructure is
+        [protected](https://yandex.cloud/en/security/standards/152-fz#security-compliance-152fz-form)
+        pursuant to the Russian Federal Law No. 152-FZ on Personal Data.
 
 
-      This service is subject to a [service level
-      agreement](https://yandex.com/legal/cloud_sla/en/). The service level is
-      set out in the document titled [Yandex Identity Hub Service
-      Level](https://yandex.com/legal/cloud_sla_identity_hub/en/).
+        This service is subject to a [service level
+        agreement](https://yandex.com/legal/cloud_sla/en/). The service level is
+        set out in the document titled [Yandex Identity Hub Service
+        Level](https://yandex.com/legal/cloud_sla_identity_hub/en/).
+  - type: card-layout-block
     colSizes:
       all: 12
       lg: 4

@@ -2,7 +2,7 @@
 
 # yandex_yq_object_storage_connection (Resource)
 
-Manages Object Storage connection in Yandex Query service. For more information, see [the official documentation](../../query/concepts/glossary.md#connection).
+Manages Object Storage connection in Yandex Query service. For more information, see [the official documentation](../../query/sunset.md#connection).
 
 ## Example usage
 

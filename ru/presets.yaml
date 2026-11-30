@@ -114,6 +114,7 @@ default:
   cloud-center-link: https://center.yandex.cloud
   cloud-desktop-full-name: Yandex Cloud Desktop
   cloud-desktop-name: Cloud Desktop
+  cloud-link-site: https://yandex.cloud/ru
   cloud-logging-full-name: Yandex Cloud Logging
   cloud-logging-name: Cloud Logging
   cloud-logging-short-name: Cloud Logging
@@ -2797,7 +2798,6 @@ default:
             tab_service: По сервисам
             value_cost: Потребление
           exports:
-            button_open-yandex-query: Обработать в YQ
             button_resume-export: Возобновить
             field_bucket: Бакет
             field_detail-type: Детализация
@@ -2856,6 +2856,7 @@ default:
       common:
         button_cron-1min: Каждую минуту
         monitoring: Мониторинг
+        overview: Обзор
         resource-acl:
           button_assign-binding: Изменить роли
         units:
@@ -10761,21 +10762,13 @@ default:
           option-streaming: Потоковый
         audit-trails:
           title: Audit trails
-      yq-billing:
-        billing:
-          title: Биллинг
       yq-binding-actions:
         clone-binding:
           menu-item-text: Клонировать
-        delete-binding:
-          menu-item-text: Удалить
-        edit-binding:
-          menu-item-text: Изменить
       yq-binding-add:
         create-binding:
           button-text: Создать
       yq-binding-form:
-        action_upload-schema-file: Загрузить из файла
         binding-create:
           button-text: Создать
         binding-fields-templates:
@@ -10791,16 +10784,12 @@ default:
           title: Формат
         binding-modify:
           button-text: Изменить
-        binding-name:
-          title: Имя
         binding-parameters:
           title: Параметры привязки к данным
         binding-path-pattern:
           title: Путь
         binding-preview:
           button-text: Предпросмотр
-        binding-stream:
-          title: Поток данных
         connection-bucket:
           title: Бакет
         connection-parameters:
@@ -10809,8 +10798,6 @@ default:
           title: Тип
         connection:
           title: Соединение
-        field-type-required:
-          title: Обязательно
         projection-date-interval-max:
           placeholder: Макс.
         projection-date-interval-min:
@@ -10829,23 +10816,6 @@ default:
           enabled:
             label: Расширенный
         title_infer-columns: Автоопределить колонки
-      yq-binding-info:
-        compression:
-          label-text: Сжатие
-        connection-parameters:
-          section-header: Параметры соединения
-        format:
-          label-text: Формат
-        general:
-          section-header: Общее
-      yq-common-meta-section:
-        meta:
-          section-header: Мета
-      yq-connection-actions:
-        delete-connection:
-          menu-item-text: Удалить
-        edit-connection:
-          menu-item-text: Изменить
       yq-connection-form:
         action_create-new: Создать
         bucket-auth:
@@ -10866,96 +10836,40 @@ default:
           button-text: Создать
         database:
           input-label: База данных
-        description_iceberg-directory: Директория
-        general-parameters:
-          section-title: Общие параметры
         login:
           input-label: Логин
-        modify:
-          button-text: Изменить
         password:
           input-label: Пароль
         private:
           button-text: Приватный
         public:
           button-text: Публичный
-        schema:
-          input-label: Схема
         service-account:
           input-label: Сервисный аккаунт
         test:
           button-text: Проверить
-      yq-connection-info:
-        database:
-          label: База данных
-        general:
-          section-header: Общее
       yq-connection:
         action_clickhouse: Managed Service for ClickHouse
         action_datastreams: Data Streams
-        action_greenplum: Managed Service for Greenplum
-        action_monitoring: Monitoring
-        action_mysql: Managed Service for MySQL
         action_object-storage: Object Storage
         action_postgersql: Managed Service for PostgreSQL
-        action_ydb: Managed Service for YDB
       yq-ide-aside:
         bindings:
           tab-text: Привязки
         connections:
           tab-text: Соединения
-        queries:
-          tab-text: Запросы
-      yq-ide-header:
-        new-analytics-query:
-          button-text: Новый аналитический запрос
-        new-streaming-query:
-          button-text: Новый потоковый запрос
-      yq-job-query-actions:
-        force-stop-query:
-          button-text: Принудительно остановить
-        stop-query:
-          button-text: Остановить
       yq-navigation:
         tutorial:
           menu-text: Учебник
       yq-query-actions:
-        clone:
-          link-text: Клонировать
-        continue-force-query:
-          button-text: Продолжить (принудительно)
-        continue-query:
-          button-text: Продолжить
         run-query:
           button-text: Выполнить
-      yq-query-results:
-        issues:
-          tab-text: Проблемы
-        meta:
-          tab-text: Мета
-        plan:
-          tab-text: План
-        result:
-          tab-text: Результат
-        statistics:
-          tab-text: Статистика
       yq-schema:
         schema-partitioning:
           section-header: Колонки партиционирования
-      yq-show-query-launches:
-        show-launches:
-          button-text: Показать запуски
       yq-tutorial:
         create-connection:
           button-label: Создать соединение
-        create-tutorial-infrastructure:
-          label: Создать инфраструктуру для обучения
-        run-stream:
-          button-label: Старт
-        stop-stream:
-          button-label: Стоп
-        tutorial-type-toggle:
-          option-streaming: Потоковый
   unified-agent-full-name: Yandex Unified Agent
   unified-agent-short-name: Unified Agent
   v100-broadwell: Intel Broadwell with NVIDIA® Tesla® V100
@@ -11045,10 +10959,8 @@ default:
   yds-name: Data Streams
   yds-short-name: Data Streams
   yq-full-name: Yandex Query
-  yq-iceberg-name: Iceberg
   yq-name: Query
   yq-short-name: YQ
-  yql-full-name: Yandex Query Language
   yql-short-name: YQL
   yt-name: YT
   ytsaurus-name: YTsaurus

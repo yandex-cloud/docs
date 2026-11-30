@@ -135,11 +135,11 @@ Object Storage поддерживает безопасное подключен�
 
 ## Статистика {#stats}
 
-Object Storage автоматически отправляет метрики работы бакетов в сервис [Yandex Monitoring](../../monitoring/index.md).
+Object Storage автоматически отправляет метрики работы бакетов на платформу [Yandex Monium](../../monium/metrics/overview.md).
 
-Вы можете посмотреть статистику работы на [странице бакета](../operations/buckets/get-stats.md#storage-ui) или в [интерфейсе Monitoring](../operations/buckets/get-stats.md#monitoring).
+Вы можете посмотреть статистику работы на [странице бакета](../operations/buckets/get-stats.md#storage-ui) или в [интерфейсе Monium](../operations/buckets/get-stats.md#monitoring).
 
-Список метрик, передаваемых в Monitoring, представлен в [справочнике](../metrics.md).
+Список метрик, передаваемых в Monium, представлен в [справочнике](../metrics.md).
 
 Также общую статистику бакета можно [посмотреть с помощью Yandex Cloud CLI](../operations/buckets/get-info.md#get-statistics).
 

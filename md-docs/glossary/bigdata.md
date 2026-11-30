@@ -123,6 +123,5 @@ New SQL | [Managed Service for YDB](https://yandex.cloud/ru/services/ydb/) | [Д
 * [Data Science в облаке](https://yandex.cloud/ru/solutions/data-science)
 * [Корпоративное хранилище данных](https://yandex.cloud/ru/solutions/data-warehouse)
 * [Автоматизация колл‑центров в облаке](https://yandex.cloud/ru/solutions/call-center)
-* [Анализ потока изменений Debezium](../query/tutorials/debezium.md)
 
 _ClickHouse® является зарегистрированным товарным знаком [ClickHouse, Inc](https://clickhouse.com)._

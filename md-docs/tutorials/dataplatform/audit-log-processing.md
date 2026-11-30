@@ -2,6 +2,12 @@
 
 # Обработка аудитных логов Yandex Audit Trails
 
+{% note warning %}
+
+Сервис Yandex Query отключен 1 декабря 2026 года. Описанный сценарий с использованием Query больше недоступен. Для перехода на другое решение используйте [руководство по миграции](../../query/tutorials/migration.md).
+
+{% endnote %}
+
 Yandex Audit Trails — сервис для сбора и выгрузки аудитных логов ресурсов Yandex Cloud в различные принимающие системы, в том числе в Yandex Object Storage и в Yandex Data Streams. Audit Trails и Yandex Query интегрированы между собой, что позволяет решать задачи поиска в аудитных логах.
 
 ![image](../../_assets/query/audit-trails-query.png)
@@ -13,7 +19,7 @@ Yandex Audit Trails — сервис для сбора и выгрузки ау�
 * кто изменил права на доступ к бакету Object Storage;
 * кто получил права администратора.
 
-Заранее подготовленные запросы для таких сценариев доступны [в репозитории на GitHub](https://github.com/yandex-cloud/yc-solution-library-for-security/tree/master/auditlogs/_use_cases_and_searches). Также вы можете создавать свои собственные [запросы на языке YQL](../../query/yql-tutorials/index.md).
+Заранее подготовленные запросы для таких сценариев доступны [в репозитории на GitHub](https://github.com/yandex-cloud/yc-solution-library-for-security/tree/master/auditlogs/_use_cases_and_searches). Также вы можете создавать свои собственные запросы на языке YQL.
 
 В этом руководстве вы создадите [трейлы](../../audit-trails/concepts/trail.md), которые будут загружать аудитные логи всех ресурсов [каталога](../../resource-manager/concepts/resources-hierarchy.md#folder) в [бакет](../../storage/concepts/bucket.md) Object Storage, а также отправлять их в [поток](../../data-streams/concepts/glossary.md#stream-concepts) Data Streams. Далее вы выполните аналитический и потоковый запросы к данным логов с помощью Query.
 
@@ -53,25 +59,25 @@ Yandex Audit Trails — сервис для сбора и выгрузки ау�
 
 Чтобы выполнить запрос к аналитическим данным Audit Trails, которые хранятся в Object Storage:
 
-1. На панели **Audit trails** интерфейса Query выберите тип анализа данных **Аналитический**, а в списке [привязок к данным](../../query/concepts/glossary.md#binding) выберите созданную привязку (например, `audit-trails-test-object_storage`).
+1. На панели **Audit trails** интерфейса Query выберите тип анализа данных **Аналитический**, а в списке привязок к данным выберите созданную привязку (например, `audit-trails-test-object_storage`).
 1. Выберите нужный запрос к данным из Object Storage из списка и нажмите кнопку **Выполнить**.
 
 Результаты аналитического запроса можно:
 
 * скачать через интерфейс пользователя Query с помощью кнопки **Экспорт**;
-* [сохранить в бакет](../../query/sources-and-sinks/object-storage-write.md) Object Storage;
-* получить и обработать через [Query HTTP API](../../query/api/index.md).
-<!-- * [визуализировать](../../query/tutorials/datalens.md) в Yandex DataLens; -->
+* сохранить в бакет Object Storage;
+* получить и обработать через Query HTTP API.
+<!-- * визуализировать в Yandex DataLens; -->
 
 ## Потоковые запросы к данным из Data Streams {#streaming-queries}
 
 
 Чтобы выполнить запрос к потоковым данным Audit Trails, которые передаются через Data Streams:
 
-1. В разделе **Audit trails** в интерфейсе Yandex Query выберите тип анализа данных **Потоковый**, а в списке [привязок к данным](../../query/concepts/glossary.md#binding) выберите созданную привязку.
+1. В разделе **Audit trails** в интерфейсе Yandex Query выберите тип анализа данных **Потоковый**, а в списке привязок к данным выберите созданную привязку.
 1. Выберите нужный запрос к данным из потока Data Streams из списка и нажмите кнопку **Выполнить**.
 
-Результаты потокового запроса можно [отправить в выходной поток Data Streams](../../query/sources-and-sinks/data-streams-write.md) в виде данных, а далее обработать с помощью [триггеров Yandex Cloud Functions](../../functions/operations/trigger/data-streams-trigger-create.md).
+Результаты потокового запроса можно отправить в выходной поток Data Streams в виде данных, а далее обработать с помощью [триггеров Yandex Cloud Functions](../../functions/operations/trigger/data-streams-trigger-create.md).
 
 #### Полезные ссылки {#see-also}
 

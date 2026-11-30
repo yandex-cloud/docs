@@ -1,13 +1,15 @@
 # Настройка работы с {{ yq-full-name }}
 
+{% include [retired-scenario](../../../_includes/query/retired-scenario.md) %}
 
-В [{{ yq-full-name }}](../../../query/) интегрирована поддержка {{ at-name }}. Вы можете анализировать события ресурсов {{ yandex-cloud }}, выполняя [аналитические](../../../query/concepts/batch-processing.md) и [потоковые](../../../query/concepts/stream-processing.md) запросы на языке {{ yql-short-name }}.
+
+В {{ yq-full-name }} интегрирована поддержка {{ at-name }}. Вы можете анализировать события ресурсов {{ yandex-cloud }}, выполняя аналитические и потоковые запросы на языке {{ yql-short-name }}.
 
 Аналитические запросы можно выполнять для логов, которые хранятся в бакете, а потоковые — для логов в потоке данных {{ yds-full-name }}.
 
 ![](../../../_assets/audit-trails/tutorials/audit-trails-query.png)
 
-Чтобы подключить бакет с [аудитными логами](../../../audit-trails/concepts/events.md) к {{ yq-full-name }} и выполнить запросы на языке [{{ yql-short-name }}](../../../query/yql-tutorials/index.md):
+Чтобы подключить бакет с [аудитными логами](../../../audit-trails/concepts/events.md) к {{ yq-full-name }} и выполнить запросы на языке {{ yql-short-name }}:
 
 1. [Подготовьте окружение](#prepare-environment).
 1. [Создайте соединение между трейлом и {{ yq-short-name }}](#trail-yq).

@@ -112,7 +112,7 @@ flowchart BT
 
 #### billing.accounts.editor {#billing-accounts-editor}
 
-Роль `billing.accounts.editor` назначается на платежный аккаунт. Позволяет получать счета на оплату, активировать промокоды, привязывать облака и сервисы к платежному аккаунту, создавать экспорт детализации, создавать бюджеты и генерировать акты сверки.
+Роль `billing.accounts.editor` назначается на платежный аккаунт. Позволяет получать счета на оплату, активировать промокоды, привязывать облака и сервисы к платежному аккаунту, создавать экспорт детализации, создавать уведомления о потреблении и генерировать акты сверки.
 
 {% cut "В сервисе Yandex Cloud Billing пользователи с этой ролью могут:" %}
 
@@ -127,7 +127,7 @@ flowchart BT
 * [просматривать детализацию](../operations/check-charges.md);
 * [выполнять API-запросы](../operations/get-charges-via-api.md) для получения детализации расходов;
 * создавать [экспорт детализации](../operations/get-folder-report.md);
-* создавать [бюджеты](../concepts/budget.md);
+* создавать [уведомления о потреблении](../concepts/budget.md);
 * пополнять [лицевой счет](../concepts/personal-account.md) с помощью расчетного счета;
 * привязывать [облака](../../resource-manager/concepts/resources-hierarchy.md#cloud) к платежному аккаунту;
 * переименовывать платежные аккаунты;
@@ -169,7 +169,7 @@ flowchart BT
 * [просматривать детализацию](../operations/check-charges.md);
 * [выполнять API-запросы](../operations/get-charges-via-api.md) для получения детализации расходов;
 * создавать [экспорт детализации](../operations/get-folder-report.md);
-* создавать [бюджеты](../concepts/budget.md);
+* создавать [уведомления о потреблении](../concepts/budget.md);
 * пополнять [лицевой счет](../concepts/personal-account.md) с помощью расчетного счета;
 * привязывать [облака](../../resource-manager/concepts/resources-hierarchy.md#cloud) к платежному аккаунту;
 * переименовывать платежные аккаунты;
@@ -219,7 +219,7 @@ flowchart BT
 * [просматривать детализацию](../operations/check-charges.md);
 * [выполнять API-запросы](../operations/get-charges-via-api.md) для получения детализации расходов;
 * создавать [экспорт детализации](../operations/get-folder-report.md);
-* создавать [бюджеты](../concepts/budget.md);
+* создавать [уведомления о потреблении](../concepts/budget.md);
 * пополнять [лицевой счет](../concepts/personal-account.md) с помощью расчетного счета;
 * привязывать [облака](../../resource-manager/concepts/resources-hierarchy.md#cloud) к платежному аккаунту;
 * переименовывать платежные аккаунты;
@@ -272,7 +272,7 @@ flowchart BT
 * [просматривать детализацию](../operations/check-charges.md);
 * [выполнять API-запросы](../operations/get-charges-via-api.md) для получения детализации расходов;
 * создавать [экспорт детализации](../operations/get-folder-report.md);
-* создавать [бюджеты](../concepts/budget.md);
+* создавать [уведомления о потреблении](../concepts/budget.md);
 * пополнять [лицевой счет](../concepts/personal-account.md) с помощью расчетного счета;
 * пополнять лицевой счет с помощью банковской карты;
 * привязывать [облака](../../resource-manager/concepts/resources-hierarchy.md#cloud) к платежному аккаунту;

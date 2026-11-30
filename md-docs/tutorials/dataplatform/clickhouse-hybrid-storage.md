@@ -435,20 +435,21 @@ LIMIT 10
 
 ## Отслеживайте объем, занимаемый данными в Object Storage {#metrics}
 
-Чтобы узнать, какой объем занимают куски таблиц [MergeTree](https://clickhouse.com/docs/ru/engines/table-engines/mergetree-family/mergetree) в Object Storage, воспользуйтесь метрикой `ch_s3_disk_parts_size` в сервисе Yandex Monium:
+Чтобы узнать, какой объем занимают куски таблиц [MergeTree](https://clickhouse.com/docs/ru/engines/table-engines/mergetree-family/mergetree) в Object Storage, воспользуйтесь метрикой `ch_s3_disk_parts_size` на платформе Yandex Monium:
 
 {% list tabs group=instructions %}
 
-- Консоль управления {#console}
+- Интерфейс Monium {#console}
 
-    1. Откройте [консоль управления](https://console.yandex.cloud).
-    1. [Перейдите](https://monium.yandex.cloud) в сервис Monium.
-    1. Откройте раздел ![compass](../../_assets/console-icons/compass.svg) **Обзор** → ![pulse](../../_assets/console-icons/rectangle-pulse.svg) **Метрики**.
-    1. Выполните запрос:
+  1. [Перейдите](https://monium.yandex.cloud) в **Monium**.
+  1. На панели слева выберите ![compass](../../_assets/console-icons/compass.svg) **Обзор** → ![rectangle-pulse](../../_assets/console-icons/rectangle-pulse.svg) **Метрики**.
+  1. Задайте запрос:
 
-        ```text
-        "ch_s3_disk_parts_size"{service="managed-clickhouse", resource_type="cluster", node="by_host", resource_id="<идентификатор_кластера>", subcluster_name="clickhouse_subcluster"}
-        ```
+      ```text
+      {project = "folder__<идентификатор_каталога>", cluster = "default", service = "__managed-clickhouse__", name = "ch_s3_disk_parts_size", resource_type = "cluster", node = "by_host", resource_id = "<идентификатор_кластера>", subcluster_name = "clickhouse_subcluster"}
+      ```
+
+  1. Нажмите **Выполнить**.
 
 {% endlist %}
 

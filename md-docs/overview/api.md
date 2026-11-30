@@ -56,7 +56,6 @@
 | Yandex Monitoring              | [gRPC](../monitoring/api-ref/api-ref-grpc/index.md)<br>[REST](../monitoring/api-ref/index.md) |
 | Yandex Network Load Balancer   | [gRPC](../network-load-balancer/api-ref/grpc/index.md)<br>[REST](../network-load-balancer/api-ref/index.md) |
 | Yandex Object Storage              | [gRPC](../storage/api-ref/grpc/index.md)<br>[REST](../storage/api-ref/index.md)<br>[S3 REST](../storage/s3/index.md) |
-| Yandex Query                      | [REST](../query/api/index.md) |
 | Yandex Resource Manager                  | [gRPC](../resource-manager/api-ref/grpc/index.md)<br>[REST](../resource-manager/api-ref/index.md) |
 | Yandex Serverless Containers   | [Containers gRPC](../serverless-containers/containers/api-ref/grpc/index.md)<br>[Containers REST](../serverless-containers/containers/api-ref/index.md)<br>[Triggers gRPC](../serverless-containers/triggers/api-ref/grpc/index.md)<br>[Triggers REST](../serverless-containers/triggers/api-ref/index.md) |
 | Yandex SmartCaptcha                 | [gRPC](../smartcaptcha/api-ref/grpc/index.md)<br>[REST](../smartcaptcha/api-ref/index.md) |

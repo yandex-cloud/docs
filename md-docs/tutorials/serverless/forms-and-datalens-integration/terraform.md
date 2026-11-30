@@ -4,6 +4,12 @@
 
 # Поставка данных из Яндекс Формы в Yandex DataLens с использованием Yandex Cloud Functions и Yandex Query при помощи Terraform
 
+{% note warning %}
+
+Сервис Yandex Query отключен 1 декабря 2026 года. Описанный сценарий с использованием Query больше недоступен. Для перехода на другое решение используйте [руководство по миграции](../../../query/tutorials/migration.md).
+
+{% endnote %}
+
 
 Чтобы настроить интеграцию Формы и DataLens при помощи Terraform:
 
@@ -33,7 +39,6 @@
 * плата за использование бакета Yandex Object Storage ([тарифы Object Storage](../../../storage/pricing.md));
 * плата за хранение и запросы секретов Yandex Lockbox ([тарифы Yandex Lockbox](../../../lockbox/pricing.md));
 * плата за вызовы функций и вычислительные ресурсы, выделенные для выполнения функций ([тарифы Cloud Functions](../../../functions/pricing.md));
-* плата за объем считанных из источников данных при исполнении запросов Query ([тарифы Query](../../../query/pricing.md));
 * плата за использование DataLens в соответствии с тарифным планом ([тарифы DataLens](../../../datalens/pricing.md)).
 
 ## Подготовьте инфраструктуру {#prepare-infrastructure}

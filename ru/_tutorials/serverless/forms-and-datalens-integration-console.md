@@ -1,5 +1,7 @@
 # Поставка данных из {{ forms-full-name }} в {{ datalens-full-name }} с использованием {{ sf-full-name }} и {{ yq-full-name }} при помощи консоли управления
 
+{% include [retired-scenario](../../_includes/query/retired-scenario.md) %}
+
 
 Чтобы настроить интеграцию {{ forms-name }} и {{ datalens-name }} через консоль управления:
 
@@ -36,7 +38,6 @@
       * [lockbox.payloadViewer](../../iam/roles-reference.md#lockbox-payloadViewer) — для чтения секретов {{ lockbox-full-name }}.
       * [functions.functionInvoker](../../iam/roles-reference.md#functions-functionInvoker) — для вызова функции {{ sf-name }}.
       * [storage.editor](../../iam/roles-reference.md#storage-editor) — для чтения и записи данных в бакет {{ objstorage-name }}.
-      * [yq.viewer](../../iam/roles-reference.md#query-viewer) и [yq.invoker](../../iam/roles-reference.md#query-invoker) — для интеграции {{ datalens-name }} и {{ yq-name }}.
   1. Нажмите кнопку **{{ ui-key.yacloud.iam.folder.service-account.popup-robot_button_add }}**.
 
 {% endlist %}
@@ -249,8 +250,8 @@
 1. Чарт {{ datalens-name }}.
 1. Датасет {{ datalens-name }}.
 1. Подключение {{ datalens-name }}.
-1. [Привязку {{ yq-name }}](../../query/operations/binding.md#delete).
-1. [Соединение {{ yq-name }}](../../query/operations/connection.md#delete).
+1. Привязку {{ yq-name }}.
+1. Соединение {{ yq-name }}.
 1. [Функцию {{ sf-name }}](../../functions/operations/function/function-delete.md).
 1. [Секрет {{ lockbox-name }}](../../lockbox/operations/secret-delete.md).
 1. [Бакеты {{ objstorage-name }}](../../storage/operations/buckets/delete.md).

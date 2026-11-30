@@ -2,6 +2,12 @@
 
 # Автоматизация задач Yandex Query с помощью Yandex Managed Service for Apache Airflow™
 
+{% note warning %}
+
+Сервис Yandex Query отключен 1 декабря 2026 года. Описанный сценарий с использованием Query больше недоступен. Для перехода на другое решение используйте [руководство по миграции](../../query/tutorials/migration.md).
+
+{% endnote %}
+
 
 {% note warning %}
 
@@ -38,7 +44,6 @@ Managed Service for Apache Airflow™ — это популярный инстр
 
 * Бакет Object Storage: использование хранилища и выполнение операций с данными ([тарифы Object Storage](../pricing.md)).
 * NAT-шлюз: почасовое использование шлюза и исходящий через него трафик ([тарифы Yandex Virtual Private Cloud](../../vpc/pricing.md)).
-* Сервис Query: объем считанных данных при исполнении запросов ([тарифы Query](../../query/pricing.md)).
 * Кластер Managed Service for Apache Airflow™: вычислительные ресурсы компонентов кластера ([тарифы Managed Service for Apache Airflow™](../../managed-airflow/pricing.md)).
 
 ## Создайте сервисный аккаунт {#create-service-account}

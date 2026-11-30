@@ -1210,6 +1210,7 @@
         },
         "assignPublicIp": "boolean",
         "replicaType": "string",
+        "backupPriority": "string",
         "internalIpv4": [
           "string"
         ]
@@ -1419,6 +1420,7 @@ The number of elements must be greater than 0. ||
 - `ASYNC`
 - `SYNC`
 - `QUORUM` ||
+|| backupPriority | **string** (int64) ||
 || internalIpv4[] | **string** ||
 |#
 

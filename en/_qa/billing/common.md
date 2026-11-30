@@ -1,4 +1,4 @@
-# General questions about {{ billing-name }}
+# General questions on {{ billing-name }}
 
 {% include [os-license](../../_includes/qa/os-license.md) %}
 

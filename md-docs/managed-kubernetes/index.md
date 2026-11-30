@@ -6,7 +6,7 @@
 
 Сервис позволяет предоставлять доступ к приложениям, используя публичные и внутренние <a href="concepts/service.md">сервисы различных типов</a>, а также <a href="operations/applications/marketplace.md">приложения Cloud Marketplace</a>. Все данные надежно хранятся и реплицируются в инфраструктуре Yandex Cloud, но можно дополнительно сделать резервные копии данных из Kubernetes и хранить их в <a href="../storage/index.md">Object Storage</a> или другом хранилище. Для управления Kubernetes используйте командную оболочку <a href="https://kubernetes.io/ru/docs/tasks/tools/install-kubectl">kubectl</a>.
 
-Инфраструктура Yandex Cloud <a href="https://storage.yandexcloud.net/yc-compliance/conformance_ru_pdp.pdf">защищена</a> в соответствии с Федеральным законом Российской Федерации «О персональных данных» № 152-ФЗ. Для сервиса действует <a href="https://yandex.ru/legal/cloud_sla">соглашение об уровне обслуживания</a>. Уровень обслуживания сервиса определен в документе <a href="https://yandex.ru/legal/cloud_sla_kb">Уровень обслуживания Yandex Managed Service for Kubernetes®</a>.
+Инфраструктура Yandex Cloud <a href="https://yandex.cloud/ru/security/standards/152-fz#security-compliance-152fz-form">защищена</a> в соответствии с Федеральным законом Российской Федерации «О персональных данных» № 152-ФЗ. Для сервиса действует <a href="https://yandex.ru/legal/cloud_sla">соглашение об уровне обслуживания</a>. Уровень обслуживания сервиса определен в документе <a href="https://yandex.ru/legal/cloud_sla_kb">Уровень обслуживания Yandex Managed Service for Kubernetes®</a>.
 
 # Yandex Managed Service for Kubernetes
 

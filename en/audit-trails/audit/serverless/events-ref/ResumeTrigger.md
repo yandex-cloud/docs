@@ -808,11 +808,7 @@ alternate:
           "serviceAccountId": "string"
         },
         "agentRuntimeCall": {
-          "channelId": "string",
-          "agentVersionId": "string",
-          "cloudId": "string",
-          "folderId": "string",
-          "attributes": "object"
+          "channelId": "string"
         },
         // end of the list of possible fields
         "filter": {
@@ -1823,16 +1819,6 @@ The maximum string length in characters is 50. ||
 || channelId | **string**
 
 The maximum string length in characters is 50. ||
-|| agentVersionId | **string**
-
-The maximum string length in characters is 50. ||
-|| cloudId | **string**
-
-The maximum string length in characters is 50. ||
-|| folderId | **string**
-
-The maximum string length in characters is 50. ||
-|| attributes | **object** (map<**string**, **string**>) ||
 |#
 
 ## Filter {#yandex.cloud.serverless.triggers.v2.Filter}

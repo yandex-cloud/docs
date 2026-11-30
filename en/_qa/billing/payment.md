@@ -1,4 +1,4 @@
-# Questions about payment
+# Questions about payments
 
 #### Where can I see the prices? {#pricing}
 

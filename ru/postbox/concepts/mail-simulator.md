@@ -16,7 +16,7 @@ alternate:
 #|
 || **Адрес** | **Сценарий** | **Описание** ||
 || `success@simulator.pstbx.ru` | Успешная доставка | {{ postbox-name }} принимает письмо как доставленное. ||
-|| `bounce@simulator.pstbx.ru` | Ошибка доставки | Почтовый сервер симулятора возвращает SMTP-ответ `452 4.2.2 The recipient's inbox is out of storage space`. ||
+|| `bounce@simulator.pstbx.ru` | Ошибка доставки | Почтовый сервер симулятора возвращает постоянную ошибку SMTP `550 5.3.0 Mail simulator bounce, permanent failure`. {{ postbox-name }} не повторяет попытку доставки и отправляет [уведомление об ошибке доставки](notification.md#bounce). ||
 || `delay@simulator.pstbx.ru` | Задержка доставки | {{ postbox-name }} не может доставить письмо из-за временной ошибки, отправляет [уведомление о задержке доставки](notification.md#delayed-delivery) и повторяет попытку доставки. ||
 || `suppressed@simulator.pstbx.ru` | Получатель в стоп-листе | {{ postbox-name }} не пытается доставить письмо и отправляет [уведомление об ошибке доставки](notification.md#bounce) с подтипом `Suppressed`, как если бы адрес получателя находился в [глобальном стоп-листе](suppression-list.md#global). ||
 || `spam@simulator.pstbx.ru` | Письмо распознано как спам | Почтовый сервер симулятора возвращает постоянную ошибку SMTP `554 5.7.1 Message rejected under suspicion of SPAM`. {{ postbox-name }} не повторяет попытку доставки и отправляет [уведомление об ошибке доставки](notification.md#bounce). ||

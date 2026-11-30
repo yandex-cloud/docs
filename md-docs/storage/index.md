@@ -8,7 +8,7 @@
 
 <a href="s3/index.md">HTTP API сервиса</a> совместим с API Amazon S3, то есть для работы с Object Storage вы можете использовать множество <a href="tools/index.md">инструментов</a>, созданных для работы с объектными хранилищами.
 
-Инфраструктура Yandex Cloud <a href="https://storage.yandexcloud.net/yc-compliance/conformance_ru_pdp.pdf">защищена</a> в соответствии с Федеральным законом Российской Федерации «О персональных данных» № 152-ФЗ.
+Инфраструктура Yandex Cloud <a href="https://yandex.cloud/ru/security/standards/152-fz#security-compliance-152fz-form">защищена</a> в соответствии с Федеральным законом Российской Федерации «О персональных данных» № 152-ФЗ.
 
 Для сервиса действует <a href="https://yandex.ru/legal/cloud_sla">соглашение об уровне обслуживания</a>. Уровень обслуживания сервиса определен в документе <a href="https://yandex.ru/legal/cloud_sla_storage">Уровень обслуживания Yandex Object Storage</a>.
 

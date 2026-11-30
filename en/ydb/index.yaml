@@ -13,8 +13,8 @@ description:
     infrastructure. For the main YDB guides, see <a
     href="https://ydb.tech/docs/">https://ydb.tech/docs/</a>.
   - >-
-    The Yandex Cloud infrastructure is <a
-    href="https://storage.yandexcloud.net/yc-compliance/conformance_en_pdp.pdf">protected</a>
+    The Yandex Cloud infrastructure is <a href="{{ cloud-link-site
+    }}/security/standards/152-fz#security-compliance-152fz-form">protected</a>
     pursuant to the Russian Federal Law No. 152-FZ on Personal Data.
 meta:
   title: Yandex Managed Service for YDB

@@ -239,8 +239,8 @@ links:
     description: SQL-запросы к кластеру управляемых баз данных.
     href: websql/
   - title: Query
-    description: Аналитические и потоковые запросы в реальном времени
-    href: query/
+    description: Закрытие сервиса и рекомендации по миграции
+    href: query/sunset
   - title: Консоль управления
     description: Интерфейс для работы в Yandex Cloud
     href: console/

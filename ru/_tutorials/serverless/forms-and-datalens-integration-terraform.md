@@ -1,5 +1,7 @@
 # Поставка данных из {{ forms-full-name }} в {{ datalens-full-name }} с использованием {{ sf-full-name }} и {{ yq-full-name }} при помощи {{ TF }}
 
+{% include [retired-scenario](../../_includes/query/retired-scenario.md) %}
+
 
 Чтобы настроить интеграцию {{ forms-name }} и {{ datalens-name }} при помощи Terraform:
 

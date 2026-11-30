@@ -25,7 +25,7 @@ SDK поддерживают работу с большинством серви
 Для некоторых сервисов доступны специальные SDK:
 * [{{ ml-sdk-full-name }}]({{ link-docs-ai }}ai-studio/sdk/index) — для сервисов [{{ ai-studio-full-name }}](/ai-studio).
 * [SDK видеоплеера](../../video/sdk/index.md) — для [{{ video-full-name }}](../../video/).
-* [YDB SDK](https://ydb.tech/docs/ru/reference/ydb-sdk/) — для [{{ ydb-full-name }}](../../ydb/) и [{{ yq-full-name }}](../../query/).
+* [YDB SDK](https://ydb.tech/docs/ru/reference/ydb-sdk/) — для [{{ ydb-full-name }}](../../ydb/).
 
 ## AWS SDK {#aws-sdk}
 

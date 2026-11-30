@@ -20,8 +20,8 @@ description:
     compatible with the Amazon S3 API, which means there are many object storage
     management <a href="/docs/storage/tools/">tools</a> you can use.
   - >-
-    The Yandex Cloud infrastructure is <a
-    href="https://storage.yandexcloud.net/yc-compliance/conformance_en_pdp.pdf">protected</a>
+    The Yandex Cloud infrastructure is <a href="{{ cloud-link-site
+    }}/security/standards/152-fz#security-compliance-152fz-form">protected</a>
     pursuant to the Russian Federal Law 152-FZ on personal data.
   - >-
     This service is subject to a <a

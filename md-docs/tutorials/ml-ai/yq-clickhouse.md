@@ -2,6 +2,13 @@
 
 # Работа с данными в Yandex Managed Service for ClickHouse®
 
+{% note warning %}
+
+Сервис Yandex Query отключен 1 декабря 2026 года. Описанный сценарий с использованием Query больше недоступен. Для перехода на другое решение используйте [руководство по миграции](../../query/tutorials/migration.md).
+
+{% endnote %}
+
+
 Yandex Query — это интерактивный сервис для бессерверного анализа данных. С его помощью можно обрабатывать информацию из различных хранилищ без необходимости создания выделенного кластера. Поддерживается работа с хранилищами данных [Yandex Object Storage](../../storage/index.md), [Yandex Managed Service for PostgreSQL](../../managed-postgresql/index.md), [Yandex Managed Service for ClickHouse®](../../managed-clickhouse/index.md).
 
 В этом руководстве вы подключитесь к базе данных Managed Service for ClickHouse® и выполните запросы к ней из ноутбука JupyterLab с помощью Query.
@@ -31,7 +38,6 @@ Yandex Query — это интерактивный сервис для бесс�
 
 * Проект DataSphere: использование вычислительных ресурсов и хранилища ([тарифы DataSphere](../../datasphere/pricing.md)).
 * Кластер Managed Service for ClickHouse®: использование выделенных хостам вычислительных ресурсов, объем хранилища и резервных копий ([тарифы Managed Service for ClickHouse®](../../managed-clickhouse/pricing.md)).
-* Сервис Query: объем считанных данных при исполнении запросов ([тарифы Query](../../query/pricing.md)).
 
 ## Подготовьте инфраструктуру {#infra}
 
@@ -220,7 +226,7 @@ Yandex Query — это интерактивный сервис для бесс�
 
 ## Подключитесь к данным в Managed Service for ClickHouse® {#mch-connect}
 
-Чтобы создать [подключение](../../query/concepts/glossary.md#connection) Query:
+Чтобы создать подключение Query:
 
 {% list tabs group=instructions %}
 

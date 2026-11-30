@@ -1,0 +1,1 @@
+The `postbox.suppressedDestinations.moderator` role enables viewing the {{ postbox-name }} [user suppression list](../../../postbox/concepts/suppression-list.md#user) as well as adding addresses to it and removing them.

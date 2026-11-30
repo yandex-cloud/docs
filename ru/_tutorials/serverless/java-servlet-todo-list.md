@@ -56,8 +56,8 @@
 
       1. Задайте имя бакета в соответствии с [правилами именования](*bucket_name).
       1. При необходимости ограничьте максимальный размер бакета.
-      1. В полях **{{ ui-key.yacloud.storage.bucket.settings.field_access-read }}**, **{{ ui-key.yacloud.storage.bucket.settings.field_access-list }}** и **{{ ui-key.yacloud.storage.bucket.settings.field_access-config-read }}** выберите `{{ ui-key.yacloud.storage.bucket.settings.access_value_private }}`.
       1. Выберите [класс хранилища](*storage_class) по умолчанию.
+      1. В полях **{{ ui-key.yacloud.storage.bucket.settings.field_access-read }}**, **{{ ui-key.yacloud.storage.bucket.settings.field_access-list }}** и **{{ ui-key.yacloud.storage.bucket.settings.field_access-config-read }}** выберите `{{ ui-key.yacloud.storage.bucket.settings.access_value_private }}`.
       1. Нажмите кнопку **{{ ui-key.yacloud.storage.buckets.create.button_create }}**.
   1. Выберите созданный бакет.
   1. На панели сверху нажмите кнопку ![arrow-up-from-line](../../_assets/console-icons/arrow-up-from-line.svg) **{{ ui-key.yacloud.storage.bucket.button_upload }}** и в папке с проектом выберите файл `src/main/resources/index.html`.
@@ -133,7 +133,7 @@
       1. Нажмите кнопку **{{ ui-key.yacloud.ydb.forms.button_create-database }}**.
       1. Дождитесь запуска базы данных. В процессе создания база будет иметь статус `Provisioning`, а когда станет готова к использованию, статус изменится на `Running`.
       1. Выберите созданную БД.
-      1. В блоке **{{ ui-key.yacloud.ydb.overview.section_connection }}** найдите поле **{{ ui-key.yacloud.ydb.overview.label_endpoint }}** и сохраните его значение. Оно понадобится позднее при создании функций.
+      1. На вкладке **{{ ui-key.yacloud_billing.common.overview }}** в блоке **{{ ui-key.yacloud.ydb.overview.section_connection }}** найдите поле **{{ ui-key.yacloud.ydb.overview.label_endpoint }}** и сохраните его значение. Оно понадобится позднее при создании функций.
   1. Создайте таблицу с именем `Tasks`:
 
       1. Чтобы открыть корневую директорию базы, перейдите на вкладку **{{ ui-key.yacloud.ydb.database.switch_browse }}**.
@@ -193,9 +193,9 @@
   1. [Установите]({{ ydb.docs }}reference/ydb-cli/install) утилиту `YDB CLI`, позволяющую работать с базами данных YDB.
   1. Сохраните [IAM-токен](../../iam/concepts/authorization/iam-token.md), необходимый для аутентификации запросов через `YDB CLI`, в переменную окружения `IAM_TOKEN`:
 
-        ```bash
-        export IAM_TOKEN=$(yc iam create-token)
-        ```
+      ```bash
+      export IAM_TOKEN=$(yc iam create-token)
+      ```
   1. Создайте таблицу с именем `Tasks`:
 
       ```bash
@@ -233,7 +233,7 @@
   1. Нажмите кнопку **{{ ui-key.yacloud.serverless-functions.list.button_create }}**.
   1. Задайте **{{ ui-key.yacloud.common.name }}** `add-task` и (опционально) **{{ ui-key.yacloud.common.description }}** функции.
   1. Нажмите кнопку **{{ ui-key.yacloud.common.create }}**.
-  1. В блоке **{{ ui-key.yacloud.serverless-functions.item.editor.label_title }}** выберите среду выполнения `{{ java-full-ver }}`, отключите опцию **{{ ui-key.yacloud.serverless-functions.item.editor.label_with-template }}** и нажмите кнопку **{{ ui-key.yacloud.serverless-functions.item.editor.button_action-continue }}**.
+  1. На вкладке **{{ ui-key.yacloud.serverless-functions.item.editor.label_title }}** выберите среду выполнения `{{ java-full-ver }}`, отключите опцию **{{ ui-key.yacloud.serverless-functions.item.editor.label_with-template }}** и нажмите кнопку **{{ ui-key.yacloud.serverless-functions.item.editor.button_action-continue }}**.
   1. Подготовьте код функции. Для этого в поле **{{ ui-key.yacloud.serverless-functions.item.editor.field_code-source }}** выберите `{{ ui-key.yacloud.serverless-functions.item.editor.value_method-zip-file }}`.
   1. В поле **{{ ui-key.yacloud.serverless-functions.item.editor.field_file }}** нажмите кнопку **Прикрепить файл** и выберите созданный ранее архив `servlet.zip`.
   1. В поле **{{ ui-key.yacloud.serverless-functions.item.editor.field_entry }}** введите `yandex.cloud.examples.serverless.todo.AddTaskServlet`.

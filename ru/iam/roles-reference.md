@@ -2815,31 +2815,6 @@ alternate:
 Подробнее в [{#T}](../storage/security/index.md).
 
 
-## {{ yq-full-name }} {#query-roles}
-
-#### yq.auditor {#query-auditor}
-
-{% include [query.auditor](../_roles/yq/auditor.md) %}
-
-#### yq.viewer {#query-viewer}
-
-{% include [query.viewer](../_roles/yq/viewer.md) %}
-
-#### yq.editor {#query-editor}
-
-{% include [query.editor](../_roles/yq/editor.md) %}
-
-#### yq.admin {#query-admin}
-
-{% include [query.admin](../_roles/yq/admin.md) %}
-
-#### yq.invoker {#query-invoker}
-
-{% include [query.invoker](../_roles/yq/invoker.md) %}
-
-Подробнее в [{#T}](../query/security/index.md).
-
-
 ## {{ resmgr-full-name }} {#resource-manager-roles}
 
 #### resource-manager.auditor {#resource-manager-auditor}

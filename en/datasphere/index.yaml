@@ -9,8 +9,8 @@ description:
     Yandex DataSphere helps significantly reduce the cost of machine learning
     compared to computing on your own hardware or other cloud platforms.
   - >-
-    The Yandex Cloud infrastructure is <a
-    href="https://storage.yandexcloud.net/yc-compliance/conformance_ru_pdp.pdf">protected</a>
+    The Yandex Cloud infrastructure is <a href="{{ cloud-link-site
+    }}/security/standards/152-fz#security-compliance-152fz-form">protected</a>
     pursuant to the Russian Federal Law 152-FZ on personal data.
   - >-
     This service is subject to a <a

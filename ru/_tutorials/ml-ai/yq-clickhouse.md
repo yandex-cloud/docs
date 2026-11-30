@@ -1,3 +1,4 @@
+{% include [retired-scenario](../../_includes/query/retired-scenario.md) %}
 
 
 {{ yq-full-name }} — это интерактивный сервис для бессерверного анализа данных. С его помощью можно обрабатывать информацию из различных хранилищ без необходимости создания выделенного кластера. Поддерживается работа с хранилищами данных [{{ objstorage-full-name }}](../../storage/), [{{ mpg-full-name }}](../../managed-postgresql/), [{{ mch-full-name }}](../../managed-clickhouse/).
@@ -25,7 +26,6 @@
 
 * Проект {{ ml-platform-name }}: использование вычислительных ресурсов и хранилища ([тарифы {{ ml-platform-name }}](../../datasphere/pricing.md)).
 * Кластер {{ mch-name }}: использование выделенных хостам вычислительных ресурсов, объем хранилища и резервных копий ([тарифы {{ mch-name }}](../../managed-clickhouse/pricing.md)).
-* Сервис {{ yq-name }}: объем считанных данных при исполнении запросов ([тарифы {{ yq-name }}](../../query/pricing.md)).
 
 ## Подготовьте инфраструктуру {#infra}
 
@@ -172,7 +172,7 @@
 
 ## Подключитесь к данным в {{ mch-name }} {#mch-connect}
 
-Чтобы создать [подключение](../../query/concepts/glossary.md#connection) {{ yq-name }}:
+Чтобы создать подключение {{ yq-name }}:
 
 {% list tabs group=instructions %}
 

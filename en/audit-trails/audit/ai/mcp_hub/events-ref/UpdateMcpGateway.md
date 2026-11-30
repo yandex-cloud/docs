@@ -251,7 +251,10 @@ alternate:
         },
         "meta": "object"
       }
-    ]
+    ],
+    // Includes only one of the fields `mcpGatewayInstructions`
+    "mcpGatewayInstructions": "string"
+    // end of the list of possible fields
   },
   "requestParameters": "object",
   "response": "object"
@@ -460,6 +463,9 @@ Includes only one of the fields `transport`.
 - `SSE`
 - `STREAMABLE` ||
 || mcpGatewayResources[] | **[McpResource](#yandex.cloud.serverless.mcpgateway.v1.McpResource)** ||
+|| mcpGatewayInstructions | **string**
+
+Includes only one of the fields `mcpGatewayInstructions`. ||
 |#
 
 ## McpTool {#yandex.cloud.serverless.mcpgateway.v1.McpTool}

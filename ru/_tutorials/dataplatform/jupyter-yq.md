@@ -1,5 +1,7 @@
 # Анализ данных с помощью {{ jlab }}
 
+{% include [retired-scenario](../../_includes/query/retired-scenario.md) %}
+
 {{ yq-full-name }} поддерживает интеграцию с [{{ jlab }}](https://jupyter.org) и [VSCode](https://code.visualstudio.com/docs/datascience/jupyter-notebooks) через магические команды Python `cell` (`%%yq`) и `line` (`%yq`). Интеграция позволяет упростить рабочие процессы сбора и анализа данных, делая их более эффективными и удобными.
 
 ![jupyter-screenshot](../../_assets/query/jupyter-screenshot.png)
@@ -122,6 +124,6 @@ GROUP BY col1
 * `--folder-id` — идентификатор каталога для выполнения запроса {{ yq-name }}. По умолчанию используется каталог, указанный ранее через `%yq_settings`. Если он не указан, то используется каталог, в котором запущена виртуальная машина.
 * `--name` — имя запроса.
 * `--description` — описание запроса.
-* `--raw-results` — возвращает необработанные результаты выполнения запроса в {{ yq-name }}. Спецификация формата доступна в разделе [{#T}](../../query/api/yql-json-conversion-rules.md).
+* `--raw-results` — возвращает необработанные результаты выполнения запроса в {{ yq-name }}.
 
 {% include [working_with_yq](../../_includes/query/magics.md) %}

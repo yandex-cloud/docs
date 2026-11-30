@@ -1,5 +1,7 @@
 # Обработка логов {{ cloud-logging-full-name }}
 
+{% include [retired-scenario](../../_includes/query/retired-scenario.md) %}
+
 
 [{{ cloud-logging-full-name }}](../../logging/index.yaml) — сервис для чтения и записи логов сервисов {{ yandex-cloud }} и пользовательских приложений.
 
@@ -71,7 +73,7 @@ done
 
 ## Подключите {{ yq-name }} к потоку данных {#connect-query}
 
-1. [Создайте соединение](../../query/operations/connection.md#create) с именем `cloud-logging-connection` и типом `{{ ui-key.yql.yq-connection.action_datastreams }}`.
+1. Создайте соединение с именем `cloud-logging-connection` и типом `{{ ui-key.yql.yq-connection.action_datastreams }}`.
 1. На странице создания привязки:
     * Выберите **{{ ui-key.yql.yq-binding-form.binding-fields-templates.button.label }}** ![image](../../_assets/console-icons/chevron-down.svg) → `{{ cloud-logging-short-name }}`.
     * Введите имя привязки `cloud-logging-binding`.
@@ -109,9 +111,4 @@ LIMIT 2;
 | 1 | "test_host" | 3 | 2023-05-09T10:34:00.000000Z |
 | 2 | "test_host" | 4 | 2023-05-09T10:34:10.000000Z |
 
-{% include [limit](../../query/_includes/select-limit.md) %}
-
-
-#### Полезные ссылки {#see-also}
-
-* [{#T}](../../query/sources-and-sinks/data-streams.md).
+{% include [limit](../../_includes/query/select-limit.md) %}

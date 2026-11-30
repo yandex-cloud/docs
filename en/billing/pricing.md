@@ -56,7 +56,7 @@ In {{ yandex-cloud }}, you can use resources of both billable and non-billable s
 ## Fees for individual services {#billable}
 
 
-The cost of billable services is calculated based on the amount of consumed resources and the time for which they are used. Each service has its own calculation logic for consumed resources.
+Most {{ yandex-cloud }} services use the [Pay as you go](concepts/payg.md) billing model. The cost of billable services is calculated based on the amount of consumed resources and the time for which they are used. Each service has its own calculation logic for consumed resources.
 
 {% include [final-payment-info](../_includes/billing/final-payment-info.md) %}
 

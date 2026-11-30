@@ -6662,7 +6662,9 @@ The number of elements must be in the range 1-3.
 #|
 ||Field | Description ||
 || cacheSizeGb | **number** (double) ||
-|| cacheSize | **number** (double) ||
+|| cacheSize | **number** (double)
+
+Acceptable values are 0 to 90, inclusive. ||
 |#
 
 ## CollectionConfig {#yandex.cloud.mdb.mongodb.v1.config.MongodConfig.Storage.WiredTiger.CollectionConfig}
@@ -6770,27 +6772,31 @@ The number of elements must be in the range 1-3.
 || enableFlowControl | **boolean** ||
 || minSnapshotHistoryWindowInSeconds | **string** (int64)
 
-The minimum value is 0. ||
+Acceptable values are 0 to 2147483647, inclusive. ||
 || flowControlTargetLagSeconds | **string** (int64)
 
-Value must be greater than 0. ||
+Acceptable values are 1 to 2147483647, inclusive. ||
 || flowControlWarnThresholdSeconds | **string** (int64)
 
-The minimum value is 0. ||
+Acceptable values are 0 to 2147483647, inclusive. ||
 || migrateCloneInsertionBatchDelayMs | **string** (int64)
 
-The minimum value is 0. ||
+Acceptable values are 0 to 2147483647, inclusive. ||
 || migrateCloneInsertionBatchSize | **string** (int64)
 
-The minimum value is 0. ||
-|| orphanCleanupDelaySecs | **string** (int64) ||
-|| persistedChunkCacheUpdateMaxBatchSize | **string** (int64) ||
+Acceptable values are 0 to 2147483647, inclusive. ||
+|| orphanCleanupDelaySecs | **string** (int64)
+
+Acceptable values are 0 to 2147483647, inclusive. ||
+|| persistedChunkCacheUpdateMaxBatchSize | **string** (int64)
+
+Acceptable values are 1 to 2147483647, inclusive. ||
 || rangeDeleterBatchDelayMs | **string** (int64)
 
-The minimum value is 0. ||
+Acceptable values are 0 to 2147483647, inclusive. ||
 || rangeDeleterBatchSize | **string** (int64)
 
-The minimum value is 0. ||
+Acceptable values are 0 to 2147483647, inclusive. ||
 || mirrorReads | **[MirrorReads](#yandex.cloud.mdb.mongodb.v1.config.MongodConfig.SetParameter.MirrorReads)** ||
 || redactClientLogData | **boolean** ||
 || allowDiskUseByDefault | **boolean** ||
@@ -6800,16 +6806,24 @@ The minimum value is 0. ||
 
 #|
 ||Field | Description ||
-|| samplingRate | **number** (double) ||
-|| maxTimeMs | **string** (int64) ||
+|| samplingRate | **number** (double)
+
+Acceptable values are 0 to 1, inclusive. ||
+|| maxTimeMs | **string** (int64)
+
+Acceptable values are 1 to 2147483647, inclusive. ||
 |#
 
 ## Oplog {#yandex.cloud.mdb.mongodb.v1.config.MongodConfig.Oplog}
 
 #|
 ||Field | Description ||
-|| maxSizePercent | **string** (int64) ||
-|| minRetentionHours | **number** (double) ||
+|| maxSizePercent | **string** (int64)
+
+Acceptable values are 0 to 100, inclusive. ||
+|| minRetentionHours | **number** (double)
+
+The minimum value is 0. ||
 |#
 
 ## ChangeStreamOptions {#yandex.cloud.mdb.mongodb.v1.config.MongodConfig.ChangeStreamOptions}
@@ -6878,7 +6892,9 @@ The minimum value is 0. ||
 #|
 ||Field | Description ||
 || cacheSizeGb | **number** (double) ||
-|| cacheSize | **number** (double) ||
+|| cacheSize | **number** (double)
+
+Acceptable values are 0 to 90, inclusive. ||
 |#
 
 ## OperationProfiling {#yandex.cloud.mdb.mongodb.v1.config.MongoCfgConfig.OperationProfiling}
@@ -6925,8 +6941,12 @@ Acceptable values are 10 to 32768, inclusive. ||
 
 #|
 ||Field | Description ||
-|| maxSizePercent | **string** (int64) ||
-|| minRetentionHours | **number** (double) ||
+|| maxSizePercent | **string** (int64)
+
+Acceptable values are 0 to 100, inclusive. ||
+|| minRetentionHours | **number** (double)
+
+The minimum value is 0. ||
 |#
 
 ## Mongos {#yandex.cloud.mdb.mongodb.v1.Mongodb.Mongos}
@@ -6954,7 +6974,9 @@ Acceptable values are 10 to 32768, inclusive. ||
 || net | **[Network](#yandex.cloud.mdb.mongodb.v1.config.MongosConfig.Network)** ||
 || setParameter | **[SetParameter](#yandex.cloud.mdb.mongodb.v1.config.MongosConfig.SetParameter)** ||
 || auditLog | **[AuditLog](#yandex.cloud.mdb.mongodb.v1.config.MongosConfig.AuditLog)** ||
-|| chunkSize | **string** (int64) ||
+|| chunkSize | **string** (int64)
+
+Acceptable values are 1 to 1024, inclusive. ||
 || operationProfiling | **[OperationProfiling](#yandex.cloud.mdb.mongodb.v1.config.MongosConfig.OperationProfiling)** ||
 || balancerConfig | **[BalancerConfig](#yandex.cloud.mdb.mongodb.v1.config.MongosConfig.BalancerConfig)** ||
 || replication | **[Replication](#yandex.cloud.mdb.mongodb.v1.config.MongosConfig.Replication)** ||
@@ -6990,15 +7012,31 @@ The number of elements must be in the range 1-3.
 ||Field | Description ||
 || auditAuthorizationSuccess | **boolean** ||
 || readHedgingMode | **string** ||
-|| shardingTaskExecutorPoolMaxSize | **string** (int64) ||
-|| shardingTaskExecutorPoolMaxConnecting | **string** (int64) ||
-|| shardingTaskExecutorPoolMinSize | **string** (int64) ||
-|| shardingTaskExecutorPoolReplicaSetMatching | **string** ||
-|| shardingTaskExecutorPoolHostTimeoutMs | **string** (int64) ||
-|| shardingTaskExecutorPoolRefreshRequirementMs | **string** (int64) ||
-|| shardingTaskExecutorPoolRefreshTimeoutMs | **string** (int64) ||
+|| shardingTaskExecutorPoolMaxSize | **string** (int64)
+
+Acceptable values are 1 to 2147483647, inclusive. ||
+|| shardingTaskExecutorPoolMaxConnecting | **string** (int64)
+
+Acceptable values are 1 to 2147483647, inclusive. ||
+|| shardingTaskExecutorPoolMinSize | **string** (int64)
+
+Acceptable values are 0 to 2147483647, inclusive. ||
+|| shardingTaskExecutorPoolReplicaSetMatching | **string**
+
+Value must match the regular expression ``` ^(automatic|matchPrimaryNode|matchBusiestNode|disabled)$ ```. ||
+|| shardingTaskExecutorPoolHostTimeoutMs | **string** (int64)
+
+Acceptable values are 1 to 2147483647, inclusive. ||
+|| shardingTaskExecutorPoolRefreshRequirementMs | **string** (int64)
+
+Acceptable values are 1 to 2147483647, inclusive. ||
+|| shardingTaskExecutorPoolRefreshTimeoutMs | **string** (int64)
+
+Acceptable values are 1 to 2147483647, inclusive. ||
 || warmMinConnectionsInShardingTaskExecutorPoolOnStartup | **boolean** ||
-|| warmMinConnectionsInShardingTaskExecutorPoolOnStartupWaitMs | **string** (int64) ||
+|| warmMinConnectionsInShardingTaskExecutorPoolOnStartupWaitMs | **string** (int64)
+
+Acceptable values are 0 to 2147483647, inclusive. ||
 || shardingTaskExecutorPoolMaxSizeForConfigServers | **string** (int64) ||
 || shardingTaskExecutorPoolMinSizeForConfigServers | **string** (int64) ||
 || redactClientLogData | **boolean** ||

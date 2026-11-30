@@ -60,6 +60,6 @@ In {{ sd-name }}, you can manage access using both service and primitive roles.
 
 {% include [primitive-roles-footnote](../../_includes/primitive-roles-footnote.md) %}
 
-## Useful links {#see-also}
+#### Useful links {#see-also}
 
 [Hierarchy of {{ yandex-cloud }}](../../resource-manager/concepts/resources-hierarchy.md) resources

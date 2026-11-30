@@ -13,6 +13,8 @@ alternate:
 
 {% include [quotes-limits-def.md](../../_includes/quotes-limits-def.md) %}
 
+You can manage quotas with [{{ quota-manager-name }}](../../quota-manager/quickstart.md).
+
 When designing your architecture in {{ yandex-cloud }}, account for its technical limits. Quotas can be increased upon request within the limits. Quotas do not guarantee that resources are available.
 
 ## Why quotas are needed {#quotas}
@@ -25,8 +27,6 @@ If you need more resources, you can increase your quotas in one of the following
 * Contact [support]({{ link-console-support }}) and specify the quotas you want increased and their target values.
 
 To have your request processed, you must have the `quota-manager.requestOperator` [role](../../iam/roles-reference.md#quota-manager-requestoperator) or higher (`editor` or `admin`).
-
-You can manage quotas with [{{ quota-manager-name }}](../../quota-manager/quickstart.md).
 
 ## Default quotas and limits for {{ yandex-cloud }} services {#quotas-limits-default}
 

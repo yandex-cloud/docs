@@ -130,6 +130,5 @@ New SQL | [{{ ydb-name }}](/services/ydb/) | [Документация {{ ydb-na
 * [Data Science в облаке](/solutions/data-science)
 * [Корпоративное хранилище данных](/solutions/data-warehouse)
 * [Автоматизация колл‑центров в облаке](/solutions/call-center)
-* [Анализ потока изменений Debezium](/docs/query/tutorials/debezium)
 
 {% include [clickhouse-disclaimer](../_includes/clickhouse-disclaimer.md) %}
