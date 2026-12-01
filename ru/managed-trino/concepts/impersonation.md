@@ -10,7 +10,7 @@ _Имперсонацией_ в {{ mtr-name }} называется выполн
 
 По умолчанию кластер {{ TR }} не имеет прав доступа к пользовательским ресурсам. Чтобы обеспечить доступ к ним, [создайте сервисный аккаунт](../../iam/operations/sa/create.md#create-sa) с нужными ролями и привяжите его к кластеру {{ TR }} при [создании](../operations/cluster-create.md#create-cluster) или [изменении](../operations/cluster-update.md#change-sa) кластера. После этого [координатор](index.md#coordinator) и [воркеры](index.md#workers) смогут аутентифицироваться от имени сервисного аккаунта. Например, аутентификация в хранилище {{ objstorage-name }} для [коннекторов](index.md#connector) Hive, Iceberg и Delta Lake выполняется от имени сервисного аккаунта кластера.
 
-Благодаря имперсонации кластер {{ TR }} поддерживает интеграцию с другими сервисами {{ yandex-cloud }}. Среди них [{{ cloud-logging-full-name }}](../../logging/index.yaml), [{{ monitoring-full-name }}](../../monitoring/concepts/index.md), [{{ connection-manager-full-name }}](../../metadata-hub/concepts/connection-manager.md) и [{{ objstorage-full-name }}](../../storage/index.yaml).
+Благодаря имперсонации кластер {{ TR }} поддерживает интеграцию с другими сервисами {{ yandex-cloud }}. Среди них [{{ cloud-logging-full-name }}](../../logging/migration-to-monium.md), [{{ monitoring-full-name }}](../../monium/overview.md), [{{ connection-manager-full-name }}](../../metadata-hub/concepts/connection-manager.md) и [{{ objstorage-full-name }}](../../storage/index.yaml).
 
 Чтобы кластер мог взаимодействовать с сервисами, назначьте его сервисному аккаунту роли:
 * [managed-trino.integrationProvider](../security.md#managed-trino-integrationProvider) — она позволяет кластеру записывать логи в {{ cloud-logging-name }} или поставлять метрики в {{ monitoring-name }}.
@@ -26,7 +26,7 @@ _Имперсонацией_ в {{ mtr-name }} называется выполн
 
 ### {{ cloud-logging-name }} {#cloud-logging-integration}
 
-{{ cloud-logging-name }} — это сервис для хранения и чтения логов сервисов {{ yandex-cloud }}. Если в кластере {{ mtr-name }} включено логирование, логи кластера сохраняются в [лог-группу по умолчанию](../../logging/concepts/log-group.md) выбранного каталога или в пользовательскую лог-группу {{ cloud-logging-name }}.
+{{ cloud-logging-name }} — это сервис для хранения и чтения логов сервисов {{ yandex-cloud }}. Если в кластере {{ mtr-name }} включено логирование, логи кластера сохраняются в [лог-группу по умолчанию](../../logging/migration-to-monium.md) выбранного каталога или в пользовательскую лог-группу {{ cloud-logging-name }}.
 
 Включить логирование можно при [создании](../operations/cluster-create.md) или [изменении](../operations/cluster-update.md#change-additional-settings) кластера.
 

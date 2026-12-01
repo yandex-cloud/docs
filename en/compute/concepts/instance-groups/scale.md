@@ -69,7 +69,7 @@ You can also set limits on the number of instances per group:
 You can use the following metrics for autoscaling:
 
 * [CPU utilization](#cpu-utilization).
-* [Any metrics](#monitoring-metrics) from [{{ monitoring-full-name }}](../../../monitoring/index.yaml).
+* [Any metrics](#monitoring-metrics) from [{{ monitoring-full-name }}](../../../monium/index.yaml).
 
 #### CPU utilization {#cpu-utilization}
 
@@ -93,11 +93,11 @@ Once the number of instances is calculated and changed (if required), {{ ig-name
 
 #### Monitoring metrics {#monitoring-metrics}
 
-You can use up to three {{ monitoring-name }} metrics for automatic scaling in {{ ig-name }}. To read the metrics, the [service account](../../../iam/concepts/users/service-accounts.md) linked to the instance group needs the `monitoring.viewer` [role](../../../monitoring/security/index.md#monitoring-viewer) or higher.
+You can use up to three {{ monitoring-name }} metrics for automatic scaling in {{ ig-name }}. To read the metrics, the [service account](../../../iam/concepts/users/service-accounts.md) linked to the instance group needs the `monitoring.viewer` [role](../../../iam/roles-reference.md#monitoring-viewer) or higher.
 
 When using monitoring metrics, specify the following in {{ ig-name }}:
 * _Metric name_ you specified in {{ monitoring-name }}.
- * _[Labels](../../../monitoring/concepts/data-model.md#label)_ you specified in {{ monitoring-name }}:
+ * _[Labels](../../../monium/concepts/data-model.md#label)_ you specified in {{ monitoring-name }}:
   * (Optional) `folder_id`: Folder ID. By default, it is the ID of the folder the group belongs to.
   * (Optional) `service`: Service ID. The default value is `custom`. You can use a label to specify service metrics, e.g., `service` with the `compute` value for {{ compute-short-name }}.
 

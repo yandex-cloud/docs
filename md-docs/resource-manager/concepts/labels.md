@@ -53,7 +53,7 @@ _Метка_ — это пара ключ-значение в формате `<�
 * [Yandex Application Load Balancer](../../application-load-balancer/index.md)
 * [Yandex Cloud CDN](../../cdn/index.md)
 * [Yandex Cloud DNS](../../dns/index.md)
-* [Yandex Cloud Logging](../../logging/index.md)
+* [Yandex Cloud Logging](../../logging/migration-to-monium.md)
 * [Yandex Compute Cloud](../../compute/index.md)
 * [Yandex Network Load Balancer](../../network-load-balancer/index.md)
 * [Yandex Object Storage](../../storage/index.md)
@@ -86,7 +86,6 @@ _Метка_ — это пара ключ-значение в формате `<�
 ### Бессерверные вычисления {#serverless}
 
 * [Yandex Cloud Functions](../../functions/index.md)
-* [Yandex IoT Core](../../iot-core/index.md)
 * [Yandex Serverless Containers](../../serverless-containers/index.md)
 
 ### Безопасность {#security}

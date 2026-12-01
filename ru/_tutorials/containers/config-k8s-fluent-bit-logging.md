@@ -1,6 +1,6 @@
 # Настройка Fluent Bit для работы с {{ cloud-logging-name }}
 
-Чтобы настроить передачу логов [подов](../../managed-kubernetes/concepts/index.md#pod), [сервисов](../../managed-kubernetes/concepts/index.md#service) и системных логов [узлов](../../managed-kubernetes/concepts/index.md#node-group) [{{ managed-k8s-full-name }}](../../managed-kubernetes/) в [{{ cloud-logging-full-name }}](../../logging/):
+Чтобы настроить передачу логов [подов](../../managed-kubernetes/concepts/index.md#pod), [сервисов](../../managed-kubernetes/concepts/index.md#service) и системных логов [узлов](../../managed-kubernetes/concepts/index.md#node-group) [{{ managed-k8s-full-name }}](../../managed-kubernetes/) в [{{ cloud-logging-full-name }}](../../logging/migration-to-monium.md):
 1. [Установите и настройте Fluent Bit](#fluent-bit-install).
 1. [Проверьте результат](#check-result).
 
@@ -12,7 +12,7 @@
 * Мастер {{ managed-k8s-name }} ([тарифы {{ managed-k8s-name }}](../../managed-kubernetes/pricing.md)).
 * Узлы кластера {{ managed-k8s-name }}: использование вычислительных ресурсов и хранилища ([тарифы {{ compute-full-name }}](../../compute/pricing.md)).
 * Публичные IP-адреса для мастера и узлов кластера {{ managed-k8s-name }}, если для них включен публичный доступ ([тарифы {{ vpc-full-name }}](../../vpc/pricing.md#prices-public-ip)).
-* Сервис {{ cloud-logging-name }}: объем записываемых данных и время их хранения ([тарифы {{ cloud-logging-name }}](../../logging/pricing.md)).
+* Сервис {{ cloud-logging-name }}: объем записываемых данных и время их хранения ([тарифы {{ cloud-logging-name }}](../../logging/migration-to-monium.md)).
 
 
 ## Перед началом работы {#before-you-begin}
@@ -35,7 +35,7 @@
 
      {% endnote %}
 
-  1. Создайте сервисный аккаунт для {{ cloud-logging-name }} с ролями [logging.writer](../../logging/security/index.md#roles-list) и [monium.editor](../../monium/security/index.md#monium-editor). Он будет использоваться для работы Fluent Bit.
+  1. Создайте сервисный аккаунт для {{ cloud-logging-name }} с ролями [logging.writer](../../logging/migration-to-monium.md) и [monium.editor](../../monium/security/index.md#monium-editor). Он будет использоваться для работы Fluent Bit.
   1. [Создайте авторизованный ключ](../../iam/operations/authentication/manage-access-keys.md#create-access-key) для сервисного аккаунта {{ cloud-logging-name }} и сохраните его в файл `key.json`.
   1. {% include [configure-sg-manual](../../_includes/managed-kubernetes/security-groups/configure-sg-manual-lvl3.md) %}
 
@@ -43,7 +43,7 @@
 
   1. [Создайте кластер {{ managed-k8s-name }}](../../managed-kubernetes/operations/kubernetes-cluster/kubernetes-cluster-create.md#kubernetes-cluster-create) и [группу узлов](../../managed-kubernetes/operations/node-group/node-group-create.md). При создании кластера {{ managed-k8s-name }} укажите ранее созданные сервисные аккаунты для ресурсов и узлов и группы безопасности.
 
-  1. [Создайте лог-группу](../../logging/operations/create-group.md).
+  1. [Создайте лог-группу](../../logging/migration-to-monium.md).
 
 - {{ TF }} {#tf}
 
@@ -54,7 +54,7 @@
      В этом файле описаны:
      * [Сеть](../../vpc/concepts/network.md#network).
      * [Подсеть](../../vpc/concepts/network.md#subnet).
-     * [Лог-группа](../../logging/concepts/log-group.md) {{ cloud-logging-name }}.
+     * [Лог-группа](../../logging/migration-to-monium.md) {{ cloud-logging-name }}.
      * Кластер {{ managed-k8s-name }}.
      * Группа узлов {{ managed-k8s-name }}.
      * [Сервисный аккаунт](../../iam/concepts/users/service-accounts.md) для ресурсов и узлов {{ managed-k8s-name }}.
@@ -99,7 +99,7 @@
 
 - С помощью {{ marketplace-full-name }} {#marketplace}
 
-  Установите Fluent Bit согласно [инструкции](../../managed-kubernetes/operations/applications/fluentbit.md#marketplace-install). В настройках приложения укажите идентификатор [созданной ранее](#before-you-begin) лог-группы. Идентификатор лог-группы можно получить со [списком лог-групп в каталоге](../../logging/operations/list.md).
+  Установите Fluent Bit согласно [инструкции](../../managed-kubernetes/operations/applications/fluentbit.md#marketplace-install). В настройках приложения укажите идентификатор [созданной ранее](#before-you-begin) лог-группы. Идентификатор лог-группы можно получить со [списком лог-групп в каталоге](../../logging/migration-to-monium.md).
 
 
 - Вручную {#manual}
@@ -145,7 +145,7 @@
      ```
 
 
-     Идентификатор [лог-группы](../../logging/concepts/log-group.md) можно получить со [списком лог-групп в каталоге](../../logging/operations/list.md), идентификатор кластера — [со списком кластеров в каталоге](../../managed-kubernetes/operations/kubernetes-cluster/kubernetes-cluster-list.md#list).
+     Идентификатор [лог-группы](../../logging/migration-to-monium.md) можно получить со [списком лог-групп в каталоге](../../logging/migration-to-monium.md), идентификатор кластера — [со списком кластеров в каталоге](../../managed-kubernetes/operations/kubernetes-cluster/kubernetes-cluster-list.md#list).
 
      При необходимости укажите [дополнительные настройки](https://github.com/yandex-cloud/fluent-bit-plugin-yandex#configuration-parameters) Fluent Bit.
   1. Создайте объекты Fluent Bit:
@@ -257,7 +257,7 @@
         ```
 
 
-        Идентификатор [лог-группы](../../logging/concepts/log-group.md) можно получить со [списком лог-групп в каталоге](../../logging/operations/list.md).
+        Идентификатор [лог-группы](../../logging/migration-to-monium.md) можно получить со [списком лог-групп в каталоге](../../logging/migration-to-monium.md).
 
         При необходимости укажите [дополнительные настройки](https://github.com/yandex-cloud/fluent-bit-plugin-yandex#configuration-parameters) Fluent Bit.
 
@@ -284,7 +284,7 @@
 
 ## Проверьте результат {#check-result}
 
-[Проверьте передачу логов](../../logging/operations/read-logs.md) подов и сервисов {{ managed-k8s-name }} в лог-группу {{ cloud-logging-name }}.
+[Проверьте передачу логов](../../logging/migration-to-monium.md) подов и сервисов {{ managed-k8s-name }} в лог-группу {{ cloud-logging-name }}.
 
 ## Удалите созданные ресурсы {#clear-out}
 
@@ -298,7 +298,7 @@
   1. Если вы зарезервировали для кластера {{ managed-k8s-name }} статический [публичный IP-адрес](../../vpc/concepts/address.md#public-addresses), освободите и [удалите его](../../vpc/operations/address-delete.md).
   1. [Удалите созданные подсети](../../vpc/operations/subnet-delete.md) и [сети](../../vpc/operations/network-delete.md).
   1. [Удалите созданные сервисные аккаунты](../../iam/operations/sa/delete.md).
-  1. [Удалите лог-группу](../../logging/operations/delete-group.md).
+  1. [Удалите лог-группу](../../logging/migration-to-monium.md).
 
 - {{ TF }} {#tf}
 

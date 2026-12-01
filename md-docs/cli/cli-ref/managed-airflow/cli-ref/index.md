@@ -22,18 +22,6 @@ Aliases:
 
 
 
-- [yc managed-airflow change-freeze](change-freeze/index.md) — Manage change freezes.
-
-  - [yc managed-airflow change-freeze create](change-freeze/create.md) — Create a change freeze for the specified resource.
-
-  - [yc managed-airflow change-freeze get](change-freeze/get.md) — Show the specified change freeze.
-
-  - [yc managed-airflow change-freeze get-limits](change-freeze/get-limits.md) — Show change freeze limits for the specified resource.
-
-  - [yc managed-airflow change-freeze list](change-freeze/list.md) — List change freezes.
-
-  - [yc managed-airflow change-freeze terminate](change-freeze/terminate.md) — Terminate the specified change freeze.
-
 - [yc managed-airflow cluster](cluster/index.md) — Manage Airflow clusters.
 
   - [yc managed-airflow cluster add-access-binding](cluster/add-access-binding.md) — Add access binding for the specified Airflow cluster
@@ -60,7 +48,7 @@ Aliases:
 
   - [yc managed-airflow cluster update](cluster/update.md) — Update the specified Airflow cluster
 
-- [yc managed-airflow maintenance](maintenance/index.md) — Manage Airflow maintenance
+- [yc managed-airflow maintenance](maintenance/index.md) — Manage maintenances.
 
 
 

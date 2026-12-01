@@ -24,7 +24,7 @@
 | Yandex Cloud Video <code><b><small>Preview</small></b></code> | [gRPC](../video/api-ref/grpc/index.md)<br>[REST](../video/api-ref/index.md) |
 | Yandex Cloud DNS                     | [gRPC](../dns/api-ref/grpc/index.md)<br>[REST](../dns/api-ref/index.md) |
 | Yandex Cloud Functions                      | [Functions gRPC](../functions/functions/api-ref/grpc/index.md)<br>[Functions REST](../functions/functions/api-ref/index.md)<br>[Triggers gRPC](../functions/triggers/api-ref/grpc/index.md)<br>[Triggers REST](../functions/triggers/api-ref/index.md) |
-| Yandex Cloud Logging           | [gRPC](../logging/api-ref/grpc/index.md)<br>[REST](../logging/api-ref/index.md) |
+| Yandex Cloud Logging           | [gRPC](../logging/migration-to-monium.md)<br>[REST](../logging/migration-to-monium.md) |
 | Yandex Cloud Marketplace             | [gRPC](../marketplace/metering/api-ref/grpc/index.md)<br>[REST](../marketplace/api-ref/quickstart.md) |
 | Yandex Cloud Notification Service                     | [S3 REST](../notifications/api-ref/index.md) |
 | Yandex Identity Hub                     | [gRPC](../organization/api-ref/grpc/index.md)<br>[REST](../organization/api-ref/index.md) |
@@ -35,7 +35,6 @@
 | Yandex Data Streams                     | [REST](../data-streams/kinesisapi/api-ref.md) |
 | Yandex Data Transfer           | [gRPC](../data-transfer/api-ref/grpc/index.md)<br>[REST](../data-transfer/api-ref/index.md) |
 | Yandex Identity and Access Management                     | [gRPC](../iam/api-ref/grpc/index.md)<br>[REST](../iam/api-ref/index.md) |
-| Yandex IoT Core                     | [Devices gRPC](../iot-core/api-ref/grpc/index.md)<br>[Devices REST](../iot-core/api-ref/index.md)<br>[Broker gRPC](../iot-core/broker/api-ref/grpc/index.md)<br>[Broker REST](../iot-core/broker/api-ref/index.md) |
 | Yandex Key Management Service                     | [gRPC](../kms/api-ref/grpc/index.md)<br>[REST](../kms/api-ref/index.md) |
 | Yandex Lockbox  | [gRPC](../lockbox/api-ref/grpc/index.md)<br>[REST](../lockbox/api-ref/index.md) |
 | Yandex Managed Service for Apache Airflow™                     | [gRPC](../managed-airflow/api-ref/grpc/index.md)<br>[REST](../managed-airflow/api-ref/index.md) |
@@ -53,7 +52,7 @@
 | Yandex Managed Service for YDB                     | [gRPC](../ydb/api-ref/grpc/index.md)<br>[REST](../ydb/api-ref/index.md)<br>[Document API](../ydb/docapi/api-ref/index.md) |
 | Yandex Managed Service for YTsaurus                     | [gRPC](../managed-ytsaurus/api-ref/grpc/index.md)<br>[REST](../managed-ytsaurus/api-ref/index.md) |
 | Yandex Message Queue           | [REST](../message-queue/api-ref/index.md) |
-| Yandex Monitoring              | [gRPC](../monitoring/api-ref/api-ref-grpc/index.md)<br>[REST](../monitoring/api-ref/index.md) |
+| Yandex Monitoring              | [gRPC](../monium/api-ref/api-ref-grpc/index.md)<br>[REST](../monium/api-ref/index.md) |
 | Yandex Network Load Balancer   | [gRPC](../network-load-balancer/api-ref/grpc/index.md)<br>[REST](../network-load-balancer/api-ref/index.md) |
 | Yandex Object Storage              | [gRPC](../storage/api-ref/grpc/index.md)<br>[REST](../storage/api-ref/index.md)<br>[S3 REST](../storage/s3/index.md) |
 | Yandex Resource Manager                  | [gRPC](../resource-manager/api-ref/grpc/index.md)<br>[REST](../resource-manager/api-ref/index.md) |

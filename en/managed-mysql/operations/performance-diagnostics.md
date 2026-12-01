@@ -290,7 +290,7 @@ alternate:
 
 ### Available metrics {#metrics}
 
-This section lists metrics used to collect query statistics in [{{ monitoring-name }}](../../monitoring/).
+This section lists metrics used to collect query statistics in [{{ monitoring-name }}](../../monium/).
 
 Statistic metric | Unit | Description
 ----- | ----- | -----

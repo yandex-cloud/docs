@@ -1,7 +1,7 @@
 `parser`: Conversion rules which depend on the selected parser:
 
 * `audit_trails_v1_parser`: [{{ at-name }}](../../../../../audit-trails/) log parser.
-* `cloud_logging_parser`: [{{ cloud-logging-short-name }}](../../../../../logging/) log parser.
+* `cloud_logging_parser`: [{{ cloud-logging-short-name }}](../../../../../logging/migration-to-monium.md) log parser.
 * `json_parser` or `tskv_parser`: JSON and TSKV parsers, respectively.
 
    Both parsers use the same attributes to define parameters:

@@ -22,6 +22,9 @@ Syntax:
 
 #|
 ||Flag | Description ||
+|| `--cli-auto-prompt` | `string[="on"]`
+
+Enable interactive auto-prompt mode. Values: on, partial, off. Bare --cli-auto-prompt is equivalent to --cli-auto-prompt=on. ||
 || `--cloud-id` | `string`
 
 Set the ID of the cloud to use. ||
@@ -38,7 +41,7 @@ Set the ID of the folder to use. ||
 Set the name of the folder to use (will be resolved to id). ||
 || `--format` | `string`
 
-Set the output format: text (default), yaml, json, json-rest. ||
+Set the output format: text, yaml, json, table, summary \|\| summary[name, instance.id, instance.disks[0].size]. ||
 || `-h`, `--help` | Display help for the command. ||
 || `--impersonate-service-account-id` | `string`
 
@@ -47,16 +50,34 @@ Set the ID of the service account to impersonate. ||
 
 Query to select values from the response using jq syntax ||
 || `--no-browser` | Disable opening browser for authentication. ||
+|| `--no-cli-auto-prompt` | Disable interactive auto-prompt mode (overrides --cli-auto-prompt, env and profile). ||
+|| `--no-pager` | Do not pipe help output through a pager. ||
 || `--no-user-output` | Disable printing user intended output to stderr. ||
+|| `--pager` | `string`
+
+Set the custom pager. ||
+|| `--print-metadata` | Print operation metadata along with result. ||
 || `--profile` | `string`
 
-Set the custom configuration file. ||
+Set the custom profile. ||
+|| `--query` | `string`
+
+Query to select values from the response using jq syntax ||
+|| `--region` | `string`
+
+Set the region. ||
 || `--retry` | `int`
 
 Enable gRPC retries. By default, retries are enabled with maximum 5 attempts.
 Pass 0 to disable retries. Pass any negative value for infinite retries.
 Even infinite retries are capped with 2 minutes timeout. ||
+|| `--syntax` | `string`
+
+Choose syntax option. ||
+|| `--timeout` | `string`
+
+Set the timeout. ||
 || `--token` | `string`
 
-Set the OAuth token to use. ||
+Set the IAM token to use. ||
 |#

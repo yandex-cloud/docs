@@ -47,7 +47,7 @@ items:
         href: standard/audit-logs.md
       - name: Application protection
         href: standard/app-security.md
-      - name: Security {{ k8s }}
+      - name: '{{ k8s }} security'
         href: standard/kubernetes-security.md
       - name: Versions
         href: standard/versions.md
@@ -187,6 +187,8 @@ items:
             href: tutorials/single-sign-on/oidc-open-webui.md
           - name: Setting up SAML SSO in Selectel
             href: tutorials/single-sign-on/saml-selectel.md
+          - name: Configuring single sign-on in Selectel using OIDC
+            href: tutorials/single-sign-on/oidc-selectel.md
           - name: Setting up SAML SSO in Sentry
             href: tutorials/single-sign-on/saml-sentry.md
           - name: Setting up SAML SSO in SonarQube
@@ -457,7 +459,7 @@ items:
                 href: >-
                   tutorials/kubernetes-security/nlb-with-target-resource-k8s/terraform.md
           - name: >-
-              Transferring a {{ managed-k8s-name }} cluster's logs to {{
+              Transferring {{ managed-k8s-name }} cluster logs to {{
               cloud-logging-name }}
             href: tutorials/kubernetes-security/k8s-fluent-bit-logging.md
       - name: >-

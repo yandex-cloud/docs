@@ -16,7 +16,7 @@ alternate:
 {% include [note-monitoring-auto-units](../../_includes/mdb/note-monitoring-auto-units.md) %}
 
 
-Вы можете [настроить алерты](#monitoring-integration) в сервисе {{ monitoring-full-name }} для получения уведомлений о сбоях в работе БД. В {{ monitoring-full-name }} используются два порога срабатывания алерта: `{{ ui-key.yacloud_monitoring.alert.status_warn }}` и `{{ ui-key.yacloud_monitoring.alert.status_alarm }}`. При превышении заданного порога вы получите оповещения через настроенные [каналы уведомлений](../../monitoring/concepts/alerting/notification-channel.md).
+Вы можете [настроить алерты](#monitoring-integration) в сервисе {{ monitoring-full-name }} для получения уведомлений о сбоях в работе БД. В {{ monitoring-full-name }} используются два порога срабатывания алерта: `{{ ui-key.yacloud_monitoring.alert.status_warn }}` и `{{ ui-key.yacloud_monitoring.alert.status_alarm }}`. При превышении заданного порога вы получите оповещения через настроенные [каналы уведомлений](../../monium/concepts/alerting/notification-channel.md).
 
 
 ## Просмотр графиков мониторинга {#monitoring-database}
@@ -34,8 +34,8 @@ alternate:
 
 Чтобы настроить алерты показателей состояния базы данных:
 
-1. [Создайте алерт](../../monitoring/operations/alert/create-alert.md).
+1. [Создайте алерт](../../monium/operations/alert/create-alert.md).
 1. Добавьте метрику состояния.
 1. Задайте в параметрах алерта значения порогов для оповещения.
 
-Подробнее о метриках состояния {{ ydb-name }} смотрите в [справочнике метрик](../../monitoring/metrics-ref/ydb-ref.md).
+Подробнее о метриках состояния {{ ydb-name }} смотрите в [справочнике метрик](../../monium/metrics-ref/ydb-ref.md).

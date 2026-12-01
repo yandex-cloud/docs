@@ -840,15 +840,15 @@ Yandex Cloud предоставляет провайдер, набор моду�
 
  - [mdb_postgresql_user](resources/mdb_postgresql_user.md)
 
- - [mdb_sharded_postgresql_cluster](resources/mdb_sharded_postgresql_cluster.md)
-
- - [mdb_sharded_postgresql_cluster_iam_binding](resources/mdb_sharded_postgresql_cluster_iam_binding.md)
-
 #### Managed Service for SPQR
 
 ##### Resources
 
+ - [mdb_sharded_postgresql_cluster](resources/mdb_sharded_postgresql_cluster.md)
+
  - [mdb_sharded_postgresql_cluster_change_freeze](resources/mdb_sharded_postgresql_cluster_change_freeze.md)
+
+ - [mdb_sharded_postgresql_cluster_iam_binding](resources/mdb_sharded_postgresql_cluster_iam_binding.md)
 
  - [mdb_sharded_postgresql_database](resources/mdb_sharded_postgresql_database.md)
 

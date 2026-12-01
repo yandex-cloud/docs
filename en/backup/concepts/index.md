@@ -43,7 +43,7 @@ To enable backups for a resource, you first need to have it connected and config
 
 Once you have connected your resource to {{ backup-name }} and configured it, you also need to link the resource to a [backup policy](policy.md), i.e., a {{ backup-name }} resource. The policy includes settings for creating and storing backups. You can link your resources to default policies or create custom policies.
 
-{{ backup-name }} automatically supplies the [metrics](../metrics.md) on the number of backed up resources and storage space used for backups to [{{ monitoring-full-name }}](../../monitoring/index.yaml).
+{{ backup-name }} automatically supplies the [metrics](../metrics.md) on the number of backed up resources and storage space used for backups to [{{ monitoring-full-name }}](../../monium/index.yaml).
 
 The service has two types of restrictions: [quotas and limits](limits.md).
 

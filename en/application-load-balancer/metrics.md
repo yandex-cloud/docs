@@ -9,7 +9,7 @@ alternate:
 
 # {{ monitoring-full-name }} metric reference
 
-This section describes {{ alb-name }} metrics exported to [{{ monitoring-name }}](../monitoring/).
+This section describes {{ alb-name }} metrics exported to [{{ monitoring-name }}](../monium/).
 
 {% include [alb](../_includes/monitoring/metrics-ref/alb.md) %}
 

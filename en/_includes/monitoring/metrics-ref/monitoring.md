@@ -1,6 +1,6 @@
 The `name` label contains the metric name.
 
-All [{{ monitoring-name }}](../../../monitoring/) metrics share the `service=monitoring` label. Metrics may come from the {{ monitoring-short-name }} API or the {{ managed-prometheus-name }} API.
+All [{{ monitoring-name }}](../../../monium/) metrics share the `service=monitoring` label. Metrics may come from the {{ monitoring-short-name }} API or the {{ managed-prometheus-name }} API.
 
 ## {{ monitoring-short-name }} API
 

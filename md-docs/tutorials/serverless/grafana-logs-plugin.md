@@ -34,7 +34,7 @@
 
 ### Необходимые платные ресурсы {#paid-resources}
 
-В стоимость ресурсов входит плата за запись и хранение логов в лог-группе ([тарифы Yandex Cloud Logging](../../logging/pricing.md)).
+В стоимость ресурсов входит плата за запись и хранение логов в лог-группе ([тарифы Yandex Cloud Logging](../../logging/migration-to-monium.md)).
 
 ## Установите плагин {#install-plugin}
 
@@ -425,7 +425,7 @@
 
 - API {#api}
 
-  Чтобы создать лог-группу, воспользуйтесь методом REST API [create](../../logging/api-ref/LogGroup/create.md) для ресурса [LogGroup](../../logging/api-ref/LogGroup/index.md) или вызовом gRPC API [LogGroupService/Create](../../logging/api-ref/grpc/LogGroup/create.md).
+  Чтобы создать лог-группу, воспользуйтесь методом REST API [create](../../logging/migration-to-monium.md) для ресурса [LogGroup](../../logging/migration-to-monium.md) или вызовом gRPC API [LogGroupService/Create](../../logging/migration-to-monium.md).
 
 {% endlist %}
 
@@ -478,7 +478,7 @@
 
 - API {#api}
 
-  Чтобы добавить записи в лог-группу, воспользуйтесь вызовом gRPC API [LogIngestionService/Write](../../logging/api-ref/grpc/LogIngestion/write.md).
+  Чтобы добавить записи в лог-группу, воспользуйтесь вызовом gRPC API [LogIngestionService/Write](../../logging/migration-to-monium.md).
 
 {% endlist %}
 
@@ -506,11 +506,11 @@
 1. В редакторе запросов для источника:
 
    1. В поле **Group** выберите идентификатор лог-группы `grafana-plugin`.
-   1. В поле **Filter query** введите запрос на [языке фильтрующих выражений](../../logging/concepts/filter.md).
+   1. В поле **Filter query** введите запрос на [языке фильтрующих выражений](../../logging/migration-to-monium.md).
    1. В правом верхнем углу нажмите кнопку **Run query**.
 
       В блоке **Logs volume** отобразится гистограмма с записями из лог-группы.
 
 ## Как удалить созданные ресурсы {#clear-out}
 
-Чтобы перестать платить за созданные ресурсы, [удалите лог-группу](../../logging/operations/delete-group.md).
+Чтобы перестать платить за созданные ресурсы, [удалите лог-группу](../../logging/migration-to-monium.md).

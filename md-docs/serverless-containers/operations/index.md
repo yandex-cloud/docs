@@ -68,8 +68,6 @@
 * [Создать триггер для Object Storage](os-trigger-create.md)
 * [Создать триггер для Container Registry](cr-trigger-create.md)
 * [Создать триггер для Cloud Logging](cloud-logging-trigger-create.md)
-* [Создать триггер для Yandex IoT Core (устройство)](iot-core-trigger-create.md)
-* [Создать триггер для Yandex IoT Core (брокер)](iot-core-trigger-broker-create.md)
 * [Создать триггер для бюджетов](budget-trigger-create.md)
 * [Создать триггер для Data Streams](data-streams-trigger-create.md)
 * [Создать триггер для почты](mail-trigger-create.md)

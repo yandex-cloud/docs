@@ -1,0 +1,5 @@
+If there is a value in the `shadowExpire` field (`posixAccount` class) on the external directory side for a user account, the agent will synchronize this value with the **{{ ui-key.yacloud_org.organization.userpools.UserForm.field_expires-at_2bdWC }}** (`expires_at`) field in the local {{ org-full-name }} user's settings. Once the time [set](*shadow_expire_format) in this field is reached, the local {{ org-full-name }} user will be automatically [deactivated](../../../organization/operations/user-pools/deactivate-user.md).
+
+In this case, to reactivate the user, update or delete the `shadowExpire` field value for the user’s account on the external directory side.
+
+[*shadow_expire_format]: The `shadowExpire` value is specified as an integer representing the number of days since January 1, 1970. The account expires at the end of that day ([UTC](https://en.wikipedia.org/wiki/Coordinated_Universal_Time)). If the value is negative or omitted, the account has no expiration date.

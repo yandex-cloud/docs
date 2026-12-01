@@ -281,6 +281,8 @@ Thumbor удобно использовать для подготовки изо
       cdn CNAME {{ cname-example-yc }}.
       ```
 
+{% include [configuration-validation-note](../../_includes/cdn/configuration-validation-note.md) %}
+
 ## Проверьте результат {#check-result}
 
 Откройте ваш сайт по URL:

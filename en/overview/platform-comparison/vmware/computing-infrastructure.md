@@ -160,7 +160,7 @@ The table below shows VM placement by NUMA topology for different platforms:
 || _VMware Tools_ is a set of synthetic device drivers and guest OS services. Integration components, by polling the VMware Tools services on the ESXi host side, allow you to get guest OS data such as a hostname, network adapter IP addresses, and OS state. VMware Tools also allow you to use _PowerCLI_ (PowerShell modules that support VMware products) on the virtualization administrator side to copy files to VMs and run commands on the guest OS side with the admin password and without connecting to the guest via SSH or RDP. 
 | In {{ yandex-cloud }}, integration components are optional. There is no centralized package with ICs. To work with external cloud services, you can use the following guest tools:
 
-  * [{{ unified-agent-full-name }}](../../../monitoring/concepts/data-collection/unified-agent/index.md): Delivering guest OS metrics to {{ monitoring-full-name }}.
+  * [{{ unified-agent-full-name }}](../../../monium/concepts/data-collection/unified-agent/index.md): Delivering guest OS metrics to {{ monitoring-full-name }}.
   * [Agent for resetting Windows administrator password](../../../compute/operations/vm-guest-agent/install.md).
   * [Yandex Cloud Backup Agent](../../../backup/operations/connect-vm-linux.md): {{ backup-name }} agent which ensures backup consistency.
   * [OSLogin](../../../organization/concepts/os-login.md): Agent for SSH access for IAM users. ||

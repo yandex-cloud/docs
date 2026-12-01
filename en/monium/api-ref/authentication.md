@@ -9,7 +9,7 @@ alternate:
 
 # Authentication with the {{ yandex-cloud }} API
 
-To work via the API, you can use an [IAM token](../../iam/concepts/authorization/iam-token.md) or an [API key](../../iam/concepts/authorization/api-key.md). You can use any of these authentication methods to work with [{{ prometheus-name }}](../../monitoring/operations/prometheus/index.md).
+To work via the API, you can use an [IAM token](../../iam/concepts/authorization/iam-token.md) or an [API key](../../iam/concepts/authorization/api-key.md). You can use any of these authentication methods to work with [{{ prometheus-name }}](../../monium/operations/prometheus/index.md).
 
 ## IAM token {#iam-token}
 

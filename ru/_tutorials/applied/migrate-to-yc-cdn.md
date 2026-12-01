@@ -414,6 +414,8 @@
 
 {% endlist %}
 
+{% include [configuration-validation-note](../../_includes/cdn/configuration-validation-note.md) %}
+
 Обновление настроек CDN-ресурса может занять до 15 минут, после чего ваш новый CDN-ресурс станет доступен по обоим доменным именам: `cdn-new.example.com` и `cdn.example.com`.
 
 #### Полезные ссылки {#see-also}

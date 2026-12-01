@@ -17,7 +17,7 @@
 
 {% endnote %}
 
-Если вам не нужно хранение журналов работы Cloud Functions, Yandex API Gateway и Serverless Containers в вашем облаке, вы можете [установить минимальный срок хранения записей в 1 час](../../../logging/operations/retention-period.md).
+Если вам не нужно хранение журналов работы Cloud Functions, Yandex API Gateway и Serverless Containers в вашем облаке, вы можете [установить минимальный срок хранения записей в 1 час](../../../logging/migration-to-monium.md).
 
 Для этого выполните следующую команду в YC CLI:
 
@@ -26,4 +26,4 @@ yc logging group update --name=<имя группы> --retention-period=1h
 ```
 Установить и настроить CLI можно по этой [инструкции](../../../cli/quickstart.md).
 
-С тарификацией Cloud Logging можно ознакомиться на этой [странице](../../../logging/pricing.md).
+С тарификацией Cloud Logging можно ознакомиться на этой [странице](../../../logging/migration-to-monium.md).

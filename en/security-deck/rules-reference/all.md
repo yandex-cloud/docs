@@ -240,3 +240,35 @@ Rules for collecting Kubernetes node inventory data.
 
 {% include [inventory.users](../../_security-deck-rules/rules/kspm/inventory.users.md) %}
 
+Kubernetes role-based access control rules.
+
+{% include [admission.rbac-binding-all-authenticated](../../_security-deck-rules/rules/kspm/admission.rbac-binding-all-authenticated.md) %}
+
+{% include [admission.rbac-binding-all-serviceaccounts](../../_security-deck-rules/rules/kspm/admission.rbac-binding-all-serviceaccounts.md) %}
+
+{% include [admission.rbac-binding-clusteradmin](../../_security-deck-rules/rules/kspm/admission.rbac-binding-clusteradmin.md) %}
+
+{% include [admission.rbac-binding-unauthenticated](../../_security-deck-rules/rules/kspm/admission.rbac-binding-unauthenticated.md) %}
+
+{% include [admission.rbac-role-admission-control](../../_security-deck-rules/rules/kspm/admission.rbac-role-admission-control.md) %}
+
+{% include [admission.rbac-role-escalation-verbs](../../_security-deck-rules/rules/kspm/admission.rbac-role-escalation-verbs.md) %}
+
+{% include [admission.rbac-role-impersonation](../../_security-deck-rules/rules/kspm/admission.rbac-role-impersonation.md) %}
+
+{% include [admission.rbac-role-nodesproxy](../../_security-deck-rules/rules/kspm/admission.rbac-role-nodesproxy.md) %}
+
+{% include [admission.rbac-role-pod-attach](../../_security-deck-rules/rules/kspm/admission.rbac-role-pod-attach.md) %}
+
+{% include [admission.rbac-role-pod-ephemeralcontainers](../../_security-deck-rules/rules/kspm/admission.rbac-role-pod-ephemeralcontainers.md) %}
+
+{% include [admission.rbac-role-pod-exec](../../_security-deck-rules/rules/kspm/admission.rbac-role-pod-exec.md) %}
+
+{% include [admission.rbac-role-secret-verbs](../../_security-deck-rules/rules/kspm/admission.rbac-role-secret-verbs.md) %}
+
+{% include [admission.rbac-role-serviceaccount-token](../../_security-deck-rules/rules/kspm/admission.rbac-role-serviceaccount-token.md) %}
+
+{% include [admission.rbac-role-wildcard-resources](../../_security-deck-rules/rules/kspm/admission.rbac-role-wildcard-resources.md) %}
+
+{% include [admission.rbac-role-wildcard-verbs](../../_security-deck-rules/rules/kspm/admission.rbac-role-wildcard-verbs.md) %}
+

@@ -38,8 +38,8 @@ alternate:
 
 1. В [консоли управления]({{ link-console-main }}) выберите каталог.
 1. [Перейдите]({{ link-monitoring }}) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_monitoring }}**.
-1. [Создайте канал уведомлений](../../monitoring/operations/alert/create-channel.md).
-1. [Создайте алерт](../../monitoring/operations/alert/create-alert.md) со следующими параметрами:
+1. [Создайте канал уведомлений](../../monium/operations/alert/create-channel.md).
+1. [Создайте алерт](../../monium/operations/alert/create-alert.md) со следующими параметрами:
 
    * Выражение для метрики — `disk.used_bytes / disk.total_bytes * 100`.
 
@@ -50,7 +50,7 @@ alternate:
       * **{{ ui-key.yacloud_monitoring.alert.status_warn }}** — `90` (90 % от размера хранилища).
       * **{{ ui-key.yacloud_monitoring.alert.status_alarm }}** — `95` (95 % от размера хранилища).
       * **{{ ui-key.yacloud_monitoring.alert.label_evaluation-window }}** — период, за который будет вычисляться значение метрики.
-      * **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.time-shift }}** — предпочтительный сдвиг по времени назад в секундах. Позволяет исключить некорректные срабатывания алерта с несколькими метриками, которые собираются с разным интервалом. Подробнее о задержке вычисления в [документации {{ monitoring-full-name }}](../../monitoring/concepts/alerting/alert.md#evaluation-delay).
+      * **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.time-shift }}** — предпочтительный сдвиг по времени назад в секундах. Позволяет исключить некорректные срабатывания алерта с несколькими метриками, которые собираются с разным интервалом. Подробнее о задержке вычисления в [документации {{ monitoring-full-name }}](../../monium/concepts/alerting/alert.md#evaluation-delay).
 
    * **Уведомления** — добавьте созданный ранее канал уведомлений.
 

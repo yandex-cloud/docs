@@ -180,6 +180,8 @@ items:
             href: concepts/standard-compliance/inventory-k8s-rules.md
           - name: Стандарт безопасности ИИ-систем в {{ yandex-cloud }}
             href: concepts/standard-compliance/aispm.md
+          - name: Правила ролевой модели управления доступом в {{ k8s }}
+            href: concepts/standard-compliance/kspm-rbac-rules.md
       - name: Контроль данных ({{ dspm-name }})
         href: concepts/dspm.md
       - name: Контроль {{ k8s }}® ({{ kspm-name }})

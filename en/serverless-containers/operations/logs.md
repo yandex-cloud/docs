@@ -46,4 +46,4 @@ All times in the log are [UTC](https://en.wikipedia.org/wiki/Coordinated_Univers
 
 {% endlist %}
 
-To learn more about working with logs, see [this {{ cloud-logging-full-name }} article](../../logging/).
+To learn more about working with logs, see [this {{ cloud-logging-full-name }} article](../../logging/migration-to-monium.md).

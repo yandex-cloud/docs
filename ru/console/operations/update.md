@@ -60,7 +60,7 @@ alternate:
 
    * **{{ ui-key.yacloud_components.settings.label_tech-name }}** — про автоматическую установку обновлений и исправлений в ресурсах, а также про иное сервисное обслуживание.
    * **{{ ui-key.yacloud_components.settings.label_security-name }}** — про обнаруженные уязвимости и их устранение.
-   * **{{ ui-key.yacloud_components.settings.label_alerting-name }}** — про сработавшие [алерты](../../monitoring/concepts/alerting.md), если вы настроили их в сервисе {{ monitoring-full-name }}. Например, вы можете [создать алерт](../../managed-postgresql/operations/storage-space.md#set-alert), который уведомляет о переполнении диска в кластере {{ mpg-full-name }}.
+   * **{{ ui-key.yacloud_components.settings.label_alerting-name }}** — про сработавшие [алерты](../../monium/concepts/alerting.md), если вы настроили их в сервисе {{ monitoring-full-name }}. Например, вы можете [создать алерт](../../managed-postgresql/operations/storage-space.md#set-alert), который уведомляет о переполнении диска в кластере {{ mpg-full-name }}.
    * **{{ ui-key.yacloud_components.settings.label_billing-name }}** — про оплату, пробный период, статус платежного аккаунта и др.
    * **Новости и предложения** — про новые сервисы, скидки, специальные предложения и др.
    * **{{ ui-key.yacloud_components.settings.label_event-name }}** — про очные мероприятия и вебинары {{ yandex-cloud }}.

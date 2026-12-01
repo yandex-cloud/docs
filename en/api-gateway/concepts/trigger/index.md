@@ -23,7 +23,6 @@ The following types of triggers are available in {{ api-gw-full-name }}:
 * [Trigger for {{ objstorage-name }}](os-trigger.md)
 * [Trigger for {{ container-registry-name }}](cr-trigger.md)
 * [Trigger for {{ cloud-logging-name }}](cloud-logging-trigger.md)
-* [Trigger for {{ iot-name }}](iot-core-trigger.md)
 * [Trigger for budgets](budget-trigger.md)
 * [Trigger for {{ yds-name }}](data-streams-trigger.md)
 * [Email trigger](mail-trigger.md)

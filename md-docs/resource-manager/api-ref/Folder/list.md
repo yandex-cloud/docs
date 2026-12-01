@@ -19,7 +19,7 @@ GET https://resource-manager.api.cloud.yandex.net/resource-manager/v1/folders
 Required field. ID of the cloud to list folders in.
 To get the cloud ID, use a [yandex.cloud.resourcemanager.v1.CloudService.List](../Cloud/list.md#List) request.
 
-The maximum string length in characters is 50. ||
+The maximum string length in characters is 50. Value must match the regular expression ` [a-z][-_0-9a-zA-Z.]* `. ||
 || pageSize | **string** (int64)
 
 The maximum number of results per page to return. If the number of available

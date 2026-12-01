@@ -28,8 +28,8 @@ alternate:
 
     * [managed-trino.editor](security.md#managed-trino-editor) — чтобы создать кластер;
     * [{{ roles-vpc-user }}](../vpc/security/index.md#vpc-user) — чтобы работать с [сетью](../vpc/concepts/network.md#network) кластера;
-    * [{{ roles-logging-reader }}](../logging/security/index.md#logging-reader) — чтобы просматривать логи кластера;
-    * [logging.editor](../logging/security/index.md#logging-editor) — чтобы управлять настройками логирования кластера;
+    * [{{ roles-logging-reader }}](../logging/migration-to-monium.md) — чтобы просматривать логи кластера;
+    * [logging.editor](../logging/migration-to-monium.md) — чтобы управлять настройками логирования кластера;
     * [iam.serviceAccounts.user](../iam/security/index.md#iam-serviceAccounts-user) — чтобы привязать сервисный аккаунт к кластеру.
 
     {% include [note-managing-roles](../_includes/mdb/note-managing-roles.md) %}
@@ -77,7 +77,7 @@ alternate:
         1. Включите настройку **{{ ui-key.yacloud.logging.field_logging }}**.
         1. Выберите место записи логов:
             * **{{ ui-key.yacloud.common.folder }}** — выберите каталог из списка.
-            * **{{ ui-key.yacloud.logging.label_group }}** — выберите [лог-группу](../logging/concepts/log-group.md) из списка или создайте новую.
+            * **{{ ui-key.yacloud.logging.label_group }}** — выберите [лог-группу](../logging/migration-to-monium.md) из списка или создайте новую.
         1. Выберите **{{ ui-key.yacloud.logging.label_minlevel }}** из списка.
 
     1. Нажмите кнопку **{{ ui-key.yacloud.common.create }}**.

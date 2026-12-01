@@ -9,6 +9,6 @@ alternate:
 
 # {{ monitoring-full-name }} metric reference
 
-This section describes {{ vpc-short-name }} metrics exported to [{{ monitoring-name }}](../monitoring/).
+This section describes {{ vpc-short-name }} metrics exported to [{{ monitoring-name }}](../monium/).
 
 {% include [vpc](../_includes/monitoring/metrics-ref/vpc.md) %}

@@ -471,7 +471,7 @@ kubectl get nodes -o custom-columns="NAME:.metadata.name,CAPACITY_EPHEM:.status.
 
 #### Можно ли использовать сервис Yandex Cloud Logging для просмотра логов? {#master-logging}
 
-Да, для этого настройте отправку логов в [Cloud Logging](../../logging/index.md) при [создании](../operations/kubernetes-cluster/kubernetes-cluster-create.md) или [изменении](../operations/kubernetes-cluster/kubernetes-cluster-update.md) [кластера Managed Service for Kubernetes](../concepts/index.md#kubernetes-cluster). Настройка доступна только в CLI, Terraform и API.
+Да, для этого настройте отправку логов в [Cloud Logging](../../logging/migration-to-monium.md) при [создании](../operations/kubernetes-cluster/kubernetes-cluster-create.md) или [изменении](../operations/kubernetes-cluster/kubernetes-cluster-update.md) [кластера Managed Service for Kubernetes](../concepts/index.md#kubernetes-cluster). Настройка доступна только в CLI, Terraform и API.
 
 ## Решение проблем {#troubleshooting}
 

@@ -55,4 +55,4 @@
 
 {% endlist %}
 
-Подробнее о работе с логами в [документации Yandex Cloud Logging](../../logging/index.md).
+Подробнее о работе с логами в [документации Yandex Cloud Logging](../../logging/migration-to-monium.md).

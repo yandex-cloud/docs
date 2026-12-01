@@ -6,7 +6,7 @@ alternate:
 ---
 # Триггер для {{ cloud-logging-name }}, который вызывает функцию {{ sf-name }}
 
-[Триггер](../trigger/) для {{ cloud-logging-name }} запускает [функцию](../function.md) {{ sf-name }}, когда в [лог-группу](../../../logging/concepts/log-group.md) добавляют записи.
+[Триггер](../trigger/) для {{ cloud-logging-name }} запускает [функцию](../function.md) {{ sf-name }}, когда в [лог-группу](../../../logging/migration-to-monium.md) добавляют записи.
 
 Триггеру для {{ cloud-logging-name }} необходим [сервисный аккаунт](../../../iam/concepts/users/service-accounts.md) для чтения из лог-группы и вызова функции.
 

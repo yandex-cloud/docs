@@ -19,7 +19,7 @@
     * [`organization-manager.groups.externalCreator`](../../security/index.md#organization-manager-groups-externalCreator);
     * [`organization-manager.groups.externalConverter`](../../security/index.md#organization-manager-groups-externalConverter).
     
-    Если вы планируете выгружать логи работы агента синхронизации в [лог-группу](../../../logging/concepts/log-group.md) Yandex Cloud Logging, дополнительно назначьте сервисному аккаунту [роль](../../../logging/security/index.md#logging-writer) `logging.writer` на соответствующую лог-группу или [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder), в котором она расположена.
+    Если вы планируете выгружать логи работы агента синхронизации в [лог-группу](../../../logging/migration-to-monium.md) Yandex Cloud Logging, дополнительно назначьте сервисному аккаунту [роль](../../../logging/migration-to-monium.md) `logging.writer` на соответствующую лог-группу или [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder), в котором она расположена.
 1. (Опционально) [Создайте](../../../iam/operations/authentication/manage-authorized-keys.md#create-authorized-key) и сохраните [авторизованный ключ](../../../iam/concepts/authorization/key.md) для вашего [сервисного аккаунта](../../../iam/concepts/users/service-accounts.md).
 
     {% note warning %}
@@ -1250,13 +1250,13 @@
     * `maxbackups` — максимальное количество файлов с логами, которые агент будет хранить. При превышении максимального количества файлов наиболее старый файл будет удален.
 
     Необязательный параметр. Если настройки в разделе `file` не заданы, события не будут сохраняться в файлы.
-* `cloud_logger` — настройки сохранения логов в [лог-группу](../../../logging/concepts/log-group.md) Yandex Cloud Logging:
+* `cloud_logger` — настройки сохранения логов в [лог-группу](../../../logging/migration-to-monium.md) Yandex Cloud Logging:
 
     * `log_group_id` — идентификатор лог-группы, в которую будут выгружаться логи работы агента синхронизации.
 
     Необязательный параметр. Если настройки в разделе `cloud_logger` не заданы, события не будут выгружаться в лог-группу.
 
-    Чтобы выгружать логи работы агента синхронизации в лог-группу, дополнительно назначьте сервисному аккаунту [роль](../../../logging/security/index.md#logging-writer) `logging.writer` на соответствующую лог-группу или [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder), в котором она расположена.
+    Чтобы выгружать логи работы агента синхронизации в лог-группу, дополнительно назначьте сервисному аккаунту [роль](../../../logging/migration-to-monium.md) `logging.writer` на соответствующую лог-группу или [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder), в котором она расположена.
 
 {% note info %}
 

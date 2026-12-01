@@ -5,8 +5,6 @@
 
 * `metrika` — разрешить [импорт данных из AppMetrika в кластер](https://yandex.ru/support/metrica/{{ lang }}/uploading-data/cloud): `true` или `false`. Значение по умолчанию — `false`.
 
-* `serverless` — разрешить доступ к кластеру из сервиса [{{ sf-full-name }}](../../../../functions/concepts/index.md): `true` или `false`. Значение по умолчанию — `false`. Подробнее о настройке доступа в документации [{{ sf-name }}](../../../../functions/operations/database-connection.md).
-
 * `data_transfer` — разрешить доступ к кластеру из сервиса [{{ data-transfer-full-name }}](../../../../data-transfer/concepts/index.md) в Serverless-режиме: `true` или `false`. Значение по умолчанию — `false`.
 
     Это позволит через специальную сеть подключаться к {{ data-transfer-full-name }}, запущенному в {{ k8s }}. В результате будут быстрее выполняться, например, запуск и деактивация трансфера.

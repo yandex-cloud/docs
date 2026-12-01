@@ -9,7 +9,7 @@ alternate:
 
 # Viewing {{ maf-name }} cluster logs
 
-Cluster logs are stored in the {{ cloud-logging-full-name }} [log group](../../logging/concepts/log-group.md) specified in the cluster settings. You can change the log group parameters, including [log retention period](../../logging/operations/retention-period.md).
+Cluster logs are stored in the {{ cloud-logging-full-name }} [log group](../../logging/migration-to-monium.md) specified in the cluster settings. You can change the log group parameters, including [log retention period](../../logging/migration-to-monium.md).
 
 ## Getting a cluster log {#get-log}
 

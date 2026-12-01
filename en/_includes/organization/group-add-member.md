@@ -1,3 +1,5 @@
+To add members to a [group](../../organization/concepts/groups.md), you must have the `organization-manager.groups.memberAdmin` _minimum_ [role](../../organization/security/index.md#organization-manager-groups-memberAdmin) [assigned for that group](../../organization/operations/access-manage-group.md) or [organization](../../organization/concepts/organization.md).
+
 {% list tabs group=instructions %}
 
 - {{ cloud-center }} UI {#cloud-center}

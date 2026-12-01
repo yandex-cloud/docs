@@ -2,7 +2,7 @@
 
 # yandex_iot_core_device (Resource)
 
-Allows management of [Yandex Cloud IoT Device](../../iot-core/quickstart.md).
+Allows management of [Yandex Cloud IoT Device](../../iot-core/sunset.md).
 
 ## Example usage
 

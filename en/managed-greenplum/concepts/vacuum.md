@@ -74,7 +74,7 @@ Interrupting the `VACUUM FULL` operation can damage the folder on the segment.
 
 ## Table and index state monitoring {#monitoring}
 
-You can view the system folder bloat statistics and the custom table vacuuming statistics in the [management console]({{ link-console-main }}), the **{{ ui-key.yacloud.mdb.cluster.switch_monitoring }}** tab of the cluster management page, or in [{{ monitoring-full-name }}](../../monitoring/concepts/index.md), on charts under **Background activities**.
+You can view the system folder bloat statistics and the custom table vacuuming statistics in the [management console]({{ link-console-main }}), the **{{ ui-key.yacloud.mdb.cluster.switch_monitoring }}** tab of the cluster management page, or in [{{ monitoring-full-name }}](../../monium/overview.md), on charts under **Background activities**.
 
 [Learn more about monitoring the {{ mgp-name }}](../operations/monitoring.md#monitoring-cluster) cluster state.
 

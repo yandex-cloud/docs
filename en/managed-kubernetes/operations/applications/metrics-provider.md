@@ -6,7 +6,7 @@ alternate:
 ---
 # Installing {{ MP }}
 
-{{ MP }} transmits metrics of [{{ managed-k8s-name }} cluster](../../concepts/index.md#kubernetes-cluster) objects to monitoring systems and [automatic scaling systems](../../concepts/autoscale.md). You can also transmit metrics in the opposite direction. For example, cluster objects can receive metrics from [{{ monitoring-full-name }}](../../../monitoring/concepts/index.md).
+{{ MP }} transmits metrics of [{{ managed-k8s-name }} cluster](../../concepts/index.md#kubernetes-cluster) objects to monitoring systems and [automatic scaling systems](../../concepts/autoscale.md). You can also transmit metrics in the opposite direction. For example, cluster objects can receive metrics from [{{ monitoring-full-name }}](../../../monium/overview.md).
 
 The provider converts a request to collect external metrics from a {{ managed-k8s-name }} cluster object into the required {{ monitoring-name }} format, and also performs the reverse conversion: from {{ monitoring-name }} to the cluster object.
 
@@ -41,8 +41,8 @@ The provider converts a request to collect external metrics from a {{ managed-k8
    * **Application name**: Specify the application name.
    * **Folder ID**: Specify the [ID of the folder](../../../resource-manager/concepts/resources-hierarchy.md#folder) where {{ MP }} will run.
    * **Time window**: Specify the time window to collect metrics over (in `DdHhMmSs` format, e.g., `5d10h30m20s`).
-   * **Disable downsampling**: Select this option not to use a data [downsampling function](../../../monitoring/concepts/decimation.md). This is an optional setting.
-   * **Aggregation function**: Select the data [aggregation function](../../../monitoring/concepts/querying.md#combine-functions). This is an optional setting. The default value is `AVG`.
+   * **Disable downsampling**: Select this option not to use a data [downsampling function](../../../monium/concepts/querying.md#aggregation-on-read). This is an optional setting.
+   * **Aggregation function**: Select the data [aggregation function](../../../monium/concepts/querying-functions.md#combine-functions). This is an optional setting. The default value is `AVG`.
    * **Data filling**: Optionally, configure filling in missing data:
      * `NULL`: Returns `null` as the metric value, and `timestamp` as the timestamp value. This is a default value.
      * `NONE`: Returns no values.
@@ -52,7 +52,7 @@ The provider converts a request to collect external metrics from a {{ managed-k8
 
      {% note info %}
 
-     Select either **Maximum number of points** or **Downsampling time window**. Leave these fields blank not to use either setting. For more information, see [this API guide](../../../monitoring/api-ref/MetricsData/read.md).
+     Select either **Maximum number of points** or **Downsampling time window**. Leave these fields blank not to use either setting. For more information, see [this API guide](../../../monium/api-ref/MetricsData/read.md).
 
      {% endnote %}
 
@@ -101,7 +101,7 @@ The provider converts a request to collect external metrics from a {{ managed-k8
    * `yandexMetrics.token.serviceAccountJson`: Path to the file with the authorized key of the service account with the `monitoring.viewer` role.
 
    Downsampling parameters. For the provider to work, you need to select at least one of the parameters below:
-   * `yandexMetrics.downsampling.gridAggregation`: Data [aggregation function](../../../monitoring/concepts/querying.md#combine-functions). The default value is `AVG`.
+   * `yandexMetrics.downsampling.gridAggregation`: Data [aggregation function](../../../monium/concepts/querying-functions.md#combine-functions). The default value is `AVG`.
    * `yandexMetrics.downsampling.gapFilling`: Settings for filling in missing data:
      * `NULL`: Returns `null` as the metric value, and `timestamp` as the timestamp value.
      * `NONE`: Returns no values.
@@ -112,7 +112,7 @@ The provider converts a request to collect external metrics from a {{ managed-k8
 
      {% note info %}
 
-     Use only one of these parameters: `yandexMetrics.downsampling.maxPoints`, `yandexMetrics.downsampling.gridInterval`, or `yandexMetrics.downsampling.disabled`. For more information about downsampling parameters, see [this API guide](../../../monitoring/api-ref/MetricsData/read.md).
+     Use only one of these parameters: `yandexMetrics.downsampling.maxPoints`, `yandexMetrics.downsampling.gridInterval`, or `yandexMetrics.downsampling.disabled`. For more information about downsampling parameters, see [this API guide](../../../monium/api-ref/MetricsData/read.md).
 
      {% endnote %}
 

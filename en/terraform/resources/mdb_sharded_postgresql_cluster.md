@@ -1,5 +1,5 @@
 ---
-subcategory: Managed Service for PostgreSQL
+subcategory: Managed Service for SPQR
 alternate:
   - href: en/terraform/resources/mdb_sharded_postgresql_cluster.md
     type: text/markdown

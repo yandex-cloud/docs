@@ -73,12 +73,12 @@ _Сервис_ в составе {{ yandex-cloud }} позволяет упра�
 || **Инструменты DevOps** | > | > | > ||
 || [{{ src-full-name }}]({{ link-src-docs }}) | Платформа для совместной разработки, объединяющая управление исходным кодом, CI/CD и инструменты работы с AI | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/no.svg) ||
 || [{{ ca-full-name }}]({{ link-src-docs }}/code-assistant/) | AI-ассистент разработчика с функцией автодополнения кода | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/no.svg) ||
-|| [{{ cloud-logging-full-name }}](../../logging/index.yaml) | Сервис для агрегации и чтения логов пользовательских приложений и ресурсов {{ yandex-cloud }} | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/yes.svg) ||
+|| [{{ cloud-logging-full-name }}](../../logging/migration-to-monium.md) | Сервис для агрегации и чтения логов пользовательских приложений и ресурсов {{ yandex-cloud }} | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/yes.svg) ||
 || [{{ marketplace-full-name }}](../../marketplace/index.yaml) | Магазин готовых инструментов для разработки, анализа данных, обеспечения безопасности, создания бизнес‑приложений и других задач | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/yes.svg) ||
 || [{{ container-registry-full-name }}](../../container-registry/index.yaml) | Сервис для управления образами и контейнерами | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/yes.svg) ||
 || [{{ mgl-full-name }}](../../managed-gitlab/index.yaml) | Сервис для управления DevOps-платформой {{ GL }} | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/no.svg) ||
 || [{{ managed-k8s-full-name }}®](../../managed-kubernetes/index.yaml) | Сервис для создания и управления кластерами Kubernetes | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/yes.svg) ||
-|| [{{ monitoring-full-name }}](../../monitoring/index.yaml) | Сервис для сбора и визуализации метрик | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/yes.svg) ||
+|| [{{ monitoring-full-name }}](../../monium/index.yaml) | Сервис для сбора и визуализации метрик | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/yes.svg) ||
 || [{{ monium-full-name }}](../../monium/index.yaml) | Сервис для сбора, хранения и анализа телеметрии (метрик, логов и трейсов) облачных ресурсов и приложений, расположенных в любой инфраструктуре | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/yes.svg) ||
 || **Бессерверные вычисления** | > | > | > ||
 || [{{ api-gw-full-name }}](../../api-gateway/index.yaml) | Сервис для управления API-шлюзами | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/no.svg) ||

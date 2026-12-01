@@ -13,7 +13,8 @@ apiPlayground:
             **string**
             Required field. ID of the cloud to create a folder in.
             To get the cloud ID, use a [yandex.cloud.resourcemanager.v1.CloudService.List](/docs/resource-manager/api-ref/Cloud/list#List) request.
-            The maximum string length in characters is 50.
+            The maximum string length in characters is 50. Value must match the regular expression ` [a-z][-_0-9a-zA-Z.]* `.
+          pattern: '[a-z][-_0-9a-zA-Z.]*'
           type: string
         name:
           description: |-
@@ -84,7 +85,7 @@ POST https://resource-manager.{{ api-host }}/resource-manager/v1/folders
 Required field. ID of the cloud to create a folder in.
 To get the cloud ID, use a [yandex.cloud.resourcemanager.v1.CloudService.List](/docs/resource-manager/api-ref/Cloud/list#List) request.
 
-The maximum string length in characters is 50. ||
+The maximum string length in characters is 50. Value must match the regular expression ` [a-z][-_0-9a-zA-Z.]* `. ||
 || name | **string**
 
 Required field. Name of the folder.

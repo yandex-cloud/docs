@@ -197,9 +197,9 @@
 * Ресурсы и управление:
   * [Управляйте ресурсами в каталогах и облаках с помощью Resource Manager](../../resource-manager/quickstart.md).
   * [Настраивайте корпоративные аккаунты в Yandex Identity Hub](../../organization/quickstart.md).
-  * [Задавайте метрики и следите за состоянием ресурсов с помощью Monitoring](../../monitoring/quickstart.md).
+  * [Задавайте метрики и следите за состоянием ресурсов с помощью Monitoring](../../monium/quickstart.md).
   * [Визуализируйте данные в DataLens](../../datalens/quickstart.md).
-  * [Собирайте логи работы ресурсов с помощью Cloud Logging](../../logging/quickstart.md).
+  * [Собирайте логи работы ресурсов с помощью Cloud Logging](../../logging/migration-to-monium.md).
 * Контейнерная разработка:
   * [Создайте кластер Kubernetes](../../managed-kubernetes/quickstart.md).
   * [Создайте реестр Docker-образов Container Registry](../../container-registry/quickstart/index.md).
@@ -208,7 +208,6 @@
   * [Используйте API Gateway, чтобы интегрировать сервисы Yandex Cloud с другими облачными платформами](../../api-gateway/quickstart/index.md).
   * [Настраивайте очереди для обмена сообщениями между приложениями с Message Queue](../../message-queue/quickstart.md).
   * [Управляйте потоками данных в Data Streams](../../data-streams/quickstart/index.md).
-  * [Используйте Yandex IoT Core как основу вашей разработки умного дома](../../iot-core/quickstart.md).
 * Базы данных и кластеры баз данных:
   * [ClickHouse®](../../managed-clickhouse/quickstart.md).
   * [Yandex StoreDoc](../../storedoc/quickstart.md).

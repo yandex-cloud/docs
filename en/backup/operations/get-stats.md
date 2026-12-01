@@ -10,7 +10,7 @@ alternate:
 # Viewing backup statistics
 
 
-{{ backup-name }} automatically supplies the metrics on the number of [resources to back up](../concepts/index.md#protected-resources) and storage space used for backups to [{{ monitoring-full-name }}](../../monitoring/).
+{{ backup-name }} automatically supplies the metrics on the number of [resources to back up](../concepts/index.md#protected-resources) and storage space used for backups to [{{ monitoring-full-name }}](../../monium/).
 
 To view the statistics:
 

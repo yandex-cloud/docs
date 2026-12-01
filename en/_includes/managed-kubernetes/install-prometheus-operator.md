@@ -6,7 +6,7 @@ The {{ prometheus-name }} Operator with {{ monitoring-full-name }} support strea
 
    {% include [sg-common-warning](./security-groups/sg-common-warning.md) %}
 
-1. [Create a service account](../../iam/operations/sa/create.md) with the [monitoring.editor](../../monitoring/security/index.md#monitoring-editor) role.
+1. [Create a service account](../../iam/operations/sa/create.md) with the [monitoring.editor](../../iam/roles-reference.md#monitoring-editor) role.
 
 1. [Create an API key](../../iam/operations/authentication/manage-api-keys.md#create-api-key) for the service account:
 

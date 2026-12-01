@@ -20,7 +20,7 @@
       * На вкладке ![flag](../../_assets/console-icons/flag.svg) **Обзор** — общие сведения о подключении: имя, идентификатор, статус, емкость, тип, точка присутствия, партнер Cloud Interconnect и тип трансивера.
       * На вкладке ![nodes-left](../../_assets/console-icons/nodes-left.svg) **Приватные соединения** — список [приватных соединений](../concepts/priv-con.md) в данном транковом подключении.
       * На вкладке ![globe](../../_assets/console-icons/globe.svg) **Публичные соединения** — список [публичных соединений](../concepts/pub-con.md) в данном транковом подключении.
-      * На вкладке ![display-pulse](../../_assets/console-icons/display-pulse.svg) **Мониторинг** — [виджеты](../../monitoring/concepts/visualization/widget.md) Yandex Monitoring, позволяющие отслеживать состояние транкового подключения.
+      * На вкладке ![display-pulse](../../_assets/console-icons/display-pulse.svg) **Мониторинг** — [виджеты](../../monium/concepts/visualization/widget.md) Yandex Monitoring, позволяющие отслеживать состояние транкового подключения.
       * На вкладке ![list-check](../../_assets/console-icons/list-check.svg) **Операции** — список [операций](../../api-design-guide/concepts/about-async.md) с транковым подключением.
 
 - CLI {#cli}

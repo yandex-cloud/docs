@@ -1,6 +1,6 @@
 ---
 title: Триггеры в {{ serverless-containers-name }}. Обзор
-description: Триггер — условие, при выполнении которого автоматически запускается контейнер. Триггеры позволяют автоматизировать работу с другими сервисами {{ yandex-cloud }}, например {{ objstorage-full-name }}, {{ message-queue-full-name }} и {{ iot-full-name }}.
+description: Триггер — условие, при выполнении которого автоматически запускается контейнер. Триггеры позволяют автоматизировать работу с другими сервисами {{ yandex-cloud }}, например {{ objstorage-full-name }} и {{ message-queue-full-name }}.
 alternate:
   - href: ru/serverless-containers/concepts/trigger/index.md
     type: text/markdown
@@ -21,7 +21,6 @@ _Триггер_ — условие, при выполнении которог�
 * [триггер для {{ objstorage-name }}](os-trigger.md);
 * [триггер для {{ container-registry-name }}](cr-trigger.md);
 * [триггер для {{ cloud-logging-name }}](cloud-logging-trigger.md);
-* [триггер для {{ iot-name }}](iot-core-trigger.md);
 * [триггер для бюджетов](budget-trigger.md);
 * [триггер для {{ yds-name }}](data-streams-trigger.md);
 * [триггер для почты](mail-trigger.md);

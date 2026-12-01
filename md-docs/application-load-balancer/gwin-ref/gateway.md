@@ -174,8 +174,8 @@ For `discardRule` annotations you can set up any name. It does not affect ALB co
 
 | Annotation and description |
 |------------|
-| `gwin.yandex.cloud/logs.logGroupID` <br> _(string)_ <br> [Cloud Logging](../../logging/index.md) log group ID to store [access logs](../logs-ref.md). <br> Example: `log-group-id-1` |
-| `gwin.yandex.cloud/logs.disable` <br> _(boolean)_ <br> Disable sending logs to [Cloud Logging](../../logging/index.md). <br> Example: `true` |
+| `gwin.yandex.cloud/logs.logGroupID` <br> _(string)_ <br> [Cloud Logging](../../logging/migration-to-monium.md) log group ID to store [access logs](../logs-ref.md). <br> Example: `log-group-id-1` |
+| `gwin.yandex.cloud/logs.disable` <br> _(boolean)_ <br> Disable sending logs to [Cloud Logging](../../logging/migration-to-monium.md). <br> Example: `true` |
 | `gwin.yandex.cloud/logs.discardRule.{name}.httpCodes` <br> _(comma separated numbers)_ <br> HTTP status codes to discard from logs. <br> Example: `404,500` |
 | `gwin.yandex.cloud/logs.discardRule.{name}.httpCodeIntervals` <br> _(comma separated strings)_ <br> HTTP code intervals to discard. <br> Example: `HTTP_4XX,HTTP_5XX` |
 | `gwin.yandex.cloud/logs.discardRule.{name}.grpcCodes` <br> _(comma separated strings)_ <br> gRPC codes to discard from logs. <br> Example: `INTERNAL,UNIMPLEMENTED` |

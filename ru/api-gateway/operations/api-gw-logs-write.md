@@ -24,7 +24,7 @@ alternate:
         1. Включите опцию **{{ ui-key.yacloud.logging.field_logging }}**.
         1. В поле **{{ ui-key.yacloud.logging.label_destination }}** выберите:
                   
-           * `{{ ui-key.yacloud.common.folder }}` — чтобы записывать логи в [лог-группу](../../logging/concepts/log-group.md) по умолчанию для каталога, в котором находится API-шлюз.
+           * `{{ ui-key.yacloud.common.folder }}` — чтобы записывать логи в [лог-группу](../../logging/migration-to-monium.md) по умолчанию для каталога, в котором находится API-шлюз.
            * {% include [log-group](../../_includes/functions/log-group.md) %}
         
         1. (Опционально) Выберите минимальный уровень логирования.
@@ -43,7 +43,7 @@ alternate:
 
     {% include [logging-destination](../../_includes/api-gateway/logging-destination.md) %}
 
-    Чтобы записывать логи в лог-группу по умолчанию для другого каталога, укажите идентификатор этого каталога в параметре `--log-folder-id` при [создании](api-gw-create.md) или [изменении](api-gw-update.md) API-шлюза. [Аккаунту](../../iam/concepts/users/accounts.md), от имени которого выполняется команда, на этот каталог должна быть назначена [роль](../../logging/security/index.md#logging-editor) `logging.editor` или выше.
+    Чтобы записывать логи в лог-группу по умолчанию для другого каталога, укажите идентификатор этого каталога в параметре `--log-folder-id` при [создании](api-gw-create.md) или [изменении](api-gw-update.md) API-шлюза. [Аккаунту](../../iam/concepts/users/accounts.md), от имени которого выполняется команда, на этот каталог должна быть назначена [роль](../../logging/migration-to-monium.md) `logging.editor` или выше.
 
     Чтобы записывать логи в пользовательскую лог-группу, укажите идентификатор этой лог-группы в параметре `--log-group-id` при создании или изменении API-шлюза. Лог-группа может находиться в другом каталоге. Аккаунту, от имени которого выполняется команда, на этот каталог должна быть назначена роль `logging.editor` или выше.
 
@@ -97,7 +97,7 @@ alternate:
 
     {% include [logging-destination](../../_includes/api-gateway/logging-destination.md) %}
 
-    Чтобы записывать логи в лог-группу по умолчанию для другого каталога, укажите идентификатор этого каталога в блоке `log_options` в параметре `folder_id` при [создании](api-gw-create.md) или [изменении](api-gw-update.md) API-шлюза. [Аккаунту](../../iam/concepts/users/accounts.md), от имени которого выполняется команда, на этот каталог должна быть назначена [роль](../../logging/security/index.md#logging-editor) `logging.editor` или выше.
+    Чтобы записывать логи в лог-группу по умолчанию для другого каталога, укажите идентификатор этого каталога в блоке `log_options` в параметре `folder_id` при [создании](api-gw-create.md) или [изменении](api-gw-update.md) API-шлюза. [Аккаунту](../../iam/concepts/users/accounts.md), от имени которого выполняется команда, на этот каталог должна быть назначена [роль](../../logging/migration-to-monium.md) `logging.editor` или выше.
 
     Чтобы записывать логи в пользовательскую лог-группу, укажите идентификатор этой лог-группы в блоке `log_options` в параметре `log_group_id` при создании или изменении API-шлюза. Лог-группа может находиться в другом каталоге. Аккаунту, от имени которого выполняется команда, на этот каталог должна быть назначена роль `logging.editor` или выше.
 

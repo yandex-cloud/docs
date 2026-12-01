@@ -92,7 +92,5 @@ alternate:
 
 ## Примеры использования {#examples}
 
-* [{#T}](../tutorials/data-recording.md)
 * [{#T}](../tutorials/logging.md)
 * [{#T}](../tutorials/mlflow-datasphere.md)
-* [{#T}](../tutorials/datalens.md)

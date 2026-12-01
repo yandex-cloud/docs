@@ -10,7 +10,7 @@ _Имперсонацией_ в {{ maf-short-name }} называется вып
 
 По умолчанию кластер {{ AF }} не имеет прав доступа к пользовательским ресурсам. Чтобы обеспечить доступ к ним, [создайте сервисный аккаунт](../../iam/operations/sa/create.md#create-sa) с нужными ролями и привяжите его к кластеру {{ AF }} при [создании](../operations/cluster-create.md#create-cluster) или [изменении](../operations/cluster-update.md) кластера. После этого из кода DAG-файлов можно будет аутентифицироваться от имени сервисного аккаунта.
 
-Благодаря имперсонации кластер {{ AF }} поддерживает интеграцию с другими сервисами {{ yandex-cloud }}. Среди них [{{ cloud-logging-full-name }}](../../logging/index.yaml), [{{ lockbox-full-name }}](../../lockbox/concepts/index.md) и [{{ metrics-name }}](../../monium/metrics/overview.md).
+Благодаря имперсонации кластер {{ AF }} поддерживает интеграцию с другими сервисами {{ yandex-cloud }}. Среди них [{{ cloud-logging-full-name }}](../../logging/migration-to-monium.md), [{{ lockbox-full-name }}](../../lockbox/concepts/index.md) и [{{ metrics-name }}](../../monium/metrics/overview.md).
 
 Чтобы кластер мог взаимодействовать с сервисами, назначьте его сервисному аккаунту [роль](../security/index.md#managed-airflow-integrationProvider) `managed-airflow.integrationProvider`. Она позволяет кластеру, например, записывать логи в {{ cloud-logging-name }}, обращаться к секретам {{ lockbox-name }} или поставлять метрики в {{ metrics-name }}.
 

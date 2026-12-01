@@ -23,7 +23,6 @@ Here is a list of the {{ datalens-full-name }} tutorials:
   * [Analyzing public data on road accidents in Russia](data-from-csv-geo-visualization.md)
   * [Analyzing sales and locations of pizzerias based on data from a {{ CH }} database and Marketplace](data-from-ch-to-geolayers-visualization.md)
   * [{#T}](data-from-ch-geocoder.md)
-  * [{#T}](datalens.md)
 
 * Service analytics
 

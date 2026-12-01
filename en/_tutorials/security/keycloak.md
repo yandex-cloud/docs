@@ -284,15 +284,15 @@ A SAML application in {{ keycloak }} acts as an identity provider (IdP). To crea
 
   1. Select `demo-federation` you created previously and navigate to the **{{ ui-key.yacloud_org.form.group-mapping.note.tab-idp }}** tab.
 
-  1. Enable **{{ ui-key.yacloud_org.form.group-mapping.field.idp }}**.
+  1. If group mapping is not enabled yet, click **{{ ui-key.yacloud_org.form.group-mapping.action.enable-mapping }}**.
 
-  1. Click **{{ ui-key.yacloud_org.form.group-mapping.create.add }}**.
+  1. Click **{{ ui-key.yacloud_org.form.group-mapping.add-group-mapping }}**.
 
-  1. In the **{{ ui-key.yacloud_org.form.group-mapping.note.group-name }}** field, enter the group name in {{ keycloak }}: `kc_demo_group`.
+  1. In the **{{ ui-key.yacloud_org.form.group-mapping.field-external-group }}** field, enter the group name in {{ keycloak }}: `kc_demo_group`.
 
-  1. In the **{{ ui-key.yacloud_org.form.group-mapping.note.iam-group }}** field, select the `yc_demo_group` group you created in {{ org-full-name }} from the list.
+  1. In the **{{ ui-key.yacloud_org.form.group-mapping.field-internal-group }}** field, select the `yc_demo_group` group you created in {{ org-full-name }} from the list.
 
-  1. Click **{{ ui-key.yacloud_org.actions.save-changes }}**.
+  1. Click **{{ ui-key.yacloud_org.actions.add }}**.
 
 - {{ TF }} {#tf}
 

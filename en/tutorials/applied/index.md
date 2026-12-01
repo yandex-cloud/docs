@@ -41,19 +41,6 @@ alternate:
 * [{#T}](../infrastructure-management/1c-valkey-locks.md)
 * [{#T}](../infrastructure-management/yc-valkey-as-1c-cache-storage.md)
 
-## Internet of Things (IoT) {#iot}
-
-* [{#T}](../iot/mosquitto/mosquitto-publish.md)
-* [{#T}](../iot/mosquitto/mosquitto-subscribe.md)
-* [{#T}](../iot/android-java.md)
-* [{#T}](../iot/c-sharp.md)
-* [{#T}](../iot/java.md)
-* [Monitoring the status of geographically distributed devices](../iot/datalens.md)
-* [Monitoring sensor readings and event notifications](../iot/monitoring.md)
-* [{#T}](../iot/message-delivery-check.md)
-* [Emulating multiple IoT devices](../testing/iot-emulation.md)
-* [{#T}](../iot/data-recording.md)
-
 ## Alice {#alice}
 
 * [{#T}](../applied/alice-skill/index.md)
@@ -65,4 +52,3 @@ alternate:
 * [{#T}](../infrastructure/minecraft-server.md)
 * [{#T}](../infrastructure/gta-v-server.md)
 * [{#T}](../serverless/video-converting-queue/index.md)
-* [{#T}](./desktop-linux-printer.md)

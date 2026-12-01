@@ -6,7 +6,7 @@ alternate:
 ---
 # Trigger for {{ cloud-logging-name }} that invokes a {{ serverless-containers-name }} container
 
-A [trigger](../trigger/) for {{ cloud-logging-name }} invokes a {{ serverless-containers-name }} [container](../container.md) when messages are received in a [log group](../../../logging/concepts/log-group.md).
+A [trigger](../trigger/) for {{ cloud-logging-name }} invokes a {{ serverless-containers-name }} [container](../container.md) when messages are received in a [log group](../../../logging/migration-to-monium.md).
 
 A trigger for {{ cloud-logging-name }} needs a [service account](../../../iam/concepts/users/service-accounts.md) to read messages from the log group and invoke a container.
 

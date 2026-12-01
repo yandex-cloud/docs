@@ -22,7 +22,11 @@ alternate:
 
 {% endlist %}
 
+## Применение настроек {#apply-settings}
+
 {% include [after-changes-tip](../../../_includes/cdn/after-changes-tip.md) %}
+
+{% include [configuration-validation-note](../../../_includes/cdn/configuration-validation-note.md) %}
 
 #### Полезные ссылки {#see-also}
 

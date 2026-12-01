@@ -777,7 +777,7 @@ You can use the [HttpBackendGroup](../../application-load-balancer/k8s-ref/http-
 
 ## Optionally, configure the Ingress resource group {#configure-group}
 
-If you specified a name for the Ingress resource group settings in the `ingress.alb.yc.io/group-settings-name` annotation when setting up the Ingress resource, you can specify logging settings for the L7 load balancer. To do this, [create a custom log group](../../logging/operations/create-group.md) and specify the Ingress resource group settings in the `IngressGroupSettings` optional resource:
+If you specified a name for the Ingress resource group settings in the `ingress.alb.yc.io/group-settings-name` annotation when setting up the Ingress resource, you can specify logging settings for the L7 load balancer. To do this, [create a custom log group](../../logging/migration-to-monium.md) and specify the Ingress resource group settings in the `IngressGroupSettings` optional resource:
 
 1. Create a file named `settings.yaml` with your logging settings and custom log group ID, such as the following:
 

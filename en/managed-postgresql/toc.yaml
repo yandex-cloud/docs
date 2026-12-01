@@ -150,8 +150,6 @@ items:
             href: tutorials/joomla-postgresql/console.md
           - name: '{{ TF }}'
             href: tutorials/joomla-postgresql/terraform.md
-      - name: Monitoring the status of geographically distributed devices
-        href: tutorials/datalens.md
       - name: Writing load balancer logs to {{ PG }}
         href: tutorials/logging.md
       - name: Creating an MLFlow server for logging experiments and artifacts
@@ -162,8 +160,6 @@ items:
         href: tutorials/yq-federative-queries.md
       - name: Fixing string sorting issues after upgrading glibc
         href: tutorials/glibc-collation-issues.md
-      - name: Writing data from a device to a database
-        href: tutorials/data-recording.md
       - name: >-
           Connecting to {{ mpg-name }} from a PySpark job in {{ msp-full-name }}
           using a {{ lockbox-name }} secret

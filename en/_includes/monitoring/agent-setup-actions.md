@@ -2,9 +2,9 @@ The {{ unified-agent-short-name }} installation involves the following steps:
 
 * Installing the `unified_agent` executable.
 
-* Installing the main configuration file. The configuration file is set up to send [basic VM metrics](../../monitoring/concepts/data-collection/unified-agent/inputs.md#linux_metrics_input) and [agent health metrics](../../monitoring/concepts/data-collection/unified-agent/inputs.md#agent_metrics_input). You will be [charged](../../monitoring/pricing.md) for metric delivery.
+* Installing the main configuration file. The configuration file is set up to send [basic VM metrics](../../monium/concepts/data-collection/unified-agent/inputs.md#linux_metrics_input) and [agent health metrics](../../monium/concepts/data-collection/unified-agent/inputs.md#agent_metrics_input). You will be [charged](../../monium/pricing.md) for metric delivery.
 
-    You can also [configure](../../monitoring/concepts/data-collection/unified-agent/configuration.md) the delivery of custom metrics or [logs to {{ cloud-logging-name }}](../../monitoring/concepts/data-collection/unified-agent/outputs.md#yc_logs_output).
+    You can also [configure](../../monium/concepts/data-collection/unified-agent/configuration.md) the delivery of custom metrics or [logs to {{ cloud-logging-name }}](../../monium/logs/logging-migration.md#agent-setup).
 
 * Configuring the initialization system and adding the new `unified-agent` service. This service runs at system startup.
 

@@ -2,7 +2,7 @@
 
 # Триггер для Cloud Logging, который отправляет сообщения в WebSocket-соединения
 
-[Триггер](index.md) для Cloud Logging отправляет сообщения в [WebSocket-соединения](../extensions/websocket.md), когда в [лог-группу](../../../logging/concepts/log-group.md) добавляют записи.
+[Триггер](index.md) для Cloud Logging отправляет сообщения в [WebSocket-соединения](../extensions/websocket.md), когда в [лог-группу](../../../logging/migration-to-monium.md) добавляют записи.
 
 Триггеру для Cloud Logging необходим [сервисный аккаунт](../../../iam/concepts/users/service-accounts.md) для чтения из лог-группы и отправки сообщений в WebSocket-соединения.
 

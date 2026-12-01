@@ -2,7 +2,7 @@
 
 # Триггер для Cloud Logging, который вызывает функцию Cloud Functions
 
-[Триггер](index.md) для Cloud Logging запускает [функцию](../function.md) Cloud Functions, когда в [лог-группу](../../../logging/concepts/log-group.md) добавляют записи.
+[Триггер](index.md) для Cloud Logging запускает [функцию](../function.md) Cloud Functions, когда в [лог-группу](../../../logging/migration-to-monium.md) добавляют записи.
 
 Триггеру для Cloud Logging необходим [сервисный аккаунт](../../../iam/concepts/users/service-accounts.md) для чтения из лог-группы и вызова функции.
 

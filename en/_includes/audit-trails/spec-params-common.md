@@ -19,9 +19,9 @@
 
             {% include [note-bucket-prefix](../../_includes/audit-trails/note-bucket-prefix.md) %}
 
-    * `cloud_logging`: Uploading logs to a {{ cloud-logging-full-name }} [group](../../logging/concepts/log-group.md).
+    * `cloud_logging`: Uploading logs to a {{ cloud-logging-full-name }} [group](../../logging/migration-to-monium.md).
 
-        Specify the log group ID in the `log_group_id` parameter. You can request the ID with the [list of log groups in the folder](../../logging/operations/list.md).
+        Specify the log group ID in the `log_group_id` parameter. You can request the ID with the [list of log groups in the folder](../../logging/migration-to-monium.md).
     * `data_stream`: Uploading logs to a [data stream](../../data-streams/concepts/glossary.md#stream-concepts) in {{ yds-full-name }}:
 
         * `stream_name`: Stream name. You can request the name with the [list of data streams in the folder](../../data-streams/operations/manage-streams.md#list-data-streams).

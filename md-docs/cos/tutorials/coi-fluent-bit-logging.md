@@ -3,7 +3,7 @@
 # Передача логов с Container Optimized Image в Yandex Cloud Logging
 
 
-Обработчик логов [Fluent Bit](https://fluentbit.io/) позволяет транслировать логи с [виртуальных машин](../../compute/concepts/vm.md), созданных из образов Container Optimized Image, в сервис [Yandex Cloud Logging](../../logging/index.md). Для передачи логов используется модуль [Fluent Bit plugin for Yandex Cloud Logging](https://github.com/yandex-cloud/fluent-bit-plugin-yandex).
+Обработчик логов [Fluent Bit](https://fluentbit.io/) позволяет транслировать логи с [виртуальных машин](../../compute/concepts/vm.md), созданных из образов Container Optimized Image, в сервис [Yandex Cloud Logging](../../logging/migration-to-monium.md). Для передачи логов используется модуль [Fluent Bit plugin for Yandex Cloud Logging](https://github.com/yandex-cloud/fluent-bit-plugin-yandex).
 
 Чтобы настроить передачу логов с ВМ, созданной из образа Container Optimized Image:
 1. [Создайте приложение, генерирующее логи](#generate-logs).
@@ -131,7 +131,7 @@ if __name__ == '__main__':
 
    Укажите в поле:
    * `image` — URL Docker-образа. Чтобы узнать его, в [консоли управления](https://console.yandex.cloud) перейдите на страницу **Обзор Docker-образа** и скопируйте значение из поля **Теги**.
-   * `YC_GROUP_ID` — идентификатор [лог-группы по умолчанию](../../logging/concepts/log-group.md) `default`.
+   * `YC_GROUP_ID` — идентификатор [лог-группы по умолчанию](../../logging/migration-to-monium.md) `default`.
 
    В секции `fluentbit`, в поле `image`, указан актуальный на момент написания инструкции образ контейнера с агентом Fluent Bit. Список всех доступных образов можно найти по [ссылке](https://github.com/yandex-cloud/fluent-bit-plugin-yandex/releases).
 
@@ -291,7 +291,7 @@ yc compute instance create \
 
 - API {#api}
 
-  Посмотреть записи в лог-группе можно с помощью вызова gRPC API [LogReadingService/Read](../../logging/api-ref/grpc/LogReading/read.md).
+  Посмотреть записи в лог-группе можно с помощью вызова gRPC API [LogReadingService/Read](../../logging/migration-to-monium.md).
 
 {% endlist %}
 
@@ -302,4 +302,4 @@ yc compute instance create \
 1. [Удалите Docker-образ](../../container-registry/operations/docker-image/docker-image-delete.md).
 1. [Удалите реестр](../../container-registry/operations/registry/registry-delete.md).
 1. [Удалите ВМ](../../compute/operations/vm-control/vm-delete.md).
-1. [Удалите лог-группу](../../logging/operations/delete-group.md).
+1. [Удалите лог-группу](../../logging/migration-to-monium.md).

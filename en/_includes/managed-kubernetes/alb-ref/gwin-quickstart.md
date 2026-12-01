@@ -47,7 +47,7 @@ The infrastructure support cost includes:
     * [compute.viewer](../../../compute/security/index.md#compute-viewer): To use {{ managed-k8s-name }} cluster nodes in the L7 load balancer [target groups](../../../application-load-balancer/concepts/target-group.md).
     * [k8s.viewer](../../../managed-kubernetes/security/index.md#k8s-viewer): To determine the network where the controller will deploy the L7 load balancer.
     * [smart-web-security.editor](../../../smartwebsecurity/security/index.md#smart-web-security-editor): To connect a {{ sws-full-name }} [profile](../../../smartwebsecurity/concepts/profiles.md) to an L7 load balancer's virtual host. This role is optional.
-    * [logging.writer](../../../logging/security/index.md#logging-writer): If the [Gateway](../../../managed-kubernetes/alb-ref/gateway.md) resource specifies a [log group](../../../logging/concepts/log-group.md) for writing L7 load balancer logs to {{ cloud-logging-full-name }}. This role is optional.
+    * [logging.writer](../../../logging/migration-to-monium.md): If the [Gateway](../../../managed-kubernetes/alb-ref/gateway.md) resource specifies a [log group](../../../logging/migration-to-monium.md) for writing L7 load balancer logs to {{ cloud-logging-full-name }}. This role is optional.
 
 1. Select the Gwin authentication method in the {{ yandex-cloud }} API to create and manage load balancers in {{ alb-full-name }}.
 

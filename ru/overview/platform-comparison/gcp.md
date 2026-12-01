@@ -31,7 +31,7 @@ alternate:
 | Cloud Interconnect | [{{ interconnect-full-name }}](../../interconnect/) |
 | Cloud Key Management Service | [{{ kms-full-name }}](../../kms/) |
 | Cloud Load Balancing | [{{ network-load-balancer-full-name }}](../../network-load-balancer/) |
-| Cloud Logging | [{{ cloud-logging-full-name }}](../../logging/) |
+| Cloud Logging | [{{ cloud-logging-full-name }}](../../logging/migration-to-monium.md) |
 | Cloud Marketplace | [{{ marketplace-full-name }}](../../marketplace/) |
 | Cloud Memorystore | [{{ mrd-full-name }}](../../managed-valkey/) |
 | Cloud Monitoring | [{{ monium-full-name }}](../../monium/) |
@@ -68,7 +68,7 @@ alternate:
 | Looker Studio | [{{ datalens-full-name }}](../../datalens/) |
 | Managed Service for Apache Airflow | [{{ maf-full-name }}](../../managed-airflow/) |
 | MongoDB Atlas | [{{ mmg-full-name }}](../../storedoc/) |
-| Operations suite | [{{ monitoring-full-name }}](../../monitoring/) |
+| Operations suite | [{{ monitoring-full-name }}](../../monium/) |
 | reCAPTCHA Enterprise | [{{ captcha-full-name }}](../../smartcaptcha/) |
 | Resource Manager | [{{ resmgr-full-name }}](../../resource-manager/) |
 | Secret Manager | [{{ lockbox-name }}](../../lockbox/) |

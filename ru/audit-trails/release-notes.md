@@ -9,6 +9,248 @@ alternate:
 
 # История изменений в {{ at-full-name }}
 
+## Ноябрь 2026 {#nov-2026}
+
+* Добавлена возможность [загружать аудитные логи в {{ monium-name }}](./operations/create-trail.md#monium). Логи записываются в проект каталога, в котором находится трейл. Настройка записи логов в доступна через CLI, API и {{ TF }}.
+
+* Добавлены новые события для сервисов:
+
+  {% cut "{{ ai-studio-full-name }}" %}
+
+  [События уровня конфигурации](./concepts/format.md):
+
+  Событие | Описание
+  --- | ---
+  `agentruntime.CreateAgent` | Создание [текстового агента]({{ link-docs-ai }}ai-studio/concepts/agents/text-agents)
+  `agentruntime.CreateAgentVersion` | Создание [версии текстового агента]({{ link-docs-ai }}ai-studio/concepts/agents/text-agents#agent-versions)
+  `agentruntime.CreateChannel` | Создание [канала публикации]({{ link-docs-ai }}ai-studio/concepts/agents/text-agents#publication-channels) текстового агента
+  `agentruntime.DeleteAgent` | Удаление текстового агента
+  `agentruntime.DeleteAgentVersion` | Удаление версии текстового агента
+  `agentruntime.DeleteChannel` | Удаление канала публикации текстового агента
+  `agentruntime.PauseChannel` | Приостановка работы канала публикации текстового агента
+  `agentruntime.PublishAgentVersion` | Публикация версии текстового агента
+  `agentruntime.ResumeChannel` | Возобновление работы канала публикации текстового агента
+  `agentruntime.UpdateAgent` | Изменение текстового агента
+  `agentruntime.UpdateChannel` | Изменение канала публикации текстового агента
+  `cpl.ChangeRuntimeVersion` | Изменение версии [рабочего места]({{ link-docs-ai }}ai-studio/manage/concepts/index#work-runtime)
+  `cpl.CreateProfile` | Создание [профиля рабочих мест]({{ link-docs-ai }}ai-studio/manage/concepts/index#runtime-profile)
+  `cpl.CreateRuntime` | Создание рабочего места пользователя
+  `cpl.DeleteActiveProfile` | Снятие активного профиля пользователя
+  `cpl.DeleteProfile` | Удаление профиля рабочих мест
+  `cpl.DeleteRuntime` | Удаление рабочего места пользователя
+  `cpl.DeleteUserSecret` | Удаление секрета пользователя
+  `cpl.PauseRuntime` | Приостановка работы рабочего места
+  `cpl.RemoveUserKmsKey` | Удаление привязки ключа {{ kms-name }} к пользователю
+  `cpl.ResumeRuntime` | Возобновление работы рабочего места
+  `cpl.SetActiveProfile` | Назначение активного профиля пользователю
+  `cpl.SetUserKmsKey` | Привязка ключа {{ kms-name }} к пользователю
+  `cpl.UpdateProfile` | Изменение профиля рабочих мест
+  `cpl.UpdateUserSecret` | Создание или изменение секрета пользователя
+  `subscription.CreateSubscription` | Создание [подписки]({{ link-docs-ai }}ai-studio/manage/concepts/subscription#subscription)
+  `subscription.DeleteSubscription` | Удаление подписки
+  `subscription.ResetSubscription` | Сброс окна потребления подписки
+  `subscription.UpdateSubscription` | Изменение подписки
+
+  {% endcut %}
+
+  {% cut "{{ compute-full-name }}" %}
+
+  [События уровня конфигурации](./concepts/format.md):
+
+  Событие | Описание
+  --- | ---
+  `ExportImage` | Экспорт образа диска
+  `ExportSnapshot` | Экспорт снимка диска
+
+  {% endcut %}
+
+  {% cut "{{ datalens-full-name }}" %}
+
+  [События уровня конфигурации](./concepts/format.md):
+
+  Событие | Описание
+  --- | ---
+  `platform.CreateJob` | Создание задания
+  `platform.UpdateSparkCluster` | Изменение кластера {{ SPRK }}
+
+  {% endcut %}
+
+  {% cut "{{ yandex-siem-full-name }}" %}
+
+  [События уровня конфигурации](./concepts/format.md):
+
+  Событие | Описание
+  --- | ---
+  `queries.CreateSearch` | Создание [запроса](../siem/concepts/queries.md)
+  `queries.CreateSearchLaunch` | Запуск запроса
+  `queries.CreateSession` | Создание [расследования](../siem/concepts/investigations.md)
+
+  {% endcut %}
+
+  {% cut "{{ sws-full-name }}" %}
+
+  [События уровня конфигурации](./concepts/format.md):
+
+  Событие | Описание
+  --- | ---
+  `CreateWebApp` | Создание [приложения SolidWall WAF](../smartwebsecurity/concepts/solidwall-waf.md#resources)
+  `DeleteWebApp` | Удаление приложения SolidWall WAF
+  `UpdateWebApp` | Изменение приложения SolidWall WAF
+  `UpdateWebAppDomains` | Изменение списка доменов приложения SolidWall WAF
+
+  {% endcut %}
+
+  {% cut "{{ src-full-name }}" %}
+
+  [События уровня конфигурации](./concepts/format.md):
+
+  Событие | Описание
+  --- | ---
+  `ActivateUserTariff` | Активация [подписки]({{ link-src-docs }}/sourcecraft/operations/assign-subscription) участника организации
+  `CreateProject` | Создание [проекта]({{ link-src-docs }}/sourcecraft/concepts/#projects)
+  `DeleteProject` | Удаление проекта
+  `RedeemGiftLink` | Получение подарка по ссылке
+  `SetBulkUserTariffs` | Назначение подписок нескольким участникам организации
+  `SetUserCUExtraLimit` | Установка [дополнительной квоты нейрокредитов]({{ link-src-docs }}/sourcecraft/operations/increase-neurocredit-quota) для участника организации
+  `SetUserCUExtraLimitBulk` | Установка дополнительной квоты нейрокредитов для нескольких участников организации
+  `SetUserTariff` | Назначение подписки участнику организации
+  `UpdateProject` | Изменение проекта
+  `UpdateProjectAccessBindings` | Изменение прав доступа к проекту
+
+  {% endcut %}
+
+  {% cut "{{ msp-full-name }}" %}
+
+  [События уровня конфигурации](./concepts/format.md):
+
+  Событие | Описание
+  --- | ---
+  `CreateEnvironment` | Создание [окружения](../managed-spark/operations/environment-create.md)
+  `DeleteEnvironment` | Удаление окружения
+  `UpdateEnvironment` | Изменение окружения
+
+  {% endcut %}
+
+  {% cut "{{ mch-full-name }}" %}
+
+  [События уровня сервисов](./concepts/format-data-plane.md):
+
+  Событие | Описание
+  --- | ---
+  `UpdateDatabase` | Изменение базы данных
+
+  {% endcut %}
+
+  {% cut "{{ mrd-full-name }}" %}
+
+  [События уровня конфигурации](./concepts/format.md):
+
+  Событие | Описание
+  --- | ---
+  `RestartHosts` | Перезагрузка хостов кластера
+
+  {% endcut %}
+
+  {% cut "{{ org-full-name }}" %}
+
+  [События уровня конфигурации](./concepts/format.md):
+
+  Событие | Описание
+  --- | ---
+  `authenticatorusagepolicy.ActivateAuthenticatorUsagePolicy` | Активация политики использования аутентификаторов
+  `authenticatorusagepolicy.CreateAuthenticatorUsagePolicy` | Создание политики использования аутентификаторов
+  `authenticatorusagepolicy.DeactivateAuthenticatorUsagePolicy` | Деактивация политики использования аутентификаторов
+  `authenticatorusagepolicy.DeleteAuthenticatorUsagePolicy` | Удаление политики использования аутентификаторов
+  `authenticatorusagepolicy.UpdateAuthenticatorUsagePolicy` | Изменение политики использования аутентификаторов
+  `authenticatorusagepolicy.UpdateAuthenticatorUsagePolicyAudience` | Изменение целевых пользователей политики использования аутентификаторов
+  `authenticatorusagepolicy.UpdateAuthenticatorUsagePolicyExcludedAudience` | Изменение списка исключений политики использования аутентификаторов
+
+  {% endcut %}
+
+* Удалены события для сервисов:
+
+  {% cut "{{ video-name }}" %}
+
+  [События уровня конфигурации](./concepts/format.md):
+
+  Событие | Описание
+  --- | ---
+  `InitializeChannelAdminChat` | Инициализация чата администраторов канала
+  `ResetChannelAdminChat` | Сброс чата администраторов канала
+  `ResyncEpisodeChatAdmins` | Синхронизация администраторов чата эпизода
+
+  {% endcut %}
+
+  {% cut "{{ cloud-desktop-full-name }}" %}
+
+  [События уровня конфигурации](./concepts/format.md):
+
+  Событие | Описание
+  --- | ---
+  `CopyDesktopImage` | Создание образа рабочего стола с помощью копирования образа {{ compute-name }}
+  `CopyDesktopImageFromDesktop` | Создание образа рабочего стола с помощью копирования образа существующего рабочего стола
+  `CreateDesktop` | Создание рабочего стола
+  `CreateDesktopGroup` | Создание группы рабочих столов
+  `DeleteDesktop` | Удаление рабочего стола
+  `DeleteDesktopGroup` | Удаление группы рабочих столов
+  `DeleteDesktopImage` | Удаление образа рабочего стола
+  `RestartDesktop` | Перезагрузка рабочего стола
+  `SetDesktopGroupAccessBindings` | Назначение прав доступа к группе рабочих столов
+  `StartDesktop` | Запуск рабочего стола
+  `StopDesktop` | Остановка рабочего стола
+  `UpdateDesktop` | Изменение рабочего стола
+  `UpdateDesktopGroup` | Изменение группы рабочих столов
+  `UpdateDesktopGroupAccessBindings` | Изменение прав доступа к группе рабочих столов
+  `UpdateDesktopImage` | Изменение образа рабочего стола
+  `UpdateDesktopProperties` | Изменение свойств рабочего стола
+
+  [События уровня сервисов](./concepts/format-data-plane.md):
+
+  Событие | Описание
+  --- | ---
+  `GenerateDesktopRDPFile` | Генерация RDP-файла для подключения к рабочему столу
+  `ResetDesktopPassword` | Сброс пароля рабочего стола
+
+  {% endcut %}
+
+  {% cut "{{ mes-full-name }}" %}
+
+  [События уровня конфигурации](./concepts/format.md):
+
+  Событие | Описание
+  --- | ---
+  `AddClusterHosts` | Добавление новых хостов в кластер
+  `BackupCluster` | Создание резервной копии
+  `CreateCluster` | Создание кластера
+  `DeleteCluster` | Удаление кластера
+  `DeleteClusterHosts` | Удаление хостов из кластера
+  `MoveCluster` | Перемещение кластера
+  `RescheduleMaintenance` | Перенос запланированного технического обслуживания
+  `RestoreCluster` | Создание нового кластера из резервной копии
+  `StartCluster` | Запуск кластера
+  `StopCluster` | Остановка кластера
+  `UpdateCluster` | Изменение кластера
+
+  {% endcut %}
+
+  {% cut "{{ yq-full-name }}" %}
+
+  [События уровня конфигурации](./concepts/format.md):
+
+  Событие | Описание
+  --- | ---
+  `ControlQuery` | Управление запросом
+  `CreateBinding` | Создание привязки к данным
+  `CreateConnection` | Создание соединения
+  `CreateQuery` | Создание запроса
+  `DeleteBinding` | Удаление привязки к данным
+  `DeleteConnection` | Удаление соединения
+  `DeleteQuery` | Удаление запроса
+  `UpdateBinding` | Изменение привязки к данным
+  `UpdateConnection` | Изменение соединения
+  `UpdateQuery` | Изменение запроса
+
+  {% endcut %}
 
 ## Октябрь 2026 {#oct-2026}
 

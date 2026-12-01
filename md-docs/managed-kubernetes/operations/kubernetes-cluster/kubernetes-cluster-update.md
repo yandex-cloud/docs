@@ -58,7 +58,7 @@ yc managed-kubernetes cluster list
   
   {% endnote %}
 
-* Настройки отправки логов в [Yandex Cloud Logging](../../../logging/index.md).
+* Настройки отправки логов в [Yandex Cloud Logging](../../../logging/migration-to-monium.md).
 
 Инструкция по изменению [зоны доступности](../../../overview/concepts/geo-scope.md) кластера приведена в разделе [Миграция ресурсов Kubernetes в другую зону доступности](../../tutorials/migration-to-an-availability-zone.md).
 
@@ -119,17 +119,17 @@ yc managed-kubernetes cluster list
        
        {% endnote %}
 
-     * `--master-logging` — отправка логов в [Yandex Cloud Logging](../../../logging/index.md):
+     * `--master-logging` — отправка логов в [Yandex Cloud Logging](../../../logging/migration-to-monium.md):
 
        * `enabled` — флаг отправки логов: `true` или `false`.
-       * `log-group-id` — идентификатор [лог-группы](../../../logging/concepts/log-group.md), в которую нужно отправлять логи.
+       * `log-group-id` — идентификатор [лог-группы](../../../logging/migration-to-monium.md), в которую нужно отправлять логи.
        * `folder-id` — идентификатор [каталога](../../../resource-manager/concepts/resources-hierarchy.md#folder), в который нужно отправлять логи. Логи будут отправляться в лог-группу каталога по умолчанию.
        * `kube-apiserver-enabled` — флаг отправки логов [kube-apiserver](https://kubernetes.io/docs/reference/command-line-tools-reference/kube-apiserver/): `true` или `false`.
        * `cluster-autoscaler-enabled` — флаг отправки логов `cluster-autoscaler`: `true` или `false`.
        * `events-enabled` — флаг отправки событий Kubernetes: `true` или `false`.
        * `audit-enabled` — флаг отправки событий аудита: `true` или `false`.
 
-       Для отправки логов в Yandex Cloud Logging [назначьте](../../../iam/operations/sa/assign-role-for-sa.md) сервисному аккаунту для ресурсов роль [logging.writer](../../../logging/security/index.md#logging-writer).
+       Для отправки логов в Yandex Cloud Logging [назначьте](../../../iam/operations/sa/assign-role-for-sa.md) сервисному аккаунту для ресурсов роль [logging.writer](../../../logging/migration-to-monium.md).
 
        Если отправка логов включена, но не указаны ни `log-group-id`, ни `folder-id`, логи будут отправляться в каталог, где находится [кластер Managed Service for Kubernetes](../../concepts/index.md#kubernetes-cluster), в лог-группу по умолчанию. Указывать одновременно `log-group-id` и `folder-id` нельзя.
 
@@ -157,7 +157,7 @@ yc managed-kubernetes cluster list
      О том, как создать такой файл, читайте в разделе [Создание кластера Managed Service for Kubernetes](kubernetes-cluster-create.md).
   1. Измените нужные параметры в описании кластера Managed Service for Kubernetes.
 
-     Чтобы изменить настройки отправки логов в [Yandex Cloud Logging](../../../logging/index.md), измените значения параметров в блоке `master_logging`. Если такого блока нет — создайте его.
+     Чтобы изменить настройки отправки логов в [Yandex Cloud Logging](../../../logging/migration-to-monium.md), измените значения параметров в блоке `master_logging`. Если такого блока нет — создайте его.
 
      >```hcl
      >resource "yandex_kubernetes_cluster" "<имя_кластера>" {
@@ -180,14 +180,14 @@ yc managed-kubernetes cluster list
      Где:
 
      * `enabled` — флаг отправки логов: `true` или `false`.
-     * `log_group_id` — идентификатор [лог-группы](../../../logging/concepts/log-group.md), в которую нужно отправлять логи.
+     * `log_group_id` — идентификатор [лог-группы](../../../logging/migration-to-monium.md), в которую нужно отправлять логи.
      * `folder_id` — идентификатор [каталога](../../../resource-manager/concepts/resources-hierarchy.md#folder), в который нужно отправлять логи. Логи будут отправляться в лог-группу каталога по умолчанию.
      * `kube_apiserver_enabled` — флаг отправки логов [kube-apiserver](https://kubernetes.io/docs/reference/command-line-tools-reference/kube-apiserver/): `true` или `false`.
      * `cluster_autoscaler_enabled` — флаг отправки логов `cluster-autoscaler`: `true` или `false`.
      * `events_enabled` — флаг отправки событий Kubernetes: `true` или `false`.
      * `audit_enabled` — флаг отправки событий аудита: `true` или `false`.
 
-       Для отправки логов в Yandex Cloud Logging [назначьте](../../../iam/operations/sa/assign-role-for-sa.md) сервисному аккаунту для ресурсов роль [logging.writer](../../../logging/security/index.md#logging-writer).
+       Для отправки логов в Yandex Cloud Logging [назначьте](../../../iam/operations/sa/assign-role-for-sa.md) сервисному аккаунту для ресурсов роль [logging.writer](../../../logging/migration-to-monium.md).
 
        Если отправка логов включена, но не указаны ни `log-group-id`, ни `folder-id`, логи будут отправляться в каталог, где находится [кластер Managed Service for Kubernetes](../../concepts/index.md#kubernetes-cluster), в лог-группу по умолчанию. Указывать одновременно `log-group-id` и `folder-id` нельзя.
 
@@ -255,7 +255,7 @@ yc managed-kubernetes cluster list
 
   Чтобы изменить настройки отправки логов в Cloud Logging, измените их значения в параметре `masterSpec.masterLogging` для REST API или `master_spec.master_logging` для gRPC API.
 
-  Для отправки логов в Yandex Cloud Logging [назначьте](../../../iam/operations/sa/assign-role-for-sa.md) сервисному аккаунту для ресурсов роль [logging.writer](../../../logging/security/index.md#logging-writer).
+  Для отправки логов в Yandex Cloud Logging [назначьте](../../../iam/operations/sa/assign-role-for-sa.md) сервисному аккаунту для ресурсов роль [logging.writer](../../../logging/migration-to-monium.md).
 
 {% endlist %}
 

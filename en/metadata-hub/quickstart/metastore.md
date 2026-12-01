@@ -98,7 +98,7 @@ In {{ metadata-hub-name }}, you can [create {{ metastore-full-name }} clusters](
 
     1. Under **{{ ui-key.yacloud.mdb.forms.section_network-settings }}**, select the network and subnet you created earlier. Specify the security group you configured previously.
     1. Under **{{ ui-key.yacloud.metastore.label_resource-preset }}**, select the [cluster configuration](../concepts/metastore.md#presets).
-    1. Optionally, under **{{ ui-key.yacloud.logging.label_title }}**, enable logging, select the minimum logging level, and specify the folder or [log group](../../logging/concepts/log-group.md).
+    1. Optionally, under **{{ ui-key.yacloud.logging.label_title }}**, enable logging, select the minimum logging level, and specify the folder or [log group](../../logging/migration-to-monium.md).
     1. If required, enable protection of the cluster from accidental deletion by a user.
     1. Click **{{ ui-key.yacloud.common.create }}**.
 

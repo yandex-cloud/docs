@@ -613,6 +613,12 @@ items:
                 href: cli-ref/audit-trails/cli-ref/trail/set-access-bindings.md
               - name: update
                 href: cli-ref/audit-trails/cli-ref/trail/update.md
+      - name: auto-prompt
+        items:
+          - name: Overview
+            href: cli-ref/auto-prompt/cli-ref/index.md
+          - name: shell-init
+            href: cli-ref/auto-prompt/cli-ref/shell-init.md
       - name: backup
         items:
           - name: Overview
@@ -2891,14 +2897,6 @@ items:
         items:
           - name: Overview
             href: cli-ref/components/cli-ref/index.md
-          - name: v0
-            items:
-              - name: Overview
-                href: cli-ref/components/cli-ref/v0/index.md
-              - name: restore
-                href: cli-ref/components/cli-ref/v0/restore.md
-              - name: update
-                href: cli-ref/components/cli-ref/v0/update.md
           - name: restore
             href: cli-ref/components/cli-ref/restore.md
           - name: update
@@ -3943,32 +3941,6 @@ items:
         items:
           - name: Overview
             href: cli-ref/config/cli-ref/index.md
-          - name: v0
-            items:
-              - name: Overview
-                href: cli-ref/config/cli-ref/v0/index.md
-              - name: get
-                href: cli-ref/config/cli-ref/v0/get.md
-              - name: list
-                href: cli-ref/config/cli-ref/v0/list.md
-              - name: profile
-                items:
-                  - name: Overview
-                    href: cli-ref/config/cli-ref/v0/profile/index.md
-                  - name: activate
-                    href: cli-ref/config/cli-ref/v0/profile/activate.md
-                  - name: create
-                    href: cli-ref/config/cli-ref/v0/profile/create.md
-                  - name: delete
-                    href: cli-ref/config/cli-ref/v0/profile/delete.md
-                  - name: get
-                    href: cli-ref/config/cli-ref/v0/profile/get.md
-                  - name: list
-                    href: cli-ref/config/cli-ref/v0/profile/list.md
-              - name: set
-                href: cli-ref/config/cli-ref/v0/set.md
-              - name: unset
-                href: cli-ref/config/cli-ref/v0/unset.md
           - name: get
             href: cli-ref/config/cli-ref/get.md
           - name: list
@@ -6145,6 +6117,111 @@ items:
                 href: cli-ref/load-balancer/cli-ref/target-group/remove-targets.md
               - name: update
                 href: cli-ref/load-balancer/cli-ref/target-group/update.md
+      - name: loadtesting
+        items:
+          - name: Overview
+            href: cli-ref/loadtesting/cli-ref/index.md
+          - name: v1
+            items:
+              - name: Overview
+                href: cli-ref/loadtesting/cli-ref/v1/index.md
+              - name: agent
+                items:
+                  - name: Overview
+                    href: cli-ref/loadtesting/cli-ref/v1/agent/index.md
+                  - name: create
+                    href: cli-ref/loadtesting/cli-ref/v1/agent/create.md
+                  - name: delete
+                    href: cli-ref/loadtesting/cli-ref/v1/agent/delete.md
+                  - name: get
+                    href: cli-ref/loadtesting/cli-ref/v1/agent/get.md
+                  - name: list
+                    href: cli-ref/loadtesting/cli-ref/v1/agent/list.md
+                  - name: update
+                    href: cli-ref/loadtesting/cli-ref/v1/agent/update.md
+              - name: report
+                items:
+                  - name: Overview
+                    href: cli-ref/loadtesting/cli-ref/v1/report/index.md
+                  - name: calculate-kpi-values
+                    href: >-
+                      cli-ref/loadtesting/cli-ref/v1/report/calculate-kpi-values.md
+                  - name: get-table
+                    href: cli-ref/loadtesting/cli-ref/v1/report/get-table.md
+              - name: test
+                items:
+                  - name: Overview
+                    href: cli-ref/loadtesting/cli-ref/v1/test/index.md
+                  - name: create
+                    href: cli-ref/loadtesting/cli-ref/v1/test/create.md
+                  - name: delete
+                    href: cli-ref/loadtesting/cli-ref/v1/test/delete.md
+                  - name: get
+                    href: cli-ref/loadtesting/cli-ref/v1/test/get.md
+                  - name: list
+                    href: cli-ref/loadtesting/cli-ref/v1/test/list.md
+                  - name: stop
+                    href: cli-ref/loadtesting/cli-ref/v1/test/stop.md
+              - name: test-config
+                items:
+                  - name: Overview
+                    href: cli-ref/loadtesting/cli-ref/v1/test-config/index.md
+                  - name: create
+                    href: cli-ref/loadtesting/cli-ref/v1/test-config/create.md
+                  - name: delete
+                    href: cli-ref/loadtesting/cli-ref/v1/test-config/delete.md
+                  - name: get
+                    href: cli-ref/loadtesting/cli-ref/v1/test-config/get.md
+                  - name: list
+                    href: cli-ref/loadtesting/cli-ref/v1/test-config/list.md
+          - name: agent
+            items:
+              - name: Overview
+                href: cli-ref/loadtesting/cli-ref/agent/index.md
+              - name: create
+                href: cli-ref/loadtesting/cli-ref/agent/create.md
+              - name: delete
+                href: cli-ref/loadtesting/cli-ref/agent/delete.md
+              - name: get
+                href: cli-ref/loadtesting/cli-ref/agent/get.md
+              - name: list
+                href: cli-ref/loadtesting/cli-ref/agent/list.md
+              - name: update
+                href: cli-ref/loadtesting/cli-ref/agent/update.md
+          - name: report
+            items:
+              - name: Overview
+                href: cli-ref/loadtesting/cli-ref/report/index.md
+              - name: calculate-kpi-values
+                href: cli-ref/loadtesting/cli-ref/report/calculate-kpi-values.md
+              - name: get-table
+                href: cli-ref/loadtesting/cli-ref/report/get-table.md
+          - name: test
+            items:
+              - name: Overview
+                href: cli-ref/loadtesting/cli-ref/test/index.md
+              - name: create
+                href: cli-ref/loadtesting/cli-ref/test/create.md
+              - name: delete
+                href: cli-ref/loadtesting/cli-ref/test/delete.md
+              - name: get
+                href: cli-ref/loadtesting/cli-ref/test/get.md
+              - name: list
+                href: cli-ref/loadtesting/cli-ref/test/list.md
+              - name: stop
+                href: cli-ref/loadtesting/cli-ref/test/stop.md
+          - name: test-config
+            items:
+              - name: Overview
+                href: cli-ref/loadtesting/cli-ref/test-config/index.md
+              - name: create
+                href: cli-ref/loadtesting/cli-ref/test-config/create.md
+              - name: delete
+                href: cli-ref/loadtesting/cli-ref/test-config/delete.md
+              - name: get
+                href: cli-ref/loadtesting/cli-ref/test-config/get.md
+              - name: list
+                href: cli-ref/loadtesting/cli-ref/test-config/list.md
       - name: lockbox
         items:
           - name: Overview
@@ -6367,22 +6444,6 @@ items:
             items:
               - name: Overview
                 href: cli-ref/managed-airflow/cli-ref/v0/index.md
-              - name: change-freeze
-                items:
-                  - name: Overview
-                    href: cli-ref/managed-airflow/cli-ref/v0/change-freeze/index.md
-                  - name: create
-                    href: cli-ref/managed-airflow/cli-ref/v0/change-freeze/create.md
-                  - name: get
-                    href: cli-ref/managed-airflow/cli-ref/v0/change-freeze/get.md
-                  - name: get-limits
-                    href: >-
-                      cli-ref/managed-airflow/cli-ref/v0/change-freeze/get-limits.md
-                  - name: list
-                    href: cli-ref/managed-airflow/cli-ref/v0/change-freeze/list.md
-                  - name: terminate
-                    href: >-
-                      cli-ref/managed-airflow/cli-ref/v0/change-freeze/terminate.md
               - name: cluster
                 items:
                   - name: Overview
@@ -6440,20 +6501,6 @@ items:
                       - name: terminate
                         href: >-
                           cli-ref/managed-airflow/cli-ref/v0/maintenance/change-freeze/terminate.md
-          - name: change-freeze
-            items:
-              - name: Overview
-                href: cli-ref/managed-airflow/cli-ref/change-freeze/index.md
-              - name: create
-                href: cli-ref/managed-airflow/cli-ref/change-freeze/create.md
-              - name: get
-                href: cli-ref/managed-airflow/cli-ref/change-freeze/get.md
-              - name: get-limits
-                href: cli-ref/managed-airflow/cli-ref/change-freeze/get-limits.md
-              - name: list
-                href: cli-ref/managed-airflow/cli-ref/change-freeze/list.md
-              - name: terminate
-                href: cli-ref/managed-airflow/cli-ref/change-freeze/terminate.md
           - name: cluster
             items:
               - name: Overview
@@ -8430,13 +8477,6 @@ items:
                       - name: terminate
                         href: >-
                           cli-ref/managed-mongodb/cli-ref/v0/maintenance/change-freeze/terminate.md
-                  - name: get
-                    href: cli-ref/managed-mongodb/cli-ref/v0/maintenance/get.md
-                  - name: list
-                    href: cli-ref/managed-mongodb/cli-ref/v0/maintenance/list.md
-                  - name: reschedule
-                    href: >-
-                      cli-ref/managed-mongodb/cli-ref/v0/maintenance/reschedule.md
               - name: resource-preset
                 items:
                   - name: Overview
@@ -8619,12 +8659,6 @@ items:
                   - name: terminate
                     href: >-
                       cli-ref/managed-mongodb/cli-ref/maintenance/change-freeze/terminate.md
-              - name: get
-                href: cli-ref/managed-mongodb/cli-ref/maintenance/get.md
-              - name: list
-                href: cli-ref/managed-mongodb/cli-ref/maintenance/list.md
-              - name: reschedule
-                href: cli-ref/managed-mongodb/cli-ref/maintenance/reschedule.md
           - name: resource-preset
             items:
               - name: Overview

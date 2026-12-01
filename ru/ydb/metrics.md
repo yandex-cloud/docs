@@ -9,7 +9,7 @@ alternate:
 
 # Справочник метрик {{ monitoring-full-name }}
 
-В этом разделе описаны метрики сервиса {{ ydb-name }}, поставляемые в [{{ monitoring-name }}](../monitoring/).
+В этом разделе описаны метрики сервиса {{ ydb-name }}, поставляемые в [{{ monitoring-name }}](../monium/).
 
 {% include [ydb](../_includes/monitoring/metrics-ref/ydb.md) %}
 

@@ -30,7 +30,7 @@ To get the list of available Folder resources, make a [List](/docs/resource-mana
 Required field. ID of the Folder resource to return.
 To get the folder ID, use a [FolderService.List](/docs/resource-manager/api-ref/grpc/Folder/list#List) request.
 
-The maximum string length in characters is 50. ||
+The maximum string length in characters is 50. Value must match the regular expression ` [a-z][-_0-9a-zA-Z.]* `. ||
 |#
 
 ## Folder {#yandex.cloud.resourcemanager.v1.Folder}

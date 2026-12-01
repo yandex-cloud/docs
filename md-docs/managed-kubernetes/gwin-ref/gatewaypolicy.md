@@ -200,7 +200,7 @@ Gateway policy configuration that applies to load balancer and listener settings
 |-------|-------------|
 | subnets | **[]string** <br> [Subnets](../../vpc/concepts/network.md#subnet) of the zones where load balancer will be instantiated. <br> Example: `["subnet-id-1", "subnet-id-2"]` |
 | securityGroups | **[]string** <br> [Security groups](../../vpc/concepts/security-groups.md) of load balancer. <br> Example: `["sg-id-1", "sg-id-2"]` |
-| logs | **[LogOptions](#logoptions)** <br> [Cloud Logging](../../logging/index.md) settings of the application load balancer. |
+| logs | **[LogOptions](#logoptions)** <br> [Cloud Logging](../../logging/migration-to-monium.md) settings of the application load balancer. |
 | autoScale | **[AutoScalePolicy](#autoscalepolicy)** <br> [Autoscaling](../../application-load-balancer/concepts/application-load-balancer.md#lcu-scaling) settings of the application load balancer. |
 | zone | **map[string][BalancerZone](#balancerzone)** <br> Zone-specific traffic control settings. |
 | allowZonalShift | **bool** <br> Specifies whether application load balancer is available to zonal shift. <br> Example: `true` |
@@ -237,8 +237,8 @@ Cloud logging settings of the application load balancer.
 
 | Field | Description |
 |-------|-------------|
-| logGroupID | **string** <br> [Cloud Logging](../../logging/index.md) log group ID to store [access logs](../../application-load-balancer/logs-ref.md). If not set then logs will be stored in default log group for the folder where load balancer located. <br> Example: `log-group-id-1` |
-| disable | **bool** <br> Do not send logs to [Cloud Logging](../../logging/index.md) log group. <br> Example: `false` |
+| logGroupID | **string** <br> [Cloud Logging](../../logging/migration-to-monium.md) log group ID to store [access logs](../../application-load-balancer/logs-ref.md). If not set then logs will be stored in default log group for the folder where load balancer located. <br> Example: `log-group-id-1` |
+| disable | **bool** <br> Do not send logs to [Cloud Logging](../../logging/migration-to-monium.md) log group. <br> Example: `false` |
 | discardRule | **map[string][LogDiscardRule](#logdiscardrule)** <br> Log discard rules where each key represents a user-defined ID. |
 
 ### LogDiscardRule

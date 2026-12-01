@@ -441,7 +441,6 @@ Flags:
 
 ### Примеры использования {#examples-trigger}
 
-* [{#T}](../tutorials/data-recording.md)
 * [{#T}](../tutorials/events-from-postbox-to-yds.md)
 * [{#T}](../tutorials/logging.md)
 * [{#T}](../tutorials/regular-launch-datasphere.md)
@@ -462,8 +461,8 @@ Flags:
 
 ## Вызов функции с помощью событий в {{ monitoring-short-name }} {#monitoring}
 
-Для автоматической обработки инцидентов и других событий можно интегрировать функции {{ sf-name }} в сервис {{ monitoring-full-name }}. Для этого потребуется добавить функцию в [канал уведомлений](../../monitoring/operations/alert/create-channel-function.md). Вызывать функцию {{ sf-name }} можно при срабатывании [алерта](../../monitoring/concepts/alerting/alert.md) или в [эскалации](../../monitoring/concepts/alerting/escalations.md) {{ monitoring-short-name }}.
+Для автоматической обработки инцидентов и других событий можно интегрировать функции {{ sf-name }} в сервис {{ monitoring-full-name }}. Для этого потребуется добавить функцию в [канал уведомлений](../../monium/operations/alert/create-channel-function.md). Вызывать функцию {{ sf-name }} можно при срабатывании [алерта](../../monium/concepts/alerting/alert.md) или в [эскалации](../../monium/concepts/alerting/escalations.md) {{ monitoring-short-name }}.
 
 Вызов функции должен выполняться в [асинхронном режиме](../concepts/function-invoke-async.md).
 
-Пример функции для вызова внешнего API при срабатывании алерта приведен в разделе [{#T}](../../monitoring/operations/alert/create-channel-function.md).
+Пример функции для вызова внешнего API при срабатывании алерта приведен в разделе [{#T}](../../monium/operations/alert/create-channel-function.md).

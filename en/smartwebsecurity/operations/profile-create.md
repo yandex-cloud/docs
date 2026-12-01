@@ -48,7 +48,7 @@ alternate:
   1. Optionally, enable **{{ ui-key.yacloud.smart-web-security.SecurityProfileForm.LoggingSection.loggingEnable_6eK2x }}** and configure logging:
 
      1. In the **{{ ui-key.yacloud.smart-web-security.SecurityProfileForm.LoggingSection.outputTitle_tw1oT }}** field, select the logs to write: **{{ cloud-logging-name }}** and **{{ at-name }}**.
-     1. For {{ cloud-logging-name }}, select or create a {{ cloud-logging-name }} [log group](../../logging/concepts/log-group.md) to store your logs.
+     1. For {{ cloud-logging-name }}, select or create a {{ cloud-logging-name }} [log group](../../logging/migration-to-monium.md) to store your logs.
      1. For logging, you can choose only those requests that triggered:
 
         * `{{ ui-key.yacloud.smart-web-security.baseRulesTitle_xcJEe }}`.

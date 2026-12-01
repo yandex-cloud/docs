@@ -12,10 +12,10 @@
 
 Кроме того, для группы инженеров по информационной безопасности в продуктовой среде будет создан отдельный [каталог](../../resource-manager/concepts/resources-hierarchy.md#folder) `security`, в котором у участников этой группы будут права администратора и в котором они смогут управлять любыми необходимыми им ресурсами и доступом к ним.
 
-Группе инженеров DevOps в двух облаках будут предоставлены права на управление реестрами {{ container-registry-name }}, [кластерами](../../managed-kubernetes/concepts/index.md#kubernetes-cluster) {{ managed-k8s-full-name }}, кластерами управляемых баз данных, [виртуальными машинами](../../compute/concepts/vm.md), ресурсами [сервиса {{ monitoring-full-name }}](../../monitoring/index.yaml), а также на управление [лог-группами](../../logging/concepts/log-group.md) {{ cloud-logging-full-name }} и доступом к ним.
+Группе инженеров DevOps в двух облаках будут предоставлены права на управление реестрами {{ container-registry-name }}, [кластерами](../../managed-kubernetes/concepts/index.md#kubernetes-cluster) {{ managed-k8s-full-name }}, кластерами управляемых баз данных, [виртуальными машинами](../../compute/concepts/vm.md), ресурсами [сервиса {{ monitoring-full-name }}](../../monium/index.yaml), а также на управление [лог-группами](../../logging/migration-to-monium.md) {{ cloud-logging-full-name }} и доступом к ним.
 
 Группе разработчиков будут предоставлены следующие права доступа:
-* в продуктовой среде на скачивание Docker-образов из реестров {{ container-registry-name }}, просмотр информации о кластерах {{ k8s }}, подключение к виртуальным машинам {{ compute-name }} через [{{ oslogin }}](../../organization/concepts/os-login.md), а также на просмотр информации о ресурсах и [метриках](../../monitoring/concepts/data-model.md#metric) сервиса {{ monitoring-name }};
+* в продуктовой среде на скачивание Docker-образов из реестров {{ container-registry-name }}, просмотр информации о кластерах {{ k8s }}, подключение к виртуальным машинам {{ compute-name }} через [{{ oslogin }}](../../organization/concepts/os-login.md), а также на просмотр информации о ресурсах и [метриках](../../monium/concepts/data-model.md#metric) сервиса {{ monitoring-name }};
 * в тестовой среде на скачивание и загрузку Docker-образов в реестры {{ container-registry-name }}, управление кластерами {{ k8s }}, подключение к виртуальным машинам {{ compute-name }} через {{ oslogin }} от имени суперпользователя, а также на управление ресурсами сервиса {{ monitoring-name }}.
 
 Чтобы настроить разграничение прав доступа к ресурсам организации с помощью групп пользователей:
@@ -212,8 +212,8 @@
 * управлять [кластерами](../../managed-kubernetes/concepts/index.md#kubernetes-cluster) {{ managed-k8s-full-name }} ([роль](../../managed-kubernetes/security/index.md#k8s-editor) `k8s.editor` на оба облака);
 * управлять кластерами управляемых баз данных ([роль](../../iam/roles-reference.md#mdb-admin) `mdb.admin` на оба облака);
 * управлять [виртуальными машинами](../../compute/concepts/vm.md) {{ compute-full-name }} ([роль](../../compute/security/index.md#compute-editor) `compute.editor` на оба облака);
-* управлять ресурсами [сервиса {{ monitoring-full-name }}](../../monitoring/index.yaml) ([роль](../../monitoring/security/index.md#monitoring-admin) `monitoring.admin` на оба облака);
-* управлять [лог-группами](../../logging/concepts/log-group.md) {{ cloud-logging-full-name }} и доступом к ним ([роль](../../logging/security/index.md#logging-admin) `logging.admin` на оба облака).
+* управлять ресурсами [сервиса {{ monitoring-full-name }}](../../monium/index.yaml) ([роль](../../iam/roles-reference.md#monitoring-admin) `monitoring.admin` на оба облака);
+* управлять [лог-группами](../../logging/migration-to-monium.md) {{ cloud-logging-full-name }} и доступом к ним ([роль](../../logging/migration-to-monium.md) `logging.admin` на оба облака).
 
 Назначьте группе пользователей `devops` роли на облака:
 
@@ -241,8 +241,8 @@
 * управлять кластерами {{ k8s }} в тестовой среде ([роль](../../managed-kubernetes/security/index.md#k8s-editor) `k8s.editor` и [роль](../../managed-kubernetes/security/index.md#k8s-cluster-api-editor) `k8s.cluster-api.editor` на облако `testing`);
 * подключаться к виртуальным машинам {{ compute-name }} через [{{ oslogin }}](../../organization/concepts/os-login.md) в продуктовой среде ([роль](../../compute/security/index.md#compute-oslogin) `compute.osLogin`, [роль](../../resource-manager/security/index.md#resource-manager-auditor) `resource-manager.auditor` или выше на облако `production`);
 * подключаться к виртуальным машинам {{ compute-name }} через {{ oslogin }} от имени суперпользователя в тестовой среде ([роль](../../compute/security/index.md#compute-osadminlogin) `compute.osAdminLogin`, [роль](../../resource-manager/security/index.md#resource-manager-auditor) `resource-manager.auditor` или выше на облако `testing`);
-* просматривать информацию о ресурсах и [метриках](../../monitoring/concepts/data-model.md#metric) {{ monitoring-name }} в продуктовой среде ([роль](../../monitoring/security/index.md#monitoring-viewer) `monitoring.viewer` на облако `production`);
-* управлять ресурсами сервиса {{ monitoring-name }} в тестовой среде ([роль](../../monitoring/security/index.md#monitoring-editor) `monitoring.editor` на облако `testing`).
+* просматривать информацию о ресурсах и [метриках](../../monium/concepts/data-model.md#metric) {{ monitoring-name }} в продуктовой среде ([роль](../../iam/roles-reference.md#monitoring-viewer) `monitoring.viewer` на облако `production`);
+* управлять ресурсами сервиса {{ monitoring-name }} в тестовой среде ([роль](../../iam/roles-reference.md#monitoring-editor) `monitoring.editor` на облако `testing`).
 
 Назначьте группе пользователей `developers` роли на облака:
 
@@ -323,8 +323,8 @@
     * [Создание платежного аккаунта](../../billing/operations/create-new-account.md)
     * [Назначение прав доступа к платежному аккаунту](../../billing/security/index.md#set-role)
 * {{ cloud-logging-full-name }}:
-    * [Создание лог-группы](../../logging/operations/create-group.md)
-    * [Назначение прав доступа к лог-группе](../../logging/operations/access-rights.md)
+    * [Создание лог-группы](../../logging/migration-to-monium.md)
+    * [Назначение прав доступа к лог-группе](../../logging/migration-to-monium.md)
 * {{ org-full-name }}:
     * [{#T}](../../organization/operations/index.md)
 * {{ compute-full-name }}:
@@ -347,4 +347,4 @@
 * {{ mpg-full-name }}:
     * [{#T}](../../managed-postgresql/operations/cluster-create.md)
 * {{ monitoring-full-name }}:
-    * [{#T}](../../monitoring/operations/dashboard/create.md)
+    * [{#T}](../../monium/operations/dashboard/create.md)

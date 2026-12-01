@@ -27,7 +27,7 @@ alternate:
       * На вкладке ![flag](../../_assets/console-icons/flag.svg) **{{ ui-key.yacloud.common.overview }}** — общие сведения о подключении: имя, идентификатор, статус, емкость, тип, точка присутствия, партнер {{ interconnect-name }} и тип трансивера.
       * На вкладке ![nodes-left](../../_assets/console-icons/nodes-left.svg) **{{ ui-key.yacloud.interconnect.private-connection.private-connections_daeaR }}** — список [приватных соединений](../concepts/priv-con.md) в данном транковом подключении.
       * На вкладке ![globe](../../_assets/console-icons/globe.svg) **{{ ui-key.yacloud.interconnect.public-connection.public-connections_7xYcV }}** — список [публичных соединений](../concepts/pub-con.md) в данном транковом подключении.
-      * На вкладке ![display-pulse](../../_assets/console-icons/display-pulse.svg) **{{ ui-key.yacloud.common.monitoring }}** — [виджеты](../../monitoring/concepts/visualization/widget.md) {{ monitoring-full-name }}, позволяющие отслеживать состояние транкового подключения.
+      * На вкладке ![display-pulse](../../_assets/console-icons/display-pulse.svg) **{{ ui-key.yacloud.common.monitoring }}** — [виджеты](../../monium/concepts/visualization/widget.md) {{ monitoring-full-name }}, позволяющие отслеживать состояние транкового подключения.
       * На вкладке ![list-check](../../_assets/console-icons/list-check.svg) **{{ ui-key.yacloud.common.operations-key-value }}** — список [операций](../../api-design-guide/concepts/about-async.md) с транковым подключением.
 
 - CLI {#cli}

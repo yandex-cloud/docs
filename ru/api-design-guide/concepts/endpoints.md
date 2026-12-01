@@ -139,10 +139,6 @@ curl https://{{ api-host }}/endpoints
    "address": "backup.{{ api-host }}:443"
   },
   {
-   "id": "clouddesktops",
-   "address": "clouddesktops.{{ api-host }}:443"
-  },
-  {
    "id": "cloudrouter",
    "address": "cloudrouter.{{ api-host }}:443"
   },

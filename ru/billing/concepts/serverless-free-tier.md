@@ -39,7 +39,6 @@ Free tier распространяется на сервисы:
 * [{{ dataproc-full-name }}](#dataproc)
 * [{{ yds-full-name }}](#yds)
 * [{{ data-transfer-full-name }}](#transfer)
-* [{{ iot-full-name }}](#iot)
 * [{{ ydb-full-name }}](#ydb)
 * [{{ message-queue-full-name }}](#message-queue)
 * [{{ monium-name }}](#monium)
@@ -82,11 +81,11 @@ Free tier распространяется на сервисы:
 
 ## {{ cloud-logging-full-name }} {#logging}
 
-Сервис [{{ cloud-logging-full-name }}](../../logging/quickstart.md) позволяет читать и записывать логи сервисов и пользовательских приложений, объединяя сообщения в лог-группы.
+Сервис [{{ cloud-logging-full-name }}](../../logging/migration-to-monium.md) позволяет читать и записывать логи сервисов и пользовательских приложений, объединяя сообщения в лог-группы.
 
 {% include [not-charged-logging.md](../../_includes/pricing/price-formula/not-charged-logging.md) %}
 
-После того, как вы израсходуете нетарифицируемый объем услуг, начнет взиматься плата в соответствии с [тарифами](../../logging/pricing.md).
+После того, как вы израсходуете нетарифицируемый объем услуг, начнет взиматься плата в соответствии с [тарифами](../../logging/migration-to-monium.md).
 
 {% include [if-not-used-amount.md](../../_includes/pricing/price-formula/if-not-used-amount.md) %}
 
@@ -142,16 +141,6 @@ Free tier распространяется на сервисы:
 
 {% include [if-not-used-amount.md](../../_includes/pricing/price-formula/if-not-used-amount.md) %}
 
-## {{ iot-full-name }} {#iot}
-
-[{{ iot-full-name }}](../../iot-core/quickstart.md) — это облачный отказоустойчивый MQTT-сервер, позволяющий наладить двустороннюю защищенную связь между устройствами и локальными или облачными ресурсами.
-
-{% include [not-charged-iot.md](../../_includes/pricing/price-formula/not-charged-iot.md) %}
-
-После того, как вы израсходуете нетарифицируемый объем услуг, начнет взиматься плата в соответствии с [тарифами](../../iot-core/pricing.md).
-
-{% include [if-not-used-amount.md](../../_includes/pricing/price-formula/if-not-used-amount.md) %}
-
 ## {{ ydb-full-name }} {#ydb}
 
 [{{ ydb-full-name }}](../../ydb/quickstart.md) помогает разворачивать и поддерживать базы данных {{ ydb-short-name }} в инфраструктуре {{ yandex-cloud }}.
@@ -184,11 +173,11 @@ Free tier распространяется на сервисы:
 
 ## {{ monitoring-full-name }} {#monitoring}
 
-[{{ monitoring-full-name }}](../../monitoring/quickstart.md) позволяет собирать и хранить метрики, а также отображать их в виде графиков на дашбордах.
+[{{ monitoring-full-name }}](../../monium/quickstart.md) позволяет собирать и хранить метрики, а также отображать их в виде графиков на дашбордах.
 
 {% include [not-charged-monitoring.md](../../_includes/pricing/price-formula/not-charged-monitoring.md) %}
 
-После того, как вы израсходуете нетарифицируемый объем услуг, начнет взиматься плата в соответствии с [тарифами](../../monitoring/pricing.md).
+После того, как вы израсходуете нетарифицируемый объем услуг, начнет взиматься плата в соответствии с [тарифами](../../monium/pricing.md).
 
 {% include [if-not-used-amount.md](../../_includes/pricing/price-formula/if-not-used-amount.md) %}
 
@@ -256,8 +245,4 @@ Free tier распространяется на сервисы:
 ### Расчет стоимости использования API-шлюза {api-gateway-example}
 
 {% include [prices-example](../../_includes/api-gateway/prices-example.md) %}
-
-### Расчет стоимости использования {{ iot-full-name }} {#iot-example}
-
-{% include [prices-example](../../_includes/iot-core/prices-example.md) %}
 

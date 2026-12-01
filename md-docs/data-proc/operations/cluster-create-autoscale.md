@@ -12,7 +12,7 @@
 
 Сервисному аккаунту кластера Yandex Data Processing должны быть назначены роли:
 
-* [dataproc.agent](../security/index.md#dataproc-agent) — чтобы сервисный аккаунт мог получать информацию о состоянии хостов кластера, [заданиях](../concepts/jobs.md) и [лог-группах](../../logging/concepts/log-group.md).
+* [dataproc.agent](../security/index.md#dataproc-agent) — чтобы сервисный аккаунт мог получать информацию о состоянии хостов кластера, [заданиях](../concepts/jobs.md) и [лог-группах](../../logging/migration-to-monium.md).
 * [dataproc.provisioner](../security/index.md#dataproc-provisioner) — чтобы сервисный аккаунт мог взаимодействовать с автоматически масштабируемой группой ВМ. Тогда будет доступно [автомасштабирование подкластеров](../concepts/autoscaling.md).
 * [resource-manager.auditor](../../resource-manager/security/index.md#resource-manager-auditor) и выше на каталог, в котором нужно создать кластер Yandex Data Processing — для подключения к кластеру с помощью [OS Login](../../organization/concepts/os-login.md).
 
@@ -177,9 +177,9 @@
         {% endnote %}
         
      * [UI Proxy](connect-interfaces.md#ui-proxy). Если опция **UI Proxy** включена, будут доступны [веб-интерфейсы компонентов](../concepts/interfaces.md) Yandex Data Processing.
-     * [Лог-группа](../../logging/concepts/log-group.md) Yandex Cloud Logging, в которую кластер будет отправлять логи.
+     * [Лог-группа](../../logging/migration-to-monium.md) Yandex Cloud Logging, в которую кластер будет отправлять логи.
         
-        Чтобы сохранять логи в лог-группе, [назначьте](../../iam/operations/sa/assign-role-for-sa.md) сервисному аккаунту кластера [роль](../../logging/security/index.md#logging-writer) `logging.writer`.
+        Чтобы сохранять логи в лог-группе, [назначьте](../../iam/operations/sa/assign-role-for-sa.md) сервисному аккаунту кластера [роль](../../logging/migration-to-monium.md) `logging.writer`.
 
   1. Настройте подкластеры Yandex Data Processing. Доступны следующие виды:
   

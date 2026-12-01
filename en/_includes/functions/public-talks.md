@@ -47,16 +47,6 @@
 * {{ data-transfer-short-name }} and {{ yds-short-name }}: All you need to know about data streaming in {{ yandex-cloud }}, 2022. Watch our video on [YouTube](https://www.youtube.com/watch?v=1tjrAPSLb_s) and [Rutube](https://rutube.ru/video/c6be33ad5753c41e5e1d37844cc54150/).
 * Kafka API for managing {{ ydb-short-name }} topics in {{ yds-full-name }}, 2021. Read our [article](https://habr.com/ru/companies/yandex_cloud_and_infra/articles/873478/).
 
-## {{ iot-full-name }} {#iot}
-
-{% include [iot-sunset-warning](../../_includes/iot-core/sunset-warning.md) %}
-
-* Innovation in international insurance: Effective trends for the Russian market, 2025. Read our [article](https://yandex.cloud/ru/blog/innovations-in-insurance).
-* How technology is driving change in the construction sector, 2025. Read our [article](https://yandex.cloud/ru/blog/posts/2025/04/technologies-in-construction).
-* Internet of Things: How digital technologies are transforming business and everyday life, 2025. Read our [article](https://yandex.cloud/ru/blog/posts/2025/04/iot-guide).
-* Data processing and analysis in {{ iot-full-name }}, 2024. Watch our video on [YouTube](https://youtu.be/bw5Sp4FQlFw) and [Yandex](https://runtime.strm.yandex.ru/player/video/vplvsgxrh6zclsub733q) or read our [article](https://yandex.cloud/ru/blog/posts/2024/07/data-processing-in-yandex-iot-core).
-* Internet of Things in {{ yandex-cloud }}, 2020. Watch our video on [YouTube](https://youtu.be/A9ORCdSHv4Q) and [Yandex](https://runtime.strm.yandex.ru/player/video/vplvxzjghhppi4xgvlrd).
-
 ## {{ message-queue-full-name }} {#ymq}
 
 * Implementing a geo-distributed persistent message queue, 2023. Watch our video on [Rutube](https://rutube.ru/video/3932f7ee2e23f3aa2b71f52acc68e6d5/).

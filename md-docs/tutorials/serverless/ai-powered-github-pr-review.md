@@ -51,7 +51,7 @@
 В стоимость поддержки инфраструктуры для реализации сценария автоматического ИИ-ревью пул-реквестов входят:
 * плата за генерацию текста ([тарифы Yandex AI Studio](https://aistudio.yandex.ru/docs/ru/ai-studio/pricing));
 * плата за хранение секрета и операции с ним ([тарифы Yandex Lockbox](../../lockbox/pricing.md));
-* плата за запись и хранение данных в [лог-группе](../../logging/concepts/log-group.md), если вы используете сервис [Cloud Logging](../../logging/index.md) ([тарифы Yandex Cloud Logging](../../logging/pricing.md)).
+* плата за запись и хранение данных в [лог-группе](../../logging/migration-to-monium.md), если вы используете сервис [Cloud Logging](../../logging/migration-to-monium.md) ([тарифы Yandex Cloud Logging](../../logging/migration-to-monium.md)).
 
 ### Создайте секрет Yandex Lockbox {#create-secret}
 
@@ -339,7 +339,7 @@ Cоздайте два [сервисных аккаунта](../../iam/concepts/
       * `--yaml-spec` — путь к созданному ранее файлу с YaWL-спецификацией. Например: `./yawl-spec.yaml`.
       * `--name` — имя создаваемого рабочего процесса. Например: `github-ai-review-workflow`.
       * `--service-account-id` — сохраненный ранее идентификатор сервисного аккаунта `workflow-sa`.
-      * `--no-logging` — параметр, отключающий логирование запусков рабочего процесса. Необязательный параметр. Если параметр не задан, логи запусков рабочего процесса записываются в [лог-группу](../../logging/concepts/log-group.md) по умолчанию того каталога, в котором создан рабочий процесс.
+      * `--no-logging` — параметр, отключающий логирование запусков рабочего процесса. Необязательный параметр. Если параметр не задан, логи запусков рабочего процесса записываются в [лог-группу](../../logging/migration-to-monium.md) по умолчанию того каталога, в котором создан рабочий процесс.
 
       Результат:
 
@@ -426,5 +426,5 @@ Cоздайте два [сервисных аккаунта](../../iam/concepts/
 
 1. [Удалите](../../lockbox/operations/secret-delete.md) секрет Yandex Lockbox.
 1. [Удалите](https://aistudio.yandex.ru/docs/ru/ai-studio/operations/workflows/workflow/delete) рабочий процесс Workflows.
-1. [Удалите](../../logging/operations/delete-group.md) лог-группу, если вы включали логирование запусков рабочего процесса.
+1. [Удалите](../../logging/migration-to-monium.md) лог-группу, если вы включали логирование запусков рабочего процесса.
 1. При необходимости [удалите](../../iam/operations/sa/delete.md) сервисные аккаунты.

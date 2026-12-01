@@ -41,13 +41,20 @@ alternate:
     Результат:
 
     ```text
-    +--------------------------+---------------------+----------------------+---------------------+
-    |            ID            |     CREATED AT      |  SOURCE CLUSTER ID   |     STARTED AT      |
-    +--------------------------+---------------------+----------------------+---------------------+
-    | c9qgo11pud7k********:... | 2020-08-10 12:00:00 | c9qgo11pud7k******** | 2020-08-10 11:55:17 |
-    | ...                                                                                         |
-    +--------------------------+---------------------+----------------------+---------------------+
+    +--------------------------+---------------------+----------------------+---------------------+----------+-------------+
+    |            ID            |     CREATED AT      |  SOURCE CLUSTER ID   |     STARTED AT      | WAL SIZE | SHARED SIZE |
+    +--------------------------+---------------------+----------------------+---------------------+----------+-------------+
+    | c9qgo11pud7k********:... | 2020-08-10 12:00:00 | c9qgo11pud7k******** | 2020-08-10 11:55:17 |    0 B   |     0 B     |
+    | ...                                                                                                                  |
+    +--------------------------+---------------------+----------------------+---------------------+----------+-------------+
     ```
+
+    Где:
+
+    * `WAL SIZE` — объем журнала WAL.
+    * `SHARED SIZE` — объем общей части резервных копий.
+
+    Подробнее об объеме резервной копии в разделе [{#T}](../concepts/backup.md#storage).
 
 - REST API {#api}
 
@@ -219,8 +226,7 @@ alternate:
     1. [Перейдите]({{ link-console-main }}/link/managed-greenplum) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-greenplum }}**.
     1. Нажмите на имя нужного кластера и выберите ![chevron-down](../../_assets/console-icons/chevron-down.svg) **{{ ui-key.yacloud.shared.layout.PageTabs.button_other_hnYwF }}** → **{{ ui-key.yacloud.mdb.cluster.switch_backups }}**.
     1. Нажмите кнопку ![image](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.mdb.cluster.backups.button_create }}**.
-
-    {% include [no-prompt](../../_includes/mdb/backups/no-prompt.md) %}
+    1. Подтвердите создание резервной копии.
 
 - REST API {#api}
 

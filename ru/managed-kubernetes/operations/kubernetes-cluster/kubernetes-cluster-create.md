@@ -176,9 +176,9 @@ alternate:
 
      {% include [write-once-setting](../../../_includes/managed-kubernetes/write-once-setting.md) %}
 
-  1. Чтобы включить отправку логов в [{{ cloud-logging-full-name }}](../../../logging/):
+  1. Чтобы включить отправку логов в [{{ cloud-logging-full-name }}](../../../logging/migration-to-monium.md):
 
-     1. [Назначьте](../../../iam/operations/sa/assign-role-for-sa.md) сервисному аккаунту для ресурсов роль [{{ roles-logging-writer }}](../../../logging/security/index.md#logging-writer).
+     1. [Назначьте](../../../iam/operations/sa/assign-role-for-sa.md) сервисному аккаунту для ресурсов роль [{{ roles-logging-writer }}](../../../logging/migration-to-monium.md).
      1. Передайте настройки отправки в команде создания кластера, в параметре `--master-logging`:
 
         ```bash
@@ -327,9 +327,9 @@ alternate:
 
      {% endnote %}
 
-     Чтобы включить отправку логов в [{{ cloud-logging-full-name }}](../../../logging/):
+     Чтобы включить отправку логов в [{{ cloud-logging-full-name }}](../../../logging/migration-to-monium.md):
 
-     1. [Назначьте](../../../iam/operations/sa/assign-role-for-sa.md) сервисному аккаунту для ресурсов роль [{{ roles-logging-writer }}](../../../logging/security/index.md#logging-writer).
+     1. [Назначьте](../../../iam/operations/sa/assign-role-for-sa.md) сервисному аккаунту для ресурсов роль [{{ roles-logging-writer }}](../../../logging/migration-to-monium.md).
      1. Добавьте к описанию кластера {{ managed-k8s-name }} блок `master_logging`:
 
         {% include [master-logging-tf.md](../../../_includes/managed-kubernetes/master-logging-tf.md) %}
@@ -383,7 +383,7 @@ alternate:
 
   Чтобы использовать для защиты секретов [ключ шифрования {{ kms-full-name }}](../../concepts/encryption.md), передайте его идентификатор в параметре `kmsProvider.keyId`.
 
-  Чтобы включить отправку логов в [{{ cloud-logging-full-name }}](../../../logging/), [назначьте](../../../iam/operations/sa/assign-role-for-sa.md) сервисному аккаунту для ресурсов роль [{{ roles-logging-writer }}](../../../logging/security/index.md#logging-writer) и передайте настройки отправки в параметре `masterSpec.masterLogging`.
+  Чтобы включить отправку логов в [{{ cloud-logging-full-name }}](../../../logging/migration-to-monium.md), [назначьте](../../../iam/operations/sa/assign-role-for-sa.md) сервисному аккаунту для ресурсов роль [{{ roles-logging-writer }}](../../../logging/migration-to-monium.md) и передайте настройки отправки в параметре `masterSpec.masterLogging`.
 
   Чтобы добавить [облачную метку](../../concepts/index.md#cluster-labels), передайте ее имя и значение в параметре `labels`.
 

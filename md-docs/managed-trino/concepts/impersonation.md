@@ -6,7 +6,7 @@ _Имперсонацией_ в Managed Service for Trino называется �
 
 По умолчанию кластер Trino не имеет прав доступа к пользовательским ресурсам. Чтобы обеспечить доступ к ним, [создайте сервисный аккаунт](../../iam/operations/sa/create.md#create-sa) с нужными ролями и привяжите его к кластеру Trino при [создании](../operations/cluster-create.md#create-cluster) или [изменении](../operations/cluster-update.md#change-sa) кластера. После этого [координатор](index.md#coordinator) и [воркеры](index.md#workers) смогут аутентифицироваться от имени сервисного аккаунта. Например, аутентификация в хранилище Object Storage для [коннекторов](index.md#connector) Hive, Iceberg и Delta Lake выполняется от имени сервисного аккаунта кластера.
 
-Благодаря имперсонации кластер Trino поддерживает интеграцию с другими сервисами Yandex Cloud. Среди них [Yandex Cloud Logging](../../logging/index.md), [Yandex Monitoring](../../monitoring/concepts/index.md), [Yandex Connection Manager](../../metadata-hub/concepts/connection-manager.md) и [Yandex Object Storage](../../storage/index.md).
+Благодаря имперсонации кластер Trino поддерживает интеграцию с другими сервисами Yandex Cloud. Среди них [Yandex Cloud Logging](../../logging/migration-to-monium.md), [Yandex Monitoring](../../monium/overview.md), [Yandex Connection Manager](../../metadata-hub/concepts/connection-manager.md) и [Yandex Object Storage](../../storage/index.md).
 
 Чтобы кластер мог взаимодействовать с сервисами, назначьте его сервисному аккаунту роли:
 * [managed-trino.integrationProvider](../security.md#managed-trino-integrationProvider) — она позволяет кластеру записывать логи в Cloud Logging или поставлять метрики в Monitoring.
@@ -22,7 +22,7 @@ Connection Manager — это сервис управления параметр
 
 ### Cloud Logging {#cloud-logging-integration}
 
-Cloud Logging — это сервис для хранения и чтения логов сервисов Yandex Cloud. Если в кластере Managed Service for Trino включено логирование, логи кластера сохраняются в [лог-группу по умолчанию](../../logging/concepts/log-group.md) выбранного каталога или в пользовательскую лог-группу Cloud Logging.
+Cloud Logging — это сервис для хранения и чтения логов сервисов Yandex Cloud. Если в кластере Managed Service for Trino включено логирование, логи кластера сохраняются в [лог-группу по умолчанию](../../logging/migration-to-monium.md) выбранного каталога или в пользовательскую лог-группу Cloud Logging.
 
 Включить логирование можно при [создании](../operations/cluster-create.md) или [изменении](../operations/cluster-update.md#change-additional-settings) кластера.
 

@@ -162,12 +162,6 @@
 
  - [Создать триггер для Cloud Logging](operations/trigger/cloud-logging-trigger-create.md)
 
-#### Создать триггер для Yandex IoT Core
-
- - [Устройство](operations/trigger/iot-core-trigger-create.md)
-
- - [Брокер](operations/trigger/iot-core-trigger-broker-create.md)
-
  - [Создать триггер для бюджетов](operations/trigger/budget-trigger-create.md)
 
  - [Создать триггер для Data Streams](operations/trigger/data-streams-trigger-create.md)
@@ -237,8 +231,6 @@
  - [Триггер для Container Registry](concepts/trigger/cr-trigger.md)
 
  - [Триггер для Cloud Logging](concepts/trigger/cloud-logging-trigger.md)
-
- - [Триггер для Yandex IoT Core](concepts/trigger/iot-core-trigger.md)
 
  - [Триггер для бюджетов](concepts/trigger/budget-trigger.md)
 
@@ -480,8 +472,6 @@
 
 ### ETL на Serverless
 
- - [Запись данных с устройства в базу данных](tutorials/data-recording.md)
-
  - [Запись логов балансировщика в PostgreSQL](tutorials/logging.md)
 
  - [Загрузка данных из Яндекс Директ в витрину Yandex Managed Service for ClickHouse® с использованием Yandex Cloud Functions, Yandex Object Storage и Yandex Data Transfer](tutorials/data-transfer-direct-to-mch.md)
@@ -529,14 +519,6 @@
  - [Настройка CI/CD с GitHub](tutorials/ci-cd-github-functions.md)
 
  - [Разработка функций в Functions Framework и их развертывание в Yandex Serverless Containers](tutorials/functions-framework-to-container.md)
-
-### Интернет вещей
-
- - [Мониторинг состояния географически распределенных устройств](tutorials/datalens.md)
-
- - [Мониторинг показаний датчиков и уведомления о событиях](tutorials/monitoring.md)
-
- - [Эмуляция множества IoT-устройств](tutorials/iot-emulation.md)
 
 ### Интеграция с сервисами Яндекса и Yandex Cloud
 

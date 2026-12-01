@@ -9,7 +9,7 @@ alternate:
 
 # Viewing bucket metrics
 
-{{ objstorage-name }} automatically delivers bucket performance metrics to [{{ monitoring-full-name }}](../../../monitoring).
+{{ objstorage-name }} automatically delivers bucket performance metrics to [{{ monitoring-full-name }}](../../../monium).
 
 You can view overall performance statistics on the [bucket page](#storage-ui). For more detailed information, use the [{{ monitoring-name }} interface](#monitoring).
 

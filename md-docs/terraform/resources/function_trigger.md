@@ -61,7 +61,7 @@ resource "yandex_function_trigger" "my_trigger" {
   - `retry_interval` (String). Retry interval in seconds for Yandex Cloud Function for Yandex Cloud Functions Trigger.
   - `service_account_id` (String). Service account ID for Yandex Cloud Function.
   - `tag` (String). Tag for Yandex Cloud Function for Yandex Cloud Functions Trigger.
-- `iot` [Block]. [IoT](../../functions/concepts/trigger/iot-core-trigger.md) settings definition for Yandex Cloud Functions Trigger, if present. Only one section `iot` or `message_queue`.
+- `iot` [Block]. [IoT](../../iot-core/sunset.md) settings definition for Yandex Cloud Functions Trigger, if present. Only one section `iot` or `message_queue`.
   - `batch_cutoff` (**Required**)(String). Batch Duration in seconds for Yandex Cloud Functions Trigger.
   - `batch_size` (String). Batch Size for Yandex Cloud Functions Trigger.
   - `device_id` (String). IoT Device ID for Yandex Cloud Functions Trigger.

@@ -1645,7 +1645,7 @@
           * Выберите место записи логов:
             * **Каталог** — выберите каталог из списка. Логи будут записываться в лог-группу по умолчанию выбранного каталога.
 
-            * **Группа** — выберите [лог-группу](../../logging/concepts/log-group.md) из списка или создайте новую.
+            * **Группа** — выберите [лог-группу](../../logging/migration-to-monium.md) из списка или создайте новую.
 
           * Выберите **Минимальный уровень логирования** из списка.
 
@@ -1653,8 +1653,8 @@
                     
           Для управления логированием вашему аккаунту в Yandex Cloud нужны роли:
           
-          * [logging.reader](../../logging/security/index.md#logging-reader) — чтобы просматривать логи кластера;
-          * [logging.editor](../../logging/security/index.md#logging-editor) — чтобы управлять настройками логирования кластера.
+          * [logging.reader](../../logging/migration-to-monium.md) — чтобы просматривать логи кластера;
+          * [logging.editor](../../logging/migration-to-monium.md) — чтобы управлять настройками логирования кластера.
                     
           {% endnote %}
 
@@ -1712,8 +1712,8 @@
         * Параметры логирования:
 
           * `--log-enabled` — включает логирование. Логи, сгенерированные компонентами Trino, будут отправляться в Yandex Cloud Logging.
-          * `--log-folder-id` — идентификатор каталога. Логи будут записываться в [лог-группу](../../logging/concepts/log-group.md) по умолчанию для этого каталога.
-          * `--log-group-id` — идентификатор пользовательской [лог-группы](../../logging/concepts/log-group.md).
+          * `--log-folder-id` — идентификатор каталога. Логи будут записываться в [лог-группу](../../logging/migration-to-monium.md) по умолчанию для этого каталога.
+          * `--log-group-id` — идентификатор пользовательской [лог-группы](../../logging/migration-to-monium.md).
 
             Вы можете указать только один из параметров: `--log-folder-id` или `--log-group-id`.
 
@@ -1723,8 +1723,8 @@
                     
           Для управления логированием вашему аккаунту в Yandex Cloud нужны роли:
           
-          * [logging.reader](../../logging/security/index.md#logging-reader) — чтобы просматривать логи кластера;
-          * [logging.editor](../../logging/security/index.md#logging-editor) — чтобы управлять настройками логирования кластера.
+          * [logging.reader](../../logging/migration-to-monium.md) — чтобы просматривать логи кластера;
+          * [logging.editor](../../logging/migration-to-monium.md) — чтобы управлять настройками логирования кластера.
                     
           {% endnote %}
 
@@ -1780,7 +1780,7 @@
         
           > Например, `1` соответствует интервалу с `00:00` до `01:00`, `5` — с `04:00` до `05:00`.
 
-    1. Чтобы включить отправку логов Trino в сервис [Yandex Cloud Logging](../../logging/index.md), добавьте к описанию кластера блок `logging`:
+    1. Чтобы включить отправку логов Trino в сервис [Yandex Cloud Logging](../../logging/migration-to-monium.md), добавьте к описанию кластера блок `logging`:
 
         ```hcl
         resource "yandex_trino_cluster" "<имя_кластера>" {
@@ -1797,7 +1797,7 @@
         Где:
         
         * `enabled` — включает логирование: `true` или `false`.
-        * `folder_id` — идентификатор каталога. Логи будут записываться в [лог-группу](../../logging/concepts/log-group.md) по умолчанию для этого каталога.
+        * `folder_id` — идентификатор каталога. Логи будут записываться в [лог-группу](../../logging/migration-to-monium.md) по умолчанию для этого каталога.
         * `log_group_id` — идентификатор пользовательской лог-группы. Логи будут записываться в нее.
         
             Вы можете указать только один из параметров: `folder_id` или `log_group_id`.
@@ -1808,8 +1808,8 @@
                   
         Для управления логированием вашему аккаунту в Yandex Cloud нужны роли:
         
-        * [logging.reader](../../logging/security/index.md#logging-reader) — чтобы просматривать логи кластера;
-        * [logging.editor](../../logging/security/index.md#logging-editor) — чтобы управлять настройками логирования кластера.
+        * [logging.reader](../../logging/migration-to-monium.md) — чтобы просматривать логи кластера;
+        * [logging.editor](../../logging/migration-to-monium.md) — чтобы управлять настройками логирования кластера.
                   
         {% endnote %}
 
@@ -1969,8 +1969,8 @@
         * `logging` — параметры логирования:
 
             * `enabled` — включает логирование. Логи, сгенерированные компонентами Trino, будут отправляться в Yandex Cloud Logging. Возможные значения: `true` или `false`.
-            * `folderId` — идентификатор каталога. Логи будут записываться в [лог-группу](../../logging/concepts/log-group.md) по умолчанию для этого каталога.
-            * `logGroupId` — идентификатор пользовательской [лог-группы](../../logging/concepts/log-group.md).
+            * `folderId` — идентификатор каталога. Логи будут записываться в [лог-группу](../../logging/migration-to-monium.md) по умолчанию для этого каталога.
+            * `logGroupId` — идентификатор пользовательской [лог-группы](../../logging/migration-to-monium.md).
 
                 Вы можете указать только один из параметров: `folderId` или `logGroupId`.
 
@@ -1980,8 +1980,8 @@
                       
             Для управления логированием вашему аккаунту в Yandex Cloud нужны роли:
             
-            * [logging.reader](../../logging/security/index.md#logging-reader) — чтобы просматривать логи кластера;
-            * [logging.editor](../../logging/security/index.md#logging-editor) — чтобы управлять настройками логирования кластера.
+            * [logging.reader](../../logging/migration-to-monium.md) — чтобы просматривать логи кластера;
+            * [logging.editor](../../logging/migration-to-monium.md) — чтобы управлять настройками логирования кластера.
                       
             {% endnote %}
 
@@ -2151,8 +2151,8 @@
         * `logging` — параметры логирования:
 
             * `enabled` — включает логирование. Логи, сгенерированные компонентами Trino, будут отправляться в Yandex Cloud Logging. Возможные значения: `true` или `false`.
-            * `folder_id` — идентификатор каталога. Логи будут записываться в [лог-группу](../../logging/concepts/log-group.md) по умолчанию для этого каталога.
-            * `log_group_id` — идентификатор пользовательской [лог-группы](../../logging/concepts/log-group.md).
+            * `folder_id` — идентификатор каталога. Логи будут записываться в [лог-группу](../../logging/migration-to-monium.md) по умолчанию для этого каталога.
+            * `log_group_id` — идентификатор пользовательской [лог-группы](../../logging/migration-to-monium.md).
 
                 Вы можете указать только один из параметров: `folderId` или `logGroupId`.
 
@@ -2162,8 +2162,8 @@
                       
             Для управления логированием вашему аккаунту в Yandex Cloud нужны роли:
             
-            * [logging.reader](../../logging/security/index.md#logging-reader) — чтобы просматривать логи кластера;
-            * [logging.editor](../../logging/security/index.md#logging-editor) — чтобы управлять настройками логирования кластера.
+            * [logging.reader](../../logging/migration-to-monium.md) — чтобы просматривать логи кластера;
+            * [logging.editor](../../logging/migration-to-monium.md) — чтобы управлять настройками логирования кластера.
                       
             {% endnote %}
 

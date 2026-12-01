@@ -181,11 +181,11 @@ blocks:
 
   Подробности в [руководстве](../../managed-clickhouse/tutorials/ch-to-mch-migration.md).
 
-- `BACKUP` и `RESTORE` {#ch-backup}
+- BACKUP и RESTORE {#ch-backup}
 
   Используйте встроенные команды [`BACKUP` и `RESTORE` через Object Storage](../../managed-clickhouse/tutorials/data-migration.md), если размер БД более 1 ТБ, приемник шардированный или нужно перенести таблицы с сохранением движков, TTL и проекций. Источник ClickHouse® должен быть версии и выше с доступом к Object Storage.
 
-- `remoteSecure()` {#ch-remote}
+- remoteSecure() {#ch-remote}
  
   Используйте [функцию `remoteSecure()`](../../managed-clickhouse/tutorials/data-migration.md) для отдельных таблиц. Запрос нагружает источник, большие таблицы переносите по партициям.
 

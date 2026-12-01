@@ -23,7 +23,7 @@ alternate:
 
 - CLI {#cli}
 
-    With YC CLI, you can get {{ SPRK }} cluster logs from a {{ cloud-logging-full-name }} [log group](../../logging/concepts/log-group.md).
+    With YC CLI, you can get {{ SPRK }} cluster logs from a {{ cloud-logging-full-name }} [log group](../../logging/migration-to-monium.md).
 
     1. {% include [cli-install](../../_includes/cli-install.md) %}
 

@@ -56,8 +56,6 @@
 
  - [Визуализация данных с использованием инструмента Тепловые карты](tutorials/data-on-heat-map-dashboard.md)
 
- - [Мониторинг состояния географически распределенных устройств](tutorials/datalens.md)
-
 ### Аналитика сервисов
 
  - [Яндекс Метрика: прямое подключение](tutorials/data-from-metrica-visualization.md)

@@ -271,7 +271,7 @@ alternate:
 
   {% note info %}
 
-  При создании виртуальной машины с [{{ unified-agent-full-name }}](../../../monium/concepts/data-collection/unified-agent/index.md) привяжите к ней [сервисный аккаунт](../../../iam/concepts/users/service-accounts.md), которому назначена [роль](../../../monitoring/security/index.md#monitoring-editor) `monitoring.editor` на текущий [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder).
+  При создании виртуальной машины с [{{ unified-agent-full-name }}](../../../monium/concepts/data-collection/unified-agent/index.md) привяжите к ней [сервисный аккаунт](../../../iam/concepts/users/service-accounts.md), которому назначена [роль](../../../iam/roles-reference.md#monitoring-editor) `monitoring.editor` на текущий [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder).
 
   {% endnote %}
 

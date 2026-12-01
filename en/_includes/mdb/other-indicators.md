@@ -4,7 +4,7 @@ To have other cluster health indicators monitored automatically:
 
 - Management console {#console}
 
-    1. [Create an alert](../../monitoring/operations/alert/create-alert.md).
+    1. [Create an alert](../../monium/operations/alert/create-alert.md).
     1. Add a status metric.
     1. In the alert parameters, set the alert thresholds.
 

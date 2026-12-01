@@ -17,7 +17,7 @@ All {{ yandex-cloud }} resources, such as [VMs](../../compute/concepts/vm.md), [
 
 Each folder belongs to a single [cloud](#cloud). There are no folders outside a cloud. You cannot create a folder inside another folder.
 
-A [cloud](#cloud) belongs to an organization.
+A [cloud](#cloud) belongs to an organization. In this hierarchy, an _organization_ is the top-level resource in {{ yandex-cloud }}. An organization unites clouds and other resources and is used to manage users and their access. For more information, see [Organization](../../organization/concepts/organization.md).
 
 Organizations do not interact with each other. The resources of an organization cannot interact with the resources of another organization using {{ yandex-cloud }} tools. Organizations are managed with [{{ org-full-name }}](../../organization/).
 

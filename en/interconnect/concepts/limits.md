@@ -24,6 +24,6 @@ alternate:
 
 If you go over the limit of prefixes you get, the BGP session will be teared down for 30 minutes.
 
-To prevent such session teardown when the number of prefixes unexpectedly goes up, consider using monitoring to set up [notifications](../../monitoring/operations/alert/create-alert.md) for the `ipv4_announces_received_by_cloud_num` [metric](monitoring.md#private-metrics) and provide thresholds for it to trigger notifications.
+To prevent such session teardown when the number of prefixes unexpectedly goes up, consider using monitoring to set up [notifications](../../monium/operations/alert/create-alert.md) for the `ipv4_announces_received_by_cloud_num` [metric](monitoring.md#private-metrics) and provide thresholds for it to trigger notifications.
 
 {% endnote %}

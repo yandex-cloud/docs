@@ -19,7 +19,7 @@ alternate:
   1. Выберите вкладку **{{ ui-key.yacloud.cns.type_web }}**.
   1. (Опционально) В разделе **{{ ui-key.yacloud.cns.section_logging }}** включите **{{ ui-key.yacloud.cns.field_logging }}**.
      
-     1. В списке **{{ ui-key.yacloud.cns.field_logging-folder }}** выберите каталог, в котором будет расположена [лог-группа](../../../logging/concepts/log-group.md).
+     1. В списке **{{ ui-key.yacloud.cns.field_logging-folder }}** выберите каталог, в котором будет расположена [лог-группа](../../../logging/migration-to-monium.md).
      1. В поле **{{ ui-key.yacloud.cns.field_log-group }}** выберите существующую лог-группу или создайте новую.
   
   1. Введите имя канала уведомления. Имя канала должно быть уникальным в {{ cns-name }}.

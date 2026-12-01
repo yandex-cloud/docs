@@ -2,7 +2,7 @@
 
 #### How can I reduce the number of false alerts? {#reduce-false-alerts}
 
-You can increase the [evaluation window](../../monitoring/concepts/alerting/alert.md#evaluation-window) or change the [aggregation function](../../monitoring/concepts/alerting/alert.md#aggregation) in the [alert](../../monitoring/concepts/alerting/alert.md#alert-parameters) settings.
+You can increase the [evaluation window](../../monium/concepts/alerting/alert.md#evaluation-window) or change the [aggregation function](../../monium/concepts/alerting/alert.md#aggregation) in the [alert](../../monium/concepts/alerting/alert.md#alert-parameters) settings.
 
 #### What value should I specify as a threshold? {#threshold-values}
 
@@ -12,7 +12,7 @@ For example, the free disk space threshold for a database cluster is specified i
 
 #### How do I set an alert recipient? {#alert-recipient}
 
-You can use the following supported [notification channel](../../monitoring/concepts/alerting/notification-channel.md) methods:
+You can use the following supported [notification channel](../../monium/concepts/alerting/notification-channel.md) methods:
 
 {% include [channels](../../_includes/monitoring/channels.md) %}
 
@@ -29,6 +29,6 @@ If the alert fires but you do not get any notifications:
 
 #### What should I do if there is no data? {#alert-no-data}
 
-If there is no data, you will see the timeline for the last hour. To see the data, change the [evaluation window](../../monitoring/concepts/alerting/alert.md#evaluation-window) time to include the most recent point.
+If there is no data, you will see the timeline for the last hour. To see the data, change the [evaluation window](../../monium/concepts/alerting/alert.md#evaluation-window) time to include the most recent point.
 
-If there are no function errors, no data will be displayed. For more information, see [No data policy](../../monitoring/concepts/alerting/alert.md#no-data-policy).
+If there are no function errors, no data will be displayed. For more information, see [No data policy](../../monium/concepts/alerting/alert.md#no-data-policy).

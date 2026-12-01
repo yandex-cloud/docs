@@ -2,7 +2,7 @@
 
 # Просмотр логов кластера Managed Service for Apache Airflow™
 
-Логи кластера хранятся в [лог-группе](../../logging/concepts/log-group.md) Yandex Cloud Logging, указанной в настройках кластера. Вы можете [изменить параметры лог-группы](../../logging/operations/retention-period.md), включая время хранения логов.
+Логи кластера хранятся в [лог-группе](../../logging/migration-to-monium.md) Yandex Cloud Logging, указанной в настройках кластера. Вы можете [изменить параметры лог-группы](../../logging/migration-to-monium.md), включая время хранения логов.
 
 ## Получить лог кластера {#get-log}
 

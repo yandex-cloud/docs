@@ -10,6 +10,6 @@
   1. For the chart to display several lines, click **{{ ui-key.yacloud_monitoring.querystring.action.add-query }}** and enter a new query.
   1. Click **{{ ui-key.yacloud_monitoring.querystring.action.execute-query }}** to build a chart.
 
-      You can [add](#add-to-dashboard) the chart to the [dashboard](../../monitoring/concepts/visualization/dashboard.md) as a [widget](../../monitoring/concepts/visualization/widget.md).
+      You can [add](#add-to-dashboard) the chart to the [dashboard](../../monium/concepts/visualization/dashboard.md) as a [widget](../../monium/concepts/visualization/widget.md).
 
 {% endlist %}

@@ -4,9 +4,9 @@
 With [{{ yds-full-name }}](../../data-streams/), you can set up automatic replication of service and user application logs to [{{ objstorage-full-name }}](../../storage/).
 
 The solution works as follows:
-1. Your {{ cloud-logging-name }} [log group](../../logging/concepts/log-group.md) receives logs, e.g., from a [VM](../../compute/concepts/vm.md).
+1. Your {{ cloud-logging-name }} [log group](../../logging/migration-to-monium.md) receives logs, e.g., from a [VM](../../compute/concepts/vm.md).
 1. The log group is set up to automatically forward logs to a specific [data stream](../../data-streams/concepts/glossary.md#stream-concepts) in {{ yds-name }}.
-1. A {{ data-transfer-name }} [transfer](../../data-transfer/concepts/#transfer) is set up to fetch data from the stream and save it to an {{ objstorage-name }} [bucket](../../storage/concepts/bucket.md).
+1. A {{ data-transfer-name }} [transfer](../../data-transfer/concepts/index.md#transfer) is set up to fetch data from the stream and save it to an {{ objstorage-name }} [bucket](../../storage/concepts/bucket.md).
 
 To set up log replication:
 
@@ -39,7 +39,7 @@ If you no longer want to store logs, [delete the resources allocated to them](#c
 ## Set up your environment {#prepare-environment}
 
 1. [Create](../../iam/operations/sa/create.md) a service account, e.g., `logs-sa`, with the `editor` [role](../../iam/roles-reference.md#editor) for the folder.
-1. [Set up](../../logging/tutorials/) the transfer of logs to the log group. For example, you can [transfer](../../logging/tutorials/vm-fluent-bit-logging.md) logs from a VM or [add](../../logging/operations/write-logs.md) test records to the log group.
+1. [Set up](../../logging/migration-to-monium.md) the transfer of logs to the log group. For example, you can [transfer](../../logging/migration-to-monium.md) logs from a VM or [add](../../logging/migration-to-monium.md) test records to the log group.
 
 {% include [create-bucket](../_tutorials_includes/create-bucket.md) %}
 

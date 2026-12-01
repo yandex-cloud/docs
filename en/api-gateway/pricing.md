@@ -24,6 +24,8 @@ alternate:
 
 {% include [vat](../_includes/vat.md) %}
 
+{% include [payg-model](../_includes/payg-model.md) %}
+
 ## What goes into the cost of using {{ api-gw-name }} {#rules}
 
 In {{ api-gw-name }}, you are charged for the number of requests to the created API gateways and outgoing traffic. 

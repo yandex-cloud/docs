@@ -47,7 +47,7 @@ _API-ключ_ — секретный ключ, используемый тол�
 * `yc.ai.translate.execute` — для перевода текста через [API {{ translate-full-name }}]({{ link-docs-ai }}translate/api-ref/).
 * `yc.ai.vision.execute` — для оптического распознавания текста с помощью [{{ vision-name }} API]({{ link-docs-ai }}vision/ocr/api-ref/index).
 * `yc.datasphere.community-projects.manageResource` — для управления ресурсами [проектов](../../../datasphere/concepts/project.md) через [API {{ ml-platform-full-name }}](../../../datasphere/api-ref/overview.md).
-* `yc.logging.write` — для записи логов в [лог-группы](../../../logging/concepts/log-group.md) через [API {{ cloud-logging-full-name }}](../../../logging/api-ref/authentication.md).
+* `yc.logging.write` — для записи логов в [лог-группы](../../../logging/migration-to-monium.md) через [API {{ cloud-logging-full-name }}](../../../logging/migration-to-monium.md).
 * `yc.managed-ytsaurus.cluster.use` — для работы с [кластерами](../../../managed-ytsaurus/concepts/component-types.md) через [API {{ myt-full-name }}](../../../managed-ytsaurus/api-ref/authentication.md).
 * `yc.monitoring.manage` — для [чтения](../../../monium/api-ref/MetricsData/read.md) и [записи](../../../monium/api-ref/MetricsData/write.md) метрик через API {{ metrics-name }}.
 * `yc.monitoring.read` — для [чтения метрик](../../../monium/api-ref/MetricsData/read.md) через API {{ metrics-name }}.

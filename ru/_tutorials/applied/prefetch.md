@@ -469,6 +469,8 @@
 
 {% endlist %}
 
+{% include [configuration-validation-note](../../_includes/cdn/configuration-validation-note.md) %}
+
 ## Настройте DNS для своего домена {#dns-setup}
 
 1. Получите доменное имя, сгенерированное для созданного CDN-ресурса:

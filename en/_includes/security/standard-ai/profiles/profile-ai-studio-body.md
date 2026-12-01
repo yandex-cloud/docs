@@ -1,8 +1,8 @@
 {#profile-ai-studio-applicability}
 
-**Scope and status**
+**Applicability and status**
 
-This profile is applied to the managed [{{ ai-studio-name }} API]({{ link-docs-ai }}ai-studio/concepts/api). In the architecture, a specific capability is identified, such as text generation, Responses, Realtime, or another documented API operation. Guardrails and {{ iam-short-name }} access policies only count for actual usage. Guardrails are at the Preview stage and require a separate availability check.
+This profile is applied to the managed [{{ ai-studio-name }} API]({{ link-docs-ai }}ai-studio/concepts/api). In the architecture, a specific capability is identified, such as text generation, Responses, Realtime, or another documented API operation. Guardrails and {{ iam-short-name }} access policies only count for actual usage. Guardrails that are at the Preview stage require a separate availability check.
 
 {#profile-ai-studio-flow}
 

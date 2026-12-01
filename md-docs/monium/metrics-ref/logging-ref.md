@@ -2,7 +2,7 @@
 
 # Метрики Yandex Cloud Logging
 
-В этом разделе описаны метрики сервиса [Cloud Logging](../../logging/index.md), поставляемые в Monium Metrics.
+В этом разделе описаны метрики сервиса [Cloud Logging](../../logging/migration-to-monium.md), поставляемые в Monium Metrics.
 
 Имя метрики пишется в метку `name`.
 
@@ -11,7 +11,7 @@
 Метка | Значение
 ----|----
 service | Идентификатор сервиса: `logging`
-group | Имя [лог-группы](../../logging/concepts/log-group.md)
+group | Имя [лог-группы](../../logging/migration-to-monium.md)
 
 Метрики сервиса:
 

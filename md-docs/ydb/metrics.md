@@ -2,7 +2,7 @@
 
 # Справочник метрик Yandex Monitoring
 
-В этом разделе описаны метрики сервиса Managed Service for YDB, поставляемые в [Monitoring](../monitoring/index.md).
+В этом разделе описаны метрики сервиса Managed Service for YDB, поставляемые в [Monitoring](../monium/index.md).
 
 Имя метрики пишется в метку `name`.
 

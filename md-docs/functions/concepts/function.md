@@ -199,7 +199,6 @@ _Подготовленный экземпляр_ — это экземпляр 
 * [Канареечный релиз функции Cloud Functions](../tutorials/canary-release.md)
 * [Передача событий Yandex Cloud Postbox в Yandex Data Streams и их анализ с помощью Yandex DataLens](../tutorials/events-from-postbox-to-yds.md)
 * [Разработка функций в Functions Framework и их развертывание в Yandex Serverless Containers](../tutorials/functions-framework-to-container.md)
-* [Мониторинг показаний датчиков и уведомления о событиях](../tutorials/monitoring.md)
 * [Развертывание отказоустойчивой архитектуры с прерываемыми виртуальными машинами](../tutorials/nodejs-cron-restart-vm.md)
 
 #### Полезные ссылки

@@ -299,7 +299,7 @@ resource "yandex_audit_trails_trail" "monium_trail" {
       - `resource_id` (**Required**)(String). Resource ID.
       - `resource_type` (**Required**)(String). Resource type.
 - `logging_destination` [Block]. Structure describing destination log group of the trail. Mutually exclusive with `storage_destination`, `data_stream_destination` and `monium_destination`.
-  - `log_group_id` (**Required**)(String). ID of the destination [Cloud Logging Group](../../logging/concepts/log-group.md).
+  - `log_group_id` (**Required**)(String). ID of the destination [Cloud Logging Group](../../logging/migration-to-monium.md).
 - `monium_destination` [Block]. Structure describing Monium destination of the trail. Mutually exclusive with `storage_destination`, `logging_destination` and `data_stream_destination`. This block has no configurable parameters.
 - `storage_destination` [Block]. Structure describing destination bucket of the trail. Mutually exclusive with `logging_destination`, `data_stream_destination` and `monium_destination`.
   - `aggregation_period` (String). Target interval between starts of event exports to Object Storage, as a duration string (for example, `1m`, `300s`, or `1h`). Must be between `1m` and `1h`, inclusive. If omitted on creation, the server uses `5m`.

@@ -27,7 +27,7 @@ You need the [cic.viewer](../security/index.md#cic-viewer) role to run this oper
       * On the ![flag](../../_assets/console-icons/flag.svg) **{{ ui-key.yacloud.common.overview }}** tab: General trunk info, i.e., name, ID, status, capacity, type, point of presence, {{ interconnect-name }} partner, and transceiver type.
       * On the ![nodes-left](../../_assets/console-icons/nodes-left.svg) **{{ ui-key.yacloud.interconnect.private-connection.private-connections_daeaR }}** tab: List of [private connections](../concepts/priv-con.md) within this trunk.
       * On the ![globe](../../_assets/console-icons/globe.svg) **{{ ui-key.yacloud.interconnect.public-connection.public-connections_7xYcV }}** tab: List of [public connections](../concepts/pub-con.md) within this trunk.
-      * On the ![display-pulse](../../_assets/console-icons/display-pulse.svg) **{{ ui-key.yacloud.common.monitoring }}** tab: {{ monitoring-full-name }} [widgets](../../monitoring/concepts/visualization/widget.md) used to track the trunk's status.
+      * On the ![display-pulse](../../_assets/console-icons/display-pulse.svg) **{{ ui-key.yacloud.common.monitoring }}** tab: {{ monitoring-full-name }} [widgets](../../monium/concepts/visualization/widget.md) used to track the trunk's status.
       * On the ![list-check](../../_assets/console-icons/list-check.svg) **{{ ui-key.yacloud.common.operations-key-value }}** tab: List of [operations](../../api-design-guide/concepts/about-async.md) with the trunk.
 
 - CLI {#cli}

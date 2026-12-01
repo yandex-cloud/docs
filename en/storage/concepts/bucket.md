@@ -103,7 +103,7 @@ For more information on configuring access, see [this article](../operations/buc
 
 ## Statistics {#stats}
 
-{{ objstorage-name }} automatically delivers bucket performance metrics to [{{ monitoring-full-name }}](../../monitoring/).
+{{ objstorage-name }} automatically delivers bucket performance metrics to [{{ monitoring-full-name }}](../../monium/).
 
 Performance statistics are available on the [bucket page](../operations/buckets/get-stats.md#storage-ui) or in the [{{ monitoring-name }} interface](../operations/buckets/get-stats.md#monitoring).
 

@@ -1,8 +1,8 @@
 # Collecting 1C:Enterprise Linux cluster metrics
 
-Follow this guide to configure collection of 1C:Enterprise Linux cluster metrics in {{ prometheus-name }} format and their visualization in [{{ monitoring-full-name }}](../../monitoring/operations/metric/metric-explorer.md). In addition to visualization, {{ monitoring-name }} allows you to set up alerts, create hybrid dashboards with metrics from various {{ yandex-cloud }} services and offers extensive scaling capabilities.
+Follow this guide to configure collection of 1C:Enterprise Linux cluster metrics in {{ prometheus-name }} format and their visualization in [{{ monitoring-full-name }}](../../monium/metrics/metric-explorer.md). In addition to visualization, {{ monitoring-name }} allows you to set up alerts, create hybrid dashboards with metrics from various {{ yandex-cloud }} services and offers extensive scaling capabilities.
 
-Cluster metrics will be collected using the freely distributed [{{ prometheus-name }} 1C Exporter](https://github.com/LazarenkoA/prometheus_1C_exporter) utility, transferred to [{{ unified-agent-full-name }}](../../monitoring/concepts/data-collection/unified-agent/index.md), and then to {{ monitoring-name }}.
+Cluster metrics will be collected using the freely distributed [{{ prometheus-name }} 1C Exporter](https://github.com/LazarenkoA/prometheus_1C_exporter) utility, transferred to [{{ unified-agent-full-name }}](../../monium/concepts/data-collection/unified-agent/index.md), and then to {{ monitoring-name }}.
 
 ![metrics-1c](../../_assets/monitoring/best-practices/metrics-1c.svg)
 
@@ -20,7 +20,7 @@ If you no longer need the resources you created, [delete them](#clear-out).
 
 ## Required paid resources {#paid-resources}
 
-Fee for sending metrics to {{ monitoring-name }} (see [{{ monitoring-name }} pricing](../../monitoring/pricing.md)).
+Fee for sending metrics to {{ monitoring-name }} (see [{{ monitoring-name }} pricing](../../monium/pricing.md)).
 
 ## Install and configure {{ prometheus-name }} 1C Exporter {#configure-exporter}
 
@@ -169,7 +169,7 @@ After you start the exporter, metrics will be available at `curl http://localhos
 You need a service account to send metrics from the VM to {{ monitoring-name }}.
 
 1. [Create](../../iam/operations/sa/create.md) a service account named `sa-1c-monitoring` in the folder you want to write metrics to.
-1. [Assign](../../iam/operations/roles/grant.md) the `monitoring.editor` [role](../../monitoring/security/index.md#monitoring-editor) to the service account.
+1. [Assign](../../iam/operations/roles/grant.md) the `monitoring.editor` [role](../../iam/roles-reference.md#monitoring-editor) to the service account.
 1. [Link](../../compute/operations/vm-control/vm-connect-sa.md) the service account to the VM where 1C:Enterprise is installed.
 
 ## Install and configure {{ unified-agent-short-name }} {#configure-ua}
@@ -194,7 +194,7 @@ You need a service account to send metrics from the VM to {{ monitoring-name }}.
    sudo dpkg -i yandex-unified-agent_<version>_amd64.deb
    ```
 
-   You can find other installation methods in [{#T}](../../monitoring/concepts/data-collection/unified-agent/installation.md).
+   You can find other installation methods in [{#T}](../../monium/concepts/data-collection/unified-agent/installation.md).
 
 1. Check that {{ unified-agent-short-name }} is running:
 
@@ -298,7 +298,7 @@ You need a service account to send metrics from the VM to {{ monitoring-name }}.
     * Rename the `cluster` label to `cluster_1c`.
     * Filter (remove) labels containing non-Latin characters: `servicename`, `user`, `base`, and `licSRV`.
 
-   Read more about the {{ unified-agent-short-name }} setting in [this section](../../monitoring/concepts/data-collection/unified-agent/configuration.md).
+   Read more about the {{ unified-agent-short-name }} setting in [this section](../../monium/concepts/data-collection/unified-agent/configuration.md).
 
    {% endcut %}
 
@@ -347,7 +347,7 @@ Below is an example of a dashboard for monitoring metrics provided in the export
 
     1. On the {{ monitoring-name }} [home page]({{ link-monitoring }}), click **{{ ui-key.yacloud_monitoring.homepage.button_dashboards-action }}**.
     1. At the top right, click ![image](../../_assets/console-icons/plus.svg) and select ![image](../../_assets/console-icons/chart-column.svg) **{{ ui-key.yacloud_monitoring.dashboard.widget-placeholder.add-graph }}**.
-    1. Switch the query string to [text mode](../../monitoring/concepts/visualization/query-string.md#query-text). To do this, click ![raw](../../_assets/console-icons/code.svg) to the right of the string. Text mode makes it easier to add pre-written queries.
+    1. Switch the query string to [text mode](../../monium/concepts/visualization/query-string.md). To do this, click ![raw](../../_assets/console-icons/code.svg) to the right of the string. Text mode makes it easier to add pre-written queries.
     1. Specify the query for available host performance:
 
          ```
@@ -368,12 +368,12 @@ Below is an example of a dashboard for monitoring metrics provided in the export
 
 {% endlist %}
 
-For more dashboard settings, see [{#T}](../../monitoring/operations/dashboard/add-widget.md).
+For more dashboard settings, see [{#T}](../../monium/operations/dashboard/add-widget.md).
 
 ## Delete the resources you created {#clear-out}
 
 Stop reading and writing metrics by doing one of the following:
 
-* [Stop {{ unified-agent-short-name }}](../../monitoring/concepts/data-collection/unified-agent/run-and-stop.md#stop).
-* In the {{ unified-agent-short-name }} [configuration file](../../monitoring/concepts/data-collection/unified-agent/configuration.md), remove the settings for collecting and sending metrics.
+* [Stop {{ unified-agent-short-name }}](../../monium/concepts/data-collection/unified-agent/run-and-stop.md#stop).
+* In the {{ unified-agent-short-name }} [configuration file](../../monium/concepts/data-collection/unified-agent/configuration.md), remove the settings for collecting and sending metrics.
 * Delete {{ unified-agent-short-name }} using the `sudo dpkg -r yandex-unified-agent` command.

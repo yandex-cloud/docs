@@ -2,9 +2,11 @@
 
 # Передача логов через HTTP-вход Unified Agent в Yandex Cloud Logging
 
-Приложение [Yandex Unified Agent](../../monitoring/concepts/data-collection/unified-agent/index.md) позволяет принимать и передавать логи пользовательских приложений в сервис [Yandex Cloud Logging](../../logging/index.md).
+Приложение [Yandex Unified Agent](../../monium/concepts/data-collection/unified-agent/index.md) позволяет принимать и передавать логи пользовательских приложений в сервис [Yandex Cloud Logging](../../logging/migration-to-monium.md).
 
-В этом руководстве вы настроите передачу логов из тестового Python-приложения. Приложение будет передавать логи в Unified Agent на [вход http](../../monitoring/concepts/data-collection/unified-agent/inputs.md#http_input). Полученные логи Unified Agent будет отправлять через выход [yc_logs](../../monitoring/concepts/data-collection/unified-agent/outputs.md#yc_logs_output) в Cloud Logging в лог-группу по умолчанию — `default`.
+В этом руководстве вы настроите передачу логов из тестового Python-приложения. Приложение будет передавать логи в Unified Agent на вход `http`. Полученные логи Unified Agent будет отправлять через выход `yc_logs` в Cloud Logging в лог-группу по умолчанию — `default`.
+
+Для поставки логов в Monium [перенастройте агент](../../monium/logs/logging-migration.md#agent-setup).
 
 Чтобы настроить передачу логов:
 
@@ -29,14 +31,14 @@
 
 1. Плата за постоянно работающие ВМ ([тарифы Yandex Compute Cloud](../../compute/pricing.md));
 
-1. Плата за запись и хранение логов в лог-группе ([тарифы Yandex Cloud Logging](../../logging/pricing.md)).
+1. Плата за запись и хранение логов в лог-группе ([тарифы Yandex Cloud Logging](../../logging/migration-to-monium.md)).
 
 ## Подготовьте инфраструктуру {#infrastructure-prepare}
 
 ### Создайте сервисный аккаунт {#sa-create}
 
 1. [Создайте](../../iam/operations/sa/create.md) сервисный аккаунт `sa-logger` в каталоге, куда будут записываться логи.
-1. [Назначьте](../../iam/operations/roles/grant.md) сервисному аккаунту [роль](../../logging/security/index.md#logging-writer) `logging.writer`.
+1. [Назначьте](../../iam/operations/roles/grant.md) сервисному аккаунту [роль](../../logging/migration-to-monium.md) `logging.writer`.
 
 ### Создайте ВМ {#vm-create}
 
@@ -61,7 +63,7 @@
    sudo dpkg -i yandex-unified-agent_24.09.03_amd64.deb
    ```
    
-   Другие способы установки описаны в разделе [Установка и обновление Yandex Unified Agent](../../monitoring/concepts/data-collection/unified-agent/installation.md). 
+   Другие способы установки описаны в разделе [Установка и обновление Unified Agent](../../monium/concepts/data-collection/unified-agent/installation.md).
 
 1. Проверьте, что Unified Agent запущен:
 
@@ -223,7 +225,7 @@
 
 - API {#api}
 
-    Чтобы посмотреть записи в лог-группе, воспользуйтесь вызовом gRPC API [LogReadingService/Read](../../logging/api-ref/grpc/LogReading/read.md).
+    Чтобы посмотреть записи в лог-группе, воспользуйтесь вызовом gRPC API [LogReadingService/Read](../../logging/migration-to-monium.md).
 
 {% endlist %}
 
@@ -232,4 +234,4 @@
 Если созданные ресурсы вам больше не нужны, удалите их:
 
 1. [Удалите виртуальную машину](../../compute/operations/vm-control/vm-delete.md).
-1. [Удалите лог-группу](../../logging/operations/delete-group.md).
+1. [Удалите лог-группу](../../logging/migration-to-monium.md).

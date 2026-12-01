@@ -2,9 +2,9 @@
 
 # Сбор метрик кластера «1С:Предприятие» на базе Linux
 
-В этом руководстве вы настроите сбор метрик кластера «1С:Предприятие» на базе Linux в формате Prometheus и их визуализацию в сервисе [Yandex Monitoring](../../monitoring/operations/metric/metric-explorer.md). Помимо визуализации, Monitoring позволяет настраивать алерты, гибридные дашборды с метриками различных сервисов Yandex Cloud и обладает большими возможностями по масштабированию.
+В этом руководстве вы настроите сбор метрик кластера «1С:Предприятие» на базе Linux в формате Prometheus и их визуализацию в сервисе [Yandex Monitoring](../../monium/metrics/metric-explorer.md). Помимо визуализации, Monitoring позволяет настраивать алерты, гибридные дашборды с метриками различных сервисов Yandex Cloud и обладает большими возможностями по масштабированию.
 
-Метрики кластера будут собираться с помощью свободно распространяемой утилиты [Prometheus 1C Exporter](https://github.com/LazarenkoA/prometheus_1C_exporter), передаваться в [Yandex Unified Agent](../../monitoring/concepts/data-collection/unified-agent/index.md) и затем в Monitoring.
+Метрики кластера будут собираться с помощью свободно распространяемой утилиты [Prometheus 1C Exporter](https://github.com/LazarenkoA/prometheus_1C_exporter), передаваться в [Yandex Unified Agent](../../monium/concepts/data-collection/unified-agent/index.md) и затем в Monitoring.
 
 ![metrics-1c](../../_assets/monitoring/best-practices/metrics-1c.svg)
 
@@ -22,7 +22,7 @@
 
 ## Необходимые платные ресурсы {#paid-resources}
 
-Плата за передачу метрик в Monitoring ([тарифы Monitoring](../../monitoring/pricing.md)).
+Плата за передачу метрик в Monitoring ([тарифы Monitoring](../../monium/pricing.md)).
 
 ## Установите и настройте Prometheus 1C Exporter {#configure-exporter}
 
@@ -171,7 +171,7 @@
 Сервисный аккаунт нужен для передачи метрик из ВМ в Monitoring.
 
 1. [Создайте](../../iam/operations/sa/create.md) сервисный аккаунт `sa-1c-monitoring` в каталоге, куда будут записываться метрики.
-1. [Назначьте](../../iam/operations/roles/grant.md) сервисному аккаунту [роль](../../monitoring/security/index.md#monitoring-editor) `monitoring.editor`.
+1. [Назначьте](../../iam/operations/roles/grant.md) сервисному аккаунту [роль](../../iam/roles-reference.md#monitoring-editor) `monitoring.editor`.
 1. [Подключите](../../compute/operations/vm-control/vm-connect-sa.md) сервисный аккаунт к ВМ, на которой установлено «1С:Предприятие».
 
 ## Установите и настройте Unified Agent {#configure-ua}
@@ -196,7 +196,7 @@
    sudo dpkg -i yandex-unified-agent_<версия>_amd64.deb
    ```
 
-   Другие способы установки описаны в разделе [Установка и обновление Yandex Unified Agent](../../monitoring/concepts/data-collection/unified-agent/installation.md).
+   Другие способы установки описаны в разделе [Установка и обновление Unified Agent](../../monium/concepts/data-collection/unified-agent/installation.md).
 
 1. Проверьте, что Unified Agent запущен:
 
@@ -300,7 +300,7 @@
     * переименование метки `cluster` на `cluster_1c`;
     * фильтрация (удаление) меток, которые содержат нелатинские символы: `servicename`, `user`, `base`, `licSRV`.
 
-   Подробнее о настройке Unified Agent смотрите в разделе [Конфигурирование](../../monitoring/concepts/data-collection/unified-agent/configuration.md).
+   Подробнее о настройке Unified Agent смотрите в разделе [Конфигурирование](../../monium/concepts/data-collection/unified-agent/configuration.md).
 
    {% endcut %}
 
@@ -349,7 +349,7 @@
 
     1. На [главной странице](https://monitoring.yandex.cloud) сервиса Monitoring нажмите **Создать дашборд**.
     1. Справа вверху нажмите ![image](../../_assets/console-icons/plus.svg) и выберите ![image](../../_assets/console-icons/chart-column.svg) **График**.
-    1. Переключите строку запроса в [текстовый режим](../../monitoring/concepts/visualization/query-string.md#query-text). Для этого справа от строки нажмите ![raw](../../_assets/console-icons/code.svg). В текстовом режиме удобно добавлять уже готовые запросы.
+    1. Переключите строку запроса в [текстовый режим](../../monium/concepts/visualization/query-string.md#query-text). Для этого справа от строки нажмите ![raw](../../_assets/console-icons/code.svg). В текстовом режиме удобно добавлять уже готовые запросы.
     1. Укажите запрос для доступной производительности хоста:
 
          ```
@@ -370,12 +370,12 @@
 
 {% endlist %}
 
-Дополнительные настройки дашборда смотрите в разделе [Добавление виджета на дашборд](../../monitoring/operations/dashboard/add-widget.md).
+Дополнительные настройки дашборда смотрите в разделе [Добавление виджета на дашборд](../../monium/operations/dashboard/add-widget.md).
 
 ## Удалите созданные ресурсы {#clear-out}
 
 Остановите чтение и запись метрик одним из способов:
 
-* [Остановите Unified Agent](../../monitoring/concepts/data-collection/unified-agent/run-and-stop.md#stop).
-* В [файле конфигурации](../../monitoring/concepts/data-collection/unified-agent/configuration.md) Unified Agent удалите настройки сбора и передачи метрик.
+* [Остановите Unified Agent](../../monium/concepts/data-collection/unified-agent/run-and-stop.md#stop).
+* В [файле конфигурации](../../monium/concepts/data-collection/unified-agent/configuration.md) Unified Agent удалите настройки сбора и передачи метрик.
 * Удалите Unified Agent с помощью команды `sudo dpkg -r yandex-unified-agent`.

@@ -9,7 +9,7 @@ alternate:
 
 # {{ monitoring-full-name }} metric reference
 
-This section describes {{ message-queue-name }} metrics exported to [{{ monitoring-name }}](../monitoring/).
+This section describes {{ message-queue-name }} metrics exported to [{{ monitoring-name }}](../monium/).
 
 {% include [message-queue](../_includes/monitoring/metrics-ref/message-queue.md) %}
 

@@ -13,7 +13,7 @@
 {% endnote %}
 
 
-Вы можете [настроить алерты](#monitoring-integration) в сервисе Yandex Monitoring для получения уведомлений о сбоях в работе БД. В Yandex Monitoring используются два порога срабатывания алерта: `Warning` и `Alarm`. При превышении заданного порога вы получите оповещения через настроенные [каналы уведомлений](../../monitoring/concepts/alerting/notification-channel.md).
+Вы можете [настроить алерты](#monitoring-integration) в сервисе Yandex Monitoring для получения уведомлений о сбоях в работе БД. В Yandex Monitoring используются два порога срабатывания алерта: `Warning` и `Alarm`. При превышении заданного порога вы получите оповещения через настроенные [каналы уведомлений](../../monium/concepts/alerting/notification-channel.md).
 
 
 ## Просмотр графиков мониторинга {#monitoring-database}
@@ -31,8 +31,8 @@
 
 Чтобы настроить алерты показателей состояния базы данных:
 
-1. [Создайте алерт](../../monitoring/operations/alert/create-alert.md).
+1. [Создайте алерт](../../monium/operations/alert/create-alert.md).
 1. Добавьте метрику состояния.
 1. Задайте в параметрах алерта значения порогов для оповещения.
 
-Подробнее о метриках состояния Managed Service for YDB смотрите в [справочнике метрик](../../monitoring/metrics-ref/ydb-ref.md).
+Подробнее о метриках состояния Managed Service for YDB смотрите в [справочнике метрик](../../monium/metrics-ref/ydb-ref.md).

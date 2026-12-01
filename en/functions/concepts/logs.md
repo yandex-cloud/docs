@@ -6,13 +6,13 @@ alternate:
 ---
 # Function logs
 
-A function writes logs to {{ cloud-logging-full-name }}, to the [default log group](../../logging/concepts/log-group.md) for the folder where the function is located.
+A function writes logs to {{ cloud-logging-full-name }}, to the [default log group](../../logging/migration-to-monium.md) for the folder where the function is located.
 
 There are two types of logs:
 * Automatic: Logs of requests to functions.
 * Custom: Logs that custom code writes to the standard output (`stdout`) and standard error output (`stderr`). The minimum logging level of custom logs is `UNSPECIFIED`.
 
-To learn more about working with logs, see [this {{ cloud-logging-full-name }} article](../../logging/).
+To learn more about working with logs, see [this {{ cloud-logging-full-name }} article](../../logging/migration-to-monium.md).
 
 {% include [structured-logs](../../_includes/functions/structured-logs.md) %}
 

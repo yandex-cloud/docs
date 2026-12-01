@@ -16,14 +16,14 @@ There are several alternative ways:
 
 * [View the statistics in the management console](#console). It shows only the metrics for your master, nodes, and pods.
 * [Open the {{ monitoring-name }} web interface](#monitoring). It shows all {{ managed-k8s-name }} metrics.
-* [Export metrics](../../../monitoring/operations/metric/get.md) using the {{ monitoring-name }} API. Thus you can get only numerical values of metrics without visualization.
+* [Export metrics](../../../monium/operations/metric/get.md) using the {{ monitoring-name }} API. Thus you can get only numerical values of metrics without visualization.
 * [Install Metrics Provider](../applications/metrics-provider.md). You can use it to transmit metrics in two directions:
 
    * From {{ k8s }} objects to monitoring systems and [automatic scaling systems](../../concepts/autoscale.md)
    * From {{ monitoring-name }} to {{ k8s }} objects
 
 
-* [Install Prometheus Operator](../applications/prometheus-operator.md) to use the [{{ managed-prometheus-name }}](../../../monitoring/operations/prometheus/index.md) monitoring system. This way you can work with dashboards in [{{ grafana-name }}](https://grafana.com/grafana/) and take advantage of [{{ prometheus-name }}](https://prometheus.io/docs/introduction/overview/).
+* [Install Prometheus Operator](../applications/prometheus-operator.md) to use the [{{ managed-prometheus-name }}](../../../monium/operations/prometheus/index.md) monitoring system. This way you can work with dashboards in [{{ grafana-name }}](https://grafana.com/grafana/) and take advantage of [{{ prometheus-name }}](https://prometheus.io/docs/introduction/overview/).
 
 
 ## Viewing statistics in the management console {#console}

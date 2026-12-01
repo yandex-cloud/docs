@@ -1,6 +1,6 @@
 ## Audit log format {#log-name}
 
-Depending on the [destination object](../../audit-trails/concepts/trail.md#target) (a [bucket](../../storage/concepts/bucket.md), [log group](../../logging/concepts/log-group.md), or [data stream](../../data-streams/concepts/glossary.md#stream-concepts)), the message used by {{ at-name }} to transmit audit logs has a different structure and content:
+Depending on the [destination object](../../audit-trails/concepts/trail.md#target) (a [bucket](../../storage/concepts/bucket.md), [log group](../../logging/migration-to-monium.md), or [data stream](../../data-streams/concepts/glossary.md#stream-concepts)), the message used by {{ at-name }} to transmit audit logs has a different structure and content:
 * If the destination object is a bucket, the message is a file containing an array of [JSON objects](#scheme) of the audit log.
 * If the destination object is a log group, the message includes a single JSON object of the audit log.
 * If the destination object is a data stream, the message includes one or more JSON objects in [JSON Lines](https://jsonlines.org/) format.

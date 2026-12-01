@@ -1,12 +1,12 @@
 # Configuring dashboards and alerts in {{ monitoring-full-name }}
 
-In this tutorial, you will learn how to track [trail](../../audit-trails/concepts/trail.md) status using [dashboards](../../monitoring/concepts/visualization/dashboard.md) and [{{ monitoring-full-name }}](../../monitoring/) [alerts](../../monitoring/concepts/alerting/alert.md).
+In this tutorial, you will learn how to track [trail](../../audit-trails/concepts/trail.md) status using [dashboards](../../monium/concepts/visualization/dashboard.md) and [{{ monitoring-full-name }}](../../monium/) [alerts](../../monium/concepts/alerting/alert.md).
 
 This guide assumes that you already have deployed your infrastructure: 
 
 * Created {{ yandex-cloud }} resources to collect security events for.
 * Created a [trail](../../audit-trails/concepts/trail.md) in {{ at-name }} to collect events.
-* Configured the [target](../../audit-trails/concepts/trail.md#target) to store and manage events: a [bucket](../../storage/concepts/bucket.md), [datastream](../../data-streams/concepts/glossary.md#stream-concepts), or [log group](../../logging/concepts/log-group.md).
+* Configured the [target](../../audit-trails/concepts/trail.md#target) to store and manage events: a [bucket](../../storage/concepts/bucket.md), [datastream](../../data-streams/concepts/glossary.md#stream-concepts), or [log group](../../logging/migration-to-monium.md).
 
 To start tracking the status of trails:
 
@@ -37,7 +37,7 @@ The channel will appear in the list.
 
 You can set up one or more alerts.
 
-For more information about how to [create alerts](../../monitoring/operations/alert/create-alert.md) and about [alert parameters](../../monitoring/concepts/alerting/alert.md#alert-parameters), see the {{ monitoring-full-name }} documentation.
+For more information about how to [create alerts](../../monium/operations/alert/create-alert.md) and about [alert parameters](../../monium/concepts/alerting/alert.md#alert-parameters), see the {{ monitoring-full-name }} documentation.
 
 #### Deactivating a trail {#deactivating-trail}
 
@@ -206,7 +206,7 @@ Note that there may be a lag between **Delivered events** and **Processed events
 The `Active` status during a persistent lag between **Delivered events** and **Processed events** means that the trail operates normally, but there are some other reasons why data is delivered to the destination object with delays. In this case, check the destination object status and logs:
 
 * [{#T}](../../storage/operations/buckets/get-info.md)
-* [Getting information about a log group](../../logging/operations/index.md#log-group-info)
+* [Getting information about a log group](../../logging/migration-to-monium.md)
 * [{#T}](../../data-streams/operations/index.md)
 
 The `Error` status indicates a trail performance error. In which case, review the trail diagnostics log.
@@ -232,13 +232,13 @@ Apart from the chart for missed event monitoring, you can add a chart for the de
 
 * **{{ objstorage-name }}**
 
-    Events can be missed if there is not enough space for storing logs, e.g, if a trail sends logs to a bucket of limited size. To monitor the available bucket space, create a chart for the `space_usage` [metric](../../monitoring/metrics-ref/storage-ref.md) and add the `max-size` metric as a threshold.
+    Events can be missed if there is not enough space for storing logs, e.g, if a trail sends logs to a bucket of limited size. To monitor the available bucket space, create a chart for the `space_usage` [metric](../../monium/metrics-ref/storage-ref.md) and add the `max-size` metric as a threshold.
 
     The `max-size` metric will not be available if the maximum bucket size is not specified. If so, you need to track the storage space per cloud [quota](../../storage/concepts/limits.md#storage-quotas) usage on your own.
 
 * **{{ cloud-logging-name }}**
 
-    [Add](../../logging/tutorials/log-group-record-monitoring.md) a chart for the `group.service.ingested_records_per_second` [metric](../../monitoring/metrics-ref/logging-ref.md) to the dashboard to display the actual rate of log ingestion into the log group. Comparing this value with the `Maximum write speed` [quota](../../logging/concepts/limits.md#logging-quotas) helps determine whether the log stream is hitting its limit. The additional `group.service.ingest_requests_per_second` chart filtered by `ERROR` status enables detecting write errors promptly.
+    [Add](../../logging/migration-to-monium.md) a chart for the `group.service.ingested_records_per_second` [metric](../../monium/metrics-ref/logging-ref.md) to the dashboard to display the actual rate of log ingestion into the log group. Comparing this value with the `Maximum write speed` [quota](../../logging/migration-to-monium.md) helps determine whether the log stream is hitting its limit. The additional `group.service.ingest_requests_per_second` chart filtered by `ERROR` status enables detecting write errors promptly.
 
 
 * **{{ yds-name }}**: For more information, see this [{{ ydb-full-name }} guide](../../ydb/):
@@ -258,5 +258,5 @@ Apart from the chart for missed event monitoring, you can add a chart for the de
 
 ## How to delete the resources you created {#clear-out}
 
-* [Delete the alerts](../../monitoring/operations/alert/delete-alert.md)
-* [Delete the dashboard](../../monitoring/operations/dashboard/delete-dashboard.md)
+* [Delete the alerts](../../monium/operations/alert/delete-alert.md)
+* [Delete the dashboard](../../monium/operations/dashboard/delete-dashboard.md)

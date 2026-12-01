@@ -1,0 +1,1 @@
+Currently, you can only sync users from external folders with [local {{ yandex-cloud }} users](../../../iam/concepts/users/accounts.md#local) within [user pools](../../../organization/concepts/user-pools.md).

@@ -60,8 +60,6 @@ items:
           - name: Visualizing data using Heat Maps
             hidden: true
             href: tutorials/data-on-heat-map-dashboard.md
-          - name: Monitoring the status of geographically distributed devices
-            href: tutorials/datalens.md
       - name: Service analytics
         items:
           - name: 'Yandex Metrica: Direct connection'

@@ -84,7 +84,7 @@ alternate:
         * **{{ mspqr-name }} — Cluster Overview** для настройки алертов кластера;
         * **{{ mspqr-name }} — Host Overview** для настройки алертов хостов.
     1. На нужном графике нажмите на значок ![options](../../_assets/console-icons/ellipsis.svg) и выберите пункт **{{ ui-key.yacloud_monitoring.alert.button_create-alert }}**.
-    1. Если на графике несколько показателей, выберите запрос данных для формирования метрики и нажмите **{{ ui-key.yacloud.common.continue }}**. Подробнее о языке запросов читайте в [документации {{ monitoring-full-name }}](../../monitoring/concepts/querying.md).
+    1. Если на графике несколько показателей, выберите запрос данных для формирования метрики и нажмите **{{ ui-key.yacloud.common.continue }}**. Подробнее о языке запросов читайте в [документации {{ monitoring-full-name }}](../../monium/concepts/querying.md).
     1. Задайте значения порогов `{{ ui-key.yacloud_monitoring.alert-template.threshold-status.alarm }}` и `{{ ui-key.yacloud_monitoring.alert-template.threshold-status.warn }}` для срабатывания алерта.
     1. Нажмите кнопку **{{ ui-key.yacloud_monitoring.alert.button_create-alert }}**.
 

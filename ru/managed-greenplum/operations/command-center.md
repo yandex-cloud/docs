@@ -22,7 +22,7 @@ alternate:
 
 {% note info %}
 
-Командный центр {{ mgp-name }} позволяет проводить только базовый операционный анализ сессий и запросов. Если ваша задача требует углубленного стратегического исследования и расширенных инструментов анализа, используйте [экспорт логов в {{ cloud-logging-full-name }}](./mgp-to-cloud-logging.md). Сервис {{ cloud-logging-name }} позволяет [визуализировать логи в {{ grafana-name }}](../../logging/tutorials/grafana-logs-plugin.md).
+Командный центр {{ mgp-name }} позволяет проводить только базовый операционный анализ сессий и запросов. Если ваша задача требует углубленного стратегического исследования и расширенных инструментов анализа, используйте [экспорт логов в {{ cloud-logging-full-name }}](./mgp-to-cloud-logging.md). Сервис {{ cloud-logging-name }} позволяет [визуализировать логи в {{ grafana-name }}](../../logging/migration-to-monium.md).
 
 {% endnote %}
 
@@ -109,7 +109,7 @@ alternate:
 
 > Например, чтобы найти запрос `DELETE FROM orders WHERE order_id IN (SELECT order_id FROM orders WHERE order_id = 1 LIMIT 1);`, введите `DELETE FROM orders%order_id = 1`.
 
-Поиск по многострочным запросам и позиционным параметрам (например, `$1`) не поддерживается. Чтобы выполнить такой поиск, [выгрузите логи через {{ cloud-logging-full-name }}](../../logging/operations/export-logs.md) и найдите нужные запросы вручную.
+Поиск по многострочным запросам и позиционным параметрам (например, `$1`) не поддерживается. Чтобы выполнить такой поиск, [выгрузите логи через {{ cloud-logging-full-name }}](../../logging/migration-to-monium.md) и найдите нужные запросы вручную.
 
 
 ## Прервать текущую сессию {#terminate-session}

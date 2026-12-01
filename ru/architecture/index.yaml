@@ -114,6 +114,16 @@ blocks:
         controlPosition: content
         animated: false
       - type: basic-card
+        title: "Тестирование отказоустойчивости в Yandex\_Cloud на основе Application Load Balancer"
+        text: >-
+          Руководство по проведению учений по отказу одной зоны доступности в
+          облаке в инфраструктуре на основе Application Load Balancer.
+        urlTitle: "Тестирование отказоустойчивости в Yandex\_Cloud на основе Application Load Balancer"
+        url: testing-zone-failure-for-alb
+        border: shadow
+        controlPosition: content
+        animated: false
+      - type: basic-card
         title: Управление MLOps в Yandex Managed Service for GitLab
         text: >-
           Управление жизненным циклом ML-моделей с помощью ML Registry в Yandex

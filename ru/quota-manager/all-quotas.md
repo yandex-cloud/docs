@@ -53,12 +53,6 @@ alternate:
 
 {% include notitle [cdn-quotas](../_includes/cdn/limits.md#cdn-quotas) %}
 
-## {{ cloud-desktop-full-name }} {#cloud-desktop}
-
-Сервис — `cloud-desktop`, тип ресурса — `resource-manager.cloud`.
-
-{% include notitle [cloud-desktop-quotas](../_includes/cloud-desktop/limits.md#quotas) %}
-
 ## {{ dns-full-name }} {#dns}
 
 Сервис — `dns`, тип ресурса — `resource-manager.cloud`.
@@ -135,12 +129,6 @@ alternate:
 Сервис — `organization-manager`, тип ресурса — `organization-manager.organization`.
 
 {% include notitle [org-quotas](../_includes/organization/org-limits.md#organization-quotas) %}
-
-## {{ iot-full-name }} {#iot}
-
-Сервис — `iot`, тип ресурса — `resource-manager.cloud`.
-
-{% include notitle [iot-quotas](../_includes/iot-limits.md#iot-quotas) %}
 
 ## {{ kms-full-name }} {#kms}
 

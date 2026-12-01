@@ -9,6 +9,6 @@ alternate:
 
 # {{ monitoring-full-name }} metric reference
 
-This section describes {{ cloud-registry-name }} metrics exported to [{{ monitoring-name }}](../monitoring/).
+This section describes {{ cloud-registry-name }} metrics exported to [{{ monitoring-name }}](../monium/).
 
 {% include [cloud-registry](../_includes/monitoring/metrics-ref/cloud-registry.md) %}

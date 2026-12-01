@@ -2,7 +2,7 @@
 
 #### Как уменьшить число ложных срабатываний алерта? {#reduce-false-alerts}
 
-Вы можете увеличить [окно вычисления](../../monitoring/concepts/alerting/alert.md#evaluation-window) или поменять [функцию агрегации](../../monitoring/concepts/alerting/alert.md#aggregation) в параметрах [алерта](../../monitoring/concepts/alerting/alert.md#alert-parameters).
+Вы можете увеличить [окно вычисления](../../monium/concepts/alerting/alert.md#evaluation-window) или поменять [функцию агрегации](../../monium/concepts/alerting/alert.md#aggregation) в параметрах [алерта](../../monium/concepts/alerting/alert.md#alert-parameters).
 
 #### Какое значение указывать в пороге? {#threshold-values}
 
@@ -12,7 +12,7 @@
 
 #### Как задать получателя алерта? {#alert-recipient}
 
-В [канале уведомлений](../../monitoring/concepts/alerting/notification-channel.md) поддерживаются следующие методы:
+В [канале уведомлений](../../monium/concepts/alerting/notification-channel.md) поддерживаются следующие методы:
 
 {% include [channels](../../_includes/monitoring/channels.md) %}
 
@@ -29,6 +29,6 @@
 
 #### Что делать, если нет данных? {#alert-no-data}
 
-При отсутствии данных отображается временная шкала за последний час. Чтобы увидеть данные, измените время в [окне вычисления](../../monitoring/concepts/alerting/alert.md#evaluation-window) — в него должна войти последняя точка.
+При отсутствии данных отображается временная шкала за последний час. Чтобы увидеть данные, измените время в [окне вычисления](../../monium/concepts/alerting/alert.md#evaluation-window) — в него должна войти последняя точка.
 
-Если ошибок функций нет, то данные не будут отображаться. Подробнее в разделе [Обработка отсутствия данных](../../monitoring/concepts/alerting/alert.md#no-data-policy).
+Если ошибок функций нет, то данные не будут отображаться. Подробнее в разделе [Обработка отсутствия данных](../../monium/concepts/alerting/alert.md#no-data-policy).

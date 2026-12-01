@@ -1,4 +1,4 @@
-Make sure traffic has stopped entering the selected zone. You can do this in the [monitoring](../../../monitoring/index.yaml) service by plotting total traffic on your virtual machines' interfaces grouped by availability zone. 
+Make sure traffic has stopped entering the selected zone. You can do this in the [monitoring](../../../monium/index.yaml) service by plotting total traffic on your virtual machines' interfaces grouped by availability zone.
 
 > Currently, you cannot have zone-by-zone traffic distribution plotted through one simple request to the monitoring service. To get this done:
 > 1. Create a chart in the monitoring service.

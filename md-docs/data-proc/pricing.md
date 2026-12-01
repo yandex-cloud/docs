@@ -35,7 +35,7 @@
 
 ### Использование сервиса Yandex Cloud Logging {#rules-logs}
 
-Получение и хранение логов оплачивается по [правилам тарификации](../logging/pricing.md) сервиса Yandex Cloud Logging.
+Получение и хранение логов оплачивается по [правилам тарификации](../logging/migration-to-monium.md) сервиса Yandex Cloud Logging.
 
 ### Пример расчета стоимости стандартных хостов {#price-example}
 

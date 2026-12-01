@@ -21,7 +21,7 @@
 * [{{ mmy-full-name }}](../../managed-mysql/operations/monitoring.md).
 * [{{ mrd-full-name }}](../../managed-valkey/operations/monitoring.md).
 
-Важные метрики выведены на сервисные дашборды каждого сервиса. Полный список метрик для каждого сервиса доступен в разделе **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.explorer.title }}**. Выгрузить полный список метрик можно по [инструкции](../../monitoring/operations/metric/list.md).
+Важные метрики выведены на сервисные дашборды каждого сервиса. Полный список метрик для каждого сервиса доступен в разделе **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.explorer.title }}**. Выгрузить полный список метрик можно по [инструкции](../../monium/operations/metric/list.md).
 
 #### Как настроить единицы измерения на графике? {#graph-units}
 
@@ -39,6 +39,6 @@
 
 #### Есть ли описание функций в языке запросов? {#function-description}
 
-Описание функций приведено в [Справочнике](../../monitoring/concepts/querying.md#functions).
+Описание функций приведено в [Справочнике](../../monium/concepts/querying-functions.md).
 
 Вы можете протестировать функции в разделе **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.explorer.title }}**.

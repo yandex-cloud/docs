@@ -30,6 +30,10 @@ data "yandex_mdb_kafka_cluster" "my_cluster" {
 output "network_id" {
   value = data.yandex_mdb_kafka_cluster.my_cluster.network_id
 }
+
+output "kraft_controller_zone_ids" {
+  value = try(data.yandex_mdb_kafka_cluster.my_cluster.config[0].kraft[0].zone_ids, [])
+}
 ```
 
 ## Arguments & Attributes Reference
@@ -106,6 +110,7 @@ output "network_id" {
   - `kafka_ui` [Block]. KAFKA UI settings of the Kafka cluster.
     - `enabled` (Bool). Enables KAFKA UI on cluster. The default is `false`.
   - `kraft` [Block]. Configuration of the KRaft-controller subcluster.
+    - `zone_ids` (List Of String). Availability zones for dedicated KRaft controller hosts, independent of broker zones. Each entry places one host; repeat a zone for multiple hosts. The API validates placement.
     - `resources` [Block]. Resources allocated to hosts of the KRaft-controller subcluster.
       - `disk_size` (Number). Volume of the storage available to a KRaft-controller host, in gigabytes.
       - `disk_type_id` (String). Type of the storage of KRaft-controller hosts. For more information see [the official documentation](https://yandex.cloud/docs/managed-kafka/concepts/storage).
@@ -113,6 +118,7 @@ output "network_id" {
   - `rest_api` [Block]. REST API settings of the Kafka cluster.
     - `enabled` (Bool). Enables REST API on cluster. The default is `false`.
   - `zookeeper` [Block]. Configuration of the ZooKeeper subcluster.
+    - `zone_ids` (List Of String). Availability zones for ZooKeeper hosts, independent of broker zones. Each entry places one host; repeat a zone for multiple hosts. The API validates placement.
     - `resources` [Block]. Resources allocated to hosts of the ZooKeeper subcluster.
       - `disk_size` (Number). Volume of the storage available to a ZooKeeper host, in gigabytes.
       - `disk_type_id` (String). Type of the storage of ZooKeeper hosts. For more information see [the official documentation](https://yandex.cloud/docs/managed-kafka/concepts/storage).

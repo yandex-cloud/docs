@@ -2,7 +2,7 @@
 
 * `auditTrailsV1Parser`: [{{ at-name }}](../../../../../audit-trails/) log parser.
 
-* `cloudLoggingParser`: [{{ cloud-logging-short-name }}](../../../../../logging/) log parser.
+* `cloudLoggingParser`: [{{ cloud-logging-short-name }}](../../../../../logging/migration-to-monium.md) log parser.
 
 * `jsonParser` or `tskvParser`: JSON and TSKV parsers, respectively.
 

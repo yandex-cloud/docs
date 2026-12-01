@@ -102,7 +102,3 @@
 ### Managed Service for GitLab {#gitlab}
 
 Чтобы изменить зону доступности инстанса Managed Service for GitLab, воспользуйтесь инструкцией в разделе [Миграция инстанса в другую зону доступности](../../managed-gitlab/operations/instance/zone-migration.md).
-
-### Cloud Desktop {#cloud-desktop}
-
-Если на рабочем столе нет ценной информации, то достаточно [создать новый рабочий стол](../../cloud-desktop/operations/desktops/create.md) и [удалить старый](../../cloud-desktop/operations/desktops/delete.md). Если ценная информация есть, то из старого рабочего стола нужно [создать образ](../../cloud-desktop/operations/images/create-from-desktop.md) и создать новый рабочий стол из образа.

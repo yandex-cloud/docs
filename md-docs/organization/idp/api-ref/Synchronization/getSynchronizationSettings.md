@@ -37,7 +37,27 @@ The maximum string length in characters is 50. ||
     ],
     "organizationUnits": [
       "string"
-    ]
+    ],
+    "groupAttributesFilter": {
+      "combineWith": "string",
+      "rules": [
+        {
+          "field": "string",
+          "operator": "string",
+          "value": "string"
+        }
+      ]
+    },
+    "userAttributesFilter": {
+      "combineWith": "string",
+      "rules": [
+        {
+          "field": "string",
+          "operator": "string",
+          "value": "string"
+        }
+      ]
+    }
   },
   "removeUserBehavior": "string",
   "synchronizationInterval": "string",
@@ -151,6 +171,78 @@ The string length in characters for each value must be 1-253. The maximum number
 List of organizational units to synchronize.
 
 The string length in characters for each value must be 1-253. The maximum number of elements is 10. ||
+|| groupAttributesFilter | **[AttributeFilter](#yandex.cloud.organizationmanager.v1.idp.AttributeFilter)**
+
+Group attribute filter, combined with the existing group and organizational
+unit filters using AND. If omitted, groups are not restricted by their
+attributes. Adding, changing or removing this filter requires FULL_SYNC. ||
+|| userAttributesFilter | **[AttributeFilter](#yandex.cloud.organizationmanager.v1.idp.AttributeFilter)**
+
+User attribute filter, combined with the existing group and organizational
+unit filters using AND. If omitted, users are not restricted by their
+attributes. Adding, changing or removing this filter requires FULL_SYNC. ||
+|#
+
+## AttributeFilter {#yandex.cloud.organizationmanager.v1.idp.AttributeFilter}
+
+Attribute rules for one object type. Nested expressions are not supported.
+
+#|
+||Field | Description ||
+|| combineWith | **enum** (CombineWith)
+
+Required field. Logical operator used to combine all rules.
+
+- `AND`: All rules must match.
+- `OR`: At least one rule must match. ||
+|| rules[] | **[AttributeFilterRule](#yandex.cloud.organizationmanager.v1.idp.AttributeFilterRule)**
+
+Rules to evaluate. A configured filter must contain between 1 and 50 rules.
+
+The number of elements must be in the range 1-50. ||
+|#
+
+## AttributeFilterRule {#yandex.cloud.organizationmanager.v1.idp.AttributeFilterRule}
+
+A comparison against a source attribute.
+
+AD/DRSR comparisons are case-insensitive and do not trim whitespace.
+Null attributes do not match positive or negative string operators.
+For multivalued LDAP attributes, positive operators require at least one
+matching value; negative operators require a present attribute with no
+matching values.
+
+#|
+||Field | Description ||
+|| field | **string**
+
+Required field. Exact name of a supported AD/DRSR agent model field, or a native LDAP
+attribute name. No aliases or name conversions are applied.
+
+The string length in characters must be 1-256. ||
+|| operator | **enum** (Operator)
+
+Required field. Comparison operator.
+
+- `EQUALS`: The attribute equals the value.
+- `NOT_EQUALS`: The attribute does not equal the value.
+- `STARTS_WITH`: The attribute starts with the value.
+- `NOT_STARTS_WITH`: The attribute does not start with the value.
+- `ENDS_WITH`: The attribute ends with the value.
+- `NOT_ENDS_WITH`: The attribute does not end with the value.
+- `CONTAINS`: The attribute contains the value.
+- `NOT_CONTAINS`: The attribute does not contain the value.
+- `IS_NULL`: The AD/DRSR model field is empty, or the LDAP attribute is absent.
+- `IS_NOT_NULL`: The AD/DRSR model field is nonempty, or the LDAP attribute is present,
+including an attribute with an empty value. ||
+|| value | **string**
+
+Comparison value. An empty or omitted value means no comparison value.
+Must be nonempty for string operators and empty for IS_NULL and IS_NOT_NULL.
+Characters such as '*', '(' and ')' are literals, not LDAP filter or regular
+expression syntax.
+
+The maximum string length in characters is 512. ||
 |#
 
 ## UserAttributeMapping {#yandex.cloud.organizationmanager.v1.idp.UserAttributeMapping}

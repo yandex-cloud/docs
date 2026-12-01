@@ -9,7 +9,7 @@ alternate:
 
 # Просмотр логов кластера {{ maf-name }}
 
-Логи кластера хранятся в [лог-группе](../../logging/concepts/log-group.md) {{ cloud-logging-full-name }}, указанной в настройках кластера. Вы можете [изменить параметры лог-группы](../../logging/operations/retention-period.md), включая время хранения логов.
+Логи кластера хранятся в [лог-группе](../../logging/migration-to-monium.md) {{ cloud-logging-full-name }}, указанной в настройках кластера. Вы можете [изменить параметры лог-группы](../../logging/migration-to-monium.md), включая время хранения логов.
 
 ## Получить лог кластера {#get-log}
 

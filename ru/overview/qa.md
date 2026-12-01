@@ -75,11 +75,11 @@ alternate:
 
 * [{{ src-full-name }}]({{ link-src-docs }}/sourcecraft/qa/common)
 * [{{ ca-full-name }}]({{ link-src-docs }}/code-assistant/qa)
-* [{{ cloud-logging-full-name }}](../logging/qa/index.md)
+* [{{ cloud-logging-full-name }}](../logging/migration-to-monium.md)
 * [{{ container-registry-full-name }}](../container-registry/qa/index.md)
 * [{{ mgl-full-name }}](../managed-gitlab/qa/index.md)
 * [{{ managed-k8s-full-name }}®](../managed-kubernetes/qa/all.md)
-* [{{ monitoring-full-name }}](../monitoring/qa/all.md)
+* [{{ monitoring-full-name }}](../monium/qa/all.md)
 * [{{ monium-full-name }}](../monium/qa/general.md)
 
 

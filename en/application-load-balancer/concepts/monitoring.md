@@ -14,7 +14,7 @@ For **{{ ui-key.yacloud.alb.label_listener-type-stream }}** listeners, the syste
 
 {% endnote %}
 
-Load balancer statistics are automatically logged in the [{{ monitoring-full-name }}](../../monitoring/) metrics. The following dashboards and measures are available:
+Load balancer statistics are automatically logged in the [{{ monitoring-full-name }}](../../monium/) metrics. The following dashboards and measures are available:
 
 * **HTTP statistics**:
 
@@ -33,13 +33,13 @@ Load balancer statistics are automatically logged in the [{{ monitoring-full-nam
 
 For a full list of metrics delivered to {{ monitoring-full-name }}, see the [reference](../metrics.md).
 
-{{ alb-name }} has aggregate load balancer statistics available. In {{ monitoring-name }} , you can view statistics itemized by the resources associated with the load balancer (HTTP routers, virtual hosts, routes, and the like) as well as [create alerts](../../monitoring/operations/alert/create-alert.md).
+{{ alb-name }} has aggregate load balancer statistics available. In {{ monitoring-name }} , you can view statistics itemized by the resources associated with the load balancer (HTTP routers, virtual hosts, routes, and the like) as well as [create alerts](../../monium/operations/alert/create-alert.md).
 
 For information on how to view statistics, see [{#T}](../operations/application-load-balancer-get-stats.md).
 
 ## Logging {#logging}
 
-You can [configure](../operations/application-load-balancer-manage-logs.md) the delivery of load balancer logs to a {{ cloud-logging-full-name }} [log group](../../logging/concepts/log-group.md).
+You can [configure](../operations/application-load-balancer-manage-logs.md) the delivery of load balancer logs to a {{ cloud-logging-full-name }} [log group](../../logging/migration-to-monium.md).
 
 For more information on how to view logs, see [{#T}](../operations/application-load-balancer-get-logs.md).
 
@@ -49,7 +49,7 @@ You can also [send load balancer logs to a PostgreSQL DB](../tutorials/logging.m
 
 ### Log discard rules {#discard-logs-rules}
 
-Writing and storing logs in {{ cloud-logging-name }} is charged based on the service [pricing rules](../../logging/pricing.md#prices). To log less data, add log discard rules.
+Writing and storing logs in {{ cloud-logging-name }} is charged based on the service [pricing rules](../../logging/migration-to-monium.md). To log less data, add log discard rules.
 
 Possible rules:
 

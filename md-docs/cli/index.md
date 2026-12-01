@@ -468,6 +468,12 @@
 
  - [update](cli-ref/audit-trails/cli-ref/trail/update.md)
 
+### auto-prompt
+
+ - [Overview](cli-ref/auto-prompt/cli-ref/index.md)
+
+ - [shell-init](cli-ref/auto-prompt/cli-ref/shell-init.md)
+
 ### backup
 
  - [Overview](cli-ref/backup/cli-ref/index.md)
@@ -2494,14 +2500,6 @@
 
  - [Overview](cli-ref/components/cli-ref/index.md)
 
-#### v0
-
- - [Overview](cli-ref/components/cli-ref/v0/index.md)
-
- - [restore](cli-ref/components/cli-ref/v0/restore.md)
-
- - [update](cli-ref/components/cli-ref/v0/update.md)
-
  - [restore](cli-ref/components/cli-ref/restore.md)
 
  - [update](cli-ref/components/cli-ref/update.md)
@@ -3465,32 +3463,6 @@
 ### config
 
  - [Overview](cli-ref/config/cli-ref/index.md)
-
-#### v0
-
- - [Overview](cli-ref/config/cli-ref/v0/index.md)
-
- - [get](cli-ref/config/cli-ref/v0/get.md)
-
- - [list](cli-ref/config/cli-ref/v0/list.md)
-
-##### profile
-
- - [Overview](cli-ref/config/cli-ref/v0/profile/index.md)
-
- - [activate](cli-ref/config/cli-ref/v0/profile/activate.md)
-
- - [create](cli-ref/config/cli-ref/v0/profile/create.md)
-
- - [delete](cli-ref/config/cli-ref/v0/profile/delete.md)
-
- - [get](cli-ref/config/cli-ref/v0/profile/get.md)
-
- - [list](cli-ref/config/cli-ref/v0/profile/list.md)
-
- - [set](cli-ref/config/cli-ref/v0/set.md)
-
- - [unset](cli-ref/config/cli-ref/v0/unset.md)
 
  - [get](cli-ref/config/cli-ref/get.md)
 
@@ -5478,6 +5450,110 @@
 
  - [update](cli-ref/load-balancer/cli-ref/target-group/update.md)
 
+### loadtesting
+
+ - [Overview](cli-ref/loadtesting/cli-ref/index.md)
+
+#### v1
+
+ - [Overview](cli-ref/loadtesting/cli-ref/v1/index.md)
+
+##### agent
+
+ - [Overview](cli-ref/loadtesting/cli-ref/v1/agent/index.md)
+
+ - [create](cli-ref/loadtesting/cli-ref/v1/agent/create.md)
+
+ - [delete](cli-ref/loadtesting/cli-ref/v1/agent/delete.md)
+
+ - [get](cli-ref/loadtesting/cli-ref/v1/agent/get.md)
+
+ - [list](cli-ref/loadtesting/cli-ref/v1/agent/list.md)
+
+ - [update](cli-ref/loadtesting/cli-ref/v1/agent/update.md)
+
+##### report
+
+ - [Overview](cli-ref/loadtesting/cli-ref/v1/report/index.md)
+
+ - [calculate-kpi-values](cli-ref/loadtesting/cli-ref/v1/report/calculate-kpi-values.md)
+
+ - [get-table](cli-ref/loadtesting/cli-ref/v1/report/get-table.md)
+
+##### test
+
+ - [Overview](cli-ref/loadtesting/cli-ref/v1/test/index.md)
+
+ - [create](cli-ref/loadtesting/cli-ref/v1/test/create.md)
+
+ - [delete](cli-ref/loadtesting/cli-ref/v1/test/delete.md)
+
+ - [get](cli-ref/loadtesting/cli-ref/v1/test/get.md)
+
+ - [list](cli-ref/loadtesting/cli-ref/v1/test/list.md)
+
+ - [stop](cli-ref/loadtesting/cli-ref/v1/test/stop.md)
+
+##### test-config
+
+ - [Overview](cli-ref/loadtesting/cli-ref/v1/test-config/index.md)
+
+ - [create](cli-ref/loadtesting/cli-ref/v1/test-config/create.md)
+
+ - [delete](cli-ref/loadtesting/cli-ref/v1/test-config/delete.md)
+
+ - [get](cli-ref/loadtesting/cli-ref/v1/test-config/get.md)
+
+ - [list](cli-ref/loadtesting/cli-ref/v1/test-config/list.md)
+
+#### agent
+
+ - [Overview](cli-ref/loadtesting/cli-ref/agent/index.md)
+
+ - [create](cli-ref/loadtesting/cli-ref/agent/create.md)
+
+ - [delete](cli-ref/loadtesting/cli-ref/agent/delete.md)
+
+ - [get](cli-ref/loadtesting/cli-ref/agent/get.md)
+
+ - [list](cli-ref/loadtesting/cli-ref/agent/list.md)
+
+ - [update](cli-ref/loadtesting/cli-ref/agent/update.md)
+
+#### report
+
+ - [Overview](cli-ref/loadtesting/cli-ref/report/index.md)
+
+ - [calculate-kpi-values](cli-ref/loadtesting/cli-ref/report/calculate-kpi-values.md)
+
+ - [get-table](cli-ref/loadtesting/cli-ref/report/get-table.md)
+
+#### test
+
+ - [Overview](cli-ref/loadtesting/cli-ref/test/index.md)
+
+ - [create](cli-ref/loadtesting/cli-ref/test/create.md)
+
+ - [delete](cli-ref/loadtesting/cli-ref/test/delete.md)
+
+ - [get](cli-ref/loadtesting/cli-ref/test/get.md)
+
+ - [list](cli-ref/loadtesting/cli-ref/test/list.md)
+
+ - [stop](cli-ref/loadtesting/cli-ref/test/stop.md)
+
+#### test-config
+
+ - [Overview](cli-ref/loadtesting/cli-ref/test-config/index.md)
+
+ - [create](cli-ref/loadtesting/cli-ref/test-config/create.md)
+
+ - [delete](cli-ref/loadtesting/cli-ref/test-config/delete.md)
+
+ - [get](cli-ref/loadtesting/cli-ref/test-config/get.md)
+
+ - [list](cli-ref/loadtesting/cli-ref/test-config/list.md)
+
 ### lockbox
 
  - [Overview](cli-ref/lockbox/cli-ref/index.md)
@@ -5698,20 +5774,6 @@
 
  - [Overview](cli-ref/managed-airflow/cli-ref/v0/index.md)
 
-##### change-freeze
-
- - [Overview](cli-ref/managed-airflow/cli-ref/v0/change-freeze/index.md)
-
- - [create](cli-ref/managed-airflow/cli-ref/v0/change-freeze/create.md)
-
- - [get](cli-ref/managed-airflow/cli-ref/v0/change-freeze/get.md)
-
- - [get-limits](cli-ref/managed-airflow/cli-ref/v0/change-freeze/get-limits.md)
-
- - [list](cli-ref/managed-airflow/cli-ref/v0/change-freeze/list.md)
-
- - [terminate](cli-ref/managed-airflow/cli-ref/v0/change-freeze/terminate.md)
-
 ##### cluster
 
  - [Overview](cli-ref/managed-airflow/cli-ref/v0/cluster/index.md)
@@ -5757,20 +5819,6 @@
  - [list](cli-ref/managed-airflow/cli-ref/v0/maintenance/change-freeze/list.md)
 
  - [terminate](cli-ref/managed-airflow/cli-ref/v0/maintenance/change-freeze/terminate.md)
-
-#### change-freeze
-
- - [Overview](cli-ref/managed-airflow/cli-ref/change-freeze/index.md)
-
- - [create](cli-ref/managed-airflow/cli-ref/change-freeze/create.md)
-
- - [get](cli-ref/managed-airflow/cli-ref/change-freeze/get.md)
-
- - [get-limits](cli-ref/managed-airflow/cli-ref/change-freeze/get-limits.md)
-
- - [list](cli-ref/managed-airflow/cli-ref/change-freeze/list.md)
-
- - [terminate](cli-ref/managed-airflow/cli-ref/change-freeze/terminate.md)
 
 #### cluster
 
@@ -7482,12 +7530,6 @@
 
  - [terminate](cli-ref/managed-mongodb/cli-ref/v0/maintenance/change-freeze/terminate.md)
 
- - [get](cli-ref/managed-mongodb/cli-ref/v0/maintenance/get.md)
-
- - [list](cli-ref/managed-mongodb/cli-ref/v0/maintenance/list.md)
-
- - [reschedule](cli-ref/managed-mongodb/cli-ref/v0/maintenance/reschedule.md)
-
 ##### resource-preset
 
  - [Overview](cli-ref/managed-mongodb/cli-ref/v0/resource-preset/index.md)
@@ -7653,12 +7695,6 @@
  - [list](cli-ref/managed-mongodb/cli-ref/maintenance/change-freeze/list.md)
 
  - [terminate](cli-ref/managed-mongodb/cli-ref/maintenance/change-freeze/terminate.md)
-
- - [get](cli-ref/managed-mongodb/cli-ref/maintenance/get.md)
-
- - [list](cli-ref/managed-mongodb/cli-ref/maintenance/list.md)
-
- - [reschedule](cli-ref/managed-mongodb/cli-ref/maintenance/reschedule.md)
 
 #### resource-preset
 

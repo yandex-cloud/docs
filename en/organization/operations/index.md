@@ -145,7 +145,8 @@ alternate:
 
 ## Syncing users and groups with external directory services {#sync-external}
 
-* [{#T}](./sync-ad.md)
+* [{#T}](./sync-external/sync-ad.md)
+* [{#T}](./sync-external/sync-ldap.md)
 
 ## {{ org-full-name }} billing management {#manage-billing}
 

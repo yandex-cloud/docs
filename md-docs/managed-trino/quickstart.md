@@ -37,8 +37,8 @@
 
     * [managed-trino.editor](security.md#managed-trino-editor) — чтобы создать кластер;
     * [vpc.user](../vpc/security/index.md#vpc-user) — чтобы работать с [сетью](../vpc/concepts/network.md#network) кластера;
-    * [logging.reader](../logging/security/index.md#logging-reader) — чтобы просматривать логи кластера;
-    * [logging.editor](../logging/security/index.md#logging-editor) — чтобы управлять настройками логирования кластера;
+    * [logging.reader](../logging/migration-to-monium.md) — чтобы просматривать логи кластера;
+    * [logging.editor](../logging/migration-to-monium.md) — чтобы управлять настройками логирования кластера;
     * [iam.serviceAccounts.user](../iam/security/index.md#iam-serviceAccounts-user) — чтобы привязать сервисный аккаунт к кластеру.
 
     {% note info %}
@@ -90,7 +90,7 @@
         1. Включите настройку **Запись логов**.
         1. Выберите место записи логов:
             * **Каталог** — выберите каталог из списка.
-            * **Группа** — выберите [лог-группу](../logging/concepts/log-group.md) из списка или создайте новую.
+            * **Группа** — выберите [лог-группу](../logging/migration-to-monium.md) из списка или создайте новую.
         1. Выберите **Минимальный уровень логирования** из списка.
 
     1. Нажмите кнопку **Создать**.

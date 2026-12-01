@@ -23,7 +23,7 @@ These recommendations are addressed to architects, technical specialists, and in
 * [{{ at-full-name }}](../../../audit-trails/)
 * [{{ certificate-manager-full-name }}](../../../certificate-manager/)
 * [{{ dns-full-name }}](../../../dns/)
-* [{{ cloud-logging-full-name }}](../../../logging/)
+* [{{ cloud-logging-full-name }}](../../../logging/migration-to-monium.md)
 * [{{ org-full-name }}](../../../organization/)
 * [{{ compute-full-name }}](../../../compute/)
 * [{{ container-registry-full-name }}](../../../container-registry/)

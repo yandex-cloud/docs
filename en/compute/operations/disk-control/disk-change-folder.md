@@ -16,7 +16,7 @@ Learn more about the {{ yandex-cloud }} resource hierarchy [here](../../../resou
 
 When moving a disk, keep in mind the following limitations:
 
-* [{{ monitoring-full-name }}](../../../monitoring/) does not support metric relocation: existing metrics remain in the source folder, and new ones will be created in the destination folder.
+* [{{ monitoring-full-name }}](../../../monium/) does not support metric relocation: existing metrics remain in the source folder, and new ones will be created in the destination folder.
 * You can only move disks within a single cloud.
 
 ## Moving a disk {#change-folder}

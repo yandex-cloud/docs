@@ -9,7 +9,7 @@
 
 Вы можете записывать [логи](../../application-load-balancer/concepts/monitoring.md#logging) балансировщика — сообщения с информацией о каждом входящем запросе к балансировщику {{ alb-full-name }} — в базу данных {{ PG }}.
 
-Для логирования работы балансировщика будет создана [лог-группа](../../logging/concepts/log-group.md) в {{ cloud-logging-name }}. Поставка логов из этой лог-группы в БД будет настроена с помощью ресурсов сервиса {{ sf-full-name }} — [триггера](../../functions/concepts/trigger/cloud-logging-trigger.md) и вызываемой им [функции](../../functions/concepts/function.md).
+Для логирования работы балансировщика будет создана [лог-группа](../../logging/migration-to-monium.md) в {{ cloud-logging-name }}. Поставка логов из этой лог-группы в БД будет настроена с помощью ресурсов сервиса {{ sf-full-name }} — [триггера](../../functions/concepts/trigger/cloud-logging-trigger.md) и вызываемой им [функции](../../functions/concepts/function.md).
 
 БД будет создана с помощью сервиса [{{ mpg-full-name }}](../../managed-postgresql/index.yaml).
 
@@ -38,7 +38,7 @@
 * Виртуальные машины: использование вычислительных ресурсов, хранилища, публичного IP-адреса и операционной системы ([тарифы {{ compute-name }}](../../compute/pricing.md)).
 * Кластер {{ mpg-name }}: выделенные хостам вычислительные ресурсы, объем хранилища и резервных копий ([тарифы {{ mpg-name }}](../../managed-postgresql/pricing.md)).
 * Функции {{ sf-full-name }}: количество вызовов функции, время простоя подготовленных экземпляров и выделенные для выполнения функции вычислительные ресурсы ([тарифы {{ sf-full-name }}](../../functions/pricing.md)).
-* Логи {{ cloud-logging-name }}: объем записываемых данных и время их хранения ([тарифы {{ cloud-logging-name }}](../../logging/pricing.md)).
+* Логи {{ cloud-logging-name }}: объем записываемых данных и время их хранения ([тарифы {{ cloud-logging-name }}](../../logging/migration-to-monium.md)).
 * Балансировщики {{ alb-name }}: использование вычислительных ресурсов каждого активного балансировщика ([тарифы {{ alb-name }}](../../application-load-balancer/pricing.md)).
 
 
@@ -302,7 +302,7 @@
 
 - Консоль управления {#console}
 
-    1. В [консоли управления]({{ link-console-main }}) выберите каталог, в котором хотите создать [лог-группу](../../logging/concepts/log-group.md).
+    1. В [консоли управления]({{ link-console-main }}) выберите каталог, в котором хотите создать [лог-группу](../../logging/migration-to-monium.md).
     1. [Перейдите]({{ link-console-main }}/link/logging) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_logging }}**.
     1. Нажмите кнопку **{{ ui-key.yacloud.logging.button_create-group }}**.
     1. Введите **{{ ui-key.yacloud.common.name }}** и **{{ ui-key.yacloud.common.description }}** лог-группы, например `alb-logging-group`.
@@ -624,4 +624,4 @@
 1. [Удалите](../../functions/operations/trigger/trigger-delete.md) триггер `alb-logging-trigger`.
 1. [Удалите](../../functions/operations/function/function-delete.md) функцию `alb-logging-function`.
 1. [Удалите](../../managed-postgresql/operations/cluster-delete.md) кластер `alb-logging-cluster`.
-1. [Удалите](../../logging/operations/delete-group.md) лог-группу `alb-logging-group`.
+1. [Удалите](../../logging/migration-to-monium.md) лог-группу `alb-logging-group`.

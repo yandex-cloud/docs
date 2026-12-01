@@ -25,4 +25,4 @@ Maximum `json-payload` size | 0.8 MB
 Maximum number of requests per second | 5
 **Other restrictions** |
 Minimum record retention period | 1 hour
-Maximum [filter](../../logging/concepts/filter.md#how-to) length | 1,000 characters
+Maximum [filter](../../logging/migration-to-monium.md) length | 1,000 characters

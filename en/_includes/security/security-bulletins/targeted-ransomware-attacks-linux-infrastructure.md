@@ -58,7 +58,7 @@ To reduce the risk of attack, take the following measures:
 
 * Apply the principle of least privilege. Assign only the necessary IAM roles to service accounts, restrict access to specific buckets and operations, and avoid using excessive static keys. Store and rotate secrets in [{{ lockbox-full-name }}](../../../lockbox/).
 
-* Monitor outgoing traffic from application nodes. Treat connections to non-standard ports and unknown external addresses as a high-priority signal. Keep logs to maximum available depth: due to implant stealth phase, retrospective analysis is more important than the current state. Use [{{ cloud-logging-full-name }}](../../../logging/) to centralize VM logs, [{{ at-full-name }}](../../../audit-trails/) for IAM and data plane events (including Flow and DNS logs), and [{{ ycdr-full-name }}](../../../ycdr/) for network visibility.
+* Monitor outgoing traffic from application nodes. Treat connections to non-standard ports and unknown external addresses as a high-priority signal. Keep logs to maximum available depth: due to implant stealth phase, retrospective analysis is more important than the current state. Use [{{ cloud-logging-full-name }}](../../../logging/migration-to-monium.md) to centralize VM logs, [{{ at-full-name }}](../../../audit-trails/) for IAM and data plane events (including Flow and DNS logs), and [{{ ycdr-full-name }}](../../../ycdr/) for network visibility.
 
 * Scan images and artifacts for vulnerabilities in [{{ cloud-registry-full-name }}](../../../cloud-registry/) prior to publication. This will help reduce the build chain side risk.
 

@@ -6,7 +6,7 @@ alternate:
 ---
 # Viewing L7 load balancer logs
 
-You can [configure](application-load-balancer-manage-logs.md) the delivery of L7 load balancer [logs](../concepts/monitoring.md#logging) to a {{ cloud-logging-full-name }} [log group](../../logging/concepts/log-group.md).
+You can [configure](application-load-balancer-manage-logs.md) the delivery of L7 load balancer [logs](../concepts/monitoring.md#logging) to a {{ cloud-logging-full-name }} [log group](../../logging/migration-to-monium.md).
 
 To view L7 Load balancer logs:
 
@@ -23,7 +23,7 @@ To view L7 Load balancer logs:
   
 {% endlist %}
 
-You can also view logs in [{{ cloud-logging-full-name }}](../../logging/):
+You can also view logs in [{{ cloud-logging-full-name }}](../../logging/migration-to-monium.md):
 
 {% list tabs group=instructions %}
 
@@ -73,10 +73,10 @@ You can also view logs in [{{ cloud-logging-full-name }}](../../logging/):
     ]
     ```
 
-    For information on reading logs using the CLI, see [{#T}](../../logging/operations/read-logs.md).
+    For information on reading logs using the CLI, see [{#T}](../../logging/migration-to-monium.md).
 
 - API {#api}
 
-  To view log group messages, use the [LogReadingService/Read](../../logging/api-ref/grpc/LogReading/read.md) gRPC API call.
+  To view log group messages, use the [LogReadingService/Read](../../logging/migration-to-monium.md) gRPC API call.
 
 {% endlist %}

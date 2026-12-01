@@ -24,7 +24,7 @@
 * плата за вызовы функций и вычислительные ресурсы, выделенные для выполнения функций ([тарифы {{ sf-full-name }}](../../functions/pricing.md));
 * плата за количество запросов к API-шлюзу ([тарифы {{ api-gw-full-name }}](../../api-gateway/pricing.md));
 * плата за операции с {{ ydb-short-name }} и хранение данных ([тарифы {{ ydb-full-name }}](../../ydb/pricing/serverless.md));
-* плата за запись и хранение логов ([тарифы {{ cloud-logging-full-name }}](../../logging/pricing.md));
+* плата за запись и хранение логов ([тарифы {{ cloud-logging-full-name }}](../../logging/migration-to-monium.md));
 
 ## Установите необходимые утилиты {#install-utilities}
 

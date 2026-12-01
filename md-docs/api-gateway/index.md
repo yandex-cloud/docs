@@ -68,12 +68,6 @@ Yandex API Gateway — сервис для управления API-шлюзам
 
  - [Создать триггер для Cloud Logging](operations/trigger/cloud-logging-trigger-create.md)
 
-#### Создать триггер для Yandex IoT Core
-
- - [Устройство](operations/trigger/iot-core-trigger-create.md)
-
- - [Брокер](operations/trigger/iot-core-trigger-broker-create.md)
-
  - [Создать триггер для бюджетов](operations/trigger/budget-trigger-create.md)
 
  - [Создать триггер для Data Streams](operations/trigger/data-streams-trigger-create.md)
@@ -257,8 +251,6 @@ Yandex API Gateway — сервис для управления API-шлюзам
  - [Триггер для Container Registry](concepts/trigger/cr-trigger.md)
 
  - [Триггер для Yandex Cloud Logging](concepts/trigger/cloud-logging-trigger.md)
-
- - [Триггер для Yandex IoT Core](concepts/trigger/iot-core-trigger.md)
 
  - [Триггер для бюджетов](concepts/trigger/budget-trigger.md)
 

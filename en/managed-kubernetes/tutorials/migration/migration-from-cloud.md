@@ -100,7 +100,7 @@ Key considerations to keep in mind:
 * Develop a rollback plan for critical issues and align it with your team in advance.
 * Work closely with development and support teams at all stages.
 * Choose off-peak hours to perform the migration.
-* Monitor metrics before, during, and after the migration using [{{ monitoring-full-name }}](../../../monitoring/index.yaml).
+* Monitor metrics before, during, and after the migration using [{{ monitoring-full-name }}](../../../monium/index.yaml).
 
 ## Set up your {{ yandex-cloud }} infrastructure {#infrastructure}
 
@@ -398,7 +398,7 @@ If you face critical issues after updating DNS records, go back to using the old
 Take final steps and optimize your configuration:
 
 1. Make sure all services work correctly in {{ managed-k8s-name }}.
-1. Check metrics and performance in [{{ monitoring-full-name }}](../../../monitoring/index.yaml).
+1. Check metrics and performance in [{{ monitoring-full-name }}](../../../monium/index.yaml).
 1. Disable your source cloud resources after confirming stable operation.
 1. Optimize the cluster configuration to match your actual workload.
 1. Delete temporary resources: the Velero bucket, {{ data-transfer-name }} pipelines, VPN tunnels, and temporary login credentials.

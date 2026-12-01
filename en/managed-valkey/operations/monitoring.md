@@ -257,7 +257,7 @@ To configure state indicator alerts for a [cluster](#monitoring-cluster) and [ho
       * **{{ mrd-name }} — Host Overview** to set up host alerts.
   
   1. Click ![options](../../_assets/console-icons/ellipsis.svg) on the relevant chart and select **{{ ui-key.yacloud_monitoring.dashboard.dash.create-alert }}**.
-  1. If the chart displays multiple metrics, select the data query for the relevant metric and click **{{ ui-key.yacloud_monitoring.dialog.confirm.button_continue }}**. Learn more about the query language in [this {{ monitoring-full-name }} guide](../../monitoring/concepts/querying.md).
+  1. If the chart displays multiple metrics, select the data query for the relevant metric and click **{{ ui-key.yacloud_monitoring.dialog.confirm.button_continue }}**. Learn more about the query language in [this {{ monitoring-full-name }} guide](../../monium/concepts/querying.md).
   1. Set the `Alarm` and `Warning` alert thresholds.
   1. Click **{{ ui-key.yacloud_monitoring.alert.button_create-alert }}**.
 
@@ -279,7 +279,7 @@ For the `disk.used_bytes` metric, the `Alarm` and `Warning` thresholds are only 
 * `Alarm`: `96636764160` bytes (90%).
 * `Warning`: `85899345920` bytes (80%).
 
-You can view the current RAM of the hosts in the [detailed information about the cluster](cluster-list.md#get-cluster). For a complete list of supported metrics, see [this {{ monitoring-name }} guide](../../monitoring/metrics-ref/managed-valkey-ref.md).
+You can view the current RAM of the hosts in the [detailed information about the cluster](cluster-list.md#get-cluster). For a complete list of supported metrics, see [this {{ monitoring-name }} guide](../../monium/metrics-ref/managed-valkey-ref.md).
 
 
 ## Cluster health and status {#cluster-health-and-status}

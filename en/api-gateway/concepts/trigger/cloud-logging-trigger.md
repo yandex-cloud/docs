@@ -6,7 +6,7 @@ alternate:
 ---
 # Trigger for {{ cloud-logging-name }} that sends messages to WebSocket connections
 
-A [trigger](../trigger/) for {{ cloud-logging-name }} sends messages to [WebSocket connections](../extensions/websocket.md) when you add entries to a [log group](../../../logging/concepts/log-group.md).
+A [trigger](../trigger/) for {{ cloud-logging-name }} sends messages to [WebSocket connections](../extensions/websocket.md) when you add entries to a [log group](../../../logging/migration-to-monium.md).
 
 A trigger for {{ cloud-logging-name }} requires a [service account](../../../iam/concepts/users/service-accounts.md) for reading from a log group and sending messages to WebSocket connections.
 

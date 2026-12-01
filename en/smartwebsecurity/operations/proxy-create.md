@@ -29,7 +29,7 @@ You can add multiple proxy servers, for example, to separate the application's s
   1. Optionally, to save detailed information about operations with requests:
 
       1. Enable **{{ ui-key.yacloud.smart-web-security.ProxyServerForm.swith-enable-logging_e42nT }}**.
-      1. Select an existing log group or [create a new one](../../logging/operations/create-group.md).
+      1. Select an existing log group or [create a new one](../../logging/migration-to-monium.md).
       1. Optionally, to reduce the stored log data volume, add log discard rules:
 
           1. Click **{{ ui-key.yacloud.smart-web-security.ProxyServerForm.add-rule_fnmLk }}**.

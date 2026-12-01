@@ -1,6 +1,6 @@
 # Tools for working with audit logs
 
-You can upload audit logs to a [{{ objstorage-full-name }}](../../../storage/) bucket, [{{ cloud-logging-full-name }}](../../../logging/) log group, or data stream in [{{ yds-full-name }}](../../../data-streams/).
+You can upload audit logs to a [{{ objstorage-full-name }}](../../../storage/) bucket, [{{ cloud-logging-full-name }}](../../../logging/migration-to-monium.md) log group, or data stream in [{{ yds-full-name }}](../../../data-streams/).
 
 Depending on the log location, you need to use different tools to view them and search for events:
 
@@ -49,13 +49,13 @@ To use {{ yq-full-name }}, set up a data binding based on the target object:
 
 ## {{ cloud-logging-name }} {#tool-logging}
 
-Use [{{ cloud-logging-name }}](../../../logging/) to work with logs uploaded to a log group.
+Use [{{ cloud-logging-name }}](../../../logging/migration-to-monium.md) to work with logs uploaded to a log group.
 
-You can filter logs using the [filter expression language](../../../logging/concepts/filter.md) to analyze {{ yandex-cloud }} resource events.
+You can filter logs using the [filter expression language](../../../logging/migration-to-monium.md) to analyze {{ yandex-cloud }} resource events.
 
 To use {{ cloud-logging-name }}:
 
-1. [Read logs in the log group](../../../logging/operations/read-logs.md).
+1. [Read logs in the log group](../../../logging/migration-to-monium.md).
 1. [Filter](../../../audit-trails/tutorials/search-events-audit-logs/examples.md) the logs as needed.
 
 ## jq {#tool-jq}

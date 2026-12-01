@@ -30,7 +30,6 @@ alternate:
 
 ## Serverless ETL {#etl}
 
-* [{#T}](data-recording.md)
 * [{#T}](logging.md)
 * [{#T}](data-transfer-direct-to-mch.md)
 * [{#T}](events-from-postbox-to-yds.md)
@@ -52,12 +51,6 @@ alternate:
 * [{#T}](ci-cd-github-functions.md)
 * [{#T}](logging-functions.md)
 * [{#T}](functions-framework-to-container.md)
-
-## Internet of things {#iot}
-
-* [{#T}](datalens.md)
-* [{#T}](monitoring.md)
-* [{#T}](iot-emulation.md)
 
 ## Integration with Yandex and Yandex Cloud services {#integrations}
 

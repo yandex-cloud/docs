@@ -60,7 +60,7 @@ In the [management console]({{ link-console-main }}), you can update the followi
 
    * **{{ ui-key.yacloud_components.settings.label_tech-name }}**: About automatic installation of updates and fixes for resources, as well as other maintenance.
    * **{{ ui-key.yacloud_components.settings.label_security-name }}**: About detected vulnerabilities and their remediation.
-   * **{{ ui-key.yacloud_components.settings.label_alerting-name }}**: About triggered [alerts](../../monitoring/concepts/alerting.md) if configured in {{ monitoring-full-name }}. For example, you can [create an alert](../../managed-postgresql/operations/storage-space.md#set-alert) to notify you about disk capacity overflow in a {{ mpg-full-name }} cluster.
+   * **{{ ui-key.yacloud_components.settings.label_alerting-name }}**: About triggered [alerts](../../monium/concepts/alerting.md) if configured in {{ monitoring-full-name }}. For example, you can [create an alert](../../managed-postgresql/operations/storage-space.md#set-alert) to notify you about disk capacity overflow in a {{ mpg-full-name }} cluster.
    * **{{ ui-key.yacloud_components.settings.label_billing-name }}**: About payment, trial period, billing account status, etc.
    * **News and offers**: About new services, discounts, special offers, etc.
    * **{{ ui-key.yacloud_components.settings.label_event-name }}**: About {{ yandex-cloud }} in-person events and webinars.

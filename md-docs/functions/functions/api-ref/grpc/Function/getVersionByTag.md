@@ -302,7 +302,7 @@ Log entries destination. ||
 || min_level | enum **Level**
 
 Minimum log entry level.
-See [LogLevel.Level](../../../../../logging/api-ref/grpc/Export/get.md#yandex.cloud.logging.v1.LogLevel.Level) for details.
+See [LogLevel.Level](../../../../../logging/migration-to-monium.md#yandex.cloud.logging.v1.LogLevel.Level) for details.
 
 - `TRACE`: Trace log level.
 Possible use case: verbose logging of some business logic.

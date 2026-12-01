@@ -11,7 +11,7 @@ You can send [{{ managed-k8s-name }} cluster](../../managed-kubernetes/concepts/
 * {{ managed-k8s-name }} master (see [{{ managed-k8s-name }} pricing](../../managed-kubernetes/pricing.md)).
 * {{ managed-k8s-name }} cluster nodes: use of computing resources and storage (see [{{ compute-full-name }} pricing](../../compute/pricing.md)).
 * Public IP addresses for the {{ managed-k8s-name }} cluster's master and nodes with public access enabled (see [{{ vpc-full-name }} pricing](../../vpc/pricing.md#prices-public-ip)).
-* {{ cloud-logging-name }}: amount of written data and its retention time (see [{{ cloud-logging-name }} pricing](../../logging/pricing.md)).
+* {{ cloud-logging-name }}: amount of written data and its retention time (see [{{ cloud-logging-name }} pricing](../../logging/migration-to-monium.md)).
 
 
 ## Sending {{ managed-k8s-name }} master logs to {{ cloud-logging-name }} using master logging {#master-logging}
@@ -42,10 +42,10 @@ Set up the infrastructure:
 
        {% endnote %}
 
-  1. [Assign](../../iam/operations/sa/assign-role-for-sa.md#binding-role-resource) the [{{ roles-logging-writer }}](../../logging/security/index.md#logging-writer) role to the service account for resources. This role is required by the {{ managed-k8s-name }} cluster to send logs to {{ cloud-logging-name }}.
+  1. [Assign](../../iam/operations/sa/assign-role-for-sa.md#binding-role-resource) the [{{ roles-logging-writer }}](../../logging/migration-to-monium.md) role to the service account for resources. This role is required by the {{ managed-k8s-name }} cluster to send logs to {{ cloud-logging-name }}.
   1. [Create a {{ managed-k8s-name }} cluster](../../managed-kubernetes/operations/kubernetes-cluster/kubernetes-cluster-create.md#kubernetes-cluster-create) and [node group](../../managed-kubernetes/operations/node-group/node-group-create.md). When creating your {{ managed-k8s-name }} cluster, specify the previously created service accounts for the resources and nodes.
   1. [Configure security groups](../../managed-kubernetes/operations/connect/security-groups.md) for the {{ managed-k8s-name }} cluster.
-  1. [Create a log group](../../logging/operations/create-group.md).
+  1. [Create a log group](../../logging/migration-to-monium.md).
 
 - {{ TF }} {#tf}
 
@@ -63,7 +63,7 @@ Set up the infrastructure:
      * [Service account](../../iam/concepts/users/service-accounts.md) for resources and {{ managed-k8s-name }} nodes and for sending cluster logs to {{ cloud-logging-name }}.
      * {{ managed-k8s-name }} cluster.
      * {{ managed-k8s-name }} node group.
-     * {{ cloud-logging-name }} [log group](../../logging/concepts/log-group.md).
+     * {{ cloud-logging-name }} [log group](../../logging/migration-to-monium.md).
   1. Specify the following in the configuration file:
      * [Folder ID](../../resource-manager/operations/folder/get-id.md).
      * [{{ k8s }} version](../../managed-kubernetes/concepts/release-channels-and-updates.md) for the {{ managed-k8s-name }} cluster and node groups.
@@ -114,7 +114,7 @@ If you created the infrastructure manually, enable the `master logging` setting:
 
 ### Check the result {#check-result-master-logging}
 
-[Check the transfer](../../logging/operations/read-logs.md) of {{ managed-k8s-name }} master logs to the {{ cloud-logging-name }} log group.
+[Check the transfer](../../logging/migration-to-monium.md) of {{ managed-k8s-name }} master logs to the {{ cloud-logging-name }} log group.
 
 ### Delete the resources you created {#clear-out-master-logging}
 
@@ -128,7 +128,7 @@ Some resources are not free of charge. Delete the resources you no longer need t
   1. If you reserved a static [public IP address](../../vpc/concepts/address.md#public-addresses) for your {{ managed-k8s-name }} cluster, release and [delete it](../../vpc/operations/address-delete.md).
   1. [Delete the created subnets](../../vpc/operations/subnet-delete.md) and [networks](../../vpc/operations/network-delete.md).
   1. [Delete the created service accounts](../../iam/operations/sa/delete.md).
-  1. [Delete the log group](../../logging/operations/delete-group.md).
+  1. [Delete the log group](../../logging/migration-to-monium.md).
 
 - {{ TF }} {#tf}
 

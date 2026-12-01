@@ -905,30 +905,6 @@ items:
               Распределенные блокировки для «1С:Предприятия» в кластере {{
               mrd-name }}
             href: infrastructure-management/1c-valkey-locks.md
-      - name: Интернет вещей (IoT)
-        items:
-          - name: Работа с помощью Mosquitto
-            items:
-              - name: Отправить сообщение
-                href: iot/mosquitto/mosquitto-publish.md
-              - name: Подписать устройство или реестр на получение сообщений
-                href: iot/mosquitto/mosquitto-subscribe.md
-          - name: Работа с {{ iot-name }} с устройства с Android на языке Java
-            href: iot/android-java.md
-          - name: Работа с {{ iot-name }} на языке C#
-            href: iot/c-sharp.md
-          - name: Работа с {{ iot-name }} на языке Java
-            href: iot/java.md
-          - name: Мониторинг состояния географически распределенных устройств
-            href: iot/datalens.md
-          - name: Мониторинг показаний датчиков и уведомления о событиях
-            href: iot/monitoring.md
-          - name: Тестирование доставки сообщения
-            href: iot/message-delivery-check.md
-          - name: Эмуляция множества IoT-устройств
-            href: testing/iot-emulation.md
-          - name: Запись данных с устройства в базу данных
-            href: iot/data-recording.md
       - name: Алиса
         items:
           - name: Создание навыка Алисы
@@ -957,10 +933,6 @@ items:
                 href: serverless/video-converting-queue/console.md
               - name: '{{ TF }}'
                 href: serverless/video-converting-queue/terraform.md
-          - name: >-
-              Настройка печати с {{ cloud-desktop-name }} на локальный принтер в
-              Linux
-            href: applied/desktop-linux-printer.md
   - name: Построение Data Platform
     items:
       - name: Все руководства
@@ -1834,8 +1806,6 @@ items:
             href: serverless/data-ingestion.md
           - name: Хранение журналов работы приложения
             href: serverless/log-ingestion.md
-          - name: Запись данных с устройства в базу данных
-            href: serverless/data-recording.md
           - name: Запись логов балансировщика в {{ PG }}
             href: serverless/logging.md
           - name: >-
@@ -1919,28 +1889,6 @@ items:
               Настройка интеграций {{ sw-name }} с {{ tracker-name }}, {{
               yagpt-name }} и {{ postbox-name }}
             href: serverless/tracker-yandexgpt-postbox-integrations.md
-      - name: Интернет вещей (IoT)
-        items:
-          - name: Мониторинг состояния географически распределенных устройств
-            href: serverless/datalens.md
-          - name: Мониторинг показаний датчиков и уведомления о событиях
-            href: serverless/monitoring.md
-          - name: Эмуляция множества IoT-устройств
-            href: serverless/iot-emulation.md
-          - name: Работа с {{ iot-name }} с устройства с Android на языке Java
-            href: serverless/android-java.md
-          - name: Работа с {{ iot-name }} на языке C#
-            href: serverless/c-sharp.md
-          - name: Работа с {{ iot-name }} на языке Java
-            href: serverless/java.md
-          - name: Тестирование доставки сообщения
-            href: serverless/message-delivery-check.md
-          - name: Отправить сообщение с помощью Mosquitto
-            href: serverless/mosquitto-publish.md
-          - name: >-
-              Подписать устройство или реестр на получение сообщений с помощью
-              Mosquitto
-            href: serverless/mosquitto-subscribe.md
       - name: Интеграция с сервисами Яндекса и Yandex Cloud
         items:
           - name: Защита {{ api-gw-name }} при помощи {{ sws-name }}

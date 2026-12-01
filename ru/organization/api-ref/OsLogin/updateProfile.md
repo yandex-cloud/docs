@@ -29,8 +29,8 @@ apiPlayground:
         uid:
           description: |-
             **string** (int64)
-            1000 - 2^63 - 1
-            Acceptable values are 1000 to 9223372036854775807, inclusive.
+            1002 - 2^63 - 1
+            Acceptable values are 1002 to 9223372036854775807, inclusive.
           type: string
           format: int64
         homeDirectory:
@@ -105,9 +105,9 @@ Required field.
 The maximum string length in characters is 32. Value must match the regular expression ` ^[a-zA-Z0-9_][a-zA-Z0-9_-]{0,31}$ `. ||
 || uid | **string** (int64)
 
-1000 - 2^63 - 1
+1002 - 2^63 - 1
 
-Acceptable values are 1000 to 9223372036854775807, inclusive. ||
+Acceptable values are 1002 to 9223372036854775807, inclusive. ||
 || homeDirectory | **string**
 
 The maximum string length in characters is 255. ||

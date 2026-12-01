@@ -17,7 +17,7 @@ Learn more about the {{ yandex-cloud }} resource hierarchy [here](../../resource
 
 ## Limits {#limits}
 
-Moving a DNS zone does not relocate its [{{ monitoring-full-name }}](../../monitoring/) metrics: existing metrics remain in the source folder, and new metrics will be created in the destination folder.
+Moving a DNS zone does not relocate its [{{ monitoring-full-name }}](../../monium/) metrics: existing metrics remain in the source folder, and new metrics will be created in the destination folder.
 
 ## Moving a DNS zone {#relocate-zone}
 

@@ -23,7 +23,7 @@ alternate:
 
 - CLI {#cli}
 
-    При помощи YC CLI вы можете получить логи кластера {{ mtr-name }} из [лог-группы](../../logging/concepts/log-group.md) сервиса {{ cloud-logging-full-name }}.
+    При помощи YC CLI вы можете получить логи кластера {{ mtr-name }} из [лог-группы](../../logging/migration-to-monium.md) сервиса {{ cloud-logging-full-name }}.
 
     1. {% include [cli-install](../../_includes/cli-install.md) %}
 

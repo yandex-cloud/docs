@@ -171,9 +171,9 @@ alternate:
         {% endnote %}
         
      * [UI Proxy](./connect-interfaces.md#ui-proxy). Если опция **{{ ui-key.yacloud.mdb.forms.config_field_ui_proxy }}** включена, будут доступны [веб-интерфейсы компонентов](../concepts/interfaces.md) {{ dataproc-name }}.
-     * [Лог-группа](../../logging/concepts/log-group.md) {{ cloud-logging-full-name }}, в которую кластер будет отправлять логи.
+     * [Лог-группа](../../logging/migration-to-monium.md) {{ cloud-logging-full-name }}, в которую кластер будет отправлять логи.
         
-        Чтобы сохранять логи в лог-группе, [назначьте](../../iam/operations/sa/assign-role-for-sa.md) сервисному аккаунту кластера [роль](../../logging/security/index.md#logging-writer) `logging.writer`.
+        Чтобы сохранять логи в лог-группе, [назначьте](../../iam/operations/sa/assign-role-for-sa.md) сервисному аккаунту кластера [роль](../../logging/migration-to-monium.md) `logging.writer`.
 
   1. Настройте подкластеры {{ dataproc-name }}. Доступны следующие виды:
   

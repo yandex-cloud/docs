@@ -9,7 +9,7 @@
 {% endnote %}
 
 
-[Yandex Cloud Logging](../../logging/index.md) — сервис для чтения и записи логов сервисов Yandex Cloud и пользовательских приложений.
+[Yandex Cloud Logging](../../logging/migration-to-monium.md) — сервис для чтения и записи логов сервисов Yandex Cloud и пользовательских приложений.
 
 Логи можно отправить в [поток](../../data-streams/concepts/glossary.md#stream-concepts) Yandex Data Streams и далее обработать в реальном времени с помощью Yandex Query. Обработанные данные можно:
 
@@ -50,7 +50,7 @@
 
 ## Создайте лог-группу Cloud Logging {#create-log-group}
 
-[Создайте лог-группу](../../logging/operations/create-group.md) с именем `cloud-logging-group`. При задании параметров лог-группы укажите созданный на предыдущем шаге поток данных `cloud-logging-stream`.
+[Создайте лог-группу](../../logging/migration-to-monium.md) с именем `cloud-logging-group`. При задании параметров лог-группы укажите созданный на предыдущем шаге поток данных `cloud-logging-stream`.
 
 
 ## Запустите отправку данных в лог-группу {#send-to-loggroup}

@@ -10,7 +10,8 @@ apiPlayground:
           description: |-
             **string**
             Required field. ID of the Folder resource to list operations for.
-            The maximum string length in characters is 50.
+            The maximum string length in characters is 50. Value must match the regular expression ` [a-z][-_0-9a-zA-Z.]* `.
+          pattern: '[a-z][-_0-9a-zA-Z.]*'
           type: string
       required:
         - folderId
@@ -64,7 +65,7 @@ GET https://resource-manager.{{ api-host }}/resource-manager/v1/folders/{folderI
 
 Required field. ID of the Folder resource to list operations for.
 
-The maximum string length in characters is 50. ||
+The maximum string length in characters is 50. Value must match the regular expression ` [a-z][-_0-9a-zA-Z.]* `. ||
 |#
 
 ## Query parameters {#yandex.cloud.resourcemanager.v1.ListFolderOperationsRequest}

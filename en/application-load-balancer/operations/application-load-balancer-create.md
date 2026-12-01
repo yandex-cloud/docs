@@ -44,7 +44,7 @@ To create an [L7 load balancer](../concepts/application-load-balancer.md):
      Resource units will scale automatically depending on load balancer traffic and specified limits. The number of resource units used affects the [load balancer pricing](../pricing.md).
   1. Optionally, under **{{ ui-key.yacloud.alb.section_logs-settings }}**:
      1. Enable **{{ ui-key.yacloud.alb.label_log-requests }}**.
-     1. Select the [{{ cloud-logging-full-name }}](../../logging/) [log group](../../logging/concepts/log-group.md) where you want to store load balancer logs.
+     1. Select the [{{ cloud-logging-full-name }}](../../logging/migration-to-monium.md) [log group](../../logging/migration-to-monium.md) where you want to store load balancer logs.
      1. Click **{{ ui-key.yacloud.alb.button_add-discard-rule }}** and configure its [settings](../concepts/monitoring.md#discard-logs-rules):
         * **{{ ui-key.yacloud.alb.label_discard-http-codes }}**: Add HTTP status codes.
         * **{{ ui-key.yacloud.alb.label_discard-http-code-intervals }}**: Add HTTP status code classes.
@@ -130,7 +130,7 @@ To create an [L7 load balancer](../concepts/application-load-balancer.md):
 
      {% include [autoscale-cli](../../_includes/application-load-balancer/autoscale-cli.md) %}
 
-  1. Optionally, configure [{{ cloud-logging-full-name }}](../../logging/) [settings](../logs-ref.md):
+  1. Optionally, configure [{{ cloud-logging-full-name }}](../../logging/migration-to-monium.md) [settings](../logs-ref.md):
      1. See the description of the CLI command for enabling load balancer logging:
 
         ```bash
@@ -148,7 +148,7 @@ To create an [L7 load balancer](../concepts/application-load-balancer.md):
 
         Where:
         
-        * `--log-group-id`: [Log group](../../logging/concepts/log-group.md) ID.
+        * `--log-group-id`: [Log group](../../logging/migration-to-monium.md) ID.
         * `--discard`: Log discard rule. Rule options:
           
           * `codes`: HTTP codes, HTTP code classes, or gRPC codes.
@@ -416,9 +416,9 @@ To create an [L7 load balancer](../concepts/application-load-balancer.md):
                         * `backend_group_id`: ID of the `Stream`-type backend group.
                         * `idle_timeout`: Idle timeout to close the connection when it expires. This is an optional setting. The possible values are, e.g., `"10s"`, `"5m"`, `"1h"`. Set `"0"` to have no timeout. The default value is one hour.
 
-      * `log_options`: Optional [logging](../logs-ref.md) settings for [{{ cloud-logging-full-name }}](../../logging/):
+      * `log_options`: Optional [logging](../logs-ref.md) settings for [{{ cloud-logging-full-name }}](../../logging/migration-to-monium.md):
 
-          * `log_group_id`: [Log group](../../logging/concepts/log-group.md) ID.
+          * `log_group_id`: [Log group](../../logging/migration-to-monium.md) ID.
           * `discard_rule`: [Log discard rule](../concepts/monitoring.md#discard-logs-rules).
 
             * `http_codes`: HTTP codes.

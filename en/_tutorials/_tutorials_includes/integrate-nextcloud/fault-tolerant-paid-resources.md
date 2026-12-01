@@ -5,4 +5,4 @@ The cost of the proposed solution includes:
 * Fee for using a managed {{ MY }} database (see [{{ mmy-name }} pricing](../../../managed-mysql/pricing.md)).
 * If using {{ dns-full-name }}, fee for [DNS zones](../../../dns/concepts/dns-zone.md#public-zones) and public DNS queries (see [{{ dns-name }} pricing](../../../dns/pricing.md)).
 * If using a load balancer, fee for the number of the [L7 load balancer's](../../../application-load-balancer/concepts/application-load-balancer.md) resource units (see [{{ alb-full-name }} pricing](../../../application-load-balancer/pricing.md)).
-* If using a [log group](../../../logging/concepts/log-group.md) for load balancer logging, fee for data logging and storage (see [{{ cloud-logging-full-name }} pricing](../../../logging/pricing.md)).
+* If using a [log group](../../../logging/migration-to-monium.md) for load balancer logging, fee for data logging and storage (see [{{ cloud-logging-full-name }} pricing](../../../logging/migration-to-monium.md)).

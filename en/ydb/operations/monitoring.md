@@ -16,7 +16,7 @@ Diagnostic information about the database state is shown as charts. Charts updat
 {% include [note-monitoring-auto-units](../../_includes/mdb/note-monitoring-auto-units.md) %}
 
 
-You can [configure alerts](#monitoring-integration) in {{ monitoring-full-name }} to get notified about database failures. In {{ monitoring-full-name }}, there are two trigger thresholds: `{{ ui-key.yacloud_monitoring.alert.status_warn }}` and `{{ ui-key.yacloud_monitoring.alert.status_alarm }}`. If the specified threshold is exceeded, you will get alerts via the configured [notification channels](../../monitoring/concepts/alerting.md#notification-channel).
+You can [configure alerts](#monitoring-integration) in {{ monitoring-full-name }} to get notified about database failures. In {{ monitoring-full-name }}, there are two trigger thresholds: `{{ ui-key.yacloud_monitoring.alert.status_warn }}` and `{{ ui-key.yacloud_monitoring.alert.status_alarm }}`. If the specified threshold is exceeded, you will get alerts via the configured [notification channels](../../monium/concepts/alerting/notification-channel.md).
 
 
 ## Viewing monitoring charts {#monitoring-database}
@@ -34,8 +34,8 @@ On the page that opens, you will see the database state charts.
 
 To set up alerts for database state indicators:
 
-1. [Create an alert](../../monitoring/operations/alert/create-alert.md).
+1. [Create an alert](../../monium/operations/alert/create-alert.md).
 1. Add a state metric.
 1. Set the alert threshold values in the alert settings.
 
-For more information about the {{ ydb-name }} state metrics, see the [metric reference](../../monitoring/metrics-ref/ydb-ref.md).
+For more information about the {{ ydb-name }} state metrics, see the [metric reference](../../monium/metrics-ref/ydb-ref.md).

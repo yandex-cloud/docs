@@ -23,7 +23,7 @@ Yandex Managed Service for Apache Spark™ позволяет [получить 
 
 - CLI {#cli}
 
-    При помощи YC CLI вы можете получить логи кластера Apache Spark™ из [лог-группы](../../logging/concepts/log-group.md) сервиса Yandex Cloud Logging.
+    При помощи YC CLI вы можете получить логи кластера Apache Spark™ из [лог-группы](../../logging/migration-to-monium.md) сервиса Yandex Cloud Logging.
 
     1. Если у вас еще нет интерфейса командной строки Yandex Cloud (CLI), [установите и инициализируйте его](../../cli/quickstart.md#install).
 

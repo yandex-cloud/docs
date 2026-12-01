@@ -4,7 +4,7 @@
 
 {% note warning %}
 
-Сервис Yandex Serverless Integrations прекращает работу 8 октября 2026 года. Подробнее о сроках и порядке закрытия читайте на странице [Cервис Yandex Serverless Integrations закрыт](../sunset.md).
+Сервис Yandex Serverless Integrations прекратил работу 8 октября 2026 года. Подробнее о сроках и порядке закрытия читайте на странице [Cервис Yandex Serverless Integrations закрыт](../sunset.md).
 
 {% endnote %}
 

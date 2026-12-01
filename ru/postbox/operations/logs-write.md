@@ -24,14 +24,14 @@ alternate:
     1. Включите опцию **{{ ui-key.yacloud.logging.field_logging }}**.
     1. В поле **{{ ui-key.yacloud.logging.label_destination }}** выберите:
         
-        * `{{ ui-key.yacloud.common.folder }}` — чтобы записывать логи в [лог-группу](../../logging/concepts/log-group.md) по умолчанию для каталога, в котором находится адрес.
-        * `{{ ui-key.yacloud.logging.label_loggroup }}` — чтобы записывать логи в пользовательскую лог-группу. В поле **{{ ui-key.yacloud.logging.label_loggroup }}** выберите лог-группу, в которую будут записываться логи. Если у вас нет лог-группы, [создайте ее](../../logging/operations/create-group.md).
+        * `{{ ui-key.yacloud.common.folder }}` — чтобы записывать логи в [лог-группу](../../logging/migration-to-monium.md) по умолчанию для каталога, в котором находится адрес.
+        * `{{ ui-key.yacloud.logging.label_loggroup }}` — чтобы записывать логи в пользовательскую лог-группу. В поле **{{ ui-key.yacloud.logging.label_loggroup }}** выберите лог-группу, в которую будут записываться логи. Если у вас нет лог-группы, [создайте ее](../../logging/migration-to-monium.md).
     1. (Опционально) Чтобы записывать логи о переходе писем в различные статусы, включите опцию **{{ ui-key.yacloud.postbox.label_mail-statuses }}**.
     1. Нажмите кнопку **{{ ui-key.yacloud.common.save }}**.
 
     По умолчанию {{ postbox-name }} записывает логи только при верификации адреса. При включении опции **{{ ui-key.yacloud.postbox.label_mail-statuses }}** {{ postbox-name }} будет записывать логи о принятии письма в обработку, доставке письма почтовому клиенту, а также в случаях, когда письмо не доставлено получателю.
 
-    Для поиска записей в лог-группе можно использовать [язык фильтрующих выражений](../../logging/concepts/filter.md). Например, чтобы найти все записи об отправке сообщений почтовому клиенту получателя с ошибкой, используйте выражение:
+    Для поиска записей в лог-группе можно использовать [язык фильтрующих выражений](../../logging/migration-to-monium.md). Например, чтобы найти все записи об отправке сообщений почтовому клиенту получателя с ошибкой, используйте выражение:
 
     ```text
     message = "Message bounced" and json_payload.message.to: "example@yandex.ru"

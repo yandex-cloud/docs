@@ -100,7 +100,7 @@ blocks:
 * [Yandex Cloud DNS](../dns/pricing.md)
 * [Yandex Cloud Functions](../functions/pricing.md)
 * [Yandex Cloud Interconnect](../interconnect/pricing.md)
-* [Yandex Cloud Logging](../logging/pricing.md)
+* [Yandex Cloud Logging](../logging/migration-to-monium.md)
 * [Yandex Cloud Notification Service](../notifications/pricing.md)
 * [Yandex Cloud Postbox](../postbox/pricing.md)
 * [Yandex Cloud Registry](../cloud-registry/pricing.md)
@@ -138,10 +138,10 @@ blocks:
 * [Yandex Managed Service for YTsaurus](../managed-ytsaurus/pricing.md)
 * [Yandex Message Queue](../message-queue/pricing.md)
 * [Yandex MetaData Hub](../metadata-hub/pricing.md)
-* [Yandex Monitoring](../monitoring/pricing.md)
+* [Yandex Monitoring](../monium/pricing.md)
     
-    * [Monitoring API](../monitoring/pricing.md#rules)
-    * [Prometheus Remote API](../monitoring/pricing.md#rules)
+    * [Monitoring API](../monium/pricing.md#rules)
+    * [Prometheus Remote API](../monium/pricing.md#rules)
 
 * [Yandex Network Load Balancer](../network-load-balancer/pricing.md)
 * [Yandex MPP Analytics for PostgreSQL](../managed-greenplum/pricing/index.md)

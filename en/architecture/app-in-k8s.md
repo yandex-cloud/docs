@@ -220,7 +220,7 @@ The infrastructure support costs for a web app include:
 * Fee for using [public IP addresses](../vpc/concepts/address.md#public-addresses) and a [NAT gateway](../vpc/concepts/gateways.md) (see [{{ vpc-full-name }} pricing](../vpc/pricing.md)).
 * Fee for a continuously running {{ mpg-name }} cluster (see [{{ mpg-name }} pricing](../managed-postgresql/pricing.md)).
 * Fee for using a [public DNS zone](../dns/concepts/dns-zone.md#public-zones) and public DNS requests (see [{{ dns-full-name }} pricing](../dns/pricing.md)).
-* Fee for logging and log storage in a [log group](../logging/concepts/log-group.md) (see [{{ cloud-logging-full-name }} pricing](../logging/pricing.md)).
+* Fee for logging and log storage in a [log group](../logging/migration-to-monium.md) (see [{{ cloud-logging-full-name }} pricing](../logging/migration-to-monium.md)).
  
 ## Create the infrastructure {#deploy}
 

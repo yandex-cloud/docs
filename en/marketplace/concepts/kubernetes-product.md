@@ -540,7 +540,7 @@ The product specification uses YAML format and contains the following data:
               required: true
         ```
 
-      * `loggroupidvalue`: {{ cloud-logging-full-name }} [log group](../../logging/concepts/log-group.md) ID.
+      * `loggroupidvalue`: {{ cloud-logging-full-name }} [log group](../../logging/migration-to-monium.md) ID.
 
         ```yaml
         user_values:

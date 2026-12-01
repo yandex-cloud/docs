@@ -89,7 +89,7 @@ Instance Groups может управлять размером группы та
 
 #### Метрики мониторинга {#monitoring-metrics}
 
-Вы можете использовать до трех метрик из Monium Metrics, доступных в каталоге Yandex Cloud, для автоматического масштабирования в Instance Groups. Для чтения метрик у [сервисного аккаунта](../../../iam/concepts/users/service-accounts.md), привязанного к группе ВМ, должна быть [роль](../../../monitoring/security/index.md#monitoring-viewer) `monitoring.viewer` или выше.
+Вы можете использовать до трех метрик из Monium Metrics, доступных в каталоге Yandex Cloud, для автоматического масштабирования в Instance Groups. Для чтения метрик у [сервисного аккаунта](../../../iam/concepts/users/service-accounts.md), привязанного к группе ВМ, должна быть [роль](../../../iam/roles-reference.md#monitoring-viewer) `monitoring.viewer` или выше.
 
 В Instance Groups при использовании метрик мониторинга необходимо указать:
 * _Имя метрики_ в Monium Metrics.

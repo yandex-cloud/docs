@@ -2,9 +2,9 @@
 
 * Установка исполняемого файла `unified_agent`.
 
-* Установка базового файла конфигурации `/etc/yc/unified_agent/config.yml`. В конфигурации настроена отправка [базовых метрик виртуальной машины](../../monitoring/concepts/data-collection/unified-agent/inputs.md#linux_metrics_input) и [метрик здоровья агента](../../monitoring/concepts/data-collection/unified-agent/inputs.md#agent_metrics_input). Отправка метрик [тарифицируется](../../monitoring/pricing.md).
+* Установка базового файла конфигурации `/etc/yc/unified_agent/config.yml`. В конфигурации настроена отправка [базовых метрик виртуальной машины](../../monium/concepts/data-collection/unified-agent/inputs.md#linux_metrics_input) и [метрик здоровья агента](../../monium/concepts/data-collection/unified-agent/inputs.md#agent_metrics_input). Отправка метрик [тарифицируется](../../monium/pricing.md).
 
-    Дополнительно можно [настроить](../../monitoring/concepts/data-collection/unified-agent/configuration.md) поставку собственных метрик или [логов в {{ cloud-logging-name }}](../../monitoring/concepts/data-collection/unified-agent/outputs.md#yc_logs_output).
+    Дополнительно можно [настроить](../../monium/concepts/data-collection/unified-agent/configuration.md) поставку собственных метрик или [логов в {{ cloud-logging-name }}](../../monium/logs/logging-migration.md#agent-setup).
 
 * Конфигурация системы инициализации, добавление нового сервиса `unified-agent`. Сервис запускается при старте системы.
 

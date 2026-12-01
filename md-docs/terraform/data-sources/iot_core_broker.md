@@ -2,8 +2,8 @@
 
 # yandex_iot_core_broker (DataSource)
 
-Get information about a Yandex IoT Core Broker. For more information IoT Core, see [Yandex Cloud IoT Broker](../../iot-core/quickstart.md).
-This data source is used to define [Yandex Cloud IoT Broker](../../iot-core/quickstart.md) that can be used by other resources.
+Get information about a Yandex IoT Core Broker. For more information IoT Core, see [Yandex Cloud IoT Broker](../../iot-core/sunset.md).
+This data source is used to define [Yandex Cloud IoT Broker](../../iot-core/sunset.md) that can be used by other resources.
 
 {% note warning %}
 

@@ -193,12 +193,6 @@ alternate:
 
 {% include [iam-events](../../_includes/audit-trails/events/iam-events.md) %}
 
-## {{ iot-full-name }} {#iot}
-
-Имя сервиса — `iot`.
-
-{% include [iot-events](../../_includes/audit-trails/events/iot-events.md) %}
-
 ## {{ kms-full-name }} {#kms}
 
 Имя сервиса — `kms`.

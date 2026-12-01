@@ -41,8 +41,6 @@ alternate:
 * [Создать триггер для {{ objstorage-name }}](trigger/os-trigger-create.md)
 * [Создать триггер для {{ container-registry-name }}](trigger/cr-trigger-create.md)
 * [Создать триггер для {{ cloud-logging-name }}](trigger/cloud-logging-trigger-create.md)
-* [Создать триггер для {{ iot-name }} (устройство)](trigger/iot-core-trigger-create.md)
-* [Создать триггер для {{ iot-name }} (брокер)](trigger/iot-core-trigger-broker-create.md)
 * [Создать триггер для бюджетов](trigger/budget-trigger-create.md)
 * [Создать триггер для {{ yds-name }}](trigger/data-streams-trigger-create.md)
 * [Создать триггер для почты](trigger/mail-trigger-create.md)

@@ -6,7 +6,7 @@ You can configure logging for [L7 load balancers](../../application-load-balance
 
 This tutorial explains how to create three L7 load balancers with different logging settings:
 
-* Save logs to the [default log group](../../logging/concepts/log-group.md).
+* Save logs to the [default log group](../../logging/migration-to-monium.md).
 * Save logs to a custom log group.
 * Save no logs.
 
@@ -27,7 +27,7 @@ If you no longer need the resources you created, [delete them](#clear-out).
 * {{ managed-k8s-name }} cluster nodes: Use of computing resources and storage (see [{{ compute-full-name }} pricing](../../compute/pricing.md)).
 * Each active L7 load balancer: use of computing resources (see [{{ alb-name }} pricing](../../application-load-balancer/pricing.md)).
 * Public IP addresses (see [{{ vpc-full-name }} pricing](../../vpc/pricing.md#prices-public-ip)).
-* {{ cloud-logging-full-name }}: amount of written data and its retention time (see [{{ cloud-logging-name }} pricing](../../logging/pricing.md)).
+* {{ cloud-logging-full-name }}: amount of written data and its retention time (see [{{ cloud-logging-name }} pricing](../../logging/migration-to-monium.md)).
 
 
 ## Getting started {#before-begin}
@@ -81,7 +81,7 @@ If you no longer need the resources you created, [delete them](#clear-out).
         * Specify the previously created service account for nodes as well as security groups.
         * To enable internet access for your node group (e.g., for Docker image pulls), assign it a public IP address.
 
-    1. [Create a custom {{ cloud-logging-name }} log group](../../logging/operations/create-group.md).
+    1. [Create a custom {{ cloud-logging-name }} log group](../../logging/migration-to-monium.md).
 
 - {{ TF }} {#tf}
 
@@ -105,7 +105,7 @@ If you no longer need the resources you created, [delete them](#clear-out).
 
         * [Service account](../../iam/concepts/users/service-accounts.md) for {{ managed-k8s-name }} resources and nodes.
         * Service account for the {{ alb-name }} ingress controller.
-        * [Custom {{ cloud-logging-name }} log group](../../logging/concepts/log-group.md).
+        * [Custom {{ cloud-logging-name }} log group](../../logging/migration-to-monium.md).
         * [Authorized key](../../iam/concepts/authorization/key.md) for the service account of the ingress controller.
         * Creating a local `key.json` file with the authorized key data. You need the key data to [install](#install-alb-ingress-controller) the ALB ingress controller.
 
@@ -495,7 +495,7 @@ Some resources are not free of charge. Delete the resources you no longer need t
     1. [Delete the {{ managed-k8s-name }} cluster](../../managed-kubernetes/operations/kubernetes-cluster/kubernetes-cluster-delete.md).
     1. [Delete](../../vpc/operations/address-delete.md) the cluster's public static IP address if you reserved one.
     1. [Delete the service accounts](../../iam/operations/sa/delete.md).
-    1. [Delete the log group](../../logging/operations/delete-group.md).
+    1. [Delete the log group](../../logging/migration-to-monium.md).
 
 - {{ TF }} {#tf}
 

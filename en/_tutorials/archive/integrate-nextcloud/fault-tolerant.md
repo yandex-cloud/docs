@@ -470,7 +470,7 @@ Create an [application-level load balancer](../../../application-load-balancer/c
       1. In the **{{ ui-key.yacloud.mdb.forms.label_network }}** field, select `nextcloud-network`.
       1. In the **{{ ui-key.yacloud.mdb.forms.field_security-group }}** field, select `{{ ui-key.yacloud.component.security-group-field.label_sg-from-list }}` and then the `nextcloud-sg` security group from the list that opens.
       1. Under **{{ ui-key.yacloud.alb.section_allocation-settings }}**, make sure all availability zones are selected.
-      1. If you do not want load balancer logs saved to a [log group](../../../logging/concepts/log-group.md), disable **{{ ui-key.yacloud.alb.label_log-requests }}**.
+      1. If you do not want load balancer logs saved to a [log group](../../../logging/migration-to-monium.md), disable **{{ ui-key.yacloud.alb.label_log-requests }}**.
       1. In the **{{ ui-key.yacloud.alb.label_listeners }}** section, click **{{ ui-key.yacloud.alb.button_add-listener }}** and do the following in the form that opens:
 
           1. In the **{{ ui-key.yacloud.common.name }}** field, enter a name for the listener: `nextcloud-listener`.
@@ -526,7 +526,7 @@ Add an A resource record with the following properties to your DNS provider or y
 1. If you had created an instance group, [delete](../../../compute/operations/instance-groups/delete.md) it.
 1. If you had created resource records, delete them in [{{ dns-full-name }}](../../../dns/operations/resource-record-delete.md) or in your domain registrar’s account.
 1. If you created a DNS zone, delete it in [{{ dns-full-name }}](../../../dns/operations/zone-delete.md) or in your domain registrar's account.
-1. If the L7 load balancer logging feature was left on, [delete](../../../logging/operations/delete-group.md) the log group.
+1. If the L7 load balancer logging feature was left on, [delete](../../../logging/migration-to-monium.md) the log group.
 1. [Delete](../../../compute/operations/vm-control/vm-delete.md) the VM.
 1. [Delete](../../../managed-mysql/operations/cluster-delete.md) the {{ MY }} cluster database.
 1. [Delete](../../../storage/operations/objects/delete.md) the objects you created in the bucket, then [delete](../../../storage/operations/buckets/delete.md) the bucket itself.

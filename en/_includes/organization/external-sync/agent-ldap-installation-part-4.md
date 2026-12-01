@@ -1,0 +1,1 @@
+Specify the synchronization agent's configuration in the file that opens. The configuration depends on the authentication type used by the agent on the LDAP server side and is set in the [YAML](https://yaml.org/) file in the following format:

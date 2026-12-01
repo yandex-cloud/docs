@@ -6,7 +6,7 @@ alternate:
 ---
 # Логи {{ cloud-logging-name }}
 
-Вы можете [настроить сохранение логов](../operations/configure-logging.md) создания эндпоинтов и отправки уведомлений в сервис [{{ cloud-logging-name }}](../../logging/).
+Вы можете [настроить сохранение логов](../operations/configure-logging.md) создания эндпоинтов и отправки уведомлений в сервис [{{ cloud-logging-name }}](../../logging/migration-to-monium.md).
 
 Описание возможного содержимого логов (`json_payload`) приведено в таблице ниже.
 

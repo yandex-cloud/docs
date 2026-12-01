@@ -16,7 +16,6 @@
   * [Анализ открытых данных ДТП на дорогах России](data-from-csv-geo-visualization.md)
   * [Анализ продаж и локаций пиццерий на данных из БД ClickHouse® и Marketplace](data-from-ch-to-geolayers-visualization.md)
   * [Геокодинг с помощью API Яндекс Карт для визуализации в DataLens](data-from-ch-geocoder.md)
-  * [Мониторинг состояния географически распределенных устройств](datalens.md)
 
 * Аналитика сервисов
 

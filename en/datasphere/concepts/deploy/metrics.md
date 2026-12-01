@@ -6,7 +6,7 @@ alternate:
 ---
 # Node metric reference
 
-This section describes metrics delivered to [{{ monitoring-name }}](../../../monitoring/). In addition to the metrics described, nodes can supply metrics to {{ monitoring-name }} specified by the user at the node creation stage.
+This section describes metrics delivered to [{{ monitoring-name }}](../../../monium/). In addition to the metrics described, nodes can supply metrics to {{ monitoring-name }} specified by the user at the node creation stage.
 
 The described metrics reflect the resource state of services deployed in {{ ml-platform-name }} [nodes](./index.md#node).
 

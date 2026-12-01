@@ -2,9 +2,9 @@
 
 # Логи в Yandex Data Processing
 
-Сервис [Yandex Cloud Logging](../../logging/index.md) собирает и отображает логи кластера Yandex Data Processing. Они автоматически сохраняются в лог-группу, привязанную к кластеру при его [создании](../operations/cluster-create.md) или [изменении](../operations/cluster-update.md). Это может быть лог-группа, которая действует по умолчанию в каталоге, или заранее подготовленная лог-группа пользователя.
+Сервис [Yandex Cloud Logging](../../logging/migration-to-monium.md) собирает и отображает логи кластера Yandex Data Processing. Они автоматически сохраняются в лог-группу, привязанную к кластеру при его [создании](../operations/cluster-create.md) или [изменении](../operations/cluster-update.md). Это может быть лог-группа, которая действует по умолчанию в каталоге, или заранее подготовленная лог-группа пользователя.
 
-Чтобы посмотреть логи кластера Yandex Data Processing, с его страницы перейдите в лог-группу кластера. Затем в поле **Запрос** [введите фильтр](../../logging/concepts/filter.md):
+Чтобы посмотреть логи кластера Yandex Data Processing, с его страницы перейдите в лог-группу кластера. Затем в поле **Запрос** [введите фильтр](../../logging/migration-to-monium.md):
 
 * Стандартные параметры фильтрации:
 
@@ -28,7 +28,7 @@
    * `cloud-init` — кластеры Yandex Data Processing с [версией образа](environment.md) 2.0 или выше;
    * `salt-minion` — лог сервисной инициализации кластера Yandex Data Processing;
    * `syslog` — системный лог;
-   * `telegraf` — лог отправки метрик кластера Yandex Data Processing в сервис [Monitoring](../../monitoring/index.md).
+   * `telegraf` — лог отправки метрик кластера Yandex Data Processing в сервис [Monitoring](../../monium/index.md).
 
 * Хост-мастер:
    * `flume` — кластеры Yandex Data Processing с [версией образа](environment.md) ниже 2.0;

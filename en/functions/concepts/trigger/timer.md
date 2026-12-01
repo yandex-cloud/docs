@@ -30,9 +30,7 @@ After the trigger is activated, it sends the following message to the function:
 ## Use cases {#examples}
 
 * [{#T}](../../tutorials/data-from-tracker.md)
-* [{#T}](../../tutorials/datalens.md)
 * [{#T}](../../tutorials/vm-scale-scheduled/console.md)
-* [{#T}](../../tutorials/monitoring.md)
 * [{#T}](../../tutorials/nodejs-cron-restart-vm.md)
 * [{#T}](../../tutorials/regular-launch-datasphere.md)
 

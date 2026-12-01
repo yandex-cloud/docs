@@ -25,7 +25,7 @@
 * [Yandex Audit Trails](../../audit-trails/index.md)
 * [Yandex Certificate Manager](../../certificate-manager/index.md)
 * [Yandex Cloud DNS](../../dns/index.md)
-* [Yandex Cloud Logging](../../logging/index.md)
+* [Yandex Cloud Logging](../../logging/migration-to-monium.md)
 * [Yandex Identity Hub](../../organization/index.md)
 * [Yandex Compute Cloud](../../compute/index.md)
 * [Yandex Container Registry](../../container-registry/index.md)
@@ -2901,7 +2901,7 @@ yc compute instance update <ID_виртуальной_машины> \
 
 #### 2.7 Для обеспечения удаленного доступа сотрудники используют Yandex Cloud Desktop {#use-cloud-desktop}
 
-Yandex Cloud Desktop — сервис для управления виртуальной инфраструктурой [рабочих столов](../../cloud-desktop/concepts/desktops-and-groups.md).
+Yandex Cloud Desktop — сервис для управления виртуальной инфраструктурой рабочих столов.
 
 С помощью сервиса вы можете:
 
@@ -2920,8 +2920,8 @@ Yandex Cloud Desktop — сервис для управления виртуал
 
 - Проверка в консоли управления {#console}
 
-  1. В [консоли управления](https://console.yandex.cloud) выберите каталог, в котором вы хотите проверить наличие [рабочих столов](../../cloud-desktop/concepts/desktops-and-groups.md).
-  1. [Перейдите](https://console.yandex.cloud/link/cloud-desktop) в сервис **Cloud Desktop**.
+  1. В [консоли управления](https://console.yandex.cloud) выберите каталог, в котором вы хотите проверить наличие рабочих столов.
+  1. Перейдите в сервис **Cloud Desktop**.
   1. На панели слева выберите ![image](../../_assets/console-icons/display.svg) **Рабочие столы**.
   1. Если в списке есть хотя бы один созданный рабочий стол, то рекомендация выполняется. В противном случае, переходите к п. «Инструкции и решения по выполнению».
 
@@ -2929,9 +2929,9 @@ Yandex Cloud Desktop — сервис для управления виртуал
 
 **Инструкции и решения по выполнению:**
 
-1. [Создайте группу рабочих столов](../../cloud-desktop/operations/desktop-groups/create.md).
-1. Если у вас есть специфичные требования к настройке операционной системы, вы можете использовать свой собственный образ ОС, воспользовавшись инструкцией [Создать образ на основе ВМ Linux Compute Cloud](../../cloud-desktop/operations/images/create-from-compute-linux.md), или [создать](../../cloud-desktop/operations/images/create-from-desktop.md) образ на основе существующего рабочего стола и переиспользовать его для группы.
-1. После создания рабочей группы администратор может [создать](../../cloud-desktop/operations/desktops/create.md) нужное количество рабочих столов и самостоятельно назначить на них пользователей. Либо пользователи, входящие в группу рабочих столов, могут воспользоваться [витриной пользовательских рабочих столов](../../cloud-desktop/concepts/showcase.md) и получить рабочий стол самостоятельно.
+1. Создайте группу рабочих столов.
+1. Если у вас есть специфичные требования к настройке операционной системы, вы можете использовать свой собственный образ ОС, воспользовавшись инструкцией «Создать образ на основе ВМ Linux Compute Cloud», или создать образ на основе существующего рабочего стола и переиспользовать его для группы.
+1. После создания рабочей группы администратор может создать нужное количество рабочих столов и самостоятельно назначить на них пользователей. Либо пользователи, входящие в группу рабочих столов, могут воспользоваться витриной пользовательских рабочих столов и получить рабочий стол самостоятельно.
 
 #### 2.8 Для удаленного доступа к Cloud Desktop используется Безопасный Яндекс Браузер {#use-yandex-browser}
 
@@ -5875,13 +5875,13 @@ KMS предоставляет возможность шифрования се�
 
 Подробнее читайте в разделе [Сравнение логов событий уровня конфигурации и уровня сервисов](../../audit-trails/concepts/control-plane-vs-data-plane.md).
 
- Для сбора метрик, анализа некоторых событий уровня Yandex Cloud и настройки оповещений рекомендуется использовать сервис [Yandex Monitoring](../../monitoring/index.md).  С его помощью возможно отслеживать, например, резкое возрастание нагрузки на Compute Cloud, RPS сервиса Application Load Balancer, значительные изменения в статистике событий сервиса Identity and Access Management.
+ Для сбора метрик, анализа некоторых событий уровня Yandex Cloud и настройки оповещений рекомендуется использовать сервис [Yandex Monitoring](../../monium/index.md).  С его помощью возможно отслеживать, например, резкое возрастание нагрузки на Compute Cloud, RPS сервиса Application Load Balancer, значительные изменения в статистике событий сервиса Identity and Access Management.
 
-Кроме того, Monitoring можно применять для мониторинга работоспособности самого сервиса Audit Trails и мониторинга событий безопасности. Выгрузка метрик в SIEM-систему возможна через [API](../../glossary/rest-api.md), смотрите [инструкцию](../../monitoring/operations/metric/get.md).
+Кроме того, Monitoring можно применять для мониторинга работоспособности самого сервиса Audit Trails и мониторинга событий безопасности. Выгрузка метрик в SIEM-систему возможна через [API](../../glossary/rest-api.md), смотрите [инструкцию](../../monium/operations/metric/get.md).
 
 [Решение: Мониторинг Audit Trails и событий безопасности с помощью Monitoring](https://github.com/yandex-cloud-examples/yc-audit-trails-monitoring)
 
-Аудитные логи возможно экспортировать в лог-группу [Cloud Logging](../../logging/index.md) или Data Streams и в SIEM-систему клиента для анализа информации о событиях и инцидентах.
+Аудитные логи возможно экспортировать в лог-группу [Cloud Logging](../../logging/migration-to-monium.md) или Data Streams и в SIEM-систему клиента для анализа информации о событиях и инцидентах.
 
 Список важных событий уровня Yandex Cloud для поиска в аудитных логах:
 
@@ -5900,7 +5900,7 @@ Yandex Audit Trails возможно включить на уровне ката
   1. В консоли управления выберите облако или каталог, в которых необходимо проверить функции.
   1. [Перейдите](https://console.yandex.cloud/link/audit-trails) в сервис **Audit Trails**.
   1. Убедитесь, что в параметре Фильтр находится значение Организация.
-  1. Дополнительно убедитесь, что назначение логов: bucket Yandex Object Storage, лог-группа [Cloud Logging](../../logging/index.md), Data Streams в рабочем состоянии и логи доступны для дальнейшего анализа.
+  1. Дополнительно убедитесь, что назначение логов: bucket Yandex Object Storage, лог-группа [Cloud Logging](../../logging/migration-to-monium.md), Data Streams в рабочем состоянии и логи доступны для дальнейшего анализа.
 
 {% endlist %}
 
@@ -5984,7 +5984,7 @@ C помощью Yandex Cloud Functions можно настроить опове
 
 Дополнительные опции генерации событий возможно реализовать с помощью утилиты Auditd для Linux, Sysmon для Windows.
 
-Системные метрики Linux (процессор, память, диск) можно собирать с помощью компонента [Unified Agent](../../monitoring/concepts/data-collection/unified-agent/index.md) сервиса Monitoring.
+Системные метрики Linux (процессор, память, диск) можно собирать с помощью компонента [Unified Agent](../../monium/concepts/data-collection/unified-agent/index.md) сервиса Monitoring.
 
 Также события ОС возможно экспортировать в Cloud Logging с  помощью [плагина Fluent bit](https://github.com/yandex-cloud/fluent-bit-plugin-yandex) либо в Data Streams.
 

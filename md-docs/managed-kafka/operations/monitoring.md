@@ -106,7 +106,7 @@
   1. [Перейдите](https://monitoring.yandex.cloud) в сервис ![image](../../_assets/console-icons/display-pulse.svg) **Monitoring**.
   1. В блоке **Сервисные дашборды** выберите **Managed Service for Apache Kafka® — Cluster Overview**.
   1. На нужном графике нажмите на значок ![options](../../_assets/console-icons/ellipsis.svg) и выберите пункт **Создать алерт**.
-  1. Если на графике несколько показателей, выберите запрос данных для формирования метрики и нажмите **Продолжить**. Подробнее о языке запросов смотрите в [документации Yandex Monitoring](../../monitoring/concepts/querying.md).
+  1. Если на графике несколько показателей, выберите запрос данных для формирования метрики и нажмите **Продолжить**. Подробнее о языке запросов смотрите в [документации Yandex Monitoring](../../monium/concepts/querying.md).
   1. Задайте пороговые значения `Alarm` и `Warning` для срабатывания алерта.
   1. Нажмите кнопку **Создать алерт**.
 
@@ -128,7 +128,7 @@
 * `Alarm` — `96636764160` байт (90%).
 * `Warning` — `85899345920` байт (80%).
 
-Текущий размер хранилища можно посмотреть в [детальной информации о кластере](cluster-list.md#get-cluster). Полный список поддерживаемых метрик — в [документации Monitoring](../../monitoring/metrics-ref/managed-kafka-ref.md).
+Текущий размер хранилища можно посмотреть в [детальной информации о кластере](cluster-list.md#get-cluster). Полный список поддерживаемых метрик — в [документации Monitoring](../../monium/metrics-ref/managed-kafka-ref.md).
 
 
 ## Состояние и статус кластера {#cluster-health-and-status}

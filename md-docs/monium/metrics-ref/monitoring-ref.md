@@ -6,7 +6,7 @@
 
 Имя метрики пишется в метку `name`.
 
-Все метрики сервиса [Monium Metrics](../../monitoring/index.md) имеют общую метку `service=monitoring`. Метрики могут поступать от Monium Metrics API и Yandex Managed Service for Prometheus® API.
+Все метрики сервиса [Monium Metrics](../index.md) имеют общую метку `service=monitoring`. Метрики могут поступать от Monium Metrics API и Yandex Managed Service for Prometheus® API.
 
 ## Monium Metrics API
 

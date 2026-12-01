@@ -44,7 +44,7 @@ The storage capacity allocated to each host in the cluster is billed as part of 
 
 ### Using {{ cloud-logging-full-name }} {#rules-logs}
 
-Log collection and storage are billed according to the [{{ cloud-logging-full-name }} pricing policy](../logging/pricing.md).
+Log collection and storage are billed according to the [{{ cloud-logging-full-name }} pricing policy](../logging/migration-to-monium.md).
 
 ### Example cost calculation for standard hosts {#price-example}
 

@@ -123,7 +123,7 @@ For a description of charts, metrics, and labels, see [{#T}](../../smartwebsecur
   1. Select the load balancer with an associated security profile.
   1. Navigate to the **{{ ui-key.yacloud.common.logs }}** tab.
   1. Select a log display period using one of the available methods, e.g., **Last hour**.
-  1. In the **Query** row, specify your query using the [filter expression language](../../logging/concepts/filter.md) and click **{{ ui-key.yacloud_monitoring.querystring.action.execute-query }}**.
+  1. In the **Query** row, specify your query using the [filter expression language](../../logging/migration-to-monium.md) and click **{{ ui-key.yacloud_monitoring.querystring.action.execute-query }}**.
 
       Request examples:
 

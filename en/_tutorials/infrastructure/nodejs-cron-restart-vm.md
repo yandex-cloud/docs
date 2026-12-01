@@ -25,7 +25,7 @@ The infrastructure support cost includes:
 * Fee for VM [disks](../../compute/concepts/disk.md) (see [{{ compute-name }} pricing](../../compute/pricing.md#disk)).
 * Fee for a static or dynamic [public IP address](../../vpc/concepts/address.md#public-addresses) (see [{{ vpc-full-name }} pricing](../../vpc/pricing.md#prices-public-ip)).
 * Fee for the number of function calls, computing resources allocated for the function, and outgoing traffic (see [{{ sf-name }} pricing](../../functions/pricing.md)).
-* Fee for logging operations and data storage in a [log group](../../logging/concepts/log-group.md) (see [{{ cloud-logging-full-name }} pricing](../../logging/pricing.md)) when using [{{ cloud-logging-name }}](../../logging/).
+* Fee for logging operations and data storage in a [log group](../../logging/migration-to-monium.md) (see [{{ cloud-logging-full-name }} pricing](../../logging/migration-to-monium.md)) when using [{{ cloud-logging-name }}](../../logging/migration-to-monium.md).
 
 ## Set up your environment {#prepare}
 
@@ -395,4 +395,4 @@ To stop paying for the resources you created:
 1. [Delete the trigger](../../functions/operations/trigger/trigger-delete.md).
 1. [Delete the function](../../functions/operations/function/function-delete.md).
 1. [Delete the VM](../../compute/operations/vm-control/vm-delete.md).
-1. If you logged data to a log group, [delete it](../../logging/operations/delete-group.md).
+1. If you logged data to a log group, [delete it](../../logging/migration-to-monium.md).

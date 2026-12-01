@@ -119,8 +119,8 @@ All new features are now available through CLI, API, and {{ TF }} interfaces.
 * Improved data plane stability for more reliable service data processing and transmission.
 * Implemented integration with [{{ sws-full-name }}](../smartwebsecurity/):
   * Associating [virtual hosts](./concepts/http-router.md#virtual-host) with [security profiles](../smartwebsecurity/concepts/profiles.md) using the management console, CLI, {{ TF }}, or API.
-  * {{ sws-name }} event log forwarding to the{{ cloud-logging-full-name }} [log group](../logging/concepts/log-group.md).
-  * {{ sws-name }} metric forwarding to [{{ monitoring-full-name }}](../monitoring/).
+  * {{ sws-name }} event log forwarding to the{{ cloud-logging-full-name }} [log group](../logging/migration-to-monium.md).
+  * {{ sws-name }} metric forwarding to [{{ monitoring-full-name }}](../monium/).
 * Changed behavior for `Stream` [backend groups](./concepts/backend-group.md): The [load balancer](./concepts/application-load-balancer.md) now terminates connections to backends that fail [health checks](./concepts/backend-group.md#health-checks).
 * Optimized work with the service resource operation list.
 * Added support for searching load balancers by internal IP address in the management console.

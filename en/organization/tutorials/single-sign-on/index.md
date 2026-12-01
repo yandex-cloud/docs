@@ -36,7 +36,9 @@ alternate:
     * [OpenVPN Access Server](./saml-ovpn.md)
     * [OpenVPN Community Edition](./oidc-ovpn.md)
 * [Open WebUI](./oidc-open-webui.md)
-* [Selectel](./saml-selectel.md)
+* Selectel
+    * [SAML](./saml-selectel.md)
+    * [OpenID Connect](./oidc-selectel.md)
 * [Sentry](./saml-sentry.md)
 * [SonarQube](./saml-sonarqube.md)
 * Time
@@ -45,6 +47,7 @@ alternate:
 * [VK Cloud](./saml-vk-cloud.md)
 * [Warpgate](./oidc-warpgate.md)
 * [Zabbix](./saml-zabbix.md)
+* [MTS Link](./saml-mts-link.md)
 * [Passwork](./saml-passwork.md)
 * [{{ yandex-360 }}](./saml-yandex-360.md)
 * [Yandex Browser for organizations](./saml-ya-browser-corporate.md)

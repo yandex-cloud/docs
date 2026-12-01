@@ -2,8 +2,8 @@
 
 # yandex_iot_core_device (DataSource)
 
-Get information about a Yandex IoT Core device. For more information about IoT Core, see [Yandex Cloud IoT Device](../../iot-core/quickstart.md).
-This data source is used to define [Yandex Cloud IoT Device](../../iot-core/quickstart.md) that can be used by other resources.
+Get information about a Yandex IoT Core device. For more information about IoT Core, see [Yandex Cloud IoT Device](../../iot-core/sunset.md).
+This data source is used to define [Yandex Cloud IoT Device](../../iot-core/sunset.md) that can be used by other resources.
 
 {% note warning %}
 

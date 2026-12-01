@@ -6,7 +6,7 @@ alternate:
 ---
 # Logs {{ cloud-logging-name }}
 
-You can [configure](../operations/configure-logging.md) saving endpoint creation and notification logs to [{{ cloud-logging-name }}](../../logging/).
+You can [configure](../operations/configure-logging.md) saving endpoint creation and notification logs to [{{ cloud-logging-name }}](../../logging/migration-to-monium.md).
 
 The table below describes possible log contents (`json_payload`).
 

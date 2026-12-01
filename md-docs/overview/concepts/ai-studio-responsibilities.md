@@ -112,7 +112,7 @@
 
 [*storage_service_info]: Сервис Yandex Object Storage — это универсальное масштабируемое решение для хранения данных, обеспечивающее надежный и быстрый доступ к ним. Подробнее читайте в [документации Object Storage](../../storage/index.md).
 
-[*logging_service_info]: Сервис Yandex Cloud Logging предназначен для чтения и записи логов сервисов и пользовательских приложений в [лог-группы](../../logging/concepts/log-group.md). Подробнее читайте в [документации Cloud Logging](../../logging/index.md).
+[*logging_service_info]: Сервис Yandex Cloud Logging предназначен для чтения и записи логов сервисов и пользовательских приложений в [лог-группы](../../logging/migration-to-monium.md). Подробнее читайте в [документации Cloud Logging](../../logging/migration-to-monium.md).
 
 [*sws_service_info]: Сервис Yandex Smart Web Security предназначен для защиты инфраструктуры от [DDoS-атак](../../glossary/ddos.md) и ботов на уровне приложений (L7). Подробнее читайте в [документации Smart Web Security](../../smartwebsecurity/concepts/index.md).
 

@@ -33,7 +33,7 @@ In {{ billing-name }}, the following are recorded:
 The PAYG model is used to calculate the cost of certain resources of [billable](../../billing/pricing.md#billable) {{ yandex-cloud }} services, e.g.:
 
 * [{{ dns-name }}](../../dns/pricing.md): Fee for hosting public zones and processing DNS queries.
-* [{{ monitoring-name }}](../../monitoring/pricing.md): Fee for writing and reading user metrics.
+* [{{ monitoring-name }}](../../monium/pricing.md): Fee for writing and reading user metrics.
 * [{{ data-transfer-name }}](../../data-transfer/pricing.md): Fee for the volume of transferred data and the transfer's compute resources.
 * [{{ serverless-containers-full-name }}](../../serverless-containers/pricing.md): Fee for the number of queries, execution time, and memory consumed.
 

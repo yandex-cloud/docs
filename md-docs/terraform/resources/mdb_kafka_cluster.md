@@ -213,7 +213,7 @@ resource "yandex_mdb_kafka_cluster" "kraft-split" {
   config {
     version          = "3.9"
     brokers_count    = 2
-    zones            = ["ru-central1-a", "ru-central1-b", "ru-central1-d"]
+    zones            = ["ru-central1-a", "ru-central1-d", "ru-central1-f"]
     assign_public_ip = true
     schema_registry  = false
     rest_api {
@@ -250,6 +250,8 @@ resource "yandex_mdb_kafka_cluster" "kraft-split" {
       }
     }
     kraft {
+      zone_ids = ["ru-central1-a", "ru-central1-d", "ru-central1-f"]
+
       resources {
         resource_preset_id = "s2.micro"
         disk_type_id       = "network-ssd"
@@ -269,13 +271,13 @@ resource "yandex_vpc_subnet" "foo" {
 }
 
 resource "yandex_vpc_subnet" "bar" {
-  zone           = "ru-central1-b"
+  zone           = "ru-central1-d"
   network_id     = yandex_vpc_network.foo.id
   v4_cidr_blocks = ["10.2.0.0/24"]
 }
 
 resource "yandex_vpc_subnet" "baz" {
-  zone           = "ru-central1-d"
+  zone           = "ru-central1-f"
   network_id     = yandex_vpc_network.foo.id
   v4_cidr_blocks = ["10.3.0.0/24"]
 }
@@ -423,6 +425,7 @@ resource "yandex_vpc_subnet" "baz" {
   - `kafka_ui` [Block]. KAFKA UI settings of the Kafka cluster.
     - `enabled` (Bool). Enables KAFKA UI on cluster. The default is `false`.
   - `kraft` [Block]. Configuration of the KRaft-controller subcluster.
+    - `zone_ids` (List Of String). Availability zones for dedicated KRaft controller hosts, independent of broker zones. Each entry places one host; repeat a zone for multiple hosts. The API validates placement.
     - `resources` [Block]. Resources allocated to hosts of the KRaft-controller subcluster.
       - `disk_size` (Number). Volume of the storage available to a KRaft-controller host, in gigabytes.
       - `disk_type_id` (String). Type of the storage of KRaft-controller hosts. For more information see [the official documentation](../../managed-kafka/concepts/storage.md).
@@ -430,6 +433,7 @@ resource "yandex_vpc_subnet" "baz" {
   - `rest_api` [Block]. REST API settings of the Kafka cluster.
     - `enabled` (Bool). Enables REST API on cluster. The default is `false`.
   - `zookeeper` [Block]. Configuration of the ZooKeeper subcluster.
+    - `zone_ids` (List Of String). Availability zones for ZooKeeper hosts, independent of broker zones. Each entry places one host; repeat a zone for multiple hosts. The API validates placement.
     - `resources` [Block]. Resources allocated to hosts of the ZooKeeper subcluster.
       - `disk_size` (Number). Volume of the storage available to a ZooKeeper host, in gigabytes.
       - `disk_type_id` (String). Type of the storage of ZooKeeper hosts. For more information see [the official documentation](../../managed-kafka/concepts/storage.md).

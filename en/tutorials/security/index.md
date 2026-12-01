@@ -114,7 +114,9 @@ alternate:
     * [OpenVPN Access Server](./single-sign-on/saml-ovpn.md)
     * [OpenVPN Community Edition](./single-sign-on/oidc-ovpn.md)
 * [Open WebUI](./single-sign-on/oidc-open-webui.md)
-* [Selectel](./single-sign-on/saml-selectel.md)
+* Selectel
+    * [SAML](./single-sign-on/saml-selectel.md)
+    * [OpenID Connect](./single-sign-on/oidc-selectel.md)
 * [Sentry](./single-sign-on/saml-sentry.md)
 * [SonarQube](single-sign-on/saml-sonarqube.md)
 * Time
@@ -122,6 +124,7 @@ alternate:
     * [{#T}](./single-sign-on/time/oidc-time.md)
 * [{#T}](./single-sign-on/saml-vk-cloud.md)
 * [Zabbix](./single-sign-on/saml-zabbix.md)
+* [MTS Link](./single-sign-on/saml-mts-link.md)
 * [Passwork](./single-sign-on/saml-passwork.md)
 * [{{ yandex-360 }}](./single-sign-on/saml-yandex-360.md)
 * [Yandex Browser for organizations](./single-sign-on/saml-ya-browser-corporate.md)

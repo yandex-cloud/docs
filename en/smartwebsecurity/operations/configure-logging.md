@@ -20,9 +20,9 @@ You can enable logging when [creating a security profile](profile-create.md) or 
 To manage [logging](../concepts/logging.md) in a security profile, you need the following roles:
 
 * [smart-web-security.editor](../security/index.md#smart-web-security-editor) for the [folder](../../resource-manager/concepts/resources-hierarchy.md#folder) containing the security profile.
-* [logging.writer](../../logging/security/index.md#logging-writer) for the [log group](../../logging/concepts/log-group.md) receiving the logs.
+* [logging.writer](../../logging/migration-to-monium.md) for the [log group](../../logging/migration-to-monium.md) receiving the logs.
 
-To view logs, you need the [logging.viewer](../../logging/security/index.md#logging-viewer) role for the log group.
+To view logs, you need the [logging.viewer](../../logging/migration-to-monium.md) role for the log group.
 
 {% endnote %}
 
@@ -36,7 +36,7 @@ To view logs, you need the [logging.viewer](../../logging/security/index.md#logg
   1. In the row with the security profile you need, click ![ellipsis](../../_assets/console-icons/ellipsis.svg) and select ![pencil](../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.common.edit }}**.
   1. Enable **{{ ui-key.yacloud.smart-web-security.SecurityProfileForm.LoggingSection.loggingEnable_6eK2x }}**.
   1. In the **{{ ui-key.yacloud.smart-web-security.SecurityProfileForm.LoggingSection.outputTitle_tw1oT }}** field, select `{{ cloud-logging-name }}`.
-  1. Select or create a {{ cloud-logging-name }} [log group](../../logging/concepts/log-group.md) to store your logs.
+  1. Select or create a {{ cloud-logging-name }} [log group](../../logging/migration-to-monium.md) to store your logs.
   1. For security profile logging, you can select only those requests that triggered:
 
       * `{{ ui-key.yacloud.smart-web-security.baseRulesTitle_xcJEe }}`.
@@ -59,16 +59,16 @@ To view logs, you need the [logging.viewer](../../logging/security/index.md#logg
 
 - {{ at-name }} {#at}
 
-  You can log {{ at-name }} events to an {{ objstorage-name }} [bucket](../../storage/concepts/bucket.md), {{ cloud-logging-name }} [log group](../../logging/concepts/log-group.md) or {{ yds-name }} [data stream](../../data-streams/concepts/glossary.md#stream-concepts). In this guide, we will set up logging of audit events to a log group.
+  You can log {{ at-name }} events to an {{ objstorage-name }} [bucket](../../storage/concepts/bucket.md), {{ cloud-logging-name }} [log group](../../logging/migration-to-monium.md) or {{ yds-name }} [data stream](../../data-streams/concepts/glossary.md#stream-concepts). In this guide, we will set up logging of audit events to a log group.
 
   1. In the [management console]({{ link-console-main }}), select the folder containing the {{ sws-name }} profile.
   1. [Navigate]({{ link-console-main }}/link/audit-trails) to **{{ ui-key.yacloud.iam.folder.dashboard.label_audit-trails }}**.
   1. Click **{{ ui-key.yacloud.audit-trails.button_create-trail }}**.
   1. In the **{{ ui-key.yacloud.audit-trails.label_log-receiver }}** field, select `{{ ui-key.yacloud.audit-trails.label_cloudLogging }}`.
-  1. Select a log group or [create](../../logging/operations/create-group.md) a new one.
+  1. Select a log group or [create](../../logging/migration-to-monium.md) a new one.
   1. Disable **{{ ui-key.yacloud.audit-trails.label_control-plane-collection-new }}**.
   1. Under **{{ ui-key.yacloud.audit-trails.label_data-plane-collection-new }}**, clear the list and select **{{ ui-key.yacloud.audit-trails.label_smartwebsecurity }}**.
-  1. Under **{{ ui-key.yacloud.audit-trails.label_service-account }}**, select an account with the `logging.writer` [role](../../logging/security/index.md#logging-writer) or [create](../../iam/operations/sa/create.md) a new one.
+  1. Under **{{ ui-key.yacloud.audit-trails.label_service-account }}**, select an account with the `logging.writer` [role](../../logging/migration-to-monium.md) or [create](../../iam/operations/sa/create.md) a new one.
   1. Under **{{ ui-key.yacloud.audit-trails.section_general-info }}**, enter a name for the trail, e.g., `trail-sws`.
   1. Click **{{ ui-key.yacloud.common.create }}**.
 
@@ -124,7 +124,7 @@ To view logs, you need the [logging.viewer](../../logging/security/index.md#logg
 
         Fields for filtering are described in [{#T}](../concepts/logging.md).
 
-      * To the right of the request string, click **</>** and enter your request in text mode using the [filter expression language](../../logging/concepts/filter.md).
+      * To the right of the request string, click **</>** and enter your request in text mode using the [filter expression language](../../logging/migration-to-monium.md).
 
           You can find examples of queries below.
 
@@ -204,7 +204,7 @@ To view logs, you need the [logging.viewer](../../logging/security/index.md#logg
       * Select a preset period: **Now**, **5m**, **30m**, **1h**, **1d**, **2d**, or specify your own value.
       * On the timeline, move the period start and end indicators.
 
-  1. In the **Query** row, specify your query using the [filter expression language](../../logging/concepts/filter.md) and click **Execute**.
+  1. In the **Query** row, specify your query using the [filter expression language](../../logging/migration-to-monium.md) and click **Execute**.
 
       {{ at-name }} events are written in JSON format. To find a specific [event](../at-ref.md#data-plane-events), provide its name in the following format:
 

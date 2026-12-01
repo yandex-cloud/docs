@@ -220,7 +220,7 @@ alternate:
 * плата за использование [публичных IP-адресов](../vpc/concepts/address.md#public-addresses) и [NAT-шлюза](../vpc/concepts/gateways.md) ([тарифы {{ vpc-full-name }}](../vpc/pricing.md));
 * плата за постоянно запущенный кластер {{ mpg-name }} ([тарифы {{ mpg-name }}](../managed-postgresql/pricing.md));
 * плата за использование [публичной DNS-зоны](../dns/concepts/dns-zone.md#public-zones) и публичные DNS-запросы ([тарифы {{ dns-full-name }}](../dns/pricing.md));
-* плата за запись и хранение логов в [лог-группе](../logging/concepts/log-group.md) ([тарифы {{ cloud-logging-full-name }}](../logging/pricing.md)).
+* плата за запись и хранение логов в [лог-группе](../logging/migration-to-monium.md) ([тарифы {{ cloud-logging-full-name }}](../logging/migration-to-monium.md)).
  
 ## Создайте инфраструктуру {#deploy}
 

@@ -23,7 +23,6 @@ The following types of triggers are available in {{ sf-name }}:
 * [Trigger for {{ objstorage-name }}](os-trigger.md)
 * [Trigger for {{ container-registry-name }}](cr-trigger.md)
 * [Trigger for {{ cloud-logging-name }}](cloud-logging-trigger.md)
-* [Trigger for {{ iot-name }}](iot-core-trigger.md)
 * [Trigger for budgets](budget-trigger.md)
 * [Trigger for {{ yds-name }}](data-streams-trigger.md)
 * [Email trigger](mail-trigger.md)
@@ -60,7 +59,6 @@ For more information about invocation retries, see the guide for creating the re
 
 ## Use cases {#examples}
 
-* [{#T}](../../tutorials/data-recording.md)
 * [{#T}](../../tutorials/events-from-postbox-to-yds.md)
 * [{#T}](../../tutorials/logging-functions.md)
 * [{#T}](../../tutorials/logging.md)

@@ -2,7 +2,7 @@
 
 # yandex_iot_core_broker (Resource)
 
-Allows management of [Yandex Cloud IoT Broker](../../iot-core/quickstart.md).
+Allows management of [Yandex Cloud IoT Broker](../../iot-core/sunset.md).
 
 ## Example usage
 

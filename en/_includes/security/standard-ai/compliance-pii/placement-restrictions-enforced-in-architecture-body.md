@@ -35,7 +35,7 @@ A {{ yandex-cloud }} region is a geographical area that groups availability zone
 
 **Recommendation**
 
-Ensure that the component registry encompasses, at minimum: [{{ objstorage-name }}](../../../../storage/index.yaml), [{{ mpg-full-name }}](../../../../managed-postgresql/index.yaml), or any other databases, VM disks, queues, caches, [{{ cloud-logging-name }}](../../../../logging/index.yaml), [{{ at-name }}](../../../../audit-trails/index.yaml), RAG indexes, vector databases, observability tools, administrator workstations, and external AI APIs.
+Ensure that the component registry encompasses, at minimum: [{{ objstorage-name }}](../../../../storage/index.yaml), [{{ mpg-full-name }}](../../../../managed-postgresql/index.yaml), or any other databases, VM disks, queues, caches, [{{ cloud-logging-name }}](../../../../logging/migration-to-monium.md), [{{ at-name }}](../../../../audit-trails/index.yaml), RAG indexes, vector databases, observability tools, administrator workstations, and external AI APIs.
 
 {#ai-comply2-check}
 

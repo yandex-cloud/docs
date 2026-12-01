@@ -9,7 +9,7 @@ alternate:
 
 # Configuring alerts for the service
 
-[Alerting](../../monitoring/concepts/alerting/alert.md) allows you to monitor changes in metrics and notifies you when they hit critical levels using periodic queries known as _alerts_. When metrics reach threshold values, the system sends a notification via the specified communication channel, e.g., by email or messenger.
+[Alerting](../../monium/concepts/alerting/alert.md) allows you to monitor changes in metrics and notifies you when they hit critical levels using periodic queries known as _alerts_. When metrics reach threshold values, the system sends a notification via the specified communication channel, e.g., by email or messenger.
 
 {{ sws-name }} offers these incoming request rate metrics:
 
@@ -20,9 +20,9 @@ You can configure alerts for metrics reaching the specified rate thresholds. You
 
 To configure alerting:
 
-1. [Create a notification channel](../../monitoring/operations/alert/create-channel.md).
-1. Select [metrics and labels](../../monitoring/metrics-ref/smartwebsecurity-ref.md) for monitoring.
-1. [Create an alert](../../monitoring/operations/alert/create-alert.md).
+1. [Create a notification channel](../../monium/operations/alert/create-channel.md).
+1. Select [metrics and labels](../../monium/metrics-ref/smartwebsecurity-ref.md) for monitoring.
+1. [Create an alert](../../monium/operations/alert/create-alert.md).
 
 Let's take a look how you can create some alerts to detect anomalies:
 
@@ -109,7 +109,7 @@ Let's set up our alerts:
      * `Evaluation delay`: `15 seconds`
 
 1. Leave the default values under **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.no-data }}**.
-1. Optionally, under [**{{ ui-key.yacloud_monitoring.monitoring-alerts.title.annotations }}**](../../monitoring/concepts/alerting/annotation.md), add the information to log when the alert triggers.
+1. Optionally, under [**{{ ui-key.yacloud_monitoring.monitoring-alerts.title.annotations }}**](../../monium/concepts/alerting/annotation.md), add the information to log when the alert triggers.
 1. Under **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.notification-channels }}**, add the notification channel.
 1. Click **{{ ui-key.yacloud.common.create }}**.
 
@@ -197,11 +197,11 @@ Let's set up alerts to detect exceeded rate limits:
      * `Evaluation delay`: `15 seconds`
 
 1. Leave the default values under **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.no-data }}**.
-1. Optionally, under [**{{ ui-key.yacloud_monitoring.monitoring-alerts.title.annotations }}**](../../monitoring/concepts/alerting/annotation.md), add the information to log when the alert triggers.
+1. Optionally, under [**{{ ui-key.yacloud_monitoring.monitoring-alerts.title.annotations }}**](../../monium/concepts/alerting/annotation.md), add the information to log when the alert triggers.
 1. Under **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.notification-channels }}**, add the notification channel.
 1. Click **{{ ui-key.yacloud.common.create }}**.
 
 #### Useful links {#see-also}
 
 * [{#T}](../metrics.md)
-* [{#T}](../../monitoring/concepts/visualization/query-string.md)
+* [{#T}](../../monium/concepts/visualization/query-string.md)

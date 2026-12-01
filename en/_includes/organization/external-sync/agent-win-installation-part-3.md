@@ -1,0 +1,1 @@
+Use any text editor to open the agent's [YAML](https://yaml.org/) configuration file (`config.yaml`) located at `C:\ProgramData\YcIdentityHubSyncAgent\`.

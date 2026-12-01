@@ -60,7 +60,7 @@ AI-агент — это программный помощник на базе �
 * Плата за использование функции ([тарифы Yandex Cloud Functions](../../functions/pricing.md)).
 * Плата за генерацию текста ([тарифы Yandex AI Studio](https://aistudio.yandex.ru/docs/ru/ai-studio/pricing)).
 * Плата за хранение секрета и операции с ним ([тарифы Yandex Lockbox](../../lockbox/pricing.md)).
-* Плата за запись и хранение данных в [лог-группе](../../logging/concepts/log-group.md) ([тарифы Yandex Cloud Logging](../../logging/pricing.md)), если вы используете сервис [Cloud Logging](../../logging/index.md).
+* Плата за запись и хранение данных в [лог-группе](../../logging/migration-to-monium.md) ([тарифы Yandex Cloud Logging](../../logging/migration-to-monium.md)), если вы используете сервис [Cloud Logging](../../logging/migration-to-monium.md).
 
 ## Автоматизированное развертывание AI-агента с использованием SourceCraft CI/CD {#automatic-sourcecraft-setup}
 
@@ -1039,4 +1039,4 @@ AI-агент — это программный помощник на базе �
 Чтобы перестать платить за созданные ресурсы:
 1. [Удалите функцию](../../functions/operations/function/function-delete.md).
 1. [Удалите секрет](../../lockbox/operations/secret-delete.md).
-1. Если вы записывали логи в лог-группу, [удалите ее](../../logging/operations/delete-group.md).
+1. Если вы записывали логи в лог-группу, [удалите ее](../../logging/migration-to-monium.md).

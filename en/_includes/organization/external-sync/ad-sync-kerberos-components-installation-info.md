@@ -1,0 +1,1 @@
+If you are going to use [Kerberos](https://en.wikipedia.org/wiki/Kerberos_(protocol)) for authentication on the external directory service's side, you should manually install the required components on the server with the agent and create the encryption keys file named `keytab`.

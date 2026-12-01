@@ -1249,5 +1249,5 @@ ThingsBoard CE не является drop-in-заменой {{ iot-full-name }}.
 * [Документация {{ managed-k8s-full-name }}](../../managed-kubernetes/)
 * [Документация {{ objstorage-full-name }}](../../storage/)
 * [Документация {{ lockbox-full-name }}](../../lockbox/)
-* [Документация {{ monitoring-full-name }}](../../monitoring/)
-* [Документация {{ cloud-logging-full-name }}](../../logging/)
+* [Документация {{ monitoring-full-name }}](../../monium/)
+* [Документация {{ cloud-logging-full-name }}](../../logging/migration-to-monium.md)

@@ -40,7 +40,7 @@ Authentication uses a secure, short-lived [IAM token](../../iam/concepts/authori
 
 The service account can access cloud resources only within the scope of its [roles](../../iam/concepts/access-control/roles.md). [Assign](../../iam/operations/sa/assign-role-for-sa.md) your service account a specific role for the resource you want to access. You can [revoke](../../iam/operations/roles/revoke.md) the role at any time.
 
-The VM also uses the service account to send custom metrics to [{{ monitoring-full-name }}](../../monitoring/quickstart.md), deliver logs to [{{ cloud-logging-full-name }}](../../logging/quickstart.md), and connect to [{{ backup-full-name }}](../../backup/quickstart/existing-vm.md).
+The VM also uses the service account to send custom metrics to [{{ monitoring-full-name }}](../../monium/quickstart.md), deliver logs to [{{ cloud-logging-full-name }}](../../logging/migration-to-monium.md), and connect to [{{ backup-full-name }}](../../backup/quickstart/existing-vm.md).
 
 You can only associate a single service account with the VM. To remove or replace the associated service account, [update](../operations/vm-control/vm-update.md) the VM settings accordingly.
 

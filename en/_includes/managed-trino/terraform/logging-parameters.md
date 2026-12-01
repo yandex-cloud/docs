@@ -13,7 +13,7 @@ resource "yandex_trino_cluster" "<cluster_name>" {
 Where:
 
 * `enabled`: Enables logging, `true` or `false`.
-* `folder_id`: Folder ID. Logs will be written to the default [log group](../../../logging/concepts/log-group.md) for this folder.
+* `folder_id`: Folder ID. Logs will be written to the default [log group](../../../logging/migration-to-monium.md) for this folder.
 * `log_group_id`: Custom log group ID. Logs will be written to this group.
 
     You can specify only one of the parameters: `folder_id` or `log_group_id`.

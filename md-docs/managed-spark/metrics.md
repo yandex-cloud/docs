@@ -2,7 +2,7 @@
 
 # Справочник метрик Yandex Monitoring
 
-В этом разделе описаны метрики сервиса Yandex Managed Service for Apache Spark™, поставляемые в [Monitoring](../monitoring/concepts/index.md).
+В этом разделе описаны метрики сервиса Yandex Managed Service for Apache Spark™, поставляемые в [Monitoring](../monium/overview.md).
 
 Имя метрики пишется в метку `name`.
 

@@ -1247,20 +1247,20 @@ items:
                   - name: mdb_postgresql_user
                     href: resources/mdb_postgresql_user.md
                     title: ''
-                  - name: mdb_sharded_postgresql_cluster
-                    href: resources/mdb_sharded_postgresql_cluster.md
-                    title: ''
-                  - name: mdb_sharded_postgresql_cluster_iam_binding
-                    href: resources/mdb_sharded_postgresql_cluster_iam_binding.md
-                    title: ''
                 title: ''
             title: ''
           - name: Managed Service for SPQR
             items:
               - name: Resources
                 items:
+                  - name: mdb_sharded_postgresql_cluster
+                    href: resources/mdb_sharded_postgresql_cluster.md
+                    title: ''
                   - name: mdb_sharded_postgresql_cluster_change_freeze
                     href: resources/mdb_sharded_postgresql_cluster_change_freeze.md
+                    title: ''
+                  - name: mdb_sharded_postgresql_cluster_iam_binding
+                    href: resources/mdb_sharded_postgresql_cluster_iam_binding.md
                     title: ''
                   - name: mdb_sharded_postgresql_database
                     href: resources/mdb_sharded_postgresql_database.md

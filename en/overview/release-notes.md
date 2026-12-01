@@ -59,7 +59,7 @@ To see what changed in the {{ yandex-cloud }} services and tools, see the links 
 
 * [{{ at-full-name }}](../audit-trails/release-notes.md)
 * [{{ certificate-manager-full-name }}](../certificate-manager/release-notes.md)
-* [{{ cloud-desktop-full-name }}](../cloud-desktop/release-notes.md)
+* {{ cloud-desktop-full-name }}
 * [{{ org-full-name }}](../organization/release-notes.md)
 * [{{ lockbox-full-name }}](../lockbox/release-notes.md)
 * [{{ sd-full-name }}](../security-deck/release-notes.md)
@@ -70,10 +70,10 @@ To see what changed in the {{ yandex-cloud }} services and tools, see the links 
 
 * [{{ src-full-name }}]({{ link-src-docs }}/sourcecraft/release-notes)
 * [{{ ca-full-name }}]({{ link-src-docs }}/code-assistant/release-notes)
-* [{{ cloud-logging-full-name }}](../logging/release-notes.md)
+* [{{ cloud-logging-full-name }}](../logging/migration-to-monium.md)
 * [{{ mgl-full-name }}](../managed-gitlab/release-notes.md)
 * [{{ managed-k8s-full-name }}](../managed-kubernetes/release-notes.md)
-* [{{ monitoring-full-name }}](../monitoring/release-notes.md)
+* [{{ monitoring-full-name }}](../monium/release-notes.md)
 * [{{ monium-full-name }}](../monium/release-notes.md)
 
 ## Serverless computing {#serverless}
@@ -82,7 +82,6 @@ To see what changed in the {{ yandex-cloud }} services and tools, see the links 
 * [{{ api-gw-full-name }}](../api-gateway/release-notes.md)
 * [{{ cns-full-name }}](../notifications/release-notes.md)
 * [{{ postbox-full-name }}](../postbox/release-notes.md)
-* [{{ iot-full-name }}](../iot-core/release-notes.md)
 * [{{ serverless-containers-full-name }}](../serverless-containers/release-notes.md)
 
 ## Resource management {#resources-operations}

@@ -114,8 +114,6 @@ Monium платформа для сбора, хранения и анализа 
 
  - [Автомасштабирование группы ВМ для обработки сообщений из очереди](tutorials/autoscale-monitoring.md)
 
- - [Мониторинг показаний датчиков и уведомления о событиях](tutorials/monitoring.md)
-
  - [Настройка дашбордов и алертов для Audit Trails](tutorials/alerts-monitoring.md)
 
  - [Поиск проблем с производительностью кластера Managed Service for PostgreSQL](tutorials/mpg-performance-problems.md)
@@ -165,8 +163,6 @@ Monium платформа для сбора, хранения и анализа 
  - [Cloud DNS](metrics-ref/dns-ref.md)
 
  - [Identity and Access Management](metrics-ref/iam-ref.md)
-
- - [Yandex IoT Core](metrics-ref/iot-core-ref.md)
 
  - [Key Management Service](metrics-ref/kms-ref.md)
 

@@ -6,14 +6,14 @@ alternate:
 ---
 # Getting started with {{ at-name }}
 
-{{ at-name }} collects [audit logs](./concepts/format.md) of {{ yandex-cloud }} resources to monitor actions with resources and access events. You can upload logs to a {{ objstorage-full-name }} [bucket](../storage/concepts/bucket.md), {{ cloud-logging-full-name }} [log group](../logging/concepts/log-group.md), or {{ yds-full-name }} [data stream](../data-streams/concepts/glossary.md#stream-concepts).
+{{ at-name }} collects [audit logs](./concepts/format.md) of {{ yandex-cloud }} resources to monitor actions with resources and access events. You can upload logs to a {{ objstorage-full-name }} [bucket](../storage/concepts/bucket.md), {{ cloud-logging-full-name }} [log group](../logging/migration-to-monium.md), or {{ yds-full-name }} [data stream](../data-streams/concepts/glossary.md#stream-concepts).
 
 Audit logs are collected and delivered to {{ at-name }} using [trails](./concepts/trail.md). You need a separate trail for each storage type.
 
 Follow this guide to create a trail to upload the audit logs of your organization’s resources. Select the destination object, depending on your goal:
 
 * {{ objstorage-name }} [bucket](../storage/concepts/bucket.md) for long-term storage of audit logs and their future analysis.
-* {{ cloud-logging-name }} [log group](../logging/concepts/log-group.md) to quickly view and search logs in real time. A good option for your first introduction to the service.
+* {{ cloud-logging-name }} [log group](../logging/migration-to-monium.md) to quickly view and search logs in real time. A good option for your first introduction to the service.
 
 ## Getting started {#before-you-begin}
 
@@ -76,7 +76,7 @@ To create a trail, you will need the following roles:
   1. Under **{{ ui-key.yacloud.audit-trails.label_destination }}**, configure the destination object:
       
       * **{{ ui-key.yacloud.audit-trails.label_destination }}**: `{{ ui-key.yacloud.audit-trails.label_cloudLogging }}`.
-      * **{{ ui-key.yacloud.audit-trails.label_log-group }}**: Select a log group to upload audit logs to. If you do not have a log group yet, click **{{ ui-key.yacloud.common.create }}** and [create a new log group](../logging/quickstart.md).
+      * **{{ ui-key.yacloud.audit-trails.label_log-group }}**: Select a log group to upload audit logs to. If you do not have a log group yet, click **{{ ui-key.yacloud.common.create }}** and [create a new log group](../logging/migration-to-monium.md).
 
   1. {% include [control-plane-on-console](../_includes/audit-trails/control-plane-on-console.md) %}
   1. {% include [data-plane-on-console](../_includes/audit-trails/data-plane-on-console.md) %}

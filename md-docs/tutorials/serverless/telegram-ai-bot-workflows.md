@@ -41,7 +41,7 @@
 * плата за генерацию текста ([тарифы Yandex AI Studio](https://aistudio.yandex.ru/docs/ru/ai-studio/pricing));
 * плата за хранение секрета и запросы к нему ([тарифы Yandex Lockbox](../../lockbox/pricing.md));
 * плата за объем хранилища, занятый данными, количество операций с данными и исходящий трафик ([тарифы Yandex Object Storage](../../storage/pricing.md));
-* плата за получение и хранение логов ([тарифы Yandex Cloud Logging](../../logging/pricing.md)).
+* плата за получение и хранение логов ([тарифы Yandex Cloud Logging](../../logging/migration-to-monium.md)).
 
 
 ## Зарегистрируйте Telegram-бота {#create-bot}
@@ -736,4 +736,4 @@ steps:
 1. [Удалите](../../storage/operations/buckets/delete.md) бакет.
 1. [Удалите](../../lockbox/operations/secret-delete.md) секрет.
 1. Удалите AI-агента в AI Studio.
-1. Если вы оставляли включенной опцию записи логов рабочего процесса, [удалите](../../logging/operations/delete-group.md) лог-группу.
+1. Если вы оставляли включенной опцию записи логов рабочего процесса, [удалите](../../logging/migration-to-monium.md) лог-группу.

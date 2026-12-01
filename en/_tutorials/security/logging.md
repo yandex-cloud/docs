@@ -3,7 +3,7 @@
 
 You can write load balancer [logs](../../application-load-balancer/concepts/monitoring.md#logging) (messages about each incoming request to a {{ alb-full-name }}) to a {{ PG }} database.
 
-To log load balancer operations, a [log group](../../logging/concepts/log-group.md) will be created in {{ cloud-logging-name }}. Log delivery from this group to the database will be set up using {{ sf-full-name }} resources: a [trigger](../../functions/concepts/trigger/cloud-logging-trigger.md) and a triggered [function](../../functions/concepts/function.md).
+To log load balancer operations, a [log group](../../logging/migration-to-monium.md) will be created in {{ cloud-logging-name }}. Log delivery from this group to the database will be set up using {{ sf-full-name }} resources: a [trigger](../../functions/concepts/trigger/cloud-logging-trigger.md) and a triggered [function](../../functions/concepts/function.md).
 
 To create a database, we will use [{{ mpg-full-name }}](../../managed-postgresql/index.yaml).
 
@@ -32,7 +32,7 @@ If you no longer need the resources you created, [delete them](#clear-out).
 * VMs: use of computing resources, storage, public IP address, and the OS (see [{{ compute-name }} pricing](../../compute/pricing.md)).
 * {{ mpg-name }} cluster: computing resources allocated to hosts, storage and backup size (see [{{ mpg-name }} pricing](../../managed-postgresql/pricing.md)).
 * {{ sf-full-name }} functions: number of function calls, idle time of provisioned instances, and computing resources allocated for the function (see [{{ sf-full-name }} pricing](../../functions/pricing.md)).
-* {{ cloud-logging-name }} logs: amount of written data and its retention time (see [{{ cloud-logging-name }} pricing](../../logging/pricing.md)).
+* {{ cloud-logging-name }} logs: amount of written data and its retention time (see [{{ cloud-logging-name }} pricing](../../logging/migration-to-monium.md)).
 * {{ alb-name }} load balancers: use of each active load balancer's computing resources (see [{{ alb-name }} pricing](../../application-load-balancer/pricing.md)).
 
 
@@ -296,7 +296,7 @@ It may take a few minutes to create an instance group. Wait until the group [sta
 
 - Management console {#console}
 
-    1. In the [management console]({{ link-console-main }}), select the folder where you want to create a [log group](../../logging/concepts/log-group.md).
+    1. In the [management console]({{ link-console-main }}), select the folder where you want to create a [log group](../../logging/migration-to-monium.md).
     1. [Navigate]({{ link-console-main }}/link/logging) to **{{ ui-key.yacloud.iam.folder.dashboard.label_logging }}**.
     1. Click **{{ ui-key.yacloud.logging.button_create-group }}**.
     1. Enter a **{{ ui-key.yacloud.common.name }}** and **{{ ui-key.yacloud.common.description }}** for your log group, e.g., `alb-logging-group`.
@@ -618,4 +618,4 @@ To shut down the load balancer and stop paying for the resources you created:
 1. [Delete](../../functions/operations/trigger/trigger-delete.md) the `alb-logging-trigger` trigger.
 1. [Delete](../../functions/operations/function/function-delete.md) the `alb-logging-function` function.
 1. [Delete](../../managed-postgresql/operations/cluster-delete.md) the `alb-logging-cluster` cluster.
-1. [Delete](../../logging/operations/delete-group.md) the `alb-logging-group` log group.
+1. [Delete](../../logging/migration-to-monium.md) the `alb-logging-group` log group.

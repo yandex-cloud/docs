@@ -46,7 +46,7 @@ The {{ iam-short-name }} API may return the same token in response to different 
 
 If your IAM token has been [compromised](../../operations/compromised-credentials.md), or you want to terminate your old IAM token when issuing a new one for security reasons, you can [revoke](../../operations/iam-token/revoke-iam-token.md) the token before its lifetime expires.
 
-Any authenticated user can revoke an IAM token using the [CLI](../../../cli/quickstart.md) or [API](../../api-ref/authentication.md).
+Any authenticated user can revoke an IAM token using the [CLI](../../operations/iam-token/revoke-iam-token.md#cli_1) or [API](../../operations/iam-token/revoke-iam-token.md#api_1).
 
 ## Token representation {#iam-token-format}
 

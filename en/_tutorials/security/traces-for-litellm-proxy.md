@@ -268,7 +268,7 @@ To deploy LiteLLM Proxy on the [VM you created](#prepare), install Docker, prepa
     * `environment`: Environment variables:
 
         * `OTEL_EXPORTER=otlp_http`: Configures trace delivery via OTLP over HTTP.
-        * `OTEL_ENDPOINT=https://{{ api-host-monium }}/otlp`: Sets the base endpoint address. LiteLLM Proxy appends `/v1/traces` to it and sends traces to `https://{{ api-host-monium }}/otlp/v1/traces`.
+        * `OTEL_ENDPOINT=https://{{ api-host-monium }}/otlp`: Defines the base [endpoint](../../monium/collector/otlp-protocol.md#endpoints) address. LiteLLM Proxy appends `/v1/traces` to it and sends traces to `https://{{ api-host-monium }}/otlp/v1/traces`.
         * `x-monium-service=litellm-proxy`: Name to assign to the service in the {{ monium-name }} UI.
         * `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT=span_only`: Enables capturing model request and response text inside [spans](*span_definition).
     * `network_mode: host`: Runs the container in the host's network.

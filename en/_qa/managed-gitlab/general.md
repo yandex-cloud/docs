@@ -89,7 +89,7 @@ Logs cannot be deleted separately. However, you delete them by [deleting irrelev
 You can monitor your disk space usage:
 
 * In the management console using the [instance state monitoring](../../managed-gitlab/operations/instance/monitoring.md#view-graphs) tools.
-* In [{{ monitoring-full-name }}](../../monitoring/concepts/index.md), where you also can [set up alerts](../../managed-gitlab/operations/instance/monitoring.md#monitoring-integration) for specified metrics.
+* In [{{ monitoring-full-name }}](../../monium/overview.md), where you also can [set up alerts](../../managed-gitlab/operations/instance/monitoring.md#monitoring-integration) for specified metrics.
 
 #### How do I configure an alert for when disk space usage reaches a certain percentage? {#alert-for-disk-space}
 

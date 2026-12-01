@@ -49,7 +49,7 @@
 * плата за операции с YDB и хранение данных ([тарифы Yandex Managed Service for YDB](../pricing/serverless.md));
 * плата за хранение данных в бакете ([тарифы Yandex Object Storage](../../storage/pricing.md));
 * плата за количество запросов к созданному API-шлюзу и исходящий трафик ([тарифы Yandex API Gateway](../../api-gateway/pricing.md));
-* плата за запись и хранение данных в лог-группе ([тарифы Yandex Cloud Logging](../../logging/pricing.md)).
+* плата за запись и хранение данных в лог-группе ([тарифы Yandex Cloud Logging](../../logging/migration-to-monium.md)).
 
 
 
@@ -572,4 +572,4 @@
 * [Удалите](../operations/manage-databases.md#delete-db) базу данных.
 * [Удалите](../../functions/operations/function/function-delete.md) функции.
 * [Удалите](../../api-gateway/operations/api-gw-delete.md) API-шлюз.
-* [Удалите](../../logging/operations/delete-group.md) лог-группу.
+* [Удалите](../../logging/migration-to-monium.md) лог-группу.

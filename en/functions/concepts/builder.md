@@ -13,7 +13,7 @@ You can add [dynamic libraries](./runtime/environment-variables.md#dynamic-libra
 ### Logging {#logging}
 
 Whether the version is successfully created or there is an error, the builder's output data is written to:
-* [Default log group](../../logging/concepts/log-group.md), where each record has a `json_payload` parameter set to `source=builder`.
+* [Default log group](../../logging/migration-to-monium.md), where each record has a `json_payload` parameter set to `source=builder`.
 * File the link to which is specified in the operations section.
 
 If the builder reports a project build error, the [runtime environment](runtime/index.md) automatically captures the error and writes detailed information about the error type, text, and location. As a result, the function version creation fails.

@@ -170,21 +170,21 @@
 - Windows (PowerShell) {#windows}
 
   ```powershell
-  mkdir -Force $HOME\.yandex; `
+  mkdir -Force $HOME\AppData\Roaming\.yandex; `
   curl.exe https://storage.yandexcloud.net/cloud-certs/RootCA.pem `
-    --output $HOME\.yandex\RootCA.crt; `
+    --output $HOME\AppData\Roaming\.yandex\RootCA.crt; `
   curl.exe https://storage.yandexcloud.net/cloud-certs/IntermediateCA.pem `
-    --output $HOME\.yandex\IntermediateCA.crt; `
+    --output $HOME\AppData\Roaming\.yandex\IntermediateCA.crt; `
   curl.exe https://storage.yandexcloud.net/cloud-certs/IntermediateCA-2033.pem `
-    --output $HOME\.yandex\IntermediateCA-2033.crt; `
+    --output $HOME\AppData\Roaming\.yandex\IntermediateCA-2033.crt; `
   Import-Certificate `
-    -FilePath $HOME\.yandex\RootCA.crt `
+    -FilePath $HOME\AppData\Roaming\.yandex\RootCA.crt `
     -CertStoreLocation cert:\CurrentUser\CA; `
   Import-Certificate `
-    -FilePath $HOME\.yandex\IntermediateCA.crt `
+    -FilePath $HOME\AppData\Roaming\.yandex\IntermediateCA.crt `
     -CertStoreLocation cert:\CurrentUser\CA; `
   Import-Certificate `
-    -FilePath $HOME\.yandex\IntermediateCA-2033.crt `
+    -FilePath $HOME\AppData\Roaming\.yandex\IntermediateCA-2033.crt `
     -CertStoreLocation cert:\CurrentUser\CA
   ```
 
@@ -192,9 +192,9 @@
 
   Сертификаты будут сохранены в файлах:
 
-  * `$HOME\.yandex\RootCA.crt`
-  * `$HOME\.yandex\IntermediateCA.crt`
-  * `$HOME\.yandex\IntermediateCA-2033.crt`
+  * `$HOME\AppData\Roaming\.yandex\RootCA.crt`
+  * `$HOME\AppData\Roaming\.yandex\IntermediateCA.crt`
+  * `$HOME\AppData\Roaming\.yandex\IntermediateCA-2033.crt`
 
 {% endlist %}
 

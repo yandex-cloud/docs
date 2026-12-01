@@ -77,14 +77,6 @@ blocks:
         url: https://yandex.cloud/ru/docs/resource-manager/
         animated: false
       - type: basic-card
-        title: "Yandex\_Cloud Desktop"
-        text: Управление виртуальной инфраструктурой рабочих столов
-        icon: _assets/icons/cloud-desktop.svg
-        centered: true
-        size: s
-        url: https://yandex.cloud/ru/docs/cloud-desktop/
-        animated: false
-      - type: basic-card
         title: SSO для внешних приложений
         text: Единый вход в приложения
         icon: _assets/icons/lock-fill.svg

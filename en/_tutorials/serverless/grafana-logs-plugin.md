@@ -26,7 +26,7 @@ If you no longer need the resources you created, [delete them](#clear-out).
 
 ### Required paid resources {#paid-resources}
 
-The cost of resources includes a fee for logging operations and log storage in a log group (see [{{ cloud-logging-full-name }} pricing](../../logging/pricing.md)).
+The cost of resources includes a fee for logging operations and log storage in a log group (see [{{ cloud-logging-full-name }} pricing](../../logging/migration-to-monium.md)).
 
 ## Install the plugin {#install-plugin}
 
@@ -412,7 +412,7 @@ The cost of resources includes a fee for logging operations and log storage in a
 
 - API {#api}
 
-  To create a log group, use the [create](../../logging/api-ref/LogGroup/create.md) REST API method for the [LogGroup](../../logging/api-ref/LogGroup/index.md) resource or the [LogGroupService/Create](../../logging/api-ref/grpc/LogGroup/create.md) gRPC API call.
+  To create a log group, use the [create](../../logging/migration-to-monium.md) REST API method for the [LogGroup](../../logging/migration-to-monium.md) resource or the [LogGroupService/Create](../../logging/migration-to-monium.md) gRPC API call.
 
 {% endlist %}
 
@@ -465,7 +465,7 @@ The cost of resources includes a fee for logging operations and log storage in a
 
 - API {#api}
 
-  To add entries to the log group, use the [LogIngestionService/Write](../../logging/api-ref/grpc/LogIngestion/write.md) gRPC API call.
+  To add entries to the log group, use the [LogIngestionService/Write](../../logging/migration-to-monium.md) gRPC API call.
 
 {% endlist %}
 
@@ -493,11 +493,11 @@ The cost of resources includes a fee for logging operations and log storage in a
 1. In the query editor for the data source:
 
    1. Select the ID of the `grafana-plugin` log group in the **Group** field.
-   1. Enter your query written in the [filter expression language](../../logging/concepts/filter.md) in the **Filter query** field.
+   1. Enter your query written in the [filter expression language](../../logging/migration-to-monium.md) in the **Filter query** field.
    1. In the top-right corner, click **Run query**.
 
       You will see a histogram with log group entries in the **Logs volume** section.
 
 ## How to delete the resources you created {#clear-out}
 
-To stop paying for the resources you created, [delete the log group](../../logging/operations/delete-group.md).
+To stop paying for the resources you created, [delete the log group](../../logging/migration-to-monium.md).

@@ -9,7 +9,7 @@ alternate:
 
 # Viewing trigger monitoring charts in {{ api-gw-full-name }}
 
- You can monitor triggers using the monitoring tools in the management console. These tools display diagnostic information as charts. [{{ monitoring-name }}](../../../monitoring/) collects metric values and displays charts.
+ You can monitor triggers using the monitoring tools in the management console. These tools display diagnostic information as charts. [{{ monitoring-name }}](../../../monium/) collects metric values and displays charts.
 
 The chart update period is 15 seconds.
 

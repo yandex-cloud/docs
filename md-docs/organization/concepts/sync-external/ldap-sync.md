@@ -178,7 +178,7 @@ flowchart TB
     * [`organization-manager.groups.externalCreator`](../../security/index.md#organization-manager-groups-externalCreator);
     * [`organization-manager.groups.externalConverter`](../../security/index.md#organization-manager-groups-externalConverter).
     
-    Если вы планируете выгружать логи работы агента синхронизации в [лог-группу](../../../logging/concepts/log-group.md) Yandex Cloud Logging, дополнительно назначьте сервисному аккаунту [роль](../../../logging/security/index.md#logging-writer) `logging.writer` на соответствующую лог-группу или [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder), в котором она расположена.
+    Если вы планируете выгружать логи работы агента синхронизации в [лог-группу](../../../logging/migration-to-monium.md) Yandex Cloud Logging, дополнительно назначьте сервисному аккаунту [роль](../../../logging/migration-to-monium.md) `logging.writer` на соответствующую лог-группу или [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder), в котором она расположена.
 
 * (Опционально) [Создайте](../../../iam/operations/authentication/manage-authorized-keys.md#create-authorized-key) и сохраните [авторизованный ключ](../../../iam/concepts/authorization/key.md) сервисного аккаунта.
 
@@ -247,7 +247,7 @@ flowchart TB
 
 По умолчанию информация о событиях в стандартный поток или файл выводится в простом текстовом формате, но в конфигурации агента формат можно изменить на [JSON](https://ru.wikipedia.org/wiki/JSON).
 
-В [конфигурации](#agent-config) агента вы также можете настроить выгрузку логов в [лог-группу](../../../logging/concepts/log-group.md) Yandex Cloud Logging.
+В [конфигурации](#agent-config) агента вы также можете настроить выгрузку логов в [лог-группу](../../../logging/migration-to-monium.md) Yandex Cloud Logging.
 
 Кроме того, в конфигурации агента можно задать следующие уровни логирования:
 

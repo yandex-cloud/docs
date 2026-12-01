@@ -41,8 +41,6 @@ default:
   api-host-data-transfer: datatransfer.api.cloud.yandex.net
   api-host-data-transfer-operation: operation.api.cloud.yandex.net/operations
   api-host-datalens: https://api.datalens.tech
-  api-host-iot-broker: iot-broker.api.cloud.yandex.net
-  api-host-iot-data: iot-data.api.cloud.yandex.net
   api-host-kms: kms.api.cloud.yandex.net
   api-host-kms-symcrypto: kms.yandex
   api-host-llm: ai.api.cloud.yandex.net
@@ -86,7 +84,6 @@ default:
   billing-oferta-url: https://yandex.ru/legal/cloud_oferta/?lang=ru
   bitrix24-name: Битрикс24
   brand-voice-name: SpeechKit Brand Voice
-  ca-address: https://storage.yandexcloud.net/mqtt/rootCA.crt
   ca-full-name: SourceCraft Code Assistant
   ca-name: Code Assistant
   ca-short-name: Code Assistant
@@ -181,7 +178,6 @@ default:
   ddos-protection-full-name: Yandex DDoS Protection
   ddos-protection-name: DDoS Protection
   ddos-protection-short-name: DDoS Protection
-  device-id: b91qprkvbks9********
   disk-type-example: network-ssd
   dlEmbedService: YC_DATALENS_EMBEDDING_SERVICE_MARK
   dns-full-name: Yandex Cloud DNS
@@ -265,7 +261,6 @@ default:
   interconnect-name: Cloud Interconnect
   iot-full-name: Yandex IoT Core
   iot-name: Yandex IoT Core
-  iot-short-name: Yandex IoT Core
   java-cli-ver: java21
   java-full-ver: Java 21
   jlab: Jupyter
@@ -307,7 +302,6 @@ default:
   link-cloud-aup: https://yandex.ru/legal/cloud_aup/?lang=ru
   link-cloud-calculator: /prices#calculator
   link-cloud-communications: https://console.yandex.cloud/folders?openSettings=communications
-  link-cloud-desktop-showcase: https://console.yandex.cloud/showcase/cloud-desktop
   link-cloud-marketplace: /marketplace
   link-cloud-notifications: https://console.yandex.cloud/cloud?section=notifications
   link-cloud-oauth: >-
@@ -597,7 +591,7 @@ default:
   mmy-name: Managed Service for MySQL®
   mmy-short-name: Managed Service for MySQL®
   model-gallery-name: Model Gallery
-  monitoring-doc-links: ../monitoring/concepts/index.md
+  monitoring-doc-links: ../monium/overview.md
   monitoring-full-name: Yandex Monitoring
   monitoring-name: Monitoring
   monitoring-short-name: Monitoring
@@ -614,8 +608,6 @@ default:
   mpg-full-name: Yandex Managed Service for PostgreSQL
   mpg-name: Managed Service for PostgreSQL
   mpg-short-name: Managed Service for PostgreSQL
-  mqtt-server-address: mqtt.cloud.yandex.net
-  mqtt-server-port: 8883
   mrd-full-name: Yandex Managed Service for Valkey™
   mrd-host-class: hm2.nano
   mrd-memory-used: 75%
@@ -760,9 +752,6 @@ default:
       ram:
         highfreq-v4a: dn2bctm6lff3ssuo8361
         v4a: dn2lsbs5tn54adofb0co
-  pc|iot:
-    mqtt:
-      basic_ingest: dn2oupl68uvjog57htmo
   pc|kms:
     api:
       v1:
@@ -883,26 +872,8 @@ default:
           highfreq-v4a:
             cores: dn28ft211q8jed0h7dif
   pc|monitoring:
-    alerts:
-      notifications:
-        phone: dn22k6xa6r4qlss4drsu
-        sms: dn2m2xmcxawisngq222b
     metrics:
       stored: dn2u4odrtkjm4j959t9u
-    point:
-      ui:
-        read: dn2sfig55p09i6tunbeq
-    prometheus:
-      point:
-        remote_api:
-          read: dn2mb7iibauphc8mh0nm
-  pc|monium:
-    logs:
-      ingested:
-        traffic: dn2v26ez3jp4ztahlu7u
-    traces:
-      ingested:
-        traffic: dn2mzghnshxknwf2kd6u
   pc|network:
     egress:
       inet: dn28ml7sjbb5v98jkuj3
@@ -999,7 +970,6 @@ default:
   pcs|baremetal_lite: dn2l5g7ou7ob442ugxva
   pcs|cdn: dn2rse5n40m8h0bu8jqa
   pcs|cloud_backup: dn21j2nquomme940r5rt
-  pcs|cloud_desktop: dn25bk2bcun5eb7kkdq0
   pcs|cloud_network: dn21qssbrdtcaus362kp
   pcs|cloud_registry: dn2qs7qwygypc5mxez6y
   pcs|cns: dn2fat3ycizke72tqqwo
@@ -1011,10 +981,8 @@ default:
   pcs|gost_gateway: dn27aisfrgy53mtfs4a7
   pcs|identity-hub: dn2rbtyqhowkmimgqc5u
   pcs|interconnect: dn2iqlgecrio4statr88
-  pcs|iot: dn2hj92de1icl8k3m3bg
   pcs|kms: dn2kmsd7hrdeb1u7c4nb
   pcs|lockbox: dn2k9ntpr7hljm0o71sg
-  pcs|logging: dn2ir0595ak1ntlqc1i2
   pcs|managed-gitlab: dn2g45ennmllm0knk0gi
   pcs|mdb:
     apache_airflow: dn2o8879r181fgps5lb3
@@ -1403,20 +1371,6 @@ default:
     used_space:
       v1|month|number: 24.84
       v1|month|string: "24,84\_₸"
-  sku|KZT|cloud_desktop:
-    hdd:
-      v1|month|number: 21.96
-      v1|month|string: "21,96\_₸"
-    ram:
-      v1|number: 2.1855
-      v1|string: "2,1855\_₸"
-    ssd:
-      v1|month|number: 80.28
-      v1|month|string: "80,28\_₸"
-    vcpu:
-      c50:
-        v1|number: 4.2
-        v1|string: "4,2\_₸"
   sku|KZT|cns:
     notification_events:
       mts_marketing_event|number: 27.15
@@ -1512,10 +1466,6 @@ default:
     users:
       101-500|number: 2490
       501-1000|number: 2235
-  sku|KZT|iot:
-    mqtt|pricingRate:
-      100000|number: 0.00065
-      1000000|number: 0.0006
   sku|KZT|kms:
     api:
       asymmetric:
@@ -1899,20 +1849,6 @@ default:
     used_space:
       v1|month|number: 4.968
       v1|month|string: "4,968\_₽"
-  sku|RUB|cloud_desktop:
-    hdd:
-      v1|month|number: 4.392
-      v1|month|string: "4,392\_₽"
-    ram:
-      v1|number: 0.4371
-      v1|string: "0,4371\_₽"
-    ssd:
-      v1|month|number: 16.056
-      v1|month|string: "16,056\_₽"
-    vcpu:
-      c50:
-        v1|number: 0.84
-        v1|string: "0,84\_₽"
   sku|RUB|cns:
     notification_events:
       mts_marketing_event|number: 5.43
@@ -2027,10 +1963,6 @@ default:
           monthly_usage:
             v1|number: 2363
             v1|string: "2\_363\_₽"
-  sku|RUB|iot:
-    mqtt|pricingRate:
-      100000|number: 0.00013
-      1000000|number: 0.00012
   sku|RUB|kms:
     api:
       asymmetric:
@@ -2174,8 +2106,6 @@ default:
       prometheus:
         export|number: 7.686
         export|string: "7,686\_₽"
-      write|number: 0.32
-      write|string: "0,32\_₽"
   sku|RUB|monium:
     logs:
       ingested:
@@ -2854,7 +2784,6 @@ default:
         label_service: Yandex Cloud Billing
         title_accounts: Платёжные аккаунты
       common:
-        button_cron-1min: Каждую минуту
         monitoring: Мониторинг
         overview: Обзор
         resource-acl:
@@ -3033,7 +2962,6 @@ default:
         common:
           add: Добавить
           apply: Применить
-          copy: Копировать
           create: Создать
           deactivate: Деактивировать
           delete: Удалить
@@ -3100,12 +3028,8 @@ default:
         menu-item:
           alerts:
             title: Алерты
-          channels:
-            title: Каналы уведомлений
           dashboards:
             title: Дашборды
-          escalations:
-            title: Политики эскалаций
           explorer:
             title: Метрики
           llm-monitoring:
@@ -3133,8 +3057,6 @@ default:
           traces:
             title: Трейсы
       channel:
-        button_create: Создать
-        button_new-channel: Создать канал
         button_save: Сохранить
         field_function_title: Облачная функция
         field_method: Метод
@@ -3158,7 +3080,6 @@ default:
           dash-picker:
             new-dashboard: Новый дашборд
         entities-list:
-          action_edit: Редактировать
           common-filter-placeholder: Поиск по вхождению
         juggler-modal:
           form:
@@ -3238,7 +3159,6 @@ default:
       homepage:
         button_alerts-action: Создать алерт
         button_dashboards-action: Создать дашборд
-        title_alerts: Алерты
         title_service-dashboards: Сервисные дашборды
       llm-tracing:
         search:
@@ -3297,7 +3217,6 @@ default:
           edit-notify-methods: Редактировать
           evaluation-delay: Задержка вычисления
           group-by-labels: Разложение по меткам
-          notification-method: Способ уведомления
           query-to-check: Запрос для проверки
           sent-notify-statuses: Отправляемые статусы
           severity-level: Уровень алерта
@@ -3307,7 +3226,6 @@ default:
             copy-button: Скопировать все лейблы
         list-table:
           evaluation-stats-single: Статус вычисления алерта
-          name: Название
         slo-type:
           error-budget-key-value: Error Budget
         slo:
@@ -3385,11 +3303,6 @@ default:
           execute-query: Выполнить запрос
         button:
           apply-and-parse: Выполнить
-        hint:
-          search-hotkey: 'Хоткей поиска: Cmd/Ctrl + Enter'
-        tokens:
-          placeholder:
-            service: Введите значение метки service
       quicklinks:
         action:
           add-link: Добавить ссылку
@@ -3424,7 +3337,6 @@ default:
           tiles: Плитка
         general:
           chartsInRow: Количество графиков в ряд
-          name: Заголовок
           repeatByParam: Повторение по параметру
           repeatSettings: Повторение графиков
         group-by:
@@ -3461,7 +3373,6 @@ default:
           show-on-graph: Показывать на графике
         vis:
           aggregation-key-value: Агрегация
-          chart-type: Тип графика
           color-scheme: Цветовая схема
           downsampling:
             none: Без прореживания
@@ -4677,20 +4588,6 @@ default:
         storage:
           volume:
             size-key-value: Объём хранилища
-        vdi:
-          desktopCores:
-            count: Количество vCPU рабочих столов
-          desktopImages:
-            count: Количество образов рабочих столов
-            size: Суммарный размер образов рабочих столов
-          desktopMemory:
-            size: Общий объём RAM рабочих столов
-          desktops:
-            count: Количество рабочих столов
-          hddDisks:
-            size: Общий объём HDD-дисков
-          ssdDisks:
-            size: Общий объём SSD-дисков
         video:
           channels:
             count: >-
@@ -5655,7 +5552,6 @@ default:
         button_cron-15min: Каждые 15 минут
         button_cron-1min: Каждую минуту
         button_cron-day: Каждый день
-        button_refresh: Обновить
         button_update: Обновить
         button_upload: Загрузить
         cancel: Отменить
@@ -5671,11 +5567,9 @@ default:
         delete: Удалить
         deletion-protection: Защита от удаления
         description: Описание
-        disable: Выключить
         disabled: Выключено
         download: Скачать
         edit: Редактировать
-        enable: Включить
         enabled: Включено
         field_ddos-protection-provider: Защита от DDoS-атак
         folder: Каталог
@@ -5724,7 +5618,6 @@ default:
           select_value_pending: Не завершена
         operations-key-value: Операции
         overview: Обзор
-        password: Пароль
         performance: Производительность
         remove: Удалить
         reset: Сбросить
@@ -5751,7 +5644,6 @@ default:
           label_megabyte: МБ
           label_time-min_many: минут
           label_time-min_zero: минут
-          label_time-sec: секунда
           label_time-sec_many: секунд
         update: Обновить
         updated-at: Дата изменения
@@ -5765,9 +5657,6 @@ default:
           update-dialog:
             button_add-role: Добавить роль
             button_select-subject: Выбрать пользователя
-        certificates:
-          button_empty-add: Добавить сертификат
-          popup-confirm_button_delete: Удалить
         compute:
           network-select:
             field_address: IP-адрес
@@ -5800,7 +5689,6 @@ default:
             field_sw-accelerated-net: Программное ускорение сети
             label_tab-custom: Своя конфигурация
             label_tab-gpu: GPU
-            label_tab-standard: Standard
         condition-column:
           condition_and: и
           condition_full-trafic: Весь трафик
@@ -6828,7 +6716,6 @@ default:
             label_datalens: DataLens
             label_dns: Cloud DNS
             label_iam: Identity and Access Management
-            label_iot-core: IoT Core
             label_kafka: Managed Service for&nbsp;Kafka
             label_kms: Key Management Service
             label_load-balancer: Network Load Balancer
@@ -6862,7 +6749,6 @@ default:
             label_smartcaptcha_ru: Yandex SmartCaptcha
             label_smartwebsecurity: Smart Web Security
             label_storage: Object Storage
-            label_vdi: Cloud Desktop
             label_vpc: Virtual Private Cloud
             label_websql: WebSQL
             label_ydb: Managed Service for&nbsp;YDB
@@ -6950,22 +6836,6 @@ default:
             create-trunk-connection_oUuYo: Создать транковое подключение
             support-form-topic_8nwBe: '[CIC] Создание транкового подключения'
         vlan-id_2wghK: VLAN ID
-      iot:
-        button_add-alias: Добавить алиас
-        button_add-certificate: Добавить сертификат
-        button_add-device: Добавить устройство
-        button_add-password: Добавить пароль
-        button_add-yds-export: Добавить экспорт
-        button_create-broker: Создать брокер
-        button_create-registry: Создать реестр
-        label_aliases: Алиасы
-        label_brokers: Брокеры
-        label_certificates: Сертификаты
-        label_devices: Устройства
-        label_mqtt-topic-filter: Фильтр MQTT-топиков
-        label_passwords: Пароли
-        label_registries: Реестры
-        label_yds-exports: Экспорт в Data Streams
       k8s:
         access:
           button_filter-create-sa: Создать сервисный аккаунт
@@ -7361,19 +7231,14 @@ default:
           label_version-current: Текущая
       logging:
         button_create-group: Создать группу
-        button_create-sink: Создать приёмник логов
         button_execute: Выполнить
         field_logging: Запись логов
         label_destination: Назначение
-        label_export: Выгрузить логи
         label_filter-levels: Уровень
         label_filter-query: Запрос
         label_group: Группа
-        label_groups: Группы
         label_loggroup: Лог-группа
         label_minlevel: Минимальный уровень логирования
-        label_sinks: Приёмники логов
-        label_stream: Поток данных
         label_title: Логирование
       managed-ytsaurus:
         clusters:
@@ -8019,6 +7884,8 @@ default:
           switch_logs: Логи
           switch_monitoring: Мониторинг
           switch_users: Пользователи
+        column_db-proxy-lag_dbpRx7: Лаг
+        column_db-proxy-policy_dbpRx8: Политика балансировки
         databases:
           dialog:
             button_submit: Изменить
@@ -8033,6 +7900,7 @@ default:
             action_start-repack_tnJdP: Запустить перепаковку
           TopBloatObjects:
             action_start-repack_7ccLM: Запустить перепаковку
+        field_db-proxy-enabled_dbpRx3: Балансировка DB Proxy
         hosts:
           dialog:
             button_choose: Сохранить
@@ -8048,6 +7916,7 @@ default:
         switch_backups_xgJVM: Резервные копии
         switch_list_9AfbP: Кластеры
         switch_operations_9JzwJ: Операции
+        title_db-proxy-section_dbpRx1: DB Proxy
       redis:
         cluster:
           switch_monitoring: Мониторинг
@@ -8208,7 +8077,6 @@ default:
             field_payload: Входные данные
             field_payload-template: Шаблон данных
             field_tag: Тег версии
-            label_result-success: Выполнена
             label_title: Тестирование
             label_title-test-result: Результат тестирования
             value_alice-skill: Навык Алисы
@@ -8230,14 +8098,11 @@ default:
             button_create-trigger: Создать триггер
             button_update-trigger: Сохранить
             field_api-gateway: API-шлюз
-            field_broker: Брокер
             field_bucket: Бакет
             field_container-registry: Реестр
             field_cron-expression: Cron-выражение
             field_cron-payload: Данные
             field_cutoff: Время ожидания, с
-            field_description: Описание
-            field_device: Устройство
             field_dlq_service-account: Сервисный аккаунт
             field_event-types: Типы событий
             field_function: Функция
@@ -8247,11 +8112,9 @@ default:
             field_image-name: Имя Docker-образа
             field_invoke: Запускаемый ресурс
             field_log-group: Лог-группа
-            field_mqtt-topic: MQTT-топик
             field_name: Имя
             field_prefix: Префикс ключа объекта
             field_queue: Очередь сообщений
-            field_registry: Реестр
             field_resource-type: Типы ресурсов
             field_retry-attempts: Количество попыток
             field_retry-interval: Интервал
@@ -8267,9 +8130,6 @@ default:
             label_container-registry: Container Registry
             label_data-streams: Data Streams
             label_function: Функция
-            label_gateway-broadcast: API-шлюз
-            label_iot: IoT Core (устройство)
-            label_iot-broker: IoT Core (брокер)
             label_logging: Cloud Logging
             label_mail: Почта
             label_storage: Object Storage
@@ -8285,7 +8145,6 @@ default:
             section_function: Настройки функции
             section_function-retry: Настройки повторных запросов
             section_gateway-broadcast: Настройки API-шлюза
-            section_iot: Настройки сообщений IoT Core
             section_logging: Настройки Cloud Logging
             section_mail-attachments: Настройки сохранения вложений
             section_storage: Настройки Object Storage
@@ -8883,27 +8742,7 @@ default:
               label_profile-table-size-limit_wgTaU: Ограничение на размер таблицы
               label_query-combiner-enabled_mUDtA: Включить объединение запросов
       vdi:
-        button_add-image: Добавить образ
-        button_desktop-create: Создать рабочий стол
-        button_download-rdp: Загрузить RDP-файл
-        button_empty-create-desktop-group: Создать группу рабочих столов
-        button_reset-password: Сбросить пароль
-        button_restart: Перезапустить
-        button_start: Запустить
-        button_stop: Остановить
-        field_max-desktops-amount: Максимальный размер группы рабочих столов
-        field_min-ready-desktops: Горячий резерв
-        label_desktop: Рабочий стол
-        label_desktop-images: Образы
         label_desktops: Рабочие столы
-        label_image: Образ в Compute Cloud
-        label_image-source: Источник образа
-        section_access: Пользователь рабочего стола
-        section_desktop: Рабочие столы
-        section_disks: Диски
-        section_type: Тип группы
-        value_type-personal: Персональная
-        value_type-session: Сессионная
       vpc:
         add-static-route:
           button_add: Добавить

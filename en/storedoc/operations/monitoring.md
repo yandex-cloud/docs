@@ -291,7 +291,7 @@ To view detailed information on the health state of {{ mmg-name }} shards:
         * **{{ mmg-name }} — Host Overview** to set up host alerts.
 
     1. On the chart of interest, click ![options](../../_assets/console-icons/ellipsis.svg) and select **{{ ui-key.yacloud_monitoring.alert.button_create-alert }}**.
-    1. If the chart displays multiple metrics, select the data query for the relevant metric and click **{{ ui-key.yacloud_monitoring.dialog.confirm.button_continue }}**. Learn more about the query language in [this {{ monitoring-full-name }} guide](../../monitoring/concepts/querying.md).
+    1. If the chart displays multiple metrics, select the data query for the relevant metric and click **{{ ui-key.yacloud_monitoring.dialog.confirm.button_continue }}**. Learn more about the query language in [this {{ monitoring-full-name }} guide](../../monium/concepts/querying.md).
     1. Set the `{{ ui-key.yacloud_monitoring.alert.status_alarm }}` and `{{ ui-key.yacloud_monitoring.alert.status_warn }}` alert thresholds.
     1. Click **{{ ui-key.yacloud_monitoring.alert.button_create-alert }}**.
 
@@ -312,14 +312,14 @@ The `{{ ui-key.yacloud_monitoring.alert.status_alarm }}` and `{{ ui-key.yacloud_
 * `{{ ui-key.yacloud_monitoring.alert.status_alarm }}`: `96636764160` bytes (90%)
 * `{{ ui-key.yacloud_monitoring.alert.status_warn }}`: `75161927680` bytes (70%)
 
-You can check the current storage size in the [cluster details](cluster-list.md#get-cluster). For a complete list of supported metrics, see [this {{ monitoring-name }} guide](../../monitoring/metrics-ref/managed-mongodb-ref.md).
+You can check the current storage size in the [cluster details](cluster-list.md#get-cluster). For a complete list of supported metrics, see [this {{ monitoring-name }} guide](../../monium/metrics-ref/managed-mongodb-ref.md).
 
 
 ### Monitoring read-only mode transitions {#read-only-alert}
 
 To track storage fill levels on the cluster hosts and receive notifications when free space is about to run out:
 
-1. [Create an alert](../../monitoring/operations/alert/create-alert.md).
+1. [Create an alert](../../monium/operations/alert/create-alert.md).
 1. Add the `disk.free_bytes` metric.
 
     To do this, create a query in the query builder:

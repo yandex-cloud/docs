@@ -23,8 +23,8 @@ When the [storage](../concepts/storage.md) usage exceeds 97%, the host automatic
 
 1. In the [management console]({{ link-console-main }}), select a folder.
 1. [Navigate]({{ link-monitoring }}) to **{{ ui-key.yacloud.iam.folder.dashboard.label_monitoring }}**.
-1. [Create a notification channel](../../monitoring/operations/alert/create-channel.md).
-1. [Create an alert](../../monitoring/operations/alert/create-alert.md) with the following settings:
+1. [Create a notification channel](../../monium/operations/alert/create-channel.md).
+1. [Create an alert](../../monium/operations/alert/create-alert.md) with the following settings:
 
     1. **{{ ui-key.yacloud_monitoring.alert.section_metrics }}**: Configure the following metric settings:
 
@@ -44,7 +44,7 @@ When the [storage](../concepts/storage.md) usage exceeds 97%, the host automatic
         * **{{ ui-key.yacloud_monitoring.alert.status_warn }}**: `95` (95% of the storage size).
         * **{{ ui-key.yacloud_monitoring.alert.status_alarm }}**: `90` (90% of the storage size).
         * **{{ ui-key.yacloud_monitoring.alert.label_evaluation-window }}**: Preferred metric update period.
-        * **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.time-shift }}**: Preferred time shift backward, in seconds. It allows to keep the alert from triggering when multiple metrics are specified and collected at different intervals. Learn more about the calculation delay, see [this {{ monitoring-full-name }} guide](../../monitoring/concepts/alerting/alert.md#evaluation-delay).
+        * **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.time-shift }}**: Preferred time shift backward, in seconds. It allows to keep the alert from triggering when multiple metrics are specified and collected at different intervals. Learn more about the calculation delay, see [this {{ monitoring-full-name }} guide](../../monium/concepts/alerting/alert.md#evaluation-delay).
 
     1. **Notifications**: Add the notification channel you created earlier.
 

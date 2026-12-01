@@ -5,7 +5,7 @@
 Метка | Значение
 ----|----
 service | Идентификатор сервиса: `logging`
-group | Имя [лог-группы](../../../logging/concepts/log-group.md)
+group | Имя [лог-группы](../../../logging/migration-to-monium.md)
 
 Метрики сервиса:
 

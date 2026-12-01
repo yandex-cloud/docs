@@ -1085,9 +1085,7 @@ alternate:
 
 {% endlist %}
 
-
 ## Примеры {#examples}
-
 
 ### Создание кластера со стандартным шардированием {#creating-standard-sharded-cluster}
 
@@ -1237,7 +1235,6 @@ alternate:
 
 
 {% endlist %}
-
 
 ### Создание кластера с расширенным шардированием {#creating-advanced-sharded-cluster}
 

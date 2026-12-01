@@ -16,7 +16,7 @@ It is the orchestrator that enforces counters outside the model; documented MCP 
 
 **Implementation**
 
-The limit values depend on the risk and cost of the scenario and must be approved by the owner. [{{ monitoring-short-name }} alerts](../../../../monitoring/concepts/alerting/alert.md) and [{{ billing-name }} budgets](../../../../billing/operations/budgets.md) may detect some of the consequences, but alerting is not a substitute for limits and stop controls enforced within the orchestrator or runtime.
+The limit values depend on the risk and cost of the scenario and must be approved by the owner. [{{ monitoring-short-name }} alerts](../../../../monium/concepts/alerting/alert.md) and [{{ billing-name }} budgets](../../../../billing/operations/budgets.md) may detect some of the consequences, but alerting is not a substitute for limits and stop controls enforced within the orchestrator or runtime.
 
 {#ai-agent2-check}
 

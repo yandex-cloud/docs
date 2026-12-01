@@ -38,7 +38,6 @@ Free tier applies to the following services:
 * [{{ dataproc-full-name }}](#dataproc)
 * [{{ yds-full-name }}](#yds)
 * [{{ data-transfer-full-name }}](#transfer)
-* [{{ iot-full-name }}](#iot)
 * [{{ ydb-full-name }}](#ydb)
 * [{{ message-queue-full-name }}](#message-queue)
 * [{{ monium-name }}](#monium)
@@ -82,11 +81,11 @@ After you spend the free amount of services, you will be charged at the applicab
 
 ## {{ cloud-logging-full-name }} {#logging}
 
-[{{ cloud-logging-full-name }}](../../logging/quickstart.md) allows you to read and write logs of services and user applications by grouping messages into log groups.
+[{{ cloud-logging-full-name }}](../../logging/migration-to-monium.md) allows you to read and write logs of services and user applications by grouping messages into log groups.
 
 {% include [not-charged-logging.md](../../_includes/pricing/price-formula/not-charged-logging.md) %}
 
-After you spend the free amount of services, you will be charged at the applicable [rate](../../logging/pricing.md).
+After you spend the free amount of services, you will be charged at the applicable [rate](../../logging/migration-to-monium.md).
 
 {% include [if-not-used-amount.md](../../_includes/pricing/price-formula/if-not-used-amount.md) %}
 
@@ -142,16 +141,6 @@ After you spend the free amount of services, you will be charged at the applicab
 
 {% include [if-not-used-amount.md](../../_includes/pricing/price-formula/if-not-used-amount.md) %}
 
-## {{ iot-full-name }} {#iot}
-
-[{{ iot-full-name }}](../../iot-core/quickstart.md) is a cloud-based fault-tolerant MQTT server that ensures secure two-way communication between devices and local or cloud resources.
-
-{% include [not-charged-iot.md](../../_includes/pricing/price-formula/not-charged-iot.md) %}
-
-After you spend the free amount of services, you will be charged at the applicable [rate](../../iot-core/pricing.md).
-
-{% include [if-not-used-amount.md](../../_includes/pricing/price-formula/if-not-used-amount.md) %}
-
 ## {{ ydb-full-name }} {#ydb}
 
 With [{{ ydb-full-name }}](../../ydb/quickstart.md), you can deploy and maintain {{ ydb-short-name }} databases in the {{ yandex-cloud }} infrastructure.
@@ -184,11 +173,11 @@ After you spend the free amount of services, you will be charged at the applicab
 
 ## {{ monitoring-full-name }} {#monitoring}
 
-[{{ monitoring-full-name }}](../../monitoring/quickstart.md) is a tool used to collect and store metrics and also present them as charts on dashboards.
+[{{ monitoring-full-name }}](../../monium/quickstart.md) is a tool used to collect and store metrics and also present them as charts on dashboards.
 
 {% include [not-charged-monitoring.md](../../_includes/pricing/price-formula/not-charged-monitoring.md) %}
 
-After you spend the free amount of services, you will be charged at the applicable [rate](../../monitoring/pricing.md).
+After you spend the free amount of services, you will be charged at the applicable [rate](../../monium/pricing.md).
 
 {% include [if-not-used-amount.md](../../_includes/pricing/price-formula/if-not-used-amount.md) %}
 
@@ -266,8 +255,4 @@ Usage cost is calculated based on the pricing plans of the relevant service and 
 ### Calculation of API gateway usage cost {api-gateway-example}
 
 {% include [prices-example](../../_includes/api-gateway/prices-example.md) %}
-
-### Calculation of {{ iot-full-name }} usage cost {#iot-example}
-
-{% include [prices-example](../../_includes/iot-core/prices-example.md) %}
 

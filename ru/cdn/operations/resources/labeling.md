@@ -221,3 +221,5 @@ alternate:
       ```
 
 {% endlist %}
+
+{% include [configuration-validation-note](../../../_includes/cdn/configuration-validation-note.md) %}

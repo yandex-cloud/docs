@@ -15,7 +15,7 @@ For **{{ ui-key.yacloud.alb.label_listener-type-stream }}** listeners, the syste
 
 {% endnote %}
 
-Monitoring charts give the real-time status of your [load balancer](./application-load-balancer.md) and related metrics. Use them for anomaly detection and performance analysis. Load balancer statistics are automatically logged in the [{{ monitoring-full-name }}](../../monitoring/) metrics. For a full list of metrics delivered to {{ monitoring-full-name }}, see the [reference](../metrics.md).
+Monitoring charts give the real-time status of your [load balancer](./application-load-balancer.md) and related metrics. Use them for anomaly detection and performance analysis. Load balancer statistics are automatically logged in the [{{ monitoring-full-name }}](../../monium/) metrics. For a full list of metrics delivered to {{ monitoring-full-name }}, see the [reference](../metrics.md).
 
 ## HTTP statistics {#http-stats}
 

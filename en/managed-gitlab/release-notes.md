@@ -58,7 +58,7 @@ Supported the option to [store {{ GL }} data in {{ objstorage-full-name }}](./co
 
 ## October 2024 {#oct-2024}
 
-You can now monitor the state of your {{ GL }} instance from the {{ yandex-cloud }} management console. You can view the state charts in the **{{ ui-key.yacloud.common.monitoring }}** tab or in [{{ monitoring-full-name }}](../monitoring/concepts/index.md). This feature is currently at the [Preview](../overview/concepts/launch-stages.md) stage.
+You can now monitor the state of your {{ GL }} instance from the {{ yandex-cloud }} management console. You can view the state charts in the **{{ ui-key.yacloud.common.monitoring }}** tab or in [{{ monitoring-full-name }}](../monium/overview.md). This feature is currently at the [Preview](../overview/concepts/launch-stages.md) stage.
 
 ## September 2024 {#sep-2024}
 

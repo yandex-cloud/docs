@@ -9,7 +9,7 @@ alternate:
 
 # {{ monitoring-full-name }} metric reference
 
-This section describes {{ api-gw-name }} metrics exported to [{{ monitoring-name }}](../monitoring/).
+This section describes {{ api-gw-name }} metrics exported to [{{ monitoring-name }}](../monium/).
 
 {% include [api-gateway](../_includes/monitoring/metrics-ref/api-gateway.md) %}
 

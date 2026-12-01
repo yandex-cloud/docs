@@ -176,9 +176,9 @@ To create a cluster with no internet access, see [{#T}](../../tutorials/k8s-clus
 
      {% include [write-once-setting](../../../_includes/managed-kubernetes/write-once-setting.md) %}
 
-  1. To enable sending logs to [{{ cloud-logging-full-name }}](../../../logging/):
+  1. To enable sending logs to [{{ cloud-logging-full-name }}](../../../logging/migration-to-monium.md):
 
-     1. [Assign](../../../iam/operations/sa/assign-role-for-sa.md) the [{{ roles-logging-writer }}](../../../logging/security/index.md#logging-writer) role to the service account for resources.
+     1. [Assign](../../../iam/operations/sa/assign-role-for-sa.md) the [{{ roles-logging-writer }}](../../../logging/migration-to-monium.md) role to the service account for resources.
      1. Provide the logging settings in the `--master-logging` parameter of the cluster create command:
 
         ```bash
@@ -327,9 +327,9 @@ To create a cluster with no internet access, see [{#T}](../../tutorials/k8s-clus
 
      {% endnote %}
 
-     To enable sending logs to [{{ cloud-logging-full-name }}](../../../logging/):
+     To enable sending logs to [{{ cloud-logging-full-name }}](../../../logging/migration-to-monium.md):
 
-     1. [Assign](../../../iam/operations/sa/assign-role-for-sa.md) the [{{ roles-logging-writer }}](../../../logging/security/index.md#logging-writer) role to the service account for resources.
+     1. [Assign](../../../iam/operations/sa/assign-role-for-sa.md) the [{{ roles-logging-writer }}](../../../logging/migration-to-monium.md) role to the service account for resources.
      1. Add the `master_logging` section to the {{ managed-k8s-name }} cluster description:
 
         {% include [master-logging-tf.md](../../../_includes/managed-kubernetes/master-logging-tf.md) %}
@@ -383,7 +383,7 @@ To create a cluster with no internet access, see [{#T}](../../tutorials/k8s-clus
 
   To use a [{{ kms-full-name }} encryption key](../../concepts/encryption.md) to protect secrets, provide its ID in the `kmsProvider.keyId` parameter.
 
-  To enable sending logs to [{{ cloud-logging-full-name }}](../../../logging/), [assign](../../../iam/operations/sa/assign-role-for-sa.md) the [{{ roles-logging-writer }}](../../../logging/security/index.md#logging-writer) role to the service account you use for accessing resources and provide the logging settings in the `masterSpec.masterLogging` parameter.
+  To enable sending logs to [{{ cloud-logging-full-name }}](../../../logging/migration-to-monium.md), [assign](../../../iam/operations/sa/assign-role-for-sa.md) the [{{ roles-logging-writer }}](../../../logging/migration-to-monium.md) role to the service account you use for accessing resources and provide the logging settings in the `masterSpec.masterLogging` parameter.
 
   To add a [cloud label](../../concepts/index.md#cluster-labels), provide its name and value in the `labels` parameter.
 

@@ -9,6 +9,6 @@ alternate:
 
 # {{ monitoring-full-name }} metric reference
 
-This section describes {{ lockbox-name }} metrics delivered to [{{ monitoring-name }}](../monitoring/).
+This section describes {{ lockbox-name }} metrics delivered to [{{ monitoring-name }}](../monium/).
 
 {% include [lockbox](../_includes/monitoring/metrics-ref/lockbox.md) %}

@@ -165,7 +165,7 @@ Where:
 
   * `logGroupID` (`string`)
   
-    ID of the [log group](../../../logging/concepts/log-group.md) to write [load balancer](../../../application-load-balancer/logs-ref.md) logs to in {{ cloud-logging-full-name }}.
+    ID of the [log group](../../../logging/migration-to-monium.md) to write [load balancer](../../../application-load-balancer/logs-ref.md) logs to in {{ cloud-logging-full-name }}.
 
   * `disable` (`bool`)
   

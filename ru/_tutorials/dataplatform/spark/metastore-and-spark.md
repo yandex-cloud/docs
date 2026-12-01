@@ -30,7 +30,7 @@
 В стоимость инфраструктуры входят:
 
 * Бакеты {{ objstorage-name }}: использование хранилища и выполнение операций с данными ([тарифы {{ objstorage-name }}](../../../storage/pricing.md)).
-* Сервис {{ cloud-logging-full-name }}: объем записываемых данных и время их хранения ([тарифы {{ cloud-logging-name }}](../../../logging/pricing.md)).
+* Сервис {{ cloud-logging-full-name }}: объем записываемых данных и время их хранения ([тарифы {{ cloud-logging-name }}](../../../logging/migration-to-monium.md)).
 * Кластер {{ msp-full-name }}: вычислительные ресурсы компонентов кластера ([тарифы {{ msp-full-name }}](../../../managed-spark/pricing.md)).
 * Кластер {{ metastore-name }}: вычислительные ресурсы компонентов кластера ([тарифы {{ metadata-hub-full-name }}](../../../metadata-hub/pricing.md)).
 

@@ -145,7 +145,7 @@ Sections:
 
 ## {{ monitoring-full-name }} {#monitoring}
 
-{{ baremetal-name }} metrics are delivered to [{{ monitoring-full-name }}](../../monitoring/index.yaml).
+{{ baremetal-name }} metrics are delivered to [{{ monitoring-full-name }}](../../monium/index.yaml).
 
 Use these metrics to monitor the state of {{ baremetal-name }} resources and establish infrastructure observability across physical servers.
 

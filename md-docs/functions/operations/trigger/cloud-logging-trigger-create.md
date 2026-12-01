@@ -2,7 +2,7 @@
 
 # Создать триггер для Cloud Logging, который вызывает функцию Cloud Functions
 
-Создайте [триггер для Cloud Logging](../../concepts/trigger/cloud-logging-trigger.md), который будет вызывать [функцию](../../concepts/function.md) Cloud Functions при добавлении записей в [лог-группу](../../../logging/concepts/log-group.md).
+Создайте [триггер для Cloud Logging](../../concepts/trigger/cloud-logging-trigger.md), который будет вызывать [функцию](../../concepts/function.md) Cloud Functions при добавлении записей в [лог-группу](../../../logging/migration-to-monium.md).
 
 ## Перед началом работы {#before-you-begin}
 
@@ -17,7 +17,7 @@
 
 * [Сервисные аккаунты](../../../iam/concepts/users/service-accounts.md) с правами на вызов функции и (опционально) запись в очередь Dead Letter Queue. Вы можете использовать один и тот же сервисный аккаунт или разные. Если у вас нет сервисного аккаунта, [создайте его](../../../iam/operations/sa/create.md).
 
-* Лог-группа, при добавлении записей в которую триггер будет запускаться. Если у вас нет лог-группы, [создайте ее](../../../logging/operations/create-group.md).
+* Лог-группа, при добавлении записей в которую триггер будет запускаться. Если у вас нет лог-группы, [создайте ее](../../../logging/migration-to-monium.md).
 
 ## Создать триггер {#trigger-create}
 

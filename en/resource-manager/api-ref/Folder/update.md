@@ -11,7 +11,8 @@ apiPlayground:
             **string**
             Required field. ID of the Folder resource to update.
             To get the folder ID, use a [FolderService.List](/docs/resource-manager/api-ref/Folder/list#List) request.
-            The maximum string length in characters is 50.
+            The maximum string length in characters is 50. Value must match the regular expression ` [a-z][-_0-9a-zA-Z.]* `.
+          pattern: '[a-z][-_0-9a-zA-Z.]*'
           type: string
       required:
         - folderId
@@ -89,7 +90,7 @@ PATCH https://resource-manager.{{ api-host }}/resource-manager/v1/folders/{folde
 Required field. ID of the Folder resource to update.
 To get the folder ID, use a [FolderService.List](/docs/resource-manager/api-ref/Folder/list#List) request.
 
-The maximum string length in characters is 50. ||
+The maximum string length in characters is 50. Value must match the regular expression ` [a-z][-_0-9a-zA-Z.]* `. ||
 |#
 
 ## Body parameters {#yandex.cloud.resourcemanager.v1.UpdateFolderRequest}

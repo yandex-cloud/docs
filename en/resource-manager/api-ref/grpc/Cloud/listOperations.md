@@ -30,7 +30,7 @@ Lists operations for the specified cloud.
 
 Required field. ID of the Cloud resource to list operations for.
 
-The maximum string length in characters is 50. ||
+The maximum string length in characters is 50. Value must match the regular expression ` [a-z][-_0-9a-zA-Z.]* `. ||
 || page_size | **int64**
 
 The maximum number of results per page to return. If the number of available

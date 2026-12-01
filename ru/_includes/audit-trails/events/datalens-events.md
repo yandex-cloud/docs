@@ -21,6 +21,7 @@
 `DeleteWorkbooks` | Удаление одного или нескольких воркбуков
 `platform.CreateAirflowCluster` | Создание кластера {{ AF }}
 `platform.CreateCloudEnvironment` | Создание облачного окружения
+`platform.CreateJob` | Создание задания
 `platform.CreateRestCatalog` | Создание REST-каталога
 `platform.CreateRestCatalogNamespace` | Создание пространства имен REST-каталога
 `platform.CreateSparkCluster` | Создание кластера {{ SPRK }}

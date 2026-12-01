@@ -130,21 +130,21 @@ alternate:
 - Windows (PowerShell) {#windows}
 
   ```powershell
-  mkdir -Force $HOME\.yandex; `
+  mkdir -Force $HOME\AppData\Roaming\.yandex; `
   curl.exe {{ crt-web-path-root }} `
-    --output $HOME\.yandex\{{ crt-local-file-root }}; `
+    --output $HOME\AppData\Roaming\.yandex\{{ crt-local-file-root }}; `
   curl.exe {{ crt-web-path-int }} `
-    --output $HOME\.yandex\{{ crt-local-file-int }}; `
+    --output $HOME\AppData\Roaming\.yandex\{{ crt-local-file-int }}; `
   curl.exe https://storage.yandexcloud.net/cloud-certs/IntermediateCA-2033.pem `
-    --output $HOME\.yandex\IntermediateCA-2033.crt; `
+    --output $HOME\AppData\Roaming\.yandex\IntermediateCA-2033.crt; `
   Import-Certificate `
-    -FilePath $HOME\.yandex\{{ crt-local-file-root }} `
+    -FilePath $HOME\AppData\Roaming\.yandex\{{ crt-local-file-root }} `
     -CertStoreLocation cert:\CurrentUser\CA; `
   Import-Certificate `
-    -FilePath $HOME\.yandex\{{ crt-local-file-int }} `
+    -FilePath $HOME\AppData\Roaming\.yandex\{{ crt-local-file-int }} `
     -CertStoreLocation cert:\CurrentUser\CA; `
   Import-Certificate `
-    -FilePath $HOME\.yandex\IntermediateCA-2033.crt `
+    -FilePath $HOME\AppData\Roaming\.yandex\IntermediateCA-2033.crt `
     -CertStoreLocation cert:\CurrentUser\CA
   ```
 
@@ -152,9 +152,9 @@ alternate:
 
   Сертификаты будут сохранены в файлах:
 
-  * `$HOME\.yandex\{{ crt-local-file-root }}`
-  * `$HOME\.yandex\{{ crt-local-file-int }}`
-  * `$HOME\.yandex\IntermediateCA-2033.crt`
+  * `$HOME\AppData\Roaming\.yandex\{{ crt-local-file-root }}`
+  * `$HOME\AppData\Roaming\.yandex\{{ crt-local-file-int }}`
+  * `$HOME\AppData\Roaming\.yandex\IntermediateCA-2033.crt`
 
 {% endlist %}
 

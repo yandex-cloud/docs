@@ -1,13 +1,13 @@
 # Transferring a {{ mgp-full-name }} cluster's logs to {{ cloud-logging-full-name }}
 
-You can set up regular collection of {{ mgp-name }} cluster performance logs. Logs will be delivered to a [log group](../../logging/concepts/log-group.md) in {{ cloud-logging-name }}. You can choose between these two types of log groups:
+You can set up regular collection of {{ mgp-name }} cluster performance logs. Logs will be delivered to a [log group](../../logging/migration-to-monium.md) in {{ cloud-logging-name }}. You can choose between these two types of log groups:
 
 * [Default log group of the cluster folder](#default)
 * [Custom log group](#custom)
 
 ## Getting started {#before-you-begin}
 
-[Create a service account](../../iam/operations/sa/create.md#create-sa) with the `logging.writer` [role](../../logging/security/index.md#logging-writer).
+[Create a service account](../../iam/operations/sa/create.md#create-sa) with the `logging.writer` [role](../../logging/migration-to-monium.md).
 
 ## Transferring data to the default log group {#default}
 
@@ -265,15 +265,15 @@ You can set up regular collection of {{ mgp-name }} cluster performance logs. Lo
 
    * API {#api}
 
-      To view log group records, use the [Cluster.ListLogs](../../managed-greenplum/api-ref/Cluster/listLogs.md) REST API method or the [LogReadingService/Read](../../logging/api-ref/grpc/LogReading/read.md) gRPC API call.
+      To view log group records, use the [Cluster.ListLogs](../../managed-greenplum/api-ref/Cluster/listLogs.md) REST API method or the [LogReadingService/Read](../../logging/migration-to-monium.md) gRPC API call.
 
    {% endlist %}
 
-   For more information, see [Reading records](../../logging/operations/read-logs.md).
+   For more information, see [Reading records](../../logging/migration-to-monium.md).
 
 ## Sending data to a custom log group {#custom}
 
-1. [Create a log group](../../logging/operations/create-group.md) named `my-log-group`.
+1. [Create a log group](../../logging/migration-to-monium.md) named `my-log-group`.
 1. Create a {{ mgp-name }} cluster with active logging and a service account [created earlier](#before-you-begin):
 
    {% list tabs group=instructions %}
@@ -528,11 +528,11 @@ You can set up regular collection of {{ mgp-name }} cluster performance logs. Lo
 
    * API {#api}
 
-      To view log group records, use the [Cluster.ListLogs](../../managed-greenplum/api-ref/Cluster/listLogs.md) REST API method or the [LogReadingService/Read](../../logging/api-ref/grpc/LogReading/read.md) gRPC API call.
+      To view log group records, use the [Cluster.ListLogs](../../managed-greenplum/api-ref/Cluster/listLogs.md) REST API method or the [LogReadingService/Read](../../logging/migration-to-monium.md) gRPC API call.
 
    {% endlist %}
 
-   For more information, see [Reading records](../../logging/operations/read-logs.md).
+   For more information, see [Reading records](../../logging/migration-to-monium.md).
 
 {% include [greenplum-trademark](../../_includes/mdb/mgp/trademark.md) %}
 

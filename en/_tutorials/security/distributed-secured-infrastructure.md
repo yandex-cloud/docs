@@ -655,7 +655,7 @@ A page will open, listing root folder files for the specified application, as in
 
     1. In another browser tab, go to the `app-load-balancer` page.
     1. Select the **{{ ui-key.yacloud.common.logs }}** tab.
-    1. In the **{{ ui-key.yacloud.logging.label_filter-query }}** field, specify the [filter expression](../../logging/concepts/filter.md):
+    1. In the **{{ ui-key.yacloud.logging.label_filter-query }}** field, specify the [filter expression](../../logging/migration-to-monium.md):
 
         ```text
         json_payload.smartwebsecurity.matched_rule.rule_type = SMART_PROTECTION

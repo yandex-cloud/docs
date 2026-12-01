@@ -37,7 +37,7 @@
 * Плата за использование динамического [публичного IP-адреса](../../vpc/concepts/address.md#public-addresses) ([тарифы {{ vpc-full-name }}](../../vpc/pricing.md#prices-public-ip)).
 * Плата за количество вызовов функции, вычислительные ресурсы, выделенные для выполнения функции, и исходящий трафик ([тарифы {{ sf-name }}](../../functions/pricing.md)).
 * Плата за количество запросов к очередям и исходящий трафик ([тарифы {{ message-queue-name }}](../../message-queue/pricing.md)).
-* Плата за запись и хранение данных в [лог-группе](../../logging/concepts/log-group.md) ([тарифы {{ cloud-logging-full-name }}](../../logging/pricing.md)), если вы используете сервис [{{ cloud-logging-name }}](../../logging/).
+* Плата за запись и хранение данных в [лог-группе](../../logging/migration-to-monium.md) ([тарифы {{ cloud-logging-full-name }}](../../logging/migration-to-monium.md)), если вы используете сервис [{{ cloud-logging-name }}](../../logging/migration-to-monium.md).
 
 
 ### Скачайте проект {#download}

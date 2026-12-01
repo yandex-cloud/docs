@@ -270,7 +270,7 @@ To make sure the configuration scripts ran successfully, [get the serial port ou
 
   {% note info %}
 
-  When creating a VM with [{{ unified-agent-full-name }}](../../../monitoring/concepts/data-collection/unified-agent/index.md), link it to a [service account](../../../iam/concepts/users/service-accounts.md) with the `monitoring.editor` [role](../../../monitoring/security/index.md#monitoring-editor) for the current [folder](../../../resource-manager/concepts/resources-hierarchy.md#folder).
+  When creating a VM with [{{ unified-agent-full-name }}](../../../monium/concepts/data-collection/unified-agent/index.md), link it to a [service account](../../../iam/concepts/users/service-accounts.md) with the `monitoring.editor` [role](../../../iam/roles-reference.md#monitoring-editor) for the current [folder](../../../resource-manager/concepts/resources-hierarchy.md#folder).
 
   {% endnote %}
 
@@ -448,5 +448,5 @@ Other configuration examples for the `user-data` key:
 * [Creating an instance group connected to {{ objstorage-full-name }}](../instance-groups/create-with-bucket.md)
 * [Recovering VM network interfaces](../../qa/troubleshooting.md#unable-to-connect-to-new-multi-interface-vm)
 * [{#T}](../../../tutorials/archive/vm-with-backup-policy/index.md)
-* [Installing the agent for collecting {{ unified-agent-short-name }} metrics and logs](../../../monitoring/concepts/data-collection/unified-agent/installation.md#setup)
-* [Installing the agent for collecting metrics in {{ prometheus-name }} format](../../../monitoring/operations/prometheus/ingestion/prometheus-agent.md)
+* [Installing the agent for collecting {{ unified-agent-short-name }} metrics and logs](../../../monium/concepts/data-collection/unified-agent/installation.md#setup)
+* [Installing the agent for collecting metrics in {{ prometheus-name }} format](../../../monium/operations/prometheus/ingestion/prometheus-agent.md)

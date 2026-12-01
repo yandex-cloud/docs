@@ -26,7 +26,7 @@ Creates a folder in the specified cloud.
 Required field. ID of the cloud to create a folder in.
 To get the cloud ID, use a [yandex.cloud.resourcemanager.v1.CloudService.List](../Cloud/list.md#List) request.
 
-The maximum string length in characters is 50. ||
+The maximum string length in characters is 50. Value must match the regular expression ` [a-z][-_0-9a-zA-Z.]* `. ||
 || name | **string**
 
 Required field. Name of the folder.

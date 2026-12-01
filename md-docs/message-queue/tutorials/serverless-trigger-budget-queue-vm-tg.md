@@ -45,7 +45,7 @@
 * Плата за использование динамического [публичного IP-адреса](../../vpc/concepts/address.md#public-addresses) ([тарифы Yandex Virtual Private Cloud](../../vpc/pricing.md#prices-public-ip)).
 * Плата за количество вызовов функции, вычислительные ресурсы, выделенные для выполнения функции, и исходящий трафик ([тарифы Cloud Functions](../../functions/pricing.md)).
 * Плата за количество запросов к очередям и исходящий трафик ([тарифы Message Queue](../pricing.md)).
-* Плата за запись и хранение данных в [лог-группе](../../logging/concepts/log-group.md) ([тарифы Yandex Cloud Logging](../../logging/pricing.md)), если вы используете сервис [Cloud Logging](../../logging/index.md).
+* Плата за запись и хранение данных в [лог-группе](../../logging/migration-to-monium.md) ([тарифы Yandex Cloud Logging](../../logging/migration-to-monium.md)), если вы используете сервис [Cloud Logging](../../logging/migration-to-monium.md).
 
 
 ### Скачайте проект {#download}

@@ -1,0 +1,1 @@
+Copy to your server the file with service account's authorized key you saved earlier. You can do it using any suitable tool.

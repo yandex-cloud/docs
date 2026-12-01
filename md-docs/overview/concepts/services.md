@@ -69,12 +69,12 @@ _Сервис_ в составе Yandex Cloud позволяет управля�
 || **Инструменты DevOps** | > | > | > ||
 || [SourceCraft](https://sourcecraft.dev/portal/docs/ru) | Платформа для совместной разработки, объединяющая управление исходным кодом, CI/CD и инструменты работы с AI | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/no.svg) ||
 || [SourceCraft Code Assistant](https://sourcecraft.dev/portal/docs/ru/code-assistant/) | AI-ассистент разработчика с функцией автодополнения кода | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/no.svg) ||
-|| [Yandex Cloud Logging](../../logging/index.md) | Сервис для агрегации и чтения логов пользовательских приложений и ресурсов Yandex Cloud | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/yes.svg) ||
+|| [Yandex Cloud Logging](../../logging/migration-to-monium.md) | Сервис для агрегации и чтения логов пользовательских приложений и ресурсов Yandex Cloud | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/yes.svg) ||
 || [Yandex Cloud Marketplace](../../marketplace/index.md) | Магазин готовых инструментов для разработки, анализа данных, обеспечения безопасности, создания бизнес‑приложений и других задач | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/yes.svg) ||
 || [Yandex Container Registry](../../container-registry/index.md) | Сервис для управления образами и контейнерами | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/yes.svg) ||
 || [Yandex Managed Service for GitLab](../../managed-gitlab/index.md) | Сервис для управления DevOps-платформой GitLab | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/no.svg) ||
 || [Yandex Managed Service for Kubernetes®](../../managed-kubernetes/index.md) | Сервис для создания и управления кластерами Kubernetes | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/yes.svg) ||
-|| [Yandex Monitoring](../../monitoring/index.md) | Сервис для сбора и визуализации метрик | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/yes.svg) ||
+|| [Yandex Monitoring](../../monium/index.md) | Сервис для сбора и визуализации метрик | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/yes.svg) ||
 || [Yandex Monium](../../monium/index.md) | Сервис для сбора, хранения и анализа телеметрии (метрик, логов и трейсов) облачных ресурсов и приложений, расположенных в любой инфраструктуре | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/yes.svg) ||
 || **Бессерверные вычисления** | > | > | > ||
 || [Yandex API Gateway](../../api-gateway/index.md) | Сервис для управления API-шлюзами | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/no.svg) ||

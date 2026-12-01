@@ -26,7 +26,7 @@ Yandex Cloud использует модель PAYG.
 Модель PAYG используется при расчете стоимости некоторых ресурсов [тарифицируемых](../pricing.md#billable) сервисов Yandex Cloud, например:
 
 * [Cloud DNS](../../dns/pricing.md) — плата за размещение публичных зон и обработку DNS-запросов.
-* [Monitoring](../../monitoring/pricing.md) — плата за запись и чтение пользовательских метрик.
+* [Monitoring](../../monium/pricing.md) — плата за запись и чтение пользовательских метрик.
 * [Data Transfer](../../data-transfer/pricing.md) — плата за объем переданных данных и вычислительные ресурсы трансфера.
 * [Yandex Serverless Containers](../../serverless-containers/pricing.md) — плата за количество запросов, время выполнения и потребляемую память.
 

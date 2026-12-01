@@ -95,8 +95,8 @@ alternate:
 
 Тип объекта | Поля
 --- | ---
-[Лог-группа](../../logging/concepts/log-group.md) | Идентификатор, имя, метки
-[Приемник логов](../../logging/operations/create-sink.md) | Идентификатор, имя, метки
+[Лог-группа](../../logging/migration-to-monium.md) | Идентификатор, имя, метки
+[Приемник логов](../../logging/migration-to-monium.md) | Идентификатор, имя, метки
 
 ### {{ postbox-full-name }} {#postbox}
 

@@ -2,8 +2,8 @@
 
 # yandex_iot_core_registry (DataSource)
 
-Get information about a Yandex IoT Core Registry. For more information IoT Core, see [Yandex Cloud IoT Registry](../../iot-core/quickstart.md).
-This data source is used to define [Yandex Cloud IoT Registry](../../iot-core/quickstart.md) that can be used by other resources.
+Get information about a Yandex IoT Core Registry. For more information IoT Core, see [Yandex Cloud IoT Registry](../../iot-core/sunset.md).
+This data source is used to define [Yandex Cloud IoT Registry](../../iot-core/sunset.md) that can be used by other resources.
 
 {% note warning %}
 

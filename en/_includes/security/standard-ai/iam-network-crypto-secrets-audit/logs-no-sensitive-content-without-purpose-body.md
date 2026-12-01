@@ -10,7 +10,7 @@ The logging schema must remove or transform secrets, personal data, full prompts
 
 A minimum application record contains the request, subject, and resource IDs, model and configuration versions, policy result, invoked tool, and technical outcome. Every system has logging; no `N/A` result is allowed for this requirement.
 
-{{ cloud-logging-name }} accepts application records. Official guides do not mandate any universal removal of secrets or personal data from any application content, so the schema and record editing remain part of the application. Read and write permissions must comply with the [{{ cloud-logging-name }} access model](../../../../logging/security/index.md), and the retention period must align with the approved policy and actual [retention period configuration](../../../../logging/operations/retention-period.md).
+{{ cloud-logging-name }} accepts application records. Official guides do not mandate any universal removal of secrets or personal data from any application content, so the schema and record editing remain part of the application. Read and write permissions must comply with the [{{ cloud-logging-name }} access model](../../../../logging/migration-to-monium.md), and the retention period must align with the approved policy and actual [retention period configuration](../../../../logging/migration-to-monium.md).
 
 {#ai-audit2-check}
 

@@ -47,10 +47,10 @@ Available scopes are listed below:
 * `yc.ai.translate.execute`: To translate text via the [{{ translate-full-name }} API]({{ link-docs-ai }}translate/api-ref/).
 * `yc.ai.vision.execute`: To perform optical text recognition via the [{{ vision-name }} API]({{ link-docs-ai }}vision/ocr/api-ref/index).
 * `yc.datasphere.community-projects.manageResource`: To manage [project](../../../datasphere/concepts/project.md) resources via the [{{ ml-platform-full-name }} API](../../../datasphere/api-ref/overview.md).
-* `yc.logging.write`: To write logs to [log groups](../../../logging/concepts/log-group.md) via the [{{ cloud-logging-full-name }} API](../../../logging/api-ref/authentication.md).
+* `yc.logging.write`: To write logs to [log groups](../../../logging/migration-to-monium.md) via the [{{ cloud-logging-full-name }} API](../../../logging/migration-to-monium.md).
 * `yc.managed-ytsaurus.cluster.use`: To work with [clusters](../../../managed-ytsaurus/concepts/component-types.md) via the [{{ myt-full-name }} API](../../../managed-ytsaurus/api-ref/authentication.md).
-* `yc.monitoring.manage`: To view and write data in {{ monitoring-full-name }} via the [{{ monitoring-name }} API](../../../monitoring/api-ref/index.md).
-* `yc.monitoring.read`: To view data in {{ monitoring-full-name }} via the [{{ monitoring-name }} API](../../../monitoring/api-ref/index.md).
+* `yc.monitoring.manage`: To view and write data in {{ monitoring-full-name }} via the [{{ monitoring-name }} API](../../../monium/api-ref/index.md).
+* `yc.monitoring.read`: To view data in {{ monitoring-full-name }} via the [{{ monitoring-name }} API](../../../monium/api-ref/index.md).
 * `yc.monium.logs.write`: To write [logs](../../../monium/logs/quickstart.md) to [{{ monium-name }}](../../../monium/index.yaml).
 * `yc.monium.metrics.write`: To write [metrics](../../../monium/metrics/overview.md) to [{{ monium-name }}](../../../monium/index.yaml).
 * `yc.monium.traces.write`: To write [distributed traces](../../../monium/traces/index.md) to [{{ monium-name }}](../../../monium/index.yaml).
@@ -95,7 +95,7 @@ The following services support authentication based on API keys:
 * [{{ ai-studio-full-name }}]({{ link-docs-ai }}ai-studio/api-ref/authentication)
 * [{{ sf-full-name }}](../../../functions/operations/function/auth.md)
 * [{{ ml-platform-full-name }}](../../../datasphere/api-ref/authentication.md)
-* [{{ monitoring-full-name }}](../../../monitoring/api-ref/authentication.md)
+* [{{ monitoring-full-name }}](../../../monium/api-ref/authentication.md)
 * [{{ postbox-full-name }}](../../../postbox/api-ref/authentication.md)
 * [{{ search-api-full-name }}]({{ link-docs-ai }}search-api/api-ref/authentication)
 * [{{ serverless-containers-full-name }}](../../../serverless-containers/)

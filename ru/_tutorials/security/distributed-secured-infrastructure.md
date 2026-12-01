@@ -655,7 +655,7 @@ http://<публичный_IP-адрес_балансировщика>/<преф
 
     1. На другой вкладке браузера перейдите на страницу балансировщика `app-load-balancer`.
     1. Выберите вкладку **{{ ui-key.yacloud.common.logs }}**.
-    1. В поле **{{ ui-key.yacloud.logging.label_filter-query }}** укажите [фильтрующее выражение](../../logging/concepts/filter.md):
+    1. В поле **{{ ui-key.yacloud.logging.label_filter-query }}** укажите [фильтрующее выражение](../../logging/migration-to-monium.md):
 
         ```text
         json_payload.smartwebsecurity.matched_rule.rule_type = SMART_PROTECTION

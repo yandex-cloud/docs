@@ -79,5 +79,5 @@ Where:
     * Set the `enabled = true` value.
     * Specify one of two log storage locations:
     
-      * `folder_id`: Folder ID. Logs will be written to the default [log group](../../../../logging/concepts/log-group.md) for this folder.
+      * `folder_id`: Folder ID. Logs will be written to the default [log group](../../../../logging/migration-to-monium.md) for this folder.
       * `log_group_id`: Custom log group ID. Logs will be written to this group.

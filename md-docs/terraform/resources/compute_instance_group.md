@@ -264,7 +264,7 @@ Either `fixed_scale` or `auto_scale` must be specified.
     - `warmup_duration` (Number). The warm-up time of the virtual machine, in seconds. During this time, traffic is fed to the virtual machine, but load metrics are not taken into account.
     - `custom_rule` [Block]. A list of custom rules.
       - `folder_id` (String). If specified, sets the folder id to fetch metrics from. By default, it is the ID of the folder the group belongs to.
-      - `labels` (Map Of String). Metrics [labels](../../monitoring/concepts/data-model.md#label) from Monitoring.
+      - `labels` (Map Of String). Metrics [labels](../../monitoring/sunset.md#label) from Monitoring.
       - `metric_name` (**Required**)(String). Name of the metric in Monitoring.
       - `metric_type` (**Required**)(String). Type of metric, can be `GAUGE` or `COUNTER`. `GAUGE` metric reflects the value at particular time point. `COUNTER` metric exhibits a monotonous growth over time.
       - `rule_type` (**Required**)(String). The metric rule type (UTILIZATION, WORKLOAD). UTILIZATION for metrics describing resource utilization per VM instance. WORKLOAD for metrics describing total workload on all VM instances.

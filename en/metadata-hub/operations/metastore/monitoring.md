@@ -96,7 +96,7 @@ To configure [cluster](#monitoring-cluster) state indicator alerts:
   1. [Go]({{ link-monitoring }}) to ![image](../../../_assets/console-icons/display-pulse.svg) **{{ ui-key.yacloud.iam.folder.dashboard.label_monitoring }}**.
   1. Under **{{ ui-key.yacloud_monitoring.dashboard.tab.service-dashboards }}**, select  **Managed Service For Hive Metastore – Cluster Overview**.
   1. Click ![options](../../../_assets/console-icons/ellipsis.svg) on the relevant chart and select **{{ ui-key.yacloud_monitoring.alert.button_create-alert }}**.
-  1. If the chart displays multiple metrics, select the data query for the relevant metric and click **{{ ui-key.yacloud_monitoring.dialog.confirm.button_continue }}**. Learn more about the query language in [this {{ monitoring-full-name }} guide](../../../monitoring/concepts/querying.md).
+  1. If the chart displays multiple metrics, select the data query for the relevant metric and click **{{ ui-key.yacloud_monitoring.dialog.confirm.button_continue }}**. Learn more about the query language in [this {{ monitoring-full-name }} guide](../../../monium/concepts/querying.md).
   1. Set the `{{ ui-key.yacloud_monitoring.alert.label_alarm }}` and `{{ ui-key.yacloud_monitoring.alert.label_warning }}` threshold values to trigger the alert.
   1. Click **{{ ui-key.yacloud_monitoring.alert.button_create-alert }}**.
 
@@ -115,7 +115,7 @@ Recommended threshold values for selected metrics:
 | Number of queries that timed out due to absence of available connections | `metastore_pool_connection_timeouts_total` | Greater than zero | — |
 | Number of errors during DirectSQL queries after which {{ metastore-name }} proceeded to execute queries via JDO | `metastore_directsql_errors_total` | — | Greater than zero |
 
-For a full list of supported metrics, see [this {{ monitoring-name }} guide](../../../monitoring/metrics-ref/managed-metastore-ref.md).
+For a full list of supported metrics, see [this {{ monitoring-name }} guide](../../../monium/metrics-ref/managed-metastore-ref.md).
 
 ## Cluster health and status {#cluster-health-and-status}
 

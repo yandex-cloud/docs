@@ -22,7 +22,7 @@
 [Yandex Vision OCR](https://aistudio.yandex.ru/docs/ru/vision/concepts/ocr/) | vision.api.cloud.yandex.net 
 [Yandex Translate](https://aistudio.yandex.ru/docs/ru/translate/concepts/) | translate.api.cloud.yandex.net 
 [Cloud API Gateway](https://api.cloud.yandex.net/endpoints) | api.cloud.yandex.net 
-[Yandex Monitoring](../../monitoring/index.md) | monitoring.api.cloud.yandex.net
+[Yandex Monitoring](../../monium/index.md) | monitoring.api.cloud.yandex.net
 [API генерации текста](https://aistudio.yandex.ru/docs/ru/ai-studio/concepts/generation/) сервиса [AI Studio](https://aistudio.yandex.ru/docs/ru/ai-studio/concepts/) | ai.api.cloud.yandex.net 
 All-Services | Все сервисы Yandex Cloud, перечисленные выше
 

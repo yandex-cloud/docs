@@ -19,4 +19,4 @@ Service metrics:
 `trail.processed_events_count`<br>`RATE`, events per second | Frequency of events received for processing from the audit log [collection scope](../../../audit-trails/concepts/trail.md#collecting-area) |
 `trail.delivered_events_count`<br>`RATE`, events per second | Frequency of events delivered to the destination object.<br>You can use this metric to create an alert for temporary suspension of audit log ingestion to the destination object, e.g., due to insufficient space in the bucket or revocation of the required role from the service account. |
 `quota.trails_count.limit`<br>`IGAUGE`, count | Current cloud trail [quota](../../../audit-trails/concepts/limits.md) |
-`quota.trails_count.usage`<br>`IGAUGE`, count | Current usage of the cloud trail quota. You can use this metric to create an [alert](../../../monitoring/concepts/alerting.md) for upcoming quota depletion. |
+`quota.trails_count.usage`<br>`IGAUGE`, count | Current usage of the cloud trail quota. You can use this metric to create an [alert](../../../monium/concepts/alerting.md) for upcoming quota depletion. |

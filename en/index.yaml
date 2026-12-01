@@ -35,9 +35,6 @@ links:
   - title: Cloud Backup
     description: Yandex Cloud resource backups
     href: backup/
-  - title: Cloud Desktop
-    description: Virtual desktop infrastructure
-    href: cloud-desktop/
   - title: Cloud Interconnect
     description: Connecting to Yandex Cloud resources via a dedicated link
     href: interconnect/
@@ -105,7 +102,7 @@ links:
     href: iam/
   - title: IoT Core
     description: Solutions for the internet of things
-    href: iot-core/
+    href: iot-core/sunset
   - title: Key Management Service
     description: Encryption key management
     href: kms/

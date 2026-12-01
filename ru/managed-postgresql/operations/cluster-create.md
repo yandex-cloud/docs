@@ -326,8 +326,6 @@ alternate:
      
      Чтобы зашифровать диск [пользовательским ключом KMS](../../kms/concepts/key.md), передайте параметр `--disk-encryption-key-id <идентификатор_ключа_KMS>`. Подробнее о шифровании дисков в разделе [Хранилище](../concepts/storage.md#disk-encryption).
 
-     Чтобы разрешить доступ к кластеру из сервиса [{{ sf-full-name }}](../../functions/), передайте параметр `--serverless-access`. Подробнее о настройке доступа в документации [{{ sf-name }}](../../functions/operations/database-connection.md).
-
 
 
 - {{ TF }} {#tf}
@@ -522,8 +520,7 @@ alternate:
          },
          "access": {
            "dataLens": <разрешить_доступ_из_{{ datalens-name }}>,
-           "webSql": <разрешить_доступ_из_{{ websql-name }}>,
-           "serverless": <разрешить_доступ_из_Cloud_Functions>
+           "webSql": <разрешить_доступ_из_{{ websql-name }}>
          },
          "performanceDiagnostics": {
            "enabled": <активировать_сбор_статистики>,
@@ -620,7 +617,6 @@ alternate:
 
          * `dataLens` — [{{ datalens-full-name }}](../../datalens/index.yaml);
          * `webSql` — [{{ websql-full-name }}](../../websql/index.yaml);
-         * `serverless` — [{{ sf-full-name }}](../../functions/index.yaml);
 
          Возможные значения настроек: `true` или `false`.
 
@@ -725,8 +721,7 @@ alternate:
          },
          "access": {
            "data_lens": <разрешить_доступ_из_{{ datalens-name }}>,
-           "web_sql": <разрешить_доступ_из_{{ websql-name }}>,
-           "serverless": <разрешить_доступ_из_Cloud_Functions>
+           "web_sql": <разрешить_доступ_из_{{ websql-name }}>
          },
          "performance_diagnostics": {
            "enabled": <активировать_сбор_статистики>,
@@ -823,7 +818,6 @@ alternate:
 
          * `data_lens` — [{{ datalens-full-name }}](../../datalens/index.yaml);
          * `web_sql` — [{{ websql-full-name }}](../../websql/index.yaml);
-         * `serverless` — [{{ sf-full-name }}](../../functions/index.yaml);
 
          Возможные значения настроек: `true` или `false`.
 

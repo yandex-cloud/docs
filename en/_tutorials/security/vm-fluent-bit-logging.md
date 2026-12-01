@@ -1,7 +1,7 @@
 # Transferring logs from a VM to {{ cloud-logging-full-name }}
 
 
-The [Fluent Bit](https://fluentbit.io/) logging processor allows you to transfer logs from [VM instances](../../compute/concepts/vm.md) to [{{ cloud-logging-full-name }}](../../logging/). To transfer logs, you will use the [Fluent Bit plugin for {{ cloud-logging-full-name }}](https://github.com/yandex-cloud/fluent-bit-plugin-yandex).
+The [Fluent Bit](https://fluentbit.io/) logging processor allows you to transfer logs from [VM instances](../../compute/concepts/vm.md) to [{{ cloud-logging-full-name }}](../../logging/migration-to-monium.md). To transfer logs, you will use the [Fluent Bit plugin for {{ cloud-logging-full-name }}](https://github.com/yandex-cloud/fluent-bit-plugin-yandex).
 
 To set up log transfer:
 
@@ -348,7 +348,7 @@ To set up log transfer:
 
 - API {#api}
 
-    To view log group records, use the [LogReadingService/Read](../../logging/api-ref/grpc/LogReading/read.md) gRPC API call.
+    To view log group records, use the [LogReadingService/Read](../../logging/migration-to-monium.md) gRPC API call.
 
 {% endlist %}
 
@@ -597,4 +597,4 @@ To set up log transfer:
 If you no longer need the resources you created, delete them:
 
 1. [Delete the VM](../../compute/operations/vm-control/vm-delete.md).
-1. [Delete the log group](../../logging/operations/delete-group.md).
+1. [Delete the log group](../../logging/migration-to-monium.md).

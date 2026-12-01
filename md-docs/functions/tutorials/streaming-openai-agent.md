@@ -84,7 +84,7 @@ AI-агент — это программный помощник на базе �
 * Плата за генерацию текста ([тарифы Yandex AI Studio](https://aistudio.yandex.ru/docs/ru/ai-studio/pricing)).
 * Плата за количество вызовов функции, вычислительные ресурсы, выделенные для выполнения функции, и исходящий трафик ([тарифы Cloud Functions](../pricing.md)).
 * Плата за хранение секрета и операции с ним ([тарифы Yandex Lockbox](../../lockbox/pricing.md)).
-* Плата за получение и хранение логов ([тарифы Yandex Cloud Logging](../../logging/pricing.md)).
+* Плата за получение и хранение логов ([тарифы Yandex Cloud Logging](../../logging/migration-to-monium.md)).
 
 
 ## Настройте окружение {#setup-environment}
@@ -542,7 +542,7 @@ AI-агент — это программный помощник на базе �
 
              * В поле **Переменная окружения** укажите `API_KEY` и выберите созданный ранее секрет `api-key-secret`, его версию и ключ `api-key`.
 
-        * Если вы не хотите сохранять логи и [платить](../../logging/pricing.md) за использование сервиса [Cloud Logging](../../logging/index.md), отключите опцию **Запись логов**.
+        * Если вы не хотите сохранять логи и [платить](../../logging/migration-to-monium.md) за использование сервиса [Cloud Logging](../../logging/migration-to-monium.md), отключите опцию **Запись логов**.
 
      1. Нажмите **Сохранить изменения**.
 
@@ -738,4 +738,4 @@ AI-агент — это программный помощник на базе �
 1. [Удалите](../../api-gateway/operations/api-gw-delete.md) API-шлюз.
 1. [Удалите](../operations/function/function-delete.md) функцию.
 1. [Удалите](../../lockbox/operations/secret-delete.md) секрет.
-1. Если вы оставляли включенной опцию записи логов функции, [удалите](../../logging/operations/delete-group.md) лог-группу.
+1. Если вы оставляли включенной опцию записи логов функции, [удалите](../../logging/migration-to-monium.md) лог-группу.

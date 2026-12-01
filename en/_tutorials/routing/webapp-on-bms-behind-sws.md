@@ -46,7 +46,7 @@ The infrastructure support cost for deploying a web application on {{ baremetal-
 * Fee for renting {{ baremetal-name }} servers (see [{{ baremetal-full-name }} pricing](../../baremetal/pricing.md)).
 * Fee for using the L7 load balancer’s computing resources (see [{{ alb-full-name }} pricing](../../application-load-balancer/pricing.md)).
 * Fee for requests processed by security profile rules (see [{{ sws-full-name }} pricing](../../smartwebsecurity/pricing.md)).
-* If using a [log group](../../logging/concepts/log-group.md) for load balancer logging, fee for data logging and storage (see [{{ cloud-logging-full-name }} pricing](../../logging/pricing.md)).
+* If using a [log group](../../logging/migration-to-monium.md) for load balancer logging, fee for data logging and storage (see [{{ cloud-logging-full-name }} pricing](../../logging/migration-to-monium.md)).
 
 {% include [bms-vpc-private-over-cic-free-traffic](../../_includes/baremetal/bms-vpc-private-over-cic-free-traffic.md) %}
 
@@ -544,7 +544,7 @@ After you create the {{ vpc-name }} and {{ baremetal-name }} infrastructure comp
   1. In the **{{ ui-key.yacloud.mdb.forms.label_network }}** field, select `sample-network`.
   1. In the **{{ ui-key.yacloud.mdb.forms.field_security-group }}** field, select `{{ ui-key.yacloud.component.security-group-field.label_sg-from-list }}` and then the `alb-sg` security group from the list that opens.
   1. Under **{{ ui-key.yacloud.alb.section_allocation-settings }}**, leave only the `{{ region-id }}-a` and `{{ region-id }}-b` availability zones with the `vpc-subnet-a` and `vpc-subnet-b` subnets, respectively.
-  1. If you do not want load balancer logs saved to a [log group](../../logging/concepts/log-group.md), disable **{{ ui-key.yacloud.alb.label_log-requests }}**.
+  1. If you do not want load balancer logs saved to a [log group](../../logging/migration-to-monium.md), disable **{{ ui-key.yacloud.alb.label_log-requests }}**.
   1. In the **{{ ui-key.yacloud.alb.label_listeners }}** section, click **{{ ui-key.yacloud.alb.button_add-listener }}** and do the following in the form that opens:
 
       1. In the **{{ ui-key.yacloud.common.name }}** field, enter a name for the [listener](../../application-load-balancer/concepts/application-load-balancer.md#listener): `alb-bms-listener`.
@@ -664,7 +664,7 @@ To stop paying for the resources you created:
 1. [Delete](../../application-load-balancer/operations/application-load-balancer-delete.md) the L7 load balancer; then delete the [HTTP router](../../application-load-balancer/operations/http-router-delete.md), [backend group](../../application-load-balancer/operations/backend-group-delete.md), and the load balancer's [target group](../../application-load-balancer/operations/target-group-delete.md) one by one.
 1. [Delete](../../smartwebsecurity/operations/profile-delete.md) the {{ sws-name }} profile; then delete the [WAF profile](../../smartwebsecurity/operations/waf-profile-delete.md) and [ARL profile](../../smartwebsecurity/operations/arl-profile-delete.md).
 1. You cannot delete {{ baremetal-name }} servers. Instead, [cancel](../../baremetal/operations/servers/server-lease-cancel.md) the renewal of their rent.
-1. If the L7 load balancer logging feature was left on, [delete](../../logging/operations/delete-group.md) the log group.
+1. If the L7 load balancer logging feature was left on, [delete](../../logging/migration-to-monium.md) the log group.
 1. Optionally, delete the [security groups](../../vpc/operations/security-group-delete.md), [subnets](../../vpc/operations/subnet-delete.md), and [cloud network](../../vpc/operations/network-delete.md) one by one.
 1. Delete the private connection if you no longer need it:
 

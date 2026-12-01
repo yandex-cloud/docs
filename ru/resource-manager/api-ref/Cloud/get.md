@@ -11,7 +11,8 @@ apiPlayground:
             **string**
             Required field. ID of the Cloud resource to return.
             To get the cloud ID, use a [CloudService.List](/docs/resource-manager/api-ref/Cloud/list#List) request.
-            The maximum string length in characters is 50.
+            The maximum string length in characters is 50. Value must match the regular expression ` [a-z][-_0-9a-zA-Z.]* `.
+          pattern: '[a-z][-_0-9a-zA-Z.]*'
           type: string
       required:
         - cloudId
@@ -45,7 +46,7 @@ GET https://resource-manager.{{ api-host }}/resource-manager/v1/clouds/{cloudId}
 Required field. ID of the Cloud resource to return.
 To get the cloud ID, use a [CloudService.List](/docs/resource-manager/api-ref/Cloud/list#List) request.
 
-The maximum string length in characters is 50. ||
+The maximum string length in characters is 50. Value must match the regular expression ` [a-z][-_0-9a-zA-Z.]* `. ||
 |#
 
 ## Response {#yandex.cloud.resourcemanager.v1.Cloud}

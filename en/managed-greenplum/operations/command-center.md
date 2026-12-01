@@ -22,7 +22,7 @@ For more information about the statistics you can get using the Command Center, 
 
 {% note info %}
 
-The {{ mgp-name }} command center only allows you to perform basic operational analysis of sessions and queries. If your task requires in-depth strategic research and advanced analysis tools, use [log export to {{ cloud-logging-full-name }}](./mgp-to-cloud-logging.md). {{ cloud-logging-name }} allows you to [visualize logs in {{ grafana-name }}](../../logging/tutorials/grafana-logs-plugin.md) and [process them using {{ yds-short-name }} and {{ yq-name }}](../../logging/tutorials/cloud-logging.md).
+The {{ mgp-name }} command center only allows you to perform basic operational analysis of sessions and queries. If your task requires in-depth strategic research and advanced analysis tools, use [log export to {{ cloud-logging-full-name }}](./mgp-to-cloud-logging.md). {{ cloud-logging-name }} allows you to [visualize logs in {{ grafana-name }}](../../logging/migration-to-monium.md) and [process them using {{ yds-short-name }} and {{ yq-name }}](../../logging/migration-to-monium.md).
 
 {% endnote %}
 
@@ -109,7 +109,7 @@ The query text may include special characters:
 
 > For example, to find the `DELETE FROM orders WHERE order_id IN (SELECT order_id FROM orders WHERE order_id = 1 LIMIT 1);` query, enter `DELETE FROM orders%order_id = 1`.
 
-Multi-line query and positional parameter (e.g., `$1`) search is not supported. To perform such a search, [export logs via {{ cloud-logging-full-name }}](../../logging/operations/export-logs.md) and find the queries you need manually.
+Multi-line query and positional parameter (e.g., `$1`) search is not supported. To perform such a search, [export logs via {{ cloud-logging-full-name }}](../../logging/migration-to-monium.md) and find the queries you need manually.
 
 
 ## Aborting the current session {#terminate-session}

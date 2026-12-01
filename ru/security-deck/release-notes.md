@@ -9,6 +9,14 @@ alternate:
 
 # История изменений в {{ sd-full-name }}
 
+## Октябрь–ноябрь 2026 {#october-november-2026}
+
+* В модуле [{{ kspm-name }}](./concepts/kspm.md):
+  * реализован новый [набор правил](./concepts/standard-compliance/kspm-rbac-rules.md) для контроля корректности настройки ролей доступа (Role-Based Access Control) в кластерах {{ k8s }};
+  * появилась поддержка [внешних политик Kyverno](./tutorials/kspm-external-kyverno-policies.md), которые можно использовать вместе с правилами контроля безопасности модуля.
+* В модуле [{{ cspm-name }}](./concepts/cspm.md) обновился интерфейс, в котором можно [отслеживать](./operations/cspm/use-cspm.md) алерты, правила с нарушениями и ошибки модуля, а также [запускать](./operations/cspm/check-environment.md) проверку окружения и [скачивать](./operations/cspm/work-with-results.md) отчеты с результатами проверок.
+* [Регулярные сканирования](./concepts/dspm.md#scanning) в модуле [{{ dspm-name }}](./concepts/dspm.md) теперь доступны только в режиме [просмотра](./operations/dspm/work-with-results.md#view) результатов сканирования и [скачивания](./operations/dspm/work-with-results.md#download) отчетов о сканировании.
+
 ## Сентябрь 2026 {#september-2026}
 
 * Запущен модуль [{{ access-analyzer-name}}](./concepts/access-analyzer.md), с помощью которого можно провести анализ прав доступа пользователей и сервисных аккаунтов. Модуль находится на стадии [Preview](../overview/concepts/launch-stages.md).
@@ -26,9 +34,7 @@ alternate:
 
 ## Август 2026 {#august-2026}
 
-* В модуле [{{ cspm-name }}](./concepts/cspm.md):
-  * Появился собственный интерфейс, в котором можно [отслеживать](./operations/cspm/use-cspm.md) алерты, правила с нарушениями, ошибки модуля, [запустить](./operations/cspm/check-environment.md) проверку окружения и [посмотреть](./operations/cspm/work-with-results.md#view) и [скачать](./operations/cspm/work-with-results.md#download) историю таких проверок.
-  * Обновился список правил проверки инфраструктуры на соответствие стандартам безопасности. Новые правила регламентируют [информирование](./rules-reference/cspm.md#leaked-secrets-detection) администратора о компрометации секретов облака, наличие [политик безопасности](./rules-reference/cspm.md#cis) кластеров Kubernetes, [реагирование](./rules-reference/cspm.md#audit-trails-reactions) на события безопасности.
+* В модуле [{{ cspm-name }}](./concepts/cspm.md) обновился список правил проверки инфраструктуры на соответствие стандартам безопасности. Новые правила регламентируют [информирование](./rules-reference/cspm.md#leaked-secrets-detection) администратора о компрометации секретов облака, наличие [политик безопасности](./rules-reference/cspm.md#cis) кластеров Kubernetes, [реагирование](./rules-reference/cspm.md#audit-trails-reactions) на события безопасности.
 * В модуле [{{ kspm-name }}](./concepts/kspm.md) реализованы [правила инвентаризации](./concepts/standard-compliance/inventory-k8s-rules.md), с помощью которых можно собрать информацию и выполнить аудит операционной системы рабочих узлов Kubernetes.
 * В модуле [{{ vuln-man-name }}](./concepts/vulnerability-management.md) реализована настройка, позволяющая сканировать только [актуальные версии образов](./operations/vulnerability-management/enable-vulnerability-management.md).
 * Модуль [{{ dspm-name }}](./concepts/dspm.md) интегрировался с сервисом {{ objstorage-full-name }}. Бакеты теперь можно [сканировать](../storage/operations/buckets/sensitive-data-search.md) в интерфейсе {{ objstorage-name }}, [просматривать](../storage/operations/buckets/sensitive-data-search.md#view) результаты сканирований и [скачивать](../storage/operations/buckets/sensitive-data-search.md#download) их.

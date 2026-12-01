@@ -1,4 +1,4 @@
-[Документация Yandex Cloud](../../index.md) > [Terraform в Yandex Cloud](../index.md) > Справочник Terraform > Ресурсы (англ.) > Managed Service for PostgreSQL > Resources > mdb_sharded_postgresql_cluster
+[Документация Yandex Cloud](../../index.md) > [Terraform в Yandex Cloud](../index.md) > Справочник Terraform > Ресурсы (англ.) > Managed Service for SPQR > Resources > mdb_sharded_postgresql_cluster
 
 # yandex_mdb_sharded_postgresql_cluster (Resource)
 

@@ -13,7 +13,8 @@ alternate:
 Вы можете:
 
 * [Получить FQDN балансировщика](#fqdn).
-* [Включить или отключить балансировщик](#enable-balancer).
+* [Включить или изменить настройки балансировщика](#enable-or-change-settings-of-balancer).
+* [Изменить настройки балансировщика](#change-settings).
 
 ## Получить FQDN балансировщика {#fqdn}
 
@@ -27,7 +28,7 @@ alternate:
 
 {% endlist %}
 
-## Включить балансировщик {#enable-balancer}
+## Включить или изменить настройки балансировщика {#enable-or-change-settings-of-balancer}
 
 {% list tabs group=instructions %}
 
@@ -35,11 +36,11 @@ alternate:
 
   1. [Перейдите]({{ link-console-main }}/link/managed-postgresql) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-postgresql }}**.
   1. Выберите кластер и нажмите кнопку ![image](../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.mdb.clusters.button_action-edit }}** на панели сверху.
-  1. В блоке **DB Proxy** включите опцию **Балансировка DB Proxy** и укажите параметры балансировки по репликам в блоке **Настройки портов**:
+  1. В блоке **{{ ui-key.yacloud.postgresql.title_db-proxy-section_dbpRx1 }}** включите опцию **{{ ui-key.yacloud.postgresql.field_db-proxy-enabled_dbpRx3 }}** и укажите параметры балансировки по репликам:
 
       {% include [lb-settings](../../_includes/mdb/mpg/load-balancer-settings.md) %}
 
-  Если балансировщик вам больше не нужен, таким же образом отключите опцию **Балансировка DB Proxy**.
+  Если балансировщик вам больше не нужен, таким же образом отключите опцию **{{ ui-key.yacloud.postgresql.field_db-proxy-enabled_dbpRx3 }}**.
 
 {% endlist %}
 

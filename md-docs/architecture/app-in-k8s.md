@@ -217,7 +217,7 @@ Application Load Balancer интегрирован с сервисом [Yandex C
 * плата за использование [публичных IP-адресов](../vpc/concepts/address.md#public-addresses) и [NAT-шлюза](../vpc/concepts/gateways.md) ([тарифы Yandex Virtual Private Cloud](../vpc/pricing.md));
 * плата за постоянно запущенный кластер Managed Service for PostgreSQL ([тарифы Managed Service for PostgreSQL](../managed-postgresql/pricing.md));
 * плата за использование [публичной DNS-зоны](../dns/concepts/dns-zone.md#public-zones) и публичные DNS-запросы ([тарифы Yandex Cloud DNS](../dns/pricing.md));
-* плата за запись и хранение логов в [лог-группе](../logging/concepts/log-group.md) ([тарифы Yandex Cloud Logging](../logging/pricing.md)).
+* плата за запись и хранение логов в [лог-группе](../logging/migration-to-monium.md) ([тарифы Yandex Cloud Logging](../logging/migration-to-monium.md)).
  
 ## Создайте инфраструктуру {#deploy}
 

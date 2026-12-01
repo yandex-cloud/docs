@@ -2,7 +2,7 @@
 
 # Передача логов кластера Apache Hive™ Metastore в Yandex Cloud Logging
 
-Вы можете настроить регулярный сбор логов о работе кластера Apache Hive™ Metastore. Логи поставляются в [лог-группу](../../../logging/concepts/log-group.md) в сервисе Yandex Cloud Logging. Можно выбрать лог-группу одного из двух типов:
+Вы можете настроить регулярный сбор логов о работе кластера Apache Hive™ Metastore. Логи поставляются в [лог-группу](../../../logging/migration-to-monium.md) в сервисе Yandex Cloud Logging. Можно выбрать лог-группу одного из двух типов:
 
 * лог-группа, которая используется по умолчанию в каталоге кластера;
 * пользовательская лог-группа.
@@ -253,15 +253,15 @@
 
    - API {#api}
 
-      Чтобы посмотреть записи в лог-группе, воспользуйтесь вызовом gRPC API [LogReadingService.Read](../../../logging/api-ref/grpc/LogReading/read.md).
+      Чтобы посмотреть записи в лог-группе, воспользуйтесь вызовом gRPC API [LogReadingService.Read](../../../logging/migration-to-monium.md).
 
    {% endlist %}
 
-   Подробнее читайте в разделе [Чтение записей](../../../logging/operations/read-logs.md).
+   Подробнее читайте в разделе [Миграция с Cloud Logging на Monium](../../../logging/migration-to-monium.md).
 
 ## Передача данных в пользовательскую лог-группу {#custom}
 
-1. [Создайте лог-группу](../../../logging/operations/create-group.md) `metastore-log-group`.
+1. [Создайте лог-группу](../../../logging/migration-to-monium.md) `metastore-log-group`.
 1. Создайте кластер Apache Hive™ Metastore:
 
    {% list tabs group=instructions %}
@@ -499,10 +499,10 @@
 
    - API {#api}
 
-      Чтобы посмотреть записи в лог-группе, воспользуйтесь вызовом gRPC API [LogReadingService.Read](../../../logging/api-ref/grpc/LogReading/read.md).
+      Чтобы посмотреть записи в лог-группе, воспользуйтесь вызовом gRPC API [LogReadingService.Read](../../../logging/migration-to-monium.md).
 
    {% endlist %}
 
-   Подробнее читайте в разделе [Чтение записей](../../../logging/operations/read-logs.md).
+   Подробнее читайте в разделе [Миграция с Cloud Logging на Monium](../../../logging/migration-to-monium.md).
 
 _Apache® и [Apache Hive™](https://hive.apache.org/) являются зарегистрированными товарными знаками или товарными знаками Apache Software Foundation в США и/или других странах._

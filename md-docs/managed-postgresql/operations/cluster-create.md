@@ -239,8 +239,8 @@ Managed Service for PostgreSQL резервирует 15 подключений 
 
      Укажите параметры балансировки по репликам в блоке **Настройки портов**:
 
-     * **Лаг** — максимальное отставание реплик, в секундах. При превышении этого отставания реплика не попадет в балансировку.
-     * **Политика балансировки** — способ распределения запросов по репликам кластера. Подробнее читайте в разделе [Политики балансировки](../concepts/load-balancer.md#balancing-policies).
+     * **Лаг** — максимальное отставание реплик, в секундах. При превышении этого отставания реплика не попадет в балансировку. Указывается только для портов, отправляющих запросы репликам с ролями `allReplicasLag` и `cascadeReplicas`.
+     * **Политика балансировки** — способ распределения запросов по репликам кластера. Указывается для каждого открытого порта отдельно. Подробнее о политиках балансировки читайте в [соответствующем разделе](../concepts/load-balancer.md#balancing-policies).
 
 
   
@@ -273,8 +273,6 @@ Managed Service for PostgreSQL резервирует 15 подключений 
      
      
      
-     
-     - **Доступ из Serverless** — включите эту опцию, чтобы разрешить доступ к кластеру из сервиса [Yandex Cloud Functions](../../functions/concepts/index.md). Подробнее о настройке доступа читайте в документации [Cloud Functions](../../functions/operations/database-connection.md).
      
      
      
@@ -438,8 +436,6 @@ Managed Service for PostgreSQL резервирует 15 подключений 
 
      
      Чтобы зашифровать диск [пользовательским ключом KMS](../../kms/concepts/key.md), передайте параметр `--disk-encryption-key-id <идентификатор_ключа_KMS>`. Подробнее о шифровании дисков в разделе [Хранилище](../concepts/storage.md#disk-encryption).
-
-     Чтобы разрешить доступ к кластеру из сервиса [Yandex Cloud Functions](../../functions/index.md), передайте параметр `--serverless-access`. Подробнее о настройке доступа в документации [Cloud Functions](../../functions/operations/database-connection.md).
 
 
 
@@ -783,8 +779,7 @@ Managed Service for PostgreSQL резервирует 15 подключений 
          },
          "access": {
            "dataLens": <разрешить_доступ_из_DataLens>,
-           "webSql": <разрешить_доступ_из_WebSQL>,
-           "serverless": <разрешить_доступ_из_Cloud_Functions>
+           "webSql": <разрешить_доступ_из_WebSQL>
          },
          "performanceDiagnostics": {
            "enabled": <активировать_сбор_статистики>,
@@ -885,7 +880,6 @@ Managed Service for PostgreSQL резервирует 15 подключений 
 
          * `dataLens` — [Yandex DataLens](../../datalens/index.md);
          * `webSql` — [Yandex WebSQL](../../websql/index.md);
-         * `serverless` — [Yandex Cloud Functions](../../functions/index.md);
 
          Возможные значения настроек: `true` или `false`.
 
@@ -1017,8 +1011,7 @@ Managed Service for PostgreSQL резервирует 15 подключений 
          },
          "access": {
            "data_lens": <разрешить_доступ_из_DataLens>,
-           "web_sql": <разрешить_доступ_из_WebSQL>,
-           "serverless": <разрешить_доступ_из_Cloud_Functions>
+           "web_sql": <разрешить_доступ_из_WebSQL>
          },
          "performance_diagnostics": {
            "enabled": <активировать_сбор_статистики>,
@@ -1119,7 +1112,6 @@ Managed Service for PostgreSQL резервирует 15 подключений 
 
          * `data_lens` — [Yandex DataLens](../../datalens/index.md);
          * `web_sql` — [Yandex WebSQL](../../websql/index.md);
-         * `serverless` — [Yandex Cloud Functions](../../functions/index.md);
 
          Возможные значения настроек: `true` или `false`.
 

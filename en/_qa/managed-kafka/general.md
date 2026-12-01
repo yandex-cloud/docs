@@ -158,11 +158,11 @@ You can monitor the reading process using these two methods:
 
 #### How do I track message loss in an {{ KF }} topic? {#lost-messages}
 
-If a topic uses the `Delete` log cleanup policy with a short segment lifetime, messages may be deleted before the [consumer group](../../managed-kafka/concepts/producers-consumers.md#consumer-groups) reads them. You can monitor message loss using {{ mkf-name }} [metrics](../../managed-kafka/metrics.md) delivered to [{{ monitoring-name }}](../../monitoring/concepts/index.md).
+If a topic uses the `Delete` log cleanup policy with a short segment lifetime, messages may be deleted before the [consumer group](../../managed-kafka/concepts/producers-consumers.md#consumer-groups) reads them. You can monitor message loss using {{ mkf-name }} [metrics](../../managed-kafka/metrics.md) delivered to [{{ monitoring-name }}](../../monium/overview.md).
 
 To monitor message loss:
 
-1. Use [{{ monitoring-full-name }}]({{ link-monitoring }}) to [plot](../../monitoring/operations/metric/metric-explorer.md#add-graph) the `kafka_group_topic_partition_offset` and `kafka_log_Log_LogStartOffset` metrics on the same chart:
+1. Use [{{ monitoring-full-name }}]({{ link-monitoring }}) to [plot](../../monium/metrics/metric-explorer.md#add-graph) the `kafka_group_topic_partition_offset` and `kafka_log_Log_LogStartOffset` metrics on the same chart:
    * For `kafka_group_topic_partition_offset`, specify these labels:
        * `service = managed-kafka`
        * `name = kafka_group_topic_partition_offset`

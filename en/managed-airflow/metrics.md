@@ -9,7 +9,7 @@ alternate:
 
 # {{ monitoring-full-name }} metric reference
 
-This section describes {{ maf-name }} metrics exported to [{{ monitoring-name }}](../monitoring/index.yaml).
+This section describes {{ maf-name }} metrics exported to [{{ monitoring-name }}](../monium/index.yaml).
 
 {% include [managed-airflow](../_includes/monitoring/metrics-ref/managed-airflow.md) %}
 

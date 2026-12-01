@@ -29,7 +29,6 @@ alternate:
 * [{{ data-transfer-full-name }}](data-transfer-ref.md)
 * [{{ dns-full-name }}](dns-ref.md)
 * [{{ iam-full-name }}](iam-ref.md)
-* [{{ iot-full-name }}](iot-core-ref.md)
 * [{{ kms-full-name }}](kms-ref.md)
 * [{{ lockbox-full-name }}](lockbox-ref.md)
 * [{{ maf-full-name }}](managed-airflow-ref.md)

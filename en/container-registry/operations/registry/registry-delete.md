@@ -15,8 +15,6 @@ You can only delete an empty [registry](../../concepts/registry.md). Make sure t
 
 {% endnote %}
 
-{% include [registry-get-id-name](../../../_includes/iot-core/registry-get-id-name.md) %}
-
 {% list tabs group=instructions %}
 
 - Management console {#console}

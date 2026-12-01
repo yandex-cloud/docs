@@ -1,7 +1,7 @@
 # Transferring logs from {{ coi }} to {{ cloud-logging-full-name }}
 
 
-The [Fluent Bit](https://fluentbit.io/) logging processor allows you to transfer logs from [VMs](../../compute/concepts/vm.md) created from a {{ coi }} to [{{ cloud-logging-full-name }}](../../logging/). To transfer logs, you will use the [Fluent Bit plugin for {{ cloud-logging-full-name }}](https://github.com/yandex-cloud/fluent-bit-plugin-yandex).
+The [Fluent Bit](https://fluentbit.io/) logging processor allows you to transfer logs from [VMs](../../compute/concepts/vm.md) created from a {{ coi }} to [{{ cloud-logging-full-name }}](../../logging/migration-to-monium.md). To transfer logs, you will use the [Fluent Bit plugin for {{ cloud-logging-full-name }}](https://github.com/yandex-cloud/fluent-bit-plugin-yandex).
 
 To configure log transfer from a VM created from a {{ coi }}:
 1. [Create a log-generating application](#generate-logs).
@@ -129,7 +129,7 @@ if __name__ == '__main__':
 
    Specify the following fields:
    * `image`: Docker image URL. To find it out, in the [management console]({{ link-console-main }}), go to the **{{ ui-key.yacloud.cr.image.section_overview }}** page and copy the value of the **{{ ui-key.yacloud.cr.image.label_tag }}** field.
-   * `YC_GROUP_ID`: ID of the `default` [log group](../../logging/concepts/log-group.md).
+   * `YC_GROUP_ID`: ID of the `default` [log group](../../logging/migration-to-monium.md).
 
    In the `fluentbit` section, the `image` field shows the current image of the Fluent Bit agent container. For a list of all available images, follow [this link](https://github.com/yandex-cloud/fluent-bit-plugin-yandex/releases).
 
@@ -279,7 +279,7 @@ yc compute instance create \
 
 - API {#api}
 
-  You can view the log group entries using the [LogReadingService/Read](../../logging/api-ref/grpc/LogReading/read.md) gRPC API call.
+  You can view the log group entries using the [LogReadingService/Read](../../logging/migration-to-monium.md) gRPC API call.
 
 {% endlist %}
 
@@ -290,4 +290,4 @@ If you no longer need the resources you created, delete them:
 1. [Delete the Docker image](../../container-registry/operations/docker-image/docker-image-delete.md).
 1. [Delete the registry](../../container-registry/operations/registry/registry-delete.md).
 1. [Delete the VM](../../compute/operations/vm-control/vm-delete.md).
-1. [Delete the log group](../../logging/operations/delete-group.md).
+1. [Delete the log group](../../logging/migration-to-monium.md).

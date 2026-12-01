@@ -51,7 +51,7 @@ Deadline for sending notifications:
 
 ## Monitoring the status of certificates {#monitoring}
 
-You can set up metrics and alerts for certificate monitoring. You can see metric charts on the service [dashboard](../../monitoring/concepts/visualization/dashboard.md), which is created automatically.
+You can set up metrics and alerts for certificate monitoring. You can see metric charts on the service [dashboard](../../monium/concepts/visualization/dashboard.md), which is created automatically.
 
 List of certificate metrics:
 * `certificate.days_until_expiration`: Shows the real number of days until a certificate's expiration date.

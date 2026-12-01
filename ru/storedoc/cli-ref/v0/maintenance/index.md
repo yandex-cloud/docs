@@ -15,15 +15,9 @@ Manage maintenances.
 
 Syntax:
 
-`yc managed-mongodb v0 maintenance <group|command>`
+`yc managed-mongodb v0 maintenance <group>`
 
 #### Command Tree
-
-- [yc managed-mongodb v0 maintenance get](get.md) — Show the specified maintenance.
-
-- [yc managed-mongodb v0 maintenance list](list.md) — List maintenances.
-
-- [yc managed-mongodb v0 maintenance reschedule](reschedule.md) — Reschedule the specified maintenance.
 
 - [yc managed-mongodb v0 maintenance change-freeze](change-freeze/index.md) — Manage change freezes.
 

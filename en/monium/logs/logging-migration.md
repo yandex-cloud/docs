@@ -12,7 +12,7 @@ alternate:
 
 {% include [migration-comparison](../../_pricing_examples/monium/migration-comparison.md) %}
 
-All prices are shown in the [{{ cloud-logging-name }}](../../logging/pricing.md#prices) and [{{ monium-name }} pricing policies](../pricing.md#prices).
+For the cost of using {{ monium-name }}, see the [pricing policy](../pricing.md#prices).
 
 ## Testing {{ monium-name }} without migration {#preview}
 

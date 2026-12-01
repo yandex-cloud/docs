@@ -132,10 +132,6 @@ curl https://api.cloud.yandex.net/endpoints
    "address": "backup.api.cloud.yandex.net:443"
   },
   {
-   "id": "clouddesktops",
-   "address": "clouddesktops.api.cloud.yandex.net:443"
-  },
-  {
    "id": "cloudrouter",
    "address": "cloudrouter.api.cloud.yandex.net:443"
   },

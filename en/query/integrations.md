@@ -29,9 +29,8 @@ This section covers the basics of {{ yq-full-name }} integration with {{ yandex-
 | Data source | Read | Write | Description |
 | --- | :---: | :---: | --- |
 | [{{ yds-full-name }}](../data-streams/quickstart/index.md) | ![yes](../_assets/common/yes.svg) | ![yes](../_assets/common/yes.svg) | [Description](./sources-and-sinks/data-streams-binding.md) |
-| [{{ monitoring-name }}](../monitoring/quickstart.md) | ![no](../_assets/common/no.svg) |  ![yes](../_assets/common/yes.svg) | [Description](./sources-and-sinks/monitoring.md) |
-| [{{ cloud-logging-full-name }}](../logging/quickstart.md) | Via [{{ yds-full-name }}](../data-streams/quickstart/index.md) |  ![no](../_assets/common/no.svg) | [Description](./tutorials/cloud-logging.md)|
-| [{{ iot-full-name }}](../iot-core/quickstart.md) | Via [{{ yds-full-name }}](../data-streams/quickstart/index.md) |  ![no](../_assets/common/no.svg) |  |
+| [{{ monitoring-name }}](../monium/quickstart.md) | ![no](../_assets/common/no.svg) |  ![yes](../_assets/common/yes.svg) | [Description](./sources-and-sinks/monitoring.md) |
+| [{{ cloud-logging-full-name }}](../logging/migration-to-monium.md) | Via [{{ yds-full-name }}](../data-streams/quickstart/index.md) |  ![no](../_assets/common/no.svg) | [Description](./tutorials/cloud-logging.md)|
 | [{{ at-full-name }}](../audit-trails/quickstart.md) | Via [{{ yds-full-name }}](../data-streams/quickstart/index.md) |  ![no](../_assets/common/no.svg) | [Description](./tutorials/audit-trails.md) |
 
 

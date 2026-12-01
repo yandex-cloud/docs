@@ -158,7 +158,7 @@ Use `ResourceQuota` together with `LimitRange`: `ResourceQuota` limits the total
 
 ## Monitoring and escalation {#monitoring-escalation}
 
-[Monitoring](../../monitoring/concepts/index.md) and [alerts](../../monitoring/concepts/alerting/alert.md) are key tools for ensuring fault tolerance.
+[Monitoring](../../monium/overview.md) and [alerts](../../monium/concepts/alerting/alert.md) are key tools for ensuring fault tolerance.
 
-* [Set up metric monitoring](../operations/kubernetes-cluster/kubernetes-cluster-get-stats.md) and [create alerts](../../monitoring/operations/alert/create-alert.md) to track the status of your master, nodes, pods, and persistent volumes.
-* Configure [escalation](../../monitoring/concepts/alerting/escalations.md) policies for alerts.
+* [Set up metric monitoring](../operations/kubernetes-cluster/kubernetes-cluster-get-stats.md) and [create alerts](../../monium/operations/alert/create-alert.md) to track the status of your master, nodes, pods, and persistent volumes.
+* Configure [escalation](../../monium/concepts/alerting/escalations.md) policies for alerts.

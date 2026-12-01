@@ -15,7 +15,7 @@
 
 {% note tip %}
 
-You can [create](../../monitoring/operations/dashboard/create.md) an empty dashboard and then add the charts to it.
+You can [create](../../monium/operations/dashboard/create.md) an empty dashboard and then add the charts to it.
 
 {% endnote %}
 

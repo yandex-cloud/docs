@@ -24,7 +24,6 @@
 
 ## ETL на Serverless {#etl}
 
-* [Запись данных с устройства в базу данных](data-recording.md)
 * [Запись логов балансировщика в PostgreSQL](logging.md)
 * [Загрузка данных из Яндекс Директ в витрину Yandex Managed Service for ClickHouse® с использованием Yandex Cloud Functions, Yandex Object Storage и Yandex Data Transfer](data-transfer-direct-to-mch.md)
 * [Передача событий Yandex Cloud Postbox в Yandex Data Streams и их анализ с помощью Yandex DataLens](events-from-postbox-to-yds.md)
@@ -45,12 +44,6 @@
 * [Настройка CI/CD с SourceCraft](ci-cd-sourcecraft-functions.md)
 * [Настройка CI/CD с GitHub](ci-cd-github-functions.md)
 * [Разработка функций в Functions Framework и их развертывание в Yandex Serverless Containers](functions-framework-to-container.md)
-
-## Интернет вещей {#iot}
-
-* [Мониторинг состояния географически распределенных устройств](datalens.md)
-* [Мониторинг показаний датчиков и уведомления о событиях](monitoring.md)
-* [Эмуляция множества IoT-устройств](iot-emulation.md)
 
 ## Интеграция с сервисами Яндекса и Yandex Cloud {#integrations}
 

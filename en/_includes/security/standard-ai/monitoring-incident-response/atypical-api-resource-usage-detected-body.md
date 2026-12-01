@@ -16,7 +16,7 @@ For each rule, the following are recorded: exact metric or event, resource label
 
 **Implementation**
 
-{{ monitoring-full-name }} allows you to build queries and alerts based on available metrics; an [alert](../../../../monitoring/concepts/alerting/alert.md) evaluates the condition and sends a notification but does not stop the payload by itself. [{{ billing-name }} budgets](../../../../billing/operations/budgets.md) can supplement cost control but do not show the number and nature of model calls.
+{{ monitoring-full-name }} allows you to build queries and alerts based on available metrics; an [alert](../../../../monium/concepts/alerting/alert.md) evaluates the condition and sends a notification but does not stop the payload by itself. [{{ billing-name }} budgets](../../../../billing/operations/budgets.md) can supplement cost control but do not show the number and nature of model calls.
 
 {{ ycdr-full-name }} is at the Preview stage; you can access the section in {{ sd-name }} after your request for access is approved. You can use the service as an additional source provided there is access, a separate collector is deployed for the cloud, and the required signal is actually coming in via the documented TLS path. For conditions and architecture, see [this {{ ycdr-name }} guide](../../../../ycdr/concepts/index.md).
 

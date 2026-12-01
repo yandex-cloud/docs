@@ -6,7 +6,7 @@ alternate:
 ---
 # Setting up L7 load balancer logging
 
-You can send [L7 load balancer](../concepts/application-load-balancer.md) [logs](../concepts/monitoring.md#logging) to [{{ cloud-logging-full-name }}](../../logging/).
+You can send [L7 load balancer](../concepts/application-load-balancer.md) [logs](../concepts/monitoring.md#logging) to [{{ cloud-logging-full-name }}](../../logging/migration-to-monium.md).
 
 ## Enabling logging {#enable-logs}
 
@@ -20,7 +20,7 @@ You can send [L7 load balancer](../concepts/application-load-balancer.md) [logs]
   1. Under **{{ ui-key.yacloud.alb.section_logs-settings }}**:
      
      1. Enable **{{ ui-key.yacloud.alb.label_log-requests }}**.
-     1. Select the {{ cloud-logging-name }} [log group](../../logging/concepts/log-group.md) where you want to store load balancer logs.
+     1. Select the {{ cloud-logging-name }} [log group](../../logging/migration-to-monium.md) where you want to store load balancer logs.
      1. Click **{{ ui-key.yacloud.alb.button_add-discard-rule }}** and configure its [settings](../concepts/monitoring.md#discard-logs-rules):
         
         * **{{ ui-key.yacloud.alb.label_discard-http-codes }}**: Add HTTP status codes.
@@ -55,7 +55,7 @@ You can send [L7 load balancer](../concepts/application-load-balancer.md) [logs]
      Where:
      
      * `--enable`: Enable logging.
-     * `--log-group-id`: ID of the [log group](../../logging/concepts/log-group.md) that will store your load balancer logs.
+     * `--log-group-id`: ID of the [log group](../../logging/migration-to-monium.md) that will store your load balancer logs.
      * `--discard`: [Log discard rule](../concepts/monitoring.md#discard-logs-rules). Rule options:
        
        * `codes`: HTTP codes, HTTP code classes, or gRPC codes.
@@ -102,7 +102,7 @@ You can send [L7 load balancer](../concepts/application-load-balancer.md) [logs]
 
      Where `log_options` are the {{ cloud-logging-name }} [logging](../logs-ref.md) options:
      
-     * `log_group_id`: ID of the [log group](../../logging/concepts/log-group.md) that will store your load balancer logs.
+     * `log_group_id`: ID of the [log group](../../logging/migration-to-monium.md) that will store your load balancer logs.
      * `discard_rule`: [Log discard rule](../concepts/monitoring.md#discard-logs-rules):
        
        * `http_codes`: HTTP codes.
@@ -174,7 +174,7 @@ You can send [L7 load balancer](../concepts/application-load-balancer.md) [logs]
 
      Where:
      
-     * `--log-group-id`: ID of the [log group](../../logging/concepts/log-group.md) that will store your load balancer logs.
+     * `--log-group-id`: ID of the [log group](../../logging/migration-to-monium.md) that will store your load balancer logs.
      * `--discard`: [Log discard rule](../concepts/monitoring.md#discard-logs-rules). Rule options:
        
        * `codes`: HTTP codes, HTTP code classes, or gRPC codes.
@@ -221,7 +221,7 @@ You can send [L7 load balancer](../concepts/application-load-balancer.md) [logs]
 
      Where `log_options` are the {{ cloud-logging-name }} [logging](../logs-ref.md) options:
      
-     * `log_group_id`: ID of the [log group](../../logging/concepts/log-group.md) that will store your load balancer logs.
+     * `log_group_id`: ID of the [log group](../../logging/migration-to-monium.md) that will store your load balancer logs.
      * `discard_rule`: [Log discard rule](../concepts/monitoring.md#discard-logs-rules):
        
        * `http_codes`: HTTP codes.

@@ -246,7 +246,7 @@ There are several ways to monitor the [data redistribution process](../concepts/
 
 * If the cluster is [closed from load](../concepts/expand.md#setting-close-cluster) and [background data redistribution](../concepts/expand.md#setting-delay-redistribution) is disabled, you can only track progress using {{ yandex-cloud }} monitoring tools.
 
-    [Follow](monitoring.md#monitoring-cluster) the **Expansion progress** chart on the **{{ ui-key.yacloud.mdb.cluster.switch_monitoring }}** tab of the cluster management page or request the `gp_expand.*` [metrics](../metrics.md#managed-greenplum-expand-metrics) using [{{ monitoring-full-name }}](../../monitoring/concepts/index.md).
+    [Follow](monitoring.md#monitoring-cluster) the **Expansion progress** chart on the **{{ ui-key.yacloud.mdb.cluster.switch_monitoring }}** tab of the cluster management page or request the `gp_expand.*` [metrics](../metrics.md#managed-greenplum-expand-metrics) using [{{ monitoring-full-name }}](../../monium/overview.md).
 
 * If the cluster is not closed from load, you can also run SQL queries to the `gpexpand` data schema's objects.
 

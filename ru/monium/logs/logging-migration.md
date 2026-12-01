@@ -15,7 +15,7 @@ alternate:
 
 {% include [migration-comparison](../../_pricing_examples/monium/migration-comparison.md) %}
 
-Все цены приведены в правилах тарификации сервисов [{{ cloud-logging-name }}](../../logging/pricing.md#prices) и [{{ monium-name }}](../pricing.md#prices).
+Стоимость использования {{ monium-name }} приведена в [правилах тарификации](../pricing.md#prices).
 
 ## Тестирование {{ monium-name }} без миграции {#preview}
 

@@ -88,7 +88,7 @@ Disable cookies:
 
 Analyze access to your {{ yandex-cloud }} resources:
 
-1. [Analyze log records](../../logging/operations/read-logs.md) in {{ cloud-logging-name }}.
+1. [Analyze log records](../../logging/migration-to-monium.md) in {{ cloud-logging-name }}.
 1. [Search for events](../../audit-trails/tutorials/search-events-audit-logs/index.md) in a bucket or log group in {{ at-name }}.
 1. Make sure that all events, including those related to secret leaks, match your expectations.
 

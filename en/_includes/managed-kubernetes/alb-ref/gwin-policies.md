@@ -13,7 +13,7 @@ Additional features offered by {{ alb-name }}:
 * Request processing rate limit at virtual host level.
 * [Security profiles](../../../smartwebsecurity/concepts/profiles.md) and [WAF protection](../../../smartwebsecurity/concepts/waf.md).
 * [Security groups](../../../vpc/concepts/security-groups.md).
-* Integration with the {{ yandex-cloud }} services: [{{ certificate-manager-full-name }}](../../../certificate-manager/index.yaml) and [{{ cloud-logging-full-name }}](../../../logging/index.yaml).
+* Integration with the {{ yandex-cloud }} services: [{{ certificate-manager-full-name }}](../../../certificate-manager/index.yaml) and [{{ cloud-logging-full-name }}](../../../logging/migration-to-monium.md).
 
 These features are enabled by the policy mechanism. It also allows you to:
 

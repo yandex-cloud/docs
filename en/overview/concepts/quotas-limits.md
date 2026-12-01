@@ -80,11 +80,6 @@ For quotas available in {{ quota-manager-name }}, the tables include their IDs. 
 {% include [cdn-limits](../../_includes/cdn/limits.md) %}
 
 
-### {{ cloud-desktop-full-name }} {#cloud-desktop}
-
-{% include [limits](../../_includes/cloud-desktop/limits.md) %}
-
-
 ### {{ dns-full-name }} {#dns}
 
 {% include [limits](../../_includes/cloud-dns-limits.md) %}
@@ -178,11 +173,6 @@ For quotas available in {{ quota-manager-name }}, the tables include their IDs. 
 ### {{ iam-full-name }} {#iam}
 
 {% include [iam-limits.md](../../_includes/iam/iam-limits.md) %}
-
-
-### {{ iot-full-name }} {#iot}
-
-{% include [iot-limits.md](../../_includes/iot-limits.md) %}
 
 
 ### {{ kms-full-name }} {#kms}

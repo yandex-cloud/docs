@@ -1,6 +1,6 @@
 # Configuring Fluent Bit for {{ cloud-logging-name }}
 
-To set up the transfer of [pod](../../managed-kubernetes/concepts/index.md#pod) and [service](../../managed-kubernetes/concepts/index.md#service) logs, as well as [node](../../managed-kubernetes/concepts/index.md#node-group) system logs in [{{ managed-k8s-full-name }}](../../managed-kubernetes/) to [{{ cloud-logging-full-name }}](../../logging/):
+To set up the transfer of [pod](../../managed-kubernetes/concepts/index.md#pod) and [service](../../managed-kubernetes/concepts/index.md#service) logs, as well as [node](../../managed-kubernetes/concepts/index.md#node-group) system logs in [{{ managed-k8s-full-name }}](../../managed-kubernetes/) to [{{ cloud-logging-full-name }}](../../logging/migration-to-monium.md):
 1. [Install and configure Fluent Bit](#fluent-bit-install).
 1. [Check the result](#check-result).
 
@@ -12,7 +12,7 @@ If you no longer need the resources you created, [delete them](#clear-out).
 * {{ managed-k8s-name }} master (see [{{ managed-k8s-name }} pricing](../../managed-kubernetes/pricing.md)).
 * {{ managed-k8s-name }} cluster nodes: use of computing resources and storage (see [{{ compute-full-name }} pricing](../../compute/pricing.md)).
 * Public IP addresses for the {{ managed-k8s-name }} cluster's master and nodes with public access enabled (see [{{ vpc-full-name }} pricing](../../vpc/pricing.md#prices-public-ip)).
-* {{ cloud-logging-name }}: amount of written data and its retention time (see [{{ cloud-logging-name }} pricing](../../logging/pricing.md)).
+* {{ cloud-logging-name }}: amount of written data and its retention time (see [{{ cloud-logging-name }} pricing](../../logging/migration-to-monium.md)).
 
 
 ## Getting started {#before-you-begin}
@@ -35,7 +35,7 @@ Set up your infrastructure:
 
      {% endnote %}
 
-  1. Create a service account for {{ cloud-logging-name }} with the [logging.writer](../../logging/security/index.md#roles-list) and [monitoring.editor](../../monitoring/security/index.md#monitoring-editor) roles. It will be used to run Fluent Bit.
+  1. Create a service account for {{ cloud-logging-name }} with the [logging.writer](../../logging/migration-to-monium.md) and [monitoring.editor](../../iam/roles-reference.md#monitoring-editor) roles. It will be used to run Fluent Bit.
   1. [Create an authorized key](../../iam/operations/authentication/manage-access-keys.md#create-access-key) for the {{ cloud-logging-name }} service account and save it to a file named `key.json`.
   1. {% include [configure-sg-manual](../../_includes/managed-kubernetes/security-groups/configure-sg-manual-lvl3.md) %}
 
@@ -43,7 +43,7 @@ Set up your infrastructure:
 
   1. [Create a {{ managed-k8s-name }} cluster](../../managed-kubernetes/operations/kubernetes-cluster/kubernetes-cluster-create.md#kubernetes-cluster-create) and [node group](../../managed-kubernetes/operations/node-group/node-group-create.md). When creating a {{ managed-k8s-name }} cluster, specify the previously created service accounts for resources and nodes, as well as the security groups.
 
-  1. [Create a log group](../../logging/operations/create-group.md).
+  1. [Create a log group](../../logging/migration-to-monium.md).
 
 - {{ TF }} {#tf}
 
@@ -54,7 +54,7 @@ Set up your infrastructure:
      This file describes:
      * [Network](../../vpc/concepts/network.md#network).
      * [Subnet](../../vpc/concepts/network.md#subnet).
-     * {{ cloud-logging-name }} [log group](../../logging/concepts/log-group.md).
+     * {{ cloud-logging-name }} [log group](../../logging/migration-to-monium.md).
      * {{ managed-k8s-name }} cluster.
      * {{ managed-k8s-name }} node group.
      * [Service account](../../iam/concepts/users/service-accounts.md) for {{ managed-k8s-name }} resources and nodes.
@@ -99,7 +99,7 @@ Select the Fluent Bit installation option depending on what logs you want to col
 
 - Using {{ marketplace-full-name }} {#marketplace}
 
-  Install Fluent Bit by following [this guide](../../managed-kubernetes/operations/applications/fluentbit.md#marketplace-install). In the application settings, specify the ID of the log group you [created earlier](#before-you-begin). You can get the log group ID with the [list of log groups in the folder](../../logging/operations/list.md).
+  Install Fluent Bit by following [this guide](../../managed-kubernetes/operations/applications/fluentbit.md#marketplace-install). In the application settings, specify the ID of the log group you [created earlier](#before-you-begin). You can get the log group ID with the [list of log groups in the folder](../../logging/migration-to-monium.md).
 
 
 - Manually {#manual}
@@ -145,7 +145,7 @@ Select the Fluent Bit installation option depending on what logs you want to col
      ```
 
 
-     You can get the [log group](../../logging/concepts/log-group.md) ID with the [list of log groups in the folder](../../logging/operations/list.md), and the cluster ID, [with the list of clusters in the folder](../../managed-kubernetes/operations/kubernetes-cluster/kubernetes-cluster-list.md#list).
+     You can get the [log group](../../logging/migration-to-monium.md) ID with the [list of log groups in the folder](../../logging/migration-to-monium.md), and the cluster ID, [with the list of clusters in the folder](../../managed-kubernetes/operations/kubernetes-cluster/kubernetes-cluster-list.md#list).
 
      Specify [additional settings](https://github.com/yandex-cloud/fluent-bit-plugin-yandex#configuration-parameters) for Fluent Bit, if required.
   1. Create Fluent Bit objects:
@@ -257,7 +257,7 @@ Select the Fluent Bit installation option depending on what logs you want to col
         ```
 
 
-        You can get the [log group](../../logging/concepts/log-group.md) ID with the [list of log groups in the folder](../../logging/operations/list.md).
+        You can get the [log group](../../logging/migration-to-monium.md) ID with the [list of log groups in the folder](../../logging/migration-to-monium.md).
 
         Specify [additional settings](https://github.com/yandex-cloud/fluent-bit-plugin-yandex#configuration-parameters) for Fluent Bit, if required.
 
@@ -284,7 +284,7 @@ Select the Fluent Bit installation option depending on what logs you want to col
 
 ## Check the result {#check-result}
 
-[Check the transfer of logs](../../logging/operations/read-logs.md) for {{ managed-k8s-name }} pods and services to your {{ cloud-logging-name }} log group.
+[Check the transfer of logs](../../logging/migration-to-monium.md) for {{ managed-k8s-name }} pods and services to your {{ cloud-logging-name }} log group.
 
 ## Delete the resources you created {#clear-out}
 
@@ -298,7 +298,7 @@ Some resources are not free of charge. Delete the resources you no longer need t
   1. If you reserved a static [public IP address](../../vpc/concepts/address.md#public-addresses) for your {{ managed-k8s-name }} cluster, release and [delete it](../../vpc/operations/address-delete.md).
   1. [Delete the created subnets](../../vpc/operations/subnet-delete.md) and [networks](../../vpc/operations/network-delete.md).
   1. [Delete the created service accounts](../../iam/operations/sa/delete.md).
-  1. [Delete the log group](../../logging/operations/delete-group.md).
+  1. [Delete the log group](../../logging/migration-to-monium.md).
 
 - {{ TF }} {#tf}
 

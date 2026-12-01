@@ -6,7 +6,7 @@
 
 * [Monium Metrics](../../monium/metrics/overview.md) — *метрики* позволяют отслеживать числовые показатели работы системы: нагрузку, частоту ошибок и время ответа.
 * [Monium Traces](../../monium/traces/index.md) (только для [Yandex AI Studio](https://aistudio.yandex.ru/docs/ru/ai-studio/concepts/logging/tracing)) — *трейсы* показывают последовательность и длительность операций при обработке запроса и помогают находить причины ошибок и задержек.
-* [Yandex Cloud Logging](../../logging/index.md) — *логи* содержат записи о событиях в приложениях и сервисах и помогают разбирать ошибки и отдельные запросы.
+* [Yandex Cloud Logging](../../logging/migration-to-monium.md) — *логи* содержат записи о событиях в приложениях и сервисах и помогают разбирать ошибки и отдельные запросы.
 * [Yandex Audit Trails](../../audit-trails/index.md) — *аудитные логи* фиксируют, кто, когда и какие действия выполнял с ресурсами Yandex Cloud.
 
 Метрики, логи и трейсы используют [SRE](https://en.wikipedia.org/wiki/Site_reliability_engineering)-, [DevOps](https://ru.wikipedia.org/wiki/DevOps) и инженерные команды. Аудитные логи используют администраторы безопасности, [SOC](https://yandex.cloud/ru/blog/soc-security-operations-center)- и [compliance](https://yandex.cloud/ru/security/compliance-portal)-команды.
@@ -79,12 +79,12 @@
 || **Инструменты DevOps** | > | > | > | > ||
 || [SourceCraft](https://sourcecraft.dev/portal/docs/ru) | ![no](../../_assets/common/no.svg) | ![yes](../../_assets/common/yes.svg) | ![yes](../../_assets/common/yes.svg) | ![no](../../_assets/common/no.svg) ||
 || [SourceCraft Code Assistant](https://sourcecraft.dev/portal/docs/ru/code-assistant/) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) ||
-|| [Yandex Cloud Logging](../../logging/index.md) | ![yes](../../_assets/common/yes.svg) | ![yes](../../_assets/common/yes.svg) | ![no](../../_assets/common/no.svg) | ![yes](../../_assets/common/yes.svg) ||
+|| [Yandex Cloud Logging](../../logging/migration-to-monium.md) | ![yes](../../_assets/common/yes.svg) | ![yes](../../_assets/common/yes.svg) | ![no](../../_assets/common/no.svg) | ![yes](../../_assets/common/yes.svg) ||
 || [Yandex Cloud Marketplace](../../marketplace/index.md) | ![no](../../_assets/common/no.svg) | ![yes](../../_assets/common/yes.svg) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) ||
 || [Yandex Container Registry](../../container-registry/index.md) | ![yes](../../_assets/common/yes.svg) | ![yes](../../_assets/common/yes.svg) | ![no](../../_assets/common/no.svg) | ![yes](../../_assets/common/yes.svg) ||
 || [Yandex Managed Service for GitLab](../../managed-gitlab/index.md) | ![yes](../../_assets/common/yes.svg) | ![yes](../../_assets/common/yes.svg) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) ||
 || [Yandex Managed Service for Kubernetes®](../../managed-kubernetes/index.md) | ![yes](../../_assets/common/yes.svg) | ![yes](../../_assets/common/yes.svg) | ![yes](../../_assets/common/yes.svg) | ![yes](../../_assets/common/yes.svg) ||
-|| [Yandex Monitoring](../../monitoring/index.md) | ![yes](../../_assets/common/yes.svg) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) ||
+|| [Yandex Monitoring](../../monium/index.md) | ![yes](../../_assets/common/yes.svg) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) ||
 || [Yandex Monium](../../monium/index.md) | ![yes](../../_assets/common/yes.svg) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) ||
 || **Бессерверные вычисления** | > | > | > | > ||
 || [Yandex API Gateway](../../api-gateway/index.md) | ![yes](../../_assets/common/yes.svg) | ![yes](../../_assets/common/yes.svg) | ![no](../../_assets/common/no.svg) | ![yes](../../_assets/common/yes.svg) ||
@@ -103,11 +103,11 @@
 || [Yandex Resource Manager](../../resource-manager/index.md) | ![no](../../_assets/common/no.svg) | ![yes](../../_assets/common/yes.svg) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) ||
 |#
 
-^1^ Логи виртуальных машин можно передавать с помощью [Fluent Bit](../../logging/tutorials/vm-fluent-bit-logging.md) или [Unified Agent](../../logging/tutorials/ua-http-logging.md).
+^1^ Логи виртуальных машин можно передавать с помощью [Fluent Bit](../../logging/migration-to-monium.md) или [Unified Agent](../../logging/migration-to-monium.md).
 ^2^ Логирование действий с бакетами осуществляется [средствами](../../storage/concepts/server-logs.md) сервиса Object Storage.
 
 ## Полезные ссылки {#see-also}
 
-* [Справочник метрик Monitoring](../../monitoring/metrics-ref/index.md)
+* [Справочник метрик Monitoring](../../monium/metrics-ref/index.md)
 * [Справочник событий уровня конфигурации Audit Trails](../../audit-trails/concepts/events.md)
 * [Справочник событий уровня сервисов Audit Trails](../../audit-trails/concepts/events-data-plane.md)

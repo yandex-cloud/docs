@@ -1,4 +1,4 @@
-[Документация Yandex Cloud](../index.md) > [Yandex Monitoring](index.md) > Закрытие сервиса Yandex Monitoring
+[Документация Yandex Cloud](../index.md) > [Yandex Monitoring](index.md) > Monitoring
 
 # Закрытие сервиса Yandex Monitoring
 

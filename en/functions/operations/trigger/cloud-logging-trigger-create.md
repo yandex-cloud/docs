@@ -6,13 +6,13 @@ alternate:
 ---
 # Creating a trigger for {{ cloud-logging-name }} that invokes {{ sf-name }}
 
-Create a [trigger for {{ cloud-logging-name }}](../../concepts/trigger/cloud-logging-trigger.md) that invokes [{{ sf-name }}](../../concepts/function.md) whenever entries are added to the [log group](../../../logging/concepts/log-group.md).
+Create a [trigger for {{ cloud-logging-name }}](../../concepts/trigger/cloud-logging-trigger.md) that invokes [{{ sf-name }}](../../concepts/function.md) whenever entries are added to the [log group](../../../logging/migration-to-monium.md).
 
 ## Getting started {#before-you-begin}
 
 {% include [trigger-before-you-begin](../../../_includes/functions/trigger-before-you-begin.md) %}
 
-* Log group whose new entries will set off the trigger. If you do not have a log group, [create one](../../../logging/operations/create-group.md).
+* Log group whose new entries will set off the trigger. If you do not have a log group, [create one](../../../logging/migration-to-monium.md).
 
 ## Creating a trigger {#trigger-create}
 

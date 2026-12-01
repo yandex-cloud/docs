@@ -9,7 +9,7 @@ alternate:
 
 # Передача логов кластера {{ metastore-name }} в {{ cloud-logging-full-name }}
 
-Вы можете настроить регулярный сбор логов о работе кластера {{ metastore-name }}. Логи поставляются в [лог-группу](../../../logging/concepts/log-group.md) в сервисе {{ cloud-logging-full-name }}. Можно выбрать лог-группу одного из двух типов:
+Вы можете настроить регулярный сбор логов о работе кластера {{ metastore-name }}. Логи поставляются в [лог-группу](../../../logging/migration-to-monium.md) в сервисе {{ cloud-logging-full-name }}. Можно выбрать лог-группу одного из двух типов:
 
 * лог-группа, которая используется по умолчанию в каталоге кластера;
 * пользовательская лог-группа.
@@ -246,15 +246,15 @@ alternate:
 
    - API {#api}
 
-      Чтобы посмотреть записи в лог-группе, воспользуйтесь вызовом gRPC API [LogReadingService.Read](../../../logging/api-ref/grpc/LogReading/read.md).
+      Чтобы посмотреть записи в лог-группе, воспользуйтесь вызовом gRPC API [LogReadingService.Read](../../../logging/migration-to-monium.md).
 
    {% endlist %}
 
-   Подробнее читайте в разделе [{#T}](../../../logging/operations/read-logs.md).
+   Подробнее читайте в разделе [{#T}](../../../logging/migration-to-monium.md).
 
 ## Передача данных в пользовательскую лог-группу {#custom}
 
-1. [Создайте лог-группу](../../../logging/operations/create-group.md) `metastore-log-group`.
+1. [Создайте лог-группу](../../../logging/migration-to-monium.md) `metastore-log-group`.
 1. Создайте кластер {{ metastore-name }}:
 
    {% list tabs group=instructions %}
@@ -478,10 +478,10 @@ alternate:
 
    - API {#api}
 
-      Чтобы посмотреть записи в лог-группе, воспользуйтесь вызовом gRPC API [LogReadingService.Read](../../../logging/api-ref/grpc/LogReading/read.md).
+      Чтобы посмотреть записи в лог-группе, воспользуйтесь вызовом gRPC API [LogReadingService.Read](../../../logging/migration-to-monium.md).
 
    {% endlist %}
 
-   Подробнее читайте в разделе [{#T}](../../../logging/operations/read-logs.md).
+   Подробнее читайте в разделе [{#T}](../../../logging/migration-to-monium.md).
 
 {% include [metastore-trademark](../../../_includes/metadata-hub/metastore-trademark.md) %}

@@ -10,6 +10,6 @@ alternate:
 
 # Метрики {{ cloud-logging-full-name }}
 
-В этом разделе описаны метрики сервиса [{{ cloud-logging-name }}](../../logging/), поставляемые в {{ monitoring-name }}.
+В этом разделе описаны метрики сервиса [{{ cloud-logging-name }}](../../logging/migration-to-monium.md), поставляемые в {{ monitoring-name }}.
 
 {% include [cloud-logging](../../_includes/monitoring/metrics-ref/cloud-logging.md) %}

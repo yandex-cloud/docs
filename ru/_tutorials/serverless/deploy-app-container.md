@@ -36,7 +36,7 @@
 * плата за хранение Docker-образа ([тарифы {{ container-registry-full-name }}](../../container-registry/pricing.md));
 * плата за количество вызовов контейнера, вычислительные ресурсы, выделенные для выполнения приложения, и исходящий трафик ([тарифы {{ serverless-containers-name }}](../../serverless-containers/pricing.md));
 * плата за запросы к API-шлюзу ([тарифы {{ api-gw-full-name }}](../../api-gateway/pricing.md));
-* плата за запись и хранение данных в [лог-группе](../../logging/concepts/log-group.md) ([тарифы {{ cloud-logging-full-name }}](../../logging/pricing.md)).
+* плата за запись и хранение данных в [лог-группе](../../logging/migration-to-monium.md) ([тарифы {{ cloud-logging-full-name }}](../../logging/migration-to-monium.md)).
 
 
 ## Создайте сервисный аккаунт {#sa-create}

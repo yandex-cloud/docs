@@ -4,7 +4,7 @@ A [consumer group](../../../managed-kafka/concepts/producers-consumers.md#consum
 1. The topic or entire cluster uses the `Delete` log cleanup policy with a short `Log retention` period.
 1. One or more consumer groups are too slow to read messages from the topic resulting in deletion of unread messages. 
 
-You can monitor message loss using {{ mkf-name }} [metrics](../../../managed-kafka/metrics.md) delivered to [{{ monitoring-name }}](../../../monitoring/concepts/index.md). If the `kafka_group_topic_partition_offset` value falls below `kafka_log_Log_LogStartOffset`, a consumer group has lost messages.
+You can monitor message loss using {{ mkf-name }} [metrics](../../../managed-kafka/metrics.md) delivered to [{{ monitoring-name }}](../../../monium/overview.md). If the `kafka_group_topic_partition_offset` value falls below `kafka_log_Log_LogStartOffset`, a consumer group has lost messages.
 
 In this tutorial, you will:
 * Simulate message loss in a {{ mkf-name }} test cluster topic using [topic connection tools](https://kafka.apache.org/community/downloads/).
@@ -237,7 +237,7 @@ The consumer group named `test-consumer-group` has now been registered and can b
 
 ## Create monitoring charts {#create-chart}
 
-Use [{{ monitoring-full-name }}]({{ link-monitoring }}) to [plot](../../../monitoring/operations/metric/metric-explorer.md#add-graph) the `kafka_group_topic_partition_offset`, `kafka_log_Log_LogStartOffset`, and `kafka_log_Log_LogEndOffset` metrics on the same chart:
+Use [{{ monitoring-full-name }}]({{ link-monitoring }}) to [plot](../../../monium/metrics/metric-explorer.md#add-graph) the `kafka_group_topic_partition_offset`, `kafka_log_Log_LogStartOffset`, and `kafka_log_Log_LogEndOffset` metrics on the same chart:
 * For `kafka_group_topic_partition_offset`, specify these labels:
     * `service = managed-kafka`
     * `name = kafka_group_topic_partition_offset`

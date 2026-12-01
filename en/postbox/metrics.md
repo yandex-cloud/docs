@@ -6,6 +6,6 @@ alternate:
 ---
 # {{ monitoring-full-name }} metric reference
 
-This section describes the {{ postbox-name }} metrics delivered to [{{ monitoring-name }}](../monitoring/).
+This section describes the {{ postbox-name }} metrics delivered to [{{ monitoring-name }}](../monium/).
 
 {% include [postbox](../_includes/monitoring/metrics-ref/postbox.md) %}

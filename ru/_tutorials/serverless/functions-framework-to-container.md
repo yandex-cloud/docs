@@ -512,9 +512,9 @@
   1. Нажмите кнопку **{{ ui-key.yacloud.common.create }}**.
   1. В блоке **{{ ui-key.yacloud.serverless-containers.section_image }}** в поле **{{ ui-key.yacloud.serverless-containers.label_image-url }}** выберите загруженный ранее Docker-образ `cr.yandex/<идентификатор_реестра>/my-first-function:some-tag`.
   1. В блоке **{{ ui-key.yacloud.serverless-containers.section_parameters }}** в поле **{{ ui-key.yacloud.forms.label_service-account-select }}** выберите созданный ранее сервисный аккаунт `serverless-containers-sa`.
-  1. В блоке **{{ ui-key.yacloud.logging.label_title }}** отключите опцию **{{ ui-key.yacloud.logging.field_logging }}**, чтобы отключить запись логов в [лог-группу](../../logging/concepts/log-group.md).
+  1. В блоке **{{ ui-key.yacloud.logging.label_title }}** отключите опцию **{{ ui-key.yacloud.logging.field_logging }}**, чтобы отключить запись логов в [лог-группу](../../logging/migration-to-monium.md).
 
-      Вы можете оставить опцию включенной, чтобы [записывать](../../serverless-containers/operations/logs-write.md) логи в журнал выполнения контейнера. Запись и хранение логов [тарифицируются](../../logging/pricing.md).
+      Вы можете оставить опцию включенной, чтобы [записывать](../../serverless-containers/operations/logs-write.md) логи в журнал выполнения контейнера. Запись и хранение логов [тарифицируются](../../logging/migration-to-monium.md).
   1. Нажмите кнопку **{{ ui-key.yacloud.serverless-containers.button_deploy-revision }}**.
   1. В открывшемся окне в блоке **{{ ui-key.yacloud_org.common.section-base }}** скопируйте значение поля **{{ ui-key.yacloud.serverless-containers.label_url }}** — этот URL понадобится при тестировании работы функции в контейнере.
 
@@ -556,7 +556,7 @@
       Где:
       * `<идентификатор_реестра>` — сохраненный ранее идентификатор реестра {{ container-registry-name }}.
       * `<идентификатор_сервисного_аккаунта>` — сохраненный ранее идентификатор сервисного аккаунта `serverless-containers-sa`.
-      * `--no-logging` — параметр отключает запись логов в [лог-группу](../../logging/concepts/log-group.md). Уберите этот параметр из команды, чтобы [записывать](../../serverless-containers/operations/logs-write.md) логи в журнал выполнения контейнера. Запись и хранение логов [тарифицируются](../../logging/pricing.md).
+      * `--no-logging` — параметр отключает запись логов в [лог-группу](../../logging/migration-to-monium.md). Уберите этот параметр из команды, чтобы [записывать](../../serverless-containers/operations/logs-write.md) логи в журнал выполнения контейнера. Запись и хранение логов [тарифицируются](../../logging/migration-to-monium.md).
 
       Результат:
 
@@ -618,4 +618,4 @@ Hello, World%
 
 1. [Удалите](../../serverless-containers/operations/delete.md) контейнер {{ serverless-containers-name }}.
 1. [Удалите](../../container-registry/operations/docker-image/docker-image-delete.md) Docker-образ из реестра {{ container-registry-name }}, затем [удалите](../../container-registry/operations/registry/registry-delete.md) реестр.
-1. Если вы оставили включенной запись логов в журнал выполнения контейнера, [удалите](../../logging/operations/delete-group.md) лог-группу.
+1. Если вы оставили включенной запись логов в журнал выполнения контейнера, [удалите](../../logging/migration-to-monium.md) лог-группу.

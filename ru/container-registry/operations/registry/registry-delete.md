@@ -15,8 +15,6 @@ alternate:
 
 {% endnote %}
 
-{% include [registry-get-id-name](../../../_includes/iot-core/registry-get-id-name.md) %}
-
 {% list tabs group=instructions %}
 
 - Консоль управления {#console}

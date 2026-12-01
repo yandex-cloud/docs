@@ -63,7 +63,7 @@ To grant a user the `PROCESS` privilege, run this [CLI](../../cli/) command:
 
 #### How do I set up alerts? {#alerts}
 
-Use [{{ monitoring-full-name }}]({{ link-monitoring }}). For the setup guide, see [{#T}](../../monitoring/operations/alert/create-alert.md).
+Use [{{ monitoring-full-name }}]({{ link-monitoring }}). For the setup guide, see [{#T}](../../monium/operations/alert/create-alert.md).
 
 When selecting a metric, set `service` to **{{ ui-key.yacloud_monitoring.services.label_mysql }}**.
 

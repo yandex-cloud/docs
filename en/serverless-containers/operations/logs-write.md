@@ -24,7 +24,7 @@ alternate:
         1. Enable **{{ ui-key.yacloud.logging.field_logging }}**.
         1. In the **{{ ui-key.yacloud.logging.label_destination }}** field, select:
                   
-           * `{{ ui-key.yacloud.common.folder }}`: To write [logs](../concepts/logs.md) to the default [log group](../../logging/concepts/log-group.md) for the folder containing the container.
+           * `{{ ui-key.yacloud.common.folder }}`: To write [logs](../concepts/logs.md) to the default [log group](../../logging/migration-to-monium.md) for the folder containing the container.
            * {% include [log-group](../../_includes/functions/log-group.md) %}
         
         1. Optionally, select the minimum logging level.
@@ -43,7 +43,7 @@ alternate:
 
     {% include [logging-destination](../../_includes/serverless-containers/logging-destination.md) %}
 
-    To write logs to another folder's default log group, provide that folder's ID in the `--log-folder-id` parameter when [creating a container revision](manage-revision.md). The [account](../../iam/concepts/users/accounts.md) used to run the command must have the `logging.editor` [role](../../logging/security/index.md#logging-editor) or higher for the folder.
+    To write logs to another folder's default log group, provide that folder's ID in the `--log-folder-id` parameter when [creating a container revision](manage-revision.md). The [account](../../iam/concepts/users/accounts.md) used to run the command must have the `logging.editor` [role](../../logging/migration-to-monium.md) or higher for the folder.
 
     To write logs a custom log group, provide that log group's ID in the `--log-group-id` parameter when creating a container revision. The log group may reside in a different folder. The account used to run the command must have the `logging.editor` role or higher for that folder.
 
@@ -110,7 +110,7 @@ alternate:
 
     {% include [logging-destination](../../_includes/serverless-containers/logging-destination.md) %}
 
-    To write logs to another folder's default log group, provide that folder's ID under `log_options` in the `folder_id` parameter when [creating a container revision](manage-revision.md). The [account](../../iam/concepts/users/accounts.md) used to run the command must have the `logging.editor` [role](../../logging/security/index.md#logging-editor) or higher for the folder.
+    To write logs to another folder's default log group, provide that folder's ID under `log_options` in the `folder_id` parameter when [creating a container revision](manage-revision.md). The [account](../../iam/concepts/users/accounts.md) used to run the command must have the `logging.editor` [role](../../logging/migration-to-monium.md) or higher for the folder.
 
     To write logs a custom log group, provide that log group's ID under `log_options` in the `log_group_id` parameter when creating a container revision. The log group may reside in a different folder. The account used to run the command must have the `logging.editor` role or higher for that folder.
 

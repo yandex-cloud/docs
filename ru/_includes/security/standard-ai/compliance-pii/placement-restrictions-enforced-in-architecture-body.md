@@ -35,7 +35,7 @@
 
 **Рекомендация**
 
-Включать в реестр компонентов как минимум [{{ objstorage-name }}](../../../../storage/index.yaml), [{{ mpg-full-name }}](../../../../managed-postgresql/index.yaml) или иные БД, диски виртуальных машин, очереди, кеши, [{{ cloud-logging-name }}](../../../../logging/index.yaml), [{{ at-name }}](../../../../audit-trails/index.yaml), RAG-индексы, векторные БД, средства наблюдаемости, рабочие станции администраторов и внешние AI API.
+Включать в реестр компонентов как минимум [{{ objstorage-name }}](../../../../storage/index.yaml), [{{ mpg-full-name }}](../../../../managed-postgresql/index.yaml) или иные БД, диски виртуальных машин, очереди, кеши, [{{ cloud-logging-name }}](../../../../logging/migration-to-monium.md), [{{ at-name }}](../../../../audit-trails/index.yaml), RAG-индексы, векторные БД, средства наблюдаемости, рабочие станции администраторов и внешние AI API.
 
 {#ai-comply2-check}
 

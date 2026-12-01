@@ -4544,7 +4544,7 @@ Added the following parameters to the `yc managed-postgresql user create` and `y
 Added the `--master-logging` parameter with the following properties to the `yc managed-kubernetes cluster create` and `yc managed-kubernetes cluster update` commands to configure logging:
 
 * `enabled`: Flag to send the logs to {{ cloud-logging-name }}.
-* `log-group-id`: ID of the [log group](../logging/concepts/log-group.md) to send the logs to.
+* `log-group-id`: ID of the [log group](../logging/migration-to-monium.md) to send the logs to.
 * `folder-id`: ID of the folder to send the logs to. Logs will be sent to the log group of the default folder.
 * `kube-apiserver-enabled`: Flag to send the `kube-apiserver` logs to {{ cloud-logging-name }}.
 * `cluster-autoscaler-enabled`: Flag to send the `cluster-autoscaler` logs to {{ cloud-logging-name }}.
@@ -4563,7 +4563,7 @@ Added the `--deletion-protection` flag to the `yc load-balancer network-load-bal
 Added the following parameters to the `yc serverless container revision deploy` command:
 
 * `--no-logging`: Flag to disable logging from a container.
-* `--log-group-id` and `--log-group-name`: ID or name of the [log group](../logging/concepts/log-group.md) to send the logs to.
+* `--log-group-id` and `--log-group-name`: ID or name of the [log group](../logging/migration-to-monium.md) to send the logs to.
 * `--log-folder-id` and `--log-folder-name`: ID or name of the folder to send the logs to. Logs will be sent to the log group of the default folder.
 * `--min-log-level`: Minimum logging level.
 
@@ -4809,7 +4809,7 @@ Added the following parameters to the `yc serverless container revision deploy` 
   * `--levels`: To search for records with the specified logging levels.
   * `--filter`: To filter records.
 
-  For more information about the possible values of the new parameters, see [{#T}](../logging/concepts/filter.md).
+  For more information about the possible values of the new parameters, see [{#T}](../logging/migration-to-monium.md).
 
 
 ##### Managed database services {#managed-db}
@@ -5090,7 +5090,7 @@ Added {{ mgp-name }} primary support commands:
   * `--levels`: To search for records with the specified logging levels.
   * `--filter`: To filter records.
 
-  For more information about the possible values of the new parameters, see [{#T}](../logging/concepts/filter.md).
+  For more information about the possible values of the new parameters, see [{#T}](../logging/migration-to-monium.md).
 
 
 ##### Managed database services {#managed-db}
@@ -5563,7 +5563,7 @@ Added support for {{ cloud-logging-full-name }}.
 
 {{ cloud-logging-name }} is a service for reading and recording service logs and user applications.
 
-{{ cloud-logging-name }} is at the [Preview](../overview/concepts/launch-stages.md) stage. For more information about the service, refer to [this guide](../logging/).
+{{ cloud-logging-name }} is at the [Preview](../overview/concepts/launch-stages.md) stage. For more information about the service, refer to [this guide](../logging/migration-to-monium.md).
 
 #### {{ sf-name }} {#serverless-functions}
 

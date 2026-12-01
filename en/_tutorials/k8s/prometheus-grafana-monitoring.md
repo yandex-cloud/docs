@@ -32,7 +32,7 @@ If you no longer need the resources you created, [delete them](#clear-out).
 
 1. {% include [Install and configure kubectl](../../_includes/managed-kubernetes/kubectl-install.md) %}
 
-1. [Create a service account](../../iam/operations/sa/create.md) with the [monitoring.editor](../../monitoring/security/index.md#monitoring-editor) role.
+1. [Create a service account](../../iam/operations/sa/create.md) with the [monitoring.editor](../../iam/roles-reference.md#monitoring-editor) role.
 
 1. [Create an API key](../../iam/operations/authentication/manage-api-keys.md#create-api-key) for the service account:
 

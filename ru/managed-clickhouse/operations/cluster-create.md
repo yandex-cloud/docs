@@ -366,8 +366,6 @@ alternate:
 
          Подробнее о шифровании дисков читайте в разделе [Хранилище](../concepts/storage.md#disk-encryption).
 
-      1. Чтобы разрешить доступ к кластеру из сервиса [{{ sf-full-name }}](../../functions/concepts/index.md), передайте параметр `--serverless-access`. Подробнее о настройке доступа читайте в документации [{{ sf-name }}](../../functions/operations/database-connection.md).
-
 
 
       1. Чтобы задать [настройки гибридного хранилища](../concepts/storage.md#hybrid-storage-settings):
@@ -623,7 +621,6 @@ alternate:
             access = {
               data_lens    = <доступ_из_{{ datalens-name }}>
               metrika      = <доступ_из_Метрики_и_AppMetrika>
-              serverless   = <доступ_из_Cloud_Functions>
               web_sql      = <выполнение_SQL-запросов_из_консоли_управления>
             }
             ...
@@ -634,7 +631,7 @@ alternate:
 
           * `data_lens` — доступ из {{ datalens-name }}: `true` или `false`.
           * `metrika` — доступ из Метрики и AppMetrika: `true` или `false`.
-          * `serverless` — доступ из {{ sf-name }}: `true` или `false`.
+
           * `web_sql` — выполнение SQL-запросов из консоли управления: `true` или `false`.
 
        1. Пользователями и базами данных в кластере можно управлять через SQL.
@@ -741,7 +738,6 @@ alternate:
                   "dataLens": <доступ_из_{{ datalens-name }}>,
                   "webSql": <выполнение_SQL-запросов_из_консоли_управления>,
                   "metrika": <доступ_из_Метрики_и_AppMetrika>,
-                  "serverless": <доступ_из_Cloud_Functions>,
                   "dataTransfer": <доступ_из_Data_Transfer>
                 },
                 "cloudStorage": {
@@ -991,7 +987,6 @@ alternate:
                   "data_lens": <доступ_из_{{ datalens-name }}>,
                   "web_sql": <выполнение_SQL-запросов_из_консоли_управления>,
                   "metrika": <доступ_из_Метрики_и_AppMetrika>,
-                  "serverless": <доступ_из_Cloud_Functions>,
                   "data_transfer": <доступ_из_Data_Transfer>
                 },
                 "cloud_storage": {
@@ -1498,8 +1493,6 @@ alternate:
 
          Подробнее о шифровании дисков читайте в разделе [Хранилище](../concepts/storage.md#disk-encryption).
 
-      1. Чтобы разрешить доступ к кластеру из сервиса [{{ sf-full-name }}](../../functions/concepts/index.md), передайте параметр `--serverless-access`. Подробнее о настройке доступа читайте в документации [{{ sf-name }}](../../functions/operations/database-connection.md).
-
 
 
       1. Чтобы задать [настройки гибридного хранилища](../concepts/storage.md#hybrid-storage-settings):
@@ -1752,7 +1745,6 @@ alternate:
             access = {
               data_lens    = <доступ_из_{{ datalens-name }}>
               metrika      = <доступ_из_Метрики_и_AppMetrika>
-              serverless   = <доступ_из_Cloud_Functions>
               web_sql      = <выполнение_SQL-запросов_из_консоли_управления>
             }
             ...
@@ -1763,7 +1755,7 @@ alternate:
 
           * `data_lens` — доступ из {{ datalens-name }}: `true` или `false`.
           * `metrika` — доступ из Метрики и AppMetrika: `true` или `false`.
-          * `serverless` — доступ из {{ sf-name }}: `true` или `false`.
+
           * `web_sql` — выполнение SQL-запросов из консоли управления: `true` или `false`.
 
        1. Пользователями и базами данных в кластере можно управлять через SQL.
@@ -1881,7 +1873,6 @@ alternate:
                   "dataLens": <доступ_из_{{ datalens-name }}>,
                   "webSql": <выполнение_SQL-запросов_из_консоли_управления>,
                   "metrika": <доступ_из_Метрики_и_AppMetrika>,
-                  "serverless": <доступ_из_Cloud_Functions>,
                   "dataTransfer": <доступ_из_Data_Transfer>
                 },
                 "cloudStorage": {
@@ -2145,7 +2136,6 @@ alternate:
                   "data_lens": <доступ_из_{{ datalens-name }}>,
                   "web_sql": <выполнение_SQL-запросов_из_консоли_управления>,
                   "metrika": <доступ_из_Метрики_и_AppMetrika>,
-                  "serverless": <доступ_из_Cloud_Functions>,
                   "data_transfer": <доступ_из_Data_Transfer>
                 },
                 "cloud_storage": {

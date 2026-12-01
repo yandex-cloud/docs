@@ -33,7 +33,7 @@
 В стоимость поддержки инфраструктуры для этого практического руководства входят:
 
 * Плата за количество вызовов функции, вычислительные ресурсы, выделенные для выполнения функции, и исходящий трафик ([тарифы Cloud Functions](../../functions/pricing.md)).
-* Плата за запись и хранение логов функции в [лог-группе](../../logging/concepts/log-group.md) ([тарифы Yandex Cloud Logging](../../logging/pricing.md)).
+* Плата за запись и хранение логов функции в [лог-группе](../../logging/migration-to-monium.md) ([тарифы Yandex Cloud Logging](../../logging/migration-to-monium.md)).
 
 
 ## Создайте репозиторий {#create-repository}
@@ -700,4 +700,4 @@
 Чтобы перестать платить за созданные ресурсы:
 
 1. [Удалите](../../functions/operations/function/function-delete.md) функции.
-1. [Удалите](../../logging/operations/delete-group.md) лог-группу.
+1. [Удалите](../../logging/migration-to-monium.md) лог-группу.

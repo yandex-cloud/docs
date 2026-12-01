@@ -157,12 +157,6 @@ items:
             href: operations/trigger/cr-trigger-create.md
           - name: Creating a trigger for {{ cloud-logging-name }}
             href: operations/trigger/cloud-logging-trigger-create.md
-          - name: Creating a trigger for {{ iot-name }}
-            items:
-              - name: Device
-                href: operations/trigger/iot-core-trigger-create.md
-              - name: Broker
-                href: operations/trigger/iot-core-trigger-broker-create.md
           - name: Creating a trigger for budgets
             href: operations/trigger/budget-trigger-create.md
           - name: Creating a trigger for {{ yds-name }}
@@ -233,8 +227,6 @@ items:
             href: concepts/trigger/cr-trigger.md
           - name: Trigger for Cloud Logging
             href: concepts/trigger/cloud-logging-trigger.md
-          - name: Trigger for Yandex IoT Core
-            href: concepts/trigger/iot-core-trigger.md
           - name: Trigger for budgets
             href: concepts/trigger/budget-trigger.md
           - name: Trigger for Data Streams
@@ -473,8 +465,6 @@ items:
             href: tutorials/recognizer-bot.md
       - name: Serverless-based ETL
         items:
-          - name: Writing device data to a database
-            href: tutorials/data-recording.md
           - name: Writing load balancer logs to {{ PG }}
             href: tutorials/logging.md
           - name: >-
@@ -544,14 +534,6 @@ items:
               Developing functions in Functions Framework and deploying them to
               {{ serverless-containers-full-name }}
             href: tutorials/functions-framework-to-container.md
-      - name: Internet of things
-        items:
-          - name: Monitoring the status of geographically distributed devices
-            href: tutorials/datalens.md
-          - name: Monitoring sensor readings and event notifications
-            href: tutorials/monitoring.md
-          - name: Emulating multiple IoT devices
-            href: tutorials/iot-emulation.md
       - name: Integration with Yandex and Yandex Cloud services
         items:
           - name: Building a skill for Alice and a website with authorization

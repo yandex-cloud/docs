@@ -12,10 +12,10 @@ To each user group, you will assign its own set of [roles](../../iam/concepts/ac
 
 Additionally, in the production environment, you will create a separate `security` [folder](../../resource-manager/concepts/resources-hierarchy.md#folder) for the group of information security engineers. They will have administrator privileges in this folder to manage any of its resources and control access to them.
 
-The group of DevOps engineers will have permissions to manage registries from {{ container-registry-name }}, {{ managed-k8s-full-name }} [clusters](../../managed-kubernetes/concepts/index.md#kubernetes-cluster), managed database clusters, [VMs](../../compute/concepts/vm.md), and [{{ monitoring-full-name }}](../../monitoring/index.yaml) resources. They will also be able to manage {{ cloud-logging-full-name }} [log groups](../../logging/concepts/log-group.md) and access to them.
+The group of DevOps engineers will have permissions to manage registries from {{ container-registry-name }}, {{ managed-k8s-full-name }} [clusters](../../managed-kubernetes/concepts/index.md#kubernetes-cluster), managed database clusters, [VMs](../../compute/concepts/vm.md), and [{{ monitoring-full-name }}](../../monium/index.yaml) resources. They will also be able to manage {{ cloud-logging-full-name }} [log groups](../../logging/migration-to-monium.md) and access to them.
 
 The group of developers will get the following access permissions:
-* In the production environment, to download Docker images from registries in {{ container-registry-name }}, view information about {{ k8s }} clusters, connect to {{ compute-name }} VMs via [{{ oslogin }}](../../organization/concepts/os-login.md), and view information about {{ monitoring-name }} resources and [metrics](../../monitoring/concepts/data-model.md#metric).
+* In the production environment, to download Docker images from registries in {{ container-registry-name }}, view information about {{ k8s }} clusters, connect to {{ compute-name }} VMs via [{{ oslogin }}](../../organization/concepts/os-login.md), and view information about {{ monitoring-name }} resources and [metrics](../../monium/concepts/data-model.md#metric).
 * In the testing environment, to download and upload Docker images to registries in {{ container-registry-name }}, manage {{ k8s }} clusters, connect to {{ compute-name }} VMs via [{{ oslogin }}](../../organization/concepts/os-login.md) as superusers, and manage {{ monitoring-name }} resources.
 
 To configure access control for organization's resources with the help of user groups:
@@ -212,8 +212,8 @@ Users from the group of DevOps engineers (`devops`) will need to be able to do t
 * Manage {{ managed-k8s-full-name }} [clusters](../../managed-kubernetes/concepts/index.md#kubernetes-cluster) (`k8s.editor` [role](../../managed-kubernetes/security/index.md#k8s-editor) for both clouds).
 * Manage database clusters (`mdb.admin` [role](../../iam/roles-reference.md#mdb-admin) for both clouds).
 * Manage {{ compute-full-name }} [VMs](../../compute/concepts/vm.md) (`compute.editor` [role](../../compute/security/index.md#compute-editor) for both clouds).
-* Manage [{{ monitoring-full-name }}](../../monitoring/index.yaml) resources (`monitoring.admin` [role](../../monitoring/security/index.md#monitoring-admin) for both clouds).
-* Manage {{ cloud-logging-full-name }} [log groups](../../logging/concepts/log-group.md) and access to them (`logging.admin` [role](../../logging/security/index.md#logging-admin) for both clouds).
+* Manage [{{ monitoring-full-name }}](../../monium/index.yaml) resources (`monitoring.admin` [role](../../iam/roles-reference.md#monitoring-admin) for both clouds).
+* Manage {{ cloud-logging-full-name }} [log groups](../../logging/migration-to-monium.md) and access to them (`logging.admin` [role](../../logging/migration-to-monium.md) for both clouds).
 
 Assign roles for the clouds to the `devops` user group:
 
@@ -241,8 +241,8 @@ Users from the group of developers (`developers`) will need permissions to do th
 * Manage {{ k8s }} clusters in the testing environment (`k8s.editor` [role](../../managed-kubernetes/security/index.md#k8s-editor) and `k8s.cluster-api.editor` [role](../../managed-kubernetes/security/index.md#k8s-cluster-api-editor) for the `testing` cloud).
 * Connect to {{ compute-name }} VMs via [{{ oslogin }}](../../organization/concepts/os-login.md) in the production environment (`compute.osLogin` [role](../../compute/security/index.md#compute-oslogin), `resource-manager.auditor` [role](../../resource-manager/security/index.md#resource-manager-auditor) or higher for the `production` cloud).
 * Connect to {{ compute-name }} VMs via {{ oslogin }} as a superuser in the testing environment (`compute.osAdminLogin` [role](../../compute/security/index.md#compute-osadminlogin), `resource-manager.auditor` [role](../../resource-manager/security/index.md#resource-manager-auditor) or higher for the `testing` cloud).
-* View information about {{ monitoring-name }} resources and [metrics](../../monitoring/concepts/data-model.md#metric) in production environment (`monitoring.viewer` [role](../../monitoring/security/index.md#monitoring-viewer) for the `production` cloud).
-* Manage {{ monitoring-name }} resources in the testing environment (`monitoring.editor` [role](../../monitoring/security/index.md#monitoring-editor) for the `testing` cloud).
+* View information about {{ monitoring-name }} resources and [metrics](../../monium/concepts/data-model.md#metric) in production environment (`monitoring.viewer` [role](../../iam/roles-reference.md#monitoring-viewer) for the `production` cloud).
+* Manage {{ monitoring-name }} resources in the testing environment (`monitoring.editor` [role](../../iam/roles-reference.md#monitoring-editor) for the `testing` cloud).
 
 Assign roles for the clouds to the `developers` user group:
 
@@ -323,13 +323,13 @@ You can also separately delete [clouds](../../resource-manager/operations/cloud/
     * [Creating a billing account](../../billing/operations/create-new-account.md)
     * [Assigning access permissions for a billing account](../../billing/security/index.md#set-role)
 * {{ cloud-logging-full-name }}:
-    * [Creating a log group](../../logging/operations/create-group.md)
-    * [Assigning access permissions for a log group](../../logging/operations/access-rights.md)
+    * [Creating a log group](../../logging/migration-to-monium.md)
+    * [Assigning access permissions for a log group](../../logging/migration-to-monium.md)
 * {{ org-full-name }}:
     * [{#T}](../../organization/operations/index.md)
 * {{ compute-full-name }}:
     * [{#T}](../../compute/operations/index.md#vm-create)
-    * [Assigning access permissions for a VM](../../logging/operations/access-rights.md)
+    * [Assigning access permissions for a VM](../../logging/migration-to-monium.md)
 * {{ container-registry-full-name }}:
     * [Creating a registry](../../container-registry/operations/registry/registry-create.md)
     * [Assigning access permissions for a registry](../../container-registry/operations/roles/grant.md)
@@ -347,4 +347,4 @@ You can also separately delete [clouds](../../resource-manager/operations/cloud/
 * {{ mpg-full-name }}:
     * [{#T}](../../managed-postgresql/operations/cluster-create.md)
 * {{ monitoring-full-name }}:
-    * [{#T}](../../monitoring/operations/dashboard/create.md)
+    * [{#T}](../../monium/operations/dashboard/create.md)

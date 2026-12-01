@@ -3,8 +3,8 @@
 | [{{ sws-name }}](../../../../smartwebsecurity/index.yaml) | Documented HTTP(S), WAF, and bot rules and rate limiting | Semantic prompt validation and document authorization |
 | [Guardrails]({{ link-docs-ai }}ai-studio/concepts/security/guardrails.html) | Moderation of supported input and output. This feature is at the Preview stage. | Response schema, {{ iam-short-name }}, masking, or legal framework |
 | [{{ at-name }}](../../../../audit-trails/index.yaml) | Published events for selected services and operations | Full application tracing and undocumented data events |
-| [{{ cloud-logging-name }}](../../../../logging/index.yaml) | Receipt and storage of submitted records with configured access and retention periods | Universal removal of secrets or personal data from any application content |
-| [{{ monitoring-short-name }}](../../../../monitoring/index.yaml) | Metric, alert condition, and notification | Automatic shutdown of high-risk workloads |
+| [{{ cloud-logging-name }}](../../../../logging/migration-to-monium.md) | Receipt and storage of submitted records with configured access and retention periods | Universal removal of secrets or personal data from any application content |
+| [{{ monitoring-short-name }}](../../../../monium/index.yaml) | Metric, alert condition, and notification | Automatic shutdown of high-risk workloads |
 | [{{ container-registry-name }} vulnerability scanner](../../../../container-registry/concepts/vulnerability-scanner.md) | Docker image vulnerabilities within the scanner scope | Model behavior, weights, dataset, complete SBOM, and release provenance |
 | [{{ dspm-name }}](../../../../security-deck/concepts/dspm.md) | Detection of supported categories in connected sources | Source data transformation and legal approach |
 | [{{ access-analyzer-name }}](../../../../security-deck/concepts/access-analyzer.md) | Viewing direct, group, and inherited assignments, and revoking access within published limits. {{ access-analyzer-name }} as a whole is at the Preview stage. | Determining which permission is excessive according to the organization's policy and ensuring the Preview feature's availability. |

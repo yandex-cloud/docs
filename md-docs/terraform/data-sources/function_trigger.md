@@ -62,7 +62,7 @@ data "yandex_function_trigger" "my_trigger" {
   - `service_account_id` . 
   - `tag` . 
 - `id` (String). 
-- `iot` (*Read-Only*) (List Of Object). [IoT](../../functions/concepts/trigger/iot-core-trigger.md) settings definition for Yandex Cloud Functions Trigger, if present. Only one section `iot` or `message_queue`.
+- `iot` (*Read-Only*) (List Of Object). [IoT](../../iot-core/sunset.md) settings definition for Yandex Cloud Functions Trigger, if present. Only one section `iot` or `message_queue`.
   - `batch_cutoff` . 
   - `batch_size` . 
   - `device_id` . 

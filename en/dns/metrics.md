@@ -9,7 +9,7 @@ alternate:
 
 # {{ monitoring-full-name }} metric reference
 
-This section describes {{ dns-name }} metrics exported to [{{ monitoring-name }}](../monitoring/).
+This section describes {{ dns-name }} metrics exported to [{{ monitoring-name }}](../monium/).
 
 {% include [dns](../_includes/monitoring/metrics-ref/dns.md) %}
 

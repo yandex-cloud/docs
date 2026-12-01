@@ -27,11 +27,7 @@ alternate:
 
 * Триггер для {{ cloud-logging-short-name }}
 
-    Создайте [триггер для {{ cloud-logging-name }}](../../concepts/trigger/cloud-logging-trigger.md), который будет вызывать контейнер при добавлении записей в [лог-группу](../../../logging/concepts/log-group.md).
-
-* Триггер для {{ iot-full-name }}
-
-    Создайте [триггер](../../concepts/trigger/iot-core-trigger.md) для топика [устройства](../../../iot-core/concepts/index.md#device), [реестра](../../../iot-core/concepts/index.md#registry) или [брокера](../../../iot-core/concepts/index.md#broker) {{ iot-name }} и обрабатывайте копии сообщений с помощью контейнера.
+    Создайте [триггер для {{ cloud-logging-name }}](../../concepts/trigger/cloud-logging-trigger.md), который будет вызывать контейнер при добавлении записей в [лог-группу](../../../logging/migration-to-monium.md).
 
 * Триггер для бюджетов
 

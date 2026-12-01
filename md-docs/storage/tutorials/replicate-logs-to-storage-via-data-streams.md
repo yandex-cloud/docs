@@ -8,7 +8,7 @@
 С помощью [Yandex Data Streams](../../data-streams/index.md) можно настроить автоматическую репликацию логов сервисов и пользовательских приложений в [Yandex Object Storage](../index.md).
 
 Решение работает по следующей схеме:
-1. В [лог-группу](../../logging/concepts/log-group.md) Cloud Logging поступают логи, например с [виртуальной машины](../../compute/concepts/vm.md).
+1. В [лог-группу](../../logging/migration-to-monium.md) Cloud Logging поступают логи, например с [виртуальной машины](../../compute/concepts/vm.md).
 1. В настройках лог-группы указан [поток данных](../../data-streams/concepts/glossary.md#stream-concepts) Data Streams, в который автоматически транслируются логи.
 1. Настроен [трансфер](../../data-transfer/concepts/index.md#transfer) Data Transfer, который забирает данные из потока и сохраняет в [бакет](../concepts/bucket.md) Object Storage.
 
@@ -49,7 +49,7 @@
 ## Настройте окружение {#prepare-environment}
 
 1. [Создайте](../../iam/operations/sa/create.md) сервисный аккаунт, например `logs-sa`, c [ролью](../../iam/roles-reference.md#editor) `editor` на каталог.
-1. [Настройте](../../logging/tutorials/index.md) передачу логов в лог-группу. Например, вы можете [передавать](../../logging/tutorials/vm-fluent-bit-logging.md) логи с ВМ или [добавить](../../logging/operations/write-logs.md) в лог-группу тестовые записи.
+1. [Настройте](../../logging/migration-to-monium.md) передачу логов в лог-группу. Например, вы можете [передавать](../../logging/migration-to-monium.md) логи с ВМ или [добавить](../../logging/migration-to-monium.md) в лог-группу тестовые записи.
 
 ## Создайте бакет {#create-bucket}
 

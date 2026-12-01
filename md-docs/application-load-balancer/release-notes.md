@@ -112,8 +112,8 @@
 * Улучшена стабильность обработки и передачи данных (data plane) внутри сервиса.
 * Реализована интеграция с сервисом [Yandex Smart Web Security](../smartwebsecurity/index.md):
   * подключение [виртуального хоста](concepts/http-router.md#virtual-host) к [профилю безопасности](../smartwebsecurity/concepts/profiles.md) (консоль управления, CLI, Terraform, API);
-  * отправка логов событий Smart Web Security в [лог-группу](../logging/concepts/log-group.md) Yandex Cloud Logging;
-  * отправка метрик Smart Web Security в [Yandex Monitoring](../monitoring/index.md).
+  * отправка логов событий Smart Web Security в [лог-группу](../logging/migration-to-monium.md) Yandex Cloud Logging;
+  * отправка метрик Smart Web Security в [Yandex Monitoring](../monium/index.md).
 * Изменено поведение [балансировщика](concepts/application-load-balancer.md) с [группам бэкендов](concepts/backend-group.md) типа `Stream`: теперь соединения c бэкендом будут закрываться, если бэкенд не прошел [проверку состояния](concepts/backend-group.md#health-checks).
 * Оптимизирован процесс работы со списком операций с ресурсами сервиса.
 * Добавлена возможность поиска балансировщика в консоли управления по внутреннему IP-адресу.

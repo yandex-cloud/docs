@@ -870,7 +870,6 @@ alternate:
            --backup-retain-period-days <срок_хранения_автоматических_резервных_копий> \
            --datalens-access=<true_или_false> \
            --metrika-access=<true_или_false> \
-           --serverless-access=<true_или_false> \
            --websql-access=<true_или_false> \
            --deletion-protection \
            --disk-size-autoscaling clickhouse-disk-size-limit=<максимальный_размер_хранилища_ГБ>,`
@@ -895,8 +894,6 @@ alternate:
 
     
     * `--metrika-access` — разрешает [импорт данных из AppMetrika в кластер](https://yandex.ru/support/metrica/{{ lang }}/uploading-data/cloud). Значение по умолчанию — `false`.
-
-    * `--serverless-access` — разрешает доступ к кластеру из сервиса [{{ sf-full-name }}](../../functions/concepts/index.md). Значение по умолчанию — `false`. Подробнее о настройке доступа в документации [{{ sf-name }}](../../functions/operations/database-connection.md).
 
 
     * `--websql-access` — разрешает [выполнять SQL-запросы](web-sql-query.md) к базам данных кластера из консоли управления {{ yandex-cloud }} с помощью сервиса {{ websql-full-name }}. Значение по умолчанию — `false`.
@@ -944,7 +941,6 @@ alternate:
           access = {
             data_lens    = <доступ_из_{{ datalens-name }}>
             metrika      = <доступ_из_Метрики_и_AppMetrika>
-            serverless   = <доступ_из_Cloud_Functions>
             web_sql      = <выполнение_SQL-запросов_из_консоли_управления>
           }
           ...
@@ -955,7 +951,7 @@ alternate:
 
         * `data_lens` — доступ из {{ datalens-name }}: `true` или `false`.
         * `metrika` — доступ из Метрики и AppMetrika: `true` или `false`.
-        * `serverless` — доступ из {{ sf-name }}: `true` или `false`.
+
         * `web_sql` — выполнение SQL-запросов из консоли управления: `true` или `false`.
 
     1. {% include [Maintenance window](../../_includes/mdb/mch/terraform/maintenance-window.md) %}
@@ -1025,7 +1021,6 @@ alternate:
                   "dataLens": <доступ_из_{{ datalens-name }}>,
                   "webSql": <выполнение_SQL-запросов>,
                   "metrika": <импорт_данных_из_AppMetrica>,
-                  "serverless": <доступ_из_{{ sf-full-name }}>,
                   "dataTransfer": <доступ_из_{{ data-transfer-full-name }}>
                 }    
               },
@@ -1131,7 +1126,6 @@ alternate:
                   "data_lens": <доступ_из_{{ datalens-name }}>,
                   "web_sql": <выполнение_SQL-запросов>,
                   "metrika": <импорт_данных_из_AppMetrica>,
-                  "serverless": <доступ_из_{{ sf-full-name }}>,
                   "data_transfer": <доступ_из_{{ data-transfer-full-name }}>
                 }
               },
@@ -1483,8 +1477,6 @@ alternate:
 Может потребоваться дополнительная [настройка групп безопасности](connect/index.md#configuring-security-groups) для подключения к кластеру.
 
 {% endnote %}
-
-
 
 
 {% include [clickhouse-disclaimer](../../_includes/clickhouse-disclaimer.md) %}

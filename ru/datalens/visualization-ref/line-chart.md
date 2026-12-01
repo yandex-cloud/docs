@@ -243,10 +243,4 @@ Y2 | Показатель. Позволяет добавить вторую ос
   {% endcut %}
 
 
-
-## Примеры использования {#examples}
-
-* [{#T}](../tutorials/datalens.md)
-
-
 {% include [see-also](../../_includes/datalens/visualization-ref/see-also-sub.md) %}

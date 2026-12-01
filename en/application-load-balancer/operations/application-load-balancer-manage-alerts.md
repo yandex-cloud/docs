@@ -6,13 +6,13 @@ alternate:
 ---
 # Setting up alerts
 
-[Alerting](../../monitoring/concepts/alerting/alert.md) allows you to monitor changes in metrics and notifies you when they hit critical levels using periodic queries known as _alerts_. When metrics reach threshold values, the system sends a notification via the specified communication channel, e.g., by email or messenger.
+[Alerting](../../monium/concepts/alerting/alert.md) allows you to monitor changes in metrics and notifies you when they hit critical levels using periodic queries known as _alerts_. When metrics reach threshold values, the system sends a notification via the specified communication channel, e.g., by email or messenger.
 
 To configure alerting:
 
-1. [Create a notification channel](../../monitoring/operations/alert/create-channel.md).
-1. Select [metrics and labels](../../monitoring/metrics-ref/smartwebsecurity-ref.md) for monitoring.
-1. [Create an alert](../../monitoring/operations/alert/create-alert.md).
+1. [Create a notification channel](../../monium/operations/alert/create-channel.md).
+1. Select [metrics and labels](../../monium/metrics-ref/smartwebsecurity-ref.md) for monitoring.
+1. [Create an alert](../../monium/operations/alert/create-alert.md).
 
 Let's consider an example of creating an alert that notifies you when a service becomes unavailable.
 
@@ -94,6 +94,6 @@ Let's set up our alerts:
      * `Evaluation delay`: `15 seconds`
 
 1. Leave the default values under **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.no-data }}**.
-1. Optionally, under [**{{ ui-key.yacloud_monitoring.monitoring-alerts.title.annotations }}**](../../monitoring/concepts/alerting/annotation.md), add the information to log when the alert triggers.
+1. Optionally, under [**{{ ui-key.yacloud_monitoring.monitoring-alerts.title.annotations }}**](../../monium/concepts/alerting/annotation.md), add the information to log when the alert triggers.
 1. Under **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.notification-channels }}**, add the notification channel.
 1. Click **{{ ui-key.yacloud.common.create }}**.

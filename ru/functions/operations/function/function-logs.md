@@ -55,4 +55,4 @@ alternate:
 
 {% endlist %}
 
-Подробнее о работе с логами в [документации {{ cloud-logging-full-name }}](../../../logging/).
+Подробнее о работе с логами в [документации {{ cloud-logging-full-name }}](../../../logging/migration-to-monium.md).

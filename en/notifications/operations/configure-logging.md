@@ -15,7 +15,7 @@ alternate:
     1. Select a channel.
     1. At the top right, click ![image](../../_assets/edit.svg) **{{ ui-key.yacloud.common.edit }}**.
     1. Under **{{ ui-key.yacloud.cns.section_logging }}**, enable the **{{ ui-key.yacloud.cns.field_logging }}** option.
-    1. In the **{{ ui-key.yacloud.cns.field_logging-folder }}** list, select a folder to house the [log group](../../logging/concepts/log-group.md).
+    1. In the **{{ ui-key.yacloud.cns.field_logging-folder }}** list, select a folder to house the [log group](../../logging/migration-to-monium.md).
     1. In the **{{ ui-key.yacloud.cns.field_log-group }}** field, select an existing log group or create a new one.
     1. To stop logging, disable **{{ ui-key.yacloud.cns.field_logging }}**.
 
@@ -34,7 +34,7 @@ alternate:
 
         * `--endpoint-arn`: Endpoint ID (ARN).
         * `--attributes`: Endpoint parameters. To configure logging, use the `LoggingPath` parameter.
-        * `folder_ID`: ID of the folder housing the [log group](../../logging/concepts/log-group.md). The folder must be in the same cloud as the app.
+        * `folder_ID`: ID of the folder housing the [log group](../../logging/migration-to-monium.md). The folder must be in the same cloud as the app.
         * `log_group_ID`: ID of the log group to send logs to. This is an optional parameter; if no ID is specified, the default log group is used.
 
     1. To disable logging, provide an empty value for the `LoggingPath` attribute.        

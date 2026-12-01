@@ -38,8 +38,8 @@ To monitor the cluster storage utilization percentage, set up alerts in {{ monit
 
 1. In the [management console]({{ link-console-main }}), select the folder.
 1. [Navigate]({{ link-monitoring }}) to **{{ ui-key.yacloud.iam.folder.dashboard.label_monitoring }}**.
-1. [Create a notification channel](../../monitoring/operations/alert/create-channel.md).
-1. [Create an alert](../../monitoring/operations/alert/create-alert.md) with the following properties:
+1. [Create a notification channel](../../monium/operations/alert/create-channel.md).
+1. [Create an alert](../../monium/operations/alert/create-alert.md) with the following properties:
 
    * Metric expression: `disk.used_bytes / disk.total_bytes * 100`.
 
@@ -50,7 +50,7 @@ To monitor the cluster storage utilization percentage, set up alerts in {{ monit
       * **{{ ui-key.yacloud_monitoring.alert.status_warn }}**: `90` (90 % of storage size).
       * **{{ ui-key.yacloud_monitoring.alert.status_alarm }}**: `95` (95 % of storage size).
       * **{{ ui-key.yacloud_monitoring.alert.label_evaluation-window }}**: Metric value calculation period.
-      * **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.time-shift }}**: Preferred time shift backward, in seconds. Allows to exclude incorrectly triggered alerts with several metrics collected at different time intervals. To learn more about the calculation delay, see [this {{ monitoring-full-name }} guide](../../monitoring/concepts/alerting/alert.md#evaluation-delay).
+      * **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.time-shift }}**: Preferred time shift backward, in seconds. Allows to exclude incorrectly triggered alerts with several metrics collected at different time intervals. To learn more about the calculation delay, see [this {{ monitoring-full-name }} guide](../../monium/concepts/alerting/alert.md#evaluation-delay).
 
    * **Notifications**: Add the notification channel you created earlier.
 

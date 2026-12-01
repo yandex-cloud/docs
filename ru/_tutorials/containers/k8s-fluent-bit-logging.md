@@ -11,7 +11,7 @@
 * Мастер {{ managed-k8s-name }} ([тарифы {{ managed-k8s-name }}](../../managed-kubernetes/pricing.md)).
 * Узлы кластера {{ managed-k8s-name }}: использование вычислительных ресурсов и хранилища ([тарифы {{ compute-full-name }}](../../compute/pricing.md)).
 * Публичные IP-адреса для мастера и узлов кластера {{ managed-k8s-name }}, если для них включен публичный доступ ([тарифы {{ vpc-full-name }}](../../vpc/pricing.md#prices-public-ip)).
-* Сервис {{ cloud-logging-name }}: объем записываемых данных и время их хранения ([тарифы {{ cloud-logging-name }}](../../logging/pricing.md)).
+* Сервис {{ cloud-logging-name }}: объем записываемых данных и время их хранения ([тарифы {{ cloud-logging-name }}](../../logging/migration-to-monium.md)).
 
 
 ## Отправка логов мастера {{ managed-k8s-name }} в {{ cloud-logging-name }} с помощью master logging {#master-logging}
@@ -42,10 +42,10 @@
 
        {% endnote %}
 
-  1. [Назначьте](../../iam/operations/sa/assign-role-for-sa.md#binding-role-resource) сервисному аккаунту для ресурсов роль [{{ roles-logging-writer }}](../../logging/security/index.md#logging-writer). Она необходима для отправки логов кластером {{ managed-k8s-name }} в {{ cloud-logging-name }}.
+  1. [Назначьте](../../iam/operations/sa/assign-role-for-sa.md#binding-role-resource) сервисному аккаунту для ресурсов роль [{{ roles-logging-writer }}](../../logging/migration-to-monium.md). Она необходима для отправки логов кластером {{ managed-k8s-name }} в {{ cloud-logging-name }}.
   1. [Создайте кластер {{ managed-k8s-name }}](../../managed-kubernetes/operations/kubernetes-cluster/kubernetes-cluster-create.md#kubernetes-cluster-create) и [группу узлов](../../managed-kubernetes/operations/node-group/node-group-create.md). При создании кластера {{ managed-k8s-name }} укажите ранее созданные сервисные аккаунты для ресурсов и узлов.
   1. [Настройте группы безопасности](../../managed-kubernetes/operations/connect/security-groups.md) для работы кластера {{ managed-k8s-name }}.
-  1. [Создайте лог-группу](../../logging/operations/create-group.md).
+  1. [Создайте лог-группу](../../logging/migration-to-monium.md).
 
 - {{ TF }} {#tf}
 
@@ -63,7 +63,7 @@
      * [Сервисный аккаунт](../../iam/concepts/users/service-accounts.md) для ресурсов и узлов {{ managed-k8s-name }} и отправки логов кластером в {{ cloud-logging-name }}.
      * Кластер {{ managed-k8s-name }}.
      * Группа узлов {{ managed-k8s-name }}.
-     * [Лог-группа](../../logging/concepts/log-group.md) {{ cloud-logging-name }}.
+     * [Лог-группа](../../logging/migration-to-monium.md) {{ cloud-logging-name }}.
   1. Укажите в файле конфигурации:
      * [Идентификатор каталога](../../resource-manager/operations/folder/get-id.md).
      * [Версию {{ k8s }}](../../managed-kubernetes/concepts/release-channels-and-updates.md) для кластера {{ managed-k8s-name }} и групп узлов.
@@ -114,7 +114,7 @@
 
 ### Проверьте результат {#check-result-master-logging}
 
-[Проверьте передачу логов](../../logging/operations/read-logs.md) мастера {{ managed-k8s-name }} в лог-группу {{ cloud-logging-name }}.
+[Проверьте передачу логов](../../logging/migration-to-monium.md) мастера {{ managed-k8s-name }} в лог-группу {{ cloud-logging-name }}.
 
 ### Удалите созданные ресурсы {#clear-out-master-logging}
 
@@ -128,7 +128,7 @@
   1. Если вы зарезервировали для кластера {{ managed-k8s-name }} статический [публичный IP-адрес](../../vpc/concepts/address.md#public-addresses), освободите и [удалите его](../../vpc/operations/address-delete.md).
   1. [Удалите созданные подсети](../../vpc/operations/subnet-delete.md) и [сети](../../vpc/operations/network-delete.md).
   1. [Удалите созданные сервисные аккаунты](../../iam/operations/sa/delete.md).
-  1. [Удалите лог-группу](../../logging/operations/delete-group.md).
+  1. [Удалите лог-группу](../../logging/migration-to-monium.md).
 
 - {{ TF }} {#tf}
 

@@ -97,12 +97,6 @@ Service name: `cdn`.
 
 {% include [cdn-events](../../_includes/audit-trails/events/cdn-events.md) %}
 
-## {{ cloud-desktop-full-name }} {#clouddesktop}
-
-Service name: `clouddesktop`.
-
-{% include [clouddesktop-events](../../_includes/audit-trails/events/clouddesktop-events.md) %}
-
 ## {{ dns-full-name }} {#dns}
 
 Service name: `dns`.
@@ -198,12 +192,6 @@ Service name: `datasphere`.
 Service name: `iam`.
 
 {% include [iam-events](../../_includes/audit-trails/events/iam-events.md) %}
-
-## {{ iot-full-name }} {#iot}
-
-Service name: `iot`.
-
-{% include [iot-events](../../_includes/audit-trails/events/iot-events.md) %}
 
 ## {{ kms-full-name }} {#kms}
 

@@ -9,7 +9,7 @@ alternate:
 
 # {{ monitoring-full-name }} metric reference
 
-This section describes {{ compute-name }} metrics exported to [{{ monitoring-name }}](../monitoring/).
+This section describes {{ compute-name }} metrics exported to [{{ monitoring-name }}](../monium/).
 
 {% include [compute](../_includes/monitoring/metrics-ref/compute.md) %}
 

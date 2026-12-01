@@ -1,4 +1,4 @@
-[Документация Yandex Cloud](../index.md) > [Yandex Cloud Desktop](index.md) > Закрытие сервиса Yandex Cloud Desktop
+[Документация Yandex Cloud](../index.md) > [Yandex Cloud Desktop](index.md) > Закрытие Cloud Desktop
 
 # Закрытие сервиса Yandex Cloud Desktop
 

@@ -2,7 +2,7 @@
 The `logging.editor` role enables viewing info on {{ cloud-logging-name }} resources and managing them.
 
 Users with this role can:
-* View info on [log groups](../../logging/concepts/log-group.md), as well as create, modify, delete, and use them.
+* View info on [log groups](../../logging/migration-to-monium.md), as well as create, modify, delete, and use them.
 * View info on log sinks, as well as create, modify, delete, and use them.
 * View info on [access permissions](../../iam/concepts/access-control/index.md) assigned to {{ cloud-logging-name }} resources.
 * View info on log exports, run export, and create, modify, and delete exported files.

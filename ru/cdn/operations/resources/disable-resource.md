@@ -316,3 +316,5 @@ alternate:
   Воспользуйтесь методом REST API [update](../../api-ref/Resource/update.md) для ресурса [Resource](../../api-ref/Resource/index.md) или вызовом gRPC API [ResourceService/Update](../../api-ref/grpc/Resource/update.md).
 
 {% endlist %}
+
+{% include [configuration-validation-note](../../../_includes/cdn/configuration-validation-note.md) %}

@@ -9,7 +9,7 @@ alternate:
 
 # yc managed-airflow v0 maintenance
 
-Manage Airflow maintenance
+Manage maintenances.
 
 #### Command Usage
 

@@ -643,31 +643,6 @@ alternate:
 Подробнее в [{#T}](../cdn/security/index.md).
 
 
-## {{ cloud-desktop-full-name }} {#desktop-roles}
-
-#### vdi.viewer {#vdi-viewer}
-
-{% include [vdi.viewer](../_roles/vdi/viewer.md) %}
-
-#### vdi.desktopGroups.maintainer {#vdi-desktopGroups-maintainer}
-
-{% include [vdi.desktopGroups.maintainer](../_roles/vdi/desktopGroups/maintainer.md) %}
-
-#### vdi.desktopGroups.user {#vdi-desktopGroups-user}
-
-{% include [vdi.desktopGroups.maintainer](../_roles/vdi/desktopGroups/user.md) %}
-
-#### vdi.editor {#vdi-editor}
-
-{% include [vdi.editor](../_roles/vdi/editor.md) %}
-
-#### vdi.admin {#vdi-admin}
-
-{% include [vdi.admin](../_roles/vdi/admin.md) %}
-
-Подробнее в [{#T}](../cloud-desktop/security/index.md).
-
-
 ## {{ ycdr-full-name }} {#ycdr-roles}
 
 #### ycdr.admin {#ycdr-admin}
@@ -796,7 +771,7 @@ alternate:
 
 {% include [logging.admin](../_roles/logging/admin.md) %}
 
-Подробнее в [{#T}](../logging/security/index.md).
+Подробнее в [{#T}](../logging/migration-to-monium.md).
 
 
 ## {{ marketplace-full-name }} {#marketplace-roles}
@@ -941,6 +916,10 @@ alternate:
 #### postbox.statistics.reader {#postbox-statistics-reader}
 
 {% include [postbox.statistics.reader](../_roles/postbox/statistics/reader.md) %}
+
+#### postbox.suppressedDestinations.moderator {#postbox-suppressedDestinations-moderator}
+
+{% include [postbox.suppressedDestinations.moderator](../_roles/postbox/suppressedDestinations/moderator.md) %}
 
 #### postbox.admin {#postbox-admin}
 
@@ -1837,31 +1816,6 @@ alternate:
 Подробнее в [{#T}](../organization/security/index.md).
 
 
-## {{ iot-full-name }} {#iot-core-roles}
-
-#### iot.devices.writer {#iot-devices-writer}
-
-{% include [iot-devices-writer](../_roles/iot/devices/writer.md) %}
-
-#### iot.registries.writer {#iot-registries-writer}
-
-{% include [iot-registries-writer](../_roles/iot/registries/writer.md) %}
-
-#### iot.auditor {#iot-auditor}
-
-{% include [iot-auditor](../_roles/iot/auditor.md) %}
-
-#### iot.viewer {#iot-viewer}
-
-{% include [iot-viewer](../_roles/iot/viewer.md) %}
-
-#### iot.editor {#iot-editor}
-
-{% include [iot-editor](../_roles/iot/editor.md) %}
-
-Подробнее в [{#T}](../iot-core/security/index.md).
-
-
 ## {{ kms-full-name }} {#kms-roles}
 
 #### kms.keys.user {#kms-keys-user}
@@ -2618,7 +2572,7 @@ alternate:
 
 {% include [monitoring.admin](../_roles/monitoring/admin.md) %}
 
-Подробнее в [{#T}](../monitoring/security/index.md).
+Подробнее в [{#T}](../monium/security/index.md).
 
 ## {{ monium-full-name }} {#monium-roles}
 

@@ -101,7 +101,7 @@ You can view statistics on the resource page in the [management console]({{ link
 
 ## {{ monitoring-name }} metrics {#resource-stats}
 
-{{ cdn-name }} automatically sends resource performance metrics to [{{ monitoring-full-name }}](../../monitoring/).
+{{ cdn-name }} automatically sends resource performance metrics to [{{ monitoring-full-name }}](../../monium/).
 
 You can view performance statistics on the [resource page](../operations/resources/get-stats.md#cdn-ui) or in the [{{ monitoring-name }} interface](../operations/resources/get-stats.md#monitoring).
 

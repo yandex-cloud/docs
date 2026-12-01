@@ -69,11 +69,11 @@ alternate:
 
             {% include [ui-proxy-sg-warning](../../_includes/data-processing/ui-proxy-sg-warning.md) %}
 
-        * **{{ ui-key.yacloud.serverless-functions.triggers.form.field_log-group }}** — [лог-группа](../../logging/concepts/log-group.md) {{ cloud-logging-full-name }}, в которую кластер будет отправлять логи.
+        * **{{ ui-key.yacloud.serverless-functions.triggers.form.field_log-group }}** — [лог-группа](../../logging/migration-to-monium.md) {{ cloud-logging-full-name }}, в которую кластер будет отправлять логи.
 
-            Выберите лог-группу по умолчанию или другую существующую лог-группу. Если нужной лог-группы нет в списке — [создайте ее](../../logging/operations/create-group.md).
+            Выберите лог-группу по умолчанию или другую существующую лог-группу. Если нужной лог-группы нет в списке — [создайте ее](../../logging/migration-to-monium.md).
 
-            Чтобы кластер мог отправлять логи, [назначьте](../../iam/operations/roles/grant.md) сервисному аккаунту кластера роль `logging.writer`. Подробнее в [документации {{ cloud-logging-full-name }}](../../logging/security/index.md).
+            Чтобы кластер мог отправлять логи, [назначьте](../../iam/operations/roles/grant.md) сервисному аккаунту кластера роль `logging.writer`. Подробнее в [документации {{ cloud-logging-full-name }}](../../logging/migration-to-monium.md).
 
     1. В дополнительных настройках кластера выберите нужное значение опции **{{ ui-key.yacloud.mdb.forms.label_deletion-protection }}**.
 
@@ -111,14 +111,14 @@ alternate:
            --autoscaling-service-account-id=<идентификатор_сервисного_аккаунта>
         ```
 
-    1. Чтобы изменить [лог-группу](../../logging/concepts/log-group.md), в которую отправляются логи кластера, передайте идентификатор нужной лог-группы в параметре `--log-group-id`:
+    1. Чтобы изменить [лог-группу](../../logging/migration-to-monium.md), в которую отправляются логи кластера, передайте идентификатор нужной лог-группы в параметре `--log-group-id`:
 
         ```bash
         {{ yc-dp }} cluster update <имя_или_идентификатор_кластера> \
            --log-group-id=<идентификатор_лог-группы>
         ```
 
-        Идентификатор лог-группы можно получить со [списком лог-групп в каталоге](../../logging/operations/list.md).
+        Идентификатор лог-группы можно получить со [списком лог-групп в каталоге](../../logging/migration-to-monium.md).
 
     1. Чтобы защитить кластер от непреднамеренного удаления пользователем вашего облака, добавьте параметр `--deletion-protection`:
 

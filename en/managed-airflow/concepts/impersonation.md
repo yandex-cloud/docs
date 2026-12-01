@@ -10,7 +10,7 @@ _Impersonation_ in {{ maf-short-name }} is when an {{ AF }} cluster performs act
 
 By default, an {{ AF }} cluster does not have permissions to access user resources. To provide access to such resources, [create a service account](../../iam/operations/sa/create.md#create-sa) with the required roles and link it to the {{ AF }} cluster when [creating](../operations/cluster-create.md#create-cluster) or [updating](../operations/cluster-update.md) the cluster. After that, you will be able to authenticate on behalf of the service account from the code of DAG files.
 
-Impersonation enables an {{ AF }} cluster to support integration with other {{ yandex-cloud }} services. These include [{{ cloud-logging-full-name }}](../../logging/index.yaml), [{{ lockbox-full-name }}](../../lockbox/concepts/index.md), and [{{ monitoring-full-name }}](../../monitoring/concepts/index.md).
+Impersonation enables an {{ AF }} cluster to support integration with other {{ yandex-cloud }} services. These include [{{ cloud-logging-full-name }}](../../logging/migration-to-monium.md), [{{ lockbox-full-name }}](../../lockbox/concepts/index.md), and [{{ monitoring-full-name }}](../../monium/overview.md).
 
  For a cluster to be able to work with the services, assign the `managed-airflow.integrationProvider` [role](../security/index.md#managed-airflow-integrationProvider) to its service account. With this role, a cluster can write logs to {{ cloud-logging-name }}, access {{ lockbox-name }} secrets, and send metrics to {{ monitoring-name }}.
 

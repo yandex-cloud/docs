@@ -4,7 +4,7 @@
 
 [Fluent Bit](https://www.fluentbit.io/) — многоплатформенный инструмент с открытым исходным кодом для сбора и обработки логов. Fluent Bit собирает, парсит и фильтрует сообщения из различных источников ввода и сохраняет их в хранилище. Затем сообщения поступают в маршрутизатор, который определяет, в какой выход их отправить. Для работы с различными источниками ввода и выходами используются плагины.
 
-[Плагин для Cloud Logging](https://yandex.cloud/ru/marketplace/products/yc/fluent-bit) позволяет выгружать в сервис [Yandex Cloud Logging](../../../logging/index.md) логи, которые генерируются в кластере Managed Service for Kubernetes, в том числе на уровне [подов](../../concepts/index.md#pod).
+[Плагин для Cloud Logging](https://yandex.cloud/ru/marketplace/products/yc/fluent-bit) позволяет выгружать в сервис [Yandex Cloud Logging](../../../logging/migration-to-monium.md) логи, которые генерируются в кластере Managed Service for Kubernetes, в том числе на уровне [подов](../../concepts/index.md#pod).
 
 ## Перед началом работы {#before-you-begin}
 
@@ -36,7 +36,7 @@
 1. Задайте настройки приложения:
    * **Пространство имен** — создайте новое [пространство имен](../../concepts/index.md#namespace) (например, `fluent-bit-space`). Если вы оставите пространство имен по умолчанию, Fluent Bit может работать некорректно.
    * **Название приложения** — укажите название приложения.
-   * **ID целевой лог-группы** — укажите [идентификатор лог-группы](../../../logging/operations/list.md), в которую будут сохраняться логи Fluent Bit.
+   * **ID целевой лог-группы** — укажите [идентификатор лог-группы](../../../logging/migration-to-monium.md), в которую будут сохраняться логи Fluent Bit.
    * **Идентификатор кластера** — укажите [идентификатор кластера Managed Service for Kubernetes](../kubernetes-cluster/kubernetes-cluster-list.md).
    * **Ключ сервисной учетной записи для Cloud Logging** — вставьте содержимое файла `sa-key.json`.
 1. Нажмите кнопку **Установить**.
@@ -79,4 +79,4 @@
 #### Полезные ссылки {#see-also}
 
 * [Документация Fluent Bit](https://docs.fluentbit.io/manual)
-* [Документация Cloud Logging](../../../logging/index.md)
+* [Документация Cloud Logging](../../../logging/migration-to-monium.md)

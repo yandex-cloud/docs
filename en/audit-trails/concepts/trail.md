@@ -10,7 +10,7 @@ alternate:
 # Trail
 
 
-A trail is an {{ at-name }} resource that collects audit logs of {{ yandex-cloud }} resources and writes them to an {{ objstorage-name }} [bucket](../../storage/concepts/bucket.md), {{ cloud-logging-name }} [log group](../../logging/concepts/log-group.md), or {{ yds-name }} [data flow](../../data-streams/concepts/glossary.md#stream-concepts).
+A trail is an {{ at-name }} resource that collects audit logs of {{ yandex-cloud }} resources and writes them to an {{ objstorage-name }} [bucket](../../storage/concepts/bucket.md), {{ cloud-logging-name }} [log group](../../logging/migration-to-monium.md), or {{ yds-name }} [data flow](../../data-streams/concepts/glossary.md#stream-concepts).
 
 ## Collecting and filtering events {#event-filters}
 

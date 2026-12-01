@@ -139,11 +139,11 @@ SASL authentication error: Authentication failed during authentication due to in
 
 #### Как отследить потерю сообщений в топике {{ KF }}? {#lost-messages}
 
-Если в топике используется политика очистки лога `Delete` с малым временем жизни сегмента, сообщения могут удаляться раньше, чем их прочитает [группа потребителей](../../managed-kafka/concepts/producers-consumers.md#consumer-groups). Отследить потерю сообщений можно с помощью [метрик](../../managed-kafka/metrics.md) сервиса {{ mkf-name }}, поставляемых в [{{ monitoring-name }}](../../monitoring/concepts/index.md).
+Если в топике используется политика очистки лога `Delete` с малым временем жизни сегмента, сообщения могут удаляться раньше, чем их прочитает [группа потребителей](../../managed-kafka/concepts/producers-consumers.md#consumer-groups). Отследить потерю сообщений можно с помощью [метрик](../../managed-kafka/metrics.md) сервиса {{ mkf-name }}, поставляемых в [{{ monitoring-name }}](../../monium/overview.md).
 
 Чтобы отследить потерю сообщений:
 
-1. Используя сервис [{{ monitoring-full-name }}]({{ link-monitoring }}), [отобразите на одном графике](../../monitoring/operations/metric/metric-explorer.md#add-graph) метрики `kafka_group_topic_partition_offset` и `kafka_log_Log_LogStartOffset`:
+1. Используя сервис [{{ monitoring-full-name }}]({{ link-monitoring }}), [отобразите на одном графике](../../monium/metrics/metric-explorer.md#add-graph) метрики `kafka_group_topic_partition_offset` и `kafka_log_Log_LogStartOffset`:
    * Для `kafka_group_topic_partition_offset` укажите метки:
        * `service = managed-kafka`,
        * `name = kafka_group_topic_partition_offset`,

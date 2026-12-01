@@ -31,7 +31,6 @@ alternate:
 
 ## ETL на Serverless {#etl}
 
-* [{#T}](data-recording.md)
 * [{#T}](logging.md)
 * [{#T}](data-transfer-direct-to-mch.md)
 * [{#T}](events-from-postbox-to-yds.md)
@@ -52,12 +51,6 @@ alternate:
 * [{#T}](ci-cd-sourcecraft-functions.md)
 * [{#T}](ci-cd-github-functions.md)
 * [{#T}](functions-framework-to-container.md)
-
-## Интернет вещей {#iot}
-
-* [{#T}](datalens.md)
-* [{#T}](monitoring.md)
-* [{#T}](iot-emulation.md)
 
 ## Интеграция с сервисами Яндекса и Yandex Cloud {#integrations}
 

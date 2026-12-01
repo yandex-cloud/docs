@@ -56,6 +56,8 @@ In this guide, you will set up web resource protection using SWS tools connected
 * [Fee for the number of requests](../../smartwebsecurity/pricing.md) to {{ sws-name }}.
 * Fee for the [{{ alb-name }}](../../application-load-balancer/pricing.md) or [{{ api-gw-name }}](../../api-gateway/pricing.md) infrastructure if using one.
 * Fee for [proxy server](../../smartwebsecurity/pricing.md) resources when using [domains](../../smartwebsecurity/concepts/domain-protect.md).
+* [Fee for logging and log storage](../../monium/pricing.md) in {{ monium-logs-name }}.
+* [Fee for logging and log storage](../../logging/migration-to-monium.md) in {{ cloud-logging-name }} when logging is enabled for a proxy server or L7 balancer.
 
 ## Get your cloud ready {#before-you-begin}
 
@@ -104,10 +106,12 @@ This guide assumes that you already have a configured web resource. If your reso
     1. In the left-hand panel, select ![domain-protection-icon](../../_assets/smartwebsecurity/domain-protection-icon.svg) **{{ ui-key.yacloud.smart-web-security.label_domain-protection }}**.
     1. Click **{{ ui-key.yacloud.smart-web-security.ProxyServers.createProxyServer_jatYQ }}**.
     1. Enter a name for the proxy server, e.g., `test-proxy`.
-    1. Optionally, to save detailed information about operations with requests:
+    1. Optionally, enable **{{ ui-key.yacloud.smart-web-security.ProxyServerForm.swith-enable-logging_e42nT }}** and select a [log group](../../logging/migration-to-monium.md) in {{ cloud-logging-name }} or [create a new one](../../logging/migration-to-monium.md).
 
-        1. Enable **{{ ui-key.yacloud.smart-web-security.ProxyServerForm.swith-enable-logging_e42nT }}**.
-        1. Select an existing log group or [create a new one](../../logging/operations/create-group.md).
+       To reduce the volume of logs, set up a discard rule:
+
+       1. Under **{{ ui-key.yacloud.smart-web-security.ProxyServerForm.discard-rules-title_xn6cP }}**, click **{{ ui-key.yacloud.smart-web-security.ProxyServerForm.add-rule_fnmLk }}**.
+       1. Select HTTP codes or HTTP code classes and specify what share of logs to discard.
 
     1. Click **{{ ui-key.yacloud.smart-web-security.ProxyServerFormCreate.createServer_sycVk }}**.
 
@@ -214,6 +218,15 @@ WAF rules include L7 DDoS protection. If you add a WAF rule to a security profil
         * **Conditions**: `{{ ui-key.yacloud.component.condition-column.condition_name-requestUri }}`.
         * **Request path**: Relative path for requests to the API. Let’s assume your primary domain is `example.com`, and requests to the API are received at `example.com/api`. In this case, select `Starts with` as a condition and specify this path: `/api`.
      1. Click **{{ ui-key.yacloud.common.add }}**.
+
+  1. Enable **{{ ui-key.yacloud.smart-web-security.SecurityProfileForm.LoggingSection.loggingEnable_6eK2x }}** and configure logging to verify the rules:
+
+     1. In the **{{ ui-key.yacloud.smart-web-security.SecurityProfileForm.LoggingSection.outputTitle_tw1oT }}** field, select **{{ monium-name }}**.
+     1. Under **{{ ui-key.yacloud.smart-web-security.SecurityProfileForm.LoggingSection.rulesSectionTitle_i1Fuw }}**, select all rule types.
+     1. Under **{{ ui-key.yacloud.smart-web-security.SecurityProfileForm.LoggingSection.requestsSectionTitle_jMc7W }}**, select all verdicts.
+     1. In the **{{ ui-key.yacloud.smart-web-security.SecurityProfileForm.LoggingSection.allowPercentageTitle_3334 }}** field, specify `0%` to log all allowed requests.
+
+     Logs will be sent to {{ monium-logs-name }}, to the `folder__<directory_id>` project for the directory containing the security profile.
 
   1. Under **{{ ui-key.yacloud.component.disallow-data-processing.title_ml-model-training }}**, do not withdraw your consent to the use of HTTP request info to improve your machine learning models. Otherwise, {{ sws-name }} will not be getting the data it needs to investigate security incidents.
   1. Click **{{ ui-key.yacloud.common.create }}**.
@@ -335,33 +348,29 @@ Keep the rules in the **{{ ui-key.yacloud.smart-web-security.overview.column_dry
 
 {% endnote %}
 
-To see how the security profile rules work, check the logs.
+Examine the `site-protection` profile logs in the {{ sws-name }} or {{ monium-name }} UI.
 
 {% list tabs group=instructions %}
 
-- L7 load balancer {#balancer}
+- Management console {#console}
 
-  1. Make sure that [logging](../../smartwebsecurity/operations/configure-logging.md) is configured.
-  1. [Navigate]({{ link-console-main }}/link/application-load-balancer) to **{{ ui-key.yacloud.iam.folder.dashboard.label_application-load-balancer }}**.
-  1. Select the load balancer with an associated security profile.
-  1. {% include [log-requests](../../_includes/smartwebsecurity/log-requests.md) %}
+  {% include [log-requests](../../_includes/smartwebsecurity/log-requests.md) %}
 
-- API gateway {#api-gateway}
+- {{ monium-name }} {#monium}
 
-  1. Make sure that [logging](../../api-gateway/operations/api-gw-logs-write.md) is configured.
-  1. [Navigate]({{ link-console-main }}/link/api-gateway) to **{{ ui-key.yacloud.iam.folder.dashboard.label_api-gateway }}**.
-  1. Select the API gateway with an associated security profile.
-  1. {% include [log-requests](../../_includes/smartwebsecurity/log-requests.md) %}
+  1. [Open the log search page](../../monium/logs/logs-explorer.md#logs-search) and set the search period.
+  1. In the query string, specify these labels:
 
-- Domain {#domain}
+     * `project` = `folder__<folder_id>`: Folder containing the security profile.
+     * `security_profile_id` = `<profile_id>`: `site-protection` profile.
 
-  1. Make sure that [logging](../../smartwebsecurity/operations/proxy-create.md) is configured.
-  1. [Navigate]({{ link-console-main }}/link/smartwebsecurity) to **{{ ui-key.yacloud.iam.folder.dashboard.label_smartwebsecurity }}**.
-  1. In the left-hand panel, select ![domain-protection-icon](../../_assets/smartwebsecurity/domain-protection-icon.svg) **{{ ui-key.yacloud.smart-web-security.label_domain-protection }}**.
-  1. Select the proxy server your security profile is associated with.
-  1. {% include [log-requests](../../_includes/smartwebsecurity/log-requests.md) %}
+     Select the `cluster` and `service` values from the drop-down lists.
+
+  1. Click **{{ ui-key.yacloud_monitoring.querystring.action.execute-query }}**.
 
 {% endlist %}
+
+To analyze rule triggers, use [filters for rules in logging mode](../../smartwebsecurity/operations/configure-logging.md#dry-run-filters).
 
 For more information about working with logs, see [{#T}](../../smartwebsecurity/operations/configure-logging.md).
 
@@ -379,17 +388,16 @@ Use logs and monitoring charts to check the performance of your rules:
 
 - Management console {#console}
 
-  1. [Navigate]({{ link-console-main }}/link/smartwebsecurity) to **{{ ui-key.yacloud.iam.folder.dashboard.label_smartwebsecurity }}**.
-  1. Select the ![display-pulse](../../_assets/console-icons/display-pulse.svg) **{{ ui-key.yacloud.common.monitoring }}** section.
+  1. [Open the monitoring section](../../smartwebsecurity/operations/monitoring.md) in {{ sws-name }}.
   1. Examine the data displayed on the charts:
      * **Denied by Security Profile RPS**: Number of incoming requests per second the security profile has checked and blocked.
-     * **Redirected to SmartCaptcha RPS**: Number of incoming requests per second routed to {{ captcha-name }} for additional verification.
-     * **Redirected to JS challenge RPS**: Number of incoming requests per second routed to client-side [JavaScript execution verification](../../smartwebsecurity/concepts/rules.md#client-checks).
-     * **Redirected to cookie challenge RPS**: Number of incoming requests per second routed to client-side [cookie support verification](../../smartwebsecurity/concepts/rules.md#client-checks).
+     * **Redirected to SmartCaptcha RPS**: Number of incoming requests per second redirected to {{ captcha-name }} for additional verification.
+     * **Redirected to JS challenge RPS**: Number of incoming requests per second redirected to a client-side [JavaScript challenge](../../smartwebsecurity/concepts/rules.md#client-checks).
+     * **Redirected to cookie challenge RPS**: Number of incoming requests per second redirected to a client-side [cookie challenge](../../smartwebsecurity/concepts/rules.md#client-checks).
 
 {% endlist %}
 
-For a description of charts, metrics, and labels, see [{#T}](../../smartwebsecurity/operations/monitoring.md).
+For descriptions of the charts and metrics, see [here](../../smartwebsecurity/operations/monitoring.md).
 
 ## Set up load limitations {#rate-limiter}
 
@@ -397,7 +405,7 @@ After setting up and testing a security profile, set limitations for the number 
 
 Request limitations are set in an advanced rate limiter (ARL) profile. It runs checks after the security profile and only works with the traffic that passed the initial verification. Unlike security profile rules, ARL rules can be triggered simultaneously. In this case, a higher priority rule applies to the traffic.
 
-To set a request limitation, estimate your standard service load first. If you use an L7 load balancer, you can do this in {{ alb-name }} under **{{ ui-key.yacloud.common.monitoring }}**. The **RPS** chart displays the total number of incoming requests per second the load balancer receives. Set the request limit with a small margin. Instead of setting a limit for the whole traffic, you can set one by certain [conditions](../../smartwebsecurity/concepts/conditions.md), e.g., by region, by IP address range or list, by request address, etc.
+To set a request limitation, estimate your standard service load first. If you use an L7 load balancer, in the {{ sws-name }} monitoring section, look at the [Inbound total RPS](../../smartwebsecurity/operations/monitoring.md#monitoring-dashboards) chart, which shows the total number of incoming requests per second. Set the request limit with a small margin. Instead of setting a limit for the whole traffic, you can set one by certain [conditions](../../smartwebsecurity/concepts/conditions.md), e.g., by region, by IP address range or list, by request address, etc.
 
 ### Create an ARL profile {#arl-create}
 
@@ -463,22 +471,27 @@ To test ARL rules, use a suitable load testing tool with HTTP support.
 
 {% list tabs group=instructions %}
 
-- Management console {#console}
+- Management console or {{ monium-name }} {#console}
 
-  1. Open the L7 load balancer, API gateway, or proxy server your security profile is associated with.
-  1. Select the ![receipt](../../_assets/console-icons/receipt.svg) **{{ ui-key.yacloud.common.logs }}** section.
-  1. In the **Query** row, specify your query for ARL rule search and click **{{ ui-key.yacloud_monitoring.querystring.action.execute-query }}**.
+  1. [Open the `site-protection` security profile logs](#test-sp-rules).
+  1. In text mode, add conditions to the query selector for searching ARL rules, keeping the `project`, `cluster`, `service`, and `security_profile_id` labels.
 
-      Request examples:
+      Here are some condition examples:
 
-      * Show requests blocked by the ARL profile rules (in logging mode):
+      * Requests that exceeded the limit of `arl-rule-1` in logging mode:
+
+        ```text
+        meta.arl_dry_run_exceeded_quota_names = "arl-rule-1"
         ```
-        json_payload.smartwebsecurity.dry_run_advanced_rate_limiter.verdict = DENY
+
+      * Requests blocked by ARL rules after logging mode was disabled:
+
+        ```text
+        meta.arl_verdict = "DENY"
         ```
-      * Similar request without the logging mode:
-        ```
-        json_payload.smartwebsecurity.advanced_rate_limiter.verdict = DENY
-        ```
+
+  1. Click **{{ ui-key.yacloud_monitoring.querystring.action.execute-query }}**.
+
 {% endlist %}
 
 After disabling the **{{ ui-key.yacloud.smart-web-security.overview.column_dry-run-rule }}** mode, use logs and monitoring charts to check the performance of your profile.
@@ -487,16 +500,15 @@ After disabling the **{{ ui-key.yacloud.smart-web-security.overview.column_dry-r
 
 - Management console {#console}
 
-  1. [Navigate]({{ link-console-main }}/link/smartwebsecurity) to **{{ ui-key.yacloud.iam.folder.dashboard.label_smartwebsecurity }}**.
-  1. Select the ![display-pulse](../../_assets/console-icons/display-pulse.svg) **{{ ui-key.yacloud.common.monitoring }}** section.
+  1. [Open the monitoring section](../../smartwebsecurity/operations/monitoring.md) in {{ sws-name }}.
   1. Examine the data displayed on the charts:
      * **Allowed by ARL Profile RPS**: Number of incoming requests per second not exceeding the ARL profile limit.
      * **Denied by ARL Profile RPS**: Number of incoming requests per second exceeding the ARL profile limit and blocked.
-     * **Redirected to SmartCaptcha by ARL Profile RPS**: Number of incoming requests per second the ARL profile routes to {{ captcha-name }} for additional verification.
+     * **Redirected to SmartCaptcha by ARL Profile RPS**: Number of incoming requests per second redirected by the ARL profile to {{ captcha-name }} for additional verification.
 
 {% endlist %}
 
-For a description of charts, metrics, and labels, see [{#T}](../../smartwebsecurity/operations/monitoring.md#monitoring-dashboards).
+For descriptions of the charts and metrics, see [here](../../smartwebsecurity/operations/monitoring.md#monitoring-dashboards).
 
 ## Set up the web application firewall {#firewall}
 
@@ -582,24 +594,26 @@ You may need to disable certain rules to prevent false positives and create excl
 
 {% list tabs group=instructions %}
 
-- Management console {#console}
+- Management console or {{ monium-name }} {#console}
 
-  1. Open the L7 load balancer, API gateway, or proxy server your security profile is associated with.
-  1. Select the ![receipt](../../_assets/console-icons/receipt.svg) **{{ ui-key.yacloud.common.logs }}** section.
-  1. In the **Query** row, specify your query for WAF rule search and click **{{ ui-key.yacloud_monitoring.querystring.action.execute-query }}**.
+  1. [Open the `site-protection` security profile logs](#test-sp-rules).
+  1. In text mode, add conditions to the query selector for searching WAF rules, keeping the `project`, `cluster`, `service`, and `security_profile_id` labels.
 
-      Request examples:
+      Here are some condition examples:
 
-      * Show requests blocked based on the WAF profile, i.e., by the security profile WAF rules (in logging mode):
-        ```
-        json_payload.smartwebsecurity.dry_run_matched_rule.rule_type = WAF and json_payload.smartwebsecurity.matched_rule.verdict = DENY
-        ```
-      * Similar request without the logging mode:
-        ```
-        json_payload.smartwebsecurity.matched_rule.rule_type = WAF and json_payload.smartwebsecurity.matched_rule.verdict = DENY
+      * Requests that would have been blocked by the `waf-site-protection` profile in logging mode:
+
+        ```text
+        meta.dry_run_waf_profile_name = "waf-site-protection", meta.dry_run_matched_rule_verdict = "DENY"
         ```
 
-You can also view extended logs in the {{ sws-name }} interface.
+      * Requests blocked by WAF rules after logging mode was disabled:
+
+        ```text
+        module_type = "WAF", meta.matched_rule_verdict = "DENY"
+        ```
+
+  1. Click **{{ ui-key.yacloud_monitoring.querystring.action.execute-query }}**.
 
 {% endlist %}
 

@@ -9,7 +9,7 @@ alternate:
 
 # {{ monitoring-full-name }} metric reference
 
-This section describes {{ cdn-name }} metrics exported to [{{ monitoring-name }}](../monitoring/).
+This section describes {{ cdn-name }} metrics exported to [{{ monitoring-name }}](../monium/).
 
 {% include [cdn-yc](../_includes/monitoring/metrics-ref/cdn-yc.md) %}
 

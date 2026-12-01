@@ -40,8 +40,6 @@ default:
   api-host-data-transfer: datatransfer.api.cloud.yandex.net
   api-host-data-transfer-operation: operation.api.cloud.yandex.net/operations
   api-host-datalens: https://api.datalens.tech
-  api-host-iot-broker: iot-broker.api.cloud.yandex.net
-  api-host-iot-data: iot-data.api.cloud.yandex.net
   api-host-kms: kms.api.cloud.yandex.net
   api-host-kms-symcrypto: kms.yandex
   api-host-llm: ai.api.cloud.yandex.net
@@ -86,7 +84,6 @@ default:
   billing-oferta-url: https://yandex.ru/legal/cloud_oferta/?lang=en
   bitrix24-name: Bitrix24
   brand-voice-name: SpeechKit Brand Voice
-  ca-address: https://storage.yandexcloud.net/mqtt/rootCA.crt
   ca-full-name: SourceCraft Code Assistant
   ca-name: Code Assistant
   captcha-domain: smartcaptcha.cloud.yandex.ru
@@ -181,7 +178,6 @@ default:
   ddos-protection-full-name: Yandex DDoS Protection
   ddos-protection-name: DDoS Protection
   ddos-protection-short-name: DDoS Protection
-  device-id: b91qprkvbks9********
   disk-type-example: network-ssd
   dlEmbedService: YC_DATALENS_EMBEDDING_SERVICE_MARK
   dns-full-name: Yandex Cloud DNS
@@ -265,7 +261,6 @@ default:
   interconnect-name: Cloud Interconnect
   iot-full-name: Yandex IoT Core
   iot-name: Yandex IoT Core
-  iot-short-name: Yandex IoT Core
   java-cli-ver: java21
   java-full-ver: Java 21
   jlab: Jupyter
@@ -306,7 +301,6 @@ default:
   link-cloud-aup: https://yandex.ru/legal/cloud_aup/?lang=ru
   link-cloud-calculator: /prices#calculator
   link-cloud-communications: https://console.yandex.cloud/folders?openSettings=communications
-  link-cloud-desktop-showcase: https://console.yandex.cloud/showcase/cloud-desktop
   link-cloud-marketplace: /marketplace
   link-cloud-notifications: https://console.yandex.cloud/cloud?section=notifications
   link-cloud-oauth: >-
@@ -376,7 +370,6 @@ default:
   lockbox-name: Yandex Lockbox
   lockbox-short-name: Lockbox
   logging-endpoint-ingester: ingester.logging.yandexcloud.net
-  logging-endpoint-reader: reader.logging.yandexcloud.net
   login-example: login@yandex.com
   maf-full-name: Yandex Managed Service for Apache Airflow™
   maf-name: Managed Service for Apache Airflow™
@@ -594,7 +587,7 @@ default:
   mmy-name: Managed Service for MySQL®
   mmy-short-name: Managed Service for MySQL®
   model-gallery-name: Model Gallery
-  monitoring-doc-links: ../monitoring/concepts/index.md
+  monitoring-doc-links: ../monium/overview.md
   monitoring-full-name: Yandex Monitoring
   monitoring-name: Monitoring
   monitoring-short-name: Monitoring
@@ -611,8 +604,6 @@ default:
   mpg-full-name: Yandex Managed Service for PostgreSQL
   mpg-name: Managed Service for PostgreSQL
   mpg-short-name: Managed Service for PostgreSQL
-  mqtt-server-address: mqtt.cloud.yandex.net
-  mqtt-server-port: 8883
   mrd-full-name: Yandex Managed Service for Valkey™
   mrd-host-class: hm2.nano
   mrd-memory-used: 75%
@@ -759,9 +750,6 @@ default:
       ram:
         highfreq-v4a: dn2bctm6lff3ssuo8361
         v4a: dn2lsbs5tn54adofb0co
-  pc|iot:
-    mqtt:
-      basic_ingest: dn2oupl68uvjog57htmo
   pc|kms:
     api:
       v1:
@@ -882,26 +870,8 @@ default:
           highfreq-v4a:
             cores: dn28ft211q8jed0h7dif
   pc|monitoring:
-    alerts:
-      notifications:
-        phone: dn22k6xa6r4qlss4drsu
-        sms: dn2m2xmcxawisngq222b
     metrics:
       stored: dn2u4odrtkjm4j959t9u
-    point:
-      ui:
-        read: dn2sfig55p09i6tunbeq
-    prometheus:
-      point:
-        remote_api:
-          read: dn2mb7iibauphc8mh0nm
-  pc|monium:
-    logs:
-      ingested:
-        traffic: dn2v26ez3jp4ztahlu7u
-    traces:
-      ingested:
-        traffic: dn2mzghnshxknwf2kd6u
   pc|network:
     egress:
       inet: dn28ml7sjbb5v98jkuj3
@@ -963,7 +933,6 @@ default:
   pcs|baremetal_lite: dn2l5g7ou7ob442ugxva
   pcs|cdn: dn2rse5n40m8h0bu8jqa
   pcs|cloud_backup: dn21j2nquomme940r5rt
-  pcs|cloud_desktop: dn25bk2bcun5eb7kkdq0
   pcs|cloud_network: dn21qssbrdtcaus362kp
   pcs|cloud_registry: dn2qs7qwygypc5mxez6y
   pcs|cns: dn2fat3ycizke72tqqwo
@@ -975,10 +944,8 @@ default:
   pcs|gost_gateway: dn27aisfrgy53mtfs4a7
   pcs|identity-hub: dn2rbtyqhowkmimgqc5u
   pcs|interconnect: dn2iqlgecrio4statr88
-  pcs|iot: dn2hj92de1icl8k3m3bg
   pcs|kms: dn2kmsd7hrdeb1u7c4nb
   pcs|lockbox: dn2k9ntpr7hljm0o71sg
-  pcs|logging: dn2ir0595ak1ntlqc1i2
   pcs|managed-gitlab: dn2g45ennmllm0knk0gi
   pcs|mdb:
     apache_airflow: dn2o8879r181fgps5lb3
@@ -1367,20 +1334,6 @@ default:
     used_space:
       v1|month|number: 0.040721305
       v1|month|string: $0.040721305
-  sku|USD|cloud_desktop:
-    hdd:
-      v1|month|number: 0.0359999942
-      v1|month|string: $0.0359999942
-    ram:
-      v1|number: 0.0035827863
-      v1|string: $0.0035827863
-    ssd:
-      v1|month|number: 0.1316065363
-      v1|month|string: $0.1316065363
-    vcpu:
-      c50:
-        v1|number: 0.0068852448
-        v1|string: $0.0068852448
   sku|USD|cns:
     notification_events:
       mts_marketing_event|number: 0.0445081896
@@ -1476,10 +1429,6 @@ default:
     users:
       101-500|number: 4.08196656
       501-1000|number: 3.66393384
-  sku|USD|iot:
-    mqtt|pricingRate:
-      100000|number: 0.0000010656
-      1000000|number: 9.836e-7
   sku|USD|kms:
     api:
       asymmetric:
@@ -2358,7 +2307,6 @@ default:
         label_service: Yandex Cloud Billing
         title_accounts: Billing accounts
       common:
-        button_cron-1min: Every minute
         monitoring: Monitoring
         resource-acl:
           button_assign-binding: Edit roles
@@ -2593,8 +2541,6 @@ default:
             title: Notification channels
           dashboards:
             title: Dashboards
-          escalations:
-            title: Escalation policies
           explorer:
             title: Metrics
           llm-monitoring:
@@ -2647,7 +2593,6 @@ default:
           dash-picker:
             new-dashboard: New dashboard
         entities-list:
-          action_edit: Edit
           common-filter-placeholder: Search by entry
         juggler-modal:
           form:
@@ -2720,7 +2665,6 @@ default:
       homepage:
         button_alerts-action: Create alert
         button_dashboards-action: Create dashboard
-        title_alerts: Alerts
         title_service-dashboards: Service dashboards
         title_service-features: Features
       llm-tracing:
@@ -2777,8 +2721,6 @@ default:
           downsampling-fill: Fill
           edit-notify-methods: Edit
           group-by-labels: Deсomposition by labels
-          notification-method: Notification method
-          query-to-check: Query to check
           sent-notify-statuses: Notification statuses
           severity-level: Severity
           slo-alert-type: Type
@@ -2864,11 +2806,6 @@ default:
           execute-query: Execute query
         button:
           apply-and-parse: Execute
-        hint:
-          search-hotkey: 'Search hotkey: Cmd/Ctrl + Enter'
-        tokens:
-          placeholder:
-            service: Enter value of the service label
       quicklinks:
         action:
           add-link: Add a link
@@ -2907,7 +2844,6 @@ default:
           tiles: Tiles
         general:
           chartsInRow: Number of graphs per row
-          name: Title
           repeatByParam: Repeat by parameter
           repeatSettings: Repeat graphs
         group-by:
@@ -2922,7 +2858,6 @@ default:
         select:
           charts-count:
             label: Graphs in row
-        settings: Settings
         settings-select:
           show-legend: Show legend
         tab:
@@ -2939,7 +2874,6 @@ default:
           show-on-graph: Show on graph
         vis:
           aggregation-key-value: Aggregation
-          chart-type: Chart type
           color-scheme: Color scheme
           downsampling:
             none: No downsampling
@@ -3226,13 +3160,12 @@ default:
           note:
             tab-domains: Domains
         group-mapping:
-          create:
-            add: Add group
-          field:
-            idp: Mapping group in IdP
+          action:
+            enable-mapping: Enable group mapping in IdP
+          add-group-mapping: Add group mapping
+          field-external-group: Group name
+          field-internal-group: IAM group
           note:
-            group-name: Group name
-            iam-group: IAM group
             tab-idp: IdP group
         mfa-enforcement:
           caption:
@@ -4093,9 +4026,6 @@ default:
           section_title_packages: Product contents
           section_title_resource-spec: Resources
           version-table_action_create: Create version
-      page:
-        authorization:
-          button_enter: Log in
       portal:
         products: Products
         publisher-users: Access management
@@ -4160,20 +4090,6 @@ default:
         storage:
           volume:
             size-key-value: Storage volume
-        vdi:
-          desktopCores:
-            count: Number of vCPU desktops
-          desktopImages:
-            count: Number of desktop images
-            size: Total desktop image size
-          desktopMemory:
-            size: Total desktop RAM capacity
-          desktops:
-            count: Number of desktops
-          hddDisks:
-            size: Total HDD disk capacity
-          ssdDisks:
-            size: Total SDD disk capacity
         video:
           channels:
             count: >-
@@ -5144,7 +5060,6 @@ default:
         button_cron-15min: Every 15 minutes
         button_cron-1min: Every minute
         button_cron-day: Every day
-        button_refresh: Refresh
         button_update: Update
         button_upload: Upload
         cancel: Cancel
@@ -5159,11 +5074,9 @@ default:
         delete: Delete
         deletion-protection: Deletion protection
         description: Description
-        disable: Disable
         disabled: Disabled
         download: Download
         edit: Edit
-        enable: Enable
         enabled: Enabled
         field_ddos-protection-provider: DDoS protection
         folder: Folder
@@ -5213,7 +5126,6 @@ default:
           select_value_pending: Pending
         operations-key-value: Operations
         overview: Overview
-        password: Password
         remove: Delete
         reset: Reset
         resource-acl:
@@ -5239,7 +5151,6 @@ default:
           label_megabyte: MB
           label_time-min_many: minutes
           label_time-min_zero: minutes
-          label_time-sec: second
           label_time-sec_many: seconds
         update: Update
         updated-at: Date modified
@@ -5253,9 +5164,6 @@ default:
           update-dialog:
             button_add-role: Add role
             button_select-subject: Select subject
-        certificates:
-          button_empty-add: Add certificate
-          popup-confirm_button_delete: Delete
         compute:
           network-select:
             field_address: IP address
@@ -5287,7 +5195,6 @@ default:
             field_sw-accelerated-net: Software network acceleration
             label_tab-custom: Custom
             label_tab-gpu: GPU
-            label_tab-standard: Standard
         condition-column:
           condition_and: and
           condition_full-trafic: All traffic
@@ -6288,7 +6195,6 @@ default:
             label_datalens: DataLens
             label_dns: Cloud DNS
             label_iam: Identity and Access Management
-            label_iot-core: IoT Core
             label_kafka: Managed Service for&nbsp;Kafka
             label_kms: Key Management Service
             label_load-balancer: Network Load Balancer
@@ -6323,7 +6229,6 @@ default:
             label_smartcaptcha_ru: Yandex SmartCaptcha
             label_smartwebsecurity: Smart Web Security
             label_storage: Object Storage
-            label_vdi: Cloud Desktop
             label_vpc: Virtual Private Cloud
             label_websql: WebSQL
             label_ydb: Managed Service for&nbsp;YDB
@@ -6409,22 +6314,6 @@ default:
             create-trunk-connection_oUuYo: Create trunk connection
             support-form-topic_8nwBe: '[CIC] Create trunk connection'
         vlan-id_2wghK: VLAN ID
-      iot:
-        button_add-alias: Add alias
-        button_add-certificate: Add certificate
-        button_add-device: Add device
-        button_add-password: Add password
-        button_add-yds-export: Add export
-        button_create-broker: Create broker
-        button_create-registry: Create registry
-        label_aliases: Aliases
-        label_brokers: Brokers
-        label_certificates: Certificates
-        label_devices: Devices
-        label_mqtt-topic-filter: MQTT topic filter
-        label_passwords: Passwords
-        label_registries: Registries
-        label_yds-exports: Export to Data Streams
       k8s:
         access:
           button_filter-create-sa: Create service account
@@ -6814,20 +6703,15 @@ default:
           label_version-current: Current
       logging:
         button_create-group: Create group
-        button_create-sink: Create sink
         button_execute: Run
         column_header-message: Message
         field_logging: Write logs
         label_destination: Destination
-        label_export: Export logs
         label_filter-levels: Level
         label_filter-query: Query
         label_group: Group
-        label_groups: Groups
         label_loggroup: Log group
         label_minlevel: Min. logging level
-        label_sinks: Sinks
-        label_stream: Stream
         label_title: Logging
       managed-ytsaurus:
         clusters:
@@ -7595,7 +7479,6 @@ default:
             field_payload: Payload
             field_payload-template: Payload template
             field_tag: Version tag
-            label_result-success: Done
             label_title: Testing
             label_title-test-result: Test result
             value_alice-skill: Skill for Alice
@@ -7617,14 +7500,11 @@ default:
             button_create-trigger: Create trigger
             button_update-trigger: Save
             field_api-gateway: API gateway
-            field_broker: Broker
             field_bucket: Bucket
             field_container-registry: Registry
             field_cron-expression: Cron expression
             field_cron-payload: Payload
             field_cutoff: Waiting time, s
-            field_description: Description
-            field_device: Device
             field_dlq_service-account: Service account
             field_event-types: Event types
             field_function: Function
@@ -7634,11 +7514,9 @@ default:
             field_image-name: Docker image name
             field_invoke: Launched resource
             field_log-group: Log group
-            field_mqtt-topic: MQTT topic
             field_name: Name
             field_prefix: Object key prefix
             field_queue: Message queue
-            field_registry: Registry
             field_resource-type: Resource types
             field_retry-attempts: Number of attempts
             field_retry-interval: Interval
@@ -7654,9 +7532,6 @@ default:
             label_container-registry: Container Registry
             label_data-streams: Data Streams
             label_function: Function
-            label_gateway-broadcast: API gateway
-            label_iot: IoT Core (device)
-            label_iot-broker: IoT Core (broker)
             label_logging: Cloud Logging
             label_mail: Email
             label_storage: Object Storage
@@ -7672,7 +7547,6 @@ default:
             section_function: Function settings
             section_function-retry: Repeat request settings
             section_gateway-broadcast: API gateway settings
-            section_iot: IoT Core message settings
             section_logging: Cloud Logging settings
             section_mail-attachments: Settings for saving attachments
             section_storage: Object Storage settings
@@ -7873,6 +7747,8 @@ default:
             denyAndCaptchaTitle_tCthP: DENY and CAPTCHA
             loggingEnable_6eK2x: Write logs
             outputTitle_tw1oT: Send logs to
+            requestsSectionTitle_jMc7W: Log requests with verdict
+            rulesSectionTitle_i1Fuw: Log requests for rules
         solid-wall:
           5j7yt: Actual maximum number of requests
           domain_session-bindings_by-ip_pRD7K: By IP address
@@ -8266,27 +8142,7 @@ default:
               label_profile-table-size-limit_wgTaU: Table size limit
               label_query-combiner-enabled_mUDtA: Enable query joining
       vdi:
-        button_add-image: Add image
-        button_desktop-create: Create desktop
-        button_download-rdp: Download RDP file
-        button_empty-create-desktop-group: Create desktop group
-        button_reset-password: Reset password
-        button_restart: Restart
-        button_start: Start
-        button_stop: Stop
-        field_max-desktops-amount: Maximum desktop group size
-        field_min-ready-desktops: Hot standby
-        label_desktop: Desktop
-        label_desktop-images: Images
         label_desktops: Desktops
-        label_image: Image in Compute Cloud
-        label_image-source: Image source
-        section_access: Desktop user
-        section_desktop: Desktops
-        section_disks: Disks
-        section_type: Group type
-        value_type-personal: Personal
-        value_type-session: Session
       vpc:
         add-static-route:
           button_add: Add

@@ -9,7 +9,7 @@ alternate:
 
 # Transferring a {{ metastore-name }} cluster's logs to {{ cloud-logging-full-name }}
 
-You can set up regular collection of {{ metastore-name }} cluster performance logs. Logs will be delivered to a [log group](../../../logging/concepts/log-group.md) in {{ cloud-logging-full-name }}. You can choose between these two types of log groups:
+You can set up regular collection of {{ metastore-name }} cluster performance logs. Logs will be delivered to a [log group](../../../logging/migration-to-monium.md) in {{ cloud-logging-full-name }}. You can choose between these two types of log groups:
 
 * Default log group of the cluster folder.
 * Custom log group.
@@ -246,15 +246,15 @@ You can set up regular collection of {{ metastore-name }} cluster performance lo
 
    - API {#api}
 
-      To view log group entries, use the [LogReadingService.Read](../../../logging/api-ref/grpc/LogReading/read.md) gRPC API call.
+      To view log group entries, use the [LogReadingService.Read](../../../logging/migration-to-monium.md) gRPC API call.
 
    {% endlist %}
 
-   For more information, see [{#T}](../../../logging/operations/read-logs.md).
+   For more information, see [{#T}](../../../logging/migration-to-monium.md).
 
 ## Sending data to a custom log group {#custom}
 
-1. [Create a log group](../../../logging/operations/create-group.md) named `metastore-log-group`.
+1. [Create a log group](../../../logging/migration-to-monium.md) named `metastore-log-group`.
 1. Create a {{ metastore-name }} cluster:
 
    {% list tabs group=instructions %}
@@ -478,10 +478,10 @@ You can set up regular collection of {{ metastore-name }} cluster performance lo
 
    - API {#api}
 
-      To view log group entries, use the [LogReadingService.Read](../../../logging/api-ref/grpc/LogReading/read.md) gRPC API call.
+      To view log group entries, use the [LogReadingService.Read](../../../logging/migration-to-monium.md) gRPC API call.
 
    {% endlist %}
 
-   For more information, see [{#T}](../../../logging/operations/read-logs.md).
+   For more information, see [{#T}](../../../logging/migration-to-monium.md).
 
 {% include [metastore-trademark](../../../_includes/metadata-hub/metastore-trademark.md) %}

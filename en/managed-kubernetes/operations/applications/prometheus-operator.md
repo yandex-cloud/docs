@@ -15,7 +15,7 @@ alternate:
 #### Useful links {#see-also}
 
 * [{{ monitoring-full-name }}](/services/monitoring)
-* [{{ managed-prometheus-full-name }}](../../../monitoring/operations/prometheus/index.md)
+* [{{ managed-prometheus-full-name }}](../../../monium/operations/prometheus/index.md)
 * [Prometheus Remote Storage documentation](https://prometheus.io/docs/prometheus/latest/storage/#remote-storage-integrations)
 
 {% include [trademark](../../../_includes/monitoring/trademark.md) %}

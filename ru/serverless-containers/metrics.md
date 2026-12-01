@@ -9,7 +9,7 @@ alternate:
 
 # Справочник метрик {{ monitoring-full-name }}
 
-В этом разделе описаны метрики сервиса {{ serverless-containers-name }}, поставляемые в [{{ monitoring-name }}](../monitoring/).
+В этом разделе описаны метрики сервиса {{ serverless-containers-name }}, поставляемые в [{{ monitoring-name }}](../monium/).
 
 {% include [serverless-containers](../_includes/monitoring/metrics-ref/serverless-containers.md) %}
 

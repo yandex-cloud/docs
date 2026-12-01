@@ -5,7 +5,7 @@ Labels shared by all {{ cloud-logging-name }} metrics:
 Label | Value
 ----|----
 service | Service ID: `logging`
-group | [Log group](../../../logging/concepts/log-group.md) name
+group | [Log group](../../../logging/migration-to-monium.md) name
 
 Service metrics:
 

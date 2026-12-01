@@ -9,6 +9,6 @@ alternate:
 
 # {{ monitoring-full-name }} metric reference
 
-This section describes {{ cns-name }} metrics delivered to [{{ monitoring-name }}](../monitoring/).
+This section describes {{ cns-name }} metrics delivered to [{{ monitoring-name }}](../monium/).
 
 {% include [cns](../_includes/monitoring/metrics-ref/cns.md) %}

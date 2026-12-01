@@ -29,13 +29,13 @@
 
 Подробнее читайте в разделе [{#T}](../../../audit-trails/concepts/control-plane-vs-data-plane.md).
 
- Для сбора метрик, анализа некоторых событий уровня {{ yandex-cloud }} и настройки оповещений рекомендуется использовать сервис [{{ monitoring-full-name }}](../../../monitoring/).  С его помощью возможно отслеживать, например, резкое возрастание нагрузки на {{ compute-name }}, RPS сервиса {{ alb-name }}, значительные изменения в статистике событий сервиса {{ iam-name }}.
+ Для сбора метрик, анализа некоторых событий уровня {{ yandex-cloud }} и настройки оповещений рекомендуется использовать сервис [{{ monitoring-full-name }}](../../../monium/).  С его помощью возможно отслеживать, например, резкое возрастание нагрузки на {{ compute-name }}, RPS сервиса {{ alb-name }}, значительные изменения в статистике событий сервиса {{ iam-name }}.
 
-Кроме того, {{ monitoring-name }} можно применять для мониторинга работоспособности самого сервиса {{ at-name }} и мониторинга событий безопасности. Выгрузка метрик в SIEM-систему возможна через [API](../../../glossary/rest-api.md), смотрите [инструкцию](../../../monitoring/operations/metric/get.md).
+Кроме того, {{ monitoring-name }} можно применять для мониторинга работоспособности самого сервиса {{ at-name }} и мониторинга событий безопасности. Выгрузка метрик в SIEM-систему возможна через [API](../../../glossary/rest-api.md), смотрите [инструкцию](../../../monium/operations/metric/get.md).
 
 [Решение: Мониторинг {{ at-name }} и событий безопасности с помощью {{ monitoring-name }}](https://github.com/yandex-cloud-examples/yc-audit-trails-monitoring)
 
-Аудитные логи возможно экспортировать в лог-группу [{{ cloud-logging-name }}](../../../logging/) или {{ yds-name }} и в SIEM-систему клиента для анализа информации о событиях и инцидентах.
+Аудитные логи возможно экспортировать в лог-группу [{{ cloud-logging-name }}](../../../logging/migration-to-monium.md) или {{ yds-name }} и в SIEM-систему клиента для анализа информации о событиях и инцидентах.
 
 Список важных событий уровня {{ yandex-cloud }} для поиска в аудитных логах:
 
@@ -54,7 +54,7 @@
   1. В консоли управления выберите облако или каталог, в которых необходимо проверить функции.
   1. [Перейдите]({{ link-console-main }}/link/audit-trails) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_audit-trails }}**.
   1. Убедитесь, что в параметре Фильтр находится значение Организация.
-  1. Дополнительно убедитесь, что назначение логов: bucket {{ objstorage-full-name }}, лог-группа [{{ cloud-logging-name }}](../../../logging/), {{ yds-name }} в рабочем состоянии и логи доступны для дальнейшего анализа.
+  1. Дополнительно убедитесь, что назначение логов: bucket {{ objstorage-full-name }}, лог-группа [{{ cloud-logging-name }}](../../../logging/migration-to-monium.md), {{ yds-name }} в рабочем состоянии и логи доступны для дальнейшего анализа.
 
 {% endlist %}
 
@@ -138,7 +138,7 @@ C помощью {{ sf-full-name }} можно настроить оповеще
 
 Дополнительные опции генерации событий возможно реализовать с помощью утилиты Auditd для Linux, Sysmon для Windows.
 
-Системные метрики Linux (процессор, память, диск) можно собирать с помощью компонента [{{ unified-agent-short-name }}](../../../monitoring/concepts/data-collection/unified-agent/index.md) сервиса {{ monitoring-name }}.
+Системные метрики Linux (процессор, память, диск) можно собирать с помощью компонента [{{ unified-agent-short-name }}](../../../monium/concepts/data-collection/unified-agent/index.md) сервиса {{ monitoring-name }}.
 
 Также события ОС возможно экспортировать в {{ cloud-logging-name }} с  помощью [плагина Fluent bit](https://github.com/yandex-cloud/fluent-bit-plugin-yandex) либо в {{ yds-name }}.
 

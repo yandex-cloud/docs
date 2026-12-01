@@ -1,6 +1,6 @@
 ---
 title: Инструкции по работе с {{ sf-full-name }}
-description: Из статьи вы узнаете, как работать с {{ sf-full-name }} в {{ yandex-cloud }}. Рассказываем, как управлять функцией (создание, изменение, вызов и удаление функции), как управлять триггером (создание таймера, создание триггера для {{ message-queue-name }}, {{ iot-full-name }}, {{ container-registry-name }}).
+description: Из статьи вы узнаете, как работать с {{ sf-full-name }} в {{ yandex-cloud }}. Рассказываем, как управлять функцией (создание, изменение, вызов и удаление функции), как управлять триггером (создание таймера, создание триггера для {{ message-queue-name }}, {{ container-registry-name }}).
 alternate:
   - href: ru/functions/operations/index.md
     type: text/markdown
@@ -78,8 +78,6 @@ alternate:
 * [Создать триггер для {{ objstorage-name }}](trigger/os-trigger-create.md)
 * [Создать триггер для {{ container-registry-name }}](trigger/cr-trigger-create.md)
 * [Создать триггер для {{ cloud-logging-name }}](trigger/cloud-logging-trigger-create.md)
-* [Создать триггер для {{ iot-name }} (устройство)](trigger/iot-core-trigger-create.md)
-* [Создать триггер для {{ iot-name }} (брокер)](trigger/iot-core-trigger-broker-create.md)
 * [Создать триггер для бюджетов](trigger/budget-trigger-create.md)
 * [Создать триггер для {{ yds-name }}](trigger/data-streams-trigger-create.md)
 * [Создать триггер для почты](trigger/mail-trigger-create.md)

@@ -51,22 +51,6 @@
 * Data Transfer и Data Streams: все про потоки данных в Yandex Cloud, 2022 — Видео на [YouTube](https://www.youtube.com/watch?v=1tjrAPSLb_s) и [Rutube](https://rutube.ru/video/c6be33ad5753c41e5e1d37844cc54150/).
 * Kafka API для работы с потоками данных Yandex Data Streams — топиками YDB, 2021 — [Статья](https://habr.com/ru/companies/yandex_cloud_and_infra/articles/873478/).
 
-## Yandex IoT Core {#iot}
-
-{% note warning %}
-
-Сервис Yandex IoT Core больше не доступен для новых пользователей. 
-
-Текущие пользователи могут создавать ресурсы до 1 ноября 2026 года. После сервис перейдет в режим read-only, а 1 декабря 2026 года — прекратит работу. Подробнее о сроках и порядке закрытия читайте на странице [Закрытие сервиса](../iot-core/sunset.md).
-
-{% endnote %}
-
-* Инновации в международном страховании: что будет полезно российскому рынку, 2025 — [Статья](https://yandex.cloud/ru/blog/innovations-in-insurance).
-* Как технологии трансформируют строительную сферу, 2025 — [Статья](https://yandex.cloud/ru/blog/posts/2025/04/technologies-in-construction).
-* Интернет вещей: как цифровые технологии меняют бизнес и повседневную жизнь, 2025 — [Статья](https://yandex.cloud/ru/blog/posts/2025/04/iot-guide).
-* Обработка и анализ данных в Yandex IoT Core, 2024 — Видео на [YouTube](https://youtu.be/bw5Sp4FQlFw) и [Яндекс](https://runtime.strm.yandex.ru/player/video/vplvsgxrh6zclsub733q), [Статья](https://yandex.cloud/ru/blog/posts/2024/07/data-processing-in-yandex-iot-core).
-* Интернет вещей в Yandex Cloud, 2020 — Видео на [YouTube](https://youtu.be/A9ORCdSHv4Q) и [Яндекс](https://runtime.strm.yandex.ru/player/video/vplvxzjghhppi4xgvlrd).
-
 ## Yandex Message Queue {#ymq}
 
 * Реализация геораспределенной персистентной очереди сообщений, 2023 — Видео на [Rutube](https://rutube.ru/video/3932f7ee2e23f3aa2b71f52acc68e6d5/).

@@ -377,7 +377,7 @@ Spark Submit позволяет запускать заранее написан
 
 {% note info %}
 
-Вы можете просматривать логи выполнения заданий и искать в них информацию с помощью сервиса [Yandex Cloud Logging](../../logging/index.md). Подробнее в разделе [Работа с логами](../../data-proc/operations/logging.md).
+Вы можете просматривать логи выполнения заданий и искать в них информацию с помощью сервиса [Yandex Cloud Logging](../../logging/migration-to-monium.md). Подробнее в разделе [Работа с логами](../../data-proc/operations/logging.md).
 
 {% endnote %}
 

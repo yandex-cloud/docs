@@ -788,30 +788,6 @@
 
  - [Распределенные блокировки для «1С:Предприятия» в кластере Yandex Managed Service for Valkey™](infrastructure-management/1c-valkey-locks.md)
 
-### Интернет вещей (IoT)
-
-#### Работа с помощью Mosquitto
-
- - [Отправить сообщение](iot/mosquitto/mosquitto-publish.md)
-
- - [Подписать устройство или реестр на получение сообщений](iot/mosquitto/mosquitto-subscribe.md)
-
- - [Работа с Yandex IoT Core с устройства с Android на языке Java](iot/android-java.md)
-
- - [Работа с Yandex IoT Core на языке C#](iot/c-sharp.md)
-
- - [Работа с Yandex IoT Core на языке Java](iot/java.md)
-
- - [Мониторинг состояния географически распределенных устройств](iot/datalens.md)
-
- - [Мониторинг показаний датчиков и уведомления о событиях](iot/monitoring.md)
-
- - [Тестирование доставки сообщения](iot/message-delivery-check.md)
-
- - [Эмуляция множества IoT-устройств](testing/iot-emulation.md)
-
- - [Запись данных с устройства в базу данных](iot/data-recording.md)
-
 ### Алиса
 
 #### Создание навыка Алисы
@@ -839,8 +815,6 @@
  - [Консоль управления](serverless/video-converting-queue/console.md)
 
  - [Terraform](serverless/video-converting-queue/terraform.md)
-
- - [Настройка печати с Cloud Desktop на локальный принтер в Linux](applied/desktop-linux-printer.md)
 
 ## Построение Data Platform
 
@@ -1480,8 +1454,6 @@
 
  - [Хранение журналов работы приложения](serverless/log-ingestion.md)
 
- - [Запись данных с устройства в базу данных](serverless/data-recording.md)
-
  - [Запись логов балансировщика в PostgreSQL](serverless/logging.md)
 
  - [Загрузка данных из Яндекс Директ в витрину Yandex Managed Service for ClickHouse® с использованием Yandex Cloud Functions, Yandex Object Storage и Yandex Data Transfer](serverless/data-transfer-direct-to-mch.md)
@@ -1539,26 +1511,6 @@
  - [Регулярное распознавание изображений и PDF-документов из бакета Object Storage](serverless/vision-ocrrecognizer-storage.md)
 
  - [Настройка интеграций Workflows с Трекер, YandexGPT и Yandex Cloud Postbox](serverless/tracker-yandexgpt-postbox-integrations.md)
-
-### Интернет вещей (IoT)
-
- - [Мониторинг состояния географически распределенных устройств](serverless/datalens.md)
-
- - [Мониторинг показаний датчиков и уведомления о событиях](serverless/monitoring.md)
-
- - [Эмуляция множества IoT-устройств](serverless/iot-emulation.md)
-
- - [Работа с Yandex IoT Core с устройства с Android на языке Java](serverless/android-java.md)
-
- - [Работа с Yandex IoT Core на языке C#](serverless/c-sharp.md)
-
- - [Работа с Yandex IoT Core на языке Java](serverless/java.md)
-
- - [Тестирование доставки сообщения](serverless/message-delivery-check.md)
-
- - [Отправить сообщение с помощью Mosquitto](serverless/mosquitto-publish.md)
-
- - [Подписать устройство или реестр на получение сообщений с помощью Mosquitto](serverless/mosquitto-subscribe.md)
 
 ### Интеграция с сервисами Яндекса и Yandex Cloud
 

@@ -1,7 +1,7 @@
 `parser` — правила конвертации, которые определяются одним из выбранных парсеров:
 
 * `audit_trails_v1_parser` — парсер для логов сервиса [{{ at-name }}](../../../../../audit-trails/).
-* `cloud_logging_parser` — парсер для логов сервиса [{{ cloud-logging-short-name }}](../../../../../logging/).
+* `cloud_logging_parser` — парсер для логов сервиса [{{ cloud-logging-short-name }}](../../../../../logging/migration-to-monium.md).
 * `json_parser` или `tskv_parser` — парсеры JSON и TSKV, соответственно.
 
     Атрибуты, задающие параметры их работы, одинаковы для обоих парсеров:

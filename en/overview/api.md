@@ -28,7 +28,7 @@ For more information, see [{{ yandex-cloud }} API concepts](../api-design-guide/
 | {{ video-full-name }} {{ preview-stage }} | [gRPC](../video/api-ref/grpc/)<br>[REST](../video/api-ref/) |
 | {{ dns-full-name }}                     | [gRPC](../dns/api-ref/grpc/)<br>[REST](../dns/api-ref/) |
 | {{ sf-full-name }}                      | [Functions gRPC](../functions/functions/api-ref/grpc/)<br>[Functions REST](../functions/functions/api-ref/)<br>[Triggers gRPC](../functions/triggers/api-ref/grpc/)<br>[Triggers REST](../functions/triggers/api-ref/) |
-| {{ cloud-logging-full-name }}           | [gRPC](../logging/api-ref/grpc/)<br>[REST](../logging/api-ref/) |
+| {{ cloud-logging-full-name }}           | [gRPC](../logging/migration-to-monium.md)<br>[REST](../logging/migration-to-monium.md) |
 | {{ marketplace-full-name }}             | [gRPC](../marketplace/metering/api-ref/grpc/)<br>[REST](../marketplace/api-ref/quickstart.md) |
 | {{ cns-full-name }}                     | [S3 REST](../notifications/api-ref/) |
 | {{ org-full-name }}                     | [gRPC](../organization/api-ref/grpc/)<br>[REST](../organization/api-ref/) |
@@ -39,7 +39,6 @@ For more information, see [{{ yandex-cloud }} API concepts](../api-design-guide/
 | {{ yds-full-name }}                     | [REST](../data-streams/kinesisapi/api-ref.md) |
 | {{ data-transfer-full-name }}           | [gRPC](../data-transfer/api-ref/grpc/)<br>[REST](../data-transfer/api-ref/) |
 | {{ iam-full-name }}                     | [gRPC](../iam/api-ref/grpc/)<br>[REST](../iam/api-ref/) |
-| {{ iot-full-name }}                     | [Devices gRPC](../iot-core/api-ref/grpc/)<br>[Devices REST](../iot-core/api-ref/)<br>[Broker gRPC](../iot-core/broker/api-ref/grpc/)<br>[Broker REST](../iot-core/broker/api-ref/) |
 | {{ kms-full-name }}                     | [gRPC](../kms/api-ref/grpc/)<br>[REST](../kms/api-ref/) |
 | {{ lockbox-name }} {{ tag-preview }} | [gRPC](../lockbox/api-ref/grpc/)<br>[REST](../lockbox/api-ref/) |
 | {{ maf-full-name }}                     | [gRPC](../managed-airflow/api-ref/grpc/)<br>[REST](../managed-airflow/api-ref/) |
@@ -57,7 +56,7 @@ For more information, see [{{ yandex-cloud }} API concepts](../api-design-guide/
 | {{ ydb-full-name }}                     | [gRPC](../ydb/api-ref/grpc/)<br>[REST](../ydb/api-ref/)<br>[Document API](../ydb/docapi/api-ref/) |
 | {{ myt-full-name }}                     | [gRPC](../managed-ytsaurus/api-ref/grpc/)<br>[REST](../managed-ytsaurus/api-ref/) |
 | {{ message-queue-full-name }}           | [REST](../message-queue/api-ref/) |
-| {{ monitoring-full-name }}              | [gRPC](../monitoring/api-ref/api-ref-grpc/)<br>[REST](../monitoring/api-ref/) |
+| {{ monitoring-full-name }}              | [gRPC](../monium/api-ref/api-ref-grpc/)<br>[REST](../monium/api-ref/) |
 | {{ network-load-balancer-full-name }}   | [gRPC](../network-load-balancer/api-ref/grpc/)<br>[REST](../network-load-balancer/api-ref/) |
 | {{ objstorage-full-name }}              | [gRPC](../storage/api-ref/grpc/)<br>[REST](../storage/api-ref/)<br>[S3 REST](../storage/s3/) |
 | {{ yq-full-name }}                      | [REST](../query/api/) |

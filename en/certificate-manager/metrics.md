@@ -9,7 +9,7 @@ alternate:
 
 # {{ monitoring-full-name }} metric reference
 
-This section describes {{ certificate-manager-name }} metrics exported to [{{ monitoring-name }}](../monitoring/).
+This section describes {{ certificate-manager-name }} metrics exported to [{{ monitoring-name }}](../monium/).
 
 {% include [certificate-manager](../_includes/monitoring/metrics-ref/certificate-manager.md) %}
 

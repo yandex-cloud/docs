@@ -6,7 +6,7 @@ alternate:
 ---
 # Viewing L7 load balancer statistics
 
-{{ alb-name }} automatically sends load balancer performance metrics to the [{{ monitoring-full-name }}](../../monitoring/) service.
+{{ alb-name }} automatically sends load balancer performance metrics to the [{{ monitoring-full-name }}](../../monium/) service.
 
 For a full list of metrics, see [this reference](../metrics.md).
 

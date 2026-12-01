@@ -11,7 +11,7 @@ alternate:
 
 [Fluent Bit](https://www.fluentbit.io/) is an open-source multi-platform tool for collecting and processing logs. Fluent Bit collects, parses, and filters messages from a variety of inputs and saves them to a storage. Messages then go to the router that defines the output to send them to. Plugins are used to work with various inputs and outputs.
 
-[The plugin for {{ cloud-logging-name }}](/marketplace/products/yc/fluent-bit) enables you to export logs generated in a {{ managed-k8s-name }} cluster, including at the [pod](../../concepts/index.md#pod) level, to [{{ cloud-logging-full-name }}](../../../logging/).
+[The plugin for {{ cloud-logging-name }}](/marketplace/products/yc/fluent-bit) enables you to export logs generated in a {{ managed-k8s-name }} cluster, including at the [pod](../../concepts/index.md#pod) level, to [{{ cloud-logging-full-name }}](../../../logging/migration-to-monium.md).
 
 ## Getting started {#before-you-begin}
 
@@ -37,7 +37,7 @@ alternate:
 1. Configure the application:
    * **Namespace**: Create a new [namespace](../../concepts/index.md#namespace), e.g., `fluent-bit-space`. If you leave the default namespace, Fluent Bit may work incorrectly.
    * **Application name**: Specify the application name.
-   * **Target log group ID**: Specify the [ID of the log group](../../../logging/operations/list.md) to save Fluent Bit logs to.
+   * **Target log group ID**: Specify the [ID of the log group](../../../logging/migration-to-monium.md) to save Fluent Bit logs to.
    * **Cluster ID**: Specify the [{{ managed-k8s-name }} cluster ID](../kubernetes-cluster/kubernetes-cluster-list.md).
    * **Service account key for {{ cloud-logging-name }}**: Paste the contents of the `sa-key.json` file.
 1. Click **{{ ui-key.yacloud.k8s.cluster.marketplace.button_install }}**.
@@ -76,4 +76,4 @@ alternate:
 #### Useful links {#see-also}
 
 * [Fluent Bit guides](https://docs.fluentbit.io/manual)
-* [{{ cloud-logging-name }} guides](../../../logging/)
+* [{{ cloud-logging-name }} guides](../../../logging/migration-to-monium.md)

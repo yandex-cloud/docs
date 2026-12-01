@@ -36,7 +36,6 @@ alternate:
 
 * [{#T}](data-ingestion.md)
 * [{#T}](log-ingestion.md)
-* [{#T}](data-recording.md)
 * [{#T}](logging.md)
 * [{#T}](data-transfer-direct-to-mch.md)
 * [{#T}](events-from-postbox-to-yds.md)
@@ -63,18 +62,6 @@ alternate:
 * [{#T}](logging-functions.md)
 * [{#T}](vision-ocrrecognizer-storage.md)
 * [{#T}](tracker-yandexgpt-postbox-integrations.md)
-
-## Internet of things {#iot}
-
-* [{#T}](datalens.md)
-* [{#T}](monitoring.md)
-* [{#T}](iot-emulation.md)
-* [{#T}](android-java.md)
-* [{#T}](c-sharp.md)
-* [{#T}](java.md)
-* [{#T}](message-delivery-check.md)
-* [{#T}](mosquitto-publish.md)
-* [{#T}](mosquitto-subscribe.md)
 
 ## Integration with Yandex and Yandex Cloud services {#integrations}
 

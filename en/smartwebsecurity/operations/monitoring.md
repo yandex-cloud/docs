@@ -9,7 +9,7 @@ alternate:
 
 # Monitoring in {{ sws-name }}
 
-Monitoring allows you to track the rate of requests to a protected resource: allowed, blocked, redirected to a JS challenge, cookie challenge, or {{ captcha-name }}, and processed by an ARL profile. You can also [set up alerts](../../monitoring/operations/alert/create-alert.md) to get notifications when request rate thresholds are exceeded.
+Monitoring allows you to track the rate of requests to a protected resource: allowed, blocked, redirected to a JS challenge, cookie challenge, or {{ captcha-name }}, and processed by an ARL profile. You can also [set up alerts](../../monium/operations/alert/create-alert.md) to get notifications when request rate thresholds are exceeded.
 
 {{ yandex-cloud }} offers pre-configured dashboards for {{ sws-name }} monitoring.
 
@@ -79,9 +79,9 @@ The values ​​of the selected time series are summed by the `series_sum()` fu
 
     {% endnote %}
 
-You can combine multiple metrics in a single chart and [configure your own dashboards](../../monitoring/operations/dashboard/create.md) in {{ monitoring-short-name }}.
+You can combine multiple metrics in a single chart and [configure your own dashboards](../../monium/operations/dashboard/create.md) in {{ monitoring-short-name }}.
 
 #### Useful links {#see-also}
 
 * [{#T}](../metrics.md)
-* [{#T}](../../monitoring/concepts/visualization/dashboard.md)
+* [{#T}](../../monium/concepts/visualization/dashboard.md)

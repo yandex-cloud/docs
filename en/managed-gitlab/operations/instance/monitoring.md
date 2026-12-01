@@ -11,7 +11,7 @@ alternate:
 
 {% include [note-preview](../../../_includes/note-preview.md) %}
 
-You can view instance state data in the **{{ ui-key.yacloud.common.monitoring }}** tab on the instance page or in [{{ monitoring-full-name }}](../../../monitoring/concepts/index.md).
+You can view instance state data in the **{{ ui-key.yacloud.common.monitoring }}** tab on the instance page or in [{{ monitoring-full-name }}](../../../monium/overview.md).
 
 Diagnostic information about the instance state is shown as charts. The charts automatically use the most appropriate multiple measurement units (GB, percentage, etc.).
 
@@ -46,9 +46,9 @@ You will see the following charts:
 
       To remove the redundant query, click ![options](../../../_assets/console-icons/ellipsis.svg) → **{{ ui-key.yacloud_monitoring.actions.common.delete }}** in the query row.
 
-      Learn more about the query language in [this {{ monitoring-name }} guide](../../../monitoring/concepts/querying.md).
+      Learn more about the query language in [this {{ monitoring-name }} guide](../../../monium/concepts/querying.md).
 
-   1. Set the [alert trigger conditions](../../../monitoring/concepts/alerting/alert.md#condition):
+   1. Set the [alert trigger conditions](../../../monium/concepts/alerting/alert.md#condition):
 
       * Set the query name that will be used to calculate the alert status.
 

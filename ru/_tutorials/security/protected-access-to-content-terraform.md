@@ -118,6 +118,8 @@
 
     {% include [terraform-validate-plan-apply](../_tutorials_includes/terraform-validate-plan-apply.md) %}
 
+{% include [configuration-validation-note](../../_includes/cdn/configuration-validation-note.md) %}
+
 {% include [after-changes-tip](../../_includes/cdn/after-changes-tip.md) %}
 
 {% include [content-through-signed-links](../_tutorials_includes/protected-access-to-content/content-through-signed-links.md) %}

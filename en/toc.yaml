@@ -22,12 +22,12 @@ items:
     href: cloud-apps/index.yaml
   - name: Cloud Backup
     href: backup/index.yaml
-  - name: Cloud Desktop
-    href: cloud-desktop/index.yaml
+  - name: Cloud Desktop shutdown
+    href: cloud-desktop/sunset.md
   - name: Cloud Interconnect
     href: interconnect/index.yaml
   - name: Cloud Logging
-    href: logging/index.yaml
+    href: logging/migration-to-monium.md
   - name: Cloud Video
     href: video/index.yaml
   - name: Compute Cloud
@@ -61,7 +61,7 @@ items:
   - name: Identity and Access Management
     href: iam/index.yaml
   - name: IoT Core
-    href: iot-core/index.yaml
+    href: iot-core/sunset.md
   - name: Key Management Service
     href: kms/index.yaml
   - name: Load Testing
@@ -106,7 +106,7 @@ items:
   - name: Using Microsoft products
     href: microsoft/index.yaml
   - name: Monitoring
-    href: monitoring/index.yaml
+    href: monitoring/sunset.md
   - name: Network Load Balancer
     href: network-load-balancer/index.yaml
   - name: Identity Hub

@@ -359,6 +359,44 @@ List of list IDs to match against. OR semantics implied.
 ASN lists to not match with.
 >>>>>> - list-ids ([]string)\
 List of list IDs to match against. OR semantics implied.
+>>>> - body (structure)\
+Match HTTP request body.
+>>>>> - body-matcher (structure)\
+HTTP request body matcher.
+>>>>>> - match (oneof)\
+Oneof match field
+>>>>>>> - exact-match (string)\
+Exact match condition.
+>>>>>>> - exact-not-match (string)\
+Exact not match condition.
+>>>>>>> - prefix-match (string)\
+Prefix match condition.
+>>>>>>> - prefix-not-match (string)\
+Prefix not match condition.
+>>>>>>> - pire-regex-match (string)\
+PIRE regex match condition.
+>>>>>>> - pire-regex-not-match (string)\
+PIRE regex not match condition.
+>>>>>>> - defined (boolean)\
+Matches if the field is defined.
+>>>>>>> - lists-matchers (structure)\
+Matches against string and regular expression lists.
+>>>>>>>> - str-lists-match (structure)\
+String lists to match with.
+>>>>>>>>> - list-ids ([]string)\
+List of list IDs to match against. OR semantics implied.
+>>>>>>>> - str-lists-not-match (structure)\
+String lists to not match with.
+>>>>>>>>> - list-ids ([]string)\
+List of list IDs to match against. OR semantics implied.
+>>>>>>>> - reg-exp-lists-match (structure)\
+Regular expression lists to match with.
+>>>>>>>>> - list-ids ([]string)\
+List of list IDs to match against. OR semantics implied.
+>>>>>>>> - reg-exp-lists-not-match (structure)\
+Regular expression lists to not match with.
+>>>>>>>>> - list-ids ([]string)\
+List of list IDs to match against. OR semantics implied.
 >>>> - cookies ([]structure)\
 Match cookies.
 >>>>> - name (string)\
@@ -911,6 +949,44 @@ List of list IDs to match against. OR semantics implied.
 ASN lists to not match with.
 >>>>>> - list-ids ([]string)\
 List of list IDs to match against. OR semantics implied.
+>>>> - body (structure)\
+Match HTTP request body.
+>>>>> - body-matcher (structure)\
+HTTP request body matcher.
+>>>>>> - match (oneof)\
+Oneof match field
+>>>>>>> - exact-match (string)\
+Exact match condition.
+>>>>>>> - exact-not-match (string)\
+Exact not match condition.
+>>>>>>> - prefix-match (string)\
+Prefix match condition.
+>>>>>>> - prefix-not-match (string)\
+Prefix not match condition.
+>>>>>>> - pire-regex-match (string)\
+PIRE regex match condition.
+>>>>>>> - pire-regex-not-match (string)\
+PIRE regex not match condition.
+>>>>>>> - defined (boolean)\
+Matches if the field is defined.
+>>>>>>> - lists-matchers (structure)\
+Matches against string and regular expression lists.
+>>>>>>>> - str-lists-match (structure)\
+String lists to match with.
+>>>>>>>>> - list-ids ([]string)\
+List of list IDs to match against. OR semantics implied.
+>>>>>>>> - str-lists-not-match (structure)\
+String lists to not match with.
+>>>>>>>>> - list-ids ([]string)\
+List of list IDs to match against. OR semantics implied.
+>>>>>>>> - reg-exp-lists-match (structure)\
+Regular expression lists to match with.
+>>>>>>>>> - list-ids ([]string)\
+List of list IDs to match against. OR semantics implied.
+>>>>>>>> - reg-exp-lists-not-match (structure)\
+Regular expression lists to not match with.
+>>>>>>>>> - list-ids ([]string)\
+List of list IDs to match against. OR semantics implied.
 >>>> - cookies ([]structure)\
 Match cookies.
 >>>>> - name (string)\
@@ -1230,6 +1306,24 @@ Duration of the temporary ban, in seconds.
             } | pire-regex-match=string | pire-regex-not-match=string | prefix-match=string | prefix-not-match=string
           }
         },
+        body = {
+          body-matcher = {
+            match = defined=boolean | exact-match=string | exact-not-match=string | lists-matchers={
+              reg-exp-lists-match = {
+                list-ids = string,...
+              },
+              reg-exp-lists-not-match = {
+                list-ids = string,...
+              },
+              str-lists-match = {
+                list-ids = string,...
+              },
+              str-lists-not-match = {
+                list-ids = string,...
+              }
+            } | pire-regex-match=string | pire-regex-not-match=string | prefix-match=string | prefix-not-match=string
+          }
+        },
         bot-category = {
           bot-category-lists-match = {
             list-ids = string,...
@@ -1511,6 +1605,24 @@ Duration of the temporary ban, in seconds.
             }, ...
           ],
           authority-matcher = {
+            match = defined=boolean | exact-match=string | exact-not-match=string | lists-matchers={
+              reg-exp-lists-match = {
+                list-ids = string,...
+              },
+              reg-exp-lists-not-match = {
+                list-ids = string,...
+              },
+              str-lists-match = {
+                list-ids = string,...
+              },
+              str-lists-not-match = {
+                list-ids = string,...
+              }
+            } | pire-regex-match=string | pire-regex-not-match=string | prefix-match=string | prefix-not-match=string
+          }
+        },
+        body = {
+          body-matcher = {
             match = defined=boolean | exact-match=string | exact-not-match=string | lists-matchers={
               reg-exp-lists-match = {
                 list-ids = string,...
@@ -1857,6 +1969,41 @@ Duration of the temporary ban, in seconds.
               }, ...
             ],
             "authority-matcher": {
+              "match": {
+                "defined": "boolean",
+                "exact-match": "string",
+                "exact-not-match": "string",
+                "lists-matchers": {
+                  "reg-exp-lists-match": {
+                    "list-ids": [
+                      "string", ...
+                    ]
+                  },
+                  "reg-exp-lists-not-match": {
+                    "list-ids": [
+                      "string", ...
+                    ]
+                  },
+                  "str-lists-match": {
+                    "list-ids": [
+                      "string", ...
+                    ]
+                  },
+                  "str-lists-not-match": {
+                    "list-ids": [
+                      "string", ...
+                    ]
+                  }
+                },
+                "pire-regex-match": "string",
+                "pire-regex-not-match": "string",
+                "prefix-match": "string",
+                "prefix-not-match": "string"
+              }
+            }
+          },
+          "body": {
+            "body-matcher": {
               "match": {
                 "defined": "boolean",
                 "exact-match": "string",
@@ -2392,6 +2539,41 @@ Duration of the temporary ban, in seconds.
               }, ...
             ],
             "authority-matcher": {
+              "match": {
+                "defined": "boolean",
+                "exact-match": "string",
+                "exact-not-match": "string",
+                "lists-matchers": {
+                  "reg-exp-lists-match": {
+                    "list-ids": [
+                      "string", ...
+                    ]
+                  },
+                  "reg-exp-lists-not-match": {
+                    "list-ids": [
+                      "string", ...
+                    ]
+                  },
+                  "str-lists-match": {
+                    "list-ids": [
+                      "string", ...
+                    ]
+                  },
+                  "str-lists-not-match": {
+                    "list-ids": [
+                      "string", ...
+                    ]
+                  }
+                },
+                "pire-regex-match": "string",
+                "pire-regex-not-match": "string",
+                "prefix-match": "string",
+                "prefix-not-match": "string"
+              }
+            }
+          },
+          "body": {
+            "body-matcher": {
               "match": {
                 "defined": "boolean",
                 "exact-match": "string",
@@ -2973,4 +3155,10 @@ Choose syntax option. ||
 Enable interactive auto-prompt mode. Values: on, partial, off. Bare --cli-auto-prompt is equivalent to --cli-auto-prompt=on. ||
 || `--no-cli-auto-prompt` | Disable interactive auto-prompt mode (overrides --cli-auto-prompt, env and profile). ||
 || `-h`, `--help` | Display help for the command. ||
+|| `--jq` | `string`
+
+Query to select values from the response using jq syntax ||
+|| `--endpoint` | `string`
+
+Set the Cloud API endpoint (host:port). ||
 |#

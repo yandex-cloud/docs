@@ -108,7 +108,7 @@ There are two preconfigured charts you can use:
 * **RPS**: Number of requests routed by the load balancer per second.
 * **4XX**: Number of requests with a `4XX` response code.
 
-In {{ monitoring-name }}, you can configure additional charts for more detailed information. For example, to monitor requests which received a `429` response code, use the following [token](../../monitoring/concepts/visualization/query-string.md) settings:
+In {{ monitoring-name }}, you can configure additional charts for more detailed information. For example, to monitor requests which received a `429` response code, use the following [token](../../monium/concepts/visualization/query-string.md) settings:
 
 * `service` = `Application Load Balancer`.
 * `name` = `load_balancer.requests_count_per_second`.

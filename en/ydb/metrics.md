@@ -9,7 +9,7 @@ alternate:
 
 # {{ monitoring-full-name }} metric reference
 
-This section describes {{ ydb-name }} metrics exported to [{{ monitoring-name }}](../monitoring/).
+This section describes {{ ydb-name }} metrics exported to [{{ monitoring-name }}](../monium/).
 
 {% include [ydb](../_includes/monitoring/metrics-ref/ydb.md) %}
 

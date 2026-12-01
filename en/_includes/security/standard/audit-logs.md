@@ -29,13 +29,13 @@ The main tool for {{ yandex-cloud }} level logging is [{{ at-full-name }}](../..
 
 For more information, see [{#T}](../../../audit-trails/concepts/control-plane-vs-data-plane.md).
 
- To collect metrics, analyze {{ yandex-cloud }}-level events, and set up notifications, we recommend using [{{ monitoring-full-name }}](../../../monitoring/).  For example, it can help you track spikes in {{ compute-name }} workload, {{ alb-name }} RPS, or significant changes in {{ iam-name }} event statistics.
+ To collect metrics, analyze {{ yandex-cloud }}-level events, and set up notifications, we recommend using [{{ monitoring-full-name }}](../../../monium/).  For example, it can help you track spikes in {{ compute-name }} workload, {{ alb-name }} RPS, or significant changes in {{ iam-name }} event statistics.
 
-You can also use {{ monitoring-name }} to monitor the health of the {{ at-name }} service itself and track security events. You can export metrics to a SIEM system via the API, see [this guide](../../../monitoring/operations/metric/get.md).
+You can also use {{ monitoring-name }} to monitor the health of the {{ at-name }} service itself and track security events. You can export metrics to a SIEM system via the API, see [this guide](../../../monium/operations/metric/get.md).
 
 [Solution: Monitoring {{ at-name }} and security events using {{ monitoring-name }}](https://github.com/yandex-cloud-examples/yc-audit-trails-monitoring)
 
-You can export audit logs to a [{{ cloud-logging-name }}](../../../logging/) or {{ yds-name }} log group and to a customer's SIEM system to analyze information about events and incidents.
+You can export audit logs to a [{{ cloud-logging-name }}](../../../logging/migration-to-monium.md) or {{ yds-name }} log group and to a customer's SIEM system to analyze information about events and incidents.
 
 List of important {{ yandex-cloud }}-level events to search for in audit logs:
 
@@ -54,7 +54,7 @@ You can enable {{ at-full-name }} at the folder, cloud, and organization level. 
   1. In the management console, select the cloud or folder to check the functions in.
   1. [Navigate]({{ link-console-main }}/link/audit-trails) to **{{ ui-key.yacloud.iam.folder.dashboard.label_audit-trails }}**.
   1. Make sure the Filter parameter is set to Organization.
-  1. In addition, check that the destination of logs is {{ objstorage-full-name }} bucket, [{{ cloud-logging-name }}](../../../logging/) log group, and {{ yds-name }}, that they are up and running, and that the logs are available for further analysis.
+  1. In addition, check that the destination of logs is {{ objstorage-full-name }} bucket, [{{ cloud-logging-name }}](../../../logging/migration-to-monium.md) log group, and {{ yds-name }}, that they are up and running, and that the logs are available for further analysis.
 
 {% endlist %}
 
@@ -138,7 +138,7 @@ When using IaaS cloud services and {{ k8s }} node groups, the customer is respon
 
 Additional event generation options can be implemented using Auditd for Linux or Sysmon for Windows.
 
-You can collect Linux system metrics (CPU, RAM, and disk space usage) with [{{ unified-agent-short-name }}](../../../monitoring/concepts/data-collection/unified-agent/index.md) in {{ monitoring-name }}.
+You can collect Linux system metrics (CPU, RAM, and disk space usage) with [{{ unified-agent-short-name }}](../../../monium/concepts/data-collection/unified-agent/index.md) in {{ monitoring-name }}.
 
 You can also export OS events to {{ cloud-logging-name }} using a [Fluent Bit plugin](https://github.com/yandex-cloud/fluent-bit-plugin-yandex) or to {{ yds-name }}.
 

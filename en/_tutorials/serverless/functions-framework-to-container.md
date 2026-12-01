@@ -512,9 +512,9 @@ Use the Docker image pushed to {{ container-registry-name }} to create a contain
   1. Click **{{ ui-key.yacloud.common.create }}**.
   1. Under **{{ ui-key.yacloud.serverless-containers.section_image }}**, in the **{{ ui-key.yacloud.serverless-containers.label_image-url }}** field, select the previously pushed Docker image, `cr.yandex/<registry_ID>/my-first-function:some-tag`.
   1. Under **{{ ui-key.yacloud.serverless-containers.section_parameters }}**, in the **{{ ui-key.yacloud.forms.label_service-account-select }}** field, select `serverless-containers-sa` you created earlier.
-  1. Under **{{ ui-key.yacloud.logging.label_title }}**, disable **{{ ui-key.yacloud.logging.field_logging }}** to opt out of writing logs to the [log group](../../logging/concepts/log-group.md).
+  1. Under **{{ ui-key.yacloud.logging.label_title }}**, disable **{{ ui-key.yacloud.logging.field_logging }}** to opt out of writing logs to the [log group](../../logging/migration-to-monium.md).
 
-      You can leave this option enabled if you prefer to have container execution logs [written](../../serverless-containers/operations/logs-write.md). You will be [charged](../../logging/pricing.md) for writing and storing logs.
+      You can leave this option enabled if you prefer to have container execution logs [written](../../serverless-containers/operations/logs-write.md). You will be [charged](../../logging/migration-to-monium.md) for writing and storing logs.
   1. Click **{{ ui-key.yacloud.serverless-containers.button_deploy-revision }}**.
   1. In the window that opens, under **{{ ui-key.yacloud_org.common.section-base }}**, copy the **{{ ui-key.yacloud.serverless-containers.label_url }}** value; you will need this URL to test your function in the container.
 
@@ -556,7 +556,7 @@ Use the Docker image pushed to {{ container-registry-name }} to create a contain
       Where:
       * `<registry_ID>`: ID of the registry you saved in the previous step.
       * `<service_account_ID>`: ID of the `serverless-containers-sa` service account you saved in the previous step.
-      * `--no-logging`: Disables writing logs to the [log group](../../logging/concepts/log-group.md). Remove this parameter to have container execution logs [written](../../serverless-containers/operations/logs-write.md). You will be [charged](../../logging/pricing.md) for writing and storing logs.
+      * `--no-logging`: Disables writing logs to the [log group](../../logging/migration-to-monium.md). Remove this parameter to have container execution logs [written](../../serverless-containers/operations/logs-write.md). You will be [charged](../../logging/migration-to-monium.md) for writing and storing logs.
 
       Result:
 
@@ -618,4 +618,4 @@ To stop paying for the resources you created:
 
 1. [Delete](../../serverless-containers/operations/delete.md) the container in {{ serverless-containers-name }}.
 1. [Delete](../../container-registry/operations/docker-image/docker-image-delete.md) the Docker image from the registry in {{ container-registry-name }} and then [delete](../../container-registry/operations/registry/registry-delete.md) the registry.
-1. If you did not disable writing container execution logs, [delete](../../logging/operations/delete-group.md) the log group.
+1. If you did not disable writing container execution logs, [delete](../../logging/migration-to-monium.md) the log group.

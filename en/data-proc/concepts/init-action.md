@@ -51,7 +51,7 @@ fi
 
 If the script fails and the cluster switches to `DEAD`:
 
-1. View logs in [{{ cloud-logging-full-name }}](../../logging/operations/read-logs.md) or on cluster hosts in the `/var/log/yandex/dataproc-init-actions.log` file.
+1. View logs in [{{ cloud-logging-full-name }}](../../logging/migration-to-monium.md) or on cluster hosts in the `/var/log/yandex/dataproc-init-actions.log` file.
 1. Correct the error.
 1. [Delete](../operations/cluster-delete.md) this cluster and [create](../operations/cluster-create.md) a new one.
 

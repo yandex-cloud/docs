@@ -30,8 +30,6 @@ You can retrieve environment variables using standard programming language tools
 
 ### Use cases {#examples}
 
-* [{#T}](../../tutorials/datalens.md)
-* [{#T}](../../tutorials/monitoring.md)
 * [{#T}](../../tutorials/nodejs-cron-restart-vm.md)
 
 ## Certificate for accessing managed databases {#mdb-certificate}

@@ -472,7 +472,6 @@ alternate:
             --websql-access=<разрешить_доступ_из_{{ websql-name }}> \
             --deletion-protection \
             --connection-pooling-mode=<режим_работы_менеджера_подключений> \
-            --serverless-access=<разрешить_доступ_из_Serverless_Containers> \
             --performance-diagnostics enabled=<активировать_сбор_статистики>,`
                                      `sessions-sampling-interval=<интервал_сбора_сессий>,`
                                      `statements-sampling-interval=<интервал_сбора_запросов> \
@@ -494,8 +493,6 @@ alternate:
     * `--websql-access` — разрешает [выполнять SQL-запросы](web-sql-query.md) к базам данных кластера из консоли управления {{ yandex-cloud }} с помощью сервиса {{ websql-full-name }}. Значение по умолчанию — `false`.
 
     
-    * `--serverless-access` — разрешает доступ к кластеру из сервиса [{{ sf-full-name }}](../../functions/concepts/index.md). Значение по умолчанию — `false`. Подробнее о настройке доступа в документации [{{ sf-name }}](../../functions/operations/database-connection.md).
-
 
     * `--connection-pooling-mode` — указывает [режим работы менеджера подключений](../concepts/pooling.md): `SESSION`, `TRANSACTION` или `STATEMENT`.
 
@@ -649,7 +646,6 @@ alternate:
          "access": {
            "dataLens": <разрешить_доступ_из_{{ datalens-name }}>,
            "webSql": <разрешить_доступ_из_{{ websql-name }}>,
-           "serverless": <разрешить_доступ_из_Cloud_Functions>,
            "dataTransfer": <разрешить_доступ_из_Data_Transfer>
          },
          "performanceDiagnostics": {
@@ -698,7 +694,7 @@ alternate:
 
          * `dataLens` — [{{ datalens-full-name }}](../../datalens/index.yaml);
          * `webSql` — [{{ websql-full-name }}](../../websql/index.yaml);
-         * `serverless` — [{{ sf-full-name }}](../../functions/index.yaml);
+
          * `dataTransfer` — [{{ data-transfer-full-name }}](../../data-transfer/index.yaml).
 
          Возможные значения настроек: `true` или `false`.
@@ -791,7 +787,6 @@ alternate:
          "access": {
            "data_lens": <разрешить_доступ_из_{{ datalens-name }}>,
            "web_sql": <разрешить_доступ_из_{{ websql-name }}>,
-           "serverless": <разрешить_доступ_из_Cloud_Functions>,
            "data_transfer": <разрешить_доступ_из_Data_Transfer>
          },
          "performance_diagnostics": {
@@ -840,7 +835,7 @@ alternate:
 
          * `data_lens` — [{{ datalens-full-name }}](../../datalens/index.yaml);
          * `web_sql` — [{{ websql-full-name }}](../../websql/index.yaml);
-         * `serverless` — [{{ sf-full-name }}](../../functions/index.yaml);
+
          * `data_transfer` — [{{ data-transfer-full-name }}](../../data-transfer/index.yaml).
 
          Возможные значения настроек: `true` или `false`.

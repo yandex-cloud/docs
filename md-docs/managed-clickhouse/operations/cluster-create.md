@@ -282,8 +282,6 @@
       
       * **Доступ из Метрики и AppMetrica** — опция разрешает [импортировать данные из AppMetrica](https://appmetrica.yandex.ru/docs/common/cloud/about.html) в кластер.
       
-      * **Доступ из Serverless** — включите эту опцию, чтобы разрешить доступ к кластеру из сервиса [Yandex Cloud Functions](../../functions/concepts/index.md). Подробнее о настройке доступа в документации [Cloud Functions](../../functions/operations/database-connection.md).
-      
       
       * **Защита от удаления** — управляет защитой кластера от непреднамеренного удаления.
       
@@ -469,8 +467,6 @@
       1. Чтобы зашифровать диск [пользовательским ключом KMS](../../kms/concepts/key.md), передайте параметр `--disk-encryption-key-id <идентификатор_ключа_KMS>`.
 
          Подробнее о шифровании дисков читайте в разделе [Хранилище](../concepts/storage.md#disk-encryption).
-
-      1. Чтобы разрешить доступ к кластеру из сервиса [Yandex Cloud Functions](../../functions/concepts/index.md), передайте параметр `--serverless-access`. Подробнее о настройке доступа читайте в документации [Cloud Functions](../../functions/operations/database-connection.md).
 
 
 
@@ -788,7 +784,6 @@
             access = {
               data_lens    = <доступ_из_DataLens>
               metrika      = <доступ_из_Метрики_и_AppMetrika>
-              serverless   = <доступ_из_Cloud_Functions>
               web_sql      = <выполнение_SQL-запросов_из_консоли_управления>
             }
             ...
@@ -799,7 +794,7 @@
 
           * `data_lens` — доступ из DataLens: `true` или `false`.
           * `metrika` — доступ из Метрики и AppMetrika: `true` или `false`.
-          * `serverless` — доступ из Cloud Functions: `true` или `false`.
+
           * `web_sql` — выполнение SQL-запросов из консоли управления: `true` или `false`.
 
        1. Пользователями и базами данных в кластере можно управлять через SQL.
@@ -994,7 +989,6 @@
                   "dataLens": <доступ_из_DataLens>,
                   "webSql": <выполнение_SQL-запросов_из_консоли_управления>,
                   "metrika": <доступ_из_Метрики_и_AppMetrika>,
-                  "serverless": <доступ_из_Cloud_Functions>,
                   "dataTransfer": <доступ_из_Data_Transfer>
                 },
                 "cloudStorage": {
@@ -1150,8 +1144,6 @@
                     
                     
                     * `metrika` — разрешить [импорт данных из AppMetrika в кластер](https://yandex.ru/support/metrica/ru/uploading-data/cloud): `true` или `false`. Значение по умолчанию — `false`.
-                    
-                    * `serverless` — разрешить доступ к кластеру из сервиса [Yandex Cloud Functions](../../functions/concepts/index.md): `true` или `false`. Значение по умолчанию — `false`. Подробнее о настройке доступа в документации [Cloud Functions](../../functions/operations/database-connection.md).
                     
                     * `dataTransfer` — разрешить доступ к кластеру из сервиса [Yandex Data Transfer](../../data-transfer/concepts/index.md) в Serverless-режиме: `true` или `false`. Значение по умолчанию — `false`.
                     
@@ -1337,7 +1329,6 @@
                   "data_lens": <доступ_из_DataLens>,
                   "web_sql": <выполнение_SQL-запросов_из_консоли_управления>,
                   "metrika": <доступ_из_Метрики_и_AppMetrika>,
-                  "serverless": <доступ_из_Cloud_Functions>,
                   "data_transfer": <доступ_из_Data_Transfer>
                 },
                 "cloud_storage": {
@@ -1495,8 +1486,6 @@
                     
                     
                     * `metrika` — разрешить [импорт данных из AppMetrika в кластер](https://yandex.ru/support/metrica/ru/uploading-data/cloud): `true` или `false`. Значение по умолчанию — `false`.
-                    
-                    * `serverless` — разрешить доступ к кластеру из сервиса [Yandex Cloud Functions](../../functions/concepts/index.md): `true` или `false`. Значение по умолчанию — `false`. Подробнее о настройке доступа в документации [Cloud Functions](../../functions/operations/database-connection.md).
                     
                     * `data_transfer` — разрешить доступ к кластеру из сервиса [Yandex Data Transfer](../../data-transfer/concepts/index.md) в Serverless-режиме: `true` или `false`. Значение по умолчанию — `false`.
                     
@@ -1840,8 +1829,6 @@
       
       * **Доступ из Метрики и AppMetrica** — опция разрешает [импортировать данные из AppMetrica](https://appmetrica.yandex.ru/docs/common/cloud/about.html) в кластер.
       
-      * **Доступ из Serverless** — включите эту опцию, чтобы разрешить доступ к кластеру из сервиса [Yandex Cloud Functions](../../functions/concepts/index.md). Подробнее о настройке доступа в документации [Cloud Functions](../../functions/operations/database-connection.md).
-      
       
       * **Защита от удаления** — управляет защитой кластера от непреднамеренного удаления.
       
@@ -2015,8 +2002,6 @@
       1. Чтобы зашифровать диск [пользовательским ключом KMS](../../kms/concepts/key.md), передайте параметр `--disk-encryption-key-id <идентификатор_ключа_KMS>`.
 
          Подробнее о шифровании дисков читайте в разделе [Хранилище](../concepts/storage.md#disk-encryption).
-
-      1. Чтобы разрешить доступ к кластеру из сервиса [Yandex Cloud Functions](../../functions/concepts/index.md), передайте параметр `--serverless-access`. Подробнее о настройке доступа читайте в документации [Cloud Functions](../../functions/operations/database-connection.md).
 
 
 
@@ -2353,7 +2338,6 @@
             access = {
               data_lens    = <доступ_из_DataLens>
               metrika      = <доступ_из_Метрики_и_AppMetrika>
-              serverless   = <доступ_из_Cloud_Functions>
               web_sql      = <выполнение_SQL-запросов_из_консоли_управления>
             }
             ...
@@ -2364,7 +2348,7 @@
 
           * `data_lens` — доступ из DataLens: `true` или `false`.
           * `metrika` — доступ из Метрики и AppMetrika: `true` или `false`.
-          * `serverless` — доступ из Cloud Functions: `true` или `false`.
+
           * `web_sql` — выполнение SQL-запросов из консоли управления: `true` или `false`.
 
        1. Пользователями и базами данных в кластере можно управлять через SQL.
@@ -2570,7 +2554,6 @@
                   "dataLens": <доступ_из_DataLens>,
                   "webSql": <выполнение_SQL-запросов_из_консоли_управления>,
                   "metrika": <доступ_из_Метрики_и_AppMetrika>,
-                  "serverless": <доступ_из_Cloud_Functions>,
                   "dataTransfer": <доступ_из_Data_Transfer>
                 },
                 "cloudStorage": {
@@ -2743,8 +2726,6 @@
                     
                     
                     * `metrika` — разрешить [импорт данных из AppMetrika в кластер](https://yandex.ru/support/metrica/ru/uploading-data/cloud): `true` или `false`. Значение по умолчанию — `false`.
-                    
-                    * `serverless` — разрешить доступ к кластеру из сервиса [Yandex Cloud Functions](../../functions/concepts/index.md): `true` или `false`. Значение по умолчанию — `false`. Подробнее о настройке доступа в документации [Cloud Functions](../../functions/operations/database-connection.md).
                     
                     * `dataTransfer` — разрешить доступ к кластеру из сервиса [Yandex Data Transfer](../../data-transfer/concepts/index.md) в Serverless-режиме: `true` или `false`. Значение по умолчанию — `false`.
                     
@@ -2937,7 +2918,6 @@
                   "data_lens": <доступ_из_DataLens>,
                   "web_sql": <выполнение_SQL-запросов_из_консоли_управления>,
                   "metrika": <доступ_из_Метрики_и_AppMetrika>,
-                  "serverless": <доступ_из_Cloud_Functions>,
                   "data_transfer": <доступ_из_Data_Transfer>
                 },
                 "cloud_storage": {
@@ -3111,8 +3091,6 @@
                     
                     
                     * `metrika` — разрешить [импорт данных из AppMetrika в кластер](https://yandex.ru/support/metrica/ru/uploading-data/cloud): `true` или `false`. Значение по умолчанию — `false`.
-                    
-                    * `serverless` — разрешить доступ к кластеру из сервиса [Yandex Cloud Functions](../../functions/concepts/index.md): `true` или `false`. Значение по умолчанию — `false`. Подробнее о настройке доступа в документации [Cloud Functions](../../functions/operations/database-connection.md).
                     
                     * `data_transfer` — разрешить доступ к кластеру из сервиса [Yandex Data Transfer](../../data-transfer/concepts/index.md) в Serverless-режиме: `true` или `false`. Значение по умолчанию — `false`.
                     

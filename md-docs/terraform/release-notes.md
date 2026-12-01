@@ -1,5 +1,40 @@
 [Документация Yandex Cloud](../index.md) > [Terraform в Yandex Cloud](index.md) > Справочник Terraform > История изменений (англ.)
 
+## 0.257.0 (December 1, 2026)
+
+##### ENHANCEMENTS:
+* trino: support updating subnet_ids in place for yandex_trino_cluster
+
+
+
+## 0.256.0 (November 30, 2026)
+
+##### FEATURES:
+* postgresql: add host `backup_priority` to the `yandex_mdb_postgresql_cluster` and `yandex_mdb_postgresql_cluster_v2` resources and expose it in the `yandex_mdb_postgresql_cluster` data source
+
+##### BUG FIXES:
+* postgresql: fix `yandex_mdb_postgresql_cluster` refresh failing with `priority can be set only when name is specified` when the priority of a host without `name` was set outside Terraform; the rule is now checked against the configuration at plan time
+* postgresql: fix `yandex_mdb_postgresql_cluster` moving a host `priority` that is not set in the configuration to a neighbouring host when a host is added to or removed from the middle of the `host` list
+
+##### ENHANCEMENTS:
+* metastore: support updating subnet_ids in place for yandex_metastore_cluster
+
+##### WARNING:
+* triggers: remove `action.agent_runtime_call.agent_version_id` from `yandex_serverless_triggers` resource
+* triggers: remove `action.agent_runtime_call.channel_id` from `yandex_serverless_triggers` resource
+* triggers: remove `action.agent_runtime_call.attributes` from `yandex_serverless_triggers` resource
+* triggers: remove `action.agent_runtime_call.channel_id` from `yandex_serverless_triggers` data source
+* triggers: remove `action.agent_runtime_call.folder_id` from `yandex_serverless_triggers` resource
+* triggers: remove `action.agent_runtime_call.agent_version_id` from `yandex_serverless_triggers` data source
+* triggers: remove `action.agent_runtime_call` from `yandex_serverless_triggers` data source
+* triggers: remove `action.agent_runtime_call.cloud_id` from `yandex_serverless_triggers` data source
+* triggers: remove `action.agent_runtime_call.attributes` from `yandex_serverless_triggers` data source
+* triggers: remove `action.agent_runtime_call.cloud_id` from `yandex_serverless_triggers` resource
+* triggers: remove `action.agent_runtime_call.folder_id` from `yandex_serverless_triggers` data source
+* triggers: remove `action.agent_runtime_call` from `yandex_serverless_triggers` resource
+
+
+
 ## 0.255.0 (November 27, 2026)
 
 ##### ENHANCEMENTS:

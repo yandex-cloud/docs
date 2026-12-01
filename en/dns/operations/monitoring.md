@@ -9,7 +9,7 @@ alternate:
 
 # Monitoring DNS zones
 
-{{ dns-name }} automatically sends zone and query metrics to [{{ monitoring-full-name }}](../../monitoring).
+{{ dns-name }} automatically sends zone and query metrics to [{{ monitoring-full-name }}](../../monium).
 
 You can view the general operational statistics on the [zone page](#zone-ui) or the detailed statistics in the [{{ monium-full-name }} interface](#monitoring).
 

@@ -69,10 +69,10 @@ alternate:
 
 * [{{ src-full-name }}]({{ link-src-docs }}/sourcecraft/release-notes)
 * [{{ ca-full-name }}]({{ link-src-docs }}/code-assistant/release-notes)
-* [{{ cloud-logging-full-name }}](../logging/release-notes.md)
+* [{{ cloud-logging-full-name }}](../logging/migration-to-monium.md)
 * [{{ mgl-full-name }}](../managed-gitlab/release-notes.md)
 * [{{ managed-k8s-full-name }}](../managed-kubernetes/release-notes.md)
-* [{{ monitoring-full-name }}](../monitoring/release-notes.md)
+* [{{ monitoring-full-name }}](../monium/release-notes.md)
 * [{{ monium-full-name }}](../monium/release-notes.md)
 
 ## Бессерверные вычисления {#serverless}

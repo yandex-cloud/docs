@@ -6,7 +6,7 @@ Select ![receipt](../../_assets/console-icons/receipt.svg) **{{ ui-key.yacloud.c
   * Select a preset period: **Now**, **5m**, **30m**, **1h**, **1d**, **2d**, or specify your own value.
   * On the timeline, move the period start and end indicators.
 
-* In the **Query** row, specify your query using the [filter expression language](../../logging/concepts/filter.md) and click **{{ ui-key.yacloud_monitoring.querystring.action.execute-query }}**.
+* In the **Query** row, specify your query using the [filter expression language](../../logging/migration-to-monium.md) and click **{{ ui-key.yacloud_monitoring.querystring.action.execute-query }}**.
 
   **Request examples**
 

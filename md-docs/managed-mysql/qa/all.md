@@ -894,7 +894,7 @@ yc managed-mysql user update \
 
 #### Как настроить алерты? {#alerts}
 
-Используйте сервис [Yandex Monitoring](https://monitoring.yandex.cloud), инструкция по настройке в разделе [Создание алерта](../../monitoring/operations/alert/create-alert.md).
+Используйте сервис [Yandex Monitoring](https://monitoring.yandex.cloud), инструкция по настройке в разделе [Создание алерта](../../monium/operations/alert/create-alert.md).
 
 При выборе метрики задайте параметру `service` значение **Managed Service for MySQL**.
 

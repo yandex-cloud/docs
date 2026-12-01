@@ -3674,7 +3674,7 @@ yc managed-greenplum cluster create --cloud-storage enabled=true
 
 ##### {{ cloud-desktop-name }} {#cloud-desktop}
 
-* В команду `yc desktops group create` добавлен параметр `--image-id`, который позволяет передать идентификатор образа для группы рабочих столов. 
+* В команду `yc desktops group create` добавлен параметр `--image-id`, который позволяет передать идентификатор образа для группы рабочих столов.
 
 ##### {{ backup-name }} {#backup}
 
@@ -4696,7 +4696,7 @@ yc managed-greenplum cluster create --cloud-storage enabled=true
 В команды `yc managed-kubernetes cluster create` и `yc managed-kubernetes cluster update` добавлен параметр `--master-logging` для настройки логирования со следующими свойствами:
 
 * `enabled` — флаг для отправки логов в {{ cloud-logging-name }}.
-* `log-group-id` — ID [лог-группы](../logging/concepts/log-group.md), в которую нужно отправлять логи.
+* `log-group-id` — ID [лог-группы](../logging/migration-to-monium.md), в которую нужно отправлять логи.
 * `folder-id` — ID каталога, в который нужно отправлять логи. Логи будут отправляться в лог-группу каталога по умолчанию.
 * `kube-apiserver-enabled` — флаг для отправки логов `kube-apiserver` в {{ cloud-logging-name }}.
 * `cluster-autoscaler-enabled` — флаг для отправки логов `cluster-autoscaler` в {{ cloud-logging-name }}.
@@ -4715,7 +4715,7 @@ yc managed-greenplum cluster create --cloud-storage enabled=true
 В команду `yc serverless container revision deploy` добавлены параметры:
 
 * `--no-logging` — флаг для выключения логирования из контейнера.
-* `--log-group-id`, `--log-group-name` — ID или имя [лог-группы](../logging/concepts/log-group.md), в которую нужно отправлять логи.
+* `--log-group-id`, `--log-group-name` — ID или имя [лог-группы](../logging/migration-to-monium.md), в которую нужно отправлять логи.
 * `--log-folder-id`, `--log-folder-name` — ID или имя каталога, в который нужно отправлять логи. Логи будут отправляться в лог-группу каталога по умолчанию.
 * `--min-log-level` — минимальный уровень логирования.
 
@@ -4961,7 +4961,7 @@ yc managed-greenplum cluster create --cloud-storage enabled=true
   * `--levels` — для поиска записей с указанными уровнями логирования;
   * `--filter` — для фильтрации записей.
 
-  Подробнее о возможных значениях новых параметров смотрите в разделе [{#T}](../logging/concepts/filter.md).
+  Подробнее о возможных значениях новых параметров смотрите в разделе [{#T}](../logging/migration-to-monium.md).
 
 
 ##### Сервисы управляемых баз данных {#managed-db}
@@ -5242,7 +5242,7 @@ yc managed-greenplum cluster create --cloud-storage enabled=true
   * `--levels` для поиска записей с указанными уровнями логирования;
   * `--filter` для фильтрации записей.
 
-  Подробнее о возможных значениях новых параметров смотрите в разделе [{#T}](../logging/concepts/filter.md).
+  Подробнее о возможных значениях новых параметров смотрите в разделе [{#T}](../logging/migration-to-monium.md).
 
 
 ##### Сервисы управляемых баз данных {#managed-db}
@@ -5715,7 +5715,7 @@ yc managed-greenplum cluster create --cloud-storage enabled=true
 
 {{ cloud-logging-name }} — сервис для чтения и записи логов сервисов и пользовательских приложений.
 
-Сервис {{ cloud-logging-name }} находится на стадии [Preview](../overview/concepts/launch-stages.md). Подробнее о сервисе читайте в [документации](../logging/).
+Сервис {{ cloud-logging-name }} находится на стадии [Preview](../overview/concepts/launch-stages.md). Подробнее о сервисе читайте в [документации](../logging/migration-to-monium.md).
 
 #### {{ sf-name }} {#serverless-functions}
 

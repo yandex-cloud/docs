@@ -77,14 +77,6 @@ blocks:
         url: https://yandex.cloud/en/docs/resource-manager/
         animated: false
       - type: basic-card
-        title: "Yandex\_Cloud Desktop"
-        text: Virtual desktop infrastructure management
-        icon: _assets/icons/cloud-desktop.svg
-        centered: true
-        size: s
-        url: https://yandex.cloud/en/docs/cloud-desktop/
-        animated: false
-      - type: basic-card
         title: SSO for external applications
         text: Single sign-on to applications
         icon: _assets/icons/lock-fill.svg

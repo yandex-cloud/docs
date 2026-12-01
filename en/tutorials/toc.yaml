@@ -287,7 +287,11 @@ items:
           - name: Open WebUI
             href: security/single-sign-on/oidc-open-webui.md
           - name: Selectel
-            href: security/single-sign-on/saml-selectel.md
+            items:
+              - name: SAML
+                href: security/single-sign-on/saml-selectel.md
+              - name: OpenID Connect
+                href: security/single-sign-on/oidc-selectel.md
           - name: Sentry
             href: security/single-sign-on/saml-sentry.md
           - name: SonarQube
@@ -302,6 +306,8 @@ items:
             href: security/single-sign-on/saml-vk-cloud.md
           - name: Zabbix
             href: security/single-sign-on/saml-zabbix.md
+          - name: MTS Link
+            href: security/single-sign-on/saml-mts-link.md
           - name: Passwork
             href: security/single-sign-on/saml-passwork.md
           - name: '{{ yandex-360 }}'
@@ -871,30 +877,6 @@ items:
             href: infrastructure-management/collect-metrics-1c-cluster.md
           - name: Distributed locks for 1C:Enterprise in a {{ mrd-name }} cluster
             href: infrastructure-management/1c-valkey-locks.md
-      - name: Internet of Things (IoT)
-        items:
-          - name: Working with Mosquitto
-            items:
-              - name: Sending a message
-                href: iot/mosquitto/mosquitto-publish.md
-              - name: Subscribing a device or registry to receive messages
-                href: iot/mosquitto/mosquitto-subscribe.md
-          - name: Working with {{ iot-name }} from an Android device in Java
-            href: iot/android-java.md
-          - name: Working with {{ iot-name }} in C#
-            href: iot/c-sharp.md
-          - name: Working with {{ iot-name }} in Java
-            href: iot/java.md
-          - name: Monitoring the status of geographically distributed devices
-            href: iot/datalens.md
-          - name: Monitoring sensor readings and event notifications
-            href: iot/monitoring.md
-          - name: Testing message delivery
-            href: iot/message-delivery-check.md
-          - name: Emulating multiple IoT devices
-            href: testing/iot-emulation.md
-          - name: Writing device data to a database
-            href: iot/data-recording.md
       - name: Alice
         items:
           - name: Creating a skill for Alice
@@ -923,10 +905,6 @@ items:
                 href: serverless/video-converting-queue/console.md
               - name: '{{ TF }}'
                 href: serverless/video-converting-queue/terraform.md
-          - name: >-
-              Configuring printing from {{ cloud-desktop-name }} to a local
-              printer in Linux
-            href: applied/desktop-linux-printer.md
   - name: Building a data platform
     items:
       - name: All tutorials
@@ -1756,8 +1734,6 @@ items:
             href: serverless/data-ingestion.md
           - name: Storing application runtime logs
             href: serverless/log-ingestion.md
-          - name: Writing device data to a database
-            href: serverless/data-recording.md
           - name: Writing load balancer logs to {{ PG }}
             href: serverless/logging.md
           - name: >-
@@ -1845,28 +1821,6 @@ items:
               Setting up {{ sw-name }} integration with {{ tracker-name }}, {{
               yagpt-name }}, and {{ postbox-name }}
             href: serverless/tracker-yandexgpt-postbox-integrations.md
-      - name: Internet of Things (IoT)
-        items:
-          - name: Monitoring the status of geographically distributed devices
-            href: serverless/datalens.md
-          - name: Monitoring sensor readings and event notifications
-            href: serverless/monitoring.md
-          - name: Emulating multiple IoT devices
-            href: serverless/iot-emulation.md
-          - name: Working with {{ iot-name }} from an Android device in Java
-            href: serverless/android-java.md
-          - name: Working with {{ iot-name }} in C#
-            href: serverless/c-sharp.md
-          - name: Working with {{ iot-name }} in Java
-            href: serverless/java.md
-          - name: Testing message delivery
-            href: serverless/message-delivery-check.md
-          - name: Sending a message using Mosquitto
-            href: serverless/mosquitto-publish.md
-          - name: >-
-              Subscribing a device or registry to receive messages using
-              Mosquitto
-            href: serverless/mosquitto-subscribe.md
       - name: Integration with Yandex and Yandex Cloud services
         items:
           - name: '{{ api-gw-name }} protection with {{ sws-name }}'

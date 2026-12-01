@@ -19,7 +19,7 @@ alternate:
   1. Select the **{{ ui-key.yacloud.cns.type_web }}** tab.
   1. Optionally, under **{{ ui-key.yacloud.cns.section_logging }}**, enable **{{ ui-key.yacloud.cns.field_logging }}**.
      
-     1. In the **{{ ui-key.yacloud.cns.field_logging-folder }}** list, select the folder the [log group](../../../logging/concepts/log-group.md) will reside in.
+     1. In the **{{ ui-key.yacloud.cns.field_logging-folder }}** list, select the folder the [log group](../../../logging/migration-to-monium.md) will reside in.
      1. In the **{{ ui-key.yacloud.cns.field_log-group }}** field, select an existing log group or create a new one.
   
   1. Enter a name for your notification channel. The channel name must be unique within {{ cns-name }}.

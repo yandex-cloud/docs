@@ -11,7 +11,8 @@ apiPlayground:
             **string**
             Required field. ID of the folder to delete.
             To get the folder ID, use a [FolderService.List](/docs/resource-manager/api-ref/Folder/list#List) request.
-            The maximum string length in characters is 50.
+            The maximum string length in characters is 50. Value must match the regular expression ` [a-z][-_0-9a-zA-Z.]* `.
+          pattern: '[a-z][-_0-9a-zA-Z.]*'
           type: string
       required:
         - folderId
@@ -63,7 +64,7 @@ DELETE https://resource-manager.{{ api-host }}/resource-manager/v1/folders/{fold
 Required field. ID of the folder to delete.
 To get the folder ID, use a [FolderService.List](/docs/resource-manager/api-ref/Folder/list#List) request.
 
-The maximum string length in characters is 50. ||
+The maximum string length in characters is 50. Value must match the regular expression ` [a-z][-_0-9a-zA-Z.]* `. ||
 |#
 
 ## Query parameters {#yandex.cloud.resourcemanager.v1.DeleteFolderRequest}

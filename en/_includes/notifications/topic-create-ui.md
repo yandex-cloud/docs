@@ -5,7 +5,7 @@
 1. Enter a name for the topic. The name must be unique within {{ cns-name }}.
 1. Optionally, set up logging:
     1. Under **{{ ui-key.yacloud.cns.section_logging }}**, enable the **{{ ui-key.yacloud.cns.field_logging }}** option.
-    1. In the **{{ ui-key.yacloud.cns.field_logging-folder }}** list, select a folder to house the [log group](../../logging/concepts/log-group.md).
+    1. In the **{{ ui-key.yacloud.cns.field_logging-folder }}** list, select a folder to house the [log group](../../logging/migration-to-monium.md).
     1. In the **{{ ui-key.yacloud.cns.field_log-group }}** field, select an existing log group or create a new one.
 1. Optionally, enable **{{ message-queue-full-name }}** to send messages to {{ message-queue-name }} [queues](../../message-queue/concepts/queue.md) subscribed to the topic. Specify a service account assigned the `ymq.writer` [role](../../message-queue/security/index.md#ymq-writer):
 

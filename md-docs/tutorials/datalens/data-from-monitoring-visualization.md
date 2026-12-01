@@ -5,7 +5,7 @@
 
 Сценарий будет полезен пользователям, у которых уже развернут и запущен один из сервисов Yandex Cloud.
 
-Вы создадите чарт на основе [языка запросов Yandex Monitoring](../../monitoring/concepts/querying.md) и разместите его на дашборде.
+Вы создадите чарт на основе [языка запросов Yandex Monitoring](../../monitoring/sunset.md) и разместите его на дашборде.
 
 
 Для визуализации и исследования данных [подготовьте DataLens к работе](#before-you-begin), затем выполните следующие шаги:
@@ -45,7 +45,7 @@
 {% note info %}
 
 Для создания подключения требуется [сервисный аккаунт](../../iam/concepts/users/service-accounts.md) с [ролью](../../iam/operations/sa/assign-role-for-sa.md) `monitoring.viewer` (или `viewer`).
-Для написания запросов в QL-чартах используйте [язык запросов Yandex Monitoring](../../monitoring/concepts/querying.md).
+Для написания запросов в QL-чартах используйте [язык запросов Yandex Monitoring](../../monitoring/sunset.md).
 
 {% endnote %}
 

@@ -6,7 +6,7 @@ alternate:
 ---
 # Viewing metrics in {{ monitoring-full-name }}
 
-To download metric data, use the [read](../../monitoring/api-ref/MetricsData/read.md) method.
+To download metric data, use the [read](../../monium/api-ref/MetricsData/read.md) method.
 
 {% include [before-beginning](../../_includes/monitoring/before-beginning.md) %}
 

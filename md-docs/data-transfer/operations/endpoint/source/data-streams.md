@@ -229,7 +229,7 @@
             * **Формат данных** — выберите один из доступных форматов:
                 * `JSON` — формат JSON. Для оптимизации пропускной способности поддерживается обработка сообщений JSON, записанных одной строкой — без символов перевода строки `\n`. Пример: `{"attr": "value"}`
                 * `Парсер AuditTrails.v1` — формат логов сервиса [Audit Trails](../../../../audit-trails/index.md).
-                * `Парсер CloudLogging` — формат логов сервиса [Cloud Logging](../../../../logging/index.md).
+                * `Парсер CloudLogging` — формат логов сервиса [Cloud Logging](../../../../logging/migration-to-monium.md).
                 * `Парсер Debezium CDC` — Debezium CDC. Позволяет указать настройки подключения к Schema Registry: `On Premise Schema Registry` для [Confluent Schema Registry](https://docs.confluent.io/platform/current/schema-registry/index.html), идентификатор [пространства имен](../../../../metadata-hub/operations/list-name-space.md) для `Yandex Schema Registry`.
                 * `Парсер Raw-to-table` — позволяет сохранять сообщения целиком «как есть» в отдельную таблицу приемника.
          
@@ -285,7 +285,7 @@
     * `parser` — правила конвертации, которые определяются одним из выбранных парсеров:
       
       * `audit_trails_v1_parser` — парсер для логов сервиса [Audit Trails](../../../../audit-trails/index.md).
-      * `cloud_logging_parser` — парсер для логов сервиса [Cloud Logging](../../../../logging/index.md).
+      * `cloud_logging_parser` — парсер для логов сервиса [Cloud Logging](../../../../logging/migration-to-monium.md).
       * `json_parser` или `tskv_parser` — парсеры JSON и TSKV, соответственно.
       
           Атрибуты, задающие параметры их работы, одинаковы для обоих парсеров:
@@ -352,7 +352,7 @@
       
       * `auditTrailsV1Parser` — парсер для логов сервиса [Audit Trails](../../../../audit-trails/index.md).
       
-      * `cloudLoggingParser` — парсер для логов сервиса [Cloud Logging](../../../../logging/index.md).
+      * `cloudLoggingParser` — парсер для логов сервиса [Cloud Logging](../../../../logging/migration-to-monium.md).
       
       * `jsonParser` или `tskvParser` — парсеры JSON и TSKV, соответственно.
       

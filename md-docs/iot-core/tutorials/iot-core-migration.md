@@ -1,12 +1,10 @@
-[Документация Yandex Cloud](../../index.md) > [Yandex IoT Core](../index.md) > [Практические руководства](index.md) > Миграция с Yandex IoT Core на MQTT-решения с открытым исходным кодом
+[Документация Yandex Cloud](../../index.md) > [Yandex IoT Core](../index.md) > Миграция с Yandex IoT Core на MQTT-решения с открытым исходным кодом
 
 # Миграция с Yandex IoT Core на MQTT-решения с открытым исходным кодом
 
 {% note warning %}
 
-Сервис Yandex IoT Core больше не доступен для новых пользователей. 
-
-Текущие пользователи могут создавать ресурсы до 1 ноября 2026 года. После сервис перейдет в режим read-only, а 1 декабря 2026 года — прекратит работу. Подробнее о сроках и порядке закрытия читайте на странице [Закрытие сервиса](../sunset.md).
+Сервис Yandex IoT Core прекратил работу 1 декабря 2026 года. Подробнее читайте на странице [Закрытие сервиса](../sunset.md).
 
 {% endnote %}
 
@@ -1252,5 +1250,5 @@ ThingsBoard CE не является drop-in-заменой Yandex IoT Core. У�
 * [Документация Yandex Managed Service for Kubernetes](../../managed-kubernetes/index.md)
 * [Документация Yandex Object Storage](../../storage/index.md)
 * [Документация Yandex Lockbox](../../lockbox/index.md)
-* [Документация Yandex Monitoring](../../monitoring/index.md)
-* [Документация Yandex Cloud Logging](../../logging/index.md)
+* [Документация Yandex Monitoring](../../monium/index.md)
+* [Документация Yandex Cloud Logging](../../logging/migration-to-monium.md)

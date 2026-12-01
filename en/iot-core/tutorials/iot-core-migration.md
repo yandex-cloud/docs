@@ -1249,5 +1249,5 @@ Use this checklist for migration control:
 * [{{ managed-k8s-full-name }} guides](../../managed-kubernetes/)
 * [{{ objstorage-full-name }} guides](../../storage/)
 * [{{ lockbox-full-name }} guides](../../lockbox/)
-* [{{ monitoring-full-name }} guides](../../monitoring/)
-* [{{ cloud-logging-full-name }} guides](../../logging/)
+* [{{ monitoring-full-name }} guides](../../monium/)
+* [{{ cloud-logging-full-name }} guides](../../logging/migration-to-monium.md)

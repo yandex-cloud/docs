@@ -1,7 +1,7 @@
 # Processing {{ cloud-logging-full-name }} logs
 
 
-[{{ cloud-logging-full-name }}](../../logging/index.yaml) is a service for reading and writing logs of {{ yandex-cloud }} services and user applications.
+[{{ cloud-logging-full-name }}](../../logging/migration-to-monium.md) is a service for reading and writing logs of {{ yandex-cloud }} services and user applications.
 
 You can send logs to a {{ yds-full-name }} [stream](../../data-streams/concepts/glossary.md#stream-concepts) to process in real time using {{ yq-full-name }}. You can do the following with processed data:
 
@@ -33,7 +33,7 @@ Install the {{ yandex-cloud }} [command-line interface](../../cli/quickstart.md#
 
 ## Create a log group in {{ cloud-logging-name }} {#create-log-group}
 
-[Create a log group](../../logging/operations/create-group.md) named `cloud-logging-group`. When setting the log group parameters, specify `cloud-logging-stream` created in the previous step.
+[Create a log group](../../logging/migration-to-monium.md) named `cloud-logging-group`. When setting the log group parameters, specify `cloud-logging-stream` created in the previous step.
 
 ## Start sending data to the log group {#send-to-loggroup}
 

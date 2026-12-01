@@ -8,7 +8,6 @@ You can configure the following triggers to batch events before sending them to 
 * Trigger for {{ cloud-logging-name }}.
 * Trigger for {{ objstorage-name }}.
 * Trigger for {{ container-registry-name }}.
-* Trigger for {{ iot-name }}.
 * Trigger for {{ yds-name }}.
 * Email trigger.
 * Trigger for Telegram.

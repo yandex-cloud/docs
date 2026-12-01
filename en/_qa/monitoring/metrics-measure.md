@@ -21,7 +21,7 @@ Metrics are described in our service guides, such as:
 * [{{ mmy-full-name }}](../../managed-mysql/operations/monitoring.md).
 * [{{ mrd-full-name }}](../../managed-valkey/operations/monitoring.md).
 
-You can see the most important metrics on a service dashboard. If you need a list of all service metrics, navigate to **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.explorer.title }}**. To export a full list of metrics, follow this [guide](../../monitoring/operations/metric/list.md).
+You can see the most important metrics on a service dashboard. If you need a list of all service metrics, navigate to **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.explorer.title }}**. To export a full list of metrics, follow this [guide](../../monium/operations/metric/list.md).
 
 #### How can I configure chart measurement units? {#graph-units}
 
@@ -39,6 +39,6 @@ The data may lie beyond the chart scale. Check the chart scale and its maximum a
 
 #### Does query language contain function descriptions? {#function-description}
 
-You can find function descriptions in the [Reference](../../monitoring/concepts/querying.md#functions).
+You can find function descriptions in the [Reference](../../monium/concepts/querying-functions.md).
 
 You can test the functions in the **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.explorer.title }}** section.

@@ -90,6 +90,8 @@ alternate:
 
 {% endlist %}
 
+{% include [configuration-validation-note](../../../_includes/cdn/configuration-validation-note.md) %}
+
 #### Полезные ссылки {#see-also}
 
 * [{#T}](../../concepts/location-rules.md)

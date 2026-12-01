@@ -27,6 +27,8 @@ blocks:
 
 The fee for {{ org-full-name }} is included in the charge for paid services. Only fees for connections to external apps are charged separately.
 
+{% include [payg-model](../_includes/payg-model.md) %}
+
 ## What goes into the cost of using {{ org-full-name }} {#rules}
 
 The amount for the selected number of users is debited at the beginning of each month.

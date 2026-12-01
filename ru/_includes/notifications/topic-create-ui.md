@@ -5,7 +5,7 @@
 1. Введите имя топика. Имя топика должно быть уникальным в {{ cns-name }}.
 1. (Опционально) Настройте запись логов:
     1. В разделе **{{ ui-key.yacloud.cns.section_logging }}** включите **{{ ui-key.yacloud.cns.field_logging }}**.
-    1. В списке **{{ ui-key.yacloud.cns.field_logging-folder }}** выберите каталог, в котором будет расположена [лог-группа](../../logging/concepts/log-group.md).
+    1. В списке **{{ ui-key.yacloud.cns.field_logging-folder }}** выберите каталог, в котором будет расположена [лог-группа](../../logging/migration-to-monium.md).
     1. В поле **{{ ui-key.yacloud.cns.field_log-group }}** выберите существующую лог-группу или создайте новую.
 1. (Опционально) Включите опцию **{{ message-queue-full-name }}**, чтобы отправлять сообщения в [очереди](../../message-queue/concepts/queue.md) {{ message-queue-name }}, которые подписаны на топик. Укажите сервисный аккаунт, у которого есть [роль](../../message-queue/security/index.md#ymq-writer) `ymq.writer`:
 

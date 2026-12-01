@@ -1,4 +1,4 @@
-1. [Create](../../monitoring/operations/alert/create-channel.md) a notification channel by selecting an available [sending method](../../monitoring/operations/prometheus/alerting-rules.md#rule-processing).
+1. [Create](../../monium/operations/alert/create-channel.md) a notification channel by selecting an available [sending method](../../monium/operations/prometheus/alerting-rules.md#rule-processing).
 1. Set up the [Alert Manager](https://prometheus.io/docs/alerting/latest/alertmanager/) responsible for sending notifications:
 
     1. Open the {{ monitoring-name }} [home page]({{ link-monitoring }}).

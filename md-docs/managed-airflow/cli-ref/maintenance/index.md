@@ -2,7 +2,7 @@
 
 # yc managed-airflow maintenance
 
-Manage Airflow maintenance
+Manage maintenances.
 
 #### Command Usage
 

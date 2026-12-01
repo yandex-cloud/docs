@@ -35,7 +35,7 @@
 
 * Кластер {{ msp-name }}: выделенные хостам вычислительные ресурсы ([тарифы {{ msp-name }}](../../managed-spark/pricing.md)).
 * Бакеты {{ objstorage-name }}: использование хранилища и выполнение операций с данными ([тарифы {{ objstorage-name }}](../../storage/pricing.md)).
-* Сервис {{ cloud-logging-full-name }}: объем записываемых данных и время их хранения ([тарифы {{ cloud-logging-name }}](../../logging/pricing.md)).
+* Сервис {{ cloud-logging-full-name }}: объем записываемых данных и время их хранения ([тарифы {{ cloud-logging-name }}](../../logging/migration-to-monium.md)).
 
 
 ## Подготовьте инфраструктуру {#infra}

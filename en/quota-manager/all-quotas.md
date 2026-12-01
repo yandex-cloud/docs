@@ -53,12 +53,6 @@ Service: `cdn`, resource type: `resource-manager.cloud`.
 
 {% include notitle [cdn-quotas](../_includes/cdn/limits.md#cdn-quotas) %}
 
-## {{ cloud-desktop-full-name }} {#cloud-desktop}
-
-Service: `cloud-desktop`, resource type: `resource-manager.cloud`.
-
-{% include notitle [cloud-desktop-quotas](../_includes/cloud-desktop/limits.md#quotas) %}
-
 ## {{ dns-full-name }} {#dns}
 
 Service: `dns`, resource type: `resource-manager.cloud`.
@@ -135,12 +129,6 @@ Service: `iam`, resource type: `resource-manager.cloud` or `organization-manager
 Service: `organization-manager`, resource type: `organization-manager.organization`.
 
 {% include notitle [org-quotas](../_includes/organization/org-limits.md#organization-quotas) %}
-
-## {{ iot-full-name }} {#iot}
-
-Service: `iot`, resource type: `resource-manager.cloud`.
-
-{% include notitle [iot-quotas](../_includes/iot-limits.md#iot-quotas) %}
 
 ## {{ kms-full-name }} {#kms}
 

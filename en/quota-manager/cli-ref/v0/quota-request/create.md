@@ -27,15 +27,12 @@ Resource id ||
 || `--resource-type` | `string`
 
 Resource type ||
-|| `--desired-limit` | `PROPERTY=VALUE[,PROPERTY=VALUE...]`
+|| `--desired-limit` | `quota-id=ID,value=VALUE`
 
-Desired limit. Can be used multiple times.
+Desired limit for a single quota. Repeat this flag for each quota.
 
-Possible property names:
-
-- `quota-id`: Quota Id.
-
-- `value`: Desired value. ||
+Example:
+  --desired-limit quota-id=compute.instances.count,value=200 --desired-limit quota-id=compute.instanceGroups.count,value=300 ||
 || `--async` | Display information about the operation in progress, without waiting for the operation to complete. ||
 |#
 

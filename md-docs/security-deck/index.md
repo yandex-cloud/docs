@@ -176,6 +176,8 @@
 
  - [Стандарт безопасности ИИ-систем в Yandex Cloud](concepts/standard-compliance/aispm.md)
 
+ - [Правила ролевой модели управления доступом в Kubernetes](concepts/standard-compliance/kspm-rbac-rules.md)
+
  - [Контроль данных (DSPM)](concepts/dspm.md)
 
  - [Контроль Kubernetes® (KSPM)](concepts/kspm.md)

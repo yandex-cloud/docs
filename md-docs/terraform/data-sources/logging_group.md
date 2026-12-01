@@ -2,7 +2,7 @@
 
 # yandex_logging_group (DataSource)
 
-Get information about a Yandex Cloud Logging group. For more information, see [the official documentation](../../logging/concepts/log-group.md).
+Get information about a Yandex Cloud Logging group. For more information, see [the official documentation](../../logging/migration-to-monium.md).
 
 {% note warning %}
 

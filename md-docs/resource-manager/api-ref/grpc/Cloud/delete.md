@@ -24,7 +24,7 @@ Deletes the specified cloud.
 Required field. ID of the cloud to delete.
 To get the cloud ID, use a [CloudService.List](list.md#List) request.
 
-The maximum string length in characters is 50. ||
+The maximum string length in characters is 50. Value must match the regular expression ` [a-z][-_0-9a-zA-Z.]* `. ||
 || delete_after | **[google.protobuf.Timestamp](https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#timestamp)**
 
 The timestamp after which the process of deleting the cloud should begin.

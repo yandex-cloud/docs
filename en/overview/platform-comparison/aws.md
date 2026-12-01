@@ -17,8 +17,8 @@ alternate:
 | Amazon Aurora PostgreSQL Limitless Database | [{{ mspqr-full-name }}](../../managed-spqr/)
 | Amazon CloudFront | [{{ cdn-full-name }}](../../cdn/) |
 | Amazon CloudSearch | [{{ search-api-full-name }}]({{ link-docs-ai }}search-api/concepts/index) |
-| Amazon CloudWatch | [{{ monitoring-full-name }}](../../monitoring/) |
-| Amazon CloudWatch Logs | [{{ cloud-logging-full-name }}](../../logging/) |
+| Amazon CloudWatch | [{{ monitoring-full-name }}](../../monium/) |
+| Amazon CloudWatch Logs | [{{ cloud-logging-full-name }}](../../logging/migration-to-monium.md) |
 | Amazon CodeArtifact | [{{ cloud-registry-full-name }}](../../cloud-registry/) |
 | Amazon DocumentDB (with MongoDB compatibility) | [{{ mmg-full-name }}](../../storedoc/) |
 | Amazon DynamoDB | [{{ ydb-full-name }}](../../ydb/) |
@@ -49,7 +49,6 @@ alternate:
 | Amazon Transcribe, Amazon Kinesis | [{{ speechsense-full-name }}]({{ link-docs-ai }}speechsense/) |
 | Amazon Translate | [{{ translate-full-name }}]({{ link-docs-ai }}translate/concepts/index) |
 | Amazon Virtual Private Cloud | [{{ vpc-full-name }}](../../vpc/) |
-| Amazon WorkSpaces | [{{ cloud-desktop-full-name }}](../../cloud-desktop/) |
 | AWS App Runner | [{{ cloud-apps-full-name }}](../../cloud-apps/) |
 | AWS Backup | [{{ backup-full-name }}](../../backup/) |
 | AWS Billing Console | [{{ billing-name }}](../../billing/) |
@@ -62,7 +61,6 @@ alternate:
 | AWS EC2 Bare Metal | [{{ baremetal-full-name }}](../../baremetal/) |
 | AWS Elastic Container Service | [{{ serverless-containers-full-name }}](../../serverless-containers/) |
 | AWS Identity and Access Management, AWS Cognito | [{{ iam-full-name }}](../../iam/) |
-| AWS IoT Core | [{{ iot-full-name }}](../../iot-core/) |
 | AWS Key Management Service | [{{ kms-full-name }}](../../kms/) |
 | AWS Lambda | [{{ sf-full-name }}](../../functions/) |
 | AWS Organizations | [{{ org-full-name }}](../../organization/) |

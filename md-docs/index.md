@@ -30,13 +30,13 @@
 
  - [Cloud Backup](backup/index.md)
 
- - [Cloud Desktop](cloud-desktop/index.md)
+ - [Закрытие Cloud Desktop](cloud-desktop/sunset.md)
 
  - [Cloud Interconnect](interconnect/index.md)
 
  - [Cloud Router](cloud-router/index.md)
 
- - [Cloud Logging](logging/index.md)
+ - [Cloud Logging](logging/migration-to-monium.md)
 
  - [Cloud Notification Service](notifications/index.md)
 
@@ -78,7 +78,7 @@
 
  - [Identity and Access Management](iam/index.md)
 
- - [IoT Core](iot-core/index.md)
+ - [IoT Core](iot-core/sunset.md)
 
  - [Key Management Service](kms/index.md)
 
@@ -124,7 +124,7 @@
 
  - [Использование продуктов Microsoft](microsoft/index.md)
 
- - [Monitoring](monitoring/index.md)
+ - [Monitoring](monitoring/sunset.md)
 
  - [Monium](monium/index.md)
 

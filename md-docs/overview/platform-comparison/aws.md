@@ -9,9 +9,9 @@
 | Amazon Aurora PostgreSQL Limitless Database | [Yandex Managed Service for Sharded PostgreSQL](../../managed-spqr/index.md) |
 | Amazon CloudFront | [Yandex Cloud CDN](../../cdn/index.md) |
 | Amazon CloudSearch | [Yandex Search API](https://aistudio.yandex.ru/docs/ru/search-api/concepts/index) |
-| Amazon CloudWatch | [Yandex Monitoring](../../monitoring/index.md) |
+| Amazon CloudWatch | [Yandex Monitoring](../../monium/index.md) |
 | Amazon CloudWatch + AWS CloudTrail | [Yandex Monium](../../monium/index.md) |
-| Amazon CloudWatch Logs | [Yandex Cloud Logging](../../logging/index.md) |
+| Amazon CloudWatch Logs | [Yandex Cloud Logging](../../logging/migration-to-monium.md) |
 | Amazon CodeArtifact | [Yandex Cloud Registry](../../cloud-registry/index.md) |
 | Amazon DocumentDB (with MongoDB compatibility) | [Yandex StoreDoc](../../storedoc/index.md) |
 | Amazon DynamoDB | [Yandex Managed Service for YDB](../../ydb/index.md) |

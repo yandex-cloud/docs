@@ -44,16 +44,16 @@ To configure user access to {{ yandex-cloud }} resources using [group mapping](.
 
       1. Click the line with the required federation and go to the **{{ ui-key.yacloud_org.form.group-mapping.note.tab-idp }}** tab.
 
-      1. Enable **{{ ui-key.yacloud_org.form.group-mapping.field.idp }}**.
+      1. If group mapping is not enabled yet, click **{{ ui-key.yacloud_org.form.group-mapping.action.enable-mapping }}**.
 
-      1. Click **{{ ui-key.yacloud_org.form.group-mapping.create.add }}** and configure mapping:
+      1. Click **{{ ui-key.yacloud_org.form.group-mapping.add-group-mapping }}** and configure mapping:
 
-          * **{{ ui-key.yacloud_org.form.group-mapping.note.group-name }}**: Enter the name of an identity provider group.
-          * **{{ ui-key.yacloud_org.form.group-mapping.note.iam-group }}**: Select a {{ org-full-name }} group from the list.
+          * **{{ ui-key.yacloud_org.form.group-mapping.field-external-group }}**: Enter the name of an identity provider group.
+          * **{{ ui-key.yacloud_org.form.group-mapping.field-internal-group }}**: Select a {{ org-full-name }} group from the list.
 
-      1. Repeat the previous step for each group you want to map.
+      1. Click **{{ ui-key.yacloud_org.actions.add }}**.
 
-      1. Click **{{ ui-key.yacloud_org.actions.save-changes }}**.
+      1. Repeat the previous two steps for all groups being mapped.
 
     - {{ TF }} {#tf}
 

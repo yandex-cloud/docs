@@ -55,7 +55,7 @@
 
 ## Октябрь 2024 {#oct-2024}
 
-Добавлена возможность мониторинга состояния инстанса GitLab в консоли управления Yandex Cloud. Графики состояния можно посмотреть на вкладке **Мониторинг** или в сервисе [Yandex Monitoring](../monitoring/concepts/index.md). Функциональность находится на стадии [Preview](../overview/concepts/launch-stages.md).
+Добавлена возможность мониторинга состояния инстанса GitLab в консоли управления Yandex Cloud. Графики состояния можно посмотреть на вкладке **Мониторинг** или в сервисе [Yandex Monitoring](../monium/overview.md). Функциональность находится на стадии [Preview](../overview/concepts/launch-stages.md).
 
 ## Сентябрь 2024 {#sep-2024}
 

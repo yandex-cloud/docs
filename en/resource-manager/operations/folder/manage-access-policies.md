@@ -11,7 +11,7 @@ alternate:
 
 {% include [access-policies-instruction-intro](../../../_includes/iam/access-policies-instruction-intro.md) %}
 
-The [folder](../../concepts/resources-hierarchy.md#folder) access policies can be assigned and revoked by users with the [resource-manager.admin](../../security/index.md#resource-manager-admin) or [admin](../../../iam/roles-reference.md#admin) that folder or a broader role.
+The [folder](../../concepts/resources-hierarchy.md#folder) access policies can be assigned and revoked by users with the [resource-manager.admin](../../security/index.md#resource-manager-admin) or [admin](../../../iam/roles-reference.md#admin) role for that folder or a broader role.
 
 ## Creating an access policy for a folder {#assign}
 

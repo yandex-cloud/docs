@@ -2,7 +2,7 @@
 
 # Создать триггер для Cloud Logging, который отправляет сообщения в WebSocket-соединения
 
-Создайте [триггер для Cloud Logging](../../concepts/trigger/cloud-logging-trigger.md), который будет отправлять сообщения в [WebSocket-соединения](../../concepts/extensions/websocket.md) при добавлении записей в [лог-группу](../../../logging/concepts/log-group.md).
+Создайте [триггер для Cloud Logging](../../concepts/trigger/cloud-logging-trigger.md), который будет отправлять сообщения в [WebSocket-соединения](../../concepts/extensions/websocket.md) при добавлении записей в [лог-группу](../../../logging/migration-to-monium.md).
 
 ## Перед началом работы {#before-you-begin}
 
@@ -18,7 +18,7 @@
 
 * [Сервисный аккаунт](../../../iam/concepts/users/service-accounts.md) с ролью `api-gateway.websocketBroadcaster`. Если у вас нет сервисного аккаунта, [создайте его](../../../iam/operations/sa/create.md).
 
-* Лог-группа, при добавлении записей в которую триггер будет запускаться. Если у вас нет лог-группы, [создайте ее](../../../logging/operations/create-group.md).
+* Лог-группа, при добавлении записей в которую триггер будет запускаться. Если у вас нет лог-группы, [создайте ее](../../../logging/migration-to-monium.md).
 
 ## Создать триггер {#trigger-create}
 

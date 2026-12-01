@@ -21,7 +21,7 @@ The default log group is created automatically, even if you delete it manually. 
 
 {% endnote %}
 
-If you do not need to keep logs for {{ sf-name }}, {{ api-gw-full-name }}, and {{ serverless-containers-name }} in your cloud, you can set a [minimum record retention period to one hour](../../../logging/operations/retention-period.md).
+If you do not need to keep logs for {{ sf-name }}, {{ api-gw-full-name }}, and {{ serverless-containers-name }} in your cloud, you can set a [minimum record retention period to one hour](../../../logging/migration-to-monium.md).
 
 To do this, run this YC CLI command:
 
@@ -30,4 +30,4 @@ yc logging group update --name=<group name> --retention-period=1h
 ```
 Install and configure the CLI using [this guide](../../../cli/quickstart.md).
 
-Check the {{ cloud-logging-name }} pricing on [this page](../../../logging/pricing.md).
+Check the {{ cloud-logging-name }} pricing on [this page](../../../logging/migration-to-monium.md).

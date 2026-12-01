@@ -1,8 +1,10 @@
 # Transferring logs through {{ unified-agent-short-name }} HTTP input to {{ cloud-logging-full-name }}
 
-[{{ unified-agent-full-name }}](../../monitoring/concepts/data-collection/unified-agent/) allows you to receive and send user application logs to [{{ cloud-logging-full-name }}](../../logging/).
+[{{ unified-agent-full-name }}](../../monium/concepts/data-collection/unified-agent/) allows you to receive and send user application logs to [{{ cloud-logging-full-name }}](../../logging/migration-to-monium.md).
 
-In this tutorial, you will configure log transfer from a test Python application. The application will send logs to {{ unified-agent-short-name }} [http input](../../monitoring/concepts/data-collection/unified-agent/inputs.md#http_input). {{ unified-agent-short-name }} will send the received logs via the [yc_logs](../../monitoring/concepts/data-collection/unified-agent/outputs.md#yc_logs_output) output to the {{ cloud-logging-name }} `default` log group.
+In this tutorial, you will configure log transfer from a test Python application. The application will send logs to {{ unified-agent-short-name }} `http` input. {{ unified-agent-short-name }} will send the received logs via the `yc_logs` output to the {{ cloud-logging-name }} `default` log group.
+
+To send logs to {{ monium-name }}, [reconfigure the agent](../../monium/logs/logging-migration.md#agent-setup).
 
 To set up log transfer:
 
@@ -21,14 +23,14 @@ If you no longer need the resources you created, [delete them](#clear-out).
 
 1. Fee for continuously running VMs (see [{{ compute-full-name }} pricing](../../compute/pricing.md)).
 
-1. Fee for logging and log storage in a log group (see [{{ cloud-logging-full-name }} pricing](../../logging/pricing.md)).
+1. Fee for logging and log storage in a log group (see [{{ cloud-logging-full-name }} pricing](../../logging/migration-to-monium.md)).
 
 ## Set up your infrastructure {#infrastructure-prepare}
 
 ### Create a service account {#sa-create}
 
 1. [Create](../../iam/operations/sa/create.md) a service account named `sa-logger` in the folder you want to write logs to.
-1. [Assign](../../iam/operations/roles/grant.md) the `logging.writer` [role](../../logging/security/index.md#logging-writer) to the service account.
+1. [Assign](../../iam/operations/roles/grant.md) the `logging.writer` [role](../../logging/migration-to-monium.md) to the service account.
 
 ### Create a VM {#vm-create}
 
@@ -53,7 +55,7 @@ If you no longer need the resources you created, [delete them](#clear-out).
    sudo dpkg -i yandex-unified-agent_24.09.03_amd64.deb
    ```
    
-   You can find other installation methods in [{#T}](../../monitoring/concepts/data-collection/unified-agent/installation.md). 
+   You can find other installation methods in [{#T}](../../monium/concepts/data-collection/unified-agent/installation.md).
 
 1. Check that {{ unified-agent-short-name }} is running:
 
@@ -212,7 +214,7 @@ If you no longer need the resources you created, [delete them](#clear-out).
 
 - API {#api}
 
-    To view log group records, use the [LogReadingService/Read](../../logging/api-ref/grpc/LogReading/read.md) gRPC API call.
+    To view log group records, use the [LogReadingService/Read](../../logging/migration-to-monium.md) gRPC API call.
 
 {% endlist %}
 
@@ -221,4 +223,4 @@ If you no longer need the resources you created, [delete them](#clear-out).
 If you no longer need the resources you created, delete them:
 
 1. [Delete the VM](../../compute/operations/vm-control/vm-delete.md).
-1. [Delete the log group](../../logging/operations/delete-group.md).
+1. [Delete the log group](../../logging/migration-to-monium.md).

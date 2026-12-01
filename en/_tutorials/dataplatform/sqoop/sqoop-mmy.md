@@ -40,7 +40,7 @@ You can create other resources manually or using {{ TF }}.
 
         * [dataproc.agent](../../../data-proc/security/index.md#dataproc-agent)
         * [dataproc.provisioner](../../../data-proc/security/index.md#dataproc-provisioner)
-        * [{{ roles-monitoring-viewer }}](../../../monitoring/security/index.md#monitoring-viewer)
+        * [{{ roles-monitoring-viewer }}](../../../iam/roles-reference.md#monitoring-viewer)
         * [storage.viewer](../../../storage/security/index.md#storage-viewer)
         * [storage.uploader](../../../storage/security/index.md#storage-uploader)
 

@@ -142,9 +142,9 @@ Unified Agent с версии 25.03.80 может собирать и перед
   
   * Установка исполняемого файла `unified_agent`.
   
-  * Установка базового файла конфигурации `/etc/yc/unified_agent/config.yml`. В конфигурации настроена отправка [базовых метрик виртуальной машины](../../../../monitoring/concepts/data-collection/unified-agent/inputs.md#linux_metrics_input) и [метрик здоровья агента](../../../../monitoring/concepts/data-collection/unified-agent/inputs.md#agent_metrics_input). Отправка метрик [тарифицируется](../../../../monitoring/pricing.md).
+  * Установка базового файла конфигурации `/etc/yc/unified_agent/config.yml`. В конфигурации настроена отправка [базовых метрик виртуальной машины](inputs.md#linux_metrics_input) и [метрик здоровья агента](inputs.md#agent_metrics_input). Отправка метрик [тарифицируется](../../../pricing.md).
   
-      Дополнительно можно [настроить](../../../../monitoring/concepts/data-collection/unified-agent/configuration.md) поставку собственных метрик или [логов в Cloud Logging](../../../../monitoring/concepts/data-collection/unified-agent/outputs.md#yc_logs_output).
+      Дополнительно можно [настроить](configuration.md) поставку собственных метрик или [логов в Cloud Logging](../../../logs/logging-migration.md#agent-setup).
   
   * Конфигурация системы инициализации, добавление нового сервиса `unified-agent`. Сервис запускается при старте системы.
   
@@ -189,9 +189,9 @@ Unified Agent с версии 25.03.80 может собирать и перед
   
   * Установка исполняемого файла `unified_agent`.
   
-  * Установка базового файла конфигурации `/etc/yc/unified_agent/config.yml`. В конфигурации настроена отправка [базовых метрик виртуальной машины](../../../../monitoring/concepts/data-collection/unified-agent/inputs.md#linux_metrics_input) и [метрик здоровья агента](../../../../monitoring/concepts/data-collection/unified-agent/inputs.md#agent_metrics_input). Отправка метрик [тарифицируется](../../../../monitoring/pricing.md).
+  * Установка базового файла конфигурации `/etc/yc/unified_agent/config.yml`. В конфигурации настроена отправка [базовых метрик виртуальной машины](inputs.md#linux_metrics_input) и [метрик здоровья агента](inputs.md#agent_metrics_input). Отправка метрик [тарифицируется](../../../pricing.md).
   
-      Дополнительно можно [настроить](../../../../monitoring/concepts/data-collection/unified-agent/configuration.md) поставку собственных метрик или [логов в Cloud Logging](../../../../monitoring/concepts/data-collection/unified-agent/outputs.md#yc_logs_output).
+      Дополнительно можно [настроить](configuration.md) поставку собственных метрик или [логов в Cloud Logging](../../../logs/logging-migration.md#agent-setup).
   
   * Конфигурация системы инициализации, добавление нового сервиса `unified-agent`. Сервис запускается при старте системы.
   
@@ -246,11 +246,11 @@ Unified Agent с версии 25.03.80 может собирать и перед
       bash -c 'curl --silent --remote-name https://storage.yandexcloud.net/yc-unified-agent/releases/$ua_version/unified_agent && chmod +x ./unified_agent'
       ```
   
-  1. После скачивания исполняемого файла с агентом создайте конфигурационный файл, например, с настройками для [поставки системных метрик Linux](../../../../monitoring/operations/unified-agent/linux_metrics.md). Конфигурация агента описана в разделе [Конфигурирование](../../../../monitoring/concepts/data-collection/unified-agent/configuration.md).
+  1. После скачивания исполняемого файла с агентом создайте конфигурационный файл, например, с настройками для [поставки системных метрик Linux](../../../operations/unified-agent/linux_metrics.md). Конфигурация агента описана в разделе [Конфигурирование](configuration.md).
   
   
   1. Переместите скачанный файл в папку `/bin/unified_agent`.
-  1. [Перезапустите](../../../../monitoring/concepts/data-collection/unified-agent/run-and-stop.md#run) агент.
+  1. [Перезапустите](run-and-stop.md#run) агент.
   
   Чтобы узнать все доступные версии агента, выполните команду:
   
@@ -268,11 +268,11 @@ Unified Agent с версии 25.03.80 может собирать и перед
       bash -c 'curl --silent --remote-name https://storage.yandexcloud.net/yc-unified-agent/releases/$ua_version/unified_agent && chmod +x ./unified_agent'
       ```
   
-  1. После скачивания исполняемого файла с агентом создайте конфигурационный файл, например, с настройками для [поставки системных метрик Linux](../../../../monitoring/operations/unified-agent/linux_metrics.md). Конфигурация агента описана в разделе [Конфигурирование](../../../../monitoring/concepts/data-collection/unified-agent/configuration.md).
+  1. После скачивания исполняемого файла с агентом создайте конфигурационный файл, например, с настройками для [поставки системных метрик Linux](../../../operations/unified-agent/linux_metrics.md). Конфигурация агента описана в разделе [Конфигурирование](configuration.md).
   
   
   1. Переместите скачанный файл в папку `/bin/unified_agent`.
-  1. [Перезапустите](../../../../monitoring/concepts/data-collection/unified-agent/run-and-stop.md#run) агент.
+  1. [Перезапустите](run-and-stop.md#run) агент.
   
   Чтобы узнать все доступные версии агента, выполните команду:
   

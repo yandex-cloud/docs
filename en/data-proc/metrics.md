@@ -9,7 +9,7 @@ alternate:
 
 # {{ monitoring-full-name }} metric reference
 
-This section describes {{ dataproc-name }} metrics exported to [{{ monitoring-name }}](../monitoring/).
+This section describes {{ dataproc-name }} metrics exported to [{{ monitoring-name }}](../monium/).
 
 {% include [data-proc](../_includes/monitoring/metrics-ref/data-processing.md) %}
 

@@ -438,7 +438,6 @@ Flags:
 
 ### Примеры использования {#examples-trigger}
 
-* [Запись данных с устройства в базу данных](../tutorials/data-recording.md)
 * [Передача событий Yandex Cloud Postbox в Yandex Data Streams и их анализ с помощью Yandex DataLens](../tutorials/events-from-postbox-to-yds.md)
 * [Запись логов балансировщика в PostgreSQL](../tutorials/logging.md)
 * [Запуск вычислений по расписанию в DataSphere](../tutorials/regular-launch-datasphere.md)
@@ -459,8 +458,8 @@ Flags:
 
 ## Вызов функции с помощью событий в Monitoring {#monitoring}
 
-Для автоматической обработки инцидентов и других событий можно интегрировать функции Cloud Functions в сервис Yandex Monitoring. Для этого потребуется добавить функцию в [канал уведомлений](../../monitoring/operations/alert/create-channel-function.md). Вызывать функцию Cloud Functions можно при срабатывании [алерта](../../monitoring/concepts/alerting/alert.md) или в [эскалации](../../monitoring/concepts/alerting/escalations.md) Monitoring.
+Для автоматической обработки инцидентов и других событий можно интегрировать функции Cloud Functions в сервис Yandex Monitoring. Для этого потребуется добавить функцию в [канал уведомлений](../../monium/operations/alert/create-channel-function.md). Вызывать функцию Cloud Functions можно при срабатывании [алерта](../../monium/concepts/alerting/alert.md) или в [эскалации](../../monium/concepts/alerting/escalations.md) Monitoring.
 
 Вызов функции должен выполняться в [асинхронном режиме](function-invoke-async.md).
 
-Пример функции для вызова внешнего API при срабатывании алерта приведен в разделе [Создание канала уведомлений с вызовом функции](../../monitoring/operations/alert/create-channel-function.md).
+Пример функции для вызова внешнего API при срабатывании алерта приведен в разделе [Создание канала уведомлений с вызовом функции](../../monium/operations/alert/create-channel-function.md).

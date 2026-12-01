@@ -30,8 +30,6 @@ alternate:
 
 ### Примеры использования {#examples}
 
-* [{#T}](../../tutorials/datalens.md)
-* [{#T}](../../tutorials/monitoring.md)
 * [{#T}](../../tutorials/nodejs-cron-restart-vm.md)
 
 ## Сертификат для доступа к управляемым базам данных {#mdb-certificate}

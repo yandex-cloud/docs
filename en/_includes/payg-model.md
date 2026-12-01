@@ -1,0 +1,1 @@
+The cost of using the service is calculated under the [Pay as you go](../billing/concepts/payg.md) (PAYG) model, which means payment for actual resource consumption.

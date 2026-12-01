@@ -119,11 +119,7 @@ Syntax:
 
 - [yc managed-mongodb v0 maintenance](maintenance/index.md) — Manage maintenances.
 
-  - [yc managed-mongodb v0 maintenance get](maintenance/get.md) — Show the specified maintenance.
 
-  - [yc managed-mongodb v0 maintenance list](maintenance/list.md) — List maintenances.
-
-  - [yc managed-mongodb v0 maintenance reschedule](maintenance/reschedule.md) — Reschedule the specified maintenance.
 
 - [yc managed-mongodb v0 resource-preset](resource-preset/index.md) — Learn about MongoDB resource presets.
 

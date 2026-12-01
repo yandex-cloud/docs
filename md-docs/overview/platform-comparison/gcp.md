@@ -24,7 +24,7 @@
 | Cloud Interconnect | [Yandex Cloud Interconnect](../../interconnect/index.md) |
 | Cloud Key Management Service | [Yandex Key Management Service](../../kms/index.md) |
 | Cloud Load Balancing | [Yandex Network Load Balancer](../../network-load-balancer/index.md) |
-| Cloud Logging | [Yandex Cloud Logging](../../logging/index.md) |
+| Cloud Logging | [Yandex Cloud Logging](../../logging/migration-to-monium.md) |
 | Cloud Marketplace | [Yandex Cloud Marketplace](../../marketplace/index.md) |
 | Cloud Memorystore | [Yandex Managed Service for Valkey™](../../managed-valkey/index.md) |
 | Cloud Monitoring | [Yandex Monium](../../monium/index.md) |
@@ -61,7 +61,7 @@
 | Looker Studio | [Yandex DataLens](../../datalens/index.md) |
 | Managed Service for Apache Airflow | [Yandex Managed Service for Apache Airflow™](../../managed-airflow/index.md) |
 | MongoDB Atlas | [Yandex StoreDoc](../../storedoc/index.md) |
-| Operations suite | [Yandex Monitoring](../../monitoring/index.md) |
+| Operations suite | [Yandex Monitoring](../../monium/index.md) |
 | reCAPTCHA Enterprise | [Yandex SmartCaptcha](../../smartcaptcha/index.md) |
 | Resource Manager | [Yandex Resource Manager](../../resource-manager/index.md) |
 | Secret Manager | [Yandex Lockbox](../../lockbox/index.md) |

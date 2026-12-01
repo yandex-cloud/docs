@@ -12,4 +12,4 @@
 
 #### Можно ли использовать сервис {{ cloud-logging-full-name }} для просмотра логов? {#master-logging}
 
-Да, для этого настройте отправку логов в [{{ cloud-logging-name }}](../../logging/) при [создании](../../managed-kubernetes/operations/kubernetes-cluster/kubernetes-cluster-create.md) или [изменении](../../managed-kubernetes/operations/kubernetes-cluster/kubernetes-cluster-update.md) [кластера {{ managed-k8s-name }}](../../managed-kubernetes/concepts/index.md#kubernetes-cluster). Настройка доступна только в CLI, {{ TF }} и API.
+Да, для этого настройте отправку логов в [{{ cloud-logging-name }}](../../logging/migration-to-monium.md) при [создании](../../managed-kubernetes/operations/kubernetes-cluster/kubernetes-cluster-create.md) или [изменении](../../managed-kubernetes/operations/kubernetes-cluster/kubernetes-cluster-update.md) [кластера {{ managed-k8s-name }}](../../managed-kubernetes/concepts/index.md#kubernetes-cluster). Настройка доступна только в CLI, {{ TF }} и API.

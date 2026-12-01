@@ -9,6 +9,8 @@ alternate:
 
 # Создание ресурса
 
+{% include [configuration-validation-note](../../../_includes/cdn/configuration-validation-note.md) %}
+
 Чтобы создать [ресурс](../../concepts/resource.md):
 
 {% list tabs group=instructions %}

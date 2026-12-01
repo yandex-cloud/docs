@@ -1,7 +1,7 @@
 # Передача логов с ВМ в {{ cloud-logging-full-name }}
 
 
-Обработчик логов [Fluent Bit](https://fluentbit.io/) позволяет транслировать логи с [виртуальных машин](../../compute/concepts/vm.md) в сервис [{{ cloud-logging-full-name }}](../../logging/). Для передачи логов используется модуль [Fluent Bit plugin for {{ cloud-logging-full-name }}](https://github.com/yandex-cloud/fluent-bit-plugin-yandex).
+Обработчик логов [Fluent Bit](https://fluentbit.io/) позволяет транслировать логи с [виртуальных машин](../../compute/concepts/vm.md) в сервис [{{ cloud-logging-full-name }}](../../logging/migration-to-monium.md). Для передачи логов используется модуль [Fluent Bit plugin for {{ cloud-logging-full-name }}](https://github.com/yandex-cloud/fluent-bit-plugin-yandex).
 
 Чтобы настроить передачу логов:
 
@@ -348,7 +348,7 @@
 
 - API {#api}
 
-    Чтобы посмотреть записи в лог-группе, воспользуйтесь вызовом gRPC API [LogReadingService/Read](../../logging/api-ref/grpc/LogReading/read.md).
+    Чтобы посмотреть записи в лог-группе, воспользуйтесь вызовом gRPC API [LogReadingService/Read](../../logging/migration-to-monium.md).
 
 {% endlist %}
 
@@ -597,4 +597,4 @@
 Если созданные ресурсы вам больше не нужны, удалите их:
 
 1. [Удалите виртуальную машину](../../compute/operations/vm-control/vm-delete.md).
-1. [Удалите лог-группу](../../logging/operations/delete-group.md).
+1. [Удалите лог-группу](../../logging/migration-to-monium.md).

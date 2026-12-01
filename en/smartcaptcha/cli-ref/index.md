@@ -11,10 +11,6 @@ alternate:
 
 Manage SmartCaptcha resources
 
-Command tree v1 (new CLI interface) is the default. Run `yc smartcaptcha v1 <command>`.
-Legacy command tree v0 is also available: `yc smartcaptcha v0 <command>`.
-Set `services.smartcaptcha.version: v0` or `services.smartcaptcha.version: v1` in your profile to change the default.
-
 #### Command Usage
 
 Syntax:
@@ -109,4 +105,10 @@ Choose syntax option. ||
 Enable interactive auto-prompt mode. Values: on, partial, off. Bare --cli-auto-prompt is equivalent to --cli-auto-prompt=on. ||
 || `--no-cli-auto-prompt` | Disable interactive auto-prompt mode (overrides --cli-auto-prompt, env and profile). ||
 || `-h`, `--help` | Display help for the command. ||
+|| `--jq` | `string`
+
+Query to select values from the response using jq syntax ||
+|| `--endpoint` | `string`
+
+Set the Cloud API endpoint (host:port). ||
 |#

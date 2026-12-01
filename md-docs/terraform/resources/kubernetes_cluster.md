@@ -225,7 +225,7 @@ To allow maintenance only on specific days of week, please provide list of eleme
   - `master_logging` [Block]. Master Logging options.
     - `audit_enabled` (Bool). Boolean flag that specifies if kube-apiserver audit logs should be sent to Yandex Cloud Logging.
     - `cluster_autoscaler_enabled` (Bool). Boolean flag that specifies if cluster-autoscaler logs should be sent to Yandex Cloud Logging.
-    - `enabled` (Bool). Boolean flag that specifies if master components logs should be sent to [Yandex Cloud Logging](../../logging/index.md). The exact components that will send their logs must be configured via the options described below.
+    - `enabled` (Bool). Boolean flag that specifies if master components logs should be sent to [Yandex Cloud Logging](../../logging/migration-to-monium.md). The exact components that will send their logs must be configured via the options described below.
 
 {% note warning %}
 

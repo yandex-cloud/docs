@@ -63,12 +63,6 @@ items:
             href: operations/trigger/cr-trigger-create.md
           - name: Creating a trigger for {{ cloud-logging-name }}
             href: operations/trigger/cloud-logging-trigger-create.md
-          - name: Creating a trigger for {{ iot-name }}
-            items:
-              - name: Device
-                href: operations/trigger/iot-core-trigger-create.md
-              - name: Broker
-                href: operations/trigger/iot-core-trigger-broker-create.md
           - name: Creating a trigger for budgets
             href: operations/trigger/budget-trigger-create.md
           - name: Creating a trigger for {{ yds-name }}
@@ -259,8 +253,6 @@ items:
             href: concepts/trigger/cr-trigger.md
           - name: Trigger for {{ cloud-logging-full-name }}
             href: concepts/trigger/cloud-logging-trigger.md
-          - name: Trigger for {{ iot-full-name }}
-            href: concepts/trigger/iot-core-trigger.md
           - name: Trigger for budgets
             href: concepts/trigger/budget-trigger.md
           - name: Trigger for {{ yds-name }}

@@ -1,0 +1,1 @@
+Specify the synchronization agent's configuration in the file that opens. The configuration depends on the [authentication type](../../../organization/concepts/sync-external/ad-sync.md#agent-ad-auth) used by the agent on the {{ microsoft-idp.ad-short }} side and uses the following format in the [YAML](https://yaml.org/) file:

@@ -233,8 +233,12 @@ items:
             href: operations/revoke-role.md
       - name: Syncing with external directory services
         items:
+          - name: Overview
+            href: operations/sync-external/index.md
           - name: '{{ microsoft-idp.ad-short }}'
-            href: operations/sync-ad.md
+            href: operations/sync-external/sync-ad.md
+          - name: LDAP-compatible directory services
+            href: operations/sync-external/sync-ldap.md
       - name: Billing management in {{ org-full-name }}
         href: operations/manage-billing.md
   - name: Tutorials
@@ -326,7 +330,11 @@ items:
           - name: Open WebUI
             href: tutorials/single-sign-on/oidc-open-webui.md
           - name: Selectel
-            href: tutorials/single-sign-on/saml-selectel.md
+            items:
+              - name: SAML
+                href: tutorials/single-sign-on/saml-selectel.md
+              - name: OpenID Connect
+                href: tutorials/single-sign-on/oidc-selectel.md
           - name: Sentry
             href: tutorials/single-sign-on/saml-sentry.md
           - name: SonarQube
@@ -343,6 +351,8 @@ items:
             href: tutorials/single-sign-on/oidc-warpgate.md
           - name: Zabbix
             href: tutorials/single-sign-on/saml-zabbix.md
+          - name: MTS Link
+            href: tutorials/single-sign-on/saml-mts-link.md
           - name: Passwork
             href: tutorials/single-sign-on/saml-passwork.md
           - name: '{{ yandex-360 }}'
@@ -396,9 +406,11 @@ items:
       - name: Syncing with external directory services
         items:
           - name: Overview
-            href: concepts/ad-sync/index.md
-          - name: '{{ ad-sync-agent }}'
-            href: concepts/ad-sync/sync-agent.md
+            href: concepts/sync-external/index.md
+          - name: '{{ microsoft-idp.ad-full }}'
+            href: concepts/sync-external/ad-sync.md
+          - name: LDAP-compatible directory services
+            href: concepts/sync-external/ldap-sync.md
       - name: Quotas and limits
         href: concepts/limits.md
   - name: Error diagnostics

@@ -193,11 +193,11 @@ Karapace разворачивается на каждом хосте-броке�
 
 #### Как отследить потерю сообщений в топике Apache Kafka®? {#lost-messages}
 
-Если в топике используется политика очистки лога `Delete` с малым временем жизни сегмента, сообщения могут удаляться раньше, чем их прочитает [группа потребителей](../concepts/producers-consumers.md#consumer-groups). Отследить потерю сообщений можно с помощью [метрик](../metrics.md) сервиса Managed Service for Apache Kafka®, поставляемых в [Monitoring](../../monitoring/concepts/index.md).
+Если в топике используется политика очистки лога `Delete` с малым временем жизни сегмента, сообщения могут удаляться раньше, чем их прочитает [группа потребителей](../concepts/producers-consumers.md#consumer-groups). Отследить потерю сообщений можно с помощью [метрик](../metrics.md) сервиса Managed Service for Apache Kafka®, поставляемых в [Monitoring](../../monium/overview.md).
 
 Чтобы отследить потерю сообщений:
 
-1. Используя сервис [Yandex Monitoring](https://monitoring.yandex.cloud), [отобразите на одном графике](../../monitoring/operations/metric/metric-explorer.md#add-graph) метрики `kafka_group_topic_partition_offset` и `kafka_log_Log_LogStartOffset`:
+1. Используя сервис [Yandex Monitoring](https://monitoring.yandex.cloud), [отобразите на одном графике](../../monium/metrics/metric-explorer.md#add-graph) метрики `kafka_group_topic_partition_offset` и `kafka_log_Log_LogStartOffset`:
    * Для `kafka_group_topic_partition_offset` укажите метки:
        * `service = managed-kafka`,
        * `name = kafka_group_topic_partition_offset`,

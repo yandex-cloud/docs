@@ -9,7 +9,7 @@ alternate:
 
 # {{ monitoring-full-name }} metric reference
 
-This section describes {{ sf-name }} metrics exported to [{{ monitoring-name }}](../monitoring/index.yaml).
+This section describes {{ sf-name }} metrics exported to [{{ monitoring-name }}](../monium/index.yaml).
 
 {% include [functions](../_includes/monitoring/metrics-ref/functions.md) %}
 

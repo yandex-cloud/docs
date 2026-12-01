@@ -609,8 +609,8 @@
   
   1. В блоке **DB Proxy** включите или отключите [балансировщик DB Proxy](../concepts/load-balancer.md) с помощью опции **Балансировка DB Proxy**. Если вы включили балансировщик, укажите параметры балансировки по репликам в блоке **Настройки портов**:
 
-     * **Лаг** — максимальное отставание реплик, в секундах. При превышении этого отставания реплика не попадет в балансировку.
-     * **Политика балансировки** — способ распределения запросов по репликам кластера. Подробнее читайте в разделе [Политики балансировки](../concepts/load-balancer.md#balancing-policies).
+     * **Лаг** — максимальное отставание реплик, в секундах. При превышении этого отставания реплика не попадет в балансировку. Указывается только для портов, отправляющих запросы репликам с ролями `allReplicasLag` и `cascadeReplicas`.
+     * **Политика балансировки** — способ распределения запросов по репликам кластера. Указывается для каждого открытого порта отдельно. Подробнее о политиках балансировки читайте в [соответствующем разделе](../concepts/load-balancer.md#balancing-policies).
 
 
   1. Измените дополнительные настройки кластера:
@@ -637,8 +637,6 @@
      
      
      
-     
-     - **Доступ из Serverless** — включите эту опцию, чтобы разрешить доступ к кластеру из сервиса [Yandex Cloud Functions](../../functions/concepts/index.md). Подробнее о настройке доступа читайте в документации [Cloud Functions](../../functions/operations/database-connection.md).
      
      
      
@@ -684,7 +682,6 @@
             --websql-access=<разрешить_доступ_из_WebSQL> \
             --deletion-protection \
             --connection-pooling-mode=<режим_работы_менеджера_подключений> \
-            --serverless-access=<разрешить_доступ_из_Serverless_Containers> \
             --performance-diagnostics enabled=<активировать_сбор_статистики>,`
                                      `sessions-sampling-interval=<интервал_сбора_сессий>,`
                                      `statements-sampling-interval=<интервал_сбора_запросов> \
@@ -712,8 +709,6 @@
     * `--websql-access` — разрешает [выполнять SQL-запросы](web-sql-query.md) к базам данных кластера из консоли управления Yandex Cloud с помощью сервиса Yandex WebSQL. Значение по умолчанию — `false`.
 
     
-    * `--serverless-access` — разрешает доступ к кластеру из сервиса [Yandex Cloud Functions](../../functions/concepts/index.md). Значение по умолчанию — `false`. Подробнее о настройке доступа в документации [Cloud Functions](../../functions/operations/database-connection.md).
-
 
     * `--connection-pooling-mode` — указывает [режим работы менеджера подключений](../concepts/pooling.md): `SESSION`, `TRANSACTION` или `STATEMENT`.
 
@@ -982,7 +977,6 @@
          "access": {
            "dataLens": <разрешить_доступ_из_DataLens>,
            "webSql": <разрешить_доступ_из_WebSQL>,
-           "serverless": <разрешить_доступ_из_Cloud_Functions>,
            "dataTransfer": <разрешить_доступ_из_Data_Transfer>
          },
          "performanceDiagnostics": {
@@ -1031,7 +1025,7 @@
 
          * `dataLens` — [Yandex DataLens](../../datalens/index.md);
          * `webSql` — [Yandex WebSQL](../../websql/index.md);
-         * `serverless` — [Yandex Cloud Functions](../../functions/index.md);
+
          * `dataTransfer` — [Yandex Data Transfer](../../data-transfer/index.md).
 
          Возможные значения настроек: `true` или `false`.
@@ -1151,7 +1145,6 @@
          "access": {
            "data_lens": <разрешить_доступ_из_DataLens>,
            "web_sql": <разрешить_доступ_из_WebSQL>,
-           "serverless": <разрешить_доступ_из_Cloud_Functions>,
            "data_transfer": <разрешить_доступ_из_Data_Transfer>
          },
          "performance_diagnostics": {
@@ -1200,7 +1193,7 @@
 
          * `data_lens` — [Yandex DataLens](../../datalens/index.md);
          * `web_sql` — [Yandex WebSQL](../../websql/index.md);
-         * `serverless` — [Yandex Cloud Functions](../../functions/index.md);
+
          * `data_transfer` — [Yandex Data Transfer](../../data-transfer/index.md).
 
          Возможные значения настроек: `true` или `false`.

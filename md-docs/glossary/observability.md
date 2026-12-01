@@ -119,14 +119,14 @@ _Observability (наблюдаемость)_ — возможность поня
 
 Yandex Cloud предлагает следующие сервисы для внедрения наблюдаемости в ваши проекты:
 
-* [Yandex Monitoring](https://yandex.cloud/ru/services/monitoring/) — сервис для сбора, хранения и визуализации метрик, а также настройки алертов. Подробнее в документации [Monitoring](../monitoring/index.md).
-* [Yandex Cloud Logging](https://yandex.cloud/ru/services/logging/) — сервис для сбора и анализа логов. Подробнее в документации [Cloud Logging](../logging/index.md).
-* [Yandex Managed Service for Prometheus®](https://yandex.cloud/ru/services/managed-prometheus/) — система мониторинга, совместимая с [Prometheus](https://prometheus.io/docs/introduction/overview/). Подробнее в документации [Yandex Managed Service for Prometheus®](../monitoring/operations/prometheus/index.md).
+* [Yandex Monitoring](https://yandex.cloud/ru/services/monitoring/) — сервис для сбора, хранения и визуализации метрик, а также настройки алертов. Подробнее в документации [Monitoring](../monium/index.md).
+* [Yandex Cloud Logging](https://yandex.cloud/ru/services/logging/) — сервис для сбора и анализа логов. Подробнее в документации [Cloud Logging](../logging/migration-to-monium.md).
+* [Yandex Managed Service for Prometheus®](https://yandex.cloud/ru/services/managed-prometheus/) — система мониторинга, совместимая с [Prometheus](https://prometheus.io/docs/introduction/overview/). Подробнее в документации [Yandex Managed Service for Prometheus®](../monium/operations/prometheus/index.md).
 
 #### Полезные материалы {#see-also}
 
-* [Чтение и запись метрик кластера Managed Service for Kubernetes с помощью Prometheus Operator](../monitoring/operations/prometheus/read-write-for-kubernetes.md)
-* [Сбор метрик кластера «1С:Предприятие» на базе Linux](../monitoring/tutorials/collect-metrics-1c-cluster.md)
+* [Чтение и запись метрик кластера Managed Service for Kubernetes с помощью Prometheus Operator](../monium/operations/prometheus/read-write-for-kubernetes.md)
+* [Сбор метрик кластера «1С:Предприятие» на базе Linux](../monium/tutorials/collect-metrics-1c-cluster.md)
 * [Видео: Observability для выявления аномалий и нахождения полезных инсайтов для бизнеса](https://yandex.cloud/ru/blog/posts/2024/03/monthly-cloud-news-observability-engineering)
 * [Вебинар: Эффективный мониторинг облачных решений](https://yandex.cloud/ru/events/1161)
 * [Вебинар: Звонки и эскалации в Monitoring](https://yandex.cloud/ru/events/1017)

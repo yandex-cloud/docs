@@ -98,7 +98,7 @@ alternate:
 
     1. В блоке **{{ ui-key.yacloud.mdb.forms.section_network-settings }}** выберите созданную ранее сеть и подсеть. Укажите заранее настроенную группу безопасности.
     1. В блоке **{{ ui-key.yacloud.metastore.label_resource-preset }}** выберите [конфигурацию кластера](../concepts/metastore.md#presets).
-    1. (Опционально) В блоке **{{ ui-key.yacloud.logging.label_title }}** включите запись логов, выберите минимальный уровень логирования и укажите каталог или [лог-группу](../../logging/concepts/log-group.md).
+    1. (Опционально) В блоке **{{ ui-key.yacloud.logging.label_title }}** включите запись логов, выберите минимальный уровень логирования и укажите каталог или [лог-группу](../../logging/migration-to-monium.md).
     1. При необходимости включите защиту кластера от непреднамеренного удаления пользователем.
     1. Нажмите кнопку **{{ ui-key.yacloud.common.create }}**.
 

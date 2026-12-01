@@ -397,7 +397,228 @@ Managed Service for ClickHouse® позволяет управлять база�
 
 {% endlist %}
 
+## Настроить защиту от удаления {#update-db-deletion-protection}
+
+{% list tabs group=instructions %}
+
+
+- CLI {#cli}
+
+  Если у вас еще нет интерфейса командной строки Yandex Cloud (CLI), [установите и инициализируйте его](../../cli/quickstart.md#install).
+
+  По умолчанию используется каталог, указанный при [создании](../../cli/operations/profile/profile-create.md) профиля CLI. Чтобы изменить каталог по умолчанию, используйте команду `yc config set folder-id <идентификатор_каталога>`. Также для любой команды вы можете указать другой каталог с помощью параметров `--folder-name` или `--folder-id`.
+  
+  Если вы обращаетесь к ресурсу по имени, поиск будет выполнен в каталоге по умолчанию. Если вы обращаетесь к ресурсу по идентификатору, поиск будет выполнен глобально — во всех каталогах с учетом прав доступа.
+
+  Чтобы настроить защиту от удаления базы данных, выполните команду:
+
+  ```bash
+  yc managed-clickhouse database update <имя_БД> \
+    --cluster-name=<имя_кластера> \
+    --deletion-protection=<защита_от_удаления>
+  ```
+
+  Возможные значения защиты БД от непреднамеренного удаления: `enabled`, `disabled` или `inherited` (наследует значение от кластера). Значение по умолчанию — `inherited`.
+
+  Результат:
+
+  ```text
+  name: db1
+  cluster_id: c9qjgp0nk...
+  engine: DATABASE_ENGINE_REPLICATED
+  deletion_protection_mode: DELETION_PROTECTION_MODE_ENABLED
+  ```
+
+  Защита от удаления действует только на уровне конкретной базы данных. При удалении кластера будут удалены все БД, в том числе защищенные от удаления.
+
+  Имя кластера можно запросить со [списком кластеров в каталоге](cluster-list.md#list-clusters), а имя БД — со [списком БД в кластере](#list-db).
+
+
+- Terraform {#tf}
+
+    1. Откройте актуальный конфигурационный файл Terraform с планом инфраструктуры.
+
+        О том, как создать такой файл, в разделе [Создание кластера](cluster-create.md).
+
+    1. Найдите ресурс `yandex_mdb_clickhouse_database` нужной БД.
+
+    1. Добавьте параметр `deletion_protection_mode`. Возможные значения:
+
+        * `DELETION_PROTECTION_MODE_ENABLED` — защита от удаления включена;
+        * `DELETION_PROTECTION_MODE_DISABLED` — защита от удаления выключена;
+        * `DELETION_PROTECTION_MODE_INHERITED` (по умолчанию) — наследует значение от кластера.
+
+        ```hcl
+        resource "yandex_mdb_clickhouse_database" "<имя_БД>" {
+          ...
+          deletion_protection_mode = "<защита_от_удаления>"
+          ...
+        }
+        ```
+
+    1. Проверьте корректность настроек.
+
+        1. В командной строке перейдите в каталог, в котором расположены актуальные конфигурационные файлы Terraform с планом инфраструктуры.
+        1. Выполните команду:
+        
+           ```bash
+           terraform validate
+           ```
+        
+           Если в файлах конфигурации есть ошибки, Terraform на них укажет.
+
+    1. Подтвердите изменение ресурсов.
+
+        1. Выполните команду для просмотра планируемых изменений:
+        
+           ```bash
+           terraform plan
+           ```
+        
+           Если конфигурации ресурсов описаны верно, в терминале отобразится список изменяемых ресурсов и их параметров. Это проверочный этап: ресурсы не будут изменены.
+        
+        1. Если вас устраивают планируемые изменения, внесите их:
+        
+           1. Выполните команду:
+        
+              ```bash
+              terraform apply
+              ```
+        
+           1. Подтвердите изменение ресурсов.
+           1. Дождитесь завершения операции.
+
+    Подробнее о параметрах ресурса `yandex_mdb_clickhouse_database` смотрите в [документации провайдера](../../terraform/resources/mdb_clickhouse_database.md).
+
+
+- REST API {#api}
+
+  1. [Получите IAM-токен для аутентификации в API](../api-ref/authentication.md) и поместите токен в переменную среды окружения:
+
+      ```bash
+      export IAM_TOKEN="<IAM-токен>"
+      ```
+
+  1. Воспользуйтесь методом [Database.Update](../api-ref/Database/update.md) и выполните запрос, например, с помощью [cURL](https://curl.se/):
+
+      {% note warning %}
+      
+      Метод API переопределит все параметры изменяемого объекта, которые не были явно переданы в запросе, на значения по умолчанию. Чтобы избежать этого, перечислите настройки, которые вы хотите изменить, в параметре `updateMask` (одной строкой через запятую).
+      
+      {% endnote %}
+
+      ```bash
+      curl \
+          --request PATCH \
+          --header "Authorization: Bearer $IAM_TOKEN" \
+          --header "Content-Type: application/json" \
+          --url 'https://mdb.api.cloud.yandex.net/managed-clickhouse/v1/clusters/<идентификатор_кластера>/databases/<имя_БД>' \
+          --data '{
+                    "updateMask": "deletionProtectionMode",
+                    "deletionProtectionMode": "<защита_от_удаления>"
+                  }'
+      ```
+
+      Где:
+
+      * `updateMask` — перечень изменяемых параметров в одну строку через запятую.
+
+          В данном случае передается только один параметр.
+
+      * `deletionProtectionMode` — защита базы данных от непреднамеренного удаления:
+
+          * `DELETION_PROTECTION_MODE_ENABLED` — включена;
+          * `DELETION_PROTECTION_MODE_DISABLED` — выключена;
+          * `DELETION_PROTECTION_MODE_INHERITED` (по умолчанию) — наследует значение от кластера.
+
+          Защита от удаления действует только на уровне конкретной базы данных. При удалении кластера будут удалены все БД, в том числе защищенные от удаления.
+
+      Идентификатор кластера можно запросить со [списком кластеров в каталоге](cluster-list.md#list-clusters), а имя БД — со [списком БД в кластере](#list-db).
+
+  1. Убедитесь, что запрос был выполнен успешно, изучив [ответ сервера](../api-ref/Database/update.md#yandex.cloud.operation.Operation).
+
+- gRPC API {#grpc-api}
+
+  1. [Получите IAM-токен для аутентификации в API](../api-ref/authentication.md) и поместите токен в переменную среды окружения:
+
+      ```bash
+      export IAM_TOKEN="<IAM-токен>"
+      ```
+
+  1. Клонируйте репозиторий [cloudapi](https://github.com/yandex-cloud/cloudapi):
+     
+     ```bash
+     cd ~/ && git clone --depth=1 https://github.com/yandex-cloud/cloudapi
+     ```
+     
+     Далее предполагается, что содержимое репозитория находится в директории `~/cloudapi/`.
+  1. Воспользуйтесь вызовом [DatabaseService.Update](../api-ref/grpc/Database/update.md) и выполните запрос, например, с помощью [gRPCurl](https://github.com/fullstorydev/grpcurl):
+
+      {% note warning %}
+      
+      Метод API переопределит все параметры изменяемого объекта, которые не были явно переданы в запросе, на значения по умолчанию. Чтобы избежать этого, перечислите настройки, которые вы хотите изменить, в параметре `update_mask` (в виде массива строк `paths[]`).
+      
+      {% cut "Формат перечисления настроек" %}
+      
+      ```yaml
+      "update_mask": {
+          "paths": [
+              "<настройка_1>",
+              "<настройка_2>",
+              ...
+              "<настройка_N>"
+          ]
+      }
+      ```
+      
+      {% endcut %}
+      
+      {% endnote %}
+
+      ```bash
+      grpcurl \
+          -format json \
+          -import-path ~/cloudapi/ \
+          -import-path ~/cloudapi/third_party/googleapis/ \
+          -proto ~/cloudapi/yandex/cloud/mdb/clickhouse/v1/database_service.proto \
+          -rpc-header "Authorization: Bearer $IAM_TOKEN" \
+          -d '{
+                "cluster_id": "<идентификатор_кластера>",
+                "database_name": "<имя_БД>",
+                "update_mask": {
+                  "paths": [
+                    "deletion_protection_mode"
+                  ]
+                },
+                "deletion_protection_mode": "<защита_от_удаления>"
+              }' \
+          mdb.api.cloud.yandex.net:443 \
+          yandex.cloud.mdb.clickhouse.v1.DatabaseService.Update
+      ```
+
+      Где:
+
+      * `update_mask` — перечень изменяемых параметров в виде массива строк `paths[]`.
+
+        В данном случае передается только один параметр.
+
+      * `deletion_protection_mode` — защита базы данных от непреднамеренного удаления:
+
+        * `DELETION_PROTECTION_MODE_ENABLED` — включена;
+        * `DELETION_PROTECTION_MODE_DISABLED` — выключена;
+        * `DELETION_PROTECTION_MODE_INHERITED` (по умолчанию) — наследует значение от кластера.
+
+        Защита от удаления действует только на уровне конкретной базы данных. При удалении кластера будут удалены все БД, в том числе защищенные от удаления.
+
+      Идентификатор кластера можно запросить со [списком кластеров в каталоге](cluster-list.md#list-clusters), а имя БД — со [списком БД в кластере](#list-db).
+
+  1. Убедитесь, что запрос был выполнен успешно, изучив [ответ сервера](../api-ref/grpc/Database/update.md#yandex.cloud.operation.Operation).
+
+{% endlist %}
+
 ## Удалить базу данных {#remove-db}
+
+Перед удалением базы данных [отключите ее защиту от удаления](#update-db-deletion-protection).
 
 {% list tabs group=instructions %}
 

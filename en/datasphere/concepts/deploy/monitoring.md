@@ -22,7 +22,7 @@ The following health check settings are supported:
 
 ## Monitoring {#monitoring}
 
-Nodes supply monitoring metrics to the [{{ monitoring-full-name }}](../../../monitoring/) service directory specified in the node settings. By default, the platform collects the following metrics:
+Nodes supply monitoring metrics to the [{{ monitoring-full-name }}](../../../monium/) service directory specified in the node settings. By default, the platform collects the following metrics:
 
 * For nodes:
 

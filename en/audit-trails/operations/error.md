@@ -97,13 +97,13 @@ Throttling on the {{ ydb-short-name }} database side causing delays or failures 
 
 ### ACCESS_DENIED {#logging-access-denied}
 
-Make sure the service account used by the trail to upload audit logs to the log group has the `logging.writer` [role](../../logging/security/index.md#logging-writer) or higher.
+Make sure the service account used by the trail to upload audit logs to the log group has the `logging.writer` [role](../../logging/migration-to-monium.md) or higher.
 
 ### LOG_GROUP_NOT_FOUND {#log-group-not-found}
 
 Check the log group specified in the [trail settings](../concepts/trail.md#trail-settings). If the log group was deleted:
 
-1. [Create](../../logging/operations/create-group.md) a new log group.
+1. [Create](../../logging/migration-to-monium.md) a new log group.
 1. Change the trail settings by specifying the new log group under **{{ ui-key.yacloud.audit-trails.label_destination }}**.
 
 ### UNKNOWN or INTERNAL_ERROR {#logging-internal-error}

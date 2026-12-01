@@ -21,8 +21,8 @@ alternate:
 
 * [managed-trino.editor](../security.md#managed-trino-editor) — чтобы создать кластер;
 * [{{ roles-vpc-user }}](../../vpc/security/index.md#vpc-user) — чтобы работать с [сетью](../../vpc/concepts/network.md#network) кластера;
-* [{{ roles-logging-reader }}](../../logging/security/index.md#logging-reader) — чтобы просматривать логи кластера;
-* [logging.editor](../../logging/security/index.md#logging-editor) — чтобы управлять настройками логирования кластера;
+* [{{ roles-logging-reader }}](../../logging/migration-to-monium.md) — чтобы просматривать логи кластера;
+* [logging.editor](../../logging/migration-to-monium.md) — чтобы управлять настройками логирования кластера;
 * [iam.serviceAccounts.user](../../iam/security/index.md#iam-serviceAccounts-user) — чтобы привязать сервисный аккаунт к кластеру.
 
 [Сервисному аккаунту](../../iam/concepts/users/service-accounts.md) кластера должны быть назначены роли `managed-trino.integrationProvider` и `storage.editor`. Это даст кластеру нужные права для работы с пользовательскими ресурсами. Подробнее в разделе [Имперсонация](../concepts/impersonation.md).
@@ -136,7 +136,7 @@ alternate:
             1. Выберите место записи логов:
 
                 * **{{ ui-key.yacloud.common.folder }}** — выберите каталог из списка. Логи будут записываться в лог-группу по умолчанию выбранного каталога.
-                * **{{ ui-key.yacloud.logging.label_group }}** — выберите [лог-группу](../../logging/concepts/log-group.md) из списка или создайте новую.
+                * **{{ ui-key.yacloud.logging.label_group }}** — выберите [лог-группу](../../logging/migration-to-monium.md) из списка или создайте новую.
 
             1. Выберите **{{ ui-key.yacloud.logging.label_minlevel }}** из списка.
 
@@ -221,7 +221,7 @@ alternate:
 
            {% include notitle [tls-pg-ch](../../_includes/managed-trino/cluster-settings.md#tls-pg-ch) %}
 
-    1. Чтобы включить отправку логов {{ TR }} в сервис [{{ cloud-logging-full-name }}](../../logging/), задайте параметры логирования:
+    1. Чтобы включить отправку логов {{ TR }} в сервис [{{ cloud-logging-full-name }}](../../logging/migration-to-monium.md), задайте параметры логирования:
 
         ```bash
         {{ yc-mdb-tr }} cluster create <имя_кластера> \
@@ -234,7 +234,7 @@ alternate:
         Где:
 
         * `--log-enabled` — включает логирование.
-        * `--log-folder-id` — идентификатор каталога. Логи будут записываться в [лог-группу](../../logging/concepts/log-group.md) по умолчанию для этого каталога.
+        * `--log-folder-id` — идентификатор каталога. Логи будут записываться в [лог-группу](../../logging/migration-to-monium.md) по умолчанию для этого каталога.
         * `--log-group-id` — идентификатор пользовательской лог-группы. Логи будут записываться в нее.
 
             Вы можете указать только один из параметров: `--log-folder-id` или `--log-group-id`.
@@ -334,7 +334,7 @@ alternate:
 
     1. Чтобы создать в кластере [каталоги {{ TR }}](../concepts/index.md#catalog), добавьте в конфигурационный файл нужное количество ресурсов `yandex_trino_catalog`. Вы можете сделать это как при создании кластера, так и позже. Подробнее в разделе [Создание каталога {{ TR }}](catalog-create.md).
 
-    1. Чтобы включить отправку логов {{ TR }} в сервис [{{ cloud-logging-full-name }}](../../logging/), добавьте к описанию кластера блок `logging`:
+    1. Чтобы включить отправку логов {{ TR }} в сервис [{{ cloud-logging-full-name }}](../../logging/migration-to-monium.md), добавьте к описанию кластера блок `logging`:
 
         {% include [Terraform logging parameters description](../../_includes/managed-trino/terraform/logging-parameters.md) %}
 
@@ -538,7 +538,7 @@ alternate:
 
             * `enabled` — позволяет включить логирование. Логи, сгенерированные компонентами {{ TR }}, будут отправляться в {{ cloud-logging-full-name }}. Возможные значения: `true` или `false`.
             * `minLevel` — минимальный уровень логирования. Возможные значения: `TRACE`, `DEBUG`, `INFO`, `WARN`, `ERROR` и `FATAL`.
-            * `folderId` — идентификатор каталога. Логи будут записываться в [лог-группу](../../logging/concepts/log-group.md) по умолчанию для этого каталога.
+            * `folderId` — идентификатор каталога. Логи будут записываться в [лог-группу](../../logging/migration-to-monium.md) по умолчанию для этого каталога.
             * `logGroupId` — идентификатор пользовательской лог-группы. Логи будут записываться в нее.
 
             Укажите один из двух параметров: `folderId` либо `logGroupId`.
@@ -739,7 +739,7 @@ alternate:
 
             * `enabled` — позволяет включить логирование. Логи, сгенерированные компонентами {{ TR }}, будут отправляться в {{ cloud-logging-full-name }}. Возможные значения: `true` или `false`.
             * `min_level` — минимальный уровень логирования. Возможные значения: `TRACE`, `DEBUG`, `INFO`, `WARN`, `ERROR` и `FATAL`.
-            * `folder_id` — идентификатор каталога. Логи будут записываться в [лог-группу](../../logging/concepts/log-group.md) по умолчанию для этого каталога.
+            * `folder_id` — идентификатор каталога. Логи будут записываться в [лог-группу](../../logging/migration-to-monium.md) по умолчанию для этого каталога.
             * `log_group_id` — идентификатор пользовательской лог-группы. Логи будут записываться в нее.
 
             Укажите один из двух параметров: `folder_id` либо `log_group_id`.

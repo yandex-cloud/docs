@@ -3,7 +3,7 @@
 {% include [retired-scenario](../../_includes/query/retired-scenario.md) %}
 
 
-[{{ cloud-logging-full-name }}](../../logging/index.yaml) — сервис для чтения и записи логов сервисов {{ yandex-cloud }} и пользовательских приложений.
+[{{ cloud-logging-full-name }}](../../logging/migration-to-monium.md) — сервис для чтения и записи логов сервисов {{ yandex-cloud }} и пользовательских приложений.
 
 Логи можно отправить в [поток](../../data-streams/concepts/glossary.md#stream-concepts) {{ yds-full-name }} и далее обработать в реальном времени с помощью {{ yq-full-name }}. Обработанные данные можно:
 
@@ -38,7 +38,7 @@
 
 ## Создайте лог-группу {{ cloud-logging-name }} {#create-log-group}
 
-[Создайте лог-группу](../../logging/operations/create-group.md) с именем `cloud-logging-group`. При задании параметров лог-группы укажите созданный на предыдущем шаге поток данных `cloud-logging-stream`.
+[Создайте лог-группу](../../logging/migration-to-monium.md) с именем `cloud-logging-group`. При задании параметров лог-группы укажите созданный на предыдущем шаге поток данных `cloud-logging-stream`.
 
 
 ## Запустите отправку данных в лог-группу {#send-to-loggroup}

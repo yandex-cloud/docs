@@ -375,17 +375,17 @@ To configure such a policy:
 
   1. Select `demo-federation` [you created previously](#create-federation) and navigate to the **{{ ui-key.yacloud_org.form.group-mapping.note.tab-idp }}** tab.
 
-  1. Enable **{{ ui-key.yacloud_org.form.group-mapping.field.idp }}**.
+  1. If group mapping is not enabled yet, click **{{ ui-key.yacloud_org.form.group-mapping.action.enable-mapping }}**.
 
-  1. Click **{{ ui-key.yacloud_org.form.group-mapping.create.add }}**.
+  1. Click **{{ ui-key.yacloud_org.form.group-mapping.add-group-mapping }}**.
 
-  1. In the **{{ ui-key.yacloud_org.form.group-mapping.note.group-name }}** field, enter the group ID provided in [{{ microsoft-idp.adfs-abbreviated }}](#map-adfs-ldap) claims.
+  1. In the **{{ ui-key.yacloud_org.form.group-mapping.field-external-group }}** field, enter the group ID provided in [{{ microsoft-idp.adfs-abbreviated }}](#map-adfs-ldap) claims.
 
       {% include [adfs-group-note](../../_includes/organization/adfs-group-note.md) %}
 
-  1. In the **{{ ui-key.yacloud_org.form.group-mapping.note.iam-group }}** field, select the `yc-demo-group` group you created in {{ org-full-name }} from the list.
+  1. In the **{{ ui-key.yacloud_org.form.group-mapping.field-internal-group }}** field, select the `yc-demo-group` group you created in {{ org-full-name }} from the list.
 
-  1. Click **{{ ui-key.yacloud_org.actions.save-changes }}**.
+  1. Click **{{ ui-key.yacloud_org.actions.add }}**.
 
 - {{ TF }} {#tf}
 

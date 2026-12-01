@@ -2,7 +2,7 @@
 
 * `auditTrailsV1Parser` — парсер для логов сервиса [{{ at-name }}](../../../../../audit-trails/).
 
-* `cloudLoggingParser` — парсер для логов сервиса [{{ cloud-logging-short-name }}](../../../../../logging/).
+* `cloudLoggingParser` — парсер для логов сервиса [{{ cloud-logging-short-name }}](../../../../../logging/migration-to-monium.md).
 
 * `jsonParser` или `tskvParser` — парсеры JSON и TSKV, соответственно.
 

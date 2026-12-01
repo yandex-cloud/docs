@@ -1,6 +1,6 @@
 ---
 title: Triggers in {{ serverless-containers-name }}. Overview
-description: A trigger is a condition which, when met, automatically starts a container. Triggers allow you to automate your work with other {{ yandex-cloud }} services, such as {{ objstorage-full-name }}, {{ message-queue-full-name }}, and {{ iot-full-name }}.
+description: A trigger is a condition which, when met, automatically starts a container. Triggers allow you to automate your work with other {{ yandex-cloud }} services, such as {{ objstorage-full-name }} and {{ message-queue-full-name }}.
 alternate:
   - href: en/serverless-containers/concepts/trigger/index.md
     type: text/markdown
@@ -21,7 +21,6 @@ The following types of triggers are available in {{ serverless-containers-name }
 * [Trigger for {{ objstorage-name }}](os-trigger.md)
 * [Trigger for {{ container-registry-name }}](cr-trigger.md)
 * [Trigger for {{ cloud-logging-name }}](cloud-logging-trigger.md)
-* [Trigger for {{ iot-name }}](iot-core-trigger.md)
 * [Trigger for budgets](budget-trigger.md)
 * [Trigger for {{ yds-name }}](data-streams-trigger.md)
 * [Email trigger](mail-trigger.md)

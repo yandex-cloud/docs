@@ -571,7 +571,7 @@ scrape_configs:
     bearer_token: '<IAM_token>'
 ```
 
-This is a snippet of the metrics collection configuration: keep the server address settings from your configuration. For pod metrics, you can also use a name mask, e.g., `pod=app*`. You can learn more about the {{ monitoring-name }} query language [here](../../monitoring/concepts/querying.md).
+This is a snippet of the metrics collection configuration: keep the server address settings from your configuration. For pod metrics, you can also use a name mask, e.g., `pod=app*`. You can learn more about the {{ monitoring-name }} query language [here](../../monium/concepts/querying.md).
 
 #### What to do if HPA does not receive metrics? {#hpa-metrics}
 

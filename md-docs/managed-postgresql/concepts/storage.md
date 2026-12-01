@@ -153,7 +153,5 @@ Managed Service for PostgreSQL позволяет использовать се�
 
 ## Примеры использования {#examples}
 
-* [Запись данных с устройства в базу данных](../tutorials/data-recording.md)
 * [Запись логов балансировщика в PostgreSQL](../tutorials/logging.md)
 * [Создание сервера MLFlow для логирования экспериментов и артефактов](../tutorials/mlflow-datasphere.md)
-* [Мониторинг состояния географически распределенных устройств](../tutorials/datalens.md)

@@ -113,7 +113,7 @@ Yandex holds events for {{ yandex-cloud }} employees to mitigate possible inform
 
 Yandex uses a business continuity management system that defines requirements for all business-critical processes. The violation of these requirements affects the fulfillment of obligations to partners and customers.
 
-The business continuity management system consists of action plans to be followed by employees when a potential negative scenario takes place. The system provides redundancy mechanisms for all business-critical components of the cloud platform. This includes geographic redundancy in three distributed data centers. Yandex also uses data storage redundancy that enables the recovery of customer data in the event of equipment failure.
+The business continuity management system consists of action plans to be followed by employees when a potential negative scenario takes place. The system provides redundancy for all business-critical components of the cloud platform. This includes geographic redundancy in multiple distributed data centers. Yandex also uses data storage redundancy that enables the recovery of customer data in the event of equipment failure.
 
 We regularly conduct tests to check the effectiveness of these plans. We analyze testing results to develop remedial measures and make the decision to review existing plans.
 

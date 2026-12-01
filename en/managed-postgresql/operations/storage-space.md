@@ -25,8 +25,8 @@ To prevent issues with database write operations, use one of the following metho
 
 1. [Navigate]({{ link-console-main }}/link/monitoring) to **{{ ui-key.yacloud.iam.folder.dashboard.label_monitoring }}**.
 1. Select the **{{ ui-key.yacloud_monitoring.services.label_postgresql }}** service dashboard.
-1. [Create a notification channel](../../monitoring/operations/alert/create-channel.md).
-1. [Create an alert](../../monitoring/operations/alert/create-alert.md) with the following settings:
+1. [Create a notification channel](../../monium/operations/alert/create-channel.md).
+1. [Create an alert](../../monium/operations/alert/create-alert.md) with the following settings:
 
     1. **{{ ui-key.yacloud_monitoring.alert.section_metrics }}**: Configure the following metric settings:
 

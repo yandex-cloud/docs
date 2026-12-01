@@ -58,6 +58,9 @@ alternate:
 
 1. [Перейдите]({{ link-console-main }}/link/cdn) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_cdn }}**.
 1. На вкладке ![image](../../_assets/console-icons/nodes-right.svg) **{{ ui-key.yacloud.cdn.label_resources-list }}** нажмите кнопку **{{ ui-key.yacloud.cdn.button_resource-create }}**.
+
+    {% include [configuration-validation-note](../../_includes/cdn/configuration-validation-note.md) %}
+
 1. В разделе **{{ ui-key.yacloud.cdn.value_stepper-main-settings }}** задайте основные настройки CDN-ресурса:
     * В блоке **{{ ui-key.yacloud.cdn.label_section-content }}**:
         * Включите **{{ ui-key.yacloud.cdn.label_access }}**.

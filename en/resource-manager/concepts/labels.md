@@ -48,7 +48,7 @@ Some service resources do not support labels, and some interfaces may not displa
 * [{{ alb-full-name }}](../../application-load-balancer/index.yaml)
 * [{{ cdn-full-name }}](../../cdn/index.yaml)
 * [{{ dns-full-name }}](../../dns/index.yaml)
-* [{{ cloud-logging-full-name }}](../../logging/index.yaml)
+* [{{ cloud-logging-full-name }}](../../logging/migration-to-monium.md)
 * [{{ compute-full-name }}](../../compute/index.yaml)
 * [{{ network-load-balancer-full-name }}](../../network-load-balancer/index.yaml)
 * [{{ objstorage-full-name }}](../../storage/index.yaml)
@@ -81,7 +81,6 @@ Some service resources do not support labels, and some interfaces may not displa
 ### Serverless computing {#serverless}
 
 * [{{ sf-full-name }}](../../functions/index.yaml)
-* [{{ iot-full-name }}](../../iot-core/index.yaml)
 * [{{ serverless-containers-full-name }}](../../serverless-containers/index.yaml)
 
 ### Security {#security}

@@ -9,6 +9,6 @@ alternate:
 
 # {{ monitoring-full-name }} metric reference
 
-This section describes {{ baremetal-name }} metrics delivered to [{{ monitoring-name }}](../monitoring/index.yaml).
+This section describes {{ baremetal-name }} metrics delivered to [{{ monitoring-name }}](../monium/index.yaml).
 
 {% include [baremetal](../_includes/monitoring/metrics-ref/baremetal.md) %}

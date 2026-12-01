@@ -9,7 +9,7 @@ alternate:
 
 # {{ monitoring-full-name }} metric reference
 
-This section describes {{ serverless-containers-name }} metrics exported to [{{ monitoring-name }}](../monitoring/).
+This section describes {{ serverless-containers-name }} metrics exported to [{{ monitoring-name }}](../monium/).
 
 {% include [serverless-containers](../_includes/monitoring/metrics-ref/serverless-containers.md) %}
 

@@ -1,6 +1,6 @@
 {% note info %}
 
-You can enable sending logs from the [{{ managed-k8s-name }}](../../../managed-kubernetes/concepts/index.md#master) master host to [{{ cloud-logging-name }}](../../../logging/) by specifying the `master logging` setting when [creating](../../../managed-kubernetes/operations/kubernetes-cluster/kubernetes-cluster-create.md) or [updating](../../../managed-kubernetes/operations/kubernetes-cluster/kubernetes-cluster-update.md) your [cluster](../../../managed-kubernetes/concepts/index.md#kubernetes-cluster). The setting is only available in the API, CLI, and {{ TF }}. To learn more, see [Sending {{ managed-k8s-name }} cluster logs to {{ cloud-logging-name }}](../../../logging/tutorials/k8s-fluent-bit-logging.md#master-logging).
+You can enable sending logs from the [{{ managed-k8s-name }}](../../../managed-kubernetes/concepts/index.md#master) master host to [{{ cloud-logging-name }}](../../../logging/migration-to-monium.md) by specifying the `master logging` setting when [creating](../../../managed-kubernetes/operations/kubernetes-cluster/kubernetes-cluster-create.md) or [updating](../../../managed-kubernetes/operations/kubernetes-cluster/kubernetes-cluster-update.md) your [cluster](../../../managed-kubernetes/concepts/index.md#kubernetes-cluster). The setting is only available in the API, CLI, and {{ TF }}. To learn more, see [Sending {{ managed-k8s-name }} cluster logs to {{ cloud-logging-name }}](../../../logging/migration-to-monium.md).
 
 {% endnote %}
 

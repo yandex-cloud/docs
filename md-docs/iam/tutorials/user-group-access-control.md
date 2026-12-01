@@ -14,10 +14,10 @@
 
 Кроме того, для группы инженеров по информационной безопасности в продуктовой среде будет создан отдельный [каталог](../../resource-manager/concepts/resources-hierarchy.md#folder) `security`, в котором у участников этой группы будут права администратора и в котором они смогут управлять любыми необходимыми им ресурсами и доступом к ним.
 
-Группе инженеров DevOps в двух облаках будут предоставлены права на управление реестрами Container Registry, [кластерами](../../managed-kubernetes/concepts/index.md#kubernetes-cluster) Yandex Managed Service for Kubernetes, кластерами управляемых баз данных, [виртуальными машинами](../../compute/concepts/vm.md), ресурсами [сервиса Yandex Monitoring](../../monitoring/index.md), а также на управление [лог-группами](../../logging/concepts/log-group.md) Yandex Cloud Logging и доступом к ним.
+Группе инженеров DevOps в двух облаках будут предоставлены права на управление реестрами Container Registry, [кластерами](../../managed-kubernetes/concepts/index.md#kubernetes-cluster) Yandex Managed Service for Kubernetes, кластерами управляемых баз данных, [виртуальными машинами](../../compute/concepts/vm.md), ресурсами [сервиса Yandex Monitoring](../../monium/index.md), а также на управление [лог-группами](../../logging/migration-to-monium.md) Yandex Cloud Logging и доступом к ним.
 
 Группе разработчиков будут предоставлены следующие права доступа:
-* в продуктовой среде на скачивание Docker-образов из реестров Container Registry, просмотр информации о кластерах Kubernetes, подключение к виртуальным машинам Compute Cloud через [OS Login](../../organization/concepts/os-login.md), а также на просмотр информации о ресурсах и [метриках](../../monitoring/concepts/data-model.md#metric) сервиса Monitoring;
+* в продуктовой среде на скачивание Docker-образов из реестров Container Registry, просмотр информации о кластерах Kubernetes, подключение к виртуальным машинам Compute Cloud через [OS Login](../../organization/concepts/os-login.md), а также на просмотр информации о ресурсах и [метриках](../../monium/concepts/data-model.md#metric) сервиса Monitoring;
 * в тестовой среде на скачивание и загрузку Docker-образов в реестры Container Registry, управление кластерами Kubernetes, подключение к виртуальным машинам Compute Cloud через OS Login от имени суперпользователя, а также на управление ресурсами сервиса Monitoring.
 
 Чтобы настроить разграничение прав доступа к ресурсам организации с помощью групп пользователей:
@@ -214,8 +214,8 @@
 * управлять [кластерами](../../managed-kubernetes/concepts/index.md#kubernetes-cluster) Yandex Managed Service for Kubernetes ([роль](../../managed-kubernetes/security/index.md#k8s-editor) `k8s.editor` на оба облака);
 * управлять кластерами управляемых баз данных ([роль](../roles-reference.md#mdb-admin) `mdb.admin` на оба облака);
 * управлять [виртуальными машинами](../../compute/concepts/vm.md) Yandex Compute Cloud ([роль](../../compute/security/index.md#compute-editor) `compute.editor` на оба облака);
-* управлять ресурсами [сервиса Yandex Monitoring](../../monitoring/index.md) ([роль](../../monitoring/security/index.md#monitoring-admin) `monitoring.admin` на оба облака);
-* управлять [лог-группами](../../logging/concepts/log-group.md) Yandex Cloud Logging и доступом к ним ([роль](../../logging/security/index.md#logging-admin) `logging.admin` на оба облака).
+* управлять ресурсами [сервиса Yandex Monitoring](../../monium/index.md) ([роль](../roles-reference.md#monitoring-admin) `monitoring.admin` на оба облака);
+* управлять [лог-группами](../../logging/migration-to-monium.md) Yandex Cloud Logging и доступом к ним ([роль](../../logging/migration-to-monium.md) `logging.admin` на оба облака).
 
 Назначьте группе пользователей `devops` роли на облака:
 
@@ -243,8 +243,8 @@
 * управлять кластерами Kubernetes в тестовой среде ([роль](../../managed-kubernetes/security/index.md#k8s-editor) `k8s.editor` и [роль](../../managed-kubernetes/security/index.md#k8s-cluster-api-editor) `k8s.cluster-api.editor` на облако `testing`);
 * подключаться к виртуальным машинам Compute Cloud через [OS Login](../../organization/concepts/os-login.md) в продуктовой среде ([роль](../../compute/security/index.md#compute-oslogin) `compute.osLogin`, [роль](../../resource-manager/security/index.md#resource-manager-auditor) `resource-manager.auditor` или выше на облако `production`);
 * подключаться к виртуальным машинам Compute Cloud через OS Login от имени суперпользователя в тестовой среде ([роль](../../compute/security/index.md#compute-osadminlogin) `compute.osAdminLogin`, [роль](../../resource-manager/security/index.md#resource-manager-auditor) `resource-manager.auditor` или выше на облако `testing`);
-* просматривать информацию о ресурсах и [метриках](../../monitoring/concepts/data-model.md#metric) Monitoring в продуктовой среде ([роль](../../monitoring/security/index.md#monitoring-viewer) `monitoring.viewer` на облако `production`);
-* управлять ресурсами сервиса Monitoring в тестовой среде ([роль](../../monitoring/security/index.md#monitoring-editor) `monitoring.editor` на облако `testing`).
+* просматривать информацию о ресурсах и [метриках](../../monium/concepts/data-model.md#metric) Monitoring в продуктовой среде ([роль](../roles-reference.md#monitoring-viewer) `monitoring.viewer` на облако `production`);
+* управлять ресурсами сервиса Monitoring в тестовой среде ([роль](../roles-reference.md#monitoring-editor) `monitoring.editor` на облако `testing`).
 
 Назначьте группе пользователей `developers` роли на облака:
 
@@ -328,8 +328,8 @@
     * [Создание платежного аккаунта](../../billing/operations/create-new-account.md)
     * [Назначение прав доступа к платежному аккаунту](../../billing/security/index.md#set-role)
 * Yandex Cloud Logging:
-    * [Создание лог-группы](../../logging/operations/create-group.md)
-    * [Назначение прав доступа к лог-группе](../../logging/operations/access-rights.md)
+    * [Создание лог-группы](../../logging/migration-to-monium.md)
+    * [Назначение прав доступа к лог-группе](../../logging/migration-to-monium.md)
 * Yandex Identity Hub:
     * [Инструкции по работе с Yandex Identity Hub](../../organization/operations/index.md)
 * Yandex Compute Cloud:
@@ -352,4 +352,4 @@
 * Yandex Managed Service for PostgreSQL:
     * [Создание кластера PostgreSQL](../../managed-postgresql/operations/cluster-create.md)
 * Yandex Monitoring:
-    * [Создание и управление дашбордом в Monitoring](../../monitoring/operations/dashboard/create.md)
+    * [Создание и управление дашбордом в Monium](../../monium/operations/dashboard/create.md)

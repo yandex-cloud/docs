@@ -39,7 +39,7 @@
 * плата за операции с {{ ydb-short-name }} и хранение данных ([тарифы {{ ydb-full-name }}](../../ydb/pricing/serverless.md));
 * плата за хранение данных в бакете ([тарифы {{ objstorage-full-name }}](../../storage/pricing.md));
 * плата за количество запросов к созданному API-шлюзу и исходящий трафик ([тарифы {{ api-gw-full-name }}](../../api-gateway/pricing.md));
-* плата за запись и хранение данных в лог-группе ([тарифы {{ cloud-logging-full-name }}](../../logging/pricing.md)).
+* плата за запись и хранение данных в лог-группе ([тарифы {{ cloud-logging-full-name }}](../../logging/migration-to-monium.md)).
 
 
 
@@ -548,4 +548,4 @@
 * [Удалите](../../ydb/operations/manage-databases.md#delete-db) базу данных.
 * [Удалите](../../functions/operations/function/function-delete.md) функции.
 * [Удалите](../../api-gateway/operations/api-gw-delete.md) API-шлюз.
-* [Удалите](../../logging/operations/delete-group.md) лог-группу.
+* [Удалите](../../logging/migration-to-monium.md) лог-группу.

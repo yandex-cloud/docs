@@ -6,9 +6,9 @@ alternate:
 ---
 # Логи в {{ dataproc-name }}
 
-Сервис [{{ cloud-logging-full-name }}](../../logging/) собирает и отображает логи кластера {{ dataproc-name }}. Они автоматически сохраняются в лог-группу, привязанную к кластеру при его [создании](../operations/cluster-create.md) или [изменении](../operations/cluster-update.md). Это может быть лог-группа, которая действует по умолчанию в каталоге, или заранее подготовленная лог-группа пользователя.
+Сервис [{{ cloud-logging-full-name }}](../../logging/migration-to-monium.md) собирает и отображает логи кластера {{ dataproc-name }}. Они автоматически сохраняются в лог-группу, привязанную к кластеру при его [создании](../operations/cluster-create.md) или [изменении](../operations/cluster-update.md). Это может быть лог-группа, которая действует по умолчанию в каталоге, или заранее подготовленная лог-группа пользователя.
 
-Чтобы посмотреть логи кластера {{ dataproc-name }}, с его страницы перейдите в лог-группу кластера. Затем в поле **{{ ui-key.yacloud.logging.label_filter-query }}** [введите фильтр](../../logging/concepts/filter.md):
+Чтобы посмотреть логи кластера {{ dataproc-name }}, с его страницы перейдите в лог-группу кластера. Затем в поле **{{ ui-key.yacloud.logging.label_filter-query }}** [введите фильтр](../../logging/migration-to-monium.md):
 
 * Стандартные параметры фильтрации:
 
@@ -32,7 +32,7 @@ alternate:
    * `cloud-init` — кластеры {{ dataproc-name }} с [версией образа](../concepts/environment.md) 2.0 или выше;
    * `salt-minion` — лог сервисной инициализации кластера {{ dataproc-name }};
    * `syslog` — системный лог;
-   * `telegraf` — лог отправки метрик кластера {{ dataproc-name }} в сервис [{{ monitoring-name }}](../../monitoring/).
+   * `telegraf` — лог отправки метрик кластера {{ dataproc-name }} в сервис [{{ monitoring-name }}](../../monium/).
 
 * Хост-мастер:
    * `flume` — кластеры {{ dataproc-name }} с [версией образа](../concepts/environment.md) ниже 2.0;

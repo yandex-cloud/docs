@@ -17,9 +17,9 @@
 * Resources and management:
   * [Manage resources in folders and clouds using {{ resmgr-name }}](../resource-manager/quickstart.md).
   * [Set up corporate accounts in {{ org-full-name }}](../organization/quickstart.md).
-  * [Set metrics and monitor your resources using {{ monitoring-name }}](../monitoring/quickstart.md).
+  * [Set metrics and monitor your resources using {{ monitoring-name }}](../monium/quickstart.md).
   * [Visualize your data in {{ datalens-name }}](../datalens/quickstart.md).
-  * [Collect resource logs using {{ cloud-logging-name }}](../logging/quickstart.md).
+  * [Collect resource logs using {{ cloud-logging-name }}](../logging/migration-to-monium.md).
 * Container-based development:
   * [Create a {{ k8s }} cluster](../managed-kubernetes/quickstart.md).
   * [Create a registry of {{ container-registry-name }} Docker images](../container-registry/quickstart/index.md).
@@ -28,7 +28,6 @@
   * [Use {{ api-gw-name }} to integrate {{ yandex-cloud }} services with other cloud platforms](../api-gateway/quickstart/index.md).
   * [Set up queues to enable messaging between applications with {{ message-queue-name }}](../message-queue/quickstart.md).
   * [Manage data streams in {{ yds-name }}](../data-streams/quickstart/index.md).
-  * [Use {{ iot-name }} as your framework for smart home development](../iot-core/quickstart.md).
 * Databases and clusters:
   * [{{ CH }}](../managed-clickhouse/quickstart.md).
   * [{{ MY }}](../managed-mysql/quickstart.md).

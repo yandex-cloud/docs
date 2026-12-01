@@ -45,7 +45,7 @@ alternate:
 
   {% include [cluster-multi-cidr-note](../../../_includes/managed-kubernetes/cluster-multi-cidr-note.md) %}
 
-* Настройки отправки логов в [{{ cloud-logging-full-name }}](../../../logging/).
+* Настройки отправки логов в [{{ cloud-logging-full-name }}](../../../logging/migration-to-monium.md).
 
 Инструкция по изменению [зоны доступности](../../../overview/concepts/geo-scope.md) кластера приведена в разделе [{#T}](../../tutorials/migration-to-an-availability-zone.md).
 
@@ -100,7 +100,7 @@ alternate:
 
        {% include [security-groups-alert](../../../_includes/managed-kubernetes/security-groups-alert.md) %}
 
-     * `--master-logging` — отправка логов в [{{ cloud-logging-full-name }}](../../../logging/):
+     * `--master-logging` — отправка логов в [{{ cloud-logging-full-name }}](../../../logging/migration-to-monium.md):
 
        {% include [master-logging-cli-description.md](../../../_includes/managed-kubernetes/master-logging-cli-description.md) %}
 
@@ -128,7 +128,7 @@ alternate:
      О том, как создать такой файл, читайте в разделе [{#T}](kubernetes-cluster-create.md).
   1. Измените нужные параметры в описании кластера {{ managed-k8s-name }}.
 
-     Чтобы изменить настройки отправки логов в [{{ cloud-logging-full-name }}](../../../logging/), измените значения параметров в блоке `master_logging`. Если такого блока нет — создайте его.
+     Чтобы изменить настройки отправки логов в [{{ cloud-logging-full-name }}](../../../logging/migration-to-monium.md), измените значения параметров в блоке `master_logging`. Если такого блока нет — создайте его.
 
      {% include [master-logging-tf.md](../../../_includes/managed-kubernetes/master-logging-tf.md) %}
 

@@ -106,7 +106,3 @@ To migrate functions, containers, and API gateways, you need to create a subnet 
 ### {{ mgl-name }} {#gitlab}
 
 To change the availability zone for a {{ mgl-name }} instance, follow the guide in [Migrating an instance to a different availability zone](../../managed-gitlab/operations/instance/zone-migration.md).
-
-### {{ cloud-desktop-name }} {#cloud-desktop}
-
-If your desktop contains no valuable information, it is enough to [create a new desktop](../../cloud-desktop/operations/desktops/create.md) and [delete the old one](../../cloud-desktop/operations/desktops/delete.md). If there is valuable information, [create an image](../../cloud-desktop/operations/images/create-from-desktop.md) from the old desktop and then create a new desktop from that image.

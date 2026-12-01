@@ -323,9 +323,9 @@
 
      Эту настройку невозможно изменить после создания кластера.
 
-  1. Чтобы включить отправку логов в [Yandex Cloud Logging](../../../logging/index.md):
+  1. Чтобы включить отправку логов в [Yandex Cloud Logging](../../../logging/migration-to-monium.md):
 
-     1. [Назначьте](../../../iam/operations/sa/assign-role-for-sa.md) сервисному аккаунту для ресурсов роль [logging.writer](../../../logging/security/index.md#logging-writer).
+     1. [Назначьте](../../../iam/operations/sa/assign-role-for-sa.md) сервисному аккаунту для ресурсов роль [logging.writer](../../../logging/migration-to-monium.md).
      1. Передайте настройки отправки в команде создания кластера, в параметре `--master-logging`:
 
         ```bash
@@ -343,7 +343,7 @@
         Где:
 
         * `enabled` — флаг отправки логов: `true` или `false`.
-        * `log-group-id` — идентификатор [лог-группы](../../../logging/concepts/log-group.md), в которую нужно отправлять логи.
+        * `log-group-id` — идентификатор [лог-группы](../../../logging/migration-to-monium.md), в которую нужно отправлять логи.
         * `folder-id` — идентификатор [каталога](../../../resource-manager/concepts/resources-hierarchy.md#folder), в который нужно отправлять логи. Логи будут отправляться в лог-группу каталога по умолчанию.
         * `kube-apiserver-enabled` — флаг отправки логов [kube-apiserver](https://kubernetes.io/docs/reference/command-line-tools-reference/kube-apiserver/): `true` или `false`.
         * `cluster-autoscaler-enabled` — флаг отправки логов `cluster-autoscaler`: `true` или `false`.
@@ -502,9 +502,9 @@
 
      {% endnote %}
 
-     Чтобы включить отправку логов в [Yandex Cloud Logging](../../../logging/index.md):
+     Чтобы включить отправку логов в [Yandex Cloud Logging](../../../logging/migration-to-monium.md):
 
-     1. [Назначьте](../../../iam/operations/sa/assign-role-for-sa.md) сервисному аккаунту для ресурсов роль [logging.writer](../../../logging/security/index.md#logging-writer).
+     1. [Назначьте](../../../iam/operations/sa/assign-role-for-sa.md) сервисному аккаунту для ресурсов роль [logging.writer](../../../logging/migration-to-monium.md).
      1. Добавьте к описанию кластера Managed Service for Kubernetes блок `master_logging`:
 
         >```hcl
@@ -528,7 +528,7 @@
         Где:
 
         * `enabled` — флаг отправки логов: `true` или `false`.
-        * `log_group_id` — идентификатор [лог-группы](../../../logging/concepts/log-group.md), в которую нужно отправлять логи.
+        * `log_group_id` — идентификатор [лог-группы](../../../logging/migration-to-monium.md), в которую нужно отправлять логи.
         * `folder_id` — идентификатор [каталога](../../../resource-manager/concepts/resources-hierarchy.md#folder), в который нужно отправлять логи. Логи будут отправляться в лог-группу каталога по умолчанию.
         * `kube_apiserver_enabled` — флаг отправки логов [kube-apiserver](https://kubernetes.io/docs/reference/command-line-tools-reference/kube-apiserver/): `true` или `false`.
         * `cluster_autoscaler_enabled` — флаг отправки логов `cluster-autoscaler`: `true` или `false`.
@@ -637,7 +637,7 @@
 
   Чтобы использовать для защиты секретов [ключ шифрования Yandex Key Management Service](../../concepts/encryption.md), передайте его идентификатор в параметре `kmsProvider.keyId`.
 
-  Чтобы включить отправку логов в [Yandex Cloud Logging](../../../logging/index.md), [назначьте](../../../iam/operations/sa/assign-role-for-sa.md) сервисному аккаунту для ресурсов роль [logging.writer](../../../logging/security/index.md#logging-writer) и передайте настройки отправки в параметре `masterSpec.masterLogging`.
+  Чтобы включить отправку логов в [Yandex Cloud Logging](../../../logging/migration-to-monium.md), [назначьте](../../../iam/operations/sa/assign-role-for-sa.md) сервисному аккаунту для ресурсов роль [logging.writer](../../../logging/migration-to-monium.md) и передайте настройки отправки в параметре `masterSpec.masterLogging`.
 
   Чтобы добавить [облачную метку](../../concepts/index.md#cluster-labels), передайте ее имя и значение в параметре `labels`.
 

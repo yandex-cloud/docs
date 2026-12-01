@@ -41,14 +41,14 @@ To create an alert:
 
         * **{{ ui-key.yacloud_monitoring.monitoring-alerts.threshold-table.evaluation-type }}**. The aggregation function applied to the metric values in the time window. The function is calculated using raw metric values before decimation.
         * **{{ ui-key.yacloud_monitoring.monitoring-alerts.threshold-table.trigger-condition }}**. The condition is **{{ ui-key.yacloud_monitoring.alert.title_comparison-lte }}**. The number of days for **{{ ui-key.yacloud_monitoring.monitoring-alerts.status.warn }}** is `14`; for **{{ ui-key.yacloud_monitoring.monitoring-alerts.status.alarm }}**, `4`.
-        * **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.evaluation-window-key-value }}**. Time window for alert evaluation. For more information, see [Evaluation window](../../monitoring/concepts/alerting/alert.md#evaluation-window).
-        * **{{ ui-key.yacloud_monitoring.alert-template.field.delay-key-value }}**. Time window offset into the past. This setting is useful for aggregated metrics since collection of individual metrics within an aggregation pool is distributed over time. For more information, see [Evaluation delay](../../monitoring/concepts/alerting/alert.md#evaluation-delay).
+        * **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.evaluation-window-key-value }}**. Time window for alert evaluation. For more information, see [Evaluation window](../../monium/concepts/alerting/alert.md#evaluation-window).
+        * **{{ ui-key.yacloud_monitoring.alert-template.field.delay-key-value }}**. Time window offset into the past. This setting is useful for aggregated metrics since collection of individual metrics within an aggregation pool is distributed over time. For more information, see [Evaluation delay](../../monium/concepts/alerting/alert.md#evaluation-delay).
 
         
-        For more information, see [{#T}](../../monitoring/concepts/alerting/alert.md#condition).
+        For more information, see [{#T}](../../monium/concepts/alerting/alert.md#condition).
 
 
-     1. Under **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.notification-channels }}**, specify a notification channel. If you do not have a notification channel, [create one](../../monitoring/operations/alert/create-channel.md).
+     1. Under **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.notification-channels }}**, specify a notification channel. If you do not have a notification channel, [create one](../../monium/operations/alert/create-channel.md).
      1. Click **{{ ui-key.yacloud_monitoring.actions.common.create }}**. The alert will appear in the list.
 
 {% endlist %}
@@ -83,14 +83,14 @@ To create an alert:
 
         * **{{ ui-key.yacloud_monitoring.monitoring-alerts.threshold-table.evaluation-type }}**. The aggregation function applied to the metric values in the time window. The function is calculated using raw metric values before decimation.
         * **{{ ui-key.yacloud_monitoring.monitoring-alerts.threshold-table.trigger-condition }}**. The condition is **{{ ui-key.yacloud_monitoring.alert.title_comparison-gt }}**. The number of invalid certificates for **{{ ui-key.yacloud_monitoring.monitoring-alerts.status.alarm }}** is `0`.
-        * **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.evaluation-window-key-value }}**. Time window for alert evaluation. For more information, see [Evaluation window](../../monitoring/concepts/alerting/alert.md#evaluation-window).
-        * **{{ ui-key.yacloud_monitoring.alert-template.field.delay-key-value }}**. Time window offset into the past. This setting is useful for aggregated metrics since collection of individual metrics within an aggregation pool is distributed over time. For more information, see [Evaluation delay](../../monitoring/concepts/alerting/alert.md#evaluation-delay).
+        * **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.evaluation-window-key-value }}**. Time window for alert evaluation. For more information, see [Evaluation window](../../monium/concepts/alerting/alert.md#evaluation-window).
+        * **{{ ui-key.yacloud_monitoring.alert-template.field.delay-key-value }}**. Time window offset into the past. This setting is useful for aggregated metrics since collection of individual metrics within an aggregation pool is distributed over time. For more information, see [Evaluation delay](../../monium/concepts/alerting/alert.md#evaluation-delay).
 
         
-        For more information, see [{#T}](../../monitoring/concepts/alerting/alert.md#condition).
+        For more information, see [{#T}](../../monium/concepts/alerting/alert.md#condition).
 
 
-     1. Under **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.notification-channels }}**, specify a notification channel. If you do not have a notification channel, [create one](../../monitoring/operations/alert/create-channel.md).
+     1. Under **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.notification-channels }}**, specify a notification channel. If you do not have a notification channel, [create one](../../monium/operations/alert/create-channel.md).
      1. Click **{{ ui-key.yacloud_monitoring.actions.common.create }}**. The alert will appear in the list.
 
 {% endlist %}

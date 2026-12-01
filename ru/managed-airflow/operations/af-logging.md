@@ -9,7 +9,7 @@ alternate:
 
 # Передача логов кластера {{ maf-name }} в {{ cloud-logging-full-name }}
 
-Вы можете настроить регулярный сбор логов о работе кластера {{ maf-name }}. Логи поставляются в [лог-группу](../../logging/concepts/log-group.md) в сервисе {{ cloud-logging-name }}. Можно выбрать лог-группу одного из двух типов:
+Вы можете настроить регулярный сбор логов о работе кластера {{ maf-name }}. Логи поставляются в [лог-группу](../../logging/migration-to-monium.md) в сервисе {{ cloud-logging-name }}. Можно выбрать лог-группу одного из двух типов:
 
 * лог-группа, которая используется по умолчанию в каталоге кластера;
 * пользовательская лог-группа.
@@ -139,15 +139,15 @@ alternate:
 
    * API {#api}
 
-      Чтобы посмотреть записи в лог-группе, воспользуйтесь вызовом gRPC API [LogReadingService.Read](../../logging/api-ref/grpc/LogReading/read.md).
+      Чтобы посмотреть записи в лог-группе, воспользуйтесь вызовом gRPC API [LogReadingService.Read](../../logging/migration-to-monium.md).
 
    {% endlist %}
 
-   Подробнее в разделе [{#T}](../../logging/operations/read-logs.md).
+   Подробнее в разделе [{#T}](../../logging/migration-to-monium.md).
 
 ## Передача данных в пользовательскую лог-группу {#custom}
 
-1. [Создайте лог-группу](../../logging/operations/create-group.md) `airflow-log-group`.
+1. [Создайте лог-группу](../../logging/migration-to-monium.md) `airflow-log-group`.
 1. [Назначьте](../../iam/operations/sa/assign-role-for-sa.md) сервисному аккаунту кластера [роль](../../iam/roles-reference.md#managed-airflow-integrationProvider) `managed-airflow.integrationProvider`.
 1. В кластере {{ maf-name }} задайте настройки логирования:
 
@@ -265,8 +265,8 @@ alternate:
 
    * API {#api}
 
-      Чтобы посмотреть записи в лог-группе, воспользуйтесь вызовом gRPC API [LogReadingService.Read](../../logging/api-ref/grpc/LogReading/read.md).
+      Чтобы посмотреть записи в лог-группе, воспользуйтесь вызовом gRPC API [LogReadingService.Read](../../logging/migration-to-monium.md).
 
    {% endlist %}
 
-   Подробнее в разделе [{#T}](../../logging/operations/read-logs.md).
+   Подробнее в разделе [{#T}](../../logging/migration-to-monium.md).

@@ -4,7 +4,7 @@
 
 # Инструменты для работы с аудитными логами
 
-Аудитные логи могут загружаться в бакет [Yandex Object Storage](../../../storage/index.md), лог-группу [Yandex Cloud Logging](../../../logging/index.md), поток данных [Yandex Data Streams](../../../data-streams/index.md).
+Аудитные логи могут загружаться в бакет [Yandex Object Storage](../../../storage/index.md), лог-группу [Yandex Cloud Logging](../../../logging/migration-to-monium.md), поток данных [Yandex Data Streams](../../../data-streams/index.md).
 
 В зависимости от того, где находятся логи, для их просмотра и поиска событий применяются различные инструменты:
 
@@ -13,13 +13,13 @@
 
 ## Cloud Logging {#tool-logging}
 
-Сервис [Cloud Logging](../../../logging/index.md) применяется для работы с логами, которые загружаются в лог-группу.
+Сервис [Cloud Logging](../../../logging/migration-to-monium.md) применяется для работы с логами, которые загружаются в лог-группу.
 
-Можно анализировать события ресурсов Yandex Cloud, фильтруя логи с помощью [языка фильтрующих выражений](../../../logging/concepts/filter.md).
+Можно анализировать события ресурсов Yandex Cloud, фильтруя логи с помощью [языка фильтрующих выражений](../../../logging/migration-to-monium.md).
 
 Чтобы использовать Cloud Logging:
 
-1. [Прочитайте логи в лог-группе](../../../logging/operations/read-logs.md).
+1. [Прочитайте логи в лог-группе](../../../logging/migration-to-monium.md).
 1. [Отфильтруйте](../../../audit-trails/tutorials/search-events-audit-logs/examples.md) логи нужным образом.
 
 ## Утилита jq {#tool-jq}

@@ -103,7 +103,7 @@ blocks:
         title: "Synchronization with Active\_Directory"
         text: "Syncing users and groups with Microsoft\_Active\_Directory"
         urlTitle: "Syncing users and groups with Microsoft\_Active\_Directory"
-        url: concepts/ad-sync
+        url: concepts/sync-external
         centered: true
         animated: false
         size: s

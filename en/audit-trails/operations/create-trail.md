@@ -13,7 +13,7 @@ alternate:
 You can create a trail that will upload both [management](../concepts/format.md) and [data](../concepts/format-data-plane.md) event audit logs into one of the [destination objects](../concepts/trail.md#target):
 
 * [{{ objstorage-full-name }}](../../storage/index.yaml) bucket.
-* [{{ cloud-logging-full-name }}](../../logging/index.yaml) group.
+* [{{ cloud-logging-full-name }}](../../logging/migration-to-monium.md) group.
 * [{{ yds-full-name }}](../../data-streams/index.yaml) data stream.
 
 When creating a trail via the CLI, {{ TF }}, or API, you can set [field value conditions](../concepts/trail.md#field-filters) in the data event filters. Thus you will reduce the event stream and the amount of stored logs.
@@ -44,11 +44,11 @@ Prepare a [destination object](../concepts/trail.md#target) and service account 
 
 - {{ cloud-logging-name }} log group {#logging}
 
-  1. [Create a log group](../../logging/operations/create-group.md) the audit logs will be uploaded to.
+  1. [Create a log group](../../logging/migration-to-monium.md) the audit logs will be uploaded to.
   1. [Create a service account](../../iam/operations/sa/create.md) for the trail.
   1. [Assign to the service account these roles](../../iam/operations/sa/assign-role-for-sa.md) for the trail to collect and upload logs:
 
-      * [logging.writer](../../logging/security/index.md#logging-writer) for the [log group](../../logging/concepts/log-group.md).
+      * [logging.writer](../../logging/migration-to-monium.md) for the [log group](../../logging/migration-to-monium.md).
 
       {% include [at-viewer-role-scope](../../_includes/audit-trails/create-trail/at-viewer-role-scope.md) %}
 
@@ -154,7 +154,7 @@ Prepare a [destination object](../concepts/trail.md#target) and service account 
 
                   {% include [note-bucket-prefix](../../_includes/audit-trails/note-bucket-prefix.md) %}
 
-          * `cloud_logging`: Uploading logs to a {{ cloud-logging-full-name }} [group](../../logging/concepts/log-group.md).
+          * `cloud_logging`: Uploading logs to a {{ cloud-logging-full-name }} [group](../../logging/migration-to-monium.md).
 
               Replace the `destination` section in the template:
 
@@ -164,7 +164,7 @@ Prepare a [destination object](../concepts/trail.md#target) and service account 
                   log_group_id: <log_group_ID>
               ```
 
-              In the `log_group_id` parameter, specify the ID of the log group you [created earlier](#before-you-begin). You can request the ID with the [list of log groups in the folder](../../logging/operations/list.md).
+              In the `log_group_id` parameter, specify the ID of the log group you [created earlier](#before-you-begin). You can request the ID with the [list of log groups in the folder](../../logging/migration-to-monium.md).
           
           * `data_stream`: Uploading logs to a [data stream](../../data-streams/concepts/glossary.md#stream-concepts) in {{ yds-full-name }}:
 

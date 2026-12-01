@@ -25,7 +25,7 @@ If you no longer need the resources you created, [delete them](#clear-out).
 The infrastructure support cost for this tutorial includes:
 
 * Fee for the number of function calls, computing resources allocated for the function, and outgoing traffic (see [{{ sf-name }} pricing](../../functions/pricing.md)).
-* Fee for function logging and log storage in a [log group](../../logging/concepts/log-group.md) (see [{{ cloud-logging-full-name }} pricing](../../logging/pricing.md)).
+* Fee for function logging and log storage in a [log group](../../logging/migration-to-monium.md) (see [{{ cloud-logging-full-name }} pricing](../../logging/migration-to-monium.md)).
 
 
 ## Create a repository {#create-repository}
@@ -636,4 +636,4 @@ Run the [CI](#run-ci), [CT](#run-ct), and [CD](#run-cd) workflows one by one and
 To stop paying for the resources you created:
 
 1. [Delete the functions](../../functions/operations/function/function-delete.md).
-1. [Delete the log group](../../logging/operations/delete-group.md).
+1. [Delete the log group](../../logging/migration-to-monium.md).

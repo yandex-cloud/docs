@@ -536,7 +536,7 @@ Helm, в отличие от Docker, корректно поддерживает
               required: true
         ```
 
-      * `loggroupidvalue` — идентификатор [лог-группы](../../logging/concepts/log-group.md) Yandex Cloud Logging.
+      * `loggroupidvalue` — идентификатор [лог-группы](../../logging/migration-to-monium.md) Yandex Cloud Logging.
 
         ```yaml
         user_values:

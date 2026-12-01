@@ -23,9 +23,9 @@ alternate:
 
 ## Monitoring and audit {#monitoring-audit}
 
-{{ sws-name }} logs are sent to [{{ cloud-logging-full-name }}](../../logging/).
+{{ sws-name }} logs are sent to [{{ cloud-logging-full-name }}](../../logging/migration-to-monium.md).
 
-{{ sws-name }} metrics are sent to [{{ monitoring-full-name }}](../../monitoring/).
+{{ sws-name }} metrics are sent to [{{ monitoring-full-name }}](../../monium/).
 
 {{ sws-name }} audit logs are sent to [{{ at-full-name }}](../../audit-trails/).
 

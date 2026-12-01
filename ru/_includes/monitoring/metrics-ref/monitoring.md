@@ -1,6 +1,6 @@
 Имя метрики пишется в метку `name`.
 
-Все метрики сервиса [{{ monitoring-name }}](../../../monitoring/) имеют общую метку `service=monitoring`. Метрики могут поступать от {{ monitoring-short-name }} API и {{ managed-prometheus-name }} API.
+Все метрики сервиса [{{ monitoring-name }}](../../../monium/) имеют общую метку `service=monitoring`. Метрики могут поступать от {{ monitoring-short-name }} API и {{ managed-prometheus-name }} API.
 
 ## {{ monitoring-short-name }} API
 

@@ -1,4 +1,4 @@
-[Документация Yandex Cloud](../index.md) > [Yandex Cloud Logging](index.md) > Миграция на Monium
+[Документация Yandex Cloud](../index.md) > [Yandex Cloud Logging](index.md) > Cloud Logging
 
 # Миграция с Cloud Logging на Monium
 
@@ -24,7 +24,7 @@
 || **Миграция** | — | Сменить формат (OTEL) и эндпоинт ||
 |#
 
-Все цены приведены в правилах тарификации сервисов [Cloud Logging](pricing.md#prices) и [Monium](../monium/pricing.md#prices).
+Стоимость использования Monium приведена в [правилах тарификации](../monium/pricing.md#prices).
 
 ## Тестирование Monium без миграции {#preview}
 

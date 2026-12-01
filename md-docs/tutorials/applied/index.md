@@ -33,19 +33,6 @@
 * [Распределенные блокировки для «1С:Предприятия» в кластере Yandex Managed Service for Valkey™](../infrastructure-management/1c-valkey-locks.md)
 * [Использование кластера Yandex Managed Service for Valkey™ в качестве хранилища кеша для «1С-Битрикс: Управление сайтом»](../infrastructure-management/yc-valkey-as-1c-cache-storage.md)
 
-## Интернет вещей (IOT) {#iot}
-
-* [Отправить сообщение с использованием Mosquitto](../iot/mosquitto/mosquitto-publish.md)
-* [Подписать устройство или реестр на получение сообщений с использованием Mosquitto](../iot/mosquitto/mosquitto-subscribe.md)
-* [Работа с Yandex IoT Core с устройства Android на языке Java](../iot/android-java.md)
-* [Работа с Yandex IoT Core на языке C#](../iot/c-sharp.md)
-* [Работа с Yandex IoT Core на языке Java](../iot/java.md)
-* [Мониторинг состояния географически распределенных устройств](../iot/datalens.md)
-* [Мониторинг показаний датчиков и уведомления о событиях](../iot/monitoring.md)
-* [Тестирование доставки сообщения](../iot/message-delivery-check.md)
-* [Эмуляция множества IoT-устройств](../testing/iot-emulation.md)
-* [Запись данных с устройства в базу данных](../iot/data-recording.md)
-
 ## Алиса {#alice}
 
 * [Создание навыка Алисы](alice-skill/index.md)
@@ -57,4 +44,3 @@
 * [Развертывание сервера Minecraft в Yandex Cloud](../infrastructure/minecraft-server.md)
 * [Развертывание мультиплеер-сервера для GTA V в Yandex Cloud](../infrastructure/gta-v-server.md)
 * [Конвертация видео в GIF на Python](../serverless/video-converting-queue/index.md)
-* [Настройка печати с Yandex Cloud Desktop на локальный принтер в Linux](desktop-linux-printer.md)

@@ -84,7 +84,7 @@
   1. [Перейдите](https://monitoring.yandex.cloud) в сервис ![image](../../_assets/console-icons/display-pulse.svg) **Monitoring**.
   1. В блоке **Сервисные дашборды** выберите **Managed Service for Trino — Cluster Overview**.
   1. На нужном графике нажмите на значок ![options](../../_assets/console-icons/ellipsis.svg) и выберите пункт **Создать алерт**.
-  1. Если на графике несколько показателей, выберите запрос данных для формирования метрики и нажмите **Продолжить**. Подробнее о языке запросов смотрите в [документации Yandex Monitoring](../../monitoring/concepts/querying.md).
+  1. Если на графике несколько показателей, выберите запрос данных для формирования метрики и нажмите **Продолжить**. Подробнее о языке запросов смотрите в [документации Yandex Monitoring](../../monium/concepts/querying.md).
   1. Задайте пороговые значения `Alarm` и `Warning` для срабатывания алерта.
   1. Нажмите кнопку **Создать алерт**.
 
@@ -92,7 +92,7 @@
 
 Чтобы отслеживать другие показатели состояния кластера, [создайте алерт](../../monium/operations/alert/create-alert.md) для нужной метрики и задайте условия срабатывания.
 
-Полный список поддерживаемых метрик в [документации Monitoring](../../monitoring/metrics-ref/managed-trino-ref.md).
+Полный список поддерживаемых метрик в [документации Monitoring](../../monium/metrics-ref/managed-trino-ref.md).
 
 ## Состояние и статус кластера {#cluster-health-and-status}
 

@@ -10,16 +10,9 @@ An _organization_ is the highest resource in the {{ yandex-cloud }} resource mod
 
 When working with {{ yandex-cloud }} services, you create resources, such as managed database clusters, virtual machines, disks, networks, etc. Most services store their resources in [folders](../resource-manager/concepts/resources-hierarchy.md#folder). Folders belong to [clouds](../resource-manager/concepts/resources-hierarchy.md#cloud), and clouds belong to organizations. A cloud may only belong to one organization, but you can move clouds between organizations. [{{ resmgr-full-name }}](../resource-manager/concepts/resources-hierarchy.md) is a service that manages clouds and folders; {{ org-full-name }} manages organizations. Access to {{ yandex-cloud }} resources is managed via roles.
 
-
 {{ yandex-cloud }} organization structure:
 
 ![users-and-resources](../_assets/overview/users-resources.svg "Users and resources hierarchy")
-
-## Getting started {#before-you-begin}
-
-1. Navigate to the [management console]({{ link-console-main }}) and log in to {{ yandex-cloud }} or [sign up](../getting-started/) if not signed up yet.
-1. Accept the user agreement.
-1. In [{{ billing-name }}]({{ link-console-billing }}), make sure you have a [billing account](../billing/concepts/billing-account.md) linked and its status is `ACTIVE` or `TRIAL_ACTIVE`. If you do not have a billing account yet, [create one](../billing/quickstart/index.md).
 
 ## Create an organization {#create-organization}
 
@@ -27,11 +20,11 @@ When working with {{ yandex-cloud }} services, you create resources, such as man
 
 - {{ cloud-center }} UI {#cloud-center}
 
-  {% include [create-new-org](../_includes/organization/create-new-org.md) %}
+  {% include [create-org](../_includes/organization/create-first-org.md) %}
 
 {% endlist %}
 
-After registering, you will become the organization owner. You will be able to manage employee accounts, connect and disconnect services.
+After registering, you will become the organization owner. You will be able to manage employee accounts, connect and disconnect services. To pay for the consumed resources, [create](../billing/quickstart/index.md) a billing account: it will be linked to the organization automatically.
 
 ## Manage users {#manage-users}
 

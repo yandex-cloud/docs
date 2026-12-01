@@ -627,15 +627,15 @@
 Роль `managed-metastore.integrationProvider` позволяет кластеру Apache Hive™ Metastore взаимодействовать от имени сервисного аккаунта с пользовательскими ресурсами, необходимыми для работы кластера. Роль назначается сервисному аккаунту, привязанному к кластеру Apache Hive™ Metastore.
 
 Пользователи с этой ролью могут:
-* добавлять записи в [лог-группы](../logging/concepts/log-group.md);
+* добавлять записи в [лог-группы](../logging/migration-to-monium.md);
 * просматривать информацию о лог-группах;
 * просматривать информацию о приемниках логов;
 * просматривать информацию о назначенных [правах доступа](concepts/access-control/index.md) к ресурсам сервиса Cloud Logging;
 * просматривать информацию о выгрузках логов;
-* просматривать информацию о [метриках](../monitoring/concepts/data-model.md#metric) Monitoring и их [метках](../monitoring/concepts/data-model.md#label), а также загружать и выгружать метрики;
-* просматривать список [дашбордов](../monitoring/concepts/visualization/dashboard.md) и [виджетов](../monitoring/concepts/visualization/widget.md) Monitoring и информацию о них, а также создавать, изменять и удалять дашборды и виджеты;
-* просматривать историю [уведомлений](../monitoring/concepts/alerting/notification-channel.md) Monitoring;
-* просматривать информацию о [квотах](../monitoring/concepts/limits.md#monitoring-quotas) сервиса Monitoring;
+* просматривать информацию о [метриках](../monium/concepts/data-model.md#metric) Monitoring и их [метках](../monium/concepts/data-model.md#label), а также загружать и выгружать метрики;
+* просматривать список [дашбордов](../monium/concepts/visualization/dashboard.md) и [виджетов](../monium/concepts/visualization/widget.md) Monitoring и информацию о них, а также создавать, изменять и удалять дашборды и виджеты;
+* просматривать историю [уведомлений](../monium/concepts/alerting/notification-channel.md) Monitoring;
+* просматривать информацию о [квотах](../monium/concepts/limits.md#default-quotas) сервиса Monitoring;
 * просматривать информацию об [облаке](../resource-manager/concepts/resources-hierarchy.md#cloud) и [каталоге](../resource-manager/concepts/resources-hierarchy.md#folder).
 
 Включает разрешения, предоставляемые ролями `logging.writer` и `monitoring.editor`.
@@ -2042,77 +2042,6 @@
 Подробнее в [Управление доступом в Cloud CDN](../cdn/security/index.md).
 
 
-## Yandex Cloud Desktop {#desktop-roles}
-
-#### vdi.viewer {#vdi-viewer}
-
-Роль `vdi.viewer` позволяет просматривать информацию о рабочих столах и группах рабочих столов.
-
-Пользователи с этой ролью могут:
-* просматривать информацию о группах рабочих столов и назначенных [правах доступа](concepts/access-control/index.md) к таким группам;
-* просматривать информацию о [рабочих столах](../cloud-desktop/concepts/desktops-and-groups.md);
-* просматривать информацию о [квотах](../cloud-desktop/concepts/limits.md#quotas) сервиса Cloud Desktop.
-
-Включает разрешения, предоставляемые ролью `vdi.auditor`.
-
-#### vdi.desktopGroups.maintainer {#vdi-desktopGroups-maintainer}
-
-Роль `vdi.desktopGroups.maintainer` позволяет использовать любые рабочие столы в группе рабочих столов.
-
-Пользователи с этой ролью могут:
-* закрепить за собой один [рабочий стол](../cloud-desktop/concepts/desktops-and-groups.md) в каждой группе рабочих столов;
-* подключаться к своим рабочим столам;
-* запускать, перезапускать и останавливать любые рабочие столы в группе;
-* сбрасывать пароль на любых рабочих столах в группе.
-
-Включает разрешения, предоставляемые ролью `vdi.desktopGroups.user`.
-
-#### vdi.desktopGroups.user {#vdi-desktopGroups-user}
-
-Роль `vdi.desktopGroups.user` позволяет использовать свои рабочие столы.
-
-Пользователи с этой ролью могут:
-* закрепить за собой один [рабочий стол](../cloud-desktop/concepts/desktops-and-groups.md) в каждой группе рабочих столов;
-* подключаться к своим рабочим столам;
-* запускать, перезапускать и останавливать свои рабочие столы;
-* сбрасывать пароль на своих рабочих столах.
-
-#### vdi.editor {#vdi-editor}
-
-Роль `vdi.editor` позволяет управлять группами рабочих столов и рабочими столами, а также использовать свои рабочие столы.
-
-Пользователи с этой ролью могут:
-* просматривать информацию о [группах рабочих столов](../cloud-desktop/concepts/desktops-and-groups.md), а также создавать, изменять и удалять такие группы; при этом в число пользователей группы рабочих столов пользователь с этой ролью может либо добавить только себя, либо оставить это поле пустым;
-* просматривать информацию о назначенных [правах доступа](concepts/access-control/index.md) к группам рабочих столов;
-* просматривать информацию о [рабочих столах](../cloud-desktop/concepts/desktops-and-groups.md), а также создавать, изменять и удалять их;
-* закреплять за собой любое количество рабочих столов в группе;
-* подключаться к своим рабочим столам;
-* запускать, перезапускать и останавливать свои рабочие столы;
-* сбрасывать пароль на своих рабочих столах;
-* просматривать информацию о [квотах](../cloud-desktop/concepts/limits.md#quotas) сервиса Cloud Desktop.
-
-Включает разрешения, предоставляемые ролями `vdi.viewer` и `vdi.desktopGroups.user`.
-
-#### vdi.admin {#vdi-admin}
-
-Роль `vdi.admin` позволяет управлять группами рабочих столов и доступом к ним, а также управлять рабочими столами и использовать их.
-
-Пользователи с этой ролью могут:
-* просматривать информацию о [группах рабочих столов](../cloud-desktop/concepts/desktops-and-groups.md), а также создавать, изменять и удалять такие группы;
-* просматривать информацию о назначенных [правах доступа](concepts/access-control/index.md) к группам рабочих столов, а также изменять такие права доступа;
-* просматривать информацию о [рабочих столах](../cloud-desktop/concepts/desktops-and-groups.md), а также создавать, изменять и удалять их;
-* закреплять как за собой, так и за любым пользователем любое количество рабочих столов в группе рабочих столов;
-* подключаться к своим рабочим столам;
-* запускать, перезапускать и останавливать любые рабочие столы в группе;
-* сбрасывать пароль на любых рабочих столах в группе;
-* просматривать информацию о [квотах](../cloud-desktop/concepts/limits.md#quotas) сервиса Cloud Desktop;
-* просматривать информацию о [каталоге](../resource-manager/concepts/resources-hierarchy.md#folder).
-
-Включает разрешения, предоставляемые ролями `vdi.editor` и `vdi.desktopGroups.maintainer`.
-
-Подробнее в [Управление доступом в Yandex Cloud Desktop](../cloud-desktop/security/index.md).
-
-
 ## Yandex Cloud Detection and Response {#ycdr-roles}
 
 #### ycdr.admin {#ycdr-admin}
@@ -2405,7 +2334,7 @@
 Роль `logging.viewer` позволяет просматривать информацию о лог-группах, приемниках логов и назначенных правах доступа к ним, а также об облаке и каталоге.
 
 Пользователи с этой ролью могут:
-* просматривать информацию о [лог-группах](../logging/concepts/log-group.md);
+* просматривать информацию о [лог-группах](../logging/migration-to-monium.md);
 * просматривать информацию о приемниках логов;
 * просматривать информацию о назначенных [правах доступа](concepts/access-control/index.md) к ресурсам сервиса Cloud Logging;
 * просматривать информацию о выгрузках логов;
@@ -2416,7 +2345,7 @@
 Роль `logging.editor` позволяет просматривать информацию о ресурсах сервиса и управлять ими.
 
 Пользователи с этой ролью могут:
-* просматривать информацию о [лог-группах](../logging/concepts/log-group.md), а также создавать, изменять, удалять и использовать их;
+* просматривать информацию о [лог-группах](../logging/migration-to-monium.md), а также создавать, изменять, удалять и использовать их;
 * просматривать информацию о приемниках логов, а также создавать, изменять, удалять и использовать их;
 * просматривать информацию о назначенных [правах доступа](concepts/access-control/index.md) к ресурсам сервиса Cloud Logging;
 * просматривать информацию о выгрузках логов, запускать выгрузку, а также создавать, изменять и удалять файлы выгрузки;
@@ -2429,7 +2358,7 @@
 Роль `logging.reader` позволяет просматривать записи в лог-группах и информацию о ресурсах сервиса, а также метаинформацию облака и каталога.
 
 Пользователи с этой ролью могут:
-* просматривать записи в [лог-группах](../logging/concepts/log-group.md);
+* просматривать записи в [лог-группах](../logging/migration-to-monium.md);
 * просматривать информацию о лог-группах;
 * просматривать информацию о приемниках логов;
 * просматривать информацию о назначенных [правах доступа](concepts/access-control/index.md) к ресурсам сервиса Cloud Logging;
@@ -2443,7 +2372,7 @@
 Роль `logging.writer` позволяет добавлять записи в лог-группы и просматривать информацию о ресурсах сервиса, а также об облаке и каталоге.
 
 Пользователи с этой ролью могут:
-* добавлять записи в [лог-группы](../logging/concepts/log-group.md);
+* добавлять записи в [лог-группы](../logging/migration-to-monium.md);
 * просматривать информацию о лог-группах;
 * просматривать информацию о приемниках логов;
 * просматривать информацию о назначенных [правах доступа](concepts/access-control/index.md) к ресурсам сервиса Cloud Logging;
@@ -2458,16 +2387,16 @@
 
 Пользователи с этой ролью могут:
 * просматривать информацию о назначенных [правах доступа](concepts/access-control/index.md) к ресурсам сервиса Cloud Logging и изменять такие права доступа;
-* просматривать информацию о [лог-группах](../logging/concepts/log-group.md), а также создавать, изменять, удалять и использовать их;
+* просматривать информацию о [лог-группах](../logging/migration-to-monium.md), а также создавать, изменять, удалять и использовать их;
 * просматривать информацию о приемниках логов, а также создавать, изменять, удалять и использовать их;
 * просматривать информацию о выгрузках логов, запускать выгрузку, а также создавать, изменять и удалять файлы выгрузки;
 * просматривать и добавлять записи в лог-группы;
-* просматривать информацию о [квотах](../logging/concepts/limits.md#logging-quotas) сервиса Cloud Logging.
+* просматривать информацию о [квотах](../logging/migration-to-monium.md) сервиса Cloud Logging.
 * просматривать информацию об [облаке](../resource-manager/concepts/resources-hierarchy.md#cloud) и [каталоге](../resource-manager/concepts/resources-hierarchy.md#folder).
 
 Включает разрешения, предоставляемые ролями `logging.editor`, `logging.reader` и `logging.writer`.
 
-Подробнее в [Управление доступом в Cloud Logging](../logging/security/index.md).
+Подробнее в [Миграция с Cloud Logging на Monium](../logging/migration-to-monium.md).
 
 
 ## Yandex Cloud Marketplace {#marketplace-roles}
@@ -2771,6 +2700,10 @@
 #### postbox.statistics.reader {#postbox-statistics-reader}
 
 Роль `postbox.statistics.reader` позволяет просматривать [статистику](../postbox/concepts/statistics.md) по отправленным письмам в разделе **Статистика** [консоли управления](https://console.yandex.cloud).
+
+#### postbox.suppressedDestinations.moderator {#postbox-suppressedDestinations-moderator}
+
+Роль `postbox.suppressedDestinations.moderator` позволяет просматривать [пользовательский стоп-лист](../postbox/concepts/suppression-list.md#user) Yandex Cloud Postbox, а также добавлять в него адреса и удалять их.
 
 #### postbox.admin {#postbox-admin}
 
@@ -4012,7 +3945,7 @@
 Сервисные аккаунты с этой ролью могут:
 * сообщать сервису Yandex Data Processing о состоянии хостов [кластера](../data-proc/concepts/index.md#resources);
 * получать информацию о [заданиях](../data-proc/concepts/jobs.md) и статусах их выполнения;
-* получать информацию о [лог-группах](../logging/concepts/log-group.md) и добавлять в них записи.
+* получать информацию о [лог-группах](../logging/migration-to-monium.md) и добавлять в них записи.
 
 Сейчас эту роль можно назначить только на каталог или облако.
 
@@ -4096,16 +4029,16 @@
 * просматривать список групп безопасности и информацию о них, а также использовать группы безопасности;
 * просматривать информацию о [NAT-шлюзах](../vpc/concepts/gateways.md) и подключать их к таблицам маршрутизации;
 * просматривать информацию об использованных IP-адресах в подсетях;
-* просматривать информацию о [метриках](../monitoring/concepts/data-model.md#metric) Monitoring и их [метках](../monitoring/concepts/data-model.md#label), а также выгружать метрики;
-* просматривать список [дашбордов](../monitoring/concepts/visualization/dashboard.md) и [виджетов](../monitoring/concepts/visualization/widget.md) Monitoring, а также информацию о них;
-* просматривать историю [уведомлений](../monitoring/concepts/alerting/notification-channel.md) Monitoring;
-* просматривать информацию о [лог-группах](../logging/concepts/log-group.md);
+* просматривать информацию о [метриках](../monium/concepts/data-model.md#metric) Monitoring и их [метках](../monium/concepts/data-model.md#label), а также выгружать метрики;
+* просматривать список [дашбордов](../monium/concepts/visualization/dashboard.md) и [виджетов](../monium/concepts/visualization/widget.md) Monitoring, а также информацию о них;
+* просматривать историю [уведомлений](../monium/concepts/alerting/notification-channel.md) Monitoring;
+* просматривать информацию о [лог-группах](../logging/migration-to-monium.md);
 * просматривать информацию о приемниках логов;
 * просматривать информацию о назначенных правах доступа к ресурсам сервиса Cloud Logging;
 * просматривать информацию о выгрузках логов;
 * просматривать в консоли управления информацию об объеме потребления ресурсов и [квот](../compute/concepts/limits.md#compute-quotas) Compute Cloud, о [лимитах дисков](../compute/concepts/limits.md#compute-limits-disks);
 * просматривать информацию о квотах сервисов [Cloud DNS](../dns/concepts/limits.md#cloud-dns-quotas), 
-[Virtual Private Cloud](../vpc/concepts/limits.md#vpc-quotas), и [Monitoring](../monitoring/concepts/limits.md#monitoring-quotas);
+[Virtual Private Cloud](../vpc/concepts/limits.md#vpc-quotas), и [Monitoring](../monium/concepts/limits.md#default-quotas);
 * просматривать списки операций с ресурсами сервиса Compute Cloud и информацию об операциях, а также отменять выполнение этих операций;
 * просматривать информацию об операциях с ресурсами сервиса Virtual Private Cloud;
 * просматривать список [зон доступности](../overview/concepts/geo-scope.md), информацию о них и о назначенных правах доступа к ним;
@@ -5280,31 +5213,6 @@
 Подробнее в [Управление доступом в Yandex Identity Hub](../organization/security/index.md).
 
 
-## Yandex IoT Core {#iot-core-roles}
-
-#### iot.devices.writer {#iot-devices-writer}
-
-Роль `iot.devices.writer` позволяет отправлять [gRPC-сообщения](../iot-core/concepts/mqtt-grpc.md) в Yandex IoT Core от имени [устройства](../iot-core/concepts/index.md#device).
-
-#### iot.registries.writer {#iot-registries-writer}
-
-Роль `iot.registries.writer` позволяет отправлять [gRPC-сообщения](../iot-core/concepts/mqtt-grpc.md) в Yandex IoT Core от имени [реестра](../iot-core/concepts/index.md#registry).
-
-#### iot.auditor {#iot-auditor}
-
-Роль `iot.auditor` позволяет просматривать метаинформацию об [устройствах](../iot-core/concepts/index.md#device) и [реестрах](../iot-core/concepts/index.md#registry) устройств, а также о [брокерах](../iot-core/concepts/index.md#broker) и [квотах](../iot-core/concepts/limits.md#iot-quotas) в Yandex IoT Core.
-
-#### iot.viewer {#iot-viewer}
-
-Роль `iot.viewer` позволяет просматривать все ресурсы Yandex IoT Core.
-
-#### iot.editor {#iot-editor}
-
-Роль `iot.editor` позволяет создавать, редактировать и удалять все ресурсы Yandex IoT Core.
-
-Подробнее в [Управление доступом в Yandex IoT Core](../iot-core/security/index.md).
-
-
 ## Yandex Key Management Service {#kms-roles}
 
 #### kms.keys.user {#kms-keys-user}
@@ -5577,19 +5485,19 @@
 
 {% cut "Сервисные аккаунты с этой ролью могут:" %}
 
-* добавлять записи в [лог-группы](../logging/concepts/log-group.md);
+* добавлять записи в [лог-группы](../logging/migration-to-monium.md);
 * просматривать информацию о лог-группах;
 * просматривать информацию о приемниках логов;
 * просматривать информацию о назначенных [правах доступа](concepts/access-control/index.md) к ресурсам сервиса Cloud Logging;
 * просматривать информацию о выгрузках логов;
-* просматривать информацию о [метриках](../monitoring/concepts/data-model.md#metric) Monitoring и их [метках](../monitoring/concepts/data-model.md#label), а также загружать и выгружать метрики;
-* просматривать список [дашбордов](../monitoring/concepts/visualization/dashboard.md) и [виджетов](../monitoring/concepts/visualization/widget.md) Monitoring и информацию о них, а также создавать, изменять и удалять дашборды и виджеты;
-* просматривать историю [уведомлений](../monitoring/concepts/alerting/notification-channel.md) Monitoring;
+* просматривать информацию о [метриках](../monium/concepts/data-model.md#metric) Monitoring и их [метках](../monium/concepts/data-model.md#label), а также загружать и выгружать метрики;
+* просматривать список [дашбордов](../monium/concepts/visualization/dashboard.md) и [виджетов](../monium/concepts/visualization/widget.md) Monitoring и информацию о них, а также создавать, изменять и удалять дашборды и виджеты;
+* просматривать историю [уведомлений](../monium/concepts/alerting/notification-channel.md) Monitoring;
 * просматривать список [бакетов](../storage/concepts/bucket.md) и информацию о них, в том числе о регионе размещения, [версионировании](../storage/concepts/versioning.md), [шифровании](../storage/concepts/encryption.md), конфигурации [CORS](../storage/concepts/cors.md), конфигурации [хостинга статических сайтов](../storage/concepts/hosting.md), конфигурации [HTTPS](../storage/concepts/bucket.md#bucket-https), настройках [логирования](../storage/concepts/server-logs.md), назначенных правах доступа, [публичном доступе](../storage/concepts/bucket.md#bucket-access) и [классе хранилища](../storage/concepts/storage-class.md#default-storage-class) по умолчанию;
 * просматривать списки [объектов](../storage/concepts/object.md) в бакетах и информацию об объектах, в том числе о конфигурации [жизненных циклов](../storage/concepts/lifecycles.md) объектов, назначенных правах доступа к объектам, текущих [составных загрузках](../storage/concepts/multipart.md), версиях объектов с их [метаданными](../storage/concepts/object.md#metadata), временных и бессрочных [блокировках версий объектов](../storage/concepts/object-lock.md);
 * просматривать [метки](../storage/concepts/tags.md) бакетов, объектов и версий объектов, а также статистику сервиса Object Storage;
 * просматривать информацию о [секретах Yandex Lockbox](../lockbox/concepts/secret.md#secret) и назначенных правах доступа к ним;
-* просматривать информацию о квотах сервисов [Object Storage](../storage/concepts/limits.md#storage-quotas), [Monitoring](../monitoring/concepts/limits.md#monitoring-quotas) и [Yandex Lockbox](../lockbox/concepts/limits.md#quotas);
+* просматривать информацию о квотах сервисов [Object Storage](../storage/concepts/limits.md#storage-quotas), [Monitoring](../monium/concepts/limits.md#default-quotas) и [Yandex Lockbox](../lockbox/concepts/limits.md#quotas);
 * просматривать информацию об [облаке](../resource-manager/concepts/resources-hierarchy.md#cloud) и [каталоге](../resource-manager/concepts/resources-hierarchy.md#folder).
 
 {% endcut %}
@@ -5758,15 +5666,15 @@
 Роль `managed-spark.integrationProvider` позволяет кластеру Apache Spark™ взаимодействовать от имени сервисного аккаунта с пользовательскими ресурсами, необходимыми для работы кластера. Роль назначается сервисному аккаунту, привязанному к кластеру Apache Spark™.
 
 Пользователи с этой ролью могут:
-* добавлять записи в [лог-группы](../logging/concepts/log-group.md);
+* добавлять записи в [лог-группы](../logging/migration-to-monium.md);
 * просматривать информацию о лог-группах;
 * просматривать информацию о приемниках логов;
 * просматривать информацию о назначенных [правах доступа](concepts/access-control/index.md) к ресурсам сервиса Cloud Logging;
 * просматривать информацию о выгрузках логов;
-* просматривать информацию о [метриках](../monitoring/concepts/data-model.md#metric) и их [метках](../monitoring/concepts/data-model.md#label), а также загружать и выгружать метрики;
-* просматривать список [дашбордов](../monitoring/concepts/visualization/dashboard.md) и [виджетов](../monitoring/concepts/visualization/widget.md) и информацию о них, а также создавать, изменять и удалять дашборды и виджеты;
-* просматривать историю [уведомлений](../monitoring/concepts/alerting/notification-channel.md);
-* просматривать информацию о [квотах](../monitoring/concepts/limits.md#monitoring-quotas) сервиса Monitoring;
+* просматривать информацию о [метриках](../monium/concepts/data-model.md#metric) и их [метках](../monium/concepts/data-model.md#label), а также загружать и выгружать метрики;
+* просматривать список [дашбордов](../monium/concepts/visualization/dashboard.md) и [виджетов](../monium/concepts/visualization/widget.md) и информацию о них, а также создавать, изменять и удалять дашборды и виджеты;
+* просматривать историю [уведомлений](../monium/concepts/alerting/notification-channel.md);
+* просматривать информацию о [квотах](../monium/concepts/limits.md#default-quotas) сервиса Monitoring;
 * просматривать информацию об [облаке](../resource-manager/concepts/resources-hierarchy.md#cloud) и [каталоге](../resource-manager/concepts/resources-hierarchy.md#folder).
 
 Включает разрешения, предоставляемые ролями `logging.writer` и `monitoring.editor`.
@@ -6808,15 +6716,15 @@
 Роль `managed-trino.integrationProvider` позволяет кластеру Trino взаимодействовать от имени сервисного аккаунта с пользовательскими ресурсами, необходимыми для работы кластера. Роль назначается сервисному аккаунту, привязанному к кластеру Trino.
 
 Пользователи с этой ролью могут:
-* добавлять записи в [лог-группы](../logging/concepts/log-group.md);
+* добавлять записи в [лог-группы](../logging/migration-to-monium.md);
 * просматривать информацию о лог-группах;
 * просматривать информацию о приемниках логов;
 * просматривать информацию о назначенных [правах доступа](concepts/access-control/index.md) к ресурсам сервиса Cloud Logging;
 * просматривать информацию о выгрузках логов;
-* просматривать информацию о [метриках](../monitoring/concepts/data-model.md#metric) и их [метках](../monitoring/concepts/data-model.md#label), а также загружать и выгружать метрики;
-* просматривать список [дашбордов](../monitoring/concepts/visualization/dashboard.md) и [виджетов](../monitoring/concepts/visualization/widget.md) и информацию о них, а также создавать, изменять и удалять дашборды и виджеты;
-* просматривать историю [уведомлений](../monitoring/concepts/alerting/notification-channel.md);
-* просматривать информацию о [квотах](../monitoring/concepts/limits.md#monitoring-quotas) сервиса Monitoring;
+* просматривать информацию о [метриках](../monium/concepts/data-model.md#metric) и их [метках](../monium/concepts/data-model.md#label), а также загружать и выгружать метрики;
+* просматривать список [дашбордов](../monium/concepts/visualization/dashboard.md) и [виджетов](../monium/concepts/visualization/widget.md) и информацию о них, а также создавать, изменять и удалять дашборды и виджеты;
+* просматривать историю [уведомлений](../monium/concepts/alerting/notification-channel.md);
+* просматривать информацию о [квотах](../monium/concepts/limits.md#default-quotas) сервиса Monitoring;
 * просматривать информацию об [облаке](../resource-manager/concepts/resources-hierarchy.md#cloud) и [каталоге](../resource-manager/concepts/resources-hierarchy.md#folder).
 
 Включает разрешения, предоставляемые ролями `logging.writer` и `monitoring.editor`.
@@ -7106,10 +7014,10 @@
 Роль `monitoring.viewer` позволяет выгружать метрики, а также просматривать информацию о метриках, дашбордах и виджетах.
 
 Пользователи с этой ролью могут:
-* просматривать информацию о [метриках](../monitoring/concepts/data-model.md#metric) и их [метках](../monitoring/concepts/data-model.md#label), а также выгружать метрики;
-* просматривать список [дашбордов](../monitoring/concepts/visualization/dashboard.md) и [виджетов](../monitoring/concepts/visualization/widget.md), а также информацию о них;
-* просматривать историю [уведомлений](../monitoring/concepts/alerting/notification-channel.md);
-* просматривать информацию о [квотах](../monitoring/concepts/limits.md#monitoring-quotas) сервиса Monitoring;
+* просматривать информацию о [метриках](../monium/concepts/data-model.md#metric) и их [метках](../monium/concepts/data-model.md#label), а также выгружать метрики;
+* просматривать список [дашбордов](../monium/concepts/visualization/dashboard.md) и [виджетов](../monium/concepts/visualization/widget.md), а также информацию о них;
+* просматривать историю [уведомлений](../monium/concepts/alerting/notification-channel.md);
+* просматривать информацию о [квотах](../monium/concepts/limits.md#default-quotas) сервиса Monitoring;
 * просматривать информацию о [каталоге](../resource-manager/concepts/resources-hierarchy.md#folder).
 
 #### monitoring.editor {#monitoring-editor}
@@ -7117,10 +7025,10 @@
 Роль `monitoring.editor` позволяет управлять дашбордами и виджетами, загружать и выгружать метрики, а также просматривать историю уведомлений и информацию о квотах сервиса.
 
 Пользователи с этой ролью могут:
-* просматривать информацию о [метриках](../monitoring/concepts/data-model.md#metric) и их [метках](../monitoring/concepts/data-model.md#label), а также загружать и выгружать метрики;
-* просматривать список [дашбордов](../monitoring/concepts/visualization/dashboard.md) и [виджетов](../monitoring/concepts/visualization/widget.md) и информацию о них, а также создавать, изменять и удалять дашборды и виджеты;
-* просматривать историю [уведомлений](../monitoring/concepts/alerting/notification-channel.md);
-* просматривать информацию о [квотах](../monitoring/concepts/limits.md#monitoring-quotas) сервиса Monitoring;
+* просматривать информацию о [метриках](../monium/concepts/data-model.md#metric) и их [метках](../monium/concepts/data-model.md#label), а также загружать и выгружать метрики;
+* просматривать список [дашбордов](../monium/concepts/visualization/dashboard.md) и [виджетов](../monium/concepts/visualization/widget.md) и информацию о них, а также создавать, изменять и удалять дашборды и виджеты;
+* просматривать историю [уведомлений](../monium/concepts/alerting/notification-channel.md);
+* просматривать информацию о [квотах](../monium/concepts/limits.md#default-quotas) сервиса Monitoring;
 * просматривать информацию о [каталоге](../resource-manager/concepts/resources-hierarchy.md#folder).
 
 Включает разрешения, предоставляемые ролью `monitoring.viewer`.
@@ -7130,15 +7038,15 @@
 Роль `monitoring.admin` позволяет управлять дашбордами и виджетами, загружать и выгружать метрики, а также просматривать историю уведомлений, информацию о квотах сервиса и метаданные каталога.
 
 Пользователи с этой ролью могут:
-* просматривать информацию о [метриках](../monitoring/concepts/data-model.md#metric) и их [метках](../monitoring/concepts/data-model.md#label), а также загружать и выгружать метрики;
-* просматривать список [дашбордов](../monitoring/concepts/visualization/dashboard.md) и [виджетов](../monitoring/concepts/visualization/widget.md) и информацию о них, а также создавать, изменять и удалять дашборды и виджеты;
-* просматривать историю [уведомлений](../monitoring/concepts/alerting/notification-channel.md);
-* просматривать информацию о [квотах](../monitoring/concepts/limits.md#monitoring-quotas) сервиса Monitoring;
+* просматривать информацию о [метриках](../monium/concepts/data-model.md#metric) и их [метках](../monium/concepts/data-model.md#label), а также загружать и выгружать метрики;
+* просматривать список [дашбордов](../monium/concepts/visualization/dashboard.md) и [виджетов](../monium/concepts/visualization/widget.md) и информацию о них, а также создавать, изменять и удалять дашборды и виджеты;
+* просматривать историю [уведомлений](../monium/concepts/alerting/notification-channel.md);
+* просматривать информацию о [квотах](../monium/concepts/limits.md#default-quotas) сервиса Monitoring;
 * просматривать информацию о [каталоге](../resource-manager/concepts/resources-hierarchy.md#folder).
 
 Включает разрешения, предоставляемые ролью `monitoring.editor`.
 
-Подробнее в [Управление доступом в Monitoring](../monitoring/security/index.md).
+Подробнее в [Управление доступом в Monium](../monium/security/index.md).
 
 ## Yandex Monium {#monium-roles}
 
@@ -8506,7 +8414,7 @@
 
 Включает разрешения, предоставляемые ролью `smart-web-security.user`.
 
-Чтобы включать или отключать [логирование](../smartwebsecurity/concepts/logging.md) в профиле безопасности, дополнительно необходима роль `logging.writer` или выше на [лог-группу](../logging/concepts/log-group.md), в которую передаются логи.
+Чтобы включать или отключать [логирование](../smartwebsecurity/concepts/logging.md) в профиле безопасности, дополнительно необходима роль `logging.writer` или выше на [лог-группу](../logging/migration-to-monium.md), в которую передаются логи.
 
 Назначить роль `smart-web-security.editor` может пользователь с ролью `admin` в облаке или `smart-web-security.admin` в каталоге.
 
@@ -8527,7 +8435,7 @@
 
 Включает разрешения, предоставляемые ролью `smart-web-security.editor`.
 
-Чтобы включать или отключать [логирование](../smartwebsecurity/concepts/logging.md) в профиле безопасности, дополнительно необходима роль `logging.writer` или выше на [лог-группу](../logging/concepts/log-group.md), в которую передаются логи.
+Чтобы включать или отключать [логирование](../smartwebsecurity/concepts/logging.md) в профиле безопасности, дополнительно необходима роль `logging.writer` или выше на [лог-группу](../logging/migration-to-monium.md), в которую передаются логи.
 
 Назначить роль `smart-web-security.admin` может пользователь с ролью `admin` в облаке.
 

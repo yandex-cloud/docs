@@ -55,8 +55,8 @@ To monitor storage usage on cluster hosts, configure alerts in {{ monitoring-ful
 
 1. Navigate to the folder dashboard and select **{{ ui-key.yacloud.iam.folder.dashboard.label_monitoring }}**.
 1. Select **{{ mgp-name }}**.
-1. [Create a notification channel](../../monitoring/operations/alert/create-channel.md).
-1. [Create an alert](../../monitoring/operations/alert/create-alert.md) with the following settings:
+1. [Create a notification channel](../../monium/operations/alert/create-channel.md).
+1. [Create an alert](../../monium/operations/alert/create-alert.md) with the following settings:
 
     1. **{{ ui-key.yacloud.common.metric }}**: Configure the following metric settings:
 

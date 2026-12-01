@@ -2,7 +2,7 @@
 
 # yandex_iot_core_registry (Resource)
 
-Allows management of [Yandex Cloud IoT Registry](../../iot-core/quickstart.md).
+Allows management of [Yandex Cloud IoT Registry](../../iot-core/sunset.md).
 
 ## Example usage
 

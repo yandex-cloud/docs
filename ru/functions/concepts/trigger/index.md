@@ -23,7 +23,6 @@ _Триггер_ — условие, при выполнении которог�
 * [триггер для {{ objstorage-name }}](os-trigger.md);
 * [триггер для {{ container-registry-name }}](cr-trigger.md);
 * [триггер для {{ cloud-logging-name }}](cloud-logging-trigger.md);
-* [триггер для {{ iot-name }}](iot-core-trigger.md);
 * [триггер для бюджетов](budget-trigger.md);
 * [триггер для {{ yds-name }}](data-streams-trigger.md);
 * [триггер для почты](mail-trigger.md);
@@ -60,7 +59,6 @@ _Триггер_ — условие, при выполнении которог�
 
 ## Примеры использования {#examples}
 
-* [{#T}](../../tutorials/data-recording.md)
 * [{#T}](../../tutorials/events-from-postbox-to-yds.md)
 * [{#T}](../../tutorials/logging.md)
 * [{#T}](../../tutorials/regular-launch-datasphere.md)

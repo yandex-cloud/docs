@@ -243,10 +243,4 @@ To create a line chart:
   {% endcut %}
 
 
-
-## Use cases {#examples}
-
-* [{#T}](../tutorials/datalens.md)
-
-
 {% include [see-also](../../_includes/datalens/visualization-ref/see-also-sub.md) %}

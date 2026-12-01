@@ -65,10 +65,10 @@
 
 * [SourceCraft](https://sourcecraft.dev/portal/docs/ru/sourcecraft/release-notes)
 * [SourceCraft Code Assistant](https://sourcecraft.dev/portal/docs/ru/code-assistant/release-notes)
-* [Yandex Cloud Logging](../logging/release-notes.md)
+* [Yandex Cloud Logging](../logging/migration-to-monium.md)
 * [Yandex Managed Service for GitLab](../managed-gitlab/release-notes.md)
 * [Yandex Managed Service for Kubernetes](../managed-kubernetes/release-notes.md)
-* [Yandex Monitoring](../monitoring/release-notes.md)
+* [Yandex Monitoring](../monium/release-notes.md)
 * [Yandex Monium](../monium/release-notes.md)
 
 ## Бессерверные вычисления {#serverless}

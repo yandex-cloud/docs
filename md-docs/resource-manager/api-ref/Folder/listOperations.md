@@ -18,7 +18,7 @@ GET https://resource-manager.api.cloud.yandex.net/resource-manager/v1/folders/{f
 
 Required field. ID of the Folder resource to list operations for.
 
-The maximum string length in characters is 50. ||
+The maximum string length in characters is 50. Value must match the regular expression ` [a-z][-_0-9a-zA-Z.]* `. ||
 |#
 
 ## Query parameters {#yandex.cloud.resourcemanager.v1.ListFolderOperationsRequest}

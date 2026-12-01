@@ -9,7 +9,7 @@ alternate:
 
 # {{ at-full-name }} overview
 
-{{ at-full-name }} allows you to collect [management event audit logs](./events.md) and [data event audit logs](./events-data-plane.md) for {{ yandex-cloud }} resources and upload them to a [bucket](../../storage/concepts/bucket.md) in {{ objstorage-name }}, [log group](../../logging/concepts/log-group.md) in {{ cloud-logging-name }}, or [data stream](../../data-streams/concepts/glossary.md#stream-concepts) in {{ yds-name }}:
+{{ at-full-name }} allows you to collect [management event audit logs](./events.md) and [data event audit logs](./events-data-plane.md) for {{ yandex-cloud }} resources and upload them to a [bucket](../../storage/concepts/bucket.md) in {{ objstorage-name }}, [log group](../../logging/migration-to-monium.md) in {{ cloud-logging-name }}, or [data stream](../../data-streams/concepts/glossary.md#stream-concepts) in {{ yds-name }}:
 
 * [Uploading audit logs to a bucket](../operations/create-trail.md#bucket).
 * [Uploading audit logs to {{ cloud-logging-name }}](../operations/create-trail.md#logging).
@@ -42,7 +42,7 @@ The log captures authorization errors. For example, if a user attempts to create
 
 The service has [quotas and limits](limits.md).
 
-If you upload audit logs to a log group or a data stream, make sure their size is both within the {{ at-name }} limits and the [{{ cloud-logging-full-name }}](../../logging/concepts/limits.md) and [{{ yds-full-name }}](../../data-streams/concepts/limits.md) limits. If the limits are exceeded, information in event audit logs that are large in size will be incomplete.
+If you upload audit logs to a log group or a data stream, make sure their size is both within the {{ at-name }} limits and the [{{ cloud-logging-full-name }}](../../logging/migration-to-monium.md) and [{{ yds-full-name }}](../../data-streams/concepts/limits.md) limits. If the limits are exceeded, information in event audit logs that are large in size will be incomplete.
 
 {% include [logging-dublicate-events](../../_includes/audit-trails/logging-dublicate-events.md) %}
 

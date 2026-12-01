@@ -24,7 +24,7 @@ The infrastructure support cost includes:
 * Fee for function invocations and computing resources allocated for the functions (see [{{ sf-full-name }} pricing](../../functions/pricing.md)).
 * Fee for the number of requests to the API gateway (see [{{ api-gw-full-name }} pricing](../../api-gateway/pricing.md)).
 * Fee for {{ ydb-short-name }} operations and data storage (see [{{ ydb-full-name }} pricing](../../ydb/pricing/serverless.md)).
-* Fee for logging operations and log storage (see [{{ cloud-logging-full-name }} pricing](../../logging/pricing.md)).
+* Fee for logging operations and log storage (see [{{ cloud-logging-full-name }} pricing](../../logging/migration-to-monium.md)).
 
 ## Install the required tools {#install-utilities}
 

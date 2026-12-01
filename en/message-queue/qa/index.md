@@ -35,7 +35,7 @@ The maximum size of a message is 256 KB. To learn more about other limits, see [
 
 #### Can I monitor {{ message-queue-name }} myself using {{ prometheus-name }}?
 
-Yes, you can [export metrics to {{ prometheus-name }}](../../monitoring/operations/metric/prometheusExport.md) and [get a list of metrics](../../monitoring/operations/metric/list.md) for various objects.
+Yes, you can [export metrics to {{ prometheus-name }}](../../monium/operations/metric/prometheusExport.md) and [get a list of metrics](../../monium/operations/metric/list.md) for various objects.
 
 #### What should I specify in Default output format \[None\] when configuring the AWS CLI?
 

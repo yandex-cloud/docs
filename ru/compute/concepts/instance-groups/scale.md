@@ -96,7 +96,7 @@ alternate:
 
 #### Метрики мониторинга {#monitoring-metrics}
 
-Вы можете использовать до трех метрик из {{ metrics-name }}, доступных в каталоге {{ yandex-cloud }}, для автоматического масштабирования в {{ ig-name }}. Для чтения метрик у [сервисного аккаунта](../../../iam/concepts/users/service-accounts.md), привязанного к группе ВМ, должна быть [роль](../../../monitoring/security/index.md#monitoring-viewer) `{{ roles-monitoring-viewer }}` или выше.
+Вы можете использовать до трех метрик из {{ metrics-name }}, доступных в каталоге {{ yandex-cloud }}, для автоматического масштабирования в {{ ig-name }}. Для чтения метрик у [сервисного аккаунта](../../../iam/concepts/users/service-accounts.md), привязанного к группе ВМ, должна быть [роль](../../../iam/roles-reference.md#monitoring-viewer) `{{ roles-monitoring-viewer }}` или выше.
 
 В {{ ig-name }} при использовании метрик мониторинга необходимо указать:
 * _Имя метрики_ в {{ metrics-name }}.

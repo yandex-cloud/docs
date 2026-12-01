@@ -171,9 +171,9 @@ If you want to create a {{ dataproc-name }} cluster copy, [import its configurat
         {% endnote %}
         
      * [UI Proxy](./connect-interfaces.md#ui-proxy). Enabling the **{{ ui-key.yacloud.mdb.forms.config_field_ui_proxy }}** option will make available the [web interfaces](../concepts/interfaces.md) of the {{ dataproc-name }} components.
-     * {{ cloud-logging-full-name }} [log group](../../logging/concepts/log-group.md) the cluster will send logs to.
+     * {{ cloud-logging-full-name }} [log group](../../logging/migration-to-monium.md) the cluster will send logs to.
         
-        To save logs in a log group, [assign](../../iam/operations/sa/assign-role-for-sa.md) the `logging.writer` [role](../../logging/security/index.md#logging-writer) to the cluster service account.
+        To save logs in a log group, [assign](../../iam/operations/sa/assign-role-for-sa.md) the `logging.writer` [role](../../logging/migration-to-monium.md) to the cluster service account.
 
   1. Configure {{ dataproc-name }} subclusters. The following types are available:
   

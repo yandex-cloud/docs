@@ -28,7 +28,7 @@ This section describes typical problems that may arise during [transfer](../conc
 ## Problems that arise when working with {{ data-transfer-name }} {#overview}
 To detect a problem in time:
 
-1. Monitor the transfer state on the **{{ ui-key.yacloud.data-transfer.label_monitoring }}** tab of the transfer management page or in [{{ monitoring-full-name }}](../../monitoring/concepts/index.md).
+1. Monitor the transfer state on the **{{ ui-key.yacloud.data-transfer.label_monitoring }}** tab of the transfer management page or in [{{ monitoring-full-name }}](../../monium/overview.md).
 1. [Configure alerts](../operations/monitoring.md#monitoring-integration) in {{ monitoring-full-name }} to receive notifications about transfer failures.
 1. [Request](../../support/request.md) records about your resources from {{ yandex-cloud }} service logs.
 1. Use the {{ yandex-cloud }} [mobile app](/mobile-app) to track the state of transfers.

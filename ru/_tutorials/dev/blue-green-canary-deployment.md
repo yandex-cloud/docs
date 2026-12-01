@@ -1278,6 +1278,8 @@
 
 {% endlist %}
 
+{% include [configuration-validation-note](../../_includes/cdn/configuration-validation-note.md) %}
+
 ## Настройте DNS для сервиса {#configure-dns}
 
 Доменные имена `cdn.yandexcloud.example` и `cdn-staging.yandexcloud.example` должны быть связаны с CDN-ресурсом с помощью записей [DNS](../../glossary/dns.md).

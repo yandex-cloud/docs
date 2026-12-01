@@ -9,7 +9,7 @@ alternate:
 
 # Transferring {{ maf-name }} cluster logs to {{ cloud-logging-full-name }}
 
-You can set up regular collection of {{ maf-name }} cluster performance logs. Logs will be delivered to a [log group](../../logging/concepts/log-group.md) in {{ cloud-logging-name }}. You can choose between these two types of log groups:
+You can set up regular collection of {{ maf-name }} cluster performance logs. Logs will be delivered to a [log group](../../logging/migration-to-monium.md) in {{ cloud-logging-name }}. You can choose between these two types of log groups:
 
 * Default log group of the cluster folder.
 * Custom log group.
@@ -139,15 +139,15 @@ You can set up regular collection of {{ maf-name }} cluster performance logs. Lo
 
    * API {#api}
 
-      To view log group entries, use the [LogReadingService.Read](../../logging/api-ref/grpc/LogReading/read.md) gRPC API call.
+      To view log group entries, use the [LogReadingService.Read](../../logging/migration-to-monium.md) gRPC API call.
 
    {% endlist %}
 
-   For more information, see [{#T}](../../logging/operations/read-logs.md).
+   For more information, see [{#T}](../../logging/migration-to-monium.md).
 
 ## Sending data to a custom log group {#custom}
 
-1. [Create a log group](../../logging/operations/create-group.md) named `airflow-log-group`.
+1. [Create a log group](../../logging/migration-to-monium.md) named `airflow-log-group`.
 1. [Assign](../../iam/operations/sa/assign-role-for-sa.md) the `managed-airflow.integrationProvider` [role](../../iam/roles-reference.md#managed-airflow-integrationProvider) to the cluster service account.
 1. Configure logging in the {{ maf-name }} cluster:
 
@@ -265,8 +265,8 @@ You can set up regular collection of {{ maf-name }} cluster performance logs. Lo
 
    * API {#api}
 
-      To view log group entries, use the [LogReadingService.Read](../../logging/api-ref/grpc/LogReading/read.md) gRPC API call.
+      To view log group entries, use the [LogReadingService.Read](../../logging/migration-to-monium.md) gRPC API call.
 
    {% endlist %}
 
-   For more information, see [{#T}](../../logging/operations/read-logs.md).
+   For more information, see [{#T}](../../logging/migration-to-monium.md).

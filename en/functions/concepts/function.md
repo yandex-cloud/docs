@@ -197,7 +197,6 @@ The `concurrency` parameter is available for functions with the following [runti
 * [{#T}](../tutorials/canary-release.md)
 * [{#T}](../tutorials/events-from-postbox-to-yds.md)
 * [{#T}](../tutorials/functions-framework-to-container.md)
-* [{#T}](../tutorials/monitoring.md)
 * [{#T}](../tutorials/nodejs-cron-restart-vm.md)
 
 #### Useful links

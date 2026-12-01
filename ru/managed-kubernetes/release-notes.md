@@ -285,7 +285,7 @@ index: 1
 * Появилась возможность использовать группы узлов c [GPU](../compute/concepts/gpus.md) без предустановленных драйверов. Теперь вы можете самостоятельно выбирать подходящую версию драйвера с помощью приложения [GPU Operator](https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/overview.html). Подробнее на странице [{#T}](./tutorials/driverless-gpu.md).
 * Убрано ограничение ресурса CPU у подов [CoreDNS](https://kubernetes.io/docs/tasks/administer-cluster/coredns/) для предотвращения троттлинга.
 * Добавлена поддержка [групп размещения нереплицируемых дисков](../compute/concepts/disk-placement-group.md) в CSI-драйвере {{ k8s }}. Параметры групп размещения доступны для [классов хранилищ](./operations/volumes/manage-storage-class.md).
-* Исправлена ошибка игнорирования идентификатора [лог-группы](../logging/concepts/log-group.md) при обновлении параметра `master_logging` в кластере.
+* Исправлена ошибка игнорирования идентификатора [лог-группы](../logging/migration-to-monium.md) при обновлении параметра `master_logging` в кластере.
 * Обновлен сетевой контроллер [Calico](./concepts/network-policy.md#calico) до версии [3.25](https://docs.tigera.io/archive/v3.25/release-notes/) для версий {{ k8s }} начиная с 1.24.
 
 ### Релиз 2023-5 {#2023-5}

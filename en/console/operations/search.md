@@ -95,8 +95,8 @@ Object type | Fields
 
 Object type | Fields
 --- | ---
-[Log group](../../logging/concepts/log-group.md) | ID, name, labels
-[Log sinks](../../logging/operations/create-sink.md) | ID, name, labels
+[Log group](../../logging/migration-to-monium.md) | ID, name, labels
+[Log sinks](../../logging/migration-to-monium.md) | ID, name, labels
 
 ### {{ postbox-full-name }} {#postbox}
 

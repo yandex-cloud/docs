@@ -47,10 +47,7 @@ Disadvantages:
 * A single-host cluster is not fault tolerant. If the master host VM fails, your cluster will be unavailable for reading and writing until the VM recovers completely.
 * In the event of a major incident on the master host, your data will be restored from [backups](backup.md). This means you may lose data written between the last backup and master host failure.
 
-#### Use cases {#examples-one-host-cluster}
 
-* [{#T}](../tutorials/data-recording.md)
-* [{#T}](../tutorials/datalens.md)
 
 ### Two-host cluster {#two-hosts-cluster}
 

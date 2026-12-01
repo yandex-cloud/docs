@@ -75,8 +75,6 @@ alternate:
 * [Creating a trigger for {{ objstorage-name }}](./os-trigger-create.md)
 * [Creating a trigger for {{ container-registry-name }}](./cr-trigger-create.md)
 * [Creating a trigger for {{ cloud-logging-name }}](./cloud-logging-trigger-create.md)
-* [Creating a trigger for {{ iot-name }} (device)](./iot-core-trigger-create.md)
-* [Creating a trigger for {{ iot-name }} (broker)](./iot-core-trigger-broker-create.md)
 * [Creating a trigger for budgets](./budget-trigger-create.md)
 * [Creating a trigger for {{ yds-name }}](./data-streams-trigger-create.md)
 * [Creating an email trigger](./mail-trigger-create.md)

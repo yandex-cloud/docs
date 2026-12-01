@@ -30,8 +30,6 @@
 
 * **{{ ui-key.yacloud.mdb.forms.additional-field-metrika }}** — опция разрешает [импортировать данные из AppMetrica](https://appmetrica.yandex.ru/docs/common/cloud/about.html) в кластер.
 
-* **{{ ui-key.yacloud.mdb.forms.additional-field-serverless }}** — включите эту опцию, чтобы разрешить доступ к кластеру из сервиса [{{ sf-full-name }}](../../../functions/concepts/index.md). Подробнее о настройке доступа в документации [{{ sf-name }}](../../../functions/operations/database-connection.md).
-
 
 * {% include [Deletion protection](../console/deletion-protection.md) %}
 

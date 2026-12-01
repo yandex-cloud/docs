@@ -11,7 +11,7 @@
 
 Вы можете записывать [логи](../../application-load-balancer/concepts/monitoring.md#logging) балансировщика — сообщения с информацией о каждом входящем запросе к балансировщику Yandex Application Load Balancer — в базу данных PostgreSQL.
 
-Для логирования работы балансировщика будет создана [лог-группа](../../logging/concepts/log-group.md) в Cloud Logging. Поставка логов из этой лог-группы в БД будет настроена с помощью ресурсов сервиса Yandex Cloud Functions — [триггера](../../functions/concepts/trigger/cloud-logging-trigger.md) и вызываемой им [функции](../../functions/concepts/function.md).
+Для логирования работы балансировщика будет создана [лог-группа](../../logging/migration-to-monium.md) в Cloud Logging. Поставка логов из этой лог-группы в БД будет настроена с помощью ресурсов сервиса Yandex Cloud Functions — [триггера](../../functions/concepts/trigger/cloud-logging-trigger.md) и вызываемой им [функции](../../functions/concepts/function.md).
 
 БД будет создана с помощью сервиса [Yandex Managed Service for PostgreSQL](../../managed-postgresql/index.md).
 
@@ -46,7 +46,7 @@
 * Виртуальные машины: использование вычислительных ресурсов, хранилища, публичного IP-адреса и операционной системы ([тарифы Compute Cloud](../../compute/pricing.md)).
 * Кластер Managed Service for PostgreSQL: выделенные хостам вычислительные ресурсы, объем хранилища и резервных копий ([тарифы Managed Service for PostgreSQL](../../managed-postgresql/pricing.md)).
 * Функции Yandex Cloud Functions: количество вызовов функции, время простоя подготовленных экземпляров и выделенные для выполнения функции вычислительные ресурсы ([тарифы Yandex Cloud Functions](../../functions/pricing.md)).
-* Логи Cloud Logging: объем записываемых данных и время их хранения ([тарифы Cloud Logging](../../logging/pricing.md)).
+* Логи Cloud Logging: объем записываемых данных и время их хранения ([тарифы Cloud Logging](../../logging/migration-to-monium.md)).
 * Балансировщики Application Load Balancer: использование вычислительных ресурсов каждого активного балансировщика ([тарифы Application Load Balancer](../../application-load-balancer/pricing.md)).
 
 
@@ -314,7 +314,7 @@
 
 - Консоль управления {#console}
 
-    1. В [консоли управления](https://console.yandex.cloud) выберите каталог, в котором хотите создать [лог-группу](../../logging/concepts/log-group.md).
+    1. В [консоли управления](https://console.yandex.cloud) выберите каталог, в котором хотите создать [лог-группу](../../logging/migration-to-monium.md).
     1. [Перейдите](https://console.yandex.cloud/link/logging) в сервис **Cloud Logging**.
     1. Нажмите кнопку **Создать группу**.
     1. Введите **Имя** и **Описание** лог-группы, например `alb-logging-group`.
@@ -638,4 +638,4 @@
 1. [Удалите](../../functions/operations/trigger/trigger-delete.md) триггер `alb-logging-trigger`.
 1. [Удалите](../../functions/operations/function/function-delete.md) функцию `alb-logging-function`.
 1. [Удалите](../../managed-postgresql/operations/cluster-delete.md) кластер `alb-logging-cluster`.
-1. [Удалите](../../logging/operations/delete-group.md) лог-группу `alb-logging-group`.
+1. [Удалите](../../logging/migration-to-monium.md) лог-группу `alb-logging-group`.

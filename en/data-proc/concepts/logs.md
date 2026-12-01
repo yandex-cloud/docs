@@ -6,9 +6,9 @@ alternate:
 ---
 # Logs in {{ dataproc-name }}
 
-[{{ cloud-logging-full-name }}](../../logging/) collects and displays {{ dataproc-name }} cluster logs. They are automatically saved to the log group linked to the cluster when you [create](../operations/cluster-create.md) or [modify](../operations/cluster-update.md) it. This can be the folder's default log group or a log group pre-configured by the user.
+[{{ cloud-logging-full-name }}](../../logging/migration-to-monium.md) collects and displays {{ dataproc-name }} cluster logs. They are automatically saved to the log group linked to the cluster when you [create](../operations/cluster-create.md) or [modify](../operations/cluster-update.md) it. This can be the folder's default log group or a log group pre-configured by the user.
 
-To view the logs of a {{ dataproc-name }} cluster, from its page, go to the cluster log group. Then, in the **{{ ui-key.yacloud.logging.label_filter-query }}** field, [enter a filter](../../logging/concepts/filter.md):
+To view the logs of a {{ dataproc-name }} cluster, from its page, go to the cluster log group. Then, in the **{{ ui-key.yacloud.logging.label_filter-query }}** field, [enter a filter](../../logging/migration-to-monium.md):
 
 * Standard filtering parameters:
 
@@ -32,7 +32,7 @@ Depending on the subcluster role, the following types of entries are used for co
    * `cloud-init`: {{ dataproc-name }} clusters with the [image version](../concepts/environment.md) of 2.0 or higher.
    * `salt-minion`: Service initialization log for the {{ dataproc-name }} cluster.
    * `syslog`: System log.
-   * `telegraf`: Log of outgoing {{ dataproc-name }} cluster metrics sent to [{{ monitoring-name }}](../../monitoring/).
+   * `telegraf`: Log of outgoing {{ dataproc-name }} cluster metrics sent to [{{ monitoring-name }}](../../monium/).
 
 * Master host:
    * `flume`: {{ dataproc-name }} clusters with [image version](../concepts/environment.md) below 2.0.

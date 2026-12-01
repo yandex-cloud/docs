@@ -107,7 +107,7 @@ KEDA application:
    * `targetValue`: Target metric value, exceeding which adds a pod for the replica.
 
    Downsampling parameters. For autoscaling to work, you need to select at least one of these parameters:
-   * `downsampling.gridAggregation`: Data [aggregation function](../../../monitoring/concepts/querying.md#combine-functions). The possible values are `MAX`, `MIN`, `SUM`, `AVG`, `LAST`, or `COUNT`. The default value is `AVG`.
+   * `downsampling.gridAggregation`: Data [aggregation function](../../../monium/concepts/querying-functions.md#combine-functions). The possible values are `MAX`, `MIN`, `SUM`, `AVG`, `LAST`, or `COUNT`. The default value is `AVG`.
    * `downsampling.gapFilling`: Settings for filling in missing data:
      * `NULL`: Returns `null` as the metric value, and `timestamp` as the timestamp value.
      * `NONE`: Returns no values.
@@ -118,7 +118,7 @@ KEDA application:
 
      {% note info %}
 
-     Use only one of these parameters: `downsampling.maxPoints`, `downsampling.gridInterval`, or `downsampling.disabled`. For more information about downsampling parameters, see [this API guide](../../../monitoring/api-ref/MetricsData/read.md).
+     Use only one of these parameters: `downsampling.maxPoints`, `downsampling.gridInterval`, or `downsampling.disabled`. For more information about downsampling parameters, see [this API guide](../../../monium/api-ref/MetricsData/read.md).
 
      {% endnote %}
 

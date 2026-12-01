@@ -11,7 +11,7 @@ alternate:
 
 {% include [public-preview](../../_includes/preview-pp.md) %}
 
-[{{ monitoring-name }}](../../monitoring/concepts/index.md) is a service that collects, stores, and presents metrics on dashboards. The data in {{ monitoring-name }} contains the measured values ​​(metrics) and labels describing them.
+[{{ monitoring-name }}](../../monium/overview.md) is a service that collects, stores, and presents metrics on dashboards. The data in {{ monitoring-name }} contains the measured values ​​(metrics) and labels describing them.
 
 For example, to count app failures, you can use _failure count during time interval_ as the metric. _Host name_ and _application version at the time of failure_ are labels. In the {{ monitoring-name }} interface, you can aggregate metrics by labels.
 
@@ -39,7 +39,7 @@ To set up metric reading from {{ monitoring-name }}:
 1. Click **{{ ui-key.yql.yq-connection-form.action_create-new }}**.
 1. In the window that opens, specify the {{ monitoring-name }} connection name in the **{{ ui-key.yql.yq-connection-form.connection-name.input-label }}** field.
 1. In the **{{ ui-key.yql.yq-connection-form.connection-type.input-label }}** field, select `{{ ui-key.yql.yq-connection.action_monitoring }}`.
-1. In the **{{ ui-key.yql.yq-connection-form.service-account.input-label }}** field, select the service account you will use to read metrics or create a new one and assign the [`monitoring.viewer`](../../monitoring/security/index.md#monitoring-viewer) role for the cloud to it.
+1. In the **{{ ui-key.yql.yq-connection-form.service-account.input-label }}** field, select the service account you will use to read metrics or create a new one and assign the [`monitoring.viewer`](../../iam/roles-reference.md#monitoring-viewer) role for the cloud to it.
 
    {% include [service accounts role](../../_includes/query/service-accounts-role.md) %}
 
@@ -67,7 +67,7 @@ Where:
 
 - `<connection>`: Name of the {{ monitoring-name }} connection created in the previous step.
 - `<service>`: {{ monitoring-name }}.
-- `<query>`: Query in the {{ monitoring-name }} [query language](../../monitoring/concepts/querying.md).
+- `<query>`: Query in the {{ monitoring-name }} [query language](../../monium/concepts/querying.md).
 - `<labels>`: List of label names whose values must be returned in separate columns.
 - `<from_time>`: Time interval start time in [ISO 8601](https://ru.wikipedia.org/wiki/ISO_8601) format.
 - `<to_time>`: Time interval end time in ISO 8601 format.
@@ -84,7 +84,7 @@ This query will return all data points of all `<service>` metrics matching the `
 
 {% note info %}
 
-A query with the `selectors` parameter has no limits on the number of metrics, but is constrained to using only a set of selectors provided as input. If you need to include query language [functions](../../monitoring/concepts/querying.md#functions), use the `program` parameter.
+A query with the `selectors` parameter has no limits on the number of metrics, but is constrained to using only a set of selectors provided as input. If you need to include query language [functions](../../monium/concepts/querying-functions.md), use the `program` parameter.
 
 {% endnote %}
 
@@ -99,13 +99,13 @@ You do not need to specify the `folderId` and `service` labels in the list of se
 | Parameter name | Format | Example |
 | --- | --- | --- |
 | `selectors` | `["sensor_name"]{[label_name1 = "label_value1", label_name2 = "label_value2", ...]}` | `{name = "api.grpc.request.bytes", method="DescribeTable"}` |
-| `program` | Query in the {{ monitoring-name }} [query language](../../monitoring/concepts/querying.md) | `series_sum{method="DescribeTable"}` |
+| `program` | Query in the {{ monitoring-name }} [query language](../../monium/concepts/querying.md) | `series_sum{method="DescribeTable"}` |
 | `labels` | `"label1 [as alias1], label2 [as alias2], ..."` | `"database.dedicated as db, database_path, api_service as api"` |
 | `from / to` | Time in ISO 8601 format | `"2025-05-20T12:00:00Z"` |
 
 ### Downsampling parameters {#downsampling-parameters}
 
-{{ yq-full-name }} supports the following [downsampling parameters](../../monitoring/concepts/decimation.md#decimation-methods):
+{{ yq-full-name }} supports the following [downsampling parameters](../../monium/concepts/querying.md#aggregation-on-read):
 
 | Parameter name | Description | Valid values | Default value |
 | --- | --- | --- | --- |

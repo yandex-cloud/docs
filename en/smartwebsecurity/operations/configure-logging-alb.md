@@ -18,9 +18,9 @@ alternate:
 To manage [logging](../concepts/logging.md) in the L7 load balancer, you need the following roles:
 
 * [alb.editor](../../application-load-balancer/security/index.md#alb-editor) for the [folder](../../resource-manager/concepts/resources-hierarchy.md#folder) containing the security profile.
-* [logging.writer](../../logging/security/index.md#logging-writer) for the [log group](../../logging/concepts/log-group.md) receiving the logs.
+* [logging.writer](../../logging/migration-to-monium.md) for the [log group](../../logging/migration-to-monium.md) receiving the logs.
 
-To view logs, you need the [logging.viewer](../../logging/security/index.md#logging-viewer) role for the log group.
+To view logs, you need the [logging.viewer](../../logging/migration-to-monium.md) role for the log group.
 
 {% endnote %}
 
@@ -35,7 +35,7 @@ To view logs, you need the [logging.viewer](../../logging/security/index.md#logg
   1. Under **{{ ui-key.yacloud.alb.section_logs-settings }}**:
 
       1. Enable **{{ ui-key.yacloud.alb.label_log-requests }}**.
-      1. Select or create a {{ cloud-logging-name }} [log group](../../logging/concepts/log-group.md) to store your load balancer logs.
+      1. Select or create a {{ cloud-logging-name }} [log group](../../logging/migration-to-monium.md) to store your load balancer logs.
       1. Click **{{ ui-key.yacloud.alb.button_add-discard-rule }}** and configure its [settings](../../application-load-balancer/concepts/monitoring.md#discard-logs-rules).
 
   1. Click **{{ ui-key.yacloud.common.save }}**.
@@ -44,16 +44,16 @@ To view logs, you need the [logging.viewer](../../logging/security/index.md#logg
 
 - {{ at-name }} {#at}
 
-  You can log {{ at-name }} events to an {{ objstorage-name }} [bucket](../../storage/concepts/bucket.md), {{ cloud-logging-name }} [log group](../../logging/concepts/log-group.md) or {{ yds-name }} [data stream](../../data-streams/concepts/glossary.md#stream-concepts). In this guide, we will set up logging of audit events to a log group.
+  You can log {{ at-name }} events to an {{ objstorage-name }} [bucket](../../storage/concepts/bucket.md), {{ cloud-logging-name }} [log group](../../logging/migration-to-monium.md) or {{ yds-name }} [data stream](../../data-streams/concepts/glossary.md#stream-concepts). In this guide, we will set up logging of audit events to a log group.
 
   1. In the [management console]({{ link-console-main }}), select the folder containing the {{ sws-name }} profile.
   1. [Navigate]({{ link-console-main }}/link/audit-trails) to **{{ ui-key.yacloud.iam.folder.dashboard.label_audit-trails }}**.
   1. Click **{{ ui-key.yacloud.audit-trails.button_create-trail }}**.
   1. In the **{{ ui-key.yacloud.audit-trails.label_log-receiver }}** field, select `{{ ui-key.yacloud.audit-trails.label_cloudLogging }}`.
-  1. Select a log group or [create](../../logging/operations/create-group.md) a new one.
+  1. Select a log group or [create](../../logging/migration-to-monium.md) a new one.
   1. Disable **{{ ui-key.yacloud.audit-trails.label_control-plane-collection-new }}**.
   1. Under **{{ ui-key.yacloud.audit-trails.label_data-plane-collection-new }}**, clear the list and select **{{ ui-key.yacloud.audit-trails.label_smartwebsecurity }}**.
-  1. Under **{{ ui-key.yacloud.audit-trails.label_service-account }}**, select an account with the `logging.writer` [role](../../logging/security/index.md#logging-writer) or [create](../../iam/operations/sa/create.md) a new one.
+  1. Under **{{ ui-key.yacloud.audit-trails.label_service-account }}**, select an account with the `logging.writer` [role](../../logging/migration-to-monium.md) or [create](../../iam/operations/sa/create.md) a new one.
   1. Under **{{ ui-key.yacloud.audit-trails.section_general-info }}**, enter a name for the trail, e.g., `trail-sws`.
   1. Click **{{ ui-key.yacloud.common.create }}**.
 
@@ -81,13 +81,13 @@ To view logs, you need the [logging.viewer](../../logging/security/index.md#logg
       * Select a preset period: **Now**, **5m**, **30m**, **1h**, **1d**, **2d**, or specify your own value.
       * On the timeline, move the period start and end indicators.
 
-  1. In the **Query** row, specify your query using the [filter expression language](../../logging/concepts/filter.md) and click **{{ ui-key.yacloud_monitoring.querystring.action.execute-query }}**.
+  1. In the **Query** row, specify your query using the [filter expression language](../../logging/migration-to-monium.md) and click **{{ ui-key.yacloud_monitoring.querystring.action.execute-query }}**.
 
       You can find examples of queries below.
 
   1. To view log details, expand it.
 
-  For other ways to view logs, see [{#T}](../../application-load-balancer/operations/application-load-balancer-get-logs.md) and [{#T}](../../logging/operations/read-logs.md).
+  For other ways to view logs, see [{#T}](../../application-load-balancer/operations/application-load-balancer-get-logs.md) and [{#T}](../../logging/migration-to-monium.md).
 
 
   ## Examples of preset log filters {#filtration}
@@ -173,7 +173,7 @@ To view logs, you need the [logging.viewer](../../logging/security/index.md#logg
       * Select a preset period: **Now**, **5m**, **30m**, **1h**, **1d**, **2d**, or specify your own value.
       * On the timeline, move the period start and end indicators.
 
-  1. In the **Query** row, specify your query using the [filter expression language](../../logging/concepts/filter.md) and click **Execute**.
+  1. In the **Query** row, specify your query using the [filter expression language](../../logging/migration-to-monium.md) and click **Execute**.
 
       {{ at-name }} events are written in JSON format. To find a specific [event](../at-ref.md#data-plane-events), provide its name in the following format:
 

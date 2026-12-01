@@ -88,7 +88,7 @@ OAuth-токен можно отозвать. При этом IAM-токены, 
 
 Проанализируйте доступ к вашим ресурсам {{ yandex-cloud }}:
 
-1. [Изучите записи](../../logging/operations/read-logs.md) {{ cloud-logging-name }}.
+1. [Изучите записи](../../logging/migration-to-monium.md) {{ cloud-logging-name }}.
 1. [Проверьте аудитные логи](../../audit-trails/tutorials/search-events-audit-logs/tools.md) {{ at-name }} за период возможной компрометации. Чтобы найти действия от имени аккаунта, используйте его идентификатор в поле `authentication.subject_id`.
 1. Убедитесь, что все события, в том числе связанные с утечкой секретов, соответствуют ожиданиям.
 

@@ -140,7 +140,7 @@ alternate:
 ## Q4 2023 {#q4-2023}
 
 * Now you can create security profiles from a preset template.
-* Implemented sending [metrics](./metrics.md) to [{{ monitoring-full-name }}](../monitoring/).
+* Implemented sending [metrics](./metrics.md) to [{{ monitoring-full-name }}](../monium/).
 * Fixed the error of matching a string in the `Host` [condition](./concepts/conditions.md) when creating a security rule.
 * Improved the stability by implementing a new pattern for [{{ alb-name }}](../application-load-balancer/) and {{ sws-name }} interaction.
 

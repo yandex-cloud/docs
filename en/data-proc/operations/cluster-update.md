@@ -69,11 +69,11 @@ You can also migrate a {{ dataproc-name }} cluster to a different availability z
 
             {% include [ui-proxy-sg-warning](../../_includes/data-processing/ui-proxy-sg-warning.md) %}
 
-        * **{{ ui-key.yacloud.serverless-functions.triggers.form.field_log-group }}**: {{ cloud-logging-full-name }} [log group](../../logging/concepts/log-group.md) the cluster will send logs to.
+        * **{{ ui-key.yacloud.serverless-functions.triggers.form.field_log-group }}**: {{ cloud-logging-full-name }} [log group](../../logging/migration-to-monium.md) the cluster will send logs to.
 
-            Select the default log group or another existing log group. If the log group you need is missing from the list, [create it](../../logging/operations/create-group.md).
+            Select the default log group or another existing log group. If the log group you need is missing from the list, [create it](../../logging/migration-to-monium.md).
 
-            To enable the cluster to send logs, [assign](../../iam/operations/roles/grant.md) the `logging.writer` role to the cluster’s service account. For more information, see [this {{ cloud-logging-full-name }} guide](../../logging/security/index.md).
+            To enable the cluster to send logs, [assign](../../iam/operations/roles/grant.md) the `logging.writer` role to the cluster’s service account. For more information, see [this {{ cloud-logging-full-name }} guide](../../logging/migration-to-monium.md).
 
     1. In the advanced cluster settings, set **{{ ui-key.yacloud.mdb.forms.label_deletion-protection }}** as needed.
 
@@ -111,14 +111,14 @@ You can also migrate a {{ dataproc-name }} cluster to a different availability z
            --autoscaling-service-account-id=<service_account_ID>
         ```
 
-    1. To edit the [log group](../../logging/concepts/log-group.md) the cluster logs go to, provide the log group ID in the `--log-group-id` parameter:
+    1. To edit the [log group](../../logging/migration-to-monium.md) the cluster logs go to, provide the log group ID in the `--log-group-id` parameter:
 
         ```bash
         {{ yc-dp }} cluster update <cluster_name_or_ID> \
            --log-group-id=<log_group_ID>
         ```
 
-        You can get the log group ID with the [list of log groups in the folder](../../logging/operations/list.md).
+        You can get the log group ID with the [list of log groups in the folder](../../logging/migration-to-monium.md).
 
     1. To protect your cluster against accidental deletion by a user of your cloud, provide the `--deletion-protection` parameter:
 

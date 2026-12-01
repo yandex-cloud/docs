@@ -102,7 +102,7 @@ blocks:
 * [{{ dns-full-name }}](../dns/pricing.md)
 * [{{ sf-full-name }}](../functions/pricing.md)
 * [{{ interconnect-full-name }}](../interconnect/pricing.md)
-* [{{ cloud-logging-full-name }}](../logging/pricing.md)
+* [{{ cloud-logging-full-name }}](../logging/migration-to-monium.md)
 * [{{ cns-full-name }}](../notifications/pricing.md)
 * [{{ postbox-name }}](../postbox/pricing.md)
 * [{{ cloud-registry-full-name }}](../cloud-registry/pricing.md)
@@ -140,10 +140,10 @@ blocks:
 * [{{ myt-full-name }}](../managed-ytsaurus/pricing.md)
 * [{{ message-queue-full-name }}](../message-queue/pricing.md)
 * [{{ metadata-hub-full-name }}](../metadata-hub/pricing.md)
-* [{{ monitoring-full-name }}](../monitoring/pricing.md)
+* [{{ monitoring-full-name }}](../monium/pricing.md)
     
-    * [{{ monitoring-short-name }} API](../monitoring/pricing.md#rules)
-    * [{{ prometheus-name }} Remote API](../monitoring/pricing.md#rules)
+    * [{{ monitoring-short-name }} API](../monium/pricing.md#rules)
+    * [{{ prometheus-name }} Remote API](../monium/pricing.md#rules)
 
 * [{{ network-load-balancer-full-name }}](../network-load-balancer/pricing.md)
 * [{{ mgp-full-name }}](../managed-greenplum/pricing/index.md)

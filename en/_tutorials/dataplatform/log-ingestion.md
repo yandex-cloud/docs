@@ -1,6 +1,6 @@
 # Smart log processing
 
-Apps generate logs to enable diagnostics. However, these logs alone are not enough for analysis: you need to be able to store and process them in a convenient way. This is why logs go to storage systems, such as [Hadoop](/services/data-proc), [{{ CH }}](/services/managed-clickhouse), or specialized cloud systems like [{{ cloud-logging-name }}](../../logging/).
+Apps generate logs to enable diagnostics. However, these logs alone are not enough for analysis: you need to be able to store and process them in a convenient way. This is why logs go to storage systems, such as [Hadoop](/services/data-proc), [{{ CH }}](/services/managed-clickhouse), or specialized cloud systems like [{{ cloud-logging-name }}](../../logging/migration-to-monium.md).
 
 Applications do not usually write logs to storage systems directly. Instead, they send them to intermediate log aggregators. These aggregators can capture logs from stdout/stderr, read log files from disk, get them via syslog or over HTTP, and in many other ways.
 

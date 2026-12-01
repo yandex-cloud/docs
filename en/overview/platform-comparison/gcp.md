@@ -28,10 +28,9 @@ alternate:
 | Cloud DNS | [{{ dns-full-name }}](../../dns/) |
 | Cloud Functions | [{{ sf-full-name }}](../../functions/) |
 | Cloud Interconnect | [{{ interconnect-full-name }}](../../interconnect/) |
-| Cloud IoT Core | [{{ iot-full-name }}](../../iot-core/) |
 | Cloud Key Management Service | [{{ kms-full-name }}](../../kms/) |
 | Cloud Load Balancing | [{{ network-load-balancer-full-name }}](../../network-load-balancer/) |
-| Cloud Logging | [{{ cloud-logging-full-name }}](../../logging/) |
+| Cloud Logging | [{{ cloud-logging-full-name }}](../../logging/migration-to-monium.md) |
 | Cloud Marketplace | [{{ marketplace-full-name }}](../../marketplace/) |
 | Cloud Memorystore | [{{ mrd-full-name }}](../../managed-valkey/) |
 | Cloud Pub/Sub | [{{ postbox-full-name }}](../../postbox/)<br/>[{{ yds-full-name }}](../../data-streams/)<br/>[{{ message-queue-full-name }}](../../message-queue/)<br/>[{{ cns-full-name }}](../../notifications/) |
@@ -48,7 +47,6 @@ alternate:
 | Cloud Storage | [{{ objstorage-full-name }}](../../storage/) |
 | Cloud Translation API | [{{ translate-full-name }}]({{ link-docs-ai }}translate/concepts/index) |
 | Cloud Vision | [{{ vision-full-name }}]({{ link-docs-ai }}vision/concepts/ocr/index) |
-| Cloud Workstations | [{{ cloud-desktop-full-name }}](../../cloud-desktop/) |
 | Compute Engine | [{{ compute-full-name }}](../../compute/) |
 | Confluent and Google Cloud | [{{ mkf-full-name }}](../../managed-kafka/) |
 | Container Registry | [{{ container-registry-full-name }}](../../container-registry/) |
@@ -62,7 +60,7 @@ alternate:
 | Kubernetes Engine | [{{ managed-k8s-full-name }}](../../managed-kubernetes/) |
 | Looker Studio | [{{ datalens-full-name }}](../../datalens/) |
 | MongoDB Atlas | [{{ mmg-full-name }}](../../storedoc/) |
-| Operations suite | [{{ monitoring-full-name }}](../../monitoring/) |
+| Operations suite | [{{ monitoring-full-name }}](../../monium/) |
 | Resource Manager | [{{ resmgr-full-name }}](../../resource-manager/) |
 | Secret Manager | [{{ lockbox-name }}](../../lockbox/) |
 | Vertex AI Platform | [{{ ml-platform-full-name }}](../../datasphere/) |

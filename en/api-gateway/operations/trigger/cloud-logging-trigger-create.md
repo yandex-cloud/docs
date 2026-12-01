@@ -6,13 +6,13 @@ alternate:
 ---
 # Creating a trigger for {{ cloud-logging-name }} that sends messages to WebSocket connections
 
-Create a [trigger for {{ cloud-logging-name }}](../../concepts/trigger/cloud-logging-trigger.md) to send messages to [WebSocket connections](../../concepts/extensions/websocket.md) when you add entries to a [log group](../../../logging/concepts/log-group.md).
+Create a [trigger for {{ cloud-logging-name }}](../../concepts/trigger/cloud-logging-trigger.md) to send messages to [WebSocket connections](../../concepts/extensions/websocket.md) when you add entries to a [log group](../../../logging/migration-to-monium.md).
 
 ## Getting started {#before-you-begin}
 
 {% include [trigger-before-you-begin](../../../_includes/api-gateway/trigger-before-you-begin.md) %}
 
-* Log group whose new entries will set off the trigger. If you do not have a log group, [create one](../../../logging/operations/create-group.md).
+* Log group whose new entries will set off the trigger. If you do not have a log group, [create one](../../../logging/migration-to-monium.md).
 
 ## Creating a trigger {#trigger-create}
 

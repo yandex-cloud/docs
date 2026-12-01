@@ -70,11 +70,11 @@ If you did not find an answer to your question about using {{ yandex-cloud }} in
 * [{{ src-full-name }}]({{ link-src-docs }}/sourcecraft/qa/common)
 * [{{ ca-full-name }}]({{ link-src-docs }}/code-assistant/qa)
 * [{{ vc-name }}]({{ link-src-docs }}/vibecraft/qa)
-* [{{ cloud-logging-full-name }}](../logging/qa/index.md)
+* [{{ cloud-logging-full-name }}](../logging/migration-to-monium.md)
 * [{{ container-registry-full-name }}](../container-registry/qa/index.md)
 * [{{ mgl-full-name }}](../managed-gitlab/qa/index.md)
 * [{{ managed-k8s-full-name }}®](../managed-kubernetes/qa/all.md)
-* [{{ monitoring-full-name }}](../monitoring/qa/all.md)
+* [{{ monitoring-full-name }}](../monium/qa/all.md)
 * [{{ monium-full-name }}](../monium/qa/general.md)
 
 
@@ -84,7 +84,6 @@ If you did not find an answer to your question about using {{ yandex-cloud }} in
 * [{{ sf-full-name }}](../functions/qa/index.md)
 * [{{ postbox-full-name }}](../postbox/qa/index.md)
 * [{{ yds-full-name }}](../data-streams/qa/index.md)
-* [{{ iot-full-name }}](../iot-core/qa/index.md)
 * [{{ message-queue-full-name }}](../message-queue/qa/index.md)
 * [{{ yq-full-name }}](../query/qa/index.md)
 * [{{ serverless-containers-full-name }}](../serverless-containers/qa/index.md)

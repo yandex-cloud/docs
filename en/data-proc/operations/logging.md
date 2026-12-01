@@ -6,9 +6,9 @@ alternate:
 ---
 # Working with logs
 
-[{{ cloud-logging-full-name }}](../../logging) collects and displays {{ dataproc-name }} cluster logs.
+[{{ cloud-logging-full-name }}](../../logging/migration-to-monium.md) collects and displays {{ dataproc-name }} cluster logs.
 
-To monitor events on the cluster and its individual hosts, specify the relevant [log group](../../logging/concepts/log-group.md) in its settings. You can do this when [creating](cluster-create.md) or [updating](cluster-update.md) the cluster. If no log group is selected for the cluster, the default log group in the cluster directory will be used for sending and storing logs.
+To monitor events on the cluster and its individual hosts, specify the relevant [log group](../../logging/migration-to-monium.md) in its settings. You can do this when [creating](cluster-create.md) or [updating](cluster-update.md) the cluster. If no log group is selected for the cluster, the default log group in the cluster directory will be used for sending and storing logs.
 
 For more information, see [Logs](../concepts/logs.md).
 
@@ -96,7 +96,7 @@ For more information, see [Logs](../concepts/logs.md).
 
       Set the logging period in the `--since` and `--until` parameters. Time format: `YYYY-MM-DDThh:mm:ssZ`, e.g., `2020-08-10T12:00:00Z`. Use the UTC time zone.
 
-    * To get the log for metrics sent from a specific host to [{{ monitoring-full-name }}](../../monitoring/index.yaml), run this command:
+    * To get the log for metrics sent from a specific host to [{{ monitoring-full-name }}](../../monium/index.yaml), run this command:
 
       ```bash
       yc logging read \
@@ -154,6 +154,6 @@ For more information, see [Logs](../concepts/logs.md).
 
 ## Storing logs {#logs-storage}
 
-Log collection and storage are billed according to the {{ cloud-logging-name }} [pricing policy](../../logging/pricing.md). The default log retention period is three days. To update the retention period, [edit the log group settings](../../logging/operations/retention-period.md).
+Log collection and storage are billed according to the {{ cloud-logging-name }} [pricing policy](../../logging/migration-to-monium.md). The default log retention period is three days. To update the retention period, [edit the log group settings](../../logging/migration-to-monium.md).
 
-For more information about logs, see [this {{ cloud-logging-name }} guide](../../logging/operations/index.md).
+For more information about logs, see [this {{ cloud-logging-name }} guide](../../logging/migration-to-monium.md).

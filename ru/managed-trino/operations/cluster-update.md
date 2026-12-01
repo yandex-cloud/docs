@@ -1376,7 +1376,7 @@ alternate:
           * Выберите место записи логов:
             * **{{ ui-key.yacloud.common.folder }}** — выберите каталог из списка. Логи будут записываться в лог-группу по умолчанию выбранного каталога.
 
-            * **{{ ui-key.yacloud.logging.label_group }}** — выберите [лог-группу](../../logging/concepts/log-group.md) из списка или создайте новую.
+            * **{{ ui-key.yacloud.logging.label_group }}** — выберите [лог-группу](../../logging/migration-to-monium.md) из списка или создайте новую.
 
           * Выберите **{{ ui-key.yacloud.logging.label_minlevel }}** из списка.
 
@@ -1428,8 +1428,8 @@ alternate:
         * Параметры логирования:
 
           * `--log-enabled` — включает логирование. Логи, сгенерированные компонентами {{ TR }}, будут отправляться в {{ cloud-logging-full-name }}.
-          * `--log-folder-id` — идентификатор каталога. Логи будут записываться в [лог-группу](../../logging/concepts/log-group.md) по умолчанию для этого каталога.
-          * `--log-group-id` — идентификатор пользовательской [лог-группы](../../logging/concepts/log-group.md).
+          * `--log-folder-id` — идентификатор каталога. Логи будут записываться в [лог-группу](../../logging/migration-to-monium.md) по умолчанию для этого каталога.
+          * `--log-group-id` — идентификатор пользовательской [лог-группы](../../logging/migration-to-monium.md).
 
             Вы можете указать только один из параметров: `--log-folder-id` или `--log-group-id`.
 
@@ -1467,7 +1467,7 @@ alternate:
 
         {% include [Terraform maintenance window parameters description](../../_includes/managed-trino/terraform/maintenance-window-parameters.md) %}
 
-    1. Чтобы включить отправку логов {{ TR }} в сервис [{{ cloud-logging-full-name }}](../../logging/), добавьте к описанию кластера блок `logging`:
+    1. Чтобы включить отправку логов {{ TR }} в сервис [{{ cloud-logging-full-name }}](../../logging/migration-to-monium.md), добавьте к описанию кластера блок `logging`:
 
         {% include [Terraform logging parameters description](../../_includes/managed-trino/terraform/logging-parameters.md) %}
 
@@ -1532,8 +1532,8 @@ alternate:
         * `logging` — параметры логирования:
 
             * `enabled` — включает логирование. Логи, сгенерированные компонентами {{ TR }}, будут отправляться в {{ cloud-logging-full-name }}. Возможные значения: `true` или `false`.
-            * `folderId` — идентификатор каталога. Логи будут записываться в [лог-группу](../../logging/concepts/log-group.md) по умолчанию для этого каталога.
-            * `logGroupId` — идентификатор пользовательской [лог-группы](../../logging/concepts/log-group.md).
+            * `folderId` — идентификатор каталога. Логи будут записываться в [лог-группу](../../logging/migration-to-monium.md) по умолчанию для этого каталога.
+            * `logGroupId` — идентификатор пользовательской [лог-группы](../../logging/migration-to-monium.md).
 
                 Вы можете указать только один из параметров: `folderId` или `logGroupId`.
 
@@ -1648,8 +1648,8 @@ alternate:
         * `logging` — параметры логирования:
 
             * `enabled` — включает логирование. Логи, сгенерированные компонентами {{ TR }}, будут отправляться в {{ cloud-logging-full-name }}. Возможные значения: `true` или `false`.
-            * `folder_id` — идентификатор каталога. Логи будут записываться в [лог-группу](../../logging/concepts/log-group.md) по умолчанию для этого каталога.
-            * `log_group_id` — идентификатор пользовательской [лог-группы](../../logging/concepts/log-group.md).
+            * `folder_id` — идентификатор каталога. Логи будут записываться в [лог-группу](../../logging/migration-to-monium.md) по умолчанию для этого каталога.
+            * `log_group_id` — идентификатор пользовательской [лог-группы](../../logging/migration-to-monium.md).
 
                 Вы можете указать только один из параметров: `folderId` или `logGroupId`.
 

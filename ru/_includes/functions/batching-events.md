@@ -8,7 +8,6 @@
 * триггер для {{ cloud-logging-name }};
 * триггер для {{ objstorage-name }};
 * триггер для {{ container-registry-name }};
-* триггер для {{ iot-name }};
 * триггер для {{ yds-name }};
 * триггер для почты;
 * триггер для Telegram.

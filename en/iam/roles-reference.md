@@ -641,31 +641,6 @@ For more information, see [{#T}](../billing/security/index.md).
 For more information, see [{#T}](../cdn/security/index.md).
 
 
-## {{ cloud-desktop-full-name }} {#desktop-roles}
-
-#### vdi.viewer {#vdi-viewer}
-
-{% include [vdi.viewer](../_roles/vdi/viewer.md) %}
-
-#### vdi.desktopGroups.maintainer {#vdi-desktopGroups-maintainer}
-
-{% include [vdi.desktopGroups.maintainer](../_roles/vdi/desktopGroups/maintainer.md) %}
-
-#### vdi.desktopGroups.user {#vdi-desktopGroups-user}
-
-{% include [vdi.desktopGroups.maintainer](../_roles/vdi/desktopGroups/user.md) %}
-
-#### vdi.editor {#vdi-editor}
-
-{% include [vdi.editor](../_roles/vdi/editor.md) %}
-
-#### vdi.admin {#vdi-admin}
-
-{% include [vdi.admin](../_roles/vdi/admin.md) %}
-
-For more information, see [{#T}](../cloud-desktop/security/index.md).
-
-
 ## {{ ycdr-full-name }} {#ycdr-roles}
 
 #### ycdr.admin {#ycdr-admin}
@@ -794,7 +769,7 @@ For more information, see [{#T}](../interconnect/security/index.md).
 
 {% include [logging.admin](../_roles/logging/admin.md) %}
 
-For more information, see [{#T}](../logging/security/index.md).
+For more information, see [{#T}](../logging/migration-to-monium.md).
 
 
 ## {{ marketplace-full-name }} {#marketplace-roles}
@@ -939,6 +914,10 @@ For more information, see [{#T}](../notifications/security/index.md).
 #### postbox.statistics.reader {#postbox-statistics-reader}
 
 {% include [postbox.statistics.reader](../_roles/postbox/statistics/reader.md) %}
+
+#### postbox.suppressedDestinations.moderator {#postbox-suppressedDestinations-moderator}
+
+{% include [postbox.suppressedDestinations.moderator](../_roles/postbox/suppressedDestinations/moderator.md) %}
 
 #### postbox.admin {#postbox-admin}
 
@@ -1835,31 +1814,6 @@ For more information, see [{#T}](../iam/security/index.md).
 For more information, see [{#T}](../organization/security/index.md).
 
 
-## {{ iot-full-name }} {#iot-core-roles}
-
-#### iot.devices.writer {#iot-devices-writer}
-
-{% include [iot-devices-writer](../_roles/iot/devices/writer.md) %}
-
-#### iot.registries.writer {#iot-registries-writer}
-
-{% include [iot-registries-writer](../_roles/iot/registries/writer.md) %}
-
-#### iot.auditor {#iot-auditor}
-
-{% include [iot-auditor](../_roles/iot/auditor.md) %}
-
-#### iot.viewer {#iot-viewer}
-
-{% include [iot-viewer](../_roles/iot/viewer.md) %}
-
-#### iot.editor {#iot-editor}
-
-{% include [iot-editor](../_roles/iot/editor.md) %}
-
-For more information, see [{#T}](../iot-core/security/index.md).
-
-
 ## {{ kms-full-name }} {#kms-roles}
 
 #### kms.keys.user {#kms-keys-user}
@@ -2601,6 +2555,22 @@ For more information, see [{#T}](../storedoc/security/index.md).
 
 For more information, see [{#T}](../message-queue/security/index.md).
 
+
+## Roles with the monitoring prefix {#monitoring-roles}
+
+#### monitoring.viewer {#monitoring-viewer}
+
+{% include [monitoring.viewer](../_roles/monitoring/viewer.md) %}
+
+#### monitoring.editor {#monitoring-editor}
+
+{% include [monitoring.editor](../_roles/monitoring/editor.md) %}
+
+#### monitoring.admin {#monitoring-admin}
+
+{% include [monitoring.admin](../_roles/monitoring/admin.md) %}
+
+For more information, see [{#T}](../monium/security/index.md).
 
 ## {{ monium-full-name }} {#monium-roles}
 

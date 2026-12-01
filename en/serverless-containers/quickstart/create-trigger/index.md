@@ -27,11 +27,7 @@ In addition to timers, the following types of triggers are available in {{ serve
 
 * Trigger for {{ cloud-logging-short-name }}
 
-    Create a [trigger for {{ cloud-logging-name }}](../../concepts/trigger/cloud-logging-trigger.md) that invokes a container whenever entries are added to a [log group](../../../logging/concepts/log-group.md).
-
-* Trigger for {{ iot-full-name }}
-
-    Create a [trigger](../../concepts/trigger/iot-core-trigger.md) for a {{ iot-name }} [device](../../../iot-core/concepts/index.md#device), [registry](../../../iot-core/concepts/index.md#registry), or [broker](../../../iot-core/concepts/index.md#broker) topic and process message copies using a container.
+    Create a [trigger for {{ cloud-logging-name }}](../../concepts/trigger/cloud-logging-trigger.md) that invokes a container whenever entries are added to a [log group](../../../logging/migration-to-monium.md).
 
 * Trigger for budgets
 

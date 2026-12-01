@@ -21,7 +21,7 @@ alternate:
 
 {% endnote %}
 
-Если вам не нужно хранение журналов работы {{ sf-name }}, {{ api-gw-full-name }} и {{ serverless-containers-name }} в вашем облаке, вы можете [установить минимальный срок хранения записей в 1 час](../../../logging/operations/retention-period.md).
+Если вам не нужно хранение журналов работы {{ sf-name }}, {{ api-gw-full-name }} и {{ serverless-containers-name }} в вашем облаке, вы можете [установить минимальный срок хранения записей в 1 час](../../../logging/migration-to-monium.md).
 
 Для этого выполните следующую команду в YC CLI:
 
@@ -30,4 +30,4 @@ yc logging group update --name=<имя группы> --retention-period=1h
 ```
 Установить и настроить CLI можно по этой [инструкции](../../../cli/quickstart.md).
 
-С тарификацией {{ cloud-logging-name }} можно ознакомиться на этой [странице](../../../logging/pricing.md).
+С тарификацией {{ cloud-logging-name }} можно ознакомиться на этой [странице](../../../logging/migration-to-monium.md).

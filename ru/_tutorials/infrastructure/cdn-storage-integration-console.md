@@ -990,6 +990,8 @@
 
 {% endlist %}
 
+{% include [configuration-validation-note](../../_includes/cdn/configuration-validation-note.md) %}
+
 ## Создайте ресурсную запись CNAME для CDN-ресурса {#create-cdn-cname-record}
 
 {% list tabs group=instructions %}

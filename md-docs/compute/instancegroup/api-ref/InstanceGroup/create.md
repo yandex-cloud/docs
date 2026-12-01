@@ -840,7 +840,7 @@ If more than one rule is specified, e.g. CPU utilization and one or more Monitor
 the size of the instance group will be equal to the maximum of sizes calculated according to each metric. ||
 || customRules[] | **[CustomRule](#yandex.cloud.compute.v1.instancegroup.ScalePolicy.CustomRule)**
 
-Defines an autoscaling rule based on a [custom metric](../../../../monitoring/operations/metric/add.md) from Monitoring.
+Defines an autoscaling rule based on a [custom metric](../../../../monitoring/sunset.md) from Monitoring.
 If more than one rule is specified, e.g. CPU utilization (`cpuUtilizationRule`) and one or more Monitoring
 metrics, the size of the instance group will be equal to the maximum of sizes calculated according to each metric.
 The number of elements must be less than or equal to 3. ||

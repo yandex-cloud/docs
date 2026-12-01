@@ -15,7 +15,7 @@
 
 {% note info %}
 
-Командный центр Yandex MPP Analytics for PostgreSQL позволяет проводить только базовый операционный анализ сессий и запросов. Если ваша задача требует углубленного стратегического исследования и расширенных инструментов анализа, используйте [экспорт логов в Yandex Cloud Logging](mgp-to-cloud-logging.md). Сервис Cloud Logging позволяет [визуализировать логи в Grafana](../../logging/tutorials/grafana-logs-plugin.md).
+Командный центр Yandex MPP Analytics for PostgreSQL позволяет проводить только базовый операционный анализ сессий и запросов. Если ваша задача требует углубленного стратегического исследования и расширенных инструментов анализа, используйте [экспорт логов в Yandex Cloud Logging](mgp-to-cloud-logging.md). Сервис Cloud Logging позволяет [визуализировать логи в Grafana](../../logging/migration-to-monium.md).
 
 {% endnote %}
 
@@ -102,7 +102,7 @@
 
 > Например, чтобы найти запрос `DELETE FROM orders WHERE order_id IN (SELECT order_id FROM orders WHERE order_id = 1 LIMIT 1);`, введите `DELETE FROM orders%order_id = 1`.
 
-Поиск по многострочным запросам и позиционным параметрам (например, `$1`) не поддерживается. Чтобы выполнить такой поиск, [выгрузите логи через Yandex Cloud Logging](../../logging/operations/export-logs.md) и найдите нужные запросы вручную.
+Поиск по многострочным запросам и позиционным параметрам (например, `$1`) не поддерживается. Чтобы выполнить такой поиск, [выгрузите логи через Yandex Cloud Logging](../../logging/migration-to-monium.md) и найдите нужные запросы вручную.
 
 
 ## Прервать текущую сессию {#terminate-session}

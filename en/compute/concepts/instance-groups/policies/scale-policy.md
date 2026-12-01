@@ -80,7 +80,7 @@ Key | Value
 `rule_type` | Metric rule type:<ul><li>`UTILIZATION`: For metrics describing resource utilization per VM instance.</li><li>`WORKLOAD`: For metrics describing total workload on all VM instances.</li></ul>For more information, see [{#T}](../scale.md#monitoring-metrics).
 `metric_type` | Type of metric:<ul><li>`GAUGE`: Metric reflects the value at particular time point.</li><li>`COUNTER`: Metric exhibits a monotonous growth over time.</li></ul>For more information, see [{#T}](../scale.md#monitoring-metrics).
 `metric_name` | Name of the metric in {{ monitoring-name }}.
-`labels` | Metrics [labels](../../../../monitoring/concepts/data-model.md#label) from {{ monitoring-name }}.
+`labels` | Metrics [labels](../../../../monium/concepts/data-model.md#label) from {{ monitoring-name }}.
 `target` | Target metric value by which {{ ig-name }} calculates the number of required VM instances. For more information, see [{#T}](../scale.md#monitoring-metrics).
 
 \* This is a required field.

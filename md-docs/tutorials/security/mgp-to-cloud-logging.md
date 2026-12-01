@@ -4,14 +4,14 @@
 
 # Передача логов кластера Yandex MPP Analytics for PostgreSQL в Yandex Cloud Logging
 
-Вы можете настроить регулярный сбор логов о работе кластера Yandex MPP Analytics for PostgreSQL. Логи поставляются в [лог-группу](../../logging/concepts/log-group.md) в сервисе Cloud Logging. Можно выбрать лог-группу одного из двух типов:
+Вы можете настроить регулярный сбор логов о работе кластера Yandex MPP Analytics for PostgreSQL. Логи поставляются в [лог-группу](../../logging/migration-to-monium.md) в сервисе Cloud Logging. Можно выбрать лог-группу одного из двух типов:
 
 * [лог-группа, которая используется по умолчанию в каталоге кластера](#default);
 * [пользовательская лог-группа](#custom).
 
 ## Перед началом работы {#before-you-begin}
 
-[Создайте сервисный аккаунт](../../iam/operations/sa/create.md#create-sa) c [ролью](../../logging/security/index.md#logging-writer) `logging.writer`.
+[Создайте сервисный аккаунт](../../iam/operations/sa/create.md#create-sa) c [ролью](../../logging/migration-to-monium.md) `logging.writer`.
 
 ## Передача данных в лог-группу по умолчанию {#default}
 
@@ -286,15 +286,15 @@
 
    * API {#api}
 
-      Чтобы посмотреть записи в лог-группе, воспользуйтесь вызовом REST API [Cluster.ListLogs](../../managed-greenplum/api-ref/Cluster/listLogs.md) или gRPC API [LogReadingService/Read](../../logging/api-ref/grpc/LogReading/read.md).
+      Чтобы посмотреть записи в лог-группе, воспользуйтесь вызовом REST API [Cluster.ListLogs](../../managed-greenplum/api-ref/Cluster/listLogs.md) или gRPC API [LogReadingService/Read](../../logging/migration-to-monium.md).
 
    {% endlist %}
 
-   Подробнее в разделе [Чтение записей](../../logging/operations/read-logs.md).
+   Подробнее в разделе [Чтение записей](../../logging/migration-to-monium.md).
 
 ## Передача данных в пользовательскую лог-группу {#custom}
 
-1. [Создайте лог-группу](../../logging/operations/create-group.md) `my-log-group`.
+1. [Создайте лог-группу](../../logging/migration-to-monium.md) `my-log-group`.
 1. Создайте кластер Yandex MPP Analytics for PostgreSQL с включенными настройками логирования и [созданным ранее](#before-you-begin) сервисным аккаунтом:
 
    {% list tabs group=instructions %}
@@ -566,11 +566,11 @@
 
    * API {#api}
 
-      Чтобы посмотреть записи в лог-группе, воспользуйтесь вызовом REST API [Cluster.ListLogs](../../managed-greenplum/api-ref/Cluster/listLogs.md) или gRPC API [LogReadingService/Read](../../logging/api-ref/grpc/LogReading/read.md).
+      Чтобы посмотреть записи в лог-группе, воспользуйтесь вызовом REST API [Cluster.ListLogs](../../managed-greenplum/api-ref/Cluster/listLogs.md) или gRPC API [LogReadingService/Read](../../logging/migration-to-monium.md).
 
    {% endlist %}
 
-   Подробнее в разделе [Чтение записей](../../logging/operations/read-logs.md).
+   Подробнее в разделе [Чтение записей](../../logging/migration-to-monium.md).
 
 _Greenplum® и Greenplum Database® являются зарегистрированными товарными знаками или товарными знаками Broadcom Inc в США и/или других странах._
 

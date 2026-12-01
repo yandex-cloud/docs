@@ -9,7 +9,7 @@ alternate:
 
 # Viewing trigger monitoring charts in {{ sf-name }}
 
-You can monitor triggers using the monitoring tools in the management console. These tools display diagnostic information as charts. [{{ monitoring-name }}](../../../monitoring/) collects metric values and displays charts.
+You can monitor triggers using the monitoring tools in the management console. These tools display diagnostic information as charts. [{{ monitoring-name }}](../../../monium/) collects metric values and displays charts.
 
 The chart refresh interval is 15 seconds.
 

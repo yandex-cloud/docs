@@ -9,7 +9,7 @@ alternate:
 
 # Writing metrics to {{ monitoring-name }}
 
-[{{ monitoring-name }}](../../monitoring/concepts/index.md) is a service that collects, stores, and presents metrics on dashboards. The data that goes to {{ monitoring-name }} contains the measured quantity values ​​(metrics) and the labels describing them.
+[{{ monitoring-name }}](../../monium/overview.md) is a service that collects, stores, and presents metrics on dashboards. The data that goes to {{ monitoring-name }} contains the measured quantity values ​​(metrics) and the labels describing them.
 
 For example, to count app failures, you can use _failure count during time interval_ as the metric. _Host name_ and _application version at the time of failure_ are labels. In the {{ monitoring-name }} interface, you can aggregate metrics by labels.
 
@@ -37,7 +37,7 @@ To set up sending metrics to {{ monitoring-name }}:
 1. Click **{{ ui-key.yql.yq-connection-form.action_create-new }}**.
 1. In the window that opens, specify the {{ monitoring-name }} connection name in the **{{ ui-key.yql.yq-connection-form.connection-name.input-label }}** field.
 1. In the **{{ ui-key.yql.yq-connection-form.connection-type.input-label }}** field, select `{{ ui-key.yql.yq-connection.action_monitoring }}`.
-1. In the **{{ ui-key.yql.yq-connection-form.service-account.input-label }}** field, select the service account you will use to write metrics, or create a new one and assign the [`monitoring.editor`](../../monitoring/security/index.md#monitoring-editor) role to it.
+1. In the **{{ ui-key.yql.yq-connection-form.service-account.input-label }}** field, select the service account you will use to write metrics, or create a new one and assign the [`monitoring.editor`](../../iam/roles-reference.md#monitoring-editor) role to it.
 
    {% include [service accounts role](../../_includes/query/service-accounts-role.md) %}
 
@@ -64,11 +64,11 @@ Where:
 
 {% note info %}
 
-To write custom metrics, use the `INSERT INTO <connection>.custom` structure. Where [`custom`](../../monitoring/api-ref/MetricsData/write.md#query_params) is a reserved name in {{ monitoring-name }}.
+To write custom metrics, use the `INSERT INTO <connection>.custom` structure. Where [`custom`](../../monium/api-ref/MetricsData/write.md#query_params) is a reserved name in {{ monitoring-name }}.
 
 {% endnote %}
 
-To write metrics, use the [write](../../monitoring/api-ref/MetricsData/write.md) {{ monitoring-name }} API method. Provide the following data:
+To write metrics, use the [write](../../monium/api-ref/MetricsData/write.md) {{ monitoring-name }} API method. Provide the following data:
 
 * Timestamp.
 * List of metrics and their types: {{ yq-full-name }} supports the `DGAUGE` and `IGAUGE` types.

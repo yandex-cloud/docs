@@ -9,7 +9,7 @@ alternate:
 
 # Getting a log group ID of an L7 load balancer
 
-To get the ID of the {{ cloud-logging-full-name }} [log group](../../logging/concepts/log-group.md) receiving [logs](../concepts/monitoring.md#logging) from the L7 load balancer:
+To get the ID of the {{ cloud-logging-full-name }} [log group](../../logging/migration-to-monium.md) receiving [logs](../concepts/monitoring.md#logging) from the L7 load balancer:
 
 {% list tabs group=instructions %}
 

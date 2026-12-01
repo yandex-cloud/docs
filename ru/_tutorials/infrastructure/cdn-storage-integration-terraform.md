@@ -96,6 +96,8 @@
 
 В результате в выбранном каталоге будет создана и настроена вся необходимая инфраструктура.
 
+{% include [configuration-validation-note](../../_includes/cdn/configuration-validation-note.md) %}
+
 ## Протестируйте работу решения {#test}
 
 {% include [test](../_tutorials_includes/cdn-storage-integration/test.md) %}

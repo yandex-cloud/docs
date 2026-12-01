@@ -1610,7 +1610,7 @@ You can change the settings for [transferring cluster logs to {{ cloud-logging-f
         * Specify logging destination:
 
           * **{{ ui-key.yacloud.common.folder }}**: Log to the default log group for the selected folder.
-          * **{{ ui-key.yacloud.logging.label_group }}**: Log either to a new [log group](../../logging/concepts/log-group.md) or one selected from the list.
+          * **{{ ui-key.yacloud.logging.label_group }}**: Log either to a new [log group](../../logging/migration-to-monium.md) or one selected from the list.
 
         * Select the logs you need:
 

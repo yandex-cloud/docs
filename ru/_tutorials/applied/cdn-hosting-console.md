@@ -153,6 +153,8 @@
 
 ## Создайте CDN-ресурс {#create-cdn-resource}
 
+{% include [configuration-validation-note](../../_includes/cdn/configuration-validation-note.md) %}
+
 {% list tabs group=instructions %}
 
 - Консоль управления {#console}

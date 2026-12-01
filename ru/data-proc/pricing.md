@@ -43,7 +43,7 @@ alternate:
 
 ### Использование сервиса {{ cloud-logging-full-name }} {#rules-logs}
 
-Получение и хранение логов оплачивается по [правилам тарификации](../logging/pricing.md) сервиса {{ cloud-logging-full-name }}.
+Получение и хранение логов оплачивается по [правилам тарификации](../logging/migration-to-monium.md) сервиса {{ cloud-logging-full-name }}.
 
 ### Пример расчета стоимости стандартных хостов {#price-example}
 

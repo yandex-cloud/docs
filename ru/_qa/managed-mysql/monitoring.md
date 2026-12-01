@@ -63,7 +63,7 @@ SHOW PROCESSLIST;
 
 #### Как настроить алерты? {#alerts}
 
-Используйте сервис [{{ monitoring-full-name }}]({{ link-monitoring }}), инструкция по настройке в разделе [{#T}](../../monitoring/operations/alert/create-alert.md).
+Используйте сервис [{{ monitoring-full-name }}]({{ link-monitoring }}), инструкция по настройке в разделе [{#T}](../../monium/operations/alert/create-alert.md).
 
 При выборе метрики задайте параметру `service` значение **{{ ui-key.yacloud_monitoring.services.label_mysql }}**.
 

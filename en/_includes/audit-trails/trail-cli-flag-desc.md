@@ -8,7 +8,7 @@
 
     {% include [note-bucket-prefix](./note-bucket-prefix.md) %}
 
-* `--destination-log-group-id`: ID of the {{ cloud-logging-full-name }} [log group](../../logging/concepts/log-group.md) the audit logs will be uploaded to.
+* `--destination-log-group-id`: ID of the {{ cloud-logging-full-name }} [log group](../../logging/migration-to-monium.md) the audit logs will be uploaded to.
 
     You cannot use this parameter together with `--destination-bucket` or `--destination-yds-stream`.
 * `--destination-yds-stream`: Name of the {{ yds-full-name }} [data stream](../../data-streams/concepts/glossary.md#stream-concepts) the audit logs will be uploaded to.

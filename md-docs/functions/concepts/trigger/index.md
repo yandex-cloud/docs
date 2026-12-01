@@ -20,7 +20,6 @@ _Триггер_ — условие, при выполнении которог�
 * [триггер для Object Storage](os-trigger.md);
 * [триггер для Container Registry](cr-trigger.md);
 * [триггер для Cloud Logging](cloud-logging-trigger.md);
-* [триггер для Yandex IoT Core](iot-core-trigger.md);
 * [триггер для бюджетов](budget-trigger.md);
 * [триггер для Data Streams](data-streams-trigger.md);
 * [триггер для почты](mail-trigger.md);
@@ -66,7 +65,6 @@ _Триггер_ — условие, при выполнении которог�
 * триггер для Cloud Logging;
 * триггер для Object Storage;
 * триггер для Container Registry;
-* триггер для Yandex IoT Core;
 * триггер для Data Streams;
 * триггер для почты;
 * триггер для Telegram.
@@ -84,7 +82,6 @@ _Триггер_ — условие, при выполнении которог�
 
 ## Примеры использования {#examples}
 
-* [Запись данных с устройства в базу данных](../../tutorials/data-recording.md)
 * [Передача событий Yandex Cloud Postbox в Yandex Data Streams и их анализ с помощью Yandex DataLens](../../tutorials/events-from-postbox-to-yds.md)
 * [Запись логов балансировщика в PostgreSQL](../../tutorials/logging.md)
 * [Запуск вычислений по расписанию в DataSphere](../../tutorials/regular-launch-datasphere.md)

@@ -9,7 +9,7 @@ alternate:
 
 # Аутентификация в API {{ yandex-cloud }}
 
-Для выполнения операций через [API](../../glossary/rest-api.md) можно использовать [IAM-токен](../../iam/concepts/authorization/iam-token.md) или [API-ключ](../../iam/concepts/authorization/api-key.md). Любой из этих способов аутентификации подходит для работы с [{{ prometheus-name }}](../../monitoring/operations/prometheus/index.md).
+Для выполнения операций через [API](../../glossary/rest-api.md) можно использовать [IAM-токен](../../iam/concepts/authorization/iam-token.md) или [API-ключ](../../iam/concepts/authorization/api-key.md). Любой из этих способов аутентификации подходит для работы с [{{ prometheus-name }}](../../monium/operations/prometheus/index.md).
 
 ## IAM-токен {#iam-token}
 

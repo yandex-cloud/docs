@@ -24,7 +24,7 @@ alternate:
         1. Enable **{{ ui-key.yacloud.logging.field_logging }}**.
         1. In the **{{ ui-key.yacloud.logging.label_destination }}** field, select:
                   
-           * `{{ ui-key.yacloud.common.folder }}`: To write logs to the default [log group](../../logging/concepts/log-group.md) for the folder containing the API gateway.
+           * `{{ ui-key.yacloud.common.folder }}`: To write logs to the default [log group](../../logging/migration-to-monium.md) for the folder containing the API gateway.
            * {% include [log-group](../../_includes/functions/log-group.md) %}
         
         1. Optionally, select the minimum logging level.
@@ -43,7 +43,7 @@ alternate:
 
     {% include [logging-destination](../../_includes/api-gateway/logging-destination.md) %}
 
-    For logging to another folder's default log group, provide that folder's ID in the `--log-folder-id` parameter when [creating](api-gw-create.md) or [updating](api-gw-update.md) an API gateway. The [account](../../iam/concepts/users/accounts.md) used to run the command must have the `logging.editor` [role](../../logging/security/index.md#logging-editor) or higher for that folder.
+    For logging to another folder's default log group, provide that folder's ID in the `--log-folder-id` parameter when [creating](api-gw-create.md) or [updating](api-gw-update.md) an API gateway. The [account](../../iam/concepts/users/accounts.md) used to run the command must have the `logging.editor` [role](../../logging/migration-to-monium.md) or higher for that folder.
 
     For logging to a custom log group, provide that log group's ID in the `--log-group-id` parameter when creating or updating an API gateway. The log group may reside in a different folder. The account used to run the command must have the `logging.editor` role or higher for that folder.
 
@@ -97,7 +97,7 @@ alternate:
 
     {% include [logging-destination](../../_includes/api-gateway/logging-destination.md) %}
 
-    For logging to another folder's default log group, provide that folder's ID under `log_options` in the `folder_id` parameter when [creating](api-gw-create.md) or [updating](api-gw-update.md) an API gateway. The [account](../../iam/concepts/users/accounts.md) used to run the command must have the `logging.editor` [role](../../logging/security/index.md#logging-editor) or higher for the folder.
+    For logging to another folder's default log group, provide that folder's ID under `log_options` in the `folder_id` parameter when [creating](api-gw-create.md) or [updating](api-gw-update.md) an API gateway. The [account](../../iam/concepts/users/accounts.md) used to run the command must have the `logging.editor` [role](../../logging/migration-to-monium.md) or higher for the folder.
 
     For logging to a custom log group, provide that log group's ID under `log_options` in the `log_group_id` parameter when creating or updating an API gateway. The log group may reside in a different folder. The account used to run the command must have the `logging.editor` role or higher for that folder.
 

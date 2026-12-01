@@ -75,7 +75,7 @@
   
           * [dataproc.agent](../../data-proc/security/index.md#dataproc-agent);
           * [dataproc.provisioner](../../data-proc/security/index.md#dataproc-provisioner);
-          * [monitoring.viewer](../../monitoring/security/index.md#monitoring-viewer);
+          * [monitoring.viewer](../../iam/roles-reference.md#monitoring-viewer);
           * [storage.viewer](../security/index.md#storage-viewer);
           * [storage.uploader](../security/index.md#storage-uploader).
   

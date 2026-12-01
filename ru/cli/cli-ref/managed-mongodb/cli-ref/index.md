@@ -131,11 +131,7 @@ Aliases:
 
 - [yc managed-mongodb maintenance](maintenance/index.md) — Manage maintenances.
 
-  - [yc managed-mongodb maintenance get](maintenance/get.md) — Show the specified maintenance.
 
-  - [yc managed-mongodb maintenance list](maintenance/list.md) — List maintenances.
-
-  - [yc managed-mongodb maintenance reschedule](maintenance/reschedule.md) — Reschedule the specified maintenance.
 
 - [yc managed-mongodb resource-preset](resource-preset/index.md) — Learn about MongoDB resource presets.
 

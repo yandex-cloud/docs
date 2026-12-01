@@ -9,7 +9,7 @@ alternate:
 
 # Справочник метрик {{ monitoring-full-name }}
 
-В этом разделе описаны метрики сервиса {{ dataproc-name }}, поставляемые в [{{ monitoring-name }}](../monitoring/).
+В этом разделе описаны метрики сервиса {{ dataproc-name }}, поставляемые в [{{ monitoring-name }}](../monium/).
 
 {% include [data-proc](../_includes/monitoring/metrics-ref/data-processing.md) %}
 

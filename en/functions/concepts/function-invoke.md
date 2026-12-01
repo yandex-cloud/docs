@@ -441,7 +441,6 @@ When invoking a function using a trigger, the JSON description of a trigger even
 
 ### Use cases {#examples-trigger}
 
-* [{#T}](../tutorials/data-recording.md)
 * [{#T}](../tutorials/events-from-postbox-to-yds.md)
 * [{#T}](../tutorials/logging-functions.md)
 * [{#T}](../tutorials/logging.md)
@@ -463,8 +462,8 @@ When invoking a function using the {{ api-gw-name }} extension, the function rec
 
 ## Invoking functions using {{ monitoring-short-name }} events {#monitoring}
 
-You can integrate {{ sf-name }} functions into {{ monitoring-full-name }} for automatic processing of incidents and other events. To do this, add a function to the [notification channel](../../monitoring/operations/alert/create-channel-function.md). You can invoke a {{ sf-name }} function upon an [alert](../../monitoring/concepts/alerting/alert.md) or in a {{ monitoring-short-name }} [escalation](../../monitoring/concepts/alerting/escalations.md).
+You can integrate {{ sf-name }} functions into {{ monitoring-full-name }} for automatic processing of incidents and other events. To do this, add a function to the [notification channel](../../monium/operations/alert/create-channel-function.md). You can invoke a {{ sf-name }} function upon an [alert](../../monium/concepts/alerting/alert.md) or in a {{ monitoring-short-name }} [escalation](../../monium/concepts/alerting/escalations.md).
 
 A function must be invoked in [asynchronous mode](../concepts/function-invoke-async.md).
 
-See [{#T}](../../monitoring/operations/alert/create-channel-function.md) for an example of a function used to invoke an external API upon an alert.
+See [{#T}](../../monium/operations/alert/create-channel-function.md) for an example of a function used to invoke an external API upon an alert.

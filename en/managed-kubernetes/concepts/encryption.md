@@ -31,7 +31,7 @@ The minimum key length is 128 bits for symmetric encryption, and 2048 bits for a
 Such keys are managed on the user side, which provides these extra advantages:
 
 * Auditing key-related [events](../../kms/at-ref.md) using [{{ at-full-name }}](../../audit-trails/).
-* Tracking operations with keys using [{{ monitoring-full-name }}](../../monitoring/).
+* Tracking operations with keys using [{{ monitoring-full-name }}](../../monium/).
 * [Operations with keys](../../kms/operations/index.md#symmetric-encryption), such as rotation, modification, deactivation, and deletion.
 * Granular management of [access permissions to the key](../../kms/security/index.md) at the level of individual [{{ yandex-cloud }} accounts](../../iam/concepts/users/accounts.md).
 * Using the [hardware security module (HSM)](../../kms/concepts/hsm.md) when needed.

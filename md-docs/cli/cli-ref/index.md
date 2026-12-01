@@ -2,7 +2,7 @@
 
 # yc
 
-Command line interface helps you interact with Yandex Cloud services
+Command line interface helps you interact with Yandex Cloud services.
 
 #### Command Usage
 
@@ -15,6 +15,8 @@ Syntax:
 - [yc application-load-balancer](application-load-balancer/cli-ref/index.md) — Manage Yandex Application Load Balancer resources
 
 - [yc audit-trails](audit-trails/cli-ref/index.md) — Manage Audit Trails resources
+
+- [yc auto-prompt](auto-prompt/cli-ref/index.md) — Interactive auto-prompt mode helpers
 
 - [yc backup](backup/cli-ref/index.md) — Manage Yandex Cloud Backup resources
 
@@ -36,7 +38,7 @@ Syntax:
 
 - [yc compute](compute/cli-ref/index.md) — Manage Yandex Compute Cloud resources
 
-- [yc config](config/cli-ref/index.md) — The 'yc config' command group lets you set, view and unset properties used by Yandex Cloud CLI.
+- [yc config](config/cli-ref/index.md) — Set, view, and unset properties used by Yandex Cloud CLI.
 
 - [yc container](container/cli-ref/index.md) — Manage Container resources.
 
@@ -57,6 +59,8 @@ Syntax:
 - [yc kms](kms/cli-ref/index.md) — Manage Key Management Service resources (compatible command tree)
 
 - [yc load-balancer](load-balancer/cli-ref/index.md) — Manage Yandex Load Balancer resources
+
+- [yc loadtesting](loadtesting/cli-ref/index.md) — Manage Load Testing resources
 
 - [yc lockbox](lockbox/cli-ref/index.md) — Manage Yandex Lockbox resources
 
@@ -116,7 +120,7 @@ Syntax:
 
 - [yc storage](storage/cli-ref/index.md) — Manage Yandex Object Storage resources
 
-- [yc version](version.md) — Display Yandex Cloud CLI version.
+- [yc version](version.md) — 
 
 - [yc vpc](vpc/cli-ref/index.md) — Manage Yandex Virtual Private Cloud resources
 

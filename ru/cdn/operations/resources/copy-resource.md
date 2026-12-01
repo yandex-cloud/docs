@@ -11,6 +11,8 @@ alternate:
 
 {% include [copy-configuration](../../../_includes/cdn/copy-configuration.md) %}
 
+{% include [configuration-validation-note](../../../_includes/cdn/configuration-validation-note.md) %}
+
 {% list tabs group=instructions %}
 
 - Консоль управления {#console}

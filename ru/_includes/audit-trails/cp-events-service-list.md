@@ -24,7 +24,6 @@
 * [{{ datalens-full-name }}](../../audit-trails/concepts/events.md#datalens)
 * [{{ ml-platform-full-name }}](../../audit-trails/concepts/events.md#datasphere)
 * [{{ iam-full-name }}](../../audit-trails/concepts/events.md#iam)
-* [{{ iot-full-name }}](../../audit-trails/concepts/events.md#iot)
 * [{{ kms-full-name }}](../../audit-trails/concepts/events.md#kms)
 * [{{ lockbox-full-name }}](../../audit-trails/concepts/events.md#lockbox)
 * [{{ maf-full-name }}](../../audit-trails/concepts/events.md#managed-service-for-airflow)

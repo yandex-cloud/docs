@@ -14,7 +14,7 @@ You can update the load balancer parameters. For example, to change the maximum 
 
 #### Where can I view {{ dataproc-name }} cluster logs? {#cluster-logs}
 
-You can find cluster logs in its log group. To monitor the events of a cluster and its hosts, specify the relevant [log group](../../logging/concepts/log-group.md) in the cluster settings when [creating](../../data-proc/operations/cluster-create.md) or [updating](../../data-proc/operations/cluster-update.md) the cluster. If no log group is selected for the cluster, the default log group in the cluster directory will be used for sending and storing logs. For more information, see [{#T}](../../data-proc/operations/logging.md).
+You can find cluster logs in its log group. To monitor the events of a cluster and its hosts, specify the relevant [log group](../../logging/migration-to-monium.md) in the cluster settings when [creating](../../data-proc/operations/cluster-create.md) or [updating](../../data-proc/operations/cluster-update.md) the cluster. If no log group is selected for the cluster, the default log group in the cluster directory will be used for sending and storing logs. For more information, see [{#T}](../../data-proc/operations/logging.md).
 
 {% include [logs](../logs.md) %}
 

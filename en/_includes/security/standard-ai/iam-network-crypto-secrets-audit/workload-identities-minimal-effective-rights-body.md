@@ -14,7 +14,7 @@ The production component must be executed under a separate workload identity, no
 
 The check takes into account direct, group, and inherited bindings. The resource and role model principles are described in [this {{ iam-short-name }} guide](../../../../iam/concepts/access-control/index.md).
 
-If the organization uses [{{ iam-short-name }} access policies](../../../../iam/concepts/access-control/access-policies.md), this feature complements roles with explicit prohibitions.
+If the organization uses [{{ iam-short-name }} access policies](../../../../iam/concepts/access-control/access-policies.md), they supplement roles with explicit denials.
 
 The {{ access-analyzer-name }} module within [{{ sd-full-name }}](../../../../security-deck/index.yaml) is entirely at the Preview stage and is used only after availability has been confirmed. It shows assigned access permissions, including direct and obtained through groups, but does not say which permission is excessive instead of the organization.
 

@@ -9,7 +9,7 @@ alternate:
 
 # Viewing CDN resource statistics
 
-{{ cdn-name }} automatically sends CDN resource performance metrics to [{{ monitoring-full-name }}](../../../monitoring/).
+{{ cdn-name }} automatically sends CDN resource performance metrics to [{{ monitoring-full-name }}](../../../monium/).
 
 On average, {{ cdn-short-name }} metrics are updated every three minutes.
 

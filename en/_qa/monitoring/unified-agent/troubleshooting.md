@@ -2,17 +2,17 @@
 
 This section describes typical problems occurring when using {{ unified-agent-short-name }} and their solutions.
 
-In case of an error, make sure you have the latest {{ unified-agent-short-name }} version installed. To install the latest agent version, follow [this guide](../../../monitoring/concepts/data-collection/unified-agent/installation.md#setup).
+In case of an error, make sure you have the latest {{ unified-agent-short-name }} version installed. To install the latest agent version, follow [this guide](../../../monium/concepts/data-collection/unified-agent/installation.md#setup).
 
 {{ unified-agent-short-name }} data retrieval and transmission errors fall under two categories:
 
-* `ERROR agent/[plugin_id]...`: Errors that occur when retrieving metrics from the data source app. `plugin_id`: ID of the agent’s data retrieval [plugin](../../../monitoring/concepts/data-collection/unified-agent/inputs.md).
+* `ERROR agent/[plugin_id]...`: Errors that occur when retrieving metrics from the data source app. `plugin_id`: ID of the agent’s data retrieval [plugin](../../../monium/concepts/data-collection/unified-agent/inputs.md).
 
 * `ERROR agent/output-yc_metrics...`: Errors that occur when sending metrics to {{ monitoring-name }}.
 
 #### Message size [value] is greater than inflight limit [value], message dropped {#message-size-error}
 
-The incoming message size exceeds the `inflight.limit` configured in the `flow_control` session buffer [settings](../../../monitoring/concepts/data-collection/unified-agent/services.md#flow_control). This error often occurs in `gRPC input`. 
+The incoming message size exceeds the `inflight.limit` configured in the `flow_control` session buffer [settings](../../../monium/concepts/data-collection/unified-agent/services.md#flow_control). This error often occurs in `gRPC input`.
 
 Try increasing the `flow_control.inflight.limit` value.
 

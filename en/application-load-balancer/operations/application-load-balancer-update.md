@@ -33,7 +33,7 @@ To change L7 load balancer settings:
 
       1. Under **{{ ui-key.yacloud.alb.section_logs-settings }}**:
 
-          1. Change the {{ cloud-logging-name }} [log group](../../logging/concepts/log-group.md) storing your load balancer logs.
+          1. Change the {{ cloud-logging-name }} [log group](../../logging/migration-to-monium.md) storing your load balancer logs.
           1. Edit [log discard rules](../concepts/monitoring.md#discard-logs-rules):
     
               * **{{ ui-key.yacloud.alb.label_discard-http-codes }}**: Update the HTTP status codes.
@@ -99,7 +99,7 @@ To change L7 load balancer settings:
      created_at: "2021-04-26T12:12:13.624832586Z"
      ```
 
-  1. Optionally, update the [{{ cloud-logging-full-name }}](../../logging/) [logging](../logs-ref.md) settings:
+  1. Optionally, update the [{{ cloud-logging-full-name }}](../../logging/migration-to-monium.md) [logging](../logs-ref.md) settings:
 
       1. See the description of the CLI command for managing load balancer logging:
 
@@ -118,7 +118,7 @@ To change L7 load balancer settings:
 
           Where:
 
-          * `--log-group-id`: [Log group](../../logging/concepts/log-group.md) ID.
+          * `--log-group-id`: [Log group](../../logging/migration-to-monium.md) ID.
           * `--discard`: [Log discard rule](../concepts/monitoring.md#discard-logs-rules). Rule options:
             
             * `codes`: HTTP codes, HTTP code classes, or gRPC codes.

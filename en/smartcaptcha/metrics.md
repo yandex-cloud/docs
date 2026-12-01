@@ -9,6 +9,6 @@ alternate:
 
 # {{ monitoring-full-name }} metric reference
 
-This section describes {{ captcha-name }} metrics exported to [{{ monitoring-name }}](../monitoring/).
+This section describes {{ captcha-name }} metrics exported to [{{ monitoring-name }}](../monium/).
 
 {% include [smartcaptcha](../_includes/monitoring/metrics-ref/smartcaptcha.md) %}

@@ -8,7 +8,7 @@ You can configure [{{ sf-name }}](../../functions/) to automatically respond to 
 In general, you will need the following components to configure responses via {{ sf-name }}:
 
 1. Trail that uploads [audit logs to a log group](../../audit-trails/operations/create-trail.md).
-1. [Log group](../../logging/concepts/log-group.md) that acts as an interface between the trail and a {{ sf-name }} trigger.
+1. [Log group](../../logging/migration-to-monium.md) that acts as an interface between the trail and a {{ sf-name }} trigger.
 1. [{{ cloud-logging-full-name }}](../../functions/concepts/trigger/cloud-logging-trigger.md) trigger that invokes a function when adding a record to a log group.
 1. [{{ sf-name }}](../../functions/concepts/function.md) function that implements the response logic.
 1. Optional auxiliary component, such as a Telegram bot or mail server.

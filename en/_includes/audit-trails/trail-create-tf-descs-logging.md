@@ -1,6 +1,6 @@
 Specify only one destination: `storage_destination`, `logging_destination`, or `data_stream_destination`.
 
-* `logging_destination`: Uploading logs to a {{ cloud-logging-full-name }} [group](../../logging/concepts/log-group.md).
+* `logging_destination`: Uploading logs to a {{ cloud-logging-full-name }} [group](../../logging/migration-to-monium.md).
 
     Replace the `storage_destination` section in the template:
 
@@ -10,7 +10,7 @@ Specify only one destination: `storage_destination`, `logging_destination`, or `
     }
     ```
 
-    * `log_group_id`: [ID of the log group](../../logging/operations/get-group.md) for the trail to save audit logs to.
+    * `log_group_id`: [ID of the log group](../../logging/migration-to-monium.md) for the trail to save audit logs to.
 * `storage_destination`: Uploading logs to a {{ objstorage-full-name }} [bucket](../../storage/concepts/bucket.md):
 
     * `log_group_id`: Name of the bucket for the trail to save audit logs to.

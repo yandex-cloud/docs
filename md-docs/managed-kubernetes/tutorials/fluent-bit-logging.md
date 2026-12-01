@@ -4,7 +4,7 @@
 
 {% note info %}
 
-Включить отправку логов [мастера Managed Service for Kubernetes](../concepts/index.md#master) в [Cloud Logging](../../logging/index.md) можно с помощью настройки `master logging` при [создании](../operations/kubernetes-cluster/kubernetes-cluster-create.md) или [изменении](../operations/kubernetes-cluster/kubernetes-cluster-update.md) [кластера](../concepts/index.md#kubernetes-cluster). Настройка доступна только через API, CLI и Terraform. Подробнее в руководстве [Передача логов кластера Managed Service for Kubernetes в Cloud Logging](../../logging/tutorials/k8s-fluent-bit-logging.md#master-logging).
+Включить отправку логов [мастера Managed Service for Kubernetes](../concepts/index.md#master) в [Cloud Logging](../../logging/migration-to-monium.md) можно с помощью настройки `master logging` при [создании](../operations/kubernetes-cluster/kubernetes-cluster-create.md) или [изменении](../operations/kubernetes-cluster/kubernetes-cluster-update.md) [кластера](../concepts/index.md#kubernetes-cluster). Настройка доступна только через API, CLI и Terraform. Подробнее в руководстве [Передача логов кластера Managed Service for Kubernetes в Cloud Logging](../../logging/migration-to-monium.md).
 
 {% endnote %}
 
@@ -12,7 +12,7 @@
 
 # Настройка Fluent Bit для работы с Cloud Logging
 
-Чтобы настроить передачу логов [подов](../concepts/index.md#pod), [сервисов](../concepts/index.md#service) и системных логов [узлов](../concepts/index.md#node-group) [Yandex Managed Service for Kubernetes](../index.md) в [Yandex Cloud Logging](../../logging/index.md):
+Чтобы настроить передачу логов [подов](../concepts/index.md#pod), [сервисов](../concepts/index.md#service) и системных логов [узлов](../concepts/index.md#node-group) [Yandex Managed Service for Kubernetes](../index.md) в [Yandex Cloud Logging](../../logging/migration-to-monium.md):
 1. [Установите и настройте Fluent Bit](#fluent-bit-install).
 1. [Проверьте результат](#check-result).
 
@@ -24,7 +24,7 @@
 * Мастер Managed Service for Kubernetes ([тарифы Managed Service for Kubernetes](../pricing.md)).
 * Узлы кластера Managed Service for Kubernetes: использование вычислительных ресурсов и хранилища ([тарифы Yandex Compute Cloud](../../compute/pricing.md)).
 * Публичные IP-адреса для мастера и узлов кластера Managed Service for Kubernetes, если для них включен публичный доступ ([тарифы Yandex Virtual Private Cloud](../../vpc/pricing.md#prices-public-ip)).
-* Сервис Cloud Logging: объем записываемых данных и время их хранения ([тарифы Cloud Logging](../../logging/pricing.md)).
+* Сервис Cloud Logging: объем записываемых данных и время их хранения ([тарифы Cloud Logging](../../logging/migration-to-monium.md)).
 
 
 ## Перед началом работы {#before-you-begin}
@@ -47,7 +47,7 @@
 
      {% endnote %}
 
-  1. Создайте сервисный аккаунт для Cloud Logging с ролями [logging.writer](../../logging/security/index.md#roles-list) и [monium.editor](../../monium/security/index.md#monium-editor). Он будет использоваться для работы Fluent Bit.
+  1. Создайте сервисный аккаунт для Cloud Logging с ролями [logging.writer](../../logging/migration-to-monium.md) и [monium.editor](../../monium/security/index.md#monium-editor). Он будет использоваться для работы Fluent Bit.
   1. [Создайте авторизованный ключ](../../iam/operations/authentication/manage-access-keys.md#create-access-key) для сервисного аккаунта Cloud Logging и сохраните его в файл `key.json`.
   1. [Создайте группы безопасности](../operations/connect/security-groups.md) для кластера Managed Service for Kubernetes и входящих в него групп узлов.
 
@@ -59,7 +59,7 @@
 
   1. [Создайте кластер Managed Service for Kubernetes](../operations/kubernetes-cluster/kubernetes-cluster-create.md#kubernetes-cluster-create) и [группу узлов](../operations/node-group/node-group-create.md). При создании кластера Managed Service for Kubernetes укажите ранее созданные сервисные аккаунты для ресурсов и узлов и группы безопасности.
 
-  1. [Создайте лог-группу](../../logging/operations/create-group.md).
+  1. [Создайте лог-группу](../../logging/migration-to-monium.md).
 
 - Terraform {#tf}
 
@@ -70,7 +70,7 @@
      В этом файле описаны:
      * [Сеть](../../vpc/concepts/network.md#network).
      * [Подсеть](../../vpc/concepts/network.md#subnet).
-     * [Лог-группа](../../logging/concepts/log-group.md) Cloud Logging.
+     * [Лог-группа](../../logging/migration-to-monium.md) Cloud Logging.
      * Кластер Managed Service for Kubernetes.
      * Группа узлов Managed Service for Kubernetes.
      * [Сервисный аккаунт](../../iam/concepts/users/service-accounts.md) для ресурсов и узлов Managed Service for Kubernetes.
@@ -136,7 +136,7 @@
 
 - С помощью Yandex Cloud Marketplace {#marketplace}
 
-  Установите Fluent Bit согласно [инструкции](../operations/applications/fluentbit.md#marketplace-install). В настройках приложения укажите идентификатор [созданной ранее](#before-you-begin) лог-группы. Идентификатор лог-группы можно получить со [списком лог-групп в каталоге](../../logging/operations/list.md).
+  Установите Fluent Bit согласно [инструкции](../operations/applications/fluentbit.md#marketplace-install). В настройках приложения укажите идентификатор [созданной ранее](#before-you-begin) лог-группы. Идентификатор лог-группы можно получить со [списком лог-групп в каталоге](../../logging/migration-to-monium.md).
 
 
 - Вручную {#manual}
@@ -182,7 +182,7 @@
      ```
 
 
-     Идентификатор [лог-группы](../../logging/concepts/log-group.md) можно получить со [списком лог-групп в каталоге](../../logging/operations/list.md), идентификатор кластера — [со списком кластеров в каталоге](../operations/kubernetes-cluster/kubernetes-cluster-list.md#list).
+     Идентификатор [лог-группы](../../logging/migration-to-monium.md) можно получить со [списком лог-групп в каталоге](../../logging/migration-to-monium.md), идентификатор кластера — [со списком кластеров в каталоге](../operations/kubernetes-cluster/kubernetes-cluster-list.md#list).
 
      При необходимости укажите [дополнительные настройки](https://github.com/yandex-cloud/fluent-bit-plugin-yandex#configuration-parameters) Fluent Bit.
   1. Создайте объекты Fluent Bit:
@@ -298,7 +298,7 @@
         ```
 
 
-        Идентификатор [лог-группы](../../logging/concepts/log-group.md) можно получить со [списком лог-групп в каталоге](../../logging/operations/list.md).
+        Идентификатор [лог-группы](../../logging/migration-to-monium.md) можно получить со [списком лог-групп в каталоге](../../logging/migration-to-monium.md).
 
         При необходимости укажите [дополнительные настройки](https://github.com/yandex-cloud/fluent-bit-plugin-yandex#configuration-parameters) Fluent Bit.
 
@@ -325,7 +325,7 @@
 
 ## Проверьте результат {#check-result}
 
-[Проверьте передачу логов](../../logging/operations/read-logs.md) подов и сервисов Managed Service for Kubernetes в лог-группу Cloud Logging.
+[Проверьте передачу логов](../../logging/migration-to-monium.md) подов и сервисов Managed Service for Kubernetes в лог-группу Cloud Logging.
 
 ## Удалите созданные ресурсы {#clear-out}
 
@@ -339,7 +339,7 @@
   1. Если вы зарезервировали для кластера Managed Service for Kubernetes статический [публичный IP-адрес](../../vpc/concepts/address.md#public-addresses), освободите и [удалите его](../../vpc/operations/address-delete.md).
   1. [Удалите созданные подсети](../../vpc/operations/subnet-delete.md) и [сети](../../vpc/operations/network-delete.md).
   1. [Удалите созданные сервисные аккаунты](../../iam/operations/sa/delete.md).
-  1. [Удалите лог-группу](../../logging/operations/delete-group.md).
+  1. [Удалите лог-группу](../../logging/migration-to-monium.md).
 
 - Terraform {#tf}
 

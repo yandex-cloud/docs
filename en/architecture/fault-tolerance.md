@@ -279,8 +279,8 @@ yc load-balancer network-load-balancer update <nlb-id> --allow-zonal-shift
 
 ## Monitoring and escalation {#monitoring-escalation}
 
-[Monitoring](../monitoring/concepts/) and [alerts](../monitoring/concepts/alerting/alert.md) are key tools for ensuring fault tolerance. Beyond the basic monitoring tools provided with the cloud services, it is crucial to configure monitoring of business metrics. For example, tracking the number of service users for the recent minutes allows you to detect problems at a high level, even with their source in the infrastructure not tracked. 
-For quick issue reporting, in addition to monitoring, you should configure an [escalation policy](../monitoring/concepts/alerting/escalations.md) (currently at the [Preview](../overview/concepts/launch-stages.md) stage).
+[Monitoring](../monium/overview.md) and [alerts](../monium/concepts/alerting/alert.md) are key tools for ensuring fault tolerance. Beyond the basic monitoring tools provided with the cloud services, it is crucial to configure monitoring of business metrics. For example, tracking the number of service users for the recent minutes allows you to detect problems at a high level, even with their source in the infrastructure not tracked.
+For quick issue reporting, in addition to monitoring, you should configure an [escalation policy](../monium/concepts/alerting/escalations.md) (currently at the [Preview](../overview/concepts/launch-stages.md) stage).
 
 ## Action plan {#action-plan}
 

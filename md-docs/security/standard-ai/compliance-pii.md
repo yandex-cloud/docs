@@ -115,7 +115,7 @@
 
 **Рекомендация**
 
-Включать в реестр компонентов как минимум [Object Storage](../../storage/index.md), [Yandex Managed Service for PostgreSQL](../../managed-postgresql/index.md) или иные БД, диски виртуальных машин, очереди, кеши, [Cloud Logging](../../logging/index.md), [Audit Trails](../../audit-trails/index.md), RAG-индексы, векторные БД, средства наблюдаемости, рабочие станции администраторов и внешние AI API.
+Включать в реестр компонентов как минимум [Object Storage](../../storage/index.md), [Yandex Managed Service for PostgreSQL](../../managed-postgresql/index.md) или иные БД, диски виртуальных машин, очереди, кеши, [Cloud Logging](../../logging/migration-to-monium.md), [Audit Trails](../../audit-trails/index.md), RAG-индексы, векторные БД, средства наблюдаемости, рабочие станции администраторов и внешние AI API.
 
 {#ai-comply2-check}
 

@@ -443,7 +443,7 @@ To access web services deployed in the cloud, use TLS version 1.2 or higher.
 
 #### 2.7 Employees use {{ cloud-desktop-full-name }} for remote access {#use-cloud-desktop}
 
-{{ cloud-desktop-full-name }} is a virtual [desktop](../../../cloud-desktop/concepts/desktops-and-groups.md) infrastructure management service.
+{{ cloud-desktop-full-name }} is a virtual desktop infrastructure management service.
 
 Use this service to:
 
@@ -462,8 +462,8 @@ Use this service to:
 
 - Performing a check in the management console {#console}
 
-  1. In the [management console]({{ link-console-main }}), select the folder you want to check for the presence of [desktops](../../../cloud-desktop/concepts/desktops-and-groups.md).
-  1. [Navigate]({{ link-console-main }}/link/cloud-desktop) to **{{ ui-key.yacloud.iam.folder.dashboard.label_cloud-desktop }}**.
+  1. In the [management console]({{ link-console-main }}), select the folder you want to check for the presence of desktops.
+  1. Navigate to **{{ ui-key.yacloud.iam.folder.dashboard.label_cloud-desktop }}**.
   1. In the left-hand panel, select ![image](../../../_assets/console-icons/display.svg) **{{ ui-key.yacloud.vdi.label_desktops }}**.
   1. If the list contains at least one created desktop, the recommendation is fulfilled; Otherwise, proceed to "Guides and solutions to use".
 
@@ -471,9 +471,9 @@ Use this service to:
 
 **Guides and solutions to use**:
 
-1. [Create a desktop group](../../../cloud-desktop/operations/desktop-groups/create.md).
-1. If you have any specific OS configuration requirements, you can use your own OS image by following the [{#T}](../../../cloud-desktop/operations/images/create-from-compute-linux.md) guide or [create](../../../cloud-desktop/operations/images/create-from-desktop.md) an image based on the existing desktop and reuse it for the group.
-1. After you create a desktop group, the administrator can [create](../../../cloud-desktop/operations/desktops/create.md) the required number of desktops and assign users for them. Alternatively, the desktop group users can use the [user desktop showcase](../../../cloud-desktop/concepts/showcase.md) to get a desktop by themselves.
+1. Create a desktop group.
+1. If you have any specific OS configuration requirements, you can use your own OS image by following the "Creating an image from a {{ compute-name }} Linux instance" guide or create an image based on the existing desktop and reuse it for the group.
+1. After you create a desktop group, the administrator can create the required number of desktops and assign users for them. Alternatively, the desktop group users can use the user desktop showcase to get a desktop by themselves.
 
 #### 2.8 Secure Yandex Browser is used for remote access to {{ cloud-desktop-name }} {#use-yandex-browser}
 

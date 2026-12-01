@@ -45,7 +45,7 @@ You can change the following parameters of a [{{ managed-k8s-name }} cluster](..
 
   {% include [cluster-multi-cidr-note](../../../_includes/managed-kubernetes/cluster-multi-cidr-note.md) %}
 
-* Settings for sending logs to [{{ cloud-logging-full-name }}](../../../logging/).
+* Settings for sending logs to [{{ cloud-logging-full-name }}](../../../logging/migration-to-monium.md).
 
 Learn how to change a cluster [availability zone](../../../overview/concepts/geo-scope.md) in [{#T}](../../tutorials/migration-to-an-availability-zone.md).
 
@@ -100,7 +100,7 @@ Learn how to change a cluster [availability zone](../../../overview/concepts/geo
 
        {% include [security-groups-alert](../../../_includes/managed-kubernetes/security-groups-alert.md) %}
 
-     * `--master-logging`: Sending logs to [{{ cloud-logging-full-name }}](../../../logging/):
+     * `--master-logging`: Sending logs to [{{ cloud-logging-full-name }}](../../../logging/migration-to-monium.md):
 
        {% include [master-logging-cli-description.md](../../../_includes/managed-kubernetes/master-logging-cli-description.md) %}
 
@@ -128,7 +128,7 @@ Learn how to change a cluster [availability zone](../../../overview/concepts/geo
      For more on how to create such a file, see [{#T}](kubernetes-cluster-create.md).
   1. Edit the required parameters in the {{ managed-k8s-name }} cluster description.
 
-     To edit the settings for sending logs to [{{ cloud-logging-full-name }}](../../../logging/), update the `master_logging` section parameters. If there is no such section, create one.
+     To edit the settings for sending logs to [{{ cloud-logging-full-name }}](../../../logging/migration-to-monium.md), update the `master_logging` section parameters. If there is no such section, create one.
 
      {% include [master-logging-tf.md](../../../_includes/managed-kubernetes/master-logging-tf.md) %}
 

@@ -1,4 +1,4 @@
-To write logs, {{ sws-name }} integrates with [{{ cloud-logging-short-name }}](../../logging/) and [{{ at-name }}](../../audit-trails/). They solve different tasks:
+To write logs, {{ sws-name }} integrates with [{{ cloud-logging-short-name }}](../../logging/migration-to-monium.md) and [{{ at-name }}](../../audit-trails/). They solve different tasks:
 
 * {{ cloud-logging-short-name }}: Analyzes HTTP requests and triggered rules in security, WAF, and ARL profiles.
 * {{ at-name }}: Collects {{ sws-name }} audit events. These are not full {{ sws-name }} logs but records of security events and actions with resources.

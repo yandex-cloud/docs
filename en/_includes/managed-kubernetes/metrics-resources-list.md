@@ -1,4 +1,4 @@
-{{ managed-k8s-name }} automatically sends cluster metrics to [{{ monitoring-full-name }}](../../monitoring/). Metrics are available for the following {{ k8s }} objects:
+{{ managed-k8s-name }} automatically sends cluster metrics to [{{ monitoring-full-name }}](../../monium/). Metrics are available for the following {{ k8s }} objects:
 
 * Container
 * [Master](../../managed-kubernetes/concepts/index.md#master)

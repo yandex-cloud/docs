@@ -34,7 +34,7 @@ The infrastructure support cost includes:
 * Fee for {{ ydb-short-name }} operations and data storage (see [{{ ydb-full-name }} pricing](../../ydb/pricing/serverless.md)).
 * Fee for storing data in a bucket (see [{{ objstorage-full-name }} pricing](../../storage/pricing.md)).
 * Fee for the number of requests to the API gateway and outgoing traffic (see [{{ api-gw-full-name }} pricing](../../api-gateway/pricing.md)).
-* Fee for logging operations and data storage in a log group (see [{{ cloud-logging-full-name }} pricing](../../logging/pricing.md)).
+* Fee for logging operations and data storage in a log group (see [{{ cloud-logging-full-name }} pricing](../../logging/migration-to-monium.md)).
 
 
 
@@ -543,4 +543,4 @@ To stop paying for the resources you created:
 * [Delete](../../ydb/operations/manage-databases.md#delete-db) the database.
 * [Delete](../../functions/operations/function/function-delete.md) the functions.
 * [Delete](../../api-gateway/operations/api-gw-delete.md) the API gateway.
-* [Delete](../../logging/operations/delete-group.md) the log group.
+* [Delete](../../logging/migration-to-monium.md) the log group.

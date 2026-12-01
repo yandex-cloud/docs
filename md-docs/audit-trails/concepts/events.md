@@ -46,7 +46,6 @@ yandex.cloud.audit.<имя_сервиса>.<имя_события>
 * [Yandex DataLens](events.md#datalens)
 * [Yandex DataSphere](events.md#datasphere)
 * [Yandex Identity and Access Management](events.md#iam)
-* [Yandex IoT Core](events.md#iot)
 * [Yandex Key Management Service](events.md#kms)
 * [Yandex Lockbox](events.md#lockbox)
 * [Yandex Managed Service for Apache Airflow™](events.md#managed-service-for-airflow)
@@ -720,11 +719,8 @@ yandex.cloud.audit.<имя_сервиса>.<имя_события>
 `DeleteVideo` | Удаление видео
 `DownloadEpisode` | Скачивание эпизода
 `EpisodePerformAction` | Выполнение действий с эпизодом
-`InitializeChannelAdminChat` | Инициализация чата администраторов канала
 `InitializeEpisodeChat` | Инициализация чата эпизода
 `RenewVideoSource` | Обновление источника видео
-`ResetChannelAdminChat` | Сброс чата администраторов канала
-`ResyncEpisodeChatAdmins` | Синхронизация администраторов чата эпизода
 `SetChannelAccessBindings` | Назначение прав доступа на канал
 `StreamLinePerformAction` | Выполнение действий с линией трансляции
 `StreamLineUpdateStreamKey` | Изменение ключа потока линии трансляции
@@ -919,6 +915,7 @@ yandex.cloud.audit.<имя_сервиса>.<имя_события>
 `DeleteWorkbooks` | Удаление одного или нескольких воркбуков
 `platform.CreateAirflowCluster` | Создание кластера Apache Airflow™
 `platform.CreateCloudEnvironment` | Создание облачного окружения
+`platform.CreateJob` | Создание задания
 `platform.CreateRestCatalog` | Создание REST-каталога
 `platform.CreateRestCatalogNamespace` | Создание пространства имен REST-каталога
 `platform.CreateSparkCluster` | Создание кластера Apache Spark™
@@ -1073,34 +1070,6 @@ yandex.cloud.audit.<имя_сервиса>.<имя_события>
 `workload.oidc.UpdateFederationAccessBindings` | Изменение прав доступа федерации сервисных аккаунтов
 
 \* Событие попадает в аудитный лог, только если [область сбора аудитных логов](trail.md#collecting-area) трейла — `Организация`.
-
-## Yandex IoT Core {#iot}
-
-Имя сервиса — `iot`.
-
-Имя события | Описание
---- | ---
-`broker.AddBrokerCertificate` | Добавление сертификата брокера
-`broker.AddBrokerPassword` | Добавление пароля брокера
-`broker.CreateBroker` | Создание брокера
-`broker.DeleteBroker` | Удаление брокера
-`broker.DeleteBrokerCertificate` | Удаление сертификата брокера
-`broker.DeleteBrokerPassword` | Удаление пароля брокера
-`broker.UpdateBroker` | Изменение брокера
-`devices.AddDeviceCertificate` | Добавление сертификата устройства
-`devices.AddDevicePassword` | Добавление пароля устройства
-`devices.AddRegistryCertificate` | Добавление сертификата реестра
-`devices.AddRegistryPassword` | Добавление пароля реестра
-`devices.CreateDevice` | Создание устройства
-`devices.CreateRegistry` | Создание реестра
-`devices.DeleteDevice` | Удаление устройства
-`devices.DeleteDeviceCertificate` | Удаление сертификата устройства
-`devices.DeleteDevicePassword` | Удаление пароля устройства
-`devices.DeleteRegistry` | Удаление реестра
-`devices.DeleteRegistryCertificate` | Удаление сертификата реестра
-`devices.DeleteRegistryPassword` | Удаление пароля реестра
-`devices.UpdateDevice` | Изменение устройства
-`devices.UpdateRegistry` | Изменение реестра
 
 ## Yandex Key Management Service {#kms}
 
