@@ -30,6 +30,8 @@ Data Transfer поддерживает несколько сценариев п�
 
 #### Apache Iceberg™
 
+ - [Источник](operations/endpoint/source/iceberg.md)
+
  - [Приемник](operations/endpoint/target/iceberg.md)
 
 #### Apache Kafka®

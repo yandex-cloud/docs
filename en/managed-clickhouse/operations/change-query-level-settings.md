@@ -58,7 +58,7 @@ You can specify [{{ CH }} settings at the query level]({{ ch.docs }}{{ lang }}/o
    1. In the [management console]({{ link-console-main }}), select the folder containing the cluster.
    1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
    1. Click the name of the cluster you need, then go the **{{ ui-key.yacloud.clickhouse.cluster.switch_users }}** section.
-   1. In the appropriate user row, click ![image](../../_assets/console-icons/ellipsis.svg) and select **{{ ui-key.yacloud.mdb.forms.button_configure-settings }}**.
+   1. In the appropriate user row, click ![image](../../_assets/console-icons/ellipsis.svg) and select ![image](../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.mdb.forms.button_configure-settings }}**.
    1. In the **{{ ui-key.yacloud.mdb.forms.section_additional }}** list, expand **settings** and [configure {{ CH }}](../concepts/settings-list.md#user-level-settings).
    1. Click **{{ ui-key.yacloud.mdb.forms.button_edit }}**.
 
@@ -73,7 +73,7 @@ You can specify [{{ CH }} settings at the query level]({{ ch.docs }}{{ lang }}/o
    1. View the full list of user-level settings:
 
       ```bash
-      {{ yc-mdb-ch }} user get <username> <cluster_name_or_ID>
+      {{ yc-mdb-ch }} user get <username> --cluster-name=<cluster_name>
       ```
 
    1. View the description of the CLI command for updating user settings:
@@ -116,7 +116,7 @@ You can specify [{{ CH }} settings at the query level]({{ ch.docs }}{{ lang }}/o
 
       {% include [terraform-validate](../../_includes/mdb/terraform/validate.md) %}
 
-   1. Confirm updating the resources.
+   1. Confirm resource changes.
 
       {% include [terraform-apply](../../_includes/mdb/terraform/apply.md) %}
 
@@ -196,7 +196,7 @@ You can specify [{{ CH }} settings at the query level]({{ ch.docs }}{{ lang }}/o
 
         You can get the cluster ID with the [list of clusters in the folder](./cluster-list.md#list-clusters). You can get the username with the [list of users in the cluster](./cluster-users.md#list-users).
 
-    1. View the [server response](../api-ref/grpc/User/create.md#yandex.cloud.operation.Operation) to make sure your request was successful.
+    1. View the [server response](../api-ref/grpc/User/update.md#yandex.cloud.operation.Operation) to make sure your request was successful.
 
 {% endlist %}
 

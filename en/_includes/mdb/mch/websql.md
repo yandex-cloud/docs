@@ -14,7 +14,7 @@ To connect to the database from {{ websql-name }}:
 
   1. In the [management console]({{ link-console-main }}), select the folder containing your cluster.
   1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-  1. Click the cluster name and navigate to the **{{ ui-key.yacloud.mdb.cluster.switch_explore-websql }}** tab.
+  1. Click the name of the cluster in question, then navigate to **Integrations** → **{{ ui-key.yacloud.mdb.cluster.switch_explore-websql }}**.
   1. Select the required connection.
 
       The connection will open in {{ websql-name }}. To open the query editor, select the required database.

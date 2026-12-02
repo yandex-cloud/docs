@@ -9,7 +9,45 @@ alternate:
 
 # Updating {{ AF }} cluster settings
 
-To update [{{ AF }} cluster](../../concepts/components/airflow.md) settings, use the `AirflowCluster` resource.
+To update [{{ AF }}](../../concepts/components/airflow.md) cluster settings, use the `AirflowCluster` resource.
+
+## Using the management console {#console}
+
+1. In the {{ stackland-name }} management console, select a project and namespace.
+1. In the left-hand menu, select **Airflow clusters**. If the item is hidden, expand **More**. Open the cluster in question.
+1. Click **Edit**. This requires permissions to modify the cluster.
+1. Edit the parameters as needed. The form sections are described in the [creation guide](create-cluster.md#console). [Non-editable](#immutable-fields) fields are not available for editing.
+
+    In the **Airflow version** field, the current version and newer versions from the installation folder are available. Downgrading the version via the form is not supported. If there is no newer version in the folder, the update is unavailable.
+
+    The saved Git credentials and the `known_hosts` file are hidden. Leave the fields empty and do not upload a new file to keep the current values. To replace the HTTPS credentials, specify both the username and password.
+
+1. Click **Save**. When changing the version, confirm the update.
+1. Wait for the `Ready` state, or `Paused` if the cluster is paused. The update progress and errors are available on the **States** tab.
+
+If the cluster was modified by another user, load its current configuration and introduce the changes again. If the form reports that the configuration is not supported, use the **YAML** tab. Non-editable fields cannot be changed via YAML either.
+
+### Additional dependencies {#console-dependencies}
+
+1. In the create or edit form, open the **Additional dependencies** section.
+1. Add the required **Python packages** and **System packages**. For a Python package, you can specify a version range, e.g., `>=2.0,<3.0`.
+1. If you need custom package sources, enable **Custom pip indexes** or **Custom APT repository**. These settings are available after adding a package of the corresponding type.
+1. For pip, specify the URL of the main index and, if required, additional indexes. For APT, specify the URL, **Distribution**, **Repository components**, and upload the **Signing key**.
+1. If the repository requires authentication, specify the **Repository username** and **Repository password**. If a custom certificate authority is needed, upload a **CA certificate** in PEM format.
+
+    When editing, an empty password and lack of a new file preserve the previously set secret values.
+
+1. Save the form and wait for the cluster to become ready. If an error occurs, check the `DependenciesReady` condition on the **States** tab.
+
+For the requirements for addresses and the number of repositories, see [Package repositories](#package-repositories). Use trusted packages: their installation scripts are executed when building the cluster image.
+
+### airflow.cfg parameters {#console-config}
+
+1. In the create or edit form, open the **airflow.cfg parameters** section.
+1. Specify the **airflow.cfg section**, **Parameter**, and **Value**, e.g., `core`, `load_examples`, `False`.
+1. For additional lines, click **Add parameter**. Save the form.
+
+The list of reserved parameters and the requirements for values are given [below](#airflow-config).
 
 ## Using the CLI {#edit}
 

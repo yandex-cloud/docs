@@ -73,7 +73,7 @@ data "yandex_function_trigger" "my_trigger" {
   - `batch_cutoff` . 
   - `batch_size` . 
   - `log_group_ids` . 
-- `logging` (*Read-Only*) (List Of Object). [Logging](../../functions/concepts/trigger/cloud-logging-trigger.md) settings definition for Yandex Cloud Functions Trigger, if present.
+- `logging` (*Read-Only*) (List Of Object). [Logging](../../functions/concepts/trigger/index.md) settings definition for Yandex Cloud Functions Trigger, if present.
   - `batch_cutoff` . 
   - `batch_size` . 
   - `group_id` . 

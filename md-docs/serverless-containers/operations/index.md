@@ -67,7 +67,6 @@
 * [Создать триггер для Message Queue](ymq-trigger-create.md)
 * [Создать триггер для Object Storage](os-trigger-create.md)
 * [Создать триггер для Container Registry](cr-trigger-create.md)
-* [Создать триггер для Cloud Logging](cloud-logging-trigger-create.md)
 * [Создать триггер для бюджетов](budget-trigger-create.md)
 * [Создать триггер для Data Streams](data-streams-trigger-create.md)
 * [Создать триггер для почты](mail-trigger-create.md)

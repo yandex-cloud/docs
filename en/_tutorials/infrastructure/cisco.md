@@ -1,7 +1,7 @@
 # Installing the Cisco CSR 1000v virtual router
 
 
-In {{ yandex-cloud }}, you can deploy the Cisco Cloud Services Router (CSR) 1000v on a ready-made VM image. 
+In {{ yandex-cloud }}, you can deploy the Cisco Cloud Services Router (CSR) 1000v on a ready-made VM image.
 
 To install the CSR 1000v and configure SSH access to it:
 
@@ -98,7 +98,7 @@ Save the private key in a secure location, as you will not be able to connect to
       ```text
       cisco-router.{{ region-id }}.internal#configure terminal
       Enter configuration commands, one per line. End with CNTL/Z.
-      cisco-router.ru-cent(config)#hostname cisco-router
+      cisco-router.{{ region-id }}(config)#hostname cisco-router
       ```
 
       The router name at the beginning of the command line should change to `cisco-router`.
@@ -123,19 +123,41 @@ Create a user with administrator privileges and password authentication disabled
 
 ## Configure authentication using SSH keys {#enable-ssh}
 
-1. If your public SSH key is longer than 72 characters, split it into chunks of 72 characters each by running this command in your computer terminal:
+1. If your public SSH key is longer than 72 characters, split it into chunks of 72 characters each:
 
-   ```bash
-   fold -bw 72 <public_key_file_path>
-   ```
+   {% list tabs group=operating_system %}
 
-   This will output your public SSH key split into chunks, 72 characters in each.
+   - Linux/macOS {#linux-macos}
+
+     In the terminal, run this command:
+
+     ```bash
+     fold -bw 72 <public_key_file_path>
+     ```
+
+     This will output your public SSH key split into chunks, 72 characters in each.
+
+   - Windows 10/11 {#windows}
+
+     Run this command:
+
+     ```powershell
+     (Get-Content '<public_key_file_path>' -Raw) -replace '.{72}', "$&`n"
+     ```
+
+     This will output your public SSH key split into chunks, 72 characters in each.
+
+   - Windows 7/8 {#windows7-8}
+
+     Open the public key file in a text editor, such as Notepad, and manually split the key into lines of 72 characters each.
+
+   {% endlist %}
 
 1. In the serial console, enable access to the VM over SSH:
 
    ```text
    cisco-router(config)#aaa new-model
-   cisco-router(config)#ip ssh server algorithm authentication publickey 
+   cisco-router(config)#ip ssh server algorithm authentication publickey
    cisco-router(config)#ip ssh pubkey-chain
    ```
 

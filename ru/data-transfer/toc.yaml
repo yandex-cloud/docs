@@ -19,6 +19,8 @@ items:
             href: operations/endpoint/migration-to-an-availability-zone.md
           - name: '{{ IBRG }}'
             items:
+              - name: Источник
+                href: operations/endpoint/source/iceberg.md
               - name: Приемник
                 href: operations/endpoint/target/iceberg.md
           - name: '{{ KF }}'

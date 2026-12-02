@@ -14,7 +14,7 @@ If you do not enable sharding when creating a {{ mch-name }} cluster, a single s
 
 ## Creating a shard {#add-shard}
 
-The number of shards in {{ mch-name }} clusters is limited by the CPU and RAM quotas available to database clusters in your cloud. To review current resource usage, open the [Quotas]({{ link-console-quotas }}) page and find the **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}** section.
+The number of shards in {{ mch-name }} clusters is limited by the CPU and RAM quotas available to database clusters in your cloud. To check the resources currently in use, open the [Quotas]({{ link-console-quotas }}) page and find **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
 
 You can create multiple shards in a cluster in one go.
 
@@ -30,7 +30,7 @@ In a cluster with a disabled [coordination service](../concepts/coordination-sys
 
   1. In the [management console]({{ link-console-main }}), select the folder containing the cluster.
   1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-  1. Click the cluster name and navigate to the **{{ ui-key.yacloud.clickhouse.cluster.switch_shards }}** tab.
+  1. Click the name of the cluster you need, then go **Cluster** → **{{ ui-key.yacloud.clickhouse.cluster.switch_shards }}**.
   1. Click **{{ ui-key.yacloud.clickhouse.Cluster.Shards.action_add-shards_iULX7 }}**.
   1. Click ![pencil](../../_assets/console-icons/pencil.svg) next to the new shard to update its parameters:
 
@@ -172,10 +172,10 @@ In a cluster with a disabled [coordination service](../concepts/coordination-sys
                 "clickhouse": {
                   "resources": {
                     "resourcePresetId": "<host_class>",
-                    "diskSize": "<storage_size_in_bytes>",
+                    "diskSize": <storage_size_in_bytes>,
                     "diskTypeId": "<disk_type>"
                   },
-                  "weight": "<shard_weight>"
+                  "weight": <shard_weight>
                 }
               }
             }
@@ -254,10 +254,10 @@ In a cluster with a disabled [coordination service](../concepts/coordination-sys
                 "clickhouse": {
                   "resources": {
                     "resource_preset_id": "<host_class>",
-                    "disk_size": "<storage_size_in_bytes>",
+                    "disk_size": <storage_size_in_bytes>,
                     "disk_type_id": "<disk_type>"
                   },
-                  "weight": "<shard_weight>"
+                  "weight": <shard_weight>
                 }
               }
             }
@@ -328,7 +328,7 @@ In a cluster with a disabled [coordination service](../concepts/coordination-sys
 
   1. In the [management console]({{ link-console-main }}), select the folder containing the cluster.
   1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-  1. Click the name of your cluster and select the **{{ ui-key.yacloud.clickhouse.cluster.switch_shards }}** tab.
+  1. Click the name of the cluster you need, then go **Cluster** → **{{ ui-key.yacloud.clickhouse.cluster.switch_shards }}**.
 
 - CLI {#cli}
 
@@ -392,7 +392,7 @@ In a cluster with a disabled [coordination service](../concepts/coordination-sys
 
 {% endlist %}
 
-## Getting shard numbers {#shard-update}
+## Getting shard numbers {#shard-numbers}
 
 {% list tabs group=instructions %}
 
@@ -424,8 +424,8 @@ You can edit the [shard weight](../concepts/sharding.md#shard-weight) as well as
 
   1. In the [management console]({{ link-console-main }}), select the folder containing the cluster.
   1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-  1. Click the name of your cluster and select the **{{ ui-key.yacloud.clickhouse.cluster.switch_shards }}** tab.
-  1. Click ![horizontal-ellipsis](../../_assets/console-icons/ellipsis.svg) and select **{{ ui-key.yacloud.mdb.clusters.button_action-edit }}**.
+  1. Click the name of the cluster you need, then go **Cluster** → **{{ ui-key.yacloud.clickhouse.cluster.switch_shards }}**.
+  1. Click ![horizontal-ellipsis](../../_assets/console-icons/ellipsis.svg) and select ![pencil](../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.mdb.clusters.button_action-edit }}**.
   1. Edit as needed and click **{{ ui-key.yacloud.mdb.forms.button_edit }}**.
   1. If you have changes the disk type for a shard with {{ CH }} hosts:
       1. In the window that opens, look up the number of non-replicated tables in the **Non-replicated MergeTree tables** chart and their size in **Size of non-replicated MergeTree tables**. The data in the non-replicated tables will be lost. If you need to keep it, [convert]({{ ch.docs }}{{ lang }}/sql-reference/statements/attach#attach-mergetree-table-as-replicatedmergetree) the non-replicated tables to replicated ones before you change the disk type.
@@ -493,13 +493,13 @@ You can edit the [shard weight](../concepts/sharding.md#shard-weight) as well as
                        },
                        "resources": {
                          "resourcePresetId": "<host_class>",
-                         "diskSize": "<storage_size_in_bytes>",
+                         "diskSize": <storage_size_in_bytes>,
                          "diskTypeId": "<disk_type>"
                        },
-                       "weight": "<shard_weight>"
+                       "weight": <shard_weight>
                      }
                    },
-                   "allowHostRecreation": "true"
+                   "allowHostRecreation": true
                  }'
      ```
 
@@ -518,7 +518,7 @@ You can edit the [shard weight](../concepts/sharding.md#shard-weight) as well as
 
        * `weight`: [Shard weight](../concepts/sharding.md#shard-weight). The default value is `100`.
 
-     * `allowHostRecreation`: Allows your cluster to recreate hosts. This setting is required when changing the disk type.
+     * `allowHostRecreation`: Allows your cluster to recreate the hosts (this parameter is required when changing the disk type).
 
      You can get the cluster ID from the [list of clusters in your folder](cluster-list.md#list-clusters), and the shard name from the [list of cluster shards](#list-shards).
 
@@ -560,13 +560,13 @@ You can edit the [shard weight](../concepts/sharding.md#shard-weight) as well as
                  },
                  "resources": {
                    "resource_preset_id": "<host_class>",
-                   "disk_size": "<storage_size_in_bytes>",
+                   "disk_size": <storage_size_in_bytes>,
                    "disk_type_id": "<disk_type>"
                  },
-                 "weight": "<shard_weight>"
+                 "weight": <shard_weight>
                }
              },
-             "allow_host_recreation": "true"
+             "allow_host_recreation": true
            }' \
        {{ api-host-mdb }}:{{ port-https }} \
        yandex.cloud.mdb.clickhouse.v1.ClusterService.UpdateShard
@@ -587,7 +587,7 @@ You can edit the [shard weight](../concepts/sharding.md#shard-weight) as well as
 
        * `weight`: [Shard weight](../concepts/sharding.md#shard-weight). The default value is `100`.
 
-     * `allow_host_recreation`: Allows your cluster to recreate hosts. This setting is required when changing the disk type.
+     * `allow_host_recreation`: Allows your cluster to recreate the hosts (this parameter is required when changing the disk type).
 
      You can get the cluster ID from the [list of clusters in your folder](cluster-list.md#list-clusters), and the shard name from the [list of cluster shards](#list-shards).
 
@@ -609,10 +609,10 @@ Deleting a shard will delete all tables and data stored on that shard.
 
     1. In the [management console]({{ link-console-main }}), select the folder containing the cluster.
     1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-    1. Click the name of your cluster and select the **{{ ui-key.yacloud.clickhouse.cluster.switch_shards }}** tab.
+    1. Click the name of the cluster you need, then go **Cluster** → **{{ ui-key.yacloud.clickhouse.cluster.switch_shards }}**.
     1. Delete one or multiple shards:
-        * To delete one shard, click ![image](../../_assets/console-icons/ellipsis.svg) in its row, and select **{{ ui-key.yacloud.mdb.clusters.button_action-delete }}**.
-        * To delete multiple shards in one go, select them and click **{{ ui-key.yacloud.mdb.clusters.button_action-delete }}** at the bottom of the screen.
+        * To delete a single shard, click ![image](../../_assets/console-icons/ellipsis.svg) in its row, and select **{{ ui-key.yacloud.mdb.clusters.button_action-delete }}**.
+        * To delete multiple shards in one go, select them and click ![image](../../_assets/console-icons/trash-bin.svg) **{{ ui-key.yacloud.mdb.clusters.button_action-delete }}** at the bottom of the screen.
     1. In the window that opens, enable **Delete shards** and click **{{ ui-key.yacloud.common.delete }}**.
 
 - CLI {#cli}
@@ -664,12 +664,14 @@ Deleting a shard will delete all tables and data stored on that shard.
 
      ```bash
      curl \
-       --request DELETE \
+       --request POST \
        --header "Authorization: Bearer $IAM_TOKEN" \
+       --header "Content-Type: application/json" \
        --url 'https://{{ api-host-mdb }}/managed-clickhouse/v1/clusters/<cluster_ID>/shards:batchDelete' \
        --data '{
                  "shardNames": [
-                   <list_of_shard_names>
+                   "<shard_1_name>",
+                   "<shard_2_name>"
                  ]
                }'
      ```
@@ -699,7 +701,8 @@ Deleting a shard will delete all tables and data stored on that shard.
        -d '{
              "cluster_id": "<cluster_ID>",
              "shard_names": [
-               <list_of_shard_names>
+               "<shard_1_name>",
+               "<shard_2_name>"
              ]
            }' \
        {{ api-host-mdb }}:{{ port-https }} \

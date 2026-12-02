@@ -15,4 +15,4 @@ To create an infrastructure for a [WordPress website with a {{ MY }} database cl
 
 #### Useful links {#see-also}
 
-* [{#T}](terraform.md)
+[{#T}](terraform.md)

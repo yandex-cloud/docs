@@ -1,1 +1,1 @@
-To view quotas and create quota update requests, [assign](../../iam/operations/roles/grant.md) the [quota-manager.requestOperator](../../quota-manager/security/index.md#quota-manager-requestoperator) role to the account. Assign the role for the respective cloud or organization.
+To request quota changes, [assign the account](../../iam/operations/roles/grant.md) the [quota-manager.requestOperator](../../quota-manager/security/index.md#quota-manager-requestoperator) role for the cloud or organization.

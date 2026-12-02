@@ -1372,6 +1372,7 @@ apiPlayground:
               ID of the log group used for the Cloud Logging.
               Value must match the regular expression ` ([a-zA-Z][-a-zA-Z0-9_.]{0,63})? `.
               Includes only one of the fields `folderId`, `logGroupId`.
+            deprecated: true
             pattern: ([a-zA-Z][-a-zA-Z0-9_.]{0,63})?
             type: string
           commandCenterEnabled:

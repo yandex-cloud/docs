@@ -82,6 +82,8 @@ items:
         href: release-notes/index.md
       - name: API
         href: api/index.md
+  - name: For on-premises partners
+    href: on-premises.md
   - name: Terms and definitions
     href: terms.md
   - name: FAQ

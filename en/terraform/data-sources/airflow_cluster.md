@@ -66,6 +66,13 @@ data "yandex_airflow_cluster" "airflow_cluster_by_id" {
   - `day` (*Read-Only*) (String). Day of week for maintenance window. One of `MON`, `TUE`, `WED`, `THU`, `FRI`, `SAT`, `SUN`.
   - `hour` (*Read-Only*) (Number). Hour of day in UTC time zone (1-24) for maintenance window.
   - `type` (*Read-Only*) (String). Type of maintenance window. Can be either `ANYTIME` or `WEEKLY`. If `WEEKLY`, day and hour must be specified.
+- `maintenance_windows` [Block]. Maintenance schedule in UTC.
+  - `slot` [Block]. Weekly maintenance slots.
+    - `allow_temporary_unavailability` (*Read-Only*) (Bool). Whether temporary unavailability is allowed during this maintenance slot.
+    - `day` (*Read-Only*) (String). UTC weekday.
+    - `duration` (*Read-Only*) (String). Slot duration.
+    - `start_time` (*Read-Only*) (String). UTC start time in HH:MM:00 format.
+  - `type` (*Read-Only*) (String). ANYTIME or WEEKLY.
 - `name` (String). The resource name. Exactly one of the attributes `id` or `name` should be specified.
 - `pip_packages` (*Read-Only*) (Set Of String). Python packages that are installed in the cluster.
 - `python_version` (*Read-Only*) (String). Version of Python that Airflow will run on. Must be in format `<major>.<minor>`.

@@ -1,10 +1,16 @@
 [Документация Yandex Cloud](../index.md) > [Yandex Managed Service for YDB](index.md) > Справочник метрик
 
-# Справочник метрик Yandex Monitoring
+# Справочник метрик Monium Metrics
 
-В этом разделе описаны метрики сервиса Managed Service for YDB, поставляемые в [Monitoring](../monium/index.md).
+Метрики сервиса Managed Service for YDB автоматически передаются в [Monium](../monium/metrics/overview.md) в [проект каталога](*monium-folder-project), в котором находится база данных.
+
+Если вы просматриваете метрики в интерфейсе сервиса или переходите к графику из [сервисного дашборда](../monium/operations/dashboard/service-dashboards.md), значение метки `service` используется без подчеркиваний.
+
+Если вы вводите запрос в Monium в [разделе метрик](../monium/metrics/metric-explorer.md#add-graph) или при создании алерта, укажите проект каталога с ресурсом (`project = folder__<идентификатор_каталога>`), `cluster = default` и `service = __<идентификатор_сервиса>__`.
 
 Имя метрики пишется в метку `name`.
+
+Значение метки `service` — `ydb`.
 
 ## Метрики базы данных {#managed-ydb-db-metrics}
 Имя метрики<br>Тип, единицы измерения | Описание<br>Метки
@@ -123,6 +129,8 @@
 `table.query.compilation.cache_evictions`<br>`RATE`, штуки | Количество запросов, вытесненных из кеша [подготовленных запросов](https://ydb.tech/docs/ru/reference/ydb-sdk/example/#param-queries) в определенный период времени.
 `table.query.compilation.cache_size_bytes`<br>`IGAUGE`, байты | Размер кеша подготовленных запросов.
 `table.query.compilation.cached_query_count`<br>`IGAUGE`, штуки | Размер кеша подготовленных запросов.
+
+[*monium-folder-project]: Для каждого каталога Yandex Cloud автоматически создается проект Monium с идентификатором `folder__<идентификатор_каталога>`. По умолчанию выбран проект текущего каталога. [Идентификатор каталога](../resource-manager/operations/folder/get-id.md) можно скопировать в консоли управления или получить с помощью CLI.
 
 #### Полезные ссылки {#see-also}
 

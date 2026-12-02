@@ -1,16 +1,16 @@
 title: Yandex Cloud CDN
 description:
   - >-
-    {{ cdn-full-name }} enables you to deliver content to end users over a
-    content delivery network (CDN).
+    {{ cdn-full-name }} enables you to set up content delivery to your end users
+    over a content delivery network (CDN).
   - >-
-    Caching on CDN servers reduces the load on data origins and speeds up
-    content delivery.
+    Caching on CDN servers reduces the load on origins and speeds up content
+    delivery.
 meta:
   title: Yandex Cloud CDN
   description: >-
-    {{ cdn-full-name }} enables you to set up content delivery to your end users
-    over a content delivery network (CDN).
+    {{ cdn-full-name }} allows you to set up content delivery to your end users
+    via a content delivery network (CDN).
   keywords:
     - keyword: cdn
     - keyword: yandex cdn
@@ -31,9 +31,9 @@ blocks:
   - type: card-layout-block
     title: Yandex Cloud CDN
     description: >-
-      Yandex Cloud CDN enables you to deliver content to end users over a
-      content delivery network (CDN). Caching on CDN servers reduces the load on
-      data origins and speeds up content delivery.
+      Yandex Cloud CDN enables you to set up content delivery to your end users
+      over a content delivery network (CDN). Caching on CDN servers reduces the
+      load on origins and speeds up content delivery.
     colSizes:
       all: 12
       sm: 6
@@ -42,7 +42,7 @@ blocks:
     children:
       - type: basic-card
         title: Getting started
-        text: Start delivering content over a CDN
+        text: Get started with content delivery over a CDN
         gravityIcon:
           name: Rocket
           color: text-color
@@ -53,7 +53,7 @@ blocks:
         size: s
       - type: basic-card
         title: Step-by-step guides
-        text: Follow guides to perform routine operations
+        text: Follow our guides for routine operations
         gravityIcon:
           name: ListOl
           color: text-color
@@ -64,7 +64,7 @@ blocks:
         size: s
       - type: basic-card
         title: Concepts
-        text: Learn how a CDN works and explore core service concepts
+        text: Learn how a CDN works and explore core Cloud CDN concepts
         gravityIcon:
           name: Bookmark
           color: text-color
@@ -75,7 +75,7 @@ blocks:
         size: s
       - type: basic-card
         title: Tutorials
-        text: Use the service to address common tasks
+        text: Solve standard tasks using the service
         gravityIcon:
           name: Book
           color: text-color
@@ -86,7 +86,7 @@ blocks:
         size: s
       - type: basic-card
         title: Quotas and limits
-        text: Technical and organizational limitations of the service
+        text: Technical and organizational limitations
         gravityIcon:
           name: Sliders
           color: text-color
@@ -97,7 +97,7 @@ blocks:
         size: s
       - type: basic-card
         title: Access management
-        text: Configure access permissions for the service
+        text: Configure access permissions to use this service
         gravityIcon:
           name: PersonsLock
           color: text-color
@@ -118,19 +118,19 @@ blocks:
         animated: false
         size: s
       - type: basic-card
-        title: Changelog
-        text: Updates to the service
+        title: Release notes
+        text: Releases and updates
         gravityIcon:
           name: Timeline
           color: text-color
-        urlTitle: Changelog
+        urlTitle: Release notes
         url: release-notes
         centered: true
         animated: false
         size: s
       - type: basic-card
         title: FAQ
-        text: Answers to common questions and troubleshooting tips
+        text: Answers to frequently asked questions and solutions to issues
         gravityIcon:
           name: CircleQuestion
           color: text-color
@@ -141,7 +141,7 @@ blocks:
         size: s
       - type: basic-card
         title: CLI reference
-        text: Manage service resources from the command line
+        text: Manage the service resources from the command line
         gravityIcon:
           name: Terminal
           color: text-color
@@ -208,9 +208,9 @@ blocks:
           name: FileCheck
           color: text-color
         text: >
-          * [Service level for Yandex Cloud
-          CDN](https://yandex.ru/legal/cloud_sla_cdn)
+          * [Yandex Cloud CDN Service
+          Level](https://yandex.ru/legal/cloud_sla_cdn)
 
 
-          * [Service level for Yandex Cloud](https://yandex.ru/legal/cloud_sla)
+          * [Yandex Cloud Service Level](https://yandex.ru/legal/cloud_sla)
 links: []

@@ -20,7 +20,7 @@ We recommend these services for production loads in zones where managed {{ yande
 
 To deploy a minimal cluster, you will need:
 
-* One bastion host on Ubuntu 22.04 or higher. This host is used to run `sladm`, gets access to the cluster, and give nodes access to the internet.
+* One bastion host on Ubuntu 22.04 or higher. `sladm` runs on it, and access to the cluster is performed there. To provide the nodes with internet access, the example below uses a {{ yandex-cloud }} NAT gateway.
 * At least three VMs for your future {{ stackland-name }} cluster. All the VMs must reside in the same cloud network and the same subnet.
 * Custom disk image created from a {{ stackland-name }} raw image.
 * On each VM: one boot disk created from the custom image and one separate data disk.
@@ -28,24 +28,46 @@ To deploy a minimal cluster, you will need:
 
 See the recommended resources for cluster nodes in the [Infrastructure](../quickstart.md#infrastructure) section.
 
+In the CLI example below, three nodes use a total of 96 vCPUs, 192 GB of memory, and 2850 GB of `network-ssd` disks. The bastion host requires an additional 2 vCPUs, 4 GB of memory, and a 20 GB disk. Before creating the virtual machines, check the folder quotas, primarily the quota for `network-ssd` disks.
+
 {% note info "Note" %}
 
 Links to release artifacts use the `$VERSION` variable. Replace it with current {{ stackland-name }} version.
 
 {% endnote %}
 
-The CLI examples below use variables. Before you run the commands, set them to the following:
+Run the `yc` commands on the workstation, and the `sladm` and `kubectl` commands, on the bastion host. To work with the bastion, use a separate terminal with an SSH session.
+
+On your workstation, [install and initialize the CLI for {{ yandex-cloud }}](https://yandex.cloud/ru/docs/cli/quickstart#install).
+
+The default option in use is the folder specified in the active CLI profile. To change the default folder, run this command:
+
+```bash
+yc config set folder-id <folder_ID>
+```
+
+Alternatively, for any command, you can specify a different folder using the `--folder-name` or `--folder-id` parameters.
+
+If you access a resource by name, the search is performed in the default folder. If you access a resource by ID, the search is performed across all folders, subject to access rights.
+
+Also install `jq` on the workstation.
+
+The CLI examples below use variables. On your workstation, set their values:
 
 ```bash
 export VERSION={{ version }}
+export IMAGE_NAME="stackland-${VERSION//./-}"
 export ZONE=ru-central1-d
 export NETWORK_NAME=stackland-network
 export SUBNET_NAME=stackland-subnet
 export SUBNET_CIDR=10.130.0.0/24
+export NAT_GATEWAY_NAME=stackland-nat
+export ROUTE_TABLE_NAME=stackland-routes
 export SECURITY_GROUP_NAME=stackland-sg
 export DNS_ZONE_NAME=stackland-internal
 export BASE_DOMAIN=stackland.internal
 export CLUSTER_NAME=main
+export BASTION_NAME=stackland-bastion
 ```
 
 ## Get a cloud network ready {#prepare-network}
@@ -57,9 +79,7 @@ Proceed with the following requirements in mind:
 * All cluster VMs must reside in the same subnet. This facilitates the operation of {{ network-load-balancer-name }} and the target group.
 * Cluster VMs must have stable internal IP addresses.
 * The bastion host must have internet access and network access to cluster VMs.
-* Custer nodes must have internet access via the bastion host, NAT, or another network mechanism in your infrastructure.
-
-Create a DNS zone for the new cluster. The examples below use the `stackland.internal` domain.
+* The cluster nodes must have internet access through a NAT gateway or another network mechanism in your infrastructure.
 
 If using the CLI, run these commands:
 
@@ -73,7 +93,26 @@ yc vpc subnet create \
   --network-name $NETWORK_NAME
 
 NETWORK_ID=$(yc vpc network get $NETWORK_NAME --format json | jq -r '.id')
+```
 
+To provide the nodes with internet access through a NAT gateway, create a gateway and route table and associate the route table with the subnet:
+
+```bash
+yc vpc gateway create --name $NAT_GATEWAY_NAME
+
+GATEWAY_ID=$(yc vpc gateway get $NAT_GATEWAY_NAME --format json | jq -r '.id')
+
+yc vpc route-table create \
+  --name $ROUTE_TABLE_NAME \
+  --network-name $NETWORK_NAME \
+  --route destination=0.0.0.0/0,gateway-id=$GATEWAY_ID
+
+yc vpc subnet update $SUBNET_NAME --route-table-name $ROUTE_TABLE_NAME
+```
+
+To ensure addressing within the cluster, create a private DNS zone. The examples below use the `stackland.internal` domain:
+
+```bash
 yc dns zone create \
   --name $DNS_ZONE_NAME \
   --zone $BASE_DOMAIN. \
@@ -91,13 +130,15 @@ yc vpc security-group create \
 SECURITY_GROUP_ID=$(yc vpc security-group get $SECURITY_GROUP_NAME --format json | jq -r '.id')
 
 yc vpc security-group update-rules $SECURITY_GROUP_ID \
-  --add-rule "direction=ingress,protocol=any,predefined=self_security_group" \
+  --add-rule "direction=ingress,protocol=any,port=any,predefined=self_security_group" \
   --add-rule "direction=ingress,protocol=tcp,port=22,v4-cidrs=<admin_ip_address>/32" \
   --add-rule "direction=ingress,protocol=tcp,from-port=30000,to-port=32767,v4-cidrs=0.0.0.0/0" \
-  --add-rule "direction=egress,protocol=any,v4-cidrs=0.0.0.0/0"
+  --add-rule "direction=egress,protocol=any,port=any,v4-cidrs=0.0.0.0/0"
 ```
 
 The `30000-32767` range rule is required for {{ network-load-balancer-name }} to access the NodePort ports of the system ingress. The example gives the standard NodePort range in Kubernetes. If you have another range set in your configuration, specify it in the security group rule. For production benches, limit the traffic source in this rule according to your organization’s network policy.
+
+In the rules with `protocol=any`, specify `port=any`: without the port field, the `yc vpc security-group update-rules` command returns the `for rule spec port or [from/to]-port fields is required` error. If the administrator's external IP changes, update the SSH rule with its new address: `/32`.
 
 ## Prepare a service account {#service-account}
 
@@ -106,13 +147,13 @@ Create a service account to be associated with your cluster VMs. Assign the foll
 * `load-balancer.admin`: To create and delete network load balancers and target groups.
 * `vpc.user`: To work with cloud network resources.
 
-Run the following commands:
+Run the following commands. Get the folder ID for assigning roles from the created service account. This way, the roles will be assigned in the same folder, even if you specified `--folder-id` or `--folder-name` during creation:
 
 ```bash
 yc iam service-account create --name stackland-yc-lb
 
 SA_ID=$(yc iam service-account get stackland-yc-lb --format json | jq -r '.id')
-FOLDER_ID=$(yc config get folder-id)
+FOLDER_ID=$(yc iam service-account get "$SA_ID" --format json | jq -r '.folder_id')
 
 yc resource-manager folder add-access-binding "$FOLDER_ID" \
   --role load-balancer.admin \
@@ -137,7 +178,7 @@ If using the CLI, run this command:
 
 ```bash
 yc compute image create \
-  --name stackland-$VERSION \
+  --name "$IMAGE_NAME" \
   --source-uri https://storage.yandexcloud.net/stackland-public/stackland/$VERSION/images/stackland-amd64-$VERSION.raw \
   --os-type linux \
   --min-disk-size 150GB
@@ -149,6 +190,38 @@ Wait for the image to change its status to `READY`.
 
 Create a VM on Ubuntu 22.04 or higher in the same subnet where the cluster nodes will reside.
 
+An example for Ubuntu 24.04 with a public IP address and the administrator's SSH key:
+
+```bash
+yc compute instance create \
+  --name $BASTION_NAME \
+  --zone $ZONE \
+  --platform standard-v3 \
+  --cores 2 \
+  --memory 4GB \
+  --create-boot-disk name=$BASTION_NAME-boot,image-folder-id=standard-images,image-family=ubuntu-2404-lts,type=network-ssd,size=20,auto-delete=true \
+  --network-interface subnet-name=$SUBNET_NAME,ipv4-address=10.130.0.10,nat-ip-version=ipv4,security-group-ids=$SECURITY_GROUP_ID \
+  --ssh-key "$HOME/.ssh/id_ed25519.pub"
+
+BASTION_IP=$(yc compute instance get $BASTION_NAME --format json | jq -r '.network_interfaces[0].primary_v4_address.one_to_one_nat.address')
+printf '%s\n' "$BASTION_IP"
+```
+
+If your public SSH key is in a different file, change the path in the `--ssh-key` parameter. Wait for the initial Ubuntu setup to complete before installing the utilities.
+
+In a separate terminal on the workstation, connect to the bastion host, replacing `<bastion_ip>` with the address you got:
+
+```bash
+ssh "yc-user@<bastion_ip>"
+```
+
+Workstation variables are not provided to the SSH session automatically. On the bastion host, set the same {{ stackland-name }} version and the same cluster domain:
+
+```bash
+export VERSION={{ version }}
+export BASE_DOMAIN=stackland.internal
+```
+
 Install the required utilities on the bastion host:
 
 ```bash
@@ -156,25 +229,31 @@ sudo apt update
 sudo apt install unzip jq curl wget -y
 ```
 
-Install `kubectl` to be able to check cluster health status after installation. Here is an example:
+Install `kubectl` to be able to check cluster health status after installation. For release `{{ version }}`, use `{{ kubernetes-version }}`, the Kubernetes version in this release. According to the [Kubernetes compatibility rules](https://kubernetes.io/releases/version-skew-policy/), the `kubectl` version may differ from the API server version by no more than one minor release.
 
 ```bash
-curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
+KUBECTL_VERSION="{{ kubernetes-version }}"
+curl -fsSLO "https://dl.k8s.io/release/$KUBECTL_VERSION/bin/linux/amd64/kubectl"
+curl -fsSLO "https://dl.k8s.io/release/$KUBECTL_VERSION/bin/linux/amd64/kubectl.sha256"
+echo "$(cat kubectl.sha256)  kubectl" | sha256sum --check
+```
+
+Only after the checksum is successfully verified, install the binary file:
+
+```bash
 chmod +x kubectl
 sudo mv kubectl /usr/local/bin/
 ```
 
-Install and configure the [CLI for {{ yandex-cloud }}](https://yandex.cloud/ru/docs/cli/quickstart).
-
-If cluster nodes access the internet via the bastion host, enable IPv4 routing and NAT. For a NAT configuration example, see [Installing {{ stackland-name }} on {{ baremetal-full-name }}](install-on-yc-bms.md#net-settings).
+If, instead of a NAT gateway, the nodes access the internet through a bastion host, enable IPv4 routing and NAT on it, and point route `0.0.0.0/0` to its internal IP address. For a NAT configuration example, see [Installing {{ stackland-name }} on {{ baremetal-full-name }}](install-on-yc-bms.md#net-settings).
 
 ## Create cluster VMs {#create-vms}
 
-Create at least three VMs for your {{ stackland-name }} cluster.
+Return to the workstation terminal with the configured CLI for {{ yandex-cloud }}. Create at least three VMs for your {{ stackland-name }} cluster.
 
 For each one, configure the following settings:
 
-* Boot disk: From the `stackland-$VERSION` custom image.
+* Boot disk: From the `$IMAGE_NAME` custom image.
 * Additional data disk: At least the [minimum required](../quickstart.md#infrastructure) size.
 * Service account: Service account you created earlier.
 * Subnet: Same subnet the bastion host is in.
@@ -210,7 +289,7 @@ yc compute instance create \
   --memory 64GB \
   --core-fraction 100 \
   --labels cluster-name=$CLUSTER_NAME \
-  --create-boot-disk name=node1-boot,image-name=stackland-$VERSION,type=network-ssd,size=150,auto-delete=true \
+  --create-boot-disk name=node1-boot,image-name=$IMAGE_NAME,type=network-ssd,size=150,auto-delete=true \
   --create-disk name=node1-data,type=network-ssd,size=800,device-name=data,auto-delete=true \
   --network-interface subnet-name=$SUBNET_NAME,ipv4-address=10.130.0.11,security-group-ids=$SECURITY_GROUP_ID \
   --service-account-name stackland-yc-lb
@@ -226,9 +305,20 @@ Once the VMs are created, write down the following for each node:
 * Boot disk name within the guest OS. Usually the name is `/dev/vda`, but you should check the value for your configuration.
 * Data disk name within the guest OS. Usually the name is `/dev/vdb` if there is one additional disk connected to the VM.
 
+You can get the IP and MAC addresses of the network interfaces can via the CLI:
+
+```bash
+for node in node1 node2 node3; do
+  yc compute instance get "$node" --format json |
+    jq -r --arg node "$node" '.network_interfaces[] | [$node, .primary_v4_address.address, .mac_address] | @tsv'
+done
+```
+
+Transfer the MAC addresses you got to `StacklandHostsList`. The values in the example configuration are only a demo.
+
 ## Configure DNS {#dns}
 
-Configure DNS records for the cluster domain.
+On your workstation, configure DNS records for the cluster domain.
 
 For cluster nodes, create A records pointing to the internal IP addresses of your VMs:
 
@@ -263,14 +353,7 @@ yc dns zone add-records $DNS_ZONE_NAME \
   --record "api.sys 300 A 10.130.0.13"
 ```
 
-After the installation, get the external IP address of your {{ network-load-balancer-name }} and add a wildcard record:
-
-```bash
-INGRESS_IP=$(kubectl get svc -n stackland-ingress ingress-controller -o jsonpath='{.status.loadBalancer.ingress[0].ip}')
-
-yc dns zone add-records $DNS_ZONE_NAME \
-  --record "*.sys 300 A $INGRESS_IP"
-```
+After installation, get the {{ network-load-balancer-name }} external IP address on the bastion host and add a wildcard record from the workstation, as described in the [Check the installation](#check-installation) section.
 
 ## Prepare the {{ stackland-name }} configuration {#prepare-config}
 
@@ -323,8 +406,13 @@ spec:
       resolvers:
         - 10.130.0.2
       timeservers:
-        - 10.130.0.2
+        - 0.ru.pool.ntp.org
+        - ntp0.NL.net
 ```
+
+In the subnet `10.130.0.0/24`, the cloud [DNS resolver](https://yandex.cloud/en/docs/dns/concepts/dns-resolver) is available at address `10.130.0.2`. If you use a different subnet, specify its DNS resolver address in `resolvers`. It must resolve names in the created private DNS zone.
+
+For time synchronization, the example uses public NTP servers from the [{{ yandex-cloud }}recommended list](https://yandex.cloud/en/docs/compute/tutorials/ntp). Ensure that the nodes have access to them over UDP/123 through the NAT gateway. If you use your own NTP servers, specify their addresses in `timeservers`.
 
 In {{ compute-name }}, VM network disks are displayed as VirtIO devices. {{ stackland-name }} treats such disks as the `stackland-other` storage class; therefore, specify `defaultStorageClass: stackland-other` for this scenario.
 
@@ -384,7 +472,7 @@ chmod +x sladm
 
 ## Prepare secrets {#prepare-secrets}
 
-Generate a `StacklandSecretsConfig` resource:
+Place the license key file on the bastion host in the `sladm` working directory under the `key.json` name. On the bastion host, generate the `StacklandSecretsConfig` resource:
 
 ```bash
 ./sladm secrets add --out config/secrets.yaml --license-key key.json
@@ -394,7 +482,7 @@ Where `key.json` is the file with the {{ stackland-name }} license key.
 
 ## Install the cluster {#install}
 
-Prior to installing, check the configuration:
+Prior to installing, check the configuration on the bastion host:
 
 ```bash
 ./sladm validate --config config/
@@ -403,6 +491,7 @@ Prior to installing, check the configuration:
 Run the installation:
 
 ```bash
+set -o pipefail
 ./sladm install --config config/ --installation-timeout 2h 2>&1 | tee install-$(date +%y%m%d-%H%M).log
 ```
 
@@ -486,26 +575,24 @@ export KUBECONFIG=./_out/kubeconfig
 
    ```bash
    kubectl get ingress -A
-   kubectl get svc -n stackland-ingress ingress-controller -o wide
+   kubectl get svc -n stackland-ingress envoy -o wide
    ```
 
    In the `ADDRESS` field, ingress resources must have the {{ network-load-balancer-name }} external IP address specified.
 
-Make sure that system endpoints are available:
-
-* `https://console.sys.$baseDomain`: Cluster management console.
-* `https://dashboard.sys.$baseDomain`: Cluster dashboard.
-* `https://grafana.sys.$baseDomain`: Cluster charts in Grafana.
-* `https://prometheus.sys.$baseDomain`: Cluster metrics in Prometheus.
-* `https://alertmanager.sys.$baseDomain`: Cluster alerts in Alertmanager.
-
 If the `*.sys.$baseDomain` wildcard record does not point at the {{ network-load-balancer-name }} address yet, get the address of the load balancer you created and update the DNS record.
 
-Here is an example:
+On the bastion host, get the balancer address:
 
 ```bash
-INGRESS_IP=$(kubectl get svc -n stackland-ingress ingress-controller -o jsonpath='{.status.loadBalancer.ingress[0].ip}')
+INGRESS_IP=$(kubectl get svc -n stackland-ingress envoy -o jsonpath='{.status.loadBalancer.ingress[0].ip}')
+printf '%s\n' "$INGRESS_IP"
+```
 
+On your workstation, set the `INGRESS_IP`, replacing `<balancer_ip>` with the output address, and create a DNS record:
+
+```bash
+export INGRESS_IP="<load_balancer_ip>"
 yc dns zone add-records $DNS_ZONE_NAME \
   --record "*.sys 300 A $INGRESS_IP"
 ```
@@ -516,13 +603,22 @@ If you are testing access from a workstation without using a public DNS zone, ad
 <load_balancer_ip> console.sys.stackland.internal auth.sys.stackland.internal kubeconfig.sys.stackland.internal grafana.sys.stackland.internal docs.sys.stackland.internal
 ```
 
+No public DNS zone is required for installation, since a private zone is already available within the connected cloud network. If your workstation is outside this network, use a VPN with access to private DNS or `hosts` records for the required names. You cannot specify wildcard records through `hosts`, which means you need to separately specify every endpoint to check.
+
+System HTTPS endpoints can use a certificate issued by {{ stackland-name }}'s internal certificate authority (CA). If your workstation does not trust this authority, the browser will show a warning, and `curl` will return a certificate verification error. For standard access, add the CA root certificate to your workstation's trust store, or configure a custom domain with a trusted certificate. The `-k` flag in the command below should be used solely to verify network connectivity.
+
 {% note info "Note" %}
 
 If you open the {{ network-load-balancer-name }} IP address directly in your browser, the ingress will return `default backend - 404`. This is the expected behavior: routing is done based on host name. Open the console at `https://console.sys.$baseDomain`.
 
 {% endnote %}
 
-Test access to the management console:
+Make sure that system endpoints are available:
+
+* `https://console.sys.$baseDomain`: Cluster management console.
+* `https://grafana.sys.$baseDomain`: Cluster charts in Grafana.
+
+Test access to the management console on your workstation:
 
 ```bash
 curl -I --max-time 10 -H "Host: console.sys.$BASE_DOMAIN" http://$INGRESS_IP
@@ -536,7 +632,7 @@ Expected result:
 * HTTP request returns a redirect to HTTPS.
 * HTTPS request returns a redirect to the login page or the login page itself with code `200`.
 
-Check the status of your load balancer’s target group:
+Check the status of your load balancer's target group on your workstation:
 
 ```bash
 yc load-balancer network-load-balancer list
@@ -550,7 +646,7 @@ All nodes should now turn `HEALTHY`.
 If the nodes remain `UNHEALTHY`, make sure the ingress NodePort is reachable from the bastion host:
 
 ```bash
-INGRESS_HTTP_NODEPORT=$(kubectl get svc -n stackland-ingress ingress-controller -o jsonpath='{.spec.ports[?(@.port==80)].nodePort}')
+INGRESS_HTTP_NODEPORT=$(kubectl get svc -n stackland-ingress envoy -o jsonpath='{.spec.ports[?(@.port==80)].nodePort}')
 
 for ip in <node_1_ip> <node_2_ip> <node_3_ip>; do
   timeout 3 bash -c "</dev/tcp/$ip/$INGRESS_HTTP_NODEPORT" && \
@@ -564,7 +660,7 @@ If the NodePort is reachable from the subnet, but the target group remains `UNHE
 * Security group rules for incoming traffic from {{ network-load-balancer-name }} to NodePorts of your nodes.
 * Network ACLs, routes, and NAT rules that can affect the return traffic from nodes to {{ network-load-balancer-name }} health checks.
 * That the internal IP addresses of all nodes are specified in the target group.
-* That the `stackland-ingress/ingress-controller` service uses the same NodePorts as {{ network-load-balancer-name }}.
+* That the `stackland-ingress/envoy` service uses the same NodePorts as {{ network-load-balancer-name }}.
 
 To additionally test the ingress from the subnet, run this command on the bastion host:
 
@@ -581,14 +677,14 @@ This section covers issues that are common when installing {{ stackland-name }} 
 
 ### `yandexcloud-lb` restarts with a metadata service error {#yandexcloud-lb-metadata}
 
-If the installation stops at the `load-balancer` or `ingress` component, check the pods of the load balancer component:
+If the installation stops at the `load-balancer` or `ingress` component, check the pods of the load balancer component on the bastion host:
 
 ```bash
 kubectl get pod -n stackland-load-balancer
 kubectl logs -n stackland-load-balancer deploy/yandexcloud-lb --tail=100
 ```
 
-If the logs contain the `failed to get cluster name from metadata: metadata service returned status 404` error, make sure all cluster VMs have the `cluster-name` label matching `metadata.name` in the `StacklandClusterConfig` resource:
+If the logs contain the `failed to get cluster name from metadata: metadata service returned status 404` error, on your workstation, make sure all cluster VMs have the `cluster-name` label matching `metadata.name` in the `StacklandClusterConfig` resource:
 
 ```bash
 yc compute instance add-labels node1 --labels cluster-name=$CLUSTER_NAME
@@ -596,7 +692,7 @@ yc compute instance add-labels node2 --labels cluster-name=$CLUSTER_NAME
 yc compute instance add-labels node3 --labels cluster-name=$CLUSTER_NAME
 ```
 
-Once the label is added, restart the `yandexcloud-lb` pod:
+Once the label is added, restart the `yandexcloud-lb` pod on the bastion host:
 
 ```bash
 kubectl delete pod -n stackland-load-balancer -l app.kubernetes.io/name=yandexcloud-lb
@@ -604,14 +700,18 @@ kubectl delete pod -n stackland-load-balancer -l app.kubernetes.io/name=yandexcl
 
 ### PVCs remain `Pending` {#pending-pvc}
 
-If the installation stops at the `iam`, `logging`, or `storage` component, and pod events contain the `did not have enough free storage` message, check the storage class and TopoLVM capacity:
+If the installation stops at the `iam`, `logging`, or `storage` component, and pod events contain the `did not have enough free storage` message, check the storage class and TopoLVM capacity on the bastion host:
 
 ```bash
-kubectl get nodes -o custom-columns=NAME:.metadata.name,OTHER:.status.capacity.capacity\.topolvm\.io/stackland-other,SSD:.status.capacity.capacity\.topolvm\.io/stackland-ssd
+kubectl get nodes -o json | jq -r '.items[] | [
+  .metadata.name,
+  .metadata.annotations["capacity.topolvm.io/stackland-other"],
+  .metadata.annotations["capacity.topolvm.io/stackland-ssd"]
+] | @tsv'
 kubectl get pvc -A
 ```
 
-For {{ compute-name }} VMs, the capacity should be available at `capacity.topolvm.io/stackland-other`. The installation configuration must contain the following parameter:
+This command outputs the node name and free space for `stackland-other` and `stackland-ssd` storage class. TopoLVM stores these values in the node annotations. For {{ compute-name }} VMs, the capacity should be available at `capacity.topolvm.io/stackland-other`. The installation configuration must contain the following parameter:
 
 ```yaml
 storage:

@@ -14,6 +14,8 @@
     - `<your_API_key>`: Service account API key you created earlier.
     - `<project_name>`: Project name in `folder__<folder_ID>` format, e.g., `folder__b1g2e3abc4def5ghij6k`.
 
+    {% include [otlp-ipv4-ipv6](otlp-ipv4-ipv6.md) %}
+
     Learn more about special {{ monium-name }} headers [{#T}](../../monium/collector/otlp-protocol.md#headers).
 
 * Create an additional variable to capture the contents of prompts and model responses:

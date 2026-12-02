@@ -9,7 +9,7 @@
 - Консоль управления {#console}
 
   1. В [консоли управления](https://console.yandex.cloud) на панели сверху нажмите ![image](../../../_assets/console-icons/layout-side-content-left.svg) или ![image](../../../_assets/console-icons/chevron-down.svg) и выберите нужное облако.
-  1. В правом верхнем углу страницы нажмите значок ![horizontal-ellipsis](../../../_assets/console-icons/ellipsis.svg) и выберите **Редактировать**.
+  1. На панели сверху рядом нажмите ![horizontal-ellipsis](../../../_assets/console-icons/ellipsis.svg) и выберите **Редактировать**.
   1. В открывшемся окне введите новое имя облака. Требования к имени:
 
 	 * длина — от 3 до 63 символов;

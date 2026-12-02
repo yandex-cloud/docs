@@ -47,16 +47,12 @@ alternate:
 
   1. Optionally, enable **{{ ui-key.yacloud.smart-web-security.SecurityProfileForm.LoggingSection.loggingEnable_6eK2x }}** and configure logging:
 
-     1. In the **{{ ui-key.yacloud.smart-web-security.SecurityProfileForm.LoggingSection.outputTitle_tw1oT }}** field, select the logs to write: **{{ cloud-logging-name }}** and **{{ at-name }}**.
-     1. For {{ cloud-logging-name }}, select or create a {{ cloud-logging-name }} [log group](../../logging/migration-to-monium.md) to store your logs.
-     1. For logging, you can choose only those requests that triggered:
+     1. In the **{{ ui-key.yacloud.smart-web-security.SecurityProfileForm.LoggingSection.outputTitle_tw1oT }}** field, select **{{ monium-name }}** to write request and rule logs or **{{ at-name }}** for audit events. You can select both services.
+     1. Configure the log filters:
 
-        * `{{ ui-key.yacloud.smart-web-security.baseRulesTitle_xcJEe }}`.
-        * `{{ ui-key.yacloud.smart-web-security.overview.label_smart-protection-rule }}` rules.
-        * `{{ ui-key.yacloud.smart-web-security.overview.label_waf-rule }}` rules.
-        * `{{ ui-key.yacloud.smart-web-security.arlTitle_e3MD8 }}` rules.
-        * All selected rules applied the `{{ ui-key.yacloud.smart-web-security.SecurityProfileForm.LoggingSection.denyAndCaptchaTitle_tCthP }}` action (verdict).
-        * All selected rules applied the `{{ ui-key.yacloud.smart-web-security.SecurityProfileForm.LoggingSection.allowTitle_g6CLe }}` action (legitimate requests).
+        {% include [security-profile-logging-options](../../_includes/smartwebsecurity/security-profile-logging-options.md) %}
+
+     {{ monium-name }} logs are written to the `folder__<folder_id>` project for the folder with the profile. For {{ at-name }}, you need to set up a trail.
 
      For information on how to set up logging, see [{#T}](configure-logging.md).
 

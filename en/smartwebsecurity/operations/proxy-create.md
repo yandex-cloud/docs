@@ -32,10 +32,11 @@ You can add multiple proxy servers, for example, to separate the application's s
       1. Select an existing log group or [create a new one](../../logging/migration-to-monium.md).
       1. Optionally, to reduce the stored log data volume, add log discard rules:
 
-          1. Click **{{ ui-key.yacloud.smart-web-security.ProxyServerForm.add-rule_fnmLk }}**.
-          1. Select **HTTP codes** and, optionally, **HTTP code classes** to discard logs for.
-          1. Specify what percentage of logs to discard.
-          1. Add more rules to use different discard percentages for different HTTP codes.
+          1. Under **{{ ui-key.yacloud.smart-web-security.ProxyServerForm.discard-rules-title_xn6cP }}**, click **{{ ui-key.yacloud.smart-web-security.ProxyServerForm.add-rule_fnmLk }}**.
+          1. Select **HTTP codes** or **HTTP code classes** for which you want to reduce log entries.
+          1. Specify the **Dropped log ratio**: `0%` records all logs for the selected status codes, while `100%` drops all of them.
+
+          If you need different drop ratios for different HTTP status codes, add separate rules.
 
   1. Click **{{ ui-key.yacloud.smart-web-security.ProxyServerFormCreate.createServer_sycVk }}**.
 

@@ -1324,6 +1324,10 @@ items:
               Loading data from {{ ydb-name }} to {{ objstorage-name }} using {{
               data-transfer-name }}
             href: dataplatform/ydb-to-object-storage.md
+          - name: >-
+              Deploying a {{ ydb-short-name }} cluster in an external
+              infrastructure
+            href: dataplatform/deploy-ydb-cluster-on-premise.md
       - name: '{{ dns-full-name }}'
         items:
           - name: >-

@@ -41,11 +41,10 @@ alternate:
 * [{{ MY }}](../source/mysql.md)
 * [{{ MG }}](../source/mongodb.md)
 * [{{ KF }}](../source/kafka.md)
-* [{{ AB }}](../../../transfer-matrix.md#airbyte)
 * [{{ DS }}](../source/data-streams.md)
-* [Oracle](../source/oracle.md)
 * [{{ ydb-name }}](../source/ydb.md)
 * [{{ OS }}](../source/opensearch.md)
+* [{{ ES }}](../source/elasticsearch.md)
 
 Полный список поддерживаемых источников и приемников в {{ data-transfer-full-name }} читайте в разделе [Доступные трансферы](../../../transfer-matrix.md).
 

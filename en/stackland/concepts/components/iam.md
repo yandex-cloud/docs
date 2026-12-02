@@ -45,6 +45,16 @@ Service accounts are used for automation and cross-service communication:
 * Assigning roles to service accounts.
 * Integration with Kubernetes ServiceAccount.
 
+#### Federated credentials quota {#federated-credentials-quota}
+
+For application authentication via Workload Identity, `iam-operator` creates a separate federated credential in IAM for each Kubernetes ServiceAccount being synchronized. The credential links the IAM service account to the Kubernetes ServiceAccount within the cluster's shared federation.
+
+The `iam.saFederatedCredentials.count` quota of the `stackland` cloud in the built-in IAM is shared across all projects and namespaces of the cluster. It is consumed by both the user's ServiceAccounts and the platform components' ServiceAccounts synchronized by the operator.
+
+During IAM initialization, the operator sets this quota to `5,000,000` federated credentials instead of the standard IAM limit of 200. The setting is also applied to existing clusters when the operator is upgraded: bootstrap is re-executed when its version is increased. No separate configuration is required on the user's side. The other IAM quotas, including the limit on the number of service accounts, apply independently.
+
+If the quota was exhausted before the upgrade, after it is increased the operator will automatically retry synchronization of the previously unsynchronized ServiceAccounts. The retry interval on error is 30 seconds. After successful synchronization, the credential ID is stored in the `iam.stackland.yandex.cloud/federated-credential-id` annotation. The presence of the `iam.stackland.yandex.cloud/service-account-id` annotation does not in itself confirm that the credential was created.
+
 ### Backup and recovery {#backup-restore}
 
 {{ iam-name }} data is stored in YDB. Starting with {{ stackland-name }} 26.3, the cluster administrator can back up this database to the `tar.gz` local archive and restore it from the archive using scripts.

@@ -43,6 +43,7 @@ alternate:
 * [{#T}](web-sql-query.md)
 * [Saving table data locally and populating a table from a local machine](copy-write-data.md)
 * [Managing databases](databases.md)
+* [Data repacking](managed-pg_repack.md)
 
 ## {{ PG }} users {#users}
 

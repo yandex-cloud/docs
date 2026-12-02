@@ -1,6 +1,6 @@
 
 
-In this tutorial, you will install and configure [WordPress](https://wordpress.org/), a content management system equally suitable for personal blogs and large-scale media and commercial projects. You will deploy [{{ cloud-apps-name }}](../../cloud-apps/) on a virtual machine with all required resources autoconfigured, including a web server and [{{ postbox-name }}](../../postbox/) integration.
+In this tutorial, you will install and configure [WordPress](https://wordpress.org/), a content management system equally suitable for personal blogs and large-scale media and commercial projects. You will deploy [{{ cloud-apps-name }}](../../cloud-apps/) on a virtual machine with all required resources autoconfigured, including a local {{ MY }} database, a web server, an [{{ objstorage-full-name }}](../../storage/), and [{{ postbox-name }}](../../postbox/) integration.
 
 To install WordPress:
 
@@ -14,11 +14,9 @@ To install WordPress:
 
 If you no longer need the resources you created, [delete them](#clear-out).
 
-
 ## Get your cloud ready {#before-you-begin}
 
 {% include [before-you-begin](../../_tutorials/_tutorials_includes/before-you-begin.md) %}
-
 
 ### Required paid resources {#paid-resources}
 
@@ -26,9 +24,9 @@ The cost of support for the new infrastructure includes:
 
 * Fee for VM usage and data storage on disk (see [{{ compute-full-name }} pricing](../../compute/pricing.md)).
 * Fee for using a public DNS zone and public DNS requests (see [{{ dns-full-name }} pricing](../../dns/pricing.md)).
+* Fee for using a bucket to store media files (see [{{ objstorage-full-name }} pricing](../../storage/pricing.md)).
 * Fee for storage of and operations with secrets (see [{{ lockbox-full-name }} pricing](../../lockbox/pricing.md)).
 * Fee for outgoing emails (see [{{ postbox-full-name }} pricing](../../postbox/pricing.md)).
-
 
 ## Create a {{ vpc-short-name }} network and subnets {#create-network}
 
@@ -113,13 +111,11 @@ Create a [cloud network](../../vpc/concepts/network.md) with a [subnet](../../vp
 
 {% endlist %}
 
-
 ## Configure a DNS zone {#configure-dns}
 
 {% include [wordpress-configure-dns](../_tutorials_includes/wordpress/configure-dns.md) %}
 
 {% include [configure-dns](../_tutorials_includes/website/configure-dns.md) %}
-
 
 ## Create {{ lockbox-name }} secrets {#create-secret}
 
@@ -134,9 +130,15 @@ Create a [cloud network](../../vpc/concepts/network.md) with a [subnet](../../vp
   1. [Navigate]({{ link-console-main }}/link/lockbox) to **{{ ui-key.yacloud.iam.folder.dashboard.label_lockbox }}**.
   1. Click **{{ ui-key.yacloud.lockbox.SecretsPage.button_create-secret }}**.
   1. In the **{{ ui-key.yacloud.common.name }}** field, specify the secret name: `db-password-secret`.
-  1. In the **{{ ui-key.yacloud.lockbox.SecretInfoSection.title_secret-type }}** field, select `{{ ui-key.yacloud.lockbox.FormFields.title_secret-type-custom }}`.
-  1. In the **{{ ui-key.yacloud.lockbox.SecretVersionsList.label_key }}** field, enter `db_password`.
-  1. In the **{{ ui-key.yacloud.lockbox.SecretVersionsList.label_value }}** field, paste the {{ mmy-name }} database password.
+  1. Under **{{ ui-key.yacloud.lockbox.SecretInfoSection.title_secret-data-section }}**:
+  
+    1. In the **{{ ui-key.yacloud.lockbox.SecretInfoSection.title_secret-type }}** field, select `{{ ui-key.yacloud.lockbox.FormFields.title_secret-type-custom }}`.
+    1. In the **{{ ui-key.yacloud.lockbox.SecretVersionsList.label_key }}** field, enter `db_password`.
+    1. Under **{{ ui-key.yacloud.lockbox.SecretVersionsList.label_value }}**, select one of the options to add a {{ mmy-full-name }} database password:
+    
+       * **{{ ui-key.yacloud.lockbox.SecretVersionsInputs.value_payload-entry-value-type-text }}**: Paste the password into the input field.
+       * **{{ ui-key.yacloud.lockbox.SecretVersionsInputs.value_payload-entry-value-type-file }}**: Click **{{ ui-key.yacloud.lockbox.SecretVersionsInputs.button_choose-file }}** and upload a file with password.
+  
   1. Click **{{ ui-key.yacloud.common.create }}**.
 
   Repeat the steps to create two more secrets:
@@ -203,7 +205,6 @@ Creating secrets with the database root password or WordPress admin password is 
 
 {% endnote %}
 
-
 ## Install WordPress {#install-wordpress}
 
 Install [WordPress](/marketplace/products/yc/wordpress-app) using {{ cloud-apps-name }}:
@@ -238,13 +239,13 @@ Install [WordPress](/marketplace/products/yc/wordpress-app) using {{ cloud-apps-
       || **VPC subnet** | Yes | — | Subnet to deploy your VM in. ||
       || **Number of vCPUs** | — | `2` | Number of vCPUs. ||
       || **RAM in GB** | — | `2` | RAM in GB. ||
-      || **Guaranteed vCPU share** | — | `100` | Guaranteed vCPU share in %. Available values: 20%, 50%, or 100%. ||
+      || **Guaranteed vCPU share** | — | `100` | Guaranteed vCPU share in %. Valid values: 20%, 50%, or 100%. ||
       || **Public SSH key** | — | — | The key will be added to `authorized_keys` of the WordPress user.
       We recommend specifying a public SSH key to access the VM over SSH. You will need to [create](../../compute/operations/vm-connect/ssh.md#creating-ssh-keys) an SSH key pair by yourself. ||
       || **Disk type** | — | `network-ssd` | Type of disk to attach to the VM. ||
       || **Disk size in GB** | — | `20` | Size of disk to attach to the VM, in GB. ||
-      || **ID of the secret with the database password** | Yes | — | ID of the `db-password-secret` secret you created earlier to store the database password for accessing the {{ mmy-name }} cluster. ||
-      || **ID of the secret with the database root password** | Yes | — | ID of the `db-root-password-secret` secret you created earlier to store the password for accessing the {{ mmy-name }} cluster. ||
+      || **ID of the secret with the database password** | — | — | ID of the `db-password-secret` secret you created earlier to store the database password for accessing the {{ mmy-name }} cluster. If you do not specify a secret, it will be created automatically with a random password when installing the application. ||
+      || **ID of the secret with the database root password** | — | — | ID of the `db-root-password-secret` secret you created earlier to store the password for accessing the {{ mmy-name }} cluster. If you do not specify a secret, it will be created automatically with a random password when installing the application. ||
       |#
 
   1. Click **{{ ui-key.yacloud.cloud-apps.button_install }}**.
@@ -255,16 +256,13 @@ Install [WordPress](/marketplace/products/yc/wordpress-app) using {{ cloud-apps-
 
 {% include [note-auto-address](../_tutorials_includes/wordpress/note-auto-address.md) %}
 
-
 ## Configure WordPress {#configure-wordpress}
 
 {% include [configure-wordpress](../_tutorials_includes/wordpress/configure-wordpress.md) %}
 
-
 ## Check the result {#check-result}
 
 {% include [check-result](../_tutorials_includes/wordpress/check-result.md) %}
-
 
 ## How to delete the resources you created {#clear-out}
 

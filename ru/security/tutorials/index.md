@@ -48,6 +48,7 @@ alternate:
 * [{#T}](single-sign-on/saml-managed-gitlab.md)
 * [{#T}](single-sign-on/saml-opensearch.md)
 * [{#T}](single-sign-on/oidc-mws.md)
+* [{#T}](single-sign-on/saml-mws.md)
 * [{#T}](single-sign-on/saml-opensearch-self-managed.md)
 * OpenCode Console
     * [{#T}](single-sign-on/saml-opencode.md)
@@ -119,7 +120,6 @@ alternate:
     * [{#T}](audit-logs/export-logs-to-arcsight.md)
     * [{#T}](audit-logs/audit-trails-events-to-kuma/index.md)
 * [{#T}](audit-logs/vm-fluent-bit-logging.md)
-* [{#T}](audit-logs/logging.md)
 * [{#T}](audit-logs/coi-fluent-bit-logging.md)
 
 ## Защита приложений {#app-security}

@@ -31,7 +31,6 @@ alternate:
 
 ## ETL на Serverless {#etl}
 
-* [{#T}](logging.md)
 * [{#T}](data-transfer-direct-to-mch.md)
 * [{#T}](events-from-postbox-to-yds.md)
 * [{#T}](data-from-tracker.md)

@@ -92,7 +92,7 @@ The data writes are calculated in a similar way; the only difference is that the
 The SQS API (SQS over Topics) is used when accessing a topic via the interface compatible with Amazon Simple Queue Service (SQS). This interface does not support streaming read and write methods. Therefore, to transfer each data block, you need to call a separate unary method (request-response). The cost of calling these methods in RUs is calculated as explained below:
 
 1. Each SQS API method call costs you 2 RUs.
-1. Write (`SendMessage` and `SendMessageBatch`) and read (`ReceiveMessage`) methods also include additional charges based on the size of data blocks sent in a write request or returned by in a read call. The block sizes for reads and writes are different:
+1. Write (`SendMessage` and `SendMessageBatch`) and read (`ReceiveMessage`) methods also include additional charges based on the size of data blocks sent in a write request or returned in a read call. The block sizes for reads and writes are different:
 
     Type | Block size
     --- | ---
@@ -107,14 +107,14 @@ The SQS API (SQS over Topics) is used when accessing a topic via the interface c
 1. Calling the `SendMessage` SQS API method for a standard queue:
 
     1. The request sends a 10 KB batch of data containing two complete write blocks, 4 KB each.
-    1. The cost of the method call in RU is 2 RUs per call plus 2 RUs for two complete data blocks sent, which equals 4 RUs.
+    1. The cost of the method call in RU is 2 RU per call plus 2 RUs for two complete data blocks sent, which equals 4 RUs.
 
 1. Calling the `ReceiveMessage` SQS API method for a FIFO queue:
 
     1. A 20 KB batch of data is received in response. The batch contains two complete read blocks, 8 KB each.
-    1. The cost of method call in RU is 2 RUs per call, plus 2 RUs for two complete data blocks received, plus 1 RU FIFO charge, which equals 5 RUs.
+    1. The cost of method call in RU is 2 RU per call, plus 2 RUs for two complete data blocks received, plus 1 RU FIFO charge, which equals 5 RUs.
 
 1. Calling the `DeleteMessage` SQS API method:
 
-    1. The cost of method call in RU is 2 RUs.
+    1. The cost of method call in RU is 2 RU.
 

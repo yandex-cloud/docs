@@ -2,6 +2,7 @@
 
 
 In this step-by-step tutorial, you will configure an [instance group](../../compute/concepts/instance-groups/index.md) and check how it operates when updating the configuration. Proceed as follows:
+
 1. [Get your cloud ready](#before-you-begin).
 1. [Set up your environment](#create-environment).
 1. [Create an instance group using a {{ coi }}](#create-vm-group).
@@ -17,7 +18,8 @@ If you no longer need the resources you created, [delete them](#clear-out).
 
 ### Required paid resources {#paid-resources}
 
-The support cost for a {{ yandex-cloud }} instance group includes fees for:
+The infrastructure support cost includes:
+
 * [Disks](../../compute/concepts/disk.md) and continuously running [VMs](../../compute/concepts/vm.md) as per [{{ compute-full-name }} pricing](../../compute/pricing.md).
 * Using a dynamic or static [public IP address](../../vpc/concepts/address.md) as per [{{ vpc-full-name }} pricing](../../vpc/pricing.md).
 
@@ -33,7 +35,7 @@ The support cost for a {{ yandex-cloud }} instance group includes fees for:
      1. [Navigate]({{ link-console-main }}/link/iam) to **{{ ui-key.yacloud.iam.folder.dashboard.label_iam }}**.
      1. Click **{{ ui-key.yacloud.iam.folder.service-accounts.button_add }}**.
      1. In the **{{ ui-key.yacloud.iam.folder.service-account.popup-robot_field_name }}** field, specify `for-load`.
-     1. Click ![](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.iam.folder.service-account.label_add-role }}**. To create, update, and delete VM instances in your group, as well as integrate the group with {{ network-load-balancer-name }}, assign the [compute.editor](../../compute/security/index.md#compute-editor) and [load-balancer.editor](../../network-load-balancer/security/index.md#load-balancer-editor) roles to the service account.
+     1. Click ![](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.iam.folder.service-account.label_add-role }}** and assign the [compute.editor](../../compute/security/index.md#compute-editor) and [load-balancer.editor](../../network-load-balancer/security/index.md#load-balancer-editor) roles.
      1. Click **{{ ui-key.yacloud.iam.folder.service-account.popup-robot_button_add }}**.
 
    - CLI {#cli}
@@ -63,20 +65,18 @@ The support cost for a {{ yandex-cloud }} instance group includes fees for:
           --subject serviceAccount:<service_account_ID>
         ```
 
-      1. Assign the `load-balancer.editor` role to the service account:
+     1. Assign the `load-balancer.editor` role to the service account:
 
-          ```bash
-          yc resource-manager folder add-access-binding <folder_ID> \
-            --role load-balancer.editor \
-            --subject serviceAccount:<service_account_ID>
-          ```
+        ```bash
+        yc resource-manager folder add-access-binding <folder_ID> \
+          --role load-balancer.editor \
+          --subject serviceAccount:<service_account_ID>
+        ```
 
    - API {#api}
 
-     1. Create a service account named `for-load`:
-         Use the [create](../../iam/api-ref/ServiceAccount/create.md) REST API method for the [ServiceAccount](../../iam/api-ref/ServiceAccount/index.md) resource or the [ServiceAccountService/Create](../../iam/api-ref/grpc/ServiceAccount/create.md) gRPC API call.
-     1. To create, update, and delete VM instances in your group, as well as integrate the group with {{ network-load-balancer-name }}, assign the [compute.editor](../../compute/security/index.md#compute-editor) and [load-balancer.editor](../../network-load-balancer/security/index.md#load-balancer-editor) roles to the service account:
-         Use the [setAccessBindings](../../resource-manager/api-ref/Folder/setAccessBindings.md) REST API method for the [Folder](../../resource-manager/api-ref/Folder/index.md) resource or the [FolderService/SetAccessBindings](../../resource-manager/api-ref/grpc/Folder/setAccessBindings.md) gRPC API call.
+     1. Create a service account named `for-load`. Use the [create](../../iam/api-ref/ServiceAccount/create.md) REST API method for the [ServiceAccount](../../iam/api-ref/ServiceAccount/index.md) resource or the [ServiceAccountService/Create](../../iam/api-ref/grpc/ServiceAccount/create.md) gRPC API call.
+     1. Assign the [compute.editor](../../compute/security/index.md#compute-editor) and [load-balancer.editor](../../network-load-balancer/security/index.md#load-balancer-editor) roles to the service account. Use the [setAccessBindings](../../resource-manager/api-ref/Folder/setAccessBindings.md) REST API method for the [Folder](../../resource-manager/api-ref/Folder/index.md) resource or the [FolderService/SetAccessBindings](../../resource-manager/api-ref/grpc/Folder/setAccessBindings.md) gRPC API call.
 
    {% endlist %}
 
@@ -110,10 +110,12 @@ The support cost for a {{ yandex-cloud }} instance group includes fees for:
         name: yc-auto-network
         ```
 
-     1. Create a subnet in the `{{ region-id }}-d` availability zone:
+        Save the network ID from the `id` field, since you will need it later.
+
+     1. Create a subnet in the `{{ region-id }}-d` zone, specifying your network ID:
 
         ```bash
-        yc vpc subnet create --network-id enpabce123hd******** --range 192.168.1.0/24 --zone {{ region-id }}-d
+        yc vpc subnet create --network-id <network_ID> --range 192.168.1.0/24 --zone {{ region-id }}-d
         ```
 
         Result:
@@ -131,7 +133,7 @@ The support cost for a {{ yandex-cloud }} instance group includes fees for:
      1. Create a subnet in the `{{ region-id }}-b` availability zone:
 
         ```bash
-        yc vpc subnet create --network-id enpabce123hd******** --range 192.168.2.0/24 --zone {{ region-id }}-b
+        yc vpc subnet create --network-id <network_ID> --range 192.168.2.0/24 --zone {{ region-id }}-b
         ```
 
         Result:
@@ -148,10 +150,8 @@ The support cost for a {{ yandex-cloud }} instance group includes fees for:
 
    - API {#api}
 
-     1. Create a network:
-         Use the [create](../../vpc/api-ref/Network/create.md) REST API method for the [Network](../../vpc/api-ref/Network/index.md) resource or the [NetworkService/Create](../../vpc/api-ref/grpc/Network/create.md) gRPC API call.
-     1. Create subnets in the `{{ region-id }}-d` and `{{ region-id }}-b` availability zones:
-         Use the [create](../../vpc/api-ref/Subnet/create.md) REST API method for the [Subnet](../../vpc/api-ref/Subnet/index.md) resource or the [SubnetService/Create](../../vpc/api-ref/grpc/Subnet/create.md) gRPC API call.
+     1. Create a network. Use the [create](../../vpc/api-ref/Network/create.md) REST API method for the [Network](../../vpc/api-ref/Network/index.md) resource or the [NetworkService/Create](../../vpc/api-ref/grpc/Network/create.md) gRPC API call.
+     1. Create subnets in the `{{ region-id }}-d` and `{{ region-id }}-b` availability zones. Use the [create](../../vpc/api-ref/Subnet/create.md) REST API method for the [Subnet](../../vpc/api-ref/Subnet/index.md) resource or the [SubnetService/Create](../../vpc/api-ref/grpc/Subnet/create.md) gRPC API call.
 
    {% endlist %}
 
@@ -181,7 +181,7 @@ The support cost for a {{ yandex-cloud }} instance group includes fees for:
         * Under **{{ ui-key.yacloud.compute.instances.create.section_storages }}**:
           * For the boot disk, specify `30 {{ ui-key.yacloud.common.units.label_gigabyte }}` for **{{ ui-key.yacloud.compute.disk-form.field_size }}**.
         * Under **{{ ui-key.yacloud.compute.instances.create.section_network }}**:
-          * In the **{{ ui-key.yacloud.compute.instances.create.field_instance-group-network }}** field, select `for-load`.
+          * In the **{{ ui-key.yacloud.compute.instances.create.field_instance-group-network }}** field, select `yc-auto-network`.
         * Under **{{ ui-key.yacloud.compute.instances.create.section_access }}**:
           * In the **{{ ui-key.yacloud.compute.instances.create.field_service-account }}** field, select `for-load`.
           * In the **{{ ui-key.yacloud.compute.instances.create.field_user }}** field, enter the name of the user to create on the VM.
@@ -249,8 +249,7 @@ The support cost for a {{ yandex-cloud }} instance group includes fees for:
 
    - API {#api}
 
-     1. Get the ID of the latest `container-optimized-image` version in the `standard-images` family:
-         Use the [getLatestByFamily](../../compute/api-ref/Image/getLatestByFamily.md) REST API method for the [Image](../../compute/api-ref/Image/index.md) resource or the [ImageService/GetLatestByFamily](../../compute/api-ref/grpc/Image/getLatestByFamily.md) gRPC API call.
+     1. Get the ID of the latest `container-optimized-image` version in the `standard-images` family. Use the [getLatestByFamily](../../compute/api-ref/Image/getLatestByFamily.md) REST API method for the [Image](../../compute/api-ref/Image/index.md) resource or the [ImageService/GetLatestByFamily](../../compute/api-ref/grpc/Image/getLatestByFamily.md) gRPC API call.
      1. Create an instance group based on this spec:
 
          {% include [updating-under-load-yaml-spec-init](../../_includes/instance-groups/updating-under-load-yaml-spec-init.md) %}
@@ -307,16 +306,15 @@ The support cost for a {{ yandex-cloud }} instance group includes fees for:
      1. Click **{{ ui-key.yacloud.load-balancer.network-load-balancer.button_create }}**.
      1. In the **{{ ui-key.yacloud.common.name }}** field, specify `load-generator`.
      1. In the **{{ ui-key.yacloud.load-balancer.network-load-balancer.form.label_address-type }}** field, select `{{ ui-key.yacloud.common.label_auto }}`.
-     1. Under **{{ ui-key.yacloud.load-balancer.network-load-balancer.form.section_listeners }}**, click **{{ ui-key.yacloud.load-balancer.network-load-balancer.form.label_add-listener }}**.
-     1. In the window that opens:
+     1. Under **{{ ui-key.yacloud.load-balancer.network-load-balancer.form.section_listeners }}**, click **{{ ui-key.yacloud.load-balancer.network-load-balancer.form.label_add-listener }}**. In the window that opens:
         * In the **{{ ui-key.yacloud.load-balancer.network-load-balancer.form.field_listener-name }}** field, specify `http`.
         * In the **{{ ui-key.yacloud.load-balancer.network-load-balancer.form.field_listener-port }}** field, enter `80`. The load balancer will listen for inbound traffic on this port.
         * In the **{{ ui-key.yacloud.load-balancer.network-load-balancer.form.field_listener-target-port }}** field, enter `80`. The load balancer will redirect traffic to this port.
         * Click **{{ ui-key.yacloud.common.add }}**.
      1. Under **{{ ui-key.yacloud.load-balancer.network-load-balancer.form.section_target-groups }}**, click **{{ ui-key.yacloud.load-balancer.network-load-balancer.form.label_add-target-group }}**.
-     1. In the **{{ ui-key.yacloud.load-balancer.network-load-balancer.form.label_target-group-id }}** list, select `load-generator`.
-     1. Under **{{ ui-key.yacloud.load-balancer.network-load-balancer.label_health-check }}**, click **{{ ui-key.yacloud.load-balancer.network-load-balancer.form.label_edit-health-check }}**:
-        * In the window that opens, specify `/hello` for **{{ ui-key.yacloud.load-balancer.network-load-balancer.label_health-check-path }}**. The load balancer will use this path to send health check requests to the target group VMs.
+     1. From the **{{ ui-key.yacloud.load-balancer.network-load-balancer.form.label_target-group-id }}** list, select `load-generator`.
+     1. Under **{{ ui-key.yacloud.load-balancer.network-load-balancer.label_health-check }}**, click **{{ ui-key.yacloud.load-balancer.network-load-balancer.form.label_edit-health-check }}**. In the window that opens:
+        * Specify **{{ ui-key.yacloud.load-balancer.network-load-balancer.label_health-check-path }}** `/hello`: the load balancer will use this path to send health check requests to the target group VMs.
         * Click **{{ ui-key.yacloud.common.apply }}**.
      1. Click **{{ ui-key.yacloud.common.create }}**.
 
@@ -499,7 +497,7 @@ The support cost for a {{ yandex-cloud }} instance group includes fees for:
      ...
      ```
   
-  1. To update the `load-generator` instance group based on the new spec, use the [updateFromYaml](../../compute/instancegroup/api-ref/InstanceGroup/updateFromYaml.md) REST API method for the [InstanceGroup](../../compute/instancegroup/api-ref/InstanceGroup/index.md) resource or the [InstanceGroupService/UpdateFromYaml](../../compute/instancegroup/api-ref/grpc/InstanceGroup/updateFromYaml.md) gRPC API call.
+  1. To update the `group-for-load` instance group based on the new spec, use the [updateFromYaml](../../compute/instancegroup/api-ref/InstanceGroup/updateFromYaml.md) REST API method for the [InstanceGroup](../../compute/instancegroup/api-ref/InstanceGroup/index.md) resource or the [InstanceGroupService/UpdateFromYaml](../../compute/instancegroup/api-ref/grpc/InstanceGroup/updateFromYaml.md) gRPC API call.
 
 {% endlist %}
 
@@ -522,58 +520,10 @@ If the result contains no error line, such as `Socket errors`, it means the syst
 
 ## How to delete the resources you created {#clear-out}
 
-To delete the created resources:
+To stop incurring charges for the resources you created, delete them in the following order:
 
-{% list tabs group=instructions %}
-
-- Management console {#console}
-
-   1. Delete the load balancer:
-      1. In the [management console]({{ link-console-main }}), select the folder where you created the load balancer.
-      1. [Navigate]({{ link-console-main }}/link/network-load-balancer) to **{{ ui-key.yacloud.iam.folder.dashboard.label_load-balancer }}**.
-      1. To the right of `load-generator`, click ![horizontal-ellipsis](../../_assets/console-icons/ellipsis.svg) and select **{{ ui-key.yacloud.common.remove }}**.
-      1. In the window that opens, click **{{ ui-key.yacloud.common.remove }}**.
-   1. Delete the instance group:
-      1. In the [management console]({{ link-console-main }}), select the folder where you created the instance group.
-      1. [Navigate]({{ link-console-main }}/link/compute) to **{{ ui-key.yacloud.iam.folder.dashboard.label_compute }}**.
-      1. In the left-hand panel, select ![](../../_assets/console-icons/layers-3-diagonal.svg) **{{ ui-key.yacloud.compute.instance-groups_hx3kX }}**.
-      1. To the right of `load-generator`, click ![horizontal-ellipsis](../../_assets/console-icons/ellipsis.svg) and select **{{ ui-key.yacloud.common.delete }}**.
-      1. In the window that opens, click **{{ ui-key.yacloud.compute.groups.popup-confirm_button_delete }}**.
-   1. Delete the service account:
-      1. In the [management console]({{ link-console-main }}), select the folder where you created the service account.
-      1. [Navigate]({{ link-console-main }}/link/iam) to **{{ ui-key.yacloud.iam.folder.dashboard.label_iam }}**.
-      1. In the left-hand panel, select ![FaceRobot](../../_assets/console-icons/face-robot.svg) **{{ ui-key.yacloud.iam.label_service-accounts }}**.
-      1. In the list that opens, click ![horizontal-ellipsis](../../_assets/console-icons/ellipsis.svg) next to `yc-auto-sa` and select **{{ ui-key.yacloud.iam.folder.service-accounts.button_action-delete }}**.
-      1. In the window that opens, click **{{ ui-key.yacloud.iam.folder.service-accounts.popup-confirm_button_delete }}**.
-   1. Delete the network and the subnets:
-      1. In the [management console]({{ link-console-main }}), select the folder where you created the network and the subnets.
-      1. [Navigate]({{ link-console-main }}/link/vpc) to **{{ ui-key.yacloud.iam.folder.dashboard.label_vpc }}**.
-      1. Select `yc-auto-network`.
-      1. Under **{{ ui-key.yacloud.vpc.network.overview.section_subnetworks }}**:
-         1. To the right of `yc-auto-subnet-1`, click ![horizontal-ellipsis](../../_assets/console-icons/ellipsis.svg) and select **{{ ui-key.yacloud.common.delete }}**.
-         1. In the window that opens, click **{{ ui-key.yacloud.common.delete }}**.
-         1. Delete `yc-auto-subnet-2` as well.
-      1. In the top-right corner, click **{{ ui-key.yacloud.common.delete }}**.
-
-- CLI {#cli}
-
-   Run these commands one by one:
-
-   ```bash
-   yc load-balancer network-load-balancer delete load-generator
-   yc compute instance-group delete load-generator
-   yc iam service-account delete yc-auto-sa
-   yc vpc subnet delete yc-auto-subnet-1
-   yc vpc subnet delete yc-auto-subnet-2
-   yc vpc network delete yc-auto-network
-   ```
-  
-- API {#api}
-
-  1. Delete the `load-generator` load balancer using the [delete](../../network-load-balancer/api-ref/NetworkLoadBalancer/delete.md) REST API method for the [NetworkLoadBalancer](../../network-load-balancer/api-ref/NetworkLoadBalancer/index.md) resource or the [NetworkLoadBalancerService/Delete](../../network-load-balancer/api-ref/grpc/NetworkLoadBalancer/delete.md) gRPC API call.
-  1. Delete the `load-generator` instance group using the [delete](../../compute/instancegroup/api-ref/InstanceGroup/delete.md) REST API method for the [InstanceGroup](../../compute/instancegroup/api-ref/InstanceGroup/index.md) resource or the [InstanceGroupService/Delete](../../compute/instancegroup/api-ref/grpc/InstanceGroup/delete.md) gRPC API call.
-  1. Delete the `yc-auto-sa` service account using the [delete](../../iam/api-ref/ServiceAccount/delete.md) REST API method for the [ServiceAccount](../../iam/api-ref/ServiceAccount/index.md) resource or the [ServiceAccountService/Delete](../../iam/api-ref/grpc/ServiceAccount/delete.md) gRPC API call.
-  1. Delete the `yc-auto-subnet-1` and `yc-auto-subnet-2` subnets using the [delete](../../vpc/api-ref/Subnet/delete.md) REST API method for the [Subnet](../../vpc/api-ref/Subnet/index.md) resource or the [SubnetService/Delete](../../vpc/api-ref/grpc/Subnet/delete.md) gRPC API call.
-  1. Delete the `yc-auto-network` network using the [delete](../../vpc/api-ref/Network/delete.md) REST API method for the [Network](../../vpc/api-ref/Network/index.md) resource or the [NetworkService/Delete](../../vpc/api-ref/grpc/Network/delete.md) gRPC API call.
-
-{% endlist %}
+1. [Delete](../../network-load-balancer/operations/load-balancer-delete.md) the `load-generator` network load balancer.
+1. [Delete](../../compute/operations/instance-groups/delete.md) the `group-for-load` VM group; this will also delete its VMs, disks, and load balancer target group.
+1. [Delete](../../iam/operations/sa/delete.md) the `for-load` service account.
+1. [Delete](../../vpc/operations/subnet-delete.md) the subnets created in `{{ region-id }}-d` and `{{ region-id }}-b`.
+1. [Delete](../../vpc/operations/network-delete.md) `yc-auto-network`.

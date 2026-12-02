@@ -102,7 +102,7 @@ _Роль_ — это набор привилегий.
 
 #### _metrics {#metrics}
 
-Пользователь для вычисления метрик, отправляемых в {{ monitoring-full-name }}.
+Пользователь для вычисления метрик, отправляемых в {{ monium-full-name }}.
 
 
 {% include [clickhouse-disclaimer](../../_includes/clickhouse-disclaimer.md) %}

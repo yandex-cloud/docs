@@ -12,10 +12,10 @@ By default, the server has a self-signed certificate. If you need to replace thi
 To create a user, log in to the admin panel:
 
 1. In your browser, open the URL in `https://<VM_public_IP_address>/admin/` format.
-1. Enter the `openvpn` username and password (see how to get the administrator password [here](#get-admin-password)).
-1. Read the license agreement of click **Agree**. This will open the OpenVPN Admin Web UI home page.
+1. Enter the username and password for the `openvpn` user. To get the admin password, refer to [this section](#get-admin-password).
+1. On your first sign-in, the initial setup wizard will open: **Welcome to OpenVPN Access Server** → **Define Global Access Rules** (full tunnel or specific resources) → **Connect Your Device** → **Waiting for your device to connect**. Complete or skip the wizard steps to go to the classic admin panel interface.
 1. Expand the **User management** tab and select **User permissions**.
-1. In the user list, enter a username for the new user in the **New Username** field, e.g., `test-user`.
+1. In the user list, enter a username for the new user in the **New Username** field, such as `test-user`.
 1. Click the pencil icon in the **More Settings** column and enter a password for the new user in the **Password** field.
 1. Click **Save settings**.
 1. Click **Update running server**.

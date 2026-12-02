@@ -11,8 +11,17 @@ You can only connect 1C:Enterprise to {{ pg.versions.console.str-1c }} clusters.
 
 Select your [host class](../../managed-postgresql/concepts/instance-types.md) based on the number of users in your 1C:Enterprise installation. The **s2.small** hosts can accommodate up to 50 users at a time. We recommend using the **s2.medium** class if 50 or more users are going to access the database. Choose the storage size based on your expected data scope and allow for possible growth in your data volumes.
 
+To create a {{ mpg-name }} cluster and connect it to «1C:Enterprise»:
 
-## Required paid resources {#paid-resources}
+1. [Create a {{ mpg-name }} cluster](#create-cluster).
+1. [Connect the database to 1C:Enterprise](#connect-to-1c).
+
+If you no longer need the resources you created, [delete them](#clear-out).
+
+
+## Getting started {#before-you-begin}
+
+### Required paid resources {#paid-resources}
 
 The support cost includes:
 
@@ -31,7 +40,7 @@ The support cost includes:
     * **{{ ui-key.yacloud.mdb.forms.base_field_environment }}**: `PRODUCTION`.
     * **{{ ui-key.yacloud.mdb.forms.base_field_version }}**: {{ PG }} version for 1C:Enterprise. The names of such versions end with `-1c`.
     * **{{ ui-key.yacloud.mdb.forms.section_resource }}**: `s2.small` or higher.
-    * **{{ ui-key.yacloud.mdb.forms.section_host }}**: Add at least two more hosts in different availability zones. This provides the fault tolerance of the cluster. The database is automatically replicated. For more information, see [{#T}](../../managed-postgresql/concepts/replication.md).
+    * **{{ ui-key.yacloud.mdb.forms.section_host }}**: Add at least two more hosts in different availability zones. This provides the fault tolerance of the cluster. The database is automatically replicated. For details, see [{#T}](../../managed-postgresql/concepts/replication.md).
 
 - {{ TF }} {#tf}
 

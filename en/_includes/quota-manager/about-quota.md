@@ -1,9 +1,8 @@
-There are quotas and resource usage limits in {{ yandex-cloud }}. {{ quota-manager-name }} allows you to manage quotas using different interfaces. Some services, e.g., {{ speechkit-name }}, are not available in {{ quota-manager-name }}.
+{{ quota-manager-name }} allows you to manage quotas of your {{ yandex-cloud }} services using different interfaces.
 
-**Quotas**: Resource usage limits in the cloud or organization. Quotas can be changed upon request. They help manage resource usage, avoid overspending, and plan budgets.
+_Quotas_ are resource usage limits you can change upon request. For example, they can limit the number of VMs, disk size, or API request rates.
 
-The key concepts in quota management are:
+Key quota metrics:
 
-* **Quota limit** or just **quota**: Current limit in place for a resource for a cloud or organization.
-
-* **Quota usage**: Amount of the actually used resource.
+* _Quota limit_ or just _quota_: Current limit in place for a resource.
+* _Quota usage_: Amount of the actually used resource.

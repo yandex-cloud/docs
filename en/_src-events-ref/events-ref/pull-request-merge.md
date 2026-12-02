@@ -30,6 +30,7 @@ required
 || [repository](#repository) | _object (Repository)_ ||
 || [pull_request](#pull-request) | _object (PullRequest)_ ||
 || `merge_hash` | _string (Merge hash of the pull request)_ ||
+|| [diff_stats](#diff-stats) | _object (DiffStats)_ ||
 |#
 
 ## header {#header}
@@ -346,6 +347,19 @@ Issues linked to this pull request. ||
 || `sha` | _string (commit SHA (hex))_ ||
 |#
 
+## diff_stats {#diff-stats}
+
+#|
+|| **Field** | **Description** ||
+|| `files_changed` | _string &lt;uint64&gt;_
+Changed tree entries; a recognized rename counts once. ||
+|| `lines_added` | _string &lt;uint64&gt;_
+Both line counts are omitted for the entire merge if any file diff reports
+binary content or cannot be counted completely. files_changed remains available. ||
+|| `lines_removed` | _string &lt;uint64&gt;_
+Present under the same conditions as lines_added. ||
+|#
+
 {% cut "Request samples" %}
 
 ```json
@@ -368,6 +382,9 @@ Issues linked to this pull request. ||
           "merge_hash": {
             "type": "string",
             "title": "Merge hash of the pull request"
+          },
+          "diff_stats": {
+            "$ref": "#/components/schemas/DiffStats"
           }
         },
         "title": "PullRequestMerge event - represents merge success of a pull request"
@@ -857,6 +874,26 @@ Issues linked to this pull request. ||
           "sha": {
             "type": "string",
             "title": "commit SHA (hex)"
+          }
+        }
+      },
+      "DiffStats": {
+        "type": "object",
+        "properties": {
+          "files_changed": {
+            "type": "string",
+            "format": "uint64",
+            "description": "Changed tree entries; a recognized rename counts once."
+          },
+          "lines_added": {
+            "type": "string",
+            "format": "uint64",
+            "description": "Both line counts are omitted for the entire merge if any file diff reports\nbinary content or cannot be counted completely. files_changed remains available."
+          },
+          "lines_removed": {
+            "type": "string",
+            "format": "uint64",
+            "description": "Present under the same conditions as lines_added."
           }
         }
       }

@@ -429,7 +429,11 @@ items:
       - name: Quotas and limits
         href: concepts/limits.md
   - name: Access management
-    href: security/index.md
+    items:
+      - name: Overview
+        href: security/index.md
+      - name: Application keys
+        href: security/application-keys.md
   - name: Pricing policy
     href: pricing.md
   - name: '{{ TF }} reference'

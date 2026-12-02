@@ -23,6 +23,8 @@ Here are some examples of metrics you can calculate based on logs:
 
 Address for logging via the API: `{{ api-host-monium }}:443`.
 
+{% include [otlp-ipv4-ipv6](../../_includes/monium/otlp-ipv4-ipv6.md) %}
+
 {% list tabs group=instructions %}
 
 - {{ monium-name }} UI {#console}
@@ -34,7 +36,7 @@ Address for logging via the API: `{{ api-host-monium }}:443`.
      * ![alt](../../_assets/console-icons/box.svg) **Delivery and storage** → **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.logs-metrics.title }}**.
   1. At the top right, click **Create**.
   1. Optionally, enter a name for the metric.
-  1. Enter the metric **ID** (metric name value). Usually, it is `name`, but you can also use another label, e.g., `sensor` or `signal`. This name is specified in the shard settings. For more information, see [{#T}](../concepts/querying.md).
+  1. Enter the metric **ID** (metric name value). Usually, it is `name`, but you can also use another label, e.g., `sensor` or `signal`. This name is specified in the shard settings. For details, see [{#T}](../concepts/querying.md).
   1. Under **{{ ui-key.yacloud_monitoring.logs-metrics.form.block.log-selector }}**, enter a query by selecting labels from the list or in text mode. Your query determines which log entries to use to calculate the metric.
   1. Under **Calculation rule**, specify:
      * **{{ ui-key.yacloud_monitoring.logs-metrics.form.row.aggregate-function-key-value }}**: `count`, `sum`, `min`, `max`, `avg`, `unique`, or `uniqueNewfound`.
@@ -47,7 +49,7 @@ Address for logging via the API: `{{ api-host-monium }}:443`.
 
   1. On the [{{ monium-name }}]({{ link-monium }}) home page, select **Overview** → **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.logs.title }}** on the left.
   1. Enter your query and click **{{ ui-key.yacloud_monitoring.querystring.action.execute-query }}**.
-  1. In the **Statistics** tab next to the chart, click **{{ ui-key.yacloud_monitoring.logs.logs-metrics.create }}**.
+  1. On the **Statistics** tab next to the chart, click **{{ ui-key.yacloud_monitoring.logs.logs-metrics.create }}**.
   1. Specify the metric parameters and, optionally, update your query.
   1. Click **Create**.
 
@@ -131,7 +133,7 @@ Once logs are selected using the selector, they are used to calculate a numeric 
 
 #|
 || **Function** | **Requires an attribute** | **Description** | **Example** ||
-|| `count` | No | Number of entries in the selection | Number of logs with a code error, e.g., when `message` contains `panic` ||
+|| `count` | None | Number of entries in the selection | Number of logs with a code error, e.g., when `message` contains `panic` ||
 || `min` | Yes | Minimum attribute value | Minimum `meta.cpu_limit` value ||
 || `max` | Yes | Maximum attribute value | Maximum `meta.memory_usage` value ||
 || `avg` | Yes | Average attribute value | Average `meta.event_duration` value ||
@@ -167,7 +169,7 @@ For example, when counting the number of entries per minute:
 
 ### Final metric (metric selector) {#metrics-selector}
 
-The selector must have the required labels, i.e., `project`, `cluster`, `service`, and the metric `ID` (the last one denoting the metric name in the project or specified shard). Usually, it is `name`, but you can also use `sensor`, `signal`, or any other label name. For more information, see [{#T}](../concepts/querying.md). Here is an example:
+The selector must have the required labels, i.e., `project`, `cluster`, `service`, and the metric `ID` (the last one denoting the metric name in the project or specified shard). Usually, it is `name`, but you can also use `sensor`, `signal`, or any other label name. For details, see [{#T}](../concepts/querying.md). Here is an example:
 
 `{project='shop', cluster='production', service='logging_aggregates', name='unique_users_5m'}`
 

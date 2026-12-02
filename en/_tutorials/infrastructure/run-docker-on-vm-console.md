@@ -96,7 +96,7 @@ Create a [service account](../../iam/concepts/users/service-accounts.md) and ass
       id: ajelabcde12f********
       folder_id: b0g12ga82bcv********
       created_at: "2020-11-30T14:32:18.900092Z"
-      name: myservice-acc
+      name: images-puller
       ```
 
   1. Assign the `{{ roles-cr-puller }}` role to the service account:
@@ -131,7 +131,7 @@ Create a VM with a public IP address and link the service account you created to
   1. Under **{{ ui-key.yacloud.k8s.node-groups.create.section_allocation-policy }}**, select the [availability zone](../../overview/concepts/geo-scope.md) to create your VM in. If you are not sure which availability zone you need, leave the default selection.
   1. Optionally, under **{{ ui-key.yacloud.compute.instances.create.section_storages }}**, specify the required boot [disk](../../compute/concepts/disk.md) [type](../../compute/concepts/disk.md#disks-types) and size.
 
-      To add a new secondary disk or connect an existing one, click **{{ ui-key.yacloud.common.add }}**.
+      To add a secondary disk or connect an existing one, click **{{ ui-key.yacloud.common.add }}**.
 
       You can also [create a VM from an existing disk](../../compute/operations/vm-create/create-from-disks.md).
 
@@ -194,8 +194,8 @@ Create a VM with a public IP address and link the service account you created to
         --zone {{ region-id }}-b \
         --network-interface subnet-name=default-{{ region-id }}-b,nat-ip-version=ipv4 \
         --create-boot-disk image-folder-id=standard-images,image-family=centos-7 \
-        --ssh-key ~/.ssh/id_ed25519.pub
-        --service-account-name service-acc
+        --ssh-key ~/.ssh/id_ed25519.pub \
+        --service-account-name images-puller
       ```
 
       Where:
@@ -207,7 +207,7 @@ Create a VM with a public IP address and link the service account you created to
       * `--zone`: Availability zone matching the selected subnet.
       * `subnet-name`: Name of the selected subnet.
       * `image-family`: [Image family](../../compute/concepts/image.md#family), e.g., `centos-7`. This option allows you to install the latest version of the operating system from the specified image family.
-      * Public IP. To create a VM without a public IP address, disable the `nat-ip-version=ipv4` option.
+      * `nat-ip-version`: IP address version. To create a VM without a public IP address, disable the `nat-ip-version=ipv4` option.
       * `--ssh-key`: Public SSH key path. The VM will automatically create a user named `yc-user` for this key.
       * `--service-account-name`: Name of the service account created in the previous step.
 
@@ -250,13 +250,13 @@ Create a VM with a public IP address and link the service account you created to
             "v4CidrBlocks": [
               "10.130.0.0/24"
             ],
-          "id": "b0c6n43ftldh********",
-          "folderId": "b1gvmob95yys********",
-          "createdAt": "2018-09-23T12:15:00Z",
-          "name": "default-{{ region-id }}-b",
-          "description": "Auto-created default subnet for zone {{ region-id }}-b",
-          "networkId": "enpe3m3faglu********",
-          "zoneId": "{{ region-id }}-b"
+            "id": "b0c6n43ftldh********",
+            "folderId": "b1gvmob95yys********",
+            "createdAt": "2018-09-23T12:15:00Z",
+            "name": "default-{{ region-id }}-b",
+            "description": "Auto-created default subnet for zone {{ region-id }}-b",
+            "networkId": "enpe3m3faglu********",
+            "zoneId": "{{ region-id }}-b"
         },
         ...
         ]}
@@ -303,15 +303,15 @@ Create a VM with a public IP address and link the service account you created to
       * `name`: Name the VM will get when created.
       * `zoneId`: Availability zone matching the selected subnet.
       * `platformId`: [Platform](../../compute/concepts/vm-platforms.md).
-      * `resourceSpec`: Resources available to the VM. The values must match the selected platform.
-      * `metadata`: In metadata, provide the public key for accessing the VM via SSH. For more information, see [{#T}](../../compute/concepts/vm-metadata.md).
+      * `resourcesSpec`: Resources available to the VM. The values must match the selected platform.
+      * `metadata`: In metadata, provide the public key for accessing the VM via SSH. For details, see [{#T}](../../compute/concepts/vm-metadata.md).
       * `bootDiskSpec`: Boot disk settings. Specify the selected image ID and disk size. The disk size must not be less than the minimum value specified in the image info.
       * `networkInterfaceSpecs`: Network settings:
 
         * `subnetId`: ID of the selected subnet.
         * `primaryV4AddressSpec`: IP address to assign to the VM. To add a [public IP address](../../vpc/concepts/address.md#public-addresses) to your VM, specify the following:
 
-            ```yaml
+            ```json
             "primaryV4AddressSpec": {
               "oneToOneNatSpec": {
                 "ipVersion": "IPV4"
@@ -336,7 +336,7 @@ Create a VM with a public IP address and link the service account you created to
 
 {% endlist %}
 
-After creating the VM, [build and upload the Docker image to {{ container-registry-name }}](#create-image). 
+After creating the VM, [build and upload the Docker image to {{ container-registry-name }}](#create-image).
 
 
 ## Build and push the Docker image to {{ container-registry-name }} {#create-image}

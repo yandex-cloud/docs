@@ -81,5 +81,4 @@ HTTP-роутеры поддерживают два типа маршрутов 
 * [Миграция сервисов с балансировщика NLB на L7-балансировщик ALB для подключения защиты Yandex Smart Web Security](../tutorials/migration-from-nlb-to-alb/index.md)
 * [Интеграция L7-балансировщика с Cloud CDN и Object Storage](../tutorials/cdn-storage-integration/index.md)
 * [Организация сине-зеленого и канареечного развертывания версий веб-сервиса](../tutorials/blue-green-canary-deployment.md)
-* [Запись логов балансировщика в PostgreSQL](../tutorials/logging.md)
 * [Создание L7-балансировщика Application Load Balancer с профилем безопасности Yandex Smart Web Security](../tutorials/balancer-with-sws-profile/index.md)

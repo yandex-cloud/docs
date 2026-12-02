@@ -126,7 +126,7 @@
 * Ускорены операции по изменению прав пользователей при большом количестве топиков.
 * Добавлена поддержка [настроек](concepts/settings-list.md#cluster-settings) `Message max bytes`, `Offsets retention minutes`, `Replica fetch max bytes` и `Ssl cipher suites`.
 * Добавлена возможность создания кластера на локальных дисках на платформе Intel Ice Lake.
-* Исправлен расчет метрики `kafka_group_topic_partition_lag`.  Подробнее в [справочнике метрик Yandex Monitoring](metrics.md). 
+* Исправлен расчет метрики `kafka_group_topic_partition_lag`.  Подробнее в [справочнике метрик](metrics.md). 
 * Новая версия Apache Kafka® 3.2 доступна в окружении `PRODUCTION`.
 
 ## II квартал 2022 {#q2-2022}

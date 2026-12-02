@@ -14,6 +14,4 @@
 
 Включает разрешения, предоставляемые ролью `smart-web-security.editor`.
 
-Чтобы включать или отключать [логирование](../../smartwebsecurity/concepts/logging.md) в профиле безопасности, дополнительно необходима роль `logging.writer` или выше на [лог-группу](../../logging/migration-to-monium.md), в которую передаются логи.
-
 Назначить роль `smart-web-security.admin` может пользователь с ролью `admin` в облаке.

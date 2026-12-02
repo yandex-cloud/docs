@@ -113,7 +113,7 @@ resource "yandex_vpc_subnet" "foo" {
     - `hours` (Number). The hour at which backup will be started.
     - `minutes` (Number). The minute at which backup will be started.
   - `mongocfg` [Block]. Configuration of the mongocfg service.
-    - `chaining_allowed` (Bool). Chained replication setting. For more information, see the [chainingAllowed](https://www.mongodb.com/docs/manual/reference/configuration-options/#mongodb-setting-chainingAllowed) description in the official documentation.
+    - `chaining_allowed` (Bool). Chained replication override. Set to `false` to disable chained replication. Leave it unset inside a configured `mongocfg` block to use the service default. For more information, see the [chainingAllowed](https://www.mongodb.com/docs/manual/reference/configuration-options/#mongodb-setting-chainingAllowed) description in the official documentation.
     - `audit_log` [Block]. A set of audit log settings (see the [auditLog](https://www.mongodb.com/docs/manual/reference/configuration-options/#auditlog-options) option). Available only in enterprise edition.
       - `filter` (String). Configuration of the audit log filter in JSON format. For more information see [auditLog.filter](https://www.mongodb.com/docs/manual/reference/configuration-options/#mongodb-setting-auditLog.filter) description in the official documentation. Available only in enterprise edition.
     - `net` [Block].  A set of network settings (see the [net](https://www.mongodb.com/docs/manual/reference/configuration-options/#net-options) option).
@@ -132,7 +132,7 @@ resource "yandex_vpc_subnet" "foo" {
         - `cache_size` (Number). Defines the maximum size of the internal cache that WiredTiger will use for all data in percents. For more information, see the [storage.wiredTiger.engineConfig.cacheSize](https://www.mongodb.com/docs/manual/reference/configuration-options/#mongodb-setting-storage.wiredTiger.engineConfig.cacheSizePct) description in the official documentation.
         - `cache_size_gb` (Number). Defines the maximum size of the internal cache that WiredTiger will use for all data. For more information, see the [storage.wiredTiger.engineConfig.cacheSizeGB](https://www.mongodb.com/docs/manual/reference/configuration-options/#mongodb-setting-storage.wiredTiger.engineConfig.cacheSizeGB) description in the official documentation.
   - `mongod` [Block]. Configuration of the mongod service.
-    - `chaining_allowed` (Bool). Chained replication setting. For more information, see the [chainingAllowed](https://www.mongodb.com/docs/manual/reference/configuration-options/#mongodb-setting-chainingAllowed) description in the official documentation.
+    - `chaining_allowed` (Bool). Chained replication override. Set to `false` to disable chained replication. Leave it unset inside a configured `mongod` block to use the service default. For more information, see the [chainingAllowed](https://www.mongodb.com/docs/manual/reference/configuration-options/#mongodb-setting-chainingAllowed) description in the official documentation.
     - `audit_log` [Block]. A set of audit log settings (see the [auditLog](https://www.mongodb.com/docs/manual/reference/configuration-options/#auditlog-options) option). Available only in enterprise edition.
       - `filter` (String). Configuration of the audit log filter in JSON format. For more information see [auditLog.filter](https://www.mongodb.com/docs/manual/reference/configuration-options/#mongodb-setting-auditLog.filter) description in the official documentation. Available only in enterprise edition.
       - `runtime_configuration` (Bool). Specifies if a node allows runtime configuration of audit filters and the auditAuthorizationSuccess variable. For more information see [auditLog.runtimeConfiguration](https://www.mongodb.com/docs/manual/reference/configuration-options/#mongodb-setting-auditLog.runtimeConfiguration) description in the official documentation. Available only in enterprise edition.
@@ -240,6 +240,13 @@ resource "yandex_vpc_subnet" "foo" {
   - `day` (String). Day of week for maintenance window if window type is weekly. Possible values: `MON`, `TUE`, `WED`, `THU`, `FRI`, `SAT`, `SUN`.
   - `hour` (Number). Hour of day in UTC time zone (1-24) for maintenance window if window type is weekly.
   - `type` (**Required**)(String). Type of maintenance window. Can be either `ANYTIME` or `WEEKLY`. A day and hour of window need to be specified with weekly window.
+- `maintenance_windows` [Block]. Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+  - `type` (**Required**)(String). ANYTIME permits maintenance at any time. WEEKLY requires at least one slot.
+  - `slot` [Block]. Non-overlapping weekly slots. At least one slot must allow temporary unavailability. Slot order is insignificant.
+    - `allow_temporary_unavailability` (Bool). Whether temporary unavailability is allowed during this maintenance slot. Must be true for at least one weekly slot.
+    - `day` (**Required**)(String). UTC weekday: MON, TUE, WED, THU, FRI, SAT or SUN.
+    - `duration` (**Required**)(String). Duration between 1h and 24h, with minute precision, for example 3h or 90m.
+    - `start_time` (**Required**)(String). Start time in UTC, in HH:MM:00 format (minute precision).
 - `resources` [Block]. (**DEPRECATED**, use `resources_*` instead) Resources allocated to hosts of the MongoDB cluster.
   - `disk_size` (**Required**)(Number). Volume of the storage available to a MongoDB host, in gigabytes.
   - `disk_type_id` (**Required**)(String). Type of the storage of MongoDB hosts. For more information see [the official documentation](https://yandex.cloud/docs/managed-clickhouse/concepts/storage).

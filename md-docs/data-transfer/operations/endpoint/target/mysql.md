@@ -36,7 +36,6 @@
 * [Airbyte®](../../../transfer-matrix.md#airbyte)
 * [YDS](../source/data-streams.md)
 * [Yandex Object Storage](../source/object-storage.md)
-* [Managed Service for YDB](../source/ydb.md)
 
 ## Подготовка базы данных приемника {#prepare}
 

@@ -32,6 +32,9 @@ spec:
         - cidr: 10.96.0.0/12                     # Required. Subnet from which the IP addresses of the cluster services are allocated.
       virtualIPs:
         api: 192.168.23.127                      # Optional, but highly recommended. Virtual IP address that is assigned to one of the healthy `control-plane` nodes and is transferred to another node if an issue occurs. Select any unoccupied IP address from the hostsNetwork range.
+#      cilium:
+#        socketLB:
+#          hostNamespaceOnly: true               # Optional. Enable if the cluster is to include nodes with gVisor or Kata so that sandboxed pods can access ClusterIP services. When enabled, the pods lose Cilium protection against CVE-2020-8554: do not allow tenants to create services with externalIPs. For info on how to enable or disable this option on a running cluster, see _Updating a cluster_ → _Configuring Cilium for gVisor and Kata_.
 
     storage:
       defaultStorageClass: "stackland-other"     # Required. Default storage class: "stackland-hdd", "stackland-ssd", "stackland-nvme", or "stackland-other". The specified storage class must have disks in it; otherwise, the cluster cannot be deployed.
@@ -71,11 +74,16 @@ spec:
       networkConfig:
         interfaces:                              # Network interface settings. You can skip this section for single-interface machines: the interface will be automatically named `eth0`.
           - macaddress: "f4:52:14:0b:10:a1"      # Required. MAC address of the network interface. It is used as the interface ID when running searches.
-            name: "eth0"                         # Required. Name (ID) ​​used to refer to the interface from the `addresses` section. It may not match the network interface name assigned by the Linux kernel (`eth0`, `eno1`, etc.)
+            name: "eth0.100"                     # Required. Logical name used to refer to the interface from the `addresses` and `routes` sections. It may not match the physical interface name assigned by the Linux kernel (`eth0`, `eno1`, etc.)
+            vlanId: 100                           # Optional. VLAN ID from 1 to 4094. If specified, addresses and routes are configured on the VLAN interface, and the physical interface is selected by macaddress.
         addresses:                               # Address settings. You can skip this section for machines with a single network interface: in this case, DHCP at `eth0` is implied.
-          - interface: "eth0"                    # Required. Name of one of the interfaces. It must match the one assigned in the interfaces section.
+          - interface: "eth0.100"                # Required. Logical name of one of the interfaces. It must match the name assigned in the `interfaces` section.
             ip: "192.168.23.2/24"                # Required. CIDR-formatted IPv4 address the host will be available at during and after installation.
 #           dhcp: true                           # Assign address to the interface via DHCP. Prioritized higher than ip: above.
+        routes:
+          - to: 0.0.0.0/0
+            via: "192.168.23.1"
+            iface: "eth0.100"                    # VLAN interface name. Overrides the default route for this host.
 ---
 #  Settings of the payload hosts
 apiVersion: stackland.yandex.cloud/v1alpha1

@@ -5,35 +5,37 @@
 
 To transfer data:
 
+1. [Get your cloud ready](#before-you-begin).
 1. [Prepare the source cluster](#prepare-source).
 1. [Prepare and activate the transfer](#prepare-transfer).
 1. [Test the transfer](#verify-transfer).
 
 If you no longer need the resources you created, [delete them](#clear-out).
 
+## Get your cloud ready {#before-you-begin}
 
-## Required paid resources {#paid-resources}
 
-* {{ mmy-name }} cluster: computing resources allocated to hosts, storage and backup size (see [{{ mmy-name }} pricing](../../managed-mysql/pricing.md)).
+### Required paid resources {#paid-resources}
+
+* {{ mmy-name }} cluster: host compute resources, storage and backup volume ([{{ mmy-name }} pricing](../../managed-mysql/pricing.md)).
 * Public IP addresses if public access is enabled for cluster hosts (see [{{ vpc-name }} pricing](../../vpc/pricing.md)).
 * {{ ydb-name }} database (see [{{ ydb-name }} pricing](../../ydb/pricing/index.md)). Its cost depends on the deployment mode:
 
-    * In serverless mode, you pay for data operations and storage volume, including stored backups.
-    * In dedicated instance mode, you pay for the use of computing resources allocated to the database, storage and backup size.
+    * In serverless mode, you pay for data operations, stored data volume, and backups.
+    * In dedicated instances mode, you pay for the compute resources allocated to the DB, storage volume, and backups.
 
 
-## Set up your infrastructure {#deploy-infrastructure}
+### Set up your infrastructure {#deploy-infrastructure}
 
 {% list tabs group=instructions %}
 
 - Manually {#manual}
 
     1. [Create a {{ mmy-name }} source cluster](../../managed-mysql/operations/cluster-create.md) of any suitable configuration.
-
-    1. [Create a {{ ydb-name }} database](../../ydb/operations/manage-databases.md) of any suitable configuration.
+    1. [Create a {{ ydb-name }} database](../../ydb/operations/manage-databases.md) using any configuration you prefer.
 
     
-    1. If using security groups, [configure them](../../managed-kafka/operations/connect/index.md#configuring-security-groups) to allow internet access to your cluster.
+    1. If using security groups, [configure them](../../managed-mysql/operations/connect/index.md#configure-security-groups) to allow internet access to your cluster.
 
 
 
@@ -58,7 +60,7 @@ If you no longer need the resources you created, [delete them](#clear-out).
 
     1. In the `data-transfer-mmy-ydb.tf` file, specify the following:
 
-        * {{ mmy-name }} source cluster parameters to use for the [source endpoint](../../data-transfer/operations/endpoint/target/mysql.md#managed-service):
+        * {{ mmy-name }} source cluster parameters to use for the [source endpoint](../../data-transfer/operations/endpoint/source/mysql.md#managed-service):
 
             * `source_mysql_version`: {{ MY }} version.
             * `source_db_name`: Database name.
@@ -66,19 +68,11 @@ If you no longer need the resources you created, [delete them](#clear-out).
 
         * `target_db_name`: {{ ydb-name }} database name.
 
-    1. Validate your {{ TF }} configuration files using this command:
+    1. Create the resources:
 
-        ```bash
-        terraform validate
-        ```
+       {% include [terraform-validate-plan-apply](../../_tutorials/_tutorials_includes/terraform-validate-plan-apply.md) %}
 
-        {{ TF }} will display any configuration errors detected in your files.
-
-    1. Create the required infrastructure:
-
-        {% include [terraform-apply](../../_includes/mdb/terraform/apply.md) %}
-
-        {% include [explore-resources](../../_includes/mdb/terraform/explore-resources.md) %}
+       {% include [explore-resources](../../_includes/mdb/terraform/explore-resources.md) %}
 
 {% endlist %}
 
@@ -88,7 +82,7 @@ If you no longer need the resources you created, [delete them](#clear-out).
 
 1. [Connect to the {{ mmy-name }} source cluster](../../managed-mysql/operations/connect/index.md).
 
-1. Populate the database with test data. In this example, we will use a simple table with car sensor information.
+1. Populate the database with test data. In this example, we will use a simple table containing information from car sensors.
 
     Create a table:
 
@@ -151,27 +145,19 @@ If you no longer need the resources you created, [delete them](#clear-out).
             * `target_endpoint_id` variable. Also, set it to the ID of the target endpoint created in the previous step.
             * `yandex_datatransfer_endpoint` and `yandex_datatransfer_transfer` resources.
 
-        1. Validate your {{ TF }} configuration files using this command:
+        1. Create the resources:
 
-            ```bash
-            terraform validate
-            ```
+           {% include [terraform-validate-plan-apply](../../_tutorials/_tutorials_includes/terraform-validate-plan-apply.md) %}
 
-            {{ TF }} will display any configuration errors detected in your files.
-
-        1. Create the required infrastructure:
-
-            {% include [terraform-apply](../../_includes/mdb/terraform/apply.md) %}
-
-            The transfer will be activated automatically upon creation.
+           Once created, the transfer becomes active automatically.
 
     {% endlist %}
 
 ## Test the transfer {#verify-transfer}
 
-1. Wait for the transfer status to change to **{{ ui-key.yacloud.data-transfer.label_connector-status-RUNNING }}**.
+1. Wait for the transfer status to change to **{{ ui-key.yacloud.data-transfer.label_connector-status-RUNNING }}**. Activating the transfer may take from 5 to 10 minutes.
 
-1. Make sure the data from the {{ mmy-name }} source cluster has been transferred to the {{ ydb-name }} database:
+1. Make sure the {{ ydb-name }} database now contains the data from the {{ mmy-name }} source cluster:
 
     {% list tabs group=instructions %}
 
@@ -234,7 +220,7 @@ Before deleting any resources, [deactivate the transfer](../../data-transfer/ope
 
 {% endnote %}
 
-To minimize resource consumption, delete the resources you no longer need:
+To stop paying for the resources you created:
 
 1. [Delete the transfer](../../data-transfer/operations/transfer.md#delete).
 1. [Delete the target endpoint](../../data-transfer/operations/endpoint/index.md#delete).

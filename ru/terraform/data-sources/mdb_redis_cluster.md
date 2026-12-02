@@ -87,6 +87,13 @@ output "network_id" {
   - `day` . 
   - `hour` . 
   - `type` . 
+- `maintenance_windows` (*Read-Only*) (List Of Object). Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+  - `slot` . 
+    - `allow_temporary_unavailability` . 
+    - `day` . 
+    - `duration` . 
+    - `start_time` . 
+  - `type` . 
 - `name` (String). The name of the Redis cluster.
 - `network_id` (*Read-Only*) (String). The `VPC Network ID` of subnets which resource attached to.
 - `persistence_mode` (*Read-Only*) (String). Persistence mode. Possible values: `ON`, `OFF`.

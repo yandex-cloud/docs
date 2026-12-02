@@ -1,5 +1,5 @@
 ---
-title: Creating a website in WordPress
+title: Creating a WordPress website
 description: In this tutorial, you will learn how to deploy and set up a WordPress website in {{ yandex-cloud }}.
 alternate:
   - href: en/tutorials/web/wordpress/index.md

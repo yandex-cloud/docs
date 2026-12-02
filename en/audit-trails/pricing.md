@@ -18,6 +18,8 @@ alternate:
 
 {% include [vat](../_includes/vat.md) %}
 
+{% include [payg-model](../_includes/payg-model.md) %}
+
 Delivered [data events](./concepts/events-data-plane.md) are billed.
 
 [Management events](./concepts/events.md) are currently not billed.

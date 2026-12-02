@@ -48,6 +48,13 @@ output "network_id" {
   - `zone` (*Read-Only*) (String). The availability zone where the OpenSearch host will be created. For more information see [the official documentation](../../overview/concepts/geo-scope.md).
 - `id` (*Read-Only*) (String). The resource identifier.
 - `labels` (Map Of String). A set of key/value label pairs which assigned to resource.
+- `maintenance_windows` [Block]. Maintenance schedule in UTC.
+  - `slot` [Block]. Weekly maintenance slots.
+    - `allow_temporary_unavailability` (*Read-Only*) (Bool). Whether temporary unavailability is allowed during this maintenance slot.
+    - `day` (*Read-Only*) (String). UTC weekday.
+    - `duration` (*Read-Only*) (String). Slot duration.
+    - `start_time` (*Read-Only*) (String). UTC start time in HH:MM:00 format.
+  - `type` (*Read-Only*) (String). ANYTIME or WEEKLY.
 - `name` (String). Name of the OpenSearch cluster. The name must be unique within the folder.
 - `network_id` (*Read-Only*) (String). ID of the network, to which the OpenSearch cluster belongs. It is not possible to change this value after cluster creation.
 - `security_group_ids` (Set Of String). A set of security groups IDs which assigned to hosts of the cluster.

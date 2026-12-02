@@ -54,7 +54,7 @@ export OTEL_RESOURCE_ATTRIBUTES="cluster=<environment>"
 Where:
 
 * `OTEL_SERVICE_NAME`: Your application's name. It is used as the `service.name` value in the resource attributes.
-* `OTEL_EXPORTER_OTLP_ENDPOINT`: {{ monium-name }} endpoint.
+* `OTEL_EXPORTER_OTLP_ENDPOINT`: {{ monium-name }} [endpoint](../../collector/otlp-protocol.md#endpoints).
 * `OTEL_EXPORTER_OTLP_HEADERS`: Authorization headers and project bindings. To get an API key, [create a service account](../../../iam/operations/sa/create.md) with the `monium.traces.writer` role and [API key](../../../iam/operations/authentication/manage-api-keys.md) with the `yc.monium.traces.write` scope.
 * `OTEL_RESOURCE_ATTRIBUTES`: Resource attributes. `cluster` sets the environment. The default value is `default`.
 

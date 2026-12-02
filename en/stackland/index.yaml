@@ -22,6 +22,11 @@ links:
   - title: Getting started
     description: Configure and deploy a {{ stackland-name }} cluster
     href: quickstart
+  - title: Admin cookbook
+    description: >-
+      Install {{ stackland-name }}, set up access and security, and get your
+      cluster ready for an upgrade
+    href: cookbooks/
   - title: Step-by-step guides
     description: Learn how to perform basic operations in {{ stackland-name }}
     href: operations/
@@ -29,7 +34,7 @@ links:
     description: Learn about managing {{ stackland-name }} cluster access
     href: access-management
   - title: Pricing policy
-    description: Service pricing and cost calculations
+    description: Prices and cost calculation rules
     href: pricing
 meta:
   alternate:

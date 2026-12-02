@@ -22,5 +22,4 @@
 * [Миграция сервисов с внешнего балансировщика NLB на L7-балансировщик ALB с целевым ресурсом — внутренним сетевым балансировщиком NLB](../tutorials/migration-from-nlb-to-alb/nlb-as-target-resource-alb/index.md)
 * [Миграция сервисов с балансировщика NLB с целевыми ресурсами из группы виртуальных машин (Instance Groups) на L7-балансировщик ALB](../tutorials/migration-from-nlb-to-alb/nlb-with-target-resource-group-vm/index.md)
 * [Терминирование TLS-соединений с помощью консоли управления](../tutorials/tls-termination/console.md)
-* [Запись логов балансировщика в PostgreSQL](../tutorials/logging.md)
 * [Отказоустойчивый сайт с балансировкой нагрузки через Yandex Application Load Balancer](../tutorials/application-load-balancer-website/index.md)

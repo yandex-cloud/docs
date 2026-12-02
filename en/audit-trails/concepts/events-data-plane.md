@@ -191,12 +191,6 @@ Module name: `securitydeck.kspm`.
 
 {% include [sd-kspm-events-dp](../../_includes/audit-trails/events/sd-kspm-events-dp.md) %}
 
-## {{ speechkit-full-name }} {#speechkit}
-
-Service name: `ai.speechkit`.
-
-{% include [speechkit-events-dp](../../_includes/audit-trails/events/speechkit-events-dp.md) %}
-
 ## {{ speechsense-full-name }} {#speechsense}
 
 Service name: `speechsense`.
@@ -209,18 +203,11 @@ Service name: `smartwebsecurity`.
 
 {% include [sws-events-dp](../../_includes/audit-trails/events/sws-events-dp.md) %}
 
-## {{ translate-full-name }} {#translate}
-
-Service name: `ai.translate`.
-
-{% include [translate-events-dp](../../_includes/audit-trails/events/translate-events-dp.md) %}
-
 ## {{ vpc-full-name }} {#vpc}
 
 Service name: `network`.
 
 {% include [vpc-events-dp](../../_includes/audit-trails/events/vpc-events-dp.md) %}
-
 
 ## {{ wiki-full-name }} {#wiki}
 

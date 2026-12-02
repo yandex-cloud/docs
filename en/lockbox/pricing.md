@@ -18,6 +18,8 @@ alternate:
 
 {% include [vat](../_includes/vat.md) %}
 
+{% include [payg-model](../_includes/payg-model.md) %}
+
 The cost of using {{ lockbox-name }} is calculated based on:
 
 * Number of secret versions.

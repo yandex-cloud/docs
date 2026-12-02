@@ -45,7 +45,7 @@ If using embedded {{ CK }} as a coordination service, you can change it to {{ CK
         --host type=keeper,`
               `zone-id=<availability_zone>,`
               `subnet-id=<subnet_ID> \
-        --convert-tables-to-replicated <convert_tables>
+        --convert-tables-to-replicated
       ```
 
 
@@ -53,7 +53,7 @@ If using embedded {{ CK }} as a coordination service, you can change it to {{ CK
 
       * `--resource-preset`: [Host class](../concepts/instance-types.md).
       * `--disk-type`: [Disk type](../concepts/storage.md).
-      * `--disk-size`: Storage size, in bytes.
+      * `--disk-size`: Storage size, in GB.
 
       * `--host`: Host settings:
         * `type`: Host type, `keeper`.
@@ -65,7 +65,7 @@ If using embedded {{ CK }} as a coordination service, you can change it to {{ CK
 
         You can add multiple hosts at once. Specify a separate `--host` flag for each host.
 
-      * `--convert-tables-to-replicated`: Convert non-replicated tables to [replicated](../concepts/replication.md#replicated-tables) ones.
+      * `--convert-tables-to-replicated`: Flag of conversion of non-replicated tables to [replicated ones](../concepts/replication.md#replicated-tables). Do not set it not to convert the tables.
 
       You can get the cluster name from the [list of clusters in your folder](cluster-list.md#list-clusters).
 
@@ -86,7 +86,7 @@ If using embedded {{ CK }} as a coordination service, you can change it to {{ CK
             {
               "resources": {
                 "resourcePresetId": "<host_class>",
-                "diskSize": "<storage_size>",
+                "diskSize": <storage_size_in_bytes>,
                 "diskTypeId": "<disk_type>"
               },
               "hostSpecs": [
@@ -155,14 +155,14 @@ If using embedded {{ CK }} as a coordination service, you can change it to {{ CK
               "cluster_id": "<cluster_ID>",
               "resources": {
                 "resource_preset_id": "<host_class>",
-                "disk_size": "<storage_size>",
+                "disk_size": <storage_size_in_bytes>,
                 "disk_type_id": "<disk_type>"
               },
               "host_specs": [
                 {
                   "zone_id": "<availability_zone>",
                   "type": "KEEPER",
-                  "subnet_id": "<subnet_ID>",
+                  "subnet_id": "<subnet_ID>"
                 }
               ],
               "convert_tables_to_replicated": <convert_tables>
@@ -202,7 +202,7 @@ If using embedded {{ CK }} as a coordination service, you can change it to {{ CK
               -rpc-header "Authorization: Bearer $IAM_TOKEN" \
               -d @ \
               {{ api-host-mdb }}:{{ port-https }} \
-              yandex.cloud.mdb.clickhouse.v1.ClusterService.addZookeeper \
+              yandex.cloud.mdb.clickhouse.v1.ClusterService.AddZookeeper \
               < body.json
             ```
 

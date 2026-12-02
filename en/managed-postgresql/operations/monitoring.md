@@ -157,16 +157,17 @@ For **Replica** hosts, the **Received** value is normally greater than **Sent** 
 
 {% include [other-indicators](../../_includes/mdb/other-indicators.md) %}
 
-Recommended threshold values for selected metrics:
+Recommended threshold values for certain metrics:
 
-| Metric                               | Designation                | `{{ ui-key.yacloud_monitoring.alert-template.threshold-status.alarm }}`                   | `{{ ui-key.yacloud_monitoring.alert-template.threshold-status.warn }}`                 |
-|---------------------------------------|:--------------------------:|:-------------------------:|:-------------------------:|
-| Replication delay                   | `postgres-replication_lag` | `60`                      | `5`                       |
-| Number of healthy hosts     | `postgres-is_alive`        | `<number_of_hosts> - 2` | `<number_of_hosts> - 1` |
-| Average query execution time     | `pooler-avg_query_time`    | —                         | `2,000`                    |
-| Storage space used      | `disk.used_bytes`          | 90% of the storage size  | 80% of the storage size  |
+#|
+|| Metric | Designation | `{{ ui-key.yacloud_monitoring.alert-template.threshold-status.alarm }}` | `{{ ui-key.yacloud_monitoring.alert-template.threshold-status.warn }}` ||
+|| Replication delay | `postgres-replication_lag` | `60` | `5` ||
+|| Number of healthy hosts | `postgres-is_alive` | `<number_of_hosts> - 2` | `<number_of_hosts> - 1` ||
+|| Average query execution time | `pooler-avg_query_time` | — | `2,000` ||
+|| Storage space used | `disk.used_bytes` | 90% of the storage size | 80% of the storage size ||
+|#
 
-For the `disk.used_bytes` metric, the `{{ ui-key.yacloud_monitoring.alert-template.threshold-status.alarm }}` and `{{ ui-key.yacloud_monitoring.alert-template.threshold-status.warn }}` thresholds are only set in bytes. For example, the recommended values for a 100 GB disk are as follows:
+The `{{ ui-key.yacloud_monitoring.alert-template.threshold-status.alarm }}` and `{{ ui-key.yacloud_monitoring.alert-template.threshold-status.warn }}` thresholds for the `disk.used_bytes` metric are specified exclusively in bytes. For example, recommended values for a 100 GB disk are as follows:
 
 * `{{ ui-key.yacloud_monitoring.alert-template.threshold-status.alarm }}`: `96636764160` bytes (90%)
 * `{{ ui-key.yacloud_monitoring.alert-template.threshold-status.warn }}`: `85899345920` bytes (80%)

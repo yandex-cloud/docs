@@ -322,7 +322,7 @@ After you install the application, perform the final configuration of the IPsec 
 
     {% note tip %}
 
-    If the IP ranges of {{ yandex-cloud }} and the remote network match, you may need to use Source NAT. by running this command:
+    If the IP ranges of {{ yandex-cloud }} and the remote network match, you may need to use Source NAT. Do it by running this command:
 
     ```bash
     iptables \

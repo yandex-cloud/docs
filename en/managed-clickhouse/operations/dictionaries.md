@@ -32,7 +32,7 @@ The number of dictionaries you can connect to a cluster is limited. To learn mor
 
     1. In the [management console]({{ link-console-main }}), select the folder containing the cluster.
     1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-    1. Click the name of your cluster and select the **{{ ui-key.yacloud.clickhouse.cluster.switch_dictionaries }}** tab.
+    1. Click the name of the cluster you need and go to **Databases** → **{{ ui-key.yacloud.clickhouse.cluster.switch_dictionaries }}**.
 
 - CLI {#cli}
 
@@ -131,7 +131,7 @@ The number of dictionaries you can connect to a cluster is limited. To learn mor
 
     1. In the [management console]({{ link-console-main }}), select the folder containing the cluster.
     1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-    1. Click the name of your cluster and select the **{{ ui-key.yacloud.clickhouse.cluster.switch_dictionaries }}** tab.
+    1. Click the name of the cluster you need and go to **Databases** → **{{ ui-key.yacloud.clickhouse.cluster.switch_dictionaries }}**.
     1. In the top-right corner, click **{{ ui-key.yacloud.mdb.cluster.dictionaries.button-action_add-dictionary }}**.
     1. [Configure your dictionary](#settings).
     1. Click **{{ ui-key.yacloud.mdb.cluster.dictionaries.button_submit }}**.
@@ -398,7 +398,7 @@ The number of dictionaries you can connect to a cluster is limited. To learn mor
 
     1. In the [management console]({{ link-console-main }}), select the folder containing the cluster.
     1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-    1. Click the name of your cluster and select the **{{ ui-key.yacloud.clickhouse.cluster.switch_dictionaries }}** tab.
+    1. Click the name of the cluster you need and go to **Databases** → **{{ ui-key.yacloud.clickhouse.cluster.switch_dictionaries }}**.
     1. Click ![image](../../_assets/console-icons/ellipsis.svg) in the row with the dictionary and select **{{ ui-key.yacloud.common.edit }}**.
     1. Change the [dictionary settings](#settings) as needed.
 
@@ -416,7 +416,7 @@ The number of dictionaries you can connect to a cluster is limited. To learn mor
         {{ yc-mdb-ch }} cluster update-external-dictionary --help
         ```
 
-    1. Run the command to add a dictionary, specifying [its settings](#settings):
+    1. Run the following command to update a dictionary, specifying [its settings](#settings):
 
         ```bash
         {{ yc-mdb-ch }} cluster update-external-dictionary \
@@ -550,13 +550,19 @@ The number of dictionaries you can connect to a cluster is limited. To learn mor
                 "mongodb_source": {<Yandex_StoreDoc_source_settings>},
                 "postgresql_source": {<{{ PG }}_source_settings>}
               },
-              "update_mask": "externalDictionary.<setting_1>,...,externalDictionary.<setting_N>"
+              "update_mask": {
+                "paths": [
+                  "external_dictionary.<setting_1>",
+                  ...,
+                  "external_dictionary.<setting_N>"
+                ]
+              }
             }
             ```
 
             Where:
 
-            * `update_mask`: Comma-separated string of settings you want to update.
+            * `update_mask`: List of settings to update as an array of strings (`paths[]`).
 
               In this case, list all the dictionary settings to update.
 
@@ -614,7 +620,7 @@ The number of dictionaries you can connect to a cluster is limited. To learn mor
 
     1. In the [management console]({{ link-console-main }}), select the folder containing the cluster.
     1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-    1. Click the name of your cluster and select the **{{ ui-key.yacloud.clickhouse.cluster.switch_dictionaries }}** tab.
+    1. Click the name of the cluster you need and go to **Databases** → **{{ ui-key.yacloud.clickhouse.cluster.switch_dictionaries }}**.
     1. Click ![image](../../_assets/console-icons/ellipsis.svg) in the row with the dictionary and select **{{ ui-key.yacloud.mdb.cluster.dictionaries.button_action-delete }}**.
 
 - CLI {#cli}
@@ -1457,7 +1463,7 @@ Let's assume there is a {{ CH }} cluster named `mych` with the `{{ cluster-id }}
            table 'table1'
         ))
         LIFETIME(300)
-        LAYOUT(CASHE(SIZE_IN_CELLS 1024));
+        LAYOUT(CACHE(SIZE_IN_CELLS 1024));
         ```
 
 {% endlist %}

@@ -18,7 +18,7 @@ alternate:
 
     1. In the [management console]({{ link-console-main }}), select the folder containing the cluster.
     1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-    1. Click the cluster name and select the ![chevron-down](../../_assets/console-icons/chevron-down.svg) **{{ ui-key.yacloud.shared.layout.PageTabs.button_other_hnYwF }}** → **{{ ui-key.yacloud.clickhouse.cluster.switch_logs }}** tab.
+    1. Click the name of the right cluster, then go **Administration** → **{{ ui-key.yacloud.clickhouse.cluster.switch_logs }}**.
     1. Specify a time period for the log entries you want to view by entering it manually or selecting it in the calendar using the date input field.
     1. If needed, specify the hosts and logging level in the row containing the date field.
 
@@ -101,7 +101,7 @@ alternate:
         You can get the cluster ID with the [list of clusters in the folder](./cluster-list.md#list-clusters).
 
 
-    1. View the [server response](../api-ref/Cluster/listLogs.md#responses) to make sure your request was successful.
+    1. View the [server response](../api-ref/Cluster/listLogs.md#yandex.cloud.mdb.clickhouse.v1.ListClusterLogsResponse) to make sure your request was successful.
 
 - gRPC API {#grpc-api}
 
@@ -124,7 +124,7 @@ alternate:
                     "cluster_id": "<cluster_ID>",
                     "service_type" : "CLICKHOUSE",
                     "column_filter": [<list_of_data_columns>],
-                    "from_time": "<time_range_start>" \
+                    "from_time": "<time_range_start>",
                     "to_time": "<time_range_end>"
                 }' \
             {{ api-host-mdb }}:{{ port-https }} \
@@ -209,7 +209,7 @@ This method allows you to stream cluster logs in real time.
 
         * `filter`: Log filter. You can use a filter to stream only the logs you need.
 
-            To learn more about filters and their syntax, see the [API reference](../api-ref/Cluster/streamLogs.md#query_params).
+            To learn more about filters and their syntax, see the [API reference](../api-ref/Cluster/streamLogs.md#yandex.cloud.mdb.clickhouse.v1.StreamClusterLogsRequest).
 
             {% include [stream-logs-filter](../../_includes/mdb/api/stream-logs-filter.md) %}
 
@@ -217,7 +217,7 @@ This method allows you to stream cluster logs in real time.
         You can get the cluster ID with the [list of clusters in the folder](./cluster-list.md#list-clusters).
 
 
-    1. View the [server response](../api-ref/Cluster/streamLogs.md#responses) to make sure your request was successful.
+    1. View the [server response](../api-ref/Cluster/streamLogs.md#yandex.cloud.mdb.clickhouse.v1.StreamLogRecord) to make sure your request was successful.
 
 - gRPC API {#grpc-api}
 

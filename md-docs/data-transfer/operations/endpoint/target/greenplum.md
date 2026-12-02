@@ -43,6 +43,8 @@
 * [YTsaurus](../source/yt.md)
 * [Managed Service for YDB](../source/ydb.md)
 * [Oracle](../source/oracle.md)
+* [Elasticsearch](../source/elasticsearch.md)
+* [OpenSearch](../source/opensearch.md)
 
 Полный список поддерживаемых источников и приемников в Yandex Data Transfer читайте в разделе [Доступные трансферы](../../../transfer-matrix.md).
 

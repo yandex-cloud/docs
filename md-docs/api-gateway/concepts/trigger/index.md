@@ -19,7 +19,6 @@ _Триггер_ — условие, при выполнении которог�
 * [триггер для Message Queue](ymq-trigger.md);
 * [триггер для Object Storage](os-trigger.md);
 * [триггер для Container Registry](cr-trigger.md);
-* [триггер для Cloud Logging](cloud-logging-trigger.md);
 * [триггер для бюджетов](budget-trigger.md);
 * [триггер для Data Streams](data-streams-trigger.md);
 * [триггер для почты](mail-trigger.md);
@@ -62,7 +61,6 @@ _Триггер_ — условие, при выполнении которог�
 Вы можете настроить группирование событий перед отправкой их в приемник у следующих триггеров:
 
 * триггер для Message Queue;
-* триггер для Cloud Logging;
 * триггер для Object Storage;
 * триггер для Container Registry;
 * триггер для Data Streams;

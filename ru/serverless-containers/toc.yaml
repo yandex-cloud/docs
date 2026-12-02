@@ -131,8 +131,6 @@ items:
             href: operations/os-trigger-create.md
           - name: Создать триггер для {{ container-registry-name }}
             href: operations/cr-trigger-create.md
-          - name: Создать триггер для {{ cloud-logging-name }}
-            href: operations/cloud-logging-trigger-create.md
           - name: Создать триггер для бюджетов
             href: operations/budget-trigger-create.md
           - name: Создать триггер для {{ yds-name }}
@@ -183,8 +181,6 @@ items:
             href: concepts/trigger/os-trigger.md
           - name: Триггер для {{ container-registry-name }}
             href: concepts/trigger/cr-trigger.md
-          - name: Триггер для {{ cloud-logging-full-name }}
-            href: concepts/trigger/cloud-logging-trigger.md
           - name: Триггер для бюджетов
             href: concepts/trigger/budget-trigger.md
           - name: Триггер для {{ yds-name }}

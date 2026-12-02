@@ -88,8 +88,6 @@
 
  - [Передача логов с виртуальной машины в Cloud Logging](security/vm-fluent-bit-logging.md)
 
- - [Запись логов балансировщика в PostgreSQL](security/logging.md)
-
  - [Безопасное хранение паролей для GitLab CI в виде секретов Yandex Lockbox](security/gitlab-lockbox-integration.md)
 
 ### Хранение статического ключа доступа в секрете Yandex Lockbox
@@ -256,7 +254,11 @@
 
  - [Managed Service for OpenSearch](security/single-sign-on/saml-opensearch.md)
 
- - [MWS](security/single-sign-on/oidc-mws.md)
+#### MWS
+
+ - [OpenID Connect](security/single-sign-on/oidc-mws.md)
+
+ - [SAML](security/single-sign-on/saml-mws.md)
 
  - [NetBird](security/single-sign-on/oidc-netbird.md)
 
@@ -1453,8 +1455,6 @@
  - [Ввод данных в системы хранения](serverless/data-ingestion.md)
 
  - [Хранение журналов работы приложения](serverless/log-ingestion.md)
-
- - [Запись логов балансировщика в PostgreSQL](serverless/logging.md)
 
  - [Загрузка данных из Яндекс Директ в витрину Yandex Managed Service for ClickHouse® с использованием Yandex Cloud Functions, Yandex Object Storage и Yandex Data Transfer](serverless/data-transfer-direct-to-mch.md)
 

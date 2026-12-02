@@ -26,5 +26,4 @@ alternate:
 * [{#T}](../tutorials/migration-from-nlb-to-alb/nlb-as-target-resource-alb/index.md)
 * [{#T}](../tutorials/migration-from-nlb-to-alb/nlb-with-target-resource-group-vm/index.md)
 * [{#T}](../tutorials/tls-termination/console.md)
-* [{#T}](../tutorials/logging.md)
 * [{#T}](../tutorials/application-load-balancer-website/index.md)

@@ -33,6 +33,11 @@ required
 || `decision` | _string (ReviewDecision)_
 
 Enum: `"approve"` `"trust"` `"block"` `"abstain"` ||
+|| `previous_decision` | _string (ReviewDecision)_
+
+Enum: `"approve"` `"trust"` `"block"` `"abstain"` ||
+|| `previous_decision_known` | _boolean_
+Distinguishes a known prior withdrawal from legacy unknown prior state. ||
 |#
 
 ## header {#header}
@@ -381,6 +386,13 @@ Issues linked to this pull request. ||
           },
           "decision": {
             "$ref": "#/components/schemas/ReviewDecision"
+          },
+          "previous_decision": {
+            "$ref": "#/components/schemas/ReviewDecision"
+          },
+          "previous_decision_known": {
+            "type": "boolean",
+            "description": "Distinguishes a known prior withdrawal from legacy unknown prior state."
           }
         },
         "title": "PullRequestReviewDecision event - represents a review decision on a pull request"

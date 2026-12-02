@@ -139,7 +139,7 @@ While you can use SQL commands to assign user privileges, you cannot use them to
      - **Same as cluster**
      - **Enabled**
      - **Disabled**
-  1. Select which databases the user should have access to:
+  1. Select one or more databases the user must have access to:
      1. In the **{{ ui-key.yacloud.mdb.dialogs.popup_field_permissions }}** field, click ![image](../../_assets/console-icons/plus.svg) next to the drop-down list.
      1. Select the database from the drop-down list.
      1. Repeat these two steps to select all required databases.
@@ -284,7 +284,7 @@ While you can use SQL commands to assign user privileges, you cannot use them to
      * `permissions.databaseName`: Array of databases the user should have access to. Each array element is for a separate database.
      * `connLimit`: Maximum number of database connections per user.
      * `deletionProtection`: User deletion protection, `true`, `false`, or `unspecified` (inherits the value from the cluster). The default value is `unspecified`. 
-     * `userPasswordEncryption`: Password verification algorithm. Its possible values are:
+     * `userPasswordEncryption`: Password verification algorithm. The possible values are as follows:
             
        * `USER_PASSWORD_ENCRYPTION_MD5`
        * `USER_PASSWORD_ENCRYPTION_SCRAM_SHA_256`
@@ -347,7 +347,7 @@ While you can use SQL commands to assign user privileges, you cannot use them to
      * `permissions.database_name`: Array of databases the user should have access to. Each array element is for a separate database.
      * `conn_limit`: Maximum number of database connections per user.
      * `deletion_protection`: User deletion protection, `true`, `false`, or `unspecified` (inherits the value from the cluster). The default value is `unspecified`.
-     * `user_password_encryption`: Password verification algorithm. Its possible values are:
+     * `user_password_encryption`: Password verification algorithm. The possible values are as follows:
             
        * `USER_PASSWORD_ENCRYPTION_MD5`
        * `USER_PASSWORD_ENCRYPTION_SCRAM_SHA_256`
@@ -384,7 +384,7 @@ Newly created users only get the `CONNECT` privilege for selected databases and 
       * **{{ ui-key.yacloud.component.password-input.label_button-generate }}**: Generate a password using [{{ connection-manager-name }}](../../metadata-hub/operations/create-connection.md#mdb-postgresql).
 
 
-  1. Optionally, select the password verification algorithm. Its possible values are:
+  1. Optionally, select the password verification algorithm. The possible values are as follows:
   
      * **MD5**
      * **SCRAM-SHA-256**
@@ -512,7 +512,7 @@ Newly created users only get the `CONNECT` privilege for selected databases and 
        To view passwords, you need the `lockbox.payloadViewer` role.
 
 
-     * `userPasswordEncryption`: Password verification algorithm. This is an optional parameter. Its possible values are:
+     * `userPasswordEncryption`: Password verification algorithm. This is an optional parameter. The possible values are as follows:
             
        * `USER_PASSWORD_ENCRYPTION_MD5`
        * `USER_PASSWORD_ENCRYPTION_SCRAM_SHA_256`
@@ -584,7 +584,7 @@ Newly created users only get the `CONNECT` privilege for selected databases and 
        To view passwords, you need the `lockbox.payloadViewer` role.
 
 
-     * `user_password_encryption`: Password verification algorithm. This is an optional parameter. Its possible values are:
+     * `user_password_encryption`: Password verification algorithm. This is an optional parameter. The possible values are as follows:
             
        * `USER_PASSWORD_ENCRYPTION_MD5`
        * `USER_PASSWORD_ENCRYPTION_SCRAM_SHA_256`

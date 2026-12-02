@@ -71,6 +71,13 @@ output "network_id" {
   - `day` . 
   - `hour` . 
   - `type` . 
+- `maintenance_windows` (*Read-Only*) (List Of Object). Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+  - `slot` . 
+    - `allow_temporary_unavailability` . 
+    - `day` . 
+    - `duration` . 
+    - `start_time` . 
+  - `type` . 
 - `mysql_config` (Map Of String). MySQL cluster configuration. For MySQL 9.7, this map contains user-defined settings; removing a key resets it to the default. For detailed information specific to your MySQL version, please refer to the [API proto specifications](https://github.com/yandex-cloud/cloudapi/tree/master/yandex/cloud/mdb/mysql/v1/config).
 - `name` (String). The resource name.
 - `network_id` (*Read-Only*) (String). The `VPC Network ID` of subnets which resource attached to.

@@ -56,7 +56,7 @@ flowchart BT
 Сервисные аккаунты с этой ролью могут:
 * сообщать сервису Yandex Data Processing о состоянии хостов [кластера](../concepts/index.md#resources);
 * получать информацию о [заданиях](../concepts/jobs.md) и статусах их выполнения;
-* получать информацию о [лог-группах](../../logging/migration-to-monium.md) и добавлять в них записи.
+* получать информацию о лог-группах и добавлять в них записи.
 
 Сейчас эту роль можно назначить только на каталог или облако.
 
@@ -140,16 +140,16 @@ flowchart BT
 * просматривать список групп безопасности и информацию о них, а также использовать группы безопасности;
 * просматривать информацию о [NAT-шлюзах](../../vpc/concepts/gateways.md) и подключать их к таблицам маршрутизации;
 * просматривать информацию об использованных IP-адресах в подсетях;
-* просматривать информацию о [метриках](../../monium/concepts/data-model.md#metric) Monitoring и их [метках](../../monium/concepts/data-model.md#label), а также выгружать метрики;
-* просматривать список [дашбордов](../../monium/concepts/visualization/dashboard.md) и [виджетов](../../monium/concepts/visualization/widget.md) Monitoring, а также информацию о них;
-* просматривать историю [уведомлений](../../monium/concepts/alerting/notification-channel.md) Monitoring;
-* просматривать информацию о [лог-группах](../../logging/migration-to-monium.md);
+* просматривать информацию о [метриках](../../monium/concepts/data-model.md#metric) Monium и их [метках](../../monium/concepts/data-model.md#label), а также выгружать метрики;
+* просматривать список [дашбордов](../../monium/concepts/visualization/dashboard.md) и [виджетов](../../monium/concepts/visualization/widget.md) Monium, а также информацию о них;
+* просматривать историю [уведомлений](../../monium/concepts/alerting/notification-channel.md) Monium;
+* просматривать информацию о лог-группах;
 * просматривать информацию о приемниках логов;
 * просматривать информацию о назначенных правах доступа к ресурсам сервиса Cloud Logging;
 * просматривать информацию о выгрузках логов;
 * просматривать в консоли управления информацию об объеме потребления ресурсов и [квот](../../compute/concepts/limits.md#compute-quotas) Compute Cloud, о [лимитах дисков](../../compute/concepts/limits.md#compute-limits-disks);
 * просматривать информацию о квотах сервисов [Cloud DNS](../../dns/concepts/limits.md#cloud-dns-quotas), 
-[Virtual Private Cloud](../../vpc/concepts/limits.md#vpc-quotas), и [Monitoring](../../monium/concepts/limits.md#default-quotas);
+[Virtual Private Cloud](../../vpc/concepts/limits.md#vpc-quotas) и [Monium](../../monium/concepts/limits.md#default-quotas);
 * просматривать списки операций с ресурсами сервиса Compute Cloud и информацию об операциях, а также отменять выполнение этих операций;
 * просматривать информацию об операциях с ресурсами сервиса Virtual Private Cloud;
 * просматривать список [зон доступности](../../overview/concepts/geo-scope.md), информацию о них и о назначенных правах доступа к ним;

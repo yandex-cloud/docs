@@ -312,7 +312,11 @@
 
  - [Managed Service for OpenSearch](tutorials/single-sign-on/saml-opensearch.md)
 
- - [MWS](tutorials/single-sign-on/oidc-mws.md)
+#### MWS
+
+ - [OpenID Connect](tutorials/single-sign-on/oidc-mws.md)
+
+ - [SAML](tutorials/single-sign-on/saml-mws.md)
 
  - [NetBird](tutorials/single-sign-on/oidc-netbird.md)
 

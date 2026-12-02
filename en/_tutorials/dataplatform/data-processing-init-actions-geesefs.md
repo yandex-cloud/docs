@@ -15,6 +15,7 @@ To set up GeeseFS:
 If you no longer need the resources you created, [delete them](#clear-out).
 
 
+
 ## Getting started {#before-you-begin}
 
 {% include [before-you-begin](../_tutorials_includes/before-you-begin.md) %}
@@ -80,9 +81,9 @@ If you no longer need the resources you created, [delete them](#clear-out).
       * `dp_sa_name`: Name of the service account for your {{ dataproc-name }} cluster and {{ objstorage-name }} bucket.
       * `dp_bucket_name`: {{ objstorage-name }} bucket name.
       * `dataproc_name`: {{ dataproc-name }} cluster name.
-      * `ssh-path`: Path to the public SSH key file for your {{ dataproc-name }} cluster.
+      * `ssh_path`: Path to the public SSH key file for your {{ dataproc-name }} cluster.
 
-  1. Make sure the {{ TF }} configuration files are correct using this command:
+  1. Validate your {{ TF }} configuration using this command:
 
       ```bash
       terraform validate
@@ -136,7 +137,7 @@ If you no longer need the resources you created, [delete them](#clear-out).
   [Create a {{ dataproc-name }} cluster](../../data-proc/operations/cluster-create.md) with the following settings:
 
   * In the **{{ ui-key.yacloud.mdb.forms.base_field_version }}** field, select `2.0`.
-  * In the **{{ ui-key.yacloud.mdb.forms.base_field_service-account }}** field, select the service account you [previously created](#before-you-begin).
+  * In the **{{ ui-key.yacloud.mdb.forms.base_field_service-account }}** field, select the service account you [previously created](#infra).
   * In the **{{ ui-key.yacloud.mdb.forms.config_field_initialization-action }}** field, click **{{ ui-key.yacloud.mdb.forms.button_add-initialization-action }}** and set the action parameters:
 
       * In the **{{ ui-key.yacloud.mdb.forms.field_initialization-action-uri }}** field, specify the path to the action file in the bucket, such as:
@@ -145,14 +146,14 @@ If you no longer need the resources you created, [delete them](#clear-out).
           s3a://<bucket_name>/geesefs_mount.sh
           ```
 
-      * In the **{{ ui-key.yacloud.mdb.forms.field_initialization-action-args }}** field, specify the name of the [previously created](#before-you-begin) bucket and `/mnt/test` as your mount point. Specify arguments on separate lines:
+      * In the **{{ ui-key.yacloud.mdb.forms.field_initialization-action-args }}** field, specify the name of the [previously created](#infra) bucket and `/mnt/test` as your mount point. Specify arguments on separate lines:
 
           ```text
           <bucket_name>
           /mnt/test
           ```
 
-  * In the **{{ ui-key.yacloud.mdb.forms.config_field_bucket }}** field, select the [previously created](#before-you-begin) bucket.
+  * In the **{{ ui-key.yacloud.mdb.forms.config_field_bucket }}** field, select the [previously created](#infra) bucket.
 
   * In the **{{ ui-key.yacloud.mdb.forms.section_subclusters }}** menu, enable **{{ ui-key.yacloud.mdb.forms.field_assign-public-ip }}** in the settings
 
@@ -198,7 +199,7 @@ Before deleting the infrastructure, manually delete all objects from the bucket.
 
 {% endnote %}
 
-Some resources are not free of charge. Delete the resources you no longer need to avoid paying for them:
+Some resources are not free of charge. Delete the resources you no longer need, so you will not be charged for them:
 
 {% list tabs group=instructions %}
 

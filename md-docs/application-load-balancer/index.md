@@ -160,8 +160,6 @@ Yandex Application Load Balancer служит для распределения 
 
  - [Terraform](tutorials/tls-termination/terraform.md)
 
- - [Запись логов балансировщика в PostgreSQL](tutorials/logging.md)
-
  - [Настройка Gateway API в Yandex Managed Service for Kubernetes](tutorials/gateway-api.md)
 
  - [Настройка L7-балансировщика Application Load Balancer с помощью Ingress-контроллера](tutorials/alb-ingress-controller.md)

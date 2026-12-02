@@ -43,7 +43,7 @@ When managing users, you have access to the following actions:
 
   1. In the [management console]({{ link-console-main }}), select the folder containing the cluster.
   1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-  1. Click the name of your cluster and select the **{{ ui-key.yacloud.clickhouse.cluster.switch_users }}** tab.
+  1. Click the name of the cluster you need, then go the **{{ ui-key.yacloud.clickhouse.cluster.switch_users }}** section.
 
 - CLI {#cli}
 
@@ -126,7 +126,7 @@ When managing users, you have access to the following actions:
 
   1. In the [management console]({{ link-console-main }}), select the folder containing the cluster.
   1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-  1. Click the name of your cluster and select the **{{ ui-key.yacloud.clickhouse.cluster.switch_users }}** tab.
+  1. Click the name of the cluster you need, then go the **{{ ui-key.yacloud.clickhouse.cluster.switch_users }}** section.
   1. Click **{{ ui-key.yacloud.mdb.cluster.users.action_add-user }}**.
   1. Specify the database user name.
 
@@ -139,13 +139,13 @@ When managing users, you have access to the following actions:
 
       * **{{ ui-key.yacloud.component.password-input.label_button-generate }}**: Generate a password using {{ connection-manager-name }}.
 
-      To view the password, navigate to the cluster page, select the **{{ ui-key.yacloud.clickhouse.cluster.switch_users }}** tab, and click **{{ ui-key.yacloud.mdb.cluster.users.label_go-to-password }}** for the new user. This will open the page of the {{ lockbox-name }} secret containing the password. To view passwords, you need the `lockbox.payloadViewer` role.
+      To view the password, navigate to **{{ ui-key.yacloud.clickhouse.cluster.switch_users }}** on the cluster page and click **{{ ui-key.yacloud.mdb.cluster.users.label_go-to-password }}** for the new user. This will open the page of the {{ lockbox-name }} secret containing the password. To view passwords, you need the `lockbox.payloadViewer` role.
 
 
-  1. Select which databases the user should have access to:
-     1. Click ![image](../../_assets/console-icons/plus.svg) and select a database from the drop-down list.
+  1. Select one or more databases the user must have access to:
+     1. Click the ![image](../../_assets/console-icons/plus.svg) icon and select a database from the dropdown list.
      1. Repeat the previous step until you select all the required databases.
-     1. To delete a database added by mistake, click ![image](../../_assets/console-icons/xmark.svg) to the right of the database name.
+     1. To delete a database added by mistake, click ![image](../../_assets/console-icons/xmark.svg) next to its name.
   1. Specify [additional settings](../concepts/settings-list.md) for the user:
      1. Set [quotas](../concepts/settings-list.md#quota-settings) under **{{ ui-key.yacloud.mdb.cluster.users.button_advanced-settings }} → Quotas**:
         1. To add a quota, click ![image](../../_assets/console-icons/plus.svg). You can add multiple quotas that will apply concurrently.
@@ -179,9 +179,9 @@ When managing users, you have access to the following actions:
   * `--password`: User password. The password must be from 8 to 128 characters long.
 
       
-      You can also generate a password using {{ connection-manager-name }}. To do this, specify `--generate-password` instead of `--password=<password>`.
+      You can also generate a password using {{ connection-manager-name }}. Do it by specifying `--generate-password` instead of `--password=<password>`.
 
-      To view the password, select your cluster in the [management console]({{ link-console-main }}), navigate to the **{{ ui-key.yacloud.clickhouse.cluster.switch_users }}** tab, and click **{{ ui-key.yacloud.mdb.cluster.users.label_go-to-password }}** for the new user. This will open the page of the {{ lockbox-name }} secret containing the password. To view passwords, you need the `lockbox.payloadViewer` role.
+      To view the password, select the right cluster in the [management console]({{ link-console-main }}), navigate to **{{ ui-key.yacloud.clickhouse.cluster.switch_users }}**, and click **{{ ui-key.yacloud.mdb.cluster.users.label_go-to-password }}** for the new user. This will open the page of the {{ lockbox-name }} secret containing the password. To view passwords, you need the `lockbox.payloadViewer` role.
 
 
   * `--permissions`: List of databases the user must have access to.
@@ -234,7 +234,7 @@ When managing users, you have access to the following actions:
         
         You can also generate a password using {{ connection-manager-name }}. Do it by specifying `generate_password = true` instead of `password = "<password>"`.
 
-        To view the password, select your cluster in the [management console]({{ link-console-main }}), navigate to the **{{ ui-key.yacloud.clickhouse.cluster.switch_users }}** tab, and click **{{ ui-key.yacloud.mdb.cluster.users.label_go-to-password }}** for the new user. This will open the page of the {{ lockbox-name }} secret containing the password. To view passwords, you need the `lockbox.payloadViewer` role.
+        To view the password, select the right cluster in the [management console]({{ link-console-main }}), navigate to **{{ ui-key.yacloud.clickhouse.cluster.switch_users }}**, and click **{{ ui-key.yacloud.mdb.cluster.users.label_go-to-password }}** for the new user. This will open the page of the {{ lockbox-name }} secret containing the password. To view passwords, you need the `lockbox.payloadViewer` role.
 
 
         When creating both a cluster and a user with {{ TF }} at the same time, specify a name for the new cluster rather than cluster ID in the `yandex_mdb_clickhouse_user` resource:
@@ -298,14 +298,11 @@ When managing users, you have access to the following actions:
                   { ... },
                   { <similar_settings_for_quota_N> }
                 ]
-              },
-              { <similar_settings_for_new_user_2> },
-              { ... },
-              { <similar_settings_for_new_user_N> }
+              }
             }
             ```
 
-            Where `userSpec` is the array of the new users' settings. Each array element contains settings for a single user and has the following structure:
+            Where `userSpec` is the object containing the new user's settings which has the following structure:
 
             {% include [rest-user-specs](../../_includes/mdb/mch/api/rest-user-specs.md) %}
 
@@ -369,14 +366,11 @@ When managing users, you have access to the following actions:
                   { ... },
                   { <similar_settings_for_quota_N> }
                 ]
-              },
-              { <similar_settings_for_new_user_2> },
-              { ... },
-              { <similar_settings_for_new_user_N> }
+              }
             }
             ```
 
-            Where `user_spec` is the array of the new users' settings. Each array element contains settings for a single user and has the following structure:
+            Where `user_spec` is the object containing the new user's settings which has the following structure:
 
             {% include [grpc-user-specs](../../_includes/mdb/mch/api/grpc-user-specs.md) %}
 
@@ -432,8 +426,8 @@ We recommend using the {{ yandex-cloud }} interfaces listed below. Do not use SQ
 
   1. In the [management console]({{ link-console-main }}), select the folder containing the cluster.
   1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-  1. Click the name of your cluster and select the **{{ ui-key.yacloud.clickhouse.cluster.switch_users }}** tab.
-  1. Click ![image](../../_assets/console-icons/ellipsis.svg) and select **{{ ui-key.yacloud.mdb.cluster.users.button_action-password }}**.
+  1. Click the name of the cluster you need, then go the **{{ ui-key.yacloud.clickhouse.cluster.switch_users }}** section.
+  1. Click ![image](../../_assets/console-icons/ellipsis.svg) and select ![image](../../_assets/console-icons/key.svg) **{{ ui-key.yacloud.mdb.cluster.users.button_action-password }}**.
 
   
   1. Select the method for setting a new password:
@@ -446,7 +440,7 @@ We recommend using the {{ yandex-cloud }} interfaces listed below. Do not use SQ
   1. Click **{{ ui-key.yacloud.mdb.cluster.users.popup-password_button_change }}**.
 
   
-  To view the new password, navigate to the cluster page, select the **{{ ui-key.yacloud.clickhouse.cluster.switch_users }}** tab, and click **{{ ui-key.yacloud.mdb.cluster.users.label_go-to-password }}** for the relevant user. This will open the page of the {{ lockbox-name }} secret containing the password. The new password version is marked as **{{ ui-key.yacloud.lockbox.VersionsTable.label_version-current }}**.
+  To view the new password, navigate to **{{ ui-key.yacloud.clickhouse.cluster.switch_users }}** on the cluster page and click **{{ ui-key.yacloud.mdb.cluster.users.label_go-to-password }}** for the new user. This will open the page of the {{ lockbox-name }} secret containing the password. The new password version is marked as **{{ ui-key.yacloud.lockbox.VersionsTable.label_version-current }}**.
 
   To view passwords, you need the `lockbox.payloadViewer` role.
 
@@ -468,9 +462,9 @@ We recommend using the {{ yandex-cloud }} interfaces listed below. Do not use SQ
   The password must be from 8 to 128 characters long.
 
   
-  You can also generate a new password using {{ connection-manager-name }}. To do this, specify `--generate-password` instead of `--password=<new_password>`.
+  You can also generate a new password using {{ connection-manager-name }}. Do it by specifying `--generate-password` instead of `--password=<new_password>`.
 
-  To view the new password, select your cluster in the [management console]({{ link-console-main }}), navigate to the **{{ ui-key.yacloud.clickhouse.cluster.switch_users }}** tab, and click **{{ ui-key.yacloud.mdb.cluster.users.label_go-to-password }}** for the relevant user. This will open the page of the {{ lockbox-name }} secret containing the password. The new password version is marked as **{{ ui-key.yacloud.lockbox.VersionsTable.label_version-current }}**.
+  To see the new password, select the cluster in the [management console]({{ link-console-main }}), navigate to **{{ ui-key.yacloud.clickhouse.cluster.switch_users }}**, and click **{{ ui-key.yacloud.mdb.cluster.users.label_go-to-password }}** for the right user. This will open the page of the {{ lockbox-name }} secret containing the password. The new password version is marked as **{{ ui-key.yacloud.lockbox.VersionsTable.label_version-current }}**.
 
   To view passwords, you need the `lockbox.payloadViewer` role.
 
@@ -500,9 +494,9 @@ We recommend using the {{ yandex-cloud }} interfaces listed below. Do not use SQ
         The password must be from 8 to 128 characters long.
 
         
-        You can also generate a new password using {{ connection-manager-name }}. To do this, specify `generate_password = true` instead of `password = "<new_password>"`.
+        You can also generate a new password using {{ connection-manager-name }}. Do it by specifying `generate_password = true` instead of `password = "<new_password>"`.
 
-        To view the new password, select your cluster in the [management console]({{ link-console-main }}), navigate to the **{{ ui-key.yacloud.clickhouse.cluster.switch_users }}** tab, and click **{{ ui-key.yacloud.mdb.cluster.users.label_go-to-password }}** for the relevant user. This will open the page of the {{ lockbox-name }} secret containing the password. The new password version is marked as **{{ ui-key.yacloud.lockbox.VersionsTable.label_version-current }}**.
+        To see the new password, select the cluster in the [management console]({{ link-console-main }}), navigate to **{{ ui-key.yacloud.clickhouse.cluster.switch_users }}**, and click **{{ ui-key.yacloud.mdb.cluster.users.label_go-to-password }}** for the right user. This will open the page of the {{ lockbox-name }} secret containing the password. The new password version is marked as **{{ ui-key.yacloud.lockbox.VersionsTable.label_version-current }}**.
 
         {% note info %}
 
@@ -562,7 +556,7 @@ We recommend using the {{ yandex-cloud }} interfaces listed below. Do not use SQ
            }
            ```
 
-           To view the new password, select your cluster in the [management console]({{ link-console-main }}), navigate to the **{{ ui-key.yacloud.clickhouse.cluster.switch_users }}** tab, and click **{{ ui-key.yacloud.mdb.cluster.users.label_go-to-password }}** for the relevant user. This will open the page of the {{ lockbox-name }} secret containing the password. The new password version is marked as **{{ ui-key.yacloud.lockbox.VersionsTable.label_version-current }}**.
+           To see the new password, select the cluster in the [management console]({{ link-console-main }}), navigate to **{{ ui-key.yacloud.clickhouse.cluster.switch_users }}**, and click **{{ ui-key.yacloud.mdb.cluster.users.label_go-to-password }}** for the right user. This will open the page of the {{ lockbox-name }} secret containing the password. The new password version is marked as **{{ ui-key.yacloud.lockbox.VersionsTable.label_version-current }}**.
 
            To view passwords, you need the `lockbox.payloadViewer` role.
 
@@ -628,7 +622,7 @@ We recommend using the {{ yandex-cloud }} interfaces listed below. Do not use SQ
            }
            ```
 
-           To view the new password, select your cluster in the [management console]({{ link-console-main }}), navigate to the **{{ ui-key.yacloud.clickhouse.cluster.switch_users }}** tab, and click **{{ ui-key.yacloud.mdb.cluster.users.label_go-to-password }}** for the relevant user. This will open the page of the {{ lockbox-name }} secret containing the password. The new password version is marked as **{{ ui-key.yacloud.lockbox.VersionsTable.label_version-current }}**.
+           To see the new password, select the cluster in the [management console]({{ link-console-main }}), navigate to **{{ ui-key.yacloud.clickhouse.cluster.switch_users }}**, and click **{{ ui-key.yacloud.mdb.cluster.users.label_go-to-password }}** for the right user. This will open the page of the {{ lockbox-name }} secret containing the password. The new password version is marked as **{{ ui-key.yacloud.lockbox.VersionsTable.label_version-current }}**.
 
            To view passwords, you need the `lockbox.payloadViewer` role.
 
@@ -803,11 +797,11 @@ We recommend using the {{ yandex-cloud }} interfaces listed below. Do not use SQ
 
   1. In the [management console]({{ link-console-main }}), select the folder containing the cluster.
   1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-  1. Click the name of your cluster and select the **{{ ui-key.yacloud.clickhouse.cluster.switch_users }}** tab.
-  1. Click ![image](../../_assets/console-icons/ellipsis.svg) and select **{{ ui-key.yacloud.mdb.cluster.users.button_action-update }}**.
+  1. Click the name of the cluster you need, then go the **{{ ui-key.yacloud.clickhouse.cluster.switch_users }}** section.
+  1. Click ![image](../../_assets/console-icons/ellipsis.svg) and select ![image](../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.mdb.cluster.users.button_action-update }}**.
   1. Configure user access to specific databases:
-     1. To grant access to the required databases:
-        1. Click ![image](../../_assets/console-icons/plus.svg) and select a database from the drop-down list.
+     1. To grant access to databases:
+        1. Click the ![image](../../_assets/console-icons/plus.svg) icon and select a database from the dropdown list.
         1. Repeat the previous step until you select all the required databases.
      1. To delete a database, click ![image](../../_assets/console-icons/xmark.svg) to the right of the database name.
   1. Set [quotas](../concepts/settings-list.md#quota-settings) for the user under **{{ ui-key.yacloud.mdb.cluster.users.button_advanced-settings }} → Quotas**:
@@ -1106,8 +1100,8 @@ We recommend using the {{ yandex-cloud }} interfaces listed below. Do not use SQ
 
   1. In the [management console]({{ link-console-main }}), select the folder containing the cluster.
   1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-  1. Click the name of your cluster and select the **{{ ui-key.yacloud.clickhouse.cluster.switch_users }}** tab.
-  1. Click ![image](../../_assets/console-icons/ellipsis.svg) and select **{{ ui-key.yacloud.mdb.clusters.button_action-delete }}**.
+  1. Click the name of the cluster you need, then go the **{{ ui-key.yacloud.clickhouse.cluster.switch_users }}** section.
+  1. Click ![image](../../_assets/console-icons/ellipsis.svg) and select ![image](../../_assets/console-icons/trash-bin.svg) **{{ ui-key.yacloud.mdb.clusters.button_action-delete }}**.
 
 - CLI {#cli}
 
@@ -1219,10 +1213,10 @@ Let's say you need to add a new user named `ro-user` with the `Passw0rd` passwor
 
   1. In the [management console]({{ link-console-main }}), select the folder containing the cluster.
   1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-  1. Click the `mych` cluster and select the **{{ ui-key.yacloud.clickhouse.cluster.switch_users }}** tab.
+  1. Click the cluster named `mych` and go to **{{ ui-key.yacloud.clickhouse.cluster.switch_users }}**.
   1. Click **{{ ui-key.yacloud.mdb.cluster.users.action_add-user }}**.
   1. Enter `ro-user` as the database user name and `Passw0rd` as the password.
-  1. Click ![image](../../_assets/console-icons/plus.svg) and select `db1` from the drop-down list.
+  1. Click ![image](../../_assets/console-icons/plus.svg) and select the `db1` database from the dropdown list.
   1. Select **{{ ui-key.yacloud.mdb.cluster.users.button_advanced-settings }} → Settings → Readonly**.
   1. Set the **Readonly** field value to `1`.
   1. Click **{{ ui-key.yacloud.mdb.cluster.users.popup-button_add }}**.

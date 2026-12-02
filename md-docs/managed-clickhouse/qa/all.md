@@ -788,11 +788,11 @@ ERROR: rpc error: code = FailedPrecondition desc = To create a shard with two or
 
 #### Как отслеживать объем, занимаемый данными в гибридном хранилище? {#hybrid}
 
-Воспользуйтесь метрикой `ch_s3_disk_parts_size` в сервисе Yandex Monitoring. Она показывает, какой объем занимают куски таблиц [MergeTree](https://clickhouse.com/docs/ru/engines/table-engines/mergetree-family/mergetree) в сервисе Object Storage. Метрика доступна только для кластеров Managed Service for ClickHouse® с настроенным [гибридным хранилищем](../concepts/storage.md#hybrid-storage-features). Подробнее о том, как выполнить запрос с метрикой, в [руководстве](../tutorials/hybrid-storage.md#metrics).
+Воспользуйтесь метрикой `ch_s3_disk_parts_size` на платформе Yandex Monium. Она показывает, какой объем занимают куски таблиц [MergeTree](https://clickhouse.com/docs/ru/engines/table-engines/mergetree-family/mergetree) в сервисе Object Storage. Метрика доступна только для кластеров Managed Service for ClickHouse® с настроенным [гибридным хранилищем](../concepts/storage.md#hybrid-storage-features). Подробнее о том, как выполнить запрос с метрикой, в [руководстве](../tutorials/hybrid-storage.md#metrics).
 
 #### Как настроить алерт, который срабатывает при заполнении определенного процента дискового пространства? {#disk-space-percentage}
 
-[Создайте алерт](../operations/monitoring.md#monitoring-integration) с метрикой `disk.used_bytes` в сервисе Yandex Monitoring. Метрика показывает размер использованного дискового пространства в кластере Managed Service for ClickHouse®.
+[Создайте алерт](../operations/monitoring.md#monitoring-integration) с метрикой `disk.used_bytes` на платформе Monium. Метрика показывает размер использованного дискового пространства в кластере Managed Service for ClickHouse®.
 
 Для `disk.used_bytes` используются пороги для оповещения. Их рекомендуемые значения:
 

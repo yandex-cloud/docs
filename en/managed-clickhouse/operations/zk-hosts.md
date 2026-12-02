@@ -48,7 +48,7 @@ Intel Broadwell is not supported in the `{{ region-id }}-d` [availability zone](
 
   1. In the [management console]({{ link-console-main }}), select the folder containing the cluster.
   1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-  1. Click the name of your cluster and select the **{{ ui-key.yacloud.mdb.cluster.hosts.label_title }}** tab.
+  1. Click the name of the cluster you need, and then go to **Cluster** → **{{ ui-key.yacloud.mdb.cluster.hosts.label_title }}**.
   1. At the top right, click **{{ ui-key.yacloud.mdb.cluster.hosts.button_create-coordinator }}**.
   1. Specify the [host class](../concepts/instance-types.md).
   1. Configure the storage.
@@ -223,7 +223,7 @@ The minimum number of cores per {{ ZK }} host depends on the total number of cor
 
   1. In the [management console]({{ link-console-main }}), select the folder containing the cluster.
   1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-  1. Select your cluster and click **{{ ui-key.yacloud.mdb.clusters.button_action-edit }}** in the top panel.
+  1. Select the cluster and click ![pencil](../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.mdb.clusters.button_action-edit }}** in the top panel.
   1. Under **{{ ui-key.yacloud.mdb.forms.section_zookeeper-resource }}**, select the platform, VM type, and required {{ ZK }} host class.
   1. Under **{{ ui-key.yacloud.mdb.forms.section_zookeeper-disk }}**, set the storage size and disk type for {{ ZK }} hosts.
   1. Click **{{ ui-key.yacloud.mdb.forms.button_edit }}**.
@@ -260,7 +260,7 @@ The minimum number of cores per {{ ZK }} host depends on the total number of cor
 
      ```bash
      {{ yc-mdb-ch }} cluster update <cluster_name_or_ID> \
-        --zookepeer-resource-preset=<host_class> \
+        --zookeeper-resource-preset=<host_class> \
         --zookeeper-disk-size=<storage_size_in_GB> \
         --zookeeper-disk-type=<disk_type>
      ```
@@ -349,7 +349,7 @@ The minimum number of cores per {{ ZK }} host depends on the total number of cor
                             "resources": {
                               "resourcePresetId": "<host_class>",
                               "diskTypeId": "<disk_type>",
-                              "diskSize": "<storage_size_in_GB>"
+                              "diskSize": <storage_size_in_bytes>
                             }
                           }
                         }
@@ -367,7 +367,7 @@ The minimum number of cores per {{ ZK }} host depends on the total number of cor
 
           * `configSpec.zookeeper.resources.resourcePresetId`: [Host class](../concepts/instance-types.md) ID.
           * `configSpec.zookeeper.resources.diskTypeId`: [Disk type](../concepts/storage.md).
-          * `configSpec.zookeeper.resources.diskSize`: Storage size, in GB.
+          * `configSpec.zookeeper.resources.diskSize`: Storage size, in bytes.
 
           You can get the cluster ID with the [list of clusters in the folder](./cluster-list.md#list-clusters). Earlier, you already obtained the list of available host classes with their IDs.
 
@@ -425,7 +425,7 @@ The minimum number of cores per {{ ZK }} host depends on the total number of cor
                         "resources": {
                           "resource_preset_id": "<host_class>",
                           "disk_type_id": "<disk_type>",
-                          "disk_size": "<storage_size_in_GB>"
+                          "disk_size": <storage_size_in_bytes>
                         }
                       }
                     }
@@ -445,7 +445,7 @@ The minimum number of cores per {{ ZK }} host depends on the total number of cor
 
           * `config_spec.zookeeper.resources.resource_preset_id`: [Host class](../concepts/instance-types.md) ID.
           * `config_spec.zookeeper.resources.disk_type_id`: [Disk type](../concepts/storage.md).
-          * `config_spec.zookeeper.resources.disk_size`: Storage size, in GB.
+          * `config_spec.zookeeper.resources.disk_size`: Storage size, in bytes.
 
           You can get the cluster ID with the [list of clusters in the folder](./cluster-list.md#list-clusters). Earlier, you already obtained the list of available host classes with their IDs.
 
@@ -510,8 +510,8 @@ If {{ ZK }} hosts have already been created in the cluster, you cannot delete th
 
   1. In the [management console]({{ link-console-main }}), select the folder containing the cluster.
   1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-  1. Click the name of your cluster and select the **{{ ui-key.yacloud.mdb.cluster.hosts.label_title }}** tab.
-  1. Hover over the relevant host row and click ![image](../../_assets/console-icons/xmark.svg).
+  1. Click the name of the cluster you need, and then go to **Cluster** → **{{ ui-key.yacloud.mdb.cluster.hosts.label_title }}**.
+  1. Hover over the relevant host row and click ![image](../../_assets/console-icons/pencil.svg).
   1. In the window that opens, click **{{ ui-key.yacloud.common.delete }}**.
 
 - CLI {#cli}

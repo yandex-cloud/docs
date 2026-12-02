@@ -31,7 +31,7 @@
 
 Настройте один из поддерживаемых источников данных:
 
-* [Apache Kafka®](../source/kafka.md) (трансфер возможен только в приемник вида `YTSaurus Dynamic`)
+* [Apache Kafka®](../source/kafka.md)
 * [ClickHouse®](../source/clickhouse.md)
 * [Greenplum®](../source/greenplum.md)
 * [MongoDB](../source/mongodb.md)

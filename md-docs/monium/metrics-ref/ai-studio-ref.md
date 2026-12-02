@@ -3,9 +3,13 @@
 # Метрики Yandex AI Studio
 
 
-В этом разделе описаны метрики сервиса [AI Studio](https://aistudio.yandex.ru/docs/ru/), поставляемые в Monium Metrics.
+Метрики AI Studio автоматически передаются в [Monium](../metrics/overview.md) — в [проект каталога](*monium-folder-project), в котором находится ресурс.
 
-Имя метрики записывается в метку `name`.
+Если вы просматриваете метрики в интерфейсе сервиса или переходите к графику из [сервисного дашборда](../operations/dashboard/service-dashboards.md), значение метки `service` используется без подчеркиваний.
+
+Если вы вводите запрос в Monium в [разделе метрик](../metrics/metric-explorer.md#add-graph) или при создании алерта, укажите проект каталога с ресурсом (`project = folder__<идентификатор_каталога>`), `cluster = default` и `service = __<идентификатор_сервиса>__`.
+
+Имя метрики пишется в метку `name`.
 
 ## Метрики MCP Hub {#mcp-hub}
 
@@ -80,3 +84,5 @@ mcp_gateway_id | Идентификатор [MCP-сервера](https://aistudi
 `workflow_time_milliseconds`<br>`DGAUGE`, миллисекунды | Время выполнения одного рабочего процесса.<br>Метка `bin` — бакеты гистограммы.
 `workflow_time_milliseconds_count`<br>`DGAUGE`, штуки | Общее количество измерений времени выполнения рабочих процессов.
 `workflow_time_milliseconds_sum`<br>`DGAUGE`, миллисекунды | Суммарное время выполнения всех рабочих процессов.
+
+[*monium-folder-project]: Проект Monium с идентификатором `folder__<идентификатор_каталога>` создается автоматически для каждого каталога и содержит телеметрию его ресурсов.

@@ -9,7 +9,13 @@ alternate:
 
 # Audit log reference
 
-This reference contains the JSON structure and field descriptions for events collected by {{ at-name }}. Use it to analyze audit logs, build search queries, and [configure filtering](../concepts/trail.md#field-filters). Management and data events are provided together.
+The reference contains the JSON structure and a description of the event fields declared for {{ at-name }}. Use it to analyze audit logs, build search queries, and [configure filtering](../concepts/trail.md#field-filters). Management and data events are provided together.
+
+{% note warning %}
+
+The `ai.ocr`, `ai.translate`, `ai.speechkit.stt`, and `ai.speechkit.tts` events in this reference are not implemented in the source services and not available for collection by the trail. You can find the list of supported events in the [data event reference](../concepts/events-data-plane.md).
+
+{% endnote %}
 
 Each event page has two sections:
 

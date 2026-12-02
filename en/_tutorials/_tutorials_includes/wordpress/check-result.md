@@ -35,4 +35,4 @@ Make sure WordPress is working correctly:
       * **Server**: `db`.
       * **Engine**: `MySQL`.
       * **Username**: `wordpress`.
-      * **Password**: Database password you specified in `db-passwords-secret`.
+      * **Password**: Database password you specified in `db-password-secret`.

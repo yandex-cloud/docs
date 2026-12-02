@@ -24,7 +24,6 @@ alternate:
 * [{#T}](./container-connect.md)
 * [{#T}](fault-tolerance.md)
 * [{#T}](./joomla-postgresql/index.md)
-* [{#T}](logging.md)
 * [{#T}](mlflow-datasphere.md)
 * [{#T}](glibc-collation-issues.md)
 * [{#T}](conn-man-secret-access.md)

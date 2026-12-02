@@ -33,7 +33,7 @@ Read more about the `catboostEvaluate()` function in [this {{ CH }} guide]({{ ch
 
     1. In the [management console]({{ link-console-main }}), select the folder containing the cluster.
     1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-    1. Click the name of your cluster and select the **{{ ui-key.yacloud.clickhouse.cluster.switch_ml-models }}** tab.
+    1. Click the name of the cluster in question, then navigate to **Extensions** → **{{ ui-key.yacloud.clickhouse.cluster.switch_ml-models }}**.
 
 - CLI {#cli}
 
@@ -105,7 +105,7 @@ Read more about the `catboostEvaluate()` function in [this {{ CH }} guide]({{ ch
 
     1. In the [management console]({{ link-console-main }}), select the folder containing the cluster.
     1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-    1. Click the name of your cluster and select the **{{ ui-key.yacloud.clickhouse.cluster.switch_ml-models }}** tab.
+    1. Click the name of the cluster in question, then navigate to **Extensions** → **{{ ui-key.yacloud.clickhouse.cluster.switch_ml-models }}**.
 
 - CLI {#cli}
 
@@ -187,7 +187,7 @@ The only supported model type is CatBoost: `ML_MODEL_TYPE_CATBOOST`.
 
         1. In the [management console]({{ link-console-main }}), select the folder containing the cluster.
         1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-        1. Click the name of your cluster and select the **{{ ui-key.yacloud.clickhouse.cluster.switch_ml-models }}** tab.
+        1. Click the name of the cluster in question, then navigate to **Extensions** → **{{ ui-key.yacloud.clickhouse.cluster.switch_ml-models }}**.
         1. Click **{{ ui-key.yacloud.clickhouse.cluster.ml-models.button-action_add-ml-model }}**.
 
     1. Configure the model:
@@ -261,7 +261,7 @@ The only supported model type is CatBoost: `ML_MODEL_TYPE_CATBOOST`.
             --request POST \
             --header "Authorization: Bearer $IAM_TOKEN" \
             --header "Content-Type: application/json" \
-            --url 'https://{{ api-host-mdb }/managed-clickhouse/v1/clusters/<cluster_ID>/mlModels' \
+            --url 'https://{{ api-host-mdb }}/managed-clickhouse/v1/clusters/<cluster_ID>/mlModels' \
             --data '{
                       "mlModelName": "<model_name>",
                       "type": "ML_MODEL_TYPE_CATBOOST",
@@ -359,7 +359,7 @@ To update the contents of a model that is already added to the cluster:
 
     1. In the [management console]({{ link-console-main }}), select the folder containing the cluster.
     1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-    1. Click the name of your cluster and select the **{{ ui-key.yacloud.clickhouse.cluster.switch_ml-models }}** tab.
+    1. Click the name of the cluster in question, then navigate to **Extensions** → **{{ ui-key.yacloud.clickhouse.cluster.switch_ml-models }}**.
     1. Find your model, click ![image](../../_assets/console-icons/ellipsis-vertical.svg), and select **{{ ui-key.yacloud.clickhouse.cluster.ml-models.button_action-edit-ml-model }}**.
 
 - CLI {#cli}
@@ -426,7 +426,7 @@ To update the contents of a model that is already added to the cluster:
             --request PATCH \
             --header "Authorization: Bearer $IAM_TOKEN" \
             --header "Content-Type: application/json" \
-            --url 'https://{{ api-host-mdb }/managed-clickhouse/v1/clusters/<cluster_ID>/mlModels/<model_name>' \
+            --url 'https://{{ api-host-mdb }}/managed-clickhouse/v1/clusters/<cluster_ID>/mlModels/<model_name>' \
             --data '{
                       "updateMask": "uri",
                       "uri": "<file_link>"
@@ -465,14 +465,14 @@ To update the contents of a model that is already added to the cluster:
             -rpc-header "Authorization: Bearer $IAM_TOKEN" \
             -d '{
                     "cluster_id": "<cluster_ID>",
-                    "ml_model_name": "<schema_name>",
+                    "ml_model_name": "<model_name>",
                     "update_mask": {
                       "paths": ["uri"]
                     },
                     "uri": "<file_link>"
                 }' \
             {{ api-host-mdb }}:{{ port-https }} \
-            yandex.cloud.mdb.clickhouse.v1.MlModelService.Create
+            yandex.cloud.mdb.clickhouse.v1.MlModelService.Update
         ```
 
         Where:
@@ -506,7 +506,7 @@ After removing a model, the related object remains in the {{ objstorage-full-nam
 
     1. In the [management console]({{ link-console-main }}), select the folder containing the cluster.
     1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-    1. Click the name of your cluster and select the **{{ ui-key.yacloud.clickhouse.cluster.switch_ml-models }}** tab.
+    1. Click the name of the cluster in question, then navigate to **Extensions** → **{{ ui-key.yacloud.clickhouse.cluster.switch_ml-models }}**.
     1. Find your model, click ![image](../../_assets/console-icons/ellipsis-vertical.svg), and select **{{ ui-key.yacloud.mdb.clusters.button_action-delete }}**.
 
 - CLI {#cli}
@@ -583,7 +583,7 @@ After removing a model, the related object remains in the {{ objstorage-full-nam
             -rpc-header "Authorization: Bearer $IAM_TOKEN" \
             -d '{
                     "cluster_id": "<cluster_ID>",
-                    "ml_model_name": "<schema_name>"
+                    "ml_model_name": "<model_name>"
                 }' \
             {{ api-host-mdb }}:{{ port-https }} \
             yandex.cloud.mdb.clickhouse.v1.MlModelService.Delete

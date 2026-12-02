@@ -85,5 +85,4 @@ HTTP-роутеры поддерживают два типа маршрутов 
 * [{#T}](../tutorials/migration-from-nlb-to-alb/index.md)
 * [{#T}](../tutorials/cdn-storage-integration/index.md)
 * [{#T}](../tutorials/blue-green-canary-deployment.md)
-* [{#T}](../tutorials/logging.md)
 * [{#T}](../tutorials/balancer-with-sws-profile/index.md)

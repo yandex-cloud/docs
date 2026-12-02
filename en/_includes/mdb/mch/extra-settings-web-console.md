@@ -39,3 +39,5 @@
 
    {% include [deletion-protection-limits-db](../deletion-protection-limits-db.md) %}
 
+* **{{ ui-key.yacloud.clickhouse.cluster.field_diagnostics-enabled }}**: Enables you to use the **Performance diagnostics** tool in a cluster.
+

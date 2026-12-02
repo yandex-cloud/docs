@@ -75,6 +75,13 @@ output "network_id" {
   - `day` (*Read-Only*) (String). Day of week for maintenance window if window type is weekly.
   - `hour` (*Read-Only*) (Number). Hour of day in UTC time zone (1-24) for maintenance window if window type is weekly.
   - `type` (*Read-Only*) (String). Type of maintenance window.
+- `maintenance_windows` [Block]. Maintenance schedule in UTC.
+  - `slot` [Block]. Weekly maintenance slots.
+    - `allow_temporary_unavailability` (*Read-Only*) (Bool). Whether temporary unavailability is allowed during this maintenance slot.
+    - `day` (*Read-Only*) (String). UTC weekday.
+    - `duration` (*Read-Only*) (String). Slot duration.
+    - `start_time` (*Read-Only*) (String). UTC start time in HH:MM:00 format.
+  - `type` (*Read-Only*) (String). ANYTIME or WEEKLY.
 - `modules` [Block]. Valkey modules.
   - `valkey_bloom` [Block]. Valkey bloom module settings.
     - `enabled` (*Read-Only*) (Bool). Enable Valkey bloom module.

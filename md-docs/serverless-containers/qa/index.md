@@ -123,7 +123,6 @@ Request ID: ********-****-****-****-************; Trace ID: ****************;
 * Дополнительные роли для триггеров:
     * Триггер для Message Queue: роль `ymq.reader` на каталог с очередью сообщений.
     * Триггер для Container Registry: роль `container-registry.images.puller` для загрузки Docker-образов.
-    * Триггер для Cloud Logging: роль `logging.reader` на лог-группу.
     * Триггер для Data Streams: роль `yds.editor` на поток данных.
     * Триггер для почты: роль `storage.uploader` на бакет, если в нем сохраняются вложения из писем.
     * (Опционально) Dead Letter Queue: роль `ymq.writer` на очередь DLQ для записи сообщений, которые не удалось обработать.

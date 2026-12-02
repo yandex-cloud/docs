@@ -108,7 +108,7 @@ To prepare your {{ yandex-cloud }} application environment:
    ssh-keygen -t ed25519
    ```
 
-1. In the `app/todo-service.tf` file, specify the path to the public SSH key; the default value is `~/.ssh/id_ed25519.pub`.
+1. In the `app/todo-service.tf` file, specify the path to the public SSH key from the previous step. By default, the `~/.ssh/id_rsa.pub` path is specified in the file.
 1. Check the cloud quotas before deploying the required resources.
 
    {% cut "Information about the number of new resources" %}
@@ -158,7 +158,7 @@ Before creating your {{ load-testing-name }} Tool, [create TodoList application 
    terraform init
    ```
 
-1. In the `tank/main.tf` file, specify the paths to the public and private SSH keys; the default values are `~/.ssh/id_ed25519.pub` and `~/.ssh/id_ed25519`, respectively.
+1. In the `tank/main.tf` file, specify the paths to the public and private SSH keys created earlier. By default, the `~/.ssh/id_rsa.pub` and `~/.ssh/id_rsa` paths are specified in the file.
 1. Deploy and run the VM:
 
    ```bash
@@ -204,10 +204,10 @@ To simulate this failure, delete one of the VM instances from the group:
 
   1. In the [management console]({{ link-console-main }}), select your instance group folder.
   1. [Navigate]({{ link-console-main }}/link/compute) to **{{ ui-key.yacloud.iam.folder.dashboard.label_compute }}**.
-  1. In the left-hand panel, select ![image](../../_assets/compute/vm-group-pic.svg) **{{ ui-key.yacloud.compute.instance-groups_hx3kX }}**.
+  1. In the left-hand panel, select ![image](../../_assets/compute/vm-group-pic.svg) **{{ ui-key.yacloud.compute.instance-groups_hx3kX }}**.
   1. Select `todo-ig`.
   1. Navigate to the **{{ ui-key.yacloud.compute.placement-group.switch_instances }}** tab.
-  1. Next to the VM you want to delete, click ![image](../../_assets/options.svg) → **{{ ui-key.yacloud.common.delete }}**.
+  1. Next to the VM you want to delete, click ![image](../../_assets/options.svg) → ![image](../../_assets/console-icons/trash-bin.svg) **{{ ui-key.yacloud.common.delete }}**.
   1. In the window that opens, click **{{ ui-key.yacloud.compute.instances.popup-confirm_button_delete }}**.
 
 {% endlist %}
@@ -307,7 +307,7 @@ To update your application:
   1. In the left-hand panel, select ![image](../../_assets/compute/vm-group-pic.svg) **{{ ui-key.yacloud.compute.instance-groups_hx3kX }}**.
   1. Select `todo-ig`.
   1. Click ![pencil](../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.common.edit }}**.
-  1. Under **{{ ui-key.yacloud.compute.groups.create.section_instance }}**, click ![horizontal-ellipsis](../../_assets/horizontal-ellipsis.svg) and select **{{ ui-key.yacloud.common.edit }}**.
+  1. Under **{{ ui-key.yacloud.compute.groups.create.section_instance }}**, click ![horizontal-ellipsis](../../_assets/horizontal-ellipsis.svg) and select ![image](../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.common.edit }}**.
   1. Under **{{ ui-key.yacloud.compute.instances.create.section_image }}**, navigate to the **{{ ui-key.yacloud.compute.instances.create.image_value_coi }}** tab.
   1. Select the relevant Docker container and click ![image](../../_assets/options.svg) → **{{ ui-key.yacloud.common.edit }}**.
   1. In the window that opens, specify the application image tagged as `v2` in the **{{ ui-key.yacloud.compute.instances.create.field_coi-image }}** field.
@@ -348,7 +348,7 @@ To scale your DB:
   1. In the [management console]({{ link-console-main }}), select your DB cluster folder.
   1. [Navigate]({{ link-console-main }}/link/managed-postgresql) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-postgresql }}**.
   1. Select the `todo-postgresql` cluster.
-  1. Click ![image](../../_assets/pencil.svg) **{{ ui-key.yacloud.mdb.clusters.button_action-edit }}**.
+  1. Click ![image](../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.mdb.clusters.button_action-edit }}**.
   1. Under **{{ ui-key.yacloud.mdb.forms.section_resource }}**, select `s2.medium`.
   1. Click **{{ ui-key.yacloud.mdb.forms.button_edit }}**.
 

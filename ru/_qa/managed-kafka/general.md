@@ -25,7 +25,7 @@
 
 #### Как настроить алерт, который срабатывает при заполнении определенного процента дискового пространства? {#disk-space-percentage}
 
-[Создайте алерт](../../managed-kafka/operations/monitoring.md#monitoring-integration) с метрикой `disk.used_bytes` в сервисе {{ monitoring-full-name }}. Метрика показывает размер использованного дискового пространства в кластере {{ mkf-name }}.
+[Создайте алерт](../../managed-kafka/operations/monitoring.md#monitoring-integration) с метрикой `disk.used_bytes` в {{ monium-full-name }}. Метрика показывает размер использованного дискового пространства в кластере {{ mkf-name }}.
 
 Для `disk.used_bytes` используются пороги для оповещения. Их рекомендуемые значения:
 
@@ -111,7 +111,7 @@ SASL authentication error: Authentication failed during authentication due to in
 
 Отслеживать процесс чтения можно несколькими способами:
 
-* Создайте в {{ monitoring-full-name }} график [метрики](../../managed-kafka/metrics.md) `kafka_group_topic_partition_lag`.
+* Создайте в {{ monium-full-name }} график [метрики](../../managed-kafka/metrics.md) `kafka_group_topic_partition_lag`.
 * Используйте инструмент командной строки `kafka-consumer-groups.sh`, который поставляется вместе с дистрибутивом {{ KF }}. Предварительно [настройте подключение](../../managed-kafka/operations/connect/clients.md#with-ssl) к кластеру.
 
   Чтобы получить список групп потребителей, выполните команду:
@@ -139,27 +139,27 @@ SASL authentication error: Authentication failed during authentication due to in
 
 #### Как отследить потерю сообщений в топике {{ KF }}? {#lost-messages}
 
-Если в топике используется политика очистки лога `Delete` с малым временем жизни сегмента, сообщения могут удаляться раньше, чем их прочитает [группа потребителей](../../managed-kafka/concepts/producers-consumers.md#consumer-groups). Отследить потерю сообщений можно с помощью [метрик](../../managed-kafka/metrics.md) сервиса {{ mkf-name }}, поставляемых в [{{ monitoring-name }}](../../monium/overview.md).
+Если в топике используется политика очистки лога `Delete` с малым временем жизни сегмента, сообщения могут удаляться раньше, чем их прочитает [группа потребителей](../../managed-kafka/concepts/producers-consumers.md#consumer-groups). Отследить потерю сообщений можно с помощью [метрик](../../managed-kafka/metrics.md) сервиса {{ mkf-name }}, поставляемых в [{{ monium-name }}](../../monium/metrics/overview.md).
 
 Чтобы отследить потерю сообщений:
 
-1. Используя сервис [{{ monitoring-full-name }}]({{ link-monitoring }}), [отобразите на одном графике](../../monium/metrics/metric-explorer.md#add-graph) метрики `kafka_group_topic_partition_offset` и `kafka_log_Log_LogStartOffset`:
+1. Используя [{{ monium-full-name }}]({{ link-monium }}), [отобразите на одном графике](../../monium/metrics/metric-explorer.md#add-graph) метрики `kafka_group_topic_partition_offset` и `kafka_log_Log_LogStartOffset`. В каждом запросе укажите `project = folder__<идентификатор_каталога>` для каталога с кластером {{ mkf-name }} и `cluster = default`. Для обеих метрик выберите один и тот же хост, топик и раздел. Дополнительно задайте метки:
    * Для `kafka_group_topic_partition_offset` укажите метки:
-       * `service = managed-kafka`,
+       * `service = __managed-kafka__`,
        * `name = kafka_group_topic_partition_offset`,
-       * `host = <FQDN_хоста>`,
+       * `host = <fqdn_хоста>`,
        * `topic = <имя_топика>`,
        * `partition = <номер_раздела>`,
        * `group = <имя_группы_потребителей>`.
    * Для `kafka_log_Log_LogStartOffset` укажите метки:
-       * `service = managed-kafka`,
+       * `service = __managed-kafka__`,
        * `name = kafka_log_Log_LogStartOffset`,
-       * `host = <FQDN_хоста>`,
+       * `host = <fqdn_хоста>`,
        * `topic = <имя_топика>`,
        * `partition = <номер_раздела>`.
 1. Подождите, пока в топик будет записано достаточно сообщений для анализа.
-1. Перейдите в сервис [{{ monitoring-full-name }}]({{ link-monitoring }}) и проанализируйте поведение созданных ранее метрик:
-   * Если значение `kafka_log_Log_LogStartOffset` больше `kafka_group_topic_partition_offset` на всем периоде наблюдения, выбранная группа потребителей успевает вычитывать все новые сообщения из указанного сегмента топика.
+1. Перейдите в [{{ monium-full-name }}]({{ link-monium }}) и проанализируйте поведение созданных ранее метрик:
+   * Если значение `kafka_group_topic_partition_offset` не меньше `kafka_log_Log_LogStartOffset` на всем периоде наблюдения, выбранные метрики не указывают на потерю сообщений из-за удаления сегментов.
    * Если есть моменты времени, когда значение `kafka_group_topic_partition_offset` становится меньше `kafka_log_Log_LogStartOffset`, это указывает на потерю сообщений.
 
 Подробнее в разделе [{#T}](../../managed-kafka/tutorials/retention-policy.md).

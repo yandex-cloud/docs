@@ -230,12 +230,10 @@ alternate:
    {% endlist %}
 
 1. Wait for the cluster state to change to **Alive**.
-1. In the [management console]({{ link-console-main }}), select a folder.
+1. In the [management console]({{ link-console-main }}), select the folder.
 1. [Navigate]({{ link-console-main }}/link/managed-mysql) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-mysql }}**.
 
    You can check the cluster state in the **{{ ui-key.yacloud.mdb.clusters.column_availability }}** column.
-
-{% include [zone-d-restrictions](../../_includes/mdb/ru-central1-d-restrictions.md) %}
 
 {% include [migration-in-data-transfer](../../_includes/data-transfer/migration-in-data-transfer.md) %}
 

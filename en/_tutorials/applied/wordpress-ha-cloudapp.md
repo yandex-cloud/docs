@@ -14,11 +14,9 @@ To install WordPress:
 
 If you no longer need the resources you created, [delete them](#clear-out).
 
-
 ## Get your cloud ready {#before-you-begin}
 
 {% include [before-you-begin](../../_tutorials/_tutorials_includes/before-you-begin.md) %}
-
 
 ### Required paid resources {#paid-resources}
 
@@ -36,13 +34,11 @@ The cost of support for the new infrastructure includes:
 
 {% include [create-network](../_tutorials_includes/website/create-network.md) %}
 
-
 ## Configure a DNS zone {#configure-dns}
 
 {% include [wordpress-configure-dns](../_tutorials_includes/wordpress/configure-dns.md) %}
 
 {% include [configure-dns](../_tutorials_includes/website/configure-dns.md) %}
-
 
 ## Create {{ lockbox-name }} secrets {#create-secret}
 
@@ -57,9 +53,15 @@ The cost of support for the new infrastructure includes:
   1. [Navigate]({{ link-console-main }}/link/lockbox) to **{{ ui-key.yacloud.iam.folder.dashboard.label_lockbox }}**.
   1. Click **{{ ui-key.yacloud.lockbox.SecretsPage.button_create-secret }}**.
   1. In the **{{ ui-key.yacloud.common.name }}** field, specify the secret name: `db-password-secret`.
-  1. In the **{{ ui-key.yacloud.lockbox.SecretInfoSection.title_secret-type }}** field, select `{{ ui-key.yacloud.lockbox.FormFields.title_secret-type-custom }}`.
-  1. In the **{{ ui-key.yacloud.lockbox.SecretVersionsList.label_key }}** field, enter `db_password`.
-  1. In the **{{ ui-key.yacloud.lockbox.SecretVersionsList.label_value }}** field, paste the {{ mmy-full-name }} database password.
+  1. Under **{{ ui-key.yacloud.lockbox.SecretInfoSection.title_secret-data-section }}**:
+  
+    1. In the **{{ ui-key.yacloud.lockbox.SecretInfoSection.title_secret-type }}** field, select `{{ ui-key.yacloud.lockbox.FormFields.title_secret-type-custom }}`.
+    1. In the **{{ ui-key.yacloud.lockbox.SecretVersionsList.label_key }}** field, enter `db_password`.
+    1. Under **{{ ui-key.yacloud.lockbox.SecretVersionsList.label_value }}**, select one of the options to add a {{ mmy-full-name }} database password:
+    
+       * **{{ ui-key.yacloud.lockbox.SecretVersionsInputs.value_payload-entry-value-type-text }}**: Paste the password into the input field.
+       * **{{ ui-key.yacloud.lockbox.SecretVersionsInputs.value_payload-entry-value-type-file }}**: Click **{{ ui-key.yacloud.lockbox.SecretVersionsInputs.button_choose-file }}** and upload a file with password.
+  
   1. Click **{{ ui-key.yacloud.common.create }}**.
 
   Similarly, create a secret named `wp-admin-password-secret` that will store the WordPress admin password. In the **{{ ui-key.yacloud.lockbox.SecretVersionsList.label_key }}** field, specify `wp_admin_password`.
@@ -109,7 +111,6 @@ Creating a secret with a WordPress admin password is not mandatory: you can omit
 
 {% endnote %}
 
-
 ## Install WordPress {#install-wordpress}
 
 Install [WordPress High Availability](/marketplace/products/yc/wordpress-ha-app) using {{ cloud-apps-name }}:
@@ -145,7 +146,7 @@ Install [WordPress High Availability](/marketplace/products/yc/wordpress-ha-app)
       || **Instance group size** | — | `2` | Number of instances in the group. ||
       || **Number of vCPUs** | — | `2` | Number of vCPUs ||
       || **RAM** | — | `2` | RAM in GB ||
-      || **Guaranteed vCPU share** | — | `100` | Guaranteed vCPU share in %. The possible values are 20%, 50%, or 100%. ||
+      || **Guaranteed vCPU share** | — | `100` | Guaranteed vCPU share in %. Valid values: 20%, 50%, or 100%. ||
       || **Public SSH key** | — | — | The key will be added to `authorized_keys` of the WordPress user.
       We recommend specifying a public SSH key to access the VM over SSH. You will need to [create](../../compute/operations/vm-connect/ssh.md#creating-ssh-keys) an SSH key pair by yourself. ||
       || **File system size** | — | `100` | File system size in GB. ||
@@ -161,16 +162,13 @@ Install [WordPress High Availability](/marketplace/products/yc/wordpress-ha-app)
 
 {% include [note-auto-address](../_tutorials_includes/wordpress/note-auto-address.md) %}
 
-
 ## Configure WordPress {#configure-wordpress}
 
 {% include [configure-wordpress](../_tutorials_includes/wordpress/configure-wordpress.md) %}
 
-
 ## Check the result {#check-result}
 
 {% include [check-result](../_tutorials_includes/wordpress/check-result.md) %}
-
 
 ## How to delete the resources you created {#clear-out}
 

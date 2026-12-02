@@ -9,7 +9,7 @@ alternate:
 
 # Alerting rules
 
-{{ managed-prometheus-name }} allows adding alerting rules and serving notifications when these rules trigger.
+{{ managed-prometheus-name }} allows adding alerting rules and serving notifications when these rules trigger. 
 
 To use alerting:
 
@@ -70,12 +70,12 @@ The alert comes with the `severity: critical` label, which is used to route noti
 
 - {{ monium-name }} UI {#console}
 
-   1. On the [{{ monium-name }}]({{ link-monium }}) home page, select ![alt](../../../_assets/console-icons/box.svg) **Delivery and storage** → ![alt](../../../_assets/console-icons/flame.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.prometheus.title }}** on the left.
-   1. Select or create a workspace.
-   1. Navigate to the **{{ ui-key.yacloud_monitoring.prometheus.managing-rule.tabs.rules }}** tab.
-   1. If you have not uploaded any files yet, click **{{ ui-key.yacloud_monitoring.prometheus.recording-rules.action_add-file }}** and select a `.yml` file with rules.
-   1. To add another file, click **{{ ui-key.yacloud_monitoring.prometheus.recording-rules.action_add-file }}**.
-   1. To replace the existing file, click **![options](../../../_assets/horizontal-ellipsis.svg)** > **{{ ui-key.yacloud_monitoring.prometheus.common.action_replace }}** to its right.
+  1. On the [{{ monium-name }}]({{ link-monium }}) home page, select ![alt](../../../_assets/console-icons/box.svg) **Delivery and storage** → ![alt](../../../_assets/console-icons/flame.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.prometheus.title }}** on the left.
+  1. Select or create a workspace.
+  1. Navigate to the **{{ ui-key.yacloud_monitoring.prometheus.managing-rule.tabs.rules }}** tab.
+  1. If you have not uploaded any files yet, click **{{ ui-key.yacloud_monitoring.prometheus.recording-rules.action_add-file }}** and select a `.yml` file with rules.
+  1. To add another file, click **{{ ui-key.yacloud_monitoring.prometheus.recording-rules.action_add-file }}**.
+  1. To replace the existing file, click **![options](../../../_assets/horizontal-ellipsis.svg)** > **{{ ui-key.yacloud_monitoring.prometheus.common.action_replace }}** to its right.
 
 - API {#api}
 
@@ -186,12 +186,12 @@ For setting up dynamic notification routing, see [this Prometheus guide](https:/
 
 - {{ monium-name }} UI {#console}
 
-   1. On the [{{ monium-name }}]({{ link-monium }}) home page, select ![alt](../../../_assets/console-icons/box.svg) **Delivery and storage** → ![alt](../../../_assets/console-icons/flame.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.prometheus.title }}** on the left.
-   1. Select or create a workspace.
-   1. Navigate to the **{{ ui-key.yacloud_monitoring.prometheus.tab.alert-manager-key-value }}** tab.
-   1. If you have no uploaded configuration files yet, click **{{ ui-key.yacloud_monitoring.prometheus.alert-manager.upload-config }}** and select a `.yml` file.
-   1. To download a file, click **{{ ui-key.yacloud_monitoring.prometheus.alert-manager.config-action.download }}**.
-   1. To replace a file, click **{{ ui-key.yacloud_monitoring.prometheus.alert-manager.config-action.replace }}**. 
+  1. On the [{{ monium-name }}]({{ link-monium }}) home page, select ![alt](../../../_assets/console-icons/box.svg) **Delivery and storage** → ![alt](../../../_assets/console-icons/flame.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.prometheus.title }}** on the left.
+  1. Select or create a workspace.
+  1. Navigate to the **{{ ui-key.yacloud_monitoring.prometheus.tab.alert-manager-key-value }}** tab.
+  1. If you have no uploaded configuration files yet, click **{{ ui-key.yacloud_monitoring.prometheus.alert-manager.upload-config }}** and select a `.yml` file.
+  1. To download a file, click **{{ ui-key.yacloud_monitoring.prometheus.alert-manager.config-action.download }}**.
+  1. To replace a file, click **{{ ui-key.yacloud_monitoring.prometheus.alert-manager.config-action.replace }}**.
 
 - API {#api}
 
@@ -265,15 +265,15 @@ To view alerts:
 
 - {{ monium-name }} UI {#console}
 
-   1. On the [{{ monium-name }}]({{ link-monium }}) home page, select ![alt](../../../_assets/console-icons/box.svg) **Delivery and storage** → ![alt](../../../_assets/console-icons/flame.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.prometheus.title }}** on the left.
-   1. Select or [create a workspace](index.md#access).
-   1. Go to the **{{ ui-key.yacloud_monitoring.prometheus.managing-rule.tabs.alerts }}** tab and view the list of alert rules.
-   1. Optionally, set up alert filtering by name and status.
+  1. On the [{{ monium-name }}]({{ link-monium }}) home page, select ![alt](../../../_assets/console-icons/box.svg) **Delivery and storage** → ![alt](../../../_assets/console-icons/flame.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.prometheus.title }}** on the left.
+  1. Select or [create a workspace](index.md#access).
+  1. Go to the **{{ ui-key.yacloud_monitoring.prometheus.managing-rule.tabs.alerts }}** tab and view the list of alert rules.
+  1. Optionally, set up alert filtering by name and status.
 
-   List of alert statuses:
-     * `OK`: Alert condition not met.
-     * `PENDING`: Alert condition met, but the `for` timeout not expired.
-     * `FIRING`: Alert condition met, and the `for` timeout expired. Sending notifications.
-     * `ERROR`: Error calculating the alert rule.
+  List of alert statuses:
+    * `OK`: Alert condition not met.
+    * `PENDING`: Alert condition met, but the `for` timeout not expired.
+    * `FIRING`: Alert condition met, and the `for` timeout expired. Sending notifications.
+    * `ERROR`: Error calculating the alert rule.
 
 {% endlist %}

@@ -323,6 +323,13 @@
     {% include [name-format](../../../_includes/name-format.md) %}
 
   * `--zone` — [зона доступности](../../../overview/concepts/geo-scope.md), в которой вы создаете виртуальную машину.
+    
+    {% note info %}
+
+    {% include [name-format](../../../_includes/list-zones-yc.md) %}
+
+    {% endnote %}
+
   * `--ssh-key` — путь к файлу с [публичным SSH-ключом](../../../compute/operations/vm-connect/ssh.md#creating-ssh-keys), например: `~/.ssh/id_ed25519.pub`. Для этого ключа на ВМ будет автоматически создан пользователь `yc-user`.
   * `subnet-name` — имя подсети в том же каталоге и той же зоне доступности, в которых создается виртуальная машина.
   * `<идентификатор_группы_безопасности>` — идентификатор группы безопасности, созданной [ранее](#prepare-env).
@@ -335,7 +342,7 @@
   folder_id: b1gt6g8ht345********
   created_at: "2026-01-22T12:03:52Z"
   name: my-nginx-vm
-  zone_id: {{ region-id }}-b
+  zone_id: ******
   platform_id: standard-v2
   resources:
     memory: "2147483648"

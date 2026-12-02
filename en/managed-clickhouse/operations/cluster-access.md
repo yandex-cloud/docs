@@ -109,7 +109,7 @@ This way, you can granularly assign different roles for specific clusters to dif
       Where:
 
       * `--role`: [Role](../security.md#roles-list), e.g., `managed-clickhouse.editor`.
-      * `--subject`: [Subject](../../iam/concepts/access-control/index.md#subject) getting the role.
+      * `--subject`: Designation of the [subject](../../iam/concepts/access-control/index.md#subject) to assign the role to.
 
           Here is an example:
 
@@ -133,7 +133,7 @@ This way, you can granularly assign different roles for specific clusters to dif
   
   1. Open the current configuration file with the {{ mch-name }} cluster description.
   
-      For more on how to create this file, see [{#T}](cluster-create.md).
+      For information on how to create this file, see [{#T}](cluster-create.md).
   
   1. Add a resource description:
     
@@ -194,11 +194,11 @@ This way, you can granularly assign different roles for specific clusters to dif
         --header "Content-Type: application/json" \
         --url 'https://{{ api-host-mdb }}/managed-clickhouse/v1/clusters/<cluster_ID>:updateAccessBindings' \
         --data '{
-                  "access_binding_deltas": [
+                  "accessBindingDeltas": [
                     {
                       "action": "ADD",
-                      "access_binding": {
-                        "role_id": "<role>",
+                      "accessBinding": {
+                        "roleId": "<role>",
                         "subject": {
                           "id": "<subject_ID>",
                           "type": "<subject_type>"
@@ -211,9 +211,9 @@ This way, you can granularly assign different roles for specific clusters to dif
 
       Where:
 
-      * `access_binding_deltas.roleId`: [Role](../security.md#roles-list), e.g., `managed-clickhouse.editor`.
-      * `access_binding_deltas.subject.id`: ID of the [subject](../../iam/concepts/access-control/index.md#subject) getting the role.
-      * `access_binding_deltas.subject.type`: Type of subject the role is assigned to.
+      * `accessBindingDeltas.roleId`: [Role](../security.md#roles-list), e.g., `managed-clickhouse.editor`.
+      * `accessBindingDeltas.subject.id`: ID of the [subject](../../iam/concepts/access-control/index.md#subject) the role is assigned to.
+      * `accessBindingDeltas.subject.type`: Type of subject the role is assigned to.
 
           {% cut "Subject designations" %}
 
@@ -314,7 +314,7 @@ This way, you can granularly assign different roles for specific clusters to dif
       Where `--access-binding` assigns a role to a subject. You can assign multiple roles at once by describing each of them in a separate `--access-binding` parameter.
 
       * `role`: [Role](../security.md#roles-list), e.g., `managed-clickhouse.editor`.
-      * `subject`: [Subject](../../iam/concepts/access-control/index.md#subject) getting the role.
+      * `subject`: Designation of the [subject](../../iam/concepts/access-control/index.md#subject) to assign the role to.
 
           Here is an example:
 
@@ -332,7 +332,7 @@ This way, you can granularly assign different roles for specific clusters to dif
 
   1. Open the current {{ TF }} configuration file with the infrastructure plan.
   
-      For more on how to create this file, see [Creating a cluster](cluster-create.md).
+      For information on how to create this file, see [Creating a cluster](cluster-create.md).
 
   1. Add resource descriptions:
     
@@ -566,7 +566,7 @@ This way, you can granularly assign different roles for specific clusters to dif
 
   1. Open the current {{ TF }} configuration file with the infrastructure plan.
   
-      For more on how to create this file, see [Creating a cluster](cluster-create.md).
+      For information on how to create this file, see [Creating a cluster](cluster-create.md).
 
   1. Find the description of the resource with the role you want to revoke and delete this description:
     
@@ -609,11 +609,11 @@ This way, you can granularly assign different roles for specific clusters to dif
         --header "Content-Type: application/json" \
         --url 'https://{{ api-host-mdb }}/managed-clickhouse/v1/clusters/<cluster_ID>:updateAccessBindings' \
         --data '{
-                  "access_binding_deltas": [
+                  "accessBindingDeltas": [
                     {
                       "action": "REMOVE",
-                      "access_binding": {
-                        "role_id": "<role>",
+                      "accessBinding": {
+                        "roleId": "<role>",
                         "subject": {
                           "id": "<subject_ID>",
                           "type": "<subject_type>"
@@ -626,9 +626,9 @@ This way, you can granularly assign different roles for specific clusters to dif
 
       Where:
 
-      * `access_binding_deltas.roleId`: [Role](../security.md#roles-list) being revoked, e.g., `managed-clickhouse.editor`.
-      * `access_binding_deltas.subject.id`: ID of the [subject](../../iam/concepts/access-control/index.md#subject) to revoke the role from.
-      * `access_binding_deltas.subject.type`: Subject type to revoke a role from.
+      * `accessBindingDeltas.roleId`: [Role](../security.md#roles-list) being revoked, e.g., `managed-clickhouse.editor`.
+      * `accessBindingDeltas.subject.id`: ID of the [subject](../../iam/concepts/access-control/index.md#subject) to revoke the role from.
+      * `accessBindingDeltas.subject.type`: Subject type to revoke a role from.
 
           {% cut "Subject designations" %}
 
@@ -725,7 +725,7 @@ For a service account to be able to view the info of all {{ mch-name }} clusters
 
   1. Open the current {{ TF }} configuration file with the infrastructure plan.
 
-      For more on how to create this file, see [Creating a cluster](cluster-create.md).
+      For information on how to create this file, see [Creating a cluster](cluster-create.md).
 
   1. Add resource descriptions:
 
@@ -766,11 +766,11 @@ For a service account to be able to view the info of all {{ mch-name }} clusters
         --header "Content-Type: application/json" \
         --url 'https://resource-manager.{{ api-host }}/resource-manager/v1/folders/<folder_ID>:updateAccessBindings' \
         --data '{
-                  "access_binding_deltas": [
+                  "accessBindingDeltas": [
                     {
                       "action": "ADD",
-                      "access_binding": {
-                        "role_id": "managed-clickhouse.viewer",
+                      "accessBinding": {
+                        "roleId": "managed-clickhouse.viewer",
                         "subject": {
                           "id": "<service_account_ID>",
                           "type": "serviceAccount"
@@ -781,7 +781,7 @@ For a service account to be able to view the info of all {{ mch-name }} clusters
                 }'
       ```
 
-      `access_binding_deltas.subject.id`: ID of the service account the role is assigned to.
+      `accessBindingDeltas.subject.id`: ID of the service account the role is assigned to.
 
   1. Call the [Cluster.UpdateAccessBindings](../api-ref/Cluster/updateAccessBindings.md) method, e.g., via the following {{ api-examples.rest.tool }} request:
 
@@ -792,11 +792,11 @@ For a service account to be able to view the info of all {{ mch-name }} clusters
         --header "Content-Type: application/json" \
         --url 'https://{{ api-host-mdb }}/managed-clickhouse/v1/clusters/<cluster_ID>:updateAccessBindings' \
         --data '{
-                  "access_binding_deltas": [
+                  "accessBindingDeltas": [
                     {
                       "action": "ADD",
-                      "access_binding": {
-                        "role_id": "managed-clickhouse.editor",
+                      "accessBinding": {
+                        "roleId": "managed-clickhouse.editor",
                         "subject": {
                           "id": "<service_account_ID>",
                           "type": "serviceAccount"
@@ -807,7 +807,7 @@ For a service account to be able to view the info of all {{ mch-name }} clusters
                 }'
       ```
 
-      `access_binding_deltas.subject.id`: ID of the service account the role is assigned to.
+      `accessBindingDeltas.subject.id`: ID of the service account the role is assigned to.
 
   1. Check the list of roles assigned for the folder:
 
@@ -816,7 +816,7 @@ For a service account to be able to view the info of all {{ mch-name }} clusters
         --request GET \
         --header "Authorization: Bearer $IAM_TOKEN" \
         --header "Content-Type: application/json" \
-        --url 'https://resource-manager.{{ api-host }}/resource-manager/v1/folders/<folder_ID>:updateAccessBindings'
+        --url 'https://resource-manager.{{ api-host }}/resource-manager/v1/folders/<folder_ID>:listAccessBindings'
       ```
 
   1. Check the list of roles assigned for the cluster:
@@ -846,7 +846,7 @@ For a service account to be able to view the info of all {{ mch-name }} clusters
         -proto ~/cloudapi/yandex/cloud/resourcemanager/v1/folder_service.proto \
         -rpc-header "Authorization: Bearer $IAM_TOKEN" \
         -d '{
-              "resource_id": "<cluster_ID>",
+              "resource_id": "<folder_ID>",
               "access_binding_deltas": [
                 {
                   "action": "ADD",

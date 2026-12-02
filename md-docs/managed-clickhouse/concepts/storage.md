@@ -206,7 +206,7 @@ TTL (time to live) — это механизм, который ограничи�
 В Managed Service for ClickHouse® при отсутствии свободного места в хранилище выполнение запросов на вставку (`INSERT`), фоновых мержей и мутаций приостанавливается. После [увеличения размера хранилища](../operations/update.md#change-disk-size) их выполнение возобновляется автоматически.
 
 
-Для отслеживания степени заполнения хранилища [настройте алерты в Yandex Monitoring](../operations/monitoring.md#monitoring-integration).
+Для отслеживания степени заполнения хранилища [настройте алерты в Yandex Monium](../operations/monitoring.md#monitoring-integration).
 
 
 

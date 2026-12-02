@@ -7915,7 +7915,9 @@ Index configuration for WiredTiger ||
 The maximum size of the internal cache that WiredTiger will use for all data. ||
 || cache_size | **[google.protobuf.DoubleValue](https://developers.google.com/protocol-buffers/docs/reference/csharp/class/google/protobuf/well-known-types/double-value)**
 
-The maximum size of the internal cache that WiredTiger will use for all data in percents. ||
+The maximum size of the internal cache that WiredTiger will use for all data in percents.
+
+Acceptable values are 0 to 90, inclusive. ||
 |#
 
 ## CollectionConfig {#yandex.cloud.mdb.mongodb.v1.config.MongodConfig.Storage.WiredTiger.CollectionConfig}
@@ -8079,43 +8081,48 @@ lag under a configurable maximum value. ||
 
 The minimum time window in seconds for which the storage engine keeps the snapshot history.
 
-The minimum value is 0. ||
+Acceptable values are 0 to 2147483647, inclusive. ||
 || flow_control_target_lag_seconds | **[google.protobuf.Int64Value](https://developers.google.com/protocol-buffers/docs/reference/csharp/class/google/protobuf/well-known-types/int64-value)**
 
 The target maximum majority committed lag when running with flow control
 
-Value must be greater than 0. ||
+Acceptable values are 1 to 2147483647, inclusive. ||
 || flow_control_warn_threshold_seconds | **[google.protobuf.Int64Value](https://developers.google.com/protocol-buffers/docs/reference/csharp/class/google/protobuf/well-known-types/int64-value)**
 
 The amount of time to wait to log a warning once the flow control mechanism detects the majority commit point has not moved.
 
-The minimum value is 0. ||
+Acceptable values are 0 to 2147483647, inclusive. ||
 || migrate_clone_insertion_batch_delay_ms | **[google.protobuf.Int64Value](https://developers.google.com/protocol-buffers/docs/reference/csharp/class/google/protobuf/well-known-types/int64-value)**
 
 Time in milliseconds to wait between batches of insertions during cloning step of the migration process.
 
-The minimum value is 0. ||
+Acceptable values are 0 to 2147483647, inclusive. ||
 || migrate_clone_insertion_batch_size | **[google.protobuf.Int64Value](https://developers.google.com/protocol-buffers/docs/reference/csharp/class/google/protobuf/well-known-types/int64-value)**
 
 The maximum number of documents to insert in a single batch during the cloning step of the migration process.
 
-The minimum value is 0. ||
+Acceptable values are 0 to 2147483647, inclusive. ||
 || orphan_cleanup_delay_secs | **[google.protobuf.Int64Value](https://developers.google.com/protocol-buffers/docs/reference/csharp/class/google/protobuf/well-known-types/int64-value)**
 
-Minimum delay before a migrated chunk is deleted from the source shard. ||
+Minimum delay before a migrated chunk is deleted from the source shard.
+Default: 900 for MongoDB 8.0 and earlier, 3600 for MongoDB 9.0 and later.
+
+Acceptable values are 0 to 2147483647, inclusive. ||
 || persisted_chunk_cache_update_max_batch_size | **[google.protobuf.Int64Value](https://developers.google.com/protocol-buffers/docs/reference/csharp/class/google/protobuf/well-known-types/int64-value)**
 
-Specifies the maximum batch size used for updating the persisted chunk cache. ||
+Specifies the maximum batch size used for updating the persisted chunk cache.
+
+Acceptable values are 1 to 2147483647, inclusive. ||
 || range_deleter_batch_delay_ms | **[google.protobuf.Int64Value](https://developers.google.com/protocol-buffers/docs/reference/csharp/class/google/protobuf/well-known-types/int64-value)**
 
 The amount of time in milliseconds to wait before the next batch of deletion during the cleanup stage of chunk migration (or the cleanupOrphaned command).
 
-The minimum value is 0. ||
+Acceptable values are 0 to 2147483647, inclusive. ||
 || range_deleter_batch_size | **[google.protobuf.Int64Value](https://developers.google.com/protocol-buffers/docs/reference/csharp/class/google/protobuf/well-known-types/int64-value)**
 
 The maximum number of documents in each batch to delete during the cleanup stage of chunk migration (or the cleanupOrphaned command).
 
-The minimum value is 0. ||
+Acceptable values are 0 to 2147483647, inclusive. ||
 || mirror_reads | **[MirrorReads](#yandex.cloud.mdb.mongodb.v1.config.MongodConfig.SetParameter.MirrorReads)**
 
 Specifies the settings for mirrored reads for the mongod instance ||
@@ -8136,10 +8143,14 @@ Controls whether aggregation stages that exceed 100 MB can write temporary files
 ||Field | Description ||
 || sampling_rate | **[google.protobuf.DoubleValue](https://developers.google.com/protocol-buffers/docs/reference/csharp/class/google/protobuf/well-known-types/double-value)**
 
-The sampling rate used to mirror a subset of operations that support mirroring. ||
+The sampling rate used to mirror a subset of operations that support mirroring.
+
+Acceptable values are 0 to 1, inclusive. ||
 || max_time_ms | **[google.protobuf.Int64Value](https://developers.google.com/protocol-buffers/docs/reference/csharp/class/google/protobuf/well-known-types/int64-value)**
 
-The maximum time in milliseconds for the mirrored reads. ||
+The maximum time in milliseconds for the mirrored reads.
+
+Acceptable values are 1 to 2147483647, inclusive. ||
 |#
 
 ## Oplog {#yandex.cloud.mdb.mongodb.v1.config.MongodConfig.Oplog}
@@ -8148,10 +8159,14 @@ The maximum time in milliseconds for the mirrored reads. ||
 ||Field | Description ||
 || max_size_percent | **[google.protobuf.Int64Value](https://developers.google.com/protocol-buffers/docs/reference/csharp/class/google/protobuf/well-known-types/int64-value)**
 
-Oplog maxsize in percents. ||
+Oplog maxsize in percents.
+
+Acceptable values are 0 to 100, inclusive. ||
 || min_retention_hours | **[google.protobuf.DoubleValue](https://developers.google.com/protocol-buffers/docs/reference/csharp/class/google/protobuf/well-known-types/double-value)**
 
-The minimum number of hours to preserve an oplog entry, where decimal values represent the fractions of an hour. ||
+The minimum number of hours to preserve an oplog entry, where decimal values represent the fractions of an hour.
+
+The minimum value is 0. ||
 |#
 
 ## ChangeStreamOptions {#yandex.cloud.mdb.mongodb.v1.config.MongodConfig.ChangeStreamOptions}
@@ -8261,7 +8276,9 @@ Engine configuration for WiredTiger. ||
 The maximum size of the internal cache that WiredTiger will use for all data. ||
 || cache_size | **[google.protobuf.DoubleValue](https://developers.google.com/protocol-buffers/docs/reference/csharp/class/google/protobuf/well-known-types/double-value)**
 
-The maximum size of the internal cache that WiredTiger will use for all data in percents. ||
+The maximum size of the internal cache that WiredTiger will use for all data in percents.
+
+Acceptable values are 0 to 90, inclusive. ||
 |#
 
 ## OperationProfiling {#yandex.cloud.mdb.mongodb.v1.config.MongoCfgConfig.OperationProfiling}
@@ -8334,10 +8351,14 @@ Audit filter, should be valid JSON object string ||
 ||Field | Description ||
 || max_size_percent | **[google.protobuf.Int64Value](https://developers.google.com/protocol-buffers/docs/reference/csharp/class/google/protobuf/well-known-types/int64-value)**
 
-Oplog maxsize in percents. ||
+Oplog maxsize in percents.
+
+Acceptable values are 0 to 100, inclusive. ||
 || min_retention_hours | **[google.protobuf.DoubleValue](https://developers.google.com/protocol-buffers/docs/reference/csharp/class/google/protobuf/well-known-types/double-value)**
 
-The minimum number of hours to preserve an oplog entry, where decimal values represent the fractions of an hour. ||
+The minimum number of hours to preserve an oplog entry, where decimal values represent the fractions of an hour.
+
+The minimum value is 0. ||
 |#
 
 ## Mongos {#yandex.cloud.mdb.mongodb.v1.Mongodb.Mongos}
@@ -8386,7 +8407,9 @@ Network settings for mongos. ||
 `AuditLog` section of mongos configuration. ||
 || chunk_size | **[google.protobuf.Int64Value](https://developers.google.com/protocol-buffers/docs/reference/csharp/class/google/protobuf/well-known-types/int64-value)**
 
-`ChunkSize` parameter of mongos configuration. ||
+`ChunkSize` parameter of mongos configuration.
+
+Acceptable values are 1 to 1024, inclusive. ||
 || operation_profiling | **[OperationProfiling](#yandex.cloud.mdb.mongodb.v1.config.MongosConfig.OperationProfiling)**
 
 `OperationProfiling` section of mongos configuration. ||
@@ -8443,34 +8466,52 @@ Enables the auditing of authorization successes
 https://www.mongodb.com/docs/manual/reference/parameters/#mongodb-parameter-param.auditAuthorizationSuccess ||
 || read_hedging_mode | **[google.protobuf.StringValue](https://developers.google.com/protocol-buffers/docs/reference/csharp/class/google/protobuf/well-known-types/string-value)**
 
-Specifies whether mongos supports hedged reads for those read operations whose read preference have enabled the hedged read option. ||
+Specifies whether mongos supports hedged reads for those read operations whose read preference have enabled the hedged read option.
+Deprecated: hedged reads are deprecated in MongoDB 8.0 and removed in later versions.
+The parameter has no effect in MongoDB 9.0 and later. ||
 || sharding_task_executor_pool_max_size | **[google.protobuf.Int64Value](https://developers.google.com/protocol-buffers/docs/reference/csharp/class/google/protobuf/well-known-types/int64-value)**
 
-Maximum number of outbound connections each TaskExecutor connection pool can open to any given mongod instance. ||
+Maximum number of outbound connections each TaskExecutor connection pool can open to any given mongod instance.
+
+Acceptable values are 1 to 2147483647, inclusive. ||
 || sharding_task_executor_pool_max_connecting | **[google.protobuf.Int64Value](https://developers.google.com/protocol-buffers/docs/reference/csharp/class/google/protobuf/well-known-types/int64-value)**
 
-Maximum number of simultaneous initiating connections (including pending connections in setup/refresh state) each TaskExecutor connection pool can have to a mongod instance. ||
+Maximum number of simultaneous initiating connections (including pending connections in setup/refresh state) each TaskExecutor connection pool can have to a mongod instance.
+
+Acceptable values are 1 to 2147483647, inclusive. ||
 || sharding_task_executor_pool_min_size | **[google.protobuf.Int64Value](https://developers.google.com/protocol-buffers/docs/reference/csharp/class/google/protobuf/well-known-types/int64-value)**
 
-Minimum number of outbound connections each TaskExecutor connection pool can open to any given mongod instance. ||
+Minimum number of outbound connections each TaskExecutor connection pool can open to any given mongod instance.
+
+Acceptable values are 0 to 2147483647, inclusive. ||
 || sharding_task_executor_pool_replica_set_matching | **[google.protobuf.StringValue](https://developers.google.com/protocol-buffers/docs/reference/csharp/class/google/protobuf/well-known-types/string-value)**
 
-On a mongos instance, this parameter sets the policy that determines the minimum size limit of its connection pools to nodes within replica sets. ||
+On a mongos instance, this parameter sets the policy that determines the minimum size limit of its connection pools to nodes within replica sets.
+
+Value must match the regular expression ``` ^(automatic|matchPrimaryNode|matchBusiestNode|disabled)$ ```. ||
 || sharding_task_executor_pool_host_timeout_ms | **[google.protobuf.Int64Value](https://developers.google.com/protocol-buffers/docs/reference/csharp/class/google/protobuf/well-known-types/int64-value)**
 
-Maximum time that mongos goes without communication to a host before mongos drops all connections to the host. ||
+Maximum time that mongos goes without communication to a host before mongos drops all connections to the host.
+
+Acceptable values are 1 to 2147483647, inclusive. ||
 || sharding_task_executor_pool_refresh_requirement_ms | **[google.protobuf.Int64Value](https://developers.google.com/protocol-buffers/docs/reference/csharp/class/google/protobuf/well-known-types/int64-value)**
 
-Maximum time the mongos waits before attempting to heartbeat an idle connection in the pool. ||
+Maximum time the mongos waits before attempting to heartbeat an idle connection in the pool.
+
+Acceptable values are 1 to 2147483647, inclusive. ||
 || sharding_task_executor_pool_refresh_timeout_ms | **[google.protobuf.Int64Value](https://developers.google.com/protocol-buffers/docs/reference/csharp/class/google/protobuf/well-known-types/int64-value)**
 
-Maximum time the mongos waits for a heartbeat before timing out the heartbeat. ||
+Maximum time the mongos waits for a heartbeat before timing out the heartbeat.
+
+Acceptable values are 1 to 2147483647, inclusive. ||
 || warm_min_connections_in_sharding_task_executor_pool_on_startup | **[google.protobuf.BoolValue](https://developers.google.com/protocol-buffers/docs/reference/csharp/class/google/protobuf/well-known-types/bool-value)**
 
 Configures a mongos instance to prewarm its connection pool on startup. ||
 || warm_min_connections_in_sharding_task_executor_pool_on_startup_wait_ms | **[google.protobuf.Int64Value](https://developers.google.com/protocol-buffers/docs/reference/csharp/class/google/protobuf/well-known-types/int64-value)**
 
-Sets the timeout threshold in milliseconds for a mongos to wait for ShardingTaskExecutorPoolMinSize connections to be established per shard host when using the warmMinConnectionsInShardingTaskExecutorPoolOnStartup parameter. ||
+Sets the timeout threshold in milliseconds for a mongos to wait for ShardingTaskExecutorPoolMinSize connections to be established per shard host when using the warmMinConnectionsInShardingTaskExecutorPoolOnStartup parameter.
+
+Acceptable values are 0 to 2147483647, inclusive. ||
 || sharding_task_executor_pool_max_size_for_config_servers | **[google.protobuf.Int64Value](https://developers.google.com/protocol-buffers/docs/reference/csharp/class/google/protobuf/well-known-types/int64-value)**
 
 Optional override for ShardingTaskExecutorPoolMaxSize to set the maximum number of outbound connections each TaskExecutor connection pool can open to a configuration server. ||

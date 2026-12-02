@@ -93,9 +93,9 @@ Each trail uploads audit logs only to a single destination object: a bucket, a l
 
 #|
 || **Destination** | **Use for** | **Delay** | **Format** ||
-|| Bucket {{ ui-key.yacloud.audit-trails.label_objectStorage }} | Long-term storage and compliance | 5 min | JSON array ||
+|| Bucket {{ ui-key.yacloud.audit-trails.label_objectStorage }} | Long-term storage and compliance | Depends on the aggregation period (five minutes by default). | JSON array ||
 || {{ ui-key.yacloud.audit-trails.label_cloudLogging }} log group | Real-time monitoring | Seconds | {{ cloud-logging-name }} log stream: one {{ cloud-logging-name }} log entry corresponds to one {{ at-name }} event ||
-|| {{ ui-key.yacloud.audit-trails.label_dataStream }} data stream | Integration with SIEM, analytics | Seconds | JSON object stream ||
+|| {{ ui-key.yacloud.audit-trails.label_dataStream }}-enabled data stream | Integration with SIEM, analytics | Seconds | JSON object stream ||
 |#
 
 Each destination object has its advantages:
@@ -104,7 +104,7 @@ Each destination object has its advantages:
 * **{{ ui-key.yacloud.audit-trails.label_cloudLogging }}**: Helps respond to events and analyze logs in real time.
 * **{{ ui-key.yacloud.audit-trails.label_dataStream }}**: Enables streaming data to other services and systems.
 
-When uploading audit logs to a bucket, {{ at-name }} generates files about once every 5 minutes. Filtered events from the selected collection scope will be saved into one or multiple files. If there are no matching events during this period, files will not be generated.
+When uploading audit trails to a bucket, {{ at-name }} generates files using the configured aggregation period. By default, this period is five minutes; however, you can configure it via the CLI, {{ TF }}, or the API within a range of one minute to one hour inclusive. Filtered events from the selected collection scope will be saved into one or multiple files. If there are no matching events during this period, files will not be generated.
 
 {{ at-name }} uploads audit logs to log groups and data stream in near real time.
 
@@ -119,6 +119,8 @@ The type of destination object determines the structure and content of the messa
 Each trail runs independently of one another. Using multiple trails, you can differentiate access to various log groups for users and services according to your information security policy.
 
 ## Trail settings {#trail-settings}
+
+When exporting to the bucket, you can only set the event aggregation period using the CLI, {{ TF }}, or API. The valid values range from `1m` to `1h`, inclusive. The default value is `5m`.
 
 In the management console, the following trail settings are available:
 

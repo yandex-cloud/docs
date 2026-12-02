@@ -38,7 +38,7 @@ alternate:
 ### Исправления и улучшения {#fixes-improvements}
 
 * Исправлена работа асинхронного обработчика в Python 3.14.
-* Исправлено вычисление [метрик](metrics.md) {{ monitoring-name }}.
+* Исправлено вычисление [метрик](metrics.md) {{ monium-full-name }}.
 
 ## Ноябрь 2025 {#november-2025}
 

@@ -1,8 +1,9 @@
 # Migrating data from {{ OS }} to {{ mos-full-name }} using {{ data-transfer-full-name }}
 
 
-{{ data-transfer-name }} enables you to transfer data from a third-party {{ OS }} source cluster's indexes to {{ mos-name }} indexes. Follow these steps:
+{{ data-transfer-name }} enables you to transfer data from a third-party {{ OS }} source cluster's indexes to {{ mos-name }} indexes. Proceed as follows:
 
+1. [Get your cloud ready](#before-you-begin).
 1. [Configure the source cluster](#configure-source).
 1. [Prepare your test data](#prepare-data).
 1. [Configure the target cluster](#configure-target).
@@ -11,14 +12,16 @@
 
 If you no longer need the resources you created, [delete them](#clear-out).
 
+## Get your cloud ready {#before-you-begin}
 
-## Required paid resources {#paid-resources}
+
+### Required paid resources {#paid-resources}
 
 * {{ mos-name }} cluster: use of computing resources, storage and backup size (see [{{ mos-name }} pricing](../../../managed-opensearch/pricing.md)).
 * Public IP addresses if public access is enabled for cluster hosts (see [{{ vpc-full-name }} pricing](../../../vpc/pricing.md)).
 
 
-## Getting started {#before-you-begin}
+### Set up your infrastructure {#deploy}
 
 1. [Enable access to the {{ OS }} source cluster from {{ yandex-cloud }}](../../../data-transfer/concepts/network.md#source-external).
 
@@ -93,7 +96,6 @@ Create a user to run the transfer.
 While you can deliver data from an {{ OS }} cluster as `admin` with the `superuser` role, it is safer to create a separate user with limited privileges for each task.
 
 1. Optionally, in the source cluster, [create a role]({{ os.docs }}/security-plugin/access-control/users-roles/#create-roles) with the `create_index` and `write` privileges for all indexes (`*`).
-
 1. Optionally, in the source cluster, [create a user]({{ os.docs }}/security-plugin/access-control/users-roles) to run the transfer and assign them the role you created.
 
 ## Prepare your test data {#prepare-data}
@@ -101,10 +103,10 @@ While you can deliver data from an {{ OS }} cluster as `admin` with the `superus
 1. In the source cluster, create a test index named `people` and define its schema:
 
     ```bash
-    curl --user <user_name_in_source_cluster>:<user_password_in_source_cluster> \
+    curl --user <username_in_source_cluster>:<user_password_in_source_cluster> \
          --header 'Content-Type: application/json' \
          --request PUT 'https://<address_of_{{ OS }}_host_with_DATA_role>:{{ port-mos }}/people' && \
-    curl --user <user_name_in_source_cluster>:<user_password_in_source_cluster> \
+    curl --user <username_in_source_cluster>:<user_password_in_source_cluster> \
          --header 'Content-Type: application/json' \
          --request PUT 'https://<address_of_{{ OS }}_host_with_DATA_role>:{{ port-mos }}/people/_mapping?pretty' \
          --data'
@@ -120,7 +122,7 @@ While you can deliver data from an {{ OS }} cluster as `admin` with the `superus
 1. Populate the test index with data:
 
     ```bash
-    curl --user <user_name_in_source_cluster>:<user_password_in_source_cluster> \
+    curl --user <username_in_source_cluster>:<user_password_in_source_cluster> \
          --header 'Content-Type: application/json' \
          --request POST 'https://<address_of_{{ OS }}_host_with_DATA_role>:{{ port-mos }}/people/_doc/?pretty' \
          --data'
@@ -143,7 +145,7 @@ While you can deliver data from an {{ OS }} cluster as `admin` with the `superus
 1. Optionally, check the data in the test index:
 
     ```bash
-    curl --user <user_name_in_target_cluster>:<user_password_in_target_cluster> \
+    curl --user <username_in_target_cluster>:<user_password_in_target_cluster> \
          --header 'Content-Type: application/json' \
          --request GET 'https://<address_of_{{ OS }}_host_with_DATA_role>:{{ port-mos }}/people/_search?pretty'
     ```
@@ -172,7 +174,7 @@ While you can deliver data from an {{ OS }} cluster as `admin` with the `superus
 
     - Manually {#manual}
 
-        1. [Create a transfer](../../../data-transfer/operations/transfer.md#create) of the **_{{ ui-key.yc-data-transfer.data-transfer.console.form.transfer.console.form.transfer.TransferType.snapshot.title }}_** type that will use the endpoints you created.
+        1. [Create](../../../data-transfer/operations/transfer.md#create) a **_{{ ui-key.yc-data-transfer.data-transfer.console.form.transfer.console.form.transfer.TransferType.snapshot.title }}_**-type transfer and configure it to use the previously created endpoints.
         1. [Activate the transfer](../../../data-transfer/operations/transfer.md#activate).
 
     - {{ TF }} {#tf}
@@ -211,7 +213,7 @@ While you can deliver data from an {{ OS }} cluster as `admin` with the `superus
       Run this command:
 
       ```bash
-      curl --user <user_name_in_target_cluster>:<user_password_in_target_cluster> \
+      curl --user <username_in_target_cluster>:<user_password_in_target_cluster> \
            --cacert ~/.opensearch/root.crt \
            --header 'Content-Type: application/json' \
            --request GET 'https://<FQDN_of_{{ OS }}_host_with_DATA_role>:{{ port-mos }}/people/_search?pretty'
@@ -227,24 +229,21 @@ While you can deliver data from an {{ OS }} cluster as `admin` with the `superus
 
     {% endlist %}
 
-## Delete the resources you created {#clear-out}
+## How to delete the resources you created {#clear-out}
 
-To reduce resource usage, delete the resources you no longer need:
+To stop paying for the resources you created:
 
-1. [Delete the transfer](../../../data-transfer/operations/transfer.md#delete).
-1. [Delete the source and target endpoints](../../../data-transfer/operations/endpoint/index.md#delete).
-1. Delete other resources, applying the same method used for their creation:
+{% list tabs group=instructions %}
 
-    {% list tabs group=instructions %}
+- Manually {#manual}
 
-    - Manually {#manual}
+    1. [Delete the transfer](../../../data-transfer/operations/transfer.md#delete).
+    1. [Delete the source and target endpoints](../../../data-transfer/operations/endpoint/index.md#delete).
+    1. [Delete the {{ mos-name }} cluster](../../../managed-opensearch/operations/cluster-delete.md).
+    1. [Delete the subnet](../../../vpc/operations/subnet-delete.md) and [network](../../../vpc/operations/network-delete.md).
 
-        1. [Delete the {{ mos-name }} cluster](../../../managed-opensearch/operations/cluster-delete.md).
+- {{ TF }} {#tf}
 
-        1. [Delete the subnet](../../../vpc/operations/subnet-delete.md) and [network](../../../vpc/operations/network-delete.md).
+    {% include [terraform-clear-out](../../../_includes/mdb/terraform/clear-out.md) %}
 
-    - {{ TF }} {#tf}
-
-        {% include [terraform-clear-out](../../../_includes/mdb/terraform/clear-out.md) %}
-
-    {% endlist %}
+{% endlist %}

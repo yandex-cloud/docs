@@ -15,7 +15,7 @@ Each condition contains:
 
 A rule can contain from one to 64 conditions; each list can contain up to 64 rules.
 
-The fields depend on event type as per the [reference](../../audit-trails/events-ref/index.md), e.g., for [ObjectCreate](../../audit-trails/audit/storage/events-ref/ObjectCreate.md). The `request_parameters` and `response` fields and their content cannot be filtered.
+Fields depend on the event type, as provided in the [reference](../../audit-trails/events-ref/index.md), e.g., for [ObjectCreate](../../audit-trails/audit/storage/events-ref/ObjectCreate.md). The `request_parameters` and `response` fields and their content cannot be filtered.
 
 Key names and case in the path must match the actual [audit log](../../audit-trails/concepts/format-data-plane.md#scheme) JSON. For example, use `$.event_type` and `$.request_metadata.remote_address`, even though the reference names these fields `eventType` and `requestMetadata.remoteAddress`.
 

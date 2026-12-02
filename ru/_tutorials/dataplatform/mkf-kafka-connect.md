@@ -57,7 +57,7 @@
     1. [Создайте топик](../../managed-kafka/operations/cluster-topics.md#create-topic) с именем `messages` для обмена сообщениями между {{ KFC }} и кластером {{ mkf-name }}.
     1. [Создайте пользователя](../../managed-kafka/operations/cluster-accounts.md#create-account) с именем `user` и [выдайте ему права](../../managed-kafka/operations/cluster-accounts.md#grant-permission) на топик `messages`:
 
-        * `ACCESS_ROLE_CONSUMER`,
+        * `ACCESS_ROLE_CONSUMER`;
         * `ACCESS_ROLE_PRODUCER`.
 
         

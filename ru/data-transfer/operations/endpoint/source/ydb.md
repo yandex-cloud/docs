@@ -178,7 +178,6 @@ alternate:
 * [{{ DS }}](../target/data-streams.md)
 * [{{ ytsaurus-name }}](../source/yt.md)
 * [{{ PG }}](../target/postgresql.md)
-* [{{ ydb-full-name }}](../target/yandex-database.md)
 
 Полный список поддерживаемых источников и приемников в {{ data-transfer-full-name }} читайте в разделе [Доступные трансферы](../../../transfer-matrix.md).
 

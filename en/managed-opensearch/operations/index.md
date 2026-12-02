@@ -20,6 +20,7 @@ alternate:
 * [Managing host groups](host-groups.md)
 * [Migrating host groups to a different availability zone](host-migration.md)
 * [Managing backups](cluster-backups.md)
+* [Recovery from a backup](cluster-outbound-backups.md)
 * [Managing cluster access](cluster-access.md)
 * [Configuring access to {{ objstorage-name }}](s3-access.md)
 * [Maintenance](cluster-maintenance.md)

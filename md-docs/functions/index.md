@@ -160,8 +160,6 @@
 
  - [Создать триггер для Container Registry](operations/trigger/cr-trigger-create.md)
 
- - [Создать триггер для Cloud Logging](operations/trigger/cloud-logging-trigger-create.md)
-
  - [Создать триггер для бюджетов](operations/trigger/budget-trigger-create.md)
 
  - [Создать триггер для Data Streams](operations/trigger/data-streams-trigger-create.md)
@@ -229,8 +227,6 @@
  - [Триггер для Object Storage](concepts/trigger/os-trigger.md)
 
  - [Триггер для Container Registry](concepts/trigger/cr-trigger.md)
-
- - [Триггер для Cloud Logging](concepts/trigger/cloud-logging-trigger.md)
 
  - [Триггер для бюджетов](concepts/trigger/budget-trigger.md)
 
@@ -471,8 +467,6 @@
  - [Разработка Telegram-бота для распознавания текста и аудио](tutorials/recognizer-bot.md)
 
 ### ETL на Serverless
-
- - [Запись логов балансировщика в PostgreSQL](tutorials/logging.md)
 
  - [Загрузка данных из Яндекс Директ в витрину Yandex Managed Service for ClickHouse® с использованием Yandex Cloud Functions, Yandex Object Storage и Yandex Data Transfer](tutorials/data-transfer-direct-to-mch.md)
 

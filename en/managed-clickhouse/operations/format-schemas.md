@@ -21,7 +21,7 @@ You can find examples of using Cap'n Proto and Protobuf formats when inserting d
 
    1. In the [management console]({{ link-console-main }}), select the folder containing the cluster.
    1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-   1. Click the cluster name and select the ![chevron-down](../../_assets/console-icons/chevron-down.svg) **{{ ui-key.yacloud.shared.layout.PageTabs.button_other_hnYwF }}** → **{{ ui-key.yacloud.clickhouse.cluster.switch_format-schemas }}** tab.
+   1. Click the name of the cluster you need and go to **Databases** → **{{ ui-key.yacloud.clickhouse.cluster.switch_format-schemas }}**.
 
 - CLI {#cli}
 
@@ -81,11 +81,11 @@ You can find examples of using Cap'n Proto and Protobuf formats when inserting d
 
         You can get the cluster ID with the [list of clusters in the folder](cluster-list.md#list-clusters).
 
-    1. View the [server response](../api-ref/grpc/FormatSchema/list.md#yandex.cloud.mdb.clickhouse.v1.ListFormatSchemasResponse) to make sure your request was successful.
+    1. Check the [server response](../api-ref/grpc/FormatSchema/list.md#yandex.cloud.mdb.clickhouse.v1.ListFormatSchemasResponse) to make sure your request was successful.
 
 {% endlist %}
 
-## Getting detailed information about a format schema {get-format-schema}
+## Getting detailed information about a format schema {#get-format-schema}
 
 {% list tabs group=instructions %}
 
@@ -180,7 +180,7 @@ You can find examples of using Cap'n Proto and Protobuf formats when inserting d
 
     1. In the [management console]({{ link-console-main }}), select the folder containing the cluster.
     1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-    1. Click the cluster name and select the ![chevron-down](../../_assets/console-icons/chevron-down.svg) **{{ ui-key.yacloud.shared.layout.PageTabs.button_other_hnYwF }}** → **{{ ui-key.yacloud.clickhouse.cluster.switch_format-schemas }}** tab.
+    1. Click the name of the cluster you need and go to **Databases** → **{{ ui-key.yacloud.clickhouse.cluster.switch_format-schemas }}**.
     1. Click **{{ ui-key.yacloud.clickhouse.cluster.format-schemas.button-action_add-format-schema }}**.
     1. In the **{{ ui-key.yacloud.clickhouse.cluster.format-schemas.dialog.title_add }}** dialog box, fill out the form by specifying the schema file link generated earlier in the **{{ ui-key.yacloud.clickhouse.cluster.format-schemas.dialog.field_format-schema-uri }}** field.
     1. Click **{{ ui-key.yacloud.clickhouse.cluster.format-schemas.dialog.label_add }}**.
@@ -260,7 +260,7 @@ You can find examples of using Cap'n Proto and Protobuf formats when inserting d
             --request POST \
             --header "Authorization: Bearer $IAM_TOKEN" \
             --header "Content-Type: application/json" \
-            --url 'https://{{ api-host-mdb }/managed-clickhouse/v1/clusters/<cluster_ID>/formatSchemas' \
+            --url 'https://{{ api-host-mdb }}/managed-clickhouse/v1/clusters/<cluster_ID>/formatSchemas' \
             --data '{
                       "formatSchemaName": "<schema_name>",
                       "type": "<schema_type>",
@@ -334,8 +334,8 @@ To update the contents of a schema that is already added to the cluster:
 
     1. In the [management console]({{ link-console-main }}), select the folder containing the cluster.
     1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-    1. Click the cluster name and select the ![chevron-down](../../_assets/console-icons/chevron-down.svg) **{{ ui-key.yacloud.shared.layout.PageTabs.button_other_hnYwF }}** → **{{ ui-key.yacloud.clickhouse.cluster.switch_format-schemas }}** tab.
-    1. Find the schema you need, click ![image](../../_assets/console-icons/ellipsis.svg), and select **{{ ui-key.yacloud.mdb.clusters.button_action-edit }}**.
+    1. Click the name of the cluster you need and go to **Databases** → **{{ ui-key.yacloud.clickhouse.cluster.switch_format-schemas }}**.
+    1. Find the schema you need, click ![image](../../_assets/console-icons/ellipsis.svg), and select ![image](../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.mdb.clusters.button_action-edit }}**.
 
 - CLI {#cli}
 
@@ -401,7 +401,7 @@ To update the contents of a schema that is already added to the cluster:
             --request PATCH \
             --header "Authorization: Bearer $IAM_TOKEN" \
             --header "Content-Type: application/json" \
-            --url 'https://{{ api-host-mdb }/managed-clickhouse/v1/clusters/<cluster_ID>/formatSchemas/<schema_name>' \
+            --url 'https://{{ api-host-mdb }}/managed-clickhouse/v1/clusters/<cluster_ID>/formatSchemas/<schema_name>' \
             --data '{
                       "updateMask": "uri",
                       "uri": "<file_link>"
@@ -481,7 +481,7 @@ After removing a format schema, the related object remains in the {{ objstorage-
 
    1. In the [management console]({{ link-console-main }}), select the folder containing the cluster.
    1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-   1. Click the cluster name and select the ![chevron-down](../../_assets/console-icons/chevron-down.svg) **{{ ui-key.yacloud.shared.layout.PageTabs.button_other_hnYwF }}** → **{{ ui-key.yacloud.clickhouse.cluster.switch_format-schemas }}** tab.
+   1. Click the name of the cluster you need and go to **Databases** → **{{ ui-key.yacloud.clickhouse.cluster.switch_format-schemas }}**.
    1. Find the schema you need, click ![image](../../_assets/console-icons/ellipsis.svg), and select **{{ ui-key.yacloud.mdb.clusters.button_action-delete }}**.
 
 - CLI {#cli}

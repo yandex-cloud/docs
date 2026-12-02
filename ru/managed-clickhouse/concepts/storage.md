@@ -151,7 +151,7 @@ TTL (time to live) — это механизм, который ограничи�
 В {{ mch-name }} при отсутствии свободного места в хранилище выполнение запросов на вставку (`INSERT`), фоновых мержей и мутаций приостанавливается. После [увеличения размера хранилища](../operations/update.md#change-disk-size) их выполнение возобновляется автоматически.
 
 
-Для отслеживания степени заполнения хранилища [настройте алерты в {{ monitoring-full-name }}](../operations/monitoring.md#monitoring-integration).
+Для отслеживания степени заполнения хранилища [настройте алерты в {{ monium-full-name }}](../operations/monitoring.md#monitoring-integration).
 
 
 

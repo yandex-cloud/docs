@@ -2,7 +2,11 @@
 
 # Метрики Yandex Managed Service for Apache Spark™
 
-В этом разделе описаны метрики сервиса [Managed Service for Apache Spark™](../../managed-spark/index.md), поставляемые в Monium Metrics.
+Метрики сервиса Managed Service for Apache Spark™ автоматически передаются в [Monium](../metrics/overview.md) в [проект каталога](*monium-folder-project), в котором находится кластер.
+
+Если вы просматриваете метрики в интерфейсе сервиса или переходите к графику из [сервисного дашборда](../operations/dashboard/service-dashboards.md), значение метки `service` используется без подчеркиваний.
+
+Если вы вводите запрос в Monium в [разделе метрик](../metrics/metric-explorer.md#add-graph) или при создании алерта, укажите проект каталога с ресурсом (`project = folder__<идентификатор_каталога>`), `cluster = default` и `service = __<идентификатор_сервиса>__`.
 
 Имя метрики пишется в метку `name`.
 
@@ -407,3 +411,5 @@
 
 `DGAUGE` ||
 |#
+
+[*monium-folder-project]: Для каждого каталога Yandex Cloud автоматически создается проект Monium с идентификатором `folder__<идентификатор_каталога>`. По умолчанию выбран проект текущего каталога. [Идентификатор каталога](../../resource-manager/operations/folder/get-id.md) можно скопировать в консоли управления или получить с помощью CLI.

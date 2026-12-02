@@ -276,5 +276,6 @@ Specialized configuration and deployment scenarios for managed database clusters
 * [{#T}](1c-valkey-locks.md)
 * [{#T}](../infrastructure-management/yc-valkey-as-1c-cache-storage.md)
 * [{#T}](valkey-rag-search.md)
+* [{#T}](deploy-ydb-cluster-on-premise.md)
 
 {% endcut %}

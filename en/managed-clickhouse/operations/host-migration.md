@@ -12,10 +12,6 @@ alternate:
 
 {{ CH }} and {{ ZK }} hosts of a {{ mch-name }} cluster reside in {{ yandex-cloud }} [availability zones](../../overview/concepts/geo-scope.md). Follow this guide to migrate {{ CH }} and {{ ZK }} hosts to a different availability zone. If you want to migrate hosts with built-in {{ CK }}, contact [support]({{ link-console-support }}).
 
-
-{% include [zone-d-restrictions](../../_includes/mdb/ru-central1-d-restrictions.md) %}
-
-
 ## Migrating {{ CH }} hosts {#clickhouse-hosts}
 
 1. Make sure the migration will only move [replicated tables](../concepts/replication.md#replicated-tables) on the `ReplicatedMergeTree` family engine.
@@ -32,7 +28,7 @@ alternate:
 
       1. In the [management console]({{ link-console-main }}), select the folder containing the cluster.
       1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-      1. Click the cluster name and navigate to the **{{ ui-key.yacloud.mdb.cluster.hosts.label_title }}** tab.
+      1. Click the name of the cluster you need, and then go to **Cluster** → **{{ ui-key.yacloud.mdb.cluster.hosts.label_title }}**.
       1. Click **{{ ui-key.yacloud.mdb.cluster.hosts.action_add-host }}**.
       1. Specify the following host settings:
 
@@ -51,7 +47,7 @@ alternate:
       Run this command:
 
       ```bash
-      {{ yc-mdb-ch }} host add \
+      {{ yc-mdb-ch }} hosts add \
          --cluster-name <cluster_name> \
          --host type=clickhouse,`
                `zone-id=<availability_zone>,`
@@ -179,7 +175,7 @@ alternate:
    You can get this FQDN from the list of hosts in your cluster:
 
    ```bash
-   {{ yc-mdb-ch }} host list --cluster-name <cluster_name>
+   {{ yc-mdb-ch }} hosts list --cluster-name <cluster_name>
    ```
 
    You will see the FQDN under `NAME` in the command output. Alternatively, you can connect using a [special FQDN](connect/fqdn.md#auto).
@@ -192,15 +188,15 @@ alternate:
 
       1. In the [management console]({{ link-console-main }}), select the folder containing the cluster.
       1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-      1. Click the name of your cluster and select the **{{ ui-key.yacloud.mdb.cluster.hosts.label_title }}** tab.
-      1. Click ![image](../../_assets/console-icons/ellipsis.svg) in the host row, select **{{ ui-key.yacloud.common.delete }}**, and confirm the deletion.
+      1. Click the name of the cluster you need, and then go to **Cluster** → **{{ ui-key.yacloud.mdb.cluster.hosts.label_title }}**.
+      1. Click ![image](../../_assets/console-icons/ellipsis.svg) in row with the host in question, select ![image](../../_assets/console-icons/trash-bin.svg) **{{ ui-key.yacloud.common.delete }}**, and confirm the deletion.
 
    - CLI {#cli}
 
       Run the following command for each host:
 
       ```bash
-      {{ yc-mdb-ch }} host delete <host_FQDN> --cluster-name <cluster_name>
+      {{ yc-mdb-ch }} hosts delete <host_FQDN> --cluster-name <cluster_name>
       ```
 
       
@@ -239,7 +235,7 @@ alternate:
 
       1. In the [management console]({{ link-console-main }}), select the folder containing the cluster.
       1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-      1. Click the cluster name and navigate to the **{{ ui-key.yacloud.mdb.cluster.hosts.label_title }}** tab.
+      1. Click the name of the cluster you need, and then go to **Cluster** → **{{ ui-key.yacloud.mdb.cluster.hosts.label_title }}**.
       1. Click **{{ ui-key.yacloud.mdb.cluster.hosts.button_add-zookeeper }}**.
       1. Specify the new subnet and the availability zone to move the hosts to.
       1. Click **{{ ui-key.yacloud.mdb.hosts.dialog.button_choose }}**.
@@ -253,7 +249,7 @@ alternate:
       Run this command:
 
       ```bash
-      {{ yc-mdb-ch }} host add \
+      {{ yc-mdb-ch }} hosts add \
          --cluster-name <cluster_name> \
          --host type=zookeeper,`
                `zone-id=<availability_zone>,`
@@ -355,6 +351,7 @@ alternate:
                              "subnet_id": "<subnet_ID>",
                              "assign_public_ip": <allow_public_access_to_host>
                          }
+                     ]
                  }' \
              {{ api-host-mdb }}:{{ port-https }} \
              yandex.cloud.mdb.clickhouse.v1.ClusterService.AddHosts
@@ -381,15 +378,15 @@ alternate:
 
       1. In the [management console]({{ link-console-main }}), select the folder containing the cluster.
       1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-      1. Click the name of your cluster and select the **{{ ui-key.yacloud.mdb.cluster.hosts.label_title }}** tab.
-      1. Click ![image](../../_assets/console-icons/ellipsis.svg) in the host row, select **{{ ui-key.yacloud.common.delete }}**, and confirm the deletion.
+      1. Click the name of the cluster you need, and then go to **Cluster** → **{{ ui-key.yacloud.mdb.cluster.hosts.label_title }}**.
+      1. Click ![image](../../_assets/console-icons/ellipsis.svg) in row with the host in question, select ![image](../../_assets/console-icons/trash-bin.svg) **{{ ui-key.yacloud.common.delete }}**, and confirm the deletion.
 
    - CLI {#cli}
 
       Run the following command for each host:
 
       ```bash
-      {{ yc-mdb-ch }} host delete <host_FQDN> --cluster-name <cluster_name>
+      {{ yc-mdb-ch }} hosts delete <host_FQDN> --cluster-name <cluster_name>
       ```
 
    

@@ -43,7 +43,6 @@ alternate:
 * [{{ AB }}](../../../transfer-matrix.md#airbyte)
 * [{{ DS }}](../source/data-streams.md)
 * [{{ objstorage-full-name }}](../source/object-storage.md)
-* [{{ ydb-name }}](../source/ydb.md)
 
 ## Подготовка базы данных приемника {#prepare}
 

@@ -43,8 +43,8 @@ alternate:
 * [{{ ydb-name }}](../source/ydb.md)
 * [{{ AB }}](../../../transfer-matrix.md#airbyte)
 * [{{ DS }}](../source/data-streams.md)
-* [{{ objstorage-full-name }}](../source/object-storage.md)
 * [{{ OS }}](../source/opensearch.md)
+* [{{ ES }}](../source/elasticsearch.md)
 
 Полный список поддерживаемых источников и приемников в {{ data-transfer-full-name }} читайте в разделе [Доступные трансферы](../../../transfer-matrix.md).
 

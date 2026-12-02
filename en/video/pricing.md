@@ -16,6 +16,8 @@ alternate:
 
 {% include [vat](../_includes/vat.md) %}
 
+{% include [payg-model](../_includes/payg-model.md) %}
+
 ## What goes into the cost of using {{ video-name }} {#rules}
 
 When using {{ video-name }}, you are charged for the following:

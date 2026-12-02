@@ -1,1 +1,1 @@
-To view quotas, [assign](../../iam/operations/roles/grant.md) either the [quota-manager.viewer](../../quota-manager/security/index.md#quota-manager-viewer) role to the account. Assign the role for the respective cloud or organization.
+To view quotas, [assign the account](../../iam/operations/roles/grant.md) the [quota-manager.viewer](../../quota-manager/security/index.md#quota-manager-viewer) role for the cloud or organization to which the quotas belong.

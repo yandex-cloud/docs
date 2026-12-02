@@ -27,11 +27,11 @@
 
 #### Как отслеживать объем, занимаемый данными в гибридном хранилище? {#hybrid}
 
-Воспользуйтесь метрикой `ch_s3_disk_parts_size` в сервисе {{ monitoring-full-name }}. Она показывает, какой объем занимают куски таблиц [MergeTree]({{ ch.docs }}{{ lang }}/engines/table-engines/mergetree-family/mergetree) в сервисе {{ objstorage-name }}. Метрика доступна только для кластеров {{ mch-name }} с настроенным [гибридным хранилищем](../../managed-clickhouse/concepts/storage.md#hybrid-storage-features). Подробнее о том, как выполнить запрос с метрикой, в [руководстве](../../managed-clickhouse/tutorials/hybrid-storage.md#metrics).
+Воспользуйтесь метрикой `ch_s3_disk_parts_size` на платформе {{ monium-full-name }}. Она показывает, какой объем занимают куски таблиц [MergeTree]({{ ch.docs }}{{ lang }}/engines/table-engines/mergetree-family/mergetree) в сервисе {{ objstorage-name }}. Метрика доступна только для кластеров {{ mch-name }} с настроенным [гибридным хранилищем](../../managed-clickhouse/concepts/storage.md#hybrid-storage-features). Подробнее о том, как выполнить запрос с метрикой, в [руководстве](../../managed-clickhouse/tutorials/hybrid-storage.md#metrics).
 
 #### Как настроить алерт, который срабатывает при заполнении определенного процента дискового пространства? {#disk-space-percentage}
 
-[Создайте алерт](../../managed-clickhouse/operations/monitoring.md#monitoring-integration) с метрикой `disk.used_bytes` в сервисе {{ monitoring-full-name }}. Метрика показывает размер использованного дискового пространства в кластере {{ mch-name }}.
+[Создайте алерт](../../managed-clickhouse/operations/monitoring.md#monitoring-integration) с метрикой `disk.used_bytes` на платформе {{ monium-name }}. Метрика показывает размер использованного дискового пространства в кластере {{ mch-name }}.
 
 Для `disk.used_bytes` используются пороги для оповещения. Их рекомендуемые значения:
 

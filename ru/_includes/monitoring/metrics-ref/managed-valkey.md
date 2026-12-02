@@ -1,4 +1,6 @@
-Имя метрики пишется в метку `name`.
+Метрики сервиса {{ mrd-name }} автоматически передаются в [{{ monium-name }}](../../../monium/metrics/overview.md) — в [проект каталога](*monium-folder-project), в котором находится кластер.
+
+{% include [metrics-search-labels](../../monium/metrics-search-labels.md) %}
 
 Общие метки для всех метрик сервиса {{ mrd-name }}:
 
@@ -392,3 +394,5 @@ subcluster_name | Имя подкластера
 | `write_count`<br/>`DGAUGE`, операции/с | Количество операций записи в секунду. |
 | `write_merged_count`<br/>`DGAUGE`, операции/с | Количество слитых операций записи на конкретный диск в секунду. |
 | `write_time`<br/>`DGAUGE`, миллисекунды | Среднее время записи на диски. |
+
+[*monium-folder-project]: {% include notitle [folder-project](../../../_popups/monium/folder-project.md) %}

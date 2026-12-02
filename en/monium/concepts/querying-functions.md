@@ -74,6 +74,7 @@ This section describes functions you can use in a query searching for metrics.
   - [shift](#shift)
   - [sign](#sign)
   - [sqrt](#sqrt)
+  - [timestamps](#timestamps)
   - [trunc](#trunc)
 - [Other](#other-functions)
   - [alias](#alias)
@@ -570,6 +571,32 @@ Calculates the *sgn(x)* function. The function is 1 for positive point values, 0
 **sqrt**(*source: timeseries_vector*): *timeseries_vector*
 
 Calculates the square root of point values.
+
+### timestamps {#timestamps}
+
+Replaces each time series point's value with its [Unix timestamp](https://en.wikipedia.org/wiki/Unix_time) in seconds. The timestamps of the points themselves are preserved, and points with the original `NaN` value are skipped.
+
+For a metric vector, the transformation is performed separately for each time series. The number of series and their labels are preserved.
+
+The **timestamps** function has the following use cases:
+
+* **timestamps**(*lines: Timeseries*): *Timeseries*
+* **timestamps**(*lines: Vector\<Timeseries\>*): *Vector\<Timeseries\>*
+
+For example, if a point with the `2017-06-08T10:50:00Z` timestamp contains the `123` value, then after calling **timestamps**, the value at that point will be `1496919000`.
+
+The **timestamps** function helps determine how much time has passed since the last successful data synchronization and set up an alert in case of a delay. For example, once a minute the application sends the `last_success_timestamp_ms` metric, which is the Unix time of the last successful synchronization in milliseconds. If the task fails or freezes, the metric will be sent with the same value.
+
+Subtract the metric value in seconds from the point's recording time returned by **timestamps**:
+
+```js
+let last_success = {name="last_success_timestamp_ms"};
+let elapsed = timestamps(last_success) - last_success / 1000;
+```
+
+The `elapsed` value greater than `600` means that, by the time the point was recorded, there had been no successful synchronization for more than ten minutes. This threshold can be used in an [alert](../alerts/alert-expression.md), and the `elapsed` time series can be displayed on a chart.
+
+Unlike **get_timestamps**, the **timestamps** function returns time series that can be displayed on a chart, rather than a vector of numbers.
 
 ### trunc
 

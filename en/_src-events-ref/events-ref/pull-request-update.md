@@ -29,6 +29,9 @@ required
 || [header](#header) | _object (Common header included in all public events)_ ||
 || [repository](#repository) | _object (Repository)_ ||
 || [pull_request](#pull-request) | _object (PullRequest)_ ||
+|| `previous_status` | _string (PullRequest.Status)_
+
+Enum: `"draft"` `"open"` `"discarded"` `"merging"` `"merged"` ||
 |#
 
 ## header {#header}
@@ -363,6 +366,9 @@ Issues linked to this pull request. ||
           },
           "pull_request": {
             "$ref": "#/components/schemas/PullRequest"
+          },
+          "previous_status": {
+            "$ref": "#/components/schemas/PullRequest.Status"
           }
         },
         "title": "PullRequestUpdate event - represents update of a pull request"

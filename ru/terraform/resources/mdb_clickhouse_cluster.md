@@ -641,6 +641,13 @@ resource "yandex_vpc_subnet" "baz" {
   - `day` (String). Day of week for maintenance window if window type is weekly. Possible values: `MON`, `TUE`, `WED`, `THU`, `FRI`, `SAT`, `SUN`.
   - `hour` (Number). Hour of day in UTC time zone (1-24) for maintenance window if window type is weekly.
   - `type` (**Required**)(String). Type of maintenance window. Can be either `ANYTIME` or `WEEKLY`. A day and hour of window need to be specified with weekly window.
+- `maintenance_windows` [Block]. Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+  - `type` (**Required**)(String). ANYTIME permits maintenance at any time. WEEKLY requires at least one slot.
+  - `slot` [Block]. Non-overlapping weekly slots. At least one slot must allow temporary unavailability. Slot order is insignificant.
+    - `allow_temporary_unavailability` (Bool). Whether temporary unavailability is allowed during this maintenance slot. Must be true for at least one weekly slot.
+    - `day` (**Required**)(String). UTC weekday: MON, TUE, WED, THU, FRI, SAT or SUN.
+    - `duration` (**Required**)(String). Duration between 1h and 24h, with minute precision, for example 3h or 90m.
+    - `start_time` (**Required**)(String). Start time in UTC, in HH:MM:00 format (minute precision).
 - `ml_model` [Block]. A group of machine learning models.
   - `name` (**Required**)(String). The name of the ml model.
   - `type` (**Required**)(String). Type of the model.

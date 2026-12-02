@@ -10,7 +10,6 @@
 * [Миграция сервисов с балансировщика NLB на L7-балансировщик ALB для подключения защиты Yandex Smart Web Security](migration-from-nlb-to-alb/index.md)
 * [Терминирование TLS-соединений](tls-termination/index.md)
 * [Передача логов с виртуальной машины в Yandex Cloud Logging](vm-fluent-bit-logging.md)
-* [Запись логов балансировщика в PostgreSQL](logging.md)
 * [Безопасное хранение паролей для GitLab CI в виде секретов Yandex Lockbox](gitlab-lockbox-integration.md)
 * [Использование секрета Yandex Lockbox для хранения статического ключа доступа](static-key-in-lockbox/index.md)
 * [Использование сервисного аккаунта с профилем OS Login для управления ВМ с помощью Ansible](sa-oslogin-ansible.md)
@@ -102,7 +101,9 @@
     * [Создать OIDC-приложение в Yandex Identity Hub для интеграции с Loop](single-sign-on/loop/oidc-loop.md)
 * [Managed Service for GitLab](single-sign-on/saml-managed-gitlab.md)
 * [Managed Service for OpenSearch](single-sign-on/saml-opensearch.md)
-* [MWS](single-sign-on/oidc-mws.md)
+* MWS
+    * [OpenID Connect](single-sign-on/oidc-mws.md)
+    * [SAML](single-sign-on/saml-mws.md)
 * OpenCode Console
     * [SAML](single-sign-on/opencode/saml-opencode.md)
     * [OpenID Connect](single-sign-on/opencode/oidc-opencode.md)

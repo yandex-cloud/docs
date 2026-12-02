@@ -16,18 +16,28 @@ alternate:
 * `load_balancer.smart_web_security.requests_per_second`: Number of requests sent to the protected resource per second. This value matches the number of requests processed by the security profile.
 * `load_balancer.smart_web_security.arl_requests_per_second`: Number of requests sent to the protected resource per second, processed by Advanced Rate Limiter.
 
-You can configure alerts for metrics reaching the specified rate thresholds. You can also use labels to track metrics by individual events.
+You can use labels to track requests addressed to an individual resource or requests which returned a particular result, e.g., blocked ones.
 
 To configure alerting:
 
 1. [Create a notification channel](../../monium/operations/alert/create-channel.md).
-1. Select [metrics and labels](../../monium/metrics-ref/smartwebsecurity-ref.md) for monitoring.
+1. Select [metrics and labels](../metrics.md) for monitoring.
 1. [Create an alert](../../monium/operations/alert/create-alert.md).
 
-Let's take a look how you can create some alerts to detect anomalies:
+Specify shared labels in all requests for metrics:
+
+* `project` = `folder__<folder_ID>`.
+* `cluster` = `default`.
+* `service` = `__application-load-balancer__`.
+
+In the `load_balancer` label, enter the name of the load balancer or proxy server, if you are protecting a domain. In requests `A` and `B` of the same alert, use the same label values of the resource: load balancer, security profile and, where necessary, HTTP router and virtual host.
+
+Alert examples for anomaly detection:
 
 * [Alert for increased percentage of blocked requests](#increased-deny-requests).
 * [Alert for a high rate of legitimate requests](#exceeding-speed-requests).
+
+Select the thresholds, window, and evaluation delay from the examples to suit the application's load and incoming metric frequency.
 
 ## Alert for increased percentage of blocked requests {#increased-deny-requests}
 
@@ -40,20 +50,18 @@ Let's use letters to indicate the number of incoming requests per second:
 
 Let's set up our alerts:
 
-* `B` reaches 30% of `A`: `Warning`.
-* `B` reaches 50% of `A`: `Alarm` (critical level).
+* `B` is 30% or more of `A`: `Warning`.
+* `B` is 50% or more of `A`: `Alarm`.
 
 ### Creating a notification channel {#create-channel}
 
-1. In the [management console]({{ link-console-main }}), select the folder.
-1. [Navigate]({{ link-monitoring }}) to **{{ ui-key.yacloud.iam.folder.dashboard.label_monitoring }}**.
-1. Select **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.channels.title }}**.
-1. Click **{{ ui-key.yacloud_monitoring.channel.button_new-channel }}**.
+1. On the [{{ monium-name }}]({{ link-monium }}) home page on the left, select  **Alerts and SLOs** →  **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.alerts.title }}**.
+1. At the top right, click **Create** → **Notification channel**.
 1. Specify the channel name, notification method, and recipients.
 
     {% note info %}
 
-    {% include [notifications-requirements](../../_includes/monitoring/notifications-requirements.md) %}
+    {% include [notifications-requirements](../../_includes/monium/notifications-requirements.md) %}
 
     {% endnote %}
 
@@ -61,56 +69,65 @@ Let's set up our alerts:
 
 ### Selecting metrics for monitoring {#select-metrics}
 
-* We will get the `A` value using the `load_balancer.smart_web_security.requests_per_second` metric.
-* We will get the `B` value using the `load_balancer.smart_web_security.requests_per_second` metric filtered by the `antirobot_verdict` = `deny` label.
-* We will calculate the `B` to `A` ratio (in percent) using the `100 * B / A` formula and save it as `C`.
+Use the following to calculate the percentage of blocked query:
+
+* `A`: `load_balancer.smart_web_security.requests_per_second` metric with all `antirobot_verdict` metric values.
+* `B`: same metric with the `antirobot_verdict` filter = `deny`.
+* `C`: percentage of blocked requests, `100 * B / A`.
+
+With `A = 0`, the percentage is not determined.
 
 ### Creating an alert {#create-alert}
 
-1. On the **{{ monitoring-short-name }}** home page, click **{{ ui-key.yacloud_monitoring.homepage.button_alerts-action }}**.
+1. On the [{{ monium-name }} home page]({{ link-monium }}) on the left, select  **Alerts and SLOs** →  **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.alerts.title }}**.
+1. At the top right, click **{{ ui-key.yacloud_monitoring.homepage.button_alerts-action }}** → **Custom**.
 1. Name your alert, e.g., `exceeding-blocked-requests`.
-1. Under **{{ ui-key.yacloud_monitoring.alert.title_alerts-config }}**, describe your query to get the `A` value:
+1. Under **{{ ui-key.yacloud_monitoring.alert.title_alerts-config }}**, describe your request to get the `A` value:
 
-   1. Click ![image](../../_assets/monitoring/plus.svg) next to ![image](../../_assets/monitoring/chart-lines2.svg) and add these settings:
+   1. In the request string, specify shared labels `project`, `cluster`, `service` and add:
 
-     * `service` = `Application Load Balancer`
-     * `name` = `load_balancer.smart_web_security.requests_per_second`
-     * `antirobot_verdict` = `allow`
-     * `load_balancer` = `<load_balancer_name>`.
+      * `name` = `load_balancer.smart_web_security.requests_per_second`
+      * `antirobot_verdict` = `*`
+      * `load_balancer` = `<load_balancer_name>`
+      * `security_profile` = `<security_profile_ID>`
 
-   1. Click ![image](../../_assets/monitoring/plus.svg) next to ![image](../../_assets/monitoring/function.svg).
-   1. Set the `replace_nan(0)` function to replace missing data with `0`, ensuring a continuous chart.
+   1. In the ![function](../../_assets/monitoring/function.svg) string, add the following functions one by one:
+
+      * `series_sum()`: Sums up the values of selected time series.
+      * `replace_nan(0)`: Replaces `NaN` values with zero.
 
 1. Click **{{ ui-key.yacloud_monitoring.querystring.action.add-query }}**.
 1. Describe your query to get the `B` value:
 
-   1. Specify the data to collect:
+   1. Specify shared labels `project`, `cluster`, `service` and add:
 
-     * `service` = `Application Load Balancer`
-     * `name` = `load_balancer.smart_web_security.requests_per_second`
-     * `antirobot_verdict` = `deny`
-     * `load_balancer` = `<load_balancer_name>`
+      * `name` = `load_balancer.smart_web_security.requests_per_second`
+      * `antirobot_verdict` = `deny`
+      * `load_balancer` = `<load_balancer_name>`
+      * `security_profile` = `<security_profile_ID>`
 
-   1. Set the `replace_nan(0)` function.
+   1. Add the functions `series_sum()` and `replace_nan(0)` one by one.
 
 1. Click **{{ ui-key.yacloud_monitoring.querystring.action.add-query }}**.
-1. Describe you query for `C` to get the `B` to `A` ratio in percent:
+1. Describe you query for `C` to get the `B` to `A` percentage:
 
-   1. Click ![image](../../_assets/monitoring/raw.svg) to switch to text mode to edit the query.
+   1. Click ![code](../../_assets/console-icons/code.svg) to switch to text mode to edit the query.
    1. Enter `100 * B / A` in the query string.
 
-1. Under **{{ ui-key.yacloud_monitoring.alert.section_alert-conditions }}**, specify:
+1. Under **Trigger conditions** specify the following:
 
-     * `Query to evaluate`: `C`
+     * `Request to check`: `C`
      * `Aggregation function`: `All values`
+     * `Comparison function`: `Greater than or equal to`
      * `Warning`: `30`
      * `Alarm`: `50` (critical level)
      * `Evaluation window`: `30 seconds`
      * `Evaluation delay`: `15 seconds`
 
-1. Leave the default values under **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.no-data }}**.
-1. Optionally, under [**{{ ui-key.yacloud_monitoring.monitoring-alerts.title.annotations }}**](../../monium/concepts/alerting/annotation.md), add the information to log when the alert triggers.
-1. Under **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.notification-channels }}**, add the notification channel.
+1. Under **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.no-data }}** set the [no data policies](../../monium/concepts/alerting/alert.md#no-data-policy) or leave the default values.
+1. Optionally, add [annotations](../../monium/concepts/alerting/annotation.md) with additional information for notifications.
+1. Under **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.notification-channels }}**, add a channel and select the `Warning` and `Alarm` statuses for notifications.
+1. Click **{{ ui-key.yacloud_monitoring.monitoring-alerts.action.calculate-alert }}** and check the chart, request values, and alert status.
 1. Click **{{ ui-key.yacloud.common.create }}**.
 
 ## Alert for a high rate of legitimate requests {#exceeding-speed-requests}
@@ -120,85 +137,80 @@ Let's use letters to indicate the number of incoming requests per second:
 * `A`: Allowed by the security profile.
 * `B`: Allowed by the ARL profile.
 
-Normally, `A` must be slightly greater or equal to `B`. In other words, the number of requests allowed by the security profile slightly exceeds the limit set in the ARL profile. This means that most requests allowed by the security profile reach the virtual host. In this case, the system load remains within normal limits.
+If `A` is close to `B`, the ARL profile allows most requests allowed by the security profile.
 
-A significant difference in the number of requests means the system cannot handle the load and blocks potentially legitimate requests. This can be due to insufficient capacity or an attack. If this situation persists, we recommend reviewing your security profile settings or rate limits.
+If `A` is considerably greater than `B`, some requests get blocked and sent for an extra ARL profile verification. Check the nature of the traffic and your ARL settings: as such, the difference does not mean the application fails to cope with the load.
 
 Let's set up alerts to detect exceeded rate limits:
 
-* `A` exceeds `B` by 30%: `Warning`.
-* `A` exceeds `B` by 50%: `Alarm` (critical level).
+* `A` exceeds `B` by 30% or more: `Warning`.
+* `A` exceeds `B` by 50% or more: `Alarm`.
 
 ### Creating a notification channel {#create-channel}
 
-1. In the [management console]({{ link-console-main }}), select the folder.
-1. [Navigate]({{ link-monitoring }}) to **{{ ui-key.yacloud.iam.folder.dashboard.label_monitoring }}**.
-1. Select **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.channels.title }}**.
-1. Click **{{ ui-key.yacloud_monitoring.channel.button_new-channel }}**.
-1. Specify the channel name, notification method, and recipients.
-
-    {% note info %}
-
-    {% include [notifications-requirements](../../_includes/monitoring/notifications-requirements.md) %}
-
-    {% endnote %}
-
-1. Click **{{ ui-key.yacloud_monitoring.actions.common.create }}**.
+Use your existing notification channel or [create a new one](../../monium/operations/alert/create-channel.md).
 
 ### Selecting metrics for monitoring {#select-metrics}
 
-* We will get the `A` value using the `load_balancer.smart_web_security.requests_per_second` metric filtered by the `antirobot_verdict` = `allow` label.
-* We will get the `B` value using the `load_balancer.smart_web_security.arl_requests_per_second` metric filtered by the `arl_verdict` = `allow` label.
-* We will calculate the excess of `A` over `B` (in percent) using the `100 * abs(A - B) / B` formula and save it as `C`.
+To compare requests allowed by the security and ARL profiles, use the following:
+
+* `A`: `load_balancer.smart_web_security.requests_per_second` metric with `antirobot_verdict` filter = `allow`.
+* `B`: `load_balancer.smart_web_security.arl_requests_per_second` metric with `arl_verdict` filter = `allow`.
+* `C`: Excess of `A` over `B` in percent: `100 * (A - B) / B`.
+
+The example applies if `B > 0`. If ARL does not allow a single request, the excess percentage is not determined.
 
 ### Creating an alert {#create-alert}
 
-1. On the **{{ monitoring-short-name }}** home page, click **{{ ui-key.yacloud_monitoring.homepage.button_alerts-action }}**.
+1. On the [{{ monium-name }}]({{ link-monium }}) home page on the left, select **Alerts and SLOs** →  **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.alerts.title }}**.
+1. At the top right, click **{{ ui-key.yacloud_monitoring.homepage.button_alerts-action }}** → **Custom**.
 1. Name your alert, e.g., `inbound-over-ARL`.
 1. Under **{{ ui-key.yacloud_monitoring.alert.title_alerts-config }}**, describe your query to get the `A` value:
 
-   * Click ![image](../../_assets/monitoring/plus.svg) next to ![image](../../_assets/monitoring/chart-lines2.svg) and add these settings:
+   1. In the request string, specify shared labels `project`, `cluster`, `service` and add:
 
-     * `service` = `Application Load Balancer`
-     * `name` = `load_balancer.smart_web_security.requests_per_second`
-     * `antirobot_verdict` = `allow`
-     * `load_balancer` = `<load_balancer_name>`.
+      * `name` = `load_balancer.smart_web_security.requests_per_second`
+      * `antirobot_verdict` = `allow`
+      * `load_balancer` = `<load_balancer_name>`
+      * `security_profile` = `<security_profile_ID>`
 
-   * Click ![image](../../_assets/monitoring/plus.svg) next to ![image](../../_assets/monitoring/function.svg) and set the data processing functions:
+   1. In the ![function](../../_assets/monitoring/function.svg) string, add the following functions one by one:
 
-     * `series_sum()`: Sum of metrics with different labels for a particular point. In our example, there is one label (`antirobot_verdict`), but this function will be useful for other metrics.
-     * `replace_nan(0)`: Replaces missing data with `0` for a continuous chart.
+      * `series_sum()`: Sums up the values of selected time series.
+      * `replace_nan(0)`: Replaces `NaN` values with zero.
 
 1. Click **{{ ui-key.yacloud_monitoring.querystring.action.add-query }}**.
 1. Describe your query to get the `B` value:
 
-   * Specify the data to collect:
+   1. Specify shared labels `project`, `cluster`, `service` and add:
 
-     * `service` = `Application Load Balancer`
-     * `name` = `load_balancer.smart_web_security.arl_requests_per_second`
-     * `arl_verdict` = `allow`
-     * `load_balancer` = `<load_balancer_name>`
+      * `name` = `load_balancer.smart_web_security.arl_requests_per_second`
+      * `arl_verdict` = `allow`
+      * `load_balancer` = `<load_balancer_name>`
+      * `security_profile` = `<security_profile_ID>`
 
-   * Set the `series_sum()` and `replace_nan(0)` functions.
+   1. Add the functions `series_sum()` and `replace_nan(0)` one by one.
 
 1. Click **{{ ui-key.yacloud_monitoring.querystring.action.add-query }}**.
-1. Describe your query for `C` to get the difference between `A` and `B` in percent:
+1. Describe query `C` to get the excess of `A` over `B` in percent:
 
-   1. Click ![image](../../_assets/monitoring/raw.svg) to switch to text mode to edit the query.
-   1. Enter `100 * abs(A - B) / B` in the query string.
+   1. Click ![code](../../_assets/console-icons/code.svg) to switch to text mode to edit the query.
+   1. Enter `100 * (A - B) / B` in the query string.
 
-1. Under **{{ ui-key.yacloud_monitoring.alert.section_alert-conditions }}**, specify the following:
+1. Under **Trigger conditions** specify the following:
 
-     * `Query to evaluate`: `C`
+     * `Request to check`: `C`
      * `Aggregation function`: `All values`
+     * `Comparison function`: `Greater than or equal to`
      * `Warning`: `30`
      * `Alarm`: `50` (critical level)
      * `Evaluation window`: `30 seconds`
      * `Evaluation delay`: `15 seconds`
 
-1. Leave the default values under **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.no-data }}**.
-1. Optionally, under [**{{ ui-key.yacloud_monitoring.monitoring-alerts.title.annotations }}**](../../monium/concepts/alerting/annotation.md), add the information to log when the alert triggers.
-1. Under **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.notification-channels }}**, add the notification channel.
+1. Under **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.no-data }}** set the [no data policies](../../monium/concepts/alerting/alert.md#no-data-policy) or leave the default values.
+1. Optionally, add [annotations](../../monium/concepts/alerting/annotation.md) with additional information for notifications.
+1. Under **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.notification-channels }}**, add a channel and select the `Warning` and `Alarm` statuses for notifications.
+1. Click **{{ ui-key.yacloud_monitoring.monitoring-alerts.action.calculate-alert }}** and check the chart, query values, and alert status.
 1. Click **{{ ui-key.yacloud.common.create }}**.
 
 #### Useful links {#see-also}

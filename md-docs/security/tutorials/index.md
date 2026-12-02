@@ -41,6 +41,7 @@
 * [Создать SAML-приложение в Yandex Identity Hub для интеграции с Managed Service for GitLab](single-sign-on/saml-managed-gitlab.md)
 * [Создать SAML-приложение в Yandex Identity Hub для интеграции с Managed Service for OpenSearch](single-sign-on/saml-opensearch.md)
 * [Создать OIDC-приложение в Yandex Identity Hub для интеграции с MWS](single-sign-on/oidc-mws.md)
+* [Создать SAML-приложение в Yandex Identity Hub для интеграции с MWS](single-sign-on/saml-mws.md)
 * [Создать SAML-приложение в Yandex Identity Hub для интеграции с OpenSearch](single-sign-on/saml-opensearch-self-managed.md)
 * OpenCode Console
     * [Создать SAML-приложение в Yandex Identity Hub для интеграции с OpenCode Console](single-sign-on/saml-opencode.md)
@@ -112,7 +113,6 @@
     * [Загрузка аудитных логов в SIEM ArcSight](audit-logs/export-logs-to-arcsight.md)
     * [Загрузка аудитных логов Yandex Audit Trails в SIEM KUMA](audit-logs/audit-trails-events-to-kuma/index.md)
 * [Передача логов с ВМ в Yandex Cloud Logging](audit-logs/vm-fluent-bit-logging.md)
-* [Запись логов балансировщика в PostgreSQL](audit-logs/logging.md)
 * [Передача логов с Container Optimized Image в Yandex Cloud Logging](audit-logs/coi-fluent-bit-logging.md)
 
 ## Защита приложений {#app-security}

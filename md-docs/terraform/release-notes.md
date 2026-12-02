@@ -1,5 +1,15 @@
 [Документация Yandex Cloud](../index.md) > [Terraform в Yandex Cloud](index.md) > Справочник Terraform > История изменений (англ.)
 
+## 0.258.0 (December 2, 2026)
+
+##### FEATURES:
+* compute: added iam_bindings & iam_member resources for reserved instance pools
+
+##### ENHANCEMENTS:
+* mdb: support multiple weekly maintenance slots for MDB, Airflow, Metastore, Spark and Trino clusters, including v2 resources and cluster data sources
+
+
+
 ## 0.257.0 (December 1, 2026)
 
 ##### ENHANCEMENTS:

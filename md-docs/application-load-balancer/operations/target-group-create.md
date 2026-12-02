@@ -244,5 +244,4 @@
 #### Полезные ссылки {#see-also}
 
 * [Отказоустойчивый сайт с балансировкой нагрузки через Yandex Application Load Balancer](../tutorials/application-load-balancer-website/index.md)
-* [Запись логов балансировщика в PostgreSQL](../tutorials/logging.md)
 * [Создание L7-балансировщика с защитой от DDoS с помощью консоли управления или CLI](../tutorials/alb-with-ddos-protection/console.md)

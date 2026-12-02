@@ -26,6 +26,8 @@ If your cloud and application are already configured and you have prior experien
 
 * Address for writing logs: `{{ api-host-monium }}:443`.
 
+  {% include [otlp-ipv4-ipv6](../../_includes/monium/otlp-ipv4-ipv6.md) %}
+
 * Authentication:
   * [Service account](../../iam/operations/sa/create.md) with the `monium.logs.writer` role or common `monium.telemetry.writer` role.
   * [API key](../../iam/operations/iam-token/create-for-sa.md) with the `yc.monium.logs.write` or `yc.monium.telemetry.write` scope.

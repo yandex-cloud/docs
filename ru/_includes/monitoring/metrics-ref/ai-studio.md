@@ -1,4 +1,6 @@
-Имя метрики записывается в метку `name`.
+Метрики {{ ai-studio-name }} автоматически передаются в [{{ monium-name }}](../../../monium/metrics/overview.md) — в [проект каталога](*monium-folder-project), в котором находится ресурс.
+
+{% include [metrics-search-labels](../../monium/metrics-search-labels.md) %}
 
 ## Метрики {{ mcp-hub-name }} {#mcp-hub}
 
@@ -73,3 +75,5 @@ mcp_gateway_id | Идентификатор [MCP-сервера]({{ link-docs-ai
 `workflow_time_milliseconds`<br>`DGAUGE`, миллисекунды | Время выполнения одного рабочего процесса.<br>Метка `bin` — бакеты гистограммы.
 `workflow_time_milliseconds_count`<br>`DGAUGE`, штуки | Общее количество измерений времени выполнения рабочих процессов.
 `workflow_time_milliseconds_sum`<br>`DGAUGE`, миллисекунды | Суммарное время выполнения всех рабочих процессов.
+
+[*monium-folder-project]: {% include notitle [folder-project](../../monium/folder-project.md) %}

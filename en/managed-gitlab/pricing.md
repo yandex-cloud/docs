@@ -62,6 +62,8 @@ blocks:
 
 {% include [vat](../_includes/vat.md) %}
 
+{% include [payg-model](../_includes/payg-model.md) %}
+
 ## What goes into the cost of using {{ mgl-name }} {#rules}
 
 When using {{ mgl-name }}, you pay for:

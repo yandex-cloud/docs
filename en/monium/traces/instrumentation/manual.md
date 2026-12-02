@@ -116,7 +116,7 @@ Each span has a status. By default, a new span gets the `UNSET` status, which in
 
 There are two ways to reflect errors in a trace.
 
-**The exception is thrown outside.** By default, the `start_as_current_span` context manager intercepts any exception leaving the `with` block, records it as an event, sets the status to `ERROR`, and rethrows it. It is enough not to catch the exception inside the block:
+**The exception is thrown outside**. By default, the `start_as_current_span` context manager intercepts any exception leaving the `with` block, records it as an event, sets the status to `ERROR`, and rethrows it. It is enough not to catch the exception inside the block:
 
 ```python
 # The exception will leave the `with` block. OTel will record it to the span, set to ERROR, and rethrow it.
@@ -281,6 +281,8 @@ export OTEL_SERVICE_NAME=my-service
 ```bash
 export OTEL_EXPORTER_OTLP_ENDPOINT="{{ api-host-monium }}:443"
 ```
+
+{% include [otlp-ipv4-ipv6](../../../_includes/monium/otlp-ipv4-ipv6.md) %}
 
 ```bash
 export OTEL_EXPORTER_OTLP_HEADERS="Authorization=Api-Key <API_key>,x-monium-project=folder__<folder_ID>"

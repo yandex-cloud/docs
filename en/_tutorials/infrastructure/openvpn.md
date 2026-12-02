@@ -1,16 +1,6 @@
----
-title: OpenVPN. Creating a VPN connection
-keywords:
-  - openvpn
-  - openvpn setup
-  - open vpn
-  - vpn server setup
-  - vpn connection
----
-
 # Connecting to a cloud network using OpenVPN
 
-With TCP or UDP port tunnels and asymmetric encryption, you can create virtual networks. For example, you can use VPN to do the following:
+With TCP or UDP port tunnels and asymmetric encryption, you can create virtual networks. For example, a VPN enables you to:
 
 * Connect networks residing in different locations.
 * Provide contractors with an access to an in-house network.
@@ -18,7 +8,7 @@ With TCP or UDP port tunnels and asymmetric encryption, you can create virtual n
 
 [OpenVPN Access Server](/marketplace/products/yc/openvpn-access-server) is compatible with the OpenVPN [open-source version](https://github.com/OpenVPN) and built on it. It provides clients for Windows, Mac, Android, and iOS. You can also use its web UI to manage connections.
 
-Learn how to configure auto-connection and a connection using a username and password below. To create a virtual network:
+The example below demonstrates two ways to configure a VPN connection: automatically or with a username and password. To create a virtual network:
 
 1. [Get your cloud ready](#before-you-begin).
 1. [Create subnets and a test VM](#create-environment).
@@ -40,12 +30,12 @@ If you no longer need the VPN server, [delete the VM](#clear-out).
 The cost of the OpenVPN infrastructure support includes:
 
 * Fee for disks and continuously running VMs (see [{{ compute-full-name }} pricing](../../compute/pricing.md)).
-* Fee for using a dynamic or static public IP address (see [{{ vpc-full-name }} pricing](../../vpc/pricing.md)).
+* Fee for using a dynamic or static external IP address (see [{{ vpc-full-name }} pricing](../../vpc/pricing.md)).
 * Fee for the OpenVPN Access Server license (when using more than two connections).
 
 ## Create subnets and a test VM {#create-environment}
 
-To connect cloud resources to the internet, make sure you have [networks](../../vpc/operations/network-create.md) and [subnets](../../vpc/operations/subnet-create.md).
+To connect cloud resources to the internet, create a [network](../../vpc/operations/network-create.md) with a [subnet](../../vpc/operations/subnet-create.md).
 
 Create a test [VM](../../compute/operations/vm-create/create-linux-vm.md) without a public IP address and connect it to the subnet.
 
@@ -60,7 +50,7 @@ Create a VM to run the VPN server:
   1. In the [management console]({{ link-console-main }}), navigate to the [folder](../../resource-manager/concepts/resources-hierarchy.md#folder) dashboard, click **{{ ui-key.yacloud.iam.folder.dashboard.button_add }}**, and select `{{ ui-key.yacloud.iam.folder.dashboard.value_compute }}`.
   1. Under **{{ ui-key.yacloud.compute.instances.create.section_image }}**, enter `OpenVPN Access Server` in the **{{ ui-key.yacloud.compute.instances.create.placeholder_search_marketplace-product }}** field and select a public [OpenVPN Access Server](/marketplace/products/yc/openvpn-access-server) image.
   1. Under **{{ ui-key.yacloud.k8s.node-groups.create.section_allocation-policy }}**. Select the [availability zone](../../overview/concepts/geo-scope.md) where the test VM is already located.
-  1. Under **{{ ui-key.yacloud.compute.instances.create.section_storages }}**, specify the boot [disk](../../compute/concepts/disk.md#disks_types) size: `20 {{ ui-key.yacloud.common.units.label_gigabyte }}`.
+  1. Under **{{ ui-key.yacloud.compute.instances.create.section_storages }}**, specify the boot [disk](../../compute/concepts/disk.md#disks-types) size: `20 {{ ui-key.yacloud.common.units.label_gigabyte }}`.
   1. Under **{{ ui-key.yacloud.compute.instances.create.section_platform }}**, navigate to the `{{ ui-key.yacloud.component.compute.resources.label_tab-custom }}` tab and specify the [platform](../../compute/concepts/vm-platforms.md), number of vCPUs, and amount of RAM:
 
       * **{{ ui-key.yacloud.component.compute.resources.field_platform }}**: `Intel Ice Lake`
@@ -107,7 +97,7 @@ Create a VM to run the VPN server:
 ## Connect to the VPN {#test-vpn}
 
 In the user panel, you can download [OpenVPN Connect](https://openvpn.net/vpn-client/) for Windows, Linux, MacOS, Android, and iOS. You can also use [OpenSource clients](https://openvpn.net/source-code/) for connection.
- 
+
 To make sure the connection is established and working properly, connect to the VPN and run the `ping` command for the internal address of the test VM:
 
 {% list tabs group=operating_system %}
@@ -137,7 +127,7 @@ To make sure the connection is established and working properly, connect to the 
       * In your browser, open the user panel at `https://<VM_public_IP_address>/`.
       * Sign in using the `test-user` username and password.
       * Under **Available Connection Profiles**, click **Yourself (autologin profile)** and download the `profile-1.ovpn` file.
-      * You can also download a configuration file in the admin panel at `https://<<VM_public_IP_address>/admin/`.
+      * You can also download a configuration file in the admin panel at `https://<VM_public_IP_address>/admin/`.
 
    1. Upload the configuration file to a Linux machine:
 
@@ -151,15 +141,15 @@ To make sure the connection is established and working properly, connect to the 
       sudo mv /home/user/profile-1.ovpn /etc/openvpn
       ```
 
-   1. Change the file extension from `ovpn` to `conf`:
+   1. Change the configuration profile file extension from `ovpn` to `conf`:
 
       ```bash
       sudo mv /etc/openvpn/profile-1.ovpn /etc/openvpn/profile-1.conf
       ```
 
    1. Close access to the file:
- 
-      ```bash
+
+       ```bash
       sudo chown root:root /etc/openvpn/profile-1.conf
       sudo chmod 600 /etc/openvpn/profile-1.conf
       ```
@@ -171,7 +161,7 @@ To make sure the connection is established and working properly, connect to the 
       ```
 
       Result:
-   
+
       ```text
       2022-04-05 15:35:49 DEPRECATED OPTION: --cipher set to 'AES-256-CBC' but missing in --data-ciphers (AES-256-GCM:AES-128-GCM). Future OpenVPN version will ignore --cipher for cipher negotiations. Add 'AES-256-CBC' to --data-ciphers or change --cipher 'AES-256-CBC' to --data-ciphers-fallback 'AES-256-CBC' to silence this warning.
       2022-04-05 15:35:49 OpenVPN 2.5.1 x86_64-pc-linux-gnu [SSL (OpenSSL)] [LZO] [LZ4] [EPOLL] [PKCS11] [MH/PKTINFO] [AEAD] built on May 14 2021
@@ -226,7 +216,7 @@ To make sure the connection is established and working properly, connect to the 
 
    1. A VPN connection will turn on automatically if auto-login is enabled in the user profile.
 
-   1. You can import a new configuration profile into the application by specifying `https://<<VM_public_IP_address>/` or selecting a profile file.
+   1. You can import a new configuration profile into the application by specifying `https://<VM_public_IP_address>/` or selecting a profile file.
 
    1. Open the terminal and run this command: `ping <internal_IP_address_of_test_VM>`. If the command is running, the VM can be accessed via VPN.
 
@@ -244,5 +234,4 @@ Delete the resources you no longer need to avoid paying for them:
 * [OpenVPN Project Wiki](https://community.openvpn.net/openvpn/wiki)
 * [{#T}](../../certificate-manager/operations/managed/cert-get-content.md)
 * [Connecting to Access Server](https://openvpn.net/vpn-server-resources/connecting-to-access-server-with-linux/#openvpn-open-source-openvpn-cli-program)
-
 

@@ -107,7 +107,7 @@ Managed Service for Apache Kafka® позволяет использовать �
 Когда доля логов Apache Kafka® достигает 97% от объема хранилища, хост автоматически переходит в режим read-only. Кластер Managed Service for Apache Kafka® блокирует запросы на запись в топик.
 
 
-Вы можете отслеживать степень заполнения хранилища на хостах кластера, [настроив алерты в Yandex Monitoring](../operations/storage-space.md#set-alert).
+Вы можете отслеживать степень заполнения хранилища на хостах кластера, [настроив алерты в Yandex Monium](../operations/storage-space.md#set-alert).
 
 
 ### Вывод кластера из режима read-only {#read-only-solutions}

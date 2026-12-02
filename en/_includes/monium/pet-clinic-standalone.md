@@ -44,6 +44,8 @@ You will be able to collect logs, traces, and metrics for JVM (class loading, CP
      export OTEL_SERVICE_NAME=spring-petclinic
      ```
 
+     {% include [otlp-ipv4-ipv6](otlp-ipv4-ipv6.md) %}
+
   1. Optionally, enable delta temporality for metrics:
 
      ```bash

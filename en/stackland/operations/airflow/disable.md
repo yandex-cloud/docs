@@ -11,6 +11,8 @@ alternate:
 
 [{{ maf-name }}](../../concepts/components/airflow.md) is disabled by the installation administrator. Prior to disabling, delete all the `AirflowCluster` resources and wait for their deletion to complete.
 
+In the standard console configuration, disabling or enabling this component is unavailable; use the CLI instead.
+
 {% note warning %}
 
 Do not disable the component until all `AirflowCluster` resources are completely deleted, even if they are in the `Deleting` state.

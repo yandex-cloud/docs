@@ -14,6 +14,4 @@ Users with this role can:
 
 This role includes the `smart-web-security.user` permissions.
 
-To enable or disable [logging](../../smartwebsecurity/concepts/logging.md) in a security profile, you also need the `logging.writer` role or higher for the [log group](../../logging/migration-to-monium.md) to which logs are transferred.
-
 To assign the `smart-web-security.editor` role, you need the `admin` role for the cloud or `smart-web-security.admin` for the folder.

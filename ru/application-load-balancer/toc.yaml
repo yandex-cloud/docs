@@ -165,8 +165,6 @@ items:
             href: tutorials/tls-termination/console.md
           - name: '{{ TF }}'
             href: tutorials/tls-termination/terraform.md
-      - name: Запись логов балансировщика в {{ PG }}
-        href: tutorials/logging.md
       - name: Настройка Gateway API в {{ managed-k8s-full-name }}
         href: tutorials/gateway-api.md
       - name: >-

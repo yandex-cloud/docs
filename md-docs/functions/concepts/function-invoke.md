@@ -7,7 +7,7 @@
 * [с помощью CLI](#cli);
 * [с помощью триггера](#trigger);
 * [с помощью расширения Yandex API Gateway](#extension);
-* [с помощью событий в Monitoring](#monitoring).
+* [с помощью событий в Yandex Monium](#monitoring).
 
 Для каждого способа есть своя структура данных запроса к функции и ответа функции. Вызвать определенную [версию](function.md#version) функции можно, используя [тег](function.md#tag). Подробнее о том, как [вызвать функцию](../operations/function/function-invoke.md).
 
@@ -439,7 +439,6 @@ Flags:
 ### Примеры использования {#examples-trigger}
 
 * [Передача событий Yandex Cloud Postbox в Yandex Data Streams и их анализ с помощью Yandex DataLens](../tutorials/events-from-postbox-to-yds.md)
-* [Запись логов балансировщика в PostgreSQL](../tutorials/logging.md)
 * [Запуск вычислений по расписанию в DataSphere](../tutorials/regular-launch-datasphere.md)
 * [Создание триггера для бюджетов, который вызывает функцию Cloud Functions для остановки ВМ](../tutorials/serverless-trigger-budget-vm.md)
 * [Конвертация видео в GIF на Python](../tutorials/video-converting-queue/index.md)
@@ -456,9 +455,9 @@ Flags:
 * [Как создать бота в Telegram](../tutorials/telegram-bot-serverless/index.md)
 * [Создание интерактивного serverless-приложения с использованием WebSocket](../tutorials/websocket-app.md)
 
-## Вызов функции с помощью событий в Monitoring {#monitoring}
+## Вызов функции с помощью событий в Yandex Monium {#monitoring}
 
-Для автоматической обработки инцидентов и других событий можно интегрировать функции Cloud Functions в сервис Yandex Monitoring. Для этого потребуется добавить функцию в [канал уведомлений](../../monium/operations/alert/create-channel-function.md). Вызывать функцию Cloud Functions можно при срабатывании [алерта](../../monium/concepts/alerting/alert.md) или в [эскалации](../../monium/concepts/alerting/escalations.md) Monitoring.
+Для автоматической обработки инцидентов и других событий можно настроить интеграцию функций Cloud Functions с платформой [Yandex Monium](../../monium/overview.md). Для этого потребуется добавить функцию в [канал уведомлений](../../monium/operations/alert/create-channel-function.md). Вызывать функцию Cloud Functions можно при срабатывании [алерта](../../monium/concepts/alerting/alert.md) или в [эскалации](../../monium/concepts/alerting/escalations.md) Monium.
 
 Вызов функции должен выполняться в [асинхронном режиме](function-invoke-async.md).
 

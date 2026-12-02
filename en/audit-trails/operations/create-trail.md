@@ -124,7 +124,7 @@ Prepare a [destination object](../concepts/trail.md#target) and service account 
 
   Use a YAML specification for collecting [data events](../concepts/control-plane-vs-data-plane.md#data-plane-events). If you only need management events, provide parameters directly in the command.
 
-  {% cut "In the YAML specification" %}
+  {% cut "YAML specification" %}
 
   1. Create a YAML file with the trail configuration. In this template, logs are uploaded to the bucket:
 
@@ -153,6 +153,8 @@ Prepare a [destination object](../concepts/trail.md#target) and service account 
               * `object_prefix`: [Prefix](../../storage/concepts/object.md#folder) to assign to the objects with audit logs within the bucket. It is an optional parameter used in the [full name](../../audit-trails/concepts/format.md#log-file-name) of the audit log file.
 
                   {% include [note-bucket-prefix](../../_includes/audit-trails/note-bucket-prefix.md) %}
+
+              * `aggregation_period`: Event aggregation period when exporting to the {{ objstorage-full-name }} bucket. It specifies the interval between exports of accumulated events to the bucket. For example, when set to`10m`, the events will be exported approximately once every ten minutes. This is an optional setting. The valid values range from `1m` to `1h`, inclusive. The default value is `5m`.
 
           * `cloud_logging`: Uploading logs to a {{ cloud-logging-full-name }} [group](../../logging/migration-to-monium.md).
 
@@ -196,7 +198,7 @@ Prepare a [destination object](../concepts/trail.md#target) and service account 
 
   {% endcut %}
 
-  {% cut "In command parameters" %}
+  {% cut "Command parameters" %}
 
   To collect management events from a folder and upload them to a bucket, run this command:
 
@@ -304,6 +306,7 @@ The filters dictate which events are logged:
       destination:
         object_storage:
           bucket_id: sample-logs-bucket
+          aggregation_period: 10m
       service_account_id: service0***
       filtering_policy:
         management_events_filter:
@@ -357,7 +360,8 @@ The filters dictate which events are logged:
         service_account_id = "service0***"
 
         storage_destination {
-          bucket_name = "sample-logs-bucket"
+          bucket_name        = "sample-logs-bucket"
+          aggregation_period = "10m"
         }
 
         filtering_policy {

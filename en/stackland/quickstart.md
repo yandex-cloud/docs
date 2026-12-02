@@ -58,6 +58,12 @@ We strongly recommend allocating one of the host range IP addresses as a virtual
 
 IP addresses may be assigned to cluster hosts statically or via DHCP; however, in either case, they must be stable, i.e., must not change during {{ stackland-name }} installation and cluster operation. In addition, have the MAC addresses of your servers’ network interfaces connected to the host network at hand: you will need them to create the cluster configuration file.
 
+If the host network uses a VLAN, configure routing to the target VLAN on the machine running `sladm` in advance. The installer does not configure switches, PXE boot, kernel parameters, or the installation image to establish initial network connectivity.
+
+To enable VLAN tagging on a node's physical interface, set the `vlanId` field for the logical interface to a value from `1` to `4094`. The `name` field remains a logical ID: `addresses[].interface` and routes must reference it, while the physical interface is selected by `macaddress`, PCI ID, or bus path. Addresses, DHCP, routes, and the API virtual IP address are configured on the tagged VLAN interface rather than on its physical parent interface.
+
+You cannot use a single physical interface across multiple logical interfaces. This restriction applies both to combinations of tagged and untagged interfaces and to wildcard selectors that resolve to the same physical device.
+
 Apart from the physical (host) network ranges, {{ stackland-name }} also uses multiple virtual IPv4 ranges to allocate addresses for Kubernetes pods and services. These can be any ranges from the RFC1918 list. You may want to select wide ranges (`/16` or `/12`) that do not overlap with the ones used in the host network.
 
 ### DNS {#dns}
@@ -96,6 +102,8 @@ You can additionally set the [configurations of specific components](#component-
 Below is an example of a configuration file (to make it simple, all resources are combined into one file):
 
 {% include notitle [YAML-file](_includes/yamls/quickstart/configuration.md) %}
+
+For a cluster running gVisor or Kata, enable `spec.cluster.networking.cilium.socketLB.hostNamespaceOnly`. On a running cluster, follow the steps from [Configuring Cilium for gVisor and Kata](operations/cluster/upgrade-cluster.md#cilium-socket-lb).
 
 {% note tip %}
 
@@ -248,7 +256,7 @@ Boot your servers from the installation ISO image. On the boot screen, select **
 
 If your servers support network booting and share the same L2 domain with the bastion, you can use PXE instead of an ISO image. This scenario is described in [Installing {{ stackland-name }} on {{ baremetal-full-name }} via PXE](tutorials/install-on-yc-bms-pxe.md).
 
-If the cluster's host network does not use DHCP, press F3 after booting and navigate to the server network settings. Fill in the fields according to your configuration:
+To configure an untagged node network without DHCP, use the [Network Config (`F3`)](https://docs.siderolabs.com/talos/v1.11/deploy-and-manage-workloads/interactive-dashboard#network-config-screen-f3) screen. After booting the node from the ISO into maintenance mode, press **F3** and manually configure the server's network. Fill in the fields according to your configuration:
 
 * **Hostname**: Host name, e.g., `cp1.stackland.internal`.
 * **DNS Servers**: `<DNS server address>`, optional during the initial setup.
@@ -259,6 +267,36 @@ If the cluster's host network does not use DHCP, press F3 after booting and navi
 * **Gateway**: Gateway address, e.g., `192.168.23.1`. For a cluster without internet access, you can specify any unoccupied address from the host range.
 
 In the same way, configure the other servers.
+
+Before adding the `vlan=` parameter, find out the physical interface name. You can view it in the **Interface** selector on the **Network Config (`F3`)** screen. If the node is already accessible over the network in maintenance mode, run:
+
+```bash
+talosctl get -i -n <node-address> linkstatus
+```
+
+If you need a tagged VLAN to establish initial connectivity, configure it via kernel settings when booting Talos. In the bootloader menu, select **Talos ISO**, press **E**, locate the line starting with `linux`, and append the following parameters:
+
+```text
+vlan=<interface>.<vlan-id>:<interface> ip=<installation-ip>::<gateway>:<netmask>:<hostname>:<interface>.<vlan-id>:off:<dns-server>::
+```
+
+If DHCP is available in the target VLAN, use the shorter syntax:
+
+```text
+vlan=<interface>.<vlan-id>:<interface> ip=<interface>.<vlan-id>:dhcp
+```
+
+For example, with VLAN `100`, physical interface `eth0`, and node address `172.20.1.10/24`:
+
+```text
+vlan=eth0.100:eth0 ip=172.20.1.10::172.20.1.1:255.255.255.0:cp1-vlan-lite:eth0.100:off:77.88.8.8::
+```
+
+Do not replace the existing parameters of the `linux` line, add the new ones separated by a space. To boot with the modified parameters, press **Ctrl + X** or **F10**. Replace `eth0` with the name of the discovered physical interface, and replace the remaining values with the node parameters from your configuration file.
+
+Kernel parameters only create the VLAN interface for initial connectivity in maintenance mode and do not persist after installation. The persistent VLAN configuration is defined by the `vlanId` field in the {{ stackland-name }} configuration file; `sladm` propagates it to the Talos machine configuration during installation.
+
+For virtualized nodes, you can use one of two options: expose the virtual network interface as an access port for the target VLAN, or attach it to a trunk port and configure the VLAN via kernel parameters as described above.
 
 ## Installing a cluster {#installation}
 
@@ -409,7 +447,7 @@ Make sure the preconfigured values are set in `spec`: `enabled: true`, `settings
 
 ## Installation errors and how to fix them {#troubleshooting}
 
-If the {{ stackland-name }} cluster deployment still fails, resolve the issue and reset all cluster machines to their initial state before re-running the installation. Follow these steps:
+If the {{ stackland-name }} cluster deployment still fails, resolve the issue and reset all cluster machines to their initial state before re-running the installation. Proceed as follows:
 
 * Boot the server from the {{ stackland-name }} installation image.
 * In the menu that opens, select **Reset Talos installation and return to maintenance mode**.

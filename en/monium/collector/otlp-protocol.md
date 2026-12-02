@@ -20,17 +20,28 @@ alternate:
 || gRPC | `{{ api-host-monium }}:443` | gRPC endpoint for receiving all telemetry ||
 |#
 
+
 The gRPC and HTTP endpoints are fully compatible with the [OTLP specification](https://opentelemetry.io/docs/specs/otlp/).
 
 ## Authorization {#authorization}
 
-Requests are authorized using an API key provided in the `Authorization` header:
+To authorize requests, provide an API key or an [application key](../security/application-keys.md) in the `Authorization` header.
+
+For an API key, use the following format:
 
 ```
-Authorization: Api-Key <API_key>
+Authorization: Api-Key AQVN3sHv****
 ```
 
 The API key is created for a service account with the `monium.telemetry.writer` role. The key must have the `yc.monium.telemetry.write` scope to write any type of telemetry or one or more of the following for granular access: `yc.monium.metrics.write`, `yc.monium.logs.write`, `yc.monium.traces.write`. [Learn more about creating an API key](../../iam/operations/authentication/manage-api-keys.md#create-api-key).
+
+For an application key, use the following format:
+
+```text
+Authorization: Application-Key MONIUM_Fc6m****
+```
+
+The key must grant permissions to write the required telemetry type, and the `x-monium-project` value must match the ID of the project in which the key was created.
 
 ## Headings {#headers}
 
@@ -38,8 +49,8 @@ The API key is created for a service account with the `monium.telemetry.writer` 
 
 #|
 || **Header** | **Description** | **Example** ||
-|| `Authorization` | API key for authentication | `Api-Key AQVN...` ||
-|| `x-monium-project` | Project name: {{ monium-name }} | `folder__b1...` ||
+|| `Authorization` | API key or application key for authorization | `Api-Key AQVN3sHv****` or `Application-Key MONIUM_Fc6m****` ||
+|| `x-monium-project` | Project ID: {{ monium-name }} | `folder__b1...` ||
 |#
 
 ### Optional headers {#optional-headers}

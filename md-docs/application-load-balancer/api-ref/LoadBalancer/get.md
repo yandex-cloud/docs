@@ -244,7 +244,7 @@ ID of the network that the application load balancer belongs to. ||
 || logGroupId | **string**
 
 ID of the log group that stores access logs of the application load balancer.
-The logs can be accessed using a Cloud Functions [trigger for Cloud Logs](../../../functions/operations/trigger/cloud-logging-trigger-create.md). ||
+The logs can be accessed using a Cloud Functions [trigger for Cloud Logs](../../../functions/operations/index.md). ||
 || regionId | **string**
 
 ID of the region that the application load balancer is located at. ||

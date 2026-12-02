@@ -9,45 +9,23 @@ alternate:
 
 # Getting started with {{ quota-manager-full-name }}
 
-{% include [preview-quota](../_includes/quota-manager/preview-quota.md) %}
+{{ quota-manager-name }} allows you to manage quotas of your {{ yandex-cloud }} services using different interfaces.
 
-{{ quota-manager-name }} allows you to manage quotas using different interfaces. Some services, e.g., {{ speechkit-name }}, are not available in {{ quota-manager-name }}.
-
-**Quotas**: Resource usage limits in the cloud or organization. They help manage resource usage, avoid overspending, and plan budgets.
-
-Quotas have two indicators:
-
-* **Quota limit** or just **quota**: Current limit in place for a resource for a cloud or organization.
-
-* **Quota usage**: Amount of the actually used resource.
-
-Quotas can be increased upon request within the _limits_.
-
-**Limits** are technical constraints of the {{ yandex-cloud }} architecture, hardware physical characteristics, or external limitations.
-
-![image](../_assets/quota-manager/quotas-limits.svg)
+**Quotas**: Resource usage limits. Quotas can be increased upon request within {{ yandex-cloud }}'s technical _limits_.
 
 {% include [quota-level-access](../_includes/quota-manager/quota-level-access.md) %}
 
-To manage resource quotas through the CLI and API, use their IDs from the [{#T}](all-quotas.md) section.
-
 ## Getting started {#before-you-begin}
 
-This guide assumes that you already have {{ yandex-cloud }} resources in the cloud or organization.
-
-Make sure the user or service account has the following [roles](../iam/concepts/access-control/roles.md):
+Make sure the user or service account has the appropriate [role](../iam/concepts/access-control/roles.md) for the cloud or organization:
 
 {% include [before-begin-api-assign-roles](../_includes/quota-manager/before-begin-api-assign-roles.md) %}
 
 {% list tabs group=instructions %}
 
-- Management console {#console}
+- Management console or {{ cloud-center }} {#console}
 
-  Log in to the [management console]({{ link-console-main }}) and select a cloud.
-
-- {{ cloud-center }} UI {#cloud-center}
-
-  Log in to [{{ cloud-center }}]({{ cloud-center-link }}) and select an organization.
+  No additional preparations are required.
 
 - CLI {#cli}
 
@@ -60,301 +38,116 @@ Make sure the user or service account has the following [roles](../iam/concepts/
     1. Install [cURL](https://curl.haxx.se).
     1. [Create a service account](../iam/operations/sa/create.md) and [assign](../iam/operations/sa/assign-role-for-sa.md) it one of the roles listed above.
     1. {% include [before-begin-api-get-iam-token](../_includes/quota-manager/before-begin-api-get-iam-token.md) %}
+    1. Save the IAM token you got in the environment variable:
+
+       ```bash
+       export IAM_TOKEN=<IAM_token>
+       ```
 
 - gRPC API {#grpc-api}
 
     1. Install the [gRPCurl](https://github.com/fullstorydev/grpcurl) utility.
     1. [Create a service account](../iam/operations/sa/create.md) and [assign](../iam/operations/sa/assign-role-for-sa.md) it one of the roles listed above.
     1. {% include [before-begin-api-get-iam-token](../_includes/quota-manager/before-begin-api-get-iam-token.md) %}
+    1. Save the IAM token you got in the environment variable:
+
+       ```bash
+       export IAM_TOKEN=<IAM_token>
+       ```
 
 {% endlist %}
 
 ## Getting quota info {#get-quota-info}
 
+Quotas apply at the cloud or organization level. If the level is unknown, look at both levels and find the required service.
+
 {% list tabs group=instructions %}
 
-- Management console {#console}
+- Management console or {{ cloud-center }} {#console}
 
-  To get information about quotas in the cloud:
-
-  {% include [get-quota](../_includes/quota-manager/get-quota-info-cloud.md) %}
-
+  {% include [get-quota-info-console](../_includes/quota-manager/get-quota-info-console.md) %}
 
 - CLI {#cli}
 
-  1. See the list of services with quotas.
+  1. View the list of services with cloud-level quotas:
 
-     ```bash
-     yc quota-manager quota-limit list-services \
-       --resource-type <resource_type>
-     ```
+     {% include [list-quota-services-cli](../_includes/quota-manager/list-quota-services-cli.md) %}
 
-     Where `--resource-type` is the [resource type](concepts/index.md#resources-types):
-
-     * `resource-manager.cloud`: [Cloud](../resource-manager/concepts/resources-hierarchy.md#cloud).
-     * `organization-manager.organization`: [Organization](../organization/concepts/organization.md).
-     * `billing.account`: [Billing account](../billing/concepts/billing-account.md).
-
-     Command example:
-
-     ```bash
-     yc quota-manager quota-limit list-services \
-       --resource-type resource-manager.cloud
-     ```
-
-     This will output a list of services with cloud-level quotas.
-
-  1. View the values and usage of all quotas in a service.
-
-     ```bash
-     yc quota-manager quota-limit list \
-       --service <service_name> \
-       --resource-type <resource_type> \
-       --resource-id <resource_ID>
-     ```
-
-     Where:
-
-     * `--service`: Service ID you got in the previous step.
-     * `--resource-id`: [Resource](../resource-manager/concepts/resources-hierarchy.md) ID, i.e., organization, cloud, or billing account ID.
-     * `--resource-type`: Resource type, `resource-manager.cloud`, `organization-manager.organization`, or `billing.account`.
-
-     Command example:
-
-     {% include [get-quota-service-cli](../_includes/quota-manager/get-quota-service-cli.md) %}
-
-     {% include [get-quota-service-cli-output](../_includes/quota-manager/get-quota-service-cli-output.md) %}
-
-  1. View the value and usage of a given quota.
-
-     ```bash
-     yc quota-manager quota-limit get \
-       --quota-id <quota_ID> \
-       --resource-id <resource_ID> \
-       --resource-type <resource_type>
-     ```
-
-     Where:
-
-     * `--quota-id`: Quota ID. You can look up the ID in [{#T}](all-quotas.md).
-     * `--resource-id`: ID of the resource (organization, cloud, or billing account).
-     * `--resource-type`: Resource type, `resource-manager.cloud`, `organization-manager.organization`, or `billing.account`.
-
-     Command example:
+  1. View the `iam.accessKeys.count` quota value and usage info:
 
      {% include [get-quota-info-cli](../_includes/quota-manager/get-quota-info-cli.md) %}
 
-     {% include [get-quota-info-cli-output](../_includes/quota-manager/get-quota-info-cli-output.md) %}
+     Where:
+
+     * `--resource-id`: [Cloud](../resource-manager/operations/cloud/get-id.md) or [organization](../organization/operations/organization-get-id.md) ID.
+     * `--quota-id`: Quota ID from the [reference](all-quotas.md). In the example, ￼ is the number of static access keys in the cloud.
+     * `--resource-type`: [Resource type](concepts/index.md#resources-types) that determines the scope at which quotas are viewed. For the organization level, specify `organization-manager.organization`.
+
+     {% include [get-quota-info-response-legend](../_includes/quota-manager/get-quota-info-response-legend.md) %}
 
 - REST API {#api}
 
-  1. View the list of services with quotas.
+    1. Get the list of services with cloud-level quotas using the [listServices](api-ref/QuotaLimit/listServices.md) method:
 
-     Use the [listServices](api-ref/QuotaLimit/listServices.md) REST API method for the [QuotaLimit](api-ref/QuotaLimit/index.md) resource:
+       ```bash
+       curl \
+         --request GET \
+         --header "Authorization: Bearer ${IAM_TOKEN?}" \
+         'https://{{ api-host-quota-manager }}/quota-manager/v1/quotaLimits/services?resourceType=resource-manager.cloud'
+       ```
 
-     ```bash
-     curl \
-       --request GET \
-       --header "Authorization: Bearer <IAM_token>" \
-       "https://{{ api-host-quota-manager }}/quota-manager/v1/quotaLimits/services?resourceType=<resource_type>"
-     ```
+       The `resourceType` parameter ([resource type](concepts/index.md#resources-types)) determines the scope at which quotas are viewed. For the organization level, specify `organization-manager.organization`.
 
-     Where:
+       If the response contains a non-empty `nextPageToken` field, provide its value in the `pageToken` parameter of the next request. Repeat your requests until you have retrieved all services.
 
-     * `<IAM_token>`: Service account IAM token or the environment variable containing the token.
-     * `<resource_type>`: [Resource type](concepts/index.md#resources-types), either `resource-manager.cloud`, `organization-manager.organization`, or `billing.account`.
+    1. Get the `iam.accessKeys.count` quota value and usage info using the [get](api-ref/QuotaLimit/get.md) method for the [QuotaLimit](api-ref/QuotaLimit/index.md) resource:
 
-     Request example:
+       ```bash
+       curl \
+         --request GET \
+         --header "Authorization: Bearer ${IAM_TOKEN?}" \
+         'https://{{ api-host-quota-manager }}/quota-manager/v1/quotaLimits/iam.accessKeys.count?resource.id=<cloud_ID>&resource.type=resource-manager.cloud'
+       ```
 
-     ```bash
-     curl \
-       --request GET \
-       --header "Authorization: Bearer ${IAM_TOKEN?}" \
-       'https://{{ api-host-quota-manager }}/quota-manager/v1/quotaLimits/services?resourceType=resource-manager.cloud'
-     ```
+       Where:
 
-     Response example:
+       * `resource.id`: [Cloud](../resource-manager/operations/cloud/get-id.md) or [organization](../organization/operations/organization-get-id.md) ID.
+       * `iam.accessKeys.count`: ID of the quota for the number of static access key in the cloud. For a different quota, use the ID from the [reference](all-quotas.md).
+       * `resource.type`: [Resource type](concepts/index.md#resources-types) that determines the scope at which quotas are viewed. For the organization level, specify `organization-manager.organization`.
 
-     ```json
-     {
-       "services": [
-         {
-           "id": "alb",
-           "name": "Application Load Balancer"
-         },
-         {
-           "id": "audit-trails",
-           "name": "Audit Trails"
-         },
-         ...
-         {
-           "id": "ylb",
-           "name": "Network Load Balancer"
-         },
-         {
-           "id": "yq",
-           "name": "Yandex Query"
-         }
-       ]
-     }
-     ```
-
-  1. View the values and usage of all quotas in a service.
-
-     Use the [list](api-ref/QuotaLimit/list.md) REST API method for the [QuotaLimit](api-ref/QuotaLimit/index.md) resource:
-
-     ```bash
-     curl \
-       --request GET \
-       --header "Authorization: Bearer <IAM_token>" \
-       "https://{{ api-host-quota-manager }}/quota-manager/v1/quotaLimits?service=<service_ID>&resource.id=<resource_ID>&resource.type=<resource_type>"
-     ```
-
-     Where:
-
-     * `<IAM_token>`: Service account IAM token or the environment variable containing the token.
-     * `<service_ID>`: Service ID obtained in the previous step.
-     * `<resource_ID>`: ID of the resource (organization, cloud, or billing account).
-     * `<resource_type>`: Resource type, either `resource-manager.cloud`, `organization-manager.organization`, or `billing.account`.
-
-     Request example:
-
-     {% include [get-quota-service](../_includes/quota-manager/get-quota-service.md) %}
-
-     Response example:
-
-     {% include [get-quota-service-response-curl](../_includes/quota-manager/get-quota-service-response-curl.md) %}
-
-  1. View the value and usage of a given quota.
-
-     Use the [get](api-ref/QuotaLimit/get.md) REST API method for the [QuotaLimit](api-ref/QuotaLimit/index.md) resource:
-
-     ```bash
-     curl \
-       --request GET \
-       --header "Authorization: Bearer <IAM_token>" \
-       "https://{{ api-host-quota-manager }}/quota-manager/v1/quotaLimits/<quota_ID>?resource.id=<resource_ID>&resource.type=<resource_type>"
-     ```
-
-     Where:
-
-     * `<IAM_token>`: Service account IAM token or the environment variable containing the token.
-     * `<quota_ID>`: Quota ID. You can look up the ID in [{#T}](all-quotas.md).
-     * `<resource_ID>`: ID of the resource (organization, cloud, or billing account).
-     * `<resource_type>`: Resource type, either `resource-manager.cloud`, `organization-manager.organization`, or `billing.account`.
-
-     Request example:
-
-     {% include [get-quota-info](../_includes/quota-manager/get-quota-info.md) %}
-
-     Response example:
-
-     {% include [get-quota-info-response-curl](../_includes/quota-manager/get-quota-info-response-curl.md) %}
+       {% include [get-quota-info-response-legend](../_includes/quota-manager/get-quota-info-response-legend.md) %}
 
 - gRPC API {#grpc-api}
 
-  1. View the list of services with quotas.
+    1. Get the list of services with cloud-level quotas using the [QuotaLimitService/ListServices](api-ref/grpc/QuotaLimit/listServices.md) method:
 
-     Use the [QuotaLimitService/ListServices](api-ref/grpc/QuotaLimit/listServices.md) gRPC API call:
+       ```bash
+       grpcurl \
+         -H "Authorization: Bearer ${IAM_TOKEN?}" \
+         -d '{"resource_type": "resource-manager.cloud"}' \
+         {{ api-host-quota-manager }}:443 yandex.cloud.quotamanager.v1.QuotaLimitService/ListServices
+       ```
 
-     ```bash
-     grpcurl \
-       -H "Authorization: Bearer <IAM_token>" \
-       -d "{\"resource_type\": \"<resource_type>\"}" \
-       {{ api-host-quota-manager }}:443 yandex.cloud.quotamanager.v1.QuotaLimitService/ListServices
-     ```
+       The `resource_type` field ([resource type](concepts/index.md#resources-types)) determines the scope at which quotas are viewed. For the organization level, specify `organization-manager.organization`.
 
-     Where:
+       If the response contains a non-empty `nextPageToken` field, provide its value in the `page_token` field of the next request. Repeat your requests until you have retrieved all services.
 
-     * `<IAM_token>`: Service account IAM token or the environment variable containing the token.
-     * `<resource_type>`: [Resource type](concepts/index.md#resources-types), either `resource-manager.cloud`, `organization-manager.organization`, or `billing.account`.
+    1. Get the `iam.accessKeys.count` quota value and usage info using the [QuotaLimitService/Get](api-ref/grpc/QuotaLimit/get.md) method:
 
-     Request example:
+       ```bash
+       grpcurl \
+         -H "Authorization: Bearer ${IAM_TOKEN?}" \
+         -d '{"resource": {"id": "<cloud_ID>", "type": "resource-manager.cloud"}, "quota_id": "iam.accessKeys.count"}' \
+         {{ api-host-quota-manager }}:443 yandex.cloud.quotamanager.v1.QuotaLimitService/Get
+       ```
 
-     ```bash
-     grpcurl \
-       -H "Authorization: Bearer ${IAM_TOKEN?}" \
-       -d "{\"resource_type\": \"resource-manager.cloud\"}" \
-       {{ api-host-quota-manager }}:443 yandex.cloud.quotamanager.v1.QuotaLimitService/ListServices
-     ```
+       Where:
 
-     Response example:
+       * `resource.id`: [Cloud](../resource-manager/operations/cloud/get-id.md) or [organization](../organization/operations/organization-get-id.md) ID.
+       * `quota_id`: Quota ID from the [reference](all-quotas.md). In the example, `iam.accessKeys.count` is the number of static access keys in the cloud.
+       * `resource.type`: [Resource type](concepts/index.md#resources-types) that determines the scope at which quotas are viewed. For the organization level, specify `organization-manager.organization`.
 
-     ```json
-     {
-       "services": [
-         {
-           "id": "alb",
-           "name": "Application Load Balancer"
-         },
-         {
-           "id": "audit-trails",
-           "name": "Audit Trails"
-         },
-         ...
-         {
-           "id": "ylb",
-           "name": "Network Load Balancer"
-         },
-         {
-           "id": "yq",
-           "name": "Yandex Query"
-         }
-       ]
-     }
-     ```
-
-  1. View the values and usage of all quotas in a service.
-
-     Use the [QuotaLimitService/List](api-ref/grpc/QuotaLimit/list.md) gRPC API call:
-
-     ```bash
-     grpcurl \
-       -H "Authorization: Bearer <IAM_token>" \
-       -d "{ \"resource\": { \"id\": \"<resource_ID>\", \"type\": \"<resource_type>\" }, \"service\": \"<service_ID>\"}" \
-       {{ api-host-quota-manager }}:443 yandex.cloud.quotamanager.v1.QuotaLimitService/List
-     ```
-
-     Where:
-
-     * `<IAM_token>`: Service account IAM token or the environment variable containing the token.
-     * `<resource_ID>`: ID of the resource (organization, cloud, or billing account).
-     * `<resource_type>`: Resource type, either `resource-manager.cloud`, `organization-manager.organization`, or `billing.account`.
-     * `<service_ID>`: Service ID obtained in the previous step.
-
-     Request example:
-
-     {% include [get-quota-service-grpc](../_includes/quota-manager/get-quota-service-grpc.md) %}
-
-     Response example:
-
-     {% include [get-quota-service-response-grpc](../_includes/quota-manager/get-quota-service-response-grpc.md) %}
-
-  1. View the value and usage of a given quota.
-
-     Use the [QuotaLimitService/Get](api-ref/grpc/QuotaLimit/get.md) gRPC API call:
-
-     ```bash
-     grpcurl \
-       -H "Authorization: Bearer <IAM_token>" \
-       -d "{ \"resource\": { \"id\": \"<resource_ID>\", \"type\": \"<resource_type>\" }, \"quota_id\": \"<quota_ID>\"}" \
-       {{ api-host-quota-manager }}:443 yandex.cloud.quotamanager.v1.QuotaLimitService/Get
-     ```
-
-     Where:
-
-     * `<IAM_token>`: Service account IAM token or the environment variable containing the token.
-     * `<resource_ID>`: ID of the resource (organization, cloud, or billing account).
-     * `<resource_type>`: Resource type, either `resource-manager.cloud`, `organization-manager.organization`, or `billing.account`.
-     * `<quota_ID>`: Quota ID. You can look up the ID in [{#T}](all-quotas.md).
-
-     Request example:
-
-     {% include [get-quota-info-grpc](../_includes/quota-manager/get-quota-info-grpc.md) %}
-
-     Response example:
-
-     {% include [get-quota-info-response-grpc](../_includes/quota-manager/get-quota-info-response-grpc.md) %}
+       {% include [get-quota-info-response-legend](../_includes/quota-manager/get-quota-info-response-legend.md) %}
 
 {% endlist %}
 
@@ -362,204 +155,98 @@ Make sure the user or service account has the following [roles](../iam/concepts/
 
 {% list tabs group=instructions %}
 
-- Management console {#console}
+- Management console or {{ cloud-center }} {#console}
 
   {% include [request-quota](../_includes/quota-manager/request-quota.md) %}
 
 - CLI {#cli}
 
-  1. Create a quota update request.
+  1. Create a quota update request:
 
-     {% include [request-quota-cli](../_includes/quota-manager/request-quota-cli.md) %}
+     ```bash
+     yc quota-manager quota-request create \
+       --resource-id <cloud_ID> \
+       --resource-type resource-manager.cloud \
+       --desired-limit quota-id=iam.accessKeys.count,value=1001
+     ```
 
-     Command example:
+     In the example, a new value for the `1001` quota is requested. You can replace it with another one.
 
-     {% include [request-quota-change-cli](../_includes/quota-manager/request-quota-change-cli.md) %}
+     Save the value of the `id` field from the response, which is the request ID.
 
-     {% include [request-quota-change-legend2](../_includes/quota-manager/request-quota-change-legend2.md) %}
+  1. Check the request status:
 
-     Response example:
+     ```bash
+     yc quota-manager quota-request get \
+       --id <request_ID>
+     ```
 
-     {% include [request-quota-change-cli-response](../_includes/quota-manager/request-quota-change-cli-response.md) %}
+     In the response, the `status` field shows the request status. The result of updating each quota is provided in the `quota_limits` list.
 
-  1. View the list of quota update requests.
-
-     {% include [list-quota-requests-cli](../_includes/quota-manager/list-quota-requests-cli.md) %}
-
-     Command example:
-
-     {% include [list-quota-requests-cli-example](../_includes/quota-manager/list-quota-requests-cli-example.md) %}
-
-     Response example:
-
-     {% include [list-quota-requests-cli-response](../_includes/quota-manager/list-quota-requests-cli-response.md) %}
-
-  1. View the status of your quota update request.
-
-     {% include [get-quota-request-cli](../_includes/quota-manager/get-quota-request-cli.md) %}
-
-     Response example:
-
-     {% include [get-quota-request-cli-response](../_includes/quota-manager/get-quota-request-cli-response.md) %}
+  {% include [quota-request-review](../_includes/quota-manager/quota-request-review.md) %}
 
 - REST API {#api}
 
-  1. Create a quota update request.
+    1. Create a request using the [create](api-ref/QuotaRequest/create.md) method for the [QuotaRequest](api-ref/QuotaRequest/index.md) resource:
 
-     [View the quota ID](all-quotas.md) and use the [create](api-ref/QuotaRequest/create.md) REST API method for the [QuotaRequest](api-ref/QuotaRequest/index.md) resource:
-
-     ```bash
-     curl \
-       --request POST \
-       --header "Authorization: Bearer <IAM_token>" \
-       --data '{"resource": {"id": "<resource_ID>", "type": "<resource_type>"}, "desired_quota_limits": [{"quota_id": "<quota_ID>", "desired_limit": "<new_quota_value>"}]}' \
+       ```bash
+       curl \
+         --request POST \
+         --header "Authorization: Bearer ${IAM_TOKEN?}" \
+         --header "Content-Type: application/json" \
+         --data '{"resource": {"id": "<cloud_ID>", "type": "resource-manager.cloud"}, "desiredQuotaLimits": [{"quotaId": "iam.accessKeys.count", "desiredLimit": "1001"}]}' \
          'https://{{ api-host-quota-manager }}/quota-manager/v1/quotaRequests'
-     ```
+       ```
 
-     Where:
+       In the example, the final value of the `1001` quota is requested. Replace it with the required value.
 
-     * `<IAM_token>`: Service account IAM token or the environment variable containing the token.
-     * `<resource_ID>`: ID of the resource (organization, cloud, or billing account).
-     * `<resource_type>`: Resource type, either `resource-manager.cloud`, `organization-manager.organization`, or `billing.account`.
-     * `<quota_ID>`: ID of the quota to update.
-     * `<new_quota_value>`: New value to assign to the selected quota.
+       Save the value of the `id` field from the response, which is the request ID. The `id` and `done` fields relate to the request creation operation, not to its review.
 
-     Request example:
+    1. Check the request status using the [get](api-ref/QuotaRequest/get.md) method:
 
-     {% include [request-quota-change](../_includes/quota-manager/request-quota-change.md) %}
+       ```bash
+       curl \
+         --request GET \
+         --header "Authorization: Bearer ${IAM_TOKEN?}" \
+         'https://{{ api-host-quota-manager }}/quota-manager/v1/quotaRequests/<request_ID>'
+       ```
 
-     Response example:
+       In the response, the `status` field shows the request status. The result of updating each quota is provided in the `quotaLimits` list.
 
-     {% include [request-quota-change-response-curl](../_includes/quota-manager/request-quota-change-response-curl.md) %}
-
-  1. View the list of quota update requests.
-
-     Use the [list](api-ref/QuotaRequest/list.md) REST API method for the [QuotaRequest](api-ref/QuotaRequest/index.md) resource:
-
-     ```bash
-     curl \
-       --request GET \
-       --header "Authorization: Bearer <IAM_token>" \
-       'https://{{ api-host-quota-manager }}/quota-manager/v1/quotaRequests?page_size=<page_size>&resource.id=<resource_ID>&resource.type=<resource_type>'
-     ```
-
-     Where:
-
-     * `<IAM_token>`: Service account IAM token or the environment variable containing the token.
-     * `<page_size>`: Number of items per page.
-     * `<resource_ID>`: ID of the resource (organization, cloud, or billing account).
-     * `<resource_type>`: Resource type, either `resource-manager.cloud`, `organization-manager.organization`, or `billing.account`.
-
-     Request example:
-
-     {% include [list-quota-requests](../_includes/quota-manager/list-quota-requests.md) %}
-
-     Response example:
-
-     {% include [list-quota-requests-response-curl](../_includes/quota-manager/list-quota-requests-response-curl.md) %}
-
-  1. View the status of your quota update request.
-
-     Use the [get](api-ref/QuotaRequest/get.md) REST API method for the [QuotaRequest](api-ref/QuotaRequest/index.md) resource:
-
-     ```bash
-     curl \
-       --request GET \
-       --header "Authorization: Bearer <IAM_token>" \
-       'https://{{ api-host-quota-manager }}/quota-manager/v1/quotaRequests/<request_ID>'
-     ```
-
-     Where:
-
-     * `<IAM_token>`: Service account IAM token or the environment variable containing the token.
-     * `<request_ID>`: Quota update request ID you got in the previous step.
-
-     Request example:
-
-     {% include [list-quota-requests](../_includes/quota-manager/view-request-status.md) %}
-
-     Response example:
-
-     {% include [view-request-status-response-curl](../_includes/quota-manager/view-request-status-response-curl.md) %}
+    {% include [quota-request-review](../_includes/quota-manager/quota-request-review.md) %}
 
 - gRPC API {#grpc-api}
 
-  1. Create a quota update request.
+    1. Create a request using the [QuotaRequestService/Create](api-ref/grpc/QuotaRequest/create.md) method:
 
-     [View the quota ID](all-quotas.md) and create a request using the [QuotaRequestService/Create](api-ref/grpc/QuotaRequest/create.md) gRPC API call:
+       ```bash
+       grpcurl \
+         -H "Authorization: Bearer ${IAM_TOKEN?}" \
+         -d '{"resource": {"id": "<cloud_ID>", "type": "resource-manager.cloud"}, "desired_quota_limits": [{"quota_id": "iam.accessKeys.count", "desired_limit": "1001"}]}' \
+         {{ api-host-quota-manager }}:443 yandex.cloud.quotamanager.v1.QuotaRequestService/Create
+       ```
 
-     ```bash
-     grpcurl \
-       -H "Authorization: Bearer <IAM_token>" \
-       -d "{\"resource\": {\"id\": \"<resource_ID>\", \"type\": \"<resource_type>\"}, \"desired_quota_limits\": [{\"quota_id\": \"<quota_ID>\", \"desired_limit\": \"<new_quota_value>\"}]}" \
-       {{ api-host-quota-manager }}:443 yandex.cloud.quotamanager.v1.QuotaRequestService/Create
-     ```
+       In the example, the final value of the `1001` quota is requested. Replace it with the required value.
 
-     Where:
+       Save the value of the `id` field from the response, which is the request ID. The `id` and `done` fields relate to the request creation operation, not to its review.
 
-     * `<IAM_token>`: Service account IAM token or the environment variable containing the token.
-     * `<resource_ID>`: ID of the resource (organization, cloud, or billing account).
-     * `<resource_type>`: Resource type, either `resource-manager.cloud`, `organization-manager.organization`, or `billing.account`.
-     * `<quota_ID>`: ID of the quota to update.
-     * `<new_quota_value>`: New value to assign to the selected quota.
+    1. Check the request status using the [QuotaRequestService/Get](api-ref/grpc/QuotaRequest/get.md) method:
 
-     Request example:
+       ```bash
+       grpcurl \
+         -H "Authorization: Bearer ${IAM_TOKEN?}" \
+         -d '{"quota_request_id": "<request_ID>"}' \
+         {{ api-host-quota-manager }}:443 yandex.cloud.quotamanager.v1.QuotaRequestService/Get
+       ```
 
-     {% include [request-quota-change-grpc](../_includes/quota-manager/request-quota-change-grpc.md) %}
+       In the response, the `status` field shows the request status. The result of updating each quota is provided in the `quotaLimits` list.
 
-     Response example:
-
-     {% include [request-quota-change-response-grpc](../_includes/quota-manager/request-quota-change-response-grpc.md) %}
-
-  1. View the list of quota update requests.
-
-     Use the [QuotaRequestService/List](api-ref/grpc/QuotaRequest/list.md) gRPC API call:
-
-     ```bash
-     grpcurl \
-       -H "Authorization: Bearer <IAM_token>" \
-       -d "{\"resource\": {\"id\": \"<resource_ID>\", \"type\": \"<resource_type>\"}}" \
-       {{ api-host-quota-manager }}:443 yandex.cloud.quotamanager.v1.QuotaRequestService/List
-     ```
-
-     Where:
-
-     * `<IAM_token>`: Service account IAM token or the environment variable containing the token.
-     * `<resource_ID>`: ID of the resource (organization, cloud, or billing account).
-     * `<resource_type>`: Resource type, either `resource-manager.cloud`, `organization-manager.organization`, or `billing.account`.
-
-     Request example:
-
-     {% include [list-quota-requests-grpc](../_includes/quota-manager/list-quota-requests-grpc.md) %}
-
-     Response example:
-
-     {% include [list-quota-requests-response-grpc](../_includes/quota-manager/list-quota-requests-response-grpc.md) %}
-
-  1. View the status of your quota update request.
-
-     Use the [QuotaRequestService/Get](api-ref/grpc/QuotaRequest/get.md) gRPC API call:
-
-     ```bash
-     grpcurl \
-       -H "Authorization: Bearer <IAM_token>" \
-       -d "{\"quota_request_id\": \"<request_ID>\"}" \
-       {{ api-host-quota-manager }}:443 yandex.cloud.quotamanager.v1.QuotaRequestService/Get
-     ```
-
-     Where:
-
-     * `<IAM_token>`: Service account IAM token or the environment variable containing the token.
-     * `<request_ID>`: Quota update request ID you got in the previous step.
-
-     Request example:
-
-     {% include [view-request-status-grpc](../_includes/quota-manager/view-request-status-grpc.md) %}
-
-     Response example:
-
-     {% include [view-request-status-response-grpc](../_includes/quota-manager/view-request-status-response-grpc.md) %}
+    {% include [quota-request-review](../_includes/quota-manager/quota-request-review.md) %}
 
 {% endlist %}
 
 You can also contact [support]({{ link-console-support }}) to request a quota increase; specify your cloud or organization, as well as the quotas and desired values.
+
+[*quota-usage]: {% include notitle [quota-usage](../_popups/quota-manager/quotas.md#quota-usage) %}
+
+[*quota-limit]: {% include notitle [quota-limit](../_popups/quota-manager/quotas.md#quota-limit) %}

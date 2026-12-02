@@ -320,7 +320,11 @@ items:
           - name: '{{ mos-name }}'
             href: tutorials/single-sign-on/saml-opensearch.md
           - name: MWS
-            href: tutorials/single-sign-on/oidc-mws.md
+            items:
+              - name: OpenID Connect
+                href: tutorials/single-sign-on/oidc-mws.md
+              - name: SAML
+                href: tutorials/single-sign-on/saml-mws.md
           - name: NetBird
             href: tutorials/single-sign-on/oidc-netbird.md
           - name: OpenCode Console

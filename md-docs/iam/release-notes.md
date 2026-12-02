@@ -2,6 +2,18 @@
 
 # История изменений в Yandex Identity and Access Management
 
+## Ноябрь 2026 {#november-2026}
+
+### Новые роли {#roles-november-2026}
+
+{% cut "Yandex Cloud Postbox" %}
+
+#### postbox.suppressedDestinations.moderator {#postbox-suppresseddestinations-moderator}
+
+Роль `postbox.suppressedDestinations.moderator` позволяет просматривать [пользовательский стоп-лист](../postbox/concepts/suppression-list.md#user) Yandex Cloud Postbox, а также добавлять в него адреса и удалять их.
+
+{% endcut %}
+
 ## Октябрь 2026 {#october-2026}
 
 ### Изменения в сервисе Identity and Access Management {#iam-october-2026}

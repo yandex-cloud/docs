@@ -44,15 +44,15 @@ The `dataproc.provisioner` role grants access to the API to create, update, and 
 * View the list of security groups and info on them, as well as use them.
 * View information on [NAT gateways](../../vpc/concepts/gateways.md) and connect them to route tables.
 * View information on the IP addresses used in subnets.
-* View info on {{ monitoring-name }} [metrics](../../monium/concepts/data-model.md#metric) and their [labels](../../monium/concepts/data-model.md#label), as well as download metrics.
-* View the list of {{ monitoring-name }} [dashboards](../../monium/concepts/visualization/dashboard.md) and [widgets](../../monium/concepts/visualization/widget.md), as well as the info on those.
-* View the {{ monitoring-name }} [notification](../../monium/concepts/alerting/notification-channel.md) history.
-* View info on [log groups](../../logging/migration-to-monium.md).
+* View info on {{ monium-name }} [metrics](../../monium/concepts/data-model.md#metric) and their [labels](../../monium/concepts/data-model.md#label), as well as download metrics.
+* View the list of {{ monium-name }} [dashboards](../../monium/concepts/visualization/dashboard.md) and [widgets](../../monium/concepts/visualization/widget.md), as well as the info on those.
+* View the {{ monium-name }} [notification](../../monium/concepts/alerting/notification-channel.md) history.
+* View info on log groups.
 * View info on log sinks.
 * View info on granted access permissions for {{ cloud-logging-name }} resources.
 * View info on log exports.
 * View information on {{ compute-name }} resource and [quota](../../compute/concepts/limits.md#compute-quotas) consumption and [disk limits](../../compute/concepts/limits.md#compute-limits-disks) in the management console.
-* View info on the [{{ dns-name }}](../../dns/concepts/limits.md#cloud-dns-quotas), [{{ vpc-name }}](../../vpc/concepts/limits.md#vpc-quotas), and [{{ monitoring-name }}](../../monium/concepts/limits.md#default-quotas) quotas.
+* View info on the [{{ dns-name }}](../../dns/concepts/limits.md#cloud-dns-quotas), [{{ vpc-name }}](../../vpc/concepts/limits.md#vpc-quotas), and [{{ monium-name }}](../../monium/concepts/limits.md#default-quotas) quotas.
 * View lists of resource operations for {{ compute-name }} and information on operations, as well as abort such operations.
 * View information on resource operations for {{ vpc-name }}.
 * View the list of [availability zones](../../overview/concepts/geo-scope.md), information on availability zones and on granted access permissions for them.

@@ -32,7 +32,7 @@ For more information about {{ CK }} hosts, see [{#T}](../concepts/coordination-s
 - Management console {#console}
 
   1. In the [management console]({{ link-console-main }}), navigate to the folder dashboard and select **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-  1. Click the cluster name and navigate to the **{{ ui-key.yacloud.mdb.cluster.hosts.label_title }}** tab.
+  1. Click the name of the cluster you need, and then go to **Cluster** → **{{ ui-key.yacloud.mdb.cluster.hosts.label_title }}**.
   1. Click **{{ ui-key.yacloud.mdb.cluster.hosts.button_add-clickhouse-keeper }}** in the top-right corner of the page.
   1. Select the [availability zone](../../overview/concepts/geo-scope.md) and a subnet inside it.
   1. Click **{{ ui-key.yacloud.mdb.hosts.dialog.button_choose }}**.
@@ -46,7 +46,7 @@ For more information about {{ CK }} hosts, see [{#T}](../concepts/coordination-s
 - Management console {#console}
 
   1. In the [management console]({{ link-console-main }}), navigate to the folder dashboard and select **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-  1. Select the cluster and click **{{ ui-key.yacloud.mdb.clusters.button_action-edit }}** in the top panel.
+  1. Select the cluster and click ![pencil](../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.mdb.clusters.button_action-edit }}** in the top panel.
   1. Under **{{ ui-key.yacloud.clickhouse.cluster.section_clickhouse-keeper-resource }}**, select the platform, VM type, and required {{ CK }} host class.
   1. Under **{{ ui-key.yacloud.clickhouse.cluster.section_clickhouse-keeper-disk }}**, specify the disk type and storage size, and set up [automatic storage size increase](../concepts/storage.md#autoscaling).
   1. Click **{{ ui-key.yacloud.mdb.forms.button_edit }}**.
@@ -109,7 +109,7 @@ You can delete only one {{ CK }} host at a time. However, there must be at least
 - Management console {#console}
 
   1. Navigate to the [folder dashboard]({{ link-console-main }}) and select **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-  1. Click the cluster name and navigate to the **{{ ui-key.yacloud.mdb.cluster.hosts.label_title }}** tab.
+  1. Click the name of the cluster you need, and then go to **Cluster** → **{{ ui-key.yacloud.mdb.cluster.hosts.label_title }}**.
   1. In the host row, click ![image](../../_assets/console-icons/ellipsis.svg) and select **{{ ui-key.yacloud.mdb.clusters.button_action-delete }}**.
   1. Confirm the deletion.
 
@@ -154,7 +154,7 @@ You can delete only one {{ CK }} host at a time. However, there must be at least
         --url 'https://{{ api-host-mdb }}/managed-clickhouse/v1/clusters/<cluster_ID>/hosts:batchDelete' \
         --data '{
           "hostNames": [
-            <host_name>
+            "<host_name>"
           ]
         }'
       ```
@@ -185,7 +185,7 @@ You can delete only one {{ CK }} host at a time. However, there must be at least
         -d '{
           "cluster_id": "<cluster_ID>",
           "host_names": [
-            <host_name>
+            "<host_name>"
           ]
         }' \
         {{ api-host-mdb }}:{{ port-https }} \

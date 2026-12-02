@@ -17,7 +17,6 @@
 * [Настройка подключения из контейнера Serverless Containers](container-connect.md)
 * [Настройка отказоустойчивой архитектуры в Yandex Cloud](fault-tolerance.md)
 * [Создание сайта на CMS Joomla с базой данных PostgreSQL](joomla-postgresql/index.md)
-* [Запись логов балансировщика в PostgreSQL](logging.md)
 * [Создание сервера MLFlow для логирования экспериментов и артефактов](mlflow-datasphere.md)
 * [Решение проблем с сортировкой строк в PostgreSQL после обновления glibc](glibc-collation-issues.md)
 * [Настройка прав доступа к секрету, созданному Yandex Connection Manager, для пользователя Yandex Managed Service for PostgreSQL](conn-man-secret-access.md)

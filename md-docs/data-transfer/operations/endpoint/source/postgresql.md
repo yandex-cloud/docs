@@ -954,6 +954,7 @@
 * [YDS](../target/data-streams.md)
 * [YTsaurus](yt.md)
 * [OpenSearch](../target/opensearch.md)
+* [Elasticsearch](../target/elasticsearch.md)
 
 Полный список поддерживаемых источников и приемников в Yandex Data Transfer читайте в разделе [Доступные трансферы](../../../transfer-matrix.md).
 

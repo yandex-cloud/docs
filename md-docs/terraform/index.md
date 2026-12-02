@@ -314,6 +314,10 @@ Yandex Cloud предоставляет провайдер, набор моду�
 
  - [compute_reserved_instance_pool](resources/compute_reserved_instance_pool.md)
 
+ - [compute_reserved_instance_pool_iam_binding](resources/compute_reserved_instance_pool_iam_binding.md)
+
+ - [compute_reserved_instance_pool_iam_member](resources/compute_reserved_instance_pool_iam_member.md)
+
  - [compute_snapshot](resources/compute_snapshot.md)
 
  - [compute_snapshot_iam_binding](resources/compute_snapshot_iam_binding.md)

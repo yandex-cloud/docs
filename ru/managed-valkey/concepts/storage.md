@@ -34,25 +34,38 @@ alternate:
 
 ### Отслеживание перехода в read-only {#read-only-monitor}
 
-Чтобы отслеживать степень заполнения хранилища кластера, настройте алерты в {{ monitoring-full-name }}:
+Чтобы отслеживать степень заполнения хранилища кластера, настройте алерт в {{ monium-name }}:
 
-1. В [консоли управления]({{ link-console-main }}) выберите каталог.
-1. [Перейдите]({{ link-monitoring }}) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_monitoring }}**.
+1. Откройте [{{ monium-name }}]({{ link-monium }}).
+1. На панели сверху выберите проект с метриками кластера. Для ресурсов {{ yandex-cloud }} выберите [проект каталога](*monium-folder-project), в котором находится кластер.
 1. [Создайте канал уведомлений](../../monium/operations/alert/create-channel.md).
-1. [Создайте алерт](../../monium/operations/alert/create-alert.md) со следующими параметрами:
+1. [Создайте алерт](../../monium/operations/alert/create-alert.md) и укажите его название.
+1. В блоке **Настройки алерта** добавьте запрос `A` с меткой `name = disk.used_bytes` и запрос `B` с меткой `name = disk.total_bytes`. В обоих запросах выберите один и тот же кластер и хост.
 
-   * Выражение для метрики — `disk.used_bytes / disk.total_bytes * 100`.
+   
+   Для метрик ресурсов {{ yandex-cloud }} в обоих запросах укажите метки:
 
-   * **{{ ui-key.yacloud_monitoring.alert.title_conditions }}** — задайте условия срабатывания алерта:
+   * `project = folder__<идентификатор_каталога>`.
+   * `cluster = default`.
+   * `service = __managed-redis__`.
+   * `resource_type = cluster`.
+   * `resource_id = <идентификатор_кластера>`.
+   * `host = <fqdn_хоста>`.
 
-      * **{{ ui-key.yacloud_monitoring.alert.label_evaluation-type }}** — `{{ ui-key.yacloud_monitoring.alert-template.threshold-type.max }}` (максимальное значение метрики за период).
-      * **{{ ui-key.yacloud_monitoring.monitoring-alerts.threshold-table.trigger-condition }}** — `{{ ui-key.yacloud_monitoring.alert.title_comparison-gte }}`.
-      * **{{ ui-key.yacloud_monitoring.alert.status_warn }}** — `90` (90 % от размера хранилища).
-      * **{{ ui-key.yacloud_monitoring.alert.status_alarm }}** — `95` (95 % от размера хранилища).
-      * **{{ ui-key.yacloud_monitoring.alert.label_evaluation-window }}** — период, за который будет вычисляться значение метрики.
-      * **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.time-shift }}** — предпочтительный сдвиг по времени назад в секундах. Позволяет исключить некорректные срабатывания алерта с несколькими метриками, которые собираются с разным интервалом. Подробнее о задержке вычисления в [документации {{ monitoring-full-name }}](../../monium/concepts/alerting/alert.md#evaluation-delay).
 
-   * **Уведомления** — добавьте созданный ранее канал уведомлений.
+1. Добавьте запрос `C`, переключите его строку в текстовый режим ![code](../../_assets/console-icons/code.svg) и укажите выражение `100 * A / B`. Результат — процент занятого места на диске хоста.
+1. В блоке **Условия срабатывания** выберите запрос `C` и задайте параметры:
+
+   * **Функция агрегации** — **{{ ui-key.yacloud_monitoring.alert-template.threshold-type.max }}**: максимальное значение за окно вычисления.
+   * **Функция сравнения** — **{{ ui-key.yacloud_monitoring.alert.title_comparison-gte }}**.
+   * **Warning** — `90` (90% от размера хранилища).
+   * **Alarm** — `95` (95% от размера хранилища).
+   * **Окно вычисления** — интервал, за который рассчитывается функция агрегации.
+   * **Задержка вычисления** — сдвиг окна назад. Используйте задержку, если метрики поступают с опозданием. Подробнее в разделе [Задержка вычисления](../../monium/concepts/alerting/alert.md#evaluation-delay).
+
+1. В настройках уведомлений добавьте созданный канал.
+1. Нажмите **{{ ui-key.yacloud_monitoring.monitoring-alerts.action.calculate-alert }}** и проверьте график, значения запросов и статус алерта.
+1. Нажмите **{{ ui-key.yacloud_monitoring.actions.common.create }}**.
 
 ### Автоматическое увеличение размера хранилища {#auto-rescale}
 
@@ -107,3 +120,5 @@ alternate:
 
 * [{#T}](../tutorials/valkey-as-php-sessions-storage.md)
 * [{#T}](../tutorials/data-migration.md)
+
+[*monium-folder-project]: {% include notitle [folder-project](../../_popups/monium/folder-project.md) %}

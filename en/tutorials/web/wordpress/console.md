@@ -12,4 +12,4 @@ To create and set up a [WordPress website](index.md) using the {{ yandex-cloud }
 
 #### Useful links {#see-also}
 
-* [{#T}](terraform.md).
+[{#T}](terraform.md)

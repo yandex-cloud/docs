@@ -1,10 +1,13 @@
 ---
+title: Running a Docker image on a VM
+description: Follow this guide to run a Docker image on a {{ compute-full-name }} VM using {{ container-registry-full-name }}.
 alternate:
   - href: en/tutorials/infrastructure-management/run-docker-on-vm/index.md
     type: text/markdown
     title: Markdown version
 ---
+
 {% include [run-docker-on-vm](../../../_tutorials/infrastructure/run-docker-on-vm.md) %}
 
-* [Management console, CLI, and API](console.md): Use the {{ yandex-cloud }} management console, CLI, or API to create your infrastructure step-by-step.
-* [{{ TF }}](terraform.md): Streamline creating and managing your resources using the _infrastructure as code_ (IaC) approach. Download a {{ TF }} configuration example and then deploy the infrastructure using the [{{ yandex-cloud }} {{ TF }} provider]({{ tf-docs-link }}).
+* [{{ yandex-cloud }} management console, CLI, and API](console.md): Use one of these methods to create your infrastructure step by step.
+* [{{ TF }}](terraform.md): Use this method to simplify the creation and management of resources using the infrastructure as code (IaC) approach. Download a {{ TF }} configuration example and deploy your infrastructure using the [{{ yandex-cloud }} {{ TF }} provider]({{ tf-docs-link }}).

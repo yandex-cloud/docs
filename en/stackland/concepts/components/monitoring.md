@@ -46,7 +46,7 @@ Read more about creating notification channels in [{#T}](../../operations/monito
 
 ## Configuration {#configuration}
 
-To set the {{ monitoring-name }} parameters during the initial cluster installation, e.g., Prometheus storage size and class, prepare `MonitoringConfig` as per [Configuring components before installation](../../quickstart.md#component-configuration).
+To set the {{ monitoring-name }} parameters during the initial cluster installation, e.g., size and class of a Prometheus storage, prepare `MonitoringConfig` as per [Configuring components before installation](../../quickstart.md#component-configuration).
 
 ### General format {#general}
 
@@ -79,12 +79,13 @@ clusterIssuer: stackland-default
 
 #### Alertmanager {#alertmanager}
 
+The Monitoring component does not create an Ingress for Alertmanager.
+
 ```yaml
 alertmanager:
   enabled: true
   replicas: 3
   retention: "240h"
-  ingressEnabled: true
   storage:
     enabled: true
     storageClass: stackland-ssd
@@ -104,7 +105,6 @@ alertmanager:
 * `storage.enabled`: Enables the PVC for the Alertmanager state. The storage is enabled by default.
 * `storage.storageClass`: StorageClass for the PVC. If not specified, the cluster's default StorageClass is used.
 * `storage.size`: PVC size. It not specified, `1Gi` is used.
-* `ingressEnabled`: Enables access to Alertmanager via Ingress.
 * `resources`: Resource requirements.
 
 You cannot change the `storage.enabled`, `storage.storageClass`, and `storage.size` fields after creating `MonitoringConfig`. To change storage, recreate the resource.
@@ -146,12 +146,13 @@ grafanaOperator:
 
 #### Prometheus {#prometheus}
 
+The Monitoring component does not create an Ingress for Prometheus.
+
 ```yaml
 prometheus:
   enabled: true
   replicas: 2
   retention: 15d
-  ingressEnabled: true
   storage:
     storageClass: stackland-ssd
     size: "10Gi"
@@ -170,7 +171,6 @@ prometheus:
 * `enabled`: Enables Prometheus.
 * `replicas`: Number of Prometheus replicas.
 * `retention`: Prometheus data storage period.
-* `ingressEnabled`: Enables access to Prometheus via Ingress.
 * `resources`: Resource requirements.
 * `storage.storageClass`: StorageClass for the PVC. If not specified, the cluster's default StorageClass is used.
 * `storage.size`: PVC size; local history depth is automatically limited to 80% of the PVC size.

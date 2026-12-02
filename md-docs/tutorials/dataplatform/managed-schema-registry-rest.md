@@ -64,7 +64,7 @@
 
     1. [Создайте пользователя](../../managed-kafka/operations/cluster-accounts.md#create-account) с именем `user1` и [выдайте ему права](../../managed-kafka/operations/cluster-accounts.md#grant-permission) на топик `messages`:
 
-        * `ACCESS_ROLE_CONSUMER`,
+        * `ACCESS_ROLE_CONSUMER`;
         * `ACCESS_ROLE_PRODUCER`.
 
         Этот пользователь сможет отправлять и получать сообщения в рамках топика, а также [выполнять любые операции над субъектами в Managed Schema Registry](../../managed-kafka/concepts/managed-schema-registry.md#msr-auth), которые связаны с топиком.

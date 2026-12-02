@@ -6,7 +6,11 @@ alternate:
 ---
 # Getting started with {{ sws-full-name }}
 
-{% include [about-sws](../_includes/smartwebsecurity/about-sws.md) %}
+{{ sws-name }} protects web applications against DDoS attacks, bots, and vulnerability exploits. The primary protection component is a security profile containing rules for inspecting incoming traffic. You can associate it with an [L7 load balancer](*l7-balancer), an [API gateway](*api-gateway), or a [domain](*domain).
+
+Within a security profile, Smart Protection detects DDoS attacks and bots, while {{ captcha-name }} helps distinguish humans from bots. You can also attach Cloud WAF profiles to protect against vulnerability exploits and Advanced Rate Limiter (ARL) profiles to cap request rates over a set time window.
+
+For large and business-critical applications, SolidWall WAF is also available. Service analysts configure its rules and handle ongoing maintenance. To set up SolidWall WAF only, proceed to [{#T}](tutorials/solidwall-waf.md).
 
 ## Setup steps {#steps}
 
@@ -18,9 +22,9 @@ alternate:
 * Optionally, [create and connect a Cloud WAF profile](#waf).
 * Optionally, [create and connect an ARL profile](#arl).
 
-{{ sws-name }} provides security tools to configure step by step. Apply every change you make in **{{ ui-key.yacloud.smart-web-security.overview.column_dry-run-rule }}** mode and [analyze logs](operations/configure-logging.md). This will allow you to easily monitor and adjust your rules.
+Set up your protection tools incrementally. First, test new and modified rules in **{{ ui-key.yacloud.smart-web-security.overview.column_dry-run-rule }}** mode and [analyze the logs](operations/configure-logging.md).
 
-If having problems configuring {{ sws-name }}:
+If you are having problems configuring {{ sws-name }}:
 
 * For the Business and Premium [support plans](../support/pricing.md), contact [support]({{ link-console-support }}).
 * In other cases, contact your account manager to get you in touch with their support team.
@@ -45,7 +49,7 @@ If having problems configuring {{ sws-name }}:
 
 - Domain {#domain}
 
-  Domain is a server, website, or application that processes external requests to a web address. To protect a domain, {{ sws-name }} provides a proxy server with load balancing, request analysis and routing. And basic [DDoS protection](../vpc/ddos-protection/) as well.
+  For domain-based application protection, {{ sws-name }} provides a proxy server with load balancing, request analysis and routing, and basic [DDoS protection](../vpc/ddos-protection/).
 
   The proxy server has an MTU limit of 1,450 bytes for all packets.
 
@@ -72,6 +76,13 @@ If having problems configuring {{ sws-name }}:
     1. In the left-hand panel, select ![domain-protection-icon](../_assets/smartwebsecurity/domain-protection-icon.svg) **{{ ui-key.yacloud.smart-web-security.label_domain-protection }}**.
     1. Click **{{ ui-key.yacloud.smart-web-security.ProxyServers.createProxyServer_jatYQ }}**.
     1. Enter a name for the proxy server, e.g., `test-proxy`.
+    1. Optionally, enable **{{ ui-key.yacloud.smart-web-security.ProxyServerForm.swith-enable-logging_e42nT }}** and select a [log group](../logging/migration-to-monium.md) in {{ cloud-logging-name }} or [create a new one](../logging/migration-to-monium.md).
+
+       To reduce the volume of logs, set up a discard rule:
+
+       1. Under **{{ ui-key.yacloud.smart-web-security.ProxyServerForm.discard-rules-title_xn6cP }}**, click **{{ ui-key.yacloud.smart-web-security.ProxyServerForm.add-rule_fnmLk }}**.
+       1. Select HTTP codes or HTTP code classes and specify what share of logs to discard.
+
     1. Click **{{ ui-key.yacloud.smart-web-security.ProxyServerFormCreate.createServer_sycVk }}**.
 
         {% include [after-proxy-create](../_includes/smartwebsecurity/after-proxy-create.md) %}
@@ -213,15 +224,16 @@ The connection method depends on the resource type.
 
 - Management console {#console}
 
-  1. In the **{{ ui-key.yacloud.iam.folder.dashboard.label_smartwebsecurity }}** service page, select the ![display-pulse](../_assets/console-icons/display-pulse.svg) **{{ ui-key.yacloud_billing.common.monitoring }}** section on the left-hand panel.
-  1. View the [charts](operations/monitoring.md) of allowed and blocked requests.
+  {% include [view-metrics](../_includes/smartwebsecurity/view-metrics.md) %}
+
+  View the [charts](operations/monitoring.md) of allowed and blocked requests.
 
 {% endlist %}
 
 
 ## Create and connect a Cloud WAF profile {#waf}
 
-WAF allows using rule sets to protect web applications against various cyber attacks. We recommend configuring your Cloud WAF profile only after setting up and testing the basic rules and Smart Protection rules in the security profile.
+Cloud WAF allows using rule sets to protect web applications against various cyber attacks. We recommend configuring your Cloud WAF profile only after setting up and testing the basic rules and Smart Protection rules in the security profile.
 
 
 ### Create a Cloud WAF profile {#waf-create}
@@ -383,3 +395,9 @@ ARL allows limiting the number of requests to the protected resource to prevent 
 
 * [{#T}](operations/profile-create.md)
 * [{#T}](tutorials/sws-basic-protection.md)
+
+[*l7-balancer]: {% include notitle [l7-balancer](../_popups/application-load-balancer/l7-balancer.md) %}
+
+[*api-gateway]: {% include notitle [api-gateway](../_popups/api-gateway/api-gateway.md) %}
+
+[*domain]: {% include notitle [domain](../_popups/sws/domain.md) %}

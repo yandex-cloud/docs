@@ -92,5 +92,4 @@ alternate:
 
 ## Примеры использования {#examples}
 
-* [{#T}](../tutorials/logging.md)
 * [{#T}](../tutorials/mlflow-datasphere.md)

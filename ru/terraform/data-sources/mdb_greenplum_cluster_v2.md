@@ -195,6 +195,13 @@ filename: yandex/cloud/mdb/greenplum/v1/cluster.proto
   - `weekly_maintenance_window` [Block]. A weekly maintenance window.
     - `day` (*Read-Only*) (String). Day of the week.
     - `hour` (*Read-Only*) (Number). Hour of the day in the UTC timezone.
+- `maintenance_windows` [Block]. Maintenance schedule in UTC.
+  - `slot` [Block]. Weekly maintenance slots.
+    - `allow_temporary_unavailability` (*Read-Only*) (Bool). Whether temporary unavailability is allowed during this maintenance slot.
+    - `day` (*Read-Only*) (String). UTC weekday.
+    - `duration` (*Read-Only*) (String). Slot duration.
+    - `start_time` (*Read-Only*) (String). UTC start time in HH:MM:00 format.
+  - `type` (*Read-Only*) (String). ANYTIME or WEEKLY.
 - `master_config` [Block]. Configuration of the Greenplum® master subcluster.
   - `resources` [Block]. Computational resources allocated to Greenplum® master subcluster hosts.
     - `disk_size` (*Read-Only*) (Number). Volume of the storage used by the host, in bytes.

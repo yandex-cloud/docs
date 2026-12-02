@@ -439,6 +439,12 @@ items:
                   - name: compute_reserved_instance_pool
                     href: resources/compute_reserved_instance_pool.md
                     title: ''
+                  - name: compute_reserved_instance_pool_iam_binding
+                    href: resources/compute_reserved_instance_pool_iam_binding.md
+                    title: ''
+                  - name: compute_reserved_instance_pool_iam_member
+                    href: resources/compute_reserved_instance_pool_iam_member.md
+                    title: ''
                   - name: compute_snapshot
                     href: resources/compute_snapshot.md
                     title: ''

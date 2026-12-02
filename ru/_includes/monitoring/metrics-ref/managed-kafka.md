@@ -1,4 +1,6 @@
-Имя метрики пишется в метку `name`.
+Метрики сервиса {{ mkf-name }} автоматически передаются в [{{ monium-name }}](../../../monium/metrics/overview.md) — в [проект каталога](*monium-folder-project), в котором находится кластер.
+
+{% include [metrics-search-labels](../../monium/metrics-search-labels.md) %}
 
 Общие метки для всех метрик сервиса {{ mkf-name }}: 
 
@@ -168,7 +170,7 @@ subcluster_name | Тип подкластера: `zookeeper_subcluster`, `kafka_
 
 {% note info %}
 
-В этом разделе приведены только основные метрики {{ mkf-name }}, поставляемые в {{ monitoring-name }}. Подробнее обо всех метриках {{ mkf-name }} можно посмотреть в [официальной документации](https://kafka.apache.org/42/operations/monitoring/).
+В этом разделе приведены только основные метрики {{ mkf-name }}, поставляемые в {{ monium-name }}. Подробнее обо всех метриках {{ mkf-name }} можно посмотреть в [официальной документации](https://kafka.apache.org/42/operations/monitoring/).
 
 {% endnote %}
 
@@ -192,3 +194,4 @@ subcluster_name | Тип подкластера: `zookeeper_subcluster`, `kafka_
 Принимает значение `1`, если хост доступен на запись, `0`, если нет. ||
 |#
 
+[*monium-folder-project]: {% include notitle [folder-project](../../../_popups/monium/folder-project.md) %}

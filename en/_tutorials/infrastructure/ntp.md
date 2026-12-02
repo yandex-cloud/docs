@@ -12,7 +12,7 @@ keywords:
 
 You can set up time synchronization on {{ compute-full-name }} [VMs](../../compute/concepts/vm.md) with public servers over [NTPv4](https://tools.ietf.org/html/rfc5905).
 
-VM time synchronization is required to correctly work with other servers and applications, process data in real time, store exact time data in system logs, etc.
+VM time synchronization is required to correctly work with other servers and applications, process data in real time, and store exact time data in system logs.
 
 NTP servers recommended for syncing:
 * `0.ru.pool.ntp.org`
@@ -24,7 +24,7 @@ NTP servers recommended for syncing:
 
 {% note info %}
 
-The list of recommended servers may change. {{ yandex-cloud }} will notify you 72 hours before you need to change your VM configuration.
+The list of recommended servers may change. {{ yandex-cloud }} will notify you 72 hours in advance if you need to change your VM configuration.
 
 {% endnote %}
 
@@ -61,7 +61,7 @@ The cost of NTP clock synchronization includes fees for computing resources and 
 
   {% note info %}
 
-  `systemd-timesyncd` may conflict with `ntpd` when running simultaneously. To see which services are running, use the `ps -eF` command. You can either delete `ntpd` or use it to set up time synchronization. For that, see the **Linux (ntpd)** tab. 
+  `systemd-timesyncd` may conflict with `ntpd` when running simultaneously. To see which services are running, use the `ps -eF` command. You can either delete `ntpd` or use it to set up time synchronization. For that, see the **Linux (ntpd)** tab.
 
   {% endnote %}
 
@@ -96,7 +96,7 @@ The cost of NTP clock synchronization includes fees for computing resources and 
 
   {% note info %}
 
-  `ntpd` may conflict with `systemd-timesyncd` when running simultaneously. To see which services are running, use the `ps -eF` command. You can either delete `systemd-timesyncd` or use it to set up time synchronization. For that, see the **Linux (systemd)** tab. 
+  `ntpd` may conflict with `systemd-timesyncd` when running simultaneously. To see which services are running, use the `ps -eF` command. You can either delete `systemd-timesyncd` or use it to set up time synchronization. For that, see the **Linux (systemd)** tab.
 
   {% endnote %}
 
@@ -243,7 +243,7 @@ The cost of NTP clock synchronization includes fees for computing resources and 
 
 - Windows Server {#windows}
 
-  Run the command below and specify the VM name:
+  Run this command:
 
   ```powershell
   w32tm /query /configuration

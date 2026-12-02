@@ -8,29 +8,28 @@ alternate:
 
 # Viewing the list of services and quotas
 
-{% include [quota-level-access](../../_includes/quota-manager/quota-level-access.md) %}
-
 {% include [get-quota-roles](../../_includes/quota-manager/get-quota-roles.md) %}
+
+{% include [quota-level-access](../../_includes/quota-manager/quota-level-access.md) %}
 
 ## Viewing the list of services that have available quotas {#list-services}
 
 {% list tabs group=instructions %}
 
-- Management console {#console}
+- Management console or {{ cloud-center }} {#console}
 
-  To view the list of cloud services with quotas:
+  1. Select a cloud in the [management console]({{ link-console-main }}) or an organization in [{{ cloud-center }}]({{ cloud-center-link }}).
 
-  1. In the [management console]({{ link-console-main }}), select a cloud and navigate to ![image](../../_assets/console-icons/square-plus.svg)**{{ ui-key.yacloud.dashboard.label_quotas_gAtoT }}** in the left-hand panel.
+  1. In the left-hand panel, open ![image](../../_assets/console-icons/square-plus.svg) **{{ ui-key.yacloud.dashboard.label_quotas_gAtoT }}**.
 
-     The **{{ ui-key.yacloud_components.Quota-manager.label_quotas-tab_323nV }}** tab will display a list of services in the **{{ ui-key.yacloud_components.Quota-manager.label_quotas-with-usage_dWfzm }}** and **{{ ui-key.yacloud_components.Quota-manager.label_quotas-without-usage_nAfZB }}** groups.
+     The **{{ ui-key.yacloud_org.center.quotas.tab_quotas }}** tab has two types of services:
 
-- {{ cloud-center }} UI {#cloud-center}
+     * **{{ ui-key.yacloud_components.Quota-manager.label_quotas-with-usage_dWfzm }}**: Consumption of at least one quota is greater than zero.
+     * **{{ ui-key.yacloud_components.Quota-manager.label_quotas-without-usage_nAfZB }}**: Consumption across all quotas is zero.
 
-  To view the list of services with quotas within an organization:
-
-  1. In [{{ cloud-center }}]({{ cloud-center-link }}), select an organization and open ![image](../../_assets/console-icons/square-plus.svg) **{{ ui-key.yacloud_org.center.navigation.label_quotas }}** in the left-hand panel.
-
-     The **{{ ui-key.yacloud_org.center.quotas.tab_quotas }}** tab will display a list of services in the **{{ ui-key.yacloud_components.Quota-manager.label_quotas-with-usage_dWfzm }}** and **{{ ui-key.yacloud_components.Quota-manager.label_quotas-without-usage_nAfZB }}** groups.
+  1. To only show quotas that are close to being used up, click **{{ ui-key.yacloud_components.Quota-manager.value_usage-status-almost-expired_9NhmR }}** at the top right. To clear filters, click **{{ ui-key.yacloud_components.Quota-manager.value_status-all_uAiLf }}**.
+  
+  You can also [request a quota increase](set-quotas.md) on this same page.
 
 - CLI {#cli}
 
@@ -38,17 +37,13 @@ alternate:
 
   {% include [default-catalogue](../../_includes/default-catalogue.md) %}
 
-  Run this command:
+  View the list of services with cloud-level quotas:
 
-  ```bash
-  yc quota-manager quota-limit list-services --resource-type=<resource_type>
-  ```
-
-  Where `--resource-type` is the [resource type](../concepts/index.md#resources-types), `resource-manager.cloud`, `organization-manager.organization`, or `billing.account`.
+  {% include [list-quota-services-cli](../../_includes/quota-manager/list-quota-services-cli.md) %}
 
 - API {#api}
 
-  To get the list of services, use the [listServices](../api-ref/QuotaLimit/listServices.md) REST API method for the [QuotaLimit](../api-ref/QuotaLimit/) resource or the [QuotaLimitService/ListServices](../api-ref/grpc/QuotaLimit/listServices.md) gRPC API call.
+    To get the list of services, use the [listServices](../api-ref/QuotaLimit/listServices.md) REST API method for the [QuotaLimit](../api-ref/QuotaLimit/) resource or the [QuotaLimitService/ListServices](../api-ref/grpc/QuotaLimit/listServices.md) gRPC API call.
 
 {% endlist %}
 
@@ -56,21 +51,11 @@ alternate:
 
 {% list tabs group=instructions %}
 
-- Management console {#console}
+- Management console or {{ cloud-center }} {#console}
 
-  To view quotas for a cloud service:
+  1. Select a cloud in the [management console]({{ link-console-main }}) or an organization in [{{ cloud-center }}]({{ cloud-center-link }}).
 
-  1. In the [management console]({{ link-console-main }}), select a cloud and navigate to ![image](../../_assets/console-icons/square-plus.svg) **{{ ui-key.yacloud.dashboard.label_quotas_gAtoT }}** in the left-hand panel.
-
-  1. On the **{{ ui-key.yacloud_components.Quota-manager.label_quotas-tab_323nV }}** tab, enter the service name and the quota name or ID in the search bar.
-
-  1. In the **{{ ui-key.yacloud_components.Quota-manager.label_quotas-with-usage_dWfzm }}** or **{{ ui-key.yacloud_components.Quota-manager.label_quotas-without-usage_nAfZB }}** group, expand the appropriate section.
-
-- {{ cloud-center }} UI {#cloud-center}
-
-  To view quotas for a service within an organization:
-
-  1. In [{{ cloud-center }}]({{ cloud-center-link }}), select an organization and open ![image](../../_assets/console-icons/square-plus.svg) **{{ ui-key.yacloud_org.center.navigation.label_quotas }}** in the left-hand panel.
+  1. In the left-hand panel, open ![image](../../_assets/console-icons/square-plus.svg) **{{ ui-key.yacloud.dashboard.label_quotas_gAtoT }}**.
 
   1. On the **{{ ui-key.yacloud_org.center.quotas.tab_quotas }}** tab, enter the service name and the quota name or ID in the search bar.
 
@@ -78,15 +63,11 @@ alternate:
 
 - CLI {#cli}
 
-  {% include [cli-install](../../_includes/cli-install.md) %}
-
-  {% include [default-catalogue](../../_includes/default-catalogue.md) %}
-
   Run this command:
 
   ```bash
   yc quota-manager quota-limit list \
-    --service=<service_name> \
+    --service=<service_ID> \
     --resource-type=<resource_type> \
     --resource-id=<resource_ID>
   ```
@@ -94,8 +75,8 @@ alternate:
   Where:
 
   * `--service`: Service ID you got when [viewing the list of services](#list-services).
-  * `--resource-id`: [Resource](../../resource-manager/concepts/resources-hierarchy.md) ID, i.e., organization, cloud, or billing account ID.
-  * `--resource-type`: Resource type, `resource-manager.cloud`, `organization-manager.organization`, or `billing.account`.
+  * `--resource-id`: Cloud or organization ([resource](../../resource-manager/concepts/resources-hierarchy.md)) ID.
+  * `--resource-type`: [Resource type](../../quota-manager/concepts/index.md#resources-types) that determines the scope at which quotas are viewed. For the cloud level, specify `resource-manager.cloud`; for the organization level, specify `organization-manager.organization`.
 
 
   Here is an example:
@@ -107,9 +88,9 @@ alternate:
     --resource-id=b1gia87mbaom********
   ```
 
-  This returns a list of {{ compute-name }} quotas in the `b1gia87mbaom********` cloud.
+  This returns a list of {{ compute-name }} quotas in the `b1gia87mbaom********` cloud. Here is a part of the response:
 
-  ```bash
+  ```text
   resource:
     id: b1gia87mbaom********
     type: resource-manager.cloud
@@ -137,11 +118,11 @@ alternate:
 
   Where:
 
-  * `limit`: Quota value
-  * `usage`: Quota usage
+  * `limit`: Quota value.
+  * `usage`: Quota consumption.
 
 - API {#api}
 
-  To get the list of quotas for a specific service, use the [list](../api-ref/QuotaLimit/list.md) REST API method for the [QuotaLimit](../api-ref/QuotaLimit/) resource or the [QuotaLimitService/List](../api-ref/grpc/QuotaLimit/list.md) gRPC API call.
+    To get the list of quotas for a specific service, use the [list](../api-ref/QuotaLimit/list.md) REST API method for the [QuotaLimit](../api-ref/QuotaLimit/) resource or the [QuotaLimitService/List](../api-ref/grpc/QuotaLimit/list.md) gRPC API call.
 
 {% endlist %}

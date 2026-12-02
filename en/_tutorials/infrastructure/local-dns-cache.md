@@ -37,17 +37,25 @@ The infrastructure support cost includes:
 
 1. [Connect](../../compute/operations/vm-connect/ssh.md#vm-connect) to the VM over SSH.
 
-1. Find out the status of the `systemd-resolved` caching DNS resolver. To do this in Ubuntu version 18.04 or above, run this command:
+1. Find out the status of the `systemd-resolved` caching DNS resolver. To do this, run the command that matches your Ubuntu version:
 
-   ```bash
-   systemd-resolve --status
-   ```
+   {% list tabs %}
 
-   As the `systemd-resolved` utility was renamed to `resolvectl`, the command will be different for Ubuntu 22.04+:
+   - Ubuntu 18.04–19.10
 
-   ```bash
-   resolvectl status
-   ```
+      ```bash
+      systemd-resolve --status
+      ```
+
+   - Ubuntu 20.04 or higher
+
+      In Ubuntu 20.04 or higher, `systemd-resolve` has been replaced with `resolvectl`:
+
+      ```bash
+      resolvectl status
+      ```
+
+   {% endlist %}
 
    Result:
 
@@ -84,7 +92,7 @@ The infrastructure support cost includes:
 
 {% note warning %}
 
-Configuration settings are provided for the sake of exemplification. To learn how to set up a caching resolver based on the VM workload and your needs, see the guides for the selected resolver.
+Configuration settings are provided for the sake of exemplification. To learn how to set up a caching resolver based on the VM workload and your needs, see the help guides for the selected resolver.
 
 {% endnote %}
 
@@ -140,8 +148,8 @@ Configuration settings are provided for the sake of exemplification. To learn ho
       Oct 28 22:39:58 <...> systemd[1]: Started dnsmasq - A lightweight DHCP and caching DNS server.
       ```
 
-      Note also the address in the `using nameserver <...>` line. The line should contain the {{ dns-full-name }} server address, the second one in the virtual network. For example, it will be `192.168.6.2` for a VM in the `192.168.6.0/24` subnet.
-      
+      Note also the address in the `using nameserver <...>` line, if it is in the log. The line should contain the {{ dns-full-name }} server address, the second one in the virtual network. For example, it will be `192.168.6.2` for a VM in the `192.168.6.0/24` subnet.
+
    1. Use `dig` to make sure external DNS names are successfully resolved:
 
       ```bash
@@ -161,7 +169,7 @@ Configuration settings are provided for the sake of exemplification. To learn ho
    [unbound](https://unbound.docs.nlnetlabs.nl/en/latest/) is a validating, recursive, and caching DNS resolver geared towards fast performance, efficient resource consumption, and compliance with modern open standards.
 
    1. Install the `unbound` and `dnsutils` packages:
-      
+
       ```bash
       sudo apt-get update -y
       sudo apt-get install unbound dnsutils -y
@@ -213,7 +221,7 @@ Configuration settings are provided for the sake of exemplification. To learn ho
       Oct 29 00:21:06 <...> unbound[<...>]:    ...done.
       Oct 29 00:23:21 <...> systemd[1]: Started unbound.service.
       ```
-   
+
    1. Use `dig` to make sure external DNS names are successfully resolved:
 
       ```bash
@@ -257,10 +265,12 @@ If you need to replace `systemd-resolved` with a different local caching DNS res
    sudo ln -svi /run/systemd/resolve/resolv.conf /etc/resolv.conf
    ```
 
+   The command will prompt you to confirm overwriting the existing `/etc/resolv.conf` file; confirm by typing `y`.
+
 1. Restart `systemd-resolved`:
 
    ```bash
-   systemctl restart systemd-resolved
+   sudo systemctl restart systemd-resolved
    ```
 
 1. Make sure `dig` now uses the `127.0.0.1#53` server instead of `127.0.0.53#53`:

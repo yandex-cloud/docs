@@ -1,15 +1,7 @@
 # Running the DeepSeek-R1 language model in a {{ compute-full-name }} GPU cluster
 
 
-
-{% note info %}
-
-Currently, GPU clusters are only available in the `{{ region-id }}-a` and `{{ region-id }}-d` [availability zones](../../overview/concepts/geo-scope.md). You can only add a virtual machine (VM) to a GPU cluster from the same availability zone.
-
-{% endnote %}
-
-
-In this tutorial, you will create a [GPU cluster](../../compute/concepts/gpus.md#gpu-clusters) with two VMs to run the [DeepSeek-R1](https://huggingface.co/deepseek-ai/DeepSeek-R1) language model.
+In this tutorial, you will create a [GPU cluster](../../compute/concepts/gpus.md#gpu-clusters) with two VMs to run the [DeepSeek-R1](https://huggingface.co/deepseek-ai/DeepSeek-R1) language model. Both VMs must be in the same availability zone as the cluster.
 
 To run a language model in a cluster:
 
@@ -60,7 +52,7 @@ The infrastructure support cost includes a fee for VM computing resources and di
       1. In the left-hand panel, select ![image](../../_assets/console-icons/server.svg) **{{ ui-key.yacloud.compute.instances_jsoza }}** and click **{{ ui-key.yacloud.compute.instances.button_create }}**.
       1. Under **{{ ui-key.yacloud.compute.instances.create.section_image }}**, select the [Ubuntu 20.04 LTS Secure Boot CUDA 12.2](/marketplace/products/yc/ubuntu-2004-lts-secureboot-cuda-12-2) public image.
       1. In the **{{ ui-key.yacloud.compute.instances.create.field_zone }}** field, select `{{ region-id }}-d`.
-      1. Under **{{ ui-key.yacloud.compute.instances.create.section_storages }}**, select the `{{ ui-key.yacloud.compute.value_disk-type-network-ssd_4Mmub }}` [disk type](../../compute/concepts/disk.md#disks_types) and specify its size: `800 {{ ui-key.yacloud.common.units.label_gigabyte }}`.
+      1. Under **{{ ui-key.yacloud.compute.instances.create.section_storages }}**, select the `{{ ui-key.yacloud.compute.value_disk-type-network-ssd_4Mmub }}` [disk type](../../compute/concepts/disk.md#disks-types) and specify its size: `800 {{ ui-key.yacloud.common.units.label_gigabyte }}`.
       1. Under **{{ ui-key.yacloud.compute.instances.create.section_platform }}**, navigate to the `{{ ui-key.yacloud.component.compute.resources.label_tab-custom }}` tab and specify:
 
             * **{{ ui-key.yacloud.component.compute.resources.field_platform }}**: `Gen2`.

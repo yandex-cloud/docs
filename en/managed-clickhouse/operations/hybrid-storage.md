@@ -118,7 +118,7 @@ alternate:
               "configSpec": {
                 "cloudStorage": {
                   "enabled": true,
-                  "moveFactor": "<share_of_free_space>",
+                  "moveFactor": <share_of_free_space>,
                   "dataCacheEnabled": <cache_data>,
                   "dataCacheMaxSize": "<maximum_memory_in_bytes>",
                   "preferNotToMerge": <disable_merging_data_parts>
@@ -168,7 +168,7 @@ alternate:
               "config_spec": {
                 "cloud_storage": {
                   "enabled": true,
-                  "move_factor": "<share_of_free_space>",
+                  "move_factor": <share_of_free_space>,
                   "data_cache_enabled": <cache_data>,
                   "data_cache_max_size": "<maximum_memory_in_bytes>",
                   "prefer_not_to_merge": <disable_merging_data_parts>
@@ -214,7 +214,7 @@ alternate:
 
     1. In the [management console]({{ link-console-main }}), select the folder containing the cluster.
     1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-    1. Select your cluster and click **{{ ui-key.yacloud.mdb.clusters.button_action-edit }}** in the top panel.
+    1. Select the cluster and click ![pencil](../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.mdb.clusters.button_action-edit }}** in the top panel.
     1. Enable **{{ ui-key.yacloud.mdb.forms.additional-field-cloud-storage }}** under **{{ ui-key.yacloud.mdb.forms.section_settings }}** and, optionally, set the hybrid storage settings:
 
         {% include [hybrid-storage-settings-console](../../_includes/mdb/mch/hybrid-storage-settings-console.md) %}
@@ -307,7 +307,7 @@ alternate:
                       "configSpec": {
                         "cloudStorage": {
                           "enabled": true,
-                          "moveFactor": "<share_of_free_space>",
+                          "moveFactor": <share_of_free_space>,
                           "dataCacheEnabled": <cache_data>,
                           "dataCacheMaxSize": "<maximum_memory_in_bytes>",
                           "preferNotToMerge": <disable_merging_data_parts>
@@ -357,7 +357,7 @@ alternate:
                   "config_spec": {
                     "cloud_storage": {
                       "enabled": true,
-                      "move_factor": "<share_of_free_space>",
+                      "move_factor": <share_of_free_space>,
                       "data_cache_enabled": <cache_data>,
                       "data_cache_max_size": "<maximum_memory_in_bytes>",
                       "prefer_not_to_merge": <disable_merging_data_parts>
@@ -395,7 +395,7 @@ If a {{ mch-name }} cluster has hybrid storage enabled, you can change its setti
 
     1. In the [management console]({{ link-console-main }}), select the folder containing the cluster.
     1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-    1. Select your cluster and click **{{ ui-key.yacloud.mdb.clusters.button_action-edit }}** in the top panel.
+    1. Select the cluster and click ![pencil](../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.mdb.clusters.button_action-edit }}** in the top panel.
     1. Under **{{ ui-key.yacloud.mdb.forms.section_settings }}**, edit the hybrid storage settings:
 
         {% include [hybrid-storage-settings-console](../../_includes/mdb/mch/hybrid-storage-settings-console.md) %}
@@ -481,7 +481,7 @@ If a {{ mch-name }} cluster has hybrid storage enabled, you can change its setti
                       "updateMask": "<list_of_settings_to_update>",
                       "configSpec": {
                         "cloudStorage": {
-                          "moveFactor": "<share_of_free_space>",
+                          "moveFactor": <share_of_free_space>,
                           "dataCacheEnabled": <cache_data>,
                           "dataCacheMaxSize": "<maximum_memory_in_bytes>",
                           "preferNotToMerge": <disable_merging_data_parts>
@@ -528,7 +528,7 @@ If a {{ mch-name }} cluster has hybrid storage enabled, you can change its setti
                   },
                   "config_spec": {
                     "cloud_storage": {
-                      "move_factor": "<share_of_free_space>",
+                      "move_factor": <share_of_free_space>,
                       "data_cache_enabled": <cache_data>,
                       "data_cache_max_size": "<maximum_memory_in_bytes>",
                       "prefer_not_to_merge": <disable_merging_data_parts>

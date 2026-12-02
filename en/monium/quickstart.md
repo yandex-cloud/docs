@@ -14,7 +14,7 @@ To get started with app telemetry:
 
 1. [Get your cloud ready](#before-begin).
 1. [Create a service account and API key](#create-ca-key).
-1. [Set up your application ](#setup-app).
+1. [Set up your application](#setup-app).
 1. [View the data in {{ monium-name }}](#view-telemetry).
 
 ## Get your cloud ready {#before-begin}
@@ -28,6 +28,8 @@ To get started with app telemetry:
 {% endlist %}
 
 ## Create a service account and API key {#create-ca-key}
+
+The examples below feature a service account's API key. You can also [create an application key](security/application-keys.md#create) in your project. Provide the `Authorization: Application-Key MONIUM_Fc6m****` header for it instead of `Authorization: Api-Key AQVN3sHv****`.
 
 {% list tabs group=instructions %}
 
@@ -50,6 +52,9 @@ If you have an application and telemetry delivery is already configured, specify
 
 * Authentication: [API key](#create-ca-key).
 * Endpoint: `{{ api-host-monium }}:443`.
+
+  {% include [otlp-ipv4-ipv6](../_includes/monium/otlp-ipv4-ipv6.md) %}
+
 * In the header: `x-monium-project=folder__<folder_ID>` parameter.
 * In `OTEL_RESOURCE_ATTRIBUTES`: `cluster` or `deployment.name` and `service` or `service.name`.
 
@@ -69,9 +74,9 @@ If you have your own application but telemetry delivery has not yet been configu
 
   1. Set these environment variables:
      
-     * `MONIUM_PROJECT`: {{ monium-name }} project name.
+     * `MONIUM_PROJECT`: {{ monium-name }} project ID.
 
-       By default, when you create a cloud and folder, two projects are created: `cloud__<cloud_ID>` and `folder__<folder_ID>`. You can also [create other projects](collector/project.md#project-create).
+       {% include [default-projects](../_includes/monium/default-projects.md) %}
      
        To test {{ monium-name }}, you can specify a project folder, e.g., `folder__{{ folder-id-example }}`.
        

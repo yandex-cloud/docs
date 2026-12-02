@@ -71,7 +71,7 @@
 
 #### Как настроить алерт, который срабатывает при заполнении определенного процента дискового пространства? {#disk-space-percentage}
 
-[Создайте алерт](../operations/monitoring.md#monitoring-integration) с метрикой `disk.used_bytes` в сервисе Yandex Monitoring. Метрика показывает размер использованного дискового пространства в кластере Managed Service for Apache Kafka®.
+[Создайте алерт](../operations/monitoring.md#monitoring-integration) с метрикой `disk.used_bytes` в Yandex Monium. Метрика показывает размер использованного дискового пространства в кластере Managed Service for Apache Kafka®.
 
 Для `disk.used_bytes` используются пороги для оповещения. Их рекомендуемые значения:
 
@@ -165,7 +165,7 @@ Karapace разворачивается на каждом хосте-броке�
 
 Отслеживать процесс чтения можно несколькими способами:
 
-* Создайте в Yandex Monitoring график [метрики](../metrics.md) `kafka_group_topic_partition_lag`.
+* Создайте в Yandex Monium график [метрики](../metrics.md) `kafka_group_topic_partition_lag`.
 * Используйте инструмент командной строки `kafka-consumer-groups.sh`, который поставляется вместе с дистрибутивом Apache Kafka®. Предварительно [настройте подключение](../operations/connect/clients.md#with-ssl) к кластеру.
 
   Чтобы получить список групп потребителей, выполните команду:
@@ -193,27 +193,27 @@ Karapace разворачивается на каждом хосте-броке�
 
 #### Как отследить потерю сообщений в топике Apache Kafka®? {#lost-messages}
 
-Если в топике используется политика очистки лога `Delete` с малым временем жизни сегмента, сообщения могут удаляться раньше, чем их прочитает [группа потребителей](../concepts/producers-consumers.md#consumer-groups). Отследить потерю сообщений можно с помощью [метрик](../metrics.md) сервиса Managed Service for Apache Kafka®, поставляемых в [Monitoring](../../monium/overview.md).
+Если в топике используется политика очистки лога `Delete` с малым временем жизни сегмента, сообщения могут удаляться раньше, чем их прочитает [группа потребителей](../concepts/producers-consumers.md#consumer-groups). Отследить потерю сообщений можно с помощью [метрик](../metrics.md) сервиса Managed Service for Apache Kafka®, поставляемых в [Monium](../../monium/metrics/overview.md).
 
 Чтобы отследить потерю сообщений:
 
-1. Используя сервис [Yandex Monitoring](https://monitoring.yandex.cloud), [отобразите на одном графике](../../monium/metrics/metric-explorer.md#add-graph) метрики `kafka_group_topic_partition_offset` и `kafka_log_Log_LogStartOffset`:
+1. Используя [Yandex Monium](https://monium.yandex.cloud), [отобразите на одном графике](../../monium/metrics/metric-explorer.md#add-graph) метрики `kafka_group_topic_partition_offset` и `kafka_log_Log_LogStartOffset`. В каждом запросе укажите `project = folder__<идентификатор_каталога>` для каталога с кластером Managed Service for Apache Kafka® и `cluster = default`. Для обеих метрик выберите один и тот же хост, топик и раздел. Дополнительно задайте метки:
    * Для `kafka_group_topic_partition_offset` укажите метки:
-       * `service = managed-kafka`,
+       * `service = __managed-kafka__`,
        * `name = kafka_group_topic_partition_offset`,
-       * `host = <FQDN_хоста>`,
+       * `host = <fqdn_хоста>`,
        * `topic = <имя_топика>`,
        * `partition = <номер_раздела>`,
        * `group = <имя_группы_потребителей>`.
    * Для `kafka_log_Log_LogStartOffset` укажите метки:
-       * `service = managed-kafka`,
+       * `service = __managed-kafka__`,
        * `name = kafka_log_Log_LogStartOffset`,
-       * `host = <FQDN_хоста>`,
+       * `host = <fqdn_хоста>`,
        * `topic = <имя_топика>`,
        * `partition = <номер_раздела>`.
 1. Подождите, пока в топик будет записано достаточно сообщений для анализа.
-1. Перейдите в сервис [Yandex Monitoring](https://monitoring.yandex.cloud) и проанализируйте поведение созданных ранее метрик:
-   * Если значение `kafka_log_Log_LogStartOffset` больше `kafka_group_topic_partition_offset` на всем периоде наблюдения, выбранная группа потребителей успевает вычитывать все новые сообщения из указанного сегмента топика.
+1. Перейдите в [Yandex Monium](https://monium.yandex.cloud) и проанализируйте поведение созданных ранее метрик:
+   * Если значение `kafka_group_topic_partition_offset` не меньше `kafka_log_Log_LogStartOffset` на всем периоде наблюдения, выбранные метрики не указывают на потерю сообщений из-за удаления сегментов.
    * Если есть моменты времени, когда значение `kafka_group_topic_partition_offset` становится меньше `kafka_log_Log_LogStartOffset`, это указывает на потерю сообщений.
 
 Подробнее в разделе [Отслеживание потери сообщений в топике Apache Kafka®](../tutorials/retention-policy.md).

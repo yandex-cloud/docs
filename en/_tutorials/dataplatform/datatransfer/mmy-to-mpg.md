@@ -2,23 +2,24 @@
 
 {{ data-transfer-name }} enables you to set up data transfer from a {{ mmy-name }} database to a {{ mpg-name }} database. Follow these steps:
 
+1. [Get your cloud ready](#before-you-begin).
 1. [Prepare your test data](#prepare-data).
 1. [Prepare and activate the transfer](#prepare-transfer).
 1. [Test the transfer](#verify-transfer).
 
 If you no longer need the resources you created, [delete them](#clear-out).
 
+## Get your cloud ready {#before-you-begin}
 
-## Required paid resources {#paid-resources}
 
-* {{ mpg-name }} cluster: computing resources allocated to hosts, storage and backup size (see [{{ mpg-name }} pricing](../../../managed-postgresql/pricing.md)).
-* {{ mmy-name }} cluster: computing resources allocated to hosts, storage and backup size (see [{{ mmy-name }} pricing](../../../managed-mysql/pricing.md)).
+### Required paid resources {#paid-resources}
+
+* {{ mpg-name }} cluster: host compute resources, storage and backup volume ([{{ mpg-name }} pricing](../../../managed-postgresql/pricing.md)).
+* {{ mmy-name }} cluster: host compute resources, storage and backup volume ([{{ mmy-name }} pricing](../../../managed-mysql/pricing.md)).
 * Public IP addresses if public access is enabled for cluster hosts (see [{{ vpc-name }} pricing](../../../vpc/pricing.md)).
 
 
-## Getting started {#before-you-begin}
-
-Prepare the infrastructure:
+### Set up your infrastructure {#deploy}
 
 {% list tabs group=instructions %}
 
@@ -70,27 +71,18 @@ Prepare the infrastructure:
         * {{ MY }} and {{ PG }} versions.
         * {{ MY }} and {{ PG }} user passwords.
 
-    1. Validate your {{ TF }} configuration using this command:
+    1. Create the resources:
 
-        ```bash
-        terraform validate
-        ```
+       {% include [terraform-validate-plan-apply](../../../_tutorials/_tutorials_includes/terraform-validate-plan-apply.md) %}
 
-        {{ TF }} will display any configuration errors detected in your files.
-
-    1. Create the required infrastructure:
-
-        {% include [terraform-apply](../../../_includes/mdb/terraform/apply.md) %}
-
-        {% include [explore-resources](../../../_includes/mdb/terraform/explore-resources.md) %}
+       {% include [explore-resources](../../../_includes/mdb/terraform/explore-resources.md) %}
 
 {% endlist %}
 
 ## Prepare your test data {#prepare-data}
 
 1. [Connect to the database in the {{ mmy-name }} source cluster](../../../managed-mysql/operations/connect/index.md).
-
-1. Populate the database with test data. In this example, we will use a simple table with car sensor information.
+1. Populate the database with test data. In this example, we will use a simple table containing information from car sensors.
 
     Create a table:
 
@@ -202,7 +194,7 @@ Before deleting any resources, [deactivate the transfer](../../../data-transfer/
 
 {% endnote %}
 
-To reduce resource usage, delete the resources you no longer need:
+To stop paying for the resources you created:
 
 {% list tabs group=instructions %}
 

@@ -8,11 +8,18 @@ alternate:
 
 OpenTelemetry Collector (OTel Collector) is an agent that collects, processes, and exports telemetry data based on the [OpenTelemetry](https://opentelemetry.io/docs/) standard. You can use the OTel Collector to transfer data from your app to {{ monium-name }}.
 
-This application can be located in the {{ yandex-cloud }} infrastructure, another cloud, or your local infrastructure.
+Advantages of sending telemetry via the OTel Collector over sending from the OpenTelemetry SDK:
+
+* Modification of arbitrary OpenTelemetry attributes.
+* Efficient data compression using the `zstd` algorithm, which is unavailable in the SDK.
+* Advanced capabilities for debugging data delivery.
+* Lower overhead for the application when sending telemetry to a local agent.
+* Combining telemetry from different sources in push mode, whereby the agent receives metrics in OpenTelemetry, {{ prometheus-name }} Remote Write, Graphite, and Datadog formats, and pull mode, whereby the agent polls metrics in {{ prometheus-name }} format on a schedule and collects telemetry from nginx, Docker, Postgres, MongoDB, {{ k8s }}, and other applications.
+* Sending telemetry to multiple monitoring systems simultaneously.
 
 ## Setting up transfer of telemetry from an app {#configure-metrics-transfer}
 
-1. [Install](https://opentelemetry.io/docs/collector/installation/) OTel Collector next to your app.
+1. [Install](https://opentelemetry.io/docs/collector/installation/) OTel Collector next to your app. This application can be located in the {{ yandex-cloud }} infrastructure, another provider's cloud, or your local infrastructure.
 
 1. Add the [OpenTelemetry SDK](https://opentelemetry.io/docs/languages/) to your app.
 
@@ -21,6 +28,8 @@ This application can be located in the {{ yandex-cloud }} infrastructure, anothe
     The `otel-collector.yaml` configuration below enables delivery of all telemetry types; remove those you do not need.
 
     {% include [otel-collector-config](../../_includes/monium/otel-collector-config.md) %}
+
+    {% include [otlp-ipv4-ipv6](../../_includes/monium/otlp-ipv4-ipv6.md) %}
 
 1. Check your `otel-collector.yaml` configuration:
 

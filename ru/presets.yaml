@@ -2325,7 +2325,7 @@ default:
       ram:
         v3|number: 0.369
   spark-service-address: 10.248.0.0/13
-  specialFqdn: c-e4j6*****************
+  specialFqdn: c-c9q***********.rw.mdb.yandexcloud.net
   speechkit-full-name: Yandex SpeechKit
   speechkit-name: SpeechKit
   speechkit-short-name: SpeechKit
@@ -3000,7 +3000,6 @@ default:
         label_evaluation-type: Функция агрегации
         label_evaluation-window: Окно вычисления
         label_warning: Warning
-        section_metrics: Метрики
         status_alarm: Alarm
         status_error: Error
         status_no_data: No data
@@ -3307,7 +3306,6 @@ default:
         action:
           add-link: Добавить ссылку
       services:
-        label_managed-kafka: Managed Service for Kafka
         label_mysql: Managed Service for MySQL
       tooltip:
         actions:
@@ -6662,7 +6660,7 @@ default:
       iam:
         cloud:
           change-org:
-            button_change: Изменить
+            popup-change-org_label_org: Организация
           edit:
             popup-edit-cloud_button_save: Сохранить
           folders-create:
@@ -6750,7 +6748,6 @@ default:
             label_smartwebsecurity: Smart Web Security
             label_storage: Object Storage
             label_vpc: Virtual Private Cloud
-            label_websql: WebSQL
             label_ydb: Managed Service for&nbsp;YDB
             label_ymq: Message Queue
             label_yq_ru: Yandex Query
@@ -8115,7 +8112,6 @@ default:
             field_name: Имя
             field_prefix: Префикс ключа объекта
             field_queue: Очередь сообщений
-            field_resource-type: Типы ресурсов
             field_retry-attempts: Количество попыток
             field_retry-interval: Интервал
             field_service-account: Сервисный аккаунт
@@ -8130,7 +8126,6 @@ default:
             label_container-registry: Container Registry
             label_data-streams: Data Streams
             label_function: Функция
-            label_logging: Cloud Logging
             label_mail: Почта
             label_storage: Object Storage
             label_timer: Таймер
@@ -8145,7 +8140,6 @@ default:
             section_function: Настройки функции
             section_function-retry: Настройки повторных запросов
             section_gateway-broadcast: Настройки API-шлюза
-            section_logging: Настройки Cloud Logging
             section_mail-attachments: Настройки сохранения вложений
             section_storage: Настройки Object Storage
             section_timer: Настройки таймера
@@ -9312,6 +9306,8 @@ default:
                         title: Регион
                       secret_access_key:
                         title: Содержимое статического ключа
+                      service_account_id:
+                        title: Сервисный аккаунт
                     IcebergObjectStorageConnectionSettings:
                       bucket:
                         title: Бакет
@@ -9978,14 +9974,22 @@ default:
                     RegularSnapshotSettings:
                       increment_delay_seconds:
                         title: Время ожидания завершения транзакций в секундах
+                      interval_type:
+                        title: Тип периода
+                      max_attempts:
+                        title: Количество попыток
                     SnapshotSettings:
                       parallel_settings:
                         title: Настройки параллельного копирования
                     Transfer:
                       data_objects:
                         title: Список объектов для переноса
+                      replication_runtime:
+                        title: Среда выполнения для репликации
                       runtime:
                         title: Среда выполнения
+                      snapshot_runtime:
+                        title: Среда выполнения для копирования
                       title: Параметры трансфера
                       transformation:
                         title: Трансформация данных
@@ -10003,9 +10007,16 @@ default:
                         title: Настройки копирования
                     TransferTypeSnapshot:
                       incremental_tables:
+                        array_item_label: Таблица
                         title: Инкрементальные таблицы
                       regular_snapshot:
                         title: Периодическое копирование
+                    TransferTypeSnapshotAndIncrement:
+                      snapshot_settings:
+                        title: Настройки копирования
+                    YCRuntime:
+                      flavor:
+                        title: Вычислительные ресурсы
             ydb:
               console:
                 form:

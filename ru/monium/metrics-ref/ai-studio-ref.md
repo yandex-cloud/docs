@@ -11,6 +11,4 @@ alternate:
 # Метрики {{ ai-studio-full-name }}
 
 
-В этом разделе описаны метрики сервиса [{{ ai-studio-name }}]({{ link-docs-ai }}), поставляемые в {{ monitoring-name }}.
-
 {% include [ai-studio](../../_includes/monitoring/metrics-ref/ai-studio.md) %}

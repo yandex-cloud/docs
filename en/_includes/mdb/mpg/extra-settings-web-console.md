@@ -4,7 +4,7 @@
 
     Changing the retention period affects both new and existing automatic backups. For example, the initial retention period was 7 days. A specific automatic backup has 1 day of remaining lifetime. If you increase the retention period to 9 days, that backup’s remaining lifetime becomes 3 days.
 
-    Automatic cluster backups are stored for a specified number of days, while manually created ones are stored indefinitely. After a cluster is deleted, its backups are retained based on the cluster’s settings. The default retention period is 7 days.
+    Automatic cluster backups are stored for a specified number of days, while manually created ones are stored indefinitely. After the cluster is deleted, the retention period for the copies depends on its settings (by default, seven days).
 
 - **{{ ui-key.yacloud.mdb.forms.maintenance-window-type }}**: [Maintenance window](../../../managed-postgresql/concepts/maintenance.md) settings:
 
@@ -33,3 +33,8 @@
     If the setting is changed on a running cluster, the new value will only be inherited by users and databases with the **Same as cluster** protection level.
 
     {% include [deletion-protection-limits](../../../_includes/mdb/deletion-protection-limits-data.md) %}
+
+
+- **{{ ui-key.yacloud.postgresql.cluster.additional-field-managed-repack }}**: Enables the ability to repack tables and indexes to eliminate _data bloat_.
+
+

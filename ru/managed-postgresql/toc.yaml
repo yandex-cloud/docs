@@ -154,8 +154,6 @@ items:
             href: tutorials/joomla-postgresql/console.md
           - name: '{{ TF }}'
             href: tutorials/joomla-postgresql/terraform.md
-      - name: Запись логов балансировщика в {{ PG }}
-        href: tutorials/logging.md
       - name: Создание сервера MLFlow для логирования экспериментов и артефактов
         href: tutorials/mlflow-datasphere.md
       - name: Решение проблем с сортировкой строк после обновления glibc

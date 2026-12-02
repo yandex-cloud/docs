@@ -23,13 +23,15 @@ For an accurate cost calculation, select a calculator:
 
 
 
+{% endnote %}
+
 {% include [link-to-price-list](../_includes/pricing/link-to-price-list.md) %}
 
 {% include [currency-choice](../_includes/pricing/currency-choice.md) %}
 
-{% endnote %}
-
 {% include [vat](../_includes/vat.md) %}
+
+{% include [payg-model](../_includes/payg-model.md) %}
 
 The cost of using {{ kms-name }} is based on:
 

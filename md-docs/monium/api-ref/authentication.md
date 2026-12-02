@@ -4,6 +4,22 @@
 
 Для выполнения операций через [API](../../glossary/rest-api.md) можно использовать [IAM-токен](../../iam/concepts/authorization/iam-token.md) или [API-ключ](../../iam/concepts/authorization/api-key.md). Любой из этих способов аутентификации подходит для работы с [Prometheus](../operations/prometheus/index.md).
 
+Чтобы передавать телеметрию в Monium с помощью API-ключа:
+
+1. [Создайте сервисный аккаунт](../../iam/operations/sa/create.md).
+1. [Создайте API-ключ](../../iam/operations/authentication/manage-api-keys.md) для сервисного аккаунта с нужными областями действия:
+
+   * `yc.monium.telemetry.write` — запись всех видов телеметрии;
+   * `yc.monium.metrics.write` — запись метрик;
+   * `yc.monium.logs.write` — запись логов;
+   * `yc.monium.traces.write` — запись трейсов.
+
+Для записи используйте эндпоинт `ingest.monium.yandex.cloud:443`.
+
+Также доступны отдельные [эндпоинты](../collector/otlp-protocol.md#endpoints) для отправки телеметрии по IPv4 и IPv6.
+
+Данные принимаются по протоколам `gRPC` и `HTTP`.
+
 ## IAM-токен {#iam-token}
 
 _IAM-токен_ — уникальная последовательность символов, которая выдается пользователю после прохождения аутентификации.
@@ -45,11 +61,16 @@ Authorization: Api-Key <API-ключ>
 Authorization: Api-Key ${API_KEY}
 ```
 
-{% note info %}
+## Ключ приложения {#application-key}
 
-Чтобы выполнять операции записи в лог-группу, задайте для API-ключа [область действия](../../iam/concepts/authorization/api-key.md#scoped-api-keys) `yc.logging.write`.
+Для записи телеметрии также можно использовать [ключ приложения](../security/application-keys.md). Он разрешает запись выбранных типов телеметрии только в проект, в котором создан, и не дает доступа к чтению данных или управлению проектом.
 
-{% endnote %}
+Передавайте ключ с каждым запросом HTTP или gRPC в заголовке:
+
+```text
+Authorization: Application-Key MONIUM_Fc6m****
+```
+
 
 #### Полезные ссылки {#see-also}
 

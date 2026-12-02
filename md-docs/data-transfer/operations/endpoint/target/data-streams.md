@@ -37,8 +37,8 @@
 * [Managed Service for YDB](../source/ydb.md)
 * [Airbyte®](../../../transfer-matrix.md#airbyte)
 * [YDS](../source/data-streams.md)
-* [Yandex Object Storage](../source/object-storage.md)
 * [OpenSearch](../source/opensearch.md)
+* [Elasticsearch](../source/elasticsearch.md)
 
 Полный список поддерживаемых источников и приемников в Yandex Data Transfer читайте в разделе [Доступные трансферы](../../../transfer-matrix.md).
 

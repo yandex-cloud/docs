@@ -104,7 +104,7 @@ If you no longer need the resources you created, [delete them](#clear-out).
 
 1. [Connect to the {{ mmy-name }} source cluster](../../managed-mysql/operations/connect/index.md).
 
-1. Populate the database with test data.
+1. Populate the database with test data:
 
     1. Create a table named `x_tab`:
 
@@ -173,9 +173,9 @@ If you no longer need the resources you created, [delete them](#clear-out).
 
 ## Test the transfer {#verify-transfer}
 
-1. Wait for the transfer status to change to **{{ ui-key.yacloud.data-transfer.label_connector-status-RUNNING }}**.
+1. Wait for the transfer status to change to **{{ ui-key.yacloud.data-transfer.label_connector-status-RUNNING }}**. Activating a transfer may take from 5 to 10 minutes.
 
-1. Make sure the data from the {{ mmy-name }} source cluster has been transferred to the {{ mch-name }} database:
+1. Make sure the {{ mch-name }} database now contains the data from the {{ mmy-name }} source cluster:
 
     1. [Connect to the cluster](../../managed-clickhouse/operations/connect/clients.md#clickhouse-client) using `clickhouse-client`.
 
@@ -258,7 +258,7 @@ WHERE __data_transfer_delete_time == 0;
 
 {% include [note before delete resources](../../_includes/mdb/note-before-delete-resources.md) %}
 
-To reduce resource usage, delete the resources you no longer need:
+To stop paying for the resources you created:
 
 {% list tabs group=instructions %}
 

@@ -27,6 +27,8 @@ Write authorization works [**via `ApiKey`**](../../../iam/concepts/authorization
 
 In the `x-monium-project: [ProjectID]` header, specify the {{ monium-name }} project ID: `folder__<folder_ID>`.
 
+In the `host` parameter, specify a host from the [endpoint](../../collector/otlp-protocol.md#endpoints) list.
+
 {% cut "Example configuration for sending logs from a Docker container" %}
 
 ```yaml

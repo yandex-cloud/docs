@@ -4,7 +4,7 @@ alternate:
     type: text/markdown
     title: Markdown version
 ---
-# Upgrading a cluster
+# Updating a cluster
 
 Upgrade your {{ stackland-name }} cluster version using the `TargetInstallationState` Kubernetes resource. Perform a rolling update with incremental load evacuation and node reboot.
 
@@ -21,6 +21,38 @@ Upgrade your {{ stackland-name }} cluster version using the `TargetInstallationS
 
     * **Cluster with internet access**: Available versions are pulled automatically from the {{ stackland-name }} container registry.
     * **Air-gapped cluster**: Available versions are limited to the images manually imported into your local registry.
+
+## Configuring Cilium for gVisor and Kata {#cilium-socket-lb}
+
+Enable `hostNamespaceOnly` if the cluster includes nodes with gVisor or Kata so that sandboxed pods can access ClusterIP services, including DNS. This setting is shared by all nodes and disabled by default.
+
+```yaml
+spec:
+  cluster:
+    networking:
+      cilium:
+        socketLB:
+          hostNamespaceOnly: true
+```
+
+1. Make sure the target release supports this field. Before upgrading to that release, do not trigger scaling with the new field, since the older `sladm` version will reject the configuration.
+1. Open `ConfigMap` and add the field to the YAML under the `cluster.yaml` key:
+
+    ```bash
+    kubectl -n stackland-install edit configmap stackland-cluster-config
+    ```
+
+1. Run the cluster upgrade using the steps below. If a version that supports the field is already installed, the setting will also take effect during the next scaling operation. Running the upgrade again on the same version will not trigger `sladm`.
+
+When the value changes, `sladm` updates `cilium-config` and restarts `cilium-agent` on all nodes. To disable the setting, set `false` or delete the `cilium` section, then run an upgrade or scaling operation.
+
+{% note warning %}
+
+When you disable this setting, connections to ClusterIP established in this mode are dropped: TCP requires reconnection, and connected UDP sockets do not recover. Restart pods with long-lived connections.
+
+When `true`, the pods lose Cilium protection against CVE-2020-8554: do not allow tenants to create services with `spec.externalIPs`. If a pod accesses a service backed by the pod itself, the request source is changed to `169.254.42.1`.
+
+{% endnote %}
 
 ## Selecting the release channel {#release-channel}
 
@@ -233,7 +265,7 @@ You can skip this step on version 27.x: the new Ingress controller serves the `s
 
         Where:
         * `targetVersion`: Target version for the upgrade. Specify the value from `availablereleases[main].status.releases[<preferred_release>].version`.
-        * `installationTimeout`: Upgrade timeout.
+        * `installationTimeout`: Update timeout.
 
     1. Apply the manifest:
 
@@ -279,7 +311,7 @@ You can skip this step on version 27.x: the new Ingress controller serves the `s
     On a machine with cluster access, run this command:
 
     ```bash
-    sladm push --local-registry --kubeconfig=<kubeconfig_path> --image-bundle-folder <directory_name>-oci
+    sladm push --local-registry --kubeconfig=<kubeconfig_path> --image-bundle-folder <folder_name>-oci
     ```
 
     Where:
@@ -315,7 +347,7 @@ You can skip this step on version 27.x: the new Ingress controller serves the `s
 
         Where:
         * `targetVersion`: Target version for the upgrade. Specify the value from `availablereleases[main].status.releases[<preferred_release>].version`.
-        * `installationTimeout`: Upgrade timeout.
+        * `installationTimeout`: Update timeout.
 
     1. Apply the manifest:
 
@@ -351,14 +383,14 @@ kubectl describe targetinstallationstate main
 The `status` field displays:
 
 * `currentVersion`: Currently installed version.
-* `phase`: Upgrade stage:
+* `phase`: Update stage:
     * `Pending`: Upgrade awaiting start.
     * `Blocked`: Upgrade awaiting compliance with mandatory prerequisites. The reason is specified in `message`.
     * `Running`: Upgrade in progress.
     * `Completed`: Upgrade completed.
-    * `Failed`: Upgrade failed.
+    * `Failed`: Update failed.
 * `message`: Current state message.
-* `jobName`: Name of the Kubernetes upgrade job.
+* `jobName`: Name of the Kubernetes update job.
 * `lastUpdateTime`: Status last update time.
 
 ## Viewing upgrade logs {#view-logs}

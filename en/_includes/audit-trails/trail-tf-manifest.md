@@ -9,8 +9,9 @@ resource "yandex_audit_trails_trail" "basic_trail" {
   service_account_id = "<service_account_ID>"
 
   storage_destination {
-    bucket_name   = "<bucket_name>"
-    object_prefix = "<prefix>"
+    bucket_name        = "<bucket_name>"
+    object_prefix      = "<prefix>"
+    aggregation_period = "<aggregation_period>"
   }
 
   filtering_policy {

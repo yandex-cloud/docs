@@ -27,11 +27,24 @@ Before that, create a [public DNS zone](../../dns/operations/zone-create-public.
   1. In the **{{ ui-key.yacloud.dns.label_records }}** field, enter the value of the Yandex 360 record to transfer in the original format.
   1. In the **{{ ui-key.yacloud.dns.label_form-ttl }}** field, enter the value of the TTL parameter from Yandex 360.
 
-  For example:
+  Here is an example:
 
-  Yandex 360 | {{ dns-name }}
-  --- | ---
-  **Record type**: `CNAME`</br></br>**Record value**: `domain.mail.yandex.net.`</br></br>**TTL**: `600` | **{{ ui-key.yacloud.common.type }}**: `CNAME`</br></br>**{{ ui-key.yacloud.dns.label_records }}**: `domain.mail.yandex.net.`</br></br>**{{ ui-key.yacloud.dns.label_form-ttl }}**: `600`
+  #|
+  ||
+  Yandex 360
+  |
+  {{ dns-name }}
+  ||
+  ||
+  **Record type**: `CNAME`
+  **Record value**: `mail.yandex.net.`
+  **TTL**: `600`
+  |
+  **{{ ui-key.yacloud.common.type }}**: `CNAME`
+  **{{ ui-key.yacloud.dns.label_records }}**: `mail.yandex.net.`
+  **{{ ui-key.yacloud.dns.label_form-ttl }}**: `600`
+  ||
+  |#
 
 - MX
 
@@ -39,11 +52,25 @@ Before that, create a [public DNS zone](../../dns/operations/zone-create-public.
   1. In the **{{ ui-key.yacloud.dns.label_records }}** field, specify the propeties of the Yandex 360 MX record for transfer in this format: `<priority> <record value>`.
   1. In the **{{ ui-key.yacloud.dns.label_form-ttl }}** field, enter the value of the TTL parameter from Yandex 360.
 
-  For example:
-  
-  Yandex 360 | {{ dns-name }}
-  --- | ---
-  **Record type**: `MX`</br></br>**Record value**: `mx.yandex.net.`</br></br>**Priority**: `10`</br></br>**TTL**: `21600` | **{{ ui-key.yacloud.common.type }}**: `MX`</br></br>**{{ ui-key.yacloud.dns.label_records }}**: `10 mx.yandex.net.`</br></br>**{{ ui-key.yacloud.dns.label_form-ttl }}**: `21600`
+  Here is an example:
+
+  #|
+  ||
+  Yandex 360
+  |
+  {{ dns-name }}
+  ||
+  ||
+  **Record type**: `MX`
+  **Record value**: `mx.yandex.net.`
+  **Priority**: `10`
+  **TTL**: `21600`
+  |
+  **{{ ui-key.yacloud.common.type }}**: `MX`
+  **{{ ui-key.yacloud.dns.label_records }}**: `10 mx.yandex.net.`
+  **{{ ui-key.yacloud.dns.label_form-ttl }}**: `21600`
+  ||
+  |#
 
 - TXT
   
@@ -58,11 +85,28 @@ Before that, create a [public DNS zone](../../dns/operations/zone-create-public.
 
   1. In the **{{ ui-key.yacloud.dns.label_form-ttl }}** field, enter the value of the TTL parameter from Yandex 360.
 
-  For example:
+  Here is an example:
 
-  Yandex 360 | {{ dns-name }}
-  --- | ---
-  **Record type**: `TXT`</br></br>**Record value**: `v=DMARC1; p=none;`</br>`sp=quarantine; pct=100;`</br>`rua=mailto: dmarcreports@example.com;`</br></br>**TTL**: `26000` | **{{ ui-key.yacloud.common.type }}**: `TXT`</br></br>**{{ ui-key.yacloud.dns.label_records }}**: `"v=DMARC1; p=none;`</br>`sp=quarantine; pct=100;`</br>`rua=mailto: dmarcreports@example.com;"`</br></br>**{{ ui-key.yacloud.dns.label_form-ttl }}**: `26000`
+  #|
+  ||
+  Yandex 360
+  |
+  {{ dns-name }}
+  ||
+  ||
+  **Record type**: `TXT`
+  **Record value**: `v=DMARC1; p=none;`
+  `sp=quarantine; pct=100;`
+  `rua=mailto: dmarcreports@example.com;`
+  **TTL**: `26000`
+  |
+  **{{ ui-key.yacloud.common.type }}**: `TXT`
+  **{{ ui-key.yacloud.dns.label_records }}**: `"v=DMARC1; p=none;`
+  `sp=quarantine; pct=100;`
+  `rua=mailto: dmarcreports@example.com;"`
+  **{{ ui-key.yacloud.dns.label_form-ttl }}**: `26000`
+  ||
+  |#
 
 - SRV
 
@@ -71,14 +115,28 @@ Before that, create a [public DNS zone](../../dns/operations/zone-create-public.
   1. In the **{{ ui-key.yacloud.dns.label_records }}** field, enter the characters you copied.
   1. In the **{{ ui-key.yacloud.dns.label_form-ttl }}** field, enter the value of the TTL parameter from Yandex 360.
 
-  For example:
+  Here is an example:
 
-  Yandex 360 | {{ dns-name }}
-  --- | ---
-  **Record type**: `SRV`</br></br>**Record value**: `86400 IN SRV 0 5 5060 _sip._tcp.example.com.`</br></br>**Priority**: `0`</br></br>**TTL**: `86400` | **{{ ui-key.yacloud.common.type }}**: `SRV`</br></br>**{{ ui-key.yacloud.dns.label_records }}**: `0 5 5060 _sip._tcp.example.com.`</br></br>**{{ ui-key.yacloud.dns.label_form-ttl }}**: `86400`
+  #|
+  ||
+  Yandex 360
+  |
+  {{ dns-name }}
+  ||
+  ||
+  **Record type**: `SRV`
+  **Record value**: `86400 IN SRV 0 5 5060 _sip._tcp.example.com.`
+  **Priority**: `0`
+  **TTL**: `86400`
+  |
+  **{{ ui-key.yacloud.common.type }}**: `SRV`
+  **{{ ui-key.yacloud.dns.label_records }}**: `0 5 5060 _sip._tcp.example.com.`
+  **{{ ui-key.yacloud.dns.label_form-ttl }}**: `86400`
+  ||
+  |#
 
 {% endlist %}
 
 Wait for the changes to take effect. It may take the DNS servers up to 72 hours to exchange data about new DNS records on the internet.
 
-For more information about the types of resource records the service supports, see [this article](../../dns/concepts/resource-record.md).
+For more information about the types of resource records {{ dns-full-name }} supports, see [this article](../../dns/concepts/resource-record.md).

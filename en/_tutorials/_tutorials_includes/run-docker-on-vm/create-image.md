@@ -1,13 +1,5 @@
 1. Open the terminal.
-1. To make command execution easier, add the following variables:
-
-    * Username and your VM's public IP to the `${PUBLIC_IP}` variable:
-
-        ```bash
-        export PUBLIC_IP=<username>@<VM_public_IP_address>
-        ```
-
-    * ID of the previously created registry in `crpc9qeoft23********` format to the `${REGISTRY_ID}` variable:
+1. To make it easier to run commands, add the ID of the registry you created earlier in `crpc9qeoft23********` format to the `${REGISTRY_ID}` variable:
 
         ```bash
         export REGISTRY_ID=<registry_ID>
@@ -75,7 +67,7 @@
 
           {% include [credential-helper](../../../_includes/credential-helper.md) %}
 
-      1. Make sure Docker is configured.
+      1. Make sure Docker is now configured.
 
           The `/home/<user>/.docker/config.json` configuration file should now contain this line:
 
@@ -87,19 +79,19 @@
 
     {% endlist %}
 
-1. Create a file called Dockerfile:
+1. Create a Dockerfile:
 
     ```bash
-    touch .dockerfile
+    touch Dockerfile
     ```
 
 1. Open Dockerfile in a text editor, e.g.:
 
     ```bash
-    nano .dockerfile
+    nano Dockerfile
     ```
 
-1. Add the lines below to the file:
+1. Add the following lines to the file:
 
     ```text
     FROM ubuntu:latest
@@ -109,7 +101,7 @@
 1. Build the Docker image:
 
     ```bash
-    docker build . -t {{ registry }}/${REGISTRY_ID}/ubuntu:hello -f .dockerfile
+    docker build . -t {{ registry }}/${REGISTRY_ID}/ubuntu:hello -f Dockerfile
     ```
 
     Result:
@@ -117,7 +109,7 @@
     ```text
     ...
     Successfully built b68ee9b6b1af
-    Successfully tagged {{ registry }}/crpmnjr98tm5********/ubuntu:hello
+    Successfully tagged {{ registry }}/crpc9qeoft23********/ubuntu:hello
     ```
 
 1. Push the built Docker image to {{ container-registry-name }}:

@@ -244,7 +244,8 @@ For more information about assigning roles, see [this {{ iam-full-name }} guide]
        --deletion-protection \
        --performance-diagnostics enabled=<enable_statistics_collection>,`
                                 `sessions-sampling-interval=<session_sampling_interval>,`
-                                `statements-sampling-interval=<statement_sampling_interval>
+                                `statements-sampling-interval=<statement_sampling_interval> \
+       --managed-repack enabled=<true_or_false>
      ```
 
 
@@ -278,6 +279,11 @@ For more information about assigning roles, see [this {{ iam-full-name }} guide]
        * `sessions-sampling-interval`: Session sampling interval in seconds. The valid values range from `1` to `86400`.
        * `statements-sampling-interval`: Statement sampling interval in seconds. The valid values range from `1` to `86400`.
 
+
+     * `--managed-repack`: Settings for the ability to repack tables and indexes to eliminate _data bloat_:
+
+       * `enabled=true`: The ability to repack tables and indexes is enabled.
+       * `enabled=false`: The ability to repack tables and indexes is disabled (default value).
 
      
      You need to specify the `subnet-id` if the selected [availability zone](../../overview/concepts/geo-scope.md) has two or more subnets.
@@ -450,6 +456,8 @@ For more information about assigning roles, see [this {{ iam-full-name }} guide]
 
      {% include [Maintenance window](../../_includes/mdb/mpg/terraform/maintenance-window.md) %}
 
+     {% include [managed_repack](../../_includes/mdb/mpg/terraform/managed_repack.md) %}
+
      
      To encrypt the disk with a [custom KMS key](../../kms/concepts/key.md), add the `disk_encryption_key_id` parameter:
 
@@ -518,6 +526,9 @@ For more information about assigning roles, see [this {{ iam-full-name }} guide]
            "enabled": <enable_statistics_collection>,
            "sessionsSamplingInterval": "<session_sampling_interval>",
            "statementsSamplingInterval": "<statement_sampling_interval>"
+         },
+         "managedRepack": {
+           "enabled": <true_or_false>
          },
          "diskSizeAutoscaling": {
            "plannedUsageThreshold": "<scheduled_expansion_threshold_in_percent>",
@@ -617,6 +628,10 @@ For more information about assigning roles, see [this {{ iam-full-name }} guide]
          * `enabled`: Enables statistics collection, `true` or `false`.
          * `sessionsSamplingInterval`: Session sampling interval. The values range from `1` to `86400` seconds.
          * `statementsSamplingInterval`: Statement sampling interval. The values range from `1` to `86400` seconds.
+       * `managedRepack.enabled`: Settings for the ability to repack tables and indexes to eliminate _data bloat_:
+
+         * `true`: The ability to repack tables and indexes is enabled.
+         * `false`: The ability to repack tables and indexes is disabled (default value).
 
        {% include [disk-size-autoscaling-rest](../../_includes/mdb/mpg/disk-size-autoscaling-rest.md) %}
 
@@ -717,6 +732,9 @@ For more information about assigning roles, see [this {{ iam-full-name }} guide]
            "sessions_sampling_interval": "<session_sampling_interval>",
            "statements_sampling_interval": "<statement_sampling_interval>"
          },
+         "managed_repack": {
+           "enabled": <true_or_false>
+         },
          "disk_size_autoscaling": {
            "planned_usage_threshold": "<scheduled_expansion_threshold_in_percent>",
            "emergency_usage_threshold": "<immediate_expansion_threshold_in_percent>",
@@ -815,6 +833,10 @@ For more information about assigning roles, see [this {{ iam-full-name }} guide]
          * `enabled`: Enables statistics collection, `true` or `false`.
          * `sessions_sampling_interval`: Session sampling interval. The values range from `1` to `86400` seconds.
          * `statements_sampling_interval`: Statement sampling interval. The values range from `1` to `86400` seconds.
+       * `managed_repack.enabled`: Settings for the ability to repack tables and indexes to eliminate _data bloat_:
+
+         * `true`: The ability to repack tables and indexes is enabled.
+         * `false`: The ability to repack tables and indexes is disabled (default value).
 
        {% include [disk-size-autoscaling-grpc](../../_includes/mdb/mpg/disk-size-autoscaling-grpc.md) %}
 

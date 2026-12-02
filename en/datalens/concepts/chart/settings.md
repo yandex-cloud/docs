@@ -34,6 +34,13 @@ The settings specified below may not be available for some chart types.
 
 * **On**: Displays the legend if the field is specified in the **Colors** [section](#color-settings).
 * **Off**: Hides the legend. ||
+|| Legend position | Specifies the position of the chart legend. Available when the **Legend** setting is enabled.<br/><br/>Available values:
+
+* **Automatic**
+* **Top**
+* **Bottom**
+* **Left**
+* **Right** ||
 || Tooltip | Displays tooltips when hovering over a chart item.<br/><br/>Available values:
 
 * **On**: Shows the tooltip.
@@ -405,7 +412,7 @@ Depending on the visualization type, different settings are available.
 || **Name** | **Description** ||
 || Size | Sets the point size based on the measure value. ||
 || Colors | These set a color for geopoints and geopolygons depending on the measure value. ||
-|| Tooltips | These create a tooltip displayed when you hover over a point. The tooltip contains dimension and measure values. For `String` type fields, you can configure using the basic [{#T}](../../dashboard/markdown.md) syntax: click the icon next to the field name and enable **Markdown**. ||
+|| Tooltips | These create a tooltip displayed when you hover over a point. The tooltip contains dimension and measure values. For `String` type fields, you can configure using the basic [{#T}](../../dashboard/markdown.md) syntax: click the icon before the field name and enable **Markdown**. ||
 || Layer filters | Create a selection by dimension or measure for the current layer. ||
 || General filters | Create a selection by dimension or measure for the whole chart. ||
 |#

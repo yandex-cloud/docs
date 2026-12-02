@@ -1,4 +1,4 @@
-[View the quota ID](../../overview/concepts/quotas-limits.md#quotas-limits-default) and create an update request:
+[View the quota ID](../../quota-manager/all-quotas.md) and create an update request:
 
 ```bash
 yc quota-manager quota-request create \
@@ -9,10 +9,10 @@ yc quota-manager quota-request create \
 
 Where:
 
-* `--resource-type`: Resource type, `resource-manager.cloud`, `organization-manager.organization`, or `billing.account`.
-* `--resource-id`: ID of the resource (organization, cloud, or billing account).
+* `--resource-type`: [Resource type](../../quota-manager/concepts/index.md#resources-types) that determines the scope at which quotas are changed. For the cloud level, specify `resource-manager.cloud`; for the organization level, specify `organization-manager.organization`.
+* `--resource-id`: Resource (cloud or organization) ID.
 * `--desired-limit`: Data for the quota update:
   * `quota-id`: Quota ID.
-  * `value`: New quota value.
+  * `value`: Target total quota limit.
 
 You can specify multiple quotas in a single request. To do this, add several `--desired-limit` parameters.

@@ -139,7 +139,7 @@ flowchart BT
 Роль `managed-spark.integrationProvider` позволяет кластеру Apache Spark™ взаимодействовать от имени сервисного аккаунта с пользовательскими ресурсами, необходимыми для работы кластера. Роль назначается сервисному аккаунту, привязанному к кластеру Apache Spark™.
 
 Пользователи с этой ролью могут:
-* добавлять записи в [лог-группы](../logging/migration-to-monium.md);
+* добавлять записи в лог-группы;
 * просматривать информацию о лог-группах;
 * просматривать информацию о приемниках логов;
 * просматривать информацию о назначенных [правах доступа](../iam/concepts/access-control/index.md) к ресурсам сервиса Cloud Logging;
@@ -147,7 +147,7 @@ flowchart BT
 * просматривать информацию о [метриках](../monium/concepts/data-model.md#metric) и их [метках](../monium/concepts/data-model.md#label), а также загружать и выгружать метрики;
 * просматривать список [дашбордов](../monium/concepts/visualization/dashboard.md) и [виджетов](../monium/concepts/visualization/widget.md) и информацию о них, а также создавать, изменять и удалять дашборды и виджеты;
 * просматривать историю [уведомлений](../monium/concepts/alerting/notification-channel.md);
-* просматривать информацию о [квотах](../monium/concepts/limits.md#default-quotas) сервиса Monitoring;
+* просматривать информацию о [квотах](../monium/concepts/limits.md#default-quotas) сервиса Monium;
 * просматривать информацию об [облаке](../resource-manager/concepts/resources-hierarchy.md#cloud) и [каталоге](../resource-manager/concepts/resources-hierarchy.md#folder).
 
 Включает разрешения, предоставляемые ролями `logging.writer` и `monitoring.editor`.

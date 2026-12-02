@@ -1,4 +1,4 @@
-1. [Get your cloud ready](#before-begin).
+1. [Get your cloud ready](#before-you-begin).
 1. [Create the infrastructure](#deploy).
 1. [Build and push the Docker image to {{ container-registry-name }}](#create-image).
 1. [Upload the Docker image to the VM](#run).
@@ -7,7 +7,7 @@
 If you no longer need the resources you created, [delete them](#clear-out).
 
 
-## Get your cloud ready {#before-begin}
+## Get your cloud ready {#before-you-begin}
 
 {% include [before-you-begin](../../_tutorials/_tutorials_includes/before-you-begin.md) %}
 
@@ -31,9 +31,9 @@ If you no longer need the resources you created, [delete them](#clear-out).
 
 {% include [terraform-definition](../_tutorials_includes/terraform-definition.md) %}
 
-To create an infrastructure using {{ TF }}:
-1. [Install {{ TF }}](../../tutorials/infrastructure-management/terraform-quickstart.md#install-terraform), [get the credentials](../../tutorials/infrastructure-management/terraform-quickstart.md#get-credentials), and specify the source for installing the {{ yandex-cloud }} provider (see [{#T}](../../tutorials/infrastructure-management/terraform-quickstart.md#configure-provider), Step 1).
-1. Set up your infrastructure description files:
+To create your infrastructure via {{ TF }}:
+1. [Install {{ TF }}](../../tutorials/infrastructure-management/terraform-quickstart.md#install-terraform), [get the authentication credentials](../../tutorials/infrastructure-management/terraform-quickstart.md#get-credentials), and specify the source for installing the {{ yandex-cloud }} provider (see [{#T}](../../tutorials/infrastructure-management/terraform-quickstart.md#configure-provider), Step 1).
+1. Prepare your infrastructure description files:
 
     {% list tabs group=infrastructure_description %}
 
@@ -50,9 +50,9 @@ To create an infrastructure using {{ TF }}:
     - Manually {#manual}
 
       1. Create a folder for the infrastructure description file.
-      1. Create a configuration file named `run-docker-on-vm.tf` in the directory:
+      1. Create a configuration file named `run-docker-on-vm-config.tf` in the directory:
 
-          {% cut "Contents of the run-docker-on-vm.tf file" %}
+          {% cut "Contents of the run-docker-on-vm-config.tf file" %}
 
           {% include [run-docker-on-vm-tf-config](../../_includes/container-registry/run-docker-on-vm-tf-config.md) %}
 
@@ -73,14 +73,14 @@ To create an infrastructure using {{ TF }}:
 1. Under `locals`, set the following parameters for the new resources:
     * `zone`: [Availability zone](../../overview/concepts/geo-scope.md) the VM will reside in.
     * `username`: VM user name.
-    * `ssh_key_path`: Path to the public SSH key file to authenticate the user on the VM. For more information, see [{#T}](../../compute/operations/vm-connect/ssh.md#creating-ssh-keys).
+    * `ssh_key_path`: Path to the public SSH key file to authenticate the user on the VM. For details, see [{#T}](../../compute/operations/vm-connect/ssh.md#creating-ssh-keys).
     * `target_folder_id`: [ID of the folder](../../resource-manager/operations/folder/get-id.md) to host the VM.
     * `registry_name`: Name of the registry in {{ container-registry-name }}.
     * `sa_name`: Service account name.
     * `network_name`: Name of the cloud network.
     * `subnet_name`: Subnet name.
     * `vm_name`: VM name.
-    * `image_id`: ID of the image to create the VM from. For more information, see [{#T}](../../compute/operations/images-with-pre-installed-software/get-list.md).
+    * `image_id`: ID of the image to create the VM from. For details, see [{#T}](../../compute/operations/images-with-pre-installed-software/get-list.md).
 
 1. Create the resources:
 
@@ -110,7 +110,7 @@ After creating the infrastructure, [build and push the Docker image to {{ contai
 
 To delete the infrastructure and stop paying for the resources you created:
 
-1. Open the `run-docker-on-vm-config.tf` file and delete your infrastructure description from it.
+1. Open the `run-docker-on-vm-config.tf` configuration file and remove the description of the created infrastructure from it.
 1. Apply the changes:
 
     {% include [terraform-validate-plan-apply](../_tutorials_includes/terraform-validate-plan-apply.md) %}

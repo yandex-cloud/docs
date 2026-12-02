@@ -25,10 +25,6 @@ alternate:
 
     Создайте [триггер для {{ container-registry-name }}](../../concepts/trigger/cr-trigger.md), который будет вызывать контейнер при создании и удалении [Docker-образов](../../../container-registry/concepts/docker-image.md) {{ container-registry-name }} или их [тегов](../../../container-registry/concepts/docker-image.md#version).
 
-* Триггер для {{ cloud-logging-short-name }}
-
-    Создайте [триггер для {{ cloud-logging-name }}](../../concepts/trigger/cloud-logging-trigger.md), который будет вызывать контейнер при добавлении записей в [лог-группу](../../../logging/migration-to-monium.md).
-
 * Триггер для бюджетов
 
     Создайте [триггер для бюджетов](../../concepts/trigger/budget-trigger.md), который будет вызывать контейнер при превышении пороговых значений.

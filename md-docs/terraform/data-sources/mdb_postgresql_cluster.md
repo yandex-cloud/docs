@@ -99,7 +99,7 @@ output "fqdn" {
 - `host_group_ids` (*Read-Only*) (Set Of String). Host Group IDs.
 - `id` (String). 
 - `labels` (*Read-Only*) (Map Of String). A set of key/value label pairs which assigned to resource.
-- `maintenance_window` (*Read-Only*) (List Of Object). Legacy maintenance policy. Conflicts with maintenance_windows. Weekly hour 1 means 00:00 UTC and hour 24 means 23:00 UTC; the window lasts one hour and permits temporary write unavailability.
+- `maintenance_window` (*Read-Only*) (List Of Object). Legacy maintenance policy. Conflicts with maintenance_windows. Weekly hour 1 means 00:00 UTC and hour 24 means 23:00 UTC; the window lasts one hour and permits temporary unavailability.
   - `day` . 
   - `hour` . 
   - `type` . 

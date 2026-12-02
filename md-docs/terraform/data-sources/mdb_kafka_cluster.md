@@ -54,6 +54,13 @@ output "kraft_controller_zone_ids" {
   - `day` . 
   - `hour` . 
   - `type` . 
+- `maintenance_windows` (*Read-Only*) (List Of Object). Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+  - `slot` . 
+    - `allow_temporary_unavailability` . 
+    - `day` . 
+    - `duration` . 
+    - `start_time` . 
+  - `type` . 
 - `name` (String). The resource name.
 - `network_id` (*Read-Only*) (String). The `VPC Network ID` of subnets which resource attached to.
 - `security_group_ids` (*Read-Only*) (Set Of String). The list of security groups applied to resource or their components.

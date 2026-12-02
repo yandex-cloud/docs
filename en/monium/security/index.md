@@ -11,13 +11,15 @@ alternate:
 
 {% include [operate-via-roles-paragraph](../../_includes/iam/operate-via-roles-paragraph.md) %}
 
-To allow access to {{ monitoring-full-name }} resources, assign the relevant roles from the list below to a Yandex account, [service account](../../iam/concepts/users/service-accounts.md), [federated](../../iam/concepts/users/accounts.md#saml-federation) or [local](../../iam/concepts/users/accounts.md#local) users, [user group](../../organization/operations/manage-groups.md), [system group](../../iam/concepts/access-control/system-group.md), or [public group](../../iam/concepts/access-control/public-group.md).
+To grant access to {{ monitoring-full-name }} resources, assign the relevant roles from the list below to a Yandex account, [service account](../../iam/concepts/users/service-accounts.md), [federated](../../iam/concepts/users/accounts.md#saml-federation) or [local](../../iam/concepts/users/accounts.md#local) users, [user group](../../organization/operations/manage-groups.md), [system group](../../iam/concepts/access-control/system-group.md), or [public group](../../iam/concepts/access-control/public-group.md).
 
-For more information about role inheritance, see [{#T}](../../resource-manager/concepts/resources-hierarchy.md#access-rights-inheritance) for {{ resmgr-full-name }}.
+To learn more about role inheritance, see [{#T}](../../resource-manager/concepts/resources-hierarchy.md#access-rights-inheritance) for {{ resmgr-full-name }}.
 
-Currently, a role can only be assigned for a parent resource, such as a folder or cloud. Roles are inherited by nested resources.
+Currently, a role can only be assigned for a parent resource, i.e., folder or cloud, whose roles are inherited by nested resources.
 
 {% include [roles-assign](../../_includes/iam/roles-assign.md) %}
+
+[Application keys](application-keys.md) can also be used to write telemetry from applications and agents. Each key permits writing the selected telemetry types to only one project.
 
 ## Roles this service has {#roles-list}
 
@@ -150,6 +152,10 @@ In {{ monium-name }}, you can manage access using both service and primitive rol
 #### monium.traces.reader {#monium-traces-reader}
 
 {% include [monium.traces.reader](../../_roles/monium/traces/reader.md) %}
+
+#### monium.traces.sensitiveAttributesReader {#monium-traces-sensitiveattributesreader}
+
+{% include [monium.traces.sensitiveAttributesReader](../../_roles/monium/traces/sensitiveAttributesReader.md) %}
 
 #### monium.traces.writer {#monium-traces-writer}
 

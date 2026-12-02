@@ -18,7 +18,6 @@ alternate:
 * [{#T}](cdn-storage-integration/index.md)
 * [{#T}](blue-green-canary-deployment.md)
 * [{#T}](tls-termination/index.md)
-* [{#T}](logging.md)
 * [{#T}](gateway-api.md)
 * [{#T}](alb-ingress-controller.md)
 * [{#T}](alb-ingress-controller-log-options.md)

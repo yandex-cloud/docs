@@ -71,7 +71,7 @@ resource "yandex_function_trigger" "my_trigger" {
   - `batch_cutoff` (**Required**)(String). Batch Duration in seconds for Yandex Cloud Functions Trigger.
   - `batch_size` (String). Batch Size for Yandex Cloud Functions Trigger.
   - `log_group_ids` (**Required**)(Set Of String). Log group IDs for Yandex Cloud Functions Trigger.
-- `logging` [Block]. [Logging](../../functions/concepts/trigger/cloud-logging-trigger.md) settings definition for Yandex Cloud Functions Trigger, if present.
+- `logging` [Block]. [Logging](../../functions/concepts/trigger/index.md) settings definition for Yandex Cloud Functions Trigger, if present.
   - `batch_cutoff` (**Required**)(String). Batch Duration in seconds for Yandex Cloud Functions Trigger.
   - `batch_size` (String). Batch Size for Yandex Cloud Functions Trigger.
   - `group_id` (**Required**)(String). Logging group ID for Yandex Cloud Functions Trigger.

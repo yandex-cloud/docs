@@ -28,7 +28,7 @@ The system uses random replica hosts to create backups. If cluster hosts lack da
   
   1. In the [management console]({{ link-console-main }}), select the folder containing the cluster.
   1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-  1. Click the cluster name and select the ![chevron-down](../../_assets/console-icons/chevron-down.svg) **{{ ui-key.yacloud.shared.layout.PageTabs.button_other_hnYwF }}** → **{{ ui-key.yacloud.clickhouse.cluster.switch_backups }}** tab.
+  1. Click the name of the right cluster, then go **Administration** → **{{ ui-key.yacloud.clickhouse.cluster.switch_backups }}**.
   1. Click **{{ ui-key.yacloud.mdb.cluster.backups.button_create }}**.
 
   {% include [no-prompt](../../_includes/mdb/backups/no-prompt.md) %}
@@ -133,8 +133,8 @@ Before you begin, [assign](../../iam/operations/roles/grant.md) the following ro
   To restore an existing cluster from a backup:
   1. In the [management console]({{ link-console-main }}), select the folder where you want to restore a cluster.
   1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-  1. Click the cluster name and select the ![chevron-down](../../_assets/console-icons/chevron-down.svg) **{{ ui-key.yacloud.shared.layout.PageTabs.button_other_hnYwF }}** → **{{ ui-key.yacloud.clickhouse.cluster.switch_backups }}** tab.
-  1. Click ![image](../../_assets/console-icons/ellipsis.svg) for your backup and click **{{ ui-key.yacloud.mdb.cluster.backups.button_restore }}**.
+  1. Click the name of the right cluster, then go **Administration** → **{{ ui-key.yacloud.clickhouse.cluster.switch_backups }}**.
+  1. Click ![image](../../_assets/console-icons/ellipsis.svg) for the backup you need, then click ![image](../../_assets/console-icons/clock-arrow-rotate-left.svg) **{{ ui-key.yacloud.mdb.cluster.backups.button_restore }}**.
   1. Update the new cluster settings, if required. You can select a folder for the new cluster from the **{{ ui-key.yacloud.mdb.forms.base_field_folder }}** list.
 
   1. Optionally, to restore individual databases or tables:
@@ -169,7 +169,7 @@ Before you begin, [assign](../../iam/operations/roles/grant.md) the following ro
   1. In the [management console]({{ link-console-main }}), select the folder where you want to restore a cluster.
   1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
   1. In the left-hand panel, select ![image](../../_assets/console-icons/archive.svg) **{{ ui-key.yacloud.clickhouse.switch_backups }}**.
-  1. Click ![image](../../_assets/console-icons/ellipsis.svg) for your backup and click **{{ ui-key.yacloud.mdb.cluster.backups.button_restore }}**.
+  1. Click ![image](../../_assets/console-icons/ellipsis.svg) for the backup you need, then click ![image](../../_assets/console-icons/clock-arrow-rotate-left.svg) **{{ ui-key.yacloud.mdb.cluster.backups.button_restore }}**.
   1. Update the new cluster settings, if required. You can select a folder for the new cluster from the **{{ ui-key.yacloud.mdb.forms.base_field_folder }}** list.
 
   1. Optionally, to restore individual databases or tables:
@@ -279,9 +279,9 @@ Before you begin, [assign](../../iam/operations/roles/grant.md) the following ro
 
               To restore the whole cluster, you may skip shard parameters.
 
-          * `--resource-preset`: [Host class](../concepts/instance-types.md#available-flavors).
-          * `--disk-size`: Storage size, in GB.
-          * `--disk-type`: [Disk type](../concepts/storage.md):
+          * `--clickhouse-resource-preset`: [Host class](../concepts/instance-types.md#available-flavors).
+          * `--clickhouse-disk-size`: Storage size, in GB.
+          * `--clickhouse-disk-type`: [Disk type](../concepts/storage.md):
 
               
               * `network-hdd`
@@ -337,13 +337,14 @@ Before you begin, [assign](../../iam/operations/roles/grant.md) the following ro
                 { ... },
                 { <similar_settings_for_host_N> }
               ],
-              "shardSpecs: [
+              "shardSpecs": [
                 {
                   "name": "<shard_name>",
                   "configSpec": {
                     "clickhouse": {
                       "weight": "<shard_weight>"
                     }
+                  }
                 }
               ],
               "folderId": "<folder_ID>",
@@ -459,13 +460,14 @@ Before you begin, [assign](../../iam/operations/roles/grant.md) the following ro
                 { ... },
                 { <similar_settings_for_host_N> }
               ],
-              "shard_specs: [
+              "shard_specs": [
                 {
                   "name": "<shard_name>",
                   "config_spec": {
                     "clickhouse": {
                       "weight": "<shard_weight>"
                     }
+                  }
                 }
               ],
               "folder_id": "<folder_ID>",
@@ -563,7 +565,7 @@ Before you begin, [assign](../../iam/operations/roles/grant.md) the following ro
   To get a list of cluster backups:
   1. In the [management console]({{ link-console-main }}), select the folder containing the cluster.
   1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-  1. Click the cluster name and select the ![chevron-down](../../_assets/console-icons/chevron-down.svg) **{{ ui-key.yacloud.shared.layout.PageTabs.button_other_hnYwF }}** → **{{ ui-key.yacloud.clickhouse.cluster.switch_backups }}** tab.
+  1. Click the name of the right cluster, then go **Administration** → **{{ ui-key.yacloud.clickhouse.cluster.switch_backups }}**.
 
   To get a list of all backups in your folder:
   1. In the [management console]({{ link-console-main }}), select the folder containing the cluster.
@@ -714,7 +716,7 @@ Before you begin, [assign](../../iam/operations/roles/grant.md) the following ro
   To get backup details for an existing cluster:
   1. In the [management console]({{ link-console-main }}), select the folder containing the cluster.
   1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-  1. Click the cluster name and select the ![chevron-down](../../_assets/console-icons/chevron-down.svg) **{{ ui-key.yacloud.shared.layout.PageTabs.button_other_hnYwF }}** → **{{ ui-key.yacloud.clickhouse.cluster.switch_backups }}** tab.
+  1. Click the name of the right cluster, then go **Administration** → **{{ ui-key.yacloud.clickhouse.cluster.switch_backups }}**.
 
   To get backup details for a previously deleted cluster:
   1. In the [management console]({{ link-console-main }}), select the folder where the cluster used to reside.
@@ -798,7 +800,7 @@ Before you begin, [assign](../../iam/operations/roles/grant.md) the following ro
 
   {% include [default-catalogue](../../_includes/default-catalogue.md) %}
 
-  To set the backup start time, provide the appropriate value in `HH:MM:SS` format in the `--backup-window-start` argument of the `cluster update` command:
+  To set the backup start time, provide the appropriate value in `HH:MM:SS` format in the `--backup-window-start` argument of the cluster update command:
 
   ```bash
   {{ yc-mdb-ch }} cluster update <cluster_name_or_ID> \
@@ -915,7 +917,7 @@ Before you begin, [assign](../../iam/operations/roles/grant.md) the following ro
 
   {% include [default-catalogue](../../_includes/default-catalogue.md) %}
 
-  To set a retention period for automatic backups, provide the required value in `HH:MM:SS` format in the `--backup-retain-period-days` argument of the `cluster update` command:
+  To set the retention period for automatic backups, provide the number of days in the `--backup-retain-period-days` argument of the cluster update command:
 
   ```bash
   {{ yc-mdb-ch }} cluster update <cluster_name_or_ID> \
@@ -1021,8 +1023,8 @@ You can only delete manual backups.
 
   1. In the [management console]({{ link-console-main }}), select the folder containing the cluster.
   1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-  1. Click the cluster name and select the ![chevron-down](../../_assets/console-icons/chevron-down.svg) **{{ ui-key.yacloud.shared.layout.PageTabs.button_other_hnYwF }}** → **{{ ui-key.yacloud.clickhouse.cluster.switch_backups }}** tab.
-  1. Click ![image](../../_assets/console-icons/ellipsis.svg) for the backup in question and select **{{ ui-key.yacloud.mdb.cluster.backups.button_delete }}**.
+  1. Click the name of the right cluster, then go **Administration** → **{{ ui-key.yacloud.clickhouse.cluster.switch_backups }}**.
+  1. Click ![image](../../_assets/console-icons/ellipsis.svg) for the right backup and click ![image](../../_assets/console-icons/trash-bin.svg) **{{ ui-key.yacloud.mdb.cluster.backups.button_delete }}**.
 
 - CLI {#cli}
   

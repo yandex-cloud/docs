@@ -1,4 +1,8 @@
-Имя метрики пишется в метку `name`.
+Метрики сервиса {{ ydb-name }} автоматически передаются в [{{ monium-name }}](../../../monium/metrics/overview.md) в [проект каталога](*monium-folder-project), в котором находится база данных.
+
+{% include [metrics-search-labels](../../monium/metrics-search-labels.md) %}
+
+Значение метки `service` — `ydb`.
 
 ## Метрики базы данных {#managed-ydb-db-metrics}
 Имя метрики<br>Тип, единицы измерения | Описание<br>Метки
@@ -117,3 +121,5 @@
 `table.query.compilation.cache_evictions`<br>`RATE`, штуки | Количество запросов, вытесненных из кеша [подготовленных запросов]({{ ydb.docs }}reference/ydb-sdk/example/#param-queries) в определенный период времени.
 `table.query.compilation.cache_size_bytes`<br>`IGAUGE`, байты | Размер кеша подготовленных запросов.
 `table.query.compilation.cached_query_count`<br>`IGAUGE`, штуки | Размер кеша подготовленных запросов.
+
+[*monium-folder-project]: {% include notitle [folder-project](../../../_popups/monium/folder-project.md) %}

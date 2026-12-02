@@ -41,7 +41,7 @@ The table lists common errors you may get when using {{ monium-name }} over gRPC
 || **gRPC code** | **Error type** | **Error message** | **Solution** | **Notes** ||
 || rpc code 3 - InvalidArgument | No project header provided | `rpc error: code = InvalidArgument desc = project must be provided using 'x-monium-project' header` | Add the `x-monium-project` header to the exporter configuration | Make sure the `MONIUM_PROJECT` variable is defined and provided in the header ||
 || rpc code 7 - Unauthenticated | No project header provided (alternative message) | `rpc error: code = Unauthenticated desc = missing project header` | Add the `x-monium-project` header to the exporter configuration | Make sure the `MONIUM_PROJECT` variable is defined and provided in the header ||
-|| rpc code 7 - Unauthenticated | No authorization provided | `rpc error: code = Unauthenticated desc = No valid Authorization header provided` | Make sure that the `Authorization` header is present. | Add the `Authorization: Api-Key <key>`. ||
+|| rpc code 7 - Unauthenticated | No authorization provided | `rpc error: code = Unauthenticated desc = No valid Authorization header provided` | Make sure that the `Authorization` header is present. | Add the `Authorization: Api-Key <key>` header. ||
 || rpc code 7 - Unauthenticated | No authorization provided | `rpc error: code = Unauthenticated desc = Api-Key token must not be blank` | The `Authorization` header is present but the token value is empty | Make sure the `MONIUM_API_KEY` variable is set ||
 || rpc code 16 - PermissionDenied | Obsolete API key | `rpc error: code = PermissionDenied desc = UNAUTHENTICATED: The apikey has expired` | The key has expired | Generate a new API key and update `MONIUM_API_KEY` ||
 || rpc code 16 - PermissionDenied | Unknown API key | `rpc error: code = PermissionDenied desc = UNAUTHENTICATED: Unknown api key '****'` | Unknown API key | Generate a new API key and update `MONIUM_API_KEY` ||
@@ -49,10 +49,10 @@ The table lists common errors you may get when using {{ monium-name }} over gRPC
 || rpc code 16 - PermissionDenied | Not enough permissions | `rpc error: code = PermissionDenied desc = PERMISSION_DENIED: Permission denied` | Check the API key permissions for the folder | Make sure that the project is specified correctly, the API key has the `yc.monium.telemetry.write` scope, and the service account has the `monium.telemetry.writer` role ||
 || rpc code 16 - PermissionDenied | Project not found | `rpc error: code = PermissionDenied desc = PERMISSION_DENIED: Project not found` | Check the project name format | Copy the project name from the URL on the project home page ||
 || rpc code 8 - ResourceExhausted | Quota for number of stored metrics exceeded | `rpc error: code = ResourceExhausted desc = more than 100000 metrics in shard` | Increase the for stored metrics number quota | Contact support to increase the metrics per shard limit ||
-|| transport | No network access | `connection error: desc = "transport: Error while dialing: dial tcp [2a0d:d6c1:0:1a::3d0]:443: connect: no route to host` | Check `https://{{ api-host-monium }}` for network accessibility | If the gRPC protocol is blocked, configure export over `http/protobuf` ||
+|| transport | No network access | `connection error: desc = "transport: Error while dialing: dial tcp [2a0d:d6c1:0:1a::3d0]:443: connect: no route to host` | Check `https://{{ api-host-monium }}` for network accessibility. | If the gRPC protocol is blocked, configure export over `http/protobuf` ||
 |#
 
-## More information {#additional-info}
+## Additional information {#additional-info}
 
 If you get OTel Collector configuration errors, refer to the [official OpenTelemetry guide](https://opentelemetry.io/docs/collector/troubleshooting/).
 

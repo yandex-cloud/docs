@@ -558,6 +558,13 @@ output "network_id" {
   - `zone` (*Read-Only*) (String). The [availability zone](https://yandex.cloud/docs/overview/concepts/geo-scope) where resource is located. If it is not provided, the default provider zone will be used.
 - `id` (*Read-Only*) (String). The resource identifier.
 - `labels` (*Read-Only*) (Map Of String). A set of key/value label pairs which assigned to resource.
+- `maintenance_windows` [Block]. Maintenance schedule in UTC.
+  - `slot` [Block]. Weekly maintenance slots.
+    - `allow_temporary_unavailability` (*Read-Only*) (Bool). Whether temporary unavailability is allowed during this maintenance slot.
+    - `day` (*Read-Only*) (String). UTC weekday.
+    - `duration` (*Read-Only*) (String). Slot duration.
+    - `start_time` (*Read-Only*) (String). UTC start time in HH:MM:00 format.
+  - `type` (*Read-Only*) (String). ANYTIME or WEEKLY.
 - `monitoring` [Block]. Description of monitoring systems relevant to the ClickHouse cluster.
   - `description` (*Read-Only*) (String). Description of the monitoring system.
   - `link` (*Read-Only*) (String). Link to the monitoring system charts for the ClickHouse cluster.

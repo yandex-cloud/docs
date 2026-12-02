@@ -66,6 +66,8 @@ items:
             href: operations/copy-write-data.md
           - name: Managing databases
             href: operations/databases.md
+          - name: Data repacking
+            href: operations/managed-pg_repack.md
       - name: '{{ PG }} users'
         items:
           - name: Managing database users

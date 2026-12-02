@@ -16,9 +16,9 @@ You can manage [maintenance](../concepts/maintenance.md) of a {{ mch-full-name }
 
 For {{ mch-name }}, you can get a list of maintenance jobs in:
 
-* [cloud](#list-maintenance-cloud)
-* [folder](#list-maintenance-folder)
-* [cluster](#list-maintenance-cluster)
+* [Cloud](#list-maintenance-cloud)
+* [Folder](#list-maintenance-folder)
+* [Cluster](#list-maintenance-cluster)
 
 
 ### Getting a list of maintenance jobs in a cloud {#list-maintenance-cloud}
@@ -144,9 +144,9 @@ For {{ mch-name }}, you can get a list of maintenance jobs in:
 - Management console {#console}
 
     1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-    1. Click the name of your cluster and select the **{{ ui-key.yacloud.mdb.maintenance.title_maintenance }}** tab.
+    1. Click the name of the right cluster, then go **Administration** → **{{ ui-key.yacloud.mdb.maintenance.title_maintenance }}**.
 
-    To view maintenance jobs with a specific status, click **{{ ui-key.yacloud.mdb.maintenance.label_task-status }}** above the maintenance list and select the status you want from the drop-down menu. You can also find a maintenance job by its ID or job name using the search field above the list.
+    To view maintenance jobs with a specific status, click **{{ ui-key.yacloud.mdb.maintenance.label_task-status }}** above the list of maintenance jobs and select the status you want from the drop-down menu. You can also find a maintenance job by its ID or job name using the search field above the list.
 
     Click an ID to see how the maintenance job affects cluster availability. Look up **{{ ui-key.yacloud.mdb.maintenance.title_task-details }}** to see how the maintenance job affects users.
 
@@ -162,11 +162,7 @@ For {{ mch-name }}, you can get a list of maintenance jobs in:
         curl \
         --request GET \
         --header "Authorization: Bearer $IAM_TOKEN" \
-        --header "Content-Type: application/json" \
-        --url 'https://{{ api-host-mdb }}/managed-clickhouse/v1/maintenances' \
-        --data '{
-                    "resourceId": "<cluster_ID>"
-                }'
+        --url 'https://{{ api-host-mdb }}/managed-clickhouse/v1/maintenances?resourceId=<cluster_ID>'
         ```
 
         You can get the cluster ID with the [list of clusters in the folder](cluster-list.md#list-clusters).
@@ -260,7 +256,7 @@ For {{ mch-name }}, you can get a list of maintenance jobs in:
 ## Getting maintenance-related cluster logs {#maintenance-logs}
 
 1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-1. Click the name of your cluster and select the **{{ ui-key.yacloud.mdb.maintenance.title_maintenance }}** tab.
+1. Click the name of the right cluster, then go **Administration** → **{{ ui-key.yacloud.mdb.maintenance.title_maintenance }}**.
 1. Click the ID of the maintenance job you need.
 1. Click **{{ ui-key.yacloud.mdb.maintenance.label_task-logs }}**.
 
@@ -275,7 +271,7 @@ Maintenance jobs with the **{{ ui-key.yacloud.mdb.maintenance.label_task-status-
     To reschedule maintenance for a new date and time:
 
     1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-    1. Click the name of your cluster and select the **{{ ui-key.yacloud.mdb.maintenance.title_maintenance }}** tab.
+    1. Click the name of the right cluster, then go **Administration** → **{{ ui-key.yacloud.mdb.maintenance.title_maintenance }}**.
     1. Click ![image](../../_assets/console-icons/ellipsis.svg) next to the maintenance job with the **{{ ui-key.yacloud.mdb.maintenance.label_task-status-planned }}** status.
     1. In the drop-down menu, select ![image](../../_assets/console-icons/arrow-uturn-cw-right.svg) **{{ ui-key.yacloud.mdb.maintenance.action_change-task-time }}**.
     1. In the window that opens:
@@ -340,7 +336,7 @@ Maintenance jobs with the **{{ ui-key.yacloud.mdb.maintenance.label_task-status-
             Where:
 
             * `<cluster_ID>`: Cluster ID which you can get with the [list of clusters in the folder](cluster-list.md#list-clusters).
-            * `rescheduleType`: Rescheduling type. Its possible values are:
+            * `rescheduleType`: Rescheduling type. The possible values are as follows:
 
               * `NEXT_AVAILABLE_WINDOW`: Postpone maintenance until the next available window.
               * `SPECIFIC_TIME`: Reschedule maintenance to a specific date and time.
@@ -366,7 +362,7 @@ Maintenance jobs with the **{{ ui-key.yacloud.mdb.maintenance.label_task-status-
             Where:
 
             * `<maintenance_job_ID>`: Maintenance job ID you can get with the [list of maintenance jobs](#list-maintenance) in your cloud, folder, or cluster.
-            * `rescheduleType`: Rescheduling type. Its possible values are:
+            * `rescheduleType`: Rescheduling type. The possible values are as follows:
 
               * `NEXT_AVAILABLE_WINDOW`: Postpone maintenance until the next available window.
               * `SPECIFIC_TIME`: Reschedule maintenance to a specific date and time.
@@ -408,7 +404,7 @@ Maintenance jobs with the **{{ ui-key.yacloud.mdb.maintenance.label_task-status-
             Where:
 
             * `cluster_id`: Cluster ID which you can get with the [list of clusters in the folder](cluster-list.md#list-clusters).
-            * `reschedule_type`: Rescheduling type. Its possible values are:
+            * `reschedule_type`: Rescheduling type. The possible values are as follows:
 
               * `NEXT_AVAILABLE_WINDOW`: Postpone maintenance until the next available window.
               * `SPECIFIC_TIME`: Reschedule maintenance to a specific date and time.
@@ -438,7 +434,7 @@ Maintenance jobs with the **{{ ui-key.yacloud.mdb.maintenance.label_task-status-
             Where:
 
             * `maintenance_id`: Maintenance job ID you can get with the [list of maintenance jobs](#list-maintenance) in your cloud, folder, or cluster.
-            * `reschedule_type`: Rescheduling type. Its possible values are:
+            * `reschedule_type`: Rescheduling type. The possible values are as follows:
 
               * `NEXT_AVAILABLE_WINDOW`: Postpone maintenance until the next available window.
               * `SPECIFIC_TIME`: Reschedule maintenance to a specific date and time.
@@ -462,8 +458,8 @@ If necessary, you can run a maintenance job with the **{{ ui-key.yacloud.mdb.mai
     To run a scheduled cluster maintenance job immediately:
 
     1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-    1. Click the name of your cluster and select the **{{ ui-key.yacloud.mdb.maintenance.title_maintenance }}** tab.
-    1. Click ![image](../../_assets/console-icons/ellipsis.svg) next to the maintenance job you need.
+    1. Click the name of the right cluster, then go **Administration** → **{{ ui-key.yacloud.mdb.maintenance.title_maintenance }}**.
+    1. Click ![image](../../_assets/console-icons/ellipsis.svg) next to the maintenance job.
     1. In the drop-down menu, select ![image](../../_assets/console-icons/triangle-right.svg) **{{ ui-key.yacloud.mdb.maintenance.action_exec-task-now }}**.
 
 - CLI {#cli}
@@ -592,7 +588,7 @@ By default, maintenance can be scheduled for any time. You can choose a specific
 - Management console {#console}
 
     1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-    1. Click the name of your cluster and select the **{{ ui-key.yacloud.mdb.maintenance.title_maintenance }}** tab.
+    1. Click the name of the right cluster, then go **Administration** → **{{ ui-key.yacloud.mdb.maintenance.title_maintenance }}**.
     1. Click ![image](../../_assets/console-icons/calendar.svg) **{{ ui-key.yacloud.mdb.maintenance.action_maintenance-window-setup }}**.
     1. In the window that opens:
         * To allow maintenance at any time, select **{{ ui-key.yacloud.mdb.forms.value_maintenance-type-anytime }}**, which is also the default option.

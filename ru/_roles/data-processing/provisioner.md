@@ -44,16 +44,16 @@
 * просматривать список групп безопасности и информацию о них, а также использовать группы безопасности;
 * просматривать информацию о [NAT-шлюзах](../../vpc/concepts/gateways.md) и подключать их к таблицам маршрутизации;
 * просматривать информацию об использованных IP-адресах в подсетях;
-* просматривать информацию о [метриках](../../monium/concepts/data-model.md#metric) {{ monitoring-name }} и их [метках](../../monium/concepts/data-model.md#label), а также выгружать метрики;
-* просматривать список [дашбордов](../../monium/concepts/visualization/dashboard.md) и [виджетов](../../monium/concepts/visualization/widget.md) {{ monitoring-name }}, а также информацию о них;
-* просматривать историю [уведомлений](../../monium/concepts/alerting/notification-channel.md) {{ monitoring-name }};
-* просматривать информацию о [лог-группах](../../logging/migration-to-monium.md);
+* просматривать информацию о [метриках](../../monium/concepts/data-model.md#metric) {{ monium-name }} и их [метках](../../monium/concepts/data-model.md#label), а также выгружать метрики;
+* просматривать список [дашбордов](../../monium/concepts/visualization/dashboard.md) и [виджетов](../../monium/concepts/visualization/widget.md) {{ monium-name }}, а также информацию о них;
+* просматривать историю [уведомлений](../../monium/concepts/alerting/notification-channel.md) {{ monium-name }};
+* просматривать информацию о лог-группах;
 * просматривать информацию о приемниках логов;
 * просматривать информацию о назначенных правах доступа к ресурсам сервиса {{ cloud-logging-name }};
 * просматривать информацию о выгрузках логов;
 * просматривать в консоли управления информацию об объеме потребления ресурсов и [квот](../../compute/concepts/limits.md#compute-quotas) {{ compute-name }}, о [лимитах дисков](../../compute/concepts/limits.md#compute-limits-disks);
 * просматривать информацию о квотах сервисов [{{ dns-name }}](../../dns/concepts/limits.md#cloud-dns-quotas), 
-[{{ vpc-name }}](../../vpc/concepts/limits.md#vpc-quotas), и [{{ monitoring-name }}](../../monium/concepts/limits.md#default-quotas);
+[{{ vpc-name }}](../../vpc/concepts/limits.md#vpc-quotas) и [{{ monium-name }}](../../monium/concepts/limits.md#default-quotas);
 * просматривать списки операций с ресурсами сервиса {{ compute-name }} и информацию об операциях, а также отменять выполнение этих операций;
 * просматривать информацию об операциях с ресурсами сервиса {{ vpc-name }};
 * просматривать список [зон доступности](../../overview/concepts/geo-scope.md), информацию о них и о назначенных правах доступа к ним;

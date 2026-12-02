@@ -16,7 +16,7 @@ You can arrange several [shards](../concepts/sharding.md) of a {{ CH }} cluster 
 
   1. In the [management console]({{ link-console-main }}), select the folder containing the cluster.
   1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-  1. Click the name of your cluster and select the **{{ ui-key.yacloud.clickhouse.cluster.switch_shard-groups }}** tab.
+  1. Click the name of the cluster you need, and then go to **Cluster** → **{{ ui-key.yacloud.clickhouse.cluster.switch_shard-groups }}**.
 
 - CLI {#cli}
 
@@ -89,7 +89,7 @@ You can arrange several [shards](../concepts/sharding.md) of a {{ CH }} cluster 
 
   1. In the [management console]({{ link-console-main }}), select the folder containing the cluster.
   1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-  1. Click the name of your cluster and select the **{{ ui-key.yacloud.clickhouse.cluster.switch_shard-groups }}** tab.
+  1. Click the name of the cluster you need, and then go to **Cluster** → **{{ ui-key.yacloud.clickhouse.cluster.switch_shard-groups }}**.
   1. Select the shard group to view detailed information.
 
 - CLI {#cli}
@@ -165,7 +165,7 @@ You can arrange several [shards](../concepts/sharding.md) of a {{ CH }} cluster 
 
   1. In the [management console]({{ link-console-main }}), select the folder containing the cluster.
   1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-  1. Click the name of your cluster and select the **{{ ui-key.yacloud.clickhouse.cluster.switch_shard-groups }}** tab.
+  1. Click the name of the cluster you need, and then go to **Cluster** → **{{ ui-key.yacloud.clickhouse.cluster.switch_shard-groups }}**.
   1. Click **{{ ui-key.yacloud.mdb.shard-groups.button_add-group }}** in the top-right corner of the page.
   1. Enter a name for the shard group.
 
@@ -182,13 +182,13 @@ You can arrange several [shards](../concepts/sharding.md) of a {{ CH }} cluster 
       1. Specify the [shard weight](../concepts/sharding.md#shard-weight). The default value is `100`.
       1. Under **{{ ui-key.yacloud.mdb.shard-groups.field_external-shard-replicas }}**, configure the external shard replica settings:
 
-          * In the **{{ ui-key.yacloud.mdb.shard-groups.field_external-shard-replica-host }}** field, specify the host FQDN or IP address.
+          * In the **{{ ui-key.yacloud.mdb.shard-groups.field_external-shard-replica-host }}** field, specify the host's FQDN or IP address.
 
             Learn how to get a host FQDN in [this guide](connect/fqdn.md#get-fqdn).
 
           * In the **{{ ui-key.yacloud.mdb.shard-groups.field_external-shard-replica-port }}** field, specify the {{ CH }} connection port.
           * Enable **{{ ui-key.yacloud.mdb.shard-groups.field_external-shard-replica-secure }}** to use SSL/TLS encryption when connecting to the host.
-          * In the **{{ ui-key.yacloud.mdb.shard-groups.field_external-shard-replica-user }}** and **{{ ui-key.yacloud.mdb.shard-groups.field_external-shard-replica-password }}** fields, specify the username and password for accessing the {{ CH }} database.
+          * In the **{{ ui-key.yacloud.mdb.shard-groups.field_external-shard-replica-user }}** and **{{ ui-key.yacloud.mdb.shard-groups.field_external-shard-replica-password }}** fields, specify the username and password for access to the {{ CH }} database.
           * In the **{{ ui-key.yacloud.mdb.shard-groups.field_external-shard-replica-priority }}** field, specify the host priority.
 
             The host priority is used to balance connections to the shard. The default value is `0`. A lower value assigns a higher priority when selecting a host for shard connections.
@@ -350,14 +350,14 @@ You can arrange several [shards](../concepts/sharding.md) of a {{ CH }} cluster 
                  "shardNames": [
                    "<shard_1>", "<shard_2>", ... "<shard_N>"
                  ],
-                 "externalShards" [
+                 "externalShards": [
                    {
                      "name": "<external_shard_1>",
                      "weight": <shard_weight_when_writing_data>,
                      "replicas": [
                        {
                          "host": "<host_FQDN>",
-                         "port": "<port>",
+                         "port": <port>,
                          "secure": <use_SSL_connection>,
                          "user": "<username>",
                          "password": "<password>",
@@ -436,7 +436,7 @@ You can arrange several [shards](../concepts/sharding.md) of a {{ CH }} cluster 
                "shard_names": [
                  "<shard_1>", "<shard_2>", ... "<shard_N>"
                ],
-               "external_shards" [
+               "external_shards": [
                  {
                    "name": "<external_shard_1>",
                    "weight": <shard_weight_when_writing_data>,
@@ -511,12 +511,12 @@ You can arrange several [shards](../concepts/sharding.md) of a {{ CH }} cluster 
 
   1. In the [management console]({{ link-console-main }}), select the folder containing the cluster.
   1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-  1. Click the name of your cluster and select the **{{ ui-key.yacloud.clickhouse.cluster.switch_shard-groups }}** tab.
+  1. Click the name of the cluster you need, and then go to **Cluster** → **{{ ui-key.yacloud.clickhouse.cluster.switch_shard-groups }}**.
   1. Click ![image](../../_assets/console-icons/ellipsis.svg) next to the shard group in question and select **{{ ui-key.yacloud.common.edit }}**.
   1. In the **{{ ui-key.yacloud.mdb.shard-groups.field_shard-names }}** field, select the shards to include in the group.
   1. Under **{{ ui-key.yacloud.mdb.shard-groups.section_external-shards }}**:
 
-      * Update the settings of the shard in question:
+      * Edit the shard that needs to be edited:
 
           * External shard name.
 
@@ -529,10 +529,10 @@ You can arrange several [shards](../concepts/sharding.md) of a {{ CH }} cluster 
               
               Learn how to get a host FQDN in [this guide](connect/fqdn.md#get-fqdn).
 
-            * Port for connecting to {{ CH }}.
+            * Port for connection to {{ CH }}.
             * Secure connection.
 
-              If **{{ ui-key.yacloud.mdb.shard-groups.field_external-shard-replica-secure }}** is enabled, SSL/TLS encryption is used when connecting to the host.
+              If **{{ ui-key.yacloud.mdb.shard-groups.field_external-shard-replica-secure }}** is enabled, SSL/TLS encryption is used for connection to the host.
 
             * Username and password for access to the {{ CH }} database.
             * Host priority.
@@ -571,7 +571,7 @@ You can arrange several [shards](../concepts/sharding.md) of a {{ CH }} cluster 
   Where:
 
   * `--cluster-name`: Cluster name you can request with the [list of clusters in the folder](cluster-list.md#list-clusters).  
-  * `--name`: Name of the shard group being updated. You can get it with the [list of shard groups in the cluster](#list-shard-groups).
+  * `--name`: Name of the edited shard group, which you can get with the [list of shard groups in the cluster](#list-shard-groups).
   * `--description`: New description for the shard group.
   * `--shards`: New list of cluster shard names. The new list will override the current one, so make sure it includes all the required shards.
 
@@ -701,14 +701,14 @@ You can arrange several [shards](../concepts/sharding.md) of a {{ CH }} cluster 
                  "shardNames": [
                    "<shard_1>", "<shard_2>", ... "<shard_N>"
                  ],
-                 "externalShards" [
+                 "externalShards": [
                    {
                      "name": "<external_shard_1>",
                      "weight": <shard_weight_when_writing_data>,
                      "replicas": [
                        {
                          "host": "<host_FQDN>",
-                         "port": "<port>",
+                         "port": <port>,
                          "secure": <use_SSL_connection>,
                          "user": "<username>",
                          "password": "<password>",
@@ -791,7 +791,7 @@ You can arrange several [shards](../concepts/sharding.md) of a {{ CH }} cluster 
              "shard_names": [
                "<shard_1>", "<shard_2>", ... "<shard_N>"
              ],
-             "external_shards" [
+             "external_shards": [
                {
                  "name": "<external_shard_1>",
                  "weight": <shard_weight_when_writing_data>,
@@ -867,7 +867,7 @@ Tables created on the deleted group remain but become unusable: any attempts to 
 
   1. In the [management console]({{ link-console-main }}), select the folder containing the cluster.
   1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-  1. Click the name of your cluster and select the **{{ ui-key.yacloud.clickhouse.cluster.switch_shard-groups }}** tab.
+  1. Click the name of the cluster you need, and then go to **Cluster** → **{{ ui-key.yacloud.clickhouse.cluster.switch_shard-groups }}**.
   1. Click ![image](../../_assets/console-icons/ellipsis.svg) next to the shard group in question and select **{{ ui-key.yacloud.common.delete }}**.
 
 - CLI {#cli}

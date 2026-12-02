@@ -17,7 +17,6 @@ alternate:
 * [{#T}](migration-from-nlb-to-alb/index.md)
 * [Терминирование TLS-соединений](tls-termination/index.md)
 * [Передача логов с виртуальной машины в {{ cloud-logging-full-name }}](vm-fluent-bit-logging.md)
-* [Запись логов балансировщика в {{ PG }}](logging.md)
 * [Безопасное хранение паролей для {{ GL }} CI в виде секретов {{ lockbox-full-name }}](gitlab-lockbox-integration.md)
 * [{#T}](static-key-in-lockbox/index.md)
 * [{#T}](sa-oslogin-ansible.md)
@@ -109,7 +108,9 @@ alternate:
     * [{#T}](./single-sign-on/loop/oidc-loop.md)
 * [{{ mgl-name }}](./single-sign-on/saml-managed-gitlab.md)
 * [{{ mos-name }}](./single-sign-on/saml-opensearch.md)
-* [MWS](./single-sign-on/oidc-mws.md)
+* MWS
+    * [OpenID Connect](./single-sign-on/oidc-mws.md)
+    * [SAML](./single-sign-on/saml-mws.md)
 * OpenCode Console
     * [SAML](./single-sign-on/opencode/saml-opencode.md)
     * [OpenID Connect](./single-sign-on/opencode/oidc-opencode.md)

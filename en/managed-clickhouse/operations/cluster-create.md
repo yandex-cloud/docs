@@ -55,11 +55,15 @@ For more information about assigning roles, see [this {{ iam-full-name }} guide]
   1. In the [management console]({{ link-console-main }}), select the folder where you want to create your database cluster.
   1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
   1. Click **{{ ui-key.yacloud.mdb.clusters.button_create }}**.
-  1. Enter a cluster name in the **{{ ui-key.yacloud.mdb.forms.base_field_name }}** field. The cluster name must be unique within the folder.
-  1. Select the environment where you want to create your cluster (you cannot change the environment once the cluster is created):
-      * `PRODUCTION`: For stable versions of your applications.
-      * `PRESTABLE`: For testing purposes. The prestable environment is similar to the production environment and likewise covered by an SLA, but it is the first to get new features, improvements, and bug fixes. In the prestable environment, you can test new versions for compatibility with your application.
-  1. Select the [{{ CH }} version](../concepts/update-policy.md) the {{ mch-name }} cluster will use from the **{{ ui-key.yacloud.mdb.forms.base_field_version }}** drop-down list. For most clusters, we recommend selecting the latest LTS version.
+  1. Select the cluster configuration.
+  1. Under **{{ ui-key.yacloud.mdb.forms.section_base }}**:
+
+      1. Enter a name for the cluster in the **{{ ui-key.yacloud.mdb.forms.base_field_name }}** field. The cluster name must be unique within the folder.
+      1. Optionally, enter a description for the cluster.
+      1. Select the environment where you want to create your cluster (you cannot change the environment once the cluster is created):
+          * `PRODUCTION`: For stable versions of your applications.
+          * `PRESTABLE`: For testing purposes. The prestable environment is similar to the production environment and likewise covered by an SLA, but it is the first to get new features, improvements, and bug fixes. In the prestable environment, you can test new versions for compatibility with your application.
+      1. Select the [{{ CH }} version](../concepts/update-policy.md) the {{ mch-name }} cluster will use from the **{{ ui-key.yacloud.mdb.forms.base_field_version }}** drop-down list. For most clusters, we recommend selecting the latest LTS version.
 
   1. Under **{{ ui-key.yacloud.mdb.forms.new_section_resource }}**:
 
@@ -75,9 +79,9 @@ For more information about assigning roles, see [this {{ iam-full-name }} guide]
 
       * Optionally, configure [automatic increase of storage size](../concepts/storage.md#autoscaling) for {{ CH }}:
 
-        {% include [disk-size-autoscaling-console](../../_includes/mdb/mch/disk-size-autoscaling-console.md) %}
+          {% include [disk-size-autoscaling-console](../../_includes/mdb/mch/disk-size-autoscaling-console.md) %}
 
-        The automatic storage size increase settings for {{ CH }} apply to all existing shards. If you add a new shard, it will use the settings of the oldest shard.
+          The automatic storage size increase settings for {{ CH }} apply to all existing shards. If you add a new shard, it will use the settings of the oldest shard.
 
   
   1. Under **{{ ui-key.yacloud.mdb.forms.section_network-settings }}**, select the cloud network to host your cluster and security groups for cluster network traffic. You may need to additionally [set up security groups](connect/index.md#configuring-security-groups) to be able connect to the cluster.
@@ -87,7 +91,7 @@ For more information about assigning roles, see [this {{ iam-full-name }} guide]
 
       * Enable **{{ ui-key.yacloud.clickhouse.cluster.field_cluster-sharding }}** to create a cluster with multiple [shards](../concepts/sharding.md) from the outset. You can add shards either when creating or updating a cluster.
 
-      * Set up shards created together with the cluster. To change a shard's settings, click ![pencil](../../_assets/console-icons/pencil.svg) next to its number:
+      * Set up shards created together with the cluster. To edit the shard settings, click the ![pencil](../../_assets/console-icons/pencil.svg) icon in the line with its number:
 
           * **{{ ui-key.yacloud.mdb.forms.base_field_shard-name }}** and its **{{ ui-key.yacloud.mdb.forms.base_field_shard-weight }}**.
 
@@ -103,27 +107,31 @@ For more information about assigning roles, see [this {{ iam-full-name }} guide]
 
       To add shards to a cluster, click **{{ ui-key.yacloud.clickhouse.cluster.add_shard-btn }}**.
 
+      To delete a shard, click the ![xmark](../../_assets/console-icons/xmark.svg) icon in the line with its number:
+
   1. Under **{{ ui-key.yacloud.mdb.forms.section_host }}**:
 
-      * Set up database hosts created together with the cluster. To change the host settings, click ![pencil](../../_assets/console-icons/pencil.svg) next to the host number:
+      * Set up database hosts created together with the cluster. To edit the host settings, click the ![pencil](../../_assets/console-icons/pencil.svg) icon in the line with its number:
 
-        * **{{ ui-key.yacloud.mdb.cluster.hosts.host_column_zone }}**: Select the [availability zone](../../overview/concepts/geo-scope.md).
+          * **{{ ui-key.yacloud.mdb.cluster.hosts.host_column_zone }}**: Select the [availability zone](../../overview/concepts/geo-scope.md).
 
-        
-        * **{{ ui-key.yacloud.mdb.hosts.dialog.field_subnetworks }}**: Specify a [subnet](../../vpc/concepts/network.md#subnet) in the selected availability zone.
+          
+          * **{{ ui-key.yacloud.mdb.hosts.dialog.field_subnetworks }}**: Specify a [subnet](../../vpc/concepts/network.md#subnet) in the selected availability zone.
 
-        * **{{ ui-key.yacloud.mdb.hosts.dialog.field_public_ip }}**: Allow [access](connect/index.md) to the host from the internet.
+          * **{{ ui-key.yacloud.mdb.hosts.dialog.field_public_ip }}**: Allow [access](connect/index.md) to the host from the internet.
 
 
-        * If cluster [sharding](../concepts/sharding.md) is enabled, select a shard.
+          * If cluster [sharding](../concepts/sharding.md) is enabled, select a shard.
 
-        To add hosts to your cluster, click **{{ ui-key.yacloud.mdb.forms.button_add-host }}**.
+          To add hosts to your cluster, click **{{ ui-key.yacloud.mdb.forms.button_add-host }}**.
+
+          To delete a host, click the ![xmark](../../_assets/console-icons/xmark.svg) icon in the line with its number:
 
       * Select a [coordination service](../concepts/coordination-system.md): **{{ ui-key.yacloud.clickhouse.cluster.value_coordination-service-separated-clickhouse-keeper }}** or **{{ ui-key.yacloud.clickhouse.cluster.value_coordination-service-embedded-clickhouse-keeper }}**.
 
       In a production environment, only **{{ ui-key.yacloud.clickhouse.cluster.value_coordination-service-separated-clickhouse-keeper }}** is supported for clusters with two or more hosts. This ensures [high availability](../concepts/high-availability.md) of the cluster. In a prestable environment, a cluster with **{{ ui-key.yacloud.clickhouse.cluster.value_coordination-service-embedded-clickhouse-keeper }}** may contain one, three, or more hosts.
 
-        {% include [ClickHouse Keeper can't turn off](../../_includes/mdb/mch/note-ck-no-turn-off.md) %}
+      {% include [ClickHouse Keeper can't turn off](../../_includes/mdb/mch/note-ck-no-turn-off.md) %}
 
   1. If **{{ ui-key.yacloud.clickhouse.cluster.value_coordination-service-separated-clickhouse-keeper }}** is selected, configure the following settings:
 
@@ -131,61 +139,61 @@ For more information about assigning roles, see [this {{ iam-full-name }} guide]
       * Under **{{ ui-key.yacloud.clickhouse.cluster.section_clickhouse-keeper-disk }}**, select the [disk type](../concepts/storage.md) and storage size. Optionally, configure [automatic increase of storage size](../concepts/storage.md#autoscaling) for {{ CK }}.
       * Under **{{ ui-key.yacloud.clickhouse.cluster.section_clickhouse-keeper-hosts }}**, change the settings of the automatically added {{ CK }} hosts as appropriate.
 
-        To change the host settings, click ![pencil](../../_assets/console-icons/pencil.svg) next to the host and specify the following:
+          To edit the host settings, click the ![pencil](../../_assets/console-icons/pencil.svg) icon in its line.
 
-        * **{{ ui-key.yacloud.mdb.cluster.hosts.host_column_zone }}**: Select the [availability zone](../../overview/concepts/geo-scope.md).
+          * **{{ ui-key.yacloud.mdb.cluster.hosts.host_column_zone }}**: Select the [availability zone](../../overview/concepts/geo-scope.md).
 
-        
-        * **{{ ui-key.yacloud.mdb.hosts.dialog.field_subnetworks }}**: Select the [subnet](../../vpc/concepts/network.md#subnet) in the selected availability zone.
+          
+          * **{{ ui-key.yacloud.mdb.hosts.dialog.field_subnetworks }}**: Select the [subnet](../../vpc/concepts/network.md#subnet) in the selected availability zone.
 
 
   1. Under **{{ ui-key.yacloud.mdb.forms.section_settings }}**:
 
       * If you want to manage cluster users via SQL, select **{{ ui-key.yacloud.mdb.forms.database_field_sql-user-management }}** from the drop-down list in the **{{ ui-key.yacloud.common.enabled }}** field and enter the `admin` password. This disables user management through other interfaces.
 
-        Otherwise, select **{{ ui-key.yacloud.common.disabled }}**.
+          Otherwise, select **{{ ui-key.yacloud.common.disabled }}**.
 
 
       * If you want to manage databases via SQL, select **{{ ui-key.yacloud.common.enabled }}** from the drop-down list in the **{{ ui-key.yacloud.mdb.forms.database_field_sql-database-management }}** field. This disables database management through other interfaces. This field is inactive if user management via SQL is disabled.
 
-        Otherwise, select **{{ ui-key.yacloud.common.disabled }}**.
+          Otherwise, select **{{ ui-key.yacloud.common.disabled }}**.
 
-        {% include [SQL-management-can't-be-switched-off](../../_includes/mdb/mch/note-sql-db-and-users-create-cluster.md) %}
+          {% include [SQL-management-can't-be-switched-off](../../_includes/mdb/mch/note-sql-db-and-users-create-cluster.md) %}
 
       * Specify a username.
 
-        {% include [user-name-limits](../../_includes/mdb/mch/note-info-user-name-and-pass-limits.md) %}
+          {% include [user-name-limits](../../_includes/mdb/mch/note-info-user-name-and-pass-limits.md) %}
 
       
       * Specify a user password:
 
-        * **{{ ui-key.yacloud.component.password-input.label_button-enter-manually }}**: Select this option to set your own password. It must be from 8 to 128 characters long.
+          * **{{ ui-key.yacloud.component.password-input.label_button-enter-manually }}**: Select this option to set your own password. It must be from 8 to 128 characters long.
 
-        * **{{ ui-key.yacloud.component.password-input.label_button-generate }}**: Select this option to generate a password using {{ connection-manager-name }}.
+          * **{{ ui-key.yacloud.component.password-input.label_button-generate }}**: Select this option to generate a password using {{ connection-manager-name }}.
 
-        To view the password after creating a cluster, select the **{{ ui-key.yacloud.clickhouse.cluster.switch_users }}** tab and click **{{ ui-key.yacloud.mdb.cluster.users.label_go-to-password }}** for the relevant user. This will open the page of the {{ lockbox-name }} secret containing the password. To view passwords, you need the `lockbox.payloadViewer` role.
+          To view the password, after you create a cluster, navigate to **{{ ui-key.yacloud.clickhouse.cluster.switch_users }}** and click **{{ ui-key.yacloud.mdb.cluster.users.label_go-to-password }}** for the relevant user. This will open the page of the {{ lockbox-name }} secret containing the password. To view passwords, you need the `lockbox.payloadViewer` role.
 
 
       * Specify a database name. The database name may include Latin letters, numbers, and underscores. It may be up to 63 characters long. You cannot create a database named `default`.
 
       * Select the database engine:
 
-        * `Atomic`, the default option, supports the non-blocking `DROP TABLE` and `RENAME TABLE` operations and atomic `EXCHANGE TABLES` operations.
-        * `Replicated` supports table metadata replication across all database replicas. The set of tables and their schemas will be the same for all replicas.
+          * `Atomic`, the default option, supports the non-blocking `DROP TABLE` and `RENAME TABLE` operations and atomic `EXCHANGE TABLES` operations.
+          * `Replicated` supports table metadata replication across all database replicas. The set of tables and their schemas will be the same for all replicas.
 
-          It is only available in [replicated](../concepts/replication.md) clusters.
+              It is only available in [replicated](../concepts/replication.md) clusters.
 
-        You can only set the engine when creating a database and cannot change it later.
+          You can only set the engine when creating a database and cannot change it later.
 
       * If necessary, turn on and set up a [hybrid storage](../concepts/storage.md#hybrid-storage-features) for the cluster:
 
-        {% include [hybrid-storage-settings-console](../../_includes/mdb/mch/hybrid-storage-settings-console.md) %}
+          {% include [hybrid-storage-settings-console](../../_includes/mdb/mch/hybrid-storage-settings-console.md) %}
 
-        {% include [Hybrid Storage cannot be switched off](../../_includes/mdb/mch/hybrid-storage-cannot-be-switched-off.md) %}
+          {% include [Hybrid Storage cannot be switched off](../../_includes/mdb/mch/hybrid-storage-cannot-be-switched-off.md) %}
 
       * If necessary, configure [database settings](../concepts/settings-list.md#server-level-settings). You can do it later.
 
-        Using the {{ yandex-cloud }} interfaces, you can manage a limited number of settings. Using SQL queries, you can [specify the {{ CH }} settings at the query level](change-query-level-settings.md).
+          Using the {{ yandex-cloud }} interfaces, you can manage a limited number of settings. Using SQL queries, you can [specify the {{ CH }} settings at the query level](change-query-level-settings.md).
 
   1. Specify the cluster service settings, if required:
 
@@ -294,7 +302,7 @@ For more information about assigning roles, see [this {{ iam-full-name }} guide]
           --user name=<username>,generate-password=true
         ```
 
-        To view the password, select your cluster in the [management console]({{ link-console-main }}), navigate to the **{{ ui-key.yacloud.clickhouse.cluster.switch_users }}** tab, and click **{{ ui-key.yacloud.mdb.cluster.users.label_go-to-password }}** for the relevant user. This will open the page of the {{ lockbox-name }} secret containing the password. To view passwords, you need the `lockbox.payloadViewer` role.
+        To view the password, select the new cluster in the [management console]({{ link-console-main }}), navigate to **{{ ui-key.yacloud.clickhouse.cluster.switch_users }}**, and click **{{ ui-key.yacloud.mdb.cluster.users.label_go-to-password }}** for the relevant user. This will open the page of the {{ lockbox-name }} secret containing the password. To view passwords, you need the `lockbox.payloadViewer` role.
 
         {% endnote %}
 
@@ -552,7 +560,7 @@ For more information about assigning roles, see [this {{ iam-full-name }} guide]
 
        Where:
 
-       * `embedded-keeper`: Use of the built-in {{ CK }} [coordination service](../concepts/coordination-system.md), `true` or `false`.
+       * `embedded_keeper`: Use of the built-in {{ CK }} [coordination service](../concepts/coordination-system.md), `true` or `false`.
 
           In a production environment, the built-in coordination service is not supported for a cluster with two or more hosts. In a prestable environment, a cluster with the built-in coordination service may contain one, three, or more hosts.
 
@@ -586,9 +594,9 @@ For more information about assigning roles, see [this {{ iam-full-name }} guide]
           
           {% note info %}
 
-          You can also generate a password using {{ connection-manager-name }}. To do this, specify `generate_password = true` instead of `"password" = "<user_password>"`.
+          You can also generate a password using {{ connection-manager-name }}. Do it by specifying `generate_password = true` instead of `"password" = "<user_password>"`.
 
-          To view the password, select your cluster in the [management console]({{ link-console-main }}), navigate to the **{{ ui-key.yacloud.clickhouse.cluster.switch_users }}** tab, and click **{{ ui-key.yacloud.mdb.cluster.users.label_go-to-password }}** for the relevant user. This will open the page of the {{ lockbox-name }} secret containing the password. To view passwords, you need the `lockbox.payloadViewer` role.
+          To view the password, select the new cluster in the [management console]({{ link-console-main }}), navigate to **{{ ui-key.yacloud.clickhouse.cluster.switch_users }}**, and click **{{ ui-key.yacloud.mdb.cluster.users.label_go-to-password }}** for the relevant user. This will open the page of the {{ lockbox-name }} secret containing the password. To view passwords, you need the `lockbox.payloadViewer` role.
 
           {% endnote %}
 
@@ -1115,7 +1123,7 @@ For more information about assigning roles, see [this {{ iam-full-name }} guide]
             * `database_specs`: Database settings as an array of elements, one per database. Each element has the following structure:
 
                 * `name`: Database name.
-                * `engine`: Database engine. Its possible values are:
+                * `engine`: Database engine. The possible values are as follows:
 
                   {% include [database-engine-api](../../_includes/mdb/mch/database-engine-api.md) %}
 
@@ -1228,7 +1236,7 @@ For more information about assigning roles, see [this {{ iam-full-name }} guide]
 
         * Enable **{{ ui-key.yacloud.clickhouse.cluster.field_cluster-sharding }}** to create a cluster with multiple [shards](../concepts/sharding.md) from the outset. You can also add shards after you create a cluster.
 
-        * Set up shards created together with the cluster. To change a shard's settings, click ![pencil](../../_assets/console-icons/pencil.svg) next to its number:
+        * Set up shards created together with the cluster. To edit the shard settings, click the ![pencil](../../_assets/console-icons/pencil.svg) icon in the line with its number:
 
             * **{{ ui-key.yacloud.mdb.forms.base_field_shard-name }}** and its **{{ ui-key.yacloud.mdb.forms.base_field_shard-weight }}**.
 
@@ -1246,7 +1254,7 @@ For more information about assigning roles, see [this {{ iam-full-name }} guide]
 
   1. Under **{{ ui-key.yacloud.mdb.forms.section_host }}**:
 
-      * Set up database hosts created together with the cluster. To change the host settings, click ![pencil](../../_assets/console-icons/pencil.svg) next to the host number:
+      * Set up database hosts created together with the cluster. To edit the host settings, click the ![pencil](../../_assets/console-icons/pencil.svg) icon in the line with its number:
 
         * **{{ ui-key.yacloud.mdb.cluster.hosts.host_column_zone }}**: Select the [availability zone](../../overview/concepts/geo-scope.md).
 
@@ -1267,7 +1275,7 @@ For more information about assigning roles, see [this {{ iam-full-name }} guide]
 
   1. Under **{{ ui-key.yacloud.mdb.forms.section_zookeeper-hosts }}**, change the settings of the automatically added {{ ZK }} hosts as appropriate.
 
-      To change the host settings, click ![pencil](../../_assets/console-icons/pencil.svg) next to the host and specify the following:
+      To edit the host settings, click the ![pencil](../../_assets/console-icons/pencil.svg) icon in its line.
 
       * **{{ ui-key.yacloud.mdb.cluster.hosts.host_column_zone }}**: Select the [availability zone](../../overview/concepts/geo-scope.md).
 
@@ -1299,7 +1307,7 @@ For more information about assigning roles, see [this {{ iam-full-name }} guide]
 
         * **{{ ui-key.yacloud.component.password-input.label_button-generate }}**: Select this option to generate a password using {{ connection-manager-name }}.
 
-        To view the password after creating a cluster, select the **{{ ui-key.yacloud.clickhouse.cluster.switch_users }}** tab and click **{{ ui-key.yacloud.mdb.cluster.users.label_go-to-password }}** for the relevant user. This will open the page of the {{ lockbox-name }} secret containing the password. To view passwords, you need the `lockbox.payloadViewer` role.
+        To view the password, after you create a cluster, navigate to **{{ ui-key.yacloud.clickhouse.cluster.switch_users }}** and click **{{ ui-key.yacloud.mdb.cluster.users.label_go-to-password }}** for the relevant user. This will open the page of the {{ lockbox-name }} secret containing the password. To view passwords, you need the `lockbox.payloadViewer` role.
 
 
       * Specify a database name. The database name may include Latin letters, numbers, and underscores. It may be up to 63 characters long. You cannot create a database named `default`.
@@ -1424,7 +1432,7 @@ For more information about assigning roles, see [this {{ iam-full-name }} guide]
           --user name=<username>,generate-password=true
         ```
 
-        To view the password, select your cluster in the [management console]({{ link-console-main }}), navigate to the **{{ ui-key.yacloud.clickhouse.cluster.switch_users }}** tab, and click **{{ ui-key.yacloud.mdb.cluster.users.label_go-to-password }}** for the relevant user. This will open the page of the {{ lockbox-name }} secret containing the password. To view passwords, you need the `lockbox.payloadViewer` role.
+        To view the password, select the new cluster in the [management console]({{ link-console-main }}), navigate to **{{ ui-key.yacloud.clickhouse.cluster.switch_users }}**, and click **{{ ui-key.yacloud.mdb.cluster.users.label_go-to-password }}** for the relevant user. This will open the page of the {{ lockbox-name }} secret containing the password. To view passwords, you need the `lockbox.payloadViewer` role.
 
         {% endnote %}
 
@@ -1713,9 +1721,9 @@ For more information about assigning roles, see [this {{ iam-full-name }} guide]
           
           {% note info %}
 
-          You can also generate a password using {{ connection-manager-name }}. To do this, specify `generate_password = true` instead of `"password" = "<user_password>"`.
+          You can also generate a password using {{ connection-manager-name }}. Do it by specifying `generate_password = true` instead of `"password" = "<user_password>"`.
 
-          To view the password, select your cluster in the [management console]({{ link-console-main }}), navigate to the **{{ ui-key.yacloud.clickhouse.cluster.switch_users }}** tab, and click **{{ ui-key.yacloud.mdb.cluster.users.label_go-to-password }}** for the relevant user. This will open the page of the {{ lockbox-name }} secret containing the password. To view passwords, you need the `lockbox.payloadViewer` role.
+          To view the password, select the new cluster in the [management console]({{ link-console-main }}), navigate to **{{ ui-key.yacloud.clickhouse.cluster.switch_users }}**, and click **{{ ui-key.yacloud.mdb.cluster.users.label_go-to-password }}** for the relevant user. This will open the page of the {{ lockbox-name }} secret containing the password. To view passwords, you need the `lockbox.payloadViewer` role.
 
           {% endnote %}
 
@@ -2271,7 +2279,7 @@ For more information about assigning roles, see [this {{ iam-full-name }} guide]
             * `database_specs`: Database settings as an array of elements, one per database. Each element has the following structure:
 
                 * `name`: Database name.
-                * `engine`: Database engine. Its possible values are:
+                * `engine`: Database engine. The possible values are as follows:
 
                   {% include [database-engine-api](../../_includes/mdb/mch/database-engine-api.md) %}
 

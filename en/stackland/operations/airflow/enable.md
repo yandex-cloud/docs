@@ -11,6 +11,8 @@ alternate:
 
 By default, [{{ maf-name }}](../../concepts/components/airflow.md) is disabled. To create {{ AF }} clusters, the installation administrator must enable this component using the `ManagedAirflowConfig main` resource.
 
+In the standard console configuration, disabling or enabling this component is unavailable. Use the CLI to complete the preliminary steps, after which users will be able to create clusters in the management console.
+
 ## Using the CLI {#enable}
 
 1. Enable [{{ mpg-name }}](../../concepts/components/postgresql.md) and wait for the component to get ready:

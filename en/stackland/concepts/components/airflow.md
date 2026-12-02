@@ -11,6 +11,8 @@ alternate:
 
 *{{ maf-name }}* allows you to create {{ AF }} clusters within {{ stackland-name }} namespaces, upload DAG files, and execute scheduled tasks. The cluster and its settings are described in the `AirflowCluster` resource.
 
+In the {{ stackland-name }} management console, you can create and configure a cluster, view its status, pause and delete a cluster. To work with DAGs, executions, and task logs, [open the {{ AF }} web interface](../../operations/airflow/connect-ui.md).
+
 You can create multiple independent clusters within each namespace. To execute tasks, you use `KubernetesExecutor`: each task is run in a separate pod.
 
 ## Cluster composition {#architecture}
@@ -110,11 +112,11 @@ For troubleshooting, also check `status.conditions`, which indicates the stage, 
 ## Limitations {#limits}
 
 * Only {{ AF }} version 3.x from `AirflowImageCatalog airflow` is supported; the current release brings version `3.1.8`.
-* The {{ stackland-name }} management console does not provide a separate form for `AirflowCluster`; configuring is done via `kubectl` and YAML manifests.
+* The management console form supports updates only to a newer version from the installation catalog. If the form does not support the cluster configuration, use the **YAML** tab or the CLI.
 * The DAG source and the key parameters of the object storage do not change after creation.
 * Connecting a custom metadata database and configuring pod placement via `AirflowCluster` are not supported.
 * The local copy of the DAG files from S3 gets `1Gi` allocated for it; the components and tasks that use it reside on the same node.
-* The existing administrator's new password may not be applied automatically after the Secret is changed. Test logging in with the new password; optionally, use [this access recovery guide](../../operations/airflow/troubleshooting.md#admin-password).
+* After you change the administrator password, wait for the account to be set up, then perform a test login with the new password; use [this access recovery guide](../../operations/airflow/troubleshooting.md#admin-password) if you need to.
 * Local task logs are not preserved when pods are recreated.
 * Historical metadata older than 90 days is deleted during the weekly cleanup.
 * The `Ready` state does not mean the Git repository or S3 storage is available. After you create the cluster, check that the DAG files have appeared in the web interface and the tasks are being executing.
@@ -126,6 +128,12 @@ For troubleshooting, also check `status.conditions`, which indicates the stage, 
 * [Updating {{ AF }} cluster settings](../../operations/airflow/edit-cluster.md).
 * [Getting {{ AF }} administrator credentials](../../operations/airflow/get-admin-credentials.md).
 * [Opening the {{ AF }} web UI](../../operations/airflow/connect-ui.md).
+* [Uploading DAG files to {{ AF }}](../../operations/airflow/upload-dags.md).
+* [Running DAG in {{ AF }}](../../operations/airflow/run-dag.md).
+* [Viewing the results and {{ AF }} task logs](../../operations/airflow/view-logs.md).
+* [Setting up Connections in {{ AF }}](../../operations/airflow/manage-connections.md).
+* [Setting up Variables in {{ AF }}](../../operations/airflow/manage-variables.md).
+* [Saving and restoring Connections and Variables in {{ AF }}](../../operations/airflow/export-settings.md).
 * [Pausing or resuming an {{ AF }} cluster](../../operations/airflow/pause-resume.md).
 * [Deleting an {{ AF }} cluster](../../operations/airflow/delete-cluster.md).
 * [Troubleshooting {{ AF }}](../../operations/airflow/troubleshooting.md).

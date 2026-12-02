@@ -1,55 +1,56 @@
 
 
-To set up data transfers from [Amazon RDS for {{ PG }}](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_PostgreSQL.html) to {{ mpg-name }} databases using {{ data-transfer-name }}:
+To set up data transfer from [Amazon RDS for {{ PG }}](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_PostgreSQL.html) to a {{ mpg-name }} database using {{ data-transfer-name }}:
 
+1. [Get your cloud ready](#before-you-begin).
 1. [Prepare your test data](#prepare-data).
 1. [Prepare and activate the transfer](#prepare-transfer).
 1. [Test the transfer](#verify-transfer).
 
 If you no longer need the resources you created, [delete them](#clear-out).
 
-Data transfers are supported for {{ PG }} starting with version 9.4. Make sure the {{ PG }} version in {{ mpg-name }} is not older than the {{ PG }} version in Amazon RDS.
+Data transfers are supported for {{ PG }} version 9.4 and later. The {{ PG }} version in the {{ mpg-name }} cluster must be equal to or higher than the {{ PG }} version in the Amazon RDS instance.
 
 {% note info %}
 
-Use of Amazon services is not part of the [{{ yandex-cloud }} Terms of Use]({{ link-cloud-terms-of-use }}) and is governed by a separate arrangement between the client and Amazon. Yandex is not responsible for the relationship between Amazon and the client arising in connection with the client's use of Amazon products or services.
+Use of Amazon services is not covered by the [{{ yandex-cloud }} Terms of Use]({{ link-cloud-terms-of-use }}) and is governed by a separate agreement between the client and Amazon. Yandex is not responsible for the relationship between Amazon and the client arising in connection with the client's use of Amazon products or services.
 
 {% endnote %}
 
+## Get your cloud ready {#before-you-begin}
 
-## Required paid resources {#paid-resources}
 
-* {{ mpg-name }} cluster: computing resources allocated to hosts along with storage and backup capacity (see [{{ mpg-name }} pricing](../../../managed-postgresql/pricing.md)).
+### Required paid resources {#paid-resources}
+
+* {{ mpg-name }} cluster: host computing resources, storage and backup size (see [{{ mpg-name }} pricing](../../../managed-postgresql/pricing.md)).
 * Public IP addresses if public access is enabled for cluster hosts (see [{{ vpc-name }} pricing](../../../vpc/pricing.md)).
 * Each transfer: use of computing resources and the number of transferred data rows (see [{{ data-transfer-name }} pricing](../../../data-transfer/pricing.md)).
 * NAT gateway: hourly use of the gateway and its outgoing traffic (see [{{ vpc-name }} pricing](../../../vpc/pricing.md#nat-gateways)).
 
 
-## Getting started {#before-you-begin}
-
-Set up your infrastructure:
+### Set up your infrastructure {#deploy}
 
 {% list tabs group=instructions %}
 
 - Manually {#manual}
 
-    1. If you do not have an AWS account, [create](https://aws.amazon.com) one.
-    1. In Amazon RDS, [create a group of parameters](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithDBInstanceParamGroups.html) and set its `rds.logical_replication` parameter to `1`. You can leave the other parameters at their defaults.
+    1. If you do not have an AWS account, [create](https://aws.amazon.com/resources/create-account/) one.
+    1. In Amazon RDS, [create a parameter group](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithDBInstanceParamGroups.html) and set the `rds.logical_replication` parameter to `1`. You can leave the other parameters at their defaults.
     1. [Create an instance of Amazon RDS for {{ PG }}](https://aws.amazon.com/ru/getting-started/hands-on/create-connect-postgresql-db/) (source cluster).
 
         When creating an instance, configure it as required:
 
         * Enable public access for the instance.
-        * In the instance's security group, add a rule which allows incoming TCP traffic from any IP address to the {{ PG }} instance port (`5432` by default).
+        * In the instance's security group, add a rule that allows incoming TCP traffic from any IP address to the {{ PG }} instance port (`5432` by default).
         * Assign the instance the parameter group you created earlier.
 
         {% note info %}
 
-        If you changed the parameter group of the created instance, restart the instance for the changes to take effect. While restarting, the instance will be unavailable.
+        If you changed the parameter group of an existing instance, restart it for the changes to take effect. While restarting, the instance will be unavailable.
 
         {% endnote %}
 
-    1. [Create a {{ mpg-name }} target cluster](../../../managed-postgresql/operations/cluster-create.md#create-cluster) in any suitable configuration with publicly available hosts and the following settings:
+    1. [Create a {{ mpg-name }} target cluster](../../../managed-postgresql/operations/cluster-create.md#create-cluster) using any suitable configuration with publicly accessible hosts. Specify the following settings:
 
         * **{{ ui-key.yacloud.mdb.forms.database_field_name }}**: `mpg_db`.
         * **{{ ui-key.yacloud.mdb.forms.database_field_user-login }}**: `mpg_user`.
@@ -57,8 +58,8 @@ Set up your infrastructure:
 
         {% include [public-access](../../../_includes/mdb/note-public-access.md) %}
 
-    1. Make sure that the {{ mpg-name }} cluster's security group has been [set up correctly](../../../managed-postgresql/operations/connect/index.md#configuring-security-groups) and allows connecting to the cluster from the internet.
-    1. Set up an egress [NAT gateway](../../../vpc/operations/create-nat-gateway.md) for the subnet that hosts the target cluster.
+    1. Make sure that the {{ mpg-name }} cluster's security group has been [properly configured](../../../managed-postgresql/operations/connect/index.md#configuring-security-groups) and allows connections to the cluster from the internet.
+    1. Set up a [NAT gateway](../../../vpc/operations/create-nat-gateway.md) for the subnet that hosts the target cluster to ensure the cluster has access to the internet.
     1. [Download an AWS certificate](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.SSL.html#UsingWithRDS.SSL.RegionCertificates) for the region where the Amazon RDS for {{ PG }} instance resides.
 
 - {{ TF }} {#tf}
@@ -67,7 +68,7 @@ Set up your infrastructure:
     1. {% include [terraform-authentication](../../../_includes/mdb/terraform/authentication.md) %}
 
     1. Set up the [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-configure.html). The AWS provider for {{ TF }} uses the AWS CLI configuration to access the service.
-    1. [Configure the {{ TF }} provider](../../../tutorials/infrastructure-management/terraform-quickstart.md#configure-provider). There is no need to create a provider configuration file manually, you can [download](https://github.com/yandex-cloud-examples/yc-terraform-provider-settings/blob/main/provider.tf) and save it to a separate working directory.
+    1. [Configure the {{ TF }} provider](../../../tutorials/infrastructure-management/terraform-quickstart.md#configure-provider). Instead of manually creating the provider configuration file, you can [download it](https://github.com/yandex-cloud-examples/yc-terraform-provider-settings/blob/main/provider.tf). Save it to a separate working directory.
     1. Edit the `provider.tf` file:
 
         * [Specify the parameter values](../../../tutorials/infrastructure-management/terraform-quickstart.md#configure-provider) for the `yandex` provider. If you have not added the authentication credentials to environment variables, specify them in the configuration file.
@@ -91,11 +92,11 @@ Set up your infrastructure:
             }
             ```
 
-    1. Download the [rds-pg-mpg.tf](https://github.com/yandex-cloud-examples/yc-data-transfer-postgresql-from-aws-rds/blob/main/rds-pg-mpg.tf) configuration file to the same working directory.
+    1. Download the [rds-pg-mpg.tf](https://github.com/yandex-cloud-examples/yc-data-transfer-postgresql-from-aws-rds/blob/main/rds-pg-mpg.tf) configuration file to your current working directory.
 
         This file describes:
 
-        * Infrastructure required for the Amazon RDS for {{ PG }} instance to run:
+        * Infrastructure required for the Amazon RDS for {{ PG }} instance:
 
             * Subnet group
             * Security group rule
@@ -104,7 +105,7 @@ Set up your infrastructure:
             The instance will use the default network, subnets, and security group.
 
         * Amazon RDS for {{ PG }} instance (source cluster).
-        * Infrastructure required for the {{ mpg-name }} target cluster to run:
+        * Infrastructure required for the {{ mpg-name }} target cluster:
 
             * [Network](../../../vpc/concepts/network.md#network) and [subnet](../../../vpc/concepts/network.md#subnet)
             * Egress [NAT gateway](../../../vpc/operations/create-nat-gateway.md) for the cluster
@@ -122,20 +123,12 @@ Set up your infrastructure:
         * Path to the previously downloaded AWS certificate.
         * Amazon RDS for {{ PG }} and {{ mpg-name }} user passwords.
 
-    1. Run the `terraform init` command in the directory with the configuration file. This command initializes the provider specified in the configuration files and enables you to use its resources and data sources.
-    1. Validate your {{ TF }} configuration files using this command:
+    1. Run the `terraform init` command in the directory with the configuration file. This command initializes the providers specified in the configuration file, making their resources and data sources available for use.
+    1. Create the resources:
 
-        ```bash
-        terraform validate
-        ```
+       {% include [terraform-validate-plan-apply](../../../_tutorials/_tutorials_includes/terraform-validate-plan-apply.md) %}
 
-        {{ TF }} will display any configuration errors detected in your files.
-
-    1. Create the required infrastructure:
-
-        {% include [terraform-apply](../../../_includes/mdb/terraform/apply.md) %}
-
-        {% include [explore-resources](../../../_includes/mdb/terraform/explore-resources.md) %}
+       {% include [explore-resources](../../../_includes/mdb/terraform/explore-resources.md) %}
 
 {% endlist %}
 
@@ -162,11 +155,11 @@ Set up your infrastructure:
 
     {% note info %}
 
-    It may take up to an hour after creating the instance for a connection to the instance over the internet to be available.
+    It may take up to an hour after the instance is created for an internet connection to become available.
 
     {% endnote %}
 
-1. Populate the database with test data. In this example, we will use a simple table with car sensor information.
+1. Populate the database with test data. In this example, we will use a simple table containing information from car sensors.
 
     Create a table:
 
@@ -199,7 +192,7 @@ Set up your infrastructure:
 
 - Manually {#manual}
 
-    1. [Create a `{{ PG }}`-type source endpoint](../../../data-transfer/operations/endpoint/source/mysql.md) and configure it using the following settings:
+    1. [Create a `{{ PG }}`-type source endpoint](../../../data-transfer/operations/endpoint/source/postgresql.md) and specify the following properties for the connection to the Amazon RDS for {{ PG }} instance:
 
         * **{{ ui-key.yc-data-transfer.data-transfer.console.form.common.console.form.common.Connection.connection_type.title }}**: `{{ ui-key.yc-data-transfer.data-transfer.console.form.postgres.console.form.postgres.PostgresConnectionType.on_premise.title }}`.
         * **{{ ui-key.yc-data-transfer.data-transfer.console.form.postgres.console.form.postgres.OnPremisePostgres.host.title }}**: Host URL.
@@ -209,22 +202,22 @@ Set up your infrastructure:
         * **{{ ui-key.yc-data-transfer.data-transfer.console.form.common.console.form.common.Connection.user.title }}**: `postgres`.
         * **{{ ui-key.yc-data-transfer.data-transfer.console.form.common.console.form.common.Connection.password.title }}**: `<user_password>`.
 
-    1. [Create a `{{ PG }}` target endpoint](../../../data-transfer/operations/endpoint/target/postgresql.md) with these cluster connection settings:
+    1. [Create a `{{ PG }}`-type target endpoint](../../../data-transfer/operations/endpoint/target/postgresql.md) with the following target cluster connection settings:
 
         * **{{ ui-key.yc-data-transfer.data-transfer.console.form.common.console.form.common.Connection.connection_type.title }}**: `{{ ui-key.yc-data-transfer.data-transfer.console.form.postgres.console.form.postgres.PostgresConnectionType.mdb_cluster_id.title }}`.
-        * **{{ ui-key.yc-data-transfer.data-transfer.console.form.postgres.console.form.postgres.PostgresConnectionType.mdb_cluster_id.title }}**: `<target_cluster_name>` from the drop-down list.
+        * **{{ ui-key.yc-data-transfer.data-transfer.console.form.postgres.console.form.postgres.PostgresConnectionType.mdb_cluster_id.title }}**: `<{{ PG }}_target_cluster_name>` from the drop-down list.
         * **{{ ui-key.yc-data-transfer.data-transfer.console.form.common.console.form.common.Connection.database.title }}**: `mpg_db`.
         * **{{ ui-key.yc-data-transfer.data-transfer.console.form.common.console.form.common.Connection.user.title }}**: `mpg_user`.
         * **{{ ui-key.yc-data-transfer.data-transfer.console.form.common.console.form.common.Connection.password.title }}**: `<user_password>`.
 
-    1. [Create a transfer](../../../data-transfer/operations/transfer.md#create) of the **_{{ ui-key.yc-data-transfer.data-transfer.console.form.transfer.console.form.transfer.TransferType.snapshot_and_increment.title }}_**-type that will use the endpoints you created.
+    1. [Create](../../../data-transfer/operations/transfer.md#create) a **_{{ ui-key.yc-data-transfer.data-transfer.console.form.transfer.console.form.transfer.TransferType.snapshot_and_increment.title }}_**-type transfer and configure it to use the previously created endpoints.
     1. [Activate the transfer](../../../data-transfer/operations/transfer.md#activate) and wait for its status to change to **{{ ui-key.yacloud.data-transfer.label_connector-status-RUNNING }}**.
 
 - {{ TF }} {#tf}
 
-    1. In the `rds-pg-mpg.tf` file, set `transfer_enabled` to `1`.
+    1. In `rds-pg-mpg.tf`, set `transfer_enabled` to `1`.
 
-    1. Validate your {{ TF }} configuration files using this command:
+    1. Validate your {{ TF }} configuration using this command:
 
         ```bash
         terraform validate
@@ -236,7 +229,7 @@ Set up your infrastructure:
 
         {% include [terraform-apply](../../../_includes/mdb/terraform/apply.md) %}
 
-    1. The transfer will be activated automatically. Wait for its status to change to **{{ ui-key.yacloud.data-transfer.label_connector-status-RUNNING }}**.
+    1. The transfer will be activated automatically in 5 to 10 minutes. Wait for its status to change to **{{ ui-key.yacloud.data-transfer.label_connector-status-RUNNING }}**.
 
 {% endlist %}
 
@@ -246,7 +239,7 @@ Make sure the transfer works correctly by testing copying and replication.
 
 ### Test copying {#verify-copy}
 
-1. [Connect to the {{ mpg-name }} target cluster database](../../../managed-postgresql/operations/connect/index.md).
+1. [Connect to the database in the target {{ mpg-name }} cluster](../../../managed-postgresql/operations/connect/index.md).
 1. Run this query:
 
     ```sql
@@ -277,7 +270,7 @@ Make sure the transfer works correctly by testing copying and replication.
 
 1. Check that the added row appears in the target database:
 
-    1. [Connect to the {{ mpg-name }} target cluster database](../../../managed-postgresql/operations/connect/index.md).
+    1. [Connect to the database in the target {{ mpg-name }} cluster](../../../managed-postgresql/operations/connect/index.md).
     1. Run this query:
 
         ```sql
@@ -290,19 +283,19 @@ Make sure the transfer works correctly by testing copying and replication.
 
     {% endnote %}
 
-## Delete the resources you created {#clear-out}
+## How to delete the resources you created {#clear-out}
 
-{% note info %}
-
-Before deleting any resources, [deactivate the transfer](../../../data-transfer/operations/transfer.md#deactivate).
-
-{% endnote %}
-
-To reduce the consumption of resources, delete those you do not need:
+To stop paying for the resources you created:
 
 {% list tabs group=instructions %}
 
 - Manually {#manual}
+
+    {% note info %}
+
+    Before deleting any resources, [deactivate the transfer](../../../data-transfer/operations/transfer.md#deactivate).
+
+    {% endnote %}
 
     1. [Delete the transfer](../../../data-transfer/operations/transfer.md#delete).
     1. [Delete the endpoints](../../../data-transfer/operations/endpoint/index.md#delete).

@@ -354,14 +354,14 @@ resource "yandex_vpc_subnet" "maintenance" {
   - `role` (*Read-Only*) (String). Host's role (replica|primary), computed by server.
   - `subnet_id` (String). The ID of the subnet, to which the host belongs. The subnet must be a part of the network to which the cluster belongs.
   - `zone` (**Required**)(String). The [availability zone](https://yandex.cloud/docs/overview/concepts/geo-scope) where resource is located. If it is not provided, the default provider zone will be used.
-- `maintenance_window` [Block]. Legacy maintenance policy. Conflicts with maintenance_windows. Weekly hour 1 means 00:00 UTC and hour 24 means 23:00 UTC; the window lasts one hour and permits temporary write unavailability.
+- `maintenance_window` [Block]. Legacy maintenance policy. Conflicts with maintenance_windows. Weekly hour 1 means 00:00 UTC and hour 24 means 23:00 UTC; the window lasts one hour and permits temporary unavailability.
   - `day` (String). Day of the week (in `DDD` format). Allowed values: `MON`, `TUE`, `WED`, `THU`, `FRI`, `SAT`, `SUN`
   - `hour` (Number). Hour of the day in UTC (in `HH` format). Allowed value is between 1 and 24.
   - `type` (**Required**)(String). Type of maintenance window. Can be either `ANYTIME` or `WEEKLY`. A day and hour of window need to be specified with weekly window.
 - `maintenance_windows` [Block]. Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
   - `type` (**Required**)(String). ANYTIME permits maintenance at any time. WEEKLY requires at least one slot.
-  - `slot` [Block]. Non-overlapping weekly slots. At least one slot must allow temporary write unavailability. Slot order is insignificant.
-    - `allow_temporary_unavailability` (Bool). Allow maintenance that may temporarily interrupt writes. Must be true for at least one weekly slot.
+  - `slot` [Block]. Non-overlapping weekly slots. At least one slot must allow temporary unavailability. Slot order is insignificant.
+    - `allow_temporary_unavailability` (Bool). Whether temporary unavailability is allowed during this maintenance slot. Must be true for at least one weekly slot.
     - `day` (**Required**)(String). UTC weekday: MON, TUE, WED, THU, FRI, SAT or SUN.
     - `duration` (**Required**)(String). Duration between 1h and 24h, with minute precision, for example 3h or 90m.
     - `start_time` (**Required**)(String). Start time in UTC, in HH:MM:00 format (minute precision).

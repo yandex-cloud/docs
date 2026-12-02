@@ -122,13 +122,13 @@ items:
                 href: operations/trino/delete-cluster.md
               - name: Creating a catalog
                 href: operations/trino/create-catalog.md
-              - name: Editing catalog settings
+              - name: Updating catalog settings
                 href: operations/trino/edit-catalog.md
               - name: Deleting a folder
                 href: operations/trino/delete-catalog.md
           - name: '{{ yt-name }}'
             items:
-              - name: Activate {{ yt-name }}
+              - name: Enabling {{ yt-name }}
                 href: operations/ytsaurus/enable.md
               - name: Updating cluster settings
                 href: operations/ytsaurus/edit-cluster.md
@@ -144,7 +144,7 @@ items:
         items:
           - name: '{{ maf-name }}'
             items:
-              - name: Activate {{ maf-name }}
+              - name: Enabling {{ maf-name }}
                 href: operations/airflow/enable.md
               - name: Creating a {{ AF }} cluster
                 href: operations/airflow/create-cluster.md
@@ -154,9 +154,21 @@ items:
                 href: operations/airflow/get-admin-credentials.md
               - name: Opening the {{ AF }} web UI
                 href: operations/airflow/connect-ui.md
+              - name: Uploading DAG files to {{ AF }}
+                href: operations/airflow/upload-dags.md
+              - name: Running DAG in {{ AF }}
+                href: operations/airflow/run-dag.md
+              - name: Viewing the results and {{ AF }} job logs
+                href: operations/airflow/view-logs.md
+              - name: Setting up Connections in {{ AF }}
+                href: operations/airflow/manage-connections.md
+              - name: Setting up Variables in {{ AF }}
+                href: operations/airflow/manage-variables.md
+              - name: Saving and restoring connections and variables in {{ AF }}
+                href: operations/airflow/export-settings.md
               - name: Pausing or resuming an {{ AF }} cluster
                 href: operations/airflow/pause-resume.md
-              - name: Deleting a cluster {{ AF }}
+              - name: Deleting an {{ AF }} cluster
                 href: operations/airflow/delete-cluster.md
               - name: Troubleshooting {{ AF }}
                 href: operations/airflow/troubleshooting.md
@@ -272,7 +284,7 @@ items:
             href: operations/disk-storage/change-storage-class.md
       - name: Managing a cluster
         items:
-          - name: Upgrading a cluster
+          - name: Updating a cluster
             href: operations/cluster/upgrade-cluster.md
           - name: Scaling a cluster
             href: operations/cluster/scale-cluster.md
@@ -349,4 +361,39 @@ items:
     href: pricing.md
   - name: Diagnostics and troubleshooting
     href: operations/troubleshooting.md
+  - name: '{{ stackland-name }} admin cookbook'
+    expanded: true
+    items:
+      - name: All guides
+        href: cookbooks/index.md
+      - name: Designing and deploying a {{ stackland-name }} installation
+        items:
+          - name: '{{ stackland-full-name }} architecture and component roles'
+            href: cookbooks/installation/01-architecture-and-components.md
+          - name: Preparing for installation
+            href: cookbooks/installation/02-installation-preparation.md
+          - name: Running the installation
+            href: cookbooks/installation/03-installation-launch.md
+          - name: Component diagnostics
+            href: cookbooks/installation/04-components-diagnostics.md
+          - name: Initial setup
+            href: cookbooks/installation/05-initial-setup.md
+      - name: Onboarding a development team to the installation
+        items:
+          - name: Designing an access model
+            href: cookbooks/dev-team-onboarding/01-access-model-design.md
+          - name: Preparing a project and namespaces for the team
+            href: cookbooks/dev-team-onboarding/02-project-and-namespaces.md
+          - name: Setting up permissions in IAM
+            href: cookbooks/dev-team-onboarding/03-iam-permissions.md
+          - name: Setting up quotas
+            href: cookbooks/dev-team-onboarding/04-quotas.md
+      - name: Policies, security, and operational constraints
+        items:
+          - name: Implementing security policies and configuration audit
+            href: cookbooks/security-policies/01-security-policies-and-audit.md
+      - name: Updates {{ stackland-name }}
+        items:
+          - name: Cluster upgrade
+            href: cookbooks/updates/01-cluster-update.md
 path: en/stackland/toc.yaml

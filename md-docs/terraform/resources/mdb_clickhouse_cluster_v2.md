@@ -874,6 +874,13 @@ If the parameter is set to 0 (default), no hops is allowed.
   - `zone` (**Required**)(String). The [availability zone](../../overview/concepts/geo-scope.md) where resource is located. If it is not provided, the default provider zone will be used.
 - `id` (*Read-Only*) (String). The resource identifier.
 - `labels` (Map Of String). A set of key/value label pairs which assigned to resource.
+- `maintenance_windows` [Block]. Maintenance schedule. Conflicts with maintenance_window. Times are UTC. Omitting both attributes preserves the existing schedule; set ANYTIME explicitly to remove time restrictions.
+  - `slot` [Block]. Unordered weekly slots. Must not overlap, including across the end of the week. At least one slot must permit temporary unavailability.
+    - `allow_temporary_unavailability` (Bool). Whether temporary unavailability is allowed during this maintenance slot. Defaults to false. Must be true for at least one weekly slot.
+    - `day` (**Required**)(String). UTC weekday: MON, TUE, WED, THU, FRI, SAT or SUN.
+    - `duration` (**Required**)(String). Duration from 1h through 24h with minute precision, for example 3h or 90m.
+    - `start_time` (**Required**)(String). UTC start time in HH:MM:00 format, with minute precision.
+  - `type` (**Required**)(String). ANYTIME or WEEKLY. ANYTIME forbids slots; WEEKLY requires at least one.
 - `monitoring` [Block]. Description of monitoring systems relevant to the ClickHouse cluster.
   - `description` (*Read-Only*) (String). Description of the monitoring system.
   - `link` (*Read-Only*) (String). Link to the monitoring system charts for the ClickHouse cluster.
@@ -925,7 +932,7 @@ If the parameter is set to 0 (default), no hops is allowed.
 - `maintenance_window` [Block]. Maintenance window settings.
   - `day` (String). Day of week for maintenance window if window type is weekly. Possible values: `MON`, `TUE`, `WED`, `THU`, `FRI`, `SAT`, `SUN`.
   - `hour` (Number). Hour of day in UTC time zone (1-24) for maintenance window if window type is weekly.
-  - `type` (**Required**)(String). Type of maintenance window. Can be either `ANYTIME` or `WEEKLY`. A day and hour of window need to be specified with weekly window.
+  - `type` (String). Type of maintenance window. Can be either `ANYTIME` or `WEEKLY`. A day and hour of window need to be specified with weekly window.
 - `ml_model` [Block]. A group of machine learning models.
   - `name` (**Required**)(String). The name of the ml model.
   - `type` (**Required**)(String). Type of the model.

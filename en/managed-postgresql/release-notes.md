@@ -117,7 +117,7 @@ Now you can [encrypt storage disks](concepts/storage.md#disk-encryption) with a 
 
 ## April 2025 {#apr-2025}
 
-Added [integration with {{ connection-manager-name }}](operations/update.md#conn-man). Now, a connection in {{ connection-manager-name }} is automatically created for all new clusters.
+Added [integration with {{ connection-manager-name }}](../metadata-hub/quickstart/connection-manager.md#mdb-integration). Now, a connection in {{ connection-manager-name }} is automatically created for all new clusters.
 
 ## March 2025 {#mar-2025}
 

@@ -74,6 +74,7 @@ flowchart BT
     monium.metrics.reader["monium.<br>metrics.<br>readers"] --> monium.telemetry.reader["monium.<br>telemetry.<br>reader"]
     monium.logs.reader["monium.<br>logs.<br>reader"] --> monium.telemetry.reader
     monium.traces.reader["monium.<br>traces.<br>reader"] --> monium.telemetry.reader
+    monium.traces.sensitiveAttributesReader["monium.<br>traces.<br>sensitiveAttributesReader"]
 
     monium.metrics.writer["monium.<br>metrics.<br>writer"] --> monium.telemetry.writer["monium.<br>telemetry.<br>writer"]
     monium.logs.writer["monium.<br>logs.<br>writer"] --> monium.telemetry.writer
@@ -255,6 +256,12 @@ flowchart BT
 #### monium.traces.reader {#monium-traces-reader}
 
 Роль `monium.traces.reader` позволяет просматривать данные [распределенных трассировок](../traces/index.md).
+
+#### monium.traces.sensitiveAttributesReader {#monium-traces-sensitiveattributesreader}
+
+Роль `monium.traces.sensitiveAttributesReader` позволяет просматривать значения [чувствительных атрибутов спанов](../traces/operations/sensitive-attributes.md) и использовать эти атрибуты при поиске [распределенных трассировок](../traces/index.md).
+
+Для поиска и просмотра трейсов дополнительно нужна роль `monium.traces.reader` или другая роль, которая включает ее разрешения.
 
 #### monium.traces.writer {#monium-traces-writer}
 

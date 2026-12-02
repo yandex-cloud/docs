@@ -1,0 +1,1 @@
+An L7 {{ alb-name }} accepts HTTP and HTTPS requests to the application and distributes them across the servers. Learn more about [load balancers](../../application-load-balancer/concepts/application-load-balancer.md).

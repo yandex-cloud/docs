@@ -28,7 +28,7 @@ The cost of resources you need for {{ monium-name }} includes:
 
 - Management console {#console}
 
-  1. Create an [{{ k8s }} cluster](../../managed-kubernetes/quickstart.md).
+  1. Create a [{{ k8s }} cluster](../../managed-kubernetes/quickstart.md).
 
   1. {% include [helm-install](../../_includes/managed-kubernetes/helm-install.md) %}
 
@@ -133,6 +133,8 @@ The cost of resources you need for {{ monium-name }} includes:
                     interval: 10000
                     timeout: 5000
     ```
+
+    {% include [otlp-ipv4-ipv6](../../_includes/monium/otlp-ipv4-ipv6.md) %}
 
 1. Install the demo app to deliver logs, metrics, and traces to {{ monium-name }}:
 

@@ -1,6 +1,8 @@
-Имя метрики пишется в метку `name`.
+Метрики сервиса {{ sf-name }} автоматически передаются в [{{ monium-name }}](../../../monium/metrics/overview.md) — в [проект каталога](*monium-folder-project), в котором находится функция или триггер.
 
-Все метрики сервиса {{ sf-name }} имеют общую метку `service=serverless-functions`.
+{% include [metrics-search-labels](../../monium/metrics-search-labels.md) %}
+
+Значение метки `service` — `serverless-functions`.
 
 ## Метрики гистограммы {#histogram}
 
@@ -98,3 +100,5 @@ mdbproxy | Идентификатор подключения к БД
 --- | ---
 `serverless.mdbproxy.connections_inflight`<br/>`DGAUGE`, штуки | Количество одновременных активных подключений к БД.
 `serverless.mdbproxy.query_execution_time_milliseconds`<br/>`IGAUGE`, штуки/мс | Гистограмма распределения выполнения запросов к БД.<br/>Метка `bin` — бакеты гистограммы.
+
+[*monium-folder-project]: {% include notitle [folder-project](../../../_popups/monium/folder-project.md) %}

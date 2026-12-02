@@ -18,6 +18,7 @@ default:
   alb-name: Application Load Balancer
   alerting-metrics-limit: 1,000
   alerts-name: Alerts
+  alice-ai: Alice AI LLM
   all-mdb:
     max-databases: 1000
   allowed-captcha-request: /tmgrdfrend.*
@@ -2404,13 +2405,28 @@ default:
           add: Add
           create: "Create a\_new organization"
       Quota-manager:
+        action_go_to_support_rF3kf: Go to request
         action_submit_tFxrh: Submit
+        column_desired-value_q4nG5: Requested
+        column_new-value_tW31x: Approved
         column_usage_jynXV: Usage
-        label_history-tab_n8GVs: Request history
-        label_quotas-tab_323nV: Quota list
+        label_quota-empty_vNSZR: Quota not allocated
         label_quotas-with-usage_dWfzm: Services with usage
         label_quotas-without-usage_nAfZB: Services without usage
+        labelStatus_rz1W3: Status
+        request_status_canceled_jgYUT: Closed by user
+        request_status_deleting_qvJ7M: Deleting
+        request_status_pending_sgzW4: Awaiting processing
+        request_status_processed_uh3ua: Processed
+        request_status_processing_6VM8E: Processing
+        status_quota-limit-approved_avgVY: Approved
+        status_quota-limit-canceled_ouNpH: Request closed
+        status_quota-limit-partial-approved_vFYkY: Partially approved
+        status_quota-limit-pending_f94b3: Awaiting processing
+        status_quota-limit-processing_x2Dmo: Processing
+        status_quota-limit-rejected_vNyUA: Rejected
         value_request-status-processing_jiepM: Processing
+        value_status-all_uAiLf: All
         value_usage-status-almost-expired_9NhmR: Almost expired
       revoke-access-dialog:
         action_revoke-all: Revoke all
@@ -2626,6 +2642,10 @@ default:
           edit: Edit
           save: Save
           setup: Edit
+        group-widget:
+          settings:
+            collapsed: Section state
+            repeat: Repeat by
         settings:
           general:
             labels:
@@ -2636,6 +2656,8 @@ default:
         tab:
           service-dashboards: Service dashboards
         widget-placeholder:
+          add-alert: Alert
+          add-escalation-policy: Escalation
           add-graph: Graph
           add-group: Section
           add-text: Text
@@ -2858,6 +2880,7 @@ default:
         select:
           charts-count:
             label: Graphs in row
+        settings: Settings
         settings-select:
           show-legend: Show legend
         tab:
@@ -2865,6 +2888,11 @@ default:
           downsampling: Downsampling
           general: General
           links-key-value: Links
+          links:
+            add-dialog:
+              field:
+                share-timeframe: Share timeframe
+                show-in-new-tab: Open in new tab
           pivot-table: Pivot table
           table: Raw data
           thresholds: Thresholds
@@ -2996,8 +3024,6 @@ default:
         SwitchAccountAside:
           action_switch-account_1aB2c: Change account
       center:
-        navigation:
-          label_quotas: Quotas
         quotas:
           tab_history: Request history
           tab_quotas: List of quotas
@@ -3008,8 +3034,6 @@ default:
           action-generate-new-certificate: Generate new certificate
           table:
             column-active: Active
-        QuotaManager:
-          button_action_request_n3PCx: Request a change
       common:
         apply: Apply
         columns:
@@ -4884,6 +4908,7 @@ default:
           field_cloud-storage-data-cache-max-size: Cache size
           field_cloud-storage-move-factor: Min. share of free space on cluster disks
           field_cluster-sharding: Cluster sharding
+          field_diagnostics-enabled: Statistics collection
           field_shard-resources-type: Configuration
           format-schemas:
             button-action_add-format-schema: Create schema
@@ -5069,6 +5094,7 @@ default:
         confirm: Confirm
         connected_resources: Connected resources
         continue: Continue
+        copy: Copy
         create: Create
         created-at: Date created
         delete: Delete
@@ -5126,6 +5152,7 @@ default:
           select_value_pending: Pending
         operations-key-value: Operations
         overview: Overview
+        performance: Performance
         remove: Delete
         reset: Reset
         resource-acl:
@@ -5199,6 +5226,7 @@ default:
           condition_and: and
           condition_full-trafic: All traffic
           condition_name-authority: Host
+          condition_name-body: HTTP body
           condition_name-cookie: Cookie
           condition_name-header: HTTP header
           condition_name-host: Host
@@ -5580,6 +5608,7 @@ default:
             section_base: General information
             section_coi: Docker container settings
             section_image: Boot disk image
+            section_location: Location
             section_monitoring: Monitoring
             section_network: Network settings
             section_placement: Placement
@@ -5676,6 +5705,9 @@ default:
         label_connections: Connections
         label_create-connection-action: Create connection
         label_dependences: Dependencies
+      containers:
+        WelcomeApp:
+          button_open-console_cdPPo: Open console
       cr:
         image:
           label_last-scan-time: Date of last scan
@@ -6689,6 +6721,8 @@ default:
         SecretsPage:
           button_create-secret: Create secret
         SecretVersionsInputs:
+          button_choose-file: Select file
+          value_payload-entry-value-type-file: File
           value_payload-entry-value-type-text: Text
         SecretVersionsList:
           button_add-pair: Add key/value
@@ -6710,6 +6744,7 @@ default:
         label_filter-levels: Level
         label_filter-query: Query
         label_group: Group
+        label_groups: Groups
         label_loggroup: Log group
         label_minlevel: Min. logging level
         label_title: Logging
@@ -6772,10 +6807,34 @@ default:
         entities:
           ClusterPreset:
             label_section_1nfw1: Cluster configuration
+            title_custom-config_msdZ4: Advanced configuration
+          DatabaseName:
+            label_title_k7mN2: Database name
+          DiskAutoscaling:
+            label_max-disk-size_Dl2pS: Maximum storage size
+          Environment:
+            label_title_mK9nQ: Environment
+          Name:
+            label_title_sF4Tc: Cluster name
+          Network:
+            label_title_sF4Tc: Network
+          Password:
+            label_connman-option_bF3yT: Generate
+            label_title_pQ7mK: Password
+            label_user-option_vJ6nD: Enter manually
+          Preset:
+            label_title_x7hK2: Computing cluster resources
           Subnetwork:
             label_title_c4P8n: Subnet
+          UserName:
+            label_title_7mNp4: User name
           Zone:
             label_title_qQ3Vg: Availability zone
+        label_common-section-title_54GvX: ''
+        label_database-section-title_e6jDp: Database settings
+        label_disk-autoscaling-section-title_4Dmtk: Increase storage size
+        label_network-section-title_skKcG: Network settings
+        label_resource-section-title_rMryC: Cluster resources
       mdb:
         AuthMethodColumn:
           value_iam_boWet: IAM
@@ -7219,6 +7278,12 @@ default:
         hosts:
           dialog:
             button_choose: Save
+        new:
+          entities:
+            AssignPublicIp:
+              label_title_83mKk: Public access
+            Hosts:
+              label_title_K2JG5: Hosts
         switch_list: Clusters
         switch_operations: Operations
       opensearch:
@@ -7294,9 +7359,11 @@ default:
         section_tracking-options: Statistics collection settings
       postgresql:
         cluster:
+          additional-field-managed-repack: Data repack
           additional-field-pooling_mode: Pooling mode
           switch_backup-policies: Backup policies
           switch_backups: Backups
+          switch_data-repack: Data repack
           switch_databases: Databases
           switch_datalens: DataLens
           switch_diagnostics: Performance diagnostics
@@ -7308,6 +7375,17 @@ default:
         databases:
           dialog:
             button_submit: Configure
+        DataRepack:
+          DataRepackPageContent:
+            title_active-repacks_hjUWj: Active repacks
+            title_recomendations_vRLWf: Recommendations
+          RunningRepacks:
+            action_goto-logs_5Ng11: View logs
+          StartRepackFormDialog:
+            action_cancel_4wAmZ: Cancel
+            action_start-repack_tnJdP: Start repack
+          TopBloatObjects:
+            action_start-repack_7ccLM: Start repack
         hosts:
           dialog:
             button_choose: Save
@@ -7743,8 +7821,6 @@ default:
             thresholdLabelBefore: Activation threshold
           LoggingSection:
             allowPercentageTitle_3334: How many logs with the ALLOW verdict should not be recorded
-            allowTitle_g6CLe: ALLOW
-            denyAndCaptchaTitle_tCthP: DENY and CAPTCHA
             loggingEnable_6eK2x: Write logs
             outputTitle_tw1oT: Send logs to
             requestsSectionTitle_jMc7W: Log requests with verdict
@@ -8306,6 +8382,7 @@ default:
         constants:
           menu_delete: Delete
           menu_edit: Edit
+          menu_table-group: Table
         database:
           switch_browse: Navigation
         databases:

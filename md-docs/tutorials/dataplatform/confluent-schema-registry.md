@@ -44,7 +44,7 @@
 
     1. [Создайте топик](../../managed-kafka/operations/cluster-topics.md#create-topic) с именем `messages` для обмена сообщениями между производителем и потребителем.
     1. [Создайте пользователя](../../managed-kafka/operations/cluster-accounts.md#create-account) с именем `user` и [выдайте ему права](../../managed-kafka/operations/cluster-accounts.md#grant-permission) на топик `messages`:
-        * `ACCESS_ROLE_CONSUMER`,
+        * `ACCESS_ROLE_CONSUMER`;
         * `ACCESS_ROLE_PRODUCER`.
 
 
@@ -76,7 +76,7 @@
     {% endnote %}
 
 1. [Создайте пользователя](../../managed-kafka/operations/cluster-accounts.md#create-account) с именем `registry` и [выдайте ему права](../../managed-kafka/operations/cluster-accounts.md#grant-permission) на топик `_schemas`:
-    * `ACCESS_ROLE_CONSUMER`,
+    * `ACCESS_ROLE_CONSUMER`;
     * `ACCESS_ROLE_PRODUCER`.
 
     От имени этого пользователя Confluent Schema Registry будет работать со служебным топиком `_schemas`.

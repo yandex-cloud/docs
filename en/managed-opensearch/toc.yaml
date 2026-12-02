@@ -31,6 +31,9 @@ items:
             href: operations/cluster-stop.md
           - name: Managing backups
             href: operations/cluster-backups.md
+          - name: Recovery from a backup
+            href: operations/cluster-outbound-backups.md
+            hidden: true
           - name: Managing cluster access
             href: operations/cluster-access.md
           - name: Configuring access to Object Storage

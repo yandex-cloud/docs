@@ -33,7 +33,7 @@ You cannot directly change the [Max server memory usage]({{ ch.docs }}{{ lang }}
 
    1. In the [management console]({{ link-console-main }}), select the folder containing the cluster.
    1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-   1. Select your cluster and click **{{ ui-key.yacloud.mdb.clusters.button_action-edit }}** in the top panel.
+   1. Select the cluster and click ![pencil](../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.mdb.clusters.button_action-edit }}** in the top panel.
    1. Under **{{ ui-key.yacloud.mdb.forms.section_settings }}**, click **{{ ui-key.yacloud.mdb.forms.button_configure-settings }}**.
    1. Specify the [{{ CH }} settings](../concepts/settings-list.md#server-level-settings).
    1. Click **{{ ui-key.yacloud.mdb.forms.button_edit }}**.
@@ -96,7 +96,7 @@ You cannot directly change the [Max server memory usage]({{ ch.docs }}{{ lang }}
               ...
             }
 
-            rabbit_mq = {
+            rabbitmq = {
               # Settings for getting data from {{ RMQ }}
               username = "<username>"
               password = "<password>"
@@ -205,10 +205,10 @@ You cannot directly change the [Max server memory usage]({{ ch.docs }}{{ lang }}
                 "cluster_id": "<cluster_ID>",
                 "update_mask": {
                    "paths": [
-                      "configSpec.clickhouse.config.<setting_1>",
-                      "configSpec.clickhouse.config.<setting_2>",
+                      "config_spec.clickhouse.config.<setting_1>",
+                      "config_spec.clickhouse.config.<setting_2>",
                       ...
-                      "configSpec.clickhouse.config.<setting_N>"
+                      "config_spec.clickhouse.config.<setting_N>"
                    ]
                 },
                 "config_spec": {

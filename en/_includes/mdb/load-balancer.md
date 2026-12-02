@@ -4,7 +4,7 @@ We do not recommend creating a [{{ network-load-balancer-short-name }}](../../ne
 
 {% endnote %}
 
-When the load balancer is enabled, it remains possible to connect directly to the database via the [host FQDN]({{ balancer.fqdn-ref }}), bypassing the load balancer.
+For {{ websql-name }}, connecting through an internal load balancer is not supported in the management console. Use a direct connection to the database via the [host FQDN]({{ balancer.fqdn-ref }}): it remains available when the load balancer is enabled.
 
 A separate proxy service based on [{{ balancer.proxy.name }}]({{ balancer.proxy.ref }}) is used to analyze the state and load of hosts. The proxy service is deployed on each host the following functions:
 

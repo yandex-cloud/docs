@@ -103,8 +103,6 @@ items:
             href: security/tls-termination/terraform.md
       - name: Передача логов с виртуальной машины в {{ cloud-logging-name }}
         href: security/vm-fluent-bit-logging.md
-      - name: Запись логов балансировщика в {{ PG }}
-        href: security/logging.md
       - name: >-
           Безопасное хранение паролей для {{ GL }} CI в виде секретов {{
           lockbox-name }}
@@ -281,7 +279,11 @@ items:
           - name: '{{ mos-name }}'
             href: security/single-sign-on/saml-opensearch.md
           - name: MWS
-            href: security/single-sign-on/oidc-mws.md
+            items:
+              - name: OpenID Connect
+                href: security/single-sign-on/oidc-mws.md
+              - name: SAML
+                href: security/single-sign-on/saml-mws.md
           - name: NetBird
             href: security/single-sign-on/oidc-netbird.md
           - name: OpenCode Console
@@ -1806,8 +1808,6 @@ items:
             href: serverless/data-ingestion.md
           - name: Хранение журналов работы приложения
             href: serverless/log-ingestion.md
-          - name: Запись логов балансировщика в {{ PG }}
-            href: serverless/logging.md
           - name: >-
               Загрузка данных из {{ yandex-direct }} в витрину {{ mch-full-name
               }} с использованием {{ sf-full-name }}, {{ objstorage-full-name }}

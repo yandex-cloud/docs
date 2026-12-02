@@ -21,6 +21,8 @@
 * Отправка СМС и телефонные звонки.
 * Вычисление алертов.
 
+При [экспорте метрик в формате Prometheus](operations/metric/prometheusExport.md) тарифицируется количество выгруженных значений метрик. Чтобы уменьшить его, используйте параметр `selectors` метода [prometheusMetrics](api-ref/MetricsData/prometheusMetrics.md).
+
 Запись значений метрик ресурсов Yandex Cloud, чтение метрик через Prometheus Remote API, чтение логов и трейсов не тарифицируются.
 
 Особенности тарификации:

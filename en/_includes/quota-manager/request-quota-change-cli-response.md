@@ -1,4 +1,4 @@
-```bash
+```text
 id: atdogfioseaq********
 resource:
   id: b1gia87mbaom********
@@ -12,6 +12,6 @@ quota_limits:
   - quota_id: storage.buckets.count
     desired_limit: 30
     status: REJECTED
-    message: quota value you are requesting is equal to that already in use
+    message: Quota value you are requesting equals the value that is already being used.
 created_by: ajegtlf2q28a********
 ```

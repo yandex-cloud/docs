@@ -161,7 +161,6 @@ alternate:
 * [{#T}](../tutorials/alb-ingress-controller.md)
 * [{#T}](../tutorials/application-load-balancer-website/console.md)
 * [{#T}](../tutorials/custom-health-checks.md)
-* [{#T}](../tutorials/logging.md)
 * [{#T}](../tutorials/alb-ingress-controller-log-options.md)
 
 #### Полезные ссылки {#see-also}

@@ -37,8 +37,6 @@ The full list of possible host configurations on each platform is provided below
 
 {% include [disk-flavor-dependencies](../../_includes/mdb/disk-flavor-dependencies.md) %}
 
-For example, `{{ region-id }}-d` does not support local SSD storage if using Intel Cascade Lake.
-
 {% include [instance-types-code](../../_includes/mdb/instance-types-code-c3-b3.md) %}
 
 

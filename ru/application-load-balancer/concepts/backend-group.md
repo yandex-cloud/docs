@@ -173,7 +173,6 @@ alternate:
 * [{#T}](../tutorials/migration-from-nlb-to-alb/nlb-with-target-resource-group-vm/index.md)
 * [{#T}](../tutorials/cdn-storage-integration/index.md)
 * [{#T}](../tutorials/blue-green-canary-deployment.md)
-* [{#T}](../tutorials/logging.md)
 
 #### Полезные ссылки {#see-also}
 

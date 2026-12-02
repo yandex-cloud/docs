@@ -10,7 +10,7 @@ alternate:
 
 # Restoring data from a `ch-backup`
 
-If you have a {{ mch-name }} cluster's backup export, you can recover the data on your {{ CH }} server. For that, you will require the [ch-backup](https://github.com/yandex/ch-backup) utility and access to S3-compatible storage with backups.
+If you have the {{ mch-name }} cluster's backup dump, you can restore the data on your {{ CH }} server. For that, you will require the [ch-backup](https://github.com/yandex/ch-backup) utility and access to S3-compatible storage with backups.
 
 ## Transmitted data {#data}
 
@@ -19,7 +19,7 @@ If you have a {{ mch-name }} cluster's backup export, you can recover the data o
 || Backup folder | Subfolders, each of which matches one backup and has its name. Inside are the following files: `backup_light_struct.json` with open metadata and `backup_struct.json` with encrypted full metadata, `metadata/` folders with database and table schemas, `data/` with table data chunks, and `access_control/` with users and roles. ||
 |#
 
-Backups are deduplicated: if a data chunk has not changed, a new backup references it in one of the previous backups. To recover, save the entire export, including the previous backups which the selected one references.
+Backups are deduplicated: if a data chunk has not changed, a new backup references it in one of the previous backups. To restore, save the entire dump, including the previous backups which the selected one references.
 
 ## Getting started {#before-you-begin}
 
@@ -27,10 +27,10 @@ To complete this guide, you will need the following:
 
 * A server with {{ CH }} of the same version as in the original cluster or higher. You can find out the original cluster's version in the [backup metadata](#inspect-backup). The featured examples of installation commands are for Ubuntu and Debian.
 * Python 3.10 or higher to install `ch-backup`. Run `ch-backup` on the same server as {{ CH }}: the utility writes data chunks directly to the server's data folder.
-* Bucket in S3-compatible storage, e.g., in {{ objstorage-name }} or local MinIO. `ch-backup` only reads backups from S3, and recovery directly from the local folder is not supported.
+* Bucket in S3-compatible storage, e.g., in {{ objstorage-name }} or local MinIO. `ch-backup` only reads backups from S3, and restore directly from the local folder is not supported.
 * Credentials with the permission to read the bucket. If you upload the export into the bucket, you will also require write permissions.
 * Backup encryption key. It differs from a static access key for a bucket.
-* Free disk space with a margin for the recovered data. Look at the `size` value in the `ch-backup list -v` command output at the [access check](#check-access) stage.
+* Free disk space with a margin for the restored data. Look at the `size` value in the `ch-backup list -v` command output at the [access check](#check-access) stage.
 
 To work with metadata, install `jq`:
 
@@ -61,7 +61,7 @@ Result example:
 
 The folder with the backup subfolders is the backup root. In our example, this is `ch_backup/c9qabcdefgh/shard1`. You will need this path when [configuring `ch-backup`](#configure-ch-backup).
 
-If there are multiple roots, e.g., `shard1` and `shard2`, recover each shard individually. For more information, see [Restoring a sharded cluster](#sharded-cluster).
+If there are multiple roots, e.g., `shard1` and `shard2`, restore each shard individually. For more information, see [Restoring a sharded cluster](#sharded-cluster).
 
 If the export is already in the bucket, find out the backup root based on the object structure in the bucket. Download the `backup_light_struct.json` file of the selected backup to check its contents.
 
@@ -82,7 +82,7 @@ Check the fields:
 
 * `state`: Should have the `created` value. A different value means that the backup is not complete.
 * `ch_version`: The original cluster's {{ CH }} version.
-* `s3_disks`: If the list is not empty, the original cluster used hybrid storage. Recovering cold data will also require a copy of the cold storage bucket. For more information, see [Recovering hybrid storage data](#hybrid-storage).
+* `s3_disks`: If the list is not empty, the original cluster used hybrid storage. Restoring cold data will also require a copy of the cold storage bucket. For more information, see [Restoring hybrid storage data](#hybrid-storage).
 
 ### 2. Upload the export to S3 {#upload-backup}
 
@@ -213,7 +213,7 @@ The command should output a list of databases for the selected backup.
 
 ### 7. Restore the schemas and data {#restore}
 
-If you run recovery anew, e.g., after server cleanup, delete the state file of the previous recovery.
+If you run restore anew, e.g., after server cleanup, delete the state file of the previous restore.
 
 ```bash
 sudo rm -f /tmp/ch_backup_restore_state.json
@@ -221,37 +221,37 @@ sudo rm -f /tmp/ch_backup_restore_state.json
 
 {% note warning %}
 
-If the recovery was interrupted and you want to resume it, save the `/tmp/ch_backup_restore_state.json` file. In this file, `ch-backup` marks already-recovered data chunks. If the server has been cleared with the state file saved, the utility may skip missing data chunks and leave the tables empty.
+If the restore was interrupted and you want to resume it, save the `/tmp/ch_backup_restore_state.json` file. In this file, `ch-backup` marks already-restored data chunks. If the server has been cleared with the state file saved, the utility may skip missing data chunks and leave the tables empty.
 
 {% endnote %}
 
-Run recovery.
+Run restore.
 
 ```bash
 sudo ch-backup restore <backup_name> --force-non-replicated
 ```
 
-The `--force-non-replicated` parameter transforms `Replicated*MergeTree` tables into matching `*MergeTree` tables, and `Replicated` databases, into `Atomic` databases. This enables recovering data on a separate server without {{ ZK }} or {{ CK }}.
+The `--force-non-replicated` parameter transforms `Replicated*MergeTree` tables into matching `*MergeTree` tables, and `Replicated` databases, into `Atomic` databases. This enables restoring data on a separate server without {{ ZK }} or {{ CK }}.
 
 Additional parameters:
 
 * `-d db1,db2`: Save only specified databases.
-* `--exclude-databases db3`: Exclude the specified database from the recovery.
-* `--table-included-patterns 'db1.orders,db2.*'`: Recover only selected tables.
+* `--exclude-databases db3`: Exclude the specified database from the restore.
+* `--table-included-patterns 'db1.orders,db2.*'`: Restore only selected tables.
 * `--skip-cloud-storage`: Skip cold data belonging to [hybrid storage](#hybrid-storage).
-* `--keep-going`: Resume recovery if the system could not recover some of the tables. Check for errors in the logs and whether the data is complete after the command runs.
+* `--keep-going`: Resume restore if the system could not restore some of the tables. Check for errors in the logs and whether the data is complete after the command runs.
 
-The complete recovery log is in the `/var/log/ch-backup/ch-backup.log` file.
+The complete restore log is in the `/var/log/ch-backup/ch-backup.log` file.
 
-### 8. Recover users and roles {#restore-access}
+### 8. Restore users and roles {#restore-access}
 
-The standard `restore` command does not recover users or roles. Run it separately with the `--access` parameter:
+The standard `restore` command does not restore users or roles. Run it separately with the `--access` parameter:
 
 ```bash
 sudo ch-backup restore <backup_name> --access
 ```
 
-Users, roles, and access permissions created via SQL are recovered together with password hashes. Existing passwords will still be valid. Users created with {{ mch-name }}, e.g., using the management console or API, do not end up in the backup. Create them anew.
+Users, roles, and access permissions created via SQL are restored together with password hashes. Existing passwords will still be valid. Users created with {{ mch-name }}, e.g., using the management console or API, do not end up in the backup. Create them anew.
 
 After the restoration:
 
@@ -260,7 +260,7 @@ After the restoration:
 
 ### 9. Check the data {#verify-data}
 
-Get the list of recovered tables:
+Get the list of restored tables:
 
 ```bash
 clickhouse-client -q "SELECT database, name, engine FROM system.tables WHERE database NOT IN ('system', 'INFORMATION_SCHEMA', 'information_schema')"
@@ -278,21 +278,21 @@ Run the application and test the application's performance.
 
 ## Restoring a sharded cluster {#sharded-cluster}
 
-Each shard uses its own backup root. Recover each shard on a dedicated {{ CH }} server:
+Each shard uses its own backup root. Restore each shard on a dedicated {{ CH }} server:
 
 1. Install {{ CH }} and `ch-backup` on the server.
 1. In the `backup.path_root` parameter, specify the backup root for the shard in question.
-1. Repeat the steps from the [verification check](#check-access), [data recovery](#restore-access), [user recovery](#restore-access), and [result check](#verify-data).
+1. Repeat the steps from the [verification check](#check-access), [data restore](#restore-access), [user restore](#restore-access), and [result check](#verify-data).
 
 As a result, you will get independent servers with data parts. You can combine these in a cluster using `Distributed` tables or transfer data to one server.
 
-## Recovering data in hybrid storage {#hybrid-storage}
+## Restoring data in hybrid storage {#hybrid-storage}
 
 If the `s3_disks` field in a backup's open metadata is not empty, part of the original cluster was stored on an S3 disk. The backup export contains the metadata of these chunks, and this cold storage remains in a dedicated hybrid-storage bucket.
 
-Without access to cold data, recovery may result in a `Cloud storage source bucket must be set if backup has data on S3 disks` error.
+Without access to cold data, restore may result in a `Cloud storage source bucket must be set if backup has data on S3 disks` error.
 
-To recover only data from local disks, use the `--skip-cloud-storage` parameter:
+To restore only data from local disks, use the `--skip-cloud-storage` parameter:
 
 ```bash
 sudo ch-backup restore <backup_name> \
@@ -302,11 +302,147 @@ sudo ch-backup restore <backup_name> \
 
 {% note warning %}
 
-When using `--skip-cloud-storage`, cold data is not recovered. The result will be incomplete.
+When using `--skip-cloud-storage`, cold data is not restored. The result will be incomplete.
 
 {% endnote %}
 
-Recovering cold data will also require a copy of the cold storage bucket. Its location is set by the `--cloud-storage-source-bucket`, `--cloud-storage-source-path`, and `--cloud-storage-source-endpoint` parameters of the `ch-backup restore` command.
+Restoring cold data will also require a copy of the cold storage bucket. Its location is set by the `--cloud-storage-source-bucket`, `--cloud-storage-source-path`, and `--cloud-storage-source-endpoint` parameters of the `ch-backup restore` command.
+
+### 1. Check the {{ CH }} dump and restore {#inspect-backup-hybrid-storage}
+
+* The SHA256 hash of the decrypted objects matches that of the manifest.
+* Data and user restore, reading of the table and `CHECK TABLE` completed successfully.
+* The source dump has not changed.
+
+Dump structure:
+
+```text
+<dump_root>/                               # Dump directory or its prefix in S3
+├── ch_backup/<cluster_ID>/<shard>/     # The primary copy and dependencies required for restore
+│   └── <backup_name>/...                 # Backup files in ch-backup format
+├── cloud_storage/<export_id>/                   # Cold data of the selected dump
+│   └── <source_object_key>                  # The contents are encrypted and the source object key saved
+└── __migration__/                              # Service files for verification and restore
+    ├── config-*.json                           # Dump parameters and paths to the service files
+    ├── nacl-key-*.7z                           # An archive with nacl_key.txt, the base copy key. It is protected by the export password.
+    ├── cloud-manifest-*.json.crypt              # Encrypted manifest: the primary copy, restore parameters, and a link to the checksum file
+    ├── cold-checksums-*.sha256.crypt            # Encrypted list of source keys and the SHA-256 hashes of the decrypted cold objects
+    └── READY-*.json                            # A marker that the dump has completed, its ID, and the SHA-256 hash of the decrypted manifest
+```
+
+### 2. Download the configuration and READY {#download-config}
+
+Download `config-*.json` from `__migration__/` as `export.json`. Save the file at the `cloud_storage_export.ready` path relative to the dump root as `READY.json`. Take the endpoint, bucket, dump root, and keys for reading S3 from the dump parameters. 
+
+### 3. Check the READY {#check-ready}
+
+The exporter will create the `READY` file after copying and verifying the data. Make sure the downloaded `READY.json` belongs to the same dump as `export.json`:
+
+```jql
+jq -e \
+  --arg id "$(jq -er '.cloud_storage_export.export_id' export.json)" \
+  '.export_id == $id' READY.json
+```
+
+Expected result: `true`.
+
+If the `READY` file is missing, the command failed with an error, or returned _false_, do not proceed with the restore. Verify that you downloaded `READY` from the path in `cloud_storage_export.ready` of the selected `export.json` file.
+
+### 4. Set up `rclone` {#setup-rclone}
+
+1. Create a separate working bucket and get keys for reading and writing. Get the password from the person who performed the export, and the salt from `cloud_storage_export.crypt.salt` in `export.json`.
+1. Create `export` S3 connections to the dump and `working` to the working S3, then `exported-cold` and `exported-manifest` crypt connections.
+1. Configure the connections:
+
+   ```bash
+   rclone --config ./restore.conf config
+   ```
+   
+   1. In the `remote` field, specify the following values:
+
+      ```
+      exported-cold:     export:<bucket>/<dump_root>/<cloud_storage_export.prefix>
+      exported-manifest: export:<bucket>/<dump_root>/__migration__/
+      ```
+
+   1. For both crypt connections, specify:
+
+      * `password`: Export password.
+      * `password2`: Salt from `export.json`.
+      * `filename_encryption=off`.
+      * `directory_name_encryption=false`.
+      * `suffix=none`.
+
+   Set the password and salt via `rclone config`. When it prompts for them, select `y` and enter the value manually.
+
+### 5. Decrypt and verify the manifest {#check-manifest}
+
+For decryption, use the path from `cloud_storage_export.manifest` in `export.json`. The expected sha256 is from `manifest_sha256` in `READY.json`.
+
+```jql
+MANIFEST_NAME="$(jq -er \
+  '.cloud_storage_export.manifest | sub("^__migration__/"; "")' \
+  export.json)"
+
+rclone --config ./restore.conf copyto \
+  "exported-manifest:$MANIFEST_NAME" ./manifest.json
+
+jq -r '.manifest_sha256 + "  manifest.json"' READY.json \
+  | sha256sum --check -
+```
+
+Expected result: `manifest.json: OK`.
+
+### 6. Copy the cold data to the working bucket from step 4 and verify the keys and sha256 {#copy-data}
+
+Copy the data to the bucket root so that the source keys are preserved. The objects' keys and sha256 are in a dedicated encrypted file. The path to the file is specified in the manifest's `cold_checksum.path`.
+
+Download the file and verify its sha256 against the value in `cold_checksum.sha256`. Then copy and verify the cold data:
+
+```jql
+CHECKSUM_NAME="$(jq -er \
+  '.cold_checksum.path | sub("^__migration__/"; "")' manifest.json)"
+
+rclone --config ./restore.conf copyto \
+  "exported-manifest:$CHECKSUM_NAME" ./cold.sha256
+
+jq -r '.cold_checksum.sha256 + "  cold.sha256"' manifest.json \
+  | sha256sum --check -
+
+rclone --config ./restore.conf copy \
+  exported-cold: 'working:<working_bucket>/'
+
+rclone --config ./restore.conf checksum \
+  sha256 cold.sha256 'working:<working_bucket>/' \
+  --download --one-way
+```
+
+The verification must complete with no discrepancies. If any command fails, stop the restore.
+
+### 7. Run `ch-backup` restore {#restore-ch-backup}
+
+1. Prepare the server:
+
+   ```jql
+   jq '.shards[] | {shard, backup_id, cold_disks, cold_prefix}' manifest.json
+   ```
+
+   Take the backup ID, the names of the S3 disks, and the prefix of the required shard from `manifest.json`.
+
+1. Configure the S3 disks from `cold_disks`, the table retention policies, and access to the working S3. To do this, unpack the `clickhouse.key_archive.file` archive specified in the `__migration__/` folder's `export.json`. The archive will contain a `nacl_key.txt` file. Specify its contents in the `encryption.key` parameter of the `ch-backup` configuration.
+1. Provide the endpoint and bucket from step 4, and the path from the required shard's `cold_prefix` to the command:
+
+   ```bash
+   sudo ch-backup restore '<backup_id>' \
+   --force-non-replicated \
+   --cloud-storage-source-endpoint '<working_endpoint>' \
+   --cloud-storage-source-bucket '<working_bucket>' \
+   --cloud-storage-source-path '<cold_prefix>'
+   ```
+
+   The `--force-non-replicated` parameter is used for a standalone server without {{ ZK }} or {{ CH }} Keeper. The `backup.path_root` and the restore order for the base copy and users remain the same.
+
+If any check fails, stop the restore.
 
 ## Troubleshooting {#troubleshooting}
 
@@ -316,7 +452,7 @@ Recovering cold data will also require a copy of the cold storage bucket. Its lo
 || `The key must be exactly 32 bytes long` | Check the encryption key length. The value must contain no additional spaces, inverted commas, or line advance from the end of the file. ||
 || `Failed to download backup metadata .../backup_struct.json` | Check the encryption key: an error may mean that the system failed to decrypt full metadata. Also, check whether the presence of the file and access to it. ||
 || `Connection refused` when connecting to port `8123`. | Check the `clickhouse.host` value and make sure the {{ CH }} server is running. ||
-|| `Restore requires ZooKeeper or ClickHouse Keeper because we have replicated tables` | To recover to a dedicated server without a coordination service, add the `--force-non-replicated` parameter. ||
+|| `Restore requires {{ ZK }} or {{ CK }} because we have replicated tables` | To restore to a dedicated server without a coordination service, add the `--force-non-replicated` parameter. ||
 |#
 
 {% include [clickhouse-disclaimer](../../_includes/clickhouse-disclaimer.md) %}

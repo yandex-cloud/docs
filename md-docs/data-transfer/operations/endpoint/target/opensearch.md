@@ -32,6 +32,7 @@
 * [YDS](../source/data-streams.md)
 * [Apache Kafka®](../source/kafka.md)
 * [OpenSearch](../source/opensearch.md)
+* [Elasticsearch](../source/elasticsearch.md)
 
 Полный список поддерживаемых источников и приемников в Yandex Data Transfer читайте в разделе [Доступные трансферы](../../../transfer-matrix.md).
 

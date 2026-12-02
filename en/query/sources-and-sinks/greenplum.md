@@ -14,7 +14,7 @@ This section covers the basics of working with [{{ mgp-name }}](https://yandex.c
 To start working with a {{ mgp-name }} database, follow these steps:
 
 1. Create a [connection](../concepts/glossary.md#connection) containing your database access credentials.
-1. [Run a query](#query) to the database.
+1. [Run the query](#query) against the database.
 
 Query example for reading data from {{ mgp-name }}:
 
@@ -45,7 +45,7 @@ To create a connection to {{ mgp-name }}:
    1. Under **{{ ui-key.yql.yq-connection-form.connection-type-parameters.section-title }}**:
 
       * **{{ ui-key.yql.yq-connection-form.cluster.input-label }}**: Select an existing {{ mgp-name }} cluster or create a new one.
-      * **{{ ui-key.yql.yq-connection-form.service-account.input-label }}**: Select an existing {{ mgp-name }} [service account](../../iam/concepts/users/service-accounts.md) or create a new one. Assign it the [`{{ roles.mgp.viewer }}`](../../managed-greenplum/security/index.md#mgp-viewer) role allowing it to connect to {{ mgp-name }} clusters.
+      * **{{ ui-key.yql.yq-connection-form.service-account.input-label }}**: Select an existing {{ mgp-name }} [service account](../../iam/concepts/users/service-accounts.md) or create a new one. Assign it the [`{{ roles.mgp.viewer }}`](../../managed-greenplum/security/index.md#managed-greenplum-viewer) role allowing it to connect to {{ mgp-name }} clusters.
 
         {% include [service accounts role](../../_includes/query/service-accounts-role.md) %}
 
@@ -56,7 +56,7 @@ To create a connection to {{ mgp-name }}:
 
 1. Click **{{ ui-key.yql.yq-connection-form.create.button-text }}**.
 
-A service account is required to detect {{ mgp-name }} cluster connection endpoints inside {{ yandex-cloud }}. To work with data, set a username and password separately.
+A service account is required to detect {{ mgp-name }} cluster connection endpoints inside {{ yandex-cloud }}. To work with data, you need a separate username and password.
 
 {% note warning %}
 

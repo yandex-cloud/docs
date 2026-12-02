@@ -122,6 +122,28 @@ Format: `key: value`, where _key_ is a Cookie header and _value_ is a specific C
 
 Logical operator: _and_ ||
 
+|| `{{ ui-key.yacloud.component.condition-column.condition_name-body }}`
+
+* Matches
+* Mismatches
+* Starts with
+* Does not start with
+* Matches regular expression
+* Does not match regular expression
+|
+String, string prefix, or PIRE library regular expression to match against the HTTP request body. Here is an example: `action=login`.
+
+The `http_body` condition is available in security profile, WAF, and ARL rules.
+
+The request body is analyzed as plain text, without parsing JSON or XML structures. For accurate matching, use a text request body with an appropriate `Content-Type` header, such as:
+
+* `text/plain`, `text/csv`, `text/html`: Plain text, CSV, HTML.
+* `application/x-www-form-urlencoded`: Form data.
+* `application/json`, `application/xml`: JSON, XML.
+
+Encoded data, such as Base64, is not decoded during matching.
+
+Logical operator: _or_ ||
 
 || `Bot name`
 
@@ -138,7 +160,7 @@ List of bots of a certain category: `AccessibilityBot`, `SearchEngineCrawlerBot`
 || `Verified bot`
 
 * Yes
-* No
+* None
 | Whether this bot is verified and approved: `Yes`, `No` ||
 || `Bot score` |
 Score value or range from `0` to `100` with the `>=`, `<=`, `=`, or `!=` operators.

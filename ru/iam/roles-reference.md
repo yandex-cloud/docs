@@ -2684,6 +2684,10 @@ alternate:
 
 {% include [monium.traces.reader](../_roles/monium/traces/reader.md) %}
 
+#### monium.traces.sensitiveAttributesReader {#monium-traces-sensitiveattributesreader}
+
+{% include [monium.traces.sensitiveAttributesReader](../_roles/monium/traces/sensitiveAttributesReader.md) %}
+
 #### monium.traces.writer {#monium-traces-writer}
 
 {% include [monium.traces.writer](../_roles/monium/traces/writer.md) %}

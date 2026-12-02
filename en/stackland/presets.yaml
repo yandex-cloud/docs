@@ -46,6 +46,7 @@ default:
   KF: Apache Kafka®
   kraft-name: Apache Kafka® Raft
   kraft-short-name: KRaft
+  kubernetes-version: v1.34.1
   lang: ru
   maf-full-name: Yandex Managed Service for Apache Airflow™
   maf-name: Managed Service for Apache Airflow™

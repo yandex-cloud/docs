@@ -49,6 +49,23 @@
 || Subscriptions per cloud | 0 ||
 |#
 
+Separate quotas apply to the number of input tokens for text generation models, including cached tokens. These quotas apply across all folders in a cloud.
+
+#|
+|| **Model** | **Tokens per minute** ||
+|| {{ alice-ai }} | 512,000 ||
+|| {{ alice-ai }} Flash | 512,000 ||
+|| GLM 5.4 | 2,000,000 ||
+|| DeepSeek V4.1 Flash | 4,000,000 ||
+|| Qwen3.6 35B | 2,000,000 ||
+|#
+
+{% note info %}
+
+Tokens are counted for each minute, from the start of that minute to the start of the next. The request submission time does not affect the boundaries of this interval.
+
+{% endnote %}
+
 #### Limits {#yandexgpt-limits}
 
 #|

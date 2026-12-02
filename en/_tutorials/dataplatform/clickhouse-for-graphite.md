@@ -11,7 +11,7 @@ If thinning, aggregation, or averaging are not required, you can use any {{ CH }
 {% endnote %}
 
 To configure a database to work with Graphite:
-1. [Set up your environment](#start).
+1. [Get your cloud ready](#before-you-begin).
 1. [Create a cluster](#cluster-create).
 1. [Register the rollup configuration in the cluster](#rollup-config).
 1. [Create and configure a virtual machine](#VM-setup).
@@ -21,7 +21,7 @@ To configure a database to work with Graphite:
 
 If you no longer need the resources you created, [delete them](#clear-out).
 
-## Set up your environment {#start}
+## Getting started {#before-you-begin}
 
 {% include [before-you-begin](../_tutorials_includes/before-you-begin.md) %}
 
@@ -37,8 +37,8 @@ If you no longer need the resources you created, [delete them](#clear-out).
 1. [Create a **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}** cluster](../../managed-clickhouse/operations/cluster-create.md) with your preferred configuration with the `db1` database and public access to all of its hosts. Save the database name, username, and password.
 1. Open the [management console]({{ link-console-main }}).
 1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to {{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}.
-1. Select the new cluster and save the cluster ID on the **{{ ui-key.yacloud.common.overview }}** tab.
-1. In the top-right corner, click **{{ ui-key.yacloud.mdb.clusters.button_action-connect }}**. In the **Shell** tab, save the `--host` value from the **Sample connection string** field, e.g., `rc1a-2sqal8f0********.{{ dns-zone }}`. This is the cluster host’s FQDN you will need later on.
+1. Select the created cluster and save the cluster ID.
+1. Navigate to **Cluster** → **{{ ui-key.yacloud.clickhouse.cluster.switch_hosts }}** and save the FQDN of the cluster host; you will need it later.
 
 ## Register the rollup configuration in the cluster {#rollup-config}
 
@@ -140,7 +140,7 @@ Register the `rollup` configuration in your cluster for thinning, then aggregati
 
 1. If using security groups for your cloud network, [configure them](../../managed-clickhouse/operations/connect/index.md#configuring-security-groups) to allow all required traffic between your cluster and VM.
 
-1. [Connect](../../compute/operations/vm-connect/ssh.md). 
+1. [Connect](../../compute/operations/vm-connect/ssh.md) to the VM over SSH.
 1. Run the {{ CH }} CLI, replacing the following placeholders with your saved values: `<host_FQDN>`, `<DB_name>`, `<DB_user_name>`, and `<DB_user_password>`.
 
     ```bash

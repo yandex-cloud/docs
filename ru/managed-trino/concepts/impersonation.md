@@ -10,10 +10,10 @@ _Имперсонацией_ в {{ mtr-name }} называется выполн
 
 По умолчанию кластер {{ TR }} не имеет прав доступа к пользовательским ресурсам. Чтобы обеспечить доступ к ним, [создайте сервисный аккаунт](../../iam/operations/sa/create.md#create-sa) с нужными ролями и привяжите его к кластеру {{ TR }} при [создании](../operations/cluster-create.md#create-cluster) или [изменении](../operations/cluster-update.md#change-sa) кластера. После этого [координатор](index.md#coordinator) и [воркеры](index.md#workers) смогут аутентифицироваться от имени сервисного аккаунта. Например, аутентификация в хранилище {{ objstorage-name }} для [коннекторов](index.md#connector) Hive, Iceberg и Delta Lake выполняется от имени сервисного аккаунта кластера.
 
-Благодаря имперсонации кластер {{ TR }} поддерживает интеграцию с другими сервисами {{ yandex-cloud }}. Среди них [{{ cloud-logging-full-name }}](../../logging/migration-to-monium.md), [{{ monitoring-full-name }}](../../monium/overview.md), [{{ connection-manager-full-name }}](../../metadata-hub/concepts/connection-manager.md) и [{{ objstorage-full-name }}](../../storage/index.yaml).
+Благодаря имперсонации кластер {{ TR }} поддерживает интеграцию с другими сервисами {{ yandex-cloud }}. Среди них [{{ cloud-logging-full-name }}](../../logging/migration-to-monium.md), [{{ metrics-name }}](../../monium/metrics/overview.md), [{{ connection-manager-full-name }}](../../metadata-hub/concepts/connection-manager.md) и [{{ objstorage-full-name }}](../../storage/index.yaml).
 
 Чтобы кластер мог взаимодействовать с сервисами, назначьте его сервисному аккаунту роли:
-* [managed-trino.integrationProvider](../security.md#managed-trino-integrationProvider) — она позволяет кластеру записывать логи в {{ cloud-logging-name }} или поставлять метрики в {{ monitoring-name }}.
+* [managed-trino.integrationProvider](../security.md#managed-trino-integrationProvider) — она позволяет кластеру записывать логи в {{ cloud-logging-name }} или поставлять метрики в {{ metrics-name }}.
 * [connection-manager.user](../../metadata-hub/security/connection-manager-roles.md#connection-manager-user) — для использования подключений из {{ connection-manager-name }}.
 * [lockbox.payloadViewer](../../lockbox/security/index.md#lockbox-payloadViewer) — для использования [секретов](../../metadata-hub/concepts/secret.md) из сервиса {{ lockbox-full-name }}.
 * [storage.editor](../../storage/security/index.md#storage-editor) — для взаимодействия с бакетом {{ objstorage-name }}.
@@ -30,9 +30,9 @@ _Имперсонацией_ в {{ mtr-name }} называется выполн
 
 Включить логирование можно при [создании](../operations/cluster-create.md) или [изменении](../operations/cluster-update.md#change-additional-settings) кластера.
 
-### {{ monitoring-name }} {#monitoring-integration}
+### {{ metrics-name }} {#monitoring-integration}
 
-{{ monitoring-name }} — это сервис для сбора и хранения метрик сервисов {{ yandex-cloud }}. Метрики отображаются в виде графиков на странице кластера в разделе **{{ ui-key.yacloud.common.monitoring }}**. Метрики показывают текущее состояние и работоспособность кластера. Они доступны по умолчанию во всех кластерах {{ mtr-name }}. Список доступных метрик приведен в их [справочнике](../metrics.md).
+{{ metrics-name }} собирает и хранит метрики сервисов {{ yandex-cloud }}. Во всех кластерах {{ mtr-name }} метрики доступны по умолчанию. Графики состояния и работоспособности кластера отображаются на его странице на вкладке **{{ ui-key.yacloud.mdb.cluster.switch_monitoring }}**. Список доступных метрик приведен в [справочнике метрик](../metrics.md).
 
 ### {{ objstorage-name }} {#objstorage-integration}
 

@@ -155,8 +155,6 @@ items:
             href: operations/trigger/os-trigger-create.md
           - name: Создать триггер для {{ container-registry-name }}
             href: operations/trigger/cr-trigger-create.md
-          - name: Создать триггер для {{ cloud-logging-name }}
-            href: operations/trigger/cloud-logging-trigger-create.md
           - name: Создать триггер для бюджетов
             href: operations/trigger/budget-trigger-create.md
           - name: Создать триггер для {{ yds-name }}
@@ -225,8 +223,6 @@ items:
             href: concepts/trigger/os-trigger.md
           - name: Триггер для Container Registry
             href: concepts/trigger/cr-trigger.md
-          - name: Триггер для Cloud Logging
-            href: concepts/trigger/cloud-logging-trigger.md
           - name: Триггер для бюджетов
             href: concepts/trigger/budget-trigger.md
           - name: Триггер для Data Streams
@@ -471,8 +467,6 @@ items:
             href: tutorials/recognizer-bot.md
       - name: ETL на Serverless
         items:
-          - name: Запись логов балансировщика в {{ PG }}
-            href: tutorials/logging.md
           - name: >-
               Загрузка данных из {{ yandex-direct }} в витрину {{ mch-full-name
               }} с использованием {{ sf-full-name }}, {{ objstorage-full-name }}

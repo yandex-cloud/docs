@@ -4,9 +4,11 @@
 * `--destination-bucket`: [Name](../../storage/concepts/bucket.md#naming) of the {{ objstorage-full-name }} bucket you want to upload audit logs to.
 
     You cannot use this parameter together with `--destination-log-group-id` or `--destination-yds-stream`.
-* `--destination-bucket-object-prefix`: [Prefix](../../storage/concepts/object.md#folder) that will be assigned to the objects with audit logs in the bucket. It is an optional parameter used in the [full name](../../audit-trails/concepts/format.md#log-file-name) of the audit log file.
+* `--destination-bucket-object-prefix`: [Prefix](../../storage/concepts/object.md#folder) to assign to the objects with audit logs within the bucket. It is an optional parameter used in the [full name](../../audit-trails/concepts/format.md#log-file-name) of the audit log file.
 
     {% include [note-bucket-prefix](./note-bucket-prefix.md) %}
+
+* `--destination-bucket-aggregation-period`: Event aggregation period when exporting to the {{ objstorage-full-name }} bucket. It specifies the interval between exports of accumulated events to the bucket. For example, when set to`10m`, the events will be exported approximately once every ten minutes. This is an optional setting. The valid values range from `1m` to `1h`, inclusive. The default value is `5m`.
 
 * `--destination-log-group-id`: ID of the {{ cloud-logging-full-name }} [log group](../../logging/migration-to-monium.md) the audit logs will be uploaded to.
 

@@ -1,12 +1,16 @@
 [Документация Yandex Cloud](../index.md) > [Yandex Cloud Functions](index.md) > Справочник метрик
 
-# Справочник метрик Yandex Monitoring
+# Справочник метрик Monium Metrics
 
-В этом разделе описаны метрики сервиса Cloud Functions, поставляемые в [Monitoring](../monium/index.md).
+Метрики сервиса Cloud Functions автоматически передаются в [Monium](../monium/metrics/overview.md) — в [проект каталога](*monium-folder-project), в котором находится функция или триггер.
+
+Если вы просматриваете метрики в интерфейсе сервиса или переходите к графику из [сервисного дашборда](../monium/operations/dashboard/service-dashboards.md), значение метки `service` используется без подчеркиваний.
+
+Если вы вводите запрос в Monium в [разделе метрик](../monium/metrics/metric-explorer.md#add-graph) или при создании алерта, укажите проект каталога с ресурсом (`project = folder__<идентификатор_каталога>`), `cluster = default` и `service = __<идентификатор_сервиса>__`.
 
 Имя метрики пишется в метку `name`.
 
-Все метрики сервиса Cloud Functions имеют общую метку `service=serverless-functions`.
+Значение метки `service` — `serverless-functions`.
 
 ## Метрики гистограммы {#histogram}
 
@@ -104,6 +108,8 @@ mdbproxy | Идентификатор подключения к БД
 --- | ---
 `serverless.mdbproxy.connections_inflight`<br/>`DGAUGE`, штуки | Количество одновременных активных подключений к БД.
 `serverless.mdbproxy.query_execution_time_milliseconds`<br/>`IGAUGE`, штуки/мс | Гистограмма распределения выполнения запросов к БД.<br/>Метка `bin` — бакеты гистограммы.
+
+[*monium-folder-project]: Для каждого каталога Yandex Cloud автоматически создается проект Monium с идентификатором `folder__<идентификатор_каталога>`. По умолчанию выбран проект текущего каталога. [Идентификатор каталога](../resource-manager/operations/folder/get-id.md) можно скопировать в консоли управления или получить с помощью CLI.
 
 #### Полезные ссылки {#see-also}
 

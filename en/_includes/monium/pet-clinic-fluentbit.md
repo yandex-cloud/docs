@@ -42,6 +42,8 @@ In this example, you will install [Spring PetClinic](https://github.com/spring-p
              - x-monium-project ${MONIUM_PROJECT}
      ```
 
+     {% include [otlp-ipv4-ipv6](otlp-ipv4-ipv6.md) %}
+
   1. Run Fluent Bit:
 
      ```bash

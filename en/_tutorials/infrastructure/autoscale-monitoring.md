@@ -1,13 +1,11 @@
 # Autoscaling an instance group to process messages in {{ message-queue-full-name }}
 
 
-This is an integration scenario for {{ compute-full-name }}, [{{ message-queue-full-name }}](/services/message-queue), and [{{ monitoring-full-name }}](/services/monitoring). 
+Use this tutorial to create an [instance group](../../compute/concepts/instance-groups/index.md) to process messages enqueued in [{{ message-queue-full-name }}](/services/message-queue). For example, to receive and delete such messages some time later. The system registers the number of enqueued messages in the [{{ monitoring-full-name }}](/services/monitoring) metric and [autoscales](../../compute/concepts/instance-groups/scale.md#auto-scale) the instance group based on it.
 
-In this scenario, we will create an [instance group](../../compute/concepts/instance-groups/index.md). All instances in this group process messages from the same queue in {{ message-queue-name }} (in our example, they receive messages and delete them after a while). The system registers the number of enqueued messages in the {{ monitoring-name }} metric and [autoscales](../../compute/concepts/instance-groups/scale.md#auto-scale) the instance group based on it. 
+For scaling, we are going to use the [opportunistic shutdown strategy](../../compute/concepts/instance-groups/policies/deploy-policy.md#strategy). This means the VMs get stopped once they are done processing all messages, and only then get removed from the group. This ensures that the VMs will not be forcibly removed and will process the last messages even if the queue gets empty before the processing ends.
 
-For scaling, we are going to use the [opportunistic shutdown strategy](../../compute/concepts/instance-groups/policies/deploy-policy.md#strategy). This means the VMs get stopped once they are done processing all messages, and only then get removed from the group. This ensures that the system will not forcibly remove the VMs and they will process all messages even if the queue gets empty before the processing is complete.
-
-To work with this scenario, you will need to:
+To set up instance group autoscaling to process messages enqueued in {{ message-queue-name }}:
 
 1. [Set up your environment](#prepare).
 1. [Create a queue in {{ message-queue-name }}](#create-queue).
@@ -70,13 +68,13 @@ The infrastructure cost includes:
      1. In the **{{ ui-key.yacloud.vpc.networks.create.field_name }}** field, specify `queue-autoscale-network`.
      1. Disable **{{ ui-key.yacloud.vpc.networks.create.field_is-default }}**.
      1. Click **{{ ui-key.yacloud.vpc.networks.button_create }}**.
-     
+
   1. Create a subnet named `queue-autoscale-subnet-d` in the `{{ region-id }}-d` availability zone:
-  
+
      1. In the list of networks, select `queue-autoscale-network`.
      1. Click ![](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.vpc.network.overview.button_create_subnetwork }}**.
      1. Specify the subnet parameters:
-     
+
         * **{{ ui-key.yacloud.vpc.subnetworks.create.field_name }}**: `queue-autoscale-subnet-d`
         * **{{ ui-key.yacloud.vpc.subnetworks.create.field_zone }}**: `{{ region-id }}-d`
         * **{{ ui-key.yacloud.vpc.subnetworks.create.field_ip }}**: `192.168.1.0/24`
@@ -166,8 +164,8 @@ The infrastructure cost includes:
 
      ```bash
      yc vpc subnet create queue-autoscale-subnet-d \
-       --network-name queue-autoscale-network 
-       --range 192.168.1.0/24 
+       --network-name queue-autoscale-network \
+       --range 192.168.1.0/24 \
        --zone {{ region-id }}-d
      ```
      
@@ -218,7 +216,7 @@ You will need the AWS CLI to complete the final step of this scenario, i.e., to 
 
 {% endnote %}
 
-1. Download and install the AWS CLI as described in the relevant [AWS guide](https://docs.aws.amazon.com/cli/latest/userguide/installing.html).
+1. Download and install the AWS CLI as described in the relevant [AWS guide](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html).
 1. Configure the AWS CLI to work with {{ yandex-cloud }}:
   
    1. In your home folder, create a file named `.aws/credentials` with the previously received static access key and its ID:
@@ -253,12 +251,12 @@ You will need the AWS CLI to complete the final step of this scenario, i.e., to 
   1. Save the queue {{ ui-key.yacloud.ymq.queue.overview.label_url }} to the `queue` file:
   
      1. In the list of queues, select `queue-autoscale-queue`.
-     1. Copy the queue **{{ ui-key.yacloud.ymq.queue.overview.label_url }}**.
+     1. Copy the queue's **{{ ui-key.yacloud.ymq.queue.overview.label_url }}** field value.
      1. Paste the {{ ui-key.yacloud.ymq.queue.overview.label_url }} into the `queue` file in the following format:
      
         ```yaml
         QueueUrl: <queue_URL>
-        ``` 
+        ```
 
 - AWS CLI {#cli}
 
@@ -296,7 +294,7 @@ You will need the AWS CLI to complete the final step of this scenario, i.e., to 
 
 ## Create an application image {#create-image}
 
-1. If you do not have Packer installed, download and install it by following [this tutorial](https://learn.hashicorp.com/tutorials/packer/get-started-install-cli) on the official HashiCorp website. You can also download Packer for your platform [here](https://hashicorp-releases.yandexcloud.net/packer/).
+1. If you do not have Packer installed, download and install it by following [this tutorial](https://developer.hashicorp.com/packer/install) on the official HashiCorp website. You can also download a Packer distribution kit for your platform from [here](https://hashicorp-releases.yandexcloud.net/packer/).
 
    {% note info %}
    
@@ -340,88 +338,9 @@ You will need the AWS CLI to complete the final step of this scenario, i.e., to 
    
 1. In the `server-packer.json` file, change the object in the `builders` array:
 
-   * In the `service_account_id` field, specify the `queue-autoscale-sa` ID.
-   
-     {% cut "How to find the service account ID" %}
-     
-     {% list tabs group=instructions %}
-
-     - Management console {#console}
-
-       1. In the [management console]({{ link-console-main }}), select `example-folder`.
-       1. [Navigate]({{ link-console-main }}/link/iam) to **{{ ui-key.yacloud.iam.folder.dashboard.label_iam }}**.
-       1. In the left-hand panel, select ![FaceRobot](../../_assets/console-icons/face-robot.svg) **{{ ui-key.yacloud.iam.label_service-accounts }}**.
-       1. In the list that opens, select `queue-autoscale-sa`.
-       1. Copy the service account **{{ ui-key.yacloud.iam.folder.service-account.overview.label_id }}**.
-
-     - CLI {#cli}
-     
-       Run this command:
-       
-       ```bash
-       yc iam service-account get queue-autoscale-sa
-       ```
-       
-       Result:
-       
-       ```
-       id: aje6brh817ro********
-       folder_id: b0g12ga82bcv********
-       created_at: "2021-10-04T16:19:10.153346507Z"
-       name: queue-autoscale-sa
-       ```
-     
-     - API {#api}
-     
-       Use the [list](../../iam/api-ref/ServiceAccount/list.md) REST API method for the [ServiceAccount](../../iam/api-ref/ServiceAccount/index.md) resource or the [ServiceAccountService/List](../../iam/api-ref/grpc/ServiceAccount/list.md) gRPC API call.
-     
-     {% endlist %}
-     
-     {% endcut %}
-     
+   * In the `service_account_id` field, specify the [service account ID](../../iam/operations/sa/get-id.md) for `queue-autoscale-sa`.
    * In the `folder_id` field, specify the {{ yandex-cloud }} [folder ID](../../resource-manager/operations/folder/get-id.md).
-     
-   * In the `subnet_id` field, specify the `queue-autoscale-subnet-d` ID.
-   
-     {% cut "How to find the subnet ID" %}
-     
-     {% list tabs group=instructions %}
-     
-     - Management console {#console}
-     
-       1. In the [management console]({{ link-console-main }}), select `example-folder`.
-       1. [Navigate]({{ link-console-main }}/link/vpc) to **{{ ui-key.yacloud.iam.folder.dashboard.label_vpc }}**.
-       1. Open the ![image](../../_assets/console-icons/nodes-right.svg) **{{ ui-key.yacloud.vpc.switch_networks }}** tab.
-       1. In the list of subnets, find `queue-autoscale-subnet-d` and copy its **{{ ui-key.yacloud.common.id }}**.
-            
-     - CLI {#cli}
-     
-       Run the following command:
-       
-       ```bash
-       yc vpc subnet get queue-autoscale-subnet-d
-       ```
-       
-       Result:
-       
-       ```
-       id: e1lnabc23r1c********
-       folder_id: b0g12ga82bcv********
-       created_at: "2021-10-04T16:29:12.450858436Z"
-       name: queue-autoscale-subnet-d
-       network_id: enpabce123hd********
-       zone_id: {{ region-id }}-d
-       v4_cidr_blocks:
-       - 192.168.1.0/24
-       ```
-       
-     - API {#api}
-     
-       Use the [list](../../vpc/api-ref/Subnet/list.md) REST API method for the [Subnet](../../vpc/api-ref/Subnet/index.md) resource or the [SubnetService/List](../../vpc/api-ref/grpc/Subnet/list.md) gRPC API call.
-     
-     {% endlist %}
-     
-     {% endcut %}
+   * In the `subnet_id` field, specify the [subnet ID](../../vpc/operations/subnet-get-info.md) for `queue-autoscale-subnet-d`.
 
 1. Get an [IAM token](../../iam/concepts/authorization/iam-token.md) allowing the service account to work with {{ compute-name }} and save it to the `key.json` file:
 
@@ -489,28 +408,28 @@ You will need the AWS CLI to complete the final step of this scenario, i.e., to 
   1. Under **{{ ui-key.yacloud.compute.groups.create.section_base }}**:
   
      * In the **{{ ui-key.yacloud.compute.groups.create.field_name }}** field, specify `queue-autoscale-ig`.
-     * Select `queue-autoscale-sa` for **{{ ui-key.yacloud.compute.groups.create.field_service-account }}**.
+     * Select **{{ ui-key.yacloud.compute.groups.create.field_service-account }}** `queue-autoscale-sa`.
      
   1. Under **{{ ui-key.yacloud.compute.groups.create.section_allocation }}**, select `{{ region-id }}-d` in the **{{ ui-key.yacloud.compute.groups.create.field_zone }}** field.
   1. Under **{{ ui-key.yacloud.compute.groups.create.section_instance }}**, click **{{ ui-key.yacloud.compute.groups.create.button_instance_empty-create }}** and do the following in the window that opens:
   
      1. Under **{{ ui-key.yacloud.compute.instances.create.section_image }}**, navigate to the **{{ ui-key.yacloud.compute.instances.create.image_value_custom_new }}** tab and click **{{ ui-key.yacloud.common.select }}**.
      1. In the window that opens, select the previously created image as a boot disk:
-     
+
         1. Navigate to the **{{ ui-key.yacloud.compute.instances.create-disk.value_source-image }}** tab.
         1. Select an image with a name that begins with `queue-autoscale-image`.
         1. Click **{{ ui-key.yacloud_monitoring.actions.common.apply }}**.
-        
+
      1. Under **{{ ui-key.yacloud.compute.instances.create.section_network }}**:
-     
+
         * In the **{{ ui-key.yacloud.compute.instances.create.field_instance-group-network }}** field, select `queue-autoscale-network`.
         * In the **{{ ui-key.yacloud.compute.instances.create.field_instance-group-address }}** field, select `{{ ui-key.yacloud.compute.instances.create.value_address-auto }}` so that your VMs have the internet access and can receive messages from the queue.
-        
+
      1. Under **{{ ui-key.yacloud.compute.instances.create.section_access }}**:
-     
+
         * In the **{{ ui-key.yacloud.compute.instances.create.field_service-account }}** field, select `queue-autoscale-sa`.
         * Enter your username and the contents of the [public key](../../compute/operations/vm-connect/ssh.md#creating-ssh-keys) to connect to the VM.
-        
+
      1. Click **{{ ui-key.yacloud.compute.groups.create.button_edit }}**.
      
   1. Under **{{ ui-key.yacloud.compute.groups.create.section_deploy }}**, specify the following values:
@@ -528,9 +447,9 @@ You will need the AWS CLI to complete the final step of this scenario, i.e., to 
      * **{{ ui-key.yacloud.compute.groups.create.field_warmup-duration }}**: `0 {{ ui-key.yacloud.common.units.label_time-min_zero }}`
      * **{{ ui-key.yacloud.compute.groups.create.field_cooldown-duration }}**: `5 {{ ui-key.yacloud.common.units.label_time-min_many }}`
      * **{{ ui-key.yacloud.compute.groups.create.field_initial-size }}**: `1`
-     
+
   1. Under **{{ ui-key.yacloud.compute.groups.create.label_custom-metrics }}**, specify the following values:
-  
+
      * **{{ ui-key.yacloud.compute.groups.create.field_metric }}**: `{{ ui-key.yacloud.compute.groups.create.metric-type-custom }}`
      * **{{ ui-key.yacloud.compute.groups.create.field_folder-id }}**: `message-queue`
      * **{{ ui-key.yacloud.compute.groups.create.field_metric-name }}**: `queue.messages.stored_count`
@@ -546,7 +465,7 @@ You will need the AWS CLI to complete the final step of this scenario, i.e., to 
   1. Get the ID of the image you created in the previous steps:
   
      ```bash
-     yc compute image get-latest-from-family queue-autoscale-image 
+     yc compute image get-latest-from-family queue-autoscale-image
      ```
      
      Result:
@@ -569,48 +488,10 @@ You will need the AWS CLI to complete the final step of this scenario, i.e., to 
      
   1. Edit the `spec.yaml` file with the instance group specification:
   
-     * In the `folder_id` field, specify the folder ID in {{ yandex-cloud }}.
+     * In the `folder_id` field, specify the {{ yandex-cloud }} [folder ID](../../resource-manager/operations/folder/get-id.md).
      * In the `image_id` field, specify the image ID.
-     * In the `network_id` field, specify the `queue-autoscale-network` ID, and in the `subnet_ids` field, the `queue-autoscale-subnet-d` ID.
-     
-       {% cut "How to find the network ID" %}
-            
-       {% list tabs group=instructions %}
-               
-       - CLI {#cli}
-        
-         Run this command:
-          
-         ```bash
-         yc vpc network get queue-autoscale-network
-         ```
-          
-         Result:
-          
-         ```
-         id: enpabce123hd********
-         folder_id: b0g12ga82bcv********
-         created_at: "2021-10-04T16:28:15.905337847Z"
-         name: queue-autoscale-network
-         ```
-        
-       - Management console {#console}
-        
-         1. In the [management console]({{ link-console-main }}), select `example-folder`.
-         1. [Navigate]({{ link-console-main }}/link/vpc) to **{{ ui-key.yacloud.iam.folder.dashboard.label_vpc }}**.
-         1. In the list of networks, find `queue-autoscale-network` and copy its **{{ ui-key.yacloud.common.id }}**.
-          
-       - API {#api}
-        
-         Use the [list](../../vpc/api-ref/Network/list.md) REST API method for the [Network](../../vpc/api-ref/Network/index.md) resource or the [NetworkService/List](../../vpc/api-ref/grpc/Network/list.md) gRPC API call.
-        
-       {% endlist %}
-        
-       {% endcut %}
-     
-     * In the `service_account_id` field, specify the `queue-autoscale-sa` ID.
-     
-     To learn how to get the resource IDs (except for image and network), see Step 3 in [Create an application image](#create-image).
+     * In the `network_id` field, specify the [network ID](../../vpc/operations/network-get-info.md) for `queue-autoscale-network`, and in `subnet_ids`, the [subnet ID](../../vpc/operations/subnet-get-info.md) for `queue-autoscale-subnet-d`.
+     * In the `service_account_id` field, specify the [service account ID](../../iam/operations/sa/get-id.md) for `queue-autoscale-sa`.
      
   1. Create the `queue-autoscale-ig` instance group using the following command:
   
@@ -623,50 +504,12 @@ You will need the AWS CLI to complete the final step of this scenario, i.e., to 
 - API {#api}
 
   1. To get the ID of the previously created image from the `queue-autoscale-image` family, use the [ImageService/GetLatestByFamily](../../compute/api-ref/grpc/Image/getLatestByFamily.md) gRPC API call or the [getLatestByFamily](../../compute/api-ref/Image/getLatestByFamily.md) REST API method.
-  1. Edit the `spec.yaml` file specifying the instance group:
+  1. Edit the instance group specification file `spec.yaml`:
     
-     * In the `folder_id` field, specify the folder ID in {{ yandex-cloud }}.
+     * In the `folder_id` field, specify the {{ yandex-cloud }} [folder ID](../../resource-manager/operations/folder/get-id.md).
      * In the `image_id` field, specify the image ID.
-     * In the `network_id` field, specify the `queue-autoscale-network` ID, and in the `subnet_ids` field, the `queue-autoscale-subnet-d` ID.
-     
-       {% cut "How to find the network ID" %}
-            
-       {% list tabs group=instructions %}
-          
-       - Management console {#console}
-        
-         1. In the [management console]({{ link-console-main }}), select `example-folder`.
-         1. [Navigate]({{ link-console-main }}/link/vpc) to **{{ ui-key.yacloud.iam.folder.dashboard.label_vpc }}**.
-         1. In the list of networks, find `queue-autoscale-network` and copy its **{{ ui-key.yacloud.common.id }}**.
-               
-       - CLI {#cli}
-        
-         Run the following command:
-          
-         ```bash
-         yc vpc network get queue-autoscale-network
-         ```
-          
-         Result:
-          
-         ```
-         id: enpabce123hd********
-         folder_id: b0g12ga82bcv********
-         created_at: "2021-10-04T16:28:15.905337847Z"
-         name: queue-autoscale-network
-         ```
-         
-       - API {#api}
-        
-         Use the [list](../../vpc/api-ref/Network/list.md) REST API method for the [Network](../../vpc/api-ref/Network/index.md) resource or the [NetworkService/List](../../vpc/api-ref/grpc/Network/list.md) gRPC API call.
-
-       {% endlist %}
-        
-       {% endcut %}
-       
-     * In the `service_account_id` field, specify the `queue-autoscale-sa` ID.
-     
-     To learn how to get the resource IDs (except for image and network), see Step 3 in [Create an application image](#create-image).
+     * In the `network_id` field, specify the [network ID](../../vpc/operations/network-get-info.md) for `queue-autoscale-network`, and in `subnet_ids`, the [subnet ID](../../vpc/operations/subnet-get-info.md) for `queue-autoscale-subnet-d`.       
+     * In the `service_account_id` field, specify the [service account ID](../../iam/operations/sa/get-id.md) for `queue-autoscale-sa`.
      
   1. To create the `queue-autoscale-ig` instance group as specified in `spec.yaml`, use the [InstanceGroupService/CreateFromYaml](../../compute/instancegroup/api-ref/grpc/InstanceGroup/createFromYaml.md) gRPC API call or the [createFromYaml](../../compute/instancegroup/api-ref/InstanceGroup/createFromYaml.md) REST API method.
 
@@ -679,19 +522,19 @@ You will need the AWS CLI to complete the final step of this scenario, i.e., to 
 1. Open dashboards in {{ monitoring-full-name }}:
 
    {% list tabs group=instructions %}
-   
+
    - Management console {#console}
-   
+
      1. Open the instance group information dashboard:
-     
+
         1. In [{{ monitoring-name }}]({{ link-monitoring }}), select the **Compute — Instance Groups** dashboard.
         1. In the **Instance Group ID** field, select `queue-autoscale-ig`.
-     
+
      1. Open the queue information dashboard:
-     
+
         1. In [{{ monitoring-name }}]({{ link-monitoring }}), select the **Message Queue** dashboard.
         1. In the **Queue ID** field, select `queue-autoscale-queue`.
-        
+
    {% endlist %}
    
 1. Check the dashboard data to make sure the following events took place in this order:
@@ -700,13 +543,13 @@ You will need the AWS CLI to complete the final step of this scenario, i.e., to 
    1. VM instances from the `queue-autoscale-ig` group started receiving messages (the **Received messages, count** chart) and deleting them from the queue (the **Deleted messages, count** and **Messages in queue, count** charts).
    1. While processing the messages, the number of instances in the group increased from one to five and, after all messages were processed, the group became empty (the **Compute — Instance Groups** dashboard, the **Number of instances in zone B** chart).
 
-## Delete the resources you created {#clear-out}
+## How to delete the resources you created {#clear-out}
 
-To shut down the infrastructure and stop paying for the resources you created:
+To stop paying for the resources you created:
 
 1. [Delete](../../compute/operations/instance-groups/delete.md) the `queue-autoscale-ig` instance group.
 1. [Delete](../../compute/operations/image-control/delete.md) the image from the `queue-autoscale-image` family.
 1. [Delete](../../message-queue/operations/message-queue-delete-queue.md) `queue-autoscale-queue`.
 1. [Delete](../../vpc/operations/subnet-delete.md) `queue-autoscale-subnet-d`.
 1. [Delete](../../vpc/operations/network-delete.md) `queue-autoscale-network`.
-1. [Delete](../../iam/operations/sa/delete.md) the `queue-autoscale-sa` service account.
+1. [Delete](../../iam/operations/sa/delete.md) the `queue-autoscale-sa` service account. This will also delete the static access key and IAM key you created.

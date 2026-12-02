@@ -345,7 +345,7 @@
 
 
 * **Data Streams** — подробнее в документации [Yandex Managed Service for YDB](../../../ydb/index.md):
-  * [Справочник метрик Yandex Monitoring](../../../ydb/metrics.md)
+  * [Справочник метрик Monium Metrics](../../../ydb/metrics.md)
   * [Квоты и лимиты в Managed Service for YDB](../../../ydb/concepts/limits.md)
 
   Подробнее о решении проблем с записью данных смотрите в разделе [Диагностика медленной записи в Yandex Data Streams](../../../data-streams/tutorials/slow-writes-debug.md).

@@ -45,6 +45,8 @@ items:
         href: events-ref/pull-request-comment-create.md
       - name: create_bulk
         href: events-ref/pull-request-comment-create-bulk.md
+      - name: delete
+        href: events-ref/pull-request-comment-delete.md
       - name: publish
         href: events-ref/pull-request-comment-publish.md
       - name: reactions_update

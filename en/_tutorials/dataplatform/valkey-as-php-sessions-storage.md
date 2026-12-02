@@ -5,22 +5,24 @@ You can use {{ mrd-name }} clusters for storing PHP session data.
 
 To configure a {{ mrd-name }} cluster as a PHP session storage:
 
+1. [Set up your infrastructure](#deploy-infrastructure).
+1. [Configure additional settings](#additional-settings).
 1. [Configure PHP to use the {{ mrd-name }} cluster a session storage](#settings-php).
 1. [Check whether PHP session data is saved to the {{ mrd-name }} cluster](#test-settings).
 
 If you no longer need the resources you created, [delete them](#clear-out).
 
 
-## Required paid resources {#paid-resources}
+## Getting started {#before-you-begin}
+
+### Required paid resources {#paid-resources}
 
 * {{ mrd-name }} target cluster: use of computing resources allocated to hosts, storage and backup size (see [{{ VLK }} pricing](../../managed-valkey/pricing.md)).
 * Public IP addresses if public access is enabled for cluster hosts (see [{{ vpc-name }} pricing](../../vpc/pricing.md)).
 * VM instance: use of computing resources, storage, public IP address, and OS (see [{{ compute-name }} pricing](../../compute/pricing.md)).
 
 
-## Getting started {#before-you-begin}
-
-### Set up your infrastructure {#deploy-infrastructure}
+## Set up your infrastructure {#deploy-infrastructure}
 
 {% list tabs group=instructions %}
 
@@ -33,7 +35,7 @@ If you no longer need the resources you created, [delete them](#clear-out).
         * Outgoing and incoming traffic on ports `80` and `443` to and from any IP address for HTTP/HTTPS.
         * Outgoing and incoming traffic on port `6379` to and from internal network IP addresses for {{ VLK }}.
 
-        For more information, see [{#T}](../../vpc/concepts/security-groups.md).
+        For details, see [{#T}](../../vpc/concepts/security-groups.md).
 
 
     1. [Create a VM with LAMP/LEMP](../../tutorials/web/lamp-lemp/console.md#create-vm) in {{ compute-full-name }} using any suitable configuration.
@@ -64,7 +66,7 @@ If you no longer need the resources you created, [delete them](#clear-out).
         * {{ mrd-name }} cluster.
         * Virtual machine.
 
-    1. Specify the following in the configuration file:
+    1. In the configuration file, specify the following:
 
         * Password to access the {{ mrd-name }} cluster.
         * Public LAMP/LEMP [image](../../compute/operations/images-with-pre-installed-software/get-list.md) ID.
@@ -86,33 +88,32 @@ If you no longer need the resources you created, [delete them](#clear-out).
 
 {% endlist %}
 
-### Configure additional settings {#additional-settings}
+## Configure additional settings {#additional-settings}
 
-1. [Connect to the VM with the web server over SSH and configure it](../../compute/operations/vm-connect/ssh.md):
+1. [Connect](../../compute/operations/vm-connect/ssh.md) to the web server VM over SSH.
+1. Install certificates:
 
-    * Install certificates:
+    ```bash
+    sudo mkdir --parents {{ crt-local-dir }} && \
+    sudo wget "{{ crt-web-path }}" \
+        --output-document {{ crt-local-dir }}{{ crt-local-file }}
+    ```
 
-        ```bash
-        sudo mkdir --parents {{ crt-local-dir }} && \
-        sudo wget "{{ crt-web-path }}" \
-            --output-document {{ crt-local-dir }}{{ crt-local-file }}
-        ```
+1. Set up the environment and install the [phpredis](https://github.com/phpredis/phpredis) library using `pecl`:
 
-    * Set up the environment and install the [phpredis](https://github.com/phpredis/phpredis) library using `pecl`:
+    ```bash
+    sudo apt update && \
+    sudo apt install php-dev pkg-php-tools redis-tools --yes && \
+    sudo pecl channel-update pecl.php.net && \
+    sudo pecl install redis
+    ```
 
-        ```bash
-        sudo apt update && \
-        sudo apt install php-dev pkg-php-tools redis-tools --yes && \
-        sudo pecl channel-update pecl.php.net && \
-        sudo pecl install redis
-        ```
+1. Set yourself as the owner of the `/var/www/html/` directory and delete all its contents:
 
-    * Set yourself as the owner of the `/var/www/html/` directory and delete all its contents:
-
-        ```bash
-        sudo chown <username> /var/www/html/ --recursive && \
-        rm /var/www/html/*
-        ```
+    ```bash
+    sudo chown <username> /var/www/html/ --recursive && \
+    rm /var/www/html/*
+    ```
 
 ## Configure PHP to use the {{ mrd-name }} cluster as a session storage {#settings-php}
 

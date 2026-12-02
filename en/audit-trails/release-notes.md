@@ -1246,7 +1246,7 @@ Added new events for the services:
   Event name | Description
   --- | ---
   `CreateAlert` | Creating an alert
-  `TriggerAdmissionControl` | Triggering of [{{ kspm-name }}](../security-deck/concepts/kspm.md) when checking newly created and updated resources
+  `TriggerAdmissionControl` | Triggering of {{ kspm-name }} when checking newly created and updated resources
   `TriggerRuntimeControl` | Triggering of {{ kspm-name }} when monitoring workload security
 
   [Management events](./concepts/format.md):

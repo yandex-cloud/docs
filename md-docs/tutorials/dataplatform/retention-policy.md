@@ -4,15 +4,17 @@
 
 # Отслеживание потери сообщений в топике Apache Kafka®
 
-Потеря сообщений в топике Apache Kafka® [группа потребителей](../../managed-kafka/concepts/producers-consumers.md#consumer-groups) возникает из-за сочетания двух факторов:
+Потеря сообщений для [группы потребителей](../../managed-kafka/concepts/producers-consumers.md#consumer-groups) в топике Apache Kafka® возникает из-за сочетания двух факторов:
+
 1. В этом топике или во всем кластере включена политика очистки лога `Delete` и задано малое время жизни сегмента лога `Log retention`.
 2. Одна или несколько групп потребителей недостаточно быстро вычитывают сообщения из топика. В результате могут быть удалены даже те сообщения, которые еще не были прочитаны.
 
-Потерю сообщений можно отслеживать с помощью [метрик](../../managed-kafka/metrics.md) сервиса Managed Service for Apache Kafka®, поставляемых в [Monium Metrics](../../monium/metrics/overview.md). Если значение `kafka_group_topic_partition_offset` становится меньше `kafka_log_Log_LogStartOffset`, это указывает на потерю сообщений группой потребителей.
+Потерю сообщений можно отслеживать с помощью [метрик](../../managed-kafka/metrics.md) сервиса Managed Service for Apache Kafka®, поставляемых в [Monium](../../monium/metrics/overview.md). Если значение `kafka_group_topic_partition_offset` становится меньше `kafka_log_Log_LogStartOffset`, это указывает на потерю сообщений группой потребителей.
 
 В этом руководстве вы:
+
 * Смоделируете потерю сообщений в топике на тестовом кластере Managed Service for Apache Kafka®, используя [инструменты подключения к топику](https://kafka.apache.org/community/downloads/).
-* Построите график метрик `kafka_group_topic_partition_offset`, `kafka_log_Log_LogStartOffset` и `kafka_log_Log_LogEndOffset` с помощью Monium Metrics, а также проследите закономерности, возникающие при потере сообщений.
+* Построите график метрик `kafka_group_topic_partition_offset`, `kafka_log_Log_LogStartOffset` и `kafka_log_Log_LogEndOffset` с помощью Monium, а также проследите закономерности, возникающие при потере сообщений.
 
 Чтобы смоделировать и отследить потерю сообщений в топике Apache Kafka®:
 
@@ -57,7 +59,7 @@
     * **Имя** — `messages`;
     * **Количество разделов** — `1`.
 1. [Создайте пользователя](../../managed-kafka/operations/cluster-accounts.md#create-account) с именем `user` и [выдайте ему права](../../managed-kafka/operations/cluster-accounts.md#grant-permission) на топик `messages`:
-    * `ACCESS_ROLE_CONSUMER`,
+    * `ACCESS_ROLE_CONSUMER`;
     * `ACCESS_ROLE_PRODUCER`.
 1. [Настройте группы безопасности](../../managed-kafka/operations/connect/index.md#configuring-security-groups).
 1. [Получите SSL-сертификат](../../managed-kafka/operations/connect/index.md#get-ssl-cert).
@@ -193,7 +195,7 @@
         ```bash
         echo "key:test message" | <путь_к_директории_с_файлами_Apache_Kafka>/bin/kafka-console-producer.sh \
           --producer.config <путь_к_файлу_с_параметрами> \
-          --bootstrap-server <FQDN_хоста>:9091 \
+          --bootstrap-server <fqdn_хоста>:9091 \
           --topic messages \
           --property parse.key=true \
           --property key.separator=":"
@@ -204,7 +206,7 @@
         ```bash
         <путь_к_директории_с_файлами_Apache_Kafka>/bin/kafka-console-consumer.sh \
           --consumer.config <путь_к_файлу_с_параметрами> \
-          --bootstrap-server <FQDN_хоста>:9091 \
+          --bootstrap-server <fqdn_хоста>:9091 \
           --group test-consumer-group \
           --topic messages \
           --property print.key=true \
@@ -229,25 +231,25 @@
 
 ## Создайте графики мониторинга {#create-chart}
 
-В [Monium](https://monium.yandex.cloud) откройте **Обзор** → **Метрики**. [Отобразите на одном графике](../../monium/metrics/metric-explorer.md#add-graph) метрики `kafka_group_topic_partition_offset`, `kafka_log_Log_LogStartOffset` и `kafka_log_Log_LogEndOffset`. В каждом запросе укажите `project=folder__<идентификатор_каталога>` для каталога с кластером Managed Service for Apache Kafka® и `cluster=default`.
+В [Monium](https://monium.yandex.cloud) откройте **Обзор** → **Метрики**. [Отобразите на одном графике](../../monium/metrics/metric-explorer.md#add-graph) метрики `kafka_group_topic_partition_offset`, `kafka_log_Log_LogStartOffset` и `kafka_log_Log_LogEndOffset`. В каждом запросе укажите `project = folder__<идентификатор_каталога>` для каталога с кластером Managed Service for Apache Kafka® и `cluster = default`.
 
 Дополнительно задайте метки для каждой метрики.
 
 * Для `kafka_group_topic_partition_offset` укажите метки:
     * `service = __managed-kafka__`,
     * `name = kafka_group_topic_partition_offset`,
-    * `host = <FQDN_хоста>`,
+    * `host = <fqdn_хоста>`,
     * `topic = messages`,
     * `group = test-consumer-group`.
 * Для `kafka_log_Log_LogStartOffset` укажите метки:
     * `service = __managed-kafka__`,
     * `name = kafka_log_Log_LogStartOffset`,
-    * `host = <FQDN_хоста>`,
+    * `host = <fqdn_хоста>`,
     * `topic = messages`.
 * Для `kafka_log_Log_LogEndOffset` укажите метки:
     * `service = __managed-kafka__`,
     * `name = kafka_log_Log_LogEndOffset`,
-    * `host = <FQDN_хоста>`,
+    * `host = <fqdn_хоста>`,
     * `topic = messages`.
 
 {% note warning %}

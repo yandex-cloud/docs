@@ -36,7 +36,6 @@ alternate:
 
 * [{#T}](data-ingestion.md)
 * [{#T}](log-ingestion.md)
-* [{#T}](logging.md)
 * [{#T}](data-transfer-direct-to-mch.md)
 * [{#T}](events-from-postbox-to-yds.md)
 * [{#T}](data-from-tracker.md)

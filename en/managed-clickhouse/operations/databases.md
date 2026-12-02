@@ -33,7 +33,7 @@ In a cluster with enabled database management via SQL:
 
   1. In the [management console]({{ link-console-main }}), select the folder containing the cluster.
   1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-  1. Click the name of your cluster and select the **{{ ui-key.yacloud.clickhouse.cluster.switch_databases }}** tab.
+  1. Click the name of the cluster you need, then go the **{{ ui-key.yacloud.clickhouse.cluster.switch_databases }}** section.
 
 - CLI {#cli}
 
@@ -119,8 +119,7 @@ For more about limits, see [Quotas and limits](../concepts/limits.md).
 
   1. In the [management console]({{ link-console-main }}), select the folder containing the cluster.
   1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-  1. Click the cluster name.
-  1. Select the **{{ ui-key.yacloud.clickhouse.cluster.switch_databases }}** tab.
+  1. Click the name of the cluster you need, then go the **{{ ui-key.yacloud.clickhouse.cluster.switch_databases }}** section.
   1. Click **{{ ui-key.yacloud.mdb.cluster.databases.action_add-database }}**.
   1. Enter a name for the database.
 
@@ -153,7 +152,7 @@ For more about limits, see [Quotas and limits](../concepts/limits.md).
 
   Where:
   * `--cluster-name`: Database cluster name.
-  * `--engine`: Database engine. This is an optional setting. Its possible values are:
+  * `--engine`: Database engine. This is an optional setting. The possible values are as follows:
     * `database-engine-atomic` (default): `Atomic` engine; supports non-blocking `DROP TABLE` and `RENAME TABLE` queries, and atomic `EXCHANGE TABLES` queries.
     * `database-engine-replicated`: `Replicated` engine; supports table metadata replication across all database replicas. The set of tables and their schemas will be the same for all replicas.
 
@@ -187,7 +186,7 @@ For more about limits, see [Quotas and limits](../concepts/limits.md).
         Where:
         * `cluster_id`: Database cluster ID.
         * `name`: Database name.
-        * `engine`: Database engine. This is an optional setting. Its possible values are:
+        * `engine`: Database engine. This is an optional setting. The possible values are as follows:
           * `atomic` (default): `Atomic` engine; supports non-blocking `DROP TABLE` and `RENAME TABLE` queries, and atomic `EXCHANGE TABLES` queries.
           * `replicated`: `Replicated` engine; supports table metadata replication across all database replicas. The set of tables and their schemas will be the same for all replicas.
 
@@ -251,7 +250,7 @@ For more about limits, see [Quotas and limits](../concepts/limits.md).
 
         {% include [db-name-limits](../../_includes/mdb/mch/note-info-db-name-limits.md) %}
         
-      * `databaseSpec.engine`: Database engine. Its possible values are:
+      * `databaseSpec.engine`: Database engine. The possible values are as follows:
         
         {% include [database-engine-api](../../_includes/mdb/mch/database-engine-api.md) %}
 
@@ -292,7 +291,7 @@ For more about limits, see [Quotas and limits](../concepts/limits.md).
 
         {% include [db-name-limits](../../_includes/mdb/mch/note-info-db-name-limits.md) %}
         
-      * `database_spec.engine`: Database engine. Its possible values are:
+      * `database_spec.engine`: Database engine. The possible values are as follows:
 
         {% include [database-engine-api](../../_includes/mdb/mch/database-engine-api.md) %}
 
@@ -323,8 +322,8 @@ For more about limits, see [Quotas and limits](../concepts/limits.md).
 
   1. In the [management console]({{ link-console-main }}), select the folder containing the cluster.
   1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-  1. Click the name of your cluster and select the **{{ ui-key.yacloud.clickhouse.cluster.switch_databases }}** tab.
-  1. Click ![image](../../_assets/console-icons/ellipsis.svg) in the relevant database row and select **{{ ui-key.yacloud.mdb.cluster.databases.button_action-remove }}**.
+  1. Click the name of the cluster you need, then go the **{{ ui-key.yacloud.clickhouse.cluster.switch_databases }}** section.
+  1. Find the database you need in the list, click ![image](../../_assets/console-icons/ellipsis.svg) in its row, and select ![image](../../_assets/console-icons/trash-bin.svg) **{{ ui-key.yacloud.mdb.cluster.databases.button_action-remove }}**.
 
 - CLI {#cli}
 

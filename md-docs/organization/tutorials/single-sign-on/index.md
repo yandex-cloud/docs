@@ -22,7 +22,9 @@
     * [OpenID Connect](loop/oidc-loop.md)
 * [Managed Service for GitLab](saml-managed-gitlab.md)
 * [Managed Service for OpenSearch](saml-opensearch.md)
-* [MWS](oidc-mws.md)
+* MWS
+    * [OpenID Connect](oidc-mws.md)
+    * [SAML](saml-mws.md)
 * [NetBird](oidc-netbird.md)
 * OpenCode Console
     * [SAML](opencode/saml-opencode.md)

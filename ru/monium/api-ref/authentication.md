@@ -1,6 +1,6 @@
 ---
-title: Аутентификация в API {{ monitoring-full-name }}
-description: 'Для выполнения операций через API {{ monitoring-full-name }} необходимо получить IAM-токен для своего аккаунта. Полученный IAM-токен указывайте при обращении к ресурсам {{ yandex-cloud }} через API в формате — Authorization: Bearer <IAM-TOKEN>'
+title: Аутентификация в API {{ monium-name }}
+description: 'Для выполнения операций через API {{ monium-name }} необходимо получить IAM-токен для своего аккаунта. Полученный IAM-токен указывайте при обращении к ресурсам {{ yandex-cloud }} через API в формате Authorization: Bearer <IAM-TOKEN>'
 alternate:
   - href: ru/monium/api-ref/authentication.md
     type: text/markdown
@@ -9,7 +9,20 @@ alternate:
 
 # Аутентификация в API {{ yandex-cloud }}
 
-Для выполнения операций через [API](../../glossary/rest-api.md) можно использовать [IAM-токен](../../iam/concepts/authorization/iam-token.md) или [API-ключ](../../iam/concepts/authorization/api-key.md). Любой из этих способов аутентификации подходит для работы с [{{ prometheus-name }}](../../monium/operations/prometheus/index.md).
+Для выполнения операций через [API](../../glossary/rest-api.md) можно использовать [IAM-токен](../../iam/concepts/authorization/iam-token.md) или [API-ключ](../../iam/concepts/authorization/api-key.md). Любой из этих способов аутентификации подходит для работы с [{{ prometheus-name }}](../operations/prometheus/index.md).
+
+Чтобы передавать телеметрию в {{ monium-name }} с помощью API-ключа:
+
+1. [Создайте сервисный аккаунт](../../iam/operations/sa/create.md).
+1. [Создайте API-ключ](../../iam/operations/authentication/manage-api-keys.md) для сервисного аккаунта с нужными областями действия:
+
+   {% include [api-key-scopes](../../_includes/monium/api-key-scopes.md) %}
+
+Для записи используйте эндпоинт `{{ api-host-monium }}:443`.
+
+{% include [otlp-ipv4-ipv6](../../_includes/monium/otlp-ipv4-ipv6.md) %}
+
+Данные принимаются по протоколам `gRPC` и `HTTP`.
 
 ## IAM-токен {#iam-token}
 
@@ -19,11 +32,16 @@ alternate:
 
 {% include [authentication-api-key](../../_includes/authentication-api-key.md) %}
 
-{% note info %}
+## Ключ приложения {#application-key}
 
-Чтобы выполнять операции записи в лог-группу, задайте для API-ключа [область действия](../../iam/concepts/authorization/api-key.md#scoped-api-keys) `yc.logging.write`.
+Для записи телеметрии также можно использовать [ключ приложения](../security/application-keys.md). Он разрешает запись выбранных типов телеметрии только в проект, в котором создан, и не дает доступа к чтению данных или управлению проектом.
 
-{% endnote %}
+Передавайте ключ с каждым запросом HTTP или gRPC в заголовке:
+
+```text
+Authorization: Application-Key MONIUM_Fc6m****
+```
+
 
 #### Полезные ссылки {#see-also}
 

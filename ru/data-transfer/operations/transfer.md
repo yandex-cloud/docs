@@ -104,44 +104,49 @@ alternate:
   1. [Перейдите]({{ link-console-main }}/link/data-transfer) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_data-transfer }}**.
   1. На панели слева выберите ![image](../../_assets/console-icons/arrow-right-arrow-left.svg) **{{ ui-key.yacloud.data-transfer.label_connectors }}**.
   1. Нажмите кнопку **{{ ui-key.yacloud.data-transfer.button_create-transfer }}**.
+  1. Введите имя трансфера.
+  1. (Опционально) Добавьте описание.
   1. Выберите эндпоинт для источника или [создайте](./endpoint/index.md#create) новый.
   1. Выберите эндпоинт для приемника или [создайте](./endpoint/index.md#create) новый. Убедитесь, что [подсеть](../concepts/network.md), указанная для эндпоинта приемника, принадлежит той же зоне доступности, что и подсеть эндпоинта источника.
-  1. Укажите параметры трансфера:
-     * **{{ ui-key.yacloud.common.name }}**.
-     * (Опционально) **{{ ui-key.yacloud.common.description }}**.
-     * **{{ ui-key.yc-data-transfer.data-transfer.console.form.transfer.console.form.transfer.Transfer.type.title }}**:
-       * {{ dt-type-copy }} — создает полную копию данных без дальнейшего получения обновлений из источника.
-         * {% include [field periodic snapshot](../../_includes/data-transfer/fields/periodic-snapshot.md) %}
-             * {% include [field incremental tables](../../_includes/data-transfer/fields/incremental-tables.md) %}
-             * {% include [field parallel copy](../../_includes/data-transfer/fields/parallel-copy.md) %}
-         * {{ dt-type-repl }} — позволяет получать изменения данных от источника и применять их к приемнику (без создания полной копии данных источника).
-         * {{ dt-type-copy-repl }} — создает полную копию данных источника и поддерживает ее в актуальном состоянии.
-             * {% include [field parallel copy](../../_includes/data-transfer/fields/parallel-copy.md) %}
+  1. Выберите **{{ ui-key.yc-data-transfer.data-transfer.console.form.transfer.console.form.transfer.Transfer.type.title }}** и настройте параметры в зависимости от типа трансфера:
+      * {{ dt-type-copy }} — создает полную копию данных без дальнейшего получения обновлений из источника. Настройте параметры:
+        * {% include [field periodic snapshot](../../_includes/data-transfer/fields/periodic-snapshot.md) %}
+        * {% include [field incremental tables](../../_includes/data-transfer/fields/incremental-tables.md) %}
+        * {% include [field parallel copy](../../_includes/data-transfer/fields/parallel-copy.md) %}
+      * {{ dt-type-repl }} — позволяет получать изменения данных от источника и применять их к приемнику (без создания полной копии данных источника). Задайте параметры:
+        * {% include [field runtime replication](../../_includes/data-transfer/fields/runtime-replication.md) %}
+        * {% include [field computing resources](../../_includes/data-transfer/fields/computing-resources.md) %}
+      * {{ dt-type-copy-repl }} — создает полную копию данных источника и поддерживает ее в актуальном состоянии. Задайте параметры:
+        * В блоке **{{ ui-key.yc-data-transfer.data-transfer.console.form.transfer.console.form.transfer.TransferTypeSnapshotAndIncrement.snapshot_settings.title }}**:
+          * {% include [field parallel copy](../../_includes/data-transfer/fields/parallel-copy.md) %}
+          * {% include [field runtime copy](../../_includes/data-transfer/fields/runtime-copy.md) %}
+          * {% include [field computing resources](../../_includes/data-transfer/fields/computing-resources.md) %}
+        * Для репликации:
+          * {% include [field runtime replication](../../_includes/data-transfer/fields/runtime-replication.md) %}
+          * {% include [field computing resources](../../_includes/data-transfer/fields/computing-resources.md) %}
 
 
-     
-     * Для пар источник-приемник, которые [тарифицируются](../pricing.md) и находятся на стадии [GA](../../overview/concepts/launch-stages.md), вы можете настроить объем вычислительных ресурсов для виртуальной машины в блоке настроек **Среда выполнения**.
-     
-         Для типа трансфера {{ dt-type-copy-repl }} вычислительные ресурсы среды выполнения для копирования и для репликации выбираются отдельно.
-         
-         Доступны следующие конфигурации вычислительных ресурсов:
+      
+      * Для пар источник-приемник, которые [тарифицируются](../pricing.md) и находятся на стадии [GA](../../overview/concepts/launch-stages.md), в полях **{{ ui-key.yc-data-transfer.data-transfer.console.form.transfer.console.form.transfer.YCRuntime.flavor.title }}** вы можете настроить объем вычислительных ресурсов для виртуальной машины.
 
-         {% include [vm-computing-resources](../../_includes/data-transfer/vm-computing-resources.md) %}
+          Доступны следующие конфигурации вычислительных ресурсов:
 
-         Конфигурация ресурсов виртуальной машины определяет производительность [воркеров](../concepts/index.md#worker), переносящих данные. На каждый воркер выделяется отдельная ВМ. Правила тарификации vCPU и RAM, примеры расчета и рекомендации по оптимизации стоимости читайте в разделе [Правила тарификации сервиса](../pricing.md).
+          {% include [vm-computing-resources](../../_includes/data-transfer/vm-computing-resources.md) %}
+
+          Конфигурация ресурсов виртуальной машины определяет производительность [воркеров](../concepts/index.md#worker), переносящих данные. На каждый воркер выделяется отдельная ВМ. Правила тарификации vCPU и RAM, примеры расчета и рекомендации по оптимизации стоимости читайте в разделе [Правила тарификации сервиса](../pricing.md).
 
 
      * (Опционально) **{{ ui-key.yc-data-transfer.data-transfer.console.form.transfer.console.form.transfer.Transfer.data_objects.title }}** — укажите полный путь до каждого объекта для переноса. Будут передаваться только объекты из этого списка. Если в настройках эндпоинта-источника указан список включенных таблиц или коллекций, передаваться будут только те объекты, которые есть в обоих списках. Если указать объекты, которых нет в списке включенных таблиц или коллекций в настройках эндпоинта-источника, активация трансфера завершится с ошибкой `$table not found in source`. Настройка недоступна для источников {{ KF }} и {{ DS }}.
 
          Укажите полное имя объекта. В зависимости от типа источника используйте соответствующую схему именования:
 
-         * {{ CH }} — `<имя_базы>.<путь_до_таблицы>`;
-         * {{ GP }} — `<имя_схемы>.<путь_до_таблицы>`;
+         * {{ CH }}, {{ MY }} — `<имя_базы>.<путь_до_таблицы>`;
+         * {{ GP }}, {{ PG }}, Oracle, {{ MS }} — `<имя_схемы>.<путь_до_таблицы>`;
          * {{ MG }} — `<имя_базы>.<путь_до_коллекции>`;
-         * {{ MY }} — `<имя_базы>.<путь_до_таблицы>`;
-         * {{ PG }} — `<имя_схемы>.<путь_до_таблицы>`;
-         * {{ ydb-short-name }} — путь до таблицы;
-         * Oracle — `<имя_схемы>.<путь_до_таблицы>`.
+         * BigQuery — `<идентификатор_набора_данных>.<имя_таблицы>`;
+         * {{ ydb-short-name }} — `<путь_до_таблицы>`;
+         * {{ ES }}, {{ OS }} — `<имя индекса>`;
+         * {{ objstorage-name }}, S3, {{ metrika }}, AWS CloudTrail — имя служебной таблицы, заданное в настройках эндпоинта-источника.
 
          Если указанный объект находится в списке исключенных таблиц или коллекций в настройках эндпоинта-источника, или имя объекта введено некорректно, трансфер завершится с ошибкой. Работающий трансфер типа {{ dt-type-repl }} или {{ dt-type-copy-repl }} завершится сразу, незапущенный трансфер — в момент активации.
 
@@ -344,7 +349,7 @@ alternate:
       * `INCREMENT_ONLY` — репликация;
       * `SNAPSHOT_AND_INCREMENT` — копирование и репликация.
 
-    * Параметры среды выполнения:
+    * (Опционально) Параметры среды выполнения:
     
       * Для типа трансфера `SNAPSHOT_ONLY` — в объекте `runtime`.
       * Для типа трансфера `INCREMENT_ONLY` — в объекте `replicationRuntime`.
@@ -367,7 +372,7 @@ alternate:
       * `INCREMENT_ONLY` — репликация;
       * `SNAPSHOT_AND_INCREMENT` — копирование и репликация.
     
-    * Параметры среды выполнения:
+    * (Опционально) Параметры среды выполнения:
     
       * Для типа трансфера `SNAPSHOT_ONLY` — в объекте `runtime`.
       * Для типа трансфера `INCREMENT_ONLY` — в объекте `replication_runtime`.
@@ -390,26 +395,28 @@ alternate:
     1. На панели слева выберите ![image](../../_assets/console-icons/arrow-right-arrow-left.svg) **{{ ui-key.yacloud.data-transfer.label_connectors }}**.
     1. Выберите трансфер и нажмите кнопку ![pencil](../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.common.edit }}** на панели сверху.
     1. Измените параметры трансфера:
-        * **{{ ui-key.yacloud.common.name }}**.
-        * **{{ ui-key.yacloud.common.description }}**.
+        * **{{ ui-key.yacloud.common.name }}** — имя трансфера.
+        * **{{ ui-key.yacloud.common.description }}** — описание трансфера.
         * Для трансфера типа {{ dt-type-copy }}:
-
             * {% include [field periodic snapshot](../../_includes/data-transfer/fields/periodic-snapshot.md) %}
-
             * {% include [field incremental tables](../../_includes/data-transfer/fields/incremental-tables.md) %}
-
             * {% include [field parallel copy](../../_includes/data-transfer/fields/parallel-copy.md) %}
-
+        * Для трансфера типа {{ dt-type-repl }}:
+            * {% include [field runtime replication](../../_includes/data-transfer/fields/runtime-replication.md) %}
+            * {% include [field computing resources](../../_includes/data-transfer/fields/computing-resources.md) %}
         * Для трансфера типа {{ dt-type-copy-repl }}: {#update-copy-repl}
-
-            * {% include [field parallel copy](../../_includes/data-transfer/fields/parallel-copy.md) %}
+            * В блоке **{{ ui-key.yc-data-transfer.data-transfer.console.form.transfer.console.form.transfer.TransferTypeSnapshotAndIncrement.snapshot_settings.title }}**:
+                * {% include [field parallel copy](../../_includes/data-transfer/fields/parallel-copy.md) %}
+                * {% include [field runtime copy](../../_includes/data-transfer/fields/runtime-copy.md) %}
+                * {% include [field computing resources](../../_includes/data-transfer/fields/computing-resources.md) %}
+            * Для репликации:
+                * {% include [field runtime replication](../../_includes/data-transfer/fields/runtime-replication.md) %}
+                * {% include [field computing resources](../../_includes/data-transfer/fields/computing-resources.md) %}
 
 
         
-        * Для пар источник-приемник, которые [тарифицируются](../pricing.md) и находятся на стадии [GA](../../overview/concepts/launch-stages.md), вы можете изменить объем вычислительных ресурсов для виртуальной машины в блоке настроек **{{ ui-key.yc-data-transfer.data-transfer.console.form.transfer.console.form.transfer.Transfer.runtime.title }}**.
-        
-            Для типа трансфера {{ dt-type-copy-repl }} вычислительные ресурсы среды выполнения для копирования и для репликации выбираются отдельно.
-        
+        * Для пар источник-приемник, которые [тарифицируются](../pricing.md) и находятся на стадии [GA](../../overview/concepts/launch-stages.md), в полях **{{ ui-key.yc-data-transfer.data-transfer.console.form.transfer.console.form.transfer.YCRuntime.flavor.title }}** вы можете изменить объем вычислительных ресурсов для виртуальной машины.
+
             Доступны следующие конфигурации вычислительных ресурсов:
 
             {% include [vm-computing-resources](../../_includes/data-transfer/vm-computing-resources.md) %}
@@ -423,13 +430,13 @@ alternate:
 
             Укажите полное имя объекта. В зависимости от типа источника используйте соответствующую схему именования:
 
-            * {{ CH }} — `<имя_базы>.<путь_до_таблицы>`;
-            * {{ GP }} — `<имя_схемы>.<путь_до_таблицы>`;
-            * {{ MG }} — `<имя_базы>.<путь_до_коллекции>`;
-            * {{ MY }} — `<имя_базы>.<путь_до_таблицы>`;
-            * {{ PG }} — `<имя_схемы>.<путь_до_таблицы>`;
-            * {{ ydb-short-name }} — путь до таблицы;
-            * Oracle — `<имя_схемы>.<путь_до_таблицы>`.
+           * {{ CH }}, {{ MY }} — `<имя_базы>.<путь_до_таблицы>`;
+           * {{ GP }}, {{ PG }}, Oracle, {{ MS }} — `<имя_схемы>.<путь_до_таблицы>`;
+           * {{ MG }} — `<имя_базы>.<путь_до_коллекции>`;
+           * BigQuery — `<идентификатор_набора_данных>.<имя_таблицы>`;
+             * {{ ydb-short-name }} — `<путь_до_таблицы>`;
+           * {{ ES }}, {{ OS }} — `<имя индекса>`;
+           * {{ objstorage-name }}, S3, {{ metrika }}, AWS CloudTrail — имя служебной таблицы, заданное в настройках эндпоинта-источника.
 
             Если указанный объект находится в списке исключенных таблиц или коллекций в настройках эндпоинта-источника, или имя объекта введено некорректно, трансфер завершится с ошибкой. Работающий трансфер типа {{ dt-type-repl }} или {{ dt-type-copy-repl }} завершится сразу, незапущенный трансфер — в момент активации.
 

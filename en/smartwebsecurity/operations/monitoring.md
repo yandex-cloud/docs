@@ -26,9 +26,9 @@ You can view the dashboards using one of the following options:
 
 ## Description of {{ sws-name }} monitoring dashboards {#monitoring-dashboards}
 
-Charts of requests sent for verification use metrics with the `service=application-load-balancer` label. The metric name is set in the `name` label. Traffic is selected based on folder (`folderId`), load balancer (`load_balancer`), security profile (`security_profile`), and rule (`rule_name`). For security profile charts, the HTTP router (`http_router`) and virtual host (`virtual_host`) labels are also used; for ARL charts, the ARL profile ID (`arl_profile`) is used.
+The charts are built on {{ alb-name }} metrics and show data for the selected period while factoring in the selected filters.
 
-The values ​​of the selected time series are summed by the `series_sum()` function, and the `NaN` values are replaced with zero using `replace_nan(0)`.
+The dashboard includes the following charts:
 
 * **Inbound total RPS**: Total number of incoming requests per second (RPS) reaching the load balancer with the security profile.
 
@@ -68,7 +68,7 @@ The values ​​of the selected time series are summed by the `series_sum()` fu
 
   Metric: `load_balancer.smart_web_security.arl_requests_per_second` filtered by `arl_verdict`=`deny`.
 
-* **Redirected to SmartCaptcha by ARL Profile RPS**: Number of incoming requests per second the ARL profile routes to {{ captcha-name }} for additional verification.
+* **Redirected to SmartCaptcha by ARL Profile RPS**: Number of incoming requests per second redirected by the ARL profile to {{ captcha-name }} for additional verification.
 
     Metric: `load_balancer.smart_web_security.arl_requests_per_second` filtered by `arl_verdict`=`captcha`.
 
@@ -79,7 +79,6 @@ The values ​​of the selected time series are summed by the `series_sum()` fu
 
     {% endnote %}
 
-You can combine multiple metrics in a single chart and [configure your own dashboards](../../monium/operations/dashboard/create.md) in {{ monitoring-short-name }}.
 
 #### Useful links {#see-also}
 

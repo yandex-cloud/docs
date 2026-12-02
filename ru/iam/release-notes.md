@@ -9,6 +9,18 @@ alternate:
 
 # История изменений в {{ iam-full-name }}
 
+## Ноябрь 2026 {#november-2026}
+
+### Новые роли {#roles-november-2026}
+
+{% cut "{{ postbox-full-name }}" %}
+
+#### postbox.suppressedDestinations.moderator {#postbox-suppresseddestinations-moderator}
+
+{% include [postbox.suppressedDestinations.moderator](../_roles/postbox/suppressedDestinations/moderator.md) %}
+
+{% endcut %}
+
 ## Октябрь 2026 {#october-2026}
 
 ### Изменения в сервисе {{ iam-name }} {#iam-october-2026}

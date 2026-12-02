@@ -7,7 +7,7 @@ alternate:
     title: Markdown version
 ---
 
-# Creating a cluster {{ mgp-name }}
+# Creating a {{ mgp-name }} cluster
 
 
 A {{ mgp-name }} cluster consists of master hosts that get client queries and segment hosts that process and store data.
@@ -63,8 +63,6 @@ When creating a cluster, you can encrypt its disks using a custom KMS key. To do
         * [Availability zone](../../overview/concepts/geo-scope.md) and [subnet](../../vpc/concepts/network.md#subnet) to host the cluster. To create a new subnet, click **{{ ui-key.yacloud.mdb.forms.label_add-subnetwork }}** in the list of subnets.
 
            {% include [zone-cannot-be-changed](../../_includes/mdb/mgp/zone-cannot-be-changed.md) %}
-
-           {% include [zone-d-disk-restrictions](../../_includes/mdb/ru-central1-d-local-ssd.md) %}
 
         
         * The **{{ ui-key.yacloud.mdb.hosts.dialog.field_public_ip }}** option to enable connecting to the cluster from the internet.

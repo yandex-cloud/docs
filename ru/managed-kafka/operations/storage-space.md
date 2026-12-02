@@ -12,41 +12,43 @@ alternate:
 Когда [хранилище](../concepts/storage.md) заполнено на 97% или больше, хост автоматически переходит в режим read-only. Чтобы избежать проблем с операциями записи в топик, воспользуйтесь одним из способов:
 
 
-* [Настройте алерты в {{ monitoring-full-name }}](#set-alert), чтобы отслеживать степень заполнения хранилища.
+* [Настройте алерты в {{ monium-full-name }}](#set-alert), чтобы отслеживать степень заполнения хранилища.
 
 
 * [Увеличьте размер хранилища](#change-disk-size), чтобы снять режим read-only автоматически.
 * [Настройте автоматическое увеличение размера хранилища](#disk-size-autoscale), чтобы предотвратить ситуации, когда место на диске заканчивается и хост переходит в режим read-only.
 
 
-## Настроить алерты в {{ monitoring-full-name }} {#set-alert}
+## Настроить алерты в {{ monium-name }} {#set-alert}
 
-1. В [консоли управления]({{ link-console-main }}) выберите каталог.
-1. [Перейдите]({{ link-monitoring }}) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_monitoring }}**.
+В примере алерт отслеживает свободное место на дисках хостов-брокеров размером 100 ГБ. Порог **Warning** соответствует 20% свободного места, **Alarm** — 10%. Для другого размера диска пересчитайте пороги в байтах.
+
+1. Откройте [{{ monium-name }}]({{ link-monium }}).
+1. На панели сверху выберите [проект каталога](*monium-folder-project), в котором находится кластер.
 1. [Создайте канал уведомлений](../../monium/operations/alert/create-channel.md).
-1. [Создайте алерт](../../monium/operations/alert/create-alert.md) со следующими параметрами:
+1. [Создайте алерт](../../monium/operations/alert/create-alert.md) и укажите его название.
+1. В блоке **Настройки алерта** добавьте запрос и задайте метки:
 
-    1. **{{ ui-key.yacloud_monitoring.alert.section_metrics }}** — задайте параметры метрики:
+   * `project = folder__<идентификатор_каталога>`.
+   * `cluster = default`.
+   * `service = __managed-kafka__`.
+   * `resource_type = cluster`.
+   * `resource_id = <идентификатор_кластера>`. Идентификатор можно [получить со списком кластеров](cluster-list.md#list-clusters).
+   * `subcluster_name = kafka_subcluster`.
+   * `name = disk.free_bytes`.
 
-        * Облако.
-        * Каталог.
-        * Сервис **{{ ui-key.yacloud_monitoring.services.label_managed-kafka }}**.
-        * Идентификатор кластера {{ mkf-name }}.
+1. В блоке **Условия срабатывания** выберите запрос для проверки и задайте параметры:
 
-            Идентификатор можно [получить со списком кластеров в каталоге](../operations/cluster-list.md#list-clusters).
+   * **Функция агрегации** — **{{ ui-key.yacloud_monitoring.alert-template.threshold-type.min }}**: минимальное значение за окно вычисления.
+   * **Функция сравнения** — **{{ ui-key.yacloud_monitoring.alert.title_comparison-lte }}**.
+   * **Warning** — `21474836480` байт (20% от размера диска).
+   * **Alarm** — `10737418240` байт (10% от размера диска).
+   * **Окно вычисления** — интервал, за который рассчитывается функция агрегации.
+   * **Задержка вычисления** — сдвиг окна назад. Используйте задержку, если метрики поступают с опозданием. Подробнее в разделе [Задержка вычисления](../../monium/concepts/alerting/alert.md#evaluation-delay).
 
-        * Метка `disk.free_bytes`.
-
-    1. **{{ ui-key.yacloud_monitoring.alert.title_conditions }}** — задайте условие для заполнения свободного дискового пространства, при котором сработает алерт:
-
-        * **{{ ui-key.yacloud_monitoring.alert.label_evaluation-type }}** — `{{ ui-key.yacloud_monitoring.alert-template.threshold-type.min }}` (минимальное значение метрики за период).
-        * **{{ ui-key.yacloud_monitoring.monitoring-alerts.threshold-table.trigger-condition }}** — `{{ ui-key.yacloud_monitoring.alert.title_comparison-lte }}`.
-        * **{{ ui-key.yacloud_monitoring.alert.status_warn }}** — `95` (95% от размера хранилища).
-        * **{{ ui-key.yacloud_monitoring.alert.status_alarm }}** — `90` (90% от размера хранилища).
-        * **{{ ui-key.yacloud_monitoring.alert.label_evaluation-window }}** — желаемый период, с которым будет обновляться значение метрики.
-        * **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.time-shift }}** — предпочтительный сдвиг по времени назад в секундах. Позволяет исключить срабатывания алерта, когда в нем указано несколько метрик и они собираются с разным интервалом. Подробнее о задержке вычисления в [документации {{ monitoring-full-name }}](../../monium/concepts/alerting/alert.md#evaluation-delay).
-
-    1. **Уведомления** — добавьте созданный ранее канал уведомлений.
+1. В настройках уведомлений добавьте созданный канал.
+1. Нажмите **{{ ui-key.yacloud_monitoring.monitoring-alerts.action.calculate-alert }}** и проверьте график, значения запросов и статус алерта.
+1. Нажмите **{{ ui-key.yacloud_monitoring.actions.common.create }}**.
 
 
 ## Изменить тип диска и увеличить размер хранилища {#change-disk-size}
@@ -425,3 +427,5 @@ alternate:
 
 {% include [warn-storage-resize](../../_includes/mdb/mpg/warn-storage-resize.md) %}
 
+
+[*monium-folder-project]: {% include notitle [folder-project](../../_popups/monium/folder-project.md) %}

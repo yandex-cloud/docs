@@ -18,7 +18,7 @@ In this guide’s configuration, node_exporter runs on the application server na
 
 {% note info %}
 
-This guide does not describe installation of the web service. We assume that the web service is already deployed and available over the network. The node_exporter utility is installed on the application server, while blackbox_exporter and OTel Collector, on the monitoring server. For a simple configuration, all components can be installed together with the web service, eliminating the need for a separate monitoring server.
+This guide does not describe the installation of the web service. We assume it is already deployed and available over the network. The node_exporter utility is installed on the application server, while blackbox_exporter and OTel Collector, on the monitoring server. For a simple configuration, all components can be installed together with the web service, eliminating the need for a separate monitoring server.
 
 {% endnote %}
 
@@ -412,6 +412,7 @@ Where:
 
 * `10.128.0.10`: IP address of your application server. Replace it with the actual one.
 * `relabel_configs`: Label overwriting rules making Prometheus poll blackbox_exporter, not the target directly.
+* `endpoint`: [Endpoint](../../monium/collector/otlp-protocol.md#endpoints) for sending telemetry to {{ monium-name }}.
 * `x-monium-cluster` and `x-monium-service` stand for the `cluster` and `service` labels that {{ monium-name }} assigns to all metrics from this OTel Collector. You will use them to find metrics and build SLOs. The example uses the `production` and `lemp` values (a webstack of Linux, Nginx, MySQL, and PHP). Replace these with the actual ones.
 
 {% note info %}
@@ -509,7 +510,7 @@ The error budget is calculated automatically once the SLO is created.
 Create two **{{ ui-key.yacloud_monitoring.monitoring-alerts.slo-type.error-budget-key-value }}** SLO alerts to monitor the error budget:
 
 * Error budget remaining: Warns when the error budget is at risk of being exhausted.
-* Error budget consumption: Shows the actual error budget consumption over a specified time window.
+* Error budget burn rate: Shows the actual rate of error budget consumption over a specified time window.
 
 **{{ ui-key.yacloud_monitoring.monitoring-alerts.slo.alert-type.diff }}** checks the difference between the remaining budget at the beginning and end of the evaluation window. **Burn rate** alerts check the ratio of the bad events share to the allowed error share. For more on alert types and general settings, see [this guide on creating an SLO alert](../../monium/operations/alert/create-slo-alert.md).
 
@@ -535,7 +536,7 @@ Create two **{{ ui-key.yacloud_monitoring.monitoring-alerts.slo-type.error-budge
 
 {% endlist %}
 
-### Create an alert for error budget consumption {#alert-burn-rate}
+### Create an alert for error budget burn rate {#alert-burn-rate}
 
 {% list tabs group=instructions %}
 

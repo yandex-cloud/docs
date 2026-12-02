@@ -1,32 +1,33 @@
 
 
-With {{ data-transfer-name }}, you can transfer data from a [stream in {{ yds-name }}](../../data-streams/concepts/glossary.md#stream-concepts) to a {{ objstorage-full-name }} bucket.
+With {{ data-transfer-name }}, you can transfer data from a [stream in {{ yds-name }}](../../data-streams/concepts/glossary.md#stream-concepts) to a {{ objstorage-full-name }} bucket. Proceed as follows:
 
+1. [Get your cloud ready](#before-you-begin).
 1. [Set up a data stream in {{ yds-name }}](#prepare-source).
 1. [Prepare and activate the transfer](#prepare-transfer).
 1. [Test the transfer](#verify-transfer).
 
 If you no longer need the resources you created, [delete them](#clear-out).
 
+## Get your cloud ready {#before-you-begin}
 
-## Required paid resources {#paid-resources}
+
+### Required paid resources {#paid-resources}
 
 * {{ ydb-name }} database (see [{{ ydb-name }} pricing](../../ydb/pricing/index.md)). Its cost depends on the deployment mode:
 
-	* In serverless mode, you pay for data operations, stored data volume, and backups.
-  	* In dedicated instance mode, you pay for the use of computing resources allocated to the database, storage volume, and backups.
+  * In serverless mode, you pay for data operations, stored data volume, and backups.
+  * In dedicated instance mode, you pay for the use of computing resources allocated to the database, storage volume, and backups.
 
 * {{ yds-name }} (see [{{ yds-name }} pricing](../../data-streams/pricing.md)). The cost depends on the pricing model:
 
-    * [Based on allocated resources](../../data-streams/pricing.md#rules): You pay a fixed hourly rate for the established throughput limit and message retention period, and additionally for the number of units of actually written data.
-    * [On-demand](../../data-streams/pricing.md#on-demand): You pay for the performed read/write operations, the amount of read or written data, and the actual storage used for messages that are still within their retention period.
+  * [Based on allocated resources](../../data-streams/pricing.md#rules): You pay a fixed hourly rate for the established throughput limit and message retention period, and additionally for the number of units of actually written data.
+  * [On-demand](../../data-streams/pricing.md#on-demand): You pay for the performed read/write operations, the amount of read or written data, and the actual storage used for messages that are still within their retention period.
 
 * {{ objstorage-name }} bucket: use of storage, data operations (see [{{ objstorage-name }} pricing](../../storage/pricing.md)).
 
 
-## Getting started {#before-you-begin}
-
-Set up your infrastructure:
+### Set up your infrastructure {#deploy}
 
 {% list tabs group=instructions %}
 
@@ -35,6 +36,7 @@ Set up your infrastructure:
     1. [Create a {{ ydb-name }} database](../../ydb/operations/manage-databases.md) of any suitable configuration.
 
     1. [Create a bucket in {{ objstorage-full-name }}](../../storage/operations/buckets/create.md).
+    1. [Create a service account](../../iam/operations/sa/create.md) with the `yds.editor`, `storage.editor`, and `storage.uploader` roles.
 
 - {{ TF }} {#tf}
 
@@ -107,7 +109,7 @@ Set up your infrastructure:
 
             * **{{ ui-key.yc-data-transfer.data-transfer.console.form.yds.console.form.yds.YDSConnection.database.title }}**: Select the {{ ydb-name }} database from the list.
             * **{{ ui-key.yc-data-transfer.data-transfer.console.form.yds.console.form.yds.YDSConnection.stream.title }}**: Specify the name of the stream in {{ yds-name }}.
-            * **{{ ui-key.yc-data-transfer.data-transfer.console.form.yds.console.form.yds.YDSConnection.service_account_id.title }}**: Select an existing service account or create a new one with the `yds.editor` role.
+            * **{{ ui-key.yc-data-transfer.data-transfer.console.form.yds.console.form.yds.YDSConnection.service_account_id.title }}**: Select the service account you created earlier.
 
         * **{{ ui-key.yc-data-transfer.data-transfer.console.form.yds.console.form.yds.YDSSource.advanced_settings.title }}**:
 
@@ -169,7 +171,7 @@ Set up your infrastructure:
         * **{{ ui-key.yc-data-transfer.data-transfer.console.form.object_storage.console.form.object_storage.ConnectionSettings.title }}**:
 
             * **{{ ui-key.yc-data-transfer.data-transfer.console.form.object_storage.console.form.object_storage.ConnectionSettings.bucket.title }}**: Enter the {{ objstorage-name }} bucket name.
-            * **{{ ui-key.yc-data-transfer.data-transfer.console.form.object_storage.console.form.object_storage.ObjectStorageConnectionSettings.service_account_id.title }}**: Select an existing service account or create a new one with the `storage.uploader` role.
+            * **{{ ui-key.yc-data-transfer.data-transfer.console.form.object_storage.console.form.object_storage.ObjectStorageConnectionSettings.service_account_id.title }}**: Select the service account you created earlier.
 
         * **{{ ui-key.yc-data-transfer.data-transfer.console.form.object_storage.console.form.object_storage.ObjectStorageTarget.output_format.title }}**: Select `JSON` or `CSV` if you have enabled **{{ ui-key.yc-data-transfer.data-transfer.console.form.yds.console.form.yds.YDSSourceAdvancedSettings.converter.title }}** in the advanced settings for the source endpoint.
       
@@ -245,31 +247,29 @@ Set up your infrastructure:
     1. Select the bucket from the list.
     1. Make sure the bucket contains a file named `<stream_name>/partition=0/<stream_name>+0+1.raw` (`.json` or `.csv`, depending on the selected output format) with the first message.
 
-## Delete the resources you created {#clear-out}
+## How to delete the resources you created {#clear-out}
 
-{% note info %}
+To stop paying for the resources you created:
 
-Before deleting any resources, [deactivate the transfer](../../data-transfer/operations/transfer.md#deactivate).
+{% list tabs group=instructions %}
 
-{% endnote %}
+- Manually {#manual}
 
-To minimize resource consumption, delete the resources you no longer need:
+    {% note info %}
 
-1. [Delete the transfer](../../data-transfer/operations/transfer.md#delete).
-1. [Delete](../../data-transfer/operations/endpoint/index.md#delete) the source and target endpoints.
-1. [Delete the objects](../../storage/operations/objects/delete.md) from the {{ objstorage-name }} bucket.
-1. Delete the other resources depending on how you created them:
+    Before deleting any resources, [deactivate the transfer](../../data-transfer/operations/transfer.md#deactivate).
 
-   {% list tabs group=instructions %}
+    {% endnote %}
 
-   - Manually {#manual}
+    1. [Delete the transfer](../../data-transfer/operations/transfer.md#delete).
+    1. [Delete](../../data-transfer/operations/endpoint/index.md#delete) the source and target endpoints.
+    1. [Delete the objects](../../storage/operations/objects/delete.md) from the {{ objstorage-name }} bucket.
+    1. [Delete the {{ ydb-name }} database](../../ydb/operations/manage-databases.md#delete-db).
+    1. [Delete the bucket in {{ objstorage-name }}](../../storage/operations/buckets/delete.md).
+    1. If you created any service accounts when setting up your endpoints, [delete them](../../iam/operations/sa/delete.md).
 
-       1. [Delete the {{ ydb-name }} database](../../ydb/operations/manage-databases.md#delete-db).
-       1. [Delete the bucket in {{ objstorage-name }}](../../storage/operations/buckets/delete.md).
-       1. If you created any service accounts when setting up your endpoints, [delete them](../../iam/operations/sa/delete.md).
+- {{ TF }} {#tf}
 
-   - {{ TF }} {#tf}
+    {% include [terraform-clear-out](../../_includes/mdb/terraform/clear-out.md) %}
 
-       {% include [terraform-clear-out](../../_includes/mdb/terraform/clear-out.md) %}
-
-   {% endlist %}
+{% endlist %}

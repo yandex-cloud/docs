@@ -141,12 +141,6 @@ apiPlayground:
               The maximum size of the internal cache that WiredTiger will use for all data.
             type: number
             format: double
-          cacheSize:
-            description: |-
-              **number** (double)
-              The maximum size of the internal cache that WiredTiger will use for all data in percents.
-            type: number
-            format: double
       CollectionConfig:
         type: object
         properties:
@@ -155,45 +149,38 @@ apiPlayground:
               **enum** (Compressor)
               Default type of compression to use for collection data.
               - `NONE`: No compression.
-              - `SNAPPY`: The [Snappy](https://www.mongodb.com/docs/manual/reference/glossary/#std-term-snappy) compression.
-              - `ZLIB`: The [zlib](https://www.mongodb.com/docs/manual/reference/glossary/#std-term-zlib) compression.
-              - `ZSTD`: The [zstd](https://www.mongodb.com/docs/manual/reference/glossary/#std-term-zstd) compression.
+              - `SNAPPY`: The [Snappy](https://docs.mongodb.com/v3.6/reference/glossary/#term-snappy) compression.
+              - `ZLIB`: The [zlib](https://docs.mongodb.com/v3.6/reference/glossary/#term-zlib) compression.
             type: string
             enum:
               - COMPRESSOR_UNSPECIFIED
               - NONE
               - SNAPPY
               - ZLIB
-              - ZSTD
-      IndexConfig:
-        type: object
-        properties:
-          prefixCompression:
-            description: |-
-              **boolean**
-              Enables or disables [prefix compression](https://www.mongodb.com/docs/manual/reference/glossary/#std-term-prefix-compression)
-            type: boolean
       WiredTiger:
         type: object
         properties:
           engineConfig:
             description: |-
-              **[EngineConfig](#yandex.cloud.mdb.mongodb.v1.config.MongodConfig.Storage.WiredTiger.EngineConfig)**
+              **[EngineConfig](#yandex.cloud.mdb.mongodb.v1.config.MongodConfig3_6.Storage.WiredTiger.EngineConfig)**
               Engine configuration for WiredTiger.
             $ref: '#/definitions/EngineConfig'
           collectionConfig:
             description: |-
-              **[CollectionConfig](#yandex.cloud.mdb.mongodb.v1.config.MongodConfig.Storage.WiredTiger.CollectionConfig)**
+              **[CollectionConfig](#yandex.cloud.mdb.mongodb.v1.config.MongodConfig3_6.Storage.WiredTiger.CollectionConfig)**
               Collection configuration for WiredTiger.
             $ref: '#/definitions/CollectionConfig'
-          indexConfig:
-            description: |-
-              **[IndexConfig](#yandex.cloud.mdb.mongodb.v1.config.MongodConfig.Storage.WiredTiger.IndexConfig)**
-              Index configuration for WiredTiger
-            $ref: '#/definitions/IndexConfig'
       Journal:
         type: object
         properties:
+          enabled:
+            description: |-
+              **boolean**
+              Whether the journal is enabled or disabled.
+              Possible values:
+              * true (default) - the journal is enabled.
+              * false - the journal is disabled.
+            type: boolean
           commitInterval:
             description: |-
               **string** (int64)
@@ -208,13 +195,13 @@ apiPlayground:
         properties:
           wiredTiger:
             description: |-
-              **[WiredTiger](#yandex.cloud.mdb.mongodb.v1.config.MongodConfig.Storage.WiredTiger)**
+              **[WiredTiger](#yandex.cloud.mdb.mongodb.v1.config.MongodConfig3_6.Storage.WiredTiger)**
               Configuration of the WiredTiger storage engine.
             $ref: '#/definitions/WiredTiger'
           journal:
             description: |-
-              **[Journal](#yandex.cloud.mdb.mongodb.v1.config.MongodConfig.Storage.Journal)**
-              Configuration of the StoreDoc [journal](https://www.mongodb.com/docs/manual/reference/glossary/#std-term-journal).
+              **[Journal](#yandex.cloud.mdb.mongodb.v1.config.MongodConfig3_6.Storage.Journal)**
+              Configuration of the StoreDoc [journal](https://docs.mongodb.com/v3.6/reference/glossary/#term-journal).
             $ref: '#/definitions/Journal'
       OperationProfiling:
         type: object
@@ -224,7 +211,7 @@ apiPlayground:
               **enum** (Mode)
               Mode which specifies operations that should be profiled.
               - `OFF`: The profiler is off and does not collect any data.
-              - `SLOW_OP`: The profiler collects data for operations that take longer than the value of [slowOpThreshold](#yandex.cloud.mdb.mongodb.v1.config.MongodConfig.OperationProfiling).
+              - `SLOW_OP`: The profiler collects data for operations that take longer than the value of [slowOpThreshold](#yandex.cloud.mdb.mongodb.v1.config.MongodConfig3_6.OperationProfiling).
               - `ALL`: The profiler collects data for all operations.
             type: string
             enum:
@@ -241,44 +228,6 @@ apiPlayground:
               Value must be greater than 0.
             type: string
             format: int64
-          slowOpSampleRate:
-            description: |-
-              **number** (double)
-              The fraction of slow operations that should be profiled or logged.
-              operationProfiling.slowOpSampleRate accepts values between 0 and 1, inclusive.
-              Acceptable values are 0 to 1, inclusive.
-            type: number
-            format: double
-          filter:
-            description: |-
-              **string**
-              Filter for operations to profile or log, specified as a JSON object string.
-            type: string
-      Compression:
-        type: object
-        properties:
-          compressors:
-            description: |-
-              **enum** (Compressor)
-              Specifies the default compressor(s) to use for communication between this mongod or mongos instance and:
-              - other members of the deployment if the instance is part of a replica set or a sharded cluster
-              - mongosh
-              - drivers that support the OP_COMPRESSED message format.
-              StoreDoc supports the following compressors:
-              The number of elements must be in the range 1-3.
-              - `NONE`: No compression.
-              - `SNAPPY`: The [Snappy](https://www.mongodb.com/docs/manual/reference/glossary/#std-term-snappy) compression.
-              - `ZLIB`: The [zlib](https://www.mongodb.com/docs/manual/reference/glossary/#std-term-zlib) compression.
-              - `ZSTD`: The [zstd](https://www.mongodb.com/docs/manual/reference/glossary/#std-term-zstd) compression.
-            type: array
-            items:
-              type: string
-              enum:
-                - COMPRESSOR_UNSPECIFIED
-                - NONE
-                - SNAPPY
-                - ZLIB
-                - ZSTD
       Network:
         type: object
         properties:
@@ -289,27 +238,22 @@ apiPlayground:
               Acceptable values are 10 to 32768, inclusive.
             type: string
             format: int64
-          compression:
-            description: |-
-              **[Compression](#yandex.cloud.mdb.mongodb.v1.config.MongodConfig.Network.Compression)**
-              Compression settings
-            $ref: '#/definitions/Compression'
       MongodConfig3_6:
         type: object
         properties:
           storage:
             description: |-
-              **[Storage](#yandex.cloud.mdb.mongodb.v1.config.MongodConfig.Storage)**
+              **[Storage](#yandex.cloud.mdb.mongodb.v1.config.MongodConfig3_6.Storage)**
               `storage` section of mongod configuration.
             $ref: '#/definitions/Storage'
           operationProfiling:
             description: |-
-              **[OperationProfiling](#yandex.cloud.mdb.mongodb.v1.config.MongodConfig.OperationProfiling)**
+              **[OperationProfiling](#yandex.cloud.mdb.mongodb.v1.config.MongodConfig3_6.OperationProfiling)**
               `operationProfiling` section of mongod configuration.
             $ref: '#/definitions/OperationProfiling'
           net:
             description: |-
-              **[Network](#yandex.cloud.mdb.mongodb.v1.config.MongodConfig.Network)**
+              **[Network](#yandex.cloud.mdb.mongodb.v1.config.MongodConfig3_6.Network)**
               `net` section of mongod configuration.
             $ref: '#/definitions/Network'
       Resources:
@@ -6579,7 +6523,9 @@ Index configuration for WiredTiger ||
 The maximum size of the internal cache that WiredTiger will use for all data. ||
 || cacheSize | **number** (double)
 
-The maximum size of the internal cache that WiredTiger will use for all data in percents. ||
+The maximum size of the internal cache that WiredTiger will use for all data in percents.
+
+Acceptable values are 0 to 90, inclusive. ||
 |#
 
 ## CollectionConfig {#yandex.cloud.mdb.mongodb.v1.config.MongodConfig.Storage.WiredTiger.CollectionConfig}
@@ -6743,43 +6689,48 @@ lag under a configurable maximum value. ||
 
 The minimum time window in seconds for which the storage engine keeps the snapshot history.
 
-The minimum value is 0. ||
+Acceptable values are 0 to 2147483647, inclusive. ||
 || flowControlTargetLagSeconds | **string** (int64)
 
 The target maximum majority committed lag when running with flow control
 
-Value must be greater than 0. ||
+Acceptable values are 1 to 2147483647, inclusive. ||
 || flowControlWarnThresholdSeconds | **string** (int64)
 
 The amount of time to wait to log a warning once the flow control mechanism detects the majority commit point has not moved.
 
-The minimum value is 0. ||
+Acceptable values are 0 to 2147483647, inclusive. ||
 || migrateCloneInsertionBatchDelayMs | **string** (int64)
 
 Time in milliseconds to wait between batches of insertions during cloning step of the migration process.
 
-The minimum value is 0. ||
+Acceptable values are 0 to 2147483647, inclusive. ||
 || migrateCloneInsertionBatchSize | **string** (int64)
 
 The maximum number of documents to insert in a single batch during the cloning step of the migration process.
 
-The minimum value is 0. ||
+Acceptable values are 0 to 2147483647, inclusive. ||
 || orphanCleanupDelaySecs | **string** (int64)
 
-Minimum delay before a migrated chunk is deleted from the source shard. ||
+Minimum delay before a migrated chunk is deleted from the source shard.
+Default: 900 for MongoDB 8.0 and earlier, 3600 for MongoDB 9.0 and later.
+
+Acceptable values are 0 to 2147483647, inclusive. ||
 || persistedChunkCacheUpdateMaxBatchSize | **string** (int64)
 
-Specifies the maximum batch size used for updating the persisted chunk cache. ||
+Specifies the maximum batch size used for updating the persisted chunk cache.
+
+Acceptable values are 1 to 2147483647, inclusive. ||
 || rangeDeleterBatchDelayMs | **string** (int64)
 
 The amount of time in milliseconds to wait before the next batch of deletion during the cleanup stage of chunk migration (or the cleanupOrphaned command).
 
-The minimum value is 0. ||
+Acceptable values are 0 to 2147483647, inclusive. ||
 || rangeDeleterBatchSize | **string** (int64)
 
 The maximum number of documents in each batch to delete during the cleanup stage of chunk migration (or the cleanupOrphaned command).
 
-The minimum value is 0. ||
+Acceptable values are 0 to 2147483647, inclusive. ||
 || mirrorReads | **[MirrorReads](#yandex.cloud.mdb.mongodb.v1.config.MongodConfig.SetParameter.MirrorReads)**
 
 Specifies the settings for mirrored reads for the mongod instance ||
@@ -6800,10 +6751,14 @@ Controls whether aggregation stages that exceed 100 MB can write temporary files
 ||Field | Description ||
 || samplingRate | **number** (double)
 
-The sampling rate used to mirror a subset of operations that support mirroring. ||
+The sampling rate used to mirror a subset of operations that support mirroring.
+
+Acceptable values are 0 to 1, inclusive. ||
 || maxTimeMs | **string** (int64)
 
-The maximum time in milliseconds for the mirrored reads. ||
+The maximum time in milliseconds for the mirrored reads.
+
+Acceptable values are 1 to 2147483647, inclusive. ||
 |#
 
 ## Oplog {#yandex.cloud.mdb.mongodb.v1.config.MongodConfig.Oplog}
@@ -6812,10 +6767,14 @@ The maximum time in milliseconds for the mirrored reads. ||
 ||Field | Description ||
 || maxSizePercent | **string** (int64)
 
-Oplog maxsize in percents. ||
+Oplog maxsize in percents.
+
+Acceptable values are 0 to 100, inclusive. ||
 || minRetentionHours | **number** (double)
 
-The minimum number of hours to preserve an oplog entry, where decimal values represent the fractions of an hour. ||
+The minimum number of hours to preserve an oplog entry, where decimal values represent the fractions of an hour.
+
+The minimum value is 0. ||
 |#
 
 ## ChangeStreamOptions {#yandex.cloud.mdb.mongodb.v1.config.MongodConfig.ChangeStreamOptions}
@@ -6909,7 +6868,9 @@ Engine configuration for WiredTiger. ||
 The maximum size of the internal cache that WiredTiger will use for all data. ||
 || cacheSize | **number** (double)
 
-The maximum size of the internal cache that WiredTiger will use for all data in percents. ||
+The maximum size of the internal cache that WiredTiger will use for all data in percents.
+
+Acceptable values are 0 to 90, inclusive. ||
 |#
 
 ## OperationProfiling {#yandex.cloud.mdb.mongodb.v1.config.MongoCfgConfig.OperationProfiling}
@@ -6982,10 +6943,14 @@ Audit filter, should be valid JSON object string ||
 ||Field | Description ||
 || maxSizePercent | **string** (int64)
 
-Oplog maxsize in percents. ||
+Oplog maxsize in percents.
+
+Acceptable values are 0 to 100, inclusive. ||
 || minRetentionHours | **number** (double)
 
-The minimum number of hours to preserve an oplog entry, where decimal values represent the fractions of an hour. ||
+The minimum number of hours to preserve an oplog entry, where decimal values represent the fractions of an hour.
+
+The minimum value is 0. ||
 |#
 
 ## Mongos {#yandex.cloud.mdb.mongodb.v1.MongodbSpec.Mongos}
@@ -7018,7 +6983,9 @@ Network settings for mongos. ||
 `AuditLog` section of mongos configuration. ||
 || chunkSize | **string** (int64)
 
-`ChunkSize` parameter of mongos configuration. ||
+`ChunkSize` parameter of mongos configuration.
+
+Acceptable values are 1 to 1024, inclusive. ||
 || operationProfiling | **[OperationProfiling](#yandex.cloud.mdb.mongodb.v1.config.MongosConfig.OperationProfiling)**
 
 `OperationProfiling` section of mongos configuration. ||
@@ -7075,34 +7042,52 @@ Enables the auditing of authorization successes
 https://www.mongodb.com/docs/manual/reference/parameters/#mongodb-parameter-param.auditAuthorizationSuccess ||
 || readHedgingMode | **string**
 
-Specifies whether mongos supports hedged reads for those read operations whose read preference have enabled the hedged read option. ||
+Specifies whether mongos supports hedged reads for those read operations whose read preference have enabled the hedged read option.
+Deprecated: hedged reads are deprecated in MongoDB 8.0 and removed in later versions.
+The parameter has no effect in MongoDB 9.0 and later. ||
 || shardingTaskExecutorPoolMaxSize | **string** (int64)
 
-Maximum number of outbound connections each TaskExecutor connection pool can open to any given mongod instance. ||
+Maximum number of outbound connections each TaskExecutor connection pool can open to any given mongod instance.
+
+Acceptable values are 1 to 2147483647, inclusive. ||
 || shardingTaskExecutorPoolMaxConnecting | **string** (int64)
 
-Maximum number of simultaneous initiating connections (including pending connections in setup/refresh state) each TaskExecutor connection pool can have to a mongod instance. ||
+Maximum number of simultaneous initiating connections (including pending connections in setup/refresh state) each TaskExecutor connection pool can have to a mongod instance.
+
+Acceptable values are 1 to 2147483647, inclusive. ||
 || shardingTaskExecutorPoolMinSize | **string** (int64)
 
-Minimum number of outbound connections each TaskExecutor connection pool can open to any given mongod instance. ||
+Minimum number of outbound connections each TaskExecutor connection pool can open to any given mongod instance.
+
+Acceptable values are 0 to 2147483647, inclusive. ||
 || shardingTaskExecutorPoolReplicaSetMatching | **string**
 
-On a mongos instance, this parameter sets the policy that determines the minimum size limit of its connection pools to nodes within replica sets. ||
+On a mongos instance, this parameter sets the policy that determines the minimum size limit of its connection pools to nodes within replica sets.
+
+Value must match the regular expression ``` ^(automatic|matchPrimaryNode|matchBusiestNode|disabled)$ ```. ||
 || shardingTaskExecutorPoolHostTimeoutMs | **string** (int64)
 
-Maximum time that mongos goes without communication to a host before mongos drops all connections to the host. ||
+Maximum time that mongos goes without communication to a host before mongos drops all connections to the host.
+
+Acceptable values are 1 to 2147483647, inclusive. ||
 || shardingTaskExecutorPoolRefreshRequirementMs | **string** (int64)
 
-Maximum time the mongos waits before attempting to heartbeat an idle connection in the pool. ||
+Maximum time the mongos waits before attempting to heartbeat an idle connection in the pool.
+
+Acceptable values are 1 to 2147483647, inclusive. ||
 || shardingTaskExecutorPoolRefreshTimeoutMs | **string** (int64)
 
-Maximum time the mongos waits for a heartbeat before timing out the heartbeat. ||
+Maximum time the mongos waits for a heartbeat before timing out the heartbeat.
+
+Acceptable values are 1 to 2147483647, inclusive. ||
 || warmMinConnectionsInShardingTaskExecutorPoolOnStartup | **boolean**
 
 Configures a mongos instance to prewarm its connection pool on startup. ||
 || warmMinConnectionsInShardingTaskExecutorPoolOnStartupWaitMs | **string** (int64)
 
-Sets the timeout threshold in milliseconds for a mongos to wait for ShardingTaskExecutorPoolMinSize connections to be established per shard host when using the warmMinConnectionsInShardingTaskExecutorPoolOnStartup parameter. ||
+Sets the timeout threshold in milliseconds for a mongos to wait for ShardingTaskExecutorPoolMinSize connections to be established per shard host when using the warmMinConnectionsInShardingTaskExecutorPoolOnStartup parameter.
+
+Acceptable values are 0 to 2147483647, inclusive. ||
 || shardingTaskExecutorPoolMaxSizeForConfigServers | **string** (int64)
 
 Optional override for ShardingTaskExecutorPoolMaxSize to set the maximum number of outbound connections each TaskExecutor connection pool can open to a configuration server. ||

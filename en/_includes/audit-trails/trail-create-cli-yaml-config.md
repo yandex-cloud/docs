@@ -5,6 +5,7 @@ destination:
   object_storage:
     bucket_id: <bucket_name>
     object_prefix: <prefix_for_objects>
+    aggregation_period: <aggregation_period>
 service_account_id: <service_account_ID>
 filtering_policy:
   management_events_filter:

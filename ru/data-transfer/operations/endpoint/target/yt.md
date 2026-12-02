@@ -38,7 +38,7 @@ alternate:
 
 Настройте один из поддерживаемых источников данных:
 
-* [{{ KF }}](../source/kafka.md) (трансфер возможен только в приемник вида `YTSaurus Dynamic`)
+* [{{ KF }}](../source/kafka.md)
 * [{{ CH }}](../source/clickhouse.md)
 * [{{ GP }}](../source/greenplum.md)
 * [{{ MG }}](../source/mongodb.md)

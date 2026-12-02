@@ -1,15 +1,28 @@
 ---
-title: Authentication with the {{ monitoring-full-name }} API
-description: 'To work with the {{ monitoring-full-name }} API, obtain an IAM token for your account. To access {{ yandex-cloud }} resources via the API, provide this IAM token in the following format: Authorization: Bearer <IAM-TOKEN>.'
+title: '{{ monium-name }} API authentication'
+description: 'To work with the {{ monium-name }} API, obtain an IAM token for your account. Specify this IAM token to access {{ yandex-cloud }} resources through the API formatted as Authorization: Bearer <IAM-TOKEN>'
 alternate:
   - href: en/monium/api-ref/authentication.md
     type: text/markdown
     title: Markdown version
 ---
 
-# Authentication with the {{ yandex-cloud }} API
+# {{ yandex-cloud }} API authentication
 
-To work via the API, you can use an [IAM token](../../iam/concepts/authorization/iam-token.md) or an [API key](../../iam/concepts/authorization/api-key.md). You can use any of these authentication methods to work with [{{ prometheus-name }}](../../monium/operations/prometheus/index.md).
+To work via the API, you can use an [IAM token](../../iam/concepts/authorization/iam-token.md) or an [API key](../../iam/concepts/authorization/api-key.md). You can use any of these authentication methods to work with [{{ prometheus-name }}](../operations/prometheus/index.md).
+
+To transmit telemetry to {{ monium-name }} using an API key:
+
+1. [Create a service account](../../iam/operations/sa/create.md).
+1. [Create an API key](../../iam/operations/authentication/manage-api-keys.md) for the service account with the required scopes:
+
+   {% include [api-key-scopes](../../_includes/monium/api-key-scopes.md) %}
+
+Use the `{{ api-host-monium }}:443` endpoint for writing.
+
+{% include [otlp-ipv4-ipv6](../../_includes/monium/otlp-ipv4-ipv6.md) %}
+
+The data is received over the `gRPC` and `HTTP` protocols.
 
 ## IAM token {#iam-token}
 
@@ -19,11 +32,16 @@ To work via the API, you can use an [IAM token](../../iam/concepts/authorization
 
 {% include [authentication-api-key](../../_includes/authentication-api-key.md) %}
 
-{% note info %}
+## Application key {#application-key}
 
-To perform writes to a log group, set the `yc.logging.write` [scope](../../iam/concepts/authorization/api-key.md#scoped-api-keys) for the API key.
+You can also record telemetry using an [application key](../security/application-keys.md). This key allows recording selected telemetry types only to the project it was created in and does not give any data read or project management access.
 
-{% endnote %}
+Provide the key with each HTTP or gRPC request in the header:
+
+```text
+Authorization: Application-Key MONIUM_Fc6m****
+```
+
 
 #### Useful links {#see-also}
 

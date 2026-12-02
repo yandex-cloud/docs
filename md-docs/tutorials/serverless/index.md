@@ -32,7 +32,6 @@
 
 * [Ввод данных в системы хранения](data-ingestion.md)
 * [Хранение журналов работы приложения](log-ingestion.md)
-* [Запись логов балансировщика в PostgreSQL](logging.md)
 * [Загрузка данных из Яндекс Директ в витрину Yandex Managed Service for ClickHouse® с использованием Yandex Cloud Functions, Yandex Object Storage и Yandex Data Transfer](data-transfer-direct-to-mch.md)
 * [Передача событий Yandex Cloud Postbox в Yandex Data Streams и их анализ с помощью Yandex DataLens](events-from-postbox-to-yds.md)
 * [Яндекс Трекер: экспорт и визуализация данных](data-from-tracker.md)

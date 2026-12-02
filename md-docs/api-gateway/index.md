@@ -66,8 +66,6 @@ Yandex API Gateway — сервис для управления API-шлюзам
 
  - [Создать триггер для Container Registry](operations/trigger/cr-trigger-create.md)
 
- - [Создать триггер для Cloud Logging](operations/trigger/cloud-logging-trigger-create.md)
-
  - [Создать триггер для бюджетов](operations/trigger/budget-trigger-create.md)
 
  - [Создать триггер для Data Streams](operations/trigger/data-streams-trigger-create.md)
@@ -249,8 +247,6 @@ Yandex API Gateway — сервис для управления API-шлюзам
  - [Триггер для Object Storage](concepts/trigger/os-trigger.md)
 
  - [Триггер для Container Registry](concepts/trigger/cr-trigger.md)
-
- - [Триггер для Yandex Cloud Logging](concepts/trigger/cloud-logging-trigger.md)
 
  - [Триггер для бюджетов](concepts/trigger/budget-trigger.md)
 

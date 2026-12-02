@@ -28,7 +28,7 @@ If you no longer need the resources you created, [delete](#clear-out) them.
 
 {% include [before-you-begin](../_tutorials_includes/before-you-begin.md) %}
 
-To pass this scenario in full, deploy Active Directory. If you use your own DNS servers that are available for cloud VMs, specify your own DNS suffix and IP address values in the scenario.
+To completely follow this use case, deploy Active Directory. If you use your own DNS servers that are available for cloud VMs, specify your own DNS suffix and IP address values in the scenario.
 
 ### Required paid resources {#paid-resources}
 
@@ -47,17 +47,19 @@ To create a new subnet with DHCP settings, follow these steps:
 
 - Management console {#console}
 
-  To create a subnet:
   1. [Navigate]({{ link-console-main }}/link/vpc) to **{{ ui-key.yacloud.iam.folder.dashboard.label_vpc }}**.
-  1. Select the `ad-network` cloud network.
-  1. Click **Add subnet**.
-  1. Fill out the form:
-      * Enter the subnet name: `test-subnet-1`. Select the availability zone: `{{ region-id }}-a`.
-      * Enter the subnet CIDR: `10.128.0.0/24`. For more information about subnet IP address ranges, see [Cloud networks and subnets](../../vpc/concepts/network.md).
-  1. Specify **DHCP settings**:
-      * In the **Domain name** field, specify the DNS suffix: `yantoso.net`.
-      * In the **Domain name servers** field, click **Add DNS server** and specify the DNS server address: `10.1.0.3`. Repeat the steps for the `10.2.0.3` address.
-  1. Click **Create subnet**.
+  1. In the left-hand panel, select ![subnets](../../_assets/console-icons/nodes-right.svg) **{{ ui-key.yacloud.vpc.switch_networks }}**.
+  1. Click **{{ ui-key.yacloud.vpc.subnetworks.button_action-create }}**.
+  1. In the **{{ ui-key.yacloud.vpc.subnetworks.create.field_name }}** field, specify the subnet name: `test-subnet-1`.
+  1. In the **{{ ui-key.yacloud.vpc.subnetworks.create.field_zone }}** field, select `{{ region-id }}-a`.
+  1. In the **{{ ui-key.yacloud.vpc.subnetworks.create.field_network }}** field, select `ad-network`.
+  1. In the **{{ ui-key.yacloud.vpc.subnetworks.create.field_ip }}** field, specify `10.128.0.0/24`. For more information about subnet IP address ranges, see [Cloud networks and subnets](../../vpc/concepts/network.md).
+  1. Set the **{{ ui-key.yacloud.vpc.subnetworks.create.section_dhcp-options }}**:
+     
+     1. In the **{{ ui-key.yacloud.vpc.subnetworks.create.field_domain-name }}** field, specify the `yantoso.net` DNS suffix.
+     1. In the **{{ ui-key.yacloud.vpc.subnetworks.create.field_domain-name-servers }}** field, click **{{ ui-key.yacloud.vpc.subnetworks.create.button_add-domain-name-server }}** and enter the address of your DNS server `10.1.0.3`. Repeat the steps for the `10.2.0.3` address.
+
+  1. Click **{{ ui-key.yacloud.vpc.subnetworks.create.button_create }}**.
 
 - CLI {#cli}
 
@@ -224,7 +226,7 @@ To check the configuration, create a VM and connect to it via RDP:
       Autoconfiguration Enabled . . . . : Yes
     ```
 
-1. Check if there is a connection to the `yantoso.net` domain controller. 
+1. Check if there is a connection to the `yantoso.net` domain controller.
 
     Do it by running this command:
 
@@ -251,56 +253,9 @@ To check the configuration, create a VM and connect to it via RDP:
 
 ## How to delete the resources you created {#clear-out}
 
-Some resources are not free of charge. Delete the resources you no longer need to avoid paying for them:
+To stop paying for the resources you created:
 
-1. Delete the `vm-for-tests-in-subnet` VM.
-
-    {% list tabs group=instructions %}
-
-    - Management console {#console}
-
-      1. In the [management console]({{ link-console-main }}), select the folder this VM belongs to. 
-      1. [Navigate]({{ link-console-main }}/link/compute) to **{{ ui-key.yacloud.iam.folder.dashboard.label_compute }}**.
-      1. Select the VM → click ![image](../../_assets/console-icons/ellipsis.svg) → select **Delete**.
-      1. Confirm the deletion.
-
-    - CLI {#cli}
-    
-      {% include [include](../../_includes/cli-install.md) %}
-
-      {% include [default-catalogue](../../_includes/default-catalogue.md) %}
-
-      To delete the VM, run:
-
-      ```
-      yc compute instance delete vm-for-tests-in-subnet
-      ```
-
-    {% endlist %}
-
-1. Delete `test-subnet-1`.
-
-    {% list tabs group=instructions %}
-
-    - Management console {#console}
-    
-      1. Open the **{{ vpc-name }}** section in the folder you want to delete a subnet from.
-      1. Click the name of the subnet's cloud network: `ad-network`.
-      1. Click ![image](../../_assets/console-icons/ellipsis.svg) in the `test-subnet-1` row.
-      1. In the menu that opens, click **Delete**.
-      1. Confirm the deletion and click **Delete**.
-
-    - CLI {#cli}
-
-      {% include [include](../../_includes/cli-install.md) %}
-
-      {% include [default-catalogue](../../_includes/default-catalogue.md) %}
-
-      To delete the subnet, run:
-
-      ```
-      yc vpc subnet delete --name test-subnet-1
-      ```
-
-    {% endlist %}
+1. [Delete](../../compute/operations/vm-control/vm-delete.md) the `vm-for-tests-in-subnet` VM.
+1. [Delete the subnet](../../vpc/operations/subnet-delete.md).
+1. [Delete](../../vpc/operations/network-delete.md) the cloud network.
 

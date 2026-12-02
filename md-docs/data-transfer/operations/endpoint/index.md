@@ -22,7 +22,7 @@
   
   Если вы обращаетесь к ресурсу по имени, поиск будет выполнен в каталоге по умолчанию. Если вы обращаетесь к ресурсу по идентификатору, поиск будет выполнен глобально — во всех каталогах с учетом прав доступа.
 
-  Чтобы получить список [трансферов](../../concepts/index.md#transfer) в [каталоге](../../../resource-manager/concepts/resources-hierarchy.md#folder), выполните команду:
+  Чтобы получить список [эндпоинтов](../../concepts/index.md#endpoint) в [каталоге](../../../resource-manager/concepts/resources-hierarchy.md#folder), выполните команду:
 
   ```bash
   yc datatransfer endpoint list
@@ -104,6 +104,7 @@
              * [BigQuery](source/bigquery.md)
              * [MS SQL Server](source/mssql.md)
              * [S3](source/s3.md)
+         * [Apache Iceberg™](source/iceberg.md)
          * [Apache Kafka®](source/kafka.md)
          * [ClickHouse®](source/clickhouse.md)
          * [Greenplum®](source/greenplum.md)
@@ -138,7 +139,7 @@
 
   {% note info %}
 
-  Создание эндпоинта с помощью команд [CLI](../../../cli/index.md) поддерживается только для источников и приемников типа ClickHouse®, MongoDB, MySQL® и PostgreSQL.
+  Создание эндпоинта с помощью команд [CLI](../../../cli/index.md) поддерживается только для источников и приемников типа ClickHouse®, MongoDB, MySQL®, PostgreSQL и Data Streams.
 
   {% endnote %}
 
@@ -170,7 +171,7 @@
   
   {% note info %}
 
-  Создание эндпоинта с помощью Terraform поддерживается только для источников и приемников типа ClickHouse®, MongoDB, MySQL® и PostgreSQL.
+  Список типов источников и приемников, поддерживаемых для создания эндпоинта с помощью Terraform, смотрите в [справочнике провайдера](../../../terraform/resources/datatransfer_endpoint.md).
 
   {% endnote %}
 
@@ -245,7 +246,7 @@
 
   {% note info %}
 
-  Создание эндпоинта с помощью [API](../../../glossary/rest-api.md) поддерживается только для источников и приемников типа ClickHouse®, Apache Kafka®, MongoDB, MySQL® и PostgreSQL.
+  Список типов источников и приемников, поддерживаемых для создания эндпоинта с помощью [API](../../../glossary/rest-api.md), смотрите в [справочнике API](../../api-ref/Endpoint/create.md).
 
   {% endnote %}
 
@@ -292,6 +293,7 @@
              * [BigQuery](source/bigquery.md)
              * [MS SQL Server](source/mssql.md)
              * [S3](source/s3.md)
+         * [Apache Iceberg™](source/iceberg.md)
          * [Apache Kafka®](source/kafka.md)
          * [ClickHouse®](source/clickhouse.md)
          * [Greenplum®](source/greenplum.md)
@@ -326,7 +328,7 @@
 
   {% note info %}
 
-  Изменение эндпоинта с помощью команд CLI поддерживается только для источников и приемников типа ClickHouse®, MongoDB, MySQL® и PostgreSQL.
+  Изменение эндпоинта с помощью команд CLI поддерживается только для источников и приемников типа ClickHouse®, MongoDB, MySQL®, PostgreSQL и Data Streams.
 
   {% endnote %}
 
@@ -440,6 +442,7 @@
              * [BigQuery](source/bigquery.md)
              * [MS SQL Server](source/mssql.md)
              * [S3](source/s3.md)
+         * [Apache Iceberg™](source/iceberg.md)
          * [Apache Kafka®](source/kafka.md)
          * [ClickHouse®](source/clickhouse.md)
          * [Greenplum®](source/greenplum.md)

@@ -149,6 +149,14 @@
 
   Подробнее в описании настройки `autovacuum_analyze_scale_factor` в [документации PostgreSQL](https://www.postgresql.org/docs/current/runtime-config-autovacuum.html#GUC-AUTOVACUUM-ANALYZE-SCALE-FACTOR).
 
+- **Autovacuum analyze threshold**{#setting-autovacuum-analyze-threshold} <code><b><small>Все интерфейсы</small></b></code>
+
+  Минимальное число вставленных, измененных или удаленных записей в таблице, при котором [процесс автоочистки](https://www.postgresql.org/docs/current/routine-vacuuming.html#AUTOVACUUM) запустит сбор статистики командой `ANALYZE`. К этому порогу прибавляется доля от размера таблицы, заданная настройкой [Autovacuum analyze scale factor](#setting-autovacuum-analyze-scale-factor).
+
+  Минимальное значение — `0`, максимальное значение — `2147483647`, по умолчанию — `50`.
+
+  Подробнее в описании настройки `autovacuum_analyze_threshold` в [документации PostgreSQL](https://www.postgresql.org/docs/current/runtime-config-autovacuum.html#GUC-AUTOVACUUM-ANALYZE-THRESHOLD).
+
 - **Autovacuum max parallel workers**{#setting-autovacuum-max-parallel-workers} <code><b><small>Все интерфейсы</small></b></code>
 
   Максимальное количество параллельных рабочих процессов, которые один рабочий процесс [автоочистки](https://www.postgresql.org/docs/current/routine-vacuuming.html#AUTOVACUUM) может использовать для обработки индексов. Ограничение применяется к фазам вакуумирования индексов и очистки индексов. Фактическое число параллельных процессов дополнительно ограничено параметром [Max parallel workers](#setting-max-parallel-workers). Значение `0` отключает параллельное вакуумирование во время автоочистки.
@@ -234,6 +242,14 @@
   Минимальное значение — `0.0` (настройка не применяется), максимальное значение — `1.0`, по умолчанию — `0.00001`.
 
   Подробнее в описании настройки `autovacuum_vacuum_scale_factor` в [документации PostgreSQL](https://www.postgresql.org/docs/current/runtime-config-autovacuum.html#GUC-AUTOVACUUM-VACUUM-SCALE-FACTOR).
+
+- **Autovacuum vacuum threshold**{#setting-autovacuum-vacuum-threshold} <code><b><small>Все интерфейсы</small></b></code>
+
+  Минимальное число измененных или удаленных записей в таблице, при котором [процесс автоочистки](https://www.postgresql.org/docs/current/routine-vacuuming.html#AUTOVACUUM) запустит сборку и удаление мусора командой `VACUUM`. К этому порогу прибавляется доля от размера таблицы, заданная настройкой [Autovacuum vacuum scale factor](#setting-autovacuum-vacuum-scale-factor).
+
+  Минимальное значение — `0`, максимальное значение — `2147483647`, по умолчанию — `200`.
+
+  Подробнее в описании настройки `autovacuum_vacuum_threshold` в [документации PostgreSQL](https://www.postgresql.org/docs/current/runtime-config-autovacuum.html#GUC-AUTOVACUUM-VACUUM-THRESHOLD).
 
 - **Autovacuum work mem**{#setting-autovacuum-work-mem} <code><b><small>Все интерфейсы</small></b></code>
 
@@ -332,6 +348,14 @@
   Минимальное значение — `30000`, максимальное значение — `86400000`, по умолчанию — `300000`.
 
   Подробнее в описании настройки `checkpoint_timeout` в [документации PostgreSQL](https://www.postgresql.org/docs/current/runtime-config-wal.html#GUC-CHECKPOINT-TIMEOUT).
+
+- **Checkpoint warning**{#setting-checkpoint-warning} <code><b><small>Все интерфейсы</small></b></code>
+
+  Интервал (в миллисекундах), при котором контрольные точки, вызванные заполнением сегментов [WAL](https://www.postgresql.org/docs/current/wal-intro.html), считаются слишком частыми. Если две такие контрольные точки происходят чаще, чем задано настройкой, в лог сервера записывается предупреждение. Обычно это означает, что стоит увеличить [Max wal size](#setting-max-wal-size). Предупреждения не выводятся, если значение [Checkpoint timeout](#setting-checkpoint-timeout) меньше этого интервала.
+
+  Минимальное значение — `0` (предупреждения отключены), максимальное значение — `2147483647000`, по умолчанию — `420000`. Значение должно быть кратно `1000`.
+
+  Подробнее в описании настройки `checkpoint_warning` в [документации PostgreSQL](https://www.postgresql.org/docs/current/runtime-config-wal.html#GUC-CHECKPOINT-WARNING).
 
 - **Client connection check interval**{#setting-client-connection-check-interval} <code><b><small>Все интерфейсы</small></b></code>
 
@@ -1036,6 +1060,16 @@
 
   Подробнее в описании настройки `maintenance_work_mem` в [документации PostgreSQL](https://www.postgresql.org/docs/current/runtime-config-resource.html#GUC-MAINTENANCE-WORK-MEM).
 
+- **Max active replication origins**{#setting-max-active-replication-origins} <code><b><small>Все интерфейсы</small></b></code>
+
+  Максимальное число одновременно отслеживаемых [источников репликации](https://www.postgresql.org/docs/current/replication-origins.html). Фактически ограничивает число подписок логической репликации, которые можно создать на сервере. В более ранних версиях PostgreSQL это ограничение задает настройка [Max replication slots](#setting-max-replication-slots).
+
+  Минимальное значение — `20`, максимальное значение — `100`. По умолчанию установлено минимальное значение.
+
+  Функциональность поддерживается в PostgreSQL начиная с версии 18.
+
+  Подробнее в описании настройки `max_active_replication_origins` в [документации PostgreSQL](https://www.postgresql.org/docs/current/runtime-config-replication.html#GUC-MAX-ACTIVE-REPLICATION-ORIGINS).
+
 - **Max connections**{#setting-max-connections} <code><b><small>Все интерфейсы</small></b></code>
 
   Максимальное число одновременных подключений к хосту PostgreSQL.
@@ -1449,6 +1483,18 @@
 
   Подробнее в описании настройки `statement_timeout` в [документации PostgreSQL](https://www.postgresql.org/docs/current/runtime-config-client.html#GUC-STATEMENT-TIMEOUT).
 
+- **Sync replication slots**{#setting-sync-replication-slots} <code><b><small>Все интерфейсы</small></b></code>
+
+  Включает на репликах синхронизацию слотов логической репликации, созданных на мастере с параметром `failover = true`. После смены мастера подписчики логической репликации продолжают получать изменения с нового мастера, пересоздавать подписку не нужно.
+
+  При включенной настройке каждая реплика держит дополнительное подключение к мастеру от служебного пользователя `repl`. Это подключение учитывается в лимите [Max connections](#setting-max-connections).
+
+  По умолчанию настройка выключена.
+
+  Функциональность поддерживается в PostgreSQL начиная с версии 17.
+
+  Подробнее в описании настройки `sync_replication_slots` в [документации PostgreSQL](https://www.postgresql.org/docs/current/runtime-config-replication.html#GUC-SYNC-REPLICATION-SLOTS).
+
 - **Synchronize seqscans**{#setting-synchronize-seqscans} <code><b><small>Все интерфейсы</small></b></code>
 
   Включает синхронизацию обращений при последовательном сканировании больших таблиц, чтобы эти операции читали один блок примерно в одно и то же время. При выключении последовательное сканирование всегда будет начинаться с начала таблицы, как это было принято до версии `8.3`.
@@ -1622,6 +1668,16 @@
   Функциональность поддерживается в PostgreSQL начиная с версии 14.
 
   Подробнее в описании настройки `vacuum_multixact_failsafe_age` в [документации PostgreSQL](https://www.postgresql.org/docs/current/runtime-config-client.html#GUC-VACUUM-MULTIXACT-FAILSAFE-AGE).
+
+- **Vacuum truncate**{#setting-vacuum-truncate} <code><b><small>Все интерфейсы</small></b></code>
+
+  Разрешает командам `VACUUM` и процессу автоочистки освобождать пустые страницы в конце таблицы и возвращать занимаемое ими место операционной системе. Для усечения таблицы требуется блокировка `ACCESS EXCLUSIVE`, которая на время операции мешает другим запросам к таблице, в том числе на репликах.
+
+  По умолчанию настройка включена. Для отдельной таблицы значение можно переопределить параметром хранения `vacuum_truncate` или параметром `TRUNCATE` команды `VACUUM`.
+
+  Функциональность поддерживается в PostgreSQL начиная с версии 18.
+
+  Подробнее в описании настройки `vacuum_truncate` в [документации PostgreSQL](https://www.postgresql.org/docs/current/runtime-config-vacuum.html#GUC-VACUUM-TRUNCATE).
 
 - **Wal keep size**{#setting-wal-keep-size} <code><b><small>Все интерфейсы</small></b></code>
 

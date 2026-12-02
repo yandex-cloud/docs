@@ -15,7 +15,7 @@ To avoid quota exhaustion, monitor your resource consumption and proactively sub
 
 ## Getting started {#before-you-begin}
 
-To use the examples:
+To use the examples, prepare your selected interface and assign roles for the cloud or organization to which the quotas belong:
 
 {% list tabs group=instructions %}
 
@@ -31,44 +31,54 @@ To use the examples:
 
 - REST API {#api}
 
-  1. Install [cURL](https://curl.haxx.se).
-  1. [Create a service account](../iam/operations/sa/create.md) and [assign](../iam/operations/sa/assign-role-for-sa.md) it the appropriate [role](../iam/concepts/access-control/roles.md):
+    1. Install [cURL](https://curl.haxx.se).
+    1. [Create a service account](../iam/operations/sa/create.md) and [assign](../iam/operations/sa/assign-role-for-sa.md) it the appropriate [role](../iam/concepts/access-control/roles.md):
 
-      {% include [before-begin-api-assign-roles](../_includes/quota-manager/before-begin-api-assign-roles.md) %}
+        {% include [before-begin-api-assign-roles](../_includes/quota-manager/before-begin-api-assign-roles.md) %}
 
-  1. {% include [before-begin-api-get-iam-token](../_includes/quota-manager/before-begin-api-get-iam-token.md) %}
+    1. {% include [before-begin-api-get-iam-token](../_includes/quota-manager/before-begin-api-get-iam-token.md) %}
+    1. Save the IAM token in the environment variable:
+
+       ```bash
+       export IAM_TOKEN=<IAM_token>
+       ```
 
 - gRPC API {#grpc-api}
 
-  1. Install the [gRPCurl](https://github.com/fullstorydev/grpcurl) utility.
-  1. [Create a service account](../iam/operations/sa/create.md) and [assign](../iam/operations/sa/assign-role-for-sa.md) it the appropriate [role](../iam/concepts/access-control/roles.md):
+    1. Install the [gRPCurl](https://github.com/fullstorydev/grpcurl) utility.
+    1. [Create a service account](../iam/operations/sa/create.md) and [assign](../iam/operations/sa/assign-role-for-sa.md) it the appropriate [role](../iam/concepts/access-control/roles.md):
 
-      {% include [before-begin-api-assign-roles](../_includes/quota-manager/before-begin-api-assign-roles.md) %}
+        {% include [before-begin-api-assign-roles](../_includes/quota-manager/before-begin-api-assign-roles.md) %}
 
-  1. {% include [before-begin-api-get-iam-token](../_includes/quota-manager/before-begin-api-get-iam-token.md) %}
+    1. {% include [before-begin-api-get-iam-token](../_includes/quota-manager/before-begin-api-get-iam-token.md) %}
+    1. Save the IAM token in the environment variable:
+
+       ```bash
+       export IAM_TOKEN=<IAM_token>
+       ```
 
 {% endlist %}
 
-Below are examples of CLI and API requests and responses for quota management. The examples use the following parameters:
+Below are examples of CLI and API requests and responses for quota management. Long responses are shown in abbreviated form. The examples use the following parameters:
 
 {% list tabs group=instructions %}
 
 - CLI {#cli}
 
-  * `--quota-id`: Quota ID. The examples use the `iam.accessKeys.count` ID representing the number of static access keys per cloud, an [{{ iam-name }}](../iam/concepts/limits.md) quota.
+  * `--quota-id`: Quota ID. The examples use the `iam.accessKeys.count` is the number of static access keys per cloud, an [{{ iam-name }} quota](../iam/concepts/limits.md).
   * `--resource-id`: Resource ID. The examples use a cloud ID. To run requests from the examples, specify your cloud [ID](../resource-manager/operations/cloud/get-id.md).
-  * `--resource-type`: Resource type. The example uses `resource-manager.cloud`, i.e., cloud.
+  * `--resource-type` ([resource type](concepts/index.md#resources-types)) determines the scope at which quotas are worked on. For the cloud level, specify `resource-manager.cloud`; for the organization level, specify `organization-manager.organization`.
   * `--filter`: Filter expression. You can filter requests only by status.
   * `<request_ID>`: ID of your quota update request.
 
 - API {#api}
 
-  * `<IAM_token>` or `${IAM_TOKEN?}`: Service account's [IAM token](../iam/operations/iam-token/create-for-sa.md) or the environment variable containing the token.
-  * `uuidgen -t`: Command for generating a request UUID to provide in the `X-Request-Id` header. Providing a UUID is optional, but it helps tracking a particular request in the system.
-  * `quotaId`: Quota ID. The examples use the `iam.accessKeys.count` ID representing the number of static access keys per cloud, an [{{ iam-name }} quota](../iam/concepts/limits.md).
-  * `resourceId`: Resource ID. The examples use a cloud ID. To run requests from the examples, specify your cloud [ID](../resource-manager/operations/cloud/get-id.md).
-  * `resourceType`: Resource type. The example uses `resource-manager.cloud`, i.e., cloud.
-  * `<request_ID>`: ID of your quota update request.
+    * `${IAM_TOKEN?}`: The value of the environment variable containing the service account's [IAM token](../iam/operations/iam-token/create-for-sa.md).
+    * `uuidgen -t`: Command for generating a request UUID to provide in the `X-Request-Id` header. Providing a UUID is optional, but it helps tracking a particular request in the system.
+    * `quotaId` in the REST API or `quota_id` in the gRPC API: Quota ID. The examples use the `iam.accessKeys.count` ID representing the number of static access keys per cloud, an [{{ iam-name }} quota](../iam/concepts/limits.md).
+    * `resource.id`: Resource ID. The examples use a cloud ID. To run requests from the examples, specify your cloud [ID](../resource-manager/operations/cloud/get-id.md).
+    * `resource.type` ([resource type](concepts/index.md#resources-types)) determines the scope at which quotas are worked on. For the cloud level, specify `resource-manager.cloud`; for the organization level, specify `organization-manager.organization`.
+    * `<request_ID>`: ID of your quota update request.
 
 {% endlist %}
 
@@ -92,27 +102,27 @@ To view the quota value and usage info:
 
 - REST API {#api}
 
-  Use the [get](api-ref/QuotaLimit/get.md) REST API method for the [QuotaLimit](api-ref/QuotaLimit/) resource.
+    Use the [get](api-ref/QuotaLimit/get.md) REST API method for the [QuotaLimit](api-ref/QuotaLimit/) resource.
 
-  **Request example**
+    **Request example**
 
-  {% include [get-quota-info](../_includes/quota-manager/get-quota-info.md) %}
+    {% include [get-quota-info](../_includes/quota-manager/get-quota-info.md) %}
 
-  **Response example**
+    **Response example**
 
-  {% include [get-quota-info-response-curl](../_includes/quota-manager/get-quota-info-response-curl.md) %}
+    {% include [get-quota-info-response-curl](../_includes/quota-manager/get-quota-info-response-curl.md) %}
 
 - gRPC API {#grpc-api}
 
-  Use the [QuotaLimitService/Get](api-ref/grpc/QuotaLimit/get.md) gRPC API call.
+    Use the [QuotaLimitService/Get](api-ref/grpc/QuotaLimit/get.md) gRPC API call.
 
-  **Request example**
+    **Request example**
 
-  {% include [get-quota-info-grpc](../_includes/quota-manager/get-quota-info-grpc.md) %}
+    {% include [get-quota-info-grpc](../_includes/quota-manager/get-quota-info-grpc.md) %}
 
-  **Response example**
+    **Response example**
 
-  {% include [get-quota-info-response-grpc](../_includes/quota-manager/get-quota-info-response-grpc.md) %}
+    {% include [get-quota-info-response-grpc](../_includes/quota-manager/get-quota-info-response-grpc.md) %}
 
 {% endlist %}
 
@@ -132,33 +142,33 @@ To view the values and usage info for all quotas of the service:
 
 - REST API {#api}
 
-  Use the [list](api-ref/QuotaLimit/list.md) REST API method for the [QuotaLimit](api-ref/QuotaLimit/) resource.
+    Use the [list](api-ref/QuotaLimit/list.md) REST API method for the [QuotaLimit](api-ref/QuotaLimit/) resource.
 
-  **Request example**
+    **Request example**
 
-  {% include [get-quota-service](../_includes/quota-manager/get-quota-service.md) %}
+    {% include [get-quota-service](../_includes/quota-manager/get-quota-service.md) %}
 
-  **Response example**
+    **Response example**
 
-  {% include [get-quota-service-response-curl](../_includes/quota-manager/get-quota-service-response-curl.md) %}
+    {% include [get-quota-service-response-curl](../_includes/quota-manager/get-quota-service-response-curl.md) %}
 
 - gRPC API {#grpc-api}
 
-  Use the [QuotaLimitService/List](api-ref/grpc/QuotaLimit/list.md) gRPC API call.
+    Use the [QuotaLimitService/List](api-ref/grpc/QuotaLimit/list.md) gRPC API call.
 
-  **Request example**
+    **Request example**
 
-  {% include [get-quota-service-grpc](../_includes/quota-manager/get-quota-service-grpc.md) %}
+    {% include [get-quota-service-grpc](../_includes/quota-manager/get-quota-service-grpc.md) %}
 
-  **Response example**
+    **Response example**
 
-  {% include [get-quota-service-response-grpc](../_includes/quota-manager/get-quota-service-response-grpc.md) %}
+    {% include [get-quota-service-response-grpc](../_includes/quota-manager/get-quota-service-response-grpc.md) %}
 
 {% endlist %}
 
 ## Requesting quota updates {#request-quota-change}
 
-To update quotas, submit a request specifying the resource ID and type, quota IDs, and target values.
+To update quotas, submit a request specifying the resource ID and type, quota IDs, and target values. To increase a quota, the new value must be greater than the current one.
 
 {% list tabs group=instructions %}
 
@@ -174,29 +184,31 @@ To update quotas, submit a request specifying the resource ID and type, quota ID
 
   {% include [request-quota-change-cli-response](../_includes/quota-manager/request-quota-change-cli-response.md) %}
 
+  Each quota update request is reviewed separately. In the example, the `storage.buckets.count` update is rejected because the requested value is already set.
+
 - REST API {#api}
 
-  Use the [create](api-ref/QuotaRequest/create.md) REST API methods for the [QuotaRequest](api-ref/QuotaRequest/) resource.
+    Use the [create](api-ref/QuotaRequest/create.md) REST API methods for the [QuotaRequest](api-ref/QuotaRequest/) resource.
 
-  **Request example**
+    **Request example**
 
-  {% include [request-quota-change](../_includes/quota-manager/request-quota-change.md) %}
+    {% include [request-quota-change](../_includes/quota-manager/request-quota-change.md) %}
   
-  **Response example**
+    **Response example**
 
-  {% include [request-quota-change-response-curl](../_includes/quota-manager/request-quota-change-response-curl.md) %}
+    {% include [request-quota-change-response-curl](../_includes/quota-manager/request-quota-change-response-curl.md) %}
 
 - gRPC API {#grpc-api}
 
-  Use the [QuotaRequestService/Create](api-ref/grpc/QuotaRequest/create.md) gRPC API call.
+    Use the [QuotaRequestService/Create](api-ref/grpc/QuotaRequest/create.md) gRPC API call.
 
-  **Request example**
+    **Request example**
 
-  {% include [request-quota-change-grpc](../_includes/quota-manager/request-quota-change-grpc.md) %}
+    {% include [request-quota-change-grpc](../_includes/quota-manager/request-quota-change-grpc.md) %}
   
-  **Response example**
+    **Response example**
 
-  {% include [request-quota-change-response-grpc](../_includes/quota-manager/request-quota-change-response-grpc.md) %}
+    {% include [request-quota-change-response-grpc](../_includes/quota-manager/request-quota-change-response-grpc.md) %}
 
 {% endlist %}
 
@@ -218,27 +230,27 @@ To view the list of quota update requests:
 
 - REST API {#api}
 
-  Use the [list](api-ref/QuotaRequest/list.md) REST API method for the [QuotaRequest](api-ref/QuotaRequest/) resource.
+    Use the [list](api-ref/QuotaRequest/list.md) REST API method for the [QuotaRequest](api-ref/QuotaRequest/) resource.
 
-  **Request example**
+    **Request example**
 
-  {% include [list-quota-requests](../_includes/quota-manager/list-quota-requests.md) %}
+    {% include [list-quota-requests](../_includes/quota-manager/list-quota-requests.md) %}
 
-  **Response example**
+    **Response example**
 
-  {% include [list-quota-requests-response-curl](../_includes/quota-manager/list-quota-requests-response-curl.md) %}
+    {% include [list-quota-requests-response-curl](../_includes/quota-manager/list-quota-requests-response-curl.md) %}
 
 - gRPC API {#grpc-api}
 
-  Use the [QuotaRequestService/List](api-ref/grpc/QuotaRequest/list.md) gRPC API call.
+    Use the [QuotaRequestService/List](api-ref/grpc/QuotaRequest/list.md) gRPC API call.
 
-  **Request example**
+    **Request example**
 
-  {% include [list-quota-requests-grpc](../_includes/quota-manager/list-quota-requests-grpc.md) %}
+    {% include [list-quota-requests-grpc](../_includes/quota-manager/list-quota-requests-grpc.md) %}
 
-  **Response example**
+    **Response example**
 
-  {% include [list-quota-requests-response-grpc](../_includes/quota-manager/list-quota-requests-response-grpc.md) %}
+    {% include [list-quota-requests-response-grpc](../_includes/quota-manager/list-quota-requests-response-grpc.md) %}
 
 {% endlist %}
 
@@ -260,73 +272,73 @@ To view the status of a quota update request:
 
 - REST API {#api}
 
-  Use the [get](api-ref/QuotaRequest/get.md) REST API method for the [QuotaRequest](api-ref/QuotaRequest/) resource. Provide the quota update request ID.
+    Use the [get](api-ref/QuotaRequest/get.md) REST API method for the [QuotaRequest](api-ref/QuotaRequest/) resource. Provide the quota update request ID.
 
-  **Request example**
+    **Request example**
 
-  {% include [list-quota-requests](../_includes/quota-manager/view-request-status.md) %}
+    {% include [list-quota-requests](../_includes/quota-manager/view-request-status.md) %}
 
-  **Response example (request pending)**
+    **Response example (request pending)**
 
-  {% include [view-request-status-response-curl](../_includes/quota-manager/view-request-status-response-curl.md) %}
+    {% include [view-request-status-response-curl](../_includes/quota-manager/view-request-status-response-curl.md) %}
 
-  **Response example (request canceled)**
+    **Response example (request canceled)**
 
-  ```json
-  {
-    "resource": {
-      "id": "b1gia87mbaom********",
-      "type": "resource-manager.cloud"
-    },
-    "quotaLimits": [
-      {
-        "quotaId": "iam.accessKeys.count",
-        "desiredLimit": 1001,
-        "status": "CANCELED",
-        "modifiedBy": "ajeol2afu1js********"
-      }
-    ],
-    "id": "atd67f3m9k92********",
-    "createdAt": "2025-09-01T11:48:31.847524Z",
-    "status": "CANCELED",
-    "createdBy": "ajeol2afu1js********"
-  }
-  ```
+    ```json
+    {
+      "resource": {
+        "id": "b1gia87mbaom********",
+        "type": "resource-manager.cloud"
+      },
+      "quotaLimits": [
+        {
+          "quotaId": "iam.accessKeys.count",
+          "desiredLimit": 1001,
+          "status": "CANCELED",
+          "modifiedBy": "ajeol2afu1js********"
+        }
+      ],
+      "id": "atd67f3m9k92********",
+      "createdAt": "2025-09-01T11:48:31.847524Z",
+      "status": "CANCELED",
+      "createdBy": "ajeol2afu1js********"
+    }
+    ```
 
 - gRPC API {#grpc-api}
 
-  Use the [QuotaRequestService/Get](api-ref/grpc/QuotaRequest/get.md) gRPC API call. Provide the quota update request ID.
+    Use the [QuotaRequestService/Get](api-ref/grpc/QuotaRequest/get.md) gRPC API call. Provide the quota update request ID.
 
-  **Request example**
+    **Request example**
 
-  {% include [view-request-status-grpc](../_includes/quota-manager/view-request-status-grpc.md) %}
+    {% include [view-request-status-grpc](../_includes/quota-manager/view-request-status-grpc.md) %}
 
-  **Response example (request pending)**
+    **Response example (request pending)**
 
-  {% include [view-request-status-response-grpc](../_includes/quota-manager/view-request-status-response-grpc.md) %}
+    {% include [view-request-status-response-grpc](../_includes/quota-manager/view-request-status-response-grpc.md) %}
 
-  **Response example (request canceled)**
+    **Response example (request canceled)**
 
-  ```json
-  {
-    "id": "atd67f3m9k92********",
-    "resource": {
-      "id": "b1gia87mbaom********",
-      "type": "resource-manager.cloud"
-    },
-    "createdAt": "2025-09-01T11:48:31.847524Z",
-    "status": "CANCELED",
-    "quotaLimits": [
-      {
-        "quotaId": "iam.accessKeys.count",
-        "desiredLimit": 1001,
-        "status": "CANCELED",
-        "modifiedBy": "ajeol2afu1js********"
-      }
-    ],
-    "createdBy": "ajeol2afu1js********"
-  }
-  ```
+    ```json
+    {
+      "id": "atd67f3m9k92********",
+      "resource": {
+        "id": "b1gia87mbaom********",
+        "type": "resource-manager.cloud"
+      },
+      "createdAt": "2025-09-01T11:48:31.847524Z",
+      "status": "CANCELED",
+      "quotaLimits": [
+        {
+          "quotaId": "iam.accessKeys.count",
+          "desiredLimit": 1001,
+          "status": "CANCELED",
+          "modifiedBy": "ajeol2afu1js********"
+        }
+      ],
+      "createdBy": "ajeol2afu1js********"
+    }
+    ```
 
 {% endlist %}
 
@@ -393,109 +405,107 @@ To view a list of requests filtered by status:
 
 - REST API {#api}
 
-  Use the [list](api-ref/QuotaRequest/list.md) REST API method for the [QuotaRequest](api-ref/QuotaRequest/) resource with the `filter` parameter. You can filter requests only by status.
+    Use the [list](api-ref/QuotaRequest/list.md) REST API method for the [QuotaRequest](api-ref/QuotaRequest/) resource with the `filter` parameter. You can filter requests only by status.
 
-  **Request example**
+    **Request example**
 
-  {% include [filter-list-quota-requests](../_includes/quota-manager/filter-list-quota-requests.md) %}
+    {% include [filter-list-quota-requests](../_includes/quota-manager/filter-list-quota-requests.md) %}
 
-  **Response example**
+    **Response example**
   
-  ```json
-  {
-    "quotaRequests": [
-      {
-        "resource": {
-          "id": "b1gia87mbaom********",
-          "type": "resource-manager.cloud"
+    ```json
+    {
+      "quotaRequests": [
+        {
+          "resource": {
+            "id": "b1gia87mbaom********",
+            "type": "resource-manager.cloud"
+          },
+          "quotaLimits": [
+            {
+              "quotaId": "iam.accessKeys.count",
+              "desiredLimit": 1001,
+              "status": "PROCESSING"
+            }
+          ],
+          "id": "atdp0kd3799e********",
+          "createdAt": "2025-09-01T08:46:28.091109Z",
+          "status": "PENDING",
+          "createdBy": "ajegtlf2q28a********"
         },
-        "quotaLimits": [
-          {
-            "quotaId": "iam.accessKeys.count",
-            "desiredLimit": 1001,
-            "status": "PROCESSING"
-          }
-        ],
-        "id": "atdp0kd3799e********",
-        "createdAt": "2025-09-01T08:46:28.091109Z",
-        "status": "PENDING",
-        "createdBy": "ajegtlf2q28a********"
-      },
-      {
-        "resource": {
-          "id": "b1gia87mbaom********",
-          "type": "resource-manager.cloud"
-        },
-        "quotaLimits": [
-          {
-            "quotaId": "iam.accessKeys.count",
-            "desiredLimit": 10000,
-            "status": "CANCELED",
-            "modifiedBy": "ajegtlf2q28a********"
-          }
-        ],
-        "id": "atdg5kdelhfr********",
-        "createdAt": "2025-08-25T15:30:03.773669Z",
-        "status": "CANCELED",
-        "createdBy": "ajegtlf2q28a********"
-      },
-      ...
-    ]
-  }
-  ```
+        {
+          "resource": {
+            "id": "b1gia87mbaom********",
+            "type": "resource-manager.cloud"
+          },
+          "quotaLimits": [
+            {
+              "quotaId": "iam.accessKeys.count",
+              "desiredLimit": 10000,
+              "status": "CANCELED",
+              "modifiedBy": "ajegtlf2q28a********"
+            }
+          ],
+          "id": "atdg5kdelhfr********",
+          "createdAt": "2025-08-25T15:30:03.773669Z",
+          "status": "CANCELED",
+          "createdBy": "ajegtlf2q28a********"
+        }
+      ]
+    }
+    ```
 
 - gRPC API {#grpc-api}
 
-  Use the [QuotaRequestService/List](api-ref/grpc/QuotaRequest/list.md) gRPC API call with the `filter` parameter. You can filter requests only by status.
+    Use the [QuotaRequestService/List](api-ref/grpc/QuotaRequest/list.md) gRPC API call with the `filter` parameter. You can filter requests only by status.
 
-  **Request example**
+    **Request example**
 
-  {% include [filter-list-quota-requests-grpc](../_includes/quota-manager/filter-list-quota-requests-grpc.md) %}
+    {% include [filter-list-quota-requests-grpc](../_includes/quota-manager/filter-list-quota-requests-grpc.md) %}
 
-  **Response example**
+    **Response example**
   
-  ```json
-  {
-    "quotaRequests": [
-      {
-        "id": "atdp0kd3799e********",
-        "resource": {
-          "id": "b1gia87mbaom********",
-          "type": "resource-manager.cloud"
+    ```json
+    {
+      "quotaRequests": [
+        {
+          "id": "atdp0kd3799e********",
+          "resource": {
+            "id": "b1gia87mbaom********",
+            "type": "resource-manager.cloud"
+          },
+          "createdAt": "2025-09-01T08:46:28.091109Z",
+          "status": "PENDING",
+          "quotaLimits": [
+            {
+              "quotaId": "iam.accessKeys.count",
+              "desiredLimit": 1001,
+              "status": "PROCESSING"
+            }
+          ],
+          "createdBy": "ajegtlf2q28a********"
         },
-        "createdAt": "2025-09-01T08:46:28.091109Z",
-        "status": "PENDING",
-        "quotaLimits": [
-          {
-            "quotaId": "iam.accessKeys.count",
-            "desiredLimit": 1001,
-            "status": "PROCESSING"
-          }
-        ],
-        "createdBy": "ajegtlf2q28a********"
-      },
-      {
-        "id": "atd9im7tcr89********",
-        "resource": {
-          "id": "b1gia87mbaom********",
-          "type": "resource-manager.cloud"
-        },
-        "createdAt": "2025-09-01T17:24:01.580902Z",
-        "status": "CANCELED",
-        "quotaLimits": [
-          {
-            "quotaId": "iam.accessKeys.count",
-            "desiredLimit": 10000,
-            "status": "CANCELED",
-            "modifiedBy": "ajegtlf2q28a********"
-          }
-        ],
-        "createdBy": "ajegtlf2q28a********"
-      },
-      ...
-    ]
-  }
-  ```
+        {
+          "id": "atd9im7tcr89********",
+          "resource": {
+            "id": "b1gia87mbaom********",
+            "type": "resource-manager.cloud"
+          },
+          "createdAt": "2025-09-01T17:24:01.580902Z",
+          "status": "CANCELED",
+          "quotaLimits": [
+            {
+              "quotaId": "iam.accessKeys.count",
+              "desiredLimit": 10000,
+              "status": "CANCELED",
+              "modifiedBy": "ajegtlf2q28a********"
+            }
+          ],
+          "createdBy": "ajegtlf2q28a********"
+        }
+      ]
+    }
+    ```
 
 {% endlist %}
 
@@ -534,52 +544,52 @@ To cancel a quota update request:
 
 - REST API {#api}
 
-  Use the [cancel](api-ref/QuotaRequest/cancel.md) REST API method for the [QuotaRequest](api-ref/QuotaRequest/) resource. Provide the ID of the request you want to cancel.
+    Use the [cancel](api-ref/QuotaRequest/cancel.md) REST API method for the [QuotaRequest](api-ref/QuotaRequest/) resource. Provide the request ID and, in the `quotaIds` field, the IDs of the quotas whose update you want to cancel.
 
-  **Request example**
+    **Request example**
 
-  {% include [cancel-quota-request](../_includes/quota-manager/cancel-quota-request.md) %}
+    {% include [cancel-quota-request](../_includes/quota-manager/cancel-quota-request.md) %}
 
-  **Response example**
+    **Response example**
   
-  ```json
-  {
-    "done": false,
-    "metadata": {
-      "@type": "type.googleapis.com/yandex.cloud.quotamanager.v1.CancelQuotaRequestMetadata",
-      "quotaRequestId": "atdandtanku3********"
-    },
-    "id": "atdu5jt4dtve********",
-    "description": "Cancel quota request",
-    "createdAt": "2025-09-01T12:28:43.805955898Z",
-    "createdBy": "ajeol2afu1js********",
-    "modifiedAt": "2025-09-01T12:28:43.805955898Z"
-  }
-  ```
+    ```json
+    {
+      "done": false,
+      "metadata": {
+        "@type": "type.googleapis.com/yandex.cloud.quotamanager.v1.CancelQuotaRequestMetadata",
+        "quotaRequestId": "atdandtanku3********"
+      },
+      "id": "atdu5jt4dtve********",
+      "description": "Cancel quota request",
+      "createdAt": "2025-09-01T12:28:43.805955898Z",
+      "createdBy": "ajeol2afu1js********",
+      "modifiedAt": "2025-09-01T12:28:43.805955898Z"
+    }
+    ```
 
 - gRPC API {#grpc-api}
 
-  Use the [QuotaRequestService/Cancel](api-ref/grpc/QuotaRequest/cancel.md) gRPC API call. Provide the ID of the request you want to cancel.
+    Use the [QuotaRequestService/Cancel](api-ref/grpc/QuotaRequest/cancel.md) gRPC API call. Provide the request ID and, in the `quota_ids` field, the IDs of the quotas whose update you want to cancel.
 
-  **Request example**
+    **Request example**
 
-  {% include [cancel-quota-request-grpc](../_includes/quota-manager/cancel-quota-request-grpc.md) %}
+    {% include [cancel-quota-request-grpc](../_includes/quota-manager/cancel-quota-request-grpc.md) %}
 
-  **Response example**
+    **Response example**
   
-  ```json
-  {
-    "id": "atd6ervtiljj********",
-    "description": "Cancel quota request",
-    "createdAt": "2025-09-01T11:50:32.151491373Z",
-    "createdBy": "ajeol2afu1js********",
-    "modifiedAt": "2025-09-01T11:50:32.151491373Z",
-    "metadata": {
-      "@type": "type.googleapis.com/yandex.cloud.quotamanager.v1.CancelQuotaRequestMetadata",
-      "quotaRequestId": "atd67f3m9k92********"
+    ```json
+    {
+      "id": "atd6ervtiljj********",
+      "description": "Cancel quota request",
+      "createdAt": "2025-09-01T11:50:32.151491373Z",
+      "createdBy": "ajeol2afu1js********",
+      "modifiedAt": "2025-09-01T11:50:32.151491373Z",
+      "metadata": {
+        "@type": "type.googleapis.com/yandex.cloud.quotamanager.v1.CancelQuotaRequestMetadata",
+        "quotaRequestId": "atd67f3m9k92********"
+      }
     }
-  }
-  ```
+    ```
 
 {% endlist %}
 
@@ -611,98 +621,96 @@ To view a list of operations for a quota update request:
 
 - REST API {#api}
 
-  Use the [listOperations](api-ref/QuotaRequest/listOperations.md) REST API method for the [QuotaRequest](api-ref/QuotaRequest/) resource. Provide the quota update request ID.
+    Use the [listOperations](api-ref/QuotaRequest/listOperations.md) REST API method for the [QuotaRequest](api-ref/QuotaRequest/) resource. Provide the quota update request ID.
 
-  **Request example**
+    **Request example**
 
-  {% include [list-operation-request](../_includes/quota-manager/list-operation-request.md) %}
+    {% include [list-operation-request](../_includes/quota-manager/list-operation-request.md) %}
 
-  **Response example**
+    **Response example**
   
-  ```json
-  {
-    "operations": [
-      {
-        "done": true,
-        "metadata": {
-          "@type": "type.googleapis.com/yandex.cloud.quotamanager.v1.CancelQuotaRequestMetadata",
-          "quotaRequestId": "atd67f3m9k92********"
+    ```json
+    {
+      "operations": [
+        {
+          "done": true,
+          "metadata": {
+            "@type": "type.googleapis.com/yandex.cloud.quotamanager.v1.CancelQuotaRequestMetadata",
+            "quotaRequestId": "atd67f3m9k92********"
+          },
+          "response": {
+            "@type": "type.googleapis.com/google.protobuf.Empty"
+          },
+          "id": "atd6ervtiljj********",
+          "description": "Cancel quota request",
+          "createdAt": "2025-09-01T11:50:32.151Z",
+          "createdBy": "ajeol2afu1js********",
+          "modifiedAt": "2025-09-01T11:50:41.792964295Z"
         },
-        "response": {
-          "@type": "type.googleapis.com/google.protobuf.Empty"
-        },
-        "id": "atd6ervtiljj********",
-        "description": "Cancel quota request",
-        "createdAt": "2025-09-01T11:50:32.151Z",
-        "createdBy": "ajeol2afu1js********",
-        "modifiedAt": "2025-09-01T11:50:41.792964295Z"
-      },
-      {
-        "done": true,
-        "metadata": {
-          "@type": "type.googleapis.com/yandex.cloud.quotamanager.v1.CreateQuotaRequestMetadata",
-          "quotaRequestId": "atd67f3m9k92********"
-        },
-        "response": {
-          "@type": "type.googleapis.com/google.protobuf.Empty"
-        },
-        "id": "atdb3g33v9a9********",
-        "description": "Create quota request",
-        "createdAt": "2025-09-01T11:48:31.880Z",
-        "createdBy": "ajeol2afu1js********",
-        "modifiedAt": "2025-09-01T11:48:47.971065163Z"
-      }
-    ]
-  }
-  ```
+        {
+          "done": true,
+          "metadata": {
+            "@type": "type.googleapis.com/yandex.cloud.quotamanager.v1.CreateQuotaRequestMetadata",
+            "quotaRequestId": "atd67f3m9k92********"
+          },
+          "response": {
+            "@type": "type.googleapis.com/google.protobuf.Empty"
+          },
+          "id": "atdb3g33v9a9********",
+          "description": "Create quota request",
+          "createdAt": "2025-09-01T11:48:31.880Z",
+          "createdBy": "ajeol2afu1js********",
+          "modifiedAt": "2025-09-01T11:48:47.971065163Z"
+        }
+      ]
+    }
+    ```
 
 - gRPC API {#grpc-api}
 
-  Use the [QuotaRequestService/ListOperations](api-ref/grpc/QuotaRequest/listOperations.md) gRPC API call. Provide the quota update request ID.
+    Use the [QuotaRequestService/ListOperations](api-ref/grpc/QuotaRequest/listOperations.md) gRPC API call. Provide the quota update request ID.
 
-  **Request example**
+    **Request example**
 
-  {% include [list-operation-request-grpc](../_includes/quota-manager/list-operation-request-grpc.md) %}
+    {% include [list-operation-request-grpc](../_includes/quota-manager/list-operation-request-grpc.md) %}
 
-  **Response example**
+    **Response example**
   
-  ```json
-  {
-    "operations": [
-      {
-        "id": "atd6ervtiljj********",
-        "description": "Cancel quota request",
-        "createdAt": "2025-09-01T11:50:32.151Z",
-        "createdBy": "ajeol2afu1js********",
-        "modifiedAt": "2025-09-01T11:50:41.792964295Z",
-        "done": true,
-        "metadata": {
-          "@type": "type.googleapis.com/yandex.cloud.quotamanager.v1.CancelQuotaRequestMetadata",
-          "quotaRequestId": "atd67f3m9k92********"
+    ```json
+    {
+      "operations": [
+        {
+          "id": "atd6ervtiljj********",
+          "description": "Cancel quota request",
+          "createdAt": "2025-09-01T11:50:32.151Z",
+          "createdBy": "ajeol2afu1js********",
+          "modifiedAt": "2025-09-01T11:50:41.792964295Z",
+          "done": true,
+          "metadata": {
+            "@type": "type.googleapis.com/yandex.cloud.quotamanager.v1.CancelQuotaRequestMetadata",
+            "quotaRequestId": "atd67f3m9k92********"
+          },
+          "response": {
+            "@type": "type.googleapis.com/google.protobuf.Empty"
+          }
         },
-        "response": {
-          "@type": "type.googleapis.com/google.protobuf.Empty",
-          "value": {}
+        {
+          "id": "atdb3g33v9a9********",
+          "description": "Create quota request",
+          "createdAt": "2025-09-01T11:48:31.880Z",
+          "createdBy": "ajeol2afu1js********",
+          "modifiedAt": "2025-09-01T11:48:47.971065163Z",
+          "done": true,
+          "metadata": {
+            "@type": "type.googleapis.com/yandex.cloud.quotamanager.v1.CreateQuotaRequestMetadata",
+            "quotaRequestId": "atd67f3m9k92********"
+          },
+          "response": {
+            "@type": "type.googleapis.com/google.protobuf.Empty"
+          }
         }
-      },
-      {
-        "id": "atdb3g33v9a9********",
-        "description": "Create quota request",
-        "createdAt": "2025-09-01T11:48:31.880Z",
-        "createdBy": "ajeol2afu1js********",
-        "modifiedAt": "2025-09-01T11:48:47.971065163Z",
-        "done": true,
-        "metadata": {
-          "@type": "type.googleapis.com/yandex.cloud.quotamanager.v1.CreateQuotaRequestMetadata",
-          "quotaRequestId": "atd67f3m9k92********"
-        },
-        "response": {
-          "@type": "type.googleapis.com/google.protobuf.Empty",
-          "value": {}
-        }
-      }
-    ]
-  }
-  ```
+      ]
+    }
+    ```
 
 {% endlist %}

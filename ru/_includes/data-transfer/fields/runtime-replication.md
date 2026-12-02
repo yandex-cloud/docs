@@ -1,0 +1,1 @@
+**{{ ui-key.yc-data-transfer.data-transfer.console.form.transfer.console.form.transfer.Transfer.replication_runtime.title }}** — тип [среды выполнения](../../../data-transfer/concepts/index.md#transfer-runtime) для репликации.

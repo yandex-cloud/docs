@@ -1,6 +1,6 @@
 [Документация Yandex Cloud](../index.md) > [Yandex IoT Core](index.md) > IoT Core
 
-# Закрытие сервиса Yandex IoT Core
+# Сервис Yandex IoT Core закрыт
 
 {% note warning %}
 

@@ -20,6 +20,8 @@ If you are new to {{ yandex-cloud }} or have no application with OTLP telemetry 
 
 * Address for metrics: `{{ api-host-monium }}:443`.
 
+  {% include [otlp-ipv4-ipv6](../../_includes/monium/otlp-ipv4-ipv6.md) %}
+
 * To write metrics, you will need a [service account](../../iam/operations/sa/create.md) with the `monium.metrics.writer` role and an [API key](../../iam/operations/iam-token/create-for-sa.md) with the `yc.monium.metrics.write` scope.
 
 * Metric viewing interface: [{{ monium-name }} home page]({{ link-monium }}) > **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.explorer.title }}**.

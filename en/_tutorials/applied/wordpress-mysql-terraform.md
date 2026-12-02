@@ -45,7 +45,7 @@ To create an infrastructure using {{ TF }}:
 
    {% endlist %}
 
-   For more on the properties of resources used in {{ TF }}, see these provider guides:
+   Learn more about parameters of resources used in {{ TF }} in these provider guides:
 
     * [Network](../../vpc/concepts/network.md#network): [yandex_vpc_network]({{ tf-provider-resources-link }}/vpc_network).
     * [Subnets](../../vpc/concepts/network.md#subnet): [yandex_vpc_subnet]({{ tf-provider-resources-link }}/vpc_subnet).
@@ -57,11 +57,11 @@ To create an infrastructure using {{ TF }}:
     * [DNS zone](../../dns/concepts/dns-zone.md): [yandex_dns_zone]({{ tf-provider-resources-link }}/dns_zone).
     * [DNS resource record](../../dns/concepts/resource-record.md): [yandex_dns_recordset]({{ tf-provider-resources-link }}/dns_recordset).
 
-1. Under `metadata`, specify the [metadata](../../compute/concepts/vm-metadata.md) for creating a VM: `<username>:<SSH_key_contents>`. Regardless of the username specified, the key is assigned to the user set in the image configuration. Such users differ depending on the image. For more information, see [{#T}](../../compute/concepts/metadata/public-image-keys.md).
+1. Under `metadata`, specify the [metadata](../../compute/concepts/vm-metadata.md) for creating a VM: `<username>:<SSH_key_contents>`. Regardless of the username specified, the key is assigned to the user set in the image configuration. Such users differ depending on the image. For details, see [{#T}](../../compute/concepts/metadata/public-image-keys.md).
 1. Under `boot_disk`, specify the ID of a VM [image](../../compute/operations/images-with-pre-installed-software/get-list.md) with relevant components:
-   * [Debian 11](/marketplace/products/yc/debian-11).
-   * [Ubuntu 20.04 LTS](/marketplace/products/yc/ubuntu-20-04-lts).
-   * [CentOS 7](/marketplace/products/yc/centos-7).
+   * [Debian 12](/marketplace/products/yc/debian-12).
+   * [Ubuntu 22.04 LTS](/marketplace/products/yc/ubuntu-22-04-lts).
+   * [CentOS Stream 9](/marketplace/products/yc/centos-stream-9).
 1. Create the resources:
 
    {% include [terraform-validate-plan-apply](../_tutorials_includes/terraform-validate-plan-apply.md) %}
@@ -87,7 +87,7 @@ After creating the infrastructure, [configure the Nginx web server](#configure-n
 
 To stop paying for the resources you created:
 
-1. Open the `single-node-file-server.tf` file and delete your infrastructure description from it.
+1. Open the `wordpress-mysql.tf` file and delete your infrastructure description from it.
 1. Apply the changes:
 
     {% include [terraform-validate-plan-apply](../_tutorials_includes/terraform-validate-plan-apply.md) %}

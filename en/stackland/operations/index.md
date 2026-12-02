@@ -36,7 +36,7 @@ alternate:
 * [Creating an {{ CH }}](clickhouse/create-cluster.md) cluster
 * [Updating cluster settings](clickhouse/edit-cluster.md)
 * [Creating a backup](clickhouse/new-copy.md)
-* [Recovering a cluster](clickhouse/recover-copy.md)
+* [Restoring a cluster](clickhouse/recover-copy.md)
 * [Deleting a cluster](clickhouse/delete-cluster.md)
 * [Creating a database](clickhouse/create-database.md)
 * [Updating a database](clickhouse/edit-database.md)
@@ -66,6 +66,12 @@ alternate:
 * [Updating {{ AF }} cluster settings](airflow/edit-cluster.md)
 * [Getting {{ AF }} administrator credentials](airflow/get-admin-credentials.md)
 * [Opening the {{ AF }} web UI](airflow/connect-ui.md)
+* [Uploading DAG files to {{ AF }}](airflow/upload-dags.md)
+* [Running a DAG in {{ AF }}](airflow/run-dag.md)
+* [Viewing the results and {{ AF }} task logs](airflow/view-logs.md)
+* [Setting up connections in {{ AF }}](airflow/manage-connections.md)
+* [Setting up variables in {{ AF }}](airflow/manage-variables.md)
+* [Saving and restoring connections and variables in {{ AF }}](airflow/export-settings.md)
 * [Pausing or resuming an {{ AF }} cluster](airflow/pause-resume.md)
 * [Deleting an {{ AF }} cluster](airflow/delete-cluster.md)
 * [Troubleshooting {{ AF }}](airflow/troubleshooting.md)
@@ -149,5 +155,5 @@ alternate:
 
 ## Managing a cluster {#cluster-management}
 
-* [Upgrading a cluster](cluster/upgrade-cluster.md)
+* [Updating a cluster](cluster/upgrade-cluster.md)
 * [Scaling a cluster](cluster/scale-cluster.md)

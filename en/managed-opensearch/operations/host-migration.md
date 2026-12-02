@@ -27,8 +27,6 @@ alternate:
 
 Repeat the steps to move each host group.
 
-{% include [zone-d-disk-restrictions](../../_includes/mdb/ru-central1-d-local-ssd.md) %}
-
 ## Specifics of migration in {{ data-transfer-full-name }} {#data-transfer}
 
 If your cluster is used as an [endpoint](../../data-transfer/concepts/index.md#endpoint) when transferring data using {{ data-transfer-name }}:
@@ -39,4 +37,4 @@ If your cluster is used as an [endpoint](../../data-transfer/concepts/index.md#e
 
    {% include [reactivate-a-transfer](../../_includes/data-transfer/reactivate-a-transfer.md) %}
 
-For more information, see [{#T}](../../data-transfer/operations/endpoint/migration-to-an-availability-zone.md).
+For details, see [{#T}](../../data-transfer/operations/endpoint/migration-to-an-availability-zone.md).

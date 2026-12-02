@@ -21,10 +21,3 @@ alternate:
 
 {% include notitle [bonuses](../../_qa/partner/bonuses.md) %}
 
-## Initial grant {#start-grant}
-
-{% include notitle [start-grant](../../_qa/partner/start-grant.md) %}
-
-## Additional grants within the partner program {#additional-grants}
-
-{% include notitle [additional-grants](../../_qa/partner/additional-grants.md) %}

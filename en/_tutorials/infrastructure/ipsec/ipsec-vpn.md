@@ -81,12 +81,12 @@ At this stage, you will reserve two static IP addresses for IPsec gateways and c
     | Traffic<br/>direction | {{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-description }} | {{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-port-range }} | {{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-protocol }} | {{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-source }} /<br/>{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-destination }} | {{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-cidr-blocks }} |
     | --- | --- | --- | --- | --- | --- |
     | Outbound | `any`           | `All` | `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_any }}` | `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-destination-cidr }}` | `0.0.0.0/0` |
-    | Inbound | `icmp`           | `All` | `ICMP` | `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-destination-cidr }}` | `0.0.0.0/0` |
-    | Inbound | `ssh`            | `22`   | `TCP`  | `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-destination-cidr }}` | `0.0.0.0/0` |
-    | Inbound | `ipsec-udp-500`  | `500`  | `UDP`  | `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-destination-cidr }}` | `<x2.x2.x2.x2>/32` |
-    | Inbound | `ipsec-udp-4500` | `4500` | `UDP`  | `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-destination-cidr }}` | `<x2.x2.x2.x2>/32` |
-    | Inbound | `subnet-d`       | `All` | `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_any }}` | `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-destination-cidr }}` | `172.16.1.0/24` |
-    | Inbound | `subnet-b`       | `All` | `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_any }}` | `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-destination-cidr }}` | `172.16.2.0/24` |
+    | Engress | `icmp`           | `All` | `ICMP` | `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-destination-cidr }}` | `0.0.0.0/0` |
+    | Ingress | `ssh`            | `22`   | `TCP`  | `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-destination-cidr }}` | `0.0.0.0/0` |
+    | Ingress | `ipsec-udp-500`  | `500`  | `UDP`  | `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-destination-cidr }}` | `<x2.x2.x2.x2>/32` |
+    | Ingress | `ipsec-udp-4500` | `4500` | `UDP`  | `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-destination-cidr }}` | `<x2.x2.x2.x2>/32` |
+    | Ingress | `subnet-d`       | `All` | `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_any }}` | `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-destination-cidr }}` | `172.16.1.0/24` |
+    | Ingress | `subnet-b`       | `All` | `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_any }}` | `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-destination-cidr }}` | `172.16.2.0/24` |
 
 #### Set up static routing for the main IPsec gateway {#cloud-static}
 
@@ -171,13 +171,13 @@ To set up the gateway, use the IP addresses, username, and SSH key of the `cloud
 
     For more information, see the [strongSwan how-tos](https://docs.strongswan.org/docs/5.9/howtos/forwarding.html#_hosts_on_the_lan).
 
-1. Create a backup copy of the `swanctl.conf` file:
-
-    ```bash
-    sudo mv /etc/swanctl/swanctl.conf /etc/swanctl/swanctl.orig
-    ```
-
 1. Create the main IPsec gateway configuration in the `/etc/swanctl/swanctl.conf` file:
+
+    {% note info %}
+
+    In the `IPSec-instance` image, the original `swanctl.conf` file may be missing, and the `swanctl.orig` file may already be pre-installed. In this case, skip creating a backup and proceed directly to creating the new configuration.
+
+    {% endnote %}
 
     ```bash
     sudo nano /etc/swanctl/swanctl.conf
@@ -244,6 +244,13 @@ To set up the gateway, use the IP addresses, username, and SSH key of the `cloud
 
     ```bash
     sudo swanctl --load-all
+    ```
+
+1. Stop `strongswan-starter` so that it does not occupy ports `500` and `4500` used by `strongswan`.
+
+    ```bash
+    sudo systemctl stop strongswan-starter
+    sudo systemctl disable strongswan-starter
     ```
 
 1. Restart strongSwan:
@@ -319,12 +326,12 @@ At this stage, you will create and set up an infrastructure for a remote site of
 
     | Traffic<br/>direction | {{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-description }} | {{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-port-range }} | {{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-protocol }} | {{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-source }} /<br/>{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-destination }} | {{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-cidr-blocks }} |
     | --- | --- | --- | --- | --- | --- |
-    | Outbound | `any`           | `All` | `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_any }}` | `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-destination-cidr }}` | `0.0.0.0/0` |
-    | Inbound | `icmp`           | `All` | `ICMP` | `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-destination-cidr }}` | `0.0.0.0/0` |
-    | Inbound | `ssh`            | `22`   | `TCP`  | `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-destination-cidr }}` | `0.0.0.0/0` |
-    | Inbound | `ipsec-udp-500`  | `500`  | `UDP`  | `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-destination-cidr }}` | `<x1.x1.x1.x1>/32` |
-    | Inbound | `ipsec-udp-4500` | `4500` | `UDP`  | `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-destination-cidr }}` | `<x1.x1.x1.x1>/32` |
-    | Inbound | `subnet-1`       | `All` | `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_any }}` | `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-destination-cidr }}` | `10.10.0.0/16` |
+    | Engress | `any`           | `All` | `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_any }}` | `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-destination-cidr }}` | `0.0.0.0/0` |
+    | Ingress | `icmp`           | `All` | `ICMP` | `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-destination-cidr }}` | `0.0.0.0/0` |
+    | Ingress | `ssh`            | `22`   | `TCP`  | `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-destination-cidr }}` | `0.0.0.0/0` |
+    | Ingress | `ipsec-udp-500`  | `500`  | `UDP`  | `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-destination-cidr }}` | `<x1.x1.x1.x1>/32` |
+    | Ingress | `ipsec-udp-4500` | `4500` | `UDP`  | `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-destination-cidr }}` | `<x1.x1.x1.x1>/32` |
+    | Ingress | `subnet-1`       | `All` | `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_any }}` | `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-destination-cidr }}` | `10.10.0.0/16` |
 
 #### Set up remote IPsec gateway static routing {#remote-static}
 
@@ -420,13 +427,13 @@ To set up the gateway, use the IP addresses, username, and SSH key of the `remot
 
     For more information, see the [strongSwan how-tos](https://docs.strongswan.org/docs/5.9/howtos/forwarding.html#_hosts_on_the_lan).
 
-1. Create a backup copy of the `swanctl.conf` file:
-
-    ```bash
-    sudo mv /etc/swanctl/swanctl.conf /etc/swanctl/swanctl.orig
-    ```
-
 1. Create the remote IPsec gateway configuration in the `/etc/swanctl/swanctl.conf` file:
+
+    {% note info %}
+
+    In the `IPSec-instance` image, the original `swanctl.conf` file may be missing, and the `swanctl.orig` file may already be pre-installed. In this case, skip creating a backup and proceed directly to creating the new configuration.
+
+    {% endnote %}
 
     ```bash
     sudo nano /etc/swanctl/swanctl.conf
@@ -493,6 +500,13 @@ To set up the gateway, use the IP addresses, username, and SSH key of the `remot
 
     ```bash
     sudo swanctl --load-all
+    ```
+
+1. Stop `strongswan-starter` so that it does not occupy ports `500` and `4500` used by `strongswan`.
+
+    ```bash
+    sudo systemctl stop strongswan-starter
+    sudo systemctl disable strongswan-starter
     ```
 
 1. Restart strongSwan:
@@ -606,22 +620,12 @@ To activate an IPsec connection between the gateways:
         Result:
 
         ```bash
-        cloud-to-remote-site: IKEv1/2, reauthentication every 3060s, no rekeying, dpd delay 30s
-          local:  %any
-          remote: <x2.x2.x2.x2>
-          local pre-shared key authentication:
-            id: <x1.x1.x1.x1>
-          remote pre-shared key authentication:
-            id: <x2.x2.x2.x2>
-          cloud-to-remote-site: TUNNEL, rekeying every 28260s, dpd action is restart
-            local:  172.16.1.0/24
-            remote: 10.10.0.0/16
         cloud-ipsec: IKEv2, no reauthentication, rekeying every 14400s, dpd delay 10s
           local:  172.16.0.10
           remote: <x2.x2.x2.x2>
           local pre-shared key authentication:
           remote pre-shared key authentication:
-          cloud-ipsec: TUNNEL, rekeying every 3600s, dpd action is clear
+          cloud-ipsec: TUNNEL, rekeying every 3600s, dpd action is none
             local:  172.16.1.0/24 172.16.2.0/24
             remote: 10.10.0.0/16
         ```
@@ -671,22 +675,12 @@ To activate an IPsec connection between the gateways:
         Result:
 
         ```bash
-        remote-site-to-cloud: IKEv1/2, reauthentication every 3060s, no rekeying, dpd delay 30s
-          local:  %any
-          remote: <x1.x1.x1.x1>
-          local pre-shared key authentication:
-            id: <x2.x2.x2.x2>
-          remote pre-shared key authentication:
-            id: <x1.x1.x1.x1>
-          remote-site-to-cloud: TUNNEL, rekeying every 28260s, dpd action is restart
-            local:  10.10.0.0/16
-            remote: 172.16.1.0/24
         cloud-ipsec: IKEv2, no reauthentication, rekeying every 14400s, dpd delay 10s
           local:  10.10.20.20
           remote: <x1.x1.x1.x1>
           local pre-shared key authentication:
           remote pre-shared key authentication:
-          cloud-ipsec: TUNNEL, rekeying every 3600s, dpd action is clear
+          cloud-ipsec: TUNNEL, rekeying every 3600s, dpd action is none
             local:  10.10.0.0/16
             remote: 172.16.1.0/24 172.16.2.0/24
         ```

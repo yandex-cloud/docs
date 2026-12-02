@@ -1,15 +1,15 @@
 ---
-title: Reference for {{ sws-full-name }} metrics in {{ monitoring-full-name }}
-description: This page provides a reference of {{ sws-name }} metrics exported to {{ monitoring-full-name }}.
+title: Reference for {{ sws-full-name }} metrics
+description: This page provides a reference of {{ sws-name }} metrics.
 alternate:
   - href: en/smartwebsecurity/metrics.md
     type: text/markdown
     title: Markdown version
 ---
 
-# {{ monitoring-full-name }} metric reference
+# {{ sws-name }} metric reference
 
-This section describes {{ sws-name }} metrics. All {{ sws-name }} metrics are delivered to [{{ monitoring-name }}](../monium/) by [{{ alb-full-name }}](../application-load-balancer/).
+This section describes {{ sws-name }} metrics collected by [{{ alb-full-name }}](../application-load-balancer/).
 
 {% include [smartwebsecurity](../_includes/monitoring/metrics-ref/smartwebsecurity.md) %}
 

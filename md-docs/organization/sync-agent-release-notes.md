@@ -4,6 +4,33 @@
 
 ## Текущая версия {#latest-release}
 
+### Версия 0.51.0 (02.12.26) {#version0.51.0}
+
+#### Изменения в Yandex Identity Hub Sync Agent
+
+
+* Добавлена синхронизация срока действия полей `principal` в FreeIPA (`krbPrincipalExpiration`) и `expires_at` в Yandex Identity Hub.
+
+* Добавлено чтение фильтров пользователей и групп по атрибутам из Session API.
+
+* Добавлена синхронизация `mS-DS-ConsistencyGuid` из Active Directory в атрибуты `Department`, `EmployeeId`, `JobTitle` и `CompanyName` в формате Base64.
+
+
+* При полной LDAP-синхронизации больше не создается и не обновляется неиспользуемый файл `main_sync_replication_token.json`.
+
+{% cut "Контрольные суммы" %}
+
+| Платформа   | Контрольная сумма (sha-256) |
+|-------------|-----------------------------|
+| `linux/amd64` | `3d2d443367d823e0918d4b0ed2e6aae9c8f9b62e14a97c20b69480039e14b99d` |
+| `linux/arm64` | `15784e17cab9b05e83bf83cfdcdb69bfca9cdf7d6ddc66302a8711cb25747f80` |
+| `darwin/amd64` | `655ab32bf7c660acfa9f5f274adb6f0594db89c3faa3e2f5de80d546a4ac8d58` |
+| `darwin/arm64` | `d350afd89debde60d99bd81320cdc06f1570caf51ac68974b385edf632f5d333` |
+| `windows/amd64` | `b496936526582e091ad090c1ed7c58024f0d9188ef36ae293e4c2388446d9f7f` |
+| `windows/arm64` | `e30278b78fd4a6ee1e246ad48981923c399500d063f405631ac59d121d1893c1` |
+
+{% endcut %}
+
 ### Версия 0.50.0 (13.11.26) {#version0.50.0}
 
 #### Изменения в Yandex Identity Hub Sync Agent {#changes-version0.50.0}

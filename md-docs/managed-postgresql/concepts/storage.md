@@ -153,5 +153,4 @@ Managed Service for PostgreSQL позволяет использовать се�
 
 ## Примеры использования {#examples}
 
-* [Запись логов балансировщика в PostgreSQL](../tutorials/logging.md)
 * [Создание сервера MLFlow для логирования экспериментов и артефактов](../tutorials/mlflow-datasphere.md)

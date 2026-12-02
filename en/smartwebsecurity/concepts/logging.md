@@ -16,17 +16,11 @@ There are two logging options available:
 * Logging via {{ sws-name }}.
 * Logging via the {{ alb-name }} instance the security profile is connected to.
 
-This section covers logging via {{ sws-name }}. This method provides more advanced analysis compared to logging via {{ alb-name }}. Request logging via an L7 load balancer is described in [{#T}](../operations/configure-logging-alb.md).
+This section covers security profile logs recorded via {{ sws-name }}. This method provides more advanced analysis compared to logging via {{ alb-name }}. Request logging via an L7 load balancer is described in [{#T}](../operations/configure-logging-alb.md).
 
-{% note info %}
+Security profile logs are written to [{{ monium-name }}](../../monium/), to the `folder__<directory_id>` project for the directory with the profile. You can [view logs](../operations/configure-logging.md#view-logs) in the {{ sws-name }} or {{ monium-name }} UI.
 
-As of October 22, 2026, the {{ cloud-logging-full-name }} service has been discontinued for new customers, including {{ yandex-cloud }} customers who have not previously used this service. This restriction applies to both paid and free use.
-
-Use the [{{ monium-name }}](../../monium/) observability platform instead of {{ cloud-logging-name }} to manage {{ sws-name }} logs.
-
-{% endnote %}
-
-Logs contain information about HTTP requests processed by {{ sws-name }}. You can only log requests that were blocked with a `DENY` verdict or sent to captcha with a `CAPTCHA` verdict. Additionally, you can log some legitimate requests with an `ALLOW` verdict. To reduce the size of logs, specify a sampling rate for such requests between 1% and 100%.
+When [configuring logging in a security profile](../operations/configure-logging.md), you can select the types of triggered rules and the verdicts: allow, block, or send for CAPTCHA or JavaScript verification. For `ALLOW` requests, you can set the share of logs to omit, from `0%` (log everything) to `100%` (log nothing).
 
 {{ sws-name }} delivers logs in JSON format. Each log entry contains the following structural blocks: 
 

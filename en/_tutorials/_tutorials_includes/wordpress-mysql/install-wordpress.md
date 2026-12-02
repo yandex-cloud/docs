@@ -109,7 +109,7 @@
        [Get a host list](../../../managed-mysql/operations/hosts.md#list) and copy the `MASTER` host's `NAME`:
 
        ```bash
-       yc managed-mysql host list --cluster-name <{{ MY }}>_cluster_name
+       yc managed-mysql host list --cluster-name <{{ MY }}_cluster_name>
        ```
 
        
@@ -133,7 +133,7 @@
 
      ```bash
      sudo systemctl restart nginx.service
-     sudo systemctl restart php7.4-fpm.service
+     sudo systemctl restart php8.1-fpm.service
      ```
 
    - CentOS {#centos}

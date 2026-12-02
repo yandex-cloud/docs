@@ -10,9 +10,6 @@ alternate:
 # Migrating {{ VLK }} cluster hosts to a different availability zone
 
 
-{% include [zone-d-restrictions](../../_includes/mdb/ru-central1-d-restrictions.md) %}
-
-
 {{ mrd-name }} cluster hosts reside in {{ yandex-cloud }} [availability zones](../../overview/concepts/geo-scope.md). To migrate hosts from one availability zone to another, add hosts in the target availability zone to the cluster and delete hosts in the source availability zone:
 
 1. [Create a subnet](../../vpc/operations/subnet-create.md) in your target availability zone.

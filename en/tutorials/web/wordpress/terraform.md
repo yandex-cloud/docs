@@ -12,4 +12,4 @@ To create and set up a [WordPress website](index.md) using {{ TF }}:
 
 #### Useful links {#see-also}
 
-* [{#T}](console.md).
+[{#T}](console.md)

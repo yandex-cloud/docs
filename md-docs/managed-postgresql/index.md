@@ -154,8 +154,6 @@ Managed Service for PostgreSQL помогает разворачивать и п
 
  - [Terraform](tutorials/joomla-postgresql/terraform.md)
 
- - [Запись логов балансировщика в PostgreSQL](tutorials/logging.md)
-
  - [Создание сервера MLFlow для логирования экспериментов и артефактов](tutorials/mlflow-datasphere.md)
 
  - [Решение проблем с сортировкой строк после обновления glibc](tutorials/glibc-collation-issues.md)

@@ -7,7 +7,7 @@ alternate:
 ---
 
 # Метод prometheusMetrics
-Экспортирует метрики сервиса в [формате Prometheus](https://prometheus.io/docs/instrumenting/exposition_formats/). Из каталога выгружаются все метрики сервиса.
+Экспортирует метрики сервиса в [формате Prometheus](https://prometheus.io/docs/instrumenting/exposition_formats/). Из каталога выгружаются все метрики сервиса или только метрики, соответствующие селектору `selectors`.
 
 ## HTTP-запрос {#https-request}
 ```
@@ -26,6 +26,32 @@ Authorization | API-ключ сервисного аккаунта. В каче�
 --- | ---
 folderId | Обязательное поле. Идентификатор каталога, из которого необходимо выгружать метрики. Максимальная длина строки в символах — 50.
 service | Обязательное поле. [Идентификатор](../../operations/metric/prometheusExport.md) сервиса, из которого необходимо выгружать метрики.
+selectors | Необязательный параметр. Строка с условиями отбора метрик на [языке запросов](../../concepts/querying.md#expressions). Условия заключаются в фигурные скобки и разделяются запятыми, например `{name="disk_write_bytes", resource_id="fhmpnl2v1rsj********"}`. Метка `name` задает имя метрики, а `resource_id` — идентификатор ресурса. Селектор сужает выгрузку внутри выбранных `folderId` и `service`.
+
+В параметре `selectors` поддерживаются операторы `=`, `!=`, `==`, `!==`, `=~`, `!~` и шаблоны с символами `*` и `|`. Условия внутри селектора объединяются по `AND`.
+
+Если параметр `selectors` не указан или его значение пустое, выгружаются все метрики выбранного сервиса.
+
+## Пример запроса {#example}
+
+Запрос позволяет выгрузить метрику `disk_write_bytes` для определенной ВМ.
+
+```bash
+curl -G 'https://monitoring.{{ api-host }}/monitoring/v2/prometheusMetrics' \
+  --data-urlencode 'folderId=<идентификатор_каталога>' \
+  --data-urlencode 'service=compute' \
+  --data-urlencode 'selectors={name="disk_write_bytes", resource_id="fhmpnl2v1rsj********"}' \
+  -H 'Authorization: Bearer <api_ключ>'
+```
+
+Где:
+
+* `folderId` — идентификатор каталога, из которого нужно выгрузить метрики.
+* `service` — идентификатор сервиса.
+* `selectors` — условия отбора метрик:
+  * `name` — имя метрики.
+  * `resource_id` — идентификатор ресурса, метрики которого нужно выгрузить. В примере `fhmpnl2v1rsj********` — идентификатор ВМ.
+* `<api_ключ>` — API-ключ сервисного аккаунта.
 
 ## Ответ {#responses}
 **HTTP Code: 200 - OK**

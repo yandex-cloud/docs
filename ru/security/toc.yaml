@@ -177,8 +177,12 @@ items:
             href: tutorials/single-sign-on/saml-managed-gitlab.md
           - name: Настройка единого входа в {{ mos-name }} по стандарту SAML
             href: tutorials/single-sign-on/saml-opensearch.md
-          - name: Настройка единого входа в MWS по стандарту OIDC
-            href: tutorials/single-sign-on/oidc-mws.md
+          - name: MWS
+            items:
+              - name: Настройка единого входа в MWS по стандарту OIDC
+                href: tutorials/single-sign-on/oidc-mws.md
+              - name: Настройка единого входа в MWS по стандарту SAML
+                href: tutorials/single-sign-on/saml-mws.md
           - name: Настройка единого входа с помощью NetBird по стандарту OIDC
             href: tutorials/single-sign-on/oidc-netbird.md
           - name: OpenCode Console
@@ -410,8 +414,6 @@ items:
                 href: tutorials/audit-logs/audit-trails-events-to-kuma/terraform.md
           - name: Передача логов с ВМ в {{ cloud-logging-name }}
             href: tutorials/audit-logs/vm-fluent-bit-logging.md
-          - name: Запись логов балансировщика в {{ PG }}
-            href: tutorials/audit-logs/logging.md
           - name: Передача логов с {{ coi }} в {{ cloud-logging-name }}
             href: tutorials/audit-logs/coi-fluent-bit-logging.md
       - name: Защита приложений

@@ -402,6 +402,8 @@ Set the variables for connecting to {{ traces-name }} and the OpenAI key. Run th
 export OTEL_EXPORTER_OTLP_ENDPOINT="{{ api-host-monium }}:443"
 ```
 
+{% include [otlp-ipv4-ipv6](../../../_includes/monium/otlp-ipv4-ipv6.md) %}
+
 ```bash
 export OTEL_EXPORTER_OTLP_HEADERS="Authorization=Api-Key <your_API_key>,x-monium-project=<project_name>,x-monium-service=my-ai-agent"
 ```

@@ -1,0 +1,1 @@
+By default, by creating a cloud and a folder you create these two projects: `cloud__<cloud_ID>` and `folder__<folder_ID>`. You can also [create other projects](../../monium/collector/project.md#project-create).

@@ -10,6 +10,7 @@ Named queries can be used with data sources connected to a {{ GP }} cluster thro
 
 To get data from an external source using a named query:
 
+1. [Set up your infrastructure](#prepare-infrastructure).
 1. [Prepare your test data](#prepare-data).
 1. [Create an external data source](#create-jdbc-source).
 1. [Create a named query](#create-named-query).
@@ -18,7 +19,9 @@ To get data from an external source using a named query:
 If you no longer need the resources you created, [delete them](#clear-out).
 
 
-## Required paid resources {#paid-resources}
+## Getting started {#before-you-begin}
+
+### Required paid resources {#paid-resources}
 
 * {{ mgp-name }} cluster: use of computing resources allocated to hosts, storage and backup size (see [{{ mgp-name }} pricing](../../../managed-greenplum/pricing/index.md)).
 * {{ mpg-full-name }} cluster: use of computing resources allocated to hosts, storage and backup size (see [{{ mpg-name }} pricing](../../../managed-postgresql/pricing.md)).
@@ -26,9 +29,9 @@ If you no longer need the resources you created, [delete them](#clear-out).
 * Public IP addresses if public access is enabled for cluster hosts (see [{{ vpc-name }} pricing](../../../vpc/pricing.md)).
 
 
-## Getting started {#before-you-begin}
+## Set up your infrastructure {#prepare-infrastructure}
 
-Set up your infrastructure:
+Prepare the infrastructure:
 
 {% list tabs group=instructions %}
 
@@ -72,9 +75,9 @@ Set up your infrastructure:
          terraform validate
          ```
 
-       {{ TF }} will display any configuration errors detected in your files.
+       {{ TF }} will show any errors found in your configuration files.
 
-    1. Create an infrastructure:
+    1. Create the infrastructure:
 
        {% include [terraform-apply](../../../_includes/mdb/terraform/apply.md) %}
 

@@ -5,6 +5,7 @@
         * [BigQuery](../../data-transfer/operations/endpoint/source/bigquery.md)
         * [MS SQL Server](../../data-transfer/operations/endpoint/source/mssql.md)
         * [S3](../../data-transfer/operations/endpoint/source/s3.md)
+    * [{{ IBRG }}](../../data-transfer/operations/endpoint/source/iceberg.md)
     * [{{ KF }}](../../data-transfer/operations/endpoint/source/kafka.md)
     * [{{ CH }}](../../data-transfer/operations/endpoint/source/clickhouse.md)
     * [{{ GP }}](../../data-transfer/operations/endpoint/source/greenplum.md)

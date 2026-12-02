@@ -1,6 +1,6 @@
 ---
 title: '{{ quota-manager-full-name }} release notes'
-description: This section contains {{ quota-manager-name }} release notes.
+description: This section contains the {{ quota-manager-name }} release notes.
 alternate:
   - href: en/quota-manager/release-notes.md
     type: text/markdown
@@ -8,6 +8,11 @@ alternate:
 ---
 
 # {{ quota-manager-full-name }} release notes
+
+## Q3 2026 {#q3-2026}
+
+* In {{ cloud-center }}, added a [quota management](operations/set-quotas.md) interface at the organization level.
+* Updated the quota management interface at the cloud level in the management console.
 
 ## Q4 2025 {#q4-2025}
 

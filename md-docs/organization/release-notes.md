@@ -3,6 +3,10 @@
 # История изменений в Yandex Identity Hub
 
 
+## Ноябрь 2026 {#november-2026}
+
+* При установке или смене пароля локального пользователя добавлена автоматическая [проверка](concepts/password-policy.md): пароль не должен содержать текущие значения атрибутов пользователя.
+
 ## Октябрь 2026 {#october-2026}
 
 * [Политики аутентификации](concepts/authentication-policy.md) перешли на стадию [General Availability](../overview/concepts/launch-stages.md).

@@ -163,6 +163,13 @@ resource "yandex_vpc_subnet" "baz" {
   - `day` (String). Day of week for maintenance window if window type is weekly.
   - `hour` (Number). Hour of day in UTC time zone (1-24) for maintenance window if window type is weekly.
   - `type` (**Required**)(String). Type of maintenance window.
+- `maintenance_windows` [Block]. Maintenance schedule. Conflicts with maintenance_window. Times are UTC. Omitting both attributes preserves the existing schedule; set ANYTIME explicitly to remove time restrictions.
+  - `slot` [Block]. Unordered weekly slots. Must not overlap, including across the end of the week. At least one slot must permit temporary unavailability.
+    - `allow_temporary_unavailability` (Bool). Whether temporary unavailability is allowed during this maintenance slot. Defaults to false. Must be true for at least one weekly slot.
+    - `day` (**Required**)(String). UTC weekday: MON, TUE, WED, THU, FRI, SAT or SUN.
+    - `duration` (**Required**)(String). Duration from 1h through 24h with minute precision, for example 3h or 90m.
+    - `start_time` (**Required**)(String). UTC start time in HH:MM:00 format, with minute precision.
+  - `type` (**Required**)(String). ANYTIME or WEEKLY. ANYTIME forbids slots; WEEKLY requires at least one.
 - `modules` [Block]. Valkey modules.
   - `valkey_bloom` [Block]. Valkey bloom module settings.
     - `enabled` (Bool). Enable Valkey bloom module.

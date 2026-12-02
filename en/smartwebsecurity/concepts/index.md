@@ -23,9 +23,9 @@ alternate:
 
 ## Monitoring and audit {#monitoring-audit}
 
-{{ sws-name }} logs are sent to [{{ cloud-logging-full-name }}](../../logging/migration-to-monium.md).
+Security profile logs are delivered to [{{ monium-full-name }}](../../monium/). Proxy server logs are delivered to [{{ cloud-logging-full-name }}](../../logging/migration-to-monium.md). You can [view the logs](../operations/configure-logging.md#view-logs) in the UI of {{ sws-name }} and the corresponding logging service.
 
-{{ sws-name }} metrics are sent to [{{ monitoring-full-name }}](../../monium/).
+[Metrics](../operations/monitoring.md) are available in the **{{ ui-key.yacloud.common.monitoring }}** section of {{ sws-name }}.
 
 {{ sws-name }} audit logs are sent to [{{ at-full-name }}](../../audit-trails/).
 

@@ -12,7 +12,9 @@ This section describes how to configure the transfer of metrics, logs, and trace
 
 ## Connection setup {#connection-parameters}
 
-To transmit telemetry to {{ monium-name }}:
+To authorize telemetry writing, you can use a service account's API key or an [application key](../security/application-keys.md). An application key is created in the {{ monium-name }} project settings and allows writing only the selected telemetry types to that project.
+
+To configure telemetry ingestion using an API key:
 
 1. Set up telemetry collection from your application in [OpenTelemetry](https://opentelemetry.io/) format.
 
@@ -21,25 +23,25 @@ To transmit telemetry to {{ monium-name }}:
 1. [Create a service account](../../iam/operations/sa/create.md).
 1. [Create an API key](../../iam/operations/authentication/manage-api-keys.md) for the service account. Select a scope depending on the type of transferred data:
 
-   * `yc.monium.telemetry.write`: Writing all telemetry types.
-   * `yc.monium.metrics.write`: Writing metrics.
-   * `yc.monium.logs.write`: Writing logs.
-   * `yc.monium.traces.write`: Writing traces.
+   {% include [api-key-scopes](../../_includes/monium/api-key-scopes.md) %}
 
 1. Configure the connection as follows:
 
     * Endpoint: `{{ api-host-monium }}:443`.
+
+      {% include [otlp-ipv4-ipv6](../../_includes/monium/otlp-ipv4-ipv6.md) %}
+
     * Protocol: `gRPC` or `HTTP`.
 
 1. Configure data distribution across shards.
 
    In {{ monium-name }}, telemetry has this hierarchy: project → cluster → service. Data is stored in shards in _service-cluster_ pairs.
 
-   Specify the following parameters:
+   Specify the following settings:
 
    * **Project**: Provided as the `x-monium-project` header. 
    
-      By default, by creating a cloud and a folder you create these two projects: `cloud__<cloud_ID>` and `folder__<folder_ID>`. You can also create your own projects to collect telemetry.
+      {% include [default-projects](../../_includes/monium/default-projects.md) %}
    
    * **Cluster**: Provided in `OTEL_RESOURCE_ATTRIBUTES` with the `cluster` or `deployment.name` key. This is an optional property. The default value is `default`.
    * **Service**: Provided in `OTEL_RESOURCE_ATTRIBUTES` with the `service` or `service.name` key.

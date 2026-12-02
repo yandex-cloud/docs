@@ -4,13 +4,18 @@ To [create an external table](../../../managed-greenplum/operations/pxf/create-t
 
 To create an external table using a configuration file:
 
+1. [Set up your infrastructure](#prepare-infrastructure).
 1. [Set up your web server with a configuration file](#set-web-server).
 1. [Create an external table](#create-ext-table).
 
 If you no longer need the resources you created, [delete them](#clear-out).
 
 
-## Required paid resources {#paid-resources}
+## Getting started {#before-you-begin}
+
+{% include [before-you-begin](../../_tutorials_includes/before-you-begin.md) %}
+
+### Required paid resources {#paid-resources}
 
 * {{ mgp-name }} cluster: use of computing resources allocated to hosts, storage and backup size (see [{{ mgp-name }} pricing](../../../managed-greenplum/pricing/index.md)).
 * NAT gateway: hourly use of the gateway and its outgoing traffic (see [{{ vpc-full-name }} pricing](../../../vpc/pricing.md)).
@@ -19,9 +24,7 @@ If you no longer need the resources you created, [delete them](#clear-out).
 * Public IP addresses if public access is enabled for cluster hosts (see [{{ vpc-name }} pricing](../../../vpc/pricing.md)).
 
 
-## Getting started {#before-you-begin}
-
-Set up your infrastructure:
+## Set up your infrastructure {#prepare-infrastructure}
 
 {% list tabs group=instructions %}
 
@@ -35,7 +38,7 @@ Set up your infrastructure:
     1. [Create a virtual machine on Linux](../../../compute/operations/vm-create/create-linux-vm.md) in the same cloud network as the {{ GP }} cluster.
 
 
-    1. [Create a {{ objstorage-name }} bucket](../../../storage/operations/buckets/create.md) with restricted access. [Upload](../../../storage/operations/objects/upload.md) the `example.csv` file with a test table to it:
+    1. [Create an {{ objstorage-name }} bucket](../../../storage/operations/buckets/create.md) with restricted access. [Upload](../../../storage/operations/objects/upload.md) the `example.csv` file with a test table to it:
 
         ```csv
         10,2010
@@ -209,7 +212,7 @@ Set up a web server on your virtual machine and create an `s3` configuration fil
 
 ## Delete the resources you created {#clear-out}
 
-Some resources are not free of charge. Delete the resources you no longer need to avoid paying for them:
+Some resources are not free of charge. Delete the resources you no longer need, so you will not be charged for them:
 
 {% list tabs group=instructions %}
 

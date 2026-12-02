@@ -11,16 +11,25 @@ alternate:
 
 {{ console-name }} is a UI you can use to manage your cloud, folder, and service resources, set up notifications, and contact support.
 
+For using {{ yandex-cloud }} services, you need a [cloud](../../resource-manager/concepts/resources-hierarchy.md#cloud).
+
 To get started with the management console:
 
 1. Create a [Yandex ID]({{ link-yandex }}/support/passport/authorization/registration.html) account.
 
-1. Log in to the [management console]({{ link-console-main }}).
+1. Log in to the [management console]({{ link-console-main }}):
 
-   When you log in to the management console for the first time, the `cloud-<Yandex_ID>` [cloud](../../resource-manager/concepts/resources-hierarchy.md#cloud), `default` [folder](../../resource-manager/concepts/resources-hierarchy.md#folder), and `default` [network](../../vpc/concepts/network.md#network) are automatically created.
+   1. In the window that opens, in the **{{ ui-key.yacloud.page.welcome.field_organization }}** field, select the [organization](../../organization/concepts/organization.md) in which the cloud will be created, or create a new one.
+   1. In the **{{ ui-key.yacloud.page.welcome.field_cloud-name }}** field, enter the cloud name, e.g., `cloud-<Yandex_ID>`.
+      
+      If you create an organization along with the cloud, their names will partially coincide, e.g., `organization-<Yandex_ID>` and `cloud-<Yandex_ID>`.
+
+   1. Click **{{ ui-key.yacloud.containers.WelcomeApp.button_open-console_cdPPo }}**.
+
+   When you first log in to the management console, the following are automatically created in the cloud: the `default` [folder](../../resource-manager/concepts/resources-hierarchy.md#folder), the `default` [network](../../vpc/concepts/network.md#network) with  subnets in several [availability zones](../../overview/concepts/geo-scope.md), and a `Default` [security group](../../vpc/concepts/security-groups.md#default-security-group).
 
 1. To view the account info, click **Account** in the bottom-left corner.
-1. [Create a billing account](../../billing/operations/create-new-account.md). The `cloud-<Yandex_ID>` cloud will be linked to it automatically.
+1. [Create a billing account](../../billing/operations/create-new-account.md) and [link](../../billing/operations/pin-cloud.md) the `cloud-<Yandex_ID>` to it.
 
 
 1. Create your first resource, e.g., a [Linux VM](../../compute/quickstart/quick-create-linux.md).
@@ -35,6 +44,7 @@ To get started with the management console:
 1. Additional management console features and settings:
 
    * ![ai-assistant](../../_assets/console/ai-assistant.svg) [**AI assistant**](../operations/ai-assistant.md): Your smart assistant for managing {{ yandex-cloud }} resources. It is able and willing to help you with:
+     
      * Get advice on working with cloud services and resources.
      * Analyze your folder infrastructure and get optimization tips.
      * Create and delete resources based on plain-text instructions.
@@ -52,14 +62,18 @@ To get started with the management console:
 
    * ![star](../../_assets/console-icons/star.svg) **Favorites**: Quick access to most-used resources.
    * ![bell](../../_assets/console-icons/bell.svg) **Notifications**: User notification center:
+     
      * System notifications
      * Technical support replies
      * Operation statuses
      * Announcements
+   
    * ![circle-question](../../_assets/console-icons/circle-question.svg) **Help center**: Get help with {{ yandex-cloud }} services:
+     
      * Help docs
      * Release notes
      * Support
+   
    * ![gear](../../_assets/console-icons/gear.svg) **Settings**: Customize your management console [settings](../operations/update.md).
    * **Account**: Authentication management: switch between user accounts and organizations.
 

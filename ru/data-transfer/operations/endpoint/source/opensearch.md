@@ -93,12 +93,14 @@ alternate:
 Настройте эндпоинт-приемник:
 
 * [{{ OS }}](../target/opensearch.md)
+* [{{ PG }}](../target/postgresql.md)
 * [{{ CH }}](../target/clickhouse.md)
 * [{{ GP }}](../target/greenplum.md)
 * [{{ ydb-full-name }}](../target/yandex-database.md)
 * [{{ objstorage-full-name }}](../target/object-storage.md)
 * [{{ KF }}](../target/kafka.md)
 * [{{ DS }}](../target/data-streams.md)
+* [{{ ES }}](../target/elasticsearch.md)
 
 Полный список поддерживаемых источников и приемников в {{ data-transfer-full-name }} читайте в разделе [Доступные трансферы](../../../transfer-matrix.md).
 

@@ -36,7 +36,6 @@ The storage space available to the host should be at least twice as large as the
 
 {% include [disk-flavor-dependencies](../../_includes/mdb/disk-flavor-dependencies.md) %}
 
-For example, `{{ region-id }}-d` does not support local SSD storage if using Intel Cascade Lake.
 
 Configuration types:
 

@@ -26,6 +26,13 @@ You can add [conditions based on field values](../concepts/trail.md#field-filter
   1. [Navigate]({{ link-console-main }}/link/audit-trails) to **{{ ui-key.yacloud.iam.folder.dashboard.label_audit-trails }}**.
   1. In the row with the trail, click ![image](../../_assets/console-icons/ellipsis.svg) and select ![pencil](../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.common.edit }}**.
   1. Edit the trail settings. For a list of editable trail settings, see [{#T}](../concepts/trail.md#trail-settings).
+
+      {% note info %}
+
+      When exporting to the {{ objstorage-name }} bucket, you can only set the event aggregation period using the CLI, {{ TF }}, or API.
+
+      {% endnote %}
+
   1. Click **{{ ui-key.yacloud.common.save }}**.
 
 - CLI {#cli}
@@ -79,7 +86,7 @@ You can add [conditions based on field values](../concepts/trail.md#field-filter
   Command parameters:
 
   * `--name`: Name of the trail you need to update. Instead of a name, you can provide the trail ID in the `--id` parameter.
-  * `--new-name`: New trail name. The name must be unique within the folder. This is an optional parameter.
+  * `--new-name`: New trail name. The name must be unique within the folder. This is an optional setting.
 
   {% include [trail-cli-flag-desc](../../_includes/audit-trails/trail-cli-flag-desc.md) %}
 

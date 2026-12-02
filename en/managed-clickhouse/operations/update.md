@@ -45,7 +45,7 @@ To attach a service account to a {{ mch-name }} cluster, [assign](../../iam/oper
 
     1. In the [management console]({{ link-console-main }}), select the folder containing the cluster.
     1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-    1. Select your cluster and click **{{ ui-key.yacloud.mdb.clusters.button_action-edit }}** in the top panel.
+    1. Select the cluster and click ![pencil](../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.mdb.clusters.button_action-edit }}** in the top panel.
     1. Under **{{ ui-key.yacloud.mdb.forms.section_service-settings }}**, select your service account from the list or [create a new one](../../iam/operations/sa/create.md). For more on setting up a service account, see [{#T}](s3-access.md).
 
 {% endlist %}
@@ -80,7 +80,7 @@ The minimum number of cores per {{ ZK }} host depends on the total number of cor
 
   1. In the [management console]({{ link-console-main }}), select the folder containing the cluster.
   1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-  1. Select your cluster and click **{{ ui-key.yacloud.mdb.clusters.button_action-edit }}** in the top panel.
+  1. Select the cluster and click ![pencil](../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.mdb.clusters.button_action-edit }}** in the top panel.
   1. To change the {{ CH }} host class, select the platform, VM type, and required host class under **{{ ui-key.yacloud.mdb.forms.new_section_resource }}**.
   1. To change the {{ ZK }} host class, select the platform, VM type, and required {{ ZK }} host class under **{{ ui-key.yacloud.mdb.forms.section_zookeeper-resource }}**.
   1. Click **{{ ui-key.yacloud.mdb.forms.button_edit }}**.
@@ -337,7 +337,7 @@ You can also [change the disk type and storage size for an individual shard](sha
 
   1. In the [management console]({{ link-console-main }}), select the folder containing the cluster.
   1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-  1. Select your cluster and click **{{ ui-key.yacloud.mdb.clusters.button_action-edit }}** in the top panel.
+  1. Select the cluster and click ![pencil](../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.mdb.clusters.button_action-edit }}** in the top panel.
   1. To change the disk type and increase the storage size for your {{ CH }} hosts, select the appropriate values under **{{ ui-key.yacloud.mdb.forms.section_disk }}**.
   1. To change the disk type and increase the storage size for your {{ CK }} or {{ ZK }} hosts, select the appropriate values under **{{ ui-key.yacloud.mdb.forms.section_zookeeper-disk }}** or **{{ ui-key.yacloud.clickhouse.cluster.section_clickhouse-keeper-disk }}**, respectively.
   1. Click **{{ ui-key.yacloud.mdb.forms.button_edit }}**.
@@ -458,7 +458,7 @@ You can also [change the disk type and storage size for an individual shard](sha
                           }
                         }
                       },
-                      "allowHostRecreation": "true"
+                      "allowHostRecreation": true
                     }'
         ```
 
@@ -527,7 +527,7 @@ You can also [change the disk type and storage size for an individual shard](sha
                       }
                     }
                   },
-                  "allow_host_recreation": "true"
+                  "allow_host_recreation": true
                 }' \
             {{ api-host-mdb }}:{{ port-https }} \
             yandex.cloud.mdb.clickhouse.v1.ClusterService.Update
@@ -575,7 +575,7 @@ You can choose to activate the {{ CK }} or {{ ZK }} [coordination service](#enab
 - Management console {#console}
 
   1. In the [management console]({{ link-console-main }}), navigate to the folder dashboard and select **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-  1. Click the cluster name and navigate to the **{{ ui-key.yacloud.mdb.cluster.hosts.label_title }}** tab.
+  1. Click the name of the cluster you need, and then go to **Cluster** → **{{ ui-key.yacloud.mdb.cluster.hosts.label_title }}**.
   1. Click **{{ ui-key.yacloud.mdb.cluster.hosts.button_create-coordinator }}** in the top-right corner of the page.
   1. Under **{{ ui-key.yacloud.clickhouse.AddCoordinatorHost.title_main-settings_68Grp }}**, select the [coordination service](../concepts/coordination-system.md).
 
@@ -588,9 +588,9 @@ You can choose to activate the {{ CK }} or {{ ZK }} [coordination service](#enab
 
         * Under **{{ ui-key.yacloud.mdb.forms.section_zookeeper-hosts }}**:
 
-          * Optionally, change the settings of the automatically added {{ ZK }} hosts.
+          * Optionally, change the settings of the automatically added {{ ZK }} hosts as appropriate.
 
-            To change the host settings, click ![pencil](../../_assets/console-icons/pencil.svg) next to the host and specify the following:
+            To edit the host settings, click the ![pencil](../../_assets/console-icons/pencil.svg) icon in its line.
 
             * **{{ ui-key.yacloud.mdb.cluster.hosts.host_column_zone }}**: Select the [availability zone](../../overview/concepts/geo-scope.md).
             * **{{ ui-key.yacloud.mdb.hosts.dialog.field_subnetworks }}**: Select the [subnet](../../vpc/concepts/network.md#subnet) in the selected availability zone.
@@ -609,7 +609,7 @@ You can choose to activate the {{ CK }} or {{ ZK }} [coordination service](#enab
 
           * Optionally, change the settings of the automatically added {{ CK }} hosts as appropriate.
 
-            To change the host settings, click ![pencil](../../_assets/console-icons/pencil.svg) next to the host and specify the following:
+            To edit the host settings, click the ![pencil](../../_assets/console-icons/pencil.svg) icon in its line.
 
             * **{{ ui-key.yacloud.mdb.cluster.hosts.host_column_zone }}**: Select the [availability zone](../../overview/concepts/geo-scope.md).
             * **{{ ui-key.yacloud.mdb.hosts.dialog.field_subnetworks }}**: Select the [subnet](../../vpc/concepts/network.md#subnet) in the selected availability zone.
@@ -631,7 +631,7 @@ You can choose to activate the {{ CK }} or {{ ZK }} [coordination service](#enab
 - Management console {#console}
 
   1. In the [management console]({{ link-console-main }}), navigate to the folder dashboard and select **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-  1. Select your cluster and click **{{ ui-key.yacloud.mdb.clusters.button_action-edit }}** in the top panel.
+  1. Select the cluster and click ![pencil](../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.mdb.clusters.button_action-edit }}** in the top panel.
   1. Configure the following settings depending on the coordination service you selected:
 
       * For the **{{ ui-key.yacloud.clickhouse.cluster.value_coordination-service-separated-clickhouse-keeper }}** coordination service:
@@ -667,7 +667,7 @@ You cannot disable settings for user or database management via SQL once they ar
 
   1. In the [management console]({{ link-console-main }}), select the folder containing the cluster.
   1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-  1. Select your cluster and click **{{ ui-key.yacloud.mdb.clusters.button_action-edit }}** in the top panel.
+  1. Select the cluster and click ![pencil](../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.mdb.clusters.button_action-edit }}** in the top panel.
   1. To [manage users via SQL](../concepts/user-access-rights.md#sql-user-management), enable **{{ ui-key.yacloud.mdb.forms.section_settings }}** under **{{ ui-key.yacloud.mdb.forms.database_field_sql-user-management }}** and specify the `admin` password.
   1. To [manage databases via SQL](databases.md#sql-database-management), enable **{{ ui-key.yacloud.mdb.forms.section_settings }}** and **{{ ui-key.yacloud.mdb.forms.database_field_sql-user-management }}** under **{{ ui-key.yacloud.mdb.forms.database_field_sql-database-management }}** and specify the `admin` password.
   1. Click **{{ ui-key.yacloud.mdb.forms.button_edit }}**.
@@ -842,7 +842,7 @@ You cannot disable settings for user or database management via SQL once they ar
 
   1. In the [management console]({{ link-console-main }}), select the folder containing the cluster.
   1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-  1. Select your cluster and click **{{ ui-key.yacloud.mdb.clusters.button_action-edit }}** in the top panel.
+  1. Select the cluster and click ![pencil](../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.mdb.clusters.button_action-edit }}** in the top panel.
   1. Under **{{ ui-key.yacloud.mdb.forms.section_disk }}**:
 
      * Optionally, configure [automatic increase of storage size](../concepts/storage.md#autoscaling) for {{ CH }}:
@@ -1046,11 +1046,7 @@ You cannot disable settings for user or database management via SQL once they ar
                 }    
               },
               "maintenanceWindow": {
-                "anytime": {},
-                "weeklyMaintenanceWindow": {
-                  "day": "<day_of_week>",
-                  "hour": "<sequence_number_of_hour_interval>"
-                }
+                "anytime": {}
               },
               "deletionProtection": <cluster_deletion_protection>
             }
@@ -1157,11 +1153,7 @@ You cannot disable settings for user or database management via SQL once they ar
                 }
               },
               "maintenance_window": {
-                "anytime": {},
-                "weekly_maintenance_window": {
-                  "day": "<day_of_week>",
-                  "hour": "<sequence_number_of_hour_interval>"
-                }
+                "anytime": {}
               },
               "deletion_protection": <cluster_deletion_protection>
             }
@@ -1228,9 +1220,9 @@ You cannot disable settings for user or database management via SQL once they ar
 
     1. In the [management console]({{ link-console-main }}), select the folder containing the cluster.
     1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-    1. Click ![image](../../_assets/console-icons/ellipsis.svg) next to the cluster you want to move.
-    1. Select **{{ ui-key.yacloud.common.move }}**.
-    1. Select the folder you want to move your cluster to.
+    1. Click ![image](../../_assets/console-icons/ellipsis.svg) to the right of the cluster you want to move.
+    1. Select ![image](../../_assets/console-icons/folder-arrow-right.svg) **{{ ui-key.yacloud.common.move }}**.
+    1. Select the destination folder for your cluster.
     1. Click **{{ ui-key.yacloud.mdb.dialogs.popup_button_move-cluster }}**.
 
 - CLI {#cli}
@@ -1352,7 +1344,7 @@ You cannot disable settings for user or database management via SQL once they ar
 
   1. In the [management console]({{ link-console-main }}), select the folder containing the cluster.
   1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-  1. Select your cluster and click **{{ ui-key.yacloud.mdb.clusters.button_action-edit }}** in the top panel.
+  1. Select the cluster and click ![pencil](../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.mdb.clusters.button_action-edit }}** in the top panel.
   1. Under **{{ ui-key.yacloud.mdb.forms.section_network-settings }}**, select the security groups for cluster network traffic.
 
 - CLI {#cli}

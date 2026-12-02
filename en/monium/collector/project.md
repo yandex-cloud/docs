@@ -48,3 +48,4 @@ You should now see the new project in the **Projects** menu.
 
 {% endlist %}
 
+On the **Application keys** tab, you can [create a key](../security/application-keys.md#create) for writing telemetry from applications and agents to the project.

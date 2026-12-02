@@ -18,6 +18,8 @@ alternate:
 
 {% include [vat](../_includes/vat.md) %}
 
+{% include [payg-model](../_includes/payg-model.md) %}
+
 
 ## Prices for the Russia region {#prices}
 

@@ -1,6 +1,6 @@
 ---
-title: Мониторинг состояния кластера {{ SPRK }}
-description: Вы можете отслеживать состояние кластера {{ SPRK }} с помощью инструментов мониторинга в консоли управления. Эти инструменты предоставляют диагностическую информацию в виде графиков. Также вы можете настроить алерты {{ monitoring-full-name }} для автоматического мониторинга состояния кластера.
+title: Мониторинг состояния кластера {{ msp-full-name }}
+description: Отслеживайте состояние кластера {{ msp-name }} по графикам в консоли управления и {{ monium-name }}. Настройте алерты и уведомления об изменении метрик кластера.
 alternate:
   - href: ru/managed-spark/operations/monitoring.md
     type: text/markdown
@@ -28,7 +28,6 @@ alternate:
   1. В [консоли управления]({{ link-console-main }}) выберите каталог.
   1. [Перейдите]({{ link-console-main }}/link/managed-spark) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-spark }}**.
   1. Нажмите на имя нужного кластера и перейдите в раздел **{{ ui-key.yacloud.mdb.cluster.switch_monitoring }}**.
-
   1. {% include [open-in-yandex-monitoring](../../_includes/mdb/open-in-yandex-monitoring.md) %}
 
   На странице отображаются графики:
@@ -53,17 +52,17 @@ alternate:
 
       * **Additional containers CPU limited** — предел использования CPU для служебных контейнеров.
       * **Additional containers CPU usage** — количество CPU, используемое служебными контейнерами.
-      * **Spark containers CPU usage** — предел использования CPU для контейнеров Spark-приложений.
-      * **Spark containers CPU limited** — количество CPU, используемое контейнерами Spark-приложений.
+      * **Spark containers CPU usage** — количество CPU, используемое контейнерами Spark-приложений.
+      * **Spark containers CPU limited** — предел использования CPU для контейнеров Spark-приложений.
 
     * **Memory Resources** — доступность памяти.
 
       * **Capacity Memory** — общий объем памяти хостов. Часть памяти может быть зарезервирована под системные нужды.
       * **Allocatable Memory** — объем доступной для контейнеров памяти хостов.
-      * **Allocated Memory** – используемый объем памяти хостов.
+      * **Allocated Memory** — используемый объем памяти хостов.
 
     * **Available Memory** — объем доступной памяти в кластере.
-    * **Memory Usage/Limits** – расход памяти контейнерами.
+    * **Memory Usage/Limits** — расход памяти контейнерами.
 
       * **Additional containers Memory limited** — предел памяти для служебных контейнеров.
       * **Additional containers Memory usage** — память, используемая служебными контейнерами.
@@ -106,32 +105,55 @@ alternate:
     * **Spark Used Memory By Jobs** — используемая память по заданиям.
     * **Spark Application: Completed Tasks** — количество завершенных задач по заданиям.
     * **Spark Application: Failed Stages** — количество этапов выполнения заданий, завершившихся с ошибками, по заданиям.
-    * **Spark Application: Waiting Stages** — количество этапов выполнения заданий в ожидании, по заданиям.
+    * **Spark Application: Waiting Stages** — количество этапов выполнения заданий, находящихся в ожидании, по заданиям.
     * **Spark Application: Failed Tasks** — количество задач, завершенных с ошибками, по заданиям.
+
+- Интерфейс {{ monium-name }} {#monium}
+
+  1. Откройте [{{ monium-name }}]({{ link-monium }}).
+  1. На панели сверху выберите [проект каталога](*monium-folder-project), в котором находится кластер.
+  1. В меню слева выберите ![dashboards](../../_assets/console-icons/layout-cells-large.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.dashboards.title }}**.
+  1. Перейдите на вкладку **{{ ui-key.yacloud_monitoring.dashboard.tab.service-dashboards }}** и выберите **{{ msp-name }} — Cluster Overview**.
+  1. В параметрах дашборда выберите нужный кластер и задайте период просмотра данных.
+
+  Дашборд отображает использование ресурсов кластера, состояние пулов драйверов и исполнителей, а также показатели выполнения заданий {{ SPRK }}.
 
 {% endlist %}
 
-## Настройка алертов в {{ monitoring-full-name }} {#monitoring-integration}
+## Настройка алертов в {{ monium-name }} {#monitoring-integration}
 
-Чтобы настроить алерты показателей состояния [кластера](#monitoring-cluster):
+Чтобы получать уведомления об изменении показателей состояния [кластера](#monitoring-cluster), [создайте канал уведомлений](../../monium/operations/alert/create-channel.md) и настройте алерт:
 
 {% list tabs group=instructions %}
 
-- Консоль управления {#console}
+- Интерфейс {{ monium-name }} {#console}
 
-  1. В [консоли управления]({{ link-console-main }}) выберите каталог с кластером, для которого нужно настроить алерты.
-  1. [Перейдите]({{ link-monitoring }}) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_monitoring }}**.
-  1. В блоке **{{ ui-key.yacloud_monitoring.dashboard.tab.service-dashboards }}** выберите **{{ msp-name }} — Cluster Overview**.
-  1. На нужном графике нажмите ![options](../../_assets/console-icons/ellipsis.svg) и выберите **{{ ui-key.yacloud_monitoring.alert.button_create-alert }}**.
-  1. Если на графике несколько показателей, выберите запрос данных для формирования метрики и нажмите **{{ ui-key.yacloud_monitoring.dialog.confirm.button_continue }}**. Подробнее о языке запросов смотрите в [документации {{ monitoring-full-name }}](../../monium/concepts/querying.md).
-  1. Задайте пороговые значения `{{ ui-key.yacloud_monitoring.alert.label_alarm }}` и `{{ ui-key.yacloud_monitoring.alert.label_warning }}` для срабатывания алерта.
-  1. Нажмите **{{ ui-key.yacloud_monitoring.alert.button_create-alert }}**.
+  1. Откройте [{{ monium-name }}]({{ link-monium }}).
+  1. На панели сверху выберите [проект каталога](*monium-folder-project), в котором находится кластер.
+  1. В меню слева выберите ![alerts](../../_assets/console-icons/shield-exclamation.svg) **Алерты и SLO** → ![megaphone](../../_assets/console-icons/megaphone.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.alerts.title }}**.
+  1. Вверху справа нажмите **{{ ui-key.yacloud_monitoring.homepage.button_alerts-action }}** → **{{ ui-key.yacloud_monitoring.monitoring-alerts.button.create-custom-title }}**.
+  1. Укажите **{{ ui-key.yacloud_monitoring.alert.title_name }}** и при необходимости заполните описание алерта.
+  1. В блоке **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.alert-config }}** добавьте запрос для нужного показателя. В строке запроса укажите:
+
+      * `project = folder__<идентификатор_каталога>`.
+      * `cluster = default`.
+      * `service = __managed-spark__`.
+      * `cluster_id = <идентификатор_кластера>` — идентификатор кластера {{ SPRK }}.
+      * `name` — имя метрики из [справочника](../metrics.md).
+
+      Для контроля отдельного хоста добавьте метку `node_name`, а для пула драйверов или исполнителей — `node_role`. Описание меток приведено в [справочнике метрик](../metrics.md).
+
+  1. В блоке **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.alert-conditions }}** выберите запрос для проверки, функцию агрегации и функцию сравнения. Задайте пороги **{{ ui-key.yacloud_monitoring.alert-template.threshold-status.warn }}** и **{{ ui-key.yacloud_monitoring.alert-template.threshold-status.alarm }}**, окно и задержку вычисления. Подробнее о параметрах в разделе [Условие срабатывания алерта](../../monium/concepts/alerting/alert.md#condition).
+  1. Настройте [политики обработки отсутствия данных](../../monium/concepts/alerting/alert.md#no-data-policy). Учитывайте, что при автомасштабировании отдельные хосты могут исчезать.
+  1. В настройках уведомлений добавьте созданный канал и выберите статусы алерта, о которых нужно сообщать.
+  1. Вверху справа нажмите **{{ ui-key.yacloud_monitoring.monitoring-alerts.action.calculate-alert }}**. Убедитесь, что запрос получает данные нужного кластера, а условие срабатывания соответствует выбранным порогам.
+  1. Нажмите **{{ ui-key.yacloud_monitoring.actions.common.create }}**.
 
 {% endlist %}
 
 {% include [other-indicators](../../_includes/mdb/other-indicators.md) %}
 
-Полный список поддерживаемых метрик в [документации {{ monitoring-name }}](../../monium/metrics-ref/managed-spark-ref.md).
+Полный список поддерживаемых метрик приведен в [справочнике метрик {{ msp-name }}](../metrics.md).
 
 ## Состояние и статус кластера {#cluster-health-and-status}
 
@@ -150,3 +172,5 @@ alternate:
 ### Статусы кластера {#cluster-status}
 
 {% include [monitoring-cluster-status](../../_includes/mdb/monitoring-cluster-status.md) %}
+
+[*monium-folder-project]: {% include notitle [folder-project](../../_popups/monium/folder-project.md) %}

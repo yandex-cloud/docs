@@ -101,6 +101,9 @@ alternate:
 **CI execution_ref:** Pull request source branch.
 
 **can-trigger-ci:** `true` ||
+|| [pull_request_comment.delete](pull-request-comment-delete.md) | Deletion of a published PR comment. Deleted text is deliberately excluded.
+
+**can-trigger-ci:** `false` ||
 || [pull_request_comment.publish](pull-request-comment-publish.md) | PullRequestCommentsPublish event - represents publishing of draft pull request comments
 
 **CI execution_ref:** Pull request source branch.

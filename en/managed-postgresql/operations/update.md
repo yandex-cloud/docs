@@ -480,7 +480,8 @@ Changing additional settings will restart the cluster. The only exceptions are t
             --yandexquery-access=<allow_access_from_Yandex_Query> \
             --performance-diagnostics enabled=<enable_statistics_collection>,`
                                      `sessions-sampling-interval=<session_sampling_interval>,`
-                                     `statements-sampling-interval=<statement_sampling_interval>
+                                     `statements-sampling-interval=<statement_sampling_interval> \
+            --managed-repack enabled=<true_or_false>
         ```
 
     You can update the following settings:
@@ -521,6 +522,11 @@ Changing additional settings will restart the cluster. The only exceptions are t
         * `statements-sampling-interval`: Statement sampling interval in seconds. The valid values range from `1` to `86400`.
 
 
+    * `--managed-repack`: Settings for the ability to repack tables and indexes to eliminate _data bloat_:
+
+        * `enabled=true`: Option to repack tables and indexes is enabled.
+        * `enabled=false`: Option to repack tables and indexes is disabled (default value).
+
     You can get the cluster name with the [list of clusters in the folder](cluster-list.md#list-clusters).
 
 
@@ -546,7 +552,7 @@ Changing additional settings will restart the cluster. The only exceptions are t
         }
       }
       ```
-
+  1. {% include [managed_repack](../../_includes/mdb/mpg/terraform/managed_repack.md) %}
   1. To allow access to the cluster from {{ datalens-full-name }} and to enable [running SQL queries from the management console](web-sql-query.md) using {{ websql-full-name }}, update the relevant fields in the `config.access` section:
 
       ```hcl
@@ -634,7 +640,7 @@ Changing additional settings will restart the cluster. The only exceptions are t
      
      ```json
      {
-       "updateMask": "configSpec.poolerConfig,configSpec.backupWindowStart,configSpec.backupRetainPeriodDays,configSpec.access,configSpec.performanceDiagnostics.sessionsSamplingInterval,configSpec.performanceDiagnostics.statementsSamplingInterval,maintenanceWindow,deletionProtection",
+       "updateMask": "configSpec.poolerConfig,configSpec.backupWindowStart,configSpec.backupRetainPeriodDays,configSpec.access,configSpec.performanceDiagnostics.sessionsSamplingInterval,configSpec.performanceDiagnostics.statementsSamplingInterval,configSpec.managedRepack.enabled,maintenanceWindow,deletionProtection",
        "configSpec": {
          "poolerConfig": {
            "poolingMode": "<connection_pooling_mode>",
@@ -658,6 +664,9 @@ Changing additional settings will restart the cluster. The only exceptions are t
            "enabled": <enable_statistics_collection>,
            "sessionsSamplingInterval": "<session_sampling_interval>",
            "statementsSamplingInterval": "<statement_sampling_interval>"
+         },
+         "managedRepack": {
+           "enabled": <true_or_false>
          }
        },
        "maintenanceWindow": {
@@ -711,7 +720,10 @@ Changing additional settings will restart the cluster. The only exceptions are t
          * `sessionsSamplingInterval`: Session sampling interval. The values range from `1` to `86400` seconds.
          * `statementsSamplingInterval`: Statement sampling interval. The values range from `1` to `86400` seconds.
 
+       * `managedRepack.enabled`: Settings for the ability to repack tables and indexes to eliminate _data bloat_:
 
+         * `true`: Option to repack tables and indexes is enabled.
+         * `false`: Option to repack tables and indexes is disabled (default value).
      * `maintenanceWindow`: [Maintenance](../concepts/maintenance.md) window settings, applying to both running and stopped clusters. Provide one of these two parameters:
 
        * `anytime`: Maintenance takes place at any time.
@@ -768,6 +780,7 @@ Changing additional settings will restart the cluster. The only exceptions are t
            "config_spec.access",
            "config_spec.performance_diagnostics.sessions_sampling_interval",
            "config_spec.performance_diagnostics.statements_sampling_interval",
+           "config_spec.managed_repack.enabled",
            "maintenance_window",
            "deletion_protection"
          ]
@@ -795,6 +808,9 @@ Changing additional settings will restart the cluster. The only exceptions are t
            "enabled": <enable_statistics_collection>,
            "sessions_sampling_interval": "<session_sampling_interval>",
            "statements_sampling_interval": "<statement_sampling_interval>"
+         },
+         "managed_repack": {
+           "enabled": <true_or_false>
          }
        },
        "maintenance_window": {
@@ -848,7 +864,10 @@ Changing additional settings will restart the cluster. The only exceptions are t
          * `sessions_sampling_interval`: Session sampling interval. The values range from `1` to `86400` seconds.
          * `statements_sampling_interval`: Statement sampling interval. The values range from `1` to `86400` seconds.
 
+       * `managed_repack.enabled`: Settings for the option to repack tables and indexes to eliminate _data bloat_:
 
+         * `true`: Option to repack tables and indexes is enabled.
+         * `false`: Option to repack tables and indexes is disabled (default value).
      * `maintenance_window`: [Maintenance window](../concepts/maintenance.md) settings, applying to both running and stopped clusters. Provide one of these two parameters:
 
        * `anytime`: Maintenance takes place at any time.

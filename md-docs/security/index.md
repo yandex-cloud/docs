@@ -166,7 +166,11 @@
 
  - [Настройка единого входа в Managed Service for OpenSearch по стандарту SAML](tutorials/single-sign-on/saml-opensearch.md)
 
+#### MWS
+
  - [Настройка единого входа в MWS по стандарту OIDC](tutorials/single-sign-on/oidc-mws.md)
+
+ - [Настройка единого входа в MWS по стандарту SAML](tutorials/single-sign-on/saml-mws.md)
 
  - [Настройка единого входа с помощью NetBird по стандарту OIDC](tutorials/single-sign-on/oidc-netbird.md)
 
@@ -335,8 +339,6 @@
  - [Загрузка аудитных логов в SIEM KUMA с помощью Terraform](tutorials/audit-logs/audit-trails-events-to-kuma/terraform.md)
 
  - [Передача логов с ВМ в Cloud Logging](tutorials/audit-logs/vm-fluent-bit-logging.md)
-
- - [Запись логов балансировщика в PostgreSQL](tutorials/audit-logs/logging.md)
 
  - [Передача логов с Container Optimized Image в Cloud Logging](tutorials/audit-logs/coi-fluent-bit-logging.md)
 

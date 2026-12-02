@@ -184,7 +184,6 @@ Application Load Balancer поддерживает [взаимную TLS-аут�
 * [Настройка L7-балансировщика Yandex Application Load Balancer с помощью Ingress-контроллера](../tutorials/alb-ingress-controller.md)
 * [Отказоустойчивый сайт с балансировкой нагрузки через Yandex Application Load Balancer с помощью консоли управления](../tutorials/application-load-balancer-website/console.md)
 * [Проверка состояния приложений в кластере Yandex Managed Service for Kubernetes с помощью L7-балансировщика Yandex Application Load Balancer](../tutorials/custom-health-checks.md)
-* [Запись логов балансировщика в PostgreSQL](../tutorials/logging.md)
 * [Настройка логирования для L7-балансировщика Yandex Application Load Balancer с помощью Ingress-контроллера](../tutorials/alb-ingress-controller-log-options.md)
 
 #### Полезные ссылки {#see-also}

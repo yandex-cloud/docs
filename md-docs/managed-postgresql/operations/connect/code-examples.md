@@ -101,7 +101,7 @@ tskv ... level=INFO      module=MakeQuerySpan ( userver/postgresql/src/storages/
 db_statement=SELECT 1 AS ping
 db_type=postgres
 db_instance=********
-peer_address=c-e4j6*****************:6432
+peer_address=c-c9q***********.rw.mdb.yandexcloud.net:6432
 ...
 ```
 

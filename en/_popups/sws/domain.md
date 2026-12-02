@@ -1,0 +1,1 @@
+A domain is the name of your website or web app, such as `example.com`. To protect it, traffic is routed through a {{ sws-name }} proxy server. Learn more about [domain protection](../../smartwebsecurity/concepts/domain-protect.md).

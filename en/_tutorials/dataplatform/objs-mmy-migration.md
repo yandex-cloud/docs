@@ -5,23 +5,24 @@
 
 To transfer data:
 
+1. [Get your cloud ready](#before-you-begin).
 1. [Prepare your test data](#prepare-data).
 1. [Prepare and activate the transfer](#prepare-transfer).
 1. [Test the transfer](#verify-transfer).
 
 If you no longer need the resources you created, [delete them](#clear-out).
 
+## Get your cloud ready {#before-you-begin}
 
-## Required paid resources {#paid-resources}
+
+### Required paid resources {#paid-resources}
 
 * {{ objstorage-name }} bucket: use of storage, data operations (see [{{ objstorage-name }} pricing](../../storage/pricing.md)).
-* {{ mmy-name }} cluster: computing resources allocated to hosts, storage and backup size (see [{{ mmy-name }} pricing](../../managed-mysql/pricing.md)).
+* {{ mmy-name }} cluster: host compute resources, storage and backup volume ([{{ mmy-name }} pricing](../../managed-mysql/pricing.md)).
 * Public IP addresses if public access is enabled for cluster hosts (see [{{ vpc-name }} pricing](../../vpc/pricing.md)).
 
 
-## Getting started {#before-you-begin}
-
-Set up your infrastructure:
+### Set up your infrastructure {#deploy-infrastructure}
 
 {% list tabs group=resources %}
 
@@ -67,19 +68,11 @@ Set up your infrastructure:
 
         * `folder_id`: [ID of the folder](../../resource-manager/operations/folder/get-id.md) for the new resources.
         * `bucket_name`: Bucket name consistent with the [naming conventions](../../storage/concepts/bucket.md#naming).
-        * `mmy_password`: {{ MY }} user password.
+        * `mmy_password`: {{ MY }} password.
 
-    1. Validate your {{ TF }} configuration files using this command:
+    1. Create the resources:
 
-        ```bash
-        terraform validate
-        ```
-
-        {{ TF }} will display any configuration errors detected in your files.
-
-    1. Create the required infrastructure:
-
-        {% include [terraform-apply](../../_includes/mdb/terraform/apply.md) %}
+        {% include [terraform-validate-plan-apply](../../_tutorials/_tutorials_includes/terraform-validate-plan-apply.md) %}
 
         {% include [explore-resources](../../_includes/mdb/terraform/explore-resources.md) %}
 
@@ -111,7 +104,7 @@ Set up your infrastructure:
 
 
     * **{{ ui-key.yc-data-transfer.data-transfer.endpoint.airbyte.s3_source.endpoint.airbyte.s3_source.S3Source.Provider.endpoint.title }}**: `https://{{ s3-storage-host }}`.
-    * **{{ ui-key.yc-data-transfer.data-transfer.console.form.object_storage.console.form.object_storage.ObjectStorageSource.ObjectStorageEventSource.SQS.region.title }}**: `ru-central1`.
+    * **{{ ui-key.yc-data-transfer.data-transfer.console.form.object_storage.console.form.object_storage.ObjectStorageSource.ObjectStorageEventSource.SQS.region.title }}**: `{{ region-id }}`.
     * **{{ ui-key.yc-data-transfer.data-transfer.console.form.object_storage.console.form.object_storage.ObjectStorageTarget.format.title }}**: `{{ ui-key.yc-data-transfer.data-transfer.console.form.object_storage.console.form.object_storage.ObjectStorageSource.ObjectStorageReaderFormat.csv.title }}`.
     * **{{ ui-key.yc-data-transfer.data-transfer.console.form.object_storage.console.form.object_storage.ObjectStorageSource.ObjectStorageReaderFormat.Csv.delimiter.title }}**: Semicolon (`;`).
     * **{{ ui-key.yc-data-transfer.data-transfer.transfer.transfer.RenameTablesTransformer.rename_tables.array_item_label }}**: `measurements`.
@@ -144,7 +137,7 @@ Set up your infrastructure:
 
     - Manually {#manual}
 
-        1. [Create a target endpoint](../../data-transfer/operations/endpoint/target/postgresql.md):
+        1. [Create a target endpoint](../../data-transfer/operations/endpoint/target/mysql.md):
 
             * **{{ ui-key.yacloud.data-transfer.forms.label-database_type }}**: `MySQL`.
             * **{{ ui-key.yc-data-transfer.data-transfer.console.form.mysql.console.form.mysql.MysqlTarget.title }}**:
@@ -152,7 +145,7 @@ Set up your infrastructure:
               * **{{ ui-key.yc-data-transfer.data-transfer.console.form.mysql.console.form.mysql.MysqlTarget.connection.title }}**:
                 * **{{ ui-key.yc-data-transfer.data-transfer.console.form.mysql.console.form.mysql.MysqlConnection.connection_type.title }}**: `{{ ui-key.yc-data-transfer.data-transfer.console.form.mysql.console.form.mysql.MysqlConnectionType.mdb_cluster_id.title }}`.
 
-                   Select your source cluster from the list and specify its connection settings.
+                   Select your target cluster from the list, then specify its connection settings.
 
         1. [Create a transfer](../../data-transfer/operations/transfer.md#create) of the **_{{ ui-key.yc-data-transfer.data-transfer.console.form.transfer.console.form.transfer.TransferType.snapshot_and_increment.title }}_**-type that will use the endpoints you created.
         1. [Activate](../../data-transfer/operations/transfer.md#activate) the transfer.
@@ -164,26 +157,18 @@ Set up your infrastructure:
             * `source_endpoint_id`: Source endpoint ID.
             * `transfer_enabled`: Set to `1` to create the transfer.
 
-        1. Validate your {{ TF }} configuration files using this command:
+        1. Create the resources:
 
-            ```bash
-            terraform validate
-            ```
+           {% include [terraform-validate-plan-apply](../../_tutorials/_tutorials_includes/terraform-validate-plan-apply.md) %}
 
-            {{ TF }} will display any configuration errors detected in your files.
-
-        1. Create the required infrastructure for the transfer:
-
-            {% include [terraform-apply](../../_includes/mdb/terraform/apply.md) %}
-
-            The transfer will be activated automatically upon creation.
+           Once created, the transfer becomes active automatically.
 
     {% endlist %}
 
 ## Test the transfer {#verify-transfer}
 
-1. Wait for the transfer status to change to **{{ ui-key.yacloud.data-transfer.label_connector-status-RUNNING }}**.
-1. [Connect to the {{ mmy-name }} target cluster database](../../managed-mysql/operations/connect/index.md).
+1. Wait for the transfer status to change to **{{ ui-key.yacloud.data-transfer.label_connector-status-RUNNING }}**. Activating a transfer may take from 5 to 10 minutes.
+1. [Connect to the database in the target {{ mmy-name }} cluster](../../managed-mysql/operations/connect/index.md).
 1. To make sure the data was successfully transferred, run this query:
 
     ```sql
@@ -198,7 +183,7 @@ Set up your infrastructure:
       1 |     99101 | 2022-06-05T17:27:00 | 55.703289 |  37.66542 |   427.50 | 52.29 |            23.5 |              17.0 |     52.0 |
       2 |     95106 | 2022-06-06T09:49:54 | 55.712944 |  37.66542 |   429.13 | 55.50 |            21.0 |              18.0 |     32.0 |
       3 |    117890 | 2023-06-07T06:21:29 | 55.712944 |  37.66542 |   429.13 | 56.20 |            20.0 |              18.7 |     45.0 |
-      4 |     99101 | 2022-06-05 17:27:00 | 55.291944 |  37.66542 |   429.13 | 59.09 |            21.0 |              18.0 |     20.0 |
+      4 |     99101 | 2022-06-07T08:15:32 | 55.291944 |  37.66542 |   429.13 | 59.09 |            21.0 |              18.0 |     20.0 |
     ```
 
     {% endcut %}
@@ -212,7 +197,7 @@ Set up your infrastructure:
     11;99101;2022-06-07 15:22:27;59.71294467;37.66542005;429.13;35.5;19.;18.;12.
     ```
 
-1. Upload the file to the {{ objstorage-name }} bucket for transfer.
+1. [Upload](../../storage/operations/objects/upload.md#simple) the file to the {{ objstorage-name }} bucket.
 1. Make sure the `db1.measurements` table now contains the new data.
 
 ## Delete the resources you created {#clear-out}
@@ -223,7 +208,7 @@ Before deleting any resources, [deactivate the transfer](../../data-transfer/ope
 
 {% endnote %}
 
-To minimize resource consumption, delete the resources you no longer need:
+To stop paying for the resources you created:
 
 1. [Delete the transfer](../../data-transfer/operations/transfer.md#delete).
 1. [Delete the target endpoint](../../data-transfer/operations/endpoint/index.md#delete).

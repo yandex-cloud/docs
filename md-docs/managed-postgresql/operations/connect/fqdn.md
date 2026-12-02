@@ -41,7 +41,7 @@ Managed Service for PostgreSQL предоставляет следующие о�
 Пример особого FQDN хоста:
 
 ```text
-c-e4j6*****************
+c-c9q***********.rw.mdb.yandexcloud.net
 ```
 
 ### Текущий мастер {#fqdn-master}

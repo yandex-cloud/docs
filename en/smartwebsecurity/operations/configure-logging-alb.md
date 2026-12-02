@@ -9,6 +9,8 @@ alternate:
 
 # Configuring logging via {{ alb-name }}
 
+This method records the HTTP requests processed by the L7 load balancer, including the {{ sws-name }} test result. For a detailed analysis of triggered rules and log selection by rule types and verdicts, use [logging via {{ sws-name }}](configure-logging.md).
+
 {% include [logging-services](../../_includes/smartwebsecurity/logging-services.md) %}
 
 ### Enable logging {#enable-logging}
@@ -26,17 +28,17 @@ To view logs, you need the [logging.viewer](../../logging/migration-to-monium.md
 
 {% list tabs group=instructions %}
 
-- {{ cloud-logging-short-name }} {#logging}
+- {{ cloud-logging-name }} {#logging}
 
-  1. In the [management console]({{ link-console-main }}), select the folder containing the {{ sws-name }} profile.
+  1. In the [management console]({{ link-console-main }}), select the folder containing the load balancer.
   1. [Navigate]({{ link-console-main }}/link/application-load-balancer) to **{{ ui-key.yacloud.iam.folder.dashboard.label_application-load-balancer }}**.
   1. In the list, select the load balancer linked to the security profile.
   1. Click ![image](../../_assets/console-icons/ellipsis.svg) and select **{{ ui-key.yacloud.common.edit }}**.
   1. Under **{{ ui-key.yacloud.alb.section_logs-settings }}**:
 
       1. Enable **{{ ui-key.yacloud.alb.label_log-requests }}**.
-      1. Select or create a {{ cloud-logging-name }} [log group](../../logging/migration-to-monium.md) to store your load balancer logs.
-      1. Click **{{ ui-key.yacloud.alb.button_add-discard-rule }}** and configure its [settings](../../application-load-balancer/concepts/monitoring.md#discard-logs-rules).
+      1. Select the {{ cloud-logging-name }} [log group](../../logging/migration-to-monium.md) to write the load balancer's logs to or [create a new one](../../logging/migration-to-monium.md).
+      1. Optionally, to reduce the volume of logs, click **{{ ui-key.yacloud.alb.button_add-discard-rule }}** and set up a [discard rule](../../application-load-balancer/concepts/monitoring.md#discard-logs-rules).
 
   1. Click **{{ ui-key.yacloud.common.save }}**.
 
@@ -44,16 +46,16 @@ To view logs, you need the [logging.viewer](../../logging/migration-to-monium.md
 
 - {{ at-name }} {#at}
 
-  You can log {{ at-name }} events to an {{ objstorage-name }} [bucket](../../storage/concepts/bucket.md), {{ cloud-logging-name }} [log group](../../logging/migration-to-monium.md) or {{ yds-name }} [data stream](../../data-streams/concepts/glossary.md#stream-concepts). In this guide, we will set up logging of audit events to a log group.
+  Configure the logging of {{ sws-name }} events to an {{ objstorage-name }} [bucket](../../storage/concepts/bucket.md). Before creating a trail, [prepare a bucket and service account](../../audit-trails/operations/create-trail.md#before-you-begin).
 
   1. In the [management console]({{ link-console-main }}), select the folder containing the {{ sws-name }} profile.
   1. [Navigate]({{ link-console-main }}/link/audit-trails) to **{{ ui-key.yacloud.iam.folder.dashboard.label_audit-trails }}**.
   1. Click **{{ ui-key.yacloud.audit-trails.button_create-trail }}**.
-  1. In the **{{ ui-key.yacloud.audit-trails.label_log-receiver }}** field, select `{{ ui-key.yacloud.audit-trails.label_cloudLogging }}`.
-  1. Select a log group or [create](../../logging/migration-to-monium.md) a new one.
+  1. In the **{{ ui-key.yacloud.audit-trails.label_log-receiver }}** field, select **{{ ui-key.yacloud.audit-trails.label_objectStorage }}**.
+  1. In the **{{ ui-key.yacloud.audit-trails.label_bucket }}** field, select the prepared bucket.
   1. Disable **{{ ui-key.yacloud.audit-trails.label_control-plane-collection-new }}**.
   1. Under **{{ ui-key.yacloud.audit-trails.label_data-plane-collection-new }}**, clear the list and select **{{ ui-key.yacloud.audit-trails.label_smartwebsecurity }}**.
-  1. Under **{{ ui-key.yacloud.audit-trails.label_service-account }}**, select an account with the `logging.writer` [role](../../logging/migration-to-monium.md) or [create](../../iam/operations/sa/create.md) a new one.
+  1. Under **{{ ui-key.yacloud.audit-trails.label_service-account }}**, select the prepared account with the [storage.uploader](../../storage/security/index.md#storage-uploader) role for the bucket and the [audit-trails.viewer](../../audit-trails/security/index.md#at-viewer) role for the folder containing the security profile.
   1. Under **{{ ui-key.yacloud.audit-trails.section_general-info }}**, enter a name for the trail, e.g., `trail-sws`.
   1. Click **{{ ui-key.yacloud.common.create }}**.
 
@@ -67,125 +69,88 @@ To view logs, you need the [logging.viewer](../../logging/migration-to-monium.md
 
 {% list tabs group=instructions %}
 
-- {{ cloud-logging-short-name }} {#logging}
+- {{ cloud-logging-name }} {#logging}
 
-  1. In the [management console]({{ link-console-main }}), select the folder containing the {{ sws-name }} profile.
-  1. [Navigate]({{ link-console-main }}/link/application-load-balancer) to **{{ ui-key.yacloud.iam.folder.dashboard.label_application-load-balancer }}**.
-  1. Select ![receipt](../../_assets/console-icons/receipt.svg) **{{ ui-key.yacloud.common.logs }}**.
-  1. Select the log display period using one of the following methods:
+  1. In the [management console]({{ link-console-main }}), select the folder containing the log group.
+  1. [Navigate]({{ link-console-main }}/link/logging) to **{{ ui-key.yacloud.iam.folder.dashboard.label_logging }}**.
+  1. Under **{{ ui-key.yacloud.logging.label_groups }}**, select the log group receiving your load balancer logs.
+  1. Navigate to the **{{ ui-key.yacloud.common.logs }}** tab.
+  1. Specify the log search period.
+  1. Set a filter in the [filter expression language](../../logging/migration-to-monium.md) and press **Enter**. For example, to filter logs for a specific load balancer:
 
-      * Click the interval, e.g., **Last hour**, and select one of the options: from **Last 5 minutes** to **Last day**.
+      ```text
+      resource_type = "alb.loadBalancer" and resource_id = "<load_balancer_ID>"
+      ```
 
-          You can also select the required dates in the calendar and specify the time in the **From** and **To** fields.
+  1. To view the contents of a record, expand it.
 
-      * Select a preset period: **Now**, **5m**, **30m**, **1h**, **1d**, **2d**, or specify your own value.
-      * On the timeline, move the period start and end indicators.
+  You can also [view logs in the {{ alb-name }} UI](../../application-load-balancer/operations/application-load-balancer-get-logs.md).
 
-  1. In the **Query** row, specify your query using the [filter expression language](../../logging/migration-to-monium.md) and click **{{ ui-key.yacloud_monitoring.querystring.action.execute-query }}**.
+  ## Examples of log filtering {#filtration}
 
-      You can find examples of queries below.
+  One record corresponds to one HTTP request to the L7 load balancer. The result of the {{ sws-name }} check is under `json_payload.smartwebsecurity`. For a description of fields, see the [{{ alb-name }} log reference](../../application-load-balancer/logs-ref.md).
 
-  1. To view log details, expand it.
-
-  For other ways to view logs, see [{#T}](../../application-load-balancer/operations/application-load-balancer-get-logs.md) and [{#T}](../../logging/migration-to-monium.md).
-
-
-  ## Examples of preset log filters {#filtration}
-
-  Logs are delivered in JSON format. A single log entry maps to a single client request to the L7 load balancer.
-
-  Requests for log filtering are based on the relationship between [{{ sws-name }}](../concepts/profiles.md#profile-rules-schema) profiles and rules. You can view logs for active, running rules, or rules in **Logging only** (dry run) mode.
+  The conditions below can be combined with the load balancer filter using `and`.
 
   ### Filters for active rules {#active-rule-filters}
 
-  * Show requests blocked by basic rules based on specific [conditions](../concepts/conditions.md), e.g., by IP list or region:
+  To filter requests by check result, use the following conditions:
+
+  * Requests blocked by basic rules:
 
       ```text
       json_payload.smartwebsecurity.matched_rule.rule_type = RULE_CONDITION and json_payload.smartwebsecurity.matched_rule.verdict = DENY
       ```
 
-  * Show requests that have triggered the [Smart Protection](../concepts/rules.md#smart-protection-rules) rules with a CAPTCHA challenge:
+  * Requests routed by Smart Protection rules to the captcha:
 
       ```text
       json_payload.smartwebsecurity.matched_rule.rule_type = SMART_PROTECTION and json_payload.smartwebsecurity.matched_rule.verdict = CAPTCHA
       ```
 
-  * Show requests blocked based on the [WAF](../concepts/waf.md) profile, i.e., by the security profile WAF rules:
+  * Requests blocked by Cloud WAF:
 
       ```text
       json_payload.smartwebsecurity.matched_rule.rule_type = WAF and json_payload.smartwebsecurity.matched_rule.verdict = DENY
       ```
 
-  * Show requests blocked by the [ARL](../concepts/arl.md) profile rules:
+  * Requests blocked by Cloud ARL:
 
       ```text
       json_payload.smartwebsecurity.advanced_rate_limiter.verdict = DENY
       ```
 
-  * Show requests which triggered a specific ARL rule, `arl-rule-1`:
+  * Requests blocked by a specific ARL rule, e.g., `arl-rule-1`:
 
       ```text
       json_payload.smartwebsecurity.advanced_rate_limiter.verdict = DENY and json_payload.smartwebsecurity.advanced_rate_limiter.applied_quota_name = "arl-rule-1"
       ```
 
-  You can similarly add other conditions to the filters and adjust them to fit your traffic flow.
-
   ### Filters for rules in logging mode {#dry-run-filters}
 
-  * Show requests that have triggered the [Smart Protection](../concepts/rules.md#smart-protection-rules) rules with a CAPTCHA challenge:
+  For rules in **Logging only** mode, use the following conditions:
 
-    ```text
-    json_payload.smartwebsecurity.dry_run_matched_rule.rule_type = SMART_PROTECTION and json_payload.smartwebsecurity.dry_run_matched_rule.verdict = CAPTCHA
-    ```
+  * Requests that Smart Protection rules would have routed to the captcha:
 
-  * View requests that have triggered the ARL rules (limits on requests).
+      ```text
+      json_payload.smartwebsecurity.dry_run_matched_rule.rule_type = SMART_PROTECTION and json_payload.smartwebsecurity.dry_run_matched_rule.verdict = CAPTCHA
+      ```
 
-    For the **Logging only** mode, you cannot use a request filtered by the `DENY` verdict, because this mode does not block requests. The rule verdict will be `ALLOW` even after the limit is exceeded. To debug the rules, use the `dry_run_exceeded_quota_names` parameter. This parameter shows which ARL rules were triggered by the request. If this parameter contains no rules, no limits were exceeded.
+  * For ARL, check the `json_payload.smartwebsecurity.advanced_rate_limiter.dry_run_exceeded_quota_names` field, which is a list of rules whose limits have been exceeded. Find the name of the rule in question in the list.
 
-    Here is an example of a log fragment with the `dry_run_exceeded_quota_names` parameter:
-
-    ```text
-    "smartwebsecurity": {
-      "advanced_rate_limiter": {
-        "applied_quota_name": "",
-        "dry_run_exceeded_quota_names": [
-          "<rule_name_1>",
-          "<rule_name_2>"
-        ],
-        "profile_id": "<profile_id>",
-        "verdict": "ALLOW"
-      },
-    ```
-
-  In this fragment, limits were exceeded for the `<rule_name_1>` and `<rule_name_2>` rules in the `<profile_id>` profile.
+  In **Logging only** mode, ARL rules do not block requests, so the `DENY` verdict will not help them. If the `dry_run_exceeded_quota_names` list is empty, the rule limits in this mode have not been exceeded.
 
 - {{ at-name }} {#at}
 
-  1. In the [management console]({{ link-console-main }}), select the folder containing the {{ sws-name }} profile.
-  1. [Navigate]({{ link-console-main }}/link/logging) to **{{ ui-key.yacloud.iam.folder.dashboard.label_logging }}**.
-  1. Select the log group receiving your {{ at-name }} events.
-  1. Select the log display period using one of the following methods:
+  To view the logs, you need the [storage.viewer](../../storage/security/index.md#storage-viewer) role for the bucket.
 
-      * Click the interval, e.g., **Last hour**, and select one of the options: from **Last 5 minutes** to **Last day**.
+  1. In the [management console]({{ link-console-main }}), select the folder with the bucket.
+  1. [Navigate]({{ link-console-main }}/link/storage) to **{{ ui-key.yacloud.iam.folder.dashboard.label_storage }}**.
+  1. Select the bucket specified in the trail settings.
+  1. On the **{{ ui-key.yacloud.storage.bucket.switch_files }}** tab, find the files for the date in question. [The file path](../../audit-trails/concepts/format-data-plane.md#log-file-name) contains the trail ID and recording date.
+  1. [Download](../../storage/operations/objects/download.md) the required JSON file and open it in a text editor.
 
-          You can also select the required dates in the calendar and specify the time in the **From** and **To** fields.
-
-      * Select a preset period: **Now**, **5m**, **30m**, **1h**, **1d**, **2d**, or specify your own value.
-      * On the timeline, move the period start and end indicators.
-
-  1. In the **Query** row, specify your query using the [filter expression language](../../logging/migration-to-monium.md) and click **Execute**.
-
-      {{ at-name }} events are written in JSON format. To find a specific [event](../at-ref.md#data-plane-events), provide its name in the following format:
-
-      ```
-      yandex.cloud.audit.smartwebsecurity.<event_name>
-      ```
-
-      For examples of how to create queries, see [{#T}](../../audit-trails/tutorials/search-events-audit-logs/examples.md).
-
-  1. To view log details, expand it.
-
-  For other ways to view logs, see [{#T}](../../application-load-balancer/operations/application-load-balancer-get-logs.md).
+  Each file contains an array of events. To find a specific [{{ sws-name }}](../at-ref.md#data-plane-events) event, search for the value of the `event_type` field in the following format: `yandex.cloud.audit.smartwebsecurity.<event_name>`.
 
 {% endlist %}
 

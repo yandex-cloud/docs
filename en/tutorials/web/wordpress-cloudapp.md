@@ -3,8 +3,11 @@ title: Setting up WordPress
 description: Setting up WordPress using {{ cloud-apps-name }} in {{ yandex-cloud }}.
 keywords:
   - wordpress
+  - WordPress
   - cloudapp
   - setting up wordpress
+  - Setting up WordPress
+  - WordPress CloudApp
   - wordpress cloudapp
 alternate:
   - href: en/tutorials/web/wordpress-cloudapp.md

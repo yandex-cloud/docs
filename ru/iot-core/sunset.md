@@ -1,5 +1,5 @@
 ---
-title: Закрытие сервиса {{ iot-full-name }}
+title: Сервис {{ iot-full-name }} закрыт
 description: Сервис {{ iot-full-name }} прекратил работу.
 alternate:
   - href: ru/iot-core/sunset.md
@@ -7,7 +7,7 @@ alternate:
     title: Markdown version
 ---
 
-# Закрытие сервиса {{ iot-full-name }}
+# Сервис {{ iot-full-name }} закрыт
 
 {% note warning %}
 

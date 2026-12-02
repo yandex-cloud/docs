@@ -1,6 +1,6 @@
 ---
 title: Setting up network connectivity between cloud and remote resources with IPsec gateways
-description: IPsec gateways help ensure secure networking between a corporate data center and cloud resources by creating protected connections between the infrastructure in {{ yandex-cloud }} and the corporate data center over IPsec.
+description: Learn how to set up secure network connectivity between {{ yandex-cloud }} cloud resources and a corporate data center using IPsec gateways.
 alternate:
   - href: en/tutorials/routing/ipsec/index.md
     type: text/markdown

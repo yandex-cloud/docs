@@ -1,6 +1,6 @@
 ---
 title: Troubleshooting {{ AF }}
-description: Diagnostics of statuses, dependencies, and connections for {{ AF }} clusters.
+description: Diagnosing {{ AF }} clusters, DAG import errors, queued and running tasks.
 alternate:
   - href: en/stackland/operations/airflow/troubleshooting.md
     type: text/markdown
@@ -12,6 +12,18 @@ alternate:
 Start diagnostics from the `AirflowCluster` status and `status.conditions`.
 
 ## General diagnostics {#general}
+
+### Using the management console {#console}
+
+1. Select a project and namespace. In the left-hand menu, select **Airflow clusters**. If the item is hidden, expand **More**. Open the cluster in question.
+1. Check the cluster state in the page header.
+1. Open the **States** tab. Find conditions with the `False` status and review the reason and error message. For condition descriptions, see [below](#provisioning).
+1. On the **General** tab, check the DAG source, log storage, components, and additional dependencies. The **Related resources** section provides links to the created metadata database and storage resources.
+1. Optionally, switch to the **YAML** tab to check the full configuration and `status.conditions`. You can edit the YAML if you have permissions to modify the cluster.
+
+If the cluster is ready, but a DAG is missing or a task fails to run, proceed to [import errors](#dag-import), [execution diagnostics](#dag-not-running), or [task states](#task-waiting). The `Ready` status does not indicate that DAG files have been successfully loaded and are running without errors
+
+### Using the CLI {#cli}
 
 1. Review the cluster state:
 
@@ -43,6 +55,57 @@ Start diagnostics from the `AirflowCluster` status and `status.conditions`.
       -l 'tier=airflow,airflow.stackland.yandex.cloud/owner-uid=<cluster_UID>'
     ```
 
+## Creation form is unavailable or the version list is empty {#console-access}
+
+1. Check the selected project and namespace, your project membership, and [resource permissions](create-cluster.md#permissions).
+1. If the version list fails to load, send the error message to your installation administrator. They must check that the [component is enabled](enable.md), the `AirflowImageCatalog airflow` catalog exists, and the user has read permissions for it.
+1. If you get an error when creating a cluster with private Git, private certificates, or private package repositories, check that you have permissions to create, read, bind, and clean up `Secret` and `ConfigMap`. Having permissions to create `AirflowCluster` is not sufficient.
+
+## DAG import error {#dag-import}
+
+1. [Open the {{ AF }} web interface](connect-ui.md) and navigate to **Home**.
+1. If there are file parsing errors, open **Dag Import Errors**. Locate the file by name, expand the entry, and review the traceback. Check the error timestamp to make sure it was caused by your latest update and is not a historical entry.
+1. Fix the root cause:
+
+    * `SyntaxError`: Fix the Python code and [update the file in the source repository](upload-dags.md#update-dag).
+    * `ModuleNotFoundError` or `ImportError`: Check the import path, code compatibility with {{ AF }} 3.1.8, and make sure the required provider or library is installed. If required, [add dependencies](edit-cluster.md#console-dependencies).
+    * Error reading a variable or connection during file parsing: Check the ID and move the call to settings or external services inside the active task if such a call is not required to build the DAG.
+
+1. Wait for synchronization and a new parsing cycle to complete. Confirm there is no error and the DAG appears in **Dags** with the expected code.
+
+If there is no **Dag Import Errors** section, check [Git](#git) or [S3](#s3-dags) settings, file path, and Git ref. Make sure the file does create a DAG object and that its name and path are not excluded via `.airflowignore`. For more information, see this [DAG loading guide](https://airflow.apache.org/docs/apache-airflow/3.1.8/core-concepts/dags.html#loading-dags).
+
+## DAG is visible, but a run does not appear {#dag-not-running}
+
+1. Check that the cluster is `Ready` and the DAG is enabled using the toggle next to its name.
+1. On the **Code** tab, check the current values for `schedule`, `start_date`, and, if specified, `end_date`. If `schedule=None`, automatic runs are disabled. [Trigger the DAG manually](run-dag.md#trigger) as a test run.
+1. For [schedules](run-dag.md#schedule), check the time zone and the scheduled time of the next run. The actual start time and the logical date may not match.
+1. On the **Runs** tab, check the active runs. The `max_active_runs` limit may delay the creation or start of new runs.
+1. If a manual run also fails, use the [instructions below](#task-waiting) to check the state of its tasks.
+
+## Task is pending {#task-waiting}
+
+Navigate to **Dags** → target DAG → **Runs** → run → task. Check the task state and the **Details** tab. On the graph, review the states of previous tasks.
+
+#|
+|| **State** | **What to check** ||
+|| `none` | Task dependencies, trigger rules, and the completion status of previous tasks. ||
+|| `scheduled` | The task is scheduled. Check available slots in its pool under **Admin** → **Pools**, DAG concurrency limits, and scheduler health in the {{ stackland-name }} console. ||
+|| `queued` | The task is assigned to the executor. {{ stackland-name }} uses `KubernetesExecutor`: if the task is stuck in this state, the administrator must check its pod creation and startup, quotas, resources, and image pulling. ||
+|| `up_for_retry` | The task has remaining automatic retry attempts. Review the log of the last attempt and check the `retry_delay` interval defined in the code. ||
+|| `up_for_reschedule` or `deferred` | The task is waiting for a condition or event. Check its source; for `deferred`, also check the `triggerer` health. ||
+|| `upstream_failed` | First fix the error in the upstream task, then [rerun the affected tasks](run-dag.md#rerun-task); make sure **Downstream** is selected. ||
+|#
+
+Task logs may not be available until the task starts. If the delay cannot be explained by dependencies or applicable limits, contact the administrator and send them the cluster name, namespace, `dag_id`, run ID, `task_id`, timestamp, and task state. For a pod stuck in `Pending`, provide `kubectl describe pod` events; for an image pull error, send its exact error message. For more information about task states, see [this {{ AF }} guide](https://airflow.apache.org/docs/apache-airflow/3.1.8/core-concepts/tasks.html#task-instances).
+
+## Task failed with an error {#task-failed}
+
+1. Open the [logs for the failed attempt](view-logs.md#task-logs) and track down the original error.
+1. In case of a connection error, check the [connection ID and settings](manage-connections.md), permissions in the external service, and network access from the task.
+1. If a variable is missing, check its key in [Variables](manage-variables.md). If there is an import error, check the installed dependencies.
+1. After fixing the issue, [rerun the task using Clear](run-dag.md#rerun-task) and check the new attempt. Before rerunning, make sure that the partially completed task is safe to rerun.
+
 ## Cluster remains in provisioning {#provisioning}
 
 Check the status conditions whose `status` field has the `False` value:
@@ -66,6 +129,8 @@ For an exact reason, see the `reason` and `message` fields of the relevant condi
 If you were unable to fix the error by following the instructions below, send your installation administrator the cluster name, namespace, and the `reason` and `message` values.
 
 ## Git errors {#git}
+
+If credentials were provided via the console form, check the **Repository access** section when [editing the cluster](edit-cluster.md#console). Do not repopulate masked fields unless you want to specify new credentials.
 
 For a private HTTPS repository, a secret must contain non-empty `username` and `password` keys. The following is required for SSH:
 

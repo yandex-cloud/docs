@@ -19,7 +19,6 @@ _Триггер_ — условие, при выполнении которог�
 * [триггер для Message Queue](ymq-trigger.md);
 * [триггер для Object Storage](os-trigger.md);
 * [триггер для Container Registry](cr-trigger.md);
-* [триггер для Cloud Logging](cloud-logging-trigger.md);
 * [триггер для бюджетов](budget-trigger.md);
 * [триггер для Data Streams](data-streams-trigger.md);
 * [триггер для почты](mail-trigger.md);
@@ -62,7 +61,6 @@ _Триггер_ — условие, при выполнении которог�
 Вы можете настроить группирование событий перед отправкой их в приемник у следующих триггеров:
 
 * триггер для Message Queue;
-* триггер для Cloud Logging;
 * триггер для Object Storage;
 * триггер для Container Registry;
 * триггер для Data Streams;
@@ -83,7 +81,6 @@ _Триггер_ — условие, при выполнении которог�
 ## Примеры использования {#examples}
 
 * [Передача событий Yandex Cloud Postbox в Yandex Data Streams и их анализ с помощью Yandex DataLens](../../tutorials/events-from-postbox-to-yds.md)
-* [Запись логов балансировщика в PostgreSQL](../../tutorials/logging.md)
 * [Запуск вычислений по расписанию в DataSphere](../../tutorials/regular-launch-datasphere.md)
 * [Создание триггера для бюджетов, который вызывает функцию Cloud Functions для остановки ВМ](../../tutorials/serverless-trigger-budget-vm.md)
 * [Конвертация видео в GIF на Python](../../tutorials/video-converting-queue/index.md)

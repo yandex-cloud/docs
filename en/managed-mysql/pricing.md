@@ -57,6 +57,8 @@ This section describes the {{ mmy-name }} pricing [policy](#rules) and [current 
 
 {% include [vat](../_includes/vat.md) %}
 
+{% include [payg-model](../_includes/payg-model.md) %}
+
 {% include [pricing-status.md](../_includes/mdb/pricing-status.md) %}
 
 {% include [pricing-status-warning.md](../_includes/mdb/pricing-status-warning.md) %}
@@ -154,12 +156,6 @@ The price of local SSD storage (`local-ssd`) also depends on the host type.
 
 
 There are two cost components: the [{{ compute-full-name }} computing resources](../compute/pricing.md#prices) and the {{ mmy-name }} markup on these resources.
-
-<MDX>
-  <Calculator
-    services={['managed-mysql']} collapsible
-  />
-</MDX>
 
 
 

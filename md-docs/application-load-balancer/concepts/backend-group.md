@@ -180,7 +180,6 @@ L7‑балансировщик поддерживает [X.509‑сертифи
 * [Миграция сервисов с балансировщика NLB с целевыми ресурсами из группы виртуальных машин (Instance Groups) на L7-балансировщик ALB](../tutorials/migration-from-nlb-to-alb/nlb-with-target-resource-group-vm/index.md)
 * [Интеграция L7-балансировщика с Cloud CDN и Object Storage](../tutorials/cdn-storage-integration/index.md)
 * [Организация сине-зеленого и канареечного развертывания версий веб-сервиса](../tutorials/blue-green-canary-deployment.md)
-* [Запись логов балансировщика в PostgreSQL](../tutorials/logging.md)
 
 #### Полезные ссылки {#see-also}
 

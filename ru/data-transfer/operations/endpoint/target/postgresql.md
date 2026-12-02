@@ -52,6 +52,8 @@ alternate:
 * [{{ ytsaurus-name }}](../source/yt.md)
 * [{{ ydb-name }}](../source/ydb.md)
 * [Oracle](../source/oracle.md)
+* [{{ ES }}](../source/elasticsearch.md)
+* [{{ OS }}](../source/opensearch.md)
 
 Полный список поддерживаемых источников и приемников в {{ data-transfer-full-name }} читайте в разделе [Доступные трансферы](../../../transfer-matrix.md).
 

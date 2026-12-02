@@ -14,7 +14,7 @@ alternate:
 * [с помощью CLI](#cli);
 * [с помощью триггера](#trigger);
 * [с помощью расширения {{ api-gw-full-name }}](#extension);
-* [с помощью событий в {{ monitoring-short-name }}](#monitoring).
+* [с помощью событий в {{ monium-full-name }}](#monitoring).
 
 Для каждого способа есть своя структура данных запроса к функции и ответа функции. Вызвать определенную [версию](function.md#version) функции можно, используя [тег](function.md#tag). Подробнее о том, как [вызвать функцию](../operations/function/function-invoke.md).
 
@@ -442,7 +442,6 @@ Flags:
 ### Примеры использования {#examples-trigger}
 
 * [{#T}](../tutorials/events-from-postbox-to-yds.md)
-* [{#T}](../tutorials/logging.md)
 * [{#T}](../tutorials/regular-launch-datasphere.md)
 * [{#T}](../tutorials/serverless-trigger-budget-vm.md)
 * [{#T}](../tutorials/video-converting-queue/index.md)
@@ -459,9 +458,9 @@ Flags:
 * [{#T}](../tutorials/telegram-bot-serverless/index.md)
 * [{#T}](../tutorials/websocket-app.md)
 
-## Вызов функции с помощью событий в {{ monitoring-short-name }} {#monitoring}
+## Вызов функции с помощью событий в {{ monium-full-name }} {#monitoring}
 
-Для автоматической обработки инцидентов и других событий можно интегрировать функции {{ sf-name }} в сервис {{ monitoring-full-name }}. Для этого потребуется добавить функцию в [канал уведомлений](../../monium/operations/alert/create-channel-function.md). Вызывать функцию {{ sf-name }} можно при срабатывании [алерта](../../monium/concepts/alerting/alert.md) или в [эскалации](../../monium/concepts/alerting/escalations.md) {{ monitoring-short-name }}.
+Для автоматической обработки инцидентов и других событий можно настроить интеграцию функций {{ sf-name }} с платформой [{{ monium-full-name }}](../../monium/overview.md). Для этого потребуется добавить функцию в [канал уведомлений](../../monium/operations/alert/create-channel-function.md). Вызывать функцию {{ sf-name }} можно при срабатывании [алерта](../../monium/concepts/alerting/alert.md) или в [эскалации](../../monium/concepts/alerting/escalations.md) {{ monium-name }}.
 
 Вызов функции должен выполняться в [асинхронном режиме](../concepts/function-invoke-async.md).
 

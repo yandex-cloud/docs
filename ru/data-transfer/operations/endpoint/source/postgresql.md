@@ -377,6 +377,7 @@ alternate:
 * [{{ DS }}](../target/data-streams.md)
 * [{{ ytsaurus-name }}](../source/yt.md)
 * [{{ OS }}](../target/opensearch.md)
+* [{{ ES }}](../target/elasticsearch.md)
 
 Полный список поддерживаемых источников и приемников в {{ data-transfer-full-name }} читайте в разделе [Доступные трансферы](../../../transfer-matrix.md).
 

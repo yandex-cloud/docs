@@ -40,6 +40,8 @@ Fluent Bit does not save the start time of the metric period (`startTimeUnixNano
 
     {% include [fluentbit-config](../../_includes/monium/fluentbit-config.md) %}
 
+    {% include [otlp-ipv4-ipv6](../../_includes/monium/otlp-ipv4-ipv6.md) %}
+
 1. Set these environment variables:
 
    * `MONIUM_PROJECT`: {{ monium-name }} project, e.g., `folder__<folder_ID>`.

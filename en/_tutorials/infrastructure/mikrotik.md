@@ -5,7 +5,7 @@ In {{ yandex-cloud }}, you can deploy a virtual Mikrotik Cloud Hosted Router on 
 1. [Get your cloud ready](#before-you-begin).
 1. [Create a security group](#create-security-group).
 1. [Create a VM with the Mikrotik Cloud Hosted Router](#create-router).
-1. [Log in to your VM and change your password](#change-password).
+1. [Change the administrator password on the router](#change-password).
 1. [Create a test VM](#create-test-vm).
 1. [Check the connection between the router and test VM](#test-connection).
 
@@ -91,11 +91,11 @@ To open the Mikrotik Cloud Hosted Router web UI from a browser in future, create
 1. Under **{{ ui-key.yacloud.compute.instances.create.section_base }}**, specify the VM name: `mikrotik-router`.
 1. Click **{{ ui-key.yacloud.compute.instances.create.button_create }}**.
 
-It may take a few minutes to create a VM. When the VM status changes to `RUNNING`, you can log in.
+It may take a few minutes to create a VM. When the VM status changes to `RUNNING`, you can log in to the router's web interface.
 
 {% note alert %}
 
-Set a complex administrator password immediately after VM creation. To keep access to the router, you need to change the admin password within 5 minutes after the start.
+Set a complex administrator password immediately after VM creation. By default, you can log in to the router using the `admin` username with an empty password, and the router is exposed to the internet over its public IP address.
 
 {% endnote %}
 
@@ -107,8 +107,8 @@ The router is created with a public IP address, so you need to change the defaul
 1. In the [management console]({{ link-console-main }}), select the folder.
 1. [Navigate]({{ link-console-main }}/link/compute) to **{{ ui-key.yacloud.iam.folder.dashboard.label_compute }}**.
 1. Copy the `mikrotik-router` VM public IP address and open it in your browser.
-1. On the page that opens, enter the VM’s internal IP address in the **IP Address** field.
-1. In the **Password** field, enter the new administrator password, confirm it in the **Confirm Password** field, and click **Apply Configuration**. You can apply other settings later.
+1. On the login page that opens, enter `admin` in the **Login** field, leave the **Password** field blank, and click **Login**.
+1. Set a new administrator password: in the **System** section, select **Users**, open the `admin` user, and enter the new password in the **Password** field.
 
 
 ## Create a test VM {#create-test-vm}
@@ -139,7 +139,7 @@ Create a test VM in the subnet that hosts the router, to test connectivity betwe
 1. Click **{{ ui-key.yacloud.compute.instances.create.button_create }}**.
 
 
-### Check the connection between the router and test VM {#test-connection}
+## Check the connection between the router and test VM {#test-connection}
 
 {% note alert %}
 
@@ -150,8 +150,7 @@ If you use WinBox to access the router, connect to the router using the VM IP ad
 Make sure that a network connection is established between the router and test VM:
 
 1. Open the router's administrator interface in the browser.
-1. Enter the username: `admin`.
-1. Enter the previously specified administrator password.
+1. In the **Login** field, enter `admin`; in the **Password** field, enter the administrator password you set earlier.
 1. Click **Terminal**.
 1. In the terminal that opens, run the `ping <test_VM_internal_IP_address>` command.
 

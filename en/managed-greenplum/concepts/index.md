@@ -74,7 +74,7 @@ The resource relationships in a {{ mgp-name }} cluster and the data exchange mod
     For more information, see [{#T}](../../compute/concepts/dedicated-host.md).
 
 
-All {{ mgp-name }} cluster hosts reside in one of these availability zones: `{{ region-id }}-a`, `{{ region-id }}-b`, or `{{ region-id }}-d`.
+All {{ mgp-name }} cluster hosts are placed in the same [availability zone](../../overview/concepts/geo-scope.md).
 
 When creating a cluster, specify:
 

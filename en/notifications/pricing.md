@@ -25,11 +25,13 @@ Sending messages to {{ message-queue-full-name }} queues is billed according to 
 
 {% note info %}
 
-By default, {{ cns-name }} has limits on sending notifications. For more information, see [{#T}](concepts/limits.md). If you want to send more notifications, contact [our support]({{ link-console-support }}).
+By default, {{ cns-name }} has limits on sending notifications. For details, see [{#T}](concepts/limits.md). If you want to send more notifications, contact [our support]({{ link-console-support }}).
 
 {% endnote %}
 
 {% include [vat](../_includes/vat.md) %}
+
+{% include [payg-model](../_includes/payg-model.md) %}
 
 
 ### Push notification sending events {#push}

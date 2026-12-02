@@ -11,3 +11,5 @@
   }
 }
 ```
+
+To check the status of the quota update request, use its ID from the `metadata.quotaRequestId` field. The `id` field contains the ID of the request create operation.

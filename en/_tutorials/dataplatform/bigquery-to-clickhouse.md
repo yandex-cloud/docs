@@ -14,31 +14,33 @@ However, in this case, the data is migrated as is without transforming or copyin
 
 To migrate a database from Google BigQuery to {{ mch-name }}:
 
+1. [Get your cloud ready](#before-you-begin).
 1. [Transfer data from Google BigQuery to {{ objstorage-full-name }}](#migrate-data).
 1. [Configure data mapping from {{ objstorage-full-name }} to the {{ mch-name }} cluster](#create-view).
 1. [Analyze your data with {{ datalens-full-name }}](#datalens).
 
 If you no longer need the resources you created, [delete them](#clear-out).
 
+## Get your cloud ready {#before-you-begin}
 
-## Required paid resources {#paid-resources}
+
+### Required paid resources {#paid-resources}
 
 * {{ mch-name }} cluster: use of computing resources allocated to hosts, storage and backup size (see [{{ mch-name }} pricing](../../managed-clickhouse/pricing.md)).
 * Public IP addresses if public access is enabled for cluster hosts (see [{{ vpc-full-name }} pricing](../../vpc/pricing.md)).
 * {{ objstorage-name }} bucket: use of storage, data operations (see [{{ objstorage-name }} pricing](../../storage/pricing.md)).
 
 
-## Getting started {#before-you-begin}
+### Set up your infrastructure {#deploy}
 
 To migrate your database, first create the following Google Cloud and {{ yandex-cloud }} resources.
 
-### Create Google Cloud resources {#create-google-res}
+#### Create Google Cloud resources {#create-google-res}
 
 1. [Create a Google Storage bucket](https://cloud.google.com/storage/docs/creating-buckets).
 
 1. [Create a Google Cloud service account](https://cloud.google.com/iam/docs/creating-managing-service-accounts#creating) with the `BigQuery Data Editor` and `Storage Object Admin` roles.
 1. [Create an access key for the service account](https://cloud.google.com/iam/docs/creating-managing-service-account-keys#creating) and save it as a `.json` file.
-
 1. [Download and install the `google-cloud-sdk` CLI tools](https://cloud.google.com/sdk/docs/install).
 1. [Authenticate in gcloud CLI](https://cloud.google.com/sdk/docs/authorizing#authorizing_with_a_service_account).
 1. [Install the Google BigQuery Python SDK](https://github.com/googleapis/python-bigquery). This package requires Python version 3.7 or higher.
@@ -54,11 +56,10 @@ To migrate your database, first create the following Google Cloud and {{ yandex-
     * `term`
     * `refresh_date`
 
-### Create {{ yandex-cloud }} resources {#create-yandex-res}
+#### Create {{ yandex-cloud }} resources {#create-yandex-res}
 
 
 1. [Create a service account](../../iam/operations/sa/create.md) with the `storage.uploader` role to access the {{ objstorage-name }} bucket.
-
 1. [Create a static access key](../../iam/operations/authentication/manage-access-keys.md#create-access-key) for the service account. Save the key ID and secret key, as you will need them later.
 
 
@@ -212,8 +213,8 @@ To migrate your database, first create the following Google Cloud and {{ yandex-
 1. To create a view of the imported data, [connect to the {{ mch-name }} cluster database](../../managed-clickhouse/operations/connect/clients.md) and run the following SQL query:
 
     ```sql
-    CREATE view db1.v$google_top_rising_terms on cluster on cluster '{cluster}' AS
-    (SELECT
+    CREATE VIEW db1.v$google_top_rising_terms ON CLUSTER '{cluster}' AS
+    SELECT
     term,
     score,
     rank,
@@ -225,7 +226,7 @@ To migrate your database, first create the following Google Cloud and {{ yandex-
     refresh_date
     FROM s3Cluster(
       '<cluster_ID>',
-      'https://{{ s3-storage-host }}/<Object_Storage_bucket_name>/top_terms-*',
+      'https://{{ s3-storage-host }}/<Object_Storage_bucket_name>/international_top_terms-*',
       'Parquet',
       'rank Int32,
       country_name String,
@@ -236,7 +237,6 @@ To migrate your database, first create the following Google Cloud and {{ yandex-
       region_code String,
       term String,
       refresh_date Timestamp')
-    )
     ```
 
     Where:
@@ -244,12 +244,12 @@ To migrate your database, first create the following Google Cloud and {{ yandex-
     * `db1`: Name of the database in the {{ mch-name }} cluster where you want to create a view.
     * `v$google_top_rising_terms`: Name of the view for the imported data.
     * `<cluster_ID>`: {{ mch-name }} cluster ID. You can get it from your [folder’s cluster list](../../managed-clickhouse/operations/cluster-list.md).
-    * `top_terms-*`: Naming prefix for {{ objstorage-name }} bucket objects. For example, if you migrate a Google Cloud table containing rows named `top_terms`, the corresponding objects in the {{ objstorage-name }} bucket will have the following names: `top_terms-000000000001`, `top_terms-000000000002`, etc. To include all table entries with this name in the view, use the `top_terms-*` pattern in your SQL query.
+    * `international_top_terms-*`: Naming prefix for {{ objstorage-name }} bucket objects. For example, if you migrated the `international_top_terms` table from Google Cloud, then it will appear  in the {{ objstorage-name }} bucket as a set of objects named `international_top_terms-000000000001`, `international_top_terms-000000000002`, and so on. Then, you need to specify `international_top_terms-*` in the SQL query so that all records of this table are included in the view.
 
-1. To retrieve the first 100 records from the view, run the following SQL query (in our example, we use database `db1` and its view `v$google_top_rising_terms`):
+1. To output the first 100 records from the created view, run this SQL query (for example, the `v$google_top_rising_terms` view in `db1` is used):
 
     ```sql
-    SELECT * FROM db1.v$google_top_rising_terms limit 100
+    SELECT * FROM db1.v$google_top_rising_terms LIMIT 100
     ```
 
 ## Analize your data with {{ datalens-full-name }} {#datalens}
@@ -265,7 +265,7 @@ To migrate your database, first create the following Google Cloud and {{ yandex-
         * **Available**: Select a term from a list of available terms, then click **Apply filter**.
     1. Drag the `term` field to the **Sorting** section.
 
-The use of the specified search query will be analyzed, with the result displayed as a country-by-country bar chart.
+The selected search query will be analyzed, and the result will be displayed as a bar chart by country.
 
 ## Delete the resources you created {#clear-out}
 

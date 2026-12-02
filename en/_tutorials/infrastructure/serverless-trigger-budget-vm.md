@@ -53,6 +53,7 @@ git clone https://github.com/yandex-cloud-examples/yc-serverless-trigger-budget
     {% include [default-catalogue](../../_includes/default-catalogue.md) %}
 
     1. Create a service account named `service-account-for-budget`:
+
         ```bash
         yc iam service-account create --name service-account-for-budget
         ```
@@ -66,6 +67,7 @@ git clone https://github.com/yandex-cloud-examples/yc-serverless-trigger-budget
         ```
 
     1. Get a list of folders in the cloud:
+
         ```bash
         yc resource-manager folder list
         ```
@@ -80,9 +82,10 @@ git clone https://github.com/yandex-cloud-examples/yc-serverless-trigger-budget
         +----------------------+----------------------+--------+--------+
         ```
 
-        Save the ID of the folder where you want to create the service account.
+        Save the ID of the folder where the service account will run.
 
     1. Get a list of service accounts in the folder:
+
         ```bash
         yc iam service-account list
         ```
@@ -100,6 +103,7 @@ git clone https://github.com/yandex-cloud-examples/yc-serverless-trigger-budget
         Save the `service-account-for-budget` service account ID.
 
     1. Assign the `compute.admin`, `iam.serviceAccounts.user`, and `{{ roles-functions-invoker }}` roles to the service account:
+
         ```bash
         yc resource-manager folder add-access-binding <folder_ID> \
            --role compute.admin \
@@ -127,9 +131,10 @@ git clone https://github.com/yandex-cloud-examples/yc-serverless-trigger-budget
 
 {% endlist %}
 
-## Prepare a ZIP archive with the function code {#prepare-zip}
+## Create a ZIP archive with the function code {#prepare-zip}
 
 Navigate to the `yc-serverless-trigger-budget/steps/2-create-function/` directory and add files to the `src.zip` archive:
+
 ```bash
 zip src.zip index.go go.mod
 ```
@@ -147,7 +152,7 @@ zip src.zip index.go go.mod
         1. Specify the function name: `function-for-budget`.
         1. Click **{{ ui-key.yacloud.common.create }}**.
     1. Create a function version:
-        1. Select `golang119` as the runtime environment, disable the **{{ ui-key.yacloud.serverless-functions.item.editor.label_with-template }}** option, and click **{{ ui-key.yacloud.serverless-functions.item.editor.button_action-continue }}**.
+        1. Select `Go` as the runtime environment, disable the **{{ ui-key.yacloud.serverless-functions.item.editor.label_with-template }}** option, and click **{{ ui-key.yacloud.serverless-functions.item.editor.button_action-continue }}**.
         1. Specify the **{{ ui-key.yacloud.serverless-functions.item.editor.value_method-zip-file }}** upload method and select the archive created in the previous step.
         1. Specify the entry point: `index.StopComputeInstances`.
         1. Under **{{ ui-key.yacloud.serverless-functions.item.editor.label_title-params }}**, specify:
@@ -162,6 +167,7 @@ zip src.zip index.go go.mod
 - CLI {#cli}
 
     1. Create a function named `function-for-budget`:
+
         ```bash
         yc serverless function create --name function-for-budget
         ```
@@ -179,6 +185,7 @@ zip src.zip index.go go.mod
         ```
 
     1. Create a version of the `function-for-budget` function:
+
         ```bash
         yc serverless function version create \
           --function-name function-for-budget \
@@ -245,13 +252,9 @@ zip src.zip index.go go.mod
 - Management console {#console}
 
     1. In the [management console]({{ link-console-main }}), select the folder where you created the service account, function, and budget.
-
     1. [Navigate]({{ link-console-main }}/link/functions) to **{{ ui-key.yacloud.iam.folder.dashboard.label_serverless-functions }}**.
-
     1. In the left-hand panel, select ![image](../../_assets/console-icons/gear-play.svg) **{{ ui-key.yacloud.serverless-functions.switch_list-triggers }}**.
-
     1. Click **{{ ui-key.yacloud.serverless-functions.triggers.list.button_create }}**.
-
     1. Under **{{ ui-key.yacloud.serverless-functions.triggers.form.section_base }}**:
 
         * Specify the trigger name: `vm-stop-trigger`.
@@ -259,12 +262,7 @@ zip src.zip index.go go.mod
         * In the **{{ ui-key.yacloud.serverless-functions.triggers.form.field_invoke }}** field, select `{{ ui-key.yacloud.serverless-functions.triggers.form.label_function }}`.
 
     1. Under **{{ ui-key.yacloud.serverless-functions.triggers.form.section_billing-budget }}**, select your billing account and the `vm-budget` you created in the previous step.
-
-    1. Under **{{ ui-key.yacloud.serverless-functions.triggers.form.section_function }}**, select the `function-for-budget` function and specify the following:
-
-        * [Function version tag](../../functions/concepts/function.md#tag). The default tag is `$latest`.
-        * `service-account-for-budget` service account. This is the service account to invoke the function.
-
+    1. Under **{{ ui-key.yacloud.serverless-functions.triggers.form.section_function }}**, select the `function-for-budget` function and specify the `service-account-for-budget` service account. This is the service account to invoke the function.
     1. Click **{{ ui-key.yacloud.serverless-functions.triggers.form.button_create-trigger }}**.
 
 - CLI {#cli}
@@ -319,18 +317,20 @@ zip src.zip index.go go.mod
 - CLI {#cli}
 
     1. Select a subnet:
+
         ```bash
         yc vpc subnet list
         ```
 
     1. Create a VM:
+
         ```bash
         yc compute instance create \
            --name target-instance-1 \
            --labels target-for-stop=true \
            --zone {{ region-id }}-d \
            --network-interface subnet-name=<subnet_name>,nat-ip-version=ipv4 \
-           --create-boot-disk image-folder-id=standard-images,image-family=ubuntu-2004-lts \
+           --create-boot-disk image-folder-id=standard-images,image-family=ubuntu-2004-lts-oslogin \
            --ssh-key ~/.ssh/<key_name>.pub
         ```
 
@@ -338,9 +338,9 @@ zip src.zip index.go go.mod
 
         * `--name`: VM name.
         * `--labels`: Label. If the `target-for-stop` label value is `true`, the budget trigger will stop the VM when it exceeds the resources allocated in the budget.
-        * `--zone`: Availability zone matching the selected subnet.
+        * `--zone`: [Availability zone](../../overview/concepts/geo-scope.md) matching the selected subnet.
         * `subnet-name`: Name of the selected subnet.
-        * `nat-ip-version`: Public IP.
+        * `nat-ip-version`: Public IP address version to assign to the VM.
         * `image-family`: [Image family](../../compute/concepts/image.md#family). This option allows you to install the latest version of the operating system from the specified image family.
         * `--ssh-key`: Public SSH key path. The VM will automatically create a user named `yc-user` for this key. [How to create an SSH key pair](../../compute/operations/vm-connect/ssh.md#creating-ssh-keys).
 
@@ -372,7 +372,7 @@ zip src.zip index.go go.mod
           disk_id: fhm459pv68ta********
         network_interfaces:
           - index: "0"
-            mac_address: d0:0d:8a:e2:e8:5a
+            mac_address: d0:0d:8a:********
             subnet_id: e9b3vsm91fl7********
             primary_v4_address:
               address: 10.128.0.4

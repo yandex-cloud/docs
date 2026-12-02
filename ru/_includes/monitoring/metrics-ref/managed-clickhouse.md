@@ -1,4 +1,6 @@
-Имя метрики пишется в метку `name`.
+Метрики сервиса {{ mch-name }} автоматически передаются в [{{ monium-name }}](../../../monium/metrics/overview.md) — в [проект каталога](*monium-folder-project), в котором находится кластер.
+
+{% include [metrics-search-labels](../../monium/metrics-search-labels.md) %}
 
 Общие метки для всех метрик сервиса {{ mch-name }}:
 
@@ -1195,3 +1197,5 @@ subcluster_name | Тип подкластера: `clickhouse_subcluster`, `zooke
 | `read_time`<br/>`DGAUGE`, миллисекунды | Среднее время чтения с дисков. |
 | `shard_count`<br/>`DGAUGE`, штуки | Количество шардов. |
 | `write_time`<br/>`DGAUGE`, миллисекунды | Среднее время записи на диски. |
+
+[*monium-folder-project]: {% include notitle [folder-project](../../../_popups/monium/folder-project.md) %}

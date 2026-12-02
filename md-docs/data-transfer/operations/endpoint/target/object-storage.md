@@ -34,11 +34,10 @@
 * [MySQL®](../source/mysql.md)
 * [MongoDB](../source/mongodb.md)
 * [Apache Kafka®](../source/kafka.md)
-* [Airbyte®](../../../transfer-matrix.md#airbyte)
 * [YDS](../source/data-streams.md)
-* [Oracle](../source/oracle.md)
 * [Managed Service for YDB](../source/ydb.md)
 * [OpenSearch](../source/opensearch.md)
+* [Elasticsearch](../source/elasticsearch.md)
 
 Полный список поддерживаемых источников и приемников в Yandex Data Transfer читайте в разделе [Доступные трансферы](../../../transfer-matrix.md).
 

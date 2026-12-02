@@ -28,7 +28,7 @@ To create your infrastructure via {{ TF }}:
    - Ready-made archive {#ready}
 
      1. Create a directory.
-     1. Download the [archive](https://{{ s3-storage-host }}/doc-files/wordpress.zip) (1 KB).
+     1. Download the [archive](https://{{ s3-storage-host }}/doc-files/wordpress.zip) (2 KB).
      1. Unpack the archive to the directory. As a result, the `wordpress.tf` configuration file should appear in it.
 
    - Manually {#manual}
@@ -51,7 +51,7 @@ To create your infrastructure via {{ TF }}:
     * [Subnets](../../../vpc/concepts/network.md#subnet): [yandex_vpc_subnet]({{ tf-provider-resources-link }}/vpc_subnet)
     * [DNS zone](../../../dns/concepts/dns-zone.md): [yandex_dns_zone]({{ tf-provider-resources-link }}/dns_zone)
     * [DNS resource record](../../../dns/concepts/resource-record.md): [yandex_dns_recordset]({{ tf-provider-resources-link }}/dns_recordset)
-1. Under `metadata`, specify the metadata for creating a VM: `<username>:<SSH_key_contents>`. Regardless of the username specified, the key is assigned to the user set in the WordPress image configuration. Such users differ depending on the image. For more information, see [{#T}](../../../compute/concepts/metadata/public-image-keys.md).
+1. Under `metadata`, specify the metadata for creating a VM: `<username>:<SSH_key_contents>`. Regardless of the username specified, the key is assigned to the user set in the WordPress image configuration. Such users differ depending on the image. For details, see [{#T}](../../../compute/concepts/metadata/public-image-keys.md).
 1. Create the resources:
 
    {% include [terraform-validate-plan-apply](../../_tutorials_includes/terraform-validate-plan-apply.md) %}

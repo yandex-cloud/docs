@@ -208,7 +208,7 @@ Yandex Managed Service for Valkey™ поддерживает Valkey™ верс
 
 #### Как настроить алерт, который срабатывает при заполнении определенного процента дискового пространства? {#disk-space-percentage}
 
-[Создайте алерт](../operations/monitoring.md#monitoring-integration) с метрикой `disk.used_bytes` в сервисе Yandex Monitoring. Метрика показывает размер использованного дискового пространства в кластере Yandex Managed Service for Valkey™.
+[Создайте алерт](../operations/monitoring.md#monitoring-integration) с метрикой `disk.used_bytes` на платформе Yandex Monium. Метрика показывает размер использованного дискового пространства в кластере Yandex Managed Service for Valkey™.
 
 Для `disk.used_bytes` используются пороги для оповещения. Их рекомендуемые значения:
 

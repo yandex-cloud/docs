@@ -8,61 +8,63 @@ To test the plugin, compare [standard search results](#search-without-yandex-lem
 After testing, [delete](#clear-out) the created resources if you no longer need them.
 
 
-## Required paid resources {#paid-resources}
+## Getting started {#before-you-begin}
+
+### Required paid resources {#paid-resources}
 
 * {{ mos-name }} cluster: use of computing resources, storage and backup size (see [{{ mos-name }} pricing](../../managed-opensearch/pricing.md)).
 * Public IP addresses if public access is enabled for cluster hosts (see [{{ vpc-full-name }} pricing](../../vpc/pricing.md)).
 
 
-## Getting started {#before-you-begin}
+## Set up your infrastructure {#prepare-infrastructure}
 
-1. Set up your infrastructure:
+1. Prepare the infrastructure:
 
     {% list tabs group=instructions %}
 
-    * Manually {#manual}
+    - Manually {#manual}
 
-        1. [Create a {{ mos-name }} cluster](../../managed-opensearch/operations/cluster-create.md#create-cluster) of your preferred configuration with the following settings:
+      1. [Create a {{ mos-name }} cluster](../../managed-opensearch/operations/cluster-create.md#create-cluster) of your preferred configuration with the following settings:
 
-            * `yandex-lemmer` and `analysis-icu` plugins enabled.
-            * Public access to a group of hosts with the `DATA` role enabled.
+          * `yandex-lemmer` and `analysis-icu` plugins enabled.
+          * Public access to a group of hosts with the `DATA` role enabled.
 
-            {% include [public-access](../../_includes/mdb/note-public-access.md) %}
+          {% include [public-access](../../_includes/mdb/note-public-access.md) %}
 
-        1. If there are security groups in your cluster, make sure they are [configured correctly](../../managed-opensearch/operations/connect/index.md#security-groups) and allow connections to the cluster.
+      1. If there are security groups in your cluster, make sure they are [configured correctly](../../managed-opensearch/operations/connect/index.md#security-groups) and allow connections to the cluster.
 
-    * Using {{ TF }} {#tf}
+    - Using {{ TF }} {#tf}
 
-        1. {% include [terraform-install-without-setting](../../_includes/mdb/terraform/install-without-setting.md) %}
-        1. {% include [terraform-authentication](../../_includes/mdb/terraform/authentication.md) %}
-        1. {% include [terraform-setting](../../_includes/mdb/terraform/setting.md) %}
-        1. {% include [terraform-configure-provider](../../_includes/mdb/terraform/configure-provider.md) %}
+      1. {% include [terraform-install-without-setting](../../_includes/mdb/terraform/install-without-setting.md) %}
+      1. {% include [terraform-authentication](../../_includes/mdb/terraform/authentication.md) %}
+      1. {% include [terraform-setting](../../_includes/mdb/terraform/setting.md) %}
+      1. {% include [terraform-configure-provider](../../_includes/mdb/terraform/configure-provider.md) %}
 
-        1. Download the [opensearch-yandex-lemmer.tf](https://github.com/yandex-cloud-examples/yc-opensearch-yandex-lemmer/blob/main/opensearch-yandex-lemmer.tf) configuration file to the same working directory. This file describes:
+      1. Download the [opensearch-yandex-lemmer.tf](https://github.com/yandex-cloud-examples/yc-opensearch-yandex-lemmer/blob/main/opensearch-yandex-lemmer.tf) configuration file to the same working directory. This file describes:
 
-            * [Network](../../vpc/concepts/network.md#network).
-            * [Subnet](../../vpc/concepts/network.md#subnet).
-            * [Security group](../../vpc/concepts/security-groups.md) and rules for connection to a {{ mos-name }} cluster.
-            * {{ mos-name }} cluster.
+          * [Network](../../vpc/concepts/network.md#network).
+          * [Subnet](../../vpc/concepts/network.md#subnet).
+          * [Security group](../../vpc/concepts/security-groups.md) and rules for connection to a {{ mos-name }} cluster.
+          * {{ mos-name }} cluster.
 
-        1. In the `opensearch-yandex-lemmer.tf` file, specify the following variables:
+      1. In the `opensearch-yandex-lemmer.tf` file, specify the following variables:
 
-            * `version`: {{ OS }} version.
-            * `admin_password`: {{ OS }} admin password.
+          * `version`: {{ OS }} version.
+          * `admin_password`: {{ OS }} admin password.
 
-        1. Validate your {{ TF }} configuration files using this command:
+      1. Validate your {{ TF }} configuration files using this command:
 
-            ```bash
-            terraform validate
-            ```
+          ```bash
+          terraform validate
+          ```
 
-            {{ TF }} will display any configuration errors detected in your files.
+          {{ TF }} will display any configuration errors detected in your files.
 
-        1. Create the required infrastructure:
+      1. Create the required infrastructure:
 
-            {% include [terraform-apply](../../_includes/mdb/terraform/apply.md) %}
+          {% include [terraform-apply](../../_includes/mdb/terraform/apply.md) %}
 
-            {% include [explore-resources](../../_includes/mdb/terraform/explore-resources.md) %}
+          {% include [explore-resources](../../_includes/mdb/terraform/explore-resources.md) %}
 
     {% endlist %}
 
@@ -329,7 +331,7 @@ To use additional filters:
         --user admin:<password> \
         --cacert ~/.opensearch/root.crt \
         --header 'Content-Type: application/json' \
-        --request POST "https://<address_of_{{ OS }}_host_with_DATA_role>.mdb.yandexcloud.net:9200/index-with-filters/_doc?pretty" \
+        --request POST 'https://<address_of_{{ OS }}_host_with_DATA_role>.{{ dns-zone }}:9200/index-with-filters/_doc?pretty' \
         --data '{
                   "book": "Чёрный тюльпан",
                   "author": "Александр Дюма"
@@ -345,7 +347,7 @@ To use additional filters:
         --user admin:<password> \
         --cacert ~/.opensearch/root.crt \
         --header 'Content-Type: application/json' \
-        --request GET 'https://<address_of_{{ OS }}_host_with_DATA_role>:9200/index-with-filters2/_search?pretty' \
+        --request GET 'https://<address_of_{{ OS }}_host_with_DATA_role>:9200/index-with-filters/_search?pretty' \
         --data '{
                   "query": {
                     "query_string": {
@@ -369,7 +371,7 @@ To use additional filters:
       "max_score" : 0.2876821,
       "hits" : [
         {
-          "_index" : "index-with-filters2",
+          "_index" : "index-with-filters",
           "_id" : "34EO_pIB-3clfLPNvvbY",
           "_score" : 0.2876821,
           "_source" : {
@@ -390,12 +392,12 @@ Some resources are not free of charge. Delete the resources you no longer need, 
 
 {% list tabs group=instructions %}
 
-* Manually {#manual}
+- Manually {#manual}
 
-    [Delete the {{ mos-name }} cluster](../../managed-opensearch/operations/cluster-delete.md).
+  [Delete the {{ mos-name }} cluster](../../managed-opensearch/operations/cluster-delete.md).
 
-* Using {{ TF }} {#tf}
+- Using {{ TF }} {#tf}
 
-    {% include [terraform-clear-out](../../_includes/mdb/terraform/clear-out.md) %}
+  {% include [terraform-clear-out](../../_includes/mdb/terraform/clear-out.md) %}
 
 {% endlist %}

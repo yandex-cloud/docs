@@ -10,7 +10,7 @@ When multiple users try to access the same state uploaded to {{ objstorage-name 
 To set up storing {{ TF }} states in {{ objstorage-name }} and locking them with {{ ydb-name }}:
 1. [Get your cloud ready](#before-you-begin).
 1. [Create a service account and static access key](#create-service-account).
-1. [Create a bucket](#create-service-account).
+1. [Create a bucket](#create-bucket).
 1. [Create a {{ ydb-name }} database](#db-create).
 1. [Install and configure {{ TF }}](#prepare-terraform).
 1. [Configure your backend](#set-up-backend).
@@ -28,7 +28,7 @@ If you no longer need the resources you created, [delete them](#clear-out).
 
 The infrastructure support cost for {{ TF }} states includes:
 * Fee for data storage (see [{{ objstorage-name }} pricing](../../storage/pricing.md#prices-storage)).
-* Fee for queries against the database (see [{{ ydb-name }} pricing](../../ydb/pricing/serverless.md)).
+* Fee for running queries against the database (see [{{ ydb-name }} pricing](../../ydb/pricing/serverless.md)).
 
 The cost of support for the sample infrastructure deployed through {{ TF }} in this tutorial includes:
 * Fee for a continuously running [VM](../../compute/concepts/vm.md) (see [{{ compute-full-name }} pricing](../../compute/pricing.md)).
@@ -41,7 +41,7 @@ If you deploy resources from other {{ yandex-cloud }} services, the cost will ch
 1. [Create a service account](../../iam/operations/sa/create.md) with the [storage.editor](../../storage/security/index.md#storage-editor) and [ydb.admin](../../ydb/security/index.md#ydbadmin) [roles](../../iam/concepts/access-control/roles.md) for the [folder](../../resource-manager/concepts/resources-hierarchy.md#folder) specified in the provider settings.
 1. [Get a static access key](../../iam/operations/authentication/manage-access-keys.md#create-access-key). Save the key ID and secret key: you will need them later as you follow this tutorial.
 
-## Create a bucket {#create-service-account}
+## Create a bucket {#create-bucket}
 
 [Create a bucket](../../storage/operations/buckets/create.md) with restricted access. This bucket will store the {{ TF }} state file.
 
@@ -58,17 +58,17 @@ If you deploy resources from other {{ yandex-cloud }} services, the cost will ch
   1. In the [management console]({{ link-console-main }}), select the folder where the database is located.
   1. [Navigate]({{ link-console-main }}/link/ydb) to **{{ ui-key.yacloud.iam.folder.dashboard.label_ydb }}**.
   1. From the DB list, select `state-lock-db`.
-  1. Go the **Navigation** tab.
-  1. In the top-right corner, click **Create** and select **Table**.
+  1. Navigate to the **{{ ui-key.yacloud.ydb.database.switch_browse }}** tab.
+  1. In the top-right corner, click **{{ ui-key.yacloud.ydb.browse.button_create }}** and select **{{ ui-key.yacloud.ydb.constants.menu_table-group }}**.
   1. Specify the table name: `state-lock-table`.
-  1. In the table properties, opt for the document table as the **Table type**.
-  1. Under **Columns**, specify:
-     * **Name**: `LockID`.
-     * **Type**: `String`.
-     * **Partitioning key**: Enable this option by ticking the checkbox.
+  1. Under **{{ ui-key.yacloud.ydb.table.form.field_type }}** in the table settings, select **{{ ui-key.yacloud.ydb.table.form.label_document-table }}**.
+  1. Under **{{ ui-key.yacloud.ydb.table.form.label_columns }}**, specify the following:
+     * **{{ ui-key.yacloud.ydb.table.form.column_name }}**: `LockID`.
+     * **{{ ui-key.yacloud.ydb.table.form.column_type }}**: `String`.
+     * **{{ ui-key.yacloud.ydb.table.form.column_shard }}**: Set the attribute.
 
      Delete the other columns.
-  1. Click **Create table**.
+  1. Click **{{ ui-key.yacloud.ydb.table.create.button_create }}**.
 
 - AWS CLI {#cli}
 
@@ -82,18 +82,18 @@ If you deploy resources from other {{ yandex-cloud }} services, the cost will ch
          AttributeName=LockID,AttributeType=S \
        --key-schema \
          AttributeName=LockID,KeyType=HASH \
-       --endpoint <DB_document-api-endpoint>
+       --endpoint <DB_Document_API_endpoint>
      ```
 
      Where:
      * `--table-name`: [Table](../../ydb/concepts/dynamodb-tables.md) name
      * `--attribute-definitions`: Column properties:
        * `AttributeName`: Column name.
-       * `AttributeType`: Data type. In our example, we are using string data (`S`).
+       * `AttributeType`: Data type. In our example, we use string data (`S`).
      * `--key-schema`: Key schema for the column:
        * `AttributeName`: Column name.
        * `KeyType`: Key type. In our example, we are using a partitioning key (`HASH`).
-     * `--endpoint`: Document API endpoint of the DB. You can find it on the database main page under **Document API endpoint**.
+     * `--endpoint`: Document API endpoint of the DB. You can find it on the database page under **{{ ui-key.yacloud.ydb.overview.label_document-endpoint }}**.
 
 {% endlist %}
 
@@ -113,29 +113,30 @@ The following backend settings apply in {{ TF }} `1.6.3` and higher.
 
 Starting with {{ TF }} `1.11`, state locking via the [Document API](../../ydb/docapi/api-ref/) is deprecated and will be removed in a future minor version. If you are on {{ TF }} version `1.11` or higher, refer to the official [{{ TF }} guides](https://developer.hashicorp.com/terraform/language/backend/s3) for updates.
 
-For [OpenTofu](https://opentofu.org/) users, both locking mechanisms are supported with no plans for removal.    
+For [OpenTofu](https://opentofu.org/) users, both locking mechanisms are supported with no plans for removal.
 
-{% endnote %}   
+{% endnote %}
 
 To save the {{ TF }} state in {{ objstorage-name }} and enable state locking:
 1. Add the key ID and secret key [you got earlier](#create-service-account) to environment variables:
 
    {% list tabs group=programming_language %}
-   
+
    - Bash {#bash}
-   
-       ```bash
-       export AWS_ACCESS_KEY="<key_ID>"
-       export AWS_SECRET_KEY="<secret_key>"
-       ```
-   
+
+     ```bash
+     export AWS_ACCESS_KEY="<key_ID>"
+     export AWS_SECRET_KEY="<secret_key>"
+     ```
+
    - PowerShell {#powershell}
-   
-       ```powershell
-       $Env:AWS_ACCESS_KEY="<key_ID>"
-       $Env:AWS_SECRET_KEY="<secret_key>"
-       ```
-   {% endlist %}  
+
+     ```powershell
+     $Env:AWS_ACCESS_KEY="<key_ID>"
+     $Env:AWS_SECRET_KEY="<secret_key>"
+     ```
+
+   {% endlist %}
 
 1. Add the provider and backend settings to the configuration file:
 
@@ -176,23 +177,22 @@ To save the {{ TF }} state in {{ objstorage-name }} and enable state locking:
 
    Where:
    * `bucket`: [Bucket](../../storage/concepts/bucket.md) name.
-   * `dynamodb`: Document API of the DB, formatted as `https://docapi.serverless.yandexcloud.net/{{ region-id }}/b1gia87mbaom********`.
-   * `key`: Object key in the bucket (name and path to the {{ TF }} state file in the bucket).
+   * `dynamodb`: Document API endpoint of the databse, formatted as `{{ ydb.aws-ep }}`.
+   * `key`: Object key in the bucket (name and path to the {{ TF }} state file in the bucket, and name of this file).
    * `dynamodb_table`: Table name.
 
-   To read more about the state storage backend, see the [{{ TF }} website](https://www.terraform.io/docs/backends/types/s3.html).
+   To read more about the state storage backend, see [this {{ TF }} guide](https://www.terraform.io/docs/backends/types/s3.html).
 1. Run the following command in the folder with the configuration file:
 
-    ```bash
-    terraform init
-    ```
-
+   ```bash
+   terraform init
+   ```
 
 ## Deploy your configuration {#deploy}
 
 In this example, you will create a VM named `terraform-vm` connected to [`subnet-1`](../../vpc/concepts/network.md#subnet) in the `{{ region-id }}-d` [availability zone](../../overview/concepts/geo-scope.md). This subnet will be part of the cloud [network](../../vpc/concepts/network.md#network) named `network-1`.
 
-This VM instance will have 2 cores and 4 GB RAM. It will automatically get a public and [private IP addresses](../../vpc/concepts/address.md#internal-addresses) from the `192.168.10.0/24` range in `subnet-1`. The VM will run Ubuntu and host the public part of the key to enable SSH access.
+The VM will have 2 cores and 4 GB RAM. It will be automatically assigned a public and a [private IP address](../../vpc/concepts/address.md#internal-addresses) from the `192.168.10.0/24` range in `subnet-1`. The VM will run Ubuntu and host the public part of the key to enable SSH access.
 1. Save the following configuration as a separate `example-vm.tf` file in the folder with the backend configuration file:
 
    ```hcl
@@ -261,30 +261,31 @@ This VM instance will have 2 cores and 4 GB RAM. It will automatically get a p
 
 ## Test the state lock {#check-state-lock}
 
-Try to update the infrastructure simultaneously with another user. If the lock mechanism works correctly, {{ TF }} will return the following message after running `terraform apply`:
+Try to update the infrastructure simultaneously with another user. If the lock is active, {{ TF }} will return the following message after running `terraform apply`:
 
 ```text
-member Error: Error acquiring the state lock
+Error: Error acquiring the state lock
 
-member Error message: ConditionalCheckFailedException: Condition not satisfied
-member Lock Info:
-member   ID:        <...>
-member   Path:      terraform-object-storage-tutorial/TF/cloud-storage.tfstate
-member   Operation: OperationTypeApply
-member   Who:       LD\user@i7293
-member   Version:   1.4.2
-member   Created:   <...>
-member   Info:
+Error message: ConditionalCheckFailedException: Condition not satisfied
+Lock Info:
+  ID:        <...>
+  Path:      terraform-object-storage-tutorial/TF/cloud-storage.tfstate
+  Operation: OperationTypeApply
+  Who:       LD\user@i7293
+  Version:   1.4.2
+  Created:   <...>
+  Info:
 
-member {{ TF }} acquires a state lock to protect the state from being written
-member by multiple users at the same time. Please resolve the issue above and try
-member again. For most commands, you can disable locking with the "-lock=false"
-member flag, but this is not recommended.
+Terraform acquires a state lock to protect the state from being written
+by multiple users at the same time. Please resolve the issue above and try
+again. For most commands, you can disable locking with the "-lock=false"
+flag, but this is not recommended.
 ```
 
 ## How to delete the resources you created {#clear-out}
 
 If you no longer need the resources you created, delete them:
+1. Delete the infrastructure deployed via {{ TF }} by running `terraform destroy` in the directory containing your configuration files.
 1. [Delete](../../ydb/operations/schema.md#drop-table) the table from the database.
 1. [Delete](../../ydb/operations/manage-databases.md#delete-db) `state-lock-db`.
 1. [Delete](../../storage/operations/buckets/delete.md) the bucket.

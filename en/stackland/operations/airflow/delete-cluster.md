@@ -15,9 +15,21 @@ This deletion does not delete or clear any objects explicitly attached via `buck
 
 {% note alert %}
 
-Before deletion, save the DAG files and logs you need. History and settings from the metadata database will be deleted along with the cluster. This operation is irreversible.
+Before deletion, save the DAG files and logs you need, and [export connections and variables](export-settings.md). History and settings from the metadata database will be deleted along with the cluster. This operation is irreversible.
 
 {% endnote %}
+
+## Using the management console {#console}
+
+1. In the {{ stackland-name }} management console, select a project and namespace.
+1. In the left-hand menu, select **Airflow clusters**. If the item is hidden, expand **More**. Open the cluster in question.
+1. If **Deletion protection** is enabled, click **Edit**, disable deletion protection, and click **Save**.
+1. Click **Delete**.
+1. Review the list of resources to delete and retain in the confirmation dialog. Make sure that the required DAG files and logs are saved separately, and that your [backup of connections and variables](export-settings.md#export) has been verified.
+1. Enter the cluster name exactly as shown in the dialog and click **Delete cluster**.
+1. Wait for the cluster to disappear from the list. Until cleanup completes, the cluster remains in the `Deleting` state.
+
+Deleting the cluster requires permission to delete it, while disabling deletion protection requires permission to modify it.
 
 ## Using the CLI {#delete}
 

@@ -57,9 +57,16 @@ output "network_id" {
   - `greenplum_enabled` . 
   - `log_group_id` . 
   - `pooler_enabled` . 
-- `maintenance_window` (*Read-Only*) (List Of Object). 
+- `maintenance_window` (*Read-Only*) (List Of Object). Maintenance policy of the Greenplum cluster.
   - `day` . 
   - `hour` . 
+  - `type` . 
+- `maintenance_windows` (*Read-Only*) (List Of Object). Maintenance schedule. Conflicts with maintenance_window. Times are UTC. To remove time restrictions, explicitly select ANYTIME.
+  - `slot` . 
+    - `allow_temporary_unavailability` . 
+    - `day` . 
+    - `duration` . 
+    - `start_time` . 
   - `type` . 
 - `master_host_count` (*Read-Only*) (Number). Number of hosts in master subcluster (1 or 2).
 - `master_host_group_ids` (Set Of String). A list of IDs of the host groups to place master subclusters' VMs of the cluster on.

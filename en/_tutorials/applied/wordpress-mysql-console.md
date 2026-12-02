@@ -26,9 +26,10 @@ To create a VM for WordPress:
 
 - Management console {#console}
 
-  1. On the [folder](../../resource-manager/concepts/resources-hierarchy.md#folder) dashboard in the [management console]({{ link-console-main }}), click ![plus](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.iam.folder.dashboard.button_add }}** and select `{{ ui-key.yacloud.iam.folder.dashboard.value_compute }}`.
-  1. Under **{{ ui-key.yacloud.compute.instances.create.section_image }}**, select a public image: [Debian 11](/marketplace/products/yc/debian-11), [Ubuntu 20.04 LTS](/marketplace/products/yc/ubuntu-20-04-lts), or [CentOS 7](/marketplace/products/yc/centos-7).
-  1. Under **{{ ui-key.yacloud.k8s.node-groups.create.section_allocation-policy }}**, select an [availability zone](../../overview/concepts/geo-scope.md) where your VM will reside. If you are not sure which one to choose, leave the default.
+  1. On the [folder](../../resource-manager/concepts/resources-hierarchy.md#folder) dashboard in the [management console]({{ link-console-main }}), click ![plus](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.dashboard.DashboardPage.ResourcesSection.create-resources_rGA1t }}** and select `{{ ui-key.yacloud.iam.folder.dashboard.value_compute }}`.
+  1. Under **{{ ui-key.yacloud.compute.instances.create.section_base }}**, specify the VM name: `wp-mysql-tutorial-web`.
+  1. Under **{{ ui-key.yacloud.compute.instances.create.section_image }}**, select a public image: [Debian 12](/marketplace/products/yc/debian-12), [Ubuntu 22.04 LTS](/marketplace/products/yc/ubuntu-22-04-lts), or [CentOS Stream 9](/marketplace/products/yc/centos-stream-9).
+  1. Under **{{ ui-key.yacloud.compute.instances.create.section_location }}**, select an [availability zone](../../overview/concepts/geo-scope.md) where your VM will reside. If you are not sure which availability zone you need, leave the default selection.
   1. Under **{{ ui-key.yacloud.compute.instances.create.section_platform }}**, navigate to the `{{ ui-key.yacloud.component.compute.resources.label_tab-custom }}` tab and specify the [platform](../../compute/concepts/vm-platforms.md), number of vCPUs, and amount of RAM:
 
       * **{{ ui-key.yacloud.component.compute.resources.field_platform }}**: `Intel Ice Lake`
@@ -45,8 +46,6 @@ To create a VM for WordPress:
 
       * In the **{{ ui-key.yacloud.compute.instances.create.field_user }}** field, enter a username, e.g., `yc-user`. Do not use `root` or other reserved usernames. For operations requiring root privileges, use the `sudo` command.
       * {% include [access-ssh-key](../../_includes/compute/create/access-ssh-key.md) %}
-
-  1. Under **{{ ui-key.yacloud.compute.instances.create.section_base }}**, specify the VM name: `wp-mysql-tutorial-web`.
 
       {% include [vm-no-public-ip-note](../../_includes/compute/vm-no-public-ip-note.md) %}
 
@@ -66,23 +65,35 @@ To create a {{ MY }} DB cluster:
 
 - Management console {#console}
 
-  1. On the folder dashboard in the [management console]({{ link-console-main }}), click ![plus](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.iam.folder.dashboard.button_add }}** and select **{{ ui-key.yacloud.iam.folder.dashboard.value_managed-mysql }}**.
-  1. In the **{{ ui-key.yacloud.mdb.forms.base_field_name }}** field, enter the name: `wp-mysql-tutorial-db-cluster`.
-  1. Under **{{ ui-key.yacloud.mdb.forms.section_resource }}**, select `s3-c2-m8`.
-  1. Under **{{ ui-key.yacloud.mdb.forms.section_disk }}**, specify: `10 {{ ui-key.yacloud.common.units.label_gigabyte }}`.
-  1. Under **{{ ui-key.yacloud.mdb.forms.section_database }}**:
-     * In the **{{ ui-key.yacloud.mdb.forms.database_field_name }}** field, enter `wp-mysql-tutorial-db`.
-     * In the **{{ ui-key.yacloud.mdb.forms.database_field_user-login }}** field, enter `wordpress`.
-     * In the **{{ ui-key.yacloud.mdb.forms.database_field_user-password }}** field, enter the password you will use to access the DB.
-  1. Under **{{ ui-key.yacloud.mdb.forms.section_network }}**, select the network your cluster will be connected to.
+  1. On the folder dashboard in the [management console]({{ link-console-main }}), click ![plus](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.dashboard.DashboardPage.ResourcesSection.create-resources_rGA1t }}** and select `{{ ui-key.yacloud.iam.folder.dashboard.value_managed-mysql }}`.
+  1. Under **{{ ui-key.yacloud.mdb-core.entities.ClusterPreset.label_section_1nfw1 }}**, select **{{ ui-key.yacloud.mdb-core.entities.ClusterPreset.title_custom-config_msdZ4 }}**.
+  1. Under **{{ ui-key.yacloud.mdb-core.label_common-section-title_54GvX }}**:
+     
+     1. In the **{{ ui-key.yacloud.mdb-core.entities.Name.label_title_sF4Tc }}** field, enter the name: `wp-mysql-tutorial-db-cluster`.
+     1. In the **{{ ui-key.yacloud.mdb-core.entities.Environment.label_title_mK9nQ }}** field, select `PRODUCTION`.
 
+  1. Under **{{ ui-key.yacloud.mdb-core.label_network-section-title_skKcG }}**, in the **{{ ui-key.yacloud.mdb-core.entities.Network.label_title_sF4Tc }}** field, select the network to connect your cluster to.
+  1. Under **{{ ui-key.yacloud.mdb-core.label_resource-section-title_rMryC }}**, select `Intel Ice Lake` → `s3-c2-m8` in the **{{ ui-key.yacloud.mdb-core.entities.Preset.label_title_x7hK2 }}** field.
+  1. Under **{{ ui-key.yacloud.mdb-core.label_disk-autoscaling-section-title_4Dmtk }}**:
+     
+     1. In the **{{ ui-key.yacloud.mdb-core.entities.DiskAutoscaling.label_max-disk-size_Dl2pS }}** field, specify `100 {{ ui-key.yacloud.common.units.label_gigabyte }}`.
+     1. In the **{{ ui-key.yacloud.mysql.new.entities.Hosts.label_title_K2JG5 }}** field, select an option for displaying ![blocks](../../_assets/console-icons/layout-split-rows.svg) settings and add two [hosts](../../managed-mysql/concepts/instance-types.md) in different availability zones. When creating hosts, do not enable **{{ ui-key.yacloud.mysql.new.entities.AssignPublicIp.label_title_83mKk }}** for them.
 
-  1. Under **{{ ui-key.yacloud.mdb.forms.section_host }}**, add two more [hosts](../../managed-mysql/concepts/instance-types.md) in the other availability zones. When creating hosts, do not enable **{{ ui-key.yacloud.mdb.hosts.dialog.field_public_ip }}** for them.
+  1. Under **{{ ui-key.yacloud.mdb-core.label_database-section-title_e6jDp }}**:
+     
+     * In the **{{ ui-key.yacloud.mdb-core.entities.DatabaseName.label_title_k7mN2 }}** field, enter `wp-mysql-tutorial-db`.
+     * In the **{{ ui-key.yacloud.mdb-core.entities.UserName.label_title_7mNp4 }}** field, enter `wordpress`.
 
+     
+     * In the **{{ ui-key.yacloud.mdb-core.entities.Password.label_title_pQ7mK }}** field, select:
 
-  1. Under **{{ ui-key.yacloud.mdb.forms.section_settings }}**, click **{{ ui-key.yacloud.mdb.forms.button_configure-settings }}**.
+       * **{{ ui-key.yacloud.mdb-core.entities.Password.label_connman-option_bF3yT }}**: To generate a password using {{ connection-manager-name }}.
 
-     In the **default_authentication_plugin** field, select `mysql_native_password` and click **{{ ui-key.yacloud.component.mdb.settings.popup_settings-submit }}**.
+       * **{{ ui-key.yacloud.mdb-core.entities.Password.label_user-option_vJ6nD }}**: To set your own password. It must be from 8 to 128 characters long.
+
+       To view the password after creating a cluster, select the **{{ ui-key.yacloud.mysql.cluster.switch_users }}** tab and click **{{ ui-key.yacloud.mdb.cluster.users.label_go-to-password }}** for the relevant user. This will open the page of the {{ lockbox-name }} secret containing the password. To view passwords, you need the `lockbox.payloadViewer` role.
+
+  
   1. Click **{{ ui-key.yacloud.mdb.forms.button_create }}**.
 
 {% endlist %}
@@ -114,6 +125,7 @@ If you have a registered domain name, use the {{ dns-name }} service to manage t
 ## How to delete the resources you created {#clear-out}
 
 To stop paying for the resources you created:
+
 1. [Delete](../../dns/operations/zone-delete.md) the DNS zone.
 1. [Delete](../../managed-mysql/operations/cluster-delete.md) the {{ MY }} cluster.
 1. [Delete](../../compute/operations/vm-control/vm-delete.md) the VM.

@@ -4,6 +4,76 @@ alternate:
     type: text/markdown
     title: Markdown version
 ---
+# What's new in {{ stackland-name }} 26.3.1
+
+In {{ stackland-name }} version 26.3.1, support for VLAN during cluster installation has been added, and vulnerability reports and security event auditing have been expanded. Bugs have been fixed in cluster upgrades, {{ mch-name }} backup, and project access management.
+
+## Important updates
+
+* In the `TrinoCluster` and `TrinoCatalog` resources, the `status.state` field has been renamed to `status.phase`. Update the scripts and integrations that read the state of these resources. For more information, see [{{ mtr-name }} cluster states](concepts/components/trino.md#states).
+* The [ACL rules for buckets](concepts/components/storage.md#bucket-settings) in the `Bucket` resource have been clarified: only `READ`, `WRITE`, and `FULL_CONTROL` are supported. The `WRITE` permission requires `READ` or `FULL_CONTROL` for the same grantee. Unsupported `READ_ACP` and `WRITE_ACP`, as well as `WRITE` without read permissions, are rejected when the resource is saved.
+
+## New features
+
+### VLAN support
+
+Cluster nodes can now be connected to switch trunk ports. To configure VLANs, an optional `StacklandHostConfig` field with a value from `1` to `4094` has been added to the network interface description of the `vlanId` resource. The VLAN interface supports static IP addresses, DHCP, routes, and the Kubernetes API's virtual IP address.
+
+### Policy Manager: data from FSTEC's BDU
+
+If there is a CVE match, the [vulnerability reports](operations/policy-manager/view-vulnerability-reports.md) display identifiers from the FSTEC of Russia's Information Security Threat Data Bank (BDU), severity levels, and available CVSS scores. The BDU snapshot is included in the distribution, so the matching is available without an internet connection.
+
+### Audit and alerting
+
+* Events from a container image signature verification are now sent to the Logging Stack audit log.
+* Added alerts for critical vulnerabilities detected by Trivy and for image signature verification errors. Alerts are sent to Alertmanager. A signature error triggers an alert even in `log-only` mode, in which image pulling is not blocked.
+
+## Improvements
+
+### Installation and diagnostics
+
+* The `sladm validate` and `sladm install` commands validate custom component configurations against the built-in CRD schemas and CEL rules before contacting the cluster. Errors from different files are output together, indicating the file path and YAML document number.
+* Improved diagnostics for signature verification in isolated environments. A missing signature in local mirrors when the external registry is unavailable is now indicated by a separate reason: `signature_absent_on_mirrors`. The log shows the results of query to each registry and mirror.
+
+### {{ iam-name }}
+
+The `iam.saFederatedCredentials.count` quota has been increased from 200 to 5,000,000. Removed the limitation that caused synchronization of new Kubernetes service accounts with {{ iam-name }} to fail after reaching 200 federated credentials per cluster.
+
+### {{ monitoring-name }}
+
+Removed parameters that did not affect the component's operation from `MonitoringConfig`: `ingressEnabled` for Prometheus and Alertmanager, as well as `additionalSettings` for Prometheus, Alertmanager, Grafana Operator, and {{ grafana-name }}. For more information, see [{{ monitoring-name }} configuration](concepts/components/monitoring.md#configuration).
+
+## Fixed issues
+
+### Cluster installation and update
+
+* The `sladm config gen-defaults components` command now creates component configuration templates instead of an empty directory.
+* When upgrading and adding nodes, the pre-check of image signatures takes the cluster's current mode into account. Clusters with `log-only` mode no longer receive an error due to `enforce` mode being applied by default. An explicitly specified `--image-verification` parameter takes priority.
+* Fixed the detection of the signature verification mode after the upgrade job restarts. All existing control-plane nodes are taken into account, even if their state in the upgrade configuration differs from `Installed`.
+
+### {{ mch-name }}
+
+* Backup and restore jobs use an image with pre-installed tools. When running the jobs, downloading packages from the internet is no longer required.
+* Fixed the updating of backup statuses in case of errors or disappearance of copy jobs. Waiting for storage preparation is no longer displayed as copy in progress.
+* Configuration errors in the built-in {{ objstorage-name }} for backups are no longer interpreted as bucket creation in progress.
+
+### {{ yt-name }}
+
+Fixed data loading via the {{ yt-name }} web UI. Cookie settings, CORS, and the API proxy address have been adjusted. Updated the web UI version to 3.26.0.
+
+### Access management
+
+Fixed the bug where, after shared project visibility was disabled, users temporarily saw projects in the resource tree that they did not have access to.
+
+### Certificates
+
+Increased the default memory limit of the Reloader in {{ certificate-manager-name }} from 128 to 256 MiB, reducing the likelihood of OOM termination. When overriding only CPU or memory, the other resources' default values are preserved.
+
+### Policy Manager
+
+* Enhanced resilience to incomplete data in the local image cache. Implemented rescanning if the results of the original scan are corrupted.
+* Large vulnerability reports are split into multiple `PolicyReport` resources. Fixed the transmission of reports with multiple BDU matches to Loki and the loading of long report lists in the management console.
+
 # What's new in {{ stackland-name }} 26.3.0
 
 In {{ stackland-name }} 26.3.0, we added managed {{ AF }} clusters, scanning images for vulnerabilities, and {{ iam-name }} data backups. Expanded the {{ objstorage-name }} and {{ rest-catalog-name }} features, upgraded {{ ai-studio-name }} to _generic 2.0_.
@@ -12,7 +82,7 @@ In {{ stackland-name }} 26.3.0, we added managed {{ AF }} clusters, scanning im
 
 * Updated the [{{ rest-catalog-name }}](concepts/components/rest-catalog.md) model: now the `StacklandRestCatalog` and `StacklandRestCatalogAccessBinding` resources are used instead of `RestCatalog` and `RestCatalogPrincipal`. Use the updated manifests from our guides to create catalogs and assign permissions.
 * Updated the `TrinoCatalog` format: the `spec.type` field was deleted; for the Iceberg catalog, `spec.stacklandRestCatalog` is used instead of `spec.iceberg`. Update your {{ mtr-name }} connection manifests.
-* Now you can manage an {{ objstorage-name }} bucket's settings by declaring them in the `Bucket` resource. Changes of these settings via the S3 API are replaced by manifest values. Deleting a field from the manifest resets the setting to its default or clears it. For more information, see [Additional bucket settings](concepts/components/storage.md#bucket-settings).
+* Now you can manage an {{ objstorage-name }} bucket's settings by declaring them in the `Bucket` resource. For more information, see [Additional bucket settings](concepts/components/storage.md#bucket-settings).
 * Prior to upgrading {{ stackland-name }} to version 26.4.0 or higher, you will need to migrate the internal {{ objstorage-name }} service database (metabase) from PostgreSQL 15 to PostgreSQL 17. This requirement does not apply to custom {{ mpg-name }} clusters: updating the PostgreSQL major version is not supported for them yet. In version 26.3.0, upgrading the metabase is optional. For new {{ objstorage-name }} installations, PostgreSQL 17 is used automatically. You can learn about the preparation process and restrictions when the metabase is under maintenance in [this upgrade guide](operations/cluster/upgrade-cluster.md#storage-postgresql-upgrade).
 * When [assigning permissions](operations/iam/assign-role.md) via Kubernetes resources, e.g., `AccessBinding` or `ClusterAccessBinding`, the role is bound to the unique ID of a user or user group in {{ iam-name }}. Changing `spec.subject` does not result in transferring the role to a different user. You need to delete the permission assignment resource and create a new one. If you delete a user or user group and recreate it under the same name, the old permissions will not be restored automatically.
 * For new installations, increased the default size of each {{ iam-name }} storage disk from 10 to 100 GiB. Take this into account when planning your disk space usage.
@@ -78,7 +148,6 @@ Added verification of signatures for the platform's container images when instal
 * Added [temporary STS access keys](operations/storage/create-accesskey.md#create-sts-key) with a limited validity period and access policy.
 * Extended the [bucket settings](concepts/components/storage.md#bucket-settings), which now include a size limit, versioning, labels, ACL, S3 access policies, lifecycle rules, and object version deletion protection using Object Lock.
 * In `StorageConfig`, you can configure CPU, memory, and the service volume size. For more information, see [Configuration](concepts/components/storage.md#configuration).
-* Bucket creation, update, and deletion errors are shown as separate statuses describing the cause.
 
 ### {{ rest-catalog-name }} and {{ mtr-name }}
 
@@ -101,10 +170,6 @@ Enhanced the security of [backups](operations/clickhouse/new-copy.md) when repli
 * Extended the CPU and memory settings for DNS, {{ iam-name }}, the license server, Logging Stack, and {{ monitoring-name }}.
 * Increased availability of the management console, {{ iam-name }}, and Ingress during scheduled node maintenance.
 
-### Network
-
-Added support for an HTTP proxy to access the {{ yandex-cloud }} API when managing network load balancers. This setting allows you to work with load balancers when you can only access the API from the cluster using a proxy.
-
 ### Management console
 
 * In the management console, moved modules with a separate license to the **Modules** section, while the other platform components are available in the **Components** section.
@@ -125,15 +190,12 @@ Fixed the authorization errors when starting Workflows and calling MCP tools in 
 * In the management console, you can restore a {{ mch-name }} cluster from a backup after deleting the initial cluster.
 * The {{ mch-name }} cluster status does not show readiness until {{ CK }} start is complete.
 * When editing {{ mpg-name }} users and databases, as well as {{ mch-name }} users and roles via the management console, fields missing in the form are saved, including labels and annotations.
-* Fixed authentication via the {{ TR }} CLI.
 * Fixed the CORS errors when using {{ datalens-name }} with {{ objstorage-name }}.
 
 ### {{ objstorage-name }}
 
-* Restored the operation of signed URLs for accessing objects.
 * Fixed object filtering in a bucket in the management console.
 * You can now delete a `Bucket` resource with an invalid name if you did not create the bucket in the storage.
-* Fixed the {{ objstorage-name }} expansion errors when adding new nodes.
 
 ### Access management
 
@@ -221,8 +283,8 @@ Added a new ingress controller, Contour, to replace older `ingress-nginx`. Pleas
 
 * The `ingress-nginx` controller is no longer supported and will be fully removed in {{ stackland-name }} 27.
 * In fresh installations of {{ stackland-name }} 26.2.1, both system and custom ingresses use the new Contour-based implementation.
-* When upgrading to {{ stackland-name }} 26.2.1, existing custom ingress controllers based on the old implementation remain unchanged, while system ingress controllers migrate to Contour.
-* Users planning to upgrade to {{ stackland-name }} 27 must proactively schedule migration of their custom ingresses to Contour. For more information, see [{#T}](operations/cluster/upgrade-cluster.md).
+* When upgrading to {{ stackland-name }} 26.2.1, existing custom ingress controllers based on the old implementation remain unchanged, while system ingress controllers migrate to Contour.
+* Users planning to upgrade to {{ stackland-name }} 27 must proactively schedule migration of their custom ingresses to Contour. For details, see [{#T}](operations/cluster/upgrade-cluster.md).
 
 ## Fixed issues
 
@@ -541,7 +603,7 @@ Fixed deletion of `ProjectNamespace` and the associated folder in {{ iam-name }}
 
 # What's new in {{ stackland-name }} 26.1.0
 
-In version 26.1.0, {{ stackland-name }} enters the [General Availability](https://yandex.cloud/en/docs/overview/concepts/launch-stages) stage. We introduced new features and improvements that make the platform more user friendly and versatile.
+In version 26.1.0, {{ stackland-name }} enters the [General Availability](https://yandex.cloud/ru/docs/overview/concepts/launch-stages) stage. We introduced new features and improvements that make the platform more user friendly and versatile.
 
 ## Important updates
 

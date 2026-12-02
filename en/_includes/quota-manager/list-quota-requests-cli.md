@@ -6,6 +6,7 @@ yc quota-manager quota-request list \
 ```
 
 Where:
-* `--resource-type`: Resource type, `resource-manager.cloud`, `organization-manager.organization`, or `billing.account`.
-* `--resource-id`: ID of the resource (organization, cloud, or billing account).
-* `--limit`: Number of requests per page.
+
+* `--resource-type`: [Resource type](../../quota-manager/concepts/index.md#resources-types) that determines the scope at which quota update requests are viewed. For the cloud level, specify `resource-manager.cloud`; for the organization level, specify `organization-manager.organization`.
+* `--resource-id`: Resource (cloud or organization) ID.
+* `--limit`: Maximum number of requests in the output.

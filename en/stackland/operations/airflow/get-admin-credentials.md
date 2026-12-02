@@ -11,7 +11,20 @@ alternate:
 
 The administrator credentials are stored in a secret in the `AirflowCluster` namespace.
 
-## Finding the secret {#search}
+## Using the management console {#console}
+
+1. In the {{ stackland-name }} management console, select a project and namespace.
+1. In the left-hand menu, select **Airflow clusters**. If the item is hidden, expand **More**. Open the cluster in question.
+1. On the **General** tab, locate the **Access** section.
+1. Use the `admin` username. In the **Administrator password** field, click the show password icon.
+
+To view the password, you need [permissions to read secrets](create-cluster.md#permissions) in the cluster namespace. If the credentials are not yet available, wait until the cluster is created. If there is an access error, contact your project administrator.
+
+Use these credentials to log in to the [{{ AF }} web UI](connect-ui.md)
+
+## Using the CLI {#cli}
+
+### Finding the secret {#search}
 
 To find the secret with the credentials for the cluster in question:
 
@@ -32,7 +45,7 @@ To find the secret with the credentials for the cluster in question:
 
 1. Use the secret name with the `-admin` suffix instead of `<secret_name>` in the following commands.
 
-## Getting a username {#get-username}
+### Getting a username {#get-username}
 
 ```bash
 kubectl get secret <secret_name> \
@@ -42,7 +55,7 @@ kubectl get secret <secret_name> \
 
 The default username is `admin`.
 
-## Getting a password {#get-password}
+### Getting a password {#get-password}
 
 ```bash
 kubectl get secret <secret_name> \
@@ -62,7 +75,7 @@ To change the admin's password, edit the `password` key in its secret. The opera
 
 {% note warning %}
 
-In the current distribution, a new password of an existing user may not apply automatically. The `Ready` state does not confirm the password change. You need to log in using the new value. If you failed to log in, follow [this guide on regaining access](troubleshooting.md#admin-password).
+After you change the password, wait for the account to be set up, then perform a test login with the new password. If you failed to log in, follow [this guide on regaining access](troubleshooting.md#admin-password).
 
 {% endnote %}
 
