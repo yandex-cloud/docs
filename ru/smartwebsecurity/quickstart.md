@@ -6,11 +6,11 @@ alternate:
 ---
 # Как начать работать с {{ sws-full-name }}
 
-{{ sws-name }} защищает веб-приложения от DDoS-атак, ботов и эксплуатации уязвимостей. Основной элемент защиты — профиль безопасности с правилами проверки входящего трафика. Его можно подключить к [L7-балансировщику](*l7-balancer), [API-шлюзу](*api-gateway) или [домену](*domain).
+{{ sws-name }} защищает веб-приложения от DDoS-атак, ботов и эксплуатации уязвимостей. Основной элемент защиты — профиль безопасности с правилами проверки входящего трафика. Его можно подключить к [домену](*domain), [L7-балансировщику](*l7-balancer) или [API-шлюзу](*api-gateway).
 
-В профиле безопасности Smart Protection выявляет DDoS-атаки и ботов, а капча {{ captcha-name }} помогает отличить человека от бота. Дополнительно к профилю безопасности подключают профили Cloud WAF для защиты от эксплуатации уязвимостей и Advanced Rate Limiter (ARL) для ограничения количества запросов за заданный период.
+В профиле безопасности есть правила Smart Protection, которые выявляют DDoS-атаки, и капча {{ captcha-name }} для выявления ботов. Дополнительно к профилю безопасности подключают профили Cloud WAF для защиты от эксплуатации уязвимостей и Advanced Rate Limiter (ARL) для ограничения количества запросов за заданный период.
 
-Для защиты крупных и бизнес-критичных приложений дополнительно доступен SolidWall WAF. Его правила настраивают и сопровождают аналитики сервиса. Чтобы настроить только SolidWall WAF, перейдите к руководству [{#T}](tutorials/solidwall-waf.md).
+Для защиты крупных и бизнес-критичных приложений доступен SolidWall WAF. Его правила настраивают и сопровождают аналитики сервиса. Чтобы настроить только SolidWall WAF, перейдите к руководству [{#T}](tutorials/solidwall-waf.md).
 
 ## Порядок настройки {#steps}
 
@@ -39,15 +39,9 @@ alternate:
 
 ## Создайте и настройте защищаемый ресурс {#resource-create}
 
+{% include [domain-connection-recommendation](../_includes/smartwebsecurity/domain-connection-recommendation.md) %}
+
 {% list tabs group=resources %}
-
-- L7-балансировщик {#balancer}
-
-  {{ alb-name }} равномерно распределяет входящий трафик между узлами, что позволяет избежать перегрузки и повысить отказоустойчивость. Если у вас еще не настроен L7-балансировщик, вы можете развернуть [тестовую инфраструктуру](tutorials/balancer-with-sws-profile/index.md).
-
-- API-шлюз {#api-gateway}
-
-  API-шлюз — единая точка входа для API различных сервисов, которая позволяет управлять запросами, маршрутизацией, аутентификацией и так далее. Если у вас еще не настроен API-шлюз, вы можете развернуть шлюз с [тестовой спецификацией](../api-gateway/tutorials/api-gw-sws-integration.md).
 
 - Домен {#domain}
 
@@ -62,7 +56,7 @@ alternate:
 
   Для подключения домена понадобятся:
 
-    * Адрес домена, на котором работает веб-приложение. У вас должен быть доступ к кабинету управления доменом, чтобы изменить А-запись.
+    * Адрес домена, на котором работает веб-приложение. У вас должен быть доступ к кабинету управления доменом, чтобы изменить A-запись.
     * IP-адрес сервера, порт и протокол, на котором работает веб-приложение.
     * Для HTTPS — действующий TLS-сертификат для этого домена и соответствующий ему приватный ключ в формате [PEM](https://en.wikipedia.org/wiki/Privacy-Enhanced_Mail). Поддерживаются сертификаты с ключами RSA-2048 и RSA-4096.
 
@@ -103,7 +97,7 @@ alternate:
     1. Перейдите на вкладку **{{ ui-key.yacloud.smart-web-security.label_domain-protection-domains }}** и нажмите **{{ ui-key.yacloud.smart-web-security.ProxyServer.Domains.createDomain_49MGX }}**.
     1. Введите адрес домена, на котором находится ваше веб-приложение, например, `example.com`.
     1. Нажмите **{{ ui-key.yacloud.common.continue }}**.
-    1. Выберите тип соединения, которое используется в вашем приложении. Рекомендуем выбрать защищенный протокол **{{ ui-key.yacloud.smart-web-security.DomainForm.ConnectionSection.https_qWPJb }}**.
+    1. Выберите тип соединения, которое используется в вашем приложении. Рекомендуем выбрать защищенный протокол `{{ ui-key.yacloud.smart-web-security.DomainForm.ConnectionSection.https_qWPJb }}`.
     1. Если вы используете сервис [{{ certificate-manager-name }}](../certificate-manager/) и добавляли в него сертификат вашего домена, выберите его из списка.
     1. Если вы не используете {{ certificate-manager-name }}, нажмите **{{ ui-key.yacloud.common.create }}** → **{{ ui-key.yacloud.certificate-manager.CertificateField.userCertificate_bChXn }}**.
 
@@ -139,6 +133,14 @@ alternate:
     {% include [validate-resource-stats](../_includes/smartwebsecurity/validate-resource-stats.md) %}
 
   {% endlist %}
+
+- L7-балансировщик {#balancer}
+
+  {{ alb-name }} равномерно распределяет входящий трафик между узлами, что позволяет избежать перегрузки и повысить отказоустойчивость. Если у вас еще не настроен L7-балансировщик, вы можете развернуть [тестовую инфраструктуру](tutorials/balancer-with-sws-profile/index.md).
+
+- API-шлюз {#api-gateway}
+
+  API-шлюз — единая точка входа для API различных сервисов, которая позволяет управлять запросами, маршрутизацией, аутентификацией и так далее. Если у вас еще не настроен API-шлюз, вы можете развернуть шлюз с [тестовой спецификацией](../api-gateway/tutorials/api-gw-sws-integration.md).
 
 {% endlist %}
 
@@ -199,6 +201,12 @@ alternate:
 
 {% list tabs %}
 
+- Домен {#domain}
+
+  Чтобы подключить домен:
+
+  {% include [domain-connect](../_includes/smartwebsecurity/security-profile-domain-connect.md) %}
+
 - L7-балансировщик {#balancer}
 
   Если балансировщик управляется [Ingress-контроллером](../application-load-balancer/tools/k8s-ingress-controller/index.md) {{ alb-name }}, используйте [аннотацию ресурса Ingress](../application-load-balancer/k8s-ref/ingress.md#annot-security-profile-id).
@@ -212,12 +220,6 @@ alternate:
   Чтобы подключить API-шлюз:
 
   {% include [api-gateway-connect](../_includes/smartwebsecurity/security-profile-api-gateway-connect.md) %}
-
-- Домен {#domain}
-
-  Чтобы подключить домен:
-
-  {% include [domain-connect](../_includes/smartwebsecurity/security-profile-domain-connect.md) %}
 
 {% endlist %}
 
@@ -350,7 +352,7 @@ ARL позволяет устанавливать лимиты на количе
   1. Введите имя правила, например `arl-rule-1`.
   1. В поле **{{ ui-key.yacloud.smartcaptcha.field_security-rule_priority }}** задайте приоритет выполнения правила в рамках профиля ARL, например `1000`.
   1. (Опционально) Чтобы протестировать правило ARL, включите режим **{{ ui-key.yacloud.smart-web-security.overview.column_dry-run-rule }} (Dry run)**. В этом режиме запросы блокироваться не будут.
-  1. В блоке **{{ ui-key.yacloud.smart-web-security.waf.title_exclusion-rule-condition-section }}** выберите `Весь трафик` или `При условии`.
+  1. В блоке **{{ ui-key.yacloud.smart-web-security.waf.title_exclusion-rule-condition-section }}** выберите `{{ ui-key.yacloud.component.condition-column.condition_full-trafic }}` или `При условии`.
   1. Чтобы задать [условия на трафик](concepts/conditions.md), в списке **Условия** выберите один или несколько пунктов:
 
       {% include [traffic-conditions-list](../_includes/smartwebsecurity/traffic-conditions-list.md) %}

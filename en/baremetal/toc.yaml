@@ -702,10 +702,16 @@ items:
                         href: cli-ref/v2/private-subnet/get.md
                       - name: list
                         href: cli-ref/v2/private-subnet/list.md
+                      - name: list-access-bindings
+                        href: cli-ref/v2/private-subnet/list-access-bindings.md
                       - name: list-operations
                         href: cli-ref/v2/private-subnet/list-operations.md
+                      - name: set-access-bindings
+                        href: cli-ref/v2/private-subnet/set-access-bindings.md
                       - name: update
                         href: cli-ref/v2/private-subnet/update.md
+                      - name: update-access-bindings
+                        href: cli-ref/v2/private-subnet/update-access-bindings.md
                   - name: public-prefix-pool
                     items:
                       - name: Overview
@@ -784,10 +790,16 @@ items:
                         href: cli-ref/v2/vrf/get.md
                       - name: list
                         href: cli-ref/v2/vrf/list.md
+                      - name: list-access-bindings
+                        href: cli-ref/v2/vrf/list-access-bindings.md
                       - name: list-operations
                         href: cli-ref/v2/vrf/list-operations.md
+                      - name: set-access-bindings
+                        href: cli-ref/v2/vrf/set-access-bindings.md
                       - name: update
                         href: cli-ref/v2/vrf/update.md
+                      - name: update-access-bindings
+                        href: cli-ref/v2/vrf/update-access-bindings.md
                   - name: zone
                     items:
                       - name: Overview

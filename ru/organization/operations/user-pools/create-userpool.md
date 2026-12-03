@@ -28,7 +28,7 @@ alternate:
      1. Нажмите **{{ ui-key.yacloud.component.label-set.button_add-label }}**.
      1. Введите метку в формате `ключ: значение`.
      1. Нажмите **Enter**.
-  1. (Опционально) В поле **{{ ui-key.yacloud_org.form.userpool.caption.settings-data }}** выберите пользовательские настройки, доступные для изменения на портале [Мой аккаунт](../../concepts/my-account.md). По умолчанию разрешено управление паролем.
+  1. (Опционально) В поле **{{ ui-key.yacloud_org.form.userpool.caption.settings-data }}** выберите пользовательские настройки, доступные для изменения на портале [Мой аккаунт](../../concepts/my-account.md). По умолчанию разрешено управление паролем. От этих настроек зависит, какие данные пользователи смогут изменять самостоятельно, например [аватар](../manage-account.md#edit-avatar). Администратор может [загрузить аватар за пользователя](edit-user.md#user-avatar) независимо от настроек пула.
   1. В поле **{{ ui-key.yacloud_org.form.userpool.caption.session-lifetime }}** задайте период времени, в течение которого будут действительны [сессии](../../concepts/sessions.md) пользователя и не будет требоваться повторная аутентификация в {{ org-full-name }}.
   1. Нажмите кнопку **{{ ui-key.yacloud_org.form.userpool.create.action.create }}**.
 

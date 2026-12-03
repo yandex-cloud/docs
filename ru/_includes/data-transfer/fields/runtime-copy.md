@@ -1,1 +1,1 @@
-**{{ ui-key.yc-data-transfer.data-transfer.console.form.transfer.console.form.transfer.Transfer.snapshot_runtime.title }}** — тип [среды выполнения](../../../data-transfer/concepts/index.md#transfer-runtime) для копирования.
+**{{ ui-key.yc-data-transfer.data-transfer.console.form.transfer.console.form.transfer.Transfer.snapshot_runtime.title }}** — тип [среды выполнения](../../../data-transfer/concepts/index.md#runtime) для репликации. для копирования.

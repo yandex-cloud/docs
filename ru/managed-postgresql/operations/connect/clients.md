@@ -16,6 +16,8 @@ alternate:
 * `/home/<домашняя_директория>/.postgresql/` для Ubuntu;
 * `$HOME\AppData\Roaming\postgresql` для Windows.
 
+Примеры подключения без SSL работают, только если [режим TLS](../../concepts/settings-list.md#setting-client-tls-mode) и способ подключения допускают соединения без TLS. Для новых кластеров по умолчанию требуется TLS.
+
 При необходимости перед подключением [настройте группы безопасности](index.md#configuring-security-groups) кластера.
 
 ## Инструменты командной строки {#command-line-tools}

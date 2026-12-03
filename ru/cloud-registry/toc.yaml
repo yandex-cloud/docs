@@ -639,6 +639,14 @@ items:
                 href: api-ref/grpc/Migration/startFolder.md
               - name: GetCloudMigrationStatusDashboard
                 href: api-ref/grpc/Migration/getCloudMigrationStatusDashboard.md
+              - name: GetFolderMigrationStatusDashboard
+                href: api-ref/grpc/Migration/getFolderMigrationStatusDashboard.md
+              - name: ToggleRegistryRedirects
+                href: api-ref/grpc/Migration/toggleRegistryRedirects.md
+              - name: ToggleFolderRedirects
+                href: api-ref/grpc/Migration/toggleFolderRedirects.md
+              - name: ToggleCloudRedirects
+                href: api-ref/grpc/Migration/toggleCloudRedirects.md
           - name: Operation
             items:
               - name: Overview

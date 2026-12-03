@@ -38,6 +38,8 @@ Syntax:
 
 - [yc serverless trigger v2 update timer](timer.md) — Update timer trigger
 
+- [yc serverless trigger v2 update vk](vk.md) — Update VK community trigger
+
 - [yc serverless trigger v2 update yandex-forms](yandex-forms.md) — Update Yandex Forms trigger
 
 - [yc serverless trigger v2 update yandex-messenger](yandex-messenger.md) — Update Yandex Messenger trigger

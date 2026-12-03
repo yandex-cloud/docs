@@ -733,9 +733,6 @@ items:
                   - name: iam_oauth_client
                     href: data-sources/iam_oauth_client.md
                     title: ''
-                  - name: iam_policy
-                    href: data-sources/iam_policy.md
-                    title: ''
                   - name: iam_role
                     href: data-sources/iam_role.md
                     title: ''
@@ -1743,6 +1740,15 @@ items:
                     title: ''
                   - name: sws_waf_profile
                     href: resources/sws_waf_profile.md
+                    title: ''
+                title: ''
+            title: ''
+          - name: Unknown
+            items:
+              - name: Data Sources
+                items:
+                  - name: iam_policy
+                    href: data-sources/iam_policy.md
                     title: ''
                 title: ''
             title: ''

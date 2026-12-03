@@ -12,7 +12,8 @@ Starts migration for all registries in the specified folder.
 
 ```json
 {
-  "folder_id": "string"
+  "folder_id": "string",
+  "disable_redirects": "bool"
 }
 ```
 
@@ -25,6 +26,10 @@ Request for starting migration for all registries in the specified folder.
 Required field. ID of the folder.
 
 The maximum string length in characters is 50. ||
+|| disable_redirects | **bool**
+
+Whether to disable redirects for registries.
+Default value: false. ||
 |#
 
 ## operation.Operation {#yandex.cloud.operation.Operation}

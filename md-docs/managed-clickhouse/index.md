@@ -506,6 +506,50 @@ Managed Service for ClickHouse<sup>®</sup> позволяет: <ul><li>Созд
 
  - [list](cli-ref/v0/version/list.md)
 
+### v1
+
+ - [Overview](cli-ref/v1/index.md)
+
+#### extension
+
+ - [Overview](cli-ref/v1/extension/index.md)
+
+ - [get](cli-ref/v1/extension/get.md)
+
+ - [list](cli-ref/v1/extension/list.md)
+
+#### maintenance
+
+ - [Overview](cli-ref/v1/maintenance/index.md)
+
+##### change-freeze
+
+ - [Overview](cli-ref/v1/maintenance/change-freeze/index.md)
+
+ - [create](cli-ref/v1/maintenance/change-freeze/create.md)
+
+ - [get](cli-ref/v1/maintenance/change-freeze/get.md)
+
+ - [get-limits](cli-ref/v1/maintenance/change-freeze/get-limits.md)
+
+ - [list](cli-ref/v1/maintenance/change-freeze/list.md)
+
+ - [terminate](cli-ref/v1/maintenance/change-freeze/terminate.md)
+
+#### resource-preset
+
+ - [Overview](cli-ref/v1/resource-preset/index.md)
+
+ - [get](cli-ref/v1/resource-preset/get.md)
+
+ - [list](cli-ref/v1/resource-preset/list.md)
+
+#### version
+
+ - [Overview](cli-ref/v1/version/index.md)
+
+ - [list](cli-ref/v1/version/list.md)
+
 ### backup
 
  - [Overview](cli-ref/backup/index.md)

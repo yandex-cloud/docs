@@ -8,6 +8,57 @@ alternate:
     title: Markdown version
 ---
 
+## 0.259.0 (December 3, 2026)
+
+##### BUG FIXES:
+* redis: fix "no changes detected" error in yandex_mdb_redis_cluster_v2 when notify_keyspace_events = "" is added to or removed from an existing cluster, and detect out-of-band resets of notify_keyspace_events
+* mdb_greenplum: prevent persistent resource group diffs for omitted settings populated by API defaults in yandex_mdb_greenplum_resource_group
+
+##### ENHANCEMENTS:
+* triggers: add `source.iot_broker_message.mqtt_topic` to `yandex_serverless_triggers` resource
+* triggers: add `source.iot_broker_message.mqtt_topic` to `yandex_serverless_triggers` data source
+* triggers: add `source.iot_message` to `yandex_serverless_triggers` resource
+* triggers: add `source.iot_message.mqtt_topic` to `yandex_serverless_triggers` data source
+* triggers: add `source.iot_broker_message` to `yandex_serverless_triggers` data source
+* triggers: add `source.iot_broker_message.batch_settings` to `yandex_serverless_triggers` resource
+* triggers: add `source.iot_message.device_id` to `yandex_serverless_triggers` data source
+* triggers: add `source.iot_message.device_id` to `yandex_serverless_triggers` resource
+* triggers: add `source.iot_broker_message.batch_settings` to `yandex_serverless_triggers` data source
+* triggers: add `source.iot_message.batch_settings` to `yandex_serverless_triggers` resource
+* triggers: add `source.vk_messenger.bot_token` to `yandex_serverless_triggers` resource
+* triggers: add `source.iot_message.batch_settings.cutoff` to `yandex_serverless_triggers` resource
+* triggers: add `source.iot_broker_message.batch_settings.max_count` to `yandex_serverless_triggers` resource
+* triggers: add `source.vk_messenger.bot_token` to `yandex_serverless_triggers` data source
+* triggers: add `source.iot_message.batch_settings.max_count` to `yandex_serverless_triggers` resource
+* triggers: add `source.iot_message.batch_settings` to `yandex_serverless_triggers` data source
+* triggers: add `source.iot_message.batch_settings.max_count` to `yandex_serverless_triggers` data source
+* triggers: add `source.vk_messenger` to `yandex_serverless_triggers` resource
+* triggers: add `source.iot_message.mqtt_topic` to `yandex_serverless_triggers` resource
+* triggers: add `source.iot_broker_message.batch_settings.max_bytes` to `yandex_serverless_triggers` resource
+* triggers: add `source.vk_messenger.events` to `yandex_serverless_triggers` resource
+* triggers: add `source.vk_messenger` to `yandex_serverless_triggers` data source
+* triggers: add `source.iot_broker_message` to `yandex_serverless_triggers` resource
+* triggers: add `source.iot_broker_message.broker_id` to `yandex_serverless_triggers` resource
+* triggers: add `source.iot_broker_message.batch_settings.cutoff` to `yandex_serverless_triggers` data source
+* triggers: add `source.iot_message.registry_id` to `yandex_serverless_triggers` data source
+* triggers: add `source.iot_message.batch_settings.max_bytes` to `yandex_serverless_triggers` resource
+* triggers: add `source.iot_message.registry_id` to `yandex_serverless_triggers` resource
+* triggers: add `source.iot_broker_message.batch_settings.max_count` to `yandex_serverless_triggers` data source
+* triggers: add `source.iot_broker_message.batch_settings.max_bytes` to `yandex_serverless_triggers` data source
+* triggers: add `source.iot_message.batch_settings.cutoff` to `yandex_serverless_triggers` data source
+* triggers: add `source.iot_message.batch_settings.max_bytes` to `yandex_serverless_triggers` data source
+* triggers: add `source.vk_messenger.events` to `yandex_serverless_triggers` data source
+* triggers: add `source.iot_message` to `yandex_serverless_triggers` data source
+* triggers: add `source.iot_broker_message.broker_id` to `yandex_serverless_triggers` data source
+* triggers: add `source.iot_broker_message.batch_settings.cutoff` to `yandex_serverless_triggers` resource
+* provider: moved service configuration and resource tests into the packages maintained by each service team. Existing Terraform configurations remain compatible.
+
+##### WARNING:
+* mdb_greenplum: remove `logging.log_group_id` from the `yandex_mdb_greenplum_cluster` and `yandex_mdb_greenplum_cluster_v2` resources and data sources. Remove this attribute from existing configurations and use `logging.folder_id` to select the destination folder for logs
+* serverless: remove IoT Core trigger sources, which are no longer supported: the `iot` block from the `yandex_function_trigger` resource and data source, and the `source.iot_message` and `source.iot_broker_message` attributes from the `yandex_serverless_triggers` resource and data source. Remove these blocks and attributes from existing configurations
+
+
+
 ## 0.258.0 (December 2, 2026)
 
 ##### FEATURES:

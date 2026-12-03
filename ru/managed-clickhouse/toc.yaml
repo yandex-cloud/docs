@@ -518,6 +518,50 @@ items:
                 href: cli-ref/v0/version/index.md
               - name: list
                 href: cli-ref/v0/version/list.md
+      - name: v1
+        items:
+          - name: Overview
+            href: cli-ref/v1/index.md
+          - name: extension
+            items:
+              - name: Overview
+                href: cli-ref/v1/extension/index.md
+              - name: get
+                href: cli-ref/v1/extension/get.md
+              - name: list
+                href: cli-ref/v1/extension/list.md
+          - name: maintenance
+            items:
+              - name: Overview
+                href: cli-ref/v1/maintenance/index.md
+              - name: change-freeze
+                items:
+                  - name: Overview
+                    href: cli-ref/v1/maintenance/change-freeze/index.md
+                  - name: create
+                    href: cli-ref/v1/maintenance/change-freeze/create.md
+                  - name: get
+                    href: cli-ref/v1/maintenance/change-freeze/get.md
+                  - name: get-limits
+                    href: cli-ref/v1/maintenance/change-freeze/get-limits.md
+                  - name: list
+                    href: cli-ref/v1/maintenance/change-freeze/list.md
+                  - name: terminate
+                    href: cli-ref/v1/maintenance/change-freeze/terminate.md
+          - name: resource-preset
+            items:
+              - name: Overview
+                href: cli-ref/v1/resource-preset/index.md
+              - name: get
+                href: cli-ref/v1/resource-preset/get.md
+              - name: list
+                href: cli-ref/v1/resource-preset/list.md
+          - name: version
+            items:
+              - name: Overview
+                href: cli-ref/v1/version/index.md
+              - name: list
+                href: cli-ref/v1/version/list.md
       - name: backup
         items:
           - name: Overview

@@ -20,9 +20,15 @@ Syntax:
 
 - [yc baremetal v2 private-subnet list](list.md) — Retrieves the list of PrivateSubnet resources in the specified folder.
 
+- [yc baremetal v2 private-subnet list-access-bindings](list-access-bindings.md) — Lists access bindings for the specified private subnet.
+
 - [yc baremetal v2 private-subnet list-operations](list-operations.md) — Lists operations for the specified private subnet.
 
+- [yc baremetal v2 private-subnet set-access-bindings](set-access-bindings.md) — Sets access bindings for the specified private subnet.
+
 - [yc baremetal v2 private-subnet update](update.md) — Updates the specified private subnet.
+
+- [yc baremetal v2 private-subnet update-access-bindings](update-access-bindings.md) — Updates access bindings for the specified private subnet.
 
 #### Global Flags
 

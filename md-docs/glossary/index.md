@@ -114,7 +114,7 @@
 * [Введение в WAF (Web Application Firewall)](waf.md)
 * [HTTP и HTTPS: в чем разница и зачем нужен SSL-сертификат](ssl-certificate.md)
 * [Обзор IPsec: принципы и применение в сетевой безопасности](ipsec.md)
-* [Что такое DDoS-атаки и как от них защититься](ddos.md)
+* [Что такое DDoS-атака](ddos.md)
 * [JSON Web Token (JWT)](jwt.md)
 * [Proof Key for Code Exchange (PKCE)](pkce.md)
 * [Технология единого входа (SSO)](sso.md)

@@ -1096,9 +1096,15 @@
 
  - [list](cli-ref/baremetal/cli-ref/v2/private-subnet/list.md)
 
+ - [list-access-bindings](cli-ref/baremetal/cli-ref/v2/private-subnet/list-access-bindings.md)
+
  - [list-operations](cli-ref/baremetal/cli-ref/v2/private-subnet/list-operations.md)
 
+ - [set-access-bindings](cli-ref/baremetal/cli-ref/v2/private-subnet/set-access-bindings.md)
+
  - [update](cli-ref/baremetal/cli-ref/v2/private-subnet/update.md)
+
+ - [update-access-bindings](cli-ref/baremetal/cli-ref/v2/private-subnet/update-access-bindings.md)
 
 ##### public-prefix-pool
 
@@ -1178,9 +1184,15 @@
 
  - [list](cli-ref/baremetal/cli-ref/v2/vrf/list.md)
 
+ - [list-access-bindings](cli-ref/baremetal/cli-ref/v2/vrf/list-access-bindings.md)
+
  - [list-operations](cli-ref/baremetal/cli-ref/v2/vrf/list-operations.md)
 
+ - [set-access-bindings](cli-ref/baremetal/cli-ref/v2/vrf/set-access-bindings.md)
+
  - [update](cli-ref/baremetal/cli-ref/v2/vrf/update.md)
+
+ - [update-access-bindings](cli-ref/baremetal/cli-ref/v2/vrf/update-access-bindings.md)
 
 ##### zone
 
@@ -6121,6 +6133,50 @@
  - [Overview](cli-ref/managed-clickhouse/cli-ref/v0/version/index.md)
 
  - [list](cli-ref/managed-clickhouse/cli-ref/v0/version/list.md)
+
+#### v1
+
+ - [Overview](cli-ref/managed-clickhouse/cli-ref/v1/index.md)
+
+##### extension
+
+ - [Overview](cli-ref/managed-clickhouse/cli-ref/v1/extension/index.md)
+
+ - [get](cli-ref/managed-clickhouse/cli-ref/v1/extension/get.md)
+
+ - [list](cli-ref/managed-clickhouse/cli-ref/v1/extension/list.md)
+
+##### maintenance
+
+ - [Overview](cli-ref/managed-clickhouse/cli-ref/v1/maintenance/index.md)
+
+###### change-freeze
+
+ - [Overview](cli-ref/managed-clickhouse/cli-ref/v1/maintenance/change-freeze/index.md)
+
+ - [create](cli-ref/managed-clickhouse/cli-ref/v1/maintenance/change-freeze/create.md)
+
+ - [get](cli-ref/managed-clickhouse/cli-ref/v1/maintenance/change-freeze/get.md)
+
+ - [get-limits](cli-ref/managed-clickhouse/cli-ref/v1/maintenance/change-freeze/get-limits.md)
+
+ - [list](cli-ref/managed-clickhouse/cli-ref/v1/maintenance/change-freeze/list.md)
+
+ - [terminate](cli-ref/managed-clickhouse/cli-ref/v1/maintenance/change-freeze/terminate.md)
+
+##### resource-preset
+
+ - [Overview](cli-ref/managed-clickhouse/cli-ref/v1/resource-preset/index.md)
+
+ - [get](cli-ref/managed-clickhouse/cli-ref/v1/resource-preset/get.md)
+
+ - [list](cli-ref/managed-clickhouse/cli-ref/v1/resource-preset/list.md)
+
+##### version
+
+ - [Overview](cli-ref/managed-clickhouse/cli-ref/v1/version/index.md)
+
+ - [list](cli-ref/managed-clickhouse/cli-ref/v1/version/list.md)
 
 #### backup
 
@@ -11170,38 +11226,6 @@
 
  - [update](cli-ref/serverless/cli-ref/v0/mcp-gateway/update.md)
 
-##### mdbproxy
-
- - [Overview](cli-ref/serverless/cli-ref/v0/mdbproxy/index.md)
-
- - [add-labels](cli-ref/serverless/cli-ref/v0/mdbproxy/add-labels.md)
-
-###### create
-
- - [Overview](cli-ref/serverless/cli-ref/v0/mdbproxy/create/index.md)
-
- - [clickhouse](cli-ref/serverless/cli-ref/v0/mdbproxy/create/clickhouse.md)
-
- - [postgresql](cli-ref/serverless/cli-ref/v0/mdbproxy/create/postgresql.md)
-
- - [delete](cli-ref/serverless/cli-ref/v0/mdbproxy/delete.md)
-
- - [get](cli-ref/serverless/cli-ref/v0/mdbproxy/get.md)
-
- - [list](cli-ref/serverless/cli-ref/v0/mdbproxy/list.md)
-
- - [list-operations](cli-ref/serverless/cli-ref/v0/mdbproxy/list-operations.md)
-
- - [remove-labels](cli-ref/serverless/cli-ref/v0/mdbproxy/remove-labels.md)
-
-###### update
-
- - [Overview](cli-ref/serverless/cli-ref/v0/mdbproxy/update/index.md)
-
- - [clickhouse](cli-ref/serverless/cli-ref/v0/mdbproxy/update/clickhouse.md)
-
- - [postgresql](cli-ref/serverless/cli-ref/v0/mdbproxy/update/postgresql.md)
-
 ##### network
 
  - [Overview](cli-ref/serverless/cli-ref/v0/network/index.md)
@@ -11318,6 +11342,8 @@
 
  - [timer](cli-ref/serverless/cli-ref/v0/trigger/v2/create/timer.md)
 
+ - [vk](cli-ref/serverless/cli-ref/v0/trigger/v2/create/vk.md)
+
  - [yandex-forms](cli-ref/serverless/cli-ref/v0/trigger/v2/create/yandex-forms.md)
 
  - [yandex-messenger](cli-ref/serverless/cli-ref/v0/trigger/v2/create/yandex-messenger.md)
@@ -11369,6 +11395,8 @@
  - [telegram](cli-ref/serverless/cli-ref/v0/trigger/v2/update/telegram.md)
 
  - [timer](cli-ref/serverless/cli-ref/v0/trigger/v2/update/timer.md)
+
+ - [vk](cli-ref/serverless/cli-ref/v0/trigger/v2/update/vk.md)
 
  - [yandex-forms](cli-ref/serverless/cli-ref/v0/trigger/v2/update/yandex-forms.md)
 
@@ -11772,38 +11800,6 @@
 
  - [update](cli-ref/serverless/cli-ref/mcp-gateway/update.md)
 
-#### mdbproxy
-
- - [Overview](cli-ref/serverless/cli-ref/mdbproxy/index.md)
-
- - [add-labels](cli-ref/serverless/cli-ref/mdbproxy/add-labels.md)
-
-##### create
-
- - [Overview](cli-ref/serverless/cli-ref/mdbproxy/create/index.md)
-
- - [clickhouse](cli-ref/serverless/cli-ref/mdbproxy/create/clickhouse.md)
-
- - [postgresql](cli-ref/serverless/cli-ref/mdbproxy/create/postgresql.md)
-
- - [delete](cli-ref/serverless/cli-ref/mdbproxy/delete.md)
-
- - [get](cli-ref/serverless/cli-ref/mdbproxy/get.md)
-
- - [list](cli-ref/serverless/cli-ref/mdbproxy/list.md)
-
- - [list-operations](cli-ref/serverless/cli-ref/mdbproxy/list-operations.md)
-
- - [remove-labels](cli-ref/serverless/cli-ref/mdbproxy/remove-labels.md)
-
-##### update
-
- - [Overview](cli-ref/serverless/cli-ref/mdbproxy/update/index.md)
-
- - [clickhouse](cli-ref/serverless/cli-ref/mdbproxy/update/clickhouse.md)
-
- - [postgresql](cli-ref/serverless/cli-ref/mdbproxy/update/postgresql.md)
-
 #### network
 
  - [Overview](cli-ref/serverless/cli-ref/network/index.md)
@@ -11920,6 +11916,8 @@
 
  - [timer](cli-ref/serverless/cli-ref/trigger/v2/create/timer.md)
 
+ - [vk](cli-ref/serverless/cli-ref/trigger/v2/create/vk.md)
+
  - [yandex-forms](cli-ref/serverless/cli-ref/trigger/v2/create/yandex-forms.md)
 
  - [yandex-messenger](cli-ref/serverless/cli-ref/trigger/v2/create/yandex-messenger.md)
@@ -11971,6 +11969,8 @@
  - [telegram](cli-ref/serverless/cli-ref/trigger/v2/update/telegram.md)
 
  - [timer](cli-ref/serverless/cli-ref/trigger/v2/update/timer.md)
+
+ - [vk](cli-ref/serverless/cli-ref/trigger/v2/update/vk.md)
 
  - [yandex-forms](cli-ref/serverless/cli-ref/trigger/v2/update/yandex-forms.md)
 

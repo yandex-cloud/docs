@@ -23,6 +23,8 @@ alternate:
 
 По умолчанию {{ mpg-name }} выставляет максимально возможное количество подключений к каждому хосту кластера {{ PG }}. Этот максимум не может быть больше значения настройки [Max connections](../concepts/settings-list.md#setting-max-connections).
 
+Для новых кластеров по умолчанию требуется TLS для клиентских подключений, в том числе из облачной сети. Подробнее о режимах подключения в описании настройки [Client TLS mode](../concepts/settings-list.md#setting-client-tls-mode).
+
 {% include [note-pg-user-connections.md](../../_includes/mdb/note-pg-user-connections.md) %}
 
 

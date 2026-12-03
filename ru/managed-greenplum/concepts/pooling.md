@@ -39,6 +39,34 @@ Odyssey поддерживает два режима управления сое
 
 Режим работы менеджера подключений можно [изменить](../operations/update.md#change-additional-settings) после создания кластера.
 
+## Очистка соединений при возврате в пул {#pool-discard}
+
+Настройка `pool_discard` управляет очисткой серверного соединения менеджером подключений при возврате соединения в пул. Настройка задается на уровне кластера и принимает булевы значения:
+
+* `true` — менеджер подключений выполняет запросы очистки перед повторным использованием соединения.
+* `false` — менеджер подключений не выполняет запросы очистки при возврате соединения в пул.
+
+При `pool_discard=true` менеджер подключений выполняет следующие SQL-команды:
+
+```sql
+CLOSE ALL;
+SET SESSION AUTHORIZATION DEFAULT;
+RESET ALL;
+DEALLOCATE ALL;
+UNLISTEN *;
+SELECT pg_advisory_unlock_all();
+DISCARD PLANS;
+DISCARD SEQUENCES;
+DISCARD TEMP;
+```
+
+Настройкой можно управлять при [создании](../operations/cluster-create.md) и [изменении](../operations/update.md#change-additional-settings) кластера:
+
+* Через CLI — параметром `--connection-pooling-discard`.
+* Через {{ TF }} — параметром `pool_discard` в блоке `pooler_config` ресурса `yandex_mdb_greenplum_cluster`.
+* Через REST API — полем `configSpec.pool.poolDiscard`.
+* Через gRPC API — полем `config_spec.pool.pool_discard`.
+
 ## Особенности Odyssey {#features}
 
 Интеграция {{ mgp-name }} с менеджером подключений Odyssey имеет ряд преимуществ, например по сравнению с менеджером подключений [PgBouncer]({{ gp.docs.broadcom }}/7/greenplum-database/admin_guide-access_db-topics-pgbouncer.html):

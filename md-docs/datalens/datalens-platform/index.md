@@ -16,6 +16,8 @@
 
  - [Создание пространства имен](operations/rest-catalog/create-namespace.md)
 
+ - [Загрузка файла](operations/rest-catalog/load-csv.md)
+
  - [Управление REST-каталогом](operations/rest-catalog/work-with-rest-catalog.md)
 
 ## Поставки данных

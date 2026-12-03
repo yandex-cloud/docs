@@ -46,15 +46,11 @@ alternate:
       yc iam service-account create --help
       ```
 
-  1. Создайте сервисный аккаунт с именем `my-robot`:
+  1. Создайте сервисный аккаунт с [именем](*name) `my-robot`:
 
       ```bash
       yc iam service-account create --name my-robot
       ```
-
-      Требования к формату имени:
-
-      {% include [name-format](../../../_includes/name-format.md) %}
 
 - {{ TF }} {#tf}
 
@@ -157,6 +153,18 @@ alternate:
 
 {% list tabs group=instructions %}
 
+- Консоль управления {#console}
+
+  1. В [консоли управления]({{ link-console-main }}) на панели сверху нажмите ![image](../../../_assets/console-icons/layout-side-content-left.svg) или ![image](../../../_assets/console-icons/chevron-down.svg) и выберите каталог, в котором хотите создать сервисный аккаунт.
+  1. [Перейдите]({{ link-console-main }}/link/iam) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_iam }}**.
+  1. На панели слева выберите ![FaceRobot](../../../_assets/console-icons/face-robot.svg) **{{ ui-key.yacloud.iam.label_service-accounts }}**.
+  1. Нажмите кнопку **{{ ui-key.yacloud.iam.folder.service-accounts.button_add }}**.
+  1. Введите [имя](*name) сервисного аккаунта.
+  1. При необходимости добавьте описание сервисного аккаунта.
+  1. Включите опцию **Автоматическая деактивация**.
+  1. В поле **Дата деактивации** укажите срок жизни сервисного аккаунта.
+  1. Нажмите кнопку **{{ ui-key.yacloud.iam.folder.service-account.popup-robot_button_add }}**.
+
 - CLI {#cli}
 
   ```bash
@@ -184,6 +192,8 @@ alternate:
   Значение поля `expiresAt` задается в формате [RFC 3339](https://www.rfc-editor.org/rfc/rfc3339).
 
 {% endlist %}
+
+[*name]: {% include [name-format](../../../_popups/name-format-general.md) %}
 
 #### Полезные ссылки {#see-also}
 

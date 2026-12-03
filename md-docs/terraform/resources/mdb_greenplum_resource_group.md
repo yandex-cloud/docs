@@ -4,6 +4,8 @@
 
 Manages a Greenplum or Apache Cloudberry resource group within the Yandex Cloud. For more information, see [the official documentation](../../managed-greenplum/index.md).
 
+Optional resource group settings use API defaults on creation. If a setting is omitted from the configuration later, its current value is retained.
+
 ## Example usage
 
 ```terraform

@@ -29,6 +29,8 @@ alternate:
 
 {% endnote %}
 
+[Настройка Client TLS mode](settings-list.md#setting-client-tls-mode) определяет, требуется ли TLS для клиентских подключений через балансировщик. В режиме `REQUIRE` TLS также используется для соединения между балансировщиком и хостом кластера.
+
 ## Политики балансировки {#balancing-policies}
 
 {% include [policies info](../../_includes/mdb/balancing-policies.md) %}

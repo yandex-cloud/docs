@@ -4,6 +4,61 @@
 
 ## Текущая версия {#latest-release}
 
+### Версия 1.50.0 (03.12.26) {#v-1-50-0}
+
+#### BareMetal {#v-1-50-0-baremetal-name}
+
+* Добавлены команды для просмотра и изменения прав доступа к приватным подсетям и VRF в API v2:
+  * `yc baremetal v2 private-subnet list-access-bindings`;
+  * `yc baremetal v2 private-subnet set-access-bindings`;
+  * `yc baremetal v2 private-subnet update-access-bindings`;
+  * `yc baremetal v2 vrf list-access-bindings`;
+  * `yc baremetal v2 vrf set-access-bindings`;
+  * `yc baremetal v2 vrf update-access-bindings`.
+
+#### Cloud Router {#v-1-50-0-cr-name}
+
+* Из команд `yc cloudrouter v2 peering create` и `yc cloudrouter v2 peering update` удалены параметры `--import-routing-policy-ids` и `--export-routing-policy-ids`. Значение `VPC_VIRTUAL_NETWORK` больше не поддерживается параметром `--peer-type` команды `yc cloudrouter v2 peering create`.
+* В командах `yc cloudrouter v2 routing-instance create` и `yc cloudrouter v2 peering create` параметр `--region-id` стал необязательным: если он не указан, используется регион по умолчанию.
+
+#### Cloud Interconnect {#v-1-50-0-interconnect-name}
+
+* Исправлена ошибка при выводе списков партнеров и точек присутствия в табличном формате:
+  * `yc cic partner list`;
+  * `yc cic point-of-presence list`.
+
+#### Managed Service for ClickHouse® {#v-1-50-0-mch-name}
+
+* Добавлена генерируемая команда `yc managed-clickhouse v1 version list` для просмотра доступных версий ClickHouse с поддержкой пагинации.
+* Добавлены генерируемые команды `yc managed-clickhouse v1 resource-preset list` и `yc managed-clickhouse v1 resource-preset get` для просмотра доступных конфигураций ресурсов ClickHouse.
+* Добавлены генерируемые команды `yc managed-clickhouse v1 extension list` и `yc managed-clickhouse v1 extension get` для просмотра доступных расширений ClickHouse.
+* В команде `yc managed-clickhouse cluster add-external-dictionary` параметр `--structure-attribute` теперь обязателен только для типов размещения `SSD_CACHE` и `COMPLEX_KEY_SSD_CACHE`.
+
+#### Yandex MPP Analytics for PostgreSQL {#v-1-50-0-mgp-name}
+
+* Для выбора каталога доставки логов используйте `--log-folder-id`. Параметр `--log-group-id` удален из следующих команд:
+  * `yc managed-greenplum cluster create`;
+  * `yc managed-greenplum cluster update`.
+
+#### Resource Manager {#v-1-50-0-resmgr-name}
+
+* Исправлен резолвинг агентских сервисных аккаунтов в командах управления доступом `yc resource-manager cloud` и `yc resource-manager folder`.
+
+#### Cloud Functions {#v-1-50-0-sf-name}
+
+* Добавлены команды создания и обновления триггеров для сообществ ВКонтакте:
+  * `yc serverless trigger v2 create vk`;
+  * `yc serverless trigger v2 update vk`.
+* Удалена группа команд `yc serverless mdbproxy` в связи с прекращением поддержки MDB Proxy.
+
+#### Изменения в системных командах CLI {#v-1-50-0-yc}
+
+* Добавлен параметр `--agent` для работы с `yc` через JSON. Агенты могут получать список команд, узнавать их параметры и обрабатывать результаты и ошибки в одном формате.
+* Команда `yc components update` использует меньше оперативной памяти при скачивании обновления.
+* Команда `yc --version` снова выводит версию CLI вместо справки.
+
+## Предыдущие релизы {#previous-release}
+
 ### Версия 1.49.0 (30.11.26) {#v-1-49-0}
 
 #### API Gateway {#v-1-49-0-api-gw-name}
@@ -15,8 +70,6 @@
 #### Изменения в системных командах CLI {#v-1-49-0-yc}
 
 * Исправлена обработка глобальных параметров `--token`, `--endpoint`, `--jq` и `--format` для команд версии `v0`, в том числе при выборе версии сервиса через конфигурацию.
-
-## Предыдущие релизы {#previous-release}
 
 ### Версия 1.48.0 (26.11.26) {#v-1-48-0}
 

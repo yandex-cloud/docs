@@ -29,12 +29,6 @@ Resource labels as 'key:value' pairs. ||
 || `--name` | `string`
 
 Name of the peering. The name must be unique within the folder. ||
-|| `--import-routing-policy-ids` | `[]string`
-
-IDs of routing policies applied to imported routes. ||
-|| `--export-routing-policy-ids` | `[]string`
-
-IDs of routing policies applied to exported routes. ||
 || `--async` | Display information about the operation in progress, without waiting for the operation to complete. ||
 || `-r`, `--request-file` | `string`
 

@@ -478,6 +478,7 @@
                                 `hour=<порядковый_номер_часового_интервала> \
             --websql-access=<разрешить_доступ_из_WebSQL> \
             --cloud-storage-enable=<использовать_гибридное_хранилище> \
+            --connection-pooling-discard=<выполнять_discard_запрос> \
             --deletion-protection
         ```
 
@@ -512,6 +513,8 @@
         Когда гибридное хранилище включено, с помощью [расширения Yezzey](extensions/yezzey.md) можно переместить часть [таблиц AO и AOCO](../concepts/tables.md) из хранилища кластера в холодное хранилище и наоборот.
         
         Холодное хранилище удобно, если данные таблиц нужно хранить долго, а работать с ними планируется редко. Так хранение [будет дешевле](../pricing/index.md#rules-storage).
+
+    * `--connection-pooling-discard` — выполнение [запроса очистки менеджера подключений](../concepts/pooling.md#pool-discard) при возврате соединения в пул: `true` — выполнять запрос, `false` — не выполнять.
 
     * `--deletion-protection` — защита кластера от непреднамеренного удаления: `true` или `false`.
 
@@ -558,6 +561,7 @@
             pool_size                        = <размер>
             pool_client_idle_timeout         = <время_ожидания_клиента>
             pool_idle_in_transaction_timeout = <время_ожидания_клиента_в_транзакции>
+            pool_discard                     = <выполнять_discard_запрос>
           }
         }
         ```
@@ -602,6 +606,7 @@
             * `pool_size` — количество клиентских соединений.
             * `pool_client_idle_timeout` — время неактивности клиентского соединения в секундах, после которого соединение разрывается.
             * `pool_idle_in_transaction_timeout` — время неактивности клиентского соединения с открытой транзакцией в секундах, после которого соединение разрывается.
+            * `pool_discard` — выполнение [запроса очистки менеджера подключений](../concepts/pooling.md#pool-discard) при возврате соединения в пул: `true` — выполнять запрос, `false` — не выполнять.
 
     1. Проверьте корректность настроек.
 
@@ -679,7 +684,7 @@
         
         ```json
         {
-          "updateMask": "config.backupWindowStart,config.access.dataLens,maintenanceWindow,deletionProtection,configSpec.pool.mode,configSpec.pool.size,configSpec.pool.clientIdleTimeout,configSpec.pool.idleInTransactionTimeout,cloudStorage",
+          "updateMask": "config.backupWindowStart,config.access.dataLens,maintenanceWindow,deletionProtection,configSpec.pool.mode,configSpec.pool.size,configSpec.pool.clientIdleTimeout,configSpec.pool.idleInTransactionTimeout,configSpec.pool.poolDiscard,cloudStorage",
           "config": {
             "backupWindowStart": {
               "hours": "<часы>",
@@ -703,7 +708,8 @@
               "mode": "<режим_работы>",
               "size": "<количество_клиентских_соединений>",
               "clientIdleTimeout": "<время_ожидания_клиента>",
-              "idleInTransactionTimeout": "<время_ожидания_клиента_в_транзакции>"
+              "idleInTransactionTimeout": "<время_ожидания_клиента_в_транзакции>",
+              "poolDiscard": <выполнять_discard_запрос>
             }
           },
           "cloudStorage": {
@@ -755,6 +761,7 @@
             * `size` — количество клиентских соединений.
             * `clientIdleTimeout` — время неактивности клиентского соединения в секундах, после которого соединение разрывается.
             * `idleInTransactionTimeout` — время неактивности клиентского соединения с открытой транзакцией в секундах, после которого соединение разрывается.
+            * `poolDiscard` — выполнение [запроса очистки менеджера подключений](../concepts/pooling.md#pool-discard) при возврате соединения в пул: `true` — выполнять запрос, `false` — не выполнять.
 
         * `cloudStorage.enable` — использование [гибридного хранилища](../concepts/hybrid-storage.md).
 
@@ -832,6 +839,7 @@
               "config_spec.pool.size",
               "config_spec.pool.client_idle_timeout",
               "config_spec.pool.idle_in_transaction_timeout",
+              "config_spec.pool.pool_discard",
               "cloud_storage"
             ]
           },
@@ -858,7 +866,8 @@
               "mode": "<режим_работы>",
               "size": "<количество_клиентских_соединений>",
               "client_idle_timeout": "<время_ожидания_клиента>",
-              "idle_in_transaction_timeout": "<время_ожидания_клиента_в_транзакции>"
+              "idle_in_transaction_timeout": "<время_ожидания_клиента_в_транзакции>",
+              "pool_discard": <выполнять_discard_запрос>
             }
           },
           "cloud_storage": {
@@ -910,6 +919,7 @@
             * `size` — количество клиентских соединений.
             * `client_idle_timeout` — время неактивности клиентского соединения в секундах, после которого соединение разрывается.
             * `pool_idle_in_transaction_timeout` — время неактивности клиентского соединения с открытой транзакцией в секундах, после которого соединение разрывается.
+            * `pool_discard` — выполнение [запроса очистки менеджера подключений](../concepts/pooling.md#pool-discard) при возврате соединения в пул: `true` — выполнять запрос, `false` — не выполнять.
 
         * `cloud_storage.enable` — использование [гибридного хранилища](../concepts/hybrid-storage.md).
 

@@ -7,23 +7,25 @@ description: Руководство помогает с нуля настрои�
 
 [{{ sws-name }}](../../smartwebsecurity/concepts/index.md) (SWS) защищает веб-ресурсы от интернет-угроз, фильтруя вредоносный трафик.
 
-Для индивидуальной настройки можно подключить несколько инструментов {{ sws-name }}:
+В этом руководстве вы настроите защиту веб-ресурса с помощью профиля безопасности — центрального элемента SWS. Для индивидуальной настройки защиты к профилю можно подключить несколько инструментов:
 
 * базовые правила для простой фильтрации;
 * правила Smart Protection для защиты от DDoS-атак на уровне L7;
 * [{{ captcha-name }}](../../smartcaptcha/) для защиты от ботов;
-* Web Application Firewall (WAF) — от эксплуатации уязвимостей;
+* Web Application Firewall (Cloud WAF) для защиты от эксплуатации уязвимостей;
 * Advanced Rate Limiter (ARL) для ограничения количества запросов.
 
-Каждый инструмент настраивается по этапам: добавление правил, проверка в реальных условиях и корректировка. Рекомендуется настраивать инструменты последовательно, начиная с базовых правил и Smart Protection. Это позволит быстро включить защиту и облегчить отслеживание и корректировку правил.
+Рекомендуем настраивать инструменты последовательно, начиная с базовых правил и Smart Protection. Каждый инструмент настраивается поэтапно: добавление правил, проверка в реальных условиях и корректировка. Это позволит быстро включить защиту и упростить отслеживание и корректировку правил.
 
-В этом руководстве вы настроите защиту веб-ресурса с помощью инструментов SWS, которые будут подключаться к профилю безопасности — центральному элементу SWS. Настройка профиля безопасности включает калибровку правил на основе реального трафика веб-приложения. Поэтому предполагается, что у вас уже есть настроенный веб-ресурс в {{ yandex-cloud }} или в другой инфраструктуре.
+Для проверки и корректировки правил нужен реальный трафик веб-приложения. Поэтому перед началом работы убедитесь, что у вас есть настроенный веб-ресурс в {{ yandex-cloud }} или в другой инфраструктуре.
 
 ## Порядок работы {#steps}
 
 1. Подключение ресурсов к {{ yandex-cloud }}:
    1. [Подготовьте облако к работе](#before-you-begin)
-   1. [Создайте защищаемый ресурс](#resource-create)
+   1. [Создайте защищаемый ресурс](#resource-create) (домен).
+   
+       Настройка других ресурсов: [Создание L7-балансировщика с профилем безопасности](../../smartwebsecurity/tutorials/balancer-with-sws-profile/index.md) и [Интеграция API-шлюза с {{ sws-name }}](../../api-gateway/tutorials/api-gw-sws-integration.md).
 
 1. [Настройте защиту от DDoS и ботов](#antiddos-antibot-protection):
 
@@ -64,102 +66,97 @@ description: Руководство помогает с нуля настрои�
 
 ## Создайте защищаемый ресурс {#resource-create}
 
-{% include [sws-type-resources](../../_includes/smartwebsecurity/sws-type-resources.md) %}
+Профиль безопасности можно подключить к разным типам ресурсов:
 
-Если ресурс находится вне {{ yandex-cloud }} или вы не используете {{ alb-name }} и {{ api-gw-name }}, подключите домен по инструкции ниже. Для остальных случаев выберите вкладку с вашим типом ресурса.
+* [Домен](*domain) — для защиты сайта или веб-приложения в {{ yandex-cloud }}, в вашей инфраструктуре или на другом хостинге. {{ sws-name }} предоставляет [прокси-сервер](*proxy-server), который балансирует нагрузку, анализирует и маршрутизирует запросы.
 
-{% list tabs group=resources %}
+  Рекомендуем подключать ресурс по доменному имени. В этом разделе описана настройка такого подключения.
 
-- L7-балансировщик {#balancer}
+* [Виртуальный хост](../../application-load-balancer/concepts/http-router.md#virtual-host) или [Ingress-контроллер](../../application-load-balancer/tools/k8s-ingress-controller/index.md#smart-web-security) — для защиты ресурсов, использующих {{ alb-full-name }}. Балансировщик равномерно распределяет входящий трафик между узлами, что помогает избежать перегрузки и повысить отказоустойчивость.
 
-  [{{ alb-name }}](../../smartwebsecurity/tutorials/balancer-with-sws-profile/index.md) равномерно распределяет входящий трафик между узлами, что позволяет избежать перегрузки и повысить отказоустойчивость.
+  [Создание L7-балансировщика с профилем безопасности](../../smartwebsecurity/tutorials/balancer-with-sws-profile/index.md).
 
-- API-шлюз {#api-gateway}
+* API-шлюз [{{ api-gw-name }}](../../api-gateway/concepts/index.md) — для защиты API приложений. Шлюз служит единой точкой входа для API различных сервисов и позволяет управлять запросами, маршрутизацией и аутентификацией.
 
-  [API-шлюз](../../api-gateway/tutorials/api-gw-sws-integration.md) — единая точка входа для API различных сервисов, которая позволяет управлять запросами, маршрутизацией, аутентификацией и так далее.
+  [Интеграция API-шлюза с {{ sws-name }}](../../api-gateway/tutorials/api-gw-sws-integration.md).
 
-- Домен {#domain}
+{% include [preview-domain](../../_includes/smartwebsecurity/preview-domain.md)%}
 
-  Для защиты приложения по доменному имени {{ sws-name }} предоставляет прокси-сервер с балансировкой нагрузки, анализом и маршрутизацией запросов. При создании прокси-сервера автоматически включается [Network Protection](../../smartwebsecurity/concepts/network-protection.md) — защита от DDoS-атак на уровнях L3–L4.
+### Подготовьте данные о ресурсе {#domain-info}
 
-  На прокси-сервере установлено ограничение MTU для всех пакетов — 1 450 байт.
+Для подключения домена понадобятся:
 
-  {% include [preview-domain](../../_includes/smartwebsecurity/preview-domain.md)%}
+* Адрес домена, на котором работает веб-приложение. У вас должен быть доступ к кабинету управления доменом, чтобы изменить A-запись.
+* IP-адрес сервера, порт и протокол, на котором работает веб-приложение.
+* Для HTTPS — действующий TLS-сертификат для этого домена и соответствующий ему приватный ключ в формате [PEM](https://en.wikipedia.org/wiki/Privacy-Enhanced_Mail). Поддерживаются сертификаты с ключами RSA-2048 и RSA-4096.
 
-  ### Подготовьте данные о ресурсе {#domain-info}
+### Создайте прокси-сервер {#create-proxy}
 
-  Для подключения домена понадобятся:
+При создании прокси-сервера для домена автоматически включается [Network Protection](../../smartwebsecurity/concepts/network-protection.md) — защита от DDoS-атак на уровнях L3–L4.
 
-  * Адрес домена, на котором работает веб-приложение. У вас должен быть доступ к кабинету управления доменом, чтобы изменить A-запись.
-  * IP-адрес сервера, порт и протокол, на котором работает веб-приложение.
-  * Для HTTPS — действующий TLS-сертификат для этого домена и соответствующий ему приватный ключ в формате [PEM](https://en.wikipedia.org/wiki/Privacy-Enhanced_Mail). Поддерживаются сертификаты с ключами RSA-2048 и RSA-4096.
+На прокси-сервере установлено ограничение MTU для всех пакетов — 1 450 байт.
 
-  ### Создайте прокси-сервер {#create-proxy}
+{% list tabs group=instructions %}
 
-  {% include [roles-for-creating-proxy-notice](../../_includes/smartwebsecurity/roles-for-creating-proxy-notice.md)%}
+- Консоль управления {#console}
 
-  {% list tabs group=instructions %}
+  1. Убедитесь, что вам [назначены](../../iam/operations/roles/grant.md#cloud-or-folder) роли [smart-web-security.admin](../../smartwebsecurity/security/index.md#smart-web-security-admin), [resource-manager.admin](../../resource-manager/security/index.md#resource-manager-admin) и [iam.serviceAccounts.admin](../../iam/security/index.md#iam-serviceAccounts-admin) на [каталог](../../resource-manager/concepts/resources-hierarchy.md#folder), в котором вы создаете прокси-сервер.
+  1. В [консоли управления]({{ link-console-main }}) выберите каталог.
+  1. [Перейдите]({{ link-console-main }}/link/smartwebsecurity) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_smartwebsecurity }}**.
+  1. На панели слева выберите ![domain-protection-icon](../../_assets/smartwebsecurity/domain-protection-icon.svg) **{{ ui-key.yacloud.smart-web-security.label_domain-protection }}**.
+  1. Нажмите **{{ ui-key.yacloud.smart-web-security.ProxyServers.createProxyServer_jatYQ }}**.
+  1. Введите произвольное имя для прокси-сервера, например, `test-proxy`.
+  1. (Опционально) Включите **{{ ui-key.yacloud.smart-web-security.ProxyServerForm.swith-enable-logging_e42nT }}**. Логи будут записываться в {{ monium-logs-name }} в [проект каталога](*monium-folder-project) с прокси-сервером.
 
-  - Консоль управления {#console}
+     Чтобы уменьшить объем логов, настройте правило отбрасывания:
 
-    1. В [консоли управления]({{ link-console-main }}) выберите каталог.
-    1. [Перейдите]({{ link-console-main }}/link/smartwebsecurity) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_smartwebsecurity }}**.
-    1. На панели слева выберите ![domain-protection-icon](../../_assets/smartwebsecurity/domain-protection-icon.svg) **{{ ui-key.yacloud.smart-web-security.label_domain-protection }}**.
-    1. Нажмите **{{ ui-key.yacloud.smart-web-security.ProxyServers.createProxyServer_jatYQ }}**.
-    1. Введите произвольное имя для прокси-сервера, например, `test-proxy`.
-    1. (Опционально) Включите **{{ ui-key.yacloud.smart-web-security.ProxyServerForm.swith-enable-logging_e42nT }}**. Логи будут записываться в {{ monium-logs-name }} в [проект каталога](*monium-folder-project) с прокси-сервером.
+     1. В блоке **{{ ui-key.yacloud.smart-web-security.ProxyServerForm.discard-rules-title_xn6cP }}** нажмите **{{ ui-key.yacloud.smart-web-security.ProxyServerForm.add-rule_fnmLk }}**.
+     1. Выберите HTTP-коды или классы HTTP-кодов и укажите, какую долю логов отбрасывать.
 
-       Чтобы уменьшить объем логов, настройте правило отбрасывания:
+  1. Нажмите **{{ ui-key.yacloud.smart-web-security.ProxyServerFormCreate.createServer_sycVk }}**.
 
-       1. В блоке **{{ ui-key.yacloud.smart-web-security.ProxyServerForm.discard-rules-title_xn6cP }}** нажмите **{{ ui-key.yacloud.smart-web-security.ProxyServerForm.add-rule_fnmLk }}**.
-       1. Выберите HTTP-коды или классы HTTP-кодов и укажите, какую долю логов отбрасывать.
+      {% include [after-proxy-create](../../_includes/smartwebsecurity/after-proxy-create.md) %}
 
-    1. Нажмите **{{ ui-key.yacloud.smart-web-security.ProxyServerFormCreate.createServer_sycVk }}**.
+{% endlist %}
 
-        {% include [after-proxy-create](../../_includes/smartwebsecurity/after-proxy-create.md) %}
+### Добавьте домен {#add-domain}
 
-  {% endlist %}
+{% list tabs group=instructions %}
 
-  ### Добавьте домен {#add-domain}
+- Консоль управления {#console}
 
-  {% list tabs group=instructions %}
+  1. Перейдите на вкладку **{{ ui-key.yacloud.smart-web-security.label_domain-protection-domains }}** и нажмите **{{ ui-key.yacloud.smart-web-security.ProxyServer.Domains.createDomain_49MGX }}**.
+  1. Введите адрес домена, на котором находится ваше веб-приложение, например, `example.com`.
+  1. Нажмите **{{ ui-key.yacloud.common.continue }}**.
+  1. Выберите тип соединения, которое используется в вашем приложении. Рекомендуем выбрать защищенный протокол `{{ ui-key.yacloud.smart-web-security.DomainForm.ConnectionSection.https_qWPJb }}`.
+  1. Если вы используете сервис [{{ certificate-manager-name }}](../../certificate-manager/) и добавляли в него сертификат вашего домена, выберите его из списка.
+  1. Если вы не используете {{ certificate-manager-name }}, нажмите **{{ ui-key.yacloud.common.create }}** → **{{ ui-key.yacloud.certificate-manager.CertificateField.userCertificate_bChXn }}**.
+     1. Введите произвольное имя сертификата.
+     1. Скопируйте или загрузите файлом приватный ключ, сертификат и цепочку промежуточных сертификатов в формате PEM.
+     1. Нажмите **{{ ui-key.yacloud.certificate-manager.CertificateImportDialog.createCertificate_x7Ww3 }}**.
+  1. Нажмите **{{ ui-key.yacloud.common.continue }}**.
 
-  - Консоль управления {#console}
+  1. В блоке **{{ ui-key.yacloud.smart-web-security.DomainForm.TargetResourcesSection.targetResources_hqBQm }}** задайте настройки целевых ресурсов:
+     1. IP-адрес и порт, на котором работает ваше веб-приложение.
+     1. (Опционально) Разверните блок **{{ ui-key.yacloud.smart-web-security.DomainForm.TargetResourcesSection.connectTargetResources_1mGNK }}**, чтобы выбрать протокол, на котором работает ваше веб-приложение.
+  1. Нажмите **{{ ui-key.yacloud.smart-web-security.CreateDomain.createDomain_b2Ykj }}**.
 
-    1. Перейдите на вкладку **{{ ui-key.yacloud.smart-web-security.label_domain-protection-domains }}** и нажмите **{{ ui-key.yacloud.smart-web-security.ProxyServer.Domains.createDomain_49MGX }}**.
-    1. Введите адрес домена, на котором находится ваше веб-приложение, например, `example.com`.
-    1. Нажмите **{{ ui-key.yacloud.common.continue }}**.
-    1. Выберите тип соединения, которое используется в вашем приложении. Рекомендуем выбрать защищенный протокол `{{ ui-key.yacloud.smart-web-security.DomainForm.ConnectionSection.https_qWPJb }}`.
-    1. Если вы используете сервис [{{ certificate-manager-name }}](../../certificate-manager/) и добавляли в него сертификат вашего домена, выберите его из списка.
-    1. Если вы не используете {{ certificate-manager-name }}, нажмите **{{ ui-key.yacloud.common.create }}** → **{{ ui-key.yacloud.certificate-manager.CertificateField.userCertificate_bChXn }}**.
-       1. Введите произвольное имя сертификата.
-       1. Скопируйте или загрузите файлом приватный ключ, сертификат и цепочку промежуточных сертификатов в формате PEM.
-       1. Нажмите **{{ ui-key.yacloud.certificate-manager.CertificateImportDialog.createCertificate_x7Ww3 }}**.
-    1. Нажмите **{{ ui-key.yacloud.common.continue }}**.
+  После создания домена откроется страница обзора параметров домена. В разделе **{{ ui-key.yacloud.smart-web-security.Domain.Overview.howToActivateProtection_dK3yy }}** скопируйте IP-адрес прокси-сервера, он потребуется на следующем шаге.
 
-    1. В блоке **{{ ui-key.yacloud.smart-web-security.DomainForm.TargetResourcesSection.targetResources_hqBQm }}** задайте настройки целевых ресурсов:
-       1. IP-адрес и порт, на котором работает ваше веб-приложение.
-       1. (Опционально) Разверните блок **{{ ui-key.yacloud.smart-web-security.DomainForm.TargetResourcesSection.connectTargetResources_1mGNK }}**, чтобы выбрать протокол, на котором работает ваше веб-приложение.
-    1. Нажмите **{{ ui-key.yacloud.smart-web-security.CreateDomain.createDomain_b2Ykj }}**.
+{% endlist %}
 
-    После создания домена откроется страница обзора параметров домена. В разделе **{{ ui-key.yacloud.smart-web-security.Domain.Overview.howToActivateProtection_dK3yy }}** скопируйте IP-адрес прокси-сервера, он потребуется на следующем шаге.
+### Настройте вашу инфраструктуру {#infrastructure-settings}
 
-  {% endlist %}
+1. {% include [create-proxy-a-record](../../_includes/smartwebsecurity/create-proxy-a-record.md) %}
+1. {% include [limit-traffic-to-yc](../../_includes/smartwebsecurity/limit-traffic-to-yc.md) %}
 
-  ### Настройте вашу инфраструктуру {#infrastructure-settings}
+### Проверьте статус вашего ресурса {#check-status}
 
-  1. {% include [create-proxy-a-record](../../_includes/smartwebsecurity/create-proxy-a-record.md) %}
-  1. {% include [limit-traffic-to-yc](../../_includes/smartwebsecurity/limit-traffic-to-yc.md) %}
+{% list tabs group=instructions %}
 
-  ### Проверьте статус вашего ресурса {#check-status}
+- Консоль управления {#console}
 
-  {% list tabs group=instructions %}
-
-  - Консоль управления {#console}
-
-    {% include [validate-resource-stats](../../_includes/smartwebsecurity/validate-resource-stats.md) %}
-
-  {% endlist %}
+  {% include [validate-resource-stats](../../_includes/smartwebsecurity/validate-resource-stats.md) %}
 
 {% endlist %}
 
@@ -216,7 +213,7 @@ description: Руководство помогает с нуля настрои�
         * **Тип правила** — `{{ ui-key.yacloud.smart-web-security.overview.label_smart-protection-rule }}`.
         * **Действие** — `{{ ui-key.yacloud.smart-web-security.overview.cell_mode-api }}`.
         * **Трафик** — `При условии`.
-        * **Условия** — `{{ ui-key.yacloud.component.condition-column.condition_name-requestUri }}`.
+        * **{{ ui-key.yacloud.smart-web-security.overview.column_rule-conditions }}** — `{{ ui-key.yacloud.component.condition-column.condition_name-requestUri }}`.
         * **Request path** — относительный путь для запросов к API. Например, ваш основной домен — `example.com`, а запросы к API принимаются по адресу `example.com/api`. Тогда в условии выберите `Начинается с` и укажите относительный путь — `/api`.
      1. Нажмите **{{ ui-key.yacloud.common.add }}**.
 
@@ -436,7 +433,7 @@ description: Руководство помогает с нуля настрои�
 
      Поскольку правила ARL выполняются после всех правил профиля безопасности, этот приоритет действует только на профиль ARL и не пересекается с приоритетом в профиле безопасности.
   1. Включите режим **{{ ui-key.yacloud.smart-web-security.overview.column_dry-run-rule }} (dry run)**.
-  1. В блоке **{{ ui-key.yacloud.smart-web-security.waf.title_exclusion-rule-condition-section }}** выберите `Весь трафик` или `При условии`.
+  1. В блоке **{{ ui-key.yacloud.smart-web-security.waf.title_exclusion-rule-condition-section }}** выберите `{{ ui-key.yacloud.component.condition-column.condition_full-trafic }}` или `При условии`.
   1. Чтобы задать [условия на трафик](../../smartwebsecurity/concepts/conditions.md), в списке **Условия** выберите один или несколько пунктов:
 
       {% include [traffic-conditions-list](../../_includes/smartwebsecurity/traffic-conditions-list.md) %}
@@ -626,3 +623,7 @@ Web Application Firewall (WAF) защищает от эксплуатации р
 При каждом изменении или добавлении новых правил для профилей безопасности, WAF и ARL включайте режим **{{ ui-key.yacloud.smart-web-security.overview.column_dry-run-rule }}**. Активируйте правило только после того, как логи подтвердят его корректную работу. Это поможет избежать ложных срабатываний и обеспечит стабильную работу вашего веб-приложения.
 
 [*monium-folder-project]: {% include notitle [folder-project](../../_popups/monium/folder-project.md) %}
+
+[*domain]: {% include notitle [domain](../../_popups/sws/domain.md) %}
+
+[*proxy-server]: {% include notitle [proxy-server](../../_popups/sws/proxy-server.md) %}

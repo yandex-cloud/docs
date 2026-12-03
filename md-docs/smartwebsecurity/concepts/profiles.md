@@ -26,9 +26,9 @@ _Профиль безопасности_ — основной элемент с
 
 Профиль безопасности можно подключить к разным типам ресурсов:
 
-* [Виртуальный хост](../../application-load-balancer/concepts/http-router.md#virtual-host) или [Ingress-контроллер](../../application-load-balancer/tools/k8s-ingress-controller/index.md#smart-web-security) для защиты ресурсов, использующих Yandex Application Load Balancer. 
-* API-шлюз [API Gateway](../../api-gateway/concepts/index.md) для защиты API ваших приложений.
 * [Домен](domain-protect.md) для защиты вашего сайта или веб-приложения, расположенного в Yandex Cloud, в вашей внутренней инфраструктуре или на других хостингах.
+* [Виртуальный хост](../../application-load-balancer/concepts/http-router.md#virtual-host) или [Ingress-контроллер](../../application-load-balancer/tools/k8s-ingress-controller/index.md#smart-web-security) для защиты ресурсов, использующих Yandex Application Load Balancer.
+* API-шлюз [API Gateway](../../api-gateway/concepts/index.md) для защиты API ваших приложений.
 
 ## Режимы защиты {#protection-mode}
 

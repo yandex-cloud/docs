@@ -704,9 +704,15 @@ Yandex BareMetal предоставляет возможность арендо�
 
  - [list](cli-ref/v2/private-subnet/list.md)
 
+ - [list-access-bindings](cli-ref/v2/private-subnet/list-access-bindings.md)
+
  - [list-operations](cli-ref/v2/private-subnet/list-operations.md)
 
+ - [set-access-bindings](cli-ref/v2/private-subnet/set-access-bindings.md)
+
  - [update](cli-ref/v2/private-subnet/update.md)
+
+ - [update-access-bindings](cli-ref/v2/private-subnet/update-access-bindings.md)
 
 ###### public-prefix-pool
 
@@ -786,9 +792,15 @@ Yandex BareMetal предоставляет возможность арендо�
 
  - [list](cli-ref/v2/vrf/list.md)
 
+ - [list-access-bindings](cli-ref/v2/vrf/list-access-bindings.md)
+
  - [list-operations](cli-ref/v2/vrf/list-operations.md)
 
+ - [set-access-bindings](cli-ref/v2/vrf/set-access-bindings.md)
+
  - [update](cli-ref/v2/vrf/update.md)
+
+ - [update-access-bindings](cli-ref/v2/vrf/update-access-bindings.md)
 
 ###### zone
 

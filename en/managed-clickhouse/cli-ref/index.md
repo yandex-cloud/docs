@@ -11,8 +11,6 @@ alternate:
 
 Manage ClickHouse clusters, hosts, databases, backups, users and ml-models
 
-Command tree v0 is the default. Run `yc managed-clickhouse <command>` or `yc managed-clickhouse v0 <command>`.
-
 #### Command Usage
 
 Syntax:
@@ -28,6 +26,10 @@ Aliases:
 - [yc managed-clickhouse v0](v0/index.md) — Manage ClickHouse clusters, hosts, databases, backups, users and ml-models
 
   - [yc managed-clickhouse v0 connect](v0/connect.md) — Connect to ClickHouse cluster with iam-auth
+
+- [yc managed-clickhouse v1](v1/index.md) — Manage ClickHouse resources
+
+
 
 - [yc managed-clickhouse connect](connect.md) — Connect to ClickHouse cluster with iam-auth
 

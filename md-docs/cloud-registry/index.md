@@ -642,6 +642,14 @@ Yandex Cloud Registry — сервис для безопасного хране�
 
  - [GetCloudMigrationStatusDashboard](api-ref/grpc/Migration/getCloudMigrationStatusDashboard.md)
 
+ - [GetFolderMigrationStatusDashboard](api-ref/grpc/Migration/getFolderMigrationStatusDashboard.md)
+
+ - [ToggleRegistryRedirects](api-ref/grpc/Migration/toggleRegistryRedirects.md)
+
+ - [ToggleFolderRedirects](api-ref/grpc/Migration/toggleFolderRedirects.md)
+
+ - [ToggleCloudRedirects](api-ref/grpc/Migration/toggleCloudRedirects.md)
+
 #### Operation
 
  - [Overview](api-ref/grpc/Operation/index.md)

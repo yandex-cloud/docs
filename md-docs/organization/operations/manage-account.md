@@ -8,6 +8,7 @@
 ---|---|---|---
 [Просмотр атрибутов](#view-profile) | ![alt](../../_assets/common/yes.svg) | ![alt](../../_assets/common/yes.svg) | ![alt](../../_assets/common/yes.svg) |
 [Изменение атрибутов](#edit-profile) | ![alt](../../_assets/common/no.svg) | ![alt](../../_assets/common/no.svg) | ![alt](../../_assets/common/yes.svg) |
+[Изменение аватара](#edit-avatar) | ![alt](../../_assets/common/no.svg) | ![alt](../../_assets/common/no.svg) | ![alt](../../_assets/common/yes.svg) |
 [Изменение пароля](#edit-password) | ![alt](../../_assets/common/no.svg) | ![alt](../../_assets/common/no.svg) | ![alt](../../_assets/common/yes.svg) |
 [Управление способами подтверждения входа](#manage-mfa) | ![alt](../../_assets/common/no.svg) | ![alt](../../_assets/common/yes.svg) | ![alt](../../_assets/common/yes.svg) |
 [Просмотр сессий](#view-sessions) | ![alt](../../_assets/common/yes.svg) | ![alt](../../_assets/common/yes.svg) | ![alt](../../_assets/common/yes.svg) |
@@ -45,6 +46,31 @@
   1. Нажмите ![alt](../../_assets/console-icons/person-pencil.svg) **Редактировать**.
   1. Отредактируйте имя, фамилию, контактную и организационную информацию.
   1. Нажмите **Сохранить**.
+
+{% endlist %}
+
+## Изменить аватар {#edit-avatar}
+
+{% note warning %}
+
+Если у вас [аккаунт на Яндексе](../../iam/concepts/users/accounts.md#passport) или [федеративный аккаунт](../../iam/concepts/users/accounts.md#saml-federation), изменить аватар нельзя. Измените изображение в настройках [Яндекс ID](https://id.yandex.ru/) или в системе управления идентификацией вашей федерации.
+
+{% endnote %}
+
+[Локальные пользователи](../../iam/concepts/users/accounts.md#local) могут изменить аватар самостоятельно, если администратор [пула пользователей](../concepts/user-pools.md) разрешил редактирование изображения пользователя. Администратор организации может [загрузить аватар за пользователя](user-pools/edit-user.md#user-avatar) независимо от настроек пула.
+
+{% list tabs group=instructions %}
+
+- Интерфейс Cloud Center {#cloud-center}
+
+  1. Перейдите в портал [Мой аккаунт](https://myaccount.yandex.cloud/).
+  1. На панели слева выберите ![alt](../../_assets/console-icons/passport.svg) **Профиль**.
+  1. Под аватаром нажмите **Изменить**.
+  1. В окне **Выбор изображения** нажмите **Выбрать изображение** или перетащите файл в область загрузки.
+  1. Настройте область обрезки.
+  1. Нажмите **Применить**.
+
+  Новый аватар отобразится в вашем профиле.
 
 {% endlist %}
 

@@ -16,6 +16,8 @@
 
 По умолчанию Managed Service for PostgreSQL выставляет максимально возможное количество подключений к каждому хосту кластера PostgreSQL. Этот максимум не может быть больше значения настройки [Max connections](../concepts/settings-list.md#setting-max-connections).
 
+Для новых кластеров по умолчанию требуется TLS для клиентских подключений, в том числе из облачной сети. Подробнее о режимах подключения в описании настройки [Client TLS mode](../concepts/settings-list.md#setting-client-tls-mode).
+
 {% note warning %}
 
 Managed Service for PostgreSQL резервирует 15 подключений для служебных пользователей на каждом PostgreSQL-хосте. Например, если для кластера выставлено значение настройки [Max connections](../concepts/settings-list.md#setting-max-connections) `100`, то вы можете зарезервировать не больше 85 подключений для пользователей кластера.

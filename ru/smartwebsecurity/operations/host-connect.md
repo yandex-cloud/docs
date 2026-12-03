@@ -1,5 +1,5 @@
 ---
-title: Как подключить профиль безопасности {{ sws-full-name }} к виртуальному хосту, домену или API-шлюзу
+title: Как подключить профиль безопасности {{ sws-full-name }} к домену, виртуальному хосту или API-шлюзу
 description: Следуя данной инструкции, вы сможете подключить профиль безопасности {{ sws-full-name }} к защищаемому ресурсу.
 alternate:
   - href: ru/smartwebsecurity/operations/host-connect.md
@@ -9,7 +9,17 @@ alternate:
 
 # Подключить профиль безопасности к ресурсу
 
-Подключите профиль безопасности к виртуальному хосту, домену или API-шлюзу, чтобы защитить ресурс с помощью {{ sws-name }}.
+Подключите профиль безопасности к домену, виртуальному хосту или API-шлюзу, чтобы защитить ресурс с помощью {{ sws-name }}.
+
+## Подключить к домену {#domain}
+
+{% list tabs group=instructions %}
+
+- Консоль управления {#console}
+
+   {% include [domain-connect](../../_includes/smartwebsecurity/security-profile-domain-connect.md) %}
+
+{% endlist %}
 
 ## Подключить к виртуальному хосту {#host}
 
@@ -179,16 +189,6 @@ alternate:
 {% include [auto-scaling-tip](../../_includes/smartwebsecurity/auto-scaling-tip.md) %}
 
 {% include [disable-sp-route](../../_includes/smartwebsecurity/disable-sp-route.md) %}
-
-## Подключить к домену {#domain}
-
-{% list tabs group=instructions %}
-
-- Консоль управления {#console}
-
-   {% include [domain-connect](../../_includes/smartwebsecurity/security-profile-domain-connect.md) %}
-
-{% endlist %}
 
 ## Подключить к API-шлюзу {#gateway}
 

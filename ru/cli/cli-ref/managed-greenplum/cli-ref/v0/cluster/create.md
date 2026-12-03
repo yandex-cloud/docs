@@ -142,13 +142,10 @@ Configuration of idle in transaction query killer. ||
 || `--query-killer-long-running` | `KEY=VALUE[,KEY=VALUE...]`
 
 Configuration of long running query killer. ||
-|| `--log-enabled` | Whether logs are delivered to Cloud Logging. ||
+|| `--log-enabled` | Whether logs are delivered to Monium Logs. ||
 || `--log-folder-id` | `string`
 
 Folder ID for logs. ||
-|| `--log-group-id` | `string`
-
-Log group ID. ||
 || `--log-command-center-enabled` | Deliver Command Center logs. ||
 || `--log-greenplum-enabled` | Deliver Greenplum logs. ||
 || `--log-pooler-enabled` | Deliver Pooler logs. ||

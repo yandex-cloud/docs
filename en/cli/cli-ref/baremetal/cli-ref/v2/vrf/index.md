@@ -27,9 +27,15 @@ Syntax:
 
 - [yc baremetal v2 vrf list](list.md) — Retrieves the list of VRF resources in the specified folder.
 
+- [yc baremetal v2 vrf list-access-bindings](list-access-bindings.md) — Lists access bindings for the specified VRF.
+
 - [yc baremetal v2 vrf list-operations](list-operations.md) — Lists operations for the specified vrf.
 
+- [yc baremetal v2 vrf set-access-bindings](set-access-bindings.md) — Sets access bindings for the specified VRF.
+
 - [yc baremetal v2 vrf update](update.md) — Updates the specified VRF resource.
+
+- [yc baremetal v2 vrf update-access-bindings](update-access-bindings.md) — Updates access bindings for the specified VRF.
 
 #### Global Flags
 

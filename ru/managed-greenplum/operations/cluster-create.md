@@ -196,6 +196,7 @@ alternate:
            --assign-public-ip=<разрешить_публичный_доступ_к_хостам_кластера> \
            --security-group-ids=<список_идентификаторов_групп_безопасности> \
            --cloud-storage-enable=<использовать_гибридное_хранилище> \
+           --connection-pooling-discard=<выполнять_discard_запрос> \
            --deletion-protection
         ```
 
@@ -234,6 +235,8 @@ alternate:
           Установите значение `true`, чтобы включить гибридное хранилище. После сохранения настроек кластера гибридное хранилище нельзя отключить.
 
           {% include [hybrid-storage-description](../../_includes/mdb/mgp/hybrid-storage-description.md) %}
+
+        * `--connection-pooling-discard` — выполнение [запроса очистки менеджера подключений](../concepts/pooling.md#pool-discard) при возврате соединения в пул: `true` — выполнять запрос, `false` — не выполнять.
 
         * {% include [Deletion protection](../../_includes/mdb/cli/deletion-protection.md) %}
 
@@ -396,6 +399,10 @@ alternate:
           enable = <использовать_гибридное_хранилище>
         }
 
+        pooler_config {
+          pool_discard = <выполнять_discard_запрос>
+        }
+
         user_name     = "<имя_пользователя>"
         user_password = "<пароль>"
 
@@ -416,6 +423,7 @@ alternate:
 
           {% include [Ограничения защиты от удаления кластера](../../_includes/mdb/deletion-protection-limits-data.md) %}
 
+      * `pooler_config.pool_discard` — выполнение [запроса очистки менеджера подключений](../concepts/pooling.md#pool-discard) при возврате соединения в пул: `true` — выполнять запрос, `false` — не выполнять.
       * `version` — версия СУБД.
       * `master_host_count` — количество хостов-мастеров: 2.
       * `segment_host_count` — количество хостов-сегментов: от 2 до 32.
@@ -568,7 +576,8 @@ alternate:
               "mode": "<режим_работы>",
               "size": "<количество_клиентских_соединений>",
               "clientIdleTimeout": "<время_ожидания_клиента>",
-              "idleInTransactionTimeout": "<время_ожидания_клиента_в_транзакции>"
+              "idleInTransactionTimeout": "<время_ожидания_клиента_в_транзакции>",
+              "poolDiscard": <выполнять_discard_запрос>
             }
           },
           "cloudStorage": {
@@ -648,6 +657,7 @@ alternate:
             * `size` — количество клиентских соединений.
             * `clientIdleTimeout` — время неактивности клиентского соединения в секундах, после которого соединение разрывается.
             * `idleInTransactionTimeout` — время неактивности клиентского соединения с открытой транзакцией в секундах, после которого соединение разрывается.
+            * `poolDiscard` — выполнение [запроса очистки менеджера подключений](../concepts/pooling.md#pool-discard) при возврате соединения в пул: `true` — выполнять запрос, `false` — не выполнять.
 
         * `cloudStorage.enable` — использование [гибридного хранилища](../concepts/hybrid-storage.md).
 
@@ -755,7 +765,8 @@ alternate:
               "mode": "<режим_работы>",
               "size": "<количество_клиентских_соединений>",
               "client_idle_timeout": "<время_ожидания_клиента>",
-              "idle_in_transaction_timeout": "<время_ожидания_клиента_в_транзакции>"
+              "idle_in_transaction_timeout": "<время_ожидания_клиента_в_транзакции>",
+              "pool_discard": <выполнять_discard_запрос>
             }
           },
           "cloud_storage": {
@@ -838,6 +849,7 @@ alternate:
             * `size` — количество клиентских соединений.
             * `client_idle_timeout` — время неактивности клиентского соединения в секундах, после которого соединение разрывается.
             * `idle_in_transaction_timeout` — время неактивности клиентского соединения с открытой транзакцией в секундах, после которого соединение разрывается.
+            * `pool_discard` — выполнение [запроса очистки менеджера подключений](../concepts/pooling.md#pool-discard) при возврате соединения в пул: `true` — выполнять запрос, `false` — не выполнять.
 
         * `cloud_storage.enable` — использование [гибридного хранилища](../concepts/hybrid-storage.md).
 

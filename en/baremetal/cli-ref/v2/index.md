@@ -81,9 +81,15 @@ Syntax:
 
   - [yc baremetal v2 private-subnet list](private-subnet/list.md) — Retrieves the list of PrivateSubnet resources in the specified folder.
 
+  - [yc baremetal v2 private-subnet list-access-bindings](private-subnet/list-access-bindings.md) — Lists access bindings for the specified private subnet.
+
   - [yc baremetal v2 private-subnet list-operations](private-subnet/list-operations.md) — Lists operations for the specified private subnet.
 
+  - [yc baremetal v2 private-subnet set-access-bindings](private-subnet/set-access-bindings.md) — Sets access bindings for the specified private subnet.
+
   - [yc baremetal v2 private-subnet update](private-subnet/update.md) — Updates the specified private subnet.
+
+  - [yc baremetal v2 private-subnet update-access-bindings](private-subnet/update-access-bindings.md) — Updates access bindings for the specified private subnet.
 
 - [yc baremetal v2 public-prefix-pool](public-prefix-pool/index.md) — A set of methods for managing PublicPrefixPool resources.
 
@@ -153,9 +159,15 @@ Syntax:
 
   - [yc baremetal v2 vrf list](vrf/list.md) — Retrieves the list of VRF resources in the specified folder.
 
+  - [yc baremetal v2 vrf list-access-bindings](vrf/list-access-bindings.md) — Lists access bindings for the specified VRF.
+
   - [yc baremetal v2 vrf list-operations](vrf/list-operations.md) — Lists operations for the specified vrf.
 
+  - [yc baremetal v2 vrf set-access-bindings](vrf/set-access-bindings.md) — Sets access bindings for the specified VRF.
+
   - [yc baremetal v2 vrf update](vrf/update.md) — Updates the specified VRF resource.
+
+  - [yc baremetal v2 vrf update-access-bindings](vrf/update-access-bindings.md) — Updates access bindings for the specified VRF.
 
 - [yc baremetal v2 zone](zone/index.md) — A set of methods to retrieve information about availability zones.
 

@@ -137,6 +137,12 @@ alternate:
     - `cron_expression` (*Read-Only*) (String). Cron expression defining the trigger schedule.
  See http://man7.org/linux/man-pages/man5/crontab.5.html for the format; some limitations apply.
     - `payload` (*Read-Only*) (String). Payload passed to the invoked target on each firing.
+  - `vk_messenger` [Block]. VK source: fires on VK community Callback API events.
+    - `bot_token` (*Read-Only*) (String). Access token of the VK community.
+ Input only, always empty in output. Required on Create.
+ On Update, a token for another community registers a new callback server.
+    - `events` (*Read-Only*) (Set Of String). Types of VK events to receive. Optional, default is ["message_new"].
+ Order is not significant. Updating this to an empty list restores the default.
   - `yandex_forms` [Block]. Yandex Forms source: fires when a response is submitted to a form.
     - `cloud_organization_id` (*Read-Only*) (String). ID of the Yandex Identity Hub organization.
     - `oauth_token` (*Read-Only*) (String). OAuth token of a user with permission to modify the form's integration settings.

@@ -154,20 +154,6 @@ Syntax:
 
   - [yc serverless v0 mcp-gateway update](mcp-gateway/update.md) — Update MCP Gateway
 
-- [yc serverless v0 mdbproxy](mdbproxy/index.md) — Manage proxies
-
-  - [yc serverless v0 mdbproxy add-labels](mdbproxy/add-labels.md) — Add labels to specified proxy
-
-  - [yc serverless v0 mdbproxy delete](mdbproxy/delete.md) — Delete the specified proxy
-
-  - [yc serverless v0 mdbproxy get](mdbproxy/get.md) — Show information about the specified proxy
-
-  - [yc serverless v0 mdbproxy list](mdbproxy/list.md) — List proxies
-
-  - [yc serverless v0 mdbproxy list-operations](mdbproxy/list-operations.md) — Show history of the tag for the specified proxy
-
-  - [yc serverless v0 mdbproxy remove-labels](mdbproxy/remove-labels.md) — Remove labels from specified proxy
-
 - [yc serverless v0 network](network/index.md) — Manage networks used in serverless resources
 
   - [yc serverless v0 network get-used](network/get-used.md) — Show information about the specified network used in serverless resources

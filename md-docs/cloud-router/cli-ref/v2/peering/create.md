@@ -25,7 +25,7 @@ Optional description of the peering. ||
 ID of the folder to create the peering in. ||
 || `--region-id` | `string`
 
-ID of the region to create the peering in. ||
+ID of the region to create the peering in. If omitted or empty, the service's default region is used. ||
 || `--labels` | `map<string><string>`
 
 Resource labels as 'key:value' pairs. ||
@@ -34,16 +34,10 @@ Resource labels as 'key:value' pairs. ||
 ID of the routing instance that the peering belongs to. ||
 || `--peer-type` | `enum`
 
-Type of the peer resource. Possible Values: 'vpc-virtual-network', 'cic-private-connection', 'bms-vrf' ||
+Type of the peer resource. Possible Values: 'cic-private-connection', 'bms-vrf' ||
 || `--peer-id` | `string`
 
 ID of the peer resource. ||
-|| `--import-routing-policy-ids` | `[]string`
-
-IDs of routing policies applied to imported routes. ||
-|| `--export-routing-policy-ids` | `[]string`
-
-IDs of routing policies applied to exported routes. ||
 || `--async` | Display information about the operation in progress, without waiting for the operation to complete. ||
 || `-r`, `--request-file` | `string`
 

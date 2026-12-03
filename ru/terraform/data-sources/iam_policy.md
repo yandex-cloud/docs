@@ -1,5 +1,5 @@
 ---
-subcategory: Identity and Access Management
+subcategory: Unknown
 alternate:
   - href: ru/terraform/data-sources/iam_policy.md
     type: text/markdown

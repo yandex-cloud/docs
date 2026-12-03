@@ -32,9 +32,10 @@ alternate:
         * `Только чтение` — предоставить доступ к добавленным реестрам только на чтение.
         * `Чтение и загрузка` — предоставить доступ к добавленным реестрам и на чтение, и на загрузку. Для загрузки можно использовать только один реестр. Укажите его в поле **Реестр для загрузки**.
 
-    1. Укажите [паттерны фильтрации](../../concepts/filtering-patterns.md).
-    1. Введите имя и описание реестра.
-    1. Добавьте метки в формате `ключ: значение`.
+    1. {% include [private-endpoints](../../../_includes/cloud-registry/private-endpoints.md) %}
+
+    1. {% include [registry-info](../../../_includes/cloud-registry/registry-info.md) %}
+
     1. Нажмите **{{ ui-key.yacloud.common.create }}**.
 
 - CLI {#cli}
@@ -60,6 +61,8 @@ alternate:
         * `registryIds` — список идентификаторов локальных и удаленных реестров в порядке их обхода. Указывается в формате `registryIds=registry1;registry2`.
         * `readOnly` — разрешение загрузки артефактов в реестр. Доступные значения: `true` — загрузка запрещена, `false` — загрузка разрешена.
         * `deploymentRegistryId` — идентификатор реестра для загрузки артефактов. Требуется, если `readOnly` — `false`.
+
+        * {% include [private-endpoints-cli](../../../_includes/cloud-registry/private-endpoints-cli.md) %}
 
     Результат:
 

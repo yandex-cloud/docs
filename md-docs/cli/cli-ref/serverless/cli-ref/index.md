@@ -164,20 +164,6 @@ Aliases:
 
   - [yc serverless mcp-gateway update](mcp-gateway/update.md) — Update MCP Gateway
 
-- [yc serverless mdbproxy](mdbproxy/index.md) — Manage proxies
-
-  - [yc serverless mdbproxy add-labels](mdbproxy/add-labels.md) — Add labels to specified proxy
-
-  - [yc serverless mdbproxy delete](mdbproxy/delete.md) — Delete the specified proxy
-
-  - [yc serverless mdbproxy get](mdbproxy/get.md) — Show information about the specified proxy
-
-  - [yc serverless mdbproxy list](mdbproxy/list.md) — List proxies
-
-  - [yc serverless mdbproxy list-operations](mdbproxy/list-operations.md) — Show history of the tag for the specified proxy
-
-  - [yc serverless mdbproxy remove-labels](mdbproxy/remove-labels.md) — Remove labels from specified proxy
-
 - [yc serverless network](network/index.md) — Manage networks used in serverless resources
 
   - [yc serverless network get-used](network/get-used.md) — Show information about the specified network used in serverless resources

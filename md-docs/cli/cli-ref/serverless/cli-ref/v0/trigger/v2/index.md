@@ -54,6 +54,8 @@ Syntax:
 
   - [yc serverless v0 trigger v2 create timer](create/timer.md) — Create timer trigger
 
+  - [yc serverless v0 trigger v2 create vk](create/vk.md) — Create VK community trigger
+
   - [yc serverless v0 trigger v2 create yandex-forms](create/yandex-forms.md) — Create Yandex Forms trigger
 
   - [yc serverless v0 trigger v2 create yandex-messenger](create/yandex-messenger.md) — Create Yandex Messenger trigger
@@ -87,6 +89,8 @@ Syntax:
   - [yc serverless v0 trigger v2 update telegram](update/telegram.md) — Update Telegram trigger
 
   - [yc serverless v0 trigger v2 update timer](update/timer.md) — Update timer trigger
+
+  - [yc serverless v0 trigger v2 update vk](update/vk.md) — Update VK community trigger
 
   - [yc serverless v0 trigger v2 update yandex-forms](update/yandex-forms.md) — Update Yandex Forms trigger
 

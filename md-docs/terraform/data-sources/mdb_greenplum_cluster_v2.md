@@ -171,7 +171,7 @@ filename: yandex/cloud/mdb/greenplum/v1/cluster.proto
 
  To get the cluster ID, use a [ClusterService.List] request.
 - `labels` (*Read-Only*) (Map Of String). Custom labels for the Greenplum® cluster as `key:value` pairs. Maximum 64 labels per resource.
-- `logging` [Block]. Cloud logging configuration
+- `logging` [Block]. Monium Logs configuration
   - `command_center_enabled` (*Read-Only*) (Bool). send Yandex Command Center logs
   - `enabled` (*Read-Only*) (Bool). package: yandex.cloud.mdb.greenplum.v1
 filename: yandex/cloud/mdb/greenplum/v1/cluster.proto
@@ -180,9 +180,6 @@ filename: yandex/cloud/mdb/greenplum/v1/cluster.proto
 filename: yandex/cloud/mdb/greenplum/v1/cluster.proto
 
   - `greenplum_enabled` (*Read-Only*) (Bool). send Greenplum logs
-  - `log_group_id` (*Read-Only*) (String). package: yandex.cloud.mdb.greenplum.v1
-filename: yandex/cloud/mdb/greenplum/v1/cluster.proto
-
   - `pooler_enabled` (*Read-Only*) (Bool). send Pooler logs
 - `maintenance_window` [Block]. A Greenplum® cluster maintenance window. Should be defined by either one of the two options.
   - `anytime` [Block]. An any-time maintenance window.

@@ -1,5 +1,11 @@
 {% list tabs group=instructions %}
 
+- Домен {#domain}
+
+  Чтобы подключить домен:
+
+  {% include [domain-connect](../../_includes/smartwebsecurity/security-profile-domain-connect.md) %}
+
 - L7-балансировщик {#balancer}
 
   Если балансировщик управляется [Ingress-контроллером](../../application-load-balancer/tools/k8s-ingress-controller/index.md) {{ alb-name }}, используйте [аннотацию ресурса Ingress](../../application-load-balancer/k8s-ref/ingress.md#annot-security-profile-id).
@@ -17,11 +23,5 @@
   Чтобы подключить API-шлюз:
 
   {% include [api-gateway-connect](../../_includes/smartwebsecurity/security-profile-api-gateway-connect.md) %}
-
-- Домен {#domain}
-
-  Чтобы подключить домен:
-
-  {% include [domain-connect](../../_includes/smartwebsecurity/security-profile-domain-connect.md) %}
 
 {% endlist %}

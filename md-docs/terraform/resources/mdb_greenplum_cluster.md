@@ -126,7 +126,7 @@ resource "yandex_vpc_security_group" "test-sg-x" {
 - `segment_hosts` (*Read-Only*) (List Of Object). Info about hosts in segment subcluster.
   - `fqdn` . 
 - `segment_in_host` (**Required**)(Number). Number of segments on segment host (not more then 1 + RAM/8).
-- `service_account_id` (String). ID of service account to use with Yandex Cloud resources (e.g. S3, Cloud Logging).
+- `service_account_id` (String). ID of service account to use with Yandex Cloud resources (e.g. S3, Monium Logs).
 - `status` (*Read-Only*) (String). Status of the cluster.
 - `subnet_id` (**Required**)(String). The ID of the subnet, to which the hosts belongs. The subnet must be a part of the network to which the cluster belongs.
 - `user_name` (**Required**)(String). Greenplum cluster admin user name.
@@ -163,13 +163,12 @@ resource "yandex_vpc_security_group" "test-sg-x" {
   - `minutes` (Number). The minute at which backup will be started (UTC).
 - `cloud_storage` [Block]. Cloud Storage settings of the Greenplum cluster.
   - `enable` (Bool). Whether to use cloud storage or not.
-- `logging` [Block]. Cloud Logging settings.
-  - `command_center_enabled` (Bool). Deliver Yandex Command Center's logs to Cloud Logging.
-  - `enabled` (Bool). Flag that indicates whether log delivery to Cloud Logging is enabled.
+- `logging` [Block]. Monium Logs settings.
+  - `command_center_enabled` (Bool). Deliver Yandex Command Center's logs to Monium Logs.
+  - `enabled` (Bool). Flag that indicates whether log delivery to Monium Logs is enabled.
   - `folder_id` (String). ID of folder to which deliver logs.
-  - `greenplum_enabled` (Bool). Deliver Greenplum's logs to Cloud Logging.
-  - `log_group_id` (String). Cloud Logging group ID to send logs to.
-  - `pooler_enabled` (Bool). Deliver connection pooler's logs to Cloud Logging.
+  - `greenplum_enabled` (Bool). Deliver Greenplum's logs to Monium Logs.
+  - `pooler_enabled` (Bool). Deliver connection pooler's logs to Monium Logs.
 - `maintenance_window` [Block]. Maintenance policy of the Greenplum cluster.
   - `day` (String). Day of the week (in `DDD` format). Allowed values: `MON`, `TUE`, `WED`, `THU`, `FRI`, `SAT`, `SUN`.
   - `hour` (Number). Hour of the weekly window. Values 1 through 24 correspond to 00:00 through 23:00 UTC.

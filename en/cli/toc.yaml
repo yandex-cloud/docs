@@ -1294,11 +1294,20 @@ items:
                     href: cli-ref/baremetal/cli-ref/v2/private-subnet/get.md
                   - name: list
                     href: cli-ref/baremetal/cli-ref/v2/private-subnet/list.md
+                  - name: list-access-bindings
+                    href: >-
+                      cli-ref/baremetal/cli-ref/v2/private-subnet/list-access-bindings.md
                   - name: list-operations
                     href: >-
                       cli-ref/baremetal/cli-ref/v2/private-subnet/list-operations.md
+                  - name: set-access-bindings
+                    href: >-
+                      cli-ref/baremetal/cli-ref/v2/private-subnet/set-access-bindings.md
                   - name: update
                     href: cli-ref/baremetal/cli-ref/v2/private-subnet/update.md
+                  - name: update-access-bindings
+                    href: >-
+                      cli-ref/baremetal/cli-ref/v2/private-subnet/update-access-bindings.md
               - name: public-prefix-pool
                 items:
                   - name: Overview
@@ -1380,10 +1389,16 @@ items:
                     href: cli-ref/baremetal/cli-ref/v2/vrf/get.md
                   - name: list
                     href: cli-ref/baremetal/cli-ref/v2/vrf/list.md
+                  - name: list-access-bindings
+                    href: cli-ref/baremetal/cli-ref/v2/vrf/list-access-bindings.md
                   - name: list-operations
                     href: cli-ref/baremetal/cli-ref/v2/vrf/list-operations.md
+                  - name: set-access-bindings
+                    href: cli-ref/baremetal/cli-ref/v2/vrf/set-access-bindings.md
                   - name: update
                     href: cli-ref/baremetal/cli-ref/v2/vrf/update.md
+                  - name: update-access-bindings
+                    href: cli-ref/baremetal/cli-ref/v2/vrf/update-access-bindings.md
               - name: zone
                 items:
                   - name: Overview
@@ -6860,6 +6875,59 @@ items:
                     href: cli-ref/managed-clickhouse/cli-ref/v0/version/index.md
                   - name: list
                     href: cli-ref/managed-clickhouse/cli-ref/v0/version/list.md
+          - name: v1
+            items:
+              - name: Overview
+                href: cli-ref/managed-clickhouse/cli-ref/v1/index.md
+              - name: extension
+                items:
+                  - name: Overview
+                    href: cli-ref/managed-clickhouse/cli-ref/v1/extension/index.md
+                  - name: get
+                    href: cli-ref/managed-clickhouse/cli-ref/v1/extension/get.md
+                  - name: list
+                    href: cli-ref/managed-clickhouse/cli-ref/v1/extension/list.md
+              - name: maintenance
+                items:
+                  - name: Overview
+                    href: cli-ref/managed-clickhouse/cli-ref/v1/maintenance/index.md
+                  - name: change-freeze
+                    items:
+                      - name: Overview
+                        href: >-
+                          cli-ref/managed-clickhouse/cli-ref/v1/maintenance/change-freeze/index.md
+                      - name: create
+                        href: >-
+                          cli-ref/managed-clickhouse/cli-ref/v1/maintenance/change-freeze/create.md
+                      - name: get
+                        href: >-
+                          cli-ref/managed-clickhouse/cli-ref/v1/maintenance/change-freeze/get.md
+                      - name: get-limits
+                        href: >-
+                          cli-ref/managed-clickhouse/cli-ref/v1/maintenance/change-freeze/get-limits.md
+                      - name: list
+                        href: >-
+                          cli-ref/managed-clickhouse/cli-ref/v1/maintenance/change-freeze/list.md
+                      - name: terminate
+                        href: >-
+                          cli-ref/managed-clickhouse/cli-ref/v1/maintenance/change-freeze/terminate.md
+              - name: resource-preset
+                items:
+                  - name: Overview
+                    href: >-
+                      cli-ref/managed-clickhouse/cli-ref/v1/resource-preset/index.md
+                  - name: get
+                    href: >-
+                      cli-ref/managed-clickhouse/cli-ref/v1/resource-preset/get.md
+                  - name: list
+                    href: >-
+                      cli-ref/managed-clickhouse/cli-ref/v1/resource-preset/list.md
+              - name: version
+                items:
+                  - name: Overview
+                    href: cli-ref/managed-clickhouse/cli-ref/v1/version/index.md
+                  - name: list
+                    href: cli-ref/managed-clickhouse/cli-ref/v1/version/list.md
           - name: backup
             items:
               - name: Overview
@@ -12891,42 +12959,6 @@ items:
                       cli-ref/serverless/cli-ref/v0/mcp-gateway/set-access-bindings.md
                   - name: update
                     href: cli-ref/serverless/cli-ref/v0/mcp-gateway/update.md
-              - name: mdbproxy
-                items:
-                  - name: Overview
-                    href: cli-ref/serverless/cli-ref/v0/mdbproxy/index.md
-                  - name: add-labels
-                    href: cli-ref/serverless/cli-ref/v0/mdbproxy/add-labels.md
-                  - name: create
-                    items:
-                      - name: Overview
-                        href: cli-ref/serverless/cli-ref/v0/mdbproxy/create/index.md
-                      - name: clickhouse
-                        href: >-
-                          cli-ref/serverless/cli-ref/v0/mdbproxy/create/clickhouse.md
-                      - name: postgresql
-                        href: >-
-                          cli-ref/serverless/cli-ref/v0/mdbproxy/create/postgresql.md
-                  - name: delete
-                    href: cli-ref/serverless/cli-ref/v0/mdbproxy/delete.md
-                  - name: get
-                    href: cli-ref/serverless/cli-ref/v0/mdbproxy/get.md
-                  - name: list
-                    href: cli-ref/serverless/cli-ref/v0/mdbproxy/list.md
-                  - name: list-operations
-                    href: cli-ref/serverless/cli-ref/v0/mdbproxy/list-operations.md
-                  - name: remove-labels
-                    href: cli-ref/serverless/cli-ref/v0/mdbproxy/remove-labels.md
-                  - name: update
-                    items:
-                      - name: Overview
-                        href: cli-ref/serverless/cli-ref/v0/mdbproxy/update/index.md
-                      - name: clickhouse
-                        href: >-
-                          cli-ref/serverless/cli-ref/v0/mdbproxy/update/clickhouse.md
-                      - name: postgresql
-                        href: >-
-                          cli-ref/serverless/cli-ref/v0/mdbproxy/update/postgresql.md
               - name: network
                 items:
                   - name: Overview
@@ -13080,6 +13112,9 @@ items:
                           - name: timer
                             href: >-
                               cli-ref/serverless/cli-ref/v0/trigger/v2/create/timer.md
+                          - name: vk
+                            href: >-
+                              cli-ref/serverless/cli-ref/v0/trigger/v2/create/vk.md
                           - name: yandex-forms
                             href: >-
                               cli-ref/serverless/cli-ref/v0/trigger/v2/create/yandex-forms.md
@@ -13152,6 +13187,9 @@ items:
                           - name: timer
                             href: >-
                               cli-ref/serverless/cli-ref/v0/trigger/v2/update/timer.md
+                          - name: vk
+                            href: >-
+                              cli-ref/serverless/cli-ref/v0/trigger/v2/update/vk.md
                           - name: yandex-forms
                             href: >-
                               cli-ref/serverless/cli-ref/v0/trigger/v2/update/yandex-forms.md
@@ -13613,38 +13651,6 @@ items:
                 href: cli-ref/serverless/cli-ref/mcp-gateway/set-access-bindings.md
               - name: update
                 href: cli-ref/serverless/cli-ref/mcp-gateway/update.md
-          - name: mdbproxy
-            items:
-              - name: Overview
-                href: cli-ref/serverless/cli-ref/mdbproxy/index.md
-              - name: add-labels
-                href: cli-ref/serverless/cli-ref/mdbproxy/add-labels.md
-              - name: create
-                items:
-                  - name: Overview
-                    href: cli-ref/serverless/cli-ref/mdbproxy/create/index.md
-                  - name: clickhouse
-                    href: cli-ref/serverless/cli-ref/mdbproxy/create/clickhouse.md
-                  - name: postgresql
-                    href: cli-ref/serverless/cli-ref/mdbproxy/create/postgresql.md
-              - name: delete
-                href: cli-ref/serverless/cli-ref/mdbproxy/delete.md
-              - name: get
-                href: cli-ref/serverless/cli-ref/mdbproxy/get.md
-              - name: list
-                href: cli-ref/serverless/cli-ref/mdbproxy/list.md
-              - name: list-operations
-                href: cli-ref/serverless/cli-ref/mdbproxy/list-operations.md
-              - name: remove-labels
-                href: cli-ref/serverless/cli-ref/mdbproxy/remove-labels.md
-              - name: update
-                items:
-                  - name: Overview
-                    href: cli-ref/serverless/cli-ref/mdbproxy/update/index.md
-                  - name: clickhouse
-                    href: cli-ref/serverless/cli-ref/mdbproxy/update/clickhouse.md
-                  - name: postgresql
-                    href: cli-ref/serverless/cli-ref/mdbproxy/update/postgresql.md
           - name: network
             items:
               - name: Overview
@@ -13783,6 +13789,8 @@ items:
                           cli-ref/serverless/cli-ref/trigger/v2/create/telegram.md
                       - name: timer
                         href: cli-ref/serverless/cli-ref/trigger/v2/create/timer.md
+                      - name: vk
+                        href: cli-ref/serverless/cli-ref/trigger/v2/create/vk.md
                       - name: yandex-forms
                         href: >-
                           cli-ref/serverless/cli-ref/trigger/v2/create/yandex-forms.md
@@ -13847,6 +13855,8 @@ items:
                           cli-ref/serverless/cli-ref/trigger/v2/update/telegram.md
                       - name: timer
                         href: cli-ref/serverless/cli-ref/trigger/v2/update/timer.md
+                      - name: vk
+                        href: cli-ref/serverless/cli-ref/trigger/v2/update/vk.md
                       - name: yandex-forms
                         href: >-
                           cli-ref/serverless/cli-ref/trigger/v2/update/yandex-forms.md

@@ -43,12 +43,9 @@ alternate:
 
             Включите опцию **Подпись реестра** и укажите секрет [{{ lockbox-full-name }}](../../../lockbox/), содержащий GPG-ключ для подписи. Подробнее о подготовке GPG-ключа и создании секрета в разделе [{#T}](../debian/installation.md#prepare-gpg-key).
 
-    1. Укажите [паттерны фильтрации](../../concepts/filtering-patterns.md).
+    1. {% include [private-endpoints](../../../_includes/cloud-registry/private-endpoints.md) %}
 
-    1. В блоке **Информация о реестре**:
-
-        * Введите имя реестра. Имя не должно содержать пробелы и специальные символы.
-        * (Опционально) Введите описание и добавьте метки реестра в формате `ключ: значение`.
+    1. {% include [registry-info](../../../_includes/cloud-registry/registry-info.md) %}
 
     1. Нажмите **{{ ui-key.yacloud.common.create }}**.
 
@@ -89,6 +86,8 @@ alternate:
             Значение по умолчанию — `mixed`.
 
         * `signingGpgKeySecretId` — идентификатор секрета {{ lockbox-full-name }}, содержащего GPG-ключ для подписи метаданных. Поддерживается только для формата реестра `debian`. Подробнее о подготовке GPG-ключа и создании секрета в разделе [{#T}](../debian/installation.md#prepare-gpg-key).
+
+        * {% include [private-endpoints-cli](../../../_includes/cloud-registry/private-endpoints-cli.md) %}
 
     Результат:
 

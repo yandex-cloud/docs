@@ -91,9 +91,10 @@ alternate:
         
         Сканируются только Docker-образы, которые сохранены в кеше {{ cloud-registry-name }}.
 
-    1. Укажите [паттерны фильтрации](../../concepts/filtering-patterns.md).
-    1. Введите имя и описание реестра.
-    1. Добавьте метки в формате `ключ: значение`.
+    1. {% include [private-endpoints](../../../_includes/cloud-registry/private-endpoints.md) %}
+
+    1. {% include [registry-info](../../../_includes/cloud-registry/registry-info.md) %}
+
     1. Нажмите **{{ ui-key.yacloud.common.create }}**.
 
 - CLI {#cli}
@@ -162,6 +163,8 @@ alternate:
 
         * `authorizationSecretId` — идентификатор секрета пользователя, в котором хранится пароль или Bearer-токен. Требуется, если `authorizationType` — `basic` или `bearer`.
         * `authorizationUsername` — имя пользователя. Требуется, если `authorizationType` — `basic`.
+
+        * {% include [private-endpoints-cli](../../../_includes/cloud-registry/private-endpoints-cli.md) %}
 
     Результат:
 

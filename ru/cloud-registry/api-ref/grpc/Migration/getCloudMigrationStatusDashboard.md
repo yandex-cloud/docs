@@ -76,7 +76,8 @@ Acceptable values are 0 to 100, inclusive. ||
       "in_progress": "int64",
       "created": "int64",
       "scheduled": "int64",
-      "failed": "int64"
+      "failed": "int64",
+      "not_found": "int64"
     },
     "repositories": {
       "total": "int64",
@@ -84,7 +85,8 @@ Acceptable values are 0 to 100, inclusive. ||
       "in_progress": "int64",
       "created": "int64",
       "scheduled": "int64",
-      "failed": "int64"
+      "failed": "int64",
+      "not_found": "int64"
     },
     "tags": {
       "total": "int64",
@@ -92,7 +94,8 @@ Acceptable values are 0 to 100, inclusive. ||
       "in_progress": "int64",
       "created": "int64",
       "scheduled": "int64",
-      "failed": "int64"
+      "failed": "int64",
+      "not_found": "int64"
     }
   },
   "top_failed_registries": [
@@ -106,7 +109,8 @@ Acceptable values are 0 to 100, inclusive. ||
           "in_progress": "int64",
           "created": "int64",
           "scheduled": "int64",
-          "failed": "int64"
+          "failed": "int64",
+          "not_found": "int64"
         },
         "tags": {
           "total": "int64",
@@ -114,7 +118,8 @@ Acceptable values are 0 to 100, inclusive. ||
           "in_progress": "int64",
           "created": "int64",
           "scheduled": "int64",
-          "failed": "int64"
+          "failed": "int64",
+          "not_found": "int64"
         }
       },
       "top_failed_repositories": [
@@ -155,7 +160,8 @@ Acceptable values are 0 to 100, inclusive. ||
           "in_progress": "int64",
           "created": "int64",
           "scheduled": "int64",
-          "failed": "int64"
+          "failed": "int64",
+          "not_found": "int64"
         },
         "tags": {
           "total": "int64",
@@ -163,7 +169,8 @@ Acceptable values are 0 to 100, inclusive. ||
           "in_progress": "int64",
           "created": "int64",
           "scheduled": "int64",
-          "failed": "int64"
+          "failed": "int64",
+          "not_found": "int64"
         }
       },
       "top_failed_repositories": [
@@ -264,6 +271,9 @@ Number of scheduled migration records. ||
 || failed | **int64**
 
 Number of failed migration records. ||
+|| not_found | **int64**
+
+Number of migration records whose source resource was not found. ||
 |#
 
 ## MigrationStatusDashboard {#yandex.cloud.cloudregistry.v1.MigrationStatusDashboard}

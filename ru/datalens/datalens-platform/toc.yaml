@@ -16,6 +16,8 @@ items:
         href: operations/rest-catalog/create-rest-catalog.md
       - name: Создание пространства имен
         href: operations/rest-catalog/create-namespace.md
+      - name: Загрузка файла
+        href: operations/rest-catalog/load-csv.md
       - name: Управление REST-каталогом
         href: operations/rest-catalog/work-with-rest-catalog.md
   - name: Поставки данных

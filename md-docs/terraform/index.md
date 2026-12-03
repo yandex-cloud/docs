@@ -498,8 +498,6 @@ Yandex Cloud предоставляет провайдер, набор моду�
 
  - [iam_oauth_client](data-sources/iam_oauth_client.md)
 
- - [iam_policy](data-sources/iam_policy.md)
-
  - [iam_role](data-sources/iam_role.md)
 
  - [iam_service_account](data-sources/iam_service_account.md)
@@ -1169,6 +1167,12 @@ Yandex Cloud предоставляет провайдер, набор моду�
  - [sws_security_profile_waf_profile_attachment](resources/sws_security_profile_waf_profile_attachment.md)
 
  - [sws_waf_profile](resources/sws_waf_profile.md)
+
+#### Unknown
+
+##### Data Sources
+
+ - [iam_policy](data-sources/iam_policy.md)
 
 #### Virtual Private Cloud
 

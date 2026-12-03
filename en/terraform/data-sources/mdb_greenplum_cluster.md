@@ -56,12 +56,11 @@ output "network_id" {
 - `health` (*Read-Only*) (String). Aggregated health of the cluster.
 - `id` (String). 
 - `labels` (*Read-Only*) (Map Of String). A set of key/value label pairs which assigned to resource.
-- `logging` (*Read-Only*) (List Of Object). 
+- `logging` (*Read-Only*) (List Of Object). Monium Logs settings.
   - `command_center_enabled` . 
   - `enabled` . 
   - `folder_id` . 
   - `greenplum_enabled` . 
-  - `log_group_id` . 
   - `pooler_enabled` . 
 - `maintenance_window` (*Read-Only*) (List Of Object). Maintenance policy of the Greenplum cluster.
   - `day` . 
@@ -97,7 +96,7 @@ output "network_id" {
     - `disk_size` . 
     - `disk_type_id` . 
     - `resource_preset_id` . 
-- `service_account_id` (*Read-Only*) (String). ID of service account to use with Yandex Cloud resources (e.g. S3, Cloud Logging).
+- `service_account_id` (*Read-Only*) (String). ID of service account to use with Yandex Cloud resources (e.g. S3, Monium Logs).
 - `status` (*Read-Only*) (String). Status of the cluster.
 - `subnet_id` (*Read-Only*) (String). The ID of the subnet, to which the hosts belongs. The subnet must be a part of the network to which the cluster belongs.
 - `user_name` (*Read-Only*) (String). Greenplum cluster admin user name.

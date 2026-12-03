@@ -11,7 +11,7 @@ alternate:
 
 Вы можете изменить имя и описание сервисного аккаунта. Через API {{ yandex-cloud }} также можно назначить [метки](../../../resource-manager/concepts/labels.md) на сервисный аккаунт.
 
-Чтобы задать или изменить срок жизни аккаунта, используйте параметр `--expires-at`. По истечении срока жизни система автоматически [заблокирует](../../concepts/users/service-accounts.md#sa-suspend) его.
+Чтобы задать или изменить срок жизни аккаунта, следуйте [инструкции](#update-expires-at). По истечении срока жизни система автоматически [заблокирует](../../concepts/users/service-accounts.md#sa-suspend) аккаунт.
 
 Если вы хотите изменить роли сервисного аккаунта, обратитесь к [инструкции](assign-role-for-sa.md).
 
@@ -133,9 +133,19 @@ alternate:
 
 ### Изменить срок жизни сервисного аккаунта {#update-expires-at}
 
-Укажите новый срок жизни сервисного аккаунта. По истечении срока жизни система автоматически [заблокирует](../../concepts/users/service-accounts.md#sa-suspend) его. Чтобы снять блокировку, обратитесь к [инструкции](suspend-reactivate.md#reactivate).
+Укажите новый срок жизни сервисного аккаунта. По истечении срока жизни система автоматически [заблокирует](../../concepts/users/service-accounts.md#sa-suspend) его.
 
 {% list tabs group=instructions %}
+
+- Консоль управления {#console}
+
+  1. В [консоли управления]({{ link-console-main }}) на панели сверху нажмите ![image](../../../_assets/console-icons/layout-side-content-left.svg) или ![image](../../../_assets/console-icons/chevron-down.svg) и выберите каталог, которому принадлежит сервисный аккаунт.
+  1. [Перейдите]({{ link-console-main }}/link/iam) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_iam }}**.
+  1. На панели слева выберите ![FaceRobot](../../../_assets/console-icons/face-robot.svg) **{{ ui-key.yacloud.iam.label_service-accounts }}**.
+  1. В строке с нужным сервисным аккаунтом нажмите значок ![image](../../../_assets/console-icons/ellipsis.svg) и выберите **{{ ui-key.yacloud.iam.folder.service-accounts.button_action-edit }}**.
+  1. Включите опцию **Автоматическая деактивация**.
+  1. В поле **Дата деактивации** укажите новый срок жизни сервисного аккаунта.
+  1. Нажмите кнопку **{{ ui-key.yacloud.common.save }}**.
 
 - CLI {#cli}
 
@@ -144,14 +154,7 @@ alternate:
     --expires-at 2027-01-01T00:00:00Z
   ```
 
-  Значение параметра `--expires-at` задается в формате [RFC 3339](https://www.rfc-editor.org/rfc/rfc3339).
-
-  Чтобы убрать ограничение по сроку жизни, передайте пустое значение:
-
-  ```bash
-  yc iam service-account update my-robot \
-    --expires-at ""
-  ```
+  Значение параметра `--expires-at` задается в формате [RFC 3339](https://www.rfc-editor.org/rfc/rfc3339). Команда также принимает длительности вроде `2h` или время в формате `HH:MM:SS`.
 
 - API {#api}
 
@@ -167,6 +170,8 @@ alternate:
     https://iam.{{ api-host }}/iam/v1/serviceAccounts/<идентификатор_сервисного_аккаунта>
   ```
 
-  Значение поля `expiresAt` задается в формате [RFC 3339](https://www.rfc-editor.org/rfc/rfc3339). Чтобы убрать ограничение по сроку жизни, передайте пустое значение: `"expiresAt": ""`.
+  Значение поля `expiresAt` задается в формате [RFC 3339](https://www.rfc-editor.org/rfc/rfc3339). Поле `expiresAt` должно присутствовать и в теле запроса, и в `updateMask`.
 
 {% endlist %}
+
+При [разблокировке](./suspend-reactivate.md#reactivate) сервисного аккаунта ранее заданная дата автоматической деактивации удаляется.
