@@ -16,7 +16,7 @@ By default, a [cloud](../../../resource-manager/concepts/resources-hierarchy.md#
 
 {% endnote %}
 
-This section explains how to create a GPU cluster. You can create GPU clusters in the `{{ region-id }}-a`, `{{ region-id }}-b`, and `{{ region-id }}-d` [availability zones](../../../overview/concepts/geo-scope.md).
+This section explains how to create a GPU cluster.
 
 After creating a cluster, you can [add](gpu-add-to-cluster.md) [VMs](../../concepts/vm.md) from the same availability zone to it.
 

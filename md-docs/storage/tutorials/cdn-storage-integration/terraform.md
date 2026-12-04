@@ -107,9 +107,9 @@ Terraform распространяется под лицензией [Business S
               
               locals {
                 network_name     = "example-network"
-                subneta_name     = "example-subnet-ru-central1-a"
-                subnetd_name     = "example-subnet-ru-central1-d"
-                subnetf_name     = "example-subnet-ru-central1-f"
+                subnet1_name     = "example-subnet-1"
+                subnet2_name     = "example-subnet-2"
+                subnet3_name     = "example-subnet-3"
                 sg_name          = "example-sg"
                 object_key       = "index.html"
                 domain_zone_name = "my-domain-zone"
@@ -186,22 +186,22 @@ Terraform распространяется под лицензией [Business S
               
               # Создание подсетей
               
-              resource "yandex_vpc_subnet" "my-subnet-a" {
-                name           = local.subneta_name
+              resource "yandex_vpc_subnet" "my-subnet-1" {
+                name           = local.subnet1_name
                 zone           = "ru-central1-a"
                 network_id     = yandex_vpc_network.my-network.id
                 v4_cidr_blocks = ["192.168.1.0/24"]
               }
               
-              resource "yandex_vpc_subnet" "my-subnet-d" {
-                name           = local.subnetd_name
+              resource "yandex_vpc_subnet" "my-subnet-2" {
+                name           = local.subnet2_name
                 zone           = "ru-central1-d"
                 network_id     = yandex_vpc_network.my-network.id
                 v4_cidr_blocks = ["192.168.2.0/24"]
               }
               
-              resource "yandex_vpc_subnet" "my-subnet-f" {
-                name           = local.subnetf_name
+              resource "yandex_vpc_subnet" "my-subnet-3" {
+                name           = local.subnet3_name
                 zone           = "ru-central1-f"
                 network_id     = yandex_vpc_network.my-network.id
                 v4_cidr_blocks = ["192.168.3.0/24"]
@@ -318,17 +318,17 @@ Terraform распространяется под лицензией [Business S
                 allocation_policy {
                   location {
                     zone_id   = "ru-central1-a"
-                    subnet_id = yandex_vpc_subnet.my-subnet-a.id
+                    subnet_id = yandex_vpc_subnet.my-subnet-1.id
                   }
               
                   location {
                     zone_id   = "ru-central1-d"
-                    subnet_id = yandex_vpc_subnet.my-subnet-d.id
+                    subnet_id = yandex_vpc_subnet.my-subnet-2.id
                   }
               
                   location {
                     zone_id   = "ru-central1-f"
-                    subnet_id = yandex_vpc_subnet.my-subnet-f.id
+                    subnet_id = yandex_vpc_subnet.my-subnet-3.id
                   }
                 }
               

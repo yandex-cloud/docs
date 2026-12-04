@@ -9,7 +9,7 @@ alternate:
 
 # Техническое обслуживание кластера {{ PG }}
 
-Вы можете управлять [техническим обслуживанием](../concepts/maintenance.md) кластера {{ mpg-full-name }}.
+Вы можете управлять [техническим обслуживанием](../concepts/maintenance.md) кластера {{ mpg-full-name }}, в том числе [настраивать моратории на обслуживание](#manage-maintenance-freeze).
 
 ## Получить список обслуживаний {#list-maintenances}
 
@@ -314,7 +314,7 @@ alternate:
       ```
 
       Временная метка должна иметь один из следующих форматов:
-        * [RFC-3339](https://www.ietf.org/rfc/rfc3339.txt)
+        * [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt)
         * ЧЧ:ММ:СС
         * количество часов и минут, на которые нужно сдвинуть обслуживание.
 
@@ -354,7 +354,7 @@ alternate:
       * `NEXT_AVAILABLE_WINDOW` — перенести обслуживание на ближайшее окно;
       * `SPECIFIC_TIME` — перенести обслуживание на определенную дату и время.
 
-      Временная метка должна иметь формат [RFC-3339](https://www.ietf.org/rfc/rfc3339.txt), например: `2006-01-02T15:04:05Z`. При выборе типа переноса `NEXT_AVAILABLE_WINDOW` параметр `delayedUntil` указывать не нужно.
+      Временная метка должна иметь формат [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt), например: `2006-01-02T15:04:05Z`. При выборе типа переноса `NEXT_AVAILABLE_WINDOW` параметр `delayedUntil` указывать не нужно.
 
       Идентификатор кластера можно запросить со [списком кластеров в каталоге](cluster-list.md#list-clusters).
 
@@ -385,7 +385,7 @@ alternate:
       * `NEXT_AVAILABLE_WINDOW` — перенести обслуживание на ближайшее окно;
       * `SPECIFIC_TIME` — перенести обслуживание на определенную дату и время.
 
-      Временная метка должна иметь формат [RFC-3339](https://www.ietf.org/rfc/rfc3339.txt), например: `2006-01-02T15:04:05Z`. При выборе типа переноса `NEXT_AVAILABLE_WINDOW` параметр `scheduledAt` указывать не нужно.
+      Временная метка должна иметь формат [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt), например: `2006-01-02T15:04:05Z`. При выборе типа переноса `NEXT_AVAILABLE_WINDOW` параметр `scheduledAt` указывать не нужно.
 
       Идентификатор обслуживания можно запросить со [списком обслуживаний](#list-maintenances).
 
@@ -429,7 +429,7 @@ alternate:
       * `NEXT_AVAILABLE_WINDOW` — перенести обслуживание на ближайшее окно;
       * `SPECIFIC_TIME` — перенести обслуживание на определенную дату и время.
 
-      Временная метка должна иметь формат [RFC-3339](https://www.ietf.org/rfc/rfc3339.txt), например: `2006-01-02T15:04:05Z`. При выборе типа переноса `NEXT_AVAILABLE_WINDOW` параметр `delayed_until` указывать не нужно.
+      Временная метка должна иметь формат [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt), например: `2006-01-02T15:04:05Z`. При выборе типа переноса `NEXT_AVAILABLE_WINDOW` параметр `delayed_until` указывать не нужно.
 
       Идентификатор кластера можно запросить со [списком кластеров в каталоге](cluster-list.md#list-clusters).
 
@@ -466,7 +466,7 @@ alternate:
       * `NEXT_AVAILABLE_WINDOW` — перенести обслуживание на ближайшее окно;
       * `SPECIFIC_TIME` — перенести обслуживание на определенную дату и время.
 
-      Временная метка должна иметь формат [RFC-3339](https://www.ietf.org/rfc/rfc3339.txt), например: `2006-01-02T15:04:05Z`. При выборе типа переноса `NEXT_AVAILABLE_WINDOW` параметр `scheduled_at` указывать не нужно.
+      Временная метка должна иметь формат [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt), например: `2006-01-02T15:04:05Z`. При выборе типа переноса `NEXT_AVAILABLE_WINDOW` параметр `scheduled_at` указывать не нужно.
 
       Идентификатор обслуживания можно запросить со [списком обслуживаний](#list-maintenances).
 
@@ -792,5 +792,498 @@ alternate:
      Идентификатор кластера можно запросить со [списком кластеров в каталоге](cluster-list.md#list-clusters).
 
   1. Убедитесь, что запрос был выполнен успешно, изучив [ответ сервера](../api-ref/grpc/Cluster/update.md#yandex.cloud.mdb.postgresql.v1.Cluster).
+
+{% endlist %}
+
+## Настроить мораторий на обслуживание {#manage-maintenance-freeze}
+
+В кластере {{ mpg-name }} можно управлять [мораториями на обслуживание](../concepts/maintenance.md#freeze-maintenances).
+
+Для управления мораториями вы можете:
+
+* [Получить список мораториев для кластера](#list-freezes).
+* [Получить информацию о моратории](#get-freeze).
+* [Получить информацию о лимитах моратория для кластера](#freeze-limits).
+* [Создать мораторий](#create-freeze).
+* [Отменить мораторий](#cancel-freeze).
+
+### Получить список мораториев для кластера {#list-freezes}
+
+{% list tabs group=instructions %}
+
+- CLI {#cli}
+
+  {% include [cli-install](../../_includes/cli-install.md) %}
+
+  {% include [default-catalogue](../../_includes/default-catalogue.md) %}
+
+  1. Посмотрите описание команды CLI для получения списка мораториев:
+
+      ```bash
+      {{ yc-mdb-pg }} maintenance change-freeze list --help
+      ```
+
+  1. Выполните команду:
+
+      ```bash
+      {{ yc-mdb-pg }} maintenance change-freeze list \
+         --resource-path id=<идентификатор_кластера>,type=managed-postgresql.cluster
+      ```
+
+      Идентификатор кластера можно [получить со списком кластеров в каталоге](cluster-list.md#list-clusters).
+
+- REST API {#api}
+
+  1. [Получите IAM-токен для аутентификации в API](../api-ref/authentication.md) и поместите токен в переменную среды окружения:
+
+      {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
+
+  1. Воспользуйтесь методом [ChangeFreeze.List](../api-ref/ChangeFreeze/list.md) и выполните запрос, например с помощью {{ api-examples.rest.tool }}:
+
+     ```bash
+     curl
+       --request GET 
+       --header "Authorization: Bearer $IAM_TOKEN" 
+       --url 'https://{{ api-host-mdb }}/managed-postgresql/v1/changeFreezes' 
+       --data '{
+                 \"resourcePath\": [
+                   {
+                     \"id\": \"<идентификатор_кластера>\",
+                     \"type\": \"managed-postgresql.cluster\"
+                   }
+                 ]
+               }'
+     ```
+
+      Идентификатор кластера можно [получить со списком кластеров в каталоге](cluster-list.md#list-clusters).
+
+  1. Убедитесь, что запрос был выполнен успешно, изучив [ответ сервера](../api-ref/ChangeFreeze/list.md#yandex.cloud.maintenance.v2.ListChangeFreezesResponse).
+
+- gRPC API {#grpc-api}
+
+    1. [Получите IAM-токен для аутентификации в API](../api-ref/authentication.md) и поместите токен в переменную среды окружения:
+
+        {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
+
+    1. {% include [grpc-api-setup-repo](../../_includes/mdb/grpc-api-setup-repo.md) %}
+    1. Воспользуйтесь вызовом [ChangeFreezeService.List](../api-ref/grpc/ChangeFreeze/list.md) и выполните запрос, например с помощью {{ api-examples.grpc.tool }}:
+
+        ```bash
+        grpcurl \
+            -format json \
+            -import-path ~/cloudapi/ \
+            -import-path ~/cloudapi/third_party/googleapis/ \
+            -proto ~/cloudapi/yandex/cloud/mdb/postgresql/v1/change_freeze_service.proto \
+            -rpc-header "Authorization: Bearer $IAM_TOKEN" \
+            -d '{
+                  "resource_path": [
+                    {
+                      "id": "<идентификатор_кластера>",
+                      "type": "managed-postgresql.cluster"
+                    }
+                  ]
+                }' \
+            {{ api-host-mdb }}:{{ port-https }} \
+            yandex.cloud.mdb.postgresql.v1.ChangeFreezeService.List
+        ```
+
+        Идентификатор кластера можно [получить со списком кластеров в каталоге](cluster-list.md#list-clusters).
+
+    1. Убедитесь, что запрос был выполнен успешно, изучив [ответ сервера](../api-ref/grpc/ChangeFreeze/list.md#yandex.cloud.maintenance.v2.ListChangeFreezesResponse).
+
+{% endlist %}
+
+### Получить информацию о моратории {#get-freeze}
+
+{% list tabs group=instructions %}
+
+- CLI {#cli}
+
+  {% include [cli-install](../../_includes/cli-install.md) %}
+
+  {% include [default-catalogue](../../_includes/default-catalogue.md) %}
+
+  1. Посмотрите описание команды CLI для получения информации о моратории:
+
+      ```bash
+      {{ yc-mdb-pg }} maintenance change-freeze get --help
+      ```
+
+  1. Выполните команду:
+
+      ```bash
+      {{ yc-mdb-pg }} maintenance change-freeze get <идентификатор_моратория>
+      ```
+
+      Идентификатор моратория можно [получить со списком мораториев](#list-freezes).
+
+- REST API {#api}
+
+  1. [Получите IAM-токен для аутентификации в API](../api-ref/authentication.md) и поместите токен в переменную среды окружения:
+
+      {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
+
+  1. Воспользуйтесь методом [ChangeFreeze.Get](../api-ref/ChangeFreeze/get.md) и выполните запрос, например с помощью {{ api-examples.rest.tool }}:
+
+     ```bash
+     curl \
+       --request GET \
+       --header "Authorization: Bearer $IAM_TOKEN" \
+       --url 'https://{{ api-host-mdb }}/managed-postgresql/v1/changeFreezes/<идентификатор_моратория>'
+     ```
+
+      Идентификатор моратория можно [получить со списком мораториев](#list-freezes).
+
+  1. Убедитесь, что запрос был выполнен успешно, изучив [ответ сервера](../api-ref/ChangeFreeze/get.md#yandex.cloud.maintenance.v2.ChangeFreeze).
+
+- gRPC API {#grpc-api}
+
+    1. [Получите IAM-токен для аутентификации в API](../api-ref/authentication.md) и поместите токен в переменную среды окружения:
+
+        {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
+
+    1. {% include [grpc-api-setup-repo](../../_includes/mdb/grpc-api-setup-repo.md) %}
+    1. Воспользуйтесь вызовом [ChangeFreezeService.Get](../api-ref/grpc/ChangeFreeze/get.md) и выполните запрос, например с помощью {{ api-examples.grpc.tool }}:
+
+        ```bash
+        grpcurl \
+            -format json \
+            -import-path ~/cloudapi/ \
+            -import-path ~/cloudapi/third_party/googleapis/ \
+            -proto ~/cloudapi/yandex/cloud/mdb/postgresql/v1/change_freeze_service.proto \
+            -rpc-header "Authorization: Bearer $IAM_TOKEN" \
+            -d '{
+                   "change_freeze_id": "<идентификатор_моратория>"
+                }' \
+            {{ api-host-mdb }}:{{ port-https }} \
+            yandex.cloud.mdb.postgresql.v1.ChangeFreezeService.Get
+        ```
+
+        Идентификатор моратория можно [получить со списком мораториев](#list-freezes).
+
+    1. Убедитесь, что запрос был выполнен успешно, изучив [ответ сервера](../api-ref/grpc/ChangeFreeze/get.md#yandex.cloud.maintenance.v2.ChangeFreeze).
+
+{% endlist %}
+
+### Получить информацию о лимитах моратория для кластера {#freeze-limits}
+
+Следующие лимиты применяются для всех мораториев на обслуживание каждого кластера:
+
+* Максимальная продолжительность каждого моратория.
+* Минимальный интервал между мораториями.
+* Общая продолжительность всех мораториев в течение календарного года.
+* Максимальное время до начала моратория при его создании.
+
+Также информация о лимитах включает доступный остаток времени мораториев и время, использованное на моратории в текущем году, для указанного кластера.
+
+{% list tabs group=instructions %}
+
+- CLI {#cli}
+
+  {% include [cli-install](../../_includes/cli-install.md) %}
+
+  {% include [default-catalogue](../../_includes/default-catalogue.md) %}
+
+  1. Посмотрите описание команды CLI для получения информации о доступных лимитах мораториев:
+
+      ```bash
+      {{ yc-mdb-pg }} maintenance change-freeze get-limits --help
+      ```
+
+  1. Выполните команду:
+
+      ```bash
+      {{ yc-mdb-pg }} maintenance change-freeze get-limits <идентификатор_кластера>
+      ```
+
+      Идентификатор кластера можно [получить со списком кластеров в каталоге](cluster-list.md#list-clusters).
+
+- REST API {#api}
+
+  1. [Получите IAM-токен для аутентификации в API](../api-ref/authentication.md) и поместите токен в переменную среды окружения:
+
+      {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
+
+  1. Воспользуйтесь методом [ChangeFreeze.GetLimits](../api-ref/ChangeFreeze/getLimits.md) и выполните запрос, например с помощью {{ api-examples.rest.tool }}:
+
+     ```bash
+     curl \
+       --request GET \
+       --header "Authorization: Bearer $IAM_TOKEN" \
+       --url 'https://{{ api-host-mdb }}/managed-postgresql/v1/changeFreezeLimits?resourceId=<идентификатор_кластера>'
+     ```
+
+     Идентификатор кластера можно [получить со списком кластеров в каталоге](cluster-list.md#list-clusters).
+
+  1. Убедитесь, что запрос был выполнен успешно, изучив [ответ сервера](../api-ref/ChangeFreeze/getLimits.md#yandex.cloud.maintenance.v2.ChangeFreezeLimitsResponse).
+
+- gRPC API {#grpc-api}
+
+    1. [Получите IAM-токен для аутентификации в API](../api-ref/authentication.md) и поместите токен в переменную среды окружения:
+
+        {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
+
+    1. {% include [grpc-api-setup-repo](../../_includes/mdb/grpc-api-setup-repo.md) %}
+    1. Воспользуйтесь вызовом [ChangeFreezeService.GetLimits](../api-ref/grpc/ChangeFreeze/getLimits.md) и выполните запрос, например с помощью {{ api-examples.grpc.tool }}:
+
+        ```bash
+        grpcurl \
+            -format json \
+            -import-path ~/cloudapi/ \
+            -import-path ~/cloudapi/third_party/googleapis/ \
+            -proto ~/cloudapi/yandex/cloud/mdb/postgresql/v1/change_freeze_service.proto \
+            -rpc-header "Authorization: Bearer $IAM_TOKEN" \
+            -d '{
+                  "resource_id": "<идентификатор_кластера>"
+                }' \
+            {{ api-host-mdb }}:{{ port-https }} \
+            yandex.cloud.mdb.postgresql.v1.ChangeFreezeService.GetLimits
+        ```
+
+        Идентификатор кластера можно [получить со списком кластеров в каталоге](cluster-list.md#list-clusters).
+
+    1. Убедитесь, что запрос был выполнен успешно, изучив [ответ сервера](../api-ref/grpc/ChangeFreeze/getLimits.md#yandex.cloud.maintenance.v2.ChangeFreezeLimitsResponse).
+
+{% endlist %}
+
+### Создать мораторий {#create-freeze}
+
+{% list tabs group=instructions %}
+
+- CLI {#cli}
+
+  {% include [cli-install](../../_includes/cli-install.md) %}
+
+  {% include [default-catalogue](../../_includes/default-catalogue.md) %}
+
+  1. Посмотрите описание команды CLI для создания моратория на обслуживание:
+
+      ```bash
+      {{ yc-mdb-pg }} maintenance change-freeze create --help
+      ```
+
+  1. Выполните команду:
+
+      ```bash
+      {{ yc-mdb-pg }} maintenance change-freeze create <идентификатор_кластера> \
+         --start-at <временная_метка> \
+         --end-at <временная_метка> \
+         --reason <описание_причины_моратория>
+      ```
+
+      Где:
+
+      * `<идентификатор_кластера>` — идентификатор кластера, который можно получить со [списком кластеров](cluster-list.md#list-clusters) в каталоге.
+      * `--start-at` — временная метка начала моратория в формате [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt), например `{{ sample-rfc3339-timestamp }}`.
+      * `--end-at` — временная метка окончания моратория в формате [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt).
+      * `--reason` — описание причины моратория. Максимальная длина — 256 символов.
+
+
+- {{ TF }} {#tf}
+
+  Чтобы создать мораторий на обслуживание:
+
+  1. Откройте актуальный конфигурационный файл {{ TF }} с планом инфраструктуры.
+
+     Инструкцию по созданию такого файла читайте в разделе [Создание кластера](cluster-create.md).
+
+     Полный список доступных для изменения полей конфигурации кластера {{ mpg-name }} вы найдете в [документации провайдера {{ TF }}]({{ tf-provider-mpg }}).
+
+  1. Добавьте к описанию кластера {{ mpg-name }} ресурс `yandex_mdb_postgresql_cluster_change_freeze`.
+
+     ```hcl
+     resource "yandex_mdb_postgresql_cluster_change_freeze" "<имя_моратория>" {
+       resource_id = "<идентификатор_кластера>"
+       start_at    = "<временная_метка>"
+       end_at      = "<временная_метка>"
+       reason      = "<описание_причины_моратория>"
+     }
+     ```
+
+     Где:
+
+     * `start_at` — временная метка начала моратория.
+     * `end_at` — временная метка окончания моратория.
+     * (опционально) `reason` — текстовое описание причины моратория. Максимальная длина — 256 символов.
+
+     Временная метка должна иметь формат [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt). Пример: `{{ sample-rfc3339-timestamp }}`.
+
+     Идентификатор кластера можно [получить со списком кластеров в каталоге](cluster-list.md#list-clusters).
+
+  1. Проверьте корректность настроек.
+
+     {% include [terraform-validate](../../_includes/mdb/terraform/validate.md) %}
+
+  1. Подтвердите изменение ресурсов.
+
+     {% include [terraform-apply](../../_includes/mdb/terraform/apply.md) %}
+
+
+- REST API {#api}
+
+  1. [Получите IAM-токен для аутентификации в API](../api-ref/authentication.md) и поместите токен в переменную среды окружения:
+
+     {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
+
+  1. Воспользуйтесь методом [ChangeFreeze.Create](../api-ref/ChangeFreeze/create.md) и выполните запрос, например с помощью {{ api-examples.rest.tool }}:
+
+     ```bash
+     curl \
+       --request POST \
+       --header "Authorization: Bearer $IAM_TOKEN" \
+       --header "Content-Type: application/json" \
+       --url 'https://{{ api-host-mdb }}/managed-postgresql/v1/changeFreezes' \
+       --data '{
+                 "resourceId": "<идентификатор_кластера>",
+                 "startAt": "<временная_метка>",
+                 "endAt": "<временная_метка>",
+                 "reason": "<описание_причины_моратория>"
+               }'
+     ```
+
+     Где:
+
+     * `startAt` — временная метка начала моратория.
+     * `endAt` — временная метка окончания моратория.
+     * (опционально) `reason` — текстовое описание причины моратория. Максимальная длина — 256 символов.
+
+      Временная метка должна иметь формат [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt). Пример: `{{ sample-rfc3339-timestamp }}`.
+
+      Идентификатор кластера можно [получить со списком кластеров в каталоге](cluster-list.md#list-clusters).
+
+  1. Убедитесь, что запрос был выполнен успешно, изучив [ответ сервера](../api-ref/ChangeFreeze/create.md#yandex.cloud.operation.Operation).
+
+- gRPC API {#grpc-api}
+
+  1. [Получите IAM-токен для аутентификации в API](../api-ref/authentication.md) и поместите токен в переменную среды окружения:
+
+     {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
+
+  1. {% include [grpc-api-setup-repo](../../_includes/mdb/grpc-api-setup-repo.md) %}
+  1. Воспользуйтесь вызовом [ChangeFreezeService.Create](../api-ref/grpc/ChangeFreeze/create.md) и выполните запрос, например с помощью {{ api-examples.grpc.tool }}:
+
+     ```bash
+     grpcurl \
+       -format json \
+       -import-path ~/cloudapi/ \
+       -import-path ~/cloudapi/third_party/googleapis/ \
+       -proto ~/cloudapi/yandex/cloud/mdb/postgresql/v1/change_freeze_service.proto \
+       -rpc-header "Authorization: Bearer $IAM_TOKEN" \
+       -d '{
+             "resource_id": "<идентификатор_кластера>",
+             "start_at": "<временная_метка>",
+             "end_at": "<временная_метка>",
+             "reason": "<описание_причины_моратория>"
+           }' \
+       {{ api-host-mdb }}:{{ port-https }} \
+       yandex.cloud.mdb.postgresql.v1.ChangeFreezeService.Create
+     ```
+
+     Где:
+
+     * `start_at` — временная метка начала моратория.
+     * `end_at` — временная метка окончания моратория.
+     * (опционально) `reason` — текстовое описание причины моратория. Максимальная длина — 256 символов.
+
+      Временная метка должна иметь формат [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt). Пример: `{{ sample-rfc3339-timestamp }}`.
+
+      Идентификатор кластера можно [получить со списком кластеров в каталоге](cluster-list.md#list-clusters).
+
+  1. Убедитесь, что запрос был выполнен успешно, изучив [ответ сервера](../api-ref/grpc/ChangeFreeze/create.md#yandex.cloud.operation.Operation).
+
+{% endlist %}
+
+### Отменить мораторий {#cancel-freeze}
+
+{% list tabs group=instructions %}
+
+- CLI {#cli}
+
+  {% include [cli-install](../../_includes/cli-install.md) %}
+
+  {% include [default-catalogue](../../_includes/default-catalogue.md) %}
+
+  1. Посмотрите описание команды CLI для отмены моратория на обслуживание:
+
+      ```bash
+      {{ yc-mdb-pg }} maintenance change-freeze terminate --help
+      ```
+
+  1. Выполните команду:
+
+      ```bash
+      {{ yc-mdb-pg }} maintenance change-freeze terminate <идентификатор_моратория>
+      ```
+
+      Идентификатор моратория можно [получить со списком мораториев](#list-freezes).
+
+
+- {{ TF }} {#tf}
+
+  Чтобы отменить мораторий на обслуживание:
+
+  1. Откройте актуальный конфигурационный файл {{ TF }} с планом инфраструктуры.
+
+     Инструкцию по созданию такого файла читайте в разделе [Создание кластера](cluster-create.md).
+
+  1. Удалите из описания кластера {{ mpg-name }} ресурс `yandex_mdb_postgresql_cluster_change_freeze`, соответствующий отменяемому мораторию.
+
+  1. Проверьте корректность настроек.
+
+     {% include [terraform-validate](../../_includes/mdb/terraform/validate.md) %}
+
+  1. Введите слово `yes` и нажмите **Enter**.
+
+     {% include [terraform-apply](../../_includes/mdb/terraform/apply.md) %}
+
+     {% include [Terraform timeouts](../../_includes/mdb/mpg/terraform/timeouts.md) %}
+
+
+- REST API {#api}
+
+  1. [Получите IAM-токен для аутентификации в API](../api-ref/authentication.md) и поместите токен в переменную среды окружения:
+
+     {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
+
+  1. Воспользуйтесь методом [ChangeFreeze.Terminate](../api-ref/ChangeFreeze/terminate.md) и выполните запрос, например с помощью {{ api-examples.rest.tool }}:
+
+     ```bash
+     curl \
+       --request POST \
+       --header "Authorization: Bearer $IAM_TOKEN" \
+       --header "Content-Type: application/json" \
+       --url 'https://{{ api-host-mdb }}/managed-postgresql/v1/changeFreezes/<идентификатор_моратория>:terminate'
+     ```
+
+     Идентификатор моратория можно [получить со списком мораториев](#list-freezes).
+
+  1. Убедитесь, что запрос был выполнен успешно, изучив [ответ сервера](../api-ref/ChangeFreeze/terminate.md#yandex.cloud.operation.Operation).
+
+- gRPC API {#grpc-api}
+
+  1. [Получите IAM-токен для аутентификации в API](../api-ref/authentication.md) и поместите токен в переменную среды окружения:
+
+     {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
+
+  1. {% include [grpc-api-setup-repo](../../_includes/mdb/grpc-api-setup-repo.md) %}
+  1. Воспользуйтесь вызовом [ChangeFreezeService.Terminate](../api-ref/grpc/ChangeFreeze/terminate.md) и выполните запрос, например с помощью {{ api-examples.grpc.tool }}:
+
+     ```bash
+     grpcurl \
+       -format json \
+       -import-path ~/cloudapi/ \
+       -import-path ~/cloudapi/third_party/googleapis/ \
+       -proto ~/cloudapi/yandex/cloud/mdb/postgresql/v1/change_freeze_service.proto \
+       -rpc-header "Authorization: Bearer $IAM_TOKEN" \
+       -d '{
+             "change_freeze_id": "<идентификатор_моратория>"
+           }' \
+       {{ api-host-mdb }}:{{ port-https }} \
+       yandex.cloud.mdb.postgresql.v1.ChangeFreezeService.Terminate
+     ```
+
+     Идентификатор моратория можно [получить со списком мораториев](#list-freezes).
+
+  1. Убедитесь, что запрос был выполнен успешно, изучив [ответ сервера](../api-ref/grpc/ChangeFreeze/terminate.md#yandex.cloud.operation.Operation).
 
 {% endlist %}

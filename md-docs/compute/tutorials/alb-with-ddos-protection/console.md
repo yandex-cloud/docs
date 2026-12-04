@@ -89,27 +89,33 @@
 
      ```bash
      yc vpc subnet create \
-       --name ddos-network-ru-a \
+       --name ddos-network-1 \
        --network-name ddos-network \
-       --zone ru-central1-a \
+       --zone <зона_доступности_1> \
        --range 192.168.0.0/24
      ```
 
      ```bash
      yc vpc subnet create \
-       --name ddos-network-ru-d \
+       --name ddos-network-2 \
        --network-name ddos-network \
-       --zone ru-central1-d \
+       --zone <зона_доступности_2> \
        --range 192.168.1.0/24
      ```
 
      ```bash
      yc vpc subnet create \
-       --name ddos-network-ru-f \
+       --name ddos-network-3 \
        --network-name ddos-network \
-       --zone ru-central1-f \
+       --zone <зона_доступности_3> \
        --range 192.168.2.0/24
      ```
+
+     {% note info %}
+
+     Список зон доступности можно получить командой `yc compute zone list`.
+
+     {% endnote %}
 
      Подробнее о команде `yc vpc subnet create` читайте в [справочнике CLI](../../../cli/cli-ref/vpc/cli-ref/subnet/create.md).
 
@@ -253,7 +259,7 @@
 
      * [yc iam service-account get <имя_сервисного_аккаунта>](../../../cli/cli-ref/iam/cli-ref/service-account/get.md) — для сервисного аккаунта.
      * [yc vpc network get ddos-network](../../../cli/cli-ref/vpc/cli-ref/network/get.md) — для сети `ddos-network`.
-     * [yc vpc subnet get <имя_подсети>](../../../cli/cli-ref/vpc/cli-ref/subnet/get.md) — для подсетей `ddos-network-ru-a`, `ddos-network-ru-d` и `ddos-network-ru-f`.
+     * [yc vpc subnet get <имя_подсети>](../../../cli/cli-ref/vpc/cli-ref/subnet/get.md) — для подсетей `ddos-network-1`, `ddos-network-2` и `ddos-network-3`.
      * [yc compute image get-latest-by-family lemp --folder-id standard-images](../../../cli/cli-ref/compute/cli-ref/image/get-latest-from-family.md) — для образа загрузочного диска.
      * [yc vpc security-group get ddos-sg-vms](../../../cli/cli-ref/vpc/cli-ref/security-group/get.md) — для группы безопасности `ddos-sg-vms`.
 
@@ -279,9 +285,9 @@
          network_interface_specs:
              - network_id: <идентификатор_облачной_сети>
                subnet_ids:
-                 - <идентификатор_подсети_в_зоне_ru-central1-a>
-                 - <идентификатор_подсети_в_зоне_ru-central1-d>
-                 - <идентификатор_подсети_в_зоне_ru-central1-f>
+                 - <идентификатор_подсети_1>
+                 - <идентификатор_подсети_2>
+                 - <идентификатор_подсети_3>
                primary_v4_address_spec: {}
                security_group_ids:
                  - <идентификатор_группы_безопасности>
@@ -293,9 +299,9 @@
              size: 2
      allocation_policy:
          zones:
-             - zone_id: ru-central1-a
-             - zone_id: ru-central1-d
-             - zone_id: ru-central1-f
+             - zone_id: <зона_доступности_1>
+             - zone_id: <зона_доступности_2>
+             - zone_id: <зона_доступности_3>
      application_load_balancer_spec:
          target_group_spec:
              name: tg-ddos
@@ -350,9 +356,9 @@
        strategy: PROACTIVE
      allocation_policy:
        zones:
-       - zone_id: ru-central1-a
-       - zone_id: ru-central1-d
-       - zone_id: ru-central1-f
+       - zone_id: ******
+       - zone_id: ******
+       - zone_id: ******
      load_balancer_state: {}
      managed_instances_state:
        target_size: "2"
@@ -622,9 +628,9 @@
      ```bash
      yc alb load-balancer create ddos-protect-alb \
        --network-name ddos-network \
-       --location subnet-name=ddos-network-ru-a,zone=ru-central1-a \
-       --location subnet-name=ddos-network-ru-d,zone=ru-central1-d \
-       --location subnet-name=ddos-network-ru-f,zone=ru-central1-f
+       --location subnet-name=ddos-network-1,zone=<зона_доступности_1> \
+       --location subnet-name=ddos-network-2,zone=<зона_доступности_2> \
+       --location subnet-name=ddos-network-3,zone=<зона_доступности_3>
      ```
 
      Подробнее о команде `yc alb load-balancer create` читайте в [справочнике CLI](../../../cli/cli-ref/application-load-balancer/cli-ref/load-balancer/create.md).

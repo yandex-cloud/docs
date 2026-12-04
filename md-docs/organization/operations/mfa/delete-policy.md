@@ -1,8 +1,8 @@
-[Документация Yandex Cloud](../../../index.md) > [Yandex Identity Hub](../../index.md) > [Пошаговые инструкции](../index.md) > Аутентификация > Управление MFA > Удалить политику MFA
+[Документация Yandex Cloud](../../../index.md) > [Yandex Identity Hub](../../index.md) > [Пошаговые инструкции](../index.md) > Аутентификация > Управление MFA > Удалить политику
 
 # Удалить политику MFA
 
-Чтобы удалить [политику MFA](../../concepts/mfa.md#mfa-policies):
+Чтобы удалить [политику MFA](../../concepts/auth-security/mfa-policy.md):
 
 {% list tabs group=instructions %}
 
@@ -65,7 +65,7 @@
      resource "yandex_organizationmanager_mfa_enforcement" "example_mfa_policy" {
        name            = "<имя_политики>"
        organization_id = "<идентификатор_организации>"
-       acr_id          = "<тип_фактора_аутентификации>"
+       acr_id          = "<уровень_безопасности_аутентификации>"
        ttl             = "<время_жизни>"
        status          = "<статус_политики>"
        apply_at        = "<время_активации>"
@@ -125,5 +125,5 @@
 * [Применить политику MFA к пользователям](add-users.md)
 * [Управлять исключениями политики MFA](excluded-audience.md)
 * [Активировать и деактивировать политику MFA](deactivate-reactivate-policy.md)
-* [Удалить MFA-фактор и сбросить дату верификации](manage-verification.md)
+* [Удалить аутентификатор и сбросить дату верификации](manage-verification.md)
 * [Многофакторная аутентификация в Yandex Identity Hub](../../concepts/mfa.md)

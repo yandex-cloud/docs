@@ -2,7 +2,7 @@
 
 # Техническое обслуживание кластера Valkey™
 
-Вы можете управлять [техническим обслуживанием](../concepts/maintenance.md) кластера Yandex Managed Service for Valkey™.
+Вы можете управлять [техническим обслуживанием](../concepts/maintenance.md) кластера Yandex Managed Service for Valkey™. Также вы можете [управлять мораториями на обслуживание](#freeze-operations) кластера.
 
 ## Получить список обслуживаний {#list-maintenances}
 
@@ -959,5 +959,594 @@
        Идентификатор кластера можно запросить со [списком кластеров в каталоге](cluster-list.md#list-clusters).
 
     1. Убедитесь, что запрос был выполнен успешно, изучив [ответ сервера](../api-ref/grpc/Cluster/update.md#yandex.cloud.operation.Operation).
+
+{% endlist %}
+
+## Настроить мораторий на обслуживание {#freeze-operations}
+
+В сервисе Yandex Managed Service for Valkey™ можно управлять [мораториями на обслуживание](../concepts/maintenance.md#freeze-maintenances).
+
+При управлении мораториями вы можете:
+
+* [Получить список мораториев](#list-freezes).
+* [Получить информацию о моратории](#get-freeze).
+* [Получить информацию о лимитах моратория для кластера](#freeze-limits).
+* [Создать мораторий](#create-freeze).
+* [Отменить мораторий](#cancel-freeze).
+
+### Получить список мораториев {#list-freezes}
+
+{% list tabs group=instructions %}
+
+- CLI {#cli}
+
+  Если у вас еще нет интерфейса командной строки Yandex Cloud (CLI), [установите и инициализируйте его](../../cli/quickstart.md#install).
+
+  По умолчанию используется каталог, указанный при [создании](../../cli/operations/profile/profile-create.md) профиля CLI. Чтобы изменить каталог по умолчанию, используйте команду `yc config set folder-id <идентификатор_каталога>`. Также для любой команды вы можете указать другой каталог с помощью параметров `--folder-name` или `--folder-id`.
+  
+  Если вы обращаетесь к ресурсу по имени, поиск будет выполнен в каталоге по умолчанию. Если вы обращаетесь к ресурсу по идентификатору, поиск будет выполнен глобально — во всех каталогах с учетом прав доступа.
+
+    1. Посмотрите описание команды CLI для получения списка мораториев:
+
+        ```bash
+        yc managed-redis maintenance change-freeze list --help
+        ```
+
+    1. Выполните команду:
+
+        ```bash
+        yc managed-redis maintenance change-freeze list \
+           --resource-path id=<идентификатор_кластера>,type=managed-redis.cluster
+        ```
+
+        Идентификатор кластера можно получить со [списком кластеров в каталоге](cluster-list.md#list-clusters).
+
+- REST API {#api}
+
+    1. [Получите IAM-токен для аутентификации в API](../api-ref/authentication.md) и поместите токен в переменную среды окружения:
+
+       ```bash
+       export IAM_TOKEN="<IAM-токен>"
+       ```
+
+    1. Воспользуйтесь методом [ChangeFreeze.List](../api-ref/ChangeFreeze/list.md) и выполните запрос, например с помощью [cURL](https://curl.se/):
+
+       ```bash
+       curl
+         --request GET 
+         --header "Authorization: Bearer $IAM_TOKEN" 
+         --url 'https://mdb.api.cloud.yandex.net/managed-redis/v1/changeFreezes' 
+         --data '{
+                   \"resourcePath\": [
+                     {
+                       \"id\": \"<идентификатор_кластера>\",
+                       \"type\": \"managed-redis.cluster\"
+                     }
+                   ]
+                 }'
+       ```
+
+       Идентификатор кластера можно получить со [списком кластеров в каталоге](cluster-list.md#list-clusters).
+
+    1. Убедитесь, что запрос был выполнен успешно, изучив [ответ сервера](../api-ref/ChangeFreeze/list.md#yandex.cloud.maintenance.v2.ListChangeFreezesResponse).
+
+- gRPC API {#grpc-api}
+
+    1. [Получите IAM-токен для аутентификации в API](../api-ref/authentication.md) и поместите токен в переменную среды окружения:
+
+       ```bash
+       export IAM_TOKEN="<IAM-токен>"
+       ```
+
+    1. Клонируйте репозиторий [cloudapi](https://github.com/yandex-cloud/cloudapi):
+       
+       ```bash
+       cd ~/ && git clone --depth=1 https://github.com/yandex-cloud/cloudapi
+       ```
+       
+       Далее предполагается, что содержимое репозитория находится в директории `~/cloudapi/`.
+    1. Воспользуйтесь вызовом [ChangeFreezeService.List](../api-ref/grpc/ChangeFreeze/list.md) и выполните запрос, например с помощью [gRPCurl](https://github.com/fullstorydev/grpcurl):
+
+        ```bash
+        grpcurl \
+            -format json \
+            -import-path ~/cloudapi/ \
+            -import-path ~/cloudapi/third_party/googleapis/ \
+            -proto ~/cloudapi/yandex/cloud/mdb/redis/v1/change_freeze_service.proto \
+            -rpc-header "Authorization: Bearer $IAM_TOKEN" \
+            -d '{
+                  "resource_path": [
+                    {
+                      "id": "<идентификатор_кластера>",
+                      "type": "managed-redis.cluster"
+                    }
+                  ]
+                }' \
+            mdb.api.cloud.yandex.net:443 \
+            yandex.cloud.mdb.redis.v1.ChangeFreezeService.List
+        ```
+
+       Идентификатор кластера можно получить со [списком кластеров в каталоге](cluster-list.md#list-clusters).
+
+    1. Убедитесь, что запрос был выполнен успешно, изучив [ответ сервера](../api-ref/grpc/ChangeFreeze/list.md#yandex.cloud.maintenance.v2.ListChangeFreezesResponse).
+
+{% endlist %}
+
+### Получить информацию о моратории {#get-freeze}
+
+{% list tabs group=instructions %}
+
+- CLI {#cli}
+
+  Если у вас еще нет интерфейса командной строки Yandex Cloud (CLI), [установите и инициализируйте его](../../cli/quickstart.md#install).
+
+  По умолчанию используется каталог, указанный при [создании](../../cli/operations/profile/profile-create.md) профиля CLI. Чтобы изменить каталог по умолчанию, используйте команду `yc config set folder-id <идентификатор_каталога>`. Также для любой команды вы можете указать другой каталог с помощью параметров `--folder-name` или `--folder-id`.
+  
+  Если вы обращаетесь к ресурсу по имени, поиск будет выполнен в каталоге по умолчанию. Если вы обращаетесь к ресурсу по идентификатору, поиск будет выполнен глобально — во всех каталогах с учетом прав доступа.
+
+    1. Посмотрите описание команды CLI для получения информации о моратории:
+
+        ```bash
+        yc managed-redis maintenance change-freeze get --help
+        ```
+
+    1. Выполните команду:
+
+        ```bash
+        yc managed-redis maintenance change-freeze get <идентификатор_моратория>
+        ```
+
+       Идентификатор моратория можно [получить со списком мораториев](#list-freezes).
+
+- REST API {#api}
+
+    1. [Получите IAM-токен для аутентификации в API](../api-ref/authentication.md) и поместите токен в переменную среды окружения:
+
+       ```bash
+       export IAM_TOKEN="<IAM-токен>"
+       ```
+
+    1. Воспользуйтесь методом [ChangeFreeze.Get](../api-ref/ChangeFreeze/get.md) и выполните запрос, например с помощью [cURL](https://curl.se/):
+
+       ```bash
+       curl \
+         --request GET \
+         --header "Authorization: Bearer $IAM_TOKEN" \
+         --url 'https://mdb.api.cloud.yandex.net/managed-redis/v1/changeFreezes/<идентификатор_моратория>'
+       ```
+
+       Идентификатор моратория можно [получить со списком мораториев](#list-freezes).
+
+    1. Убедитесь, что запрос был выполнен успешно, изучив [ответ сервера](../api-ref/ChangeFreeze/get.md#yandex.cloud.maintenance.v2.ChangeFreeze).
+
+- gRPC API {#grpc-api}
+
+    1. [Получите IAM-токен для аутентификации в API](../api-ref/authentication.md) и поместите токен в переменную среды окружения:
+
+       ```bash
+       export IAM_TOKEN="<IAM-токен>"
+       ```
+
+    1. Клонируйте репозиторий [cloudapi](https://github.com/yandex-cloud/cloudapi):
+       
+       ```bash
+       cd ~/ && git clone --depth=1 https://github.com/yandex-cloud/cloudapi
+       ```
+       
+       Далее предполагается, что содержимое репозитория находится в директории `~/cloudapi/`.
+    1. Воспользуйтесь вызовом [ChangeFreezeService.Get](../api-ref/grpc/ChangeFreeze/get.md) и выполните запрос, например с помощью [gRPCurl](https://github.com/fullstorydev/grpcurl):
+
+        ```bash
+        grpcurl \
+            -format json \
+            -import-path ~/cloudapi/ \
+            -import-path ~/cloudapi/third_party/googleapis/ \
+            -proto ~/cloudapi/yandex/cloud/mdb/redis/v1/change_freeze_service.proto \
+            -rpc-header "Authorization: Bearer $IAM_TOKEN" \
+            -d '{
+                   "change_freeze_id": "<идентификатор_моратория>"
+                }' \
+            mdb.api.cloud.yandex.net:443 \
+            yandex.cloud.mdb.redis.v1.ChangeFreezeService.Get
+        ```
+
+       Идентификатор моратория можно [получить со списком мораториев](#list-freezes).
+
+    1. Убедитесь, что запрос был выполнен успешно, изучив [ответ сервера](../api-ref/grpc/ChangeFreeze/get.md#yandex.cloud.maintenance.v2.ChangeFreeze).
+
+{% endlist %}
+
+### Получить информацию о лимитах моратория для кластера {#freeze-limits}
+
+Следующие лимиты применяются для всех мораториев на обслуживание:
+
+* Продолжительность каждого моратория.
+* Интервал между мораториями.
+* Общая продолжительность всех мораториев в течение календарного года.
+* Максимальное время до начала моратория при его создании.
+
+Также информация о лимитах включает доступный остаток времени мораториев и время, использованное на моратории в текущем году.
+
+{% list tabs group=instructions %}
+
+- CLI {#cli}
+
+  Если у вас еще нет интерфейса командной строки Yandex Cloud (CLI), [установите и инициализируйте его](../../cli/quickstart.md#install).
+
+  По умолчанию используется каталог, указанный при [создании](../../cli/operations/profile/profile-create.md) профиля CLI. Чтобы изменить каталог по умолчанию, используйте команду `yc config set folder-id <идентификатор_каталога>`. Также для любой команды вы можете указать другой каталог с помощью параметров `--folder-name` или `--folder-id`.
+  
+  Если вы обращаетесь к ресурсу по имени, поиск будет выполнен в каталоге по умолчанию. Если вы обращаетесь к ресурсу по идентификатору, поиск будет выполнен глобально — во всех каталогах с учетом прав доступа.
+
+    1. Посмотрите описание команды CLI для получения информации о доступных лимитах мораториев:
+
+        ```bash
+        yc managed-redis maintenance change-freeze get-limits --help
+        ```
+
+    1. Выполните команду:
+
+        ```bash
+        yc managed-redis maintenance change-freeze get-limits <идентификатор_кластера>
+        ```
+
+       Идентификатор кластера можно [получить со списком кластеров в каталоге](cluster-list.md#list-clusters).
+
+- REST API {#api}
+
+    1. [Получите IAM-токен для аутентификации в API](../api-ref/authentication.md) и поместите токен в переменную среды окружения:
+
+       ```bash
+       export IAM_TOKEN="<IAM-токен>"
+       ```
+
+    1. Воспользуйтесь методом [ChangeFreeze.GetLimits](../api-ref/ChangeFreeze/getLimits.md) и выполните запрос, например с помощью [cURL](https://curl.se/):
+
+       ```bash
+       curl \
+         --request GET \
+         --header "Authorization: Bearer $IAM_TOKEN" \
+         --url 'https://mdb.api.cloud.yandex.net/managed-redis/v1/changeFreezeLimits?resourceId=<идентификатор_кластера>'
+       ```
+
+       Идентификатор кластера можно [получить со списком кластеров в каталоге](cluster-list.md#list-clusters).
+
+    1. Убедитесь, что запрос был выполнен успешно, изучив [ответ сервера](../api-ref/ChangeFreeze/getLimits.md#yandex.cloud.maintenance.v2.ChangeFreezeLimitsResponse).
+
+- gRPC API {#grpc-api}
+
+    1. [Получите IAM-токен для аутентификации в API](../api-ref/authentication.md) и поместите токен в переменную среды окружения:
+
+       ```bash
+       export IAM_TOKEN="<IAM-токен>"
+       ```
+
+    1. Клонируйте репозиторий [cloudapi](https://github.com/yandex-cloud/cloudapi):
+       
+       ```bash
+       cd ~/ && git clone --depth=1 https://github.com/yandex-cloud/cloudapi
+       ```
+       
+       Далее предполагается, что содержимое репозитория находится в директории `~/cloudapi/`.
+    1. Воспользуйтесь вызовом [ChangeFreezeService.GetLimits](../api-ref/grpc/ChangeFreeze/getLimits.md) и выполните запрос, например с помощью [gRPCurl](https://github.com/fullstorydev/grpcurl):
+
+        ```bash
+        grpcurl \
+            -format json \
+            -import-path ~/cloudapi/ \
+            -import-path ~/cloudapi/third_party/googleapis/ \
+            -proto ~/cloudapi/yandex/cloud/mdb/redis/v1/change_freeze_service.proto \
+            -rpc-header "Authorization: Bearer $IAM_TOKEN" \
+            -d '{
+                  "resource_id": "<идентификатор_кластера>"
+                }' \
+            mdb.api.cloud.yandex.net:443 \
+            yandex.cloud.mdb.redis.v1.ChangeFreezeService.GetLimits
+        ```
+
+       Идентификатор кластера можно [получить со списком кластеров в каталоге](cluster-list.md#list-clusters).
+
+    1. Убедитесь, что запрос был выполнен успешно, изучив [ответ сервера](../api-ref/grpc/ChangeFreeze/getLimits.md#yandex.cloud.maintenance.v2.ChangeFreezeLimitsResponse).
+
+{% endlist %}
+
+### Создать мораторий {#create-freeze}
+
+{% list tabs group=instructions %}
+
+- CLI {#cli}
+
+  Если у вас еще нет интерфейса командной строки Yandex Cloud (CLI), [установите и инициализируйте его](../../cli/quickstart.md#install).
+
+  По умолчанию используется каталог, указанный при [создании](../../cli/operations/profile/profile-create.md) профиля CLI. Чтобы изменить каталог по умолчанию, используйте команду `yc config set folder-id <идентификатор_каталога>`. Также для любой команды вы можете указать другой каталог с помощью параметров `--folder-name` или `--folder-id`.
+  
+  Если вы обращаетесь к ресурсу по имени, поиск будет выполнен в каталоге по умолчанию. Если вы обращаетесь к ресурсу по идентификатору, поиск будет выполнен глобально — во всех каталогах с учетом прав доступа.
+
+    1. Посмотрите описание команды CLI для создания моратория на обслуживание:
+
+        ```bash
+        yc managed-redis maintenance change-freeze create --help
+        ```
+
+    1. Выполните команду:
+
+        ```bash
+        yc managed-redis maintenance change-freeze create <идентификатор_кластера> \
+           --start-at <временная_метка> \
+           --end-at <временная_метка> \
+           --reason <описание_причины_моратория>
+        ```
+
+        Где:
+
+        * `<идентификатор_кластера>` — идентификатор кластера, который можно [получить со списком кластеров в каталоге](cluster-list.md#list-clusters).
+        * `--start-at` — временная метка начала моратория в формате [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt), например: `2006-01-02T15:04:05Z`.
+        * `--end-at` — временная метка окончания моратория в формате [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt).
+        * `--reason` — описание причины моратория. Максимальная длина — 256 символов.
+
+
+- Terraform {#tf}
+
+  Чтобы создать мораторий на обслуживание:
+
+    1. Откройте актуальный конфигурационный файл Terraform с планом инфраструктуры.
+
+       Инструкцию по созданию такого файла читайте в разделе [Создание кластера](cluster-create.md).
+
+       Полный список доступных для изменения полей конфигурации кластера Yandex Managed Service for Valkey™ вы найдете в [документации провайдера Terraform](../../terraform/resources/mdb_redis_cluster_v2.md).
+
+    1. Добавьте к описанию кластера Yandex Managed Service for Valkey™ ресурс `yandex_mdb_redis_cluster_change_freeze`.
+
+       ```hcl
+       resource "yandex_mdb_redis_cluster_change_freeze" "<локальное_имя_моратория>" {
+         resource_id = yandex_mdb_redis_cluster.<локальное_имя_кластера>.id
+         start_at    = "<временная_метка>"
+         end_at      = "<временная_метка>"
+         reason      = "<описание_причины_моратория>"
+       }
+       ```
+
+       Где:
+
+        * `start_at` — временная метка начала моратория в формате [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt), например: `2006-01-02T15:04:05Z`.
+        * `end_at` — временная метка окончания моратория в формате [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt).
+        * `reason` — описание причины моратория. Максимальная длина — 256 символов.
+
+    1. Проверьте корректность настроек.
+
+       1. В командной строке перейдите в каталог, в котором расположены актуальные конфигурационные файлы Terraform с планом инфраструктуры.
+       1. Выполните команду:
+       
+          ```bash
+          terraform validate
+          ```
+       
+          Если в файлах конфигурации есть ошибки, Terraform на них укажет.
+
+    1. Подтвердите изменение ресурсов.
+
+       1. Выполните команду для просмотра планируемых изменений:
+       
+          ```bash
+          terraform plan
+          ```
+       
+          Если конфигурации ресурсов описаны верно, в терминале отобразится список изменяемых ресурсов и их параметров. Это проверочный этап: ресурсы не будут изменены.
+       
+       1. Если вас устраивают планируемые изменения, внесите их:
+       
+          1. Выполните команду:
+       
+             ```bash
+             terraform apply
+             ```
+       
+          1. Подтвердите изменение ресурсов.
+          1. Дождитесь завершения операции.
+
+
+- REST API {#api}
+
+    1. [Получите IAM-токен для аутентификации в API](../api-ref/authentication.md) и поместите токен в переменную среды окружения:
+
+       ```bash
+       export IAM_TOKEN="<IAM-токен>"
+       ```
+
+    1. Воспользуйтесь методом [ChangeFreeze.Create](../api-ref/ChangeFreeze/create.md) и выполните запрос, например с помощью [cURL](https://curl.se/):
+
+       ```bash
+       curl \
+         --request POST \
+         --header "Authorization: Bearer $IAM_TOKEN" \
+         --header "Content-Type: application/json" \
+         --url 'https://mdb.api.cloud.yandex.net/managed-redis/v1/changeFreezes' \
+         --data '{
+                   "resourceId": "<идентификатор_кластера>",
+                   "startAt": "<временная_метка>",
+                   "endAt": "<временная_метка>",
+                   "reason": "<описание_причины_моратория>"
+                 }'
+       ```
+
+       Где:
+
+        * `resourceId` — идентификатор кластера, который можно [получить со списком кластеров в каталоге](cluster-list.md#list-clusters).
+        * `startAt` — временная метка начала моратория в формате [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt), например: `2006-01-02T15:04:05Z`.
+        * `endAt` — временная метка окончания моратория в формате [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt).
+        * `reason` — описание причины моратория. Максимальная длина — 256 символов.
+
+    1. Убедитесь, что запрос был выполнен успешно, изучив [ответ сервера](../api-ref/ChangeFreeze/create.md#yandex.cloud.operation.Operation).
+
+- gRPC API {#grpc-api}
+
+    1. [Получите IAM-токен для аутентификации в API](../api-ref/authentication.md) и поместите токен в переменную среды окружения:
+
+       ```bash
+       export IAM_TOKEN="<IAM-токен>"
+       ```
+
+    1. Клонируйте репозиторий [cloudapi](https://github.com/yandex-cloud/cloudapi):
+       
+       ```bash
+       cd ~/ && git clone --depth=1 https://github.com/yandex-cloud/cloudapi
+       ```
+       
+       Далее предполагается, что содержимое репозитория находится в директории `~/cloudapi/`.
+    1. Воспользуйтесь вызовом [ChangeFreezeService.Create](../api-ref/grpc/ChangeFreeze/create.md) и выполните запрос, например, с помощью [gRPCurl](https://github.com/fullstorydev/grpcurl):
+
+       ```bash
+       grpcurl \
+         -format json \
+         -import-path ~/cloudapi/ \
+         -import-path ~/cloudapi/third_party/googleapis/ \
+         -proto ~/cloudapi/yandex/cloud/mdb/redis/v1/change_freeze_service.proto \
+         -rpc-header "Authorization: Bearer $IAM_TOKEN" \
+         -d '{
+               "resource_id": "<идентификатор_кластера>",
+               "start_at": "<временная_метка>",
+               "end_at": "<временная_метка>",
+               "reason": "<описание_причины_моратория>"
+             }' \
+         mdb.api.cloud.yandex.net:443 \
+         yandex.cloud.mdb.redis.v1.ChangeFreezeService.Create
+       ```
+
+       Где:
+
+        * `resource_id` — идентификатор кластера, который можно [получить со списком кластеров в каталоге](cluster-list.md#list-clusters).
+        * `start_at` — временная метка начала моратория в формате [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt), например: `2006-01-02T15:04:05Z`.
+        * `end_at` — временная метка окончания моратория в формате [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt).
+        * `reason` — описание причины моратория. Максимальная длина — 256 символов.
+
+    1. Убедитесь, что запрос был выполнен успешно, изучив [ответ сервера](../api-ref/grpc/ChangeFreeze/create.md#yandex.cloud.operation.Operation).
+
+{% endlist %}
+
+### Отменить мораторий {#cancel-freeze}
+
+{% list tabs group=instructions %}
+
+- CLI {#cli}
+
+  Если у вас еще нет интерфейса командной строки Yandex Cloud (CLI), [установите и инициализируйте его](../../cli/quickstart.md#install).
+
+  По умолчанию используется каталог, указанный при [создании](../../cli/operations/profile/profile-create.md) профиля CLI. Чтобы изменить каталог по умолчанию, используйте команду `yc config set folder-id <идентификатор_каталога>`. Также для любой команды вы можете указать другой каталог с помощью параметров `--folder-name` или `--folder-id`.
+  
+  Если вы обращаетесь к ресурсу по имени, поиск будет выполнен в каталоге по умолчанию. Если вы обращаетесь к ресурсу по идентификатору, поиск будет выполнен глобально — во всех каталогах с учетом прав доступа.
+
+    1. Посмотрите описание команды CLI для отмены моратория на обслуживание:
+
+        ```bash
+        yc managed-redis maintenance change-freeze terminate --help
+        ```
+
+    1. Выполните команду:
+
+        ```bash
+        yc managed-redis maintenance change-freeze terminate <идентификатор_моратория>
+        ```
+
+       Идентификатор моратория можно [получить со списком мораториев](#list-freezes).
+
+
+- Terraform {#tf}
+
+  Чтобы отменить мораторий на обслуживание:
+
+    1. Откройте актуальный конфигурационный файл Terraform с планом инфраструктуры.
+
+       Инструкцию по созданию такого файла читайте в разделе [Создание кластера](cluster-create.md).
+
+    1. Удалите из описания кластера Yandex Managed Service for Valkey™ ресурс `yandex_mdb_redis_cluster_change_freeze`, соответствующий отменяемому мораторию.
+
+    1. Проверьте корректность настроек.
+
+       1. В командной строке перейдите в каталог, в котором расположены актуальные конфигурационные файлы Terraform с планом инфраструктуры.
+       1. Выполните команду:
+       
+          ```bash
+          terraform validate
+          ```
+       
+          Если в файлах конфигурации есть ошибки, Terraform на них укажет.
+
+    1. Введите слово `yes` и нажмите **Enter**.
+
+       1. Выполните команду для просмотра планируемых изменений:
+       
+          ```bash
+          terraform plan
+          ```
+       
+          Если конфигурации ресурсов описаны верно, в терминале отобразится список изменяемых ресурсов и их параметров. Это проверочный этап: ресурсы не будут изменены.
+       
+       1. Если вас устраивают планируемые изменения, внесите их:
+       
+          1. Выполните команду:
+       
+             ```bash
+             terraform apply
+             ```
+       
+          1. Подтвердите изменение ресурсов.
+          1. Дождитесь завершения операции.
+
+
+- REST API {#api}
+
+    1. [Получите IAM-токен для аутентификации в API](../api-ref/authentication.md) и поместите токен в переменную среды окружения:
+
+       ```bash
+       export IAM_TOKEN="<IAM-токен>"
+       ```
+
+    1. Воспользуйтесь методом [ChangeFreeze.Terminate](../api-ref/ChangeFreeze/terminate.md) и выполните запрос, например с помощью [cURL](https://curl.se/):
+
+       ```bash
+       curl \
+         --request POST \
+         --header "Authorization: Bearer $IAM_TOKEN" \
+         --header "Content-Type: application/json" \
+         --url 'https://mdb.api.cloud.yandex.net/managed-redis/v1/changeFreezes/<идентификатор_моратория>:terminate'
+       ```
+
+       Идентификатор моратория можно [получить со списком мораториев](#list-freezes).
+
+    1. Убедитесь, что запрос был выполнен успешно, изучив [ответ сервера](../api-ref/ChangeFreeze/terminate.md#yandex.cloud.operation.Operation).
+
+- gRPC API {#grpc-api}
+
+    1. [Получите IAM-токен для аутентификации в API](../api-ref/authentication.md) и поместите токен в переменную среды окружения:
+
+       ```bash
+       export IAM_TOKEN="<IAM-токен>"
+       ```
+
+    1. Клонируйте репозиторий [cloudapi](https://github.com/yandex-cloud/cloudapi):
+       
+       ```bash
+       cd ~/ && git clone --depth=1 https://github.com/yandex-cloud/cloudapi
+       ```
+       
+       Далее предполагается, что содержимое репозитория находится в директории `~/cloudapi/`.
+    1. Воспользуйтесь вызовом [ChangeFreezeService.Terminate](../api-ref/grpc/ChangeFreeze/terminate.md) и выполните запрос, например с помощью [gRPCurl](https://github.com/fullstorydev/grpcurl):
+
+       ```bash
+       grpcurl \
+         -format json \
+         -import-path ~/cloudapi/ \
+         -import-path ~/cloudapi/third_party/googleapis/ \
+         -proto ~/cloudapi/yandex/cloud/mdb/redis/v1/change_freeze_service.proto \
+         -rpc-header "Authorization: Bearer $IAM_TOKEN" \
+         -d '{
+               "change_freeze_id": "<идентификатор_моратория>"
+             }' \
+         mdb.api.cloud.yandex.net:443 \
+         yandex.cloud.mdb.redis.v1.ChangeFreezeService.Terminate
+       ```
+
+       Идентификатор моратория можно [получить со списком мораториев](#list-freezes).
+
+    1. Убедитесь, что запрос был выполнен успешно, изучив [ответ сервера](../api-ref/grpc/ChangeFreeze/terminate.md#yandex.cloud.operation.Operation).
 
 {% endlist %}

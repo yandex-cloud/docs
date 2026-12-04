@@ -19,6 +19,7 @@ alternate:
 | --- | --- |
 | [yandex_mdb_postgresql_cluster]({{ tf-provider-resources-link }}/mdb_postgresql_cluster) | [Кластер {{ PG }}](./concepts/index.md) |
 | [yandex_mdb_postgresql_cluster_iam_binding]({{ tf-provider-resources-link }}/mdb_postgresql_cluster_iam_binding) | [Настройка](../iam/concepts/access-control/index.md#access-bindings) прав доступа к кластеру |
+| [yandex_mdb_postgresql_cluster_change_freeze]({{ tf-provider-resources-link }}/mdb_postgresql_cluster_change_freeze) | Настройка моратория на обслуживание |
 | [yandex_mdb_postgresql_database]({{ tf-provider-resources-link }}/mdb_postgresql_database) | База данных {{ PG }} |
 | [yandex_mdb_postgresql_user]({{ tf-provider-resources-link }}/mdb_postgresql_user) | Пользователь {{ PG }} |
 | [yandex_mdb_postgresql_backup_retention_policy]({{ tf-provider-resources-link }}/mdb_postgresql_backup_retention_policy) | Политика резервного копирования |

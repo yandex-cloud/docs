@@ -42,15 +42,15 @@ resource "yandex_mdb_clickhouse_cluster_v2" "mych" {
 
     "host2" = {
       type       = "CLICKHOUSE"
-      zone       = "ru-central1-b"
-      subnet_id  = yandex_vpc_subnet.cluster-subnet-b.id
+      zone       = "ru-central1-d"
+      subnet_id  = yandex_vpc_subnet.cluster-subnet-d.id
       shard_name = "shard2"
     }
 
     "host3" = {
       type       = "CLICKHOUSE"
-      zone       = "ru-central1-d"
-      subnet_id  = yandex_vpc_subnet.cluster-subnet-d.id
+      zone       = "ru-central1-f"
+      subnet_id  = yandex_vpc_subnet.cluster-subnet-f.id
       shard_name = "shard3"
     }
 

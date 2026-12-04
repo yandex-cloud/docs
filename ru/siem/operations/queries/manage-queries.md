@@ -9,7 +9,7 @@ alternate:
 
 # Управление запросами
 
-{% include [preview-by-request](../../../_includes/note-preview-by-request.md) %}
+{% include [connect-to-siem](../../../_includes/yandex-siem/connect-to-siem.md) %}
 
 В этом разделе описано, как создавать и выполнять запросы на языке [KQL (Kusto Query Language)](../../kql-reference.md), а также управлять ими.
 

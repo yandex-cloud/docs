@@ -30,8 +30,8 @@ variable "private_key" {
 locals {
   sa_name          = "ig-sa"
   network_name     = "network-1"
-  subnet_name_a    = "subnet-a"
-  subnet_name_d    = "subnet-d"
+  subnet_name_1    = "subnet-1"
+  subnet_name_2    = "subnet-2"
   sg_name_balancer = "sg-balancer"
   sg_name_vms      = "sg-vms"
   cert_name        = "imported-cert"
@@ -77,15 +77,15 @@ resource "yandex_vpc_network" "network-1" {
   name = local.network_name
 }
 
-resource "yandex_vpc_subnet" "subnet-a" {
-  name           = local.subnet_name_a
+resource "yandex_vpc_subnet" "subnet-1" {
+  name           = local.subnet_name_1
   zone           = "{{ region-id }}-a"
   v4_cidr_blocks = ["192.168.1.0/24"]
   network_id     = yandex_vpc_network.network-1.id
 }
 
-resource "yandex_vpc_subnet" "subnet-d" {
-  name           = local.subnet_name_d
+resource "yandex_vpc_subnet" "subnet-2" {
+  name           = local.subnet_name_2
   zone           = "{{ region-id }}-d"
   v4_cidr_blocks = ["192.168.2.0/24"]
   network_id     = yandex_vpc_network.network-1.id
@@ -187,7 +187,7 @@ resource "yandex_compute_instance_group" "site-ig" {
 
     network_interface {
       network_id         = yandex_vpc_network.network-1.id
-      subnet_ids         = [yandex_vpc_subnet.subnet-a.id,yandex_vpc_subnet.subnet-d.id]
+      subnet_ids         = [yandex_vpc_subnet.subnet-1.id,yandex_vpc_subnet.subnet-2.id]
       security_group_ids = [yandex_vpc_security_group.sg-vms.id]
       nat                = true
     }
@@ -269,11 +269,11 @@ resource "yandex_alb_load_balancer" "alb" {
   allocation_policy {
     location {
       zone_id   = "{{ region-id }}-a"
-      subnet_id = yandex_vpc_subnet.subnet-a.id
+      subnet_id = yandex_vpc_subnet.subnet-1.id
     }
     location {
       zone_id   = "{{ region-id }}-d"
-      subnet_id = yandex_vpc_subnet.subnet-d.id
+      subnet_id = yandex_vpc_subnet.subnet-2.id
     }
   }
 

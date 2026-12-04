@@ -9,7 +9,7 @@ alternate:
 
 # Работа со списком расследований
 
-{% include [preview-by-request](../../../_includes/note-preview-by-request.md) %}
+{% include [connect-to-siem](../../../_includes/yandex-siem/connect-to-siem.md) %}
 
 В этом разделе описано, как работать со списком расследований: фильтровать по дате, искать по названию и меткам, сортировать по дате изменения.
 

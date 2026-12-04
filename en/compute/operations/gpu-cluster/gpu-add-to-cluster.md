@@ -20,7 +20,7 @@ Such VMs must be deployed from a [dedicated image](../../concepts/gpus.md#os) wi
 
 {% note info %}
 
-You can host your GPU cluster in one of these [availability zones](../../../overview/concepts/geo-scope.md): `{{ region-id }}-a`, `{{ region-id }}-b`, and `{{ region-id }}-d`. The VM must be created within the same availability zone as the cluster.
+The VM must be created within the same [availability zone](../../../overview/concepts/geo-scope.md) as the cluster.
 
 {% endnote %}
 
@@ -150,7 +150,7 @@ You can host your GPU cluster in one of these [availability zones](../../../over
        {% endnote %}
 
        For more information about `yandex_compute_instance` properties, see [this {{ TF }} provider guide]({{ tf-provider-resources-link }}/compute_instance).
-  1. Under `metadata`, specify your username and path to the public SSH key. For more information, see [{#T}](../../../compute/concepts/vm-metadata.md).
+  1. Under `metadata`, specify your username and path to the public SSH key. For details, see [{#T}](../../../compute/concepts/vm-metadata.md).
   1. Create the resources:
 
       {% include [terraform-validate-plan-apply](../../../_tutorials/_tutorials_includes/terraform-validate-plan-apply.md) %}

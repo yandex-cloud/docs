@@ -40,15 +40,15 @@ resource "yandex_mdb_clickhouse_cluster_v2" "mych" {
 
     "h2" = {
       type       = "CLICKHOUSE"
-      zone       = "ru-central1-b"
-      subnet_id  = yandex_vpc_subnet.cluster-subnet-b.id
+      zone       = "ru-central1-d"
+      subnet_id  = yandex_vpc_subnet.cluster-subnet-d.id
       shard_name = "shard1"
     }
 
     "h3" = {
       type       = "CLICKHOUSE"
-      zone       = "ru-central1-d"
-      subnet_id  = yandex_vpc_subnet.cluster-subnet-d.id
+      zone       = "ru-central1-f"
+      subnet_id  = yandex_vpc_subnet.cluster-subnet-f.id
       shard_name = "shard1"
     }
 
@@ -60,14 +60,14 @@ resource "yandex_mdb_clickhouse_cluster_v2" "mych" {
 
     "h5" = {
       type      = "ZOOKEEPER"
-      zone      = "ru-central1-b"
-      subnet_id = yandex_vpc_subnet.cluster-subnet-b.id
+      zone      = "ru-central1-d"
+      subnet_id = yandex_vpc_subnet.cluster-subnet-d.id
     }
 
     "h6" = {
       type      = "ZOOKEEPER"
-      zone      = "ru-central1-d"
-      subnet_id = yandex_vpc_subnet.cluster-subnet-d.id
+      zone      = "ru-central1-f"
+      subnet_id = yandex_vpc_subnet.cluster-subnet-f.id
     }
   }
 

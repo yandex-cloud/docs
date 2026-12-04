@@ -48,7 +48,7 @@ All storage classes have the [same SLA]({{ link-yandex }}/legal/cloud_sla_storag
 ### Standard, cold, ice storage {#features-all}
 
 
-`STANDARD` and `COLD` storage share identical technical specifications and data redundancy policies: x3 replication with one copy in each availability zone.
+`STANDARD` and `COLD` storage share identical technical specifications and data redundancy policies: ×3 replication with one copy in each availability zone.
 
 The performance of `ICE` storage may slightly differ from that of the `STANDARD` and `COLD` classes when working with object data. In other respects, you can use `ICE` storage in the same way as any other storage class. This is the advantage of `ICE` in {{ objstorage-name }} over other solutions, since you can access data directly for read and write operations. In other solutions purpose-built for data archiving, accessing data may take from dozens of minutes to several days. For example, [AWS Glacier](https://en.wikipedia.org/wiki/Amazon_S3_Glacier) does not support direct access to data. Instead, you need to move it to a more active storage class before you can read it, which takes considerable time. The `ICE` storage class enables you to operate a less complex infrastructure and reduce your costs.
 

@@ -2,20 +2,20 @@
 title: Как начать работать с {{ yandex-siem-full-name }}
 description: Следуя данной инструкции, вы научитесь создавать расследования, выполнять KQL-запросы и анализировать события безопасности в {{ yandex-siem-full-name }}.
 alternate:
-  - href: ru/siem/quickstart.md
+  - href: ru/siem/quickstart/quickstart.md
     type: text/markdown
     title: Markdown version
 ---
 
 # Как начать работать с {{ yandex-siem-full-name }}
 
-{% include [preview-by-request](../_includes/note-preview-by-request.md) %}
+{% include [connect-to-siem](../../_includes/yandex-siem/connect-to-siem.md) %}
 
-В этом руководстве вы создадите расследование и выполните первый запрос на языке [KQL (Kusto Query Language)](kql-reference.md).
+В этом руководстве вы создадите расследование и выполните первый запрос на языке [KQL (Kusto Query Language)](../kql-reference.md).
 
 ## Перед началом работы {#before-you-begin}
 
-{% include [before-you-begin](../_includes/yandex-siem/before-you-begin.md) %}
+{% include [before-you-begin](../../_includes/yandex-siem/before-you-begin.md) %}
 
 ## Создайте расследование {#create-investigation}
 
@@ -54,9 +54,9 @@ alternate:
 Это простой пример запроса для проверки работоспособности сервиса. Для более сложного анализа используйте другие запросы и фильтры.
 
 
-## Что дальше {#whats-next}
+#### Что дальше {#whats-next}
 
-* Узнайте больше о [расследованиях](concepts/investigations.md) и [запросах](concepts/queries.md).
-* Научитесь [управлять расследованиями](operations/investigations/manage-investigations.md).
-* Изучите [работу с запросами](operations/queries/index.md).
-* Изучите [справочник KQL](kql-reference.md).
+* Узнайте больше о [расследованиях](../concepts/investigations.md) и [запросах](../concepts/queries.md)
+* Научитесь [управлять расследованиями](../operations/investigations/manage-investigations.md)
+* Изучите [работу с запросами](../operations/queries/index.md)
+* Изучите [справочник KQL](../kql-reference.md)

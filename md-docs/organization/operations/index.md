@@ -97,16 +97,6 @@
 * [Получить информацию об OIDC-приложении в Yandex Identity Hub](applications/oidc-get.md)
 * [Деактивировать и удалить OIDC-приложение в Yandex Identity Hub](applications/oidc-deactivate-remove.md)
 
-## Управление политиками MFA {#manage-mfa-policies}
-
-* [Создать политику MFA](mfa/create-policy.md)
-* [Применить политику MFA к пользователям](mfa/add-users.md)
-* [Управлять исключениями политики MFA](mfa/excluded-audience.md)
-* [Изменить политику MFA](mfa/update-policy.md)
-* [Активировать и деактивировать политику MFA](mfa/deactivate-reactivate-policy.md)
-* [Удалить политику MFA](mfa/delete-policy.md)
-* [Удалить MFA-фактор и сбросить дату верификации](mfa/manage-verification.md)
-
 ## Авторизация и аутентификация {#auths}
 
 * [Добавить SSH-ключ](add-ssh.md)
@@ -115,14 +105,33 @@
 * [Включить требование двухфакторной аутентификации](enable-2fa-access.md)
 * [Настроить самостоятельный сброс пароля пользователями в Yandex Identity Hub](manage-sspr.md)
 
-## Управление политиками аутентификации {#manage-authentication-policies}
+### Управление MFA {#manage-mfa-policies}
+
+* [Создать политику MFA](mfa/create-policy.md)
+* [Применить политику MFA к пользователям](mfa/add-users.md)
+* [Управлять исключениями политики MFA](mfa/excluded-audience.md)
+* [Изменить политику MFA](mfa/update-policy.md)
+* [Активировать и деактивировать политику MFA](mfa/deactivate-reactivate-policy.md)
+* [Удалить политику MFA](mfa/delete-policy.md)
+* [Удалить аутентификатор и сбросить дату верификации](mfa/manage-verification.md)
+
+### Управление политиками аутентификации {#manage-authentication-policies}
 
 * [Создать политику аутентификации](authentication-policies/create.md)
 * [Активировать и деактивировать политику аутентификации](authentication-policies/activate-deactivate.md)
 * [Изменить политику аутентификации](authentication-policies/update.md)
 * [Удалить политику аутентификации](authentication-policies/delete.md)
 
-## Работа с OS Login {#os-login}
+### Управление политиками использования аутентификаторов {#manage-authenticator-usage-policies}
+
+* [Создать политику использования аутентификаторов](authenticator-usage-policies/create-policy.md)
+* [Применить политику использования аутентификаторов к пользователям](authenticator-usage-policies/add-users.md)
+* [Управлять исключениями политики использования аутентификаторов](authenticator-usage-policies/excluded-audience.md)
+* [Изменить политику использования аутентификаторов](authenticator-usage-policies/update-policy.md)
+* [Активировать и деактивировать политику использования аутентификаторов](authenticator-usage-policies/activate-deactivate.md)
+* [Удалить политику использования аутентификаторов](authenticator-usage-policies/delete-policy.md)
+
+### Работа с OS Login {#os-login}
 
 * [Включить доступ по OS Login](os-login-access.md)
 * [Создать профиль OS Login](os-login-profile-create.md)

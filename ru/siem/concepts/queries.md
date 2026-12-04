@@ -9,7 +9,7 @@ alternate:
 
 # Запросы
 
-{% include [preview-by-request](../../_includes/note-preview-by-request.md) %}
+{% include [connect-to-siem](../../_includes/yandex-siem/connect-to-siem.md) %}
 
 Для поиска событий в {{ yandex-siem-full-name }} используется подмножество языка запросов [KQL (Kusto Query Language)](../kql-reference.md). KQL позволяет фильтровать, агрегировать и анализировать события безопасности за последние 90 дней.
 
@@ -64,5 +64,5 @@ Events
 
 * [{#T}](investigations.md)
 * [{#T}](../operations/queries/index.md)
-* [{#T}](../quickstart.md)
+* [{#T}](../quickstart/quickstart.md)
 * [{#T}](../kql-reference.md)

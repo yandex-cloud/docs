@@ -54,6 +54,7 @@ The output type of the certificate.
   "not_before": "google.protobuf.Timestamp",
   "serial": "string",
   "status": "Status",
+  "provider": "CertificateProvider",
   "challenges": [
     {
       // Includes only one of the fields `dns_challenge`, `http_challenge`
@@ -140,6 +141,12 @@ Status of the certificate.
 - `REVOKED`: The certificate is revoked.
 - `RENEWING`: The certificate renewal is started. Used only for managed certificates.
 - `RENEWAL_FAILED`: The certificate renewal is failed. Used only for managed certificates. ||
+|| provider | enum **CertificateProvider**
+
+ACME Certificate Provider
+
+- `LETS_ENCRYPT`: Let's Encrypt ACME Provider
+- `RUSSIAN_TRUSTED_CA`: ACME Provider of National Certification Authority of Ministry of Digital Development, Communications and Mass Media of the Russian Federation ||
 || challenges[] | **[Challenge](#yandex.cloud.certificatemanager.v1.Challenge)**
 
 Domains validation challenges of the certificate. Used only for managed certificates. ||

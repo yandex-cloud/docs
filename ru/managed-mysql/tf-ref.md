@@ -21,6 +21,7 @@ alternate:
 | [yandex_mdb_mysql_cluster_iam_binding]({{ tf-provider-resources-link }}/mdb_mysql_cluster_iam_binding) | [Настройка](../iam/concepts/access-control/index.md#access-bindings) прав доступа к кластеру |
 | [yandex_mdb_mysql_database]({{ tf-provider-resources-link }}/mdb_mysql_database) | База данных |
 | [yandex_mdb_mysql_user]({{ tf-provider-resources-link }}/mdb_mysql_user) | Пользователь базы данных |
+| [yandex_mdb_mysql_cluster_change_freeze]({{ tf-provider-resources-link }}/mdb_mysql_cluster_change_freeze) | [Мораторий на обслуживание](concepts/maintenance.md#freeze-maintenances) |
 
 ## Источники данных {#data-sources}
 

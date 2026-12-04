@@ -36,39 +36,58 @@ alternate:
 * **Пользователи**.
 
     В [конфигурации](#agent-config) агента синхронизации вы можете выбрать определенные Organization Units (OU) и группы пользователей в {{ microsoft-idp.ad-short }}, в которых будет выполняться синхронизация пользователей, а также настроить синхронизацию только тех пользователей, атрибуты которых соответствуют заданным фильтрам.
+
 * **Атрибуты пользователей**.
 
     Таблица сопоставления атрибутов пользователей:
 
-    Имя атрибута </br>в конфигурации агента | Имя атрибута в {{ microsoft-idp.ad-short }} </br>(по умолчанию) | Имя атрибута </br>в {{ org-full-name }}
-    --- | --- | ---
-    `FullName` | `displayName` | `full_name`
-    `GivenName` | `givenName` | `given_name`
-    `FamilyName` | `sn` | `family_name`
-    `Email` | `mail` | `email`
-    `PhoneNumber` | `telephoneNumber` | `phone_number`
-    `Username` | `userPrincipalName` | `username`
-    `EmployeeId` | `employeeID` | `employee_id`
-    `Department` | `department` | `department`
-    `JobTitle` | `title` | `job_title`
-    `CompanyName` | `company` | `company_name`
-    н/д | `ObjectGUID` | `external_id`
+    Имя атрибута </br>в конфигурации агента | Имя атрибута </br>в {{ org-full-name }} | Имя атрибута </br>в {{ microsoft-idp.ad-short }} </br>(по умолчанию) | Дополнительные атрибуты </br>в {{ microsoft-idp.ad-short }}
+    --- | --- | --- | ---
+    `FullName` | `full_name` | `displayName` | —
+    `GivenName` | `given_name` | `givenName` | —
+    `FamilyName` | `family_name` | `sn` | —
+    `Email` | `email` | `mail` | —
+    `PhoneNumber` | `phone_number` | `telephoneNumber` | `ipPhone`, `mobile`
+    `Username` | `username` | `userPrincipalName` | —
+    `EmployeeId` | `employee_id` | `employeeID` | `employeeNumber`, `objectSid`, `mS-DS-ConsistencyGuid`
+    `Department` | `department` | `department` | `mS-DS-ConsistencyGuid`
+    `JobTitle` | `job_title` | `title` | `mS-DS-ConsistencyGuid`
+    `CompanyName` | `company_name` | `company` | `mS-DS-ConsistencyGuid`
+    н/д | `external_id` | `ObjectGUID` | —
 
     В параметре `user_attribute_mapping` конфигурации агента вы можете настроить сопоставление имен атрибутов пользователя, отличных от заданных по умолчанию для {{ microsoft-idp.ad-short }}, или отключить синхронизацию отдельных атрибутов.
+
+    Дополнительные атрибуты в {{ microsoft-idp.ad-short }} можно использовать через маппинг атрибутов. Например, чтобы сопоставить `mS-DS-ConsistencyGuid` и `EmployeeId`, укажите:
+
+
+    ```yml
+    ...
+    user_attribute_mapping:
+      - source: "mS-DS-ConsistencyGuid"
+        target: "EmployeeId"
+        type: "direct"
+    ...
+    ```
+
+    Атрибут `mS-DS-ConsistencyGuid` синхронизируется в формате [Base64](https://{{ lang }}.wikipedia.org/wiki/Base64).
+
+
 * **Группы пользователей**.
 
     В [конфигурации](#agent-config) агента синхронизации вы можете настроить синхронизацию только тех групп пользователей, атрибуты которых соответствуют заданным фильтрам.
+
 * **Атрибуты групп пользователей**.
 
     Таблица сопоставления атрибутов групп пользователей:
 
-    Имя атрибута </br>в конфигурации агента | Имя атрибута в {{ microsoft-idp.ad-short }} </br>(по умолчанию) | Имя атрибута </br>в {{ org-full-name }}
+    Имя атрибута </br>в конфигурации агента | Имя атрибута </br>в {{ org-full-name }} | Имя атрибута в {{ microsoft-idp.ad-short }} </br>(по умолчанию)
     --- | --- | ---
     `Name` | `name` | `name`
     `Description` | `description` | `description`
-    н/д | `ObjectGUID` | `external_id`
+    н/д | `external_id` | `ObjectGUID`
 
     В параметре `group_attribute_mapping` конфигурации агента вы можете настроить сопоставление имен атрибутов групп пользователей, отличных от заданных по умолчанию для {{ microsoft-idp.ad-short }}, или отключить синхронизацию отдельных атрибутов.
+
 * **Членства пользователей в группах**.
 * **[Хеши](https://ru.wikipedia.org/wiki/Хеш-функция) паролей пользователей**.
 

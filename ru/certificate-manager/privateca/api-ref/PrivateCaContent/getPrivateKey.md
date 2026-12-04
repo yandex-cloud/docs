@@ -1,7 +1,7 @@
 ---
 editable: false
 apiPlayground:
-  - url: https://private-ca.certificate-manager.{{ api-host }}/privateca/v1/certificateAuthorities/{certificateAuthorityId}:getPrivateKey
+  - url: https://{{ api-host-certmanager-privateca-content }}/privateca/v1/certificateAuthorities/{certificateAuthorityId}:getPrivateKey
     method: get
     path:
       type: object
@@ -31,7 +31,7 @@ Returns the private key and passphrase for the specified certificate authority.
 ## HTTP request
 
 ```
-GET https://private-ca.certificate-manager.{{ api-host }}/privateca/v1/certificateAuthorities/{certificateAuthorityId}:getPrivateKey
+GET https://{{ api-host-certmanager-privateca-content }}/privateca/v1/certificateAuthorities/{certificateAuthorityId}:getPrivateKey
 ```
 
 ## Path parameters

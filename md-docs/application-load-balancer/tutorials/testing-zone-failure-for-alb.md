@@ -78,9 +78,15 @@
 
 ```
 yc alb load-balancer disable-zones <имя_или_идентификатор_балансировщика> \
-  --zones=ru-central1-f \
+  --zones=<зона_доступности> \
   --duration 30m
 ```
+
+{% note info %}
+
+Список зон доступности можно получить командой `yc compute zone list`.
+
+{% endnote %}
 
 Примерный результат выполнения команды (обратите внимание на блок `allocation_policy.locations`):
 
@@ -88,11 +94,11 @@ yc alb load-balancer disable-zones <имя_или_идентификатор_б�
 ...
 allocation_policy:
   locations:
-    - zone_id: ru-central1-a
+    - zone_id: ******
       subnet_id: e9bnvnn56fs4********
-    - zone_id: ru-central1-d
+    - zone_id: ******
       subnet_id: fl8dmq91iruu********
-    - zone_id: ru-central1-f
+    - zone_id: ******
       subnet_id: e2lqsms4cdl3********
       zonal_shift_active: true
       zonal_traffic_disabled: true
@@ -149,7 +155,7 @@ allocation_policy:
 
    ```
    yc alb load-balancer enable-zones <имя_или_идентификатор_балансировщика> \
-     --zones=ru-central1-f
+     --zones=<зона_доступности>
    ```
 1. Убедитесь, что трафик начал поступать в выбранную зону доступности.
    

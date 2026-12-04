@@ -1,6 +1,6 @@
-С помощью инструмента [External Secrets Operator](https://external-secrets.io/latest/provider/yandex-lockbox/) вы можете настроить синхронизацию [секретов](../../lockbox/concepts/secret.md) [{{ lockbox-name }}](../../lockbox/) с [секретами](../../managed-kubernetes/concepts/encryption.md) [кластера {{ managed-k8s-full-name }}](../../managed-kubernetes/concepts/index.md#kubernetes-cluster).
+Инструмент [External Secrets Operator](https://external-secrets.io/latest/provider/yandex-lockbox/) позволяет настроить синхронизацию секретов [{{ lockbox-name }}](../../lockbox/) с [секретами](../../managed-kubernetes/concepts/encryption.md) [кластера {{ managed-k8s-full-name }}](../../managed-kubernetes/concepts/index.md#kubernetes-cluster).
 
-Существует [несколько схем интеграции](https://external-secrets.io/latest/guides/multi-tenancy/) {{ lockbox-name }} с сервисом {{ managed-k8s-name }}. Далее для примера рассматривается схема [ESO as a Service](https://external-secrets.io/latest/guides/multi-tenancy/#eso-as-a-service):
+Существует [несколько схем интеграции](https://external-secrets.io/latest/guides/multi-tenancy/) {{ lockbox-name }} с сервисом {{ managed-k8s-name }}. Далее в качестве примера используется схема [ESO as a Service](https://external-secrets.io/latest/guides/multi-tenancy/#eso-as-a-service):
 
 ![image](../../_assets/managed-kubernetes/mks-lockbox-eso.svg)
 
@@ -53,7 +53,7 @@
      * **{{ ui-key.yacloud.lockbox.SecretVersionsList.label_key }}** — введите неконфиденциальный идентификатор `password`.
      * **{{ ui-key.yacloud.lockbox.SecretVersionsList.label_value }}** — введите конфиденциальные данные для хранения `p@$$w0rd`.
 
-     Сохраните идентификатор секрета, он понадобится в дальнейшем.
+     Сохраните идентификатор секрета — он понадобится в дальнейшем.
 
 - {{ TF }} {#tf}
 
@@ -91,7 +91,7 @@
 
      {% include [explore-resources](../../_includes/mdb/terraform/explore-resources.md) %}
 
-  1. Сохраните выведенный в терминале идентификатор созданного секрета, он понадобится в дальнейшем.
+  1. Сохраните выведенный в терминале идентификатор созданного секрета — он понадобится в дальнейшем.
 
 {% endlist %}
 
@@ -101,17 +101,13 @@
 
    {% include [default-catalogue](../../_includes/default-catalogue.md) %}
 
-1. Установите утилиту `jq`:
-
-   ```bash
-   sudo apt update && sudo apt install jq
-   ```
+1. Установите утилиту `jq` по [инструкции на официальном сайте](https://jqlang.github.io/jq/download/).
 
 1. {% include [Install and configure kubectl](../../_includes/managed-kubernetes/kubectl-install.md) %}
 
-## Установите External Secrets Operator и настройте {{ lockbox-name }} {#install-eso-lockbox}
+## Установите External Secrets Operator и настройте {{ lockbox-full-name }} {#install-eso-lockbox}
 
-1. Установите [External Secrets Operator](/marketplace/products/yc/external-secrets) согласно [инструкции](../../managed-kubernetes/operations/applications/external-secrets-operator.md).
+1. Установите [External Secrets Operator](/marketplace/products/yc/external-secrets) по инструкции [Установка External Secrets Operator](../../managed-kubernetes/operations/applications/external-secrets-operator.md).
 1. [Назначьте сервисному аккаунту](../../lockbox/operations/secret-access.md), который вы создали при установке External Secrets Operator, роль `lockbox.payloadViewer` на [созданный ранее](#deploy-infrastructure) секрет `lockbox-secret`.
 
 ## Настройте кластер {{ managed-k8s-name }} {#configure-k8s}
@@ -132,9 +128,10 @@
 1. Создайте хранилище секретов [SecretStore](https://external-secrets.io/latest/api/secretstore/), содержащее секрет `yc-auth`:
 
 
-   ```bash
-   kubectl --namespace ns apply -f - <<< '
-   apiVersion: external-secrets.io/v1beta1
+   Сохраните следующее содержимое в файл `secret-store.yaml`:
+
+   ```yaml
+   apiVersion: external-secrets.io/v1
    kind: SecretStore
    metadata:
      name: secret-store
@@ -144,17 +141,26 @@
          auth:
            authorizedKeySecretRef:
              name: yc-auth
-             key: authorized-key'
+             key: authorized-key
+   ```
+
+   Где:
+   * `authorizedKeySecretRef.name` — имя секрета `yc-auth`, в котором хранится содержимое файла `sa-key.json`.
+   * `authorizedKeySecretRef.key` — имя ключа секрета `yc-auth`, в котором хранится содержимое файла `sa-key.json`.
+
+   Примените манифест:
+
+   ```bash
+   kubectl --namespace ns apply -f secret-store.yaml
    ```
 
 
 ## Создайте External Secret {#create-es}
 
-1. Создайте объект [ExternalSecret](https://external-secrets.io/latest/api/externalsecret/), указывающий на секрет `lockbox-secret` в хранилище `secret-store`:
+1. Создайте объект [ExternalSecret](https://external-secrets.io/latest/api/externalsecret/), указывающий на секрет `lockbox-secret` в хранилище `secret-store`. Сохраните следующее содержимое в файл `external-secret.yaml`:
 
-   ```bash
-   kubectl --namespace ns apply -f - <<< '
-   apiVersion: external-secrets.io/v1beta1
+   ```yaml
+   apiVersion: external-secrets.io/v1
    kind: ExternalSecret
    metadata:
      name: external-secret
@@ -169,22 +175,47 @@
      - secretKey: password
        remoteRef:
          key: <идентификатор_секрета>
-         property: password'
+         property: password
    ```
 
    Где:
-   * `key` — идентификатор [созданного ранее](#deploy-infrastructure) секрета {{ lockbox-name }} `lockbox-secret`.
-   * `spec.target.name` — имя нового ключа: `k8s-secret`. External Secret Operator создаст этот ключ и поместит в него параметры секрета `lockbox-secret`.
-1. Убедитесь, что новый ключ `k8s-secret` содержит значение секрета `lockbox-secret`:
+   * `refreshInterval` — интервал синхронизации секрета.
+   * `secretKey` — имя ключа, по которому значение секрета {{ lockbox-name }} будет записано в секрет `k8s-secret`.
+   * `remoteRef.key` — идентификатор [созданного ранее](#deploy-infrastructure) секрета {{ lockbox-name }} `lockbox-secret`.
+   * `remoteRef.property` — ключ секрета {{ lockbox-name }}, значение которого будет синхронизировано.
+   * `spec.target.name` — имя нового секрета: `k8s-secret`. External Secrets Operator создаст этот секрет и поместит в него параметры секрета `lockbox-secret`.
+
+   Примените манифест:
+
+   ```bash
+   kubectl --namespace ns apply -f external-secret.yaml
+   ```
+1. Убедитесь, что новый секрет `k8s-secret` содержит значение секрета `lockbox-secret`. Получите закодированное в base64 значение ключа `password`:
 
    ```bash
    kubectl --namespace ns get secret k8s-secret \
-     --output=json | \
-     jq --raw-output '."data"."password"' | \
-     base64 --decode
+     --output=jsonpath='{.data.password}'
    ```
 
-   В выводе команды будет содержаться значение ключа `password` секрета `lockbox-secret`:
+   Декодируйте полученное значение из base64:
+
+   {% list tabs %}
+
+   - Linux {#linux}
+
+      ```bash
+      echo '<закодированное_значение>' | base64 --decode
+      ```
+
+   - Windows (PowerShell) {#windows}
+
+      ```powershell
+      [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('<закодированное_значение>'))
+      ```
+
+   {% endlist %}
+
+   После декодирования вы получите значение ключа `password` секрета `lockbox-secret`:
 
    ```text
    p@$$w0rd

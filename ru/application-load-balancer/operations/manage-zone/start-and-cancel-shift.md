@@ -77,11 +77,11 @@ alternate:
       ...
       allocation_policy:
         locations:
-          - zone_id: {{ region-id }}-a
+          - zone_id: ******
             subnet_id: e2lptlobccu6********
             zonal_shift_active: true
             zonal_traffic_disabled: true
-          - zone_id: {{ region-id }}-d
+          - zone_id: ******
             subnet_id: e9bo5ir5prfi********
       ...
       ```
@@ -157,9 +157,9 @@ alternate:
       ...
       allocation_policy:
         locations:
-          - zone_id: {{ region-id }}-a
+          - zone_id: ******
             subnet_id: e9bo5ir5prfi********
-          - zone_id: {{ region-id }}-d
+          - zone_id: ******
             subnet_id: e2lptlobccu6********
       ...
       ```

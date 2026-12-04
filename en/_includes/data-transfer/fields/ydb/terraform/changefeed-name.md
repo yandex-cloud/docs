@@ -1,1 +1,1 @@
-`changefeed_custom_name`: Here, specify the name of the update stream if already created. Otherwise, omit this parameter.
+`changefeed_custom_name`: Specify the name of an existing changefeed. If there is none, leave the field blank. When you specify an existing changefeed, the transfer will attempt to connect to it for all tables included in the transfer list. If you create a custom changefeed, make sure it spans all tables specified in the source endpoint and in the transfer’s `DataObjects`.

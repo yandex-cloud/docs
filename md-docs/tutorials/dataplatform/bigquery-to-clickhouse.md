@@ -72,7 +72,7 @@
 
     
     * Включите опцию **Доступ из DataLens**.
-    * [Добавьте хосты ZooKeeper](../../managed-clickhouse/operations/zk-hosts.md), чтобы обеспечить высокую доступность кластера.
+    * [Добавьте хосты ClickHouse® Keeper](../../managed-clickhouse/operations/ck-hosts.md), чтобы обеспечить высокую доступность кластера.
 
 1. [Создайте бакет Object Storage](../../storage/operations/buckets/create.md). При создании [включите публичный доступ](../../storage/operations/buckets/bucket-availability.md) на чтение объектов и к списку объектов в бакете.
 

@@ -56,78 +56,71 @@ T4i GPU uses Tensor Cores and offers 24 GB GDDR6 memory with up to 300 GB/s band
 
 ### VM configurations {#config}
 
-The computing resources may have the following configurations:
-
-* {{ v100-broadwell }} (`gpu-standard-v1`):
-
-  Number of GPUs | VRAM, GB | Number of vCPUs | RAM, GB
-  --- | --- | --- | ---
-  1 | 32 | 8 | 96
-  2 | 64 | 16 | 192
-  4 | 128 | 32 | 384
-
-* {{ v100-cascade-lake }} (`gpu-standard-v2`):
-
-  Number of GPUs | VRAM, GB | Number of vCPUs | RAM, GB
-  --- | --- | --- | ---
-  1 | 32 | 8 | 48
-  2 | 64 | 16 | 96
-  4 | 128 | 32 | 192
-  8 | 256 | 64 | 384
-
-* {{ a100-epyc }} (`gpu-standard-v3`):
-
-  Number of GPUs | VRAM, GB | Number of vCPUs | RAM, GB
-  --- | --- | --- | ---
-  1 | 80 | 28 | 119
-  2 | 160 | 56 | 238
-  4 | 320 | 112 | 476
-  8 | 640 | 224 | 952
-
-* Gen2 (`gpu-standard-v3i`):
-
-  Number of GPUs | VRAM, GB | Number of vCPUs | RAM, GB
-  --- | --- | --- | ---
-  1 | 80 | 18 | 144
-  2 | 160 | 36 | 288
-  4 | 320 | 72 | 576
-  8 | 640 | 180 | 1,440
-  
-* {{ t4-ice-lake }} (`standard-v3-t4`):
-
-  Number of GPUs | VRAM, GB | Number of vCPUs | RAM, GB
-  --- | --- | --- | ---
-  1 | 16 | 4 | 16
-  1 | 16 | 8 | 32
-  1 | 16 | 16 | 64
-  1 | 16 | 32 | 128
-
-* {{ t4i-ice-lake }} (`standard-v3-t4i`):
-
-  Number of GPUs | VRAM, GB | Number of vCPUs | RAM, GB
-  --- | --- | --- | ---
-  1 | 24 | 4 | 16
-  1 | 24 | 8 | 32
-  1 | 24 | 16 | 64
-  1 | 24 | 32 | 128
-
-* GPU PLATFORM V4 (`gpu-standard-v4`):
-
-  Number of GPUs | VRAM, GB | Number of vCPUs | RAM, GB
-  --- | --- | --- | ---
-  1 | 141 | 22 | 220
-  2 | 282 | 44 | 440
-  4 | 564 | 88 | 880
-  8 | 1,128 | 180 | 1,800
-
 VM GPUs are provided in full. For example, if a configuration has four GPUs specified, your VM will have four full-featured GPU devices.
 
-{% include [gpu-zones](../../_includes/compute/gpu-zones.md) %}
+For more information about organizational and technical limitations for VMs, see [Quotas and limits](../concepts/limits.md); for VM pricing details, see [{#T}](../pricing.md#prices).
 
-For more information about organizational and technical limitations for VMs, see [Quotas and limits](../concepts/limits.md).
+**{{ v100-broadwell }} (`gpu-standard-v1`)**
 
-For information about the cost of VMs with GPUs, see [{#T}](../pricing.md#prices).
+Number of GPUs | VRAM, GB | Number of vCPUs | RAM, GB
+--- | --- | --- | ---
+1 | 32 | 8 | 96
+2 | 64 | 16 | 192
+4 | 128 | 32 | 384
 
+**{{ v100-cascade-lake }} (`gpu-standard-v2`)**
+
+Number of GPUs | VRAM, GB | Number of vCPUs | RAM, GB
+--- | --- | --- | ---
+1 | 32 | 8 | 48
+2 | 64 | 16 | 96
+4 | 128 | 32 | 192
+8 | 256 | 64 | 384
+
+**{{ a100-epyc }} (`gpu-standard-v3`)**
+
+Number of GPUs | VRAM, GB | Number of vCPUs | RAM, GB
+--- | --- | --- | ---
+1 | 80 | 28 | 119
+2 | 160 | 56 | 238
+4 | 320 | 112 | 476
+8 | 640 | 224 | 952
+
+**Gen2 (`gpu-standard-v3i`)**
+
+Number of GPUs | VRAM, GB | Number of vCPUs | RAM, GB
+--- | --- | --- | ---
+1 | 80 | 18 | 144
+2 | 160 | 36 | 288
+4 | 320 | 72 | 576
+8 | 640 | 180 | 1,440
+
+**{{ t4-ice-lake }} (`standard-v3-t4`)**
+
+Number of GPUs | VRAM, GB | Number of vCPUs | RAM, GB
+--- | --- | --- | ---
+1 | 16 | 4 | 16
+1 | 16 | 8 | 32
+1 | 16 | 16 | 64
+1 | 16 | 32 | 128
+
+**{{ t4i-ice-lake }} (`standard-v3-t4i`)**
+
+Number of GPUs | VRAM, GB | Number of vCPUs | RAM, GB
+--- | --- | --- | ---
+1 | 24 | 4 | 16
+1 | 24 | 8 | 32
+1 | 24 | 16 | 64
+1 | 24 | 32 | 128
+
+**GPU PLATFORM V4 (`gpu-standard-v4`)**
+
+Number of GPUs | VRAM, GB | Number of vCPUs | RAM, GB
+--- | --- | --- | ---
+1 | 141 | 22 | 220
+2 | 282 | 44 | 440
+4 | 564 | 88 | 880
+8 | 1,128 | 180 | 1,800
 
 ### OS images {#os}
 

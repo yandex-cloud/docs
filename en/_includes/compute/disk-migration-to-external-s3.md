@@ -1,5 +1,11 @@
 # Transferring a {{ compute-full-name }} disk image to a third-party provider's S3-compatible storage with an intermediate VM
 
+{% note tip %}
+
+You can [transfer a disk image to an S3-compatible storage without any intermediate VM](../../compute/operations/disk-control/disk-migration-without-vm.md).
+
+{% endnote %}
+
 You can save a byte-for-byte backup of your {{ compute-name }} [disk](../../compute/concepts/disk.md) in another provider's object storage. Such a backup allows you to keep your data outside {{ yandex-cloud }} and use it for recovery.
 
 In this guide, you will create a disk from a [snapshot](../../compute/concepts/snapshot.md), connect it to an auxiliary Linux VM, and upload the disk or partition image with the help of `s3fs`, `dd`, and `gzip`. The result will be a compressed image in a `.img.gz` file. Creating and starting the VM based on a different provider will require a separate recovery.
@@ -23,7 +29,7 @@ To transfer a disk image to an S3-compatible storage of a third-party provider:
 
 If you no longer need the resources you created, [delete](#cleanup) them.
 
-## Prepare a bucket and set up bucket access {#prepare-bucket}
+## Prepare a bucket and access to it {#prepare-bucket}
 
 1. [Create](https://docs.selectel.ru/s3/buckets/create-bucket/) a bucket in Selectel:
 
@@ -197,7 +203,7 @@ All the target device data will be overwritten. If you are restoring a whole dis
    # Checking the archive for integrity before writing.
    gzip -t "$IMAGE" || exit 1
 
-   # Unpacking directly to the disk without an .img in between.
+   # Unpacking directly to the disk without an intermediate .img file.
    if ! gzip -dc "$IMAGE" |
      sudo dd of="$TARGET" bs=4M iflag=fullblock conv=fsync status=progress
    then
@@ -214,3 +220,7 @@ Once the restoration is successfully tested, you can delete the unused resources
 * [Auxiliary VM](../../compute/operations/vm-control/vm-delete.md)
 * [Disk backups](../../compute/operations/disk-control/delete.md)
 * [Snapshots](../../compute/operations/snapshot-control/delete.md)
+
+#### Useful links {#see-also}
+
+[Migrating a disk image without intermediate VM](../../compute/operations/disk-control/disk-migration-without-vm.md)

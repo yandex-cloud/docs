@@ -4,7 +4,7 @@
 
 {% note info %}
 
-Функциональность находится на стадии [Preview](../../overview/concepts/launch-stages.md). Чтобы получить доступ, обратитесь в [техническую поддержку](https://center.yandex.cloud/support) или к вашему аккаунт-менеджеру.
+Сервис Yandex SIEM доступен в [Cloud Center](https://center.yandex.cloud) на вкладке **Security** после одобрения заявки на доступ. О том, как подключить организацию к сервису, читайте в разделе [Подключение к Yandex SIEM](../quickstart/client-quickstart.md).
 
 {% endnote %}
 
@@ -14,7 +14,7 @@ Yandex SIEM — это собственная _SIEM-система_ (Security In
 
 {% note info %}
 
-Доступ к сервису Yandex SIEM осуществляется в интерфейсе Security Deck в [Cloud Center](https://center.yandex.cloud) после одобрения заявки на доступ.
+Сервис Yandex SIEM доступен в [Cloud Center](https://center.yandex.cloud) на вкладке **Security** после одобрения заявки на доступ. Чтобы подключить организацию и подготовить инфраструктуру, следуйте инструкции [«Подключение к Yandex SIEM»](../quickstart/client-quickstart.md).
 
 {% endnote %}
 

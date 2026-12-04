@@ -362,7 +362,6 @@ alternate:
                 "disk_type_id": "<тип_диска>"
               }
             },
-            "console_password": "<пароль_консоли_Sharded_PostgreSQL>",
             "log_level": "<уровень_логирования>"
           },
           "backup_window_start": {
@@ -433,7 +432,6 @@ alternate:
         * `disk_size` — размер диска в байтах;
         * `disk_type_id` — тип диска.
       
-      * `config_spec.spqr_spec.console_password` — пароль консоли {{ SPQR }}.
       * `config_spec.spqr_spec.log_level` — уровень логирования запросов: `DEBUG`, `INFO`, `WARNING`, `ERROR`, `FATAL`.
       * `config_spec.backup_window_start` — настройки окна резервного копирования.
 

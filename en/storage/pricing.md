@@ -57,7 +57,6 @@ blocks:
 
 {% include [vat](../_includes/vat.md) %}
 
-
 ## What goes into the cost of using {{ objstorage-short-name }} {#rules}
 
 The {{ objstorage-name }} usage cost includes:

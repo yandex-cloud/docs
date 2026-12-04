@@ -37,6 +37,7 @@ default:
   api-host-captcha: https://smartcaptcha.api.cloud.yandex.net
   api-host-certmanager: certificate-manager.api.cloud.yandex.net
   api-host-certmanager-certcontent: data.certificate-manager.api.cloud.yandex.net
+  api-host-certmanager-privateca-content: data.private-ca.certificate-manager.api.cloud.yandex.net
   api-host-certmanager-validation: validation.certificate-manager.api.cloud.yandex.net
   api-host-data-transfer: datatransfer.api.cloud.yandex.net
   api-host-data-transfer-operation: operation.api.cloud.yandex.net/operations
@@ -9461,6 +9462,8 @@ default:
                         title: Security groups
                       service_account_id:
                         title: Service account ID
+                      token:
+                        title: Token
                     YdbCustomFeedSettings:
                       changefeed_custom_consumer_name:
                         title: Name of pre-created consumer
@@ -9486,6 +9489,9 @@ default:
                       is_snapshot_sharded:
                         title: Use sharded snapshot
                     YdbSource:
+                      changefeed_settings:
+                        custom_feed:
+                          title: Use pre-created
                       connection:
                         title: Connection settings
                       paths:
@@ -9493,6 +9499,8 @@ default:
                         title: Included paths list
                       title: Endpoint parameters
                       YdbSourceAdvancedSettings:
+                        changefeed_settings:
+                          title: Changefeed
                         sharded_snapshot:
                           title: Parallel copy settings
                     YdbTarget:

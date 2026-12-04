@@ -59,4 +59,4 @@
 1. Убедитесь, что в нем появились выбранные таблицы.
 1. Откройте таблицу и проверьте ее структуру и данные в блоке **Предпросмотр**.
 
-Подробнее об [изменении настроек](manage-transfer.md#update-transfer) и [приостановке поставки](manage-transfer.md#pause-transfer).
+Подробнее об [изменении настроек](manage-transfer.md#update-transfer) и [приостановке поставки](manage-transfer.md#deactivate-transfer).

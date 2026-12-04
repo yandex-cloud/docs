@@ -19,7 +19,7 @@
 * Инфраструктура на стороне [Virtual Private Cloud](../../vpc/index.md), которая включает в себя:
 
     * облачную сеть `sample-network`;
-    * [подсети](../../vpc/concepts/network.md#subnet) `vpc-subnet-a` и `vpc-subnet-d` в [зонах доступности](../../overview/concepts/geo-scope.md) `ru-central1-a` и `ru-central1-d`;
+    * [подсети](../../vpc/concepts/network.md#subnet) `vpc-subnet-1` и `vpc-subnet-2` в двух [зонах доступности](../../overview/concepts/geo-scope.md);
     * L7-балансировщик Application Load Balancer `demo-alb-bms`;
     * профиль безопасности Smart Web Security `sws-demo-profile`;
     * [виртуальную машину](../../compute/concepts/vm.md) `vm-validator`, используемую для проверки сетевой связности между сетями Virtual Private Cloud и BareMetal.
@@ -87,8 +87,8 @@
   1. [Перейдите](https://console.yandex.cloud/link/vpc) в сервис **Virtual Private Cloud**.
   1. На панели слева выберите ![subnets](../../_assets/console-icons/nodes-right.svg) **Подсети**.
   1. Справа сверху нажмите **Создать подсеть**.
-  1. В поле **Имя** укажите `vpc-subnet-a`.
-  1. В поле **Зона доступности** выберите зону доступности `ru-central1-a`.
+  1. В поле **Имя** укажите `vpc-subnet-1`.
+  1. В поле **Зона доступности** выберите зону доступности.
   1. В поле **Сеть** выберите облачную сеть `sample-network`.
   1. В поле **CIDR** укажите `192.168.6.0/24`.
   
@@ -99,7 +99,7 @@
       {% endnote %}
 
   1. Нажмите **Создать подсеть**.
-  1. Аналогичным способом создайте в сети `sample-network` подсеть `vpc-subnet-d` в зоне доступности `ru-central1-d` с CIDR `192.168.11.0/24`.
+  1. Аналогичным способом создайте в сети `sample-network` подсеть `vpc-subnet-2` в другой зоне доступности с CIDR `192.168.11.0/24`.
 
 {% endlist %}
 
@@ -142,10 +142,10 @@
   1. [Перейдите](https://console.yandex.cloud/link/compute) в сервис **Compute Cloud**.
   1. На панели слева выберите ![image](../../_assets/console-icons/server.svg) **Виртуальные машины** и нажмите кнопку **Создать виртуальную машину**.
   1. В блоке **Образ загрузочного диска** выберите образ [Ubuntu 24.04](https://yandex.cloud/ru/marketplace/products/yc/ubuntu-2404-lts-oslogin).
-  1. В блоке **Расположение** выберите [зону доступности](../../overview/concepts/geo-scope.md) `ru-central1-a`.
+  1. В блоке **Расположение** выберите [зону доступности](../../overview/concepts/geo-scope.md), в которой вы создали подсеть `vpc-subnet-1`.
   1. В блоке **Сетевые настройки**:
 
-      * В поле **Подсеть** выберите созданную ранее подсеть `vpc-subnet-a`.
+      * В поле **Подсеть** выберите созданную ранее подсеть `vpc-subnet-1`.
       * В поле **Публичный IP-адрес** выберите `Автоматически`.
       * В поле **Группы безопасности** выберите созданную ранее группу безопасности `vpc-ingress-sg`.
 
@@ -233,16 +233,22 @@ folder_id: <идентификатор_каталога>
 
 vpc:
   vpc_net_id: <идентификатор_сети>
-    vpc_subnets: 
-      ru-central1-a: [CIDR_a1, CIDR_a2, ..., CIDR_an]
-      ru-central1-d: [CIDR_d1, CIDR_d2, ..., CIDR_dn]
-      ru-central1-f: [CIDR_f1, CIDR_f2, ..., CIDR_fn]
+    vpc_subnets:
+      <зона_доступности_1>: [CIDR_1_1, CIDR_1_2, ..., CIDR_1_n]
+      <зона_доступности_2>: [CIDR_2_1, CIDR_2_2, ..., CIDR_2_n]
+      <зона_доступности_3>: [CIDR_3_1, CIDR_3_2, ..., CIDR_3_n]
 ```
 
 Где:
 * `folder_id` — [идентификатор](../../resource-manager/operations/folder/get-id.md) каталога.
 * `vpc_net_id` — [идентификатор](../../vpc/operations/network-get-info.md) облачной сети.
-* `vpc_subnets` — список [анонсируемых](../../cloud-router/concepts/announces.md#prc-announce) адресных префиксов для каждой из [зон доступности](../../overview/concepts/geo-scope.md). Например, для созданной ранее подсети VPC вы укажете `ru-central1-d: [192.168.11.0/24]`.
+* `vpc_subnets` — список [анонсируемых](../../cloud-router/concepts/announces.md#prc-announce) адресных префиксов для каждой из [зон доступности](../../overview/concepts/geo-scope.md). Например, для созданной ранее подсети VPC вы укажете идентификатор ее зоны доступности и префикс `[192.168.11.0/24]`.
+
+    {% note info %}
+
+    Список зон доступности можно получить командой `yc compute zone list`.
+
+    {% endnote %}
 
     Допускается анонсирование адресных префиксов с [агрегированием](../../cloud-router/concepts/aggregates.md#agg-subnets).
 
@@ -746,7 +752,7 @@ vpc:
   1. В поле **Имя** укажите имя балансировщика `demo-alb-bms`.
   1. В поле **Сеть** выберите сеть `sample-network`.
   1. В поле **Группы безопасности** выберите `Из списка` и в появившемся списке выберите группу безопасности `alb-sg`.
-  1. В блоке **Размещение** оставьте только зоны доступности `ru-central1-a` и `ru-central1-d` с подсетями `vpc-subnet-a` и `vpc-subnet-d` соответственно.
+  1. В блоке **Размещение** оставьте только зоны доступности с подсетями `vpc-subnet-1` и `vpc-subnet-2`.
   1. В блоке **Настройки логов** настройка пока недоступна. После создания балансировщика [настройте запись логов в Monium Logs](../../application-load-balancer/operations/application-load-balancer-manage-logs.md) через CLI, API или Terraform.
   1. В секции **Обработчики** нажмите кнопку **Добавить обработчик** и в открывшейся форме:
 

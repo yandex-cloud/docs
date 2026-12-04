@@ -485,6 +485,17 @@ apiPlayground:
               - METADATA_OPTION_UNSPECIFIED
               - ENABLED
               - DISABLED
+          awsV2HttpEndpoint:
+            description: |-
+              **enum** (MetadataOption)
+              Enabled access to AWS flavored metadata with a session token (IMDSv2)
+              - `ENABLED`: Option is enabled
+              - `DISABLED`: Option is disabled
+            type: string
+            enum:
+              - METADATA_OPTION_UNSPECIFIED
+              - ENABLED
+              - DISABLED
       AsyncInvocationConfig:
         type: object
         properties:
@@ -601,7 +612,8 @@ POST https://serverless-containers.{{ api-host }}/containers/v1/revisions:deploy
   },
   "metadataOptions": {
     "gceHttpEndpoint": "string",
-    "awsV1HttpEndpoint": "string"
+    "awsV1HttpEndpoint": "string",
+    "awsV2HttpEndpoint": "string"
   },
   "asyncInvocationConfig": {
     "serviceAccountId": "string"
@@ -966,6 +978,12 @@ Enabled access to GCE flavored metadata
 || awsV1HttpEndpoint | **enum** (MetadataOption)
 
 Enabled access to AWS flavored metadata (IMDSv1)
+
+- `ENABLED`: Option is enabled
+- `DISABLED`: Option is disabled ||
+|| awsV2HttpEndpoint | **enum** (MetadataOption)
+
+Enabled access to AWS flavored metadata with a session token (IMDSv2)
 
 - `ENABLED`: Option is enabled
 - `DISABLED`: Option is disabled ||

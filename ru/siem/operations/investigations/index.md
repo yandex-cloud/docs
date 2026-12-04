@@ -9,7 +9,7 @@ alternate:
 
 # Работа с расследованиями
 
-{% include [preview-by-request](../../../_includes/note-preview-by-request.md) %}
+{% include [connect-to-siem](../../../_includes/yandex-siem/connect-to-siem.md) %}
 
 * [{#T}](manage-investigations.md).
 * [{#T}](investigations-list.md).

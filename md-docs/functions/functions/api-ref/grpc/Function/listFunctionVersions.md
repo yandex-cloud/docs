@@ -160,7 +160,8 @@ The maximum string length in characters is 1000. ||
       ],
       "metadata_options": {
         "gce_http_endpoint": "MetadataOption",
-        "aws_v1_http_endpoint": "MetadataOption"
+        "aws_v1_http_endpoint": "MetadataOption",
+        "aws_v2_http_endpoint": "MetadataOption"
       }
     }
   ],
@@ -527,6 +528,12 @@ Enabled access to GCE flavored metadata
 || aws_v1_http_endpoint | enum **MetadataOption**
 
 Enabled access to AWS flavored metadata (IMDSv1)
+
+- `ENABLED`: Option is enabled
+- `DISABLED`: Option is disabled ||
+|| aws_v2_http_endpoint | enum **MetadataOption**
+
+Enabled access to AWS flavored metadata with a session token (IMDSv2)
 
 - `ENABLED`: Option is enabled
 - `DISABLED`: Option is disabled ||

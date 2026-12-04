@@ -11,6 +11,13 @@ description:
     <li>Соответствие требованиям международных и национальных стандартов.</li>
     <li>Упрощенную интеграцию с другими сервисами {{ yandex-cloud }} и вашими
     приложениями.</li></ul>
+  - >-
+    Для сервиса действует <a href="https://yandex.ru/legal/cloud_sla">соглашение
+    об уровне обслуживания</a>.
+  - >-
+    Уровень обслуживания сервиса определен в документе <a
+    href="https://yandex.ru/legal/cloud_sla_postbox/ru/">Уровень обслуживания
+    Yandex Cloud Postbox</a>.
 nav:
   title: Yandex Cloud Postbox
 meta:

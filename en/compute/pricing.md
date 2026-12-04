@@ -62,6 +62,7 @@ blocks:
 ## What goes into the cost of using {{ compute-short-name }} {#rules}
 
 The {{ compute-name }} usage cost includes:
+
 * VM computing resources:
   * Type and number of vCPUs.
   * Number of graphics accelerators ([GPUs](concepts/gpus.md)). 
@@ -118,7 +119,7 @@ Let’s assume you created two Linux VMs:
 
 Both VMs were running for 30 days.
 
-**VM cost with 20% vCPU**:
+##### VM cost with 20% vCPU
 
 
 
@@ -126,7 +127,7 @@ Both VMs were running for 30 days.
 {% include [usd-compute-vm20](../_pricing_examples/compute/usd-vm20.md) %}
 
 
-**VM cost with 100% vCPU**:
+##### VM cost with 100% vCPU
 
 
 

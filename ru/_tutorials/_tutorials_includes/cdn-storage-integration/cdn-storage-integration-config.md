@@ -19,9 +19,9 @@ variable "index_file_path" {
 
 locals {
   network_name     = "example-network"
-  subneta_name     = "example-subnet-{{ region-id }}-a"
-  subnetd_name     = "example-subnet-{{ region-id }}-d"
-  subnetf_name     = "example-subnet-{{ region-id }}-f"
+  subnet1_name     = "example-subnet-1"
+  subnet2_name     = "example-subnet-2"
+  subnet3_name     = "example-subnet-3"
   sg_name          = "example-sg"
   object_key       = "index.html"
   domain_zone_name = "my-domain-zone"
@@ -98,22 +98,22 @@ resource "yandex_vpc_network" "my-network" {
 
 # Создание подсетей
 
-resource "yandex_vpc_subnet" "my-subnet-a" {
-  name           = local.subneta_name
+resource "yandex_vpc_subnet" "my-subnet-1" {
+  name           = local.subnet1_name
   zone           = "{{ region-id }}-a"
   network_id     = yandex_vpc_network.my-network.id
   v4_cidr_blocks = ["192.168.1.0/24"]
 }
 
-resource "yandex_vpc_subnet" "my-subnet-d" {
-  name           = local.subnetd_name
+resource "yandex_vpc_subnet" "my-subnet-2" {
+  name           = local.subnet2_name
   zone           = "{{ region-id }}-d"
   network_id     = yandex_vpc_network.my-network.id
   v4_cidr_blocks = ["192.168.2.0/24"]
 }
 
-resource "yandex_vpc_subnet" "my-subnet-f" {
-  name           = local.subnetf_name
+resource "yandex_vpc_subnet" "my-subnet-3" {
+  name           = local.subnet3_name
   zone           = "{{ region-id }}-f"
   network_id     = yandex_vpc_network.my-network.id
   v4_cidr_blocks = ["192.168.3.0/24"]
@@ -230,17 +230,17 @@ resource "yandex_alb_load_balancer" "my-balancer" {
   allocation_policy {
     location {
       zone_id   = "{{ region-id }}-a"
-      subnet_id = yandex_vpc_subnet.my-subnet-a.id
+      subnet_id = yandex_vpc_subnet.my-subnet-1.id
     }
 
     location {
       zone_id   = "{{ region-id }}-d"
-      subnet_id = yandex_vpc_subnet.my-subnet-d.id
+      subnet_id = yandex_vpc_subnet.my-subnet-2.id
     }
 
     location {
       zone_id   = "{{ region-id }}-f"
-      subnet_id = yandex_vpc_subnet.my-subnet-f.id
+      subnet_id = yandex_vpc_subnet.my-subnet-3.id
     }
   }
 

@@ -107,7 +107,7 @@ alternate:
      network_id: c64l1c06d151********
      allocation_policy:
        locations:
-       - zone_id: {{ region-id }}-a
+       - zone_id: ******
          subnet_id: buc4gsmpj8hv********
      security_group_ids:
        - enpulh2tbrep********
@@ -229,7 +229,7 @@ alternate:
            backend_group_id: ds77tero4f5h********
      allocation_policy:
        locations:
-       - zone_id: {{ region-id }}-a
+       - zone_id: ******
          subnet_id: e9bs1hp7lgdl********
      security_group_ids:
      - enp49ot04g63********

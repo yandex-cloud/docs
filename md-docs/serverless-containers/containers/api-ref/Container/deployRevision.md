@@ -102,7 +102,8 @@ POST https://serverless-containers.api.cloud.yandex.net/containers/v1/revisions:
   },
   "metadataOptions": {
     "gceHttpEndpoint": "string",
-    "awsV1HttpEndpoint": "string"
+    "awsV1HttpEndpoint": "string",
+    "awsV2HttpEndpoint": "string"
   },
   "asyncInvocationConfig": {
     "serviceAccountId": "string"
@@ -467,6 +468,12 @@ Enabled access to GCE flavored metadata
 || awsV1HttpEndpoint | **enum** (MetadataOption)
 
 Enabled access to AWS flavored metadata (IMDSv1)
+
+- `ENABLED`: Option is enabled
+- `DISABLED`: Option is disabled ||
+|| awsV2HttpEndpoint | **enum** (MetadataOption)
+
+Enabled access to AWS flavored metadata with a session token (IMDSv2)
 
 - `ENABLED`: Option is enabled
 - `DISABLED`: Option is disabled ||

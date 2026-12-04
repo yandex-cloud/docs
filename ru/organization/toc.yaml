@@ -185,30 +185,44 @@ items:
             href: operations/manage-sspr.md
           - name: Управление MFA
             items:
-              - name: Создать политику MFA
+              - name: Создать политику
                 href: operations/mfa/create-policy.md
-              - name: Применить политику MFA к пользователям
+              - name: Применить политику к пользователям
                 href: operations/mfa/add-users.md
-              - name: Управлять исключениями политики MFA
+              - name: Управлять исключениями политики
                 href: operations/mfa/excluded-audience.md
-              - name: Изменить политику MFA
+              - name: Изменить политику
                 href: operations/mfa/update-policy.md
-              - name: Активировать и деактивировать политику MFA
+              - name: Активировать и деактивировать политику
                 href: operations/mfa/deactivate-reactivate-policy.md
-              - name: Удалить политику MFA
+              - name: Удалить политику
                 href: operations/mfa/delete-policy.md
-              - name: Удалить MFA-фактор и сбросить дату верификации
+              - name: Удалить аутентификатор и сбросить дату верификации
                 href: operations/mfa/manage-verification.md
           - name: Управление политиками аутентификации
             items:
-              - name: Создать политику аутентификации
+              - name: Создать политику
                 href: operations/authentication-policies/create.md
-              - name: Активировать и деактивировать политику аутентификации
+              - name: Активировать и деактивировать политику
                 href: operations/authentication-policies/activate-deactivate.md
-              - name: Изменить политику аутентификации
+              - name: Изменить политику
                 href: operations/authentication-policies/update.md
-              - name: Удалить политику аутентификации
+              - name: Удалить политику
                 href: operations/authentication-policies/delete.md
+          - name: Управление политиками использования аутентификаторов
+            items:
+              - name: Создать политику
+                href: operations/authenticator-usage-policies/create-policy.md
+              - name: Применить политику к пользователям
+                href: operations/authenticator-usage-policies/add-users.md
+              - name: Управлять исключениями политики
+                href: operations/authenticator-usage-policies/excluded-audience.md
+              - name: Изменить политику
+                href: operations/authenticator-usage-policies/update-policy.md
+              - name: Активировать и деактивировать политику
+                href: operations/authenticator-usage-policies/activate-deactivate.md
+              - name: Удалить политику
+                href: operations/authenticator-usage-policies/delete-policy.md
           - name: Работа с {{ oslogin }}
             items:
               - name: Включить доступ по {{ oslogin }}
@@ -384,11 +398,11 @@ items:
       - name: Группы пользователей
         href: concepts/groups.md
       - name: Пулы пользователей
-        href: concepts/user-pools.md
-      - name: Парольная политика
-        href: concepts/password-policy.md
-      - name: Политики аутентификации
-        href: concepts/authentication-policy.md
+        items:
+          - name: Обзор
+            href: concepts/user-pools.md
+          - name: Парольная политика
+            href: concepts/password-policy.md
       - name: Федерации удостоверений
         href: concepts/add-federation.md
       - name: Домены
@@ -401,18 +415,28 @@ items:
             href: concepts/applications/saml.md
           - name: OIDC-приложения
             href: concepts/applications/oidc.md
+      - name: Безопасность учетных записей пользователей
+        items:
+          - name: Обзор
+            href: concepts/auth-security/index.md
+          - name: MFA
+            href: concepts/mfa.md
+          - name: Политики MFA
+            href: concepts/auth-security/mfa-policy.md
+          - name: Политики аутентификации
+            href: concepts/authentication-policy.md
+          - name: Политики использования аутентификаторов
+            href: concepts/auth-security/authenticator-usage-policy.md
+          - name: Самостоятельный сброс пароля пользователем (SSPR)
+            href: concepts/sspr.md
       - name: '{{ oslogin }}'
         href: concepts/os-login.md
-      - name: MFA
-        href: concepts/mfa.md
       - name: Управляемые организации
         href: concepts/controlled-org.md
       - name: Брендирование
         href: concepts/branding.md
       - name: Портал Мой аккаунт
         href: concepts/my-account.md
-      - name: Самостоятельный сброс пароля пользователем (SSPR)
-        href: concepts/sspr.md
       - name: Аудитные логи и логи входа
         href: concepts/logs.md
       - name: Сессии

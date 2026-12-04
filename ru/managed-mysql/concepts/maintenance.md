@@ -50,3 +50,9 @@ alternate:
 ## Влияние обслуживания на кластер {#impact-on-cluster}
 
 {% include [impact-on-cluster](../../_includes/impact-on-cluster.md) %}
+
+## Мораторий на обслуживание {#freeze-maintenances}
+
+{% include [freeze general info](../../_includes/mdb/freeze-info.md) %}
+
+О том, как настроить мораторий на обслуживание, в [соответствующей инструкции](../operations/cluster-maintenance.md#manage-maintenance-freeze).

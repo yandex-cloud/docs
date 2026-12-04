@@ -62,6 +62,12 @@ alternate:
 
           Где `--zone` — зона, в которую вы хотите перенести виртуальные машины.
 
+          {% note info %}
+
+          {% include [list-zones-yc](../../_includes/list-zones-yc.md) %}
+
+          {% endnote %}
+
           Результат:
 
           ```text
@@ -73,13 +79,13 @@ alternate:
           network_id: enpn46stivv8********
           allocation_policy:
             locations:
-              - zone_id: {{ region-id }}-a
+              - zone_id: ******
                 subnet_id: e9bavnqlbiuk********
                 disable_traffic: true
-              - zone_id: {{ region-id }}-d
-                  subnet_id: e2lgp8o00g06********
-              - zone_id: {{ region-id }}-f
-                  subnet_id: b0cv501fvp13********
+              - zone_id: ******
+                subnet_id: e2lgp8o00g06********
+              - zone_id: ******
+                subnet_id: b0cv501fvp13********
           log_group_id: ckgah4eo2j0r********
           security_group_ids:
             - enpdjc5bitmj********

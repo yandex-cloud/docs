@@ -9,7 +9,7 @@ alternate:
 
 # Справочник KQL
 
-{% include [preview-by-request](../_includes/note-preview-by-request.md) %}
+{% include [connect-to-siem](../_includes/yandex-siem/connect-to-siem.md) %}
 
 В этом разделе представлен справочник по подмножеству [KQL (Kusto Query Language)](https://learn.microsoft.com/en-us/kusto/), используемому в {{ yandex-siem-full-name }}.
 

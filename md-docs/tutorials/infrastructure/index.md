@@ -5,6 +5,7 @@
 * [Архитектура и защита базового интернет-сервиса](../routing/web-service.md)
 * [Анализ поресурсной детализации расходов с помощью Yandex Object Storage](billing-resource-detailing.md)
 * [Получение сведений, необходимых для включения ресурса в белый список Минцифры](info-for-federal-ip-whitelist.md)
+* [Перенос инфраструктуры в Yandex Cloud](migration-to-yandex-cloud.md)
 
 ## Отказоустойчивость и масштабирование {#fault-tolerance}
 

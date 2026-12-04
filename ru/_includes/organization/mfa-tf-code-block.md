@@ -2,7 +2,7 @@
 resource "yandex_organizationmanager_mfa_enforcement" "example_mfa_policy" {
   name            = "<имя_политики>"
   organization_id = "<идентификатор_организации>"
-  acr_id          = "<тип_фактора_аутентификации>"
+  acr_id          = "<уровень_безопасности_аутентификации>"
   ttl             = "<время_жизни>"
   status          = "<статус_политики>"
   apply_at        = "<время_активации>"

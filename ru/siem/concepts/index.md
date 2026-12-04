@@ -9,7 +9,7 @@ alternate:
 
 # Обзор {{ yandex-siem-full-name }}
 
-{% include [preview-by-request](../../_includes/note-preview-by-request.md) %}
+{% include [connect-to-siem](../../_includes/yandex-siem/connect-to-siem.md) %}
 
 {{ yandex-siem-full-name }} — это собственная _SIEM-система_ (Security Information and Event Management) {{ yandex-cloud }} для мониторинга и анализа событий безопасности в облачной инфраструктуре. {{ yandex-siem-full-name }} собирает и анализирует события с облачной инфраструктуры для выявления аномалий и потенциальных угроз безопасности. При обнаружении аномалий {{ yandex-siem-full-name }} создает [алерты](../../security-deck/concepts/alerts.md), указывающие на потенциальный инцидент.
 
@@ -17,7 +17,7 @@ alternate:
 
 {% note info %}
 
-Доступ к сервису {{ yandex-siem-full-name }} осуществляется в интерфейсе {{ sd-name }} в [{{ cloud-center }}]({{ cloud-center-link }}) после одобрения заявки на доступ.
+Сервис {{ yandex-siem-full-name }} доступен в [{{ cloud-center }}]({{ cloud-center-link }}) на вкладке **Security** после одобрения заявки на доступ. Чтобы подключить организацию и подготовить инфраструктуру, следуйте инструкции [«Подключение к {{ yandex-siem-full-name }}»](../quickstart/client-quickstart.md).
 
 {% endnote %}
 

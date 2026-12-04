@@ -9,7 +9,7 @@ alternate:
 
 # Работа со списком исключений
 
-{% include [preview-by-request](../../../_includes/note-preview-by-request.md) %}
+{% include [connect-to-siem](../../../_includes/yandex-siem/connect-to-siem.md) %}
 
 В этом разделе описано, как просматривать список исключений, применять фильтры и управлять развертыванием исключений.
 

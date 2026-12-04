@@ -6,6 +6,10 @@ Yandex Cloud Postbox — сервис отправки почтовых сооб
 
 Cloud Postbox позволяет не тратить бюджет и время на управление сервером, настройку сети и мониторинг репутации IP-адресов. Сервис предоставляет: <ul><li>Готовую инфраструктуру, которой Яндекс пользуется для своих задач.</li> <li>Мониторинг отправки и доставки писем в <a href="metrics.md">Monium Metrics</a> и запись логов в <a href="../logging/migration-to-monium.md">Yandex Cloud Logging</a>.</li> <li>Соответствие требованиям международных и национальных стандартов.</li> <li>Упрощенную интеграцию с другими сервисами Yandex Cloud и вашими приложениями.</li></ul>
 
+Для сервиса действует <a href="https://yandex.ru/legal/cloud_sla">соглашение об уровне обслуживания</a>.
+
+Уровень обслуживания сервиса определен в документе <a href="https://yandex.ru/legal/cloud_sla_postbox/ru/">Уровень обслуживания Yandex Cloud Postbox</a>.
+
 # Yandex Cloud Postbox
 
  - [Начало работы](quickstart.md)

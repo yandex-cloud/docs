@@ -10,16 +10,16 @@ resource "yandex_vpc_subnet" "cluster-subnet-a" {
   v4_cidr_blocks = ["172.16.1.0/24"]
 }
 
-resource "yandex_vpc_subnet" "cluster-subnet-b" {
-  name           = "cluster-subnet-{{ region-id }}-b"
-  zone           = "{{ region-id }}-b"
+resource "yandex_vpc_subnet" "cluster-subnet-d" {
+  name           = "cluster-subnet-{{ region-id }}-d"
+  zone           = "{{ region-id }}-d"
   network_id     = yandex_vpc_network.cluster-net.id
   v4_cidr_blocks = ["172.16.2.0/24"]
 }
 
-resource "yandex_vpc_subnet" "cluster-subnet-d" {
-  name           = "cluster-subnet-{{ region-id }}-d"
-  zone           = "{{ region-id }}-d"
+resource "yandex_vpc_subnet" "cluster-subnet-f" {
+  name           = "cluster-subnet-{{ region-id }}-f"
+  zone           = "{{ region-id }}-f"
   network_id     = yandex_vpc_network.cluster-net.id
   v4_cidr_blocks = ["172.16.3.0/24"]
 }

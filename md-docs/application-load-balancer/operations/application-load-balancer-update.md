@@ -81,7 +81,7 @@
            http_router_id: a5dv7tjdo9gt********
      allocation_policy:
        locations:
-       - zone_id: ru-central1-a
+       - zone_id: ******
          subnet_id: buc4gsmpj8hv********
      security_group_ids:
        - enpulh2tbrep********
@@ -199,7 +199,7 @@
            backend_group_id: ds77tero4f5h********
      allocation_policy:
        locations:
-       - zone_id: ru-central1-a
+       - zone_id: ******
          subnet_id: e9bs1hp7lgdl********
      security_group_ids:
      - enp49ot04g63********
@@ -257,7 +257,7 @@
         network_id: c64l1c06d151********
         allocation_policy:
           locations:
-            - zone_id: ru-central1-a
+            - zone_id: ******
               subnet_id: buc4gsmpj8hv********
         created_at: "2022-06-02T12:12:13.624832586Z"
         auto_scale_policy:
@@ -282,7 +282,7 @@
 
        allocation_policy {
          location {
-           zone_id   = "ru-central1-a"
+           zone_id   = "<зона_доступности>"
            subnet_id = yandex_vpc_subnet.test-subnet.id
            security_group_ids = ["<список_идентификаторов_групп_безопасности>"]
          }
@@ -316,6 +316,12 @@
      }
      ...
      ```
+
+     {% note info %}
+
+     Список зон доступности можно получить командой `yc compute zone list`.
+
+     {% endnote %}
 
      Подробнее о параметрах ресурса `yandex_alb_load_balancer` в [документации провайдера](../../terraform/resources/alb_load_balancer.md).
 
@@ -431,7 +437,7 @@
 
        allocation_policy {
          location {
-           zone_id   = "ru-central1-a"
+           zone_id   = "<зона_доступности>"
            subnet_id = yandex_vpc_subnet.test-subnet.id
          }
        }

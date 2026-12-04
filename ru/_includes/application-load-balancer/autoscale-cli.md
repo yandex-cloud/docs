@@ -38,7 +38,7 @@
    network_id: c64l1c06d151********
    allocation_policy:
      locations:
-       - zone_id: {{ region-id }}-a
+       - zone_id: ******
          subnet_id: buc4gsmpj8hv********
    created_at: "2022-06-02T12:12:13.624832586Z"
    auto_scale_policy:

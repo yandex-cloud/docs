@@ -184,29 +184,43 @@
 
 #### Управление MFA
 
- - [Создать политику MFA](operations/mfa/create-policy.md)
+ - [Создать политику](operations/mfa/create-policy.md)
 
- - [Применить политику MFA к пользователям](operations/mfa/add-users.md)
+ - [Применить политику к пользователям](operations/mfa/add-users.md)
 
- - [Управлять исключениями политики MFA](operations/mfa/excluded-audience.md)
+ - [Управлять исключениями политики](operations/mfa/excluded-audience.md)
 
- - [Изменить политику MFA](operations/mfa/update-policy.md)
+ - [Изменить политику](operations/mfa/update-policy.md)
 
- - [Активировать и деактивировать политику MFA](operations/mfa/deactivate-reactivate-policy.md)
+ - [Активировать и деактивировать политику](operations/mfa/deactivate-reactivate-policy.md)
 
- - [Удалить политику MFA](operations/mfa/delete-policy.md)
+ - [Удалить политику](operations/mfa/delete-policy.md)
 
- - [Удалить MFA-фактор и сбросить дату верификации](operations/mfa/manage-verification.md)
+ - [Удалить аутентификатор и сбросить дату верификации](operations/mfa/manage-verification.md)
 
 #### Управление политиками аутентификации
 
- - [Создать политику аутентификации](operations/authentication-policies/create.md)
+ - [Создать политику](operations/authentication-policies/create.md)
 
- - [Активировать и деактивировать политику аутентификации](operations/authentication-policies/activate-deactivate.md)
+ - [Активировать и деактивировать политику](operations/authentication-policies/activate-deactivate.md)
 
- - [Изменить политику аутентификации](operations/authentication-policies/update.md)
+ - [Изменить политику](operations/authentication-policies/update.md)
 
- - [Удалить политику аутентификации](operations/authentication-policies/delete.md)
+ - [Удалить политику](operations/authentication-policies/delete.md)
+
+#### Управление политиками использования аутентификаторов
+
+ - [Создать политику](operations/authenticator-usage-policies/create-policy.md)
+
+ - [Применить политику к пользователям](operations/authenticator-usage-policies/add-users.md)
+
+ - [Управлять исключениями политики](operations/authenticator-usage-policies/excluded-audience.md)
+
+ - [Изменить политику](operations/authenticator-usage-policies/update-policy.md)
+
+ - [Активировать и деактивировать политику](operations/authenticator-usage-policies/activate-deactivate.md)
+
+ - [Удалить политику](operations/authenticator-usage-policies/delete-policy.md)
 
 #### Работа с OS Login
 
@@ -376,11 +390,11 @@
 
  - [Группы пользователей](concepts/groups.md)
 
- - [Пулы пользователей](concepts/user-pools.md)
+### Пулы пользователей
+
+ - [Обзор](concepts/user-pools.md)
 
  - [Парольная политика](concepts/password-policy.md)
-
- - [Политики аутентификации](concepts/authentication-policy.md)
 
  - [Федерации удостоверений](concepts/add-federation.md)
 
@@ -394,17 +408,27 @@
 
  - [OIDC-приложения](concepts/applications/oidc.md)
 
- - [OS Login](concepts/os-login.md)
+### Безопасность учетных записей пользователей
+
+ - [Обзор](concepts/auth-security/index.md)
 
  - [MFA](concepts/mfa.md)
+
+ - [Политики MFA](concepts/auth-security/mfa-policy.md)
+
+ - [Политики аутентификации](concepts/authentication-policy.md)
+
+ - [Политики использования аутентификаторов](concepts/auth-security/authenticator-usage-policy.md)
+
+ - [Самостоятельный сброс пароля пользователем (SSPR)](concepts/sspr.md)
+
+ - [OS Login](concepts/os-login.md)
 
  - [Управляемые организации](concepts/controlled-org.md)
 
  - [Брендирование](concepts/branding.md)
 
  - [Портал Мой аккаунт](concepts/my-account.md)
-
- - [Самостоятельный сброс пароля пользователем (SSPR)](concepts/sspr.md)
 
  - [Аудитные логи и логи входа](concepts/logs.md)
 

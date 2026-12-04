@@ -9,7 +9,7 @@ alternate:
 
 # Удалить политику MFA
 
-Чтобы удалить [политику MFA](../../concepts/mfa.md#mfa-policies):
+Чтобы удалить [политику MFA](../../concepts/auth-security/mfa-policy.md):
 
 {% list tabs group=instructions %}
 

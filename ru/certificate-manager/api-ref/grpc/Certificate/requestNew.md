@@ -25,6 +25,7 @@ Request a certificate in the specified folder.
     "string"
   ],
   "challenge_type": "ChallengeType",
+  "provider": "CertificateProvider",
   "description": "string",
   "deletion_protection": "bool"
 }
@@ -56,6 +57,12 @@ Type of the domain validation challenge.
 
 - `DNS`: Domain validation type that using DNS-records.
 - `HTTP`: Domain validation type that using HTTP-files. ||
+|| provider | enum **CertificateProvider**
+
+ACME Certificate Provider
+
+- `LETS_ENCRYPT`: Let's Encrypt ACME Provider
+- `RUSSIAN_TRUSTED_CA`: ACME Provider of National Certification Authority of Ministry of Digital Development, Communications and Mass Media of the Russian Federation ||
 || description | **string**
 
 Description of the certificate.

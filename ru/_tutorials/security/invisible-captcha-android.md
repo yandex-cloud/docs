@@ -10,18 +10,21 @@
 
 1. [Разместите HTML-код](../../smartcaptcha/tutorials/mobile-app/website.md) для работы [{{ captcha-name }}](../../smartcaptcha/) (или воспользуйтесь готовым `{{ captcha-mobile-site }}`).
 1. Создайте капчу по [инструкции](../../smartcaptcha/operations/create-captcha.md).
+
+   {% include [mobile-site-hostname-check](../../_includes/smartcaptcha/mobile-site-hostname-check.md) %}
+
 1. [Получите ключи](../../smartcaptcha/operations/get-keys.md) капчи. Скопируйте значения полей **{{ ui-key.yacloud.smartcaptcha.label_client-key }}** и **{{ ui-key.yacloud.smartcaptcha.label_server-key }}** на вкладке **{{ ui-key.yacloud.common.overview }}** созданной вами капчи. **{{ ui-key.yacloud.smartcaptcha.label_client-key }}** понадобится для загрузки страницы с капчей, **{{ ui-key.yacloud.smartcaptcha.label_server-key }}** — для получения результата прохождения капчи.
 
 ## Создайте JavaScript Interface {#create-js-interface}
 
-1. Создайте [класс](../../smartcaptcha/concepts/js-interface.md), который будет принимать сообщения с помощью функции обратного вызова от веб-страницы с капчей.
+1. Создайте [класс](../../smartcaptcha/concepts/js-interface.md), который будет принимать сообщения с помощью функции обратного вызова от веб-страницы с капчей. В конструктор класса передайте экземпляр `WebView`.
 1. Определите методы с аннотациями `@JavascriptInterface`:
    * `onGetToken(token: String)` — веб-страница возвращает токен прохождения капчи.
    * `onChallengeVisible()` — открытие всплывающего окна с заданием.
    * `onChallengeHidden()` — закрытие всплывающего окна с заданием.
 
    ```kotlin
-   class WebJsInterface {
+   class WebJsInterface(private val webView: WebView) {
 
      @JavascriptInterface
      fun onGetToken(token: String) {
@@ -42,34 +45,42 @@
 
 ## Настройте WebView для работы с капчей {#customize-webview}
 
-1. Создайте **WebView** и добавьте его на экран.
-1. Загрузите в **WebView** URL веб-страницы с капчей.
-1. Вставьте в URL [query-параметры](../../smartcaptcha/concepts/widget-methods.md#methods):
+1. Создайте **WebView** и добавьте его на экран. Получите ссылку на **WebView** в коде Activity и скройте его до появления задания:
 
    ```kotlin
    val webView = findViewById<WebView>(R.id.webViewCaptcha)
-   webView.loadUrl("URL_страницы_с_капчей?sitekey=<ключ_клиентской_части>&invisible=true")
+   webView.visibility = View.GONE
+   ```
+
+1. Включите выполнение JavaScript и добавьте в **WebView** созданный JavaScript Interface. Передайте `webView` в конструктор `WebJsInterface`. Укажите вторым параметром `addJavascriptInterface` значение `NativeClient` — имя, на которое веб-страница будет отправлять сообщения с помощью функции обратного вызова:
+
+   ```kotlin
+   webView.settings.javaScriptEnabled = true
+   webView.addJavascriptInterface(WebJsInterface(webView), "NativeClient")
+   ```
+
+1. Загрузите в **WebView** URL веб-страницы с капчей, добавив [query-параметры](../../smartcaptcha/concepts/widget-methods.md#methods):
+
+   ```kotlin
+   webView.loadUrl("<URL_страницы_с_капчей>?sitekey=<ключ_клиентской_части>&invisible=true")
    ```
 
    Где:
    * `sitekey` — ключ клиента, который вы получили ранее.
    * `invisible=true` — капча перейдет в невидимый режим работы.
-1. Добавьте в **WebView** созданный JavaScript Interface. Укажите вторым параметром `NativeClient` — имя, на которое веб-страница будет отправлять сообщения с помощью функции обратного вызова:
-
-   ```kotlin
-   settings.javaScriptEnabled = true //Включает выполнение JavaScript.
-   addJavascriptInterface(WebJsInterface(), "NativeClient")
-   ```
 
 ## Обработайте событие, при котором капча выдала пользователю задание {#user-task}
 
-1. Напишите логику появления **WebView** при помощи метода `onChallengeVisible()`. Он вызывается, когда капча показала задание. 
+Методы с аннотацией `@JavascriptInterface` вызываются в фоновом потоке. Чтобы изменить видимость **WebView** в потоке UI, используйте `webView.post { ... }`.
+
+1. Напишите логику появления **WebView** при помощи метода `onChallengeVisible()`. Он вызывается, когда капча показала задание.
 
    >Пример реализации с переключением `visibility` — пока капча обрабатывала действие, **WebView** был в состоянии `View.GONE`:
    >
    >```kotlin
-   >val webView = activity.findViewById<WebView>(R.id.webViewCaptcha)
-   >webView.visibility = View.VISIBLE
+   >webView.post {
+   >  webView.visibility = View.VISIBLE
+   >}
    >```
 
 1. Напишите логику для события, при котором пользователь не прошел задание и свернул его. Тогда будет вызван метод `onChallengeHidden()`, при помощи которого нужно убрать **WebView**.
@@ -77,8 +88,9 @@
    >Пример возвращения **WebView** к состоянию `View.GONE`:
    >
    >```kotlin
-   >val webView = activity.findViewById<WebView>(R.id.webViewCaptcha)
-   >webView.visibility = View.GONE
+   >webView.post {
+   >  webView.visibility = View.GONE
+   >}
    >```
 
 ## Получите результат прохождения капчи {#get-result}
@@ -96,11 +108,17 @@
 
    >Пример запроса:
    >
-   >```text
-   >https://{{ captcha-domain }}/validate?secret=<ключ_сервера>&ip=<IP-адрес_пользователя>&token=<токен>
+   >```bash
+   >curl \
+   >  --data "secret=<ключ_сервера>" \
+   >  --data "ip=<IP-адрес_пользователя>" \
+   >  --data "token=<токен>" \
+   >  https://{{ captcha-domain }}/validate
    >```
+   >
+   >Параметры также можно передавать в query-string POST-запроса.
 
-1. Получите [ответ с сервера](../../smartcaptcha/concepts/validation.md). Он содержит JSON-объект с полями `status` и `message`.
+1. Получите [ответ с сервера](../../smartcaptcha/concepts/validation.md). Он содержит JSON-объект с полями `status` и `message`, а при успешной проверке — также `host`.
 
    >Например:
    >* Это человек:
@@ -108,6 +126,7 @@
    >  ```json
    >  {
    >    "status": "ok",
+   >    "host": "smartcaptcha.cloud.yandex.ru",
    >    "message": ""
    >  }
    >  ```
@@ -125,4 +144,4 @@
 
 Невидимая капча требует меньше памяти, чем обычная — она не загружает код, который отрисовывает кнопку **Я не робот**.
 
-Однако, у пользователей, которым будет показано задание, время загрузки виджета может варьироваться. Поэтому мы рекомендуем предупреждать пользователей о показе капчи, чтобы не вводить их в замешательство во время ожидания.
+Однако у пользователей, которым будет показано задание, время загрузки виджета может варьироваться. Поэтому рекомендуем предупреждать пользователей о показе капчи, чтобы не вводить их в замешательство во время ожидания.

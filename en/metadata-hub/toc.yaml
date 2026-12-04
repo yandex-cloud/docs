@@ -153,9 +153,9 @@ items:
               Transferring metadata between {{ dataproc-name }} clusters using
               {{ metastore-name }}
             href: tutorials/metastore-import.md
-          - name: Working with an {{ objstorage-name }} table from a PySpark job
+          - name: Working with an {{ IBRG }} table in {{ msp-name }}
             href: tutorials/spark-simple-rw-job.md
-          - name: Integrating {{ msp-full-name }} with {{ metastore-name }}
+          - name: Integrating {{ msp-name }} with {{ metastore-name }}
             href: tutorials/metastore-and-spark.md
           - name: Automating operations using {{ maf-full-name }}
             href: tutorials/airflow-automation.md

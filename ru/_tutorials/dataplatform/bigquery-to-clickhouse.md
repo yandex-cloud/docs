@@ -70,7 +70,7 @@
 
     
     * Включите опцию **{{ ui-key.yacloud.mdb.cluster.overview.label_access-datalens }}**.
-    * [Добавьте хосты {{ ZK }}](../../managed-clickhouse/operations/zk-hosts.md), чтобы обеспечить высокую доступность кластера.
+    * [Добавьте хосты {{ CK }}](../../managed-clickhouse/operations/ck-hosts.md), чтобы обеспечить высокую доступность кластера.
 
 1. [Создайте бакет {{ objstorage-name }}](../../storage/operations/buckets/create.md). При создании [включите публичный доступ](../../storage/operations/buckets/bucket-availability.md) на чтение объектов и к списку объектов в бакете.
 

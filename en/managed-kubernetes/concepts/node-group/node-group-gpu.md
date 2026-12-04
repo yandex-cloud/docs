@@ -16,13 +16,10 @@ In a [{{ managed-k8s-name }} cluster](../index.md#kubernetes-cluster), you can c
 
 ## Prerequisites {#requirements}
 
-* A cloud must have a non-zero GPU quota.
 
-  {% include [compute-gpu-zero-quota](../../../_includes/compute/gpu-zero-quota.md) %}
+A cloud must have a non-zero GPU quota.
 
-* {% include [gpu-zones](../../../_includes/compute/gpu-zones.md) %}
-
-  When selecting these platforms, the node group must reside in one or both of the specified availability zones.
+{% include [compute-gpu-zero-quota](../../../_includes/compute/gpu-zero-quota.md) %}
 
 ## Pricing {#pricing}
 

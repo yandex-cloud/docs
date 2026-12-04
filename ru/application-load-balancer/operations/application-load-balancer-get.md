@@ -46,7 +46,7 @@ alternate:
       network_id: c64l1c06d151********
       allocation_policy:
         locations:
-        - zone_id: {{ region-id }}-a
+        - zone_id: ******
           subnet_id: buc4gsmpj8hv********
       log_group_id: eolul9ap0bv0********
       created_at: "2021-04-26T12:12:13.624832586Z"
@@ -105,7 +105,7 @@ alternate:
             {
               "disable_traffic" = false
               "subnet_id" = "buc4gsmpj8hv********"
-              "zone_id" = "{{ region-id }}-a"
+              "zone_id" = "******"
             },
             ...
       ```

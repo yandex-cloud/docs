@@ -15,7 +15,7 @@
       Where:
 
       * `--name`: Subnet name.
-      * `--zone`: Availability zone, `{{ region-id }}-a`, `{{ region-id }}-b`, or `{{ region-id }}-d`.
+      * `--zone`: Availability zone.
       * `--network-id`: ID of the network that contains the new subnet.
       * `--range`: List of IPv4 addresses for incoming or outgoing traffic, e.g., `10.0.0.0/22` or `192.168.0.0/16`. Make sure the addresses are unique within the network. The minimum subnet size is `/28`, while the maximum subnet size is `/16`. Only IPv4 is supported.
 
@@ -33,7 +33,7 @@
       Where:
 
       * `id`: ID of the node group you want to migrate to a different availability zone.
-      * `zone`: Availability zone you want to migrate your node group to, `{{ region-id }}-a`, `{{ region-id }}-b`, or `{{ region-id }}-d`.
+      * `zone`: Availability zone you want to migrate your node group to.
       * `subnet_id` and `subnets`: ID of the new subnet you created earlier.
       * `ipv4-address`: IPv4 address assignment method. The `nat` value allows assigning public and internal IP addresses to nodes.
       * `security-group-ids`: List of [security group](../../managed-kubernetes/operations/connect/security-groups.md) IDs.
@@ -66,7 +66,7 @@
       Where:
 
       * `id`: ID of the node group you want to migrate to a different availability zone.
-      * `zone`: Availability zone, `{{ region-id }}-a`, `{{ region-id }}-b`, or `{{ region-id }}-d`. Specify the `location` parameters for each availability zone that will host the node group.
+      * `zone`: Availability zone. Specify the `location` parameters for each availability zone that will host the node group.
       * `subnet-id` and `subnets`: IDs of the subnets for the specified availability zones.
       * `ipv4-address`: IPv4 address assignment method. The `nat` value allows assigning public and internal IP addresses to nodes.
       * `security-group-ids`: List of [security group](../../managed-kubernetes/operations/connect/security-groups.md) IDs.
@@ -119,7 +119,7 @@
       Where:
 
       * `name`: Subnet name.
-      * `zone`: Availability zone you want to migrate your node group to, `{{ region-id }}-a`, `{{ region-id }}-b`, or `{{ region-id }}-d`.
+      * `zone`: Availability zone you want to migrate your node group to.
       * `network_id`: ID of the network that contains the new subnet.
       * `v4_cidr_blocks`: List of IPv4 addresses for incoming or outgoing traffic, e.g., `10.0.0.0/22` or `192.168.0.0/16`. Make sure the addresses are unique within the network. The minimum subnet size is `/28`, while the maximum subnet size is `/16`. Only IPv4 is supported.
       * `subnet_ids`: New subnet ID.
@@ -128,7 +128,7 @@
 
       {% include [terraform-validate](../mdb/terraform/validate.md) %}
 
-   1. Confirm updating the resources.
+   1. Confirm resource changes.
 
       {% include [terraform-apply](../mdb/terraform/apply.md) %}
 

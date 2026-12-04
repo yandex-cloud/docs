@@ -1,4 +1,4 @@
-[Документация Yandex Cloud](../../index.md) > [Yandex Identity Hub](../index.md) > Концепции > Парольная политика
+[Документация Yandex Cloud](../../index.md) > [Yandex Identity Hub](../index.md) > Концепции > Пулы пользователей > Парольная политика
 
 # Парольная политика
 

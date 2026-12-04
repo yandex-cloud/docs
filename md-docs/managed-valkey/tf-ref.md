@@ -29,3 +29,4 @@ Terraform распространяется под лицензией [Business S
 | [yandex_mdb_redis_cluster_v2](../terraform/data-sources/mdb_redis_cluster_v2.md) | Информация о [кластере](concepts/index.md) |
 | [yandex_mdb_redis_user](../terraform/data-sources/mdb_redis_user.md) | Информация о пользователе Valkey™ |
 | [yandex_mdb_redis_backup_retention_policy](../terraform/data-sources/mdb_redis_backup_retention_policy.md) | Информация о политике резервного копирования |
+| [yandex_mdb_redis_change_freeze](../terraform/resources/mdb_redis_change_freeze) | [Настройка моратория на обслуживание](concepts/maintenance.md#freeze-maintenances) |

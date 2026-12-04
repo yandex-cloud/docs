@@ -13,6 +13,7 @@
 1. [Создайте мобильное приложение](#create-mobile-app).
 1. [Запустите мобильное приложение в эмуляторе и проверьте работу {{ captcha-name }}](#test-app).
 
+
 ## Перед началом работы {#before-begin}
 
 {% include [before-you-begin](../../_tutorials/_tutorials_includes/before-you-begin.md) %}
@@ -23,6 +24,13 @@
 1. На вкладке **{{ ui-key.yacloud.common.overview }}** [получите ключи капчи](../../smartcaptcha/operations/get-keys.md):
    * **{{ ui-key.yacloud.smartcaptcha.label_client-key }}** — для загрузки страницы с капчей;
    * **{{ ui-key.yacloud.smartcaptcha.label_server-key }}** — для получения результата прохождения капчи.
+
+   {% note info %}
+
+   При создании капчи в поле **{{ ui-key.yacloud.smartcaptcha.label_allowed-sites }}** добавьте хост `10.0.2.2`, чтобы страница с капчей, открытая в эмуляторе Android по этому адресу, проходила проверку домена.
+
+   {% endnote %}
+
 
 ## Подготовьте инструменты разработки {#prepare-tools}
 
@@ -40,6 +48,7 @@
 1. Настройте путь к Flutter SDK:
    1. Откройте меню **File → Settings → Languages & Frameworks → Flutter**.
    1. В поле **Flutter SDK path** выберите папку, в которую вы установили Flutter SDK.
+
 
 ## Создайте и запустите серверное приложение {#run-server-app}
 
@@ -205,7 +214,7 @@
          You need to enable JavaScript to run this app.
        </noscript>
        <div id="captcha-container" class="smart-captcha"></div>
-       <div style="margin:20px"><button onclick="reloadPage()">Reload</a>
+       <div style="margin:20px"><button onclick="reloadPage()">Reload</button></div>
      </body>
    </html>
    ```
@@ -218,6 +227,7 @@
    cd web-captcha-app
    python3 app.py
    ```
+
 
 ## Создайте мобильное приложение {#create-mobile-app}
 
@@ -304,8 +314,8 @@
          result = "Not Done";  // Сброс статуса при первой загрузке страницы
        });
        // Загрузка капчи
-       _controller.loadRequest(Uri.parse('<URL_серверного_приложения>:5000/captcha?sitekey=<ключ_клиета>'));  
-       // замените плейсхолдер на полученный ключ для клиенсткой части
+       _controller.loadRequest(Uri.parse('<url_серверного_приложения>:5000/captcha?sitekey=<ключ_клиента>'));
+       // замените плейсхолдер на полученный ключ для клиентской части
      }
 
      void _handlePageReload() {
@@ -315,8 +325,8 @@
      }
 
      Future<void> _sendTokenToServer(String token) async {
-       const String serverValidationUrl = '<URL_серверного_приложения>:5000/validate-captcha';  
-       // замените плейсхолдер на полученный ключ для клиенсткой части
+       const String serverValidationUrl = '<url_серверного_приложения>:5000/validate-captcha';
+       // замените плейсхолдер на адрес серверного приложения
 
        try {
          setState(() {
@@ -359,19 +369,18 @@
 
    {% endcut %}
 
-
 1. Добавьте необходимые зависимости:
    1. Откройте файл `pubspec.yaml` в корне проекта.
    1. В секцию `dependencies` добавьте `webview_flutter` и `http`:
 
     ```yaml
     dependencies:
-    flutter:
+      flutter:
         sdk: flutter
 
-        # добавьте webview_flutter и http
-        webview_flutter: ^4.0.0
-        http: ^0.13.5
+      # добавьте webview_flutter и http
+      webview_flutter: ^4.0.0
+      http: ^0.13.5
     ```
 
 1. Чтобы в тестовых целях использовать незащищенный HTTP-протокол:
@@ -380,13 +389,13 @@
 
     ```
     <application
-    android:label="capcha_app"
-    android:name="${applicationName}"
-    android:icon="@mipmap/ic_launcher"
-    <!-- добавьте эту строку -->
-    android:usesCleartextTraffic="true"
+        android:label="capcha_app"
+        android:name="${applicationName}"
+        android:icon="@mipmap/ic_launcher"
+        android:usesCleartextTraffic="true"
     >
     ```
+
 
 ## Запустите приложение и проверьте работу {{ captcha-name }} {#test-app}
 

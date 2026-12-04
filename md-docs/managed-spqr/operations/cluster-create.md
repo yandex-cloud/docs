@@ -996,7 +996,6 @@
                }
              },
            },
-           "console_password": "<пароль_консоли_Sharded_PostgreSQL>",
            "log_level": "<уровень_логирования>"
          },
          "backup_window_start": {
@@ -1144,7 +1143,6 @@
                * `default_route_behavior` — поведение роутера по умолчанию. Возможные значения: `BLOCK` — блокировать запрос, `ALLOW` — разрешать.
                * `prefer_same_availability_zone` — включить приоритет маршрутизации в зону доступности роутера: `true` или `false`.
 
-           * `console_password` — пароль консоли Sharded PostgreSQL.
            * `log_level` — уровень логирования запросов: `DEBUG`, `INFO`, `WARNING`, `ERROR`, `FATAL`, `PANIC`.
 
 

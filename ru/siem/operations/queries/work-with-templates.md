@@ -9,7 +9,7 @@ alternate:
 
 # Работа с шаблонами запросов
 
-{% include [preview-by-request](../../../_includes/note-preview-by-request.md) %}
+{% include [connect-to-siem](../../../_includes/yandex-siem/connect-to-siem.md) %}
 
 Шаблоны позволяют сохранять часто используемые запросы и быстро применять их в расследованиях.
 

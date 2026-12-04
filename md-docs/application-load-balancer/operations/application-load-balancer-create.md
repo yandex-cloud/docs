@@ -112,7 +112,7 @@
      network_id: c64l1c06d151********
      allocation_policy:
        locations:
-       - zone_id: ru-central1-a
+       - zone_id: ******
          subnet_id: buc4gsmpj8hv********
      security_group_ids:
        - enpulh2tbrep********
@@ -162,7 +162,7 @@
         network_id: c64l1c06d151********
         allocation_policy:
           locations:
-            - zone_id: ru-central1-a
+            - zone_id: ******
               subnet_id: buc4gsmpj8hv********
         created_at: "2022-06-02T12:12:13.624832586Z"
         auto_scale_policy:
@@ -280,7 +280,7 @@
            backend_group_id: ds77tero4f5h********
      allocation_policy:
        locations:
-       - zone_id: ru-central1-a
+       - zone_id: ******
          subnet_id: e9bs1hp7lgdl********
      security_group_ids:
      - enp49ot04g63********

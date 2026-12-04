@@ -37,6 +37,7 @@ default:
   api-host-captcha: https://smartcaptcha.api.cloud.yandex.net
   api-host-certmanager: certificate-manager.api.cloud.yandex.net
   api-host-certmanager-certcontent: data.certificate-manager.api.cloud.yandex.net
+  api-host-certmanager-privateca-content: data.private-ca.certificate-manager.api.cloud.yandex.net
   api-host-certmanager-validation: validation.certificate-manager.api.cloud.yandex.net
   api-host-data-transfer: datatransfer.api.cloud.yandex.net
   api-host-data-transfer-operation: operation.api.cloud.yandex.net/operations
@@ -3663,7 +3664,6 @@ default:
             tab-idp: IdP-группы
         mfa-enforcement:
           caption:
-            acr_id: Типы факторов
             active: Политика активна
             creation_time: Срок создания
             ttl: Время жизни
@@ -3717,6 +3717,9 @@ default:
           table_clusters: Топ кластеров с алертами
       mfa-policy-audiences:
         action_add-users: Добавить пользователей
+        delete_action: Удалить из политики
+      mfa-policy-excluded-audiences:
+        delete_action: Удалить из исключений
       mfa-policy-exclusions:
         action_add-exclusion: Добавить исключение
       my-account:
@@ -3928,7 +3931,6 @@ default:
             effect_allow: Разрешить
             effect_deny: Запретить
             field_access: Доступ
-            field_factor-type: Тип фактора
             field_login-requirements: Требования при входе
             field_require-once: Запросить однократно при первом входе
             field_ttl: Срок действия
@@ -3970,7 +3972,6 @@ default:
           title_password_policy: Парольная политика
           title_personal-info: Персональная информация
           title_userpool_members: Пользователи
-          title_userpool_overview: Обзор
           UserForm:
             field_expires-at_2bdWC: Дата деактивации
           UserpoolOverviewPage:
@@ -4697,6 +4698,9 @@ default:
         section_wigets-settings: Настройки виджетов
         title_presets: Шаблоны плеера
       stream-lines:
+        label_backup-address-and-key: Резервный адрес и ключ
+        label_backup-server-address: Резервный адрес сервера
+        label_backup-stream-key: Резервный ключ трансляции
         label_input-stream-protocol: Протокол входного потока
         label_input-stream-type: Тип потока
         label_server-address: Адрес сервера
@@ -4717,7 +4721,6 @@ default:
         label_player-template: Шаблон плеера
         label_rewind-buffer: Буфер перемотки (сек.)
         label_start-broadcast: Опубликовать трансляцию
-        label_start-broadcast-auto: автоматически
         label_stream-episode-end: Конец эпизода
         label_stream-episode-start: Начало эпизода
         option_segment-duration-low: Низкая
@@ -6313,6 +6316,7 @@ default:
             storage-new-layout_L4xQ8: Хранилище
       data-streams:
         button_connect: Подключиться
+        button_create-consumer: Создать потребитель
         button_create-stream: Создать поток
         button_stream-actions: Действия
         button_update-stream: Изменить
@@ -6321,6 +6325,7 @@ default:
         label_auto-partitioning-scale-up: Увеличение
         label_auto-partitioning-stabilization-window: Период стабилизации
         label_auto-partitioning-up-utilization: Верхний предел нагрузки
+        label_consumers: Выделенные потребители
         label_create-api-gateway: API Gateway
         label_data-introspection: Просмотр данных
         label_data-storage-size-limit: Лимит размера
@@ -8903,6 +8908,9 @@ default:
           menu_table-group: Таблица
         database:
           switch_browse: Навигация
+        DatabaseForm:
+          sections:
+            label_resource-type-name_oltp_6uKPW: OLTP
         databases:
           button_create: Создать базу данных
           label_title: Базы данных
@@ -8930,6 +8938,7 @@ default:
           label_path: Путь к базе данных
           label_serverless-billing: Тарификация
           label_serverless-limits: Ограничения
+          label_title: Обзор
           section_connection: Соединение
         sql:
           button_run: Выполнить
@@ -10777,6 +10786,7 @@ default:
   yc-mdb-pg: yc managed-postgresql
   yc-mdb-rd: yc managed-redis
   yc-mdb-sp: yc managed-spark
+  yc-mdb-spqr: yc managed-sharded-postgresql
   yc-mdb-tr: yc managed-trino
   yc-metastore: yc managed-metastore
   yc-serverless: yc serverless

@@ -20,15 +20,6 @@ You can also move a VM from the `{{ region-id }}-a` and `{{ region-id }}-b` zone
 {% include [relocate-note](../../../_includes/compute/relocate-note.md) %}
 
 
-{% note warning %}
-
-The `{{ region-id }}-d` zone does not support VMs based on the Intel Broadwell [platform](../../concepts/vm-platforms.md). To move such VMs to the `{{ region-id }}-d` zone, do one of the following:
-
-* Take a disk snapshot and use it to create a new VM in the `{{ region-id }}-d` zone on a different platform.
-* Stop the VM, change the platform, and move the VM by running `yc compute instance relocate`.
-
-{% endnote %}
-
 ## Moving a VM using disk snapshots {#relocate-snapshots}
 
 To move a VM to a different availability zone using snapshots, create its copy in the target availability zone and delete the source VM.

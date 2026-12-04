@@ -1,35 +1,72 @@
-title: '{{ yandex-siem-full-name }}'
-description:
-  - >-
-    Сервис {{ yandex-siem-full-name }} — это собственная SIEM-система {{
-    yandex-cloud }} для мониторинга и анализа событий безопасности в облачной
-    инфраструктуре. {{ yandex-siem-full-name }} собирает данные с облачной
-    инфраструктуры для выявления аномалий. При обнаружении аномалий {{
-    yandex-siem-full-name }} создает <a
-    href="https://yandex.cloud/ru/docs/security-deck/concepts/alerts">алерты</a>,
-    указывающие на потенциальный инцидент.
 meta:
-  title: '{{ yandex-siem-full-name }}'
+  title: Yandex SIEM
   description: >-
-    {{ yandex-siem-full-name }} — собственная SIEM-система {{ yandex-cloud }}
-    для мониторинга и анализа событий безопасности в облачной инфраструктуре.
+    Yandex SIEM — собственная SIEM-система Yandex Cloud для мониторинга и
+    анализа событий безопасности в облачной инфраструктуре.
   alternate:
     - href: ru/siem/index.yaml
       type: application/yaml
       title: Yaml version
-links:
-  - title: Начало работы
-    description: Создайте первое расследование и выполните KQL-запрос
-    href: quickstart
-  - title: Концепции
-    description: Узнайте о концепциях и ресурсах сервиса
-    href: concepts/
-  - title: Пошаговые инструкции
-    description: Инструкции по созданию расследований и работе с запросами
-    href: operations/
-  - title: Справочник KQL
-    description: Описание синтаксиса языка запросов KQL
-    href: kql-reference
-  - title: Управление доступом
-    description: Настройте права доступа для работы с сервисом
-    href: security/
+blocks:
+  - type: card-layout-block
+    title: Yandex SIEM
+    description: >-
+      Сервис Yandex SIEM — это собственная SIEM-система Yandex Cloud для
+      мониторинга и анализа событий безопасности в облачной инфраструктуре.
+
+
+      Yandex SIEM собирает данные с облачной инфраструктуры для выявления
+      аномалий. При обнаружении аномалий Yandex SIEM создает
+      [алерты](https://yandex.cloud/ru/docs/security-deck/concepts/alerts),
+      указывающие на потенциальный инцидент.
+    colSizes:
+      all: 12
+      lg: 6
+      sm: 6
+    children:
+      - type: basic-card
+        title: Подключение к Yandex SIEM
+        text: Подключите организацию к Yandex SIEM и подготовьте инфраструктуру
+        size: s
+        urlTitle: Подключение к Yandex SIEM
+        url: quickstart/client-quickstart
+        icon: ../_assets/console-icons/rocket.svg
+        controlPosition: content
+        animated: false
+      - type: basic-card
+        title: Пошаговые инструкции
+        text: Инструкции по созданию расследований и работе с запросами
+        size: s
+        urlTitle: Инструкции по работе с Yandex SIEM
+        url: operations/index
+        icon: ../_assets/console-icons/list-ol.svg
+        controlPosition: content
+        animated: false
+      - type: basic-card
+        title: Концепции
+        text: Концепции
+        size: s
+        urlTitle: Обзор Yandex SIEM
+        url: concepts/index
+        icon: ../_assets/console-icons/bookmark.svg
+        controlPosition: content
+        animated: false
+      - type: basic-card
+        title: Справочник KQL
+        text: Описание синтаксиса языка запросов KQL
+        size: s
+        urlTitle: Справочник функций и операторов KQL в Yandex SIEM.
+        url: kql-reference
+        icon: ../_assets/console-icons/book-open.svg
+        controlPosition: content
+        animated: false
+      - type: basic-card
+        title: Управление доступом
+        text: Настройте права доступа для работы с сервисом
+        urlTitle: Управление доступом в Yandex SIEM
+        size: s
+        url: security/index
+        icon: ../_assets/console-icons/persons.svg
+        controlPosition: content
+        animated: false
+links: []

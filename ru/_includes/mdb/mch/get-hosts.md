@@ -25,10 +25,12 @@
   +----------------------------+--------------+---------+--------+---------------+
   |            NAME            |  CLUSTER ID  |  ROLE   | HEALTH |    ZONE ID    |
   +----------------------------+--------------+---------+--------+---------------+
-  | rc1b...{{ dns-zone }} | c9qp71dk1... | MASTER  | ALIVE  | {{ region-id }}-b |
-  | rc1a...{{ dns-zone }} | c9qp71dk1... | REPLICA | ALIVE  | {{ region-id }}-a |
+  | rc1f...{{ dns-zone }} | c9qp71dk1... | MASTER  | ALIVE  | ****** |
+  | rc1a...{{ dns-zone }} | c9qp71dk1... | REPLICA | ALIVE  | ****** |
   +----------------------------+--------------+---------+--------+---------------+
   ```
+
+  {% include [list-zones-yc](../../list-zones-yc.md) %}
 
   Имя кластера можно запросить со [списком кластеров в каталоге](../../../managed-clickhouse/operations/cluster-list.md#list-clusters).
 

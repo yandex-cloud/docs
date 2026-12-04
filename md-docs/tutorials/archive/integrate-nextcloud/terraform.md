@@ -715,12 +715,12 @@ terraform output Secret_key
           locals {
             sa_name             = "nextcloud-sa"
             network_name        = "nextcloud-network"
-            subnet_a_name       = "nextcloud-subnet-ru-central1-a"
-            subnet_d_name       = "nextcloud-subnet-ru-central1-d"
-            subnet_f_name       = "nextcloud-subnet-ru-central1-f"
-            subnet-a-cidr       = "192.168.11.0/24"
-            subnet-d-cidr       = "192.168.12.0/24"
-            subnet-f-cidr       = "192.168.13.0/24"
+            subnet_1_name       = "nextcloud-subnet-1"
+            subnet_2_name       = "nextcloud-subnet-2"
+            subnet_3_name       = "nextcloud-subnet-3"
+            subnet-1-cidr       = "192.168.11.0/24"
+            subnet-2-cidr       = "192.168.12.0/24"
+            subnet-3-cidr       = "192.168.13.0/24"
             sg_name             = "nextcloud-sg"
             gw_name             = "nextcloud-gateway"
             vm_name             = "nextcloud-vm"
@@ -783,27 +783,27 @@ terraform output Secret_key
           
           # Создание подсетей
           
-          resource "yandex_vpc_subnet" "nextcloud-subnet-a" {
-            name           = local.subnet_a_name
+          resource "yandex_vpc_subnet" "nextcloud-subnet-1" {
+            name           = local.subnet_1_name
             zone           = "ru-central1-a"
             network_id     = yandex_vpc_network.nextcloud-network.id
-            v4_cidr_blocks = [local.subnet-a-cidr]
+            v4_cidr_blocks = [local.subnet-1-cidr]
             route_table_id = yandex_vpc_route_table.nextcloud-rt-table.id
           }
           
-          resource "yandex_vpc_subnet" "nextcloud-subnet-d" {
-            name           = local.subnet_d_name
+          resource "yandex_vpc_subnet" "nextcloud-subnet-2" {
+            name           = local.subnet_2_name
             zone           = "ru-central1-d"
             network_id     = yandex_vpc_network.nextcloud-network.id
-            v4_cidr_blocks = [local.subnet-d-cidr]
+            v4_cidr_blocks = [local.subnet-2-cidr]
             route_table_id = yandex_vpc_route_table.nextcloud-rt-table.id
           }
           
-          resource "yandex_vpc_subnet" "nextcloud-subnet-f" {
-            name           = local.subnet_f_name
+          resource "yandex_vpc_subnet" "nextcloud-subnet-3" {
+            name           = local.subnet_3_name
             zone           = "ru-central1-f"
             network_id     = yandex_vpc_network.nextcloud-network.id
-            v4_cidr_blocks = [local.subnet-f-cidr]
+            v4_cidr_blocks = [local.subnet-3-cidr]
             route_table_id = yandex_vpc_route_table.nextcloud-rt-table.id
           }
           
@@ -913,7 +913,7 @@ terraform output Secret_key
             }
           
             network_interface {
-              subnet_id          = yandex_vpc_subnet.nextcloud-subnet-a.id
+              subnet_id          = yandex_vpc_subnet.nextcloud-subnet-1.id
               nat                = true
               security_group_ids = [yandex_vpc_security_group.nextcloud-sg.id]
             }
@@ -940,17 +940,17 @@ terraform output Secret_key
           
             host {
               zone      = "ru-central1-a"
-              subnet_id = yandex_vpc_subnet.nextcloud-subnet-a.id
+              subnet_id = yandex_vpc_subnet.nextcloud-subnet-1.id
             }
           
             host {
               zone      = "ru-central1-d"
-              subnet_id = yandex_vpc_subnet.nextcloud-subnet-d.id
+              subnet_id = yandex_vpc_subnet.nextcloud-subnet-2.id
             }
           
             host {
               zone      = "ru-central1-f"
-              subnet_id = yandex_vpc_subnet.nextcloud-subnet-f.id
+              subnet_id = yandex_vpc_subnet.nextcloud-subnet-3.id
             }
           
             mysql_config = {
@@ -1046,7 +1046,7 @@ terraform output Secret_key
               }
           
               network_interface {
-                subnet_ids         = [yandex_vpc_subnet.nextcloud-subnet-a.id,yandex_vpc_subnet.nextcloud-subnet-d.id,yandex_vpc_subnet.nextcloud-subnet-f.id]
+                subnet_ids         = [yandex_vpc_subnet.nextcloud-subnet-1.id,yandex_vpc_subnet.nextcloud-subnet-2.id,yandex_vpc_subnet.nextcloud-subnet-3.id]
                 security_group_ids = [yandex_vpc_security_group.nextcloud-sg.id]
               }
           
@@ -1133,15 +1133,15 @@ terraform output Secret_key
             allocation_policy {
               location {
                 zone_id   = "ru-central1-a"
-                subnet_id = yandex_vpc_subnet.nextcloud-subnet-a.id
+                subnet_id = yandex_vpc_subnet.nextcloud-subnet-1.id
               }
               location {
                 zone_id   = "ru-central1-d"
-                subnet_id = yandex_vpc_subnet.nextcloud-subnet-d.id
+                subnet_id = yandex_vpc_subnet.nextcloud-subnet-2.id
               }
               location {
                 zone_id   = "ru-central1-f"
-                subnet_id = yandex_vpc_subnet.nextcloud-subnet-f.id
+                subnet_id = yandex_vpc_subnet.nextcloud-subnet-3.id
               }
             }
           

@@ -49,10 +49,12 @@
   +----------------------------+--------------+---------+--------+---------------+
   |            NAME            |  CLUSTER ID  |  ROLE   | HEALTH |    ZONE ID    |
   +----------------------------+--------------+---------+--------+---------------+
-  | rc1b...mdb.yandexcloud.net | c9qp71dk1... | MASTER  | ALIVE  | ru-central1-b |
-  | rc1a...mdb.yandexcloud.net | c9qp71dk1... | REPLICA | ALIVE  | ru-central1-a |
+  | rc1f...mdb.yandexcloud.net | c9qp71dk1... | MASTER  | ALIVE  | ****** |
+  | rc1a...mdb.yandexcloud.net | c9qp71dk1... | REPLICA | ALIVE  | ****** |
   +----------------------------+--------------+---------+--------+---------------+
   ```
+
+  Список зон доступности можно получить командой `yc compute zone list`.
 
   Имя кластера можно запросить со [списком кластеров в каталоге](cluster-list.md#list-clusters).
 

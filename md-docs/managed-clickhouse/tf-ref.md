@@ -20,6 +20,7 @@ Terraform распространяется под лицензией [Business S
 | [yandex_mdb_clickhouse_cluster_iam_binding](../terraform/resources/mdb_clickhouse_cluster_iam_binding.md) | [Настройка](../iam/concepts/access-control/index.md#access-bindings) прав доступа к кластеру |
 | [yandex_mdb_clickhouse_database](../terraform/resources/mdb_clickhouse_database.md) | База данных |
 | [yandex_mdb_clickhouse_user](../terraform/resources/mdb_clickhouse_user.md) | Пользователь Managed Service for ClickHouse® |
+| [yandex_mdb_clickhouse_cluster_change_freeze](../terraform/resources/mdb_clickhouse_cluster_change_freeze.md) | [Мораторий на обслуживание](concepts/maintenance.md#freeze-maintenances) |
 
 ## Источники данных {#data-sources}
 

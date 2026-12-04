@@ -3650,16 +3650,16 @@
         v4_cidr_blocks = ["172.16.1.0/24"]
       }
       
-      resource "yandex_vpc_subnet" "cluster-subnet-b" {
-        name           = "cluster-subnet-ru-central1-b"
-        zone           = "ru-central1-b"
+      resource "yandex_vpc_subnet" "cluster-subnet-d" {
+        name           = "cluster-subnet-ru-central1-d"
+        zone           = "ru-central1-d"
         network_id     = yandex_vpc_network.cluster-net.id
         v4_cidr_blocks = ["172.16.2.0/24"]
       }
       
-      resource "yandex_vpc_subnet" "cluster-subnet-d" {
-        name           = "cluster-subnet-ru-central1-d"
-        zone           = "ru-central1-d"
+      resource "yandex_vpc_subnet" "cluster-subnet-f" {
+        name           = "cluster-subnet-ru-central1-f"
+        zone           = "ru-central1-f"
         network_id     = yandex_vpc_network.cluster-net.id
         v4_cidr_blocks = ["172.16.3.0/24"]
       }
@@ -3745,15 +3745,15 @@
       
           "host2" = {
             type       = "CLICKHOUSE"
-            zone       = "ru-central1-b"
-            subnet_id  = yandex_vpc_subnet.cluster-subnet-b.id
+            zone       = "ru-central1-d"
+            subnet_id  = yandex_vpc_subnet.cluster-subnet-d.id
             shard_name = "shard2"
           }
       
           "host3" = {
             type       = "CLICKHOUSE"
-            zone       = "ru-central1-d"
-            subnet_id  = yandex_vpc_subnet.cluster-subnet-d.id
+            zone       = "ru-central1-f"
+            subnet_id  = yandex_vpc_subnet.cluster-subnet-f.id
             shard_name = "shard3"
           }
       
@@ -3908,16 +3908,16 @@
         v4_cidr_blocks = ["172.16.1.0/24"]
       }
       
-      resource "yandex_vpc_subnet" "cluster-subnet-b" {
-        name           = "cluster-subnet-ru-central1-b"
-        zone           = "ru-central1-b"
+      resource "yandex_vpc_subnet" "cluster-subnet-d" {
+        name           = "cluster-subnet-ru-central1-d"
+        zone           = "ru-central1-d"
         network_id     = yandex_vpc_network.cluster-net.id
         v4_cidr_blocks = ["172.16.2.0/24"]
       }
       
-      resource "yandex_vpc_subnet" "cluster-subnet-d" {
-        name           = "cluster-subnet-ru-central1-d"
-        zone           = "ru-central1-d"
+      resource "yandex_vpc_subnet" "cluster-subnet-f" {
+        name           = "cluster-subnet-ru-central1-f"
+        zone           = "ru-central1-f"
         network_id     = yandex_vpc_network.cluster-net.id
         v4_cidr_blocks = ["172.16.3.0/24"]
       }
@@ -4001,15 +4001,15 @@
       
           "h2" = {
             type       = "CLICKHOUSE"
-            zone       = "ru-central1-b"
-            subnet_id  = yandex_vpc_subnet.cluster-subnet-b.id
+            zone       = "ru-central1-d"
+            subnet_id  = yandex_vpc_subnet.cluster-subnet-d.id
             shard_name = "shard1"
           }
       
           "h3" = {
             type       = "CLICKHOUSE"
-            zone       = "ru-central1-d"
-            subnet_id  = yandex_vpc_subnet.cluster-subnet-d.id
+            zone       = "ru-central1-f"
+            subnet_id  = yandex_vpc_subnet.cluster-subnet-f.id
             shard_name = "shard1"
           }
       
@@ -4021,14 +4021,14 @@
       
           "h5" = {
             type      = "ZOOKEEPER"
-            zone      = "ru-central1-b"
-            subnet_id = yandex_vpc_subnet.cluster-subnet-b.id
+            zone      = "ru-central1-d"
+            subnet_id = yandex_vpc_subnet.cluster-subnet-d.id
           }
       
           "h6" = {
             type      = "ZOOKEEPER"
-            zone      = "ru-central1-d"
-            subnet_id = yandex_vpc_subnet.cluster-subnet-d.id
+            zone      = "ru-central1-f"
+            subnet_id = yandex_vpc_subnet.cluster-subnet-f.id
           }
         }
       

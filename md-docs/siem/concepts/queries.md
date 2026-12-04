@@ -4,7 +4,7 @@
 
 {% note info %}
 
-Функциональность находится на стадии [Preview](../../overview/concepts/launch-stages.md). Чтобы получить доступ, обратитесь в [техническую поддержку](https://center.yandex.cloud/support) или к вашему аккаунт-менеджеру.
+Сервис Yandex SIEM доступен в [Cloud Center](https://center.yandex.cloud) на вкладке **Security** после одобрения заявки на доступ. О том, как подключить организацию к сервису, читайте в разделе [Подключение к Yandex SIEM](../quickstart/client-quickstart.md).
 
 {% endnote %}
 
@@ -61,5 +61,5 @@ Events
 
 * [Расследования](investigations.md)
 * [Работа с запросами](../operations/queries/index.md)
-* [Как начать работать с Yandex SIEM](../quickstart.md)
+* [Как начать работать с Yandex SIEM](../quickstart/quickstart.md)
 * [Справочник KQL](../kql-reference.md)

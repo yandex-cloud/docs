@@ -82,11 +82,11 @@
       ...
       allocation_policy:
         locations:
-          - zone_id: ru-central1-a
+          - zone_id: ******
             subnet_id: e2lptlobccu6********
             zonal_shift_active: true
             zonal_traffic_disabled: true
-          - zone_id: ru-central1-d
+          - zone_id: ******
             subnet_id: e9bo5ir5prfi********
       ...
       ```
@@ -168,9 +168,9 @@
       ...
       allocation_policy:
         locations:
-          - zone_id: ru-central1-a
+          - zone_id: ******
             subnet_id: e9bo5ir5prfi********
-          - zone_id: ru-central1-d
+          - zone_id: ******
             subnet_id: e2lptlobccu6********
       ...
       ```

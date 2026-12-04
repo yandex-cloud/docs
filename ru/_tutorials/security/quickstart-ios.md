@@ -4,11 +4,13 @@
 1. [Настройте JS часть сайта](#customize-js-part).
 1. [Настройте нативную часть сайта](#customize-native-part).
 
+
 ## Перед началом работы {#before-begin}
 
 1. [Разместите HTML-код](../../smartcaptcha/tutorials/mobile-app/website.md) для работы {{ captcha-name }} (или воспользуйтесь готовым `{{ captcha-mobile-site }}`).
 1. Создайте капчу по [инструкции](../../smartcaptcha/operations/create-captcha.md).
 1. [Получите ключи](../../smartcaptcha/operations/get-keys.md) капчи. Скопируйте значения полей **{{ ui-key.yacloud.smartcaptcha.label_client-key }}** и **{{ ui-key.yacloud.smartcaptcha.label_server-key }}** на вкладке **{{ ui-key.yacloud.common.overview }}** созданной вами капчи. **{{ ui-key.yacloud.smartcaptcha.label_client-key }}** понадобится для загрузки страницы с капчей, **{{ ui-key.yacloud.smartcaptcha.label_server-key }}** — для получения результата прохождения капчи.
+
 
 ## Настройте JS часть сайта {#customize-js-part}
 
@@ -43,9 +45,10 @@
    ```
 
    Метод возвращает:
-   * `success` — успешная валидации пользователя.
-   * `challenge-visible` — открытие всплывающего окна с заданием.
-   * `challenge-hidden` — закрытие всплывающего окна с заданием.
+   * `captchaDidFinish` — успешная валидация пользователя.
+   * `challengeDidAppear` — открытие всплывающего окна с заданием.
+   * `challengeDidDisappear` — закрытие всплывающего окна с заданием.
+
 
 ## Настройте нативную часть сайта {#customize-native-part}
 
@@ -60,9 +63,26 @@
    }
    ```
 
-1. После получения токена из метода `captchaDidFinish` отправьте POST-запрос на сервер для проверки `https://{{ captcha-domain }}/validate`, передав параметры в формате `x-www-form-urlencoded`:
+1. После получения токена из метода `captchaDidFinish` отправьте его из приложения на свой бэкенд POST-запросом. В примере ниже используется эндпоинт `/validate-captcha`, который принимает JSON:
+
+   ```json
+   {"token": "<токен>"}
+   ```
+
+1. На бэкенде отправьте POST-запрос на адрес `https://{{ captcha-domain }}/validate`, передав параметры в формате `x-www-form-urlencoded`:
 
    {% include [query-parameters](../../_includes/smartcaptcha/query-parameters.md) %}
+
+   {% note info %}
+
+   Серверный ключ `secret` храните только на бэкенде. Не добавляйте его в код или ресурсы iOS-приложения. IP-адрес пользователя определяйте на бэкенде по входящему запросу.
+
+   {% endnote %}
+
+1. На бэкенде обработайте [ответ сервиса](../../smartcaptcha/concepts/validation.md#service-response) и верните приложению JSON с полем `status`. Разрешайте защищаемое действие на бэкенде только после успешной проверки токена. Приложение должно считать проверку успешной только при значении `status`, равном `ok`.
+
+   Пример серверного обработчика `/validate-captcha` приведен в разделе [Создайте и запустите серверное приложение](../../smartcaptcha/tutorials/mobile-app/android/quickstart-android-flutter.md#run-server-app). Для подключения iOS-приложения обеспечьте доступ к своему бэкенду по HTTPS.
+
 
 ### Метод challengeDidAppear для невидимой капчи {#challengeDidAppear-method}
 
@@ -74,6 +94,7 @@ UIApplication.shared.windows.first?.addSubview(webControllerView)
 
 Если в результате проверки появляется `captchaDidFinish`, удалите `webControllerView` из иерархии. Если в результате нет `captchaDidFinish`, переместите `webControllerView` в иерархию для показа пользователю.
 
+
 ### Метод challengeDidDisappear для невидимой капчи {#challengeDidDisappear-method}
 
 Если пользователь "смахнул" капчу с экрана, восстановить самостоятельно ее не получится. Вызовите перезагрузку контента в **WKWebView** по событию `challengeDidDisappear`:
@@ -82,9 +103,10 @@ UIApplication.shared.windows.first?.addSubview(webControllerView)
 webControllerView.reload()
 ```
 
+
 ## Пример реализации на Swift с использованием {{ captcha-mobile-site }} {#ios-example}
 
-В этой секции описаны шаги, необходимые для создания приложения с капчей для iOS. Пример готового приложения, содержащего все настроенные компоненты: [{{ captcha-full-name }} for iOS](https://github.com/yandex-cloud-examples/yc-smartcaptcha-ios-example/tree/main).
+В этой секции описаны шаги, необходимые для создания приложения с капчей для iOS. Пример настройки WebView и обмена сообщениями: [{{ captcha-full-name }} for iOS](https://github.com/yandex-cloud-examples/yc-smartcaptcha-ios-example/tree/main). Для проверки токена через свой бэкенд используйте реализацию `CaptchaValidator`, приведенную ниже.
 1. Создайте класс, который будет хранить **WKWebView**:
 
    ```swift
@@ -153,7 +175,7 @@ webControllerView.reload()
      weak var delegate: CaptchaHandlerDelegate?
      private var validator: CaptchaValidatorProtocol
 
-     init(_ validator) {
+     init(_ validator: CaptchaValidatorProtocol) {
        self.validator = validator
      }
 
@@ -193,67 +215,66 @@ webControllerView.reload()
    }
    ```
 
-1. Создайте класс для валидации токена от {{ captcha-name }}:
+1. Создайте класс, который отправляет токен {{ captcha-name }} на ваш бэкенд и обрабатывает результат проверки. В параметре `host` передайте HTTPS-адрес эндпоинта вашего бэкенда, например `https://<домен_бэкенда>/validate-captcha`:
 
    ```swift
    final class CaptchaValidator: CaptchaValidatorProtocol {
-     private var host: String
-     private var secret: String
-     private var session: URLSession
+     private struct ValidationResponse: Decodable {
+       let status: String
+       let message: String?
+     }
 
-     init(host: String, secret: String) {
+     private let host: String
+     private let session: URLSession
+
+     init(host: String) {
        self.host = host
-       self.secret = secret
        session = URLSession(configuration: .default)
      }
 
      func validateCaptcha(token: String, callback: @escaping (Result<String, Error>) -> Void) {
-       guard let url = URL(string: host),
-         var components = URLComponents(url: url, resolvingAgainstBaseURL: true) else
-       { return }
-       components.queryItems = [
-         URLQueryItem(name: "secret", value: secret),
-         URLQueryItem(name: "token", value: token),
-         URLQueryItem(name: "ip", value: getIPAddress()),
-       ]
-       let task = session.dataTask(with: URLRequest(url: components.url!)) { data, response, error in
-         guard let code = (response as? HTTPURLResponse)?.statusCode, code == 200 else { return }
-         guard let data = data,
-           let result = try? JSONDecoder().decode(YACValidationResponse.self, from: data) else { return }
-         if result.status == "ok" {
-           callback(.success("ok"))
-         } else {
-           callback(.failure(NSError(domain: result.message ?? "", code: code)))
+       guard let url = URL(string: host), url.scheme == "https", url.host != nil else {
+         callback(.failure(URLError(.badURL)))
+         return
+       }
+
+       var request = URLRequest(url: url)
+       request.httpMethod = "POST"
+       request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+       do {
+         request.httpBody = try JSONSerialization.data(withJSONObject: ["token": token])
+       } catch {
+         callback(.failure(error))
+         return
+       }
+
+       let task = session.dataTask(with: request) { data, response, error in
+         if let error = error {
+           callback(.failure(error))
+           return
+         }
+         guard let response = response as? HTTPURLResponse, response.statusCode == 200,
+           let data = data else {
+           callback(.failure(URLError(.badServerResponse)))
+           return
+         }
+
+         do {
+           let result = try JSONDecoder().decode(ValidationResponse.self, from: data)
+           if result.status == "ok" {
+             callback(.success("ok"))
+           } else {
+             callback(.failure(NSError(
+               domain: "CaptchaValidation",
+               code: 1,
+               userInfo: [NSLocalizedDescriptionKey: result.message ?? "Captcha validation failed"]
+             )))
+           }
+         } catch {
+           callback(.failure(error))
          }
        }
        task.resume()
-     }
-
-     private func getIPAddress() -> String {
-       var address: String = ""
-       var ifaddr: UnsafeMutablePointer<ifaddrs>? = nil
-       if getifaddrs(&ifaddr) == 0 {
-         var ptr = ifaddr
-         while ptr != nil {
-           defer {
-             ptr = ptr?.pointee.ifa_next
-           }
-
-           let interface = ptr?.pointee
-           let addrFamily = interface?.ifa_addr.pointee.sa_family
-           if addrFamily == UInt8(AF_INET) {
-
-             if String(cString: (interface?.ifa_name)!) == "en0" {
-               var hostname = [CChar](repeating: 0, count: Int(NI_MAXHOST))
-               getnameinfo(interface?.ifa_addr, socklen_t((interface?.ifa_addr.pointee.sa_len)!), &hostname, socklen_t(hostname.count), nil, socklen_t(0), NI_NUMERICHOST)
-               address = String(cString: hostname)
-               print(address)
-             }
-           }
-         }
-         freeifaddrs(ifaddr)
-       }
-       return address
      }
    }
    ```

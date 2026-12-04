@@ -14,7 +14,7 @@
 ## Необходимые платные ресурсы {#paid-resources}
 
 * Кластер Managed Service for PostgreSQL: выделенные хостам вычислительные ресурсы, объем хранилища и резервных копий ([тарифы Managed Service for PostgreSQL](../../managed-postgresql/pricing.md)).
-* Кластер Managed Service for ClickHouse®: выделенные хостам вычислительные ресурсы, объем хранилища и резервных копий ([тарифы Managed Service for ClickHouse®](../../managed-clickhouse/pricing.md)).
+* Кластер Managed Service for ClickHouse®: вычислительные ресурсы хостов ClickHouse® и ClickHouse® Keeper, объем хранилища и резервных копий. ([тарифы Managed Service for ClickHouse®](../../managed-clickhouse/pricing.md)).
 * Публичные IP-адреса, если для хостов кластеров включен публичный доступ ([тарифы Virtual Private Cloud](../../vpc/pricing.md)).
 * Каждый трансфер: использование вычислительных ресурсов и количество переданных строк данных ([тарифы Data Transfer](../../data-transfer/pricing.md)).
 
@@ -38,8 +38,13 @@
       * **Имя пользователя** — `pg-user`.
       * **Пароль** — `<пароль_источника>`.
 
-  1. Создайте кластер-приемник Managed Service for ClickHouse® любой подходящей [конфигурации](../../managed-clickhouse/concepts/instance-types.md) с хостами в публичном доступе и следующими настройками:
+  1. Создайте кластер-приемник Managed Service for ClickHouse® с хостами в публичном доступе и следующими настройками:
       * **Количество хостов ClickHouse®** — не меньше 2 (для включения репликации в кластере).
+      * **Сервис координации** — ClickHouse® Keeper (на выделенных хостах).
+      * **Количество хостов ClickHouse® Keeper** — 3 или 5. По умолчанию создаются три хоста.
+      * **Ресурсы ClickHouse® Keeper** — выберите подходящую платформу, тип виртуальной машины и класс хоста.
+      * **Размер хранилища ClickHouse® Keeper** — выберите тип диска и размер хранилища.
+      * **Хосты ClickHouse® Keeper** — при необходимости измените зоны доступности и подсети автоматически добавленных хостов.
       * **Имя БД** — `db1`.
       * **Имя пользователя** — `ch-user`.
       * **Пароль** — `<пароль_приемника>`.

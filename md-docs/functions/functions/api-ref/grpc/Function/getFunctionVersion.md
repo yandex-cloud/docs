@@ -120,7 +120,8 @@ To get a version ID make a [FunctionService.ListVersions](listVersions.md#ListVe
   ],
   "metadata_options": {
     "gce_http_endpoint": "MetadataOption",
-    "aws_v1_http_endpoint": "MetadataOption"
+    "aws_v1_http_endpoint": "MetadataOption",
+    "aws_v2_http_endpoint": "MetadataOption"
   }
 }
 ```
@@ -469,6 +470,12 @@ Enabled access to GCE flavored metadata
 || aws_v1_http_endpoint | enum **MetadataOption**
 
 Enabled access to AWS flavored metadata (IMDSv1)
+
+- `ENABLED`: Option is enabled
+- `DISABLED`: Option is disabled ||
+|| aws_v2_http_endpoint | enum **MetadataOption**
+
+Enabled access to AWS flavored metadata with a session token (IMDSv2)
 
 - `ENABLED`: Option is enabled
 - `DISABLED`: Option is disabled ||

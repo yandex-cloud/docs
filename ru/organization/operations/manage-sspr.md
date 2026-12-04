@@ -62,7 +62,10 @@ alternate:
      Где:
 
      * `--id` — идентификатор политики MFA. Получить список политик можно с помощью команды `yc organization-manager mfa-enforcement list --organization-id <идентификатор_организации>`.
-     * `--sspr-policies` — [способ сброса пароля](../concepts/sspr.md#reset-methods): `two-any` — с помощью двух любых факторов MFA, `mfa` — с помощью FIDO2-ключа или Passkey с локальной проверкой пользователя.
+     * `--sspr-policies` — [способ сброса пароля](../concepts/sspr.md#reset-methods):
+
+         * `two-any` — с помощью двух любых [методов аутентификации](../concepts/mfa.md#mfa-methods).
+         * `mfa` — с помощью FIDO2-ключа или Passkey с локальной проверкой пользователя.
 
 - {{ TF }} {#tf}
 
@@ -78,7 +81,7 @@ alternate:
      resource "yandex_organizationmanager_mfa_enforcement" "example_mfa_policy" {
        name            = "<имя_политики>"
        organization_id = "<идентификатор_организации>"
-       acr_id          = "<тип_фактора_аутентификации>"
+       acr_id          = "<уровень_безопасности_аутентификации>"
        ttl             = "<время_жизни>"
        enroll_window   = "<срок_создания>"
        sspr_policies   = ["two-any", "mfa"]
@@ -87,7 +90,7 @@ alternate:
 
      `sspr_policies` — список разрешенных [способов сброса пароля](../concepts/sspr.md#reset-methods). Укажите одно или оба значения:
 
-     * `two-any` — подтверждение личности с помощью двух любых факторов MFA.
+     * `two-any` — подтверждение личности с помощью двух любых [методов аутентификации](../concepts/mfa.md#mfa-methods).
      * `mfa` — подтверждение личности с помощью FIDO2-ключа или Passkey с обязательной локальной проверкой пользователя (User Verification), например с помощью PIN-кода или биометрии.
 
      Чтобы отключить самостоятельный сброс пароля, задайте пустой список: `sspr_policies = []`.

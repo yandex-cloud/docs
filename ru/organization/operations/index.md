@@ -104,7 +104,15 @@ alternate:
 * [{#T}](./applications/oidc-get.md)
 * [{#T}](./applications/oidc-deactivate-remove.md)
 
-## Управление политиками MFA {#manage-mfa-policies}
+## Авторизация и аутентификация {#auths}
+
+* [{#T}](./add-ssh.md)
+* [{#T}](./delete-ssh.md)
+* [{#T}](./enable-refresh-tokens.md)
+* [{#T}](./enable-2fa-access.md)
+* [{#T}](./manage-sspr.md)
+
+### Управление MFA {#manage-mfa-policies}
 
 * [{#T}](./mfa/create-policy.md)
 * [{#T}](./mfa/add-users.md)
@@ -114,22 +122,23 @@ alternate:
 * [{#T}](./mfa/delete-policy.md)
 * [{#T}](./mfa/manage-verification.md)
 
-## Авторизация и аутентификация {#auths}
-
-* [{#T}](./add-ssh.md)
-* [{#T}](./delete-ssh.md)
-* [{#T}](./enable-refresh-tokens.md)
-* [{#T}](./enable-2fa-access.md)
-* [{#T}](./manage-sspr.md)
-
-## Управление политиками аутентификации {#manage-authentication-policies}
+### Управление политиками аутентификации {#manage-authentication-policies}
 
 * [{#T}](./authentication-policies/create.md)
 * [{#T}](./authentication-policies/activate-deactivate.md)
 * [{#T}](./authentication-policies/update.md)
 * [{#T}](./authentication-policies/delete.md)
 
-## Работа с {{ oslogin }} {#os-login}
+### Управление политиками использования аутентификаторов {#manage-authenticator-usage-policies}
+
+* [{#T}](./authenticator-usage-policies/create-policy.md)
+* [{#T}](./authenticator-usage-policies/add-users.md)
+* [{#T}](./authenticator-usage-policies/excluded-audience.md)
+* [{#T}](./authenticator-usage-policies/update-policy.md)
+* [{#T}](./authenticator-usage-policies/activate-deactivate.md)
+* [{#T}](./authenticator-usage-policies/delete-policy.md)
+
+### Работа с {{ oslogin }} {#os-login}
 
 * [{#T}](./os-login-access.md)
 * [{#T}](./os-login-profile-create.md)

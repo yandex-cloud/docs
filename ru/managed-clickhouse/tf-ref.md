@@ -22,6 +22,7 @@ alternate:
 | [yandex_mdb_clickhouse_cluster_iam_binding]({{ tf-provider-resources-link }}/mdb_clickhouse_cluster_iam_binding) | [Настройка](../iam/concepts/access-control/index.md#access-bindings) прав доступа к кластеру |
 | [yandex_mdb_clickhouse_database]({{ tf-provider-resources-link }}/mdb_clickhouse_database) | База данных |
 | [yandex_mdb_clickhouse_user]({{ tf-provider-resources-link }}/mdb_clickhouse_user) | Пользователь {{ mch-name }} |
+| [yandex_mdb_clickhouse_cluster_change_freeze]({{ tf-provider-resources-link }}/mdb_clickhouse_cluster_change_freeze) | [Мораторий на обслуживание](concepts/maintenance.md#freeze-maintenances) |
 
 ## Источники данных {#data-sources}
 

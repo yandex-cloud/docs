@@ -7,8 +7,11 @@
 
 ## Перед началом работы {#before-begin}
 
-1. [Разместите HTML-страницу](../../smartcaptcha/tutorials/mobile-app/website.md) на своем сервере или воспользуйтесь страницей на сервере {{ yandex-cloud }} — `{{ captcha-mobile-site }}`).
+1. [Разместите HTML-страницу](../../smartcaptcha/tutorials/mobile-app/website.md) на своем сервере или воспользуйтесь страницей на сервере {{ yandex-cloud }} — `{{ captcha-mobile-site }}`.
 1. [Создайте капчу](../../smartcaptcha/operations/create-captcha.md).
+
+   {% include [mobile-site-hostname-check](../../_includes/smartcaptcha/mobile-site-hostname-check.md) %}
+
 1. На вкладке **{{ ui-key.yacloud.common.overview }}** [получите ключи капчи](../../smartcaptcha/operations/get-keys.md):
    * **{{ ui-key.yacloud.smartcaptcha.label_client-key }}** — для загрузки страницы с капчей;
    * **{{ ui-key.yacloud.smartcaptcha.label_server-key }}** — для получения результата прохождения капчи.
@@ -30,20 +33,23 @@
 
 ## Настройте WebView для работы с капчей {#customize-webview}
 
-1. Создайте **WebView** и добавьте его на экран.
-1. Загрузите в **WebView** URL веб-страницы с капчей.
-1. Вставьте в URL [query-параметр](../../smartcaptcha/concepts/widget-methods.md#methods) `sitekey=<ключ_клиентской_части>`:
+1. Создайте **WebView** и добавьте его на экран. Получите ссылку на **WebView** в коде Activity:
 
    ```kotlin
    val webView = findViewById<WebView>(R.id.webViewCaptcha)
-   webView.loadUrl("URL_страницы_с_капчей?sitekey=<ключ_клиентской_части>")
    ```
 
-1. Добавьте в **WebView** созданный JavaScript Interface. Укажите вторым параметром `NativeClient` — это имя, на которое веб-страница будет отправлять сообщения с помощью функции обратного вызова:
+1. Включите выполнение JavaScript и добавьте в **WebView** созданный JavaScript Interface. Укажите вторым параметром `NativeClient` — это имя, на которое веб-страница будет отправлять сообщения с помощью функции обратного вызова:
 
    ```kotlin
-   settings.javaScriptEnabled = true // Включает выполнение JavaScript.
-   addJavascriptInterface(WebJsInterface(), "NativeClient")
+   webView.settings.javaScriptEnabled = true
+   webView.addJavascriptInterface(WebJsInterface(), "NativeClient")
+   ```
+
+1. Загрузите в **WebView** URL веб-страницы с капчей, добавив [query-параметр](../../smartcaptcha/concepts/widget-methods.md#methods) `sitekey=<ключ_клиентской_части>`:
+
+   ```kotlin
+   webView.loadUrl("<URL_страницы_с_капчей>?sitekey=<ключ_клиентской_части>")
    ```
 
 ## Получите результат прохождения капчи {#get-result}
@@ -61,11 +67,17 @@
 
    >Пример запроса:
    >
-   >```text
-   >https://{{ captcha-domain }}/validate?secret=<ключ_сервера>&ip=<IP-адрес_пользователя>&token=<токен>
+   >```bash
+   >curl \
+   >  --data "secret=<ключ_сервера>" \
+   >  --data "ip=<IP-адрес_пользователя>" \
+   >  --data "token=<токен>" \
+   >  https://{{ captcha-domain }}/validate
    >```
+   >
+   >Параметры также можно передавать в query-string POST-запроса.
 
-1. Получите [ответ с сервера](../../smartcaptcha/concepts/validation.md). Он содержит JSON-объект с полями `status` и `message`.
+1. Получите [ответ с сервера](../../smartcaptcha/concepts/validation.md). Он содержит JSON-объект с полями `status` и `message`, а при успешной проверке — также `host`.
 
    >Например:
    >
@@ -74,6 +86,7 @@
    >  ```json
    >  {
    >    "status": "ok",
+   >    "host": "smartcaptcha.cloud.yandex.ru",
    >    "message": ""
    >  }
    >```
@@ -85,3 +98,4 @@
    >    "status": "failed",
    >    "message": ""
    >  }
+   >```

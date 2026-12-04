@@ -54,6 +54,12 @@ alternate:
     * **{{ ui-key.yacloud_video.stream-lines.label_server-address }}**;
     * **{{ ui-key.yacloud_video.stream-lines.label_stream-key }}**.
 
+    {% note info %}
+
+    Если для трансляции доступен блок **{{ ui-key.yacloud_video.stream-lines.label_backup-address-and-key }}**, вы можете [настроить резервный источник](operations/streams/start.md#configure-backup). Для этого нужно параллельно отправлять дублирующий сигнал и настроить выбор источника в {{ video-name }}.
+
+    {% endnote %}
+
 Подробнее о трансляциях в разделе [{#T}](./concepts/streams.md#streams).
 
 ## Настройте OBS Studio {#configure-obs}

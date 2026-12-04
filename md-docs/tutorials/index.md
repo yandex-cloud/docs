@@ -426,6 +426,8 @@
 
  - [Получение сведений для запроса на включение ресурса в белый список Минцифры](infrastructure/info-for-federal-ip-whitelist.md)
 
+ - [Перенос инфраструктуры в Yandex Cloud](infrastructure/migration-to-yandex-cloud.md)
+
 ### Отказоустойчивость и масштабирование
 
  - [Настройка отказоустойчивой архитектуры в Yandex Cloud](infrastructure-management/fault-tolerance.md)

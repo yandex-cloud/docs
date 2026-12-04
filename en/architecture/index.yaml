@@ -45,11 +45,29 @@ blocks:
         controlPosition: content
         animated: false
       - type: basic-card
-        title: Transferring a disk image to a third-party S3-compatible storage
+        title: >-
+          Transferring a disk image to a third-party S3-compatible storage
+          without an auxiliary VM
+        text: >-
+          Exporting a disk snapshot or image on request and restoring it using
+          the utility.
+        urlTitle: >-
+          Transferring a disk image to a third-party S3-compatible storage
+          without an auxiliary VM
+        url: disk-migration-without-vm
+        border: shadow
+        controlPosition: content
+        animated: false
+      - type: basic-card
+        title: >-
+          Transferring a disk image to a third-party S3-compatible storage using
+          an auxiliary VM
         text: >-
           Creating a byte-for-byte disk image, uploading it to an object storage
           of a third-party provider, trial recovery.
-        urlTitle: Transferring a disk image to a third-party S3-compatible storage
+        urlTitle: >-
+          Transferring a disk image to a third-party S3-compatible storage using
+          an auxiliary VM
         url: disk-migration-to-external-s3
         border: shadow
         controlPosition: content

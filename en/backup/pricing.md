@@ -19,6 +19,8 @@ alternate:
 
 {% include [vat](../_includes/vat.md) %}
 
+{% include [payg-model](../_includes/payg-model.md) %}
+
 ## What goes into the cost of using {{ backup-name }} {#rules}
 
 The cost of {{ backup-name }} depends on the number of target resource units, i.e., VMs and servers, and the total storage space used for their backups.

@@ -12,7 +12,13 @@ items:
       - name: Restoring DB clusters from backups to an external S3 storage
         href: mdb-outbound-backup-recovery.md
         hidden: true
-      - name: Transferring a disk image to a third-party S3 storage
+      - name: >-
+          Transferring a disk image to external S3 storage without an
+          intermediate VM
+        href: disk-migration-without-vm.md
+      - name: >-
+          Transferring a disk image to external S3 storage with an intermediate
+          VM
         href: disk-migration-to-external-s3.md
       - name: Configuring {{ cdn-name }} when the origin is unavailable
         href: cdn-fault-tolerance.md

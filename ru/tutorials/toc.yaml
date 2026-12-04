@@ -487,6 +487,8 @@ items:
           Получение сведений для запроса на включение ресурса в белый список
           Минцифры
         href: infrastructure/info-for-federal-ip-whitelist.md
+      - name: Перенос инфраструктуры в {{ yandex-cloud }}
+        href: infrastructure/migration-to-yandex-cloud.md
       - name: Отказоустойчивость и масштабирование
         items:
           - name: Настройка отказоустойчивой архитектуры в {{ yandex-cloud }}

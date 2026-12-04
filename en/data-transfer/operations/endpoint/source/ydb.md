@@ -24,8 +24,8 @@ alternate:
 
 1. {% include [cdc](../../../../_includes/data-transfer/scenario-captions/cdc.md) %}
 
-    * [Capturing changes from {{ PG }} and delivering to {{ DS }}](../../../tutorials/ydb-to-yds.md).
-    * [Capturing changes from {{ PG }} and delivering to {{ KF }}](../../../tutorials/cdc-ydb.md).
+    * [Capturing changes from {{ ydb-short-name }} and delivering to {{ DS }}](../../../tutorials/ydb-to-yds.md).
+    * [Capturing changes from {{ ydb-short-name }} and delivering to {{ KF }}](../../../tutorials/cdc-ydb.md).
 
 1. {% include [data-mart](../../../../_includes/data-transfer/scenario-captions/data-mart.md) %}
 
@@ -87,19 +87,19 @@ To create or edit an endpoint of a managed database, you will need the [`ydb.vie
       * {% include [YDB UI](../../../../_includes/data-transfer/fields/ydb/ui/security-groups.md) %}
 
 
+  * {% include [Token SRC](../../../../_includes/data-transfer/fields/ydb/ui/token-src.md) %} 
+
   * **{{ ui-key.yc-data-transfer.data-transfer.console.form.ydb.console.form.ydb.YdbSource.paths.title }}**: Add paths to the {{ ydb-name }} tables and directories to transfer.
 
       Table and directory names must meet the ID naming rules in {{ ydb-short-name }}. Double quote escaping is not required. The `/` character is used as a path delimiter. For more information, see [this {{ ydb-short-name }} guide]({{ ydb.docs }}/concepts/connect#database).
 
-      Adding new paths when editing an endpoint used in {{ dt-type-copy-repl }} transfers in the {{ dt-status-repl }} status will not result in uploading the data history of these tables. To add a table with its historical data, use the **{{ ui-key.yc-data-transfer.data-transfer.console.form.transfer.console.form.transfer.Transfer.data_objects.title }}** field in the [transfer settings](../../transfer.md#update).
+      For {{ dt-type-copy }} type transfers, you can specify individual tables, directories, or leave the field empty (in which case all database objects will be transferred). Important: the list of tables to transfer is fixed at the moment copying begins, regardless of whether certain directories are specified or everything is selected. Tables created during the copy process will not be transferred.
 
-      For {{ dt-type-copy }} transfers, you may skip specifying paths. In this case, all tables will be transferred.
+      For {{ dt-type-repl }} and {{ dt-type-copy-repl }} type transfers, it is **prohibited** to specify directories or an empty path (for transferring the entire database). For replication to work correctly, you must **explicitly list** the paths to the specific tables. Beyond that, adding new objects during active replication is not supported: although the transfer will include the new object in the `DataObjects` list and copy it, a changefeed will not be created for it, and replication will not start.
 
-      For {{ dt-type-repl }} or {{ dt-type-copy-repl }} transfers, specifying paths is required, including when you replicate all tables.
+  * **{{ ui-key.yc-data-transfer.data-transfer.console.form.ydb.console.form.ydb.YdbCustomFeedSettings.changefeed_custom_name.title }}**: Specify the name of an existing changefeed. If there is none, leave the field blank. When you specify an existing changefeed, the transfer will attempt to connect to it for all tables included in the transfer list. If you create a custom changefeed, make sure it spans all tables specified in the source endpoint and in the transfer’s `DataObjects`.
 
-  * **{{ ui-key.yc-data-transfer.data-transfer.console.form.ydb.console.form.ydb.YdbCustomFeedSettings.changefeed_custom_name.title }}**: Specify the name of the update stream if already created. Otherwise, leave the field blank.
-
-  * **{{ ui-key.yc-data-transfer.data-transfer.console.form.ydb.console.form.ydb.YdbCustomFeedSettings.changefeed_custom_consumer_name.title }}**: Specify the data consumer you created for the update stream. The default consumer is `__data_transfer_consumer`.
+  * **{{ ui-key.yc-data-transfer.data-transfer.console.form.ydb.console.form.ydb.YdbCustomFeedSettings.changefeed_custom_consumer_name.title }}**: Specify the data consumer you created for the update stream. The default consumer is `__data_transfer_consumer`. If the **{{ ui-key.yc-data-transfer.data-transfer.console.form.ydb.console.form.ydb.YdbCustomFeedSettings.changefeed_custom_name.title }}** field is empty, the transfer automatically creates a changefeed and a consumer. When you specify a custom changefeed, the transfer does not automatically create a consumer. In this case (including when using the default `__data_transfer_consumer` name), make sure the consumer already exists. The transfer will wait for it to be created.
 
       
       {% note info %}

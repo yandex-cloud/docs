@@ -1,4 +1,4 @@
-[Документация Yandex Cloud](../../index.md) > [Yandex Identity Hub](../index.md) > Концепции > Пулы пользователей
+[Документация Yandex Cloud](../../index.md) > [Yandex Identity Hub](../index.md) > Концепции > Пулы пользователей > Обзор
 
 # Пулы пользователей
 

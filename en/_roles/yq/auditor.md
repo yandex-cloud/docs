@@ -1,1 +1,3 @@
-The `yq.auditor` role allows you to view the service metadata, including the information on the relevant [folder](../../resource-manager/concepts/resources-hierarchy.md#folder), [connections](../../query/concepts/glossary.md#connection), [bindings](../../query/concepts/glossary.md#binding), [queries](../../query/concepts/glossary.md#query), and [runs](../../query/concepts/glossary.md#jobs).
+The `yq.auditor` role allows you to view Yandex Query metadata, including information on the relevant folder, connections, bindings, queries, and runs.
+
+The `yq.auditor` role is deprecated and no longer in use.

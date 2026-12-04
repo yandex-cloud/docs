@@ -1,6 +1,6 @@
 ---
 title: '{{ metadata-hub-full-name }} use cases'
-description: Various {{ schema-registry-name }} use cases in {{ yandex-cloud }}.
+description: Use cases for {{ schema-registry-name }} in {{ yandex-cloud }}.
 alternate:
   - href: en/metadata-hub/tutorials/index.md
     type: text/markdown
@@ -25,6 +25,7 @@ alternate:
 * [{#T}](./metastore-import.md)
 * [{#T}](./sharing-tables.md)
 * [{#T}](./metastore-and-spark.md)
+* [{#T}](./spark-simple-rw-job.md)
 
 ## {{ data-catalog-name }} {#data-catalog}
 

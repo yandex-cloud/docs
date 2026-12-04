@@ -9,7 +9,7 @@ alternate:
 
 # Управление расследованиями
 
-{% include [preview-by-request](../../../_includes/note-preview-by-request.md) %}
+{% include [connect-to-siem](../../../_includes/yandex-siem/connect-to-siem.md) %}
 
 В этом разделе описано, как создавать расследования, управлять их параметрами и выполнять основные операции.
 

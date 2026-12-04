@@ -53,6 +53,17 @@ apiPlayground:
             - CHALLENGE_TYPE_UNSPECIFIED
             - DNS
             - HTTP
+        provider:
+          description: |-
+            **enum** (CertificateProvider)
+            ACME Certificate Provider
+            - `LETS_ENCRYPT`: Let's Encrypt ACME Provider
+            - `RUSSIAN_TRUSTED_CA`: ACME Provider of National Certification Authority of Ministry of Digital Development, Communications and Mass Media of the Russian Federation
+          type: string
+          enum:
+            - CERTIFICATE_PROVIDER_UNSPECIFIED
+            - LETS_ENCRYPT
+            - RUSSIAN_TRUSTED_CA
         description:
           description: |-
             **string**
@@ -95,6 +106,7 @@ POST https://{{ api-host-certmanager }}/certificate-manager/v1/certificates/requ
     "string"
   ],
   "challengeType": "string",
+  "provider": "string",
   "description": "string",
   "deletionProtection": "boolean"
 }
@@ -126,6 +138,12 @@ Type of the domain validation challenge.
 
 - `DNS`: Domain validation type that using DNS-records.
 - `HTTP`: Domain validation type that using HTTP-files. ||
+|| provider | **enum** (CertificateProvider)
+
+ACME Certificate Provider
+
+- `LETS_ENCRYPT`: Let's Encrypt ACME Provider
+- `RUSSIAN_TRUSTED_CA`: ACME Provider of National Certification Authority of Ministry of Digital Development, Communications and Mass Media of the Russian Federation ||
 || description | **string**
 
 Description of the certificate.

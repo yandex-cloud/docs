@@ -82,7 +82,7 @@
       В этом файле описаны:
 
       * [сеть](../../vpc/concepts/network.md#network);
-      * [подсеть](../../vpc/concepts/network.md#subnet) в [зоне доступности](../../overview/concepts/geo-scope.md) `ru-central1-a`;
+      * [подсеть](../../vpc/concepts/network.md#subnet) в одной из [зон доступности](../../overview/concepts/geo-scope.md);
       * [группа безопасности](../../vpc/concepts/security-groups.md) для кластера Managed Service for PostgreSQL и правила, необходимые для подключения к кластеру из интернета;
       * группа безопасности для кластера Managed Service for Apache Kafka® и правила, необходимые для подключения к кластеру из интернета;
       * кластер Managed Service for PostgreSQL с публичным доступом из интернета;

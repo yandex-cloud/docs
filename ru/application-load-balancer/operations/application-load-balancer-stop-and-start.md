@@ -66,7 +66,7 @@ alternate:
              http_router_id: ds7bharmjfs3********
        allocation_policy:
          locations:
-         - zone_id: {{ region-id }}-a
+         - zone_id: ******
            subnet_id: e9bn57jvjnbu********
        log_group_id: ckgph76s449v********
        created_at: "2022-02-11T09:00:31.911019416Z"
@@ -77,7 +77,7 @@ alternate:
        network_id: enp45glgitd********
        allocation_policy:
          locations:
-         - zone_id: {{ region-id }}-a
+         - zone_id: ******
            subnet_id: e9bn57jvjnbu********
        log_group_id: ckgjhe81a23v********
        created_at: "2022-02-11T09:01:46.724279145Z"
@@ -152,7 +152,7 @@ alternate:
              http_router_id: ds7bharmjfs3********
        allocation_policy:
          locations:
-         - zone_id: {{ region-id }}-a
+         - zone_id: ******
            subnet_id: e9bn57jvjnbu********
        log_group_id: ckgph76s449v********
        created_at: "2022-02-11T09:00:31.911019416Z"
@@ -163,7 +163,7 @@ alternate:
        network_id: enp45glgitd********
        allocation_policy:
          locations:
-         - zone_id: {{ region-id }}-a
+         - zone_id: ******
            subnet_id: e9bn57jvjnbu********
        log_group_id: ckgjhe81a23v********
        created_at: "2022-02-11T09:01:46.724279145Z"

@@ -21,6 +21,8 @@
 
 * [Как происходит обслуживание кластеров БД?](#service-window)
 
+* [Как мораторий влияет на запланированное обслуживание и окна обслуживания?](#maintenance-freeze)
+
 * [Какую версию Valkey™ использует Yandex Managed Service for Valkey™?](#dbms-version)
 
 * [Что происходит, когда выпускается новая версия СУБД?](#new-version)
@@ -141,6 +143,16 @@ Yandex Managed Service for Valkey™ доступен всем зарегист�
 - другие сервисные работы Yandex Managed Service for Valkey™.
 
 Подробнее в разделе [Техническое обслуживание](../concepts/maintenance.md).
+
+
+#### Как мораторий влияет на запланированное обслуживание и окна обслуживания? {#maintenance-freeze}
+
+Создание [моратория на обслуживание](../concepts/maintenance.md#freeze-maintenances) не изменяет настройки окна обслуживания. Пересоздавать окно обслуживания не нужно.
+
+Если на период моратория уже запланировано обслуживание, оно не будет автоматически отменено или перенесено. При необходимости [перенесите обслуживание](../operations/cluster-maintenance.md#postpone-planned-maintenance) вручную.
+
+Во время моратория можно [провести запланированное обслуживание немедленно](../operations/cluster-maintenance.md#exec-planned-maintenance), даже если оно запланировано на время за пределами моратория.
+
 
 #### Какую версию Valkey™ использует Yandex Managed Service for Valkey™? {#dbms-version}
 

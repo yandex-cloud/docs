@@ -1,5 +1,12 @@
 [Документация Yandex Cloud](../index.md) > [Terraform в Yandex Cloud](index.md) > Справочник Terraform > История изменений (англ.)
 
+## 0.260.0 (December 4, 2026)
+
+##### FEATURES:
+* compute: added placement_policy configuration for reserved instance pools
+
+
+
 ## 0.259.0 (December 3, 2026)
 
 ##### BUG FIXES:

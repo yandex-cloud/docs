@@ -31,8 +31,8 @@ alternate:
 | [yandex_organizationmanager_idp_user]({{ tf-provider-resources-link }}/organizationmanager_idp_user) | [Локальный пользователь](../iam/concepts/users/accounts.md#local) |
 | [yandex_organizationmanager_idp_userpool]({{ tf-provider-resources-link }}/organizationmanager_idp_userpool) | [Пул пользователей](./concepts/user-pools.md) |
 | [yandex_organizationmanager_idp_userpool_domain]({{ tf-provider-resources-link }}/organizationmanager_idp_userpool_domain) | [Домен](./operations/user-pools/add-domain.md) пула пользователей |
-| [yandex_organizationmanager_mfa_enforcement]({{ tf-provider-resources-link }}/organizationmanager_mfa_enforcement) | [Политика MFA](./concepts/mfa.md#mfa-policies) |
-| [yandex_organizationmanager_mfa_enforcement_audience]({{ tf-provider-resources-link }}/organizationmanager_mfa_enforcement_audience) | Целевая группа [политики MFA](./concepts/mfa.md#mfa-policies) |
+| [yandex_organizationmanager_mfa_enforcement]({{ tf-provider-resources-link }}/organizationmanager_mfa_enforcement) | [Политика MFA](./concepts/auth-security/mfa-policy.md) |
+| [yandex_organizationmanager_mfa_enforcement_audience]({{ tf-provider-resources-link }}/organizationmanager_mfa_enforcement_audience) | Целевая группа [политики MFA](./concepts/auth-security/mfa-policy.md) |
 | [yandex_organizationmanager_mfa_enforcement_excluded_audience]({{ tf-provider-resources-link }}/organizationmanager_mfa_enforcement_excluded_audience) | Пользователь или группа пользователей, [исключенные из политики MFA](./operations/mfa/excluded-audience.md) |
 | [yandex_organizationmanager_organization_iam_binding]({{ tf-provider-resources-link }}/organizationmanager_organization_iam_binding) | [Назначение](../iam/concepts/access-control/index.md#access-bindings) прав доступа к организации. Имеет ограничение в 1000 привязок на ресурс. <br>Вместо `yandex_organizationmanager_organization_iam_binding` рекомендуется использовать `yandex_organizationmanager_organization_iam_member` |
 | [yandex_organizationmanager_organization_iam_member]({{ tf-provider-resources-link }}/organizationmanager_organization_iam_member) | [Назначение](../iam/concepts/access-control/index.md#access-bindings) прав доступа к организации |
@@ -55,7 +55,7 @@ alternate:
 | [yandex_organizationmanager_idp_application_saml_signature_certificate]({{ tf-provider-datasources-link }}/organizationmanager_idp_application_saml_signature_certificate) | Информация о [сертификате ключа проверки электронной подписи](./concepts/applications/saml.md#saml-certificate) SAML-приложения |
 | [yandex_organizationmanager_idp_user]({{ tf-provider-datasources-link }}/organizationmanager_idp_user) | Информация о [локальном пользователе](../iam/concepts/users/accounts.md#local) |
 | [yandex_organizationmanager_idp_userpool]({{ tf-provider-datasources-link }}/organizationmanager_idp_userpool) | Информация о [пуле пользователей](./concepts/user-pools.md) |
-| [yandex_organizationmanager_mfa_enforcement]({{ tf-provider-datasources-link }}/organizationmanager_mfa_enforcement) | Информация о [политике MFA](./concepts/mfa.md#mfa-policies) |
+| [yandex_organizationmanager_mfa_enforcement]({{ tf-provider-datasources-link }}/organizationmanager_mfa_enforcement) | Информация о [политике MFA](./concepts/auth-security/mfa-policy.md) |
 | [yandex_organizationmanager_os_login_settings]({{ tf-provider-datasources-link }}/organizationmanager_os_login_settings) | Информация о настройках доступа по [{{ oslogin }}](./concepts/os-login.md) |
 | [yandex_organizationmanager_policy_authentication_policy_rule]({{ tf-provider-datasources-link }}/organizationmanager_policy_authentication_policy_rule) | Информация о [политике аутентификации](./concepts/authentication-policy.md) |
 | [yandex_organizationmanager_saml_federation]({{ tf-provider-datasources-link }}/organizationmanager_saml_federation) | Информация о [SAML-совместимой федерации удостоверений](./concepts/add-federation.md) |

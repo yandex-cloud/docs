@@ -1,6 +1,6 @@
 ---
-title: '{{ msp-full-name }} integration with {{ metastore-full-name }}'
-description: This tutorial walks you through an example of using a PySpark job to create a database and a table within it and then load the data from the new database into a {{ objstorage-full-name }} bucket. Database metadata is stored in a {{ metastore-name }} cluster connected to a {{ SPRK }} cluster.
+title: Integrating {{ msp-full-name }} with {{ metastore-full-name }}
+description: In this tutorial, you will connect {{ metastore-name }} to {{ msp-name }}, create a table in {{ objstorage-name }}, and export metadata.
 canonical: '{{ link-docs }}/tutorials/dataplatform/metastore-and-spark'
 noIndex: true
 alternate:

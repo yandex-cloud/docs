@@ -323,13 +323,13 @@
 
       Подробнее о команде `yc vpc network create` читайте в [справочнике CLI](../../cli/cli-ref/vpc/cli-ref/network/create.md).
 
-  1. Создайте подсети во всех [зонах доступности](../../overview/concepts/geo-scope.md):
+  1. Создайте подсети в трех [зонах доступности](../../overview/concepts/geo-scope.md):
 
-      * В `{{ region-id }}-a`:
+      * Первая подсеть:
 
           ```bash
-          yc vpc subnet create example-subnet-{{ region-id }}-a \
-            --zone {{ region-id }}-a \
+          yc vpc subnet create example-subnet-1 \
+            --zone <зона_доступности_1> \
             --network-name example-network \
             --range 192.168.1.0/24
           ```
@@ -340,20 +340,20 @@
           id: e9b0fo0hvhpd********
           folder_id: b1gt6g8ht345********
           created_at: "2026-02-05T12:00:21Z"
-          name: example-subnet-{{ region-id }}-a
+          name: example-subnet-1
           network_id: enpqm699f18v********
-          zone_id: {{ region-id }}-a
+          zone_id: ******
           v4_cidr_blocks:
             - 192.168.1.0/24
           ```
 
           Сохраните полученный идентификатор подсети — он понадобится позднее при создании L7-балансировщика.
 
-      * В `{{ region-id }}-d`:
+      * Вторая подсеть:
 
           ```bash
-          yc vpc subnet create example-subnet-{{ region-id }}-d \
-            --zone {{ region-id }}-d \
+          yc vpc subnet create example-subnet-2 \
+            --zone <зона_доступности_2> \
             --network-name example-network \
             --range 192.168.2.0/24
           ```
@@ -364,20 +364,20 @@
           id: e2lo05oe9slo********
           folder_id: b1gt6g8ht345********
           created_at: "2026-02-05T12:02:02Z"
-          name: example-subnet-{{ region-id }}-d
+          name: example-subnet-2
           network_id: enpqm699f18v********
-          zone_id: {{ region-id }}-d
+          zone_id: ******
           v4_cidr_blocks:
             - 192.168.2.0/24
           ```
 
           Сохраните полученный идентификатор подсети — он понадобится позднее при создании L7-балансировщика.
 
-      * В `{{ region-id }}-f`:
+      * Третья подсеть:
 
           ```bash
-          yc vpc subnet create example-subnet-{{ region-id }}-f \
-            --zone {{ region-id }}-f \
+          yc vpc subnet create example-subnet-3 \
+            --zone <зона_доступности_3> \
             --network-name example-network \
             --range 192.168.3.0/24
           ```
@@ -388,21 +388,27 @@
           id: fl8bpb6lnu80********
           folder_id: b1gt6g8ht345********
           created_at: "2026-02-05T12:03:23Z"
-          name: example-subnet-{{ region-id }}-f
+          name: example-subnet-3
           network_id: enpqm699f18v********
-          zone_id: {{ region-id }}-f
+          zone_id: ******
           v4_cidr_blocks:
             - 192.168.3.0/24
           ```
 
           Сохраните полученный идентификатор подсети — он понадобится позднее при создании L7-балансировщика.
 
+      {% note info %}
+
+      {% include [list-zones-yc](../../_includes/list-zones-yc.md) %}
+
+      {% endnote %}
+
       Подробнее о команде `yc vpc subnet create` читайте в [справочнике CLI](../../cli/cli-ref/vpc/cli-ref/subnet/create.md).
 
 - API {#api}
 
   1. Чтобы создать сеть `example-network`, воспользуйтесь методом REST API [create](../../vpc/api-ref/Network/create.md) для ресурса [Network](../../vpc/api-ref/Network/index.md) или вызовом gRPC API [NetworkService/Create](../../vpc/api-ref/grpc/Network/create.md).
-  1. Чтобы создать подсети `example-subnet-{{ region-id }}-a`, `example-subnet-{{ region-id }}-d` и `example-subnet-{{ region-id }}-f` в трех зонах доступности, воспользуйтесь методом REST API [create](../../vpc/api-ref/Subnet/create.md) для ресурса [Subnet](../../vpc/api-ref/Subnet/index.md) или вызовом gRPC API [SubnetService/Create](../../vpc/api-ref/grpc/Subnet/create.md).
+  1. Чтобы создать подсети `example-subnet-1`, `example-subnet-2` и `example-subnet-3` в трех зонах доступности, воспользуйтесь методом REST API [create](../../vpc/api-ref/Subnet/create.md) для ресурса [Subnet](../../vpc/api-ref/Subnet/index.md) или вызовом gRPC API [SubnetService/Create](../../vpc/api-ref/grpc/Subnet/create.md).
 
 {% endlist %}
 
@@ -731,7 +737,7 @@
       1. В поле **{{ ui-key.yacloud.mdb.forms.label_network }}** выберите `example-network`.
       1. В поле **{{ ui-key.yacloud.mdb.forms.field_security-group }}** выберите `{{ ui-key.yacloud.component.security-group-field.label_sg-from-list }}` и в появившемся списке выберите созданную ранее группу безопасности `example-sg`.
 
-  1. В блоке **{{ ui-key.yacloud.alb.section_allocation-settings }}** выберите три подсети для узлов балансировщика — `example-subnet-{{ region-id }}-a`, `example-subnet-{{ region-id }}-d` и `example-subnet-{{ region-id }}-f` — и включите передачу трафика в эти подсети.
+  1. В блоке **{{ ui-key.yacloud.alb.section_allocation-settings }}** выберите три подсети для узлов балансировщика — `example-subnet-1`, `example-subnet-2` и `example-subnet-3` — и включите передачу трафика в эти подсети.
   1. В блоке **{{ ui-key.yacloud.alb.label_listeners }}** нажмите кнопку **{{ ui-key.yacloud.alb.button_add-listener }}** и задайте настройки обработчика:
 
       1. В поле **{{ ui-key.yacloud.common.name }}** укажите `example-listener`.
@@ -750,9 +756,9 @@
       yc alb load-balancer create example-balancer \
         --network-name example-network \
         --security-group-id <идентификатор_группы_безопасности_example-sg> \
-        --location zone={{ region-id }}-a,subnet-id=<идентификатор_подсети_example-subnet-{{ region-id }}-a> \
-        --location zone={{ region-id }}-d,subnet-id=<идентификатор_подсети_example-subnet-{{ region-id }}-d> \
-        --location zone={{ region-id }}-f,subnet-id=<идентификатор_подсети_example-subnet-{{ region-id }}-f>
+        --location zone=<зона_доступности_1>,subnet-id=<идентификатор_подсети_example-subnet-1> \
+        --location zone=<зона_доступности_2>,subnet-id=<идентификатор_подсети_example-subnet-2> \
+        --location zone=<зона_доступности_3>,subnet-id=<идентификатор_подсети_example-subnet-3>
       ```
 
       Где:
@@ -772,11 +778,11 @@
       network_id: enpqm699f18v********
       allocation_policy:
         locations:
-          - zone_id: {{ region-id }}-a
+          - zone_id: ******
             subnet_id: e9b0fo0hvhpd********
-          - zone_id: {{ region-id }}-d
+          - zone_id: ******
             subnet_id: e2lo05oe9slo********
-          - zone_id: {{ region-id }}-f
+          - zone_id: ******
             subnet_id: fl8bpb6lnu80********
       security_group_ids:
         - enp9dpfa774h********
@@ -818,11 +824,11 @@
               http_router_id: ds78i77j8lg0********
       allocation_policy:
         locations:
-          - zone_id: {{ region-id }}-a
+          - zone_id: ******
             subnet_id: e9b0fo0hvhpd********
-          - zone_id: {{ region-id }}-d
+          - zone_id: ******
             subnet_id: e2lo05oe9slo********
-          - zone_id: {{ region-id }}-f
+          - zone_id: ******
             subnet_id: fl8bpb6lnu80********
       security_group_ids:
         - enp9dpfa774h********
@@ -1059,7 +1065,7 @@
 1. [Удалите](../../application-load-balancer/operations/application-load-balancer-delete.md) L7-балансировщик `example-balancer`.
 1. [Удалите](../../storage/operations/objects/delete.md) все объекты из бакета.
 1. [Удалите](../../storage/operations/buckets/delete.md) бакет.
-1. [Удалите](../../vpc/operations/subnet-delete.md) подсети `example-subnet-{{ region-id }}-a`, `example-subnet-{{ region-id }}-d` и `example-subnet-{{ region-id }}-f`.
+1. [Удалите](../../vpc/operations/subnet-delete.md) подсети `example-subnet-1`, `example-subnet-2` и `example-subnet-3`.
 1. [Удалите](../../vpc/operations/security-group-delete.md) группу безопасности `example-sg`.
 1. [Удалите](../../vpc/operations/network-delete.md) сеть `example-network`.
 1. При необходимости [удалите](../../certificate-manager/operations/managed/cert-delete.md) сертификат `mymanagedcert`.

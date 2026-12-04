@@ -12,6 +12,7 @@ alternate:
 * [Архитектура и защита базового интернет-сервиса](../routing/web-service.md)
 * [{#T}](billing-resource-detailing.md)
 * [{#T}](./info-for-federal-ip-whitelist.md)
+* [{#T}](migration-to-yandex-cloud.md)
 
 ## Отказоустойчивость и масштабирование {#fault-tolerance}
 

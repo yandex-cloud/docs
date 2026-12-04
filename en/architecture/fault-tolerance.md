@@ -28,8 +28,8 @@ Below are recommendations on designing a fault-tolerant infrastructure in {{ yan
 
 Currently, the following regions are available in {{ yandex-cloud }}:
 
-* **Russia** (ru-central1): `ru-central1-a`, `ru-central1-b`, `ru-central1-d`, and `ru-central1-e` availability zones.
-* **Kazakhstan** (kz1): `kz1-a` availability zone.
+* **Russia** (ru-central1)
+* **Kazakhstan** (kz1)
 
 A region provides direct network (IP) connectivity across availability zones, common [APIs](../overview/api.md), [SLAs](../overview/sla.md), and unified [pricing](../../prices) for cloud services.
 
@@ -43,11 +43,11 @@ To build fault-tolerant services in {{ yandex-cloud }}, factor in the platformâ€
 
 ## Resource placement {#resource-placement}
 
-To ensure fault-tolerance, you must deploy your services in **multiple availability zones**. The best option is **three-zone** placement, as it allows the operation of quorum algorithms used in, e.g., managed databases (MDBs) and {{ managed-k8s-name }} (mK8s).
+To ensure fault-tolerance, you must deploy your services in **multiple availability zones**. When selecting a configuration, account for quorum algorithm requirements used in services such as managed databases (MDBs) and Managed Service for Kubernetes {{ managed-k8s-name }} (mK8s).
 
 {% note warning %}
 
-High-performance environments with demanding requirements for fault recovery speed must be placed in exactly three availability zones.
+High-performance environments with demanding requirements for fault recovery speed must be placed in several availability zones.
 
 {% endnote %}
 
@@ -137,7 +137,7 @@ The recommendations for {{ alb-name }} target availability checks are the same a
 You can give {{ alb-name }} extra resilience to faults related to malicious activities by connecting to it such web application protection services as [{{ sws-name }}](../smartwebsecurity/), [ARL](../smartwebsecurity/concepts/arl.md), [WAF](../smartwebsecurity/concepts/waf.md), and [{{ captcha-name }}](../smartcaptcha/).
 
 
-Here is an [example](../tutorials/web/application-load-balancer-website/index.md) of creating a fault-tolerant website with load balancing using {{ alb-name }} between three availability zones with fault protection in one zone.
+Here is an [example](../tutorials/web/application-load-balancer-website/index.md) of creating a fault-tolerant website with load balancing using {{ alb-name }} between several availability zones with fault protection in one zone.
 
 {% include [alb-ig-zonal-inc](../_includes/application-load-balancer/alb-ig-zonal-inc.md) %}
 
@@ -151,14 +151,14 @@ Placement of platform service hosts in different availability zones is the key m
 ### High availability managed databases (MDB) {#mdb-ha}
 
 
-According to the [SLA](https://yandex.com/legal/cloud_sla_mdb/en/#definition-of-service-unavailability), a high availability configuration is one with a `DB cluster consisting of two or more DB hosts located in different availability zones`. It is optimal to put DB cluster nodes in three availability zones, because high availability is ensured by systems based on quorum algorithms. At the same time, different services may have specific high-availability requirements. Some MDB services are subject to special SLAs:
+According to the [SLA](https://yandex.com/legal/cloud_sla_mdb/en/#definition-of-service-unavailability), a high availability configuration is one with a `DB cluster consisting of two or more DB hosts located in different availability zones`. It is optimal to put DB cluster nodes in several availability zones, because high availability is ensured by systems based on quorum algorithms. At the same time, different services may have specific high-availability requirements. Some MDB services are subject to special SLAs:
 
 * [{{ mkf-name }}]({{ link-sla-kafka }}).
 * [{{ mgp-name }}]({{ link-sla-greenplum }}).
 
 {% note warning %}
 
-High-performance environments with demanding requirements for fault recovery speed must be placed in exactly three availability zones.
+High-performance environments with demanding requirements for fault recovery speed must be placed in several availability zones.
 
 {% endnote %}
 
@@ -176,7 +176,7 @@ Currently, {{ yandex-cloud }} does not have a service automatically balancing re
 ### {{ managed-k8s-name }} fault tolerance {#mk8s-ha}
 
 
-Under the [SLA](https://yandex.ru/legal/cloud_sla_kb/), {{ k8s }} clusters are only deemed fault-tolerant if they use a `master with fault tolerance settings in three availability zones (one host per zone)`.
+{{ k8s }} clusters with a [highly available master](../managed-kubernetes/concepts/index.md#master) deployed across multiple availability zones are considered fault-tolerant. The conditions for providing availability guarantees are described in the [SLA](https://yandex.ru/legal/cloud_sla_kb/).
 
 
 For maximum fault tolerance, use multiple clusters with traffic balancing. In addition to fault tolerance, this configuration allows you to update cluster versions without interruptions, implement locality-aware traffic routing, and run A/B testing.

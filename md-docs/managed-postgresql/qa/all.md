@@ -23,6 +23,8 @@
 
 * [Как происходит обслуживание кластеров БД?](#service-window)
 
+* [Как мораторий влияет на запланированное обслуживание и окна обслуживания?](#maintenance-freeze)
+
 * [Какую версию PostgreSQL использует Managed Service for PostgreSQL?](#dbms-version)
 
 
@@ -338,6 +340,14 @@ Managed Service for PostgreSQL доступен всем зарегистрир�
 * другие сервисные работы Managed Service for PostgreSQL.
 
 Подробнее в разделе [Техническое обслуживание в Managed Service for PostgreSQL](../concepts/maintenance.md).
+
+#### Как мораторий влияет на запланированное обслуживание и окна обслуживания? {#maintenance-freeze}
+
+Создание [моратория на обслуживание](../concepts/maintenance.md#freeze-maintenances) не изменяет настройки окна обслуживания. Пересоздавать окно обслуживания не нужно.
+
+Если на период моратория уже запланировано обслуживание, оно не будет автоматически отменено или перенесено. При необходимости [перенесите обслуживание](../operations/cluster-maintenance.md#postpone-planned-maintenance) вручную.
+
+Во время моратория можно [провести запланированное обслуживание немедленно](../operations/cluster-maintenance.md#exec-planned-maintenance), даже если оно запланировано на время за пределами моратория.
 
 #### Какую версию PostgreSQL использует Managed Service for PostgreSQL? {#dbms-version}
 

@@ -45,7 +45,7 @@ alternate:
   Где:
 
   * `--name` — имя ключа.
-  * `--default-algorithm` — [алгоритм шифрования](../concepts/key.md#parameters): `aes-128`, `aes-192`, `aes-256`, `aes-256-hsm`, `gost-r-3412-2015-k`.
+  * `--default-algorithm` — обязательный параметр: [алгоритм шифрования](../concepts/key.md#parameters) для версии ключа по умолчанию. Допустимые значения: `aes-128`, `aes-192`, `aes-256`, `aes-256-hsm`, `gost-r-3412-2015-k`.
   * `--rotation-period` — период ротации ключа. Чтобы создать ключ без автоматической ротации, не указывайте параметр `--rotation-period`.
   * `--deletion-protection` — защита от удаления ключа. Чтобы создать ключ без защиты от удаления, не указывайте параметр `--deletion-protection`.
 

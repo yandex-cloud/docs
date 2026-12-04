@@ -9,7 +9,7 @@ alternate:
 
 # Работа с запросами
 
-{% include [preview-by-request](../../../_includes/note-preview-by-request.md) %}
+{% include [connect-to-siem](../../../_includes/yandex-siem/connect-to-siem.md) %}
 
 * [{#T}](manage-queries.md).
 * [{#T}](work-with-templates.md).

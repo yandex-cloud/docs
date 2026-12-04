@@ -9,6 +9,14 @@ alternate:
 
 # История изменений в {{ objstorage-full-name }}
 
+## III квартал 2026 {#q3-2026}
+
+* Добавлена поддержка [условного удаления объектов](./operations/objects/delete.md) по заголовку `If-Match`: с проверкой значения `ETag` или наличия объекта перед удалением.
+* В {{ at-name }} добавлены [события](./at-ref.md#control-plane-events) изменения и удаления конфигураций [выгрузки метаданных объектов (S3 Inventory)](./concepts/s3-inventory.md).
+* Поддержано [аудитное логирование](./at-ref.md#data-plane-events) скачивания объектов по [подписанным URL](./concepts/pre-signed-urls.md).
+* В команду {{ yandex-cloud }} CLI `yc storage s3 mv` добавлен параметр `--validate-same-s3-paths`. Он предотвращает случайное удаление объекта при попытке [переместить его](./operations/objects/rename-move.md) в самого себя.
+* В провайдере {{ TF }} исправлена ошибка обновления состояния ресурса `yandex_storage_bucket_iam_binding` для [назначения ролей на бакет](./operations/buckets/iam-access.md). Если бакет удален вне {{ TF }}, ресурс теперь удаляется из состояния без ошибки.
+
 ## II квартал 2026 {#q2-2026}
 
 * Добавлен класс хранилища `INTELLIGENT_TIERING`. [Умное хранилище](./concepts/storage-class.md#features-intelligent-tiering) автоматически оптимизирует расходы, перемещая объекты между уровнями доступа в зависимости от частоты обращения к ним. Объекты можно [загружать](./operations/objects/upload.md) в умное хранилище или [перемещать в него с помощью жизненных циклов](./operations/buckets/lifecycles.md).

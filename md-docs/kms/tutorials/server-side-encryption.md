@@ -103,7 +103,7 @@
       locals {
         cloud_id    = "<идентификатор_облака>"
         folder_id   = "<идентификатор_каталога>"
-        zone        = "ru-central1-a"
+        zone        = "<зона_доступности>"
 
         sa_name     = "new-buckets-account"
         sa_desc     = "Аккаунт для управления бакетами Object Storage"
@@ -233,7 +233,7 @@
       locals {
         cloud_id    = "<идентификатор_облака>"
         folder_id   = "<идентификатор_каталога>"
-        zone        = "ru-central1-a"
+        zone        = "<зона_доступности>"
 
         sa_name     = "new-buckets-account"
         sa_desc     = "Аккаунт для управления бакетами Object Storage"
@@ -371,7 +371,7 @@
       locals {
         cloud_id    = "<идентификатор_облака>"
         folder_id   = "<идентификатор_каталога>"
-        zone        = "ru-central1-a"
+        zone        = "<зона_доступности>"
         sa_name     = "new-buckets-account"
         sa_desc     = "Аккаунт для управления бакетами Object Storage"
         sa_key_desc = "Статический ключ для ${local.sa_name}"
@@ -507,7 +507,7 @@
       locals {
         cloud_id    = "<идентификатор_облака>"
         folder_id   = "<идентификатор_каталога>"
-        zone        = "ru-central1-a"
+        zone        = "<зона_доступности>"
         sa_name     = "new-buckets-account"
         sa_desc     = "Аккаунт для управления бакетами Object Storage"
         sa_key_desc = "Статический ключ для ${local.sa_name}"

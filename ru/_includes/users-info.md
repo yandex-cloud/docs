@@ -33,4 +33,4 @@
     {% endnote %}
  
 1. Найдите в списке нужного вам пользователя. При необходимости воспользуйтесь фильтром или поиском в верхней части экрана.
-1. Нажмите на строку с именем пользователя, чтобы просмотреть подробную информацию о нем, а также о [группах](../organization/concepts/groups.md), в которые он входит, его [факторах MFA](../organization/concepts/mfa.md#mfa-factors) (для федеративных и локальных пользователей), [профилях {{ oslogin }}](../organization/concepts/os-login.md#os-login-profiles) и [SSH-ключах](../organization/concepts/os-login.md#ssh-keys).
+1. Нажмите на строку с именем пользователя, чтобы просмотреть подробную информацию о нем, а также о [группах](../organization/concepts/groups.md), в которые он входит, его [факторах MFA](../organization/concepts/mfa.md#mfa-methods) (для федеративных и локальных пользователей), [профилях {{ oslogin }}](../organization/concepts/os-login.md#os-login-profiles) и [SSH-ключах](../organization/concepts/os-login.md#ssh-keys).

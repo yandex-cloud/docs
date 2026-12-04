@@ -68,7 +68,7 @@
 
        allocation_policy {
          location {
-           zone_id   = "ru-central1-a"
+           zone_id   = "<зона_доступности>"
            subnet_id = yandex_vpc_subnet.test-subnet.id
          }
        }
