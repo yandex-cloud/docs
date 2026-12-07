@@ -411,6 +411,74 @@ items:
                 href: triggers/api-ref/Trigger/resume.md
               - name: ListOperations
                 href: triggers/api-ref/Trigger/listOperations.md
+  - name: Справочник API Triggers v2
+    items:
+      - name: Аутентификация в API
+        href: api-ref/triggers/authentication.md
+      - name: gRPC (англ.)
+        items:
+          - name: Overview
+            href: triggers/api-ref/v2/grpc/index.md
+          - name: Operation
+            items:
+              - name: Overview
+                href: triggers/api-ref/v2/grpc/Operation/index.md
+              - name: Get
+                href: triggers/api-ref/v2/grpc/Operation/get.md
+              - name: Cancel
+                href: triggers/api-ref/v2/grpc/Operation/cancel.md
+          - name: Trigger
+            items:
+              - name: Overview
+                href: triggers/api-ref/v2/grpc/Trigger/index.md
+              - name: Get
+                href: triggers/api-ref/v2/grpc/Trigger/get.md
+              - name: List
+                href: triggers/api-ref/v2/grpc/Trigger/list.md
+              - name: Create
+                href: triggers/api-ref/v2/grpc/Trigger/create.md
+              - name: Update
+                href: triggers/api-ref/v2/grpc/Trigger/update.md
+              - name: Delete
+                href: triggers/api-ref/v2/grpc/Trigger/delete.md
+              - name: Pause
+                href: triggers/api-ref/v2/grpc/Trigger/pause.md
+              - name: Resume
+                href: triggers/api-ref/v2/grpc/Trigger/resume.md
+              - name: ListOperations
+                href: triggers/api-ref/v2/grpc/Trigger/listOperations.md
+      - name: REST (англ.)
+        items:
+          - name: Overview
+            href: triggers/api-ref/v2/index.md
+          - name: Operation
+            items:
+              - name: Overview
+                href: triggers/api-ref/v2/Operation/index.md
+              - name: Get
+                href: triggers/api-ref/v2/Operation/get.md
+              - name: Cancel
+                href: triggers/api-ref/v2/Operation/cancel.md
+          - name: Trigger
+            items:
+              - name: Overview
+                href: triggers/api-ref/v2/Trigger/index.md
+              - name: Get
+                href: triggers/api-ref/v2/Trigger/get.md
+              - name: List
+                href: triggers/api-ref/v2/Trigger/list.md
+              - name: Create
+                href: triggers/api-ref/v2/Trigger/create.md
+              - name: Update
+                href: triggers/api-ref/v2/Trigger/update.md
+              - name: Delete
+                href: triggers/api-ref/v2/Trigger/delete.md
+              - name: Pause
+                href: triggers/api-ref/v2/Trigger/pause.md
+              - name: Resume
+                href: triggers/api-ref/v2/Trigger/resume.md
+              - name: ListOperations
+                href: triggers/api-ref/v2/Trigger/listOperations.md
   - name: Справочник метрик
     href: metrics.md
   - name: Аудитные логи {{ at-name }}

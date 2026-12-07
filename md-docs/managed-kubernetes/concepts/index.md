@@ -30,30 +30,7 @@
 
 {% endnote %}
 
-### Метки кластера {#cluster-labels}
-
-Для разделения кластеров Kubernetes по логическим группам используйте [облачные метки](../../resource-manager/concepts/labels.md).
-
-Облачные метки для кластеров Kubernetes составляются по следующим правилам:
-
-  * Параметры ключа метки:
-  
-    * Длина — от 1 до 63 символов.
-    * Может содержать строчные буквы латинского алфавита, цифры, дефисы и подчеркивания.
-    * Первый символ — буква.
-  
-  * Параметры значения метки:
-  
-    * Длина — до 63 символов.
-    * Может содержать строчные буквы латинского алфавита, цифры, дефисы и подчеркивания.
-
-Об управлении облачными метками читайте в разделе [Изменение кластера](../operations/kubernetes-cluster/kubernetes-cluster-update.md#manage-label).
-
-{% note info %}
-
-Кластеру нельзя назначить [Kubernetes-метки](https://kubernetes.io/ru/docs/concepts/overview/working-with-objects/labels/).
-
-{% endnote %}
+О назначении меток и управлении ими читайте в разделе [Метки кластера](labels.md#cloud-labels-cluster).
 
 ## Мастер {#master}
 
@@ -150,14 +127,14 @@ _Группа узлов_ объединяет вычислительные ре
 Для облачной группы узлов вы можете задать следующие параметры:
 * Имя и описание.
 * [Версия Kubernetes](k8s-supported-versions.md)
-* [Облачные метки группы узлов](../../resource-manager/concepts/labels.md)
+* [Облачные метки группы узлов](labels.md#cloud-labels-node)
 * [Параметры масштабирования](node-group/cluster-autoscaler.md)
 * [Политика развертывания](node-group/deploy-policy.md)
 * [Пулы резервов виртуальных машин](node-group/reserved-pools.md)
 * [Переменные в шаблоне узла](node-group/variables-in-the-template.md)
 * [Конфигурация ВМ](#config)
 * [Политики taints и tolerations](#taints-tolerations)
-* [Метки узлов](#node-labels)
+* [Метки Kubernetes](labels.md#k8s-labels)
 
 Для Managed Service for Kubernetes в качестве среды запуска контейнеров доступна только платформа [containerd](https://containerd.io/).
 
@@ -203,6 +180,8 @@ _Группа узлов_ объединяет вычислительные ре
   Подробнее о параметрах ядра в [документации Kubernetes](https://kubernetes.io/docs/tasks/administer-cluster/sysctl-cluster/).
 
 В одном кластере Kubernetes можно создавать группы с разными конфигурациями и размещать их в разных зонах доступности.
+
+Об облачных метках группы узлов и ее ВМ, а также о метках Kubernetes читайте в разделе [Метки в Managed Service for Kubernetes](labels.md).
 
 ### Политики taints и tolerations {#taints-tolerations}
 
@@ -275,64 +254,6 @@ Tolerations бывают двух типов:
 {% endnote %}
 
 Подробнее о taint-политиках и исключениях читайте в [документации Kubernetes](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/).
-
-### Метки узлов {#node-labels}
-
-_Метки узлов_ — механизм группировки узлов в Managed Service for Kubernetes. Существуют два вида меток узлов:
-
-* [Облачные метки](../../resource-manager/concepts/labels.md) — используются для логического разделения и маркировки ресурсов. Например, с помощью облачных меток можно [следить за расходами](../../billing/operations/get-folder-report.md#format) на различные группы узлов. Обозначаются в CLI как `template-labels` и в Terraform — как `labels`.
-
-  Облачные метки узлов составляются по следующим правилам:
-
-   Параметры ключа метки:
-   
-     * Может содержать строчные буквы латинского алфавита, цифры и символы `-_./\@`.
-     * Первый символ — буква.
-     * Максимальная длина — 63 символа.
-   
-   Параметры значения метки:
-   
-     * Может содержать строчные буквы латинского алфавита, цифры и символы `-_./\@`.
-     * Максимальная длина — 63 символа.
-
-  Об управлении облачными метками читайте в разделе [Изменение группы узлов](../operations/node-group/node-group-update.md#manage-label).
-
-* [Kubernetes-метки](https://kubernetes.io/ru/docs/concepts/overview/working-with-objects/labels/) — используются для группировки объектов Kubernetes и [распределения подов по узлам кластера](https://kubernetes.io/docs/tasks/configure-pod-container/assign-pods-nodes). Обозначаются в CLI как `node-labels` и в Terraform — как `node_labels`.
-
-  При назначении Kubernetes-меток указывайте характеристики узлов, по которым вы будете группировать объекты. Примеры Kubernetes-меток приведены в [документации Kubernetes](https://kubernetes.io/ru/docs/concepts/overview/working-with-objects/labels/#причины-использования).
-
-  Набор Kubernetes-меток `ключ: значение` может быть определен для каждого объекта. Для него все ключи должны быть уникальными.
-
-  Ключи Kubernetes-меток узлов могут состоять из двух частей: префикса и имени, которые разделены знаком `/`.
-  
-  Префикс — необязательная часть ключа. Требования к префиксу:
-  * Должен быть поддоменом DNS — серия DNS-меток, разделенных точками `.`.
-  * Длина — до 253 символов.
-  * За последним символом — `/`.
-  
-  Имя — обязательная часть ключа. Требования к имени:
-  * Длина — до 63 символов.
-  * Может содержать строчные буквы латинского алфавита, цифры и символы `-_.`.
-  * Первый и последний символы — буква или цифра.
-  
-  Для значения действуют те же правила, что и для имени.
-  
-  Пример метки: `app.kubernetes.io/name: mysql`, где `app.kubernetes.io/` — префикс, `name` — имя, `mysql` — значение.
-
-  Для управления Kubernetes-метками доступны [API Managed Service for Kubernetes](../managed-kubernetes/api-ref/index.md) и [API Kubernetes](https://kubernetes.io/ru/docs/concepts/overview/kubernetes-api). Их особенности:
-
-  * Kubernetes-метки, добавленные через API Kubernetes, могут быть потеряны, так как во время [обновления или изменения групп узлов](../operations/node-group/node-group-update.md) часть узлов пересоздается с другим именем, а часть старых — удаляется.
-  * Если Kubernetes-метки созданы через API Managed Service for Kubernetes, их не получится удалить через API Kubernetes. Иначе метки будут восстановлены после удаления.
-
-  {% note warning %}
-
-  Чтобы избежать потери меток, используйте API Managed Service for Kubernetes.
-
-  {% endnote %}
-
-  О добавлении и удалении Kubernetes-меток читайте в разделе [Управление Kubernetes-метками узлов](../operations/node-group/node-label-management.md). Если добавить или удалить метку, группа узлов не пересоздается.
-
-Оба вида меток могут использоваться одновременно, например, при [создании группы узлов](../operations/node-group/node-group-create.md) через CLI или Terraform.
 
 ### Подключение к узлам группы {#node-connect-ssh}
 

@@ -33,7 +33,7 @@
   1. Чтобы перейти к настройкам панели разработчика, нажмите ![image](../_assets/console-icons/gear.svg) **Настройки** (**Settings**).
   1. В разделе ![image](../_assets/console-icons/gear.svg) **Предпочтения** (**Preferences**) на панели **Сеть** (**Network**) выберите **Разрешить создание HAR с конфиденциальными данными** (**Allow to generate HAR with sensitive data**) и закройте окно настроек.
   1. Обновите страницу или повторите действия, которые приводят к ошибке.
-  1. Нажмите ![image](../_assets/support/chromium-export-har.png =30x30).
+  1. Нажмите ![image](../_assets/support/yb-export-har.svg).
   1. В появившемся списке выберите **Экспортировать HAR (с конфиденциальными данными)...** (**Export HAR (with sensitive data)...**) и сохраните HAR-файл.
   1. Приложите HAR-файл к сообщению в [техническую поддержку](https://center.yandex.cloud/support).
 
@@ -61,15 +61,21 @@
 
 - Microsoft Edge {#edge}
 
+  {% note info %}
+  
+  Инструкция актуальна для Microsoft Edge версии 153 и выше.
+  
+  {% endnote %}
+  
   1. На странице с ошибкой нажмите сочетание клавиш **Ctrl** + **Shift** + **I** (**⌥** + **⌘** + **I** для macOS) или откройте меню ![image](../_assets/horizontal-ellipsis.svg) → **Другие инструменты** (**More tools**) → **Средства разработчика** (**Developer tools**).
-  1. Перейдите на вкладку **Сеть** (**Network**).
-  1. Убедитесь, что запись сетевого журнала включена: в левом верхнем углу кнопка красная ![image](../_assets/support/edge-log-record.png =20x20). Если кнопка черная, нажмите ее.
-  1. Включите опцию **Сохранить журнал** (**Preserve log**).
+  1. Перейдите на вкладку ![image](../_assets/support/edge-network-icon.png =20x20) **Сеть** (**Network**).
+  1. Убедитесь, что запись сетевого журнала включена: кнопка ![image](../_assets/support/edge-log-record.png =20x20) в левом верхнем углу красная. Если кнопка черная, нажмите ее.
+  1. Включите опцию **Сохранять журнал** (**Keep log**).
   1. Чтобы в HAR-файле оказались только записи, касающиеся ошибки, очистите журнал: нажмите ![image](../_assets/support/edge-log-clear.png =20x20) справа от кнопки записи сетевого журнала.
-  1. Чтобы перейти к настройкам панели разработчика, нажмите ![image](../_assets/console-icons/ellipsis.svg) и выберите ![image](../_assets/console-icons/gear.svg) **Настройки** (**Settings**).
-  1. В разделе ![image](../_assets/console-icons/gear.svg) **Предпочтения** (**Preferences**) на панели **Сеть** (**Network**) выберите **Разрешить создание HAR с конфиденциальными данными** (**Allow to generate HAR with sensitive data**) и закройте окно настроек.
+  1. Чтобы перейти к настройкам панели разработчика, в верхней строке нажмите ![image](../_assets/console-icons/gear.svg) **Параметры** (**Settings**).
+  1. В разделе ![image](../_assets/console-icons/gear.svg) **Настройки** (**Preferences**) в блоке **Сеть** (**Network**) выберите **Разрешить создавать HAR с конфиденциальными данными** (**Allow to generate HAR with sensitive data**) и закройте окно настроек.
   1. Обновите страницу или повторите действия, которые приводят к ошибке.
-  1. На верхней панели нажмите кнопку ![image](../_assets/support/chromium-export-har.png =30x30).
+  1. На верхней панели нажмите ![image](../_assets/support/yb-export-har.svg).
   1. В появившемся списке выберите **Экспортировать HAR (с конфиденциальными данными)...** (**Export HAR (with sensitive data)...**) и сохраните HAR-файл.
   1. Приложите HAR-файл к сообщению в [техническую поддержку](https://center.yandex.cloud/support).
 

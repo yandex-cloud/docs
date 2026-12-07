@@ -89,3 +89,9 @@ alternate:
 Для сбора статистики используется [утилита analyzedb]({{ gp.docs.broadcom }}/7/greenplum-database/utility_guide-ref-analyzedb.html). Она выполняет команду `ANALYZE` для всех [AO-таблиц](./tables.md), которые изменились с момента последнего сбора статистики этой утилитой, а также для всех без исключения heap-таблиц.
 
 Длительность сбора статистики из каждой базы данных ограничена таймаутом, который задается в настройках при [создании](../operations/cluster-create.md) или [изменении кластера](../operations/update.md). Общая длительность сбора статистики не ограничена.
+
+## Мораторий на обслуживание {#freeze-maintenances}
+
+{% include [freeze general info](../../_includes/mdb/freeze-info.md) %}
+
+О том, как настроить мораторий на обслуживание, читайте в [инструкции](../operations/cluster-maintenance.md#manage-maintenance-freeze).

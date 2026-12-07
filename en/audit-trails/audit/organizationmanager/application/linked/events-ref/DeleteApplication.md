@@ -94,11 +94,17 @@ alternate:
   "details": {
     "applicationId": "string",
     "applicationName": "string",
+    // Includes only one of the fields `description`
     "description": "string",
+    // end of the list of possible fields
     "status": "string",
+    // Includes only one of the fields `link`
     "link": "string",
+    // end of the list of possible fields
     "labels": "object",
+    // Includes only one of the fields `visibleForUsers`
     "visibleForUsers": "boolean"
+    // end of the list of possible fields
   },
   "requestParameters": "object",
   "response": "object"
@@ -271,14 +277,20 @@ A list of messages that carry the error details. ||
 ||Field | Description ||
 || applicationId | **string** ||
 || applicationName | **string** ||
-|| description | **string** ||
+|| description | **string**
+
+Includes only one of the fields `description`. ||
 || status | **enum** (Status)
 
 - `CREATING`
 - `ACTIVE`
 - `SUSPENDED`
 - `DELETING` ||
-|| link | **string** ||
+|| link | **string**
+
+Includes only one of the fields `link`. ||
 || labels | **object** (map<**string**, **string**>) ||
-|| visibleForUsers | **boolean** ||
+|| visibleForUsers | **boolean**
+
+Includes only one of the fields `visibleForUsers`. ||
 |#

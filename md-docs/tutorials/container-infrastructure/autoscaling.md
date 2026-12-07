@@ -41,7 +41,7 @@ Managed Service for Kubernetes поддерживает несколько ви�
      * `k8s.clusters.agent` — для управления кластером Kubernetes.
      * `load-balancer.admin` — для управления [сетевым балансировщиком нагрузки](../../network-load-balancer/index.md).
    * Сервисный аккаунт `sa-k8s-nodes` для управления группой узлов:
-     * `container-registry.images.puller` — для загрузки образов из [Yandex Container Registry](../../container-registry/index.md).
+     * `cloud-registry.artifacts.puller` — для загрузки образов из [Yandex Cloud Registry](../../cloud-registry/index.md).
 1. [Создайте сеть](../../vpc/quickstart.md) с именем `k8s-network` для размещения кластера. При создании сети выберите опцию **Создать подсети**.
 
 1. [Создайте группы безопасности](../../managed-kubernetes/operations/connect/security-groups.md) для кластера Managed Service for Kubernetes и входящих в него групп узлов.
@@ -66,7 +66,7 @@ Managed Service for Kubernetes поддерживает несколько ви�
    * **Облачная сеть** — `k8s-network`.
    * **Группы безопасности** — выберите созданные ранее группы безопасности, которые содержат правила для служебного трафика и для доступа к API Kubernetes.
    * **Сilium CNI** — `Включено`.
-1. [Создайте две группы узлов](../../managed-kubernetes/operations/node-group/node-group-create.md) в зонах доступности `ru-central1-a` и `ru-central1-b` со следующими настройками:
+1. [Создайте две группы узлов](../../managed-kubernetes/operations/node-group/node-group-create.md) в двух разных зонах доступности со следующими настройками:
    * В блоке **Масштабирование**:
      * **Тип** — `Автоматический`.
      * **Минимальное кол-во узлов** — `1`.
@@ -75,13 +75,14 @@ Managed Service for Kubernetes поддерживает несколько ви�
    * В блоке **Сетевые настройки**:
      * **Публичный адрес** — `Автоматически`.
      * **Группы безопасности** — выберите созданные ранее группы безопасности, которые содержат правила для служебного трафика, для подключения к сервисам из интернета и для подключения к узлам по SSH.
-     * **Расположение** — `ru-central1-a` или `ru-central1-b`.
+     * **Расположение** — разные зоны доступности для двух групп узлов.
 
 1. [Установите kubectl](https://kubernetes.io/ru/docs/tasks/tools/install-kubectl) и [настройте его на работу с созданным кластером](../../managed-kubernetes/operations/connect/index.md#kubectl-connect).
 
 ## Масштабирование от утилизации CPU {#cpu-autoscaling}
 
 Из этого раздела вы узнаете, как настроить автоматическое масштабирование кластера в зависимости от нагрузки на CPU.
+
 1. Создайте файл `k8s-autoscale-CPU.yaml`, который содержит настройки тестового приложения, балансировщика нагрузки и [Horizontal Pod Autoscaler](../../managed-kubernetes/concepts/autoscale.md#hpa):
 
    {% cut "k8s-autoscale-CPU.yaml" %}
@@ -176,11 +177,12 @@ Managed Service for Kubernetes поддерживает несколько ви�
 
     {% note info %}
     
-    Если ресурс недоступен по указанному URL, то [убедитесь](../../managed-kubernetes/operations/connect/security-groups.md), что группы безопасности для кластера Managed Service for Kubernetes и его групп узлов настроены корректно. Если отсутствует какое-либо из правил — [добавьте его](../../vpc/operations/security-group-add-rule.md).
+    Если ресурс недоступен по указанному URL, сверьте группы безопасности кластера Managed Service for Kubernetes и его групп узлов со [списком необходимых правил](../../managed-kubernetes/operations/connect/security-groups.md). Отсутствующие правила [добавьте](../../vpc/operations/security-group-add-rule.md).
     
     {% endnote %}
 
    В течение нескольких минут Horizontal Pod Autoscaler увеличит количество подов на узлах из-за роста потребления CPU. Когда текущих ресурсов кластера будет недостаточно, чтобы удовлетворить значение `requests`, Cluster Autoscaler увеличит количество узлов в группах.
+
 1. Завершите процесс имитации рабочей нагрузки. В течение нескольких минут количество узлов и подов вернется к начальному состоянию.
 
 ## Масштабирование от количества запросов к приложению {#rps-autoscaling}
@@ -235,8 +237,23 @@ Managed Service for Kubernetes поддерживает несколько ви�
    ```bash
    helm upgrade \
      --install prometheus prometheus-community/prometheus \
+     --version 15.14.0 \
      --values values-prom.yaml
    ```
+
+   {% note warning %}
+
+   Файл `values-prom.yaml` из репозитория-примера совместим с версией `prometheus` не выше `15.14.0`. Если у вас установлена более поздняя версия, удалите релиз и установите `15.14.0`:
+
+   ```bash
+   helm uninstall prometheus
+   helm upgrade \
+     --install prometheus prometheus-community/prometheus \
+     --version 15.14.0 \
+     --values values-prom.yaml
+   ```
+
+   {% endnote %}
 
 1. Установите [Prometheus-адаптер](https://github.com/kubernetes-sigs/prometheus-adapter), с помощью которого средства автоматического масштабирования будут получать метрики из Prometheus:
 
@@ -248,11 +265,22 @@ Managed Service for Kubernetes поддерживает несколько ви�
 
 1. Создайте тестовое приложение, правило Ingress и [Horizontal Pod Autoscaler](../../managed-kubernetes/concepts/autoscale.md#hpa):
 
+   {% note warning %}
+
+   В манифесте `k8s_autoscale-RPS.yaml` используется версия API `autoscaling/v2beta2`, удаленная в Kubernetes 1.26 и выше. Если кластер использует Kubernetes 1.26 или более позднюю версию, перед применением манифеста замените версию API на `autoscaling/v2`:
+
+   ```bash
+   sed -i.bak 's#autoscaling/v2beta2#autoscaling/v2#' k8s_autoscale-RPS.yaml
+   ```
+
+   {% endnote %}
+
    ```bash
    kubectl apply -f k8s_autoscale-RPS.yaml
    ```
 
    После создания объектов в Prometheus появится новая метрика `nginx_ingress_controller_requests_per_second`. Prometheus начнет считать эту метрику только после прохождения трафика через Ingress-контроллер.
+
 1. Выполните несколько тестовых запросов к Ingress-контроллеру:
 
    ```bash
@@ -263,7 +291,7 @@ Managed Service for Kubernetes поддерживает несколько ви�
 
     {% note info %}
     
-    Если ресурс недоступен по указанному URL, то [убедитесь](../../managed-kubernetes/operations/connect/security-groups.md), что группы безопасности для кластера Managed Service for Kubernetes и его групп узлов настроены корректно. Если отсутствует какое-либо из правил — [добавьте его](../../vpc/operations/security-group-add-rule.md).
+    Если ресурс недоступен по указанному URL, сверьте группы безопасности кластера Managed Service for Kubernetes и его групп узлов со [списком необходимых правил](../../managed-kubernetes/operations/connect/security-groups.md). Отсутствующие правила [добавьте](../../vpc/operations/security-group-add-rule.md).
     
     {% endnote %}
 
@@ -298,11 +326,12 @@ Managed Service for Kubernetes поддерживает несколько ви�
 
     {% note info %}
     
-    Если ресурс недоступен по указанному URL, то [убедитесь](../../managed-kubernetes/operations/connect/security-groups.md), что группы безопасности для кластера Managed Service for Kubernetes и его групп узлов настроены корректно. Если отсутствует какое-либо из правил — [добавьте его](../../vpc/operations/security-group-add-rule.md).
+    Если ресурс недоступен по указанному URL, сверьте группы безопасности кластера Managed Service for Kubernetes и его групп узлов со [списком необходимых правил](../../managed-kubernetes/operations/connect/security-groups.md). Отсутствующие правила [добавьте](../../vpc/operations/security-group-add-rule.md).
     
     {% endnote %}
 
-   В течение нескольких минут Horizontal Pod Autoscaler увеличит количество подов на узлах из-за роста количества запросов к приложению. Когда текущих ресурсов кластера будет недостаточно, чтобы удовлетворить значение `requests`, Cluster Autoscaler увеличит количество узлов в группах.
+   В течение нескольких минут Horizontal Pod Autoscaler увеличит количество подов на узлах из-за роста количества запросов к приложению. Когда текущих ресурсов кластера будет недостаточно для удовлетворения `requests`, Cluster Autoscaler увеличит количество узлов в группах.
+
 1. Завершите процесс имитации рабочей нагрузки. В течение нескольких минут количество узлов и подов вернется к начальному состоянию.
 
 ## Удалите созданные ресурсы {#clear-out}

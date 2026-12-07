@@ -35,21 +35,7 @@ alternate:
 
 {% endnote %}
 
-### Метки кластера {#cluster-labels}
-
-Для разделения кластеров {{ k8s }} по логическим группам используйте [облачные метки](../../resource-manager/concepts/labels.md).
-
-Облачные метки для кластеров {{ k8s }} составляются по следующим правилам:
-
-  {% include [cloud-labels-restrictions-cluster](../../_includes/managed-kubernetes/cloud-labels-restrictions-cluster.md) %}
-
-Об управлении облачными метками читайте в разделе [Изменение кластера](../operations/kubernetes-cluster/kubernetes-cluster-update.md#manage-label).
-
-{% note info %}
-
-Кластеру нельзя назначить [{{ k8s }}-метки]({{ k8s-docs }}/concepts/overview/working-with-objects/labels/).
-
-{% endnote %}
+О назначении меток и управлении ими читайте в разделе [Метки кластера](./labels.md#cloud-labels-cluster).
 
 ## Мастер {#master}
 
@@ -134,14 +120,14 @@ _Группа узлов_ объединяет вычислительные ре
 Для облачной группы узлов вы можете задать следующие параметры:
 * Имя и описание.
 * [Версия {{ k8s }}](./k8s-supported-versions.md)
-* [Облачные метки группы узлов](../../resource-manager/concepts/labels.md)
+* [Облачные метки группы узлов](./labels.md#cloud-labels-node)
 * [Параметры масштабирования](./node-group/cluster-autoscaler.md)
 * [Политика развертывания](./node-group/deploy-policy.md)
 * [Пулы резервов виртуальных машин](./node-group/reserved-pools.md)
 * [Переменные в шаблоне узла](./node-group/variables-in-the-template.md)
 * [{#T}](#config)
 * [{#T}](#taints-tolerations)
-* [{#T}](#node-labels)
+* [{#T}](./labels.md#k8s-labels)
 
 Для {{ managed-k8s-name }} в качестве среды запуска контейнеров доступна только платформа [containerd](https://containerd.io/).
 
@@ -175,6 +161,8 @@ _Группа узлов_ объединяет вычислительные ре
   Подробнее о параметрах ядра в [документации {{ k8s }}](https://kubernetes.io/docs/tasks/administer-cluster/sysctl-cluster/).
 
 В одном кластере {{ k8s }} можно создавать группы с разными конфигурациями и размещать их в разных зонах доступности.
+
+Об облачных метках группы узлов и ее ВМ, а также о метках {{ k8s }} читайте в разделе [{#T}](./labels.md).
 
 ### Политики taints и tolerations {#taints-tolerations}
 
@@ -247,41 +235,6 @@ Tolerations бывают двух типов:
 {% endnote %}
 
 Подробнее о taint-политиках и исключениях читайте в [документации {{ k8s }}](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/).
-
-### Метки узлов {#node-labels}
-
-_Метки узлов_ — механизм группировки узлов в {{ managed-k8s-name }}. Существуют два вида меток узлов:
-
-* [Облачные метки](../../resource-manager/concepts/labels.md) — используются для логического разделения и маркировки ресурсов. Например, с помощью облачных меток можно [следить за расходами](../../billing/operations/get-folder-report.md#format) на различные группы узлов. Обозначаются в CLI как `template-labels` и в {{ TF }} — как `labels`.
-
-  Облачные метки узлов составляются по следующим правилам:
-
-   {% include [cloud-labels-restrictions-nodes](../../_includes/managed-kubernetes/cloud-labels-restrictions-nodes.md) %}
-
-  Об управлении облачными метками читайте в разделе [Изменение группы узлов](../operations/node-group/node-group-update.md#manage-label).
-
-* [{{ k8s }}-метки]({{ k8s-docs }}/concepts/overview/working-with-objects/labels/) — используются для группировки объектов {{ k8s }} и [распределения подов по узлам кластера](https://kubernetes.io/docs/tasks/configure-pod-container/assign-pods-nodes). Обозначаются в CLI как `node-labels` и в {{ TF }} — как `node_labels`.
-
-  При назначении {{ k8s }}-меток указывайте характеристики узлов, по которым вы будете группировать объекты. Примеры {{ k8s }}-меток приведены в [документации {{ k8s }}]({{ k8s-docs }}/concepts/overview/working-with-objects/labels/#причины-использования).
-
-  Набор {{ k8s }}-меток `ключ: значение` может быть определен для каждого объекта. Для него все ключи должны быть уникальными.
-
-  {% include [k8s-labels-restrictions-nodes](../../_includes/managed-kubernetes/k8s-labels-restrictions-nodes.md) %}
-
-  Для управления {{ k8s }}-метками доступны [API {{ managed-k8s-name }}](../managed-kubernetes/api-ref/index.md) и [API {{ k8s }}]({{ k8s-docs }}/concepts/overview/kubernetes-api). Их особенности:
-
-  * {{ k8s }}-метки, добавленные через API {{ k8s }}, могут быть потеряны, так как во время [обновления или изменения групп узлов](../operations/node-group/node-group-update.md) часть узлов пересоздается с другим именем, а часть старых — удаляется.
-  * Если {{ k8s }}-метки созданы через API {{ managed-k8s-name }}, их не получится удалить через API {{ k8s }}. Иначе метки будут восстановлены после удаления.
-
-  {% note warning %}
-
-  Чтобы избежать потери меток, используйте API {{ managed-k8s-name }}.
-
-  {% endnote %}
-
-  О добавлении и удалении {{ k8s }}-меток читайте в разделе [{#T}](../operations/node-group/node-label-management.md). Если добавить или удалить метку, группа узлов не пересоздается.
-
-Оба вида меток могут использоваться одновременно, например, при [создании группы узлов](../operations/node-group/node-group-create.md) через CLI или {{ TF }}.
 
 ### Подключение к узлам группы {#node-connect-ssh}
 

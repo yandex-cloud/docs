@@ -564,13 +564,11 @@ items:
         href: ../cli/cli-ref/serverless/cli-ref/function/index.md
       - name: Triggers
         href: ../cli/cli-ref/serverless/cli-ref/trigger/index.md
-      - name: MDB Proxy
-        href: ../cli/cli-ref/serverless/cli-ref/mdbproxy/index.md
       - name: Network
         href: ../cli/cli-ref/serverless/cli-ref/network/index.md
   - name: '{{ TF }} reference'
     href: tf-ref.md
-  - name: API Functions reference
+  - name: Functions API reference
     items:
       - name: API authentication
         href: api-ref/functions/authentication.md
@@ -792,6 +790,74 @@ items:
                 href: triggers/api-ref/Trigger/resume.md
               - name: ListOperations
                 href: triggers/api-ref/Trigger/listOperations.md
+  - name: Triggers v2 API reference
+    items:
+      - name: API authentication
+        href: api-ref/triggers/authentication.md
+      - name: gRPC
+        items:
+          - name: Overview
+            href: triggers/api-ref/v2/grpc/index.md
+          - name: Operation
+            items:
+              - name: Overview
+                href: triggers/api-ref/v2/grpc/Operation/index.md
+              - name: Get
+                href: triggers/api-ref/v2/grpc/Operation/get.md
+              - name: Cancel
+                href: triggers/api-ref/v2/grpc/Operation/cancel.md
+          - name: Trigger
+            items:
+              - name: Overview
+                href: triggers/api-ref/v2/grpc/Trigger/index.md
+              - name: Get
+                href: triggers/api-ref/v2/grpc/Trigger/get.md
+              - name: List
+                href: triggers/api-ref/v2/grpc/Trigger/list.md
+              - name: Create
+                href: triggers/api-ref/v2/grpc/Trigger/create.md
+              - name: Update
+                href: triggers/api-ref/v2/grpc/Trigger/update.md
+              - name: Delete
+                href: triggers/api-ref/v2/grpc/Trigger/delete.md
+              - name: Pause
+                href: triggers/api-ref/v2/grpc/Trigger/pause.md
+              - name: Resume
+                href: triggers/api-ref/v2/grpc/Trigger/resume.md
+              - name: ListOperations
+                href: triggers/api-ref/v2/grpc/Trigger/listOperations.md
+      - name: REST
+        items:
+          - name: Overview
+            href: triggers/api-ref/v2/index.md
+          - name: Operation
+            items:
+              - name: Overview
+                href: triggers/api-ref/v2/Operation/index.md
+              - name: Get
+                href: triggers/api-ref/v2/Operation/get.md
+              - name: Cancel
+                href: triggers/api-ref/v2/Operation/cancel.md
+          - name: Trigger
+            items:
+              - name: Overview
+                href: triggers/api-ref/v2/Trigger/index.md
+              - name: Get
+                href: triggers/api-ref/v2/Trigger/get.md
+              - name: List
+                href: triggers/api-ref/v2/Trigger/list.md
+              - name: Create
+                href: triggers/api-ref/v2/Trigger/create.md
+              - name: Update
+                href: triggers/api-ref/v2/Trigger/update.md
+              - name: Delete
+                href: triggers/api-ref/v2/Trigger/delete.md
+              - name: Pause
+                href: triggers/api-ref/v2/Trigger/pause.md
+              - name: Resume
+                href: triggers/api-ref/v2/Trigger/resume.md
+              - name: ListOperations
+                href: triggers/api-ref/v2/Trigger/listOperations.md
   - name: '{{ monitoring-name }} metrics'
     href: metrics.md
   - name: '{{ at-name }} events'

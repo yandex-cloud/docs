@@ -41,12 +41,12 @@
 
 1. Установите {{ k8s-vpa }} из [репозитория](https://github.com/kubernetes/autoscaler/tree/master/vertical-pod-autoscaler):
 
-     ```bash
-     cd /tmp && \
-       git clone https://github.com/kubernetes/autoscaler.git && \
-       cd autoscaler/vertical-pod-autoscaler/hack && \
-       ./vpa-up.sh
-     ```
+   ```bash
+   cd /tmp && \
+     git clone https://github.com/kubernetes/autoscaler.git && \
+     cd autoscaler/vertical-pod-autoscaler/hack && \
+     ./vpa-up.sh
+   ```
 
 ## Создайте {{ k8s-vpa }} и тестовое приложение {#create-vpa-workload}
 
@@ -149,8 +149,9 @@
 
 ## Проверьте работу {{ k8s-vpa }} {#test-vpa}
 
-Для проверки работы {{ k8s-vpa }} будет создана имитация рабочей нагрузки на приложение `nginx`.
-1. Изучите рекомендации, которые предоставляет {{ k8s-vpa }} до создания нагрузки:
+Чтобы проверить работу {{ k8s-vpa }}, создайте имитацию рабочей нагрузки на приложение `nginx`.
+
+1. До создания нагрузки изучите рекомендации {{ k8s-vpa }}:
 
    ```bash
    kubectl describe vpa nginx
@@ -190,13 +191,21 @@
 
 1. Убедитесь, что {{ k8s-vpa }} управляет ресурсами подов приложения `nginx`:
 
-   ```bash
-   kubectl get pod <имя_пода_nginx> --output yaml
-   ```
+   1. {{ k8s-vpa }} в режиме `Recreate` пересоздает под. Получите актуальное имя пода:
+
+      ```bash
+      kubectl get pods | grep nginx
+      ```
+
+   1. Проверьте ресурсы пода:
+
+      ```bash
+      kubectl get pod <имя_пода_nginx> --output yaml
+      ```
 
    Результат:
 
-   ```bash
+   ```text
    apiVersion: v1
    kind: Pod
    metadata:
@@ -232,15 +241,15 @@
 
    {% endnote %}
 
-    {% include [Настройка групп безопасности при недоступности ресурса](../../_includes/managed-kubernetes/security-groups/check-sg-if-url-unavailable-lvl3.md) %}
+   {% include [Настройка групп безопасности при недоступности ресурса](../../_includes/managed-kubernetes/security-groups/check-sg-if-url-unavailable-lvl3.md) %}
 
-1. Через несколько минут изучите рекомендации, которые предоставляет {{ k8s-vpa }} после создания нагрузки:
+1. Через несколько минут изучите рекомендации {{ k8s-vpa }} после создания нагрузки:
 
    ```bash
    kubectl describe vpa nginx
    ```
 
-   {{ k8s-vpa }} выделил дополнительные ресурсы подам при повышении нагрузки. Обратите внимание на повышение значений `Cpu` в метриках `Status.Recommendation.Container Recommendations`:
+   {{ k8s-vpa }} выделил подам дополнительные ресурсы из-за возросшей нагрузки. Обратите внимание на повышение значений `Cpu` в метриках `Status.Recommendation.Container Recommendations`:
 
    ```yaml
    Name:         nginx
@@ -251,7 +260,7 @@
    Kind:         VerticalPodAutoscaler
    ...
    Status:
-    Conditions:
+     Conditions:
        Last Transition Time:  2022-03-18T08:02:04Z
        Status:                True
        Type:                  RecommendationProvided

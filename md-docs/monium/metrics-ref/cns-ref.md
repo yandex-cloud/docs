@@ -54,12 +54,15 @@
 
 || `sms_channel.notifications.count`
 `IGAUGE`, штуки | Количество [SMS](../../notifications/concepts/sms.md), отправленных за 1 минуту.
-Метка `sender_id` — идентификатор канала.||
+Метки:
+* `sender_id` — идентификатор канала.
+* `sms_channel` — категория трафика SMS-сообщения.||
 
 || `sms_channel.notifications.errors.count`
 `IGAUGE`, штуки | Количество ошибок отправки SMS за 1 минуту.
 Метки:
 * `sender_id` — идентификатор канала.
+* `sms_channel` — категория трафика SMS-сообщения.
 * `error` — расшифровка статуса `client_error` при отправке сообщения.||
 
 || `webpush_channel.notifications.count`

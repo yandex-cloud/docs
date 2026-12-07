@@ -1,3 +1,3 @@
 Роль `serverless.containers.invoker` позволяет вызывать контейнеры.
 
-Эта роль недоступна. Используйте роль `serverless-containers.containerInvoker`.
+Роль `serverless.containers.invoker` устарела и больше не используется. Используйте роль `serverless-containers.containerInvoker`.

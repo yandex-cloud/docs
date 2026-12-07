@@ -49,8 +49,6 @@ items:
         href: lamp-and-lemp.md
       - name: SLA
         href: sla.md
-      - name: Бэкап
-        href: backup.md
       - name: Виртуализация
         href: virtualization.md
       - name: Виртуальная машина
@@ -157,4 +155,10 @@ items:
         href: sso.md
       - name: Протокол SSH
         href: ssh-keygen.md
+  - name: Отказоустойчивость
+    items:
+      - name: Бэкап
+        href: backup.md
+      - name: Правило резервного копирования 3-2-1
+        href: backup-3-2-1.md
 path: ru/glossary/toc.yaml

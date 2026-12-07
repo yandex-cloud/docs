@@ -130,8 +130,8 @@ alternate:
 
 
      * `--public-ip` — флаг, который указывается, если группе узлов {{ managed-k8s-name }} требуется [публичный IP-адрес](../../../vpc/concepts/address.md#public-addresses).
-     * `--template-labels` — [облачные метки](../../concepts/index.md#node-labels) группы узлов. Можно указать несколько меток через запятую.
-     * `--node-labels` — [{{ k8s }}-метки](../../concepts/index.md#node-labels) группы узлов.
+     * `--template-labels` — [облачные метки](../../concepts/labels.md#cloud-labels-node) ВМ группы узлов. Можно указать несколько меток через запятую.
+     * `--node-labels` — [{{ k8s }}-метки](../../concepts/labels.md#k8s-labels) группы узлов.
      * `--version` — версия {{ k8s }} на узлах группы {{ managed-k8s-name }}.
      * `--node-name` — шаблон имени узлов {{ managed-k8s-name }}. Для уникальности имени шаблон должен содержать хотя бы одну переменную:
 
@@ -265,8 +265,8 @@ alternate:
 
          {% include [public-ip](../../../_includes/managed-kubernetes/public-ip.md) %}
 
-       * `labels` — [облачные метки](../../concepts/index.md#node-labels) группы узлов. Можно указать несколько меток через запятую.
-       * `node_labels` — [{{ k8s }}-метки](../../concepts/index.md#node-labels) группы узлов.
+       * `labels` в блоке `instance_template` — [облачные метки](../../concepts/labels.md#cloud-labels-node) ВМ группы узлов. Метки самой группы узлов задаются в параметре `labels` вне блока `instance_template`.
+       * `node_labels` — [{{ k8s }}-метки](../../concepts/labels.md#k8s-labels) группы узлов.
        * `reserved_instance_pool_id` — [идентификатор](../../../compute/cli-ref/reserved-instance-pool/list.md) пула резервов ВМ. Подробнее читайте на странице [{#T}](./node-group-create-in-instance-pool.md).
        * `scale_policy` — настройки масштабирования.
 
@@ -396,8 +396,8 @@ alternate:
     {% include [note-software-accelerated-network](../../../_includes/managed-kubernetes/note-software-accelerated-network.md) %}
 
   * Среду запуска контейнеров [containerd](https://containerd.io/) в параметре `nodeTemplate.containerRuntimeSettings.type`.
-  * [Облачные метки](../../concepts/index.md#node-labels) группы узлов в параметре `nodeTemplate.labels`.
-  * [{{ k8s }}-метки](../../concepts/index.md#node-labels) группы узлов в параметре `nodeLabels`.
+  * [Облачные метки](../../concepts/labels.md#cloud-labels-node) ВМ группы узлов в параметре `nodeTemplate.labels`. Метки самой группы узлов задаются в параметре `labels`.
+  * [{{ k8s }}-метки](../../concepts/labels.md#k8s-labels) группы узлов в параметре `nodeLabels`.
   * Идентификатор [пула резервов виртуальных машин](../../../compute/concepts/reserved-pools.md) в параметре `nodeTemplate.reservedInstancePoolId`. Подробнее читайте на странице [{#T}](./node-group-create-in-instance-pool.md).
   * [Настройки масштабирования](../../concepts/autoscale.md#ca) в параметре `scalePolicy`.
   
@@ -506,9 +506,9 @@ alternate:
   * [Идентификатор группы безопасности](../../../vpc/operations/security-group-get-info.md), например `{{ security-group }}`.
   * [Идентификатор подсети](../../../vpc/operations/subnet-get-info.md), например `e9bj3s90g9hm********`.
   * Назначение узлам публичного и внутреннего IP-адресов — включено.
-* [{{ k8s }}-метка](../../concepts/index.md#node-labels) — `node-label1=node-value1`.
+* [{{ k8s }}-метка](../../concepts/labels.md#k8s-labels) — `node-label1=node-value1`.
 * [Taint-политика](../../concepts/index.md#taints-tolerations) {{ k8s }} — `taint1=taint-value1:NoSchedule`.
-* [Облачная метка](../../concepts/index.md#node-labels) — `template-label1=template-value1`.
+* [Облачная метка](../../concepts/labels.md#cloud-labels-node) — `template-label1=template-value1`.
 * Разрешение на использование [небезопасных параметров ядра](../../concepts/index.md#config) — включено. Добавлены параметры `kernel.msg*` и `net.core.somaxconn`.
 * ВМ, которая является единственным узлом группы, — [прерываемая](../../../compute/concepts/preemptible-vm.md).
 

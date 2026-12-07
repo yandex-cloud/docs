@@ -404,7 +404,8 @@
             "listMaxListpackSize": "string",
             "setMaxListpackEntries": "string",
             "setMaxListpackValue": "string",
-            "zsetMaxListpackValue": "string"
+            "zsetMaxListpackValue": "string",
+            "preferForkless": "boolean"
           },
           "userConfig": {
             "maxmemoryPolicy": "string",
@@ -446,7 +447,8 @@
             "listMaxListpackSize": "string",
             "setMaxListpackEntries": "string",
             "setMaxListpackValue": "string",
-            "zsetMaxListpackValue": "string"
+            "zsetMaxListpackValue": "string",
+            "preferForkless": "boolean"
           },
           "defaultConfig": {
             "maxmemoryPolicy": "string",
@@ -488,7 +490,8 @@
             "listMaxListpackSize": "string",
             "setMaxListpackEntries": "string",
             "setMaxListpackValue": "string",
-            "zsetMaxListpackValue": "string"
+            "zsetMaxListpackValue": "string",
+            "preferForkless": "boolean"
           }
         },
         "diskSizeAutoscaling": {
@@ -1219,6 +1222,7 @@ Acceptable values are 0 to 2048, inclusive. ||
 || zsetMaxListpackValue | **string** (int64)
 
 Acceptable values are 0 to 2048, inclusive. ||
+|| preferForkless | **boolean** ||
 |#
 
 ## ClientOutputBufferLimit {#yandex.cloud.mdb.redis.v1.config.RedisConfig.ClientOutputBufferLimit}

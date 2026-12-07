@@ -810,7 +810,7 @@ yc managed-kubernetes node-group list
 
 ## Управлять облачными метками группы узлов {#manage-label}
 
-Вы можете выполнять следующие действия с [облачными метками](../../concepts/index.md#node-labels) группы узлов Managed Service for Kubernetes:
+Вы можете выполнять следующие действия с [облачными метками](../../concepts/labels.md#cloud-labels-node) группы узлов Managed Service for Kubernetes и ее ВМ:
 * [Добавить](#add-label).
 * [Изменить](#update-label).
 * [Удалить](#remove-label).
@@ -826,7 +826,10 @@ yc managed-kubernetes node-group list
     1. Выберите кластер Managed Service for Kubernetes.
     1. Перейдите на вкладку **Управление кластером** и выберите раздел **Группы узлов**.
     1. В строке группы узлов нажмите значок ![ellipsis](../../../_assets/console-icons/ellipsis.svg) и выберите ![pencil](../../../_assets/console-icons/pencil.svg) **Редактировать**.
-    1. В поле **Метки** нажмите **Добавить метку**.
+    1. Чтобы добавить метку группы узлов, в поле **Метки** нажмите **Добавить метку**.
+
+       Чтобы добавить облачную метку ВМ выбранной группы узлов, в поле **Метки виртуальных машин** нажмите **Добавить метку**.
+
     1. Введите ключ и значение и нажмите **Enter**.
     1. Нажмите кнопку **Сохранить**.
 
@@ -839,6 +842,14 @@ yc managed-kubernetes node-group list
   ```bash
   yc managed-kubernetes node-group add-labels my-node-group --labels new_label=test_label
   ```
+
+  Чтобы добавить облачную метку ВМ группы узлов, укажите полный набор пользовательских меток ВМ, включая новую:
+
+  ```bash
+  yc managed-kubernetes node-group update my-node-group --template-labels new_label=test_label
+  ```
+
+  Параметр `--template-labels` заменяет весь набор пользовательских меток ВМ в шаблоне группы узлов. Если у ВМ уже заданы метки через этот параметр, перечислите их через запятую вместе с новой меткой.
 
   Результат:
 
@@ -854,7 +865,7 @@ yc managed-kubernetes node-group list
   1. Откройте актуальный конфигурационный файл Terraform с описанием группы узлов Managed Service for Kubernetes.
 
      О том, как создать такой файл, читайте в разделе [Создание группы узлов](node-group-create.md).
-  1. Добавьте в описание группы узлов Managed Service for Kubernetes параметр `labels`:
+  1. Добавьте в описание группы узлов Managed Service for Kubernetes метки в параметр `labels` для группы узлов или в `instance_template.labels` для ее ВМ:
 
      ```hcl
      resource "yandex_kubernetes_node_group" "<имя_группы_узлов>" {
@@ -862,6 +873,13 @@ yc managed-kubernetes node-group list
        ...
        labels = {
          "<облачная_метка>" = "<значение>"
+       }
+
+       instance_template {
+         ...
+         labels = {
+           "<облачная_метка>" = "<значение>"
+         }
        }
        ...
      }
@@ -944,13 +962,14 @@ yc managed-kubernetes node-group list
     1. Выберите кластер Managed Service for Kubernetes.
     1. Перейдите на вкладку **Управление кластером** и выберите раздел **Группы узлов**.
     1. В строке группы узлов нажмите значок ![ellipsis](../../../_assets/console-icons/ellipsis.svg) и выберите ![pencil](../../../_assets/console-icons/pencil.svg) **Редактировать**.
-    1. В поле **Метки** нажмите на крестик рядом с нужной меткой, чтобы удалить ее.
+    1. Чтобы удалить метку группы узлов, в поле **Метки** нажмите на крестик рядом с нужной меткой.
+
+       Чтобы удалить облачную метку ВМ выбранной группы узлов, в поле **Метки виртуальных машин** нажмите на крестик рядом с нужной меткой.
+
     1. Нажмите **Добавить метку** и введите новые ключ и/или значение метки.
     1. Нажмите **Enter**, а затем — **Сохранить**.
 
 - CLI {#cli}
-
-  Измените облачную метку группы узлов Managed Service for Kubernetes:
 
   {% note warning %}
   
@@ -958,8 +977,16 @@ yc managed-kubernetes node-group list
   
   {% endnote %}
 
+  Измените облачную метку группы узлов Managed Service for Kubernetes:
+
   ```bash
   yc managed-kubernetes node-group update my-node-group --labels test_label=my_ng_label
+  ```
+
+  Измените облачную метку ВМ выбранной группы узлов, указав полный набор пользовательских меток ВМ:
+
+  ```bash
+  yc managed-kubernetes node-group update my-node-group --template-labels test_label=my_ng_label
   ```
 
   Результат:
@@ -976,7 +1003,7 @@ yc managed-kubernetes node-group list
   1. Откройте актуальный конфигурационный файл Terraform с описанием группы узлов Managed Service for Kubernetes.
 
      О том, как создать такой файл, читайте в разделе [Создание группы узлов](node-group-create.md).
-  1. Измените в описании группы узлов Managed Service for Kubernetes значения параметра `labels`:
+  1. Измените в описании группы узлов Managed Service for Kubernetes значения параметра `labels` для группы узлов или `instance_template.labels` для ее ВМ:
 
      ```hcl
      resource "yandex_kubernetes_node_group" "<имя_группы_узлов>" {
@@ -985,6 +1012,13 @@ yc managed-kubernetes node-group list
        labels = {
          "<облачная_метка>" = "<значение>"
          ...
+       }
+
+       instance_template {
+         ...
+         labels = {
+           "<облачная_метка>" = "<значение>"
+         }
        }
        ...
      }
@@ -1065,7 +1099,10 @@ yc managed-kubernetes node-group list
     1. Выберите кластер Managed Service for Kubernetes.
     1. Перейдите на вкладку **Управление кластером** и выберите раздел **Группы узлов**.
     1. В строке группы узлов нажмите значок ![ellipsis](../../../_assets/console-icons/ellipsis.svg) и выберите ![pencil](../../../_assets/console-icons/pencil.svg) **Редактировать**.
-    1. В поле **Метки** нажмите на крестик рядом с нужной меткой.
+    1. Чтобы удалить метку группы узлов, в поле **Метки** нажмите на крестик рядом с нужной меткой.
+
+       Чтобы удалить облачную метку ВМ выбранной группы узлов, в поле **Метки виртуальных машин** нажмите на крестик рядом с нужной меткой.
+
     1. Нажмите кнопку **Сохранить**.
 
 - CLI {#cli}
@@ -1074,6 +1111,12 @@ yc managed-kubernetes node-group list
 
   ```bash
   yc managed-kubernetes node-group remove-labels my-node-group --labels test_label
+  ```
+
+  Чтобы удалить облачную метку ВМ группы узлов, передайте в параметре `--template-labels` все пользовательские метки ВМ, которые нужно сохранить. Чтобы удалить все пользовательские метки ВМ из шаблона группы узлов, передайте пустое значение:
+
+  ```bash
+  yc managed-kubernetes node-group update my-node-group --template-labels ""
   ```
 
   Результат:
@@ -1090,7 +1133,7 @@ yc managed-kubernetes node-group list
   1. Откройте актуальный конфигурационный файл Terraform с описанием группы узлов Managed Service for Kubernetes.
 
      О том, как создать такой файл, читайте в разделе [Создание группы узлов](node-group-create.md).
-  1. Удалите из описания группы узлов Managed Service for Kubernetes ненужные облачные метки в блоке `labels`.
+  1. Удалите из описания группы узлов Managed Service for Kubernetes ненужные облачные метки в блоке `labels` для группы узлов или `instance_template.labels` для ее ВМ.
   1. Проверьте корректность конфигурационных файлов.
 
      1. В командной строке перейдите в каталог, в котором расположены актуальные конфигурационные файлы Terraform с планом инфраструктуры.

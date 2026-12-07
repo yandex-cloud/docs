@@ -8,7 +8,7 @@
 1. Введите имя и описание группы узлов {{ managed-k8s-name }}.
 1. В поле **{{ ui-key.yacloud.k8s.node-groups.create.field_node-version }}** выберите версию {{ k8s }} для узлов {{ managed-k8s-name }}.
 1. В поле **{{ ui-key.yacloud.k8s.node-groups.create.field_container-runtime }}** выберите `{{ ui-key.yacloud.k8s.node-groups.create.label_runtime-CONTAINERD }}`.
-1. В поле **{{ ui-key.yacloud.component.label-set.label_labels }}** добавьте [облачные метки узлов](../../managed-kubernetes/concepts/index.md#node-labels).
+1. В поле **{{ ui-key.yacloud.component.label-set.label_labels }}** добавьте [облачные метки группы узлов](../../managed-kubernetes/concepts/labels.md#cloud-labels-node).
 
 1. В блоке **{{ ui-key.yacloud.k8s.node-groups.create.section_scale }}** выберите его тип:
    * `{{ ui-key.yacloud.k8s.node-groups.create.value_scale-fixed }}` — чтобы количество узлов {{ managed-k8s-name }} в группе оставалось неизменным. Укажите количество узлов {{ managed-k8s-name }} в группе.
@@ -115,7 +115,7 @@
 1. В блоке **{{ ui-key.yacloud.k8s.node-groups.create.section_additional }}**:
    * Чтобы иметь возможность изменять [небезопасные параметры ядра](../../managed-kubernetes/concepts/index.md#node-group) на узлах группы {{ managed-k8s-name }}, используйте кнопку **{{ ui-key.yacloud.k8s.node-groups.create.button_add-sysctl }}**. Для ввода имени каждого параметра ядра создайте отдельное поле.
    * Чтобы задать [taint-политики узлов {{ managed-k8s-name }}](../../managed-kubernetes/concepts/index.md#taints-tolerations), используйте кнопку **{{ ui-key.yacloud.k8s.node-groups.create.button_add-node-taint }}**. Укажите ключ, значение и эффект каждой taint-политики в отдельном наборе полей.
-   * Чтобы задать [{{ k8s }}-метки](../../managed-kubernetes/concepts/index.md#node-labels) узлов группы, используйте кнопку **{{ ui-key.yacloud.k8s.node-groups.create.button_add-node-label }}**. Укажите ключ и значение каждой {{ k8s }}-метки в отдельном наборе полей.
+   * Чтобы задать [{{ k8s }}-метки](../../managed-kubernetes/concepts/labels.md#k8s-labels) узлов группы, используйте кнопку **{{ ui-key.yacloud.k8s.node-groups.create.button_add-node-label }}**. Укажите ключ и значение каждой {{ k8s }}-метки в отдельном наборе полей.
 
 1. (Опционально) Раскройте блок **{{ ui-key.yacloud.common.metadata }}** и добавьте метаданные для узлов.
 

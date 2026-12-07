@@ -161,7 +161,7 @@ apiPlayground:
           awsSecretKey:
             description: |-
               **string**
-              Required field. AWS secret key.
+              AWS secret key.
             type: string
           awsEndpoint:
             description: |-
@@ -177,7 +177,6 @@ apiPlayground:
             type: string
         required:
           - awsAccessKey
-          - awsSecretKey
           - awsEndpoint
           - awsRegion
       FileSystem:
@@ -316,13 +315,12 @@ apiPlayground:
           password:
             description: |-
               **string**
-              Required field. Password of the Postgresql user.
+              Password of the Postgresql user.
               The string length in characters must be 0-128.
             type: string
         required:
           - connectionUrl
           - userName
-          - password
       ConnectionManager:
         type: object
         properties:
@@ -1353,7 +1351,7 @@ Describes External S3 compatible file system.
 Required field. AWS access key. ||
 || awsSecretKey | **string**
 
-Required field. AWS secret key. ||
+AWS secret key. ||
 || awsEndpoint | **string**
 
 Required field. AWS endpoint.
@@ -1444,7 +1442,7 @@ Required field. Name of the Postgresql user.
 The maximum string length in characters is 63. Value must match the regular expression ` [a-zA-Z0-9_-]* `. ||
 || password | **string**
 
-Required field. Password of the Postgresql user.
+Password of the Postgresql user.
 
 The string length in characters must be 0-128. ||
 |#
@@ -1516,7 +1514,7 @@ Required field. Name of the Clickhouse user.
 The maximum string length in characters is 63. Value must match the regular expression ` [a-zA-Z0-9_-]* `. ||
 || password | **string**
 
-Required field. Password of the Clickhouse user.
+Password of the Clickhouse user.
 
 The string length in characters must be 0-128. ||
 |#
@@ -1605,7 +1603,7 @@ Required field. Name of the Oracle user.
 The maximum string length in characters is 63. Value must match the regular expression ` [a-zA-Z0-9_-]* `. ||
 || password | **string**
 
-Required field. Password of the Oracle user.
+Password of the Oracle user.
 
 The string length in characters must be 0-128. ||
 |#
@@ -1651,7 +1649,7 @@ Required field. Name of the SQLServer user.
 The maximum string length in characters is 63. Value must match the regular expression ` [a-zA-Z0-9_-]* `. ||
 || password | **string**
 
-Required field. Password of the SQLServer user.
+Password of the SQLServer user.
 
 The string length in characters must be 0-128. ||
 |#
@@ -1719,7 +1717,7 @@ Required field. Name of the MySQL user.
 The maximum string length in characters is 63. Value must match the regular expression ` [a-zA-Z0-9_-]* `. ||
 || password | **string**
 
-Required field. Password of the MySQL user.
+Password of the MySQL user.
 
 The string length in characters must be 0-128. ||
 |#
@@ -1786,7 +1784,7 @@ Required field. Name of the Greenplum/Cloudberry user.
 The maximum string length in characters is 63. Value must match the regular expression ` [a-zA-Z0-9_-]* `. ||
 || password | **string**
 
-Required field. Password of the Greenplum/Cloudberry user.
+Password of the Greenplum/Cloudberry user.
 
 The string length in characters must be 0-128. ||
 |#

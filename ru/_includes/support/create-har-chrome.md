@@ -6,6 +6,6 @@
 1. Чтобы перейти к настройкам панели разработчика, нажмите ![image](../../_assets/console-icons/gear.svg) **Настройки** (**Settings**).
 1. В разделе ![image](../../_assets/console-icons/gear.svg) **Предпочтения** (**Preferences**) на панели **Сеть** (**Network**) выберите **Разрешить создание HAR с конфиденциальными данными** (**Allow to generate HAR with sensitive data**) и закройте окно настроек.
 1. Обновите страницу или повторите действия, которые приводят к ошибке.
-1. Нажмите ![image](../../_assets/support/chromium-export-har.png =30x30).
+1. Нажмите ![image](../../_assets/support/yb-export-har.svg).
 1. В появившемся списке выберите **Экспортировать HAR (с конфиденциальными данными)...** (**Export HAR (with sensitive data)...**) и сохраните HAR-файл.
 1. Приложите HAR-файл к сообщению в [техническую поддержку]({{ link-console-support }}).

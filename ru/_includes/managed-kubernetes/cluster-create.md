@@ -12,7 +12,7 @@
 
    {% include [write-once-settings](write-once-setting.md) %}
 
-1. В поле **{{ ui-key.yacloud.component.label-set.label_labels }}** добавьте [облачные метки](../../managed-kubernetes/concepts/index.md#cluster-labels).
+1. В поле **{{ ui-key.yacloud.component.label-set.label_labels }}** добавьте [облачные метки](../../managed-kubernetes/concepts/labels.md#cloud-labels-cluster).
 
 1. В блоке **{{ ui-key.yacloud.k8s.clusters.create.section_main-cluster }}**:
    * (Опционально) Раскройте секцию **Вычислительные ресурсы** и выберите [конфигурацию ресурсов](../../managed-kubernetes/concepts/index.md#master-resources) для мастера.

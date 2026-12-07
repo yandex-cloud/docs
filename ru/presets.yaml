@@ -6970,6 +6970,7 @@ default:
             field_disk-type: Тип диска
             field_driverless-gpu: Не устанавливать драйверы GPU
             field_initial-size: Начальное кол-во узлов
+            field_instance-labels: Метки виртуальных машин
             field_ips: IP-адреса узлов
             field_locations: Расположение
             field_max-expansion: Расширение размера группы, макс.

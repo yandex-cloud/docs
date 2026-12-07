@@ -2079,4 +2079,28 @@ items:
       - name: CHYT Error
         hidden: true
         href: troubleshooting/errors/ERR-DS_API-DB-CHYT.md
+  - name: Сборник рецептов для {{ datalens-full-name }}
+    items:
+      - name: Построение оптимальной витрины в {{ CH }}
+        items:
+          - name: Обзор
+            href: cookbook/ch-datamart/index.md
+          - name: Развертывание {{ CH }}
+            href: cookbook/ch-datamart/deploy-clickhouse.md
+          - name: Проектирование и подготовка таблиц
+            href: cookbook/ch-datamart/table-design.md
+          - name: Настройка таблиц. Проекции
+            href: cookbook/ch-datamart/projections.md
+          - name: Настройка таблиц. Индексы пропуска данных
+            href: cookbook/ch-datamart/skip-indexes.md
+          - name: Использование таблиц. JOIN и словари
+            href: cookbook/ch-datamart/join-dictionaries.md
+          - name: Использование таблиц. Представления и оконные функции
+            href: cookbook/ch-datamart/views-window-functions.md
+          - name: Производные таблицы. Материализованные представления
+            href: cookbook/ch-datamart/materialized-views.md
+          - name: Использование таблиц и витрин в {{ datalens-full-name }}
+            href: cookbook/ch-datamart/datalens-connection.md
+          - name: Мониторинг BI-нагрузки
+            href: cookbook/ch-datamart/bi-load-monitoring.md
 path: ru/datalens/toc.yaml

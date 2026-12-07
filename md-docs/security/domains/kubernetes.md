@@ -17,7 +17,7 @@
 При работе с сервисом Managed Service for Kubernetes для выполнения требований PCI DSS и других стандартов безопасности запрещается:
 
 * Использовать критичные данные в именах и описаниях кластеров, групп узлов, пространств имен, сервисов, подов.
-* Использовать критичные данные в [метках узлов Kubernetes](../../managed-kubernetes/concepts/index.md#node-labels) и [метках ресурсов сервисов Yandex Cloud](../../resource-manager/concepts/labels.md).
+* Использовать критичные данные в [метках узлов Kubernetes](../../managed-kubernetes/concepts/labels.md#k8s-labels) и [метках ресурсов сервисов Yandex Cloud](../../resource-manager/concepts/labels.md).
 * Указывать критичные данные в манифестах подов.
 * Указывать критичные данные в etcd в открытом виде.
 * Записывать критичные данные в логи Managed Service for Kubernetes.

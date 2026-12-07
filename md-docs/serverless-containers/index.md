@@ -402,6 +402,74 @@
 
  - [ListOperations](triggers/api-ref/Trigger/listOperations.md)
 
+## Справочник API Triggers v2
+
+ - [Аутентификация в API](api-ref/triggers/authentication.md)
+
+### gRPC (англ.)
+
+ - [Overview](triggers/api-ref/v2/grpc/index.md)
+
+#### Operation
+
+ - [Overview](triggers/api-ref/v2/grpc/Operation/index.md)
+
+ - [Get](triggers/api-ref/v2/grpc/Operation/get.md)
+
+ - [Cancel](triggers/api-ref/v2/grpc/Operation/cancel.md)
+
+#### Trigger
+
+ - [Overview](triggers/api-ref/v2/grpc/Trigger/index.md)
+
+ - [Get](triggers/api-ref/v2/grpc/Trigger/get.md)
+
+ - [List](triggers/api-ref/v2/grpc/Trigger/list.md)
+
+ - [Create](triggers/api-ref/v2/grpc/Trigger/create.md)
+
+ - [Update](triggers/api-ref/v2/grpc/Trigger/update.md)
+
+ - [Delete](triggers/api-ref/v2/grpc/Trigger/delete.md)
+
+ - [Pause](triggers/api-ref/v2/grpc/Trigger/pause.md)
+
+ - [Resume](triggers/api-ref/v2/grpc/Trigger/resume.md)
+
+ - [ListOperations](triggers/api-ref/v2/grpc/Trigger/listOperations.md)
+
+### REST (англ.)
+
+ - [Overview](triggers/api-ref/v2/index.md)
+
+#### Operation
+
+ - [Overview](triggers/api-ref/v2/Operation/index.md)
+
+ - [Get](triggers/api-ref/v2/Operation/get.md)
+
+ - [Cancel](triggers/api-ref/v2/Operation/cancel.md)
+
+#### Trigger
+
+ - [Overview](triggers/api-ref/v2/Trigger/index.md)
+
+ - [Get](triggers/api-ref/v2/Trigger/get.md)
+
+ - [List](triggers/api-ref/v2/Trigger/list.md)
+
+ - [Create](triggers/api-ref/v2/Trigger/create.md)
+
+ - [Update](triggers/api-ref/v2/Trigger/update.md)
+
+ - [Delete](triggers/api-ref/v2/Trigger/delete.md)
+
+ - [Pause](triggers/api-ref/v2/Trigger/pause.md)
+
+ - [Resume](triggers/api-ref/v2/Trigger/resume.md)
+
+ - [ListOperations](triggers/api-ref/v2/Trigger/listOperations.md)
+
  - [Справочник метрик](metrics.md)
 
  - [Аудитные логи Audit Trails](at-ref.md)

@@ -342,6 +342,8 @@
 
  - [Разграничение зон контроля в Managed Service for Kubernetes](concepts/kubernetes-responsibilities.md)
 
+ - [Метки в Managed Service for Kubernetes](concepts/labels.md)
+
  - [Обновление операционной системы в группе узлов](concepts/node-os-update.md)
 
  - [Шифрование](concepts/encryption.md)

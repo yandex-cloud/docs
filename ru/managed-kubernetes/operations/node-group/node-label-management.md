@@ -12,7 +12,7 @@ alternate:
 
 ## Ограничения в именах и значениях {{ k8s }}-меток {#restrictions}
 
-[{{ k8s }}-метки](../../concepts/index.md#node-labels) представляют собой пары `ключ:значение`.
+[{{ k8s }}-метки](../../concepts/labels.md#k8s-labels) представляют собой пары `ключ:значение`.
 
 {% include [k8s-labels-restrictions-nodes](../../../_includes/managed-kubernetes/k8s-labels-restrictions-nodes.md) %}
 

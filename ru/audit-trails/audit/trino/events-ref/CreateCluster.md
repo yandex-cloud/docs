@@ -505,9 +505,10 @@ alternate:
       "deletionProtection": "boolean",
       "serviceAccountId": "string",
       "logging": {
-        // Includes only one of the fields `folderId`, `logGroupId`
+        // Includes only one of the fields `folderId`, `logGroupId`, `monium`
         "folderId": "string",
         "logGroupId": "string",
+        "monium": "object",
         // end of the list of possible fields
         "enabled": "boolean",
         "minLevel": "string"
@@ -1635,12 +1636,15 @@ The maximum string length in characters for each value is 8192. The maximum numb
 
 Value must match the regular expression ` ([a-zA-Z][-a-zA-Z0-9_.]{0,63})? `.
 
-Includes only one of the fields `folderId`, `logGroupId`. ||
+Includes only one of the fields `folderId`, `logGroupId`, `monium`. ||
 || logGroupId | **string**
 
 Value must match the regular expression ` ([a-zA-Z][-a-zA-Z0-9_.]{0,63})? `.
 
-Includes only one of the fields `folderId`, `logGroupId`. ||
+Includes only one of the fields `folderId`, `logGroupId`, `monium`. ||
+|| monium | **object**
+
+Includes only one of the fields `folderId`, `logGroupId`, `monium`. ||
 || enabled | **boolean** ||
 || minLevel | **enum** (Level)
 

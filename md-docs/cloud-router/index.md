@@ -30,6 +30,8 @@ Yandex Cloud Router — сервис для управления сетевым�
 
  - [Удалить виртуальный маршрутизатор](operations/ri-delete.md)
 
+ - [Создать BMS Peering](operations/peering-bms-onprem-create.md)
+
  - [Инструкции Cloud Interconnect](../interconnect/operations/index.md)
 
 ## Концепции
@@ -79,6 +81,10 @@ Yandex Cloud Router — сервис для управления сетевым�
  - [Связность для двух облачных сетей](scenarios/vpc-st-with-two-vpc.md)
 
  - [Связность для двух облачных сетей и on-premises](scenarios/vpc-st-with-two-vpc-and-onprem.md)
+
+ - [Связность между on-premises и BareMetal для отдельных IP-префиксов](scenarios/peering-bms-onprem-spec.md)
+
+ - [Связность между on-premises и BareMetal для 0.0.0.0/0](scenarios/peering-bms-onprem-default.md)
 
 ## Практические руководства
 

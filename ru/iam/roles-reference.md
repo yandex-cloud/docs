@@ -371,29 +371,9 @@ alternate:
 
 {% include [ai.workProfiles.admin](../_roles/ai/workProfiles/admin.md) %}
 
-#### search-api.executor {#search-api-executor}
-
-{% include [searchapi-executor](../_roles/search-api/executor.md) %}
-
 #### search-api.webSearch.user {#search-api-webSearch-user}
 
 {% include [search-api-webSearch-user](../_roles/search-api/webSearch/user.md) %}
-
-#### search-api.auditor {#search-api-auditor}
-
-{% include [searchapi-auditor](../_roles/search-api/auditor.md) %}
-
-#### search-api.viewer {#search-api-viewer}
-
-{% include [searchapi-viewer](../_roles/search-api/viewer.md) %}
-
-#### search-api.editor {#search-api-editor}
-
-{% include [searchapi-editor](../_roles/search-api/editor.md) %}
-
-#### search-api.admin {#search-api-admin}
-
-{% include [searchapi-admin](../_roles/search-api/admin.md) %}
 
 Подробнее в [Управление доступом в {{ ai-studio-full-name }}]({{ link-docs-ai }}ai-studio/security/index).
 
@@ -469,10 +449,6 @@ alternate:
 #### audit-trails.admin {#at-admin}
 
 {% include [audit-trails.admin](../_roles/audit-trails/admin.md) %}
-
-#### audit-trails.configViewer {#at-configviewer}
-
-{% include [audit-trails.configviewer](../_roles/audit-trails/configViewer.md) %}
 
 Подробнее в [{#T}](../audit-trails/security/index.md).
 
@@ -705,18 +681,6 @@ alternate:
 
 {% include [functions.admin](../_roles/functions/admin.md) %}
 
-#### serverless.mdbProxies.user {#serverless-mdbProxies-user}
-
-{% include [serverless.mdbProxies.user](../_roles/serverless/mdbProxies/user.md) %}
-
-#### serverless.functions.invoker {#serverless-functions-invoker}
-
-{% include [serverless.functions.invoker](../_roles/serverless/functions/invoker.md) %}
-
-#### serverless.functions.admin {#serverless-functions-admin}
-
-{% include [serverless.functions.admin](../_roles/serverless/functions/admin.md) %}
-
 Подробнее в [{#T}](../functions/security/index.md).
 
 
@@ -747,31 +711,6 @@ alternate:
 {% include [cic.secretEditor](../_roles/cic/secretEditor.md) %}
 
 Подробнее в [{#T}](../interconnect/security/index.md).
-
-
-## {{ cloud-logging-full-name }} {#logging-roles}
-
-#### logging.viewer {#logging-viewer}
-
-{% include [logging.viewer](../_roles/logging/viewer.md) %}
-
-#### logging.editor {#logging-editor}
-
-{% include [logging.editor](../_roles/logging/editor.md) %}
-
-#### logging.reader {#logging-reader}
-
-{% include [logging.reader](../_roles/logging/reader.md) %}
-
-#### logging.writer {#logging-writer}
-
-{% include [logging.writer](../_roles/logging/writer.md) %}
-
-#### logging.admin {#logging-admin}
-
-{% include [logging.admin](../_roles/logging/admin.md) %}
-
-Подробнее в [{#T}](../logging/migration-to-monium.md).
 
 
 ## {{ marketplace-full-name }} {#marketplace-roles}
@@ -1436,10 +1375,6 @@ alternate:
 
 {% include [dataproc.admin](../_roles/data-processing/admin.md) %}
 
-#### mdb.dataproc.agent {#mdb-dataproc-agent}
-
-{% include [mdb.dataproc.agent](../_roles/mdb/dataproc/agent.md) %}
-
 Подробнее в [{#T}](../data-proc/security/index.md).
 
 
@@ -1476,22 +1411,6 @@ alternate:
 #### datasphere.communities.admin {#datasphere-communities-admin}
 
 {% include [datasphere.communities.admin](../_roles/datasphere/communities/admin.md) %}
-
-#### datasphere.user {#datasphere-user}
-
-{% include [datasphere.user](../_roles/datasphere/user.md) %}
-
-#### data-sphere.user {#data-sphere-user}
-
-{% include [data-sphere.user](../_roles/data-sphere/user.md) %}
-
-#### datasphere.admin {#datasphere-admin}
-
-{% include [datasphere.admin](../_roles/datasphere/admin.md) %}
-
-#### data-sphere.admin {#data-sphere-admin}
-
-{% include [data-sphere.admin](../_roles/data-sphere/admin.md) %}
 
 Подробнее в [{#T}](../datasphere/security/index.md).
 
@@ -2558,22 +2477,6 @@ alternate:
 Подробнее в [{#T}](../message-queue/security/index.md).
 
 
-## Роли с префиксом monitoring {#monitoring-roles}
-
-#### monitoring.viewer {#monitoring-viewer}
-
-{% include [monitoring.viewer](../_roles/monitoring/viewer.md) %}
-
-#### monitoring.editor {#monitoring-editor}
-
-{% include [monitoring.editor](../_roles/monitoring/editor.md) %}
-
-#### monitoring.admin {#monitoring-admin}
-
-{% include [monitoring.admin](../_roles/monitoring/admin.md) %}
-
-Подробнее в [{#T}](../monium/security/index.md).
-
 ## {{ monium-full-name }} {#monium-roles}
 
 #### monium.alerts.viewer {#monium-alerts-viewer}
@@ -2855,10 +2758,6 @@ alternate:
 
 {% include [dspm.worker](../_roles/dspm/worker.md) %}
 
-#### dspm.inspector {#dspm-inspector}
-
-{% include [dspm.inspector](../_roles/dspm/inspector.md) %}
-
 #### dspm.auditor {#dspm-auditor}
 
 {% include [dspm.auditor](../_roles/dspm/auditor.md) %}
@@ -3039,22 +2938,6 @@ alternate:
 #### serverless-containers.containerInvoker {#serverless-containers-containerinvoker}
 
 {% include [containers-containerinvoker](../_roles/serverless-containers/containerInvoker.md) %}
-
-#### serverless.containers.viewer {#serverless-containers-viewer-deprecated}
-
-{% include [serverless.containers.viewer](../_roles/serverless/containers/viewer.md) %}
-
-#### serverless.containers.editor {#serverless-containers-editor-deprecated}
-
-{% include [serverless.containers.editor](../_roles/serverless/containers/editor.md) %}
-
-#### serverless.containers.admin {#serverless-containers-admin-deprecated}
-
-{% include [serverless.containers.admin](../_roles/serverless/containers/admin.md) %}
-
-#### serverless.containers.invoker {#serverless-containers-invoker-deprecated}
-
-{% include [serverless.containers.invoker](../_roles/serverless/containers/invoker.md) %}
 
 Подробнее в [{#T}](../serverless-containers/security/index.md).
 
@@ -3317,5 +3200,224 @@ alternate:
 #### wiki.admin {#wiki-admin}
 
 {% include [wiki-admin](../_roles/wiki/admin.md) %}
+
+
+## Устаревшие роли {#deprecated-roles}
+
+#### audit-trails.configViewer {#at-configviewer}
+
+{% include [audit-trails.configviewer](../_roles/audit-trails/configViewer.md) %}
+
+#### data-sphere.admin {#data-sphere-admin}
+
+{% include [data-sphere.admin](../_roles/data-sphere/admin.md) %}
+
+#### data-sphere.user {#data-sphere-user}
+
+{% include [data-sphere.user](../_roles/data-sphere/user.md) %}
+
+#### datasphere.admin {#datasphere-admin}
+
+{% include [datasphere.admin](../_roles/datasphere/admin.md) %}
+
+#### datasphere.user {#datasphere-user}
+
+{% include [datasphere.user](../_roles/datasphere/user.md) %}
+
+#### dspm.inspector {#dspm-inspector}
+
+{% include [dspm.inspector](../_roles/dspm/inspector.md) %}
+
+#### iot.auditor {#iot-auditor}
+
+{% include [iot-auditor](../_roles/iot/auditor.md) %}
+
+#### iot.devices.writer {#iot-devices-writer}
+
+{% include [iot-devices-writer](../_roles/iot/devices/writer.md) %}
+
+#### iot.editor {#iot-editor}
+
+{% include [iot-editor](../_roles/iot/editor.md) %}
+
+#### iot.registries.writer {#iot-registries-writer}
+
+{% include [iot-registries-writer](../_roles/iot/registries/writer.md) %}
+
+#### iot.viewer {#iot-viewer}
+
+{% include [iot-viewer](../_roles/iot/viewer.md) %}
+
+#### loadtesting.admin {#loadtesting-admin}
+
+{% include [loadtesting.admin](../_roles/loadtesting/admin.md) %}
+
+#### loadtesting.editor {#loadtesting-editor}
+
+{% include [loadtesting.editor](../_roles/loadtesting/editor.md) %}
+
+#### loadtesting.externalAgent {#loadtesting-externalagent}
+
+{% include [loadtesting.externalagent](../_roles/loadtesting/externalAgent.md) %}
+
+#### loadtesting.generatorClient {#loadtesting-generatorclient}
+
+{% include [loadtesting.generatorclient](../_roles/loadtesting/generatorClient.md) %}
+
+#### loadtesting.loadTester {#loadtesting-loadtester}
+
+{% include [loadtesting.loadtester](../_roles/loadtesting/loadTester.md) %}
+
+#### loadtesting.viewer {#loadtesting-viewer}
+
+{% include [loadtesting.viewer](../_roles/loadtesting/viewer.md) %}
+
+#### logging.admin {#logging-admin}
+
+{% include [logging.admin](../_roles/logging/admin.md) %}
+
+#### logging.editor {#logging-editor}
+
+{% include [logging.editor](../_roles/logging/editor.md) %}
+
+#### logging.reader {#logging-reader}
+
+{% include [logging.reader](../_roles/logging/reader.md) %}
+
+#### logging.viewer {#logging-viewer}
+
+{% include [logging.viewer](../_roles/logging/viewer.md) %}
+
+#### logging.writer {#logging-writer}
+
+{% include [logging.writer](../_roles/logging/writer.md) %}
+
+#### mdb.dataproc.agent {#mdb-dataproc-agent}
+
+{% include [mdb.dataproc.agent](../_roles/mdb/dataproc/agent.md) %}
+
+#### monitoring.admin {#monitoring-admin}
+
+{% include [monitoring.admin](../_roles/monitoring/admin.md) %}
+
+#### monitoring.editor {#monitoring-editor}
+
+{% include [monitoring.editor](../_roles/monitoring/editor.md) %}
+
+#### monitoring.viewer {#monitoring-viewer}
+
+{% include [monitoring.viewer](../_roles/monitoring/viewer.md) %}
+
+#### search-api.admin {#search-api-admin}
+
+{% include [searchapi-admin](../_roles/search-api/admin.md) %}
+
+#### search-api.auditor {#search-api-auditor}
+
+{% include [searchapi-auditor](../_roles/search-api/auditor.md) %}
+
+#### search-api.editor {#search-api-editor}
+
+{% include [searchapi-editor](../_roles/search-api/editor.md) %}
+
+#### search-api.executor {#search-api-executor}
+
+{% include [searchapi-executor](../_roles/search-api/executor.md) %}
+
+#### search-api.viewer {#search-api-viewer}
+
+{% include [searchapi-viewer](../_roles/search-api/viewer.md) %}
+
+#### serverless.containers.admin {#serverless-containers-admin-deprecated}
+
+{% include [serverless.containers.admin](../_roles/serverless/containers/admin.md) %}
+
+#### serverless.containers.editor {#serverless-containers-editor-deprecated}
+
+{% include [serverless.containers.editor](../_roles/serverless/containers/editor.md) %}
+
+#### serverless.containers.invoker {#serverless-containers-invoker-deprecated}
+
+{% include [serverless.containers.invoker](../_roles/serverless/containers/invoker.md) %}
+
+#### serverless.containers.viewer {#serverless-containers-viewer-deprecated}
+
+{% include [serverless.containers.viewer](../_roles/serverless/containers/viewer.md) %}
+
+#### serverless.eventrouter.admin {#serverless-eventrouter-admin}
+
+{% include [serverless.eventrouter.admin](../_roles/serverless/eventrouter/admin.md) %}
+
+#### serverless.eventrouter.auditor {#serverless-eventrouter-auditor}
+
+{% include [serverless.eventrouter.auditor](../_roles/serverless/eventrouter/auditor.md) %}
+
+#### serverless.eventrouter.editor {#serverless-eventrouter-editor}
+
+{% include [serverless.eventrouter.editor](../_roles/serverless/eventrouter/editor.md) %}
+
+#### serverless.eventrouter.supplier {#serverless-eventrouter-supplier}
+
+{% include [serverless.eventrouter.supplier](../_roles/serverless/eventrouter/supplier.md) %}
+
+#### serverless.eventrouter.viewer {#serverless-eventrouter-viewer}
+
+{% include [serverless.eventrouter.viewer](../_roles/serverless/eventrouter/viewer.md) %}
+
+#### serverless.functions.admin {#serverless-functions-admin}
+
+{% include [serverless.functions.admin](../_roles/serverless/functions/admin.md) %}
+
+#### serverless.functions.invoker {#serverless-functions-invoker}
+
+{% include [serverless.functions.invoker](../_roles/serverless/functions/invoker.md) %}
+
+#### serverless.mdbProxies.user {#serverless-mdbProxies-user}
+
+{% include [serverless.mdbProxies.user](../_roles/serverless/mdbProxies/user.md) %}
+
+#### vdi.admin {#vdi-admin}
+
+{% include [vdi.admin](../_roles/vdi/admin.md) %}
+
+#### vdi.auditor {#vdi-auditor}
+
+{% include [vdi.auditor](../_roles/vdi/auditor.md) %}
+
+#### vdi.desktopGroups.maintainer {#vdi-desktopGroups-maintainer}
+
+{% include [vdi.desktopGroups.maintainer](../_roles/vdi/desktopGroups/maintainer.md) %}
+
+#### vdi.desktopGroups.user {#vdi-desktopGroups-user}
+
+{% include [vdi.desktopGroups.user](../_roles/vdi/desktopGroups/user.md) %}
+
+#### vdi.editor {#vdi-editor}
+
+{% include [vdi.editor](../_roles/vdi/editor.md) %}
+
+#### vdi.viewer {#vdi-viewer}
+
+{% include [vdi.viewer](../_roles/vdi/viewer.md) %}
+
+#### yq.admin {#query-admin}
+
+{% include [query.admin](../_roles/yq/admin.md) %}
+
+#### yq.auditor {#query-auditor}
+
+{% include [query.auditor](../_roles/yq/auditor.md) %}
+
+#### yq.editor {#query-editor}
+
+{% include [query.editor](../_roles/yq/editor.md) %}
+
+#### yq.invoker {#query-invoker}
+
+{% include [query.invoker](../_roles/yq/invoker.md) %}
+
+#### yq.viewer {#query-viewer}
+
+{% include [query.viewer](../_roles/yq/viewer.md) %}
 
 {% include [clickhouse-disclaimer](../_includes/clickhouse-disclaimer.md) %}

@@ -60,7 +60,7 @@
   
      Эту настройку невозможно изменить после создания кластера.
   
-  1. В поле **Метки** добавьте [облачные метки](../../concepts/index.md#cluster-labels).
+  1. В поле **Метки** добавьте [облачные метки](../../concepts/labels.md#cloud-labels-cluster).
   
   1. В блоке **Конфигурация мастера**:
      * (Опционально) Раскройте секцию **Вычислительные ресурсы** и выберите [конфигурацию ресурсов](../../concepts/index.md#master-resources) для мастера.
@@ -272,7 +272,7 @@
         {% endnote %}
 
      * `--daily-maintenance-window` — начало и длительность интервала времени в UTC, в течение которого запустится [обновление](../../concepts/release-channels-and-updates.md#updates). Параметр не связан с длительностью самого обновления и временем его окончания.
-     * `--labels` — [облачные метки](../../concepts/index.md#cluster-labels) для кластера.
+     * `--labels` — [облачные метки](../../concepts/labels.md#cloud-labels-cluster) для кластера.
 
      Результат:
 
@@ -446,7 +446,7 @@
 
      {% note info %}
 
-     Облачные метки для кластера Kubernetes составляются по определенным [правилам](../../concepts/index.md#cluster-labels).
+     Облачные метки для кластера Kubernetes составляются по определенным [правилам](../../concepts/labels.md#cloud-labels-cluster).
 
      {% endnote %}
 
@@ -639,7 +639,7 @@
 
   Чтобы включить отправку логов в [Yandex Cloud Logging](../../../logging/migration-to-monium.md), [назначьте](../../../iam/operations/sa/assign-role-for-sa.md) сервисному аккаунту для ресурсов роль [logging.writer](../../../logging/migration-to-monium.md) и передайте настройки отправки в параметре `masterSpec.masterLogging`.
 
-  Чтобы добавить [облачную метку](../../concepts/index.md#cluster-labels), передайте ее имя и значение в параметре `labels`.
+  Чтобы добавить [облачную метку](../../concepts/labels.md#cloud-labels-cluster), передайте ее имя и значение в параметре `labels`.
 
 {% endlist %}
 

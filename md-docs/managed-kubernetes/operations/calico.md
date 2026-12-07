@@ -311,7 +311,7 @@ networkpolicy.networking.k8s.io/deny created
 
    {% note info %}
 
-   Сетевые политики разрешат трафик от подов с [Kubernetes-меткой](../concepts/index.md#node-labels) `run: access` к подам с Kubernetes-меткой `app: nginx`. Метки автоматически добавляются утилитой kubectl и основаны на имени ресурса.
+   Сетевые политики разрешат трафик от подов с [Kubernetes-меткой](../concepts/labels.md#k8s-labels) `run: access` к подам с Kubernetes-меткой `app: nginx`. Метки автоматически добавляются утилитой kubectl и основаны на имени ресурса.
 
    {% endnote %}
 

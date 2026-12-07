@@ -1895,3 +1895,27 @@
  - [Reading multiple dynamic tables or dynamic table together with static table is not supported in CHYT](troubleshooting/errors/ERR-DS_API-DB-CHYT-MULTI_DYN_NOT_SUPPORTED.md)
 
  - [CHYT Error](troubleshooting/errors/ERR-DS_API-DB-CHYT.md)
+
+## Сборник рецептов для Yandex DataLens
+
+### Построение оптимальной витрины в ClickHouse®
+
+ - [Обзор](cookbook/ch-datamart/index.md)
+
+ - [Развертывание ClickHouse®](cookbook/ch-datamart/deploy-clickhouse.md)
+
+ - [Проектирование и подготовка таблиц](cookbook/ch-datamart/table-design.md)
+
+ - [Настройка таблиц. Проекции](cookbook/ch-datamart/projections.md)
+
+ - [Настройка таблиц. Индексы пропуска данных](cookbook/ch-datamart/skip-indexes.md)
+
+ - [Использование таблиц. JOIN и словари](cookbook/ch-datamart/join-dictionaries.md)
+
+ - [Использование таблиц. Представления и оконные функции](cookbook/ch-datamart/views-window-functions.md)
+
+ - [Производные таблицы. Материализованные представления](cookbook/ch-datamart/materialized-views.md)
+
+ - [Использование таблиц и витрин в Yandex DataLens](cookbook/ch-datamart/datalens-connection.md)
+
+ - [Мониторинг BI-нагрузки](cookbook/ch-datamart/bi-load-monitoring.md)

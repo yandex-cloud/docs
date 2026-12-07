@@ -87,6 +87,15 @@ index: 1
 
 ## 2026 год {#2026}
 
+### Ноябрь {#nov2026}
+
+
+* Чтение данных из [{{ yds-name }}](../operations/endpoint/source/data-streams.md) и {{ metrika }} переведено на Topic API.
+
+
+* Для источника [MySQL](../operations/endpoint/source/mysql.md) добавлены метрики чтения. Теперь при копировании можно просматривать графики чтения данных.
+
+
 
 ### Сентябрь {#sept2026}
 

@@ -17,6 +17,7 @@ Terraform распространяется под лицензией [Business S
 | --- | --- |
 | [yandex_mdb_opensearch_cluster](../terraform/resources/mdb_opensearch_cluster.md) | [Кластер](concepts/index.md) |
 | [yandex_mdb_opensearch_cluster_iam_binding](../terraform/resources/mdb_opensearch_cluster_iam_binding.md) | [Настройка](../iam/concepts/access-control/index.md#access-bindings) прав доступа к кластеру |
+| [yandex_mdb_opensearch_cluster_change_freeze](../terraform/resources/mdb_opensearch_cluster_change_freeze.md) | Настройка моратория на обслуживание |
 
 ## Источники данных {#data-sources}
 

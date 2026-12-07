@@ -24,6 +24,8 @@ items:
         href: operations/ri-priv-con-del.md
       - name: Удалить виртуальный маршрутизатор
         href: operations/ri-delete.md
+      - name: Создать BMS Peering
+        href: operations/peering-bms-onprem-create.md
       - name: Инструкции Cloud Interconnect
         href: ../interconnect/operations/index.md
   - name: Концепции
@@ -78,6 +80,12 @@ items:
         href: scenarios/vpc-st-with-two-vpc.md
       - name: Связность для двух облачных сетей и on-premises
         href: scenarios/vpc-st-with-two-vpc-and-onprem.md
+      - name: >-
+          Связность между on-premises и {{ baremetal-name }} для отдельных
+          IP-префиксов
+        href: scenarios/peering-bms-onprem-spec.md
+      - name: Связность между on-premises и {{ baremetal-name }} для 0.0.0.0/0
+        href: scenarios/peering-bms-onprem-default.md
   - name: Практические руководства
     items:
       - name: >-

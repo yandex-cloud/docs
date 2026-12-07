@@ -261,7 +261,7 @@ yc managed-kubernetes cluster list
 
 ## Управлять облачными метками кластера Managed Service for Kubernetes {#manage-label}
 
-Вы можете выполнять следующие действия с [облачными метками кластера](../../concepts/index.md#cluster-labels) Managed Service for Kubernetes:
+Вы можете выполнять следующие действия с [облачными метками кластера](../../concepts/labels.md#cloud-labels-cluster) Managed Service for Kubernetes:
 
 * [Добавить](#add-label).
 * [Изменить](#update-label).

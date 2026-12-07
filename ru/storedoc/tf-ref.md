@@ -19,6 +19,7 @@ alternate:
 | --- | --- |
 | [yandex_mdb_mongodb_cluster]({{ tf-provider-resources-link }}/mdb_mongodb_cluster) | [Кластер](concepts/index.md) |
 | [yandex_mdb_mongodb_cluster_iam_binding]({{ tf-provider-resources-link }}/mdb_mongodb_cluster_iam_binding) | [Настройка](../iam/concepts/access-control/index.md#access-bindings) прав доступа к кластеру |
+| [yandex_mdb_mongodb_cluster_change_freeze]({{ tf-provider-resources-link }}/mdb_mongodb_cluster_change_freeze) | Настройка моратория на обслуживание |
 | [yandex_mdb_mongodb_backup_retention_policy]({{ tf-provider-resources-link }}/mdb_mongodb_backup_retention_policy) | Политика резервного копирования |
 
 ## Источники данных {#data-sources}

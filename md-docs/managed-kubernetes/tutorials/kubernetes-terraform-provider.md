@@ -319,7 +319,7 @@
 
     {% note info %}
     
-    Если ресурс недоступен по указанному URL, то [убедитесь](../operations/connect/security-groups.md), что группы безопасности для кластера Managed Service for Kubernetes и его групп узлов настроены корректно. Если отсутствует какое-либо из правил — [добавьте его](../../vpc/operations/security-group-add-rule.md).
+    Если ресурс недоступен по указанному URL, сверьте группы безопасности кластера Managed Service for Kubernetes и его групп узлов со [списком необходимых правил](../operations/connect/security-groups.md). Отсутствующие правила [добавьте](../../vpc/operations/security-group-add-rule.md).
     
     {% endnote %}
 

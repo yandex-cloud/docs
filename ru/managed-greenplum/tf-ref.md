@@ -19,6 +19,7 @@ alternate:
 | --- | --- |
 | [yandex_mdb_greenplum_cluster]({{ tf-provider-resources-link }}/mdb_greenplum_cluster) | [Кластер](./concepts/index.md) |
 | [yandex_mdb_greenplum_cluster_iam_binding]({{ tf-provider-resources-link }}/mdb_greenplum_cluster_iam_binding) | [Настройка](../iam/concepts/access-control/index.md#access-bindings) прав доступа к кластеру |
+| [yandex_mdb_greenplum_cluster_change_freeze]({{ tf-provider-resources-link }}/mdb_greenplum_cluster_change_freeze) | Настройка моратория на обслуживание |
 
 ## Источники данных {#data-sources}
 

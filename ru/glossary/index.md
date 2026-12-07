@@ -37,7 +37,6 @@ alternate:
 
 ## Облачные вычисления и сервера {#servers}
 
-* [{#T}](backup.md)
 * [{#T}](vm.md)
 * [{#T}](gpu.md)
 * [{#T}](cloud-server.md)
@@ -123,3 +122,9 @@ alternate:
 * [{#T}](pkce.md)
 * [{#T}](sso.md)
 * [{#T}](ssh-keygen.md)
+
+## Отказоустойчивость {#fault-tolerance}
+
+* [{#T}](backup.md)
+* [{#T}](backup-3-2-1.md)
+

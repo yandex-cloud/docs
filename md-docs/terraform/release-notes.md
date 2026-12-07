@@ -1,5 +1,42 @@
 [Документация Yandex Cloud](../index.md) > [Terraform в Yandex Cloud](index.md) > Справочник Terraform > История изменений (англ.)
 
+## 0.261.0 (December 7, 2026)
+
+##### WARNING:
+* triggers: remove `source.iot_message.batch_settings.cutoff` from `yandex_serverless_triggers` data source
+* triggers: remove `source.iot_message.mqtt_topic` from `yandex_serverless_triggers` data source
+* triggers: remove `source.iot_message.batch_settings` from `yandex_serverless_triggers` data source
+* triggers: remove `source.iot_message.device_id` from `yandex_serverless_triggers` data source
+* triggers: remove `source.iot_broker_message.batch_settings.max_count` from `yandex_serverless_triggers` data source
+* triggers: remove `source.iot_message.batch_settings.max_count` from `yandex_serverless_triggers` data source
+* triggers: remove `source.iot_broker_message.batch_settings.max_count` from `yandex_serverless_triggers` resource
+* triggers: remove `source.iot_broker_message.batch_settings.max_bytes` from `yandex_serverless_triggers` resource
+* triggers: remove `source.iot_message.batch_settings.max_bytes` from `yandex_serverless_triggers` data source
+* triggers: remove `source.iot_message.batch_settings.cutoff` from `yandex_serverless_triggers` resource
+* triggers: remove `source.iot_message` from `yandex_serverless_triggers` resource
+* triggers: remove `source.iot_message.batch_settings.max_bytes` from `yandex_serverless_triggers` resource
+* triggers: remove `source.iot_broker_message.broker_id` from `yandex_serverless_triggers` resource
+* triggers: remove `source.iot_broker_message.batch_settings.cutoff` from `yandex_serverless_triggers` resource
+* triggers: remove `source.iot_broker_message.mqtt_topic` from `yandex_serverless_triggers` data source
+* triggers: remove `source.iot_broker_message` from `yandex_serverless_triggers` data source
+* triggers: remove `source.iot_message.registry_id` from `yandex_serverless_triggers` resource
+* triggers: remove `source.iot_broker_message.batch_settings.max_bytes` from `yandex_serverless_triggers` data source
+* triggers: remove `source.iot_broker_message.broker_id` from `yandex_serverless_triggers` data source
+* triggers: remove `source.iot_message` from `yandex_serverless_triggers` data source
+* triggers: remove `source.iot_message.mqtt_topic` from `yandex_serverless_triggers` resource
+* triggers: remove `source.iot_message.registry_id` from `yandex_serverless_triggers` data source
+* triggers: remove `source.iot_broker_message.batch_settings.cutoff` from `yandex_serverless_triggers` data source
+* triggers: remove `source.iot_message.device_id` from `yandex_serverless_triggers` resource
+* triggers: remove `source.iot_message.batch_settings.max_count` from `yandex_serverless_triggers` resource
+* triggers: remove `source.iot_message.batch_settings` from `yandex_serverless_triggers` resource
+* triggers: remove `source.iot_broker_message.batch_settings` from `yandex_serverless_triggers` data source
+* triggers: remove `source.iot_broker_message.batch_settings` from `yandex_serverless_triggers` resource
+* triggers: remove `source.iot_broker_message` from `yandex_serverless_triggers` resource
+* triggers: remove `source.iot_broker_message.mqtt_topic` from `yandex_serverless_triggers` resource
+* trino: `yandex_trino_cluster` uses Monium logging. Replace the Cloud Logging settings with `logging = { monium = {} }` to enable delivery, or remove `logging` to disable it.
+
+
+
 ## 0.260.0 (December 4, 2026)
 
 ##### FEATURES:

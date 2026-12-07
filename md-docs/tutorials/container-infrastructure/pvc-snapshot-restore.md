@@ -98,6 +98,7 @@
 ## Подготовьте тестовое окружение {#create-pvc-pod}
 
 Для проверки работы со снапшотами будет создан [PersistentVolumeClaim](../../managed-kubernetes/concepts/volume.md#persistent-volume) и [под](../../managed-kubernetes/concepts/index.md#pod), имитирующий рабочую нагрузку.
+
 1. Создайте файл `01-pvc.yaml` с манифестом `PersistentVolumeClaim`:
 
    ```yaml
@@ -174,12 +175,18 @@
    Результат:
 
    ```text
-   Thu Feb 3 04:55:21 UTC 2022
-   Thu Feb 3 04:55:26 UTC 2022
+   Fri Dec 4 04:55:21 UTC 2026
+   Fri Dec 4 04:55:26 UTC 2026
    ...
    ```
 
 ## Создайте снапшот {#create-snapshot}
+
+{% note info %}
+
+В снапшот попадают только уже записанные на диск данные, поэтому данные в восстановленном томе могут отставать от момента создания снапшота. Чтобы этого избежать, перед созданием снапшота остановите под.
+
+{% endnote %}
 
 1. Создайте файл `03-snapshot.yaml` с манифестом [снапшота](https://kubernetes.io/docs/concepts/storage/volume-snapshots/#volumesnapshots):
 
@@ -213,6 +220,12 @@
    kubectl get volumesnapshotcontents.snapshot.storage.k8s.io
    ```
 
+   {% note info %}
+
+   В Compute Cloud снимок диска создается с техническим именем вида `k8s-csi-<хеш>`, а не с именем `VolumeSnapshot`.
+
+   {% endnote %}
+
 ## Восстановите объекты из снапшота {#restore-from-snapshot}
 
 При [восстановлении из снапшота](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#volume-snapshot-and-restore-volume-from-snapshot-support) в кластере будут созданы:
@@ -220,6 +233,7 @@
 * Под с именем `pod-restore`, содержащий записи в файле `/data/out.txt`.
 
 Чтобы восстановить снапшот:
+
 1. Создайте файл `04-restore-snapshot.yaml` с манифестом нового `PersistentVolumeClaim`:
 
    ```yaml
@@ -282,7 +296,7 @@
            claimName: pvc-restore
    ```
 
-   Контейнер нового пода не будет производить никаких действий с файлом `/data/out.txt`.
+   Контейнер нового пода не будет изменять файл `/data/out.txt`.
 
 1. Создайте под `pod-restore`:
 
@@ -302,7 +316,7 @@
    kubectl get pvc pvc-restore
    ```
 
-1. Убедитесь, что файл `/data/out.txt` на новом поде содержит записи, которые контейнер пода `pod-source` [записал в файл](#create-pvc-pod) до создания снапшота:
+1. Убедитесь, что файл `/data/out.txt` на новом поде содержит записи, которые контейнер пода `pod-source` [записал в файл](#create-pvc-pod) на момент создания снапшота:
 
    ```bash
    kubectl exec pod-restore -- tail /data/out.txt
@@ -311,8 +325,8 @@
    Результат:
 
    ```text
-   Thu Feb 3 04:55:21 UTC 2022
-   Thu Feb 3 04:55:26 UTC 2022
+   Fri Dec 4 04:55:21 UTC 2026
+   Fri Dec 4 04:55:26 UTC 2026
    ...
    ```
 

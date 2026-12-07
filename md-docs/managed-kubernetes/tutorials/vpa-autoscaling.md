@@ -49,12 +49,12 @@ Managed Service for Kubernetes поддерживает несколько ви�
 
 1. Установите Vertical Pod Autoscaler из [репозитория](https://github.com/kubernetes/autoscaler/tree/master/vertical-pod-autoscaler):
 
-     ```bash
-     cd /tmp && \
-       git clone https://github.com/kubernetes/autoscaler.git && \
-       cd autoscaler/vertical-pod-autoscaler/hack && \
-       ./vpa-up.sh
-     ```
+   ```bash
+   cd /tmp && \
+     git clone https://github.com/kubernetes/autoscaler.git && \
+     cd autoscaler/vertical-pod-autoscaler/hack && \
+     ./vpa-up.sh
+   ```
 
 ## Создайте Vertical Pod Autoscaler и тестовое приложение {#create-vpa-workload}
 
@@ -157,8 +157,9 @@ Managed Service for Kubernetes поддерживает несколько ви�
 
 ## Проверьте работу Vertical Pod Autoscaler {#test-vpa}
 
-Для проверки работы Vertical Pod Autoscaler будет создана имитация рабочей нагрузки на приложение `nginx`.
-1. Изучите рекомендации, которые предоставляет Vertical Pod Autoscaler до создания нагрузки:
+Чтобы проверить работу Vertical Pod Autoscaler, создайте имитацию рабочей нагрузки на приложение `nginx`.
+
+1. До создания нагрузки изучите рекомендации Vertical Pod Autoscaler:
 
    ```bash
    kubectl describe vpa nginx
@@ -198,13 +199,21 @@ Managed Service for Kubernetes поддерживает несколько ви�
 
 1. Убедитесь, что Vertical Pod Autoscaler управляет ресурсами подов приложения `nginx`:
 
-   ```bash
-   kubectl get pod <имя_пода_nginx> --output yaml
-   ```
+   1. Vertical Pod Autoscaler в режиме `Recreate` пересоздает под. Получите актуальное имя пода:
+
+      ```bash
+      kubectl get pods | grep nginx
+      ```
+
+   1. Проверьте ресурсы пода:
+
+      ```bash
+      kubectl get pod <имя_пода_nginx> --output yaml
+      ```
 
    Результат:
 
-   ```bash
+   ```text
    apiVersion: v1
    kind: Pod
    metadata:
@@ -240,19 +249,19 @@ Managed Service for Kubernetes поддерживает несколько ви�
 
    {% endnote %}
 
-    {% note info %}
-    
-    Если ресурс недоступен по указанному URL, то [убедитесь](../operations/connect/security-groups.md), что группы безопасности для кластера Managed Service for Kubernetes и его групп узлов настроены корректно. Если отсутствует какое-либо из правил — [добавьте его](../../vpc/operations/security-group-add-rule.md).
-    
-    {% endnote %}
+   {% note info %}
+   
+   Если ресурс недоступен по указанному URL, сверьте группы безопасности кластера Managed Service for Kubernetes и его групп узлов со [списком необходимых правил](../operations/connect/security-groups.md). Отсутствующие правила [добавьте](../../vpc/operations/security-group-add-rule.md).
+   
+   {% endnote %}
 
-1. Через несколько минут изучите рекомендации, которые предоставляет Vertical Pod Autoscaler после создания нагрузки:
+1. Через несколько минут изучите рекомендации Vertical Pod Autoscaler после создания нагрузки:
 
    ```bash
    kubectl describe vpa nginx
    ```
 
-   Vertical Pod Autoscaler выделил дополнительные ресурсы подам при повышении нагрузки. Обратите внимание на повышение значений `Cpu` в метриках `Status.Recommendation.Container Recommendations`:
+   Vertical Pod Autoscaler выделил подам дополнительные ресурсы из-за возросшей нагрузки. Обратите внимание на повышение значений `Cpu` в метриках `Status.Recommendation.Container Recommendations`:
 
    ```yaml
    Name:         nginx
@@ -263,7 +272,7 @@ Managed Service for Kubernetes поддерживает несколько ви�
    Kind:         VerticalPodAutoscaler
    ...
    Status:
-    Conditions:
+     Conditions:
        Last Transition Time:  2022-03-18T08:02:04Z
        Status:                True
        Type:                  RecommendationProvided

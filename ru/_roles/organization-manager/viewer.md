@@ -20,7 +20,9 @@
 * просматривать список пользователей, добавленных в SAML-приложения и OIDC-приложения;
 * получать сертификаты SAML-приложений;
 * просматривать список пользователей организации, [подписанных](../../organization/operations/subscribe-user-for-notifications.md) на получение технических уведомлений о событиях в организации;
-* просматривать информацию о [политиках MFA](../../organization/concepts/mfa.md#mfa-policies);
+* просматривать информацию о [политиках MFA](../../organization/concepts/auth-security/mfa-policy.md);
+* просматривать информацию о [политиках аутентификации](../../organization/concepts/authentication-policy.md);
+* просматривать информацию о [политиках использования аутентификаторов](../../organization/concepts/auth-security/authenticator-usage-policy.md);
 * просматривать информацию о настройках [{{ oslogin }}](../../organization/concepts/os-login.md) организации;
 * просматривать список [профилей](../../organization/concepts/os-login.md#os-login-profiles) {{ oslogin }} пользователей и сервисных аккаунтов;
 * просматривать список SSH-ключей пользователей организации, а также информацию об SSH-ключах;

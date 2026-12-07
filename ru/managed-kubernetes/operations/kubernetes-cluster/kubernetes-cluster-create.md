@@ -129,7 +129,7 @@ alternate:
         {% endnote %}
 
      * `--daily-maintenance-window` — начало и длительность интервала времени в UTC, в течение которого запустится [обновление](../../concepts/release-channels-and-updates.md#updates). Параметр не связан с длительностью самого обновления и временем его окончания.
-     * `--labels` — [облачные метки](../../concepts/index.md#cluster-labels) для кластера.
+     * `--labels` — [облачные метки](../../concepts/labels.md#cloud-labels-cluster) для кластера.
 
      Результат:
 
@@ -277,7 +277,7 @@ alternate:
 
      {% note info %}
 
-     Облачные метки для кластера {{ k8s }} составляются по определенным [правилам](../../concepts/index.md#cluster-labels).
+     Облачные метки для кластера {{ k8s }} составляются по определенным [правилам](../../concepts/labels.md#cloud-labels-cluster).
 
      {% endnote %}
 
@@ -385,7 +385,7 @@ alternate:
 
   Чтобы включить отправку логов в [{{ cloud-logging-full-name }}](../../../logging/migration-to-monium.md), [назначьте](../../../iam/operations/sa/assign-role-for-sa.md) сервисному аккаунту для ресурсов роль [{{ roles-logging-writer }}](../../../logging/migration-to-monium.md) и передайте настройки отправки в параметре `masterSpec.masterLogging`.
 
-  Чтобы добавить [облачную метку](../../concepts/index.md#cluster-labels), передайте ее имя и значение в параметре `labels`.
+  Чтобы добавить [облачную метку](../../concepts/labels.md#cloud-labels-cluster), передайте ее имя и значение в параметре `labels`.
 
 {% endlist %}
 

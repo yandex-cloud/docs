@@ -100,8 +100,7 @@
     "companyName": "string",
     "department": "string",
     "jobTitle": "string",
-    "employeeId": "string",
-    "avatarUrl": "string"
+    "employeeId": "string"
   },
   "requestParameters": "object",
   "response": "object"
@@ -299,5 +298,4 @@ In some languages, built-in datetime utilities do not support nanosecond precisi
 || department | **string** ||
 || jobTitle | **string** ||
 || employeeId | **string** ||
-|| avatarUrl | **string** ||
 |#

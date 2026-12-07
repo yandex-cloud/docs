@@ -122,8 +122,18 @@ alternate:
       "groupDistributionType": "string",
       "groupAttributeName": "string",
       // Includes only one of the fields `groupAttributeValue`
-      "groupAttributeValue": "string"
+      "groupAttributeValue": "string",
       // end of the list of possible fields
+      "mapping": [
+        {
+          // Includes only one of the fields `groupId`
+          "groupId": "string",
+          // end of the list of possible fields
+          "outputValues": [
+            "string"
+          ]
+        }
+      ]
     },
     "attributeMapping": {
       "nameId": {
@@ -448,6 +458,17 @@ Includes only one of the fields `groupAttributeValue`.
 - `NAME`
 - `ID`
 - `EXTERNAL_ID` ||
+|| mapping[] | **[GroupMappingEntry](#yandex.cloud.audit.organizationmanager.application.saml.GroupMappingEntry)** ||
+|#
+
+## GroupMappingEntry {#yandex.cloud.audit.organizationmanager.application.saml.GroupMappingEntry}
+
+#|
+||Field | Description ||
+|| groupId | **string**
+
+Includes only one of the fields `groupId`. ||
+|| outputValues[] | **string** ||
 |#
 
 ## AttributeMappingDetails {#yandex.cloud.audit.organizationmanager.application.saml.AttributeMappingDetails}

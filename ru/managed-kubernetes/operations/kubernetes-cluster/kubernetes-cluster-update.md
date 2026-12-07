@@ -164,7 +164,7 @@ alternate:
 
 ## Управлять облачными метками кластера {{ managed-k8s-name }} {#manage-label}
 
-Вы можете выполнять следующие действия с [облачными метками кластера](../../concepts/index.md#cluster-labels) {{ managed-k8s-name }}:
+Вы можете выполнять следующие действия с [облачными метками кластера](../../concepts/labels.md#cloud-labels-cluster) {{ managed-k8s-name }}:
 
 * [Добавить](#add-label).
 * [Изменить](#update-label).

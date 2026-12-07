@@ -31,3 +31,6 @@ alternate:
 ## Сценарии интеграции с {{ baremetal-full-name }} {#cr-bms}
 
 * [{#T}](../tutorials/bm-vrf-and-vpc-interconnect.md)
+* [{#T}](../tutorials/bms-cic-onprem.md)
+* [{#T}](peering-bms-onprem-spec.md)
+* [{#T}](peering-bms-onprem-default.md)

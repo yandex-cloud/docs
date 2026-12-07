@@ -15,3 +15,4 @@ alternate:
 * [{#T}](ri-priv-con-add.md)
 * [{#T}](ri-priv-con-del.md)
 * [{#T}](ri-delete.md)
+* [{#T}](peering-bms-onprem-create.md)

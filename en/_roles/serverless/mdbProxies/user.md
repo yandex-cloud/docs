@@ -1,3 +1,3 @@
-The `serverless.mdbProxies.user` role enables connecting to managed databases through {{ sf-name }}.
+The `serverless.mdbProxies.user` role enables connecting to managed databases through Cloud Functions.
 
-This role is no longer available. Please use `functions.mdbProxiesUser` instead.
+The `serverless.mdbProxies.user` role is deprecated and no longer in use. Please use `functions.mdbProxiesUser` instead.

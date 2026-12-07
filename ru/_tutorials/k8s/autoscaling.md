@@ -35,7 +35,7 @@
      * `k8s.clusters.agent` — для управления кластером {{ k8s }}.
      * `load-balancer.admin` — для управления [сетевым балансировщиком нагрузки](../../network-load-balancer/).
    * Сервисный аккаунт `sa-k8s-nodes` для управления группой узлов:
-     * `container-registry.images.puller` — для загрузки образов из [{{ container-registry-full-name }}](../../container-registry/).
+     * `cloud-registry.artifacts.puller` — для загрузки образов из [{{ cloud-registry-full-name }}](../../cloud-registry/).
 1. [Создайте сеть](../../vpc/quickstart.md) с именем `k8s-network` для размещения кластера. При создании сети выберите опцию **{{ ui-key.yacloud.vpc.networks.create.field_is-default }}**.
 
 1. {% include [configure-sg-manual](../../_includes/managed-kubernetes/security-groups/configure-sg-manual-lvl3.md) %}
@@ -56,7 +56,7 @@
    * **{{ ui-key.yacloud.k8s.clusters.create.field_network }}** — `k8s-network`.
    * **{{ ui-key.yacloud.mdb.forms.field_security-group }}** — выберите созданные ранее группы безопасности, которые содержат правила для служебного трафика и для доступа к API {{ k8s }}.
    * **{{ ui-key.yacloud.k8s.clusters.create.field_tunnel-mode }}** — `{{ ui-key.yacloud.common.enabled }}`.
-1. [Создайте две группы узлов](../../managed-kubernetes/operations/node-group/node-group-create.md) в зонах доступности `{{ region-id }}-a` и `{{ region-id }}-b` со следующими настройками:
+1. [Создайте две группы узлов](../../managed-kubernetes/operations/node-group/node-group-create.md) в двух разных зонах доступности со следующими настройками:
    * В блоке **{{ ui-key.yacloud.k8s.node-groups.create.section_scale }}**:
      * **{{ ui-key.yacloud.k8s.node-groups.create.field_scale-type }}** — `{{ ui-key.yacloud.k8s.node-groups.create.value_scale-auto }}`.
      * **{{ ui-key.yacloud.k8s.node-groups.create.field_min-size }}** — `1`.
@@ -65,13 +65,14 @@
    * В блоке **{{ ui-key.yacloud.k8s.node-groups.create.section_network }}**:
      * **{{ ui-key.yacloud.k8s.node-groups.create.field_address-type }}** — `{{ ui-key.yacloud.k8s.node-groups.create.switch_auto }}`.
      * **{{ ui-key.yacloud.compute.instances.create.field_security-groups }}** — выберите созданные ранее группы безопасности, которые содержат правила для служебного трафика, для подключения к сервисам из интернета и для подключения к узлам по SSH.
-     * **{{ ui-key.yacloud.k8s.node-groups.create.field_locations }}** — `{{ region-id }}-a` или `{{ region-id }}-b`.
+     * **{{ ui-key.yacloud.k8s.node-groups.create.field_locations }}** — разные зоны доступности для двух групп узлов.
 
 1. {% include [Настройка kubectl](../../_includes/managed-kubernetes/kubectl-install.md) %}
 
 ## Масштабирование от утилизации CPU {#cpu-autoscaling}
 
 Из этого раздела вы узнаете, как настроить автоматическое масштабирование кластера в зависимости от нагрузки на CPU.
+
 1. Создайте файл `k8s-autoscale-CPU.yaml`, который содержит настройки тестового приложения, балансировщика нагрузки и [{{ k8s-hpa }}](../../managed-kubernetes/concepts/autoscale.md#hpa):
 
    {% cut "k8s-autoscale-CPU.yaml" %}
@@ -167,6 +168,7 @@
     {% include [Настройка групп безопасности при недоступности ресурса](../../_includes/managed-kubernetes/security-groups/check-sg-if-url-unavailable-lvl3.md) %}
 
    В течение нескольких минут {{ k8s-hpa }} увеличит количество подов на узлах из-за роста потребления CPU. Когда текущих ресурсов кластера будет недостаточно, чтобы удовлетворить значение `requests`, {{ k8s-ca }} увеличит количество узлов в группах.
+
 1. Завершите процесс имитации рабочей нагрузки. В течение нескольких минут количество узлов и подов вернется к начальному состоянию.
 
 ## Масштабирование от количества запросов к приложению {#rps-autoscaling}
@@ -221,8 +223,23 @@
    ```bash
    helm upgrade \
      --install prometheus prometheus-community/prometheus \
+     --version 15.14.0 \
      --values values-prom.yaml
    ```
+
+   {% note warning %}
+
+   Файл `values-prom.yaml` из репозитория-примера совместим с версией `prometheus` не выше `15.14.0`. Если у вас установлена более поздняя версия, удалите релиз и установите `15.14.0`:
+
+   ```bash
+   helm uninstall prometheus
+   helm upgrade \
+     --install prometheus prometheus-community/prometheus \
+     --version 15.14.0 \
+     --values values-prom.yaml
+   ```
+
+   {% endnote %}
 
 1. Установите [Prometheus-адаптер](https://github.com/kubernetes-sigs/prometheus-adapter), с помощью которого средства автоматического масштабирования будут получать метрики из Prometheus:
 
@@ -234,11 +251,22 @@
 
 1. Создайте тестовое приложение, правило Ingress и [{{ k8s-hpa }}](../../managed-kubernetes/concepts/autoscale.md#hpa):
 
+   {% note warning %}
+
+   В манифесте `k8s_autoscale-RPS.yaml` используется версия API `autoscaling/v2beta2`, удаленная в {{ k8s }} 1.26 и выше. Если кластер использует {{ k8s }} 1.26 или более позднюю версию, перед применением манифеста замените версию API на `autoscaling/v2`:
+
+   ```bash
+   sed -i.bak 's#autoscaling/v2beta2#autoscaling/v2#' k8s_autoscale-RPS.yaml
+   ```
+
+   {% endnote %}
+
    ```bash
    kubectl apply -f k8s_autoscale-RPS.yaml
    ```
 
    После создания объектов в Prometheus появится новая метрика `nginx_ingress_controller_requests_per_second`. Prometheus начнет считать эту метрику только после прохождения трафика через Ingress-контроллер.
+
 1. Выполните несколько тестовых запросов к Ingress-контроллеру:
 
    ```bash
@@ -280,7 +308,8 @@
 
     {% include [Настройка групп безопасности при недоступности ресурса](../../_includes/managed-kubernetes/security-groups/check-sg-if-url-unavailable-lvl3.md) %}
 
-   В течение нескольких минут {{ k8s-hpa }} увеличит количество подов на узлах из-за роста количества запросов к приложению. Когда текущих ресурсов кластера будет недостаточно, чтобы удовлетворить значение `requests`, {{ k8s-ca }} увеличит количество узлов в группах.
+   В течение нескольких минут {{ k8s-hpa }} увеличит количество подов на узлах из-за роста количества запросов к приложению. Когда текущих ресурсов кластера будет недостаточно для удовлетворения `requests`, {{ k8s-ca }} увеличит количество узлов в группах.
+
 1. Завершите процесс имитации рабочей нагрузки. В течение нескольких минут количество узлов и подов вернется к начальному состоянию.
 
 ## Удалите созданные ресурсы {#clear-out}

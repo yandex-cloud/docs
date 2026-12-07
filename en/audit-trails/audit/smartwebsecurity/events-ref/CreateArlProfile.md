@@ -315,7 +315,40 @@ alternate:
                     // end of the list of possible fields
                   }
                 }
-              ]
+              ],
+              "query": {
+                // Includes only one of the fields `exactMatch`, `exactNotMatch`, `prefixMatch`, `prefixNotMatch`, `pireRegexMatch`, `pireRegexNotMatch`, `defined`, `listsMatchers`
+                "exactMatch": "string",
+                "exactNotMatch": "string",
+                "prefixMatch": "string",
+                "prefixNotMatch": "string",
+                "pireRegexMatch": "string",
+                "pireRegexNotMatch": "string",
+                "defined": "boolean",
+                "listsMatchers": {
+                  "strListsMatch": {
+                    "listIds": [
+                      "string"
+                    ]
+                  },
+                  "strListsNotMatch": {
+                    "listIds": [
+                      "string"
+                    ]
+                  },
+                  "regExpListsMatch": {
+                    "listIds": [
+                      "string"
+                    ]
+                  },
+                  "regExpListsNotMatch": {
+                    "listIds": [
+                      "string"
+                    ]
+                  }
+                }
+                // end of the list of possible fields
+              }
             },
             "headers": [
               {
@@ -701,6 +734,14 @@ alternate:
                 }
                 // end of the list of possible fields
               }
+            },
+            "swsClientPanicMode": {
+              "match": [
+                "string"
+              ]
+            },
+            "staticResource": {
+              "match": "boolean"
             }
           },
           "limit": "string",
@@ -920,7 +961,40 @@ alternate:
                     // end of the list of possible fields
                   }
                 }
-              ]
+              ],
+              "query": {
+                // Includes only one of the fields `exactMatch`, `exactNotMatch`, `prefixMatch`, `prefixNotMatch`, `pireRegexMatch`, `pireRegexNotMatch`, `defined`, `listsMatchers`
+                "exactMatch": "string",
+                "exactNotMatch": "string",
+                "prefixMatch": "string",
+                "prefixNotMatch": "string",
+                "pireRegexMatch": "string",
+                "pireRegexNotMatch": "string",
+                "defined": "boolean",
+                "listsMatchers": {
+                  "strListsMatch": {
+                    "listIds": [
+                      "string"
+                    ]
+                  },
+                  "strListsNotMatch": {
+                    "listIds": [
+                      "string"
+                    ]
+                  },
+                  "regExpListsMatch": {
+                    "listIds": [
+                      "string"
+                    ]
+                  },
+                  "regExpListsNotMatch": {
+                    "listIds": [
+                      "string"
+                    ]
+                  }
+                }
+                // end of the list of possible fields
+              }
             },
             "headers": [
               {
@@ -1306,6 +1380,14 @@ alternate:
                 }
                 // end of the list of possible fields
               }
+            },
+            "swsClientPanicMode": {
+              "match": [
+                "string"
+              ]
+            },
+            "staticResource": {
+              "match": "boolean"
             }
           },
           "limit": "string",
@@ -1559,6 +1641,8 @@ Includes only one of the fields `staticQuota`, `dynamicQuota`. ||
 || botScore | **[BotScoreMatcher](#yandex.cloud.audit.smartwebsecurity.Condition.BotScoreMatcher)** ||
 || verifiedBot | **[VerifiedBotMatcher](#yandex.cloud.audit.smartwebsecurity.Condition.VerifiedBotMatcher)** ||
 || fingerPrint | **[FingerPrintMatcher](#yandex.cloud.audit.smartwebsecurity.Condition.FingerPrintMatcher)** ||
+|| swsClientPanicMode | **[SwsClientPanicModeMatcher](#yandex.cloud.audit.smartwebsecurity.Condition.SwsClientPanicModeMatcher)** ||
+|| staticResource | **[BoolMatcher](#yandex.cloud.audit.smartwebsecurity.Condition.BoolMatcher)** ||
 |#
 
 ## AuthorityMatcher {#yandex.cloud.audit.smartwebsecurity.Condition.AuthorityMatcher}
@@ -1630,6 +1714,7 @@ Includes only one of the fields `exactMatch`, `exactNotMatch`, `prefixMatch`, `p
 ||Field | Description ||
 || path | **[StringMatcher](#yandex.cloud.audit.smartwebsecurity.Condition.StringMatcher)** ||
 || queries[] | **[QueryMatcher](#yandex.cloud.audit.smartwebsecurity.Condition.QueryMatcher)** ||
+|| query | **[StringMatcher](#yandex.cloud.audit.smartwebsecurity.Condition.StringMatcher)** ||
 |#
 
 ## QueryMatcher {#yandex.cloud.audit.smartwebsecurity.Condition.QueryMatcher}
@@ -1792,6 +1877,17 @@ Includes only one of the fields `leMatch`, `geMatch`, `eqMatch`, `neMatch`. ||
 || ja4Ranges[] | **[StringMatcher](#yandex.cloud.audit.smartwebsecurity.Condition.StringMatcher)** ||
 || ja3Matcher | **[StringMatcher](#yandex.cloud.audit.smartwebsecurity.Condition.StringMatcher)** ||
 || ja4Matcher | **[StringMatcher](#yandex.cloud.audit.smartwebsecurity.Condition.StringMatcher)** ||
+|#
+
+## SwsClientPanicModeMatcher {#yandex.cloud.audit.smartwebsecurity.Condition.SwsClientPanicModeMatcher}
+
+#|
+||Field | Description ||
+|| match[] | **enum** (SwsClientPanicMode)
+
+- `GREEN`
+- `YELLOW`
+- `RED` ||
 |#
 
 ## DynamicQuota {#yandex.cloud.audit.smartwebsecurity.ArlRule.DynamicQuota}

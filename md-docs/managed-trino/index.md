@@ -370,6 +370,8 @@
 
  - [Update](api-ref/grpc/Catalog/update.md)
 
+ - [Set](api-ref/grpc/Catalog/set.md)
+
  - [Delete](api-ref/grpc/Catalog/delete.md)
 
 #### ChangeFreeze
@@ -430,6 +432,12 @@
 
  - [Cancel](api-ref/grpc/Operation/cancel.md)
 
+#### Versions
+
+ - [Overview](api-ref/grpc/Versions/index.md)
+
+ - [List](api-ref/grpc/Versions/list.md)
+
 ### REST (англ.)
 
  - [Overview](api-ref/index.md)
@@ -445,6 +453,8 @@
  - [Create](api-ref/Catalog/create.md)
 
  - [Update](api-ref/Catalog/update.md)
+
+ - [Set](api-ref/Catalog/set.md)
 
  - [Delete](api-ref/Catalog/delete.md)
 
@@ -505,6 +515,12 @@
  - [Get](api-ref/Operation/get.md)
 
  - [Cancel](api-ref/Operation/cancel.md)
+
+#### Versions
+
+ - [Overview](api-ref/Versions/index.md)
+
+ - [List](api-ref/Versions/list.md)
 
  - [Квоты и лимиты](concepts/limits.md)
 

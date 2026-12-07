@@ -3374,7 +3374,8 @@
                   "warmMinConnectionsInShardingTaskExecutorPoolOnStartupWaitMs": "string",
                   "shardingTaskExecutorPoolMaxSizeForConfigServers": "string",
                   "shardingTaskExecutorPoolMinSizeForConfigServers": "string",
-                  "redactClientLogData": "boolean"
+                  "redactClientLogData": "boolean",
+                  "heartbeatFrequencyMs": "string"
                 },
                 "auditLog": {
                   "filter": "string"
@@ -3425,7 +3426,8 @@
                   "warmMinConnectionsInShardingTaskExecutorPoolOnStartupWaitMs": "string",
                   "shardingTaskExecutorPoolMaxSizeForConfigServers": "string",
                   "shardingTaskExecutorPoolMinSizeForConfigServers": "string",
-                  "redactClientLogData": "boolean"
+                  "redactClientLogData": "boolean",
+                  "heartbeatFrequencyMs": "string"
                 },
                 "auditLog": {
                   "filter": "string"
@@ -3476,7 +3478,8 @@
                   "warmMinConnectionsInShardingTaskExecutorPoolOnStartupWaitMs": "string",
                   "shardingTaskExecutorPoolMaxSizeForConfigServers": "string",
                   "shardingTaskExecutorPoolMinSizeForConfigServers": "string",
-                  "redactClientLogData": "boolean"
+                  "redactClientLogData": "boolean",
+                  "heartbeatFrequencyMs": "string"
                 },
                 "auditLog": {
                   "filter": "string"
@@ -3541,7 +3544,8 @@
                   "warmMinConnectionsInShardingTaskExecutorPoolOnStartupWaitMs": "string",
                   "shardingTaskExecutorPoolMaxSizeForConfigServers": "string",
                   "shardingTaskExecutorPoolMinSizeForConfigServers": "string",
-                  "redactClientLogData": "boolean"
+                  "redactClientLogData": "boolean",
+                  "heartbeatFrequencyMs": "string"
                 },
                 "auditLog": {
                   "filter": "string"
@@ -3592,7 +3596,8 @@
                   "warmMinConnectionsInShardingTaskExecutorPoolOnStartupWaitMs": "string",
                   "shardingTaskExecutorPoolMaxSizeForConfigServers": "string",
                   "shardingTaskExecutorPoolMinSizeForConfigServers": "string",
-                  "redactClientLogData": "boolean"
+                  "redactClientLogData": "boolean",
+                  "heartbeatFrequencyMs": "string"
                 },
                 "auditLog": {
                   "filter": "string"
@@ -3643,7 +3648,8 @@
                   "warmMinConnectionsInShardingTaskExecutorPoolOnStartupWaitMs": "string",
                   "shardingTaskExecutorPoolMaxSizeForConfigServers": "string",
                   "shardingTaskExecutorPoolMinSizeForConfigServers": "string",
-                  "redactClientLogData": "boolean"
+                  "redactClientLogData": "boolean",
+                  "heartbeatFrequencyMs": "string"
                 },
                 "auditLog": {
                   "filter": "string"
@@ -7034,6 +7040,9 @@ Acceptable values are 0 to 2147483647, inclusive. ||
 || shardingTaskExecutorPoolMaxSizeForConfigServers | **string** (int64) ||
 || shardingTaskExecutorPoolMinSizeForConfigServers | **string** (int64) ||
 || redactClientLogData | **boolean** ||
+|| heartbeatFrequencyMs | **string** (int64)
+
+Acceptable values are 500 to 10000, inclusive. ||
 |#
 
 ## AuditLog {#yandex.cloud.mdb.mongodb.v1.config.MongosConfig.AuditLog}

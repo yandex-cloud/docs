@@ -20,7 +20,7 @@
 При работе с сервисом Managed Service for Kubernetes для выполнения требований PCI DSS и других стандартов безопасности запрещается:
 
 * Использовать критичные данные в именах и описаниях кластеров, групп узлов, пространств имен, сервисов, подов.
-* Использовать критичные данные в [метках узлов Kubernetes](../../managed-kubernetes/concepts/index.md#node-labels) и [метках ресурсов сервисов Yandex Cloud](../../resource-manager/concepts/labels.md).
+* Использовать критичные данные в [метках узлов Kubernetes](../../managed-kubernetes/concepts/labels.md#k8s-labels) и [метках ресурсов сервисов Yandex Cloud](../../resource-manager/concepts/labels.md).
 * Указывать критичные данные в манифестах подов.
 * Указывать критичные данные в etcd в открытом виде.
 * Записывать критичные данные в логи Managed Service for Kubernetes.
@@ -40,7 +40,7 @@
 
   1. В [консоли управления](https://console.yandex.cloud) выберите [каталог](../../resource-manager/concepts/resources-hierarchy.md#folder), в котором расположен инстанс Managed Service for Kubernetes.
   1. [Перейдите](https://console.yandex.cloud/link/managed-kubernetes) в сервис **Managed Service for&nbsp;Kubernetes**.
-  1. Убедитесь, что в [метках узлов Kubernetes](../../managed-kubernetes/concepts/index.md#node-labels) и [метках ресурсов сервисов Yandex Cloud](../../resource-manager/concepts/labels.md) нет критичных данных.
+  1. Убедитесь, что в [метках узлов Kubernetes](../../managed-kubernetes/concepts/labels.md#k8s-labels) и [метках ресурсов сервисов Yandex Cloud](../../resource-manager/concepts/labels.md) нет критичных данных.
 
 {% endlist %}
 

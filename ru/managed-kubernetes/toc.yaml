@@ -368,6 +368,8 @@ items:
         href: concepts/k8s-supported-versions.md
       - name: Разграничение зон контроля в {{ managed-k8s-name }}
         href: concepts/kubernetes-responsibilities.md
+      - name: Метки в {{ managed-k8s-name }}
+        href: concepts/labels.md
       - name: Обновление операционной системы в группе узлов
         href: concepts/node-os-update.md
       - name: Шифрование

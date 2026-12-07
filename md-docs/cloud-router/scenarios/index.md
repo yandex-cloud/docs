@@ -26,3 +26,6 @@
 ## Сценарии интеграции с Yandex BareMetal {#cr-bms}
 
 * [Организация сетевой связности между подсетями Yandex BareMetal и Yandex Virtual Private Cloud с помощью Yandex Cloud Interconnect](../tutorials/bm-vrf-and-vpc-interconnect.md)
+* [Организация сетевой связности между подсетями Yandex BareMetal и on-premises с помощью Cloud Interconnect](../tutorials/bms-cic-onprem.md)
+* [Организация сетевой связности между ресурсами в on-premises и подсетями Yandex BareMetal для отдельных IP-префиксов](peering-bms-onprem-spec.md)
+* [Организация сетевой связности между ресурсами в on-premises и подсетями Yandex BareMetal для префикса 0.0.0.0/0](peering-bms-onprem-default.md)

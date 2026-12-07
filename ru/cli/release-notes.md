@@ -5123,7 +5123,7 @@ yc managed-greenplum cluster create --cloud-storage enabled=true
 
   * Добавлен параметр `--node-name`, позволяющий указать шаблон именования узлов в группе.
 
-  * Добавлены параметры `--template-labels` и `--template-labels-from-files`, позволяющие указать [ресурсные метки {{ yandex-cloud }}](../resource-manager/concepts/labels.md) для ВМ — узлов группы (не путать с [метками узлов {{ k8s }}](../managed-kubernetes/concepts/index.md#node-labels)).
+  * Добавлены параметры `--template-labels` и `--template-labels-from-files`, позволяющие указать [ресурсные метки {{ yandex-cloud }}](../resource-manager/concepts/labels.md) для ВМ — узлов группы (не путать с [метками узлов {{ k8s }}](../managed-kubernetes/concepts/labels.md#k8s-labels)).
 
 
 
