@@ -1999,6 +1999,8 @@ items:
               Регулярное асинхронное распознавание аудиофайлов из {{
               objstorage-name }}
             href: ml-ai/batch-recognition-stt.md
+          - name: Озвучка видео по субтитрам с помощью {{ speechkit-full-name }}
+            href: ml-ai/video-dubbing-speechkit.md
           - name: >-
               Регулярное распознавание изображений и PDF-документов из бакета {{
               objstorage-name }}
