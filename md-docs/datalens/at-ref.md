@@ -2,7 +2,7 @@
 
 # Справочник аудитных логов Yandex Audit Trails
 
-В Audit Trails для Yandex DataLens поддерживается отслеживание [событий уровня конфигурации](../audit-trails/concepts/format.md) (Control Plane).
+В Audit Trails для Yandex DataLens поддерживается отслеживание [событий уровня конфигурации](../audit-trails/concepts/format.md) (Control Plane) и [событий уровня сервисов](../audit-trails/concepts/format-data-plane.md) (Data Plane).
 
 Общий вид значения поля `event_type` (_тип события_):
 
@@ -35,17 +35,19 @@ yandex.cloud.audit.datalens.<имя_события>
 `DeleteWorkbooks` | Удаление одного или нескольких воркбуков
 `platform.CreateAirflowCluster` | Создание кластера Apache Airflow™
 `platform.CreateCloudEnvironment` | Создание облачного окружения
-`platform.CreateJob` | Создание задания
+`platform.CreateJob` | Создание задачи
 `platform.CreateRestCatalog` | Создание REST-каталога
 `platform.CreateRestCatalogNamespace` | Создание пространства имен REST-каталога
 `platform.CreateSparkCluster` | Создание кластера Apache Spark™
 `platform.CreateTrinoCluster` | Создание кластера Trino
 `platform.DeleteAirflowCluster` | Удаление кластера Apache Airflow™
 `platform.DeleteCloudEnvironment` | Удаление облачного окружения
+`platform.DeleteJob` | Удаление задачи
 `platform.DeleteRestCatalog` | Удаление REST-каталога
 `platform.DeleteRestCatalogNamespace` | Удаление пространства имен REST-каталога
 `platform.DeleteSparkCluster` | Удаление кластера Apache Spark™
 `platform.DeleteTrinoCluster` | Удаление кластера Trino
+`platform.ExecuteJob` | Запуск выполнения задачи
 `platform.UpdateCloudEnvironment` | Изменение облачного окружения
 `platform.UpdateSparkCluster` | Изменение кластера Apache Spark™
 `platform.UpdateTrinoCluster` | Изменение кластера Trino
@@ -80,3 +82,9 @@ yandex.cloud.audit.datalens.<имя_события>
 `UpdateWorkbookAccessBindings` | Изменение настроек доступа к воркбуку
 
 ^1^ С 1 декабря 2025 года события больше не передаются в связи с прекращением действия [тарифа Business](pricing-changes.md).
+
+## Справочник событий уровня сервисов {#data-plane-events}
+
+Имя события | Описание
+--- | ---
+`platform.DownloadJobFiles` | Скачивание файлов задачи

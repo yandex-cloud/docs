@@ -79,6 +79,12 @@ alternate:
 
 {% include [sourcecraft-events-dp](../../_includes/audit-trails/events/sourcecraft-events-dp.md) %}
 
+## {{ datalens-full-name }} {#datalens}
+
+Имя сервиса — `datalens`.
+
+{% include [datalens-events-dp](../../_includes/audit-trails/events/datalens-events-dp.md) %}
+
 ## {{ iam-full-name }} {#iam}
 
 Имя сервиса — `iam`.

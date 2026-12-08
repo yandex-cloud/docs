@@ -6,7 +6,7 @@
 
 {% note info %}
 
-В настоящий момент в Yandex DataLens Platform поддерживаются поставки данных из подключений PostgreSQL, MySQL® и ClickHouse®.
+В настоящий момент в Yandex DataLens Platform поддерживаются поставки данных из подключений PostgreSQL, MySQL®, Greenplum® и ClickHouse®.
 
 {% endnote %}
 

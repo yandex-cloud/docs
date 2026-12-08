@@ -1,6 +1,16 @@
 title: Облачная терминология
 href: index.md
 items:
+  - name: Отказоустойчивость
+    items:
+      - name: Бэкап
+        href: backup.md
+      - name: Правило резервного копирования 3-2-1
+        href: backup-3-2-1.md
+      - name: RPO
+        href: rpo.md
+      - name: RTO
+        href: rto.md
   - name: Базы данных
     items:
       - name: Data Lake
@@ -155,10 +165,4 @@ items:
         href: sso.md
       - name: Протокол SSH
         href: ssh-keygen.md
-  - name: Отказоустойчивость
-    items:
-      - name: Бэкап
-        href: backup.md
-      - name: Правило резервного копирования 3-2-1
-        href: backup-3-2-1.md
 path: ru/glossary/toc.yaml

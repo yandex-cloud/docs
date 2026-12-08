@@ -7,17 +7,21 @@
 
 ### 2026: Статьи {#article-2026}
 
-* Как использовать Valkey™: три практических сценария для приложений и ИИ. 
+* Valkey-JSON и Valkey-Bloom: работа с документами и большими списками.
+
+  * [Текст статьи](https://yandex.cloud/ru/blog/valkey-json-bloom-modules).
+
+* Как использовать Valkey™: три практических сценария для приложений и ИИ.
 
   * [Текст статьи](https://yandex.cloud/ru/blog/valkey-cache-locks-rag).
 
-* Valkey™ и Redis® два года спустя — за кем будущее. 
+* Valkey™ и Redis® два года спустя — за кем будущее.
 
   * [Текст статьи](https://yandex.cloud/ru/blog/valkey-vs-redis).
 
 ### 2025: Статьи {#article-2025}
 
-* Прирост производительности управляемых сервисов по работе с данными Yandex Cloud. 
+* Прирост производительности управляемых сервисов по работе с данными Yandex Cloud.
 
   * [Текст статьи](https://yandex.cloud/ru/blog/performance-gains).
 

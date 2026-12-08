@@ -466,8 +466,7 @@
     --destination-bucket <имя_бакета> \
     --destination-bucket-object-prefix <префикс> \
     --service-account-id <идентификатор_kuma-trail-sa> \
-    --filter-from-cloud-id <идентификатор_облака> \
-    --filter-some-folder-ids <идентификатор_каталога>
+    --filter-all-folder-id <идентификатор_каталога>
   ```
 
   Где:
@@ -476,8 +475,7 @@
   * `--destination-bucket` — [имя бакета](../../../../storage/concepts/bucket.md#naming), созданного [ранее](#create-bucket), в который будут загружаться аудитные логи.
   * `--destination-bucket-object-prefix` — [префикс](../../../../storage/concepts/object.md#folder), который будет добавлен к именам объектов с аудитными логами в бакете. Необязательный параметр, участвует в [полном имени](../../../../audit-trails/concepts/format.md#log-file-name) файла аудитного лога.
   * `--service-account-id` — [идентификатор](../../../../iam/operations/sa/get-id.md) сервисного аккаунта `kuma-trail-sa`, полученный [ранее](#create-service-accounts), от имени которого трейл будет загружать файлы аудитного лога в бакет.
-  * `--filter-from-cloud-id` — [идентификатор](../../../../resource-manager/operations/cloud/get-id.md) облака, для ресурсов которого трейл будет собирать аудитные логи.
-  * `--filter-some-folder-ids` — [идентификатор](../../../../resource-manager/operations/folder/get-id.md) каталога, для ресурсов которого трейл будет собирать аудитные логи.
+  * `--filter-all-folder-id` — [идентификатор](../../../../resource-manager/operations/folder/get-id.md) каталога, для всех ресурсов которого трейл будет собирать аудитные логи.
 
   Результат:
 
@@ -554,9 +552,9 @@
 
       ```bash
       yc vpc subnet create \
-        --name kuma-network-ru-central1-b \
+        --name kuma-subnet \
         --network-name kuma-network \
-        --zone ru-central1-b \
+        --zone <зона_доступности> \
         --range 10.1.0.0/24
       ```
 
@@ -573,7 +571,7 @@
       id: e2l7b3gpnhqn********
       folder_id: b1g681qpemb4********
       created_at: "2024-11-27T22:57:48Z"
-      name: kuma-network-ru-central1-b
+      name: kuma-subnet
       network_id: enpnmb4jvubr********
       zone_id: ru-central1-b
       v4_cidr_blocks:
@@ -602,10 +600,10 @@
   1. На панели слева выберите ![image](../../../../_assets/console-icons/server.svg) **Виртуальные машины**.
   1. Нажмите **Создать виртуальную машину**.
   1. В блоке **Образ загрузочного диска** выберите образ [Ubuntu 22.04 LTS](https://yandex.cloud/ru/marketplace/products/yc/ubuntu-22-04-lts).
-  1. В блоке **Расположение** выберите [зону доступности](../../../../overview/concepts/geo-scope.md) `ru-central1-b`.
+  1. В блоке **Расположение** выберите [зону доступности](../../../../overview/concepts/geo-scope.md).
   1. В блоке **Сетевые настройки**:
 
-      * В поле **Подсеть** выберите подсеть `kuma-network-ru-central1-b`.
+      * В поле **Подсеть** выберите подсеть `kuma-subnet`.
       * В поле **Публичный IP-адрес** выберите `Автоматически`, чтобы назначить ВМ случайный внешний IP-адрес из пула Yandex Cloud, или выберите статический адрес из списка, если вы зарезервировали его заранее.
 
   1. В блоке **Доступ** выберите вариант **SSH-ключ** и укажите данные для доступа к ВМ:
@@ -650,8 +648,8 @@
   ```bash
   yc compute instance create \
     --name kuma-server \
-    --zone ru-central1-b \
-    --network-interface subnet-name=kuma-network-ru-central1-b,nat-ip-version=ipv4 \
+    --zone <зона_доступности> \
+    --network-interface subnet-name=kuma-subnet,nat-ip-version=ipv4 \
     --create-boot-disk image-folder-id=standard-images,image-id=fd8ulbhv5dpakf3io1mf \
     --ssh-key <SSH-ключ>
   ```
@@ -659,13 +657,13 @@
   Где:
 
   * `--name` — имя ВМ.
-  * `--zone` — [зона доступности](../../../../overview/concepts/geo-scope.md), которая соответствует подсети `kuma-network-ru-central1-b`.
+  * `--zone` — [зона доступности](../../../../overview/concepts/geo-scope.md), которая соответствует подсети `kuma-subnet`.
   * `--network-interface` — сетевые настройки:
 
       * `subnet-name` — имя подсети.
       * `nat-ip-version` — [публичный IP-адрес](../../../../vpc/concepts/address.md#public-addresses).
 
-  * `--create-boot-disk` — настройки загрузочного [диска](../../../../compute/concepts/disk.md), где `image-id` — идентификатор публичного образа [Ubuntu 22.04 LTS](https://yandex.cloud/ru/marketplace/products/yc/ubuntu-22-04-lts).
+  * `--create-boot-disk` — настройки загрузочного [диска](../../../../compute/concepts/disk.md), где `image-id` — идентификатор публичного образа [Ubuntu 22.04 LTS](https://yandex.cloud/ru/marketplace/products/yc/ubuntu-22-04-lts). В примере используется конкретная сборка образа с идентификатором `fd8ulbhv5dpakf3io1mf`.
 
   * `--ssh-key` — путь к файлу с открытым SSH-ключом и его имя, например: `~/.ssh/id_ed25519.pub`. Пару SSH-ключей для подключения к ВМ по [SSH](../../../../glossary/ssh-keygen.md) необходимо [создать](../../../../compute/operations/vm-connect/ssh.md#creating-ssh-keys) самостоятельно.
 
@@ -755,7 +753,7 @@
 
     ```bash
     sudo apt install s3fs
-    ````
+    ```
 
 1. Создайте директорию, которая будет служить точкой монтирования для бакета, и выдайте пользователю `kuma` права на эту директорию:
 

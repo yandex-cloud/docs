@@ -157,7 +157,7 @@ blocks:
         title: SDK
         text: Средства разработки для взаимодействия с облачной инфраструктурой
         urlTitle: SDK
-        url: sdk/overview/
+        url: sdk/overview
         border: shadow
         controlPosition: content
         animated: false
@@ -179,7 +179,7 @@ blocks:
         title: MCP-серверы
         text: Подключите AI‑агентов и IDE к ресурсам Yandex Cloud
         urlTitle: MCP-серверы
-        url: mcp-servers/
+        url: mcp-servers
         border: shadow
         controlPosition: content
         animated: false

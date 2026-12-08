@@ -35,7 +35,8 @@ Required field. The ID of the Helm release to retrieve. ||
   "product_name": "string",
   "product_version": "string",
   "status": "Status",
-  "created_at": "google.protobuf.Timestamp"
+  "created_at": "google.protobuf.Timestamp",
+  "federation_id": "string"
 }
 ```
 
@@ -80,4 +81,7 @@ Status of the Helm release.
 || created_at | **[google.protobuf.Timestamp](https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#timestamp)**
 
 Creation timestamp. ||
+|| federation_id | **string**
+
+Workload identity federation ID recorded for the installation. Empty if no ID is recorded. ||
 |#

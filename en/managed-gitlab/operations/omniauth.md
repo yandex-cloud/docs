@@ -28,7 +28,7 @@ Some settings are shared across all providers:
 * **Allow single sign on**: Enables SSO. If you set it to `true`, {{ GL }} automatically creates an account for a user signing in through OmniAuth who does not yet have a {{ GL }} account.
 * **Auto link users by email**: Maps the username in OmniAuth to that in {{ GL }} if both share the same email address.
 * **Block auto-created users**: Automatically marks the created accounts as [Pending approval]({{ gl.docs }}/ee/administration/moderate_users.html#users-pending-approval) until approved by an administrator.
-* **External provider**: Sets the _external_ attribute for the provider. Users authenticated through this provider will be treated as [external]({{ gl.docs }}/ee/user/admin_area/external_users.html) and will have no access to [internal projects]({{ gl.docs }}/ee/user/public_access.html#internal-projects-and-groups).
+* **External provider**: Sets the _external_ attribute for the provider. Users authenticated through this provider will be treated as [external]({{ gl.docs }}/administration/external_users/) and will have no access to [internal projects]({{ gl.docs }}/ee/user/public_access.html#internal-projects-and-groups).
 * **Auto link LDAP user**: Creates an LDAP entity for automatically created accounts. This setting only applies to instances with an LDAP provider.
 
 Other settings depend on the provider type you select.

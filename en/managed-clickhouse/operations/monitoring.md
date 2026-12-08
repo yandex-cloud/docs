@@ -173,7 +173,7 @@ Regardless of the cluster configuration, the **{{ ui-key.yacloud.clickhouse.clus
   
     {% note info %}
 
-    For more information about znodes, ephemeral nodes, and watches, see [this {{ ZK }} guide](https://zookeeper.apache.org/doc/current/zookeeperOver.html). {#zookeeper-objects}
+    For more information about znodes, ephemeral nodes, and watches, see [this {{ ZK }} guide](https://zookeeper.apache.org/doc/r3.10.0/). {#zookeeper-objects}
 
     {% endnote %}
 

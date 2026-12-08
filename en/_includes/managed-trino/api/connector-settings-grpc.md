@@ -8,7 +8,7 @@
 
         * `aws_access_key`: ID of AWS-compatible static access key.
         * `aws_secret_key`: Secret key of AWS-compatible static access key.
-        * `aws_endpoint`: File storage endpoint, e.g., `storage.yandexcloud.net`.
+        * `aws_endpoint`: File storage endpoint, e.g., `https://storage.yandexcloud.net`.
         * `aws_region`: File storage region, e.g., `ru-central1`.
 
 * `metastore.hive.uri`: URI for connection to the {{ metastore-name }} cluster in `thrift://<cluster_IP_address>:9083` format.

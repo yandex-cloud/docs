@@ -91,7 +91,8 @@
 
         {% include [bucket-name-note](../_tutorials_includes/audit-trails-events-to-kuma/bucket-name-note.md) %}
 
-    * `object_prefix` — [префикс](../../storage/concepts/object.md#folder), который будет добавлен к именам объектов с аудитными логами в бакете. Например: `/`. Префикс участвует в [полном имени](../../audit-trails/concepts/format.md#log-file-name) файла аудитного лога. 
+    * `object_prefix` — [префикс](../../storage/concepts/object.md#folder), который будет добавлен к именам объектов с аудитными логами в бакете. Например: `/`. Префикс участвует в [полном имени](../../audit-trails/concepts/format.md#log-file-name) файла аудитного лога.
+    * `zone` — [зона доступности](../../overview/concepts/geo-scope.md), в которой будут созданы подсеть, диск и ВМ.
 
 1. Создайте ресурсы:
 

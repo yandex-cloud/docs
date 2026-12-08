@@ -133,6 +133,6 @@ To run an MCP server alongside an agent or MCP client, make sure your environmen
 
 ### Use cases {#example}
 
-* Use cases on [GitHub](https://github.com/datalens-tech/datalens-mcp/blob/HEAD/.env.example)
+* Use cases on [GitHub](https://github.com/datalens-tech/datalens-mcp/blob/HEAD/.env.cloud.example)
 
 

@@ -2014,6 +2014,12 @@
 
  - [ListInstances](api-ref/grpc/ReservedInstancePool/listInstances.md)
 
+ - [ListAccessBindings](api-ref/grpc/ReservedInstancePool/listAccessBindings.md)
+
+ - [SetAccessBindings](api-ref/grpc/ReservedInstancePool/setAccessBindings.md)
+
+ - [UpdateAccessBindings](api-ref/grpc/ReservedInstancePool/updateAccessBindings.md)
+
 #### SnapshotSchedule
 
  - [Overview](api-ref/grpc/SnapshotSchedule/index.md)
@@ -2423,6 +2429,12 @@
  - [ListOperations](api-ref/ReservedInstancePool/listOperations.md)
 
  - [ListInstances](api-ref/ReservedInstancePool/listInstances.md)
+
+ - [ListAccessBindings](api-ref/ReservedInstancePool/listAccessBindings.md)
+
+ - [SetAccessBindings](api-ref/ReservedInstancePool/setAccessBindings.md)
+
+ - [UpdateAccessBindings](api-ref/ReservedInstancePool/updateAccessBindings.md)
 
 #### SnapshotSchedule
 

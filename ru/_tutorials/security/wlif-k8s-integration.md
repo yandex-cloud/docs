@@ -167,6 +167,12 @@
 
    {% endlist %}
 
+   {% note info %}
+
+   Загруженный в бакет набор ключей (JWKS) не обновляется автоматически. При ротации ключей `kube-apiserver` повторно получите файл командой `kubectl get --raw /openid/v1/jwks > cluster-jwks.json` и заново загрузите его в бакет.
+
+   {% endnote %}
+
 1. Получите ссылку на загруженный файл:
 
    {% list tabs group=instructions %}
@@ -244,7 +250,7 @@
 
    {% endlist %}
 
-### Привяжите сервисный аккаунт к Федерации
+### Привяжите сервисный аккаунт к федерации
 
 {% list tabs group=instructions %}
 
@@ -265,7 +271,7 @@
 
 {% endlist %}
 
-## Настройте сценарий в {{ k8s }} { #k8s-workflow }
+## Настройте сценарий в {{ k8s }} {#k8s-workflow}
 
 1. Заполните переменные:
 
@@ -287,7 +293,7 @@
 1. Обменяйте токен сервисного аккаунта {{ k8s }} на IAM-токен сервисного аккаунта в {{ yandex-cloud }}:
    
    ```bash
-   IAMTOKEN=$(curl -sH "Content-Type: application/x-www-form-urlencoded" -d "grant_type=urn:ietf:params:oauth:grant-type:token-exchange&requested_token_type=urn:ietf:params:oauth:token-type:access_token&audience=$SA_ID&subject_token=$SA_TOKEN&subject_token_type=urn:ietf:params:oauth:token-type:id_token" -X POST https://auth.yandex.cloud/oauth/token | jq -r '.access_token')
+   IAMTOKEN=$(curl -sH "Content-Type: application/x-www-form-urlencoded" -d "grant_type=urn:ietf:params:oauth:grant-type:token-exchange&requested_token_type=urn:ietf:params:oauth:token-type:access_token&audience=$SA_ID&subject_token=$SA_TOKEN&subject_token_type=urn:ietf:params:oauth:token-type:id_token" -X POST https://{{ auth-main-host }}/oauth/token | jq -r '.access_token')
    ```
 
 1. Запросите значение секрета через API, используя IAM-токен в {{ yandex-cloud }}:
@@ -300,7 +306,7 @@
    Результат:
 
    ```json
-   { "entries": [ { "key": "secret", "textValue": "67cH2£?pO********" } ], "versionId": "e6q8isknpcp7********" }
+   { "entries": [ { "key": "secret", "textValue": "67cH2espO********" } ], "versionId": "e6q8isknpcp7********" }
    ```
 
 ## Удалите созданные ресурсы {#clear-out}

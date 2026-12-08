@@ -29,7 +29,7 @@ resource "yandex_vpc_network" "<network_name>" {
 resource "yandex_vpc_subnet" "<subnet_name>" {
   name           = "<subnet_name>"
   zone           = "<availability_zone>"
-  network_id     = "yandex_vpc_network.<network_name>.id"
+  network_id     = yandex_vpc_network.<network_name>.id
   v4_cidr_blocks = ["<range>"]
 }
 ```

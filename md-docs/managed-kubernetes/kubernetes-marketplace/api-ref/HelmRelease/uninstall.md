@@ -4,6 +4,7 @@
 
 Uninstalls Helm release.
 
+
 ## HTTP request
 
 ```

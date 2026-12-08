@@ -72,7 +72,7 @@ blocks:
 В {{ sws-name }} доступны два способа тарификации:
 
 * [По подписке](#subscription) — для обработки больших объемов трафика правилами профиля безопасности и Cloud WAF.
-* [По количеству запросов](#requests) — для подключения [внешних доменов](#domain-protection-charges), использования [SolidWall WAF](#requests-solidwall-waf) и для обработки небольших объемов трафика правилами профиля безопасности и Cloud WAF. Для SolidWall WAF, [ресурсов прокси-сервера](#proxy-resources) и [Network Protection](#network-protection) действуют отдельные тарифы.
+* [По количеству запросов](#requests) — для подключения [внешних доменов](#domain-protection-charges), использования [SolidWall WAF](#requests-solidwall-waf) и для обработки небольших объемов трафика правилами профиля безопасности и Cloud WAF. Для SolidWall WAF, [ресурсов прокси-сервера](#proxy-resources) и [защиты сети от DDoS (Network Protection)](#network-protection) действуют отдельные тарифы.
 
 При обоих способах тарификации для профиля безопасности и Cloud WAF учитываются только [легитимные запросы](concepts/rules.md#rule-action) — те, которые сервис пропустил к защищаемому ресурсу. Сервис суммирует их за календарный месяц по всем [облакам](../resource-manager/concepts/resources-hierarchy.md#cloud), привязанным к одному [платежному аккаунту](../billing/concepts/billing-account.md).
 
@@ -85,7 +85,7 @@ blocks:
 
 За проверку правилами ARL отдельной платы нет.
 
-Если используется [Network Protection](#network-protection-traffic), трафик, пропущенный узлами очистки, учитывается при расчете стоимости этой защиты даже в случае последующей блокировки запроса на уровне L7.
+Если используется [защита сети от DDoS (Network Protection)](#network-protection-traffic), трафик, пропущенный узлами очистки, учитывается при расчете стоимости этой защиты даже в случае последующей блокировки запроса на уровне L7.
 
 ## Тарификация по подписке {#subscription}
 
@@ -109,7 +109,7 @@ blocks:
 
 ### Защита доменов {#domain-protection-charges}
 
-При [защите доменов](concepts/domain-protect.md) к стоимости обработки запросов добавляется плата за [ресурсы прокси-сервера](#proxy-resources) и [Network Protection](#network-protection). Если вы подключили [SolidWall WAF](#requests-solidwall-waf), его стоимость также рассчитывается отдельно.
+При [защите доменов](concepts/domain-protect.md) к стоимости обработки запросов добавляется плата за [ресурсы прокси-сервера](#proxy-resources) и [защиту сети от DDoS (Network Protection)](#network-protection). Если вы подключили [SolidWall WAF](#requests-solidwall-waf), его стоимость также рассчитывается отдельно.
 
 #### Ресурсы прокси-сервера {#proxy-resources}
 
@@ -124,19 +124,19 @@ blocks:
 * 300 новых соединений в секунду.
 * 22 МБ (176 Мбит) входящего и исходящего трафика в секунду суммарно.
 
-#### Network Protection {#network-protection}
+#### Защита сети от DDoS (Network Protection) {#network-protection}
 
-[Network Protection](concepts/network-protection.md) защищает прокси-сервер от DDoS-атак на уровнях L3–L4. Защита каждого прокси-сервера оплачивается по [единой цене за 1 Мбит/с](#network-protection-prices) при любой ширине полосы. Минимальной платы, минимальной оплачиваемой полосы и минимального срока использования нет.
+[Network Protection](concepts/network-protection.md) защищает прокси-сервер от DDoS-атак на уровнях L3–L4. Защита каждого прокси-сервера оплачивается по [единой цене за 1 Мбит/с](#calculator-price-list) при любой ширине полосы. Минимальной платы, минимальной оплачиваемой полосы и минимального срока использования нет.
 
 ##### Учет входящего трафика {#network-protection-traffic}
 
-Учитывается входящий трафик, который узлы очистки пропустили на любой порт прокси-сервера, даже если запрос затем был заблокирован на уровне L7. Отброшенный узлами очистки трафик и исходящие ответы клиентам в расчет не входят. Если за расчетный период узлы очистки не пропустили входящего трафика, плата за Network Protection равна нулю.
+Учитывается входящий трафик, который узлы очистки пропустили на любой порт прокси-сервера, даже если запрос затем был заблокирован на уровне L7. Отброшенный узлами очистки трафик и исходящие ответы клиентам в расчет не входят. Если за расчетный период на прокси-сервер не поступал входящий трафик, прошедший очистку, плата за защиту сети от DDoS (Network Protection) не начисляется.
 
 ##### Период защиты {#network-protection-period}
 
 Защита адреса включается автоматически при создании прокси-сервера и действует до его удаления. Время остановки входит в период защиты. При расчете p95 и средней скорости пятиминутные интервалы без трафика учитываются с нулевой скоростью, поэтому остановка может не уменьшить стоимость.
 
-При повторном запуске прокси-сервера сохраняется его статистика за месяц. Если вместо него создать новый, не удалив прежний, плата за защиту рассчитывается для обоих. Как это влияет на стоимость, показано в [примерах расчета Network Protection](#network-protection-price-example).
+При повторном запуске прокси-сервера сохраняется его статистика за месяц. Если вместо него создать новый, не удалив прежний, плата за защиту рассчитывается для обоих. Подробнее в [примерах расчета](#network-protection-price-example).
 
 ##### Расчет стоимости за месяц {#network-protection-formula}
 
@@ -169,7 +169,7 @@ blocks:
 * **{{ ui-key.yacloud.smart-web-security.solidWallBasicTariff_hB5xS }}** — проверяет запросы по сигнатурам атак при нагрузке до 1 000 RPS.
 * **{{ ui-key.yacloud.smart-web-security.solidWallAdvancedTariff_6mLtW }}** — дополнительно анализирует ответы и пользовательские сессии с учетом логики приложения.
 
-Полосу RPS выбирайте по ожидаемой пиковой нагрузке на все приложения профиля в сумме. Например, для пика в 600 запросов в секунду подойдет полоса 700 RPS. Тариф и полоса определяют [цену за один RPS в месяц](#solidwall-waf-prices). После появления первого трафика изменения тарифа и полосы вступают в силу с первого числа следующего месяца.
+Полосу RPS выбирайте по ожидаемой пиковой нагрузке на все приложения профиля в сумме. Например, для пика в 600 запросов в секунду подойдет полоса 700 RPS. Тариф и полоса определяют [цену за один RPS в месяц](#calculator-price-list). После появления первого трафика изменения тарифа и полосы вступают в силу с первого числа следующего месяца.
 
 ##### Стоимость легитимного трафика {#solidwall-waf-traffic}
 
@@ -207,51 +207,6 @@ blocks:
 
 
 ### Цены при тарификации по запросам {#request-prices}
-
-#### Network Protection {#network-protection-prices}
-
-{% note warning %}
-
-Тарифы Network Protection действуют с 1 декабря 2026 года.
-
-{% endnote %}
-
-
-{% list tabs group=pricing %}
-
-- Цены в рублях {#prices-rub}
-
-  {% include [rub-network-protection-pricing](../_pricing/smartwebsecurity/rub-network-protection-pricing.md) %}
-
-- Цены в тенге {#prices-kzt}
-
-  {% include [kzt-network-protection-pricing](../_pricing/smartwebsecurity/kzt-network-protection-pricing.md) %}
-
-{% endlist %}
-
-
-
-#### SolidWall WAF {#solidwall-waf-prices}
-
-{% note warning %}
-
-Тарифы SolidWall WAF действуют с 1 декабря 2026 года.
-
-{% endnote %}
-
-
-{% list tabs group=pricing %}
-
-- Цены в рублях {#prices-rub}
-
-  {% include [rub-solidwall-waf-pricing](../_pricing/smartwebsecurity/rub-solidwall-waf-pricing.md) %}
-
-- Цены в тенге {#prices-kzt}
-
-  {% include [kzt-solidwall-waf-pricing](../_pricing/smartwebsecurity/kzt-solidwall-waf-pricing.md) %}
-
-{% endlist %}
-
 
 
 #### Калькулятор и прайс-лист {#calculator-price-list}
@@ -315,7 +270,7 @@ blocks:
 
 
 
-### Примеры расчета стоимости Network Protection {#network-protection-price-example}
+### Примеры расчета стоимости защиты сети от DDoS (Network Protection) {#network-protection-price-example}
 
 
 {% list tabs group=pricing %}
@@ -364,7 +319,7 @@ blocks:
 
 При использовании Cloud WAF обработка запросов его правилами оплачивается дополнительно.
 
-Плата за [Network Protection](#network-protection) рассчитывается отдельно по скорости пропущенного входящего трафика и длительности подключения к защите. Порядок расчета показан в [примерах для Network Protection](#network-protection-price-example).
+Плата за [защиту сети от DDoS (Network Protection)](#network-protection) рассчитывается отдельно по скорости пропущенного входящего трафика и длительности подключения к защите. Порядок расчета показан в [примерах для защиты сети от DDoS (Network Protection)](#network-protection-price-example).
 
 
 {% list tabs group=pricing %}

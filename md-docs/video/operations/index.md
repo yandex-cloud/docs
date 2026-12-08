@@ -32,6 +32,7 @@
 * [Получить адрес сервера и ключ трансляции](streams/get-key.md)
 * [Начать трансляцию](streams/start.md)
 * [Получить код вставки или ссылку на трансляцию](streams/get-link.md)
+* [Скачать запись трансляции](streams/download.md)
 * [Отозвать доступ к трансляции](streams/revoke-access.md)
 * [Добавить завершенную трансляцию в плейлист](streams/add-to-playlist.md)
 * [Удалить трансляцию](streams/delete.md)

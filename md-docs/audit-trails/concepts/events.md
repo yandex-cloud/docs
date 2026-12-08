@@ -580,6 +580,14 @@ yandex.cloud.audit.<имя_сервиса>.<имя_события>
 `saml.UpdateSignatureCertificate` | Изменение сертификата для подписи
 `saml.UploadSignatureCertificate` | Загрузка сертификата для подписи
 `saml.ValidateFederationDomain` | Валидация домена, привязываемого к федерации 
+`scim.client.CreateScimIntegration` | Создание интеграции SCIM
+`scim.client.DeleteScimIntegration` | Удаление интеграции SCIM
+`scim.client.PauseScimIntegrationSync` | Приостановка синхронизации интеграции SCIM
+`scim.client.ResumeScimIntegrationSync` | Возобновление синхронизации интеграции SCIM
+`scim.client.RunIncrementalScimIntegrationSync` | Запуск частичной синхронизации интеграции SCIM
+`scim.client.StartScimIntegrationSync` | Запуск синхронизации интеграции SCIM
+`scim.client.StopScimIntegrationSync` | Остановка синхронизации интеграции SCIM
+`scim.client.UpdateScimIntegration` | Изменение интеграции SCIM
 `SetDefaultProfile` | Назначение профиля по умолчанию
 `SetGroupAccessBindings` | Назначение прав доступа к группе пользователей
 `SetOrganizationAccessBindings` | Назначение прав доступа к организации
@@ -915,17 +923,19 @@ yandex.cloud.audit.<имя_сервиса>.<имя_события>
 `DeleteWorkbooks` | Удаление одного или нескольких воркбуков
 `platform.CreateAirflowCluster` | Создание кластера Apache Airflow™
 `platform.CreateCloudEnvironment` | Создание облачного окружения
-`platform.CreateJob` | Создание задания
+`platform.CreateJob` | Создание задачи
 `platform.CreateRestCatalog` | Создание REST-каталога
 `platform.CreateRestCatalogNamespace` | Создание пространства имен REST-каталога
 `platform.CreateSparkCluster` | Создание кластера Apache Spark™
 `platform.CreateTrinoCluster` | Создание кластера Trino
 `platform.DeleteAirflowCluster` | Удаление кластера Apache Airflow™
 `platform.DeleteCloudEnvironment` | Удаление облачного окружения
+`platform.DeleteJob` | Удаление задачи
 `platform.DeleteRestCatalog` | Удаление REST-каталога
 `platform.DeleteRestCatalogNamespace` | Удаление пространства имен REST-каталога
 `platform.DeleteSparkCluster` | Удаление кластера Apache Spark™
 `platform.DeleteTrinoCluster` | Удаление кластера Trino
+`platform.ExecuteJob` | Запуск выполнения задачи
 `platform.UpdateCloudEnvironment` | Изменение облачного окружения
 `platform.UpdateSparkCluster` | Изменение кластера Apache Spark™
 `platform.UpdateTrinoCluster` | Изменение кластера Trino

@@ -155,8 +155,8 @@ resource "yandex_cm_certificate" "imported-cert" {
   name    = local.cert_name
 
   self_managed {
-    certificate = "${file("${var.certificate}")}"
-    private_key = "${file("${var.private_key}")}"
+    certificate = file(var.certificate)
+    private_key = file(var.private_key)
   }
 }
 
@@ -169,7 +169,7 @@ resource "yandex_compute_image" "lemp-image" {
 resource "yandex_compute_instance_group" "site-ig" {
   name                = local.site_ig_name
   folder_id           = var.folder_id
-  service_account_id  = "${yandex_iam_service_account.ig-sa.id}"
+  service_account_id  = yandex_iam_service_account.ig-sa.id
   instance_template {
     platform_id = "standard-v2"
     resources {
@@ -246,7 +246,7 @@ resource "yandex_alb_http_router" "alb-router" {
 
 resource "yandex_alb_virtual_host" "alb-host" {
   name                    = local.alb_host_name
-  authority               = ["${var.domain}"]
+  authority               = [var.domain]
   http_router_id          = yandex_alb_http_router.alb-router.id
   route {
     name                  = "alb-route"
@@ -313,7 +313,7 @@ resource "yandex_alb_load_balancer" "alb" {
       }
       sni_handler {
         name         = "mysite-sni"
-        server_names = ["${var.domain}"]
+        server_names = [var.domain]
         handler {
           http_handler {
             http_router_id = yandex_alb_http_router.alb-router.id
@@ -344,4 +344,3 @@ resource "yandex_dns_recordset" "alb-record" {
   data    = [yandex_alb_load_balancer.alb.listener[0].endpoint[0].address[0].external_ipv4_address[0].address]
   # description - необязательный параметр, описание ресурсной записи
 }
-```

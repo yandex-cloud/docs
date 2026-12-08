@@ -181,7 +181,7 @@
    "entries": [
    {
       "key": "secret",
-      "textValue": "67cH2£?pO********"
+      "textValue": "67cH2espO********"
    }
    ],
    "versionId": "e6q8isknpcp7********"

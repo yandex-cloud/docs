@@ -129,4 +129,4 @@ curl -X 'POST' \
 
 ### Примеры использования {#example}
 
-* Примеры использования на [GitHub](https://github.com/datalens-tech/datalens-mcp/blob/HEAD/.env.example).
+* Примеры использования на [GitHub](https://github.com/datalens-tech/datalens-mcp/blob/HEAD/.env.cloud.example).

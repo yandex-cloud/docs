@@ -18,6 +18,7 @@ alternate:
 | **Ресурс {{ TF }}** | **Ресурс {{ yandex-cloud }}** |
 | --- | --- |
 | [yandex_trino_cluster]({{ tf-provider-resources-link }}/trino_cluster) | Кластер |
+| [yandex_trino_cluster_change_freeze]({{ tf-provider-resources-link }}/trino_cluster_change_freeze) | [Мораторий на обслуживание](./concepts/maintenance.md#freeze-maintenances) |
 | [yandex_trino_cluster_iam_binding]({{ tf-provider-resources-link }}/trino_cluster_iam_binding) | [Настройка](../iam/concepts/access-control/index.md#access-bindings) прав доступа к кластеру |
 | [yandex_trino_catalog]({{ tf-provider-resources-link }}/trino_catalog) | Каталог |
 | [yandex_trino_access_control]({{ tf-provider-resources-link }}/trino_access_control) | Настройка правил доступа к объектам |

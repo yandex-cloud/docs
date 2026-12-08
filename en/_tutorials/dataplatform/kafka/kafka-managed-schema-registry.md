@@ -32,7 +32,7 @@ This tutorial describes how to register a single data schema. For more informati
         * `ACCESS_ROLE_CONSUMER`
         * `ACCESS_ROLE_PRODUCER`
 
-1. In the network hosting the {{ mkf-name }} cluster, [create a VM](../../../compute/operations/vm-create/create-linux-vm.md) running [Ubuntu 20.04](/marketplace/products/yc/ubuntu-20-04-lts) with a public IP address.
+1. In the network hosting the {{ mkf-name }} cluster, [create a VM](../../../compute/operations/vm-create/create-linux-vm.md) running [Ubuntu 20.04](/marketplace/products/yc/ubuntu-20-04-lts) with a public IP address.
 
 
 1. If using security groups, [configure them](../../../managed-kafka/operations/connect/index.md#configuring-security-groups) to allow all required traffic between your {{ mkf-name }} cluster and VM.
@@ -48,8 +48,15 @@ This tutorial describes how to register a single data schema. For more informati
 
     ```bash
     sudo apt-get update && \
-    sudo pip3 install avro confluent_kafka
+    sudo apt-get install -y python3-pip && \
+    sudo pip3 install avro confluent_kafka==1.9.2
     ```
+
+    {% note info %}
+
+    {% include [version-confluent-kafka](../../../_includes/mdb/note-version-confluent-kafka.md) %}
+
+    {% endnote %}
 
 1. To use an encrypted connection, install an SSL certificate.
 
@@ -57,10 +64,12 @@ This tutorial describes how to register a single data schema. For more informati
     sudo mkdir -p /usr/share/ca-certificates && \
     sudo wget "{{ crt-web-path }}" \
               -O /usr/share/ca-certificates/{{ crt-local-file }} && \
-    sudo chmod 655 /usr/share/ca-certificates/{{ crt-local-file }}
+    sudo chmod 644 /usr/share/ca-certificates/{{ crt-local-file }}
     ```
 
 1. Create a Python script for the consumer.
+
+    In the `schema.registry.url` parameter, specify the FQDN of any broker host in the {{ mkf-name }} cluster (the same one as in `bootstrap.servers`): the {{ mkf-msr }} schema registry is deployed on every broker host and is accessible over HTTPS on port 443.
 
     {% include [Consumer script algorithm](./consumer-script-algorithm.md) %}
 
@@ -100,7 +109,7 @@ This tutorial describes how to register a single data schema. For more informati
             msg = c.poll(10)
 
         except SerializerError as e:
-            print("Message deserialization failed for {}: {}".format(msg, e))
+            print("Message deserialization failed: {}".format(e))
             break
 
         if msg is None:

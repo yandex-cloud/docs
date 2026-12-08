@@ -186,7 +186,7 @@
 
    ```bash
    helm show values oci://cr.yandex/yc-marketplace/yandex-cloud/bitrix-env/chart/bitrix-env \
-     --version 1.0.7
+     --version 1.0.8
    ```
 
 1. [Установите kubectl](https://kubernetes.io/ru/docs/tasks/tools/install-kubectl) и [настройте его на работу с созданным кластером](../connect/index.md#kubectl-connect).
@@ -194,7 +194,7 @@
 
    ```bash
    helm pull oci://cr.yandex/yc-marketplace/yandex-cloud/bitrix-env/chart/bitrix-env \
-     --version 1.0.7 \
+     --version 1.0.8 \
      --untar && \
    helm install \
      --namespace <пространство_имен_административного_окружения> \
@@ -249,13 +249,13 @@
       1. Скачайте образ `bitrix-admin-php`:
 
          ```shell
-         docker pull cr.yandex/yc-marketplace/yandex-cloud/bitrix-env/bitrix/bitrix-admin-php1789566872190363361228058870643905000661686010862:<версия_php>
+         docker pull cr.yandex/yc-marketplace/yandex-cloud/bitrix-env/bitrix/bitrix-admin-php1792758345542945599461954577338548977721829405833:<версия_php>
          ```
 
       1. Установите тег в реестре, [созданном ранее](#before-you-begin):
 
          ```shell
-         docker tag cr.yandex/yc-marketplace/yandex-cloud/bitrix-env/bitrix/bitrix-admin-php1789566872190363361228058870643905000661686010862:<версия_php> cr.yandex/<идентификатор_реестра>/bitrix-env/bitrix/bitrix-admin-php:<версия_php>
+         docker tag cr.yandex/yc-marketplace/yandex-cloud/bitrix-env/bitrix/bitrix-admin-php1792758345542945599461954577338548977721829405833:<версия_php> cr.yandex/<идентификатор_реестра>/bitrix-env/bitrix/bitrix-admin-php:<версия_php>
          ```
 
       1. Создайте в директории с папкой `bitrix` файл `Dockerfile` со следующим содержимым:
@@ -280,7 +280,7 @@
          docker push cr.yandex/<идентификатор_реестра>/bitrix-prod-php:<версия_php>
          ```
 
-   1. Аналогично выполненным шагам из п. 2, подготовьте образ Битрикс с NGINX `bitrix-prod-nginx` на основе базового образа `cr.yandex/yc-marketplace/yandex-cloud/bitrix-env/bitrix/bitrix-admin-nginx1789566872190363361228058870643905000661686010862:<версия_nginx>`.
+   1. Аналогично выполненным шагам из п. 2, подготовьте образ Битрикс с NGINX `bitrix-prod-nginx` на основе базового образа `cr.yandex/yc-marketplace/yandex-cloud/bitrix-env/bitrix/bitrix-admin-nginx1792758345542945599461954577338548977721829405833:<версия_nginx>`.
 
    1. Подготовьте файл `.settings.php` с настройками установленного продукта Битрикс. Например, экспортируйте его из контейнера `php` пода Deployment `<имя_релиза>-<пространство_имен_административного_окружения>-main`:
 
@@ -303,7 +303,7 @@
 
        ```bash
        helm pull oci://cr.yandex/yc-marketplace/yandex-cloud/bitrix-env/chart/bitrix-env \
-         --version 1.0.7 \
+         --version 1.0.8 \
          --untar && \
        helm install \
          --namespace <пространство_имен_продуктового_окружения> \

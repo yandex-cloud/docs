@@ -9,6 +9,19 @@
 1. [Проверьте работу L7-балансировщика](#test).
 1. [Мигрируйте пользовательскую нагрузку с сетевого балансировщика на L7-балансировщик](#migration-nlb-to-alb).
 
+Если созданные ресурсы вам больше не нужны, [удалите их](#clear-out).
+
+
+## Необходимые платные ресурсы {#paid-resources}
+
+* Публичные DNS-запросы и зоны DNS ([тарифы {{ dns-full-name }}](../../dns/pricing.md)).
+* Мастер {{ managed-k8s-name }} ([тарифы {{ managed-k8s-name }}](../../managed-kubernetes/pricing.md)).
+* Узлы кластера {{ managed-k8s-name }}: использование вычислительных ресурсов и хранилища ([тарифы {{ compute-full-name }}](../../compute/pricing.md)).
+* Внутренний сетевой балансировщик нагрузки и каждый активный L7-балансировщик: использование вычислительных ресурсов ([тарифы {{ network-load-balancer-full-name }}](../../network-load-balancer/pricing.md) и [тарифы {{ alb-full-name }}](../../application-load-balancer/pricing.md)).
+* Публичные IP-адреса ([тарифы {{ vpc-full-name }}](../../vpc/pricing.md#prices-public-ip)).
+* Сервис {{ sws-name }}: количество запросов к сервису ([тарифы {{ sws-name }}](../../smartwebsecurity/pricing.md)).
+
+
 ## Рекомендации по миграции сервисов {#recommendations}
 
 {% include [recommendations](../_tutorials_includes/migration-from-nlb-to-alb/recommendations.md) %}
@@ -182,3 +195,14 @@
 ### Не сохранять публичный IP-адрес для вашего сервиса {#not-save-public-ip}
 
 {% include [nlb-alb-not-save-public-ip](../_tutorials_includes/migration-from-nlb-to-alb/nlb-alb-not-save-public-ip.md) %}
+
+## Как удалить созданные ресурсы {#clear-out}
+
+Чтобы перестать платить за созданные ресурсы:
+
+1. Откройте конфигурационный файл {{ TF }} и удалите из него описание созданной инфраструктуры.
+1. Примените изменения:
+
+    {% include [terraform-validate-plan-apply](../_tutorials_includes/terraform-validate-plan-apply.md) %}
+
+1. {% include [delete-internal-nlb](../_tutorials_includes/migration-from-nlb-to-alb/delete-internal-nlb.md) %}

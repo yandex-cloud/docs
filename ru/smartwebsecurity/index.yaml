@@ -34,7 +34,7 @@ meta:
 links:
   - title: Начало работы
     description: Создайте первый профиль безопасности и подключите его к L7-балансировщику
-    href: quickstart/
+    href: quickstart
   - title: Пошаговые инструкции
     description: Инструкции по выполнению рутинных операций
     href: operations/

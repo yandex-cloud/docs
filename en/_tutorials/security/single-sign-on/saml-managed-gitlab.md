@@ -95,7 +95,7 @@ To enable {{ GL }} authentication using OmniAuth, add an authentication provider
      * **Allow single sign on**: Enables SSO. Set it to `true`. If set to `false`, only users who already have a {{ GL }} account will be able to authenticate.
      * **Auto link users by email**: Maps the username in OmniAuth to that in {{ GL }} if both share the same email address. Set it to `true`.
      * **Block auto-created users**: Automatically marks the created accounts as [Pending approval]({{ gl.docs }}/ee/administration/moderate_users.html#users-pending-approval) until approved by an administrator. Set it to `false`.
-     * **External provider**: Sets the _external_ attribute for the provider. Users authenticated through this provider will be treated as [external]({{ gl.docs }}/ee/user/admin_area/external_users.html) and will have no access to [internal projects]({{ gl.docs }}/ee/user/public_access.html#internal-projects-and-groups). Set it to `false`.
+     * **External provider**: Sets the _external_ attribute for the provider. Users authenticated through this provider will be treated as [external]({{ gl.docs }}/administration/external_users/) and will have no access to [internal projects]({{ gl.docs }}/ee/user/public_access.html#internal-projects-and-groups). Set it to `false`.
      * **Auto link LDAP user**: Creates an LDAP entity for automatically created accounts. This setting only applies to instances with an LDAP provider. Set it to `false`.
 
   1. Click **{{ ui-key.yacloud.common.create }}**.

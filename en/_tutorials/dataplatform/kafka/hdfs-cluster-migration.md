@@ -6,8 +6,6 @@ Subclusters of each {{ dataproc-name }} cluster reside in the same [cloud networ
 * The following describes how to migrate HDFS clusters.
 * For information on migrating [lightweight clusters](../../../data-proc/concepts/index.md#light-weight-clusters), check [this guide](../../../data-proc/operations/migration-to-an-availability-zone.md).
 
-{% include [zone-d-host-restrictions](../../../_includes/mdb/ru-central1-d-broadwell.md) %}
-
 To migrate an HDFS cluster:
 
 1. [Create a cluster via import in {{ TF }}](#create).

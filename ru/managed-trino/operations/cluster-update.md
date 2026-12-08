@@ -1369,7 +1369,7 @@ alternate:
 
         * **{{ ui-key.yacloud.mdb.forms.maintenance-window-type }}** — настройки окна [технического обслуживания](../concepts/maintenance.md).
 
-            {% include [Maintenance window](../../_includes/mdb/console/maintenance-window-description.md) %}
+            {% include [Maintenance window](../../_includes/mdb/console/maintenance-windows.md) %}
 
         * **{{ ui-key.yacloud.logging.field_logging }}** — опция включает логирование.
 

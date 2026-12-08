@@ -19,7 +19,7 @@ Each {{ mtr-name }} cluster consists of {{ TR }} components: a [coordinator](../
 
 To create a {{ mtr-name }} cluster, your {{ yandex-cloud }} account needs the following roles:
 
-* [managed-trino.admin](../security.md#managed-trino-admin): To create a cluster.
+* [managed-trino.editor](../security.md#managed-trino-editor): To create a cluster.
 * [{{ roles-vpc-user }}](../../vpc/security/index.md#vpc-user): To use the cluster [network](../../vpc/concepts/network.md#network).
 * [{{ roles-logging-reader }}](../../logging/migration-to-monium.md): To view cluster logs.
 * [logging.editor](../../logging/migration-to-monium.md): To manage cluster logging settings.
@@ -90,8 +90,8 @@ For more information about assigning roles, see [this {{ iam-full-name }} guide]
         {% include [host-resources-note](../../_includes/managed-trino/host-resources-note.md) %}
 
     1. Optionally, under **{{ ui-key.yacloud.trino.title_catalogs }}**, add [{{ TR }} catalogs](../concepts/index.md#catalog). You can do this either when creating the cluster or later. For more information, see [Creating a {{ TR }} catalog](catalog-create.md).
-    1. Optionally, under **{{ ui-key.yacloud.trino.ClusterView.RBACView.label_rbac-settings_o2F64 }}**, set [rules for access to cluster objects](../concepts/access-control.md). For more information, see [{#T}](../operations/access-control.md).
-    1. Optionally, under **{{ ui-key.yacloud.trino.section_resource-management }}**, [configure the resource groups](../concepts/access-control.md). For more information, see [{#T}](manage-resource-groups.md).
+    1. Optionally, under **{{ ui-key.yacloud.trino.ClusterView.RBACView.label_rbac-settings_o2F64 }}**, set [rules for access to cluster objects](../concepts/access-control.md). For details, see [{#T}](../operations/access-control.md).
+    1. Optionally, under **{{ ui-key.yacloud.trino.section_resource-management }}**, [configure the resource groups](../concepts/access-control.md). For details, see [{#T}](manage-resource-groups.md).
     1. Under **{{ ui-key.yacloud.mdb.forms.section_additional }}**:
 
         1. Optionally, enable cluster deletion protection.
@@ -257,7 +257,7 @@ For more information about assigning roles, see [this {{ iam-full-name }} guide]
         Where:
 
         * `--retry-policy-enabled`: Enables the retry policy.
-        * `--retry-policy`: Query retry method. The possible values are:
+        * `--retry-policy`: Query retry method. The possible values are as follows:
 
             * `task`: Retries the intermediate task within the query that caused worker failure.
             * `query`: Retries all [stages of the query](../concepts/index.md#query-execution) in which the worker failed.
@@ -308,7 +308,7 @@ For more information about assigning roles, see [this {{ iam-full-name }} guide]
            --access-control-from-file access_control.yaml
         ```
 
-       For more information, see [{#T}](../operations/access-control.md).
+       For details, see [{#T}](../operations/access-control.md).
 
 - {{ TF }} {#tf}
 
@@ -354,7 +354,7 @@ For more information about assigning roles, see [this {{ iam-full-name }} guide]
 
        {% include [tls description](../../_includes/managed-trino/terraform/tls.md) %}
 
-    1. To set [access rules for cluster objects](../concepts/access-control.md), add the `yandex_trino_access_control` resource with the list of rules to the cluster description. For more information, see [{#T}](../operations/access-control.md).
+    1. To set [access rules for cluster objects](../concepts/access-control.md), add the `yandex_trino_access_control` resource with the list of rules to the cluster description. For details, see [{#T}](../operations/access-control.md).
 
     1. Make sure the settings are correct.
 
@@ -485,7 +485,7 @@ For more information about assigning roles, see [this {{ iam-full-name }} guide]
 
             * `retryPolicy`: [Fault-tolerant query execution](../concepts/retry-policy.md) parameters.
 
-               * `policy`: Query retry method. The possible values are:
+               * `policy`: Query retry method. The possible values are as follows:
 
                   * `TASK`: Retries the intermediate task within the query that caused worker failure.
                   * `QUERY`: Retries all [stages of the query](../concepts/index.md#query-execution) in which the worker failed.
@@ -519,7 +519,7 @@ For more information about assigning roles, see [this {{ iam-full-name }} guide]
 
                {% include notitle [tls-pg-ch](../../_includes/managed-trino/cluster-settings.md#tls-pg-ch) %}
 
-            * `accessControl`: Configuration of [cluster object access rules](../concepts/access-control.md). For more information, see [{#T}](../operations/access-control.md).
+            * `accessControl`: Configuration of [cluster object access rules](../concepts/access-control.md). For details, see [{#T}](../operations/access-control.md).
 
         * `network`: Network settings:
 
@@ -553,13 +553,13 @@ For more information about assigning roles, see [this {{ iam-full-name }} guide]
 
                   > For example, `1` stands for the interval from `00:00` to `01:00`, and `5`, from `04:00` to `05:00`.
 
-    1. Call the [Cluster.create](../api-ref/Cluster/create.md) method, e.g., via the following {{ api-examples.rest.tool }} request:
+    1. Call the [create](../api-ref/Cluster/create.md) REST API method for the [Cluster](../api-ref/Cluster/index.md) resource, e.g., via the following {{ api-examples.rest.tool }} request:
 
         ```bash
         curl \
             --request POST \
             --header "Authorization: Bearer $IAM_TOKEN" \
-            --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters'
+            --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters' \
             --data '@body.json'
         ```
 
@@ -686,7 +686,7 @@ For more information about assigning roles, see [this {{ iam-full-name }} guide]
 
             * `retry_policy`: [Fault-tolerant query execution](../concepts/retry-policy.md) parameters.
 
-               * `policy`: Query retry method. The possible values are:
+               * `policy`: Query retry method. The possible values are as follows:
 
                   * `TASK`: Retries the intermediate task within the query that caused worker failure.
                   * `QUERY`: Retries all [stages of the query](../concepts/index.md#query-execution) in which the worker failed.
@@ -720,7 +720,7 @@ For more information about assigning roles, see [this {{ iam-full-name }} guide]
 
                {% include notitle [tls-pg-ch](../../_includes/managed-trino/cluster-settings.md#tls-pg-ch) %}
 
-            * `access_control`: Configuration of [cluster object access rules](../concepts/access-control.md). For more information, see [{#T}](../operations/access-control.md).
+            * `access_control`: Configuration of [cluster object access rules](../concepts/access-control.md). For details, see [{#T}](../operations/access-control.md).
 
         * `network`: Network settings:
 
@@ -754,7 +754,7 @@ For more information about assigning roles, see [this {{ iam-full-name }} guide]
 
                   > For example, `1` stands for the interval from `00:00` to `01:00`, and `5`, from `04:00` to `05:00`.
 
-    1. Send a [ClusterService/Create](../api-ref/grpc/Cluster/create.md) request, e.g., using {{ api-examples.grpc.tool }}:
+    1. Call the [ClusterService/Create](../api-ref/grpc/Cluster/create.md) gRPC API method, e.g., via the following {{ api-examples.grpc.tool }} request:
 
         ```bash
         grpcurl \
@@ -785,7 +785,7 @@ For more information about assigning roles, see [this {{ iam-full-name }} guide]
     * Service account: `ajev56jp96ji********`.
     * Subnet: `{{ subnet-id }}`.
     * Security group: `{{ security-group }}`.
-    * Coordinator with [computing resource class](../concepts/instance-types.md) `c4-m16`.
+    * [Class of the coordinator's computing resources](../concepts/instance-types.md): `c4-m16`.
     * Four workers with [computing resource class](../concepts/instance-types.md) `c4-m16`.
     * Accidental deletion protection enabled.
 
@@ -810,7 +810,7 @@ For more information about assigning roles, see [this {{ iam-full-name }} guide]
     * Service account: `ajev56jp96ji********`.
     * Network: `mtr-network`.
     * Subnet: `mtr-subnet`. The subnet availability zone is `ru-central1-a`; the range is `10.1.0.0/16`.
-    * Coordinator with [computing resource class](../concepts/instance-types.md) `c4-m16`.
+    * [Class of the coordinator's computing resources](../concepts/instance-types.md): `c4-m16`.
     * Four workers with [computing resource class](../concepts/instance-types.md) `c4-m16`.
     * Accidental deletion protection enabled.
 

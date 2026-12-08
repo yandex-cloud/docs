@@ -15,6 +15,19 @@
 1. [Проверьте работу L7-балансировщика](#test).
 1. [Мигрируйте пользовательскую нагрузку с внешнего сетевого балансировщика на L7-балансировщик](#migration-nlb-to-alb).
 
+Если созданные ресурсы вам больше не нужны, [удалите их](#clear-out).
+
+
+## Необходимые платные ресурсы {#paid-resources}
+
+* Публичные DNS-запросы и зоны DNS ([тарифы Yandex Cloud DNS](../../../../dns/pricing.md)).
+* Мастер Managed Service for Kubernetes ([тарифы Managed Service for Kubernetes](../../../../managed-kubernetes/pricing.md)).
+* Узлы кластера Managed Service for Kubernetes: использование вычислительных ресурсов и хранилища ([тарифы Yandex Compute Cloud](../../../../compute/pricing.md)).
+* Внутренний сетевой балансировщик нагрузки и каждый активный L7-балансировщик: использование вычислительных ресурсов ([тарифы Yandex Network Load Balancer](../../../../network-load-balancer/pricing.md) и [тарифы Yandex Application Load Balancer](../../../../application-load-balancer/pricing.md)).
+* Публичные IP-адреса ([тарифы Yandex Virtual Private Cloud](../../../../vpc/pricing.md#prices-public-ip)).
+* Сервис Smart Web Security: количество запросов к сервису ([тарифы Smart Web Security](../../../pricing.md)).
+
+
 ## Рекомендации по миграции сервисов {#recommendations}
 
 1. Подключите защиту от DDoS-атак на уровне L3-L4 ([модель OSI](https://ru.wikipedia.org/wiki/Сетевая_модель_OSI)). Она станет дополнением к защите на уровне L7, которую после миграции обеспечит [Yandex Smart Web Security](../../../index.md).
@@ -353,3 +366,41 @@
     ```bash
     kubectl get service
     ```
+
+## Как удалить созданные ресурсы {#clear-out}
+
+Чтобы перестать платить за созданные ресурсы:
+
+1. [Удалите](../../../../application-load-balancer/operations/application-load-balancer-delete.md) L7-балансировщик.
+1. [Удалите](../../../../application-load-balancer/operations/http-router-delete.md) HTTP-роутер.
+1. [Удалите](../../../../application-load-balancer/operations/backend-group-delete.md) группу бэкендов.
+1. [Удалите](../../../../application-load-balancer/operations/target-group-delete.md) целевую группу L7-балансировщика.
+1. Если профиль безопасности Smart Web Security больше не используется, [удалите](../../../operations/profile-delete.md) его.
+1. Удалите внутренний сетевой балансировщик, созданный для Ingress-контроллера NGINX. Выберите вариант, который соответствует способу его создания:
+   
+   {% list tabs %}
+   
+   * С помощью Helm-чарта
+   
+       1. В файле `values.yaml`, который вы использовали для настройки Ingress-контроллера NGINX, установите для параметра `controller.service.internal.enabled` значение `false`.
+       1. Примените изменения:
+   
+           ```bash
+           helm upgrade <имя_релиза> -f values.yaml <чарт_ingress_контроллера> -n <пространство_имен>
+           ```
+   
+   * С помощью манифеста
+   
+       Удалите ресурс `Service` внутреннего сетевого балансировщика:
+   
+       ```bash
+       kubectl delete service <имя_сервиса> -n <пространство_имен>
+       ```
+   
+   {% endlist %}
+   
+   Дождитесь удаления внутреннего сетевого балансировщика в сервисе Network Load Balancer.
+
+1. Если для L7-балансировщика вы зарезервировали отдельный статический IP-адрес, [удалите](../../../../vpc/operations/address-delete.md) его.
+1. [Удалите](../../../../vpc/operations/security-group-delete.md) группу безопасности L7-балансировщика.
+1. [Удалите](../../../../vpc/operations/subnet-delete.md) созданные для L7-балансировщика подсети.

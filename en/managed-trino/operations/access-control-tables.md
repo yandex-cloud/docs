@@ -59,7 +59,7 @@ Names of tables and schemas specified in rules are not validated. If a table nam
 
         {% note info %}
 
-        To use the `OWNERSHIP` privilege for a table or view, you need the `ALL` access level for the catalog containing that object.
+        To use the `OWNERSHIP` privilege for the table or view, you need the `ALL` access level for the catalog containing that object.
 
         {% endnote %}
 
@@ -484,7 +484,7 @@ Names of tables and schemas specified in rules are not validated. If a table nam
      * Combined, `catalog`, `schema`, and `table` define the tables the rule will apply to. Each of them is optional.
 
        * `catalog`: Catalogs specified by one of the following:
-         * `names`: List of catalog names. You must create catalogs within the same [Cluster.Create](../api-ref/Cluster/create.md) call.
+         * `names`: List of catalog names. Catalogs should be created in the same [create](../api-ref/Cluster/create.md) REST API method call for the [Cluster](../api-ref/Cluster/index.md) resource.
          * `nameRegexp`: Regular expression for catalog names.
 
          Omitting the `catalog` section is equivalent to using the `.*` regular expression.
@@ -522,13 +522,13 @@ Names of tables and schemas specified in rules are not validated. If a table nam
 
       For available cluster parameters and their descriptions, see [this guide](cluster-create.md#create-cluster).
 
-  1. Call the [Cluster.Create](../api-ref/Cluster/create.md) method, e.g., via the following {{ api-examples.rest.tool }} request:
+  1. Call the [create](../api-ref/Cluster/create.md) REST API method for the [Cluster](../api-ref/Cluster/index.md) resource, e.g., via the following {{ api-examples.rest.tool }} request:
 
       ```bash
       curl \
           --request POST \
           --header "Authorization: Bearer $IAM_TOKEN" \
-          --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters'
+          --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters' \
           --data '@body.json'
       ```
 
@@ -655,7 +655,7 @@ Names of tables and schemas specified in rules are not validated. If a table nam
       * Combined, `catalog`, `schema`, and `table` define the tables the rule will apply to. Each of them is optional.
 
         * `catalog`: Catalogs specified by one of the following:
-          * `names`: List of catalog names. You must create catalogs within the same [ClusterService/Create](../api-ref/grpc/Cluster/create.md) call.
+          * `names`: List of catalog names. Catalogs should be created in the same [ClusterService/Create](../api-ref/grpc/Cluster/create.md) gRPC API call.
           * `name_regexp`: Regular expression for catalog names.
 
           Omitting the `catalog` section is equivalent to using the `.*` regular expression.
@@ -693,7 +693,7 @@ Names of tables and schemas specified in rules are not validated. If a table nam
 
       For available cluster parameters and their descriptions, see [this guide](cluster-create.md#create-cluster).
 
-  1. Call the [ClusterService/Create](../api-ref/grpc/Cluster/create.md) method, e.g., via the following {{ api-examples.grpc.tool }} request:
+  1. Call the [ClusterService/Create](../api-ref/grpc/Cluster/create.md) gRPC API method, e.g., via the following {{ api-examples.grpc.tool }} request:
 
       ```bash
       grpcurl \
@@ -750,7 +750,7 @@ Names of tables and schemas specified in rules are not validated. If a table nam
 
         {% note info %}
 
-        To use the `OWNERSHIP` privilege for a table or view, you need the `ALL` access level for the catalog containing that object.
+        To use the `OWNERSHIP` privilege for the table or view, you need the `ALL` access level for the catalog containing that object.
 
         {% endnote %}
 
@@ -1231,13 +1231,13 @@ Names of tables and schemas specified in rules are not validated. If a table nam
      * Update the existing ones.
      * Delete the rules you no longer need.
 
-  1. Call the [Cluster.Update](../api-ref/Cluster/update.md) method, e.g., via the following {{ api-examples.rest.tool }} request:
+  1. Call the [update](../api-ref/Cluster/update.md) REST API method for the [Cluster](../api-ref/Cluster/index.md) resource, e.g., via the following {{ api-examples.rest.tool }} request:
 
       ```bash
       curl \
         --request PATCH \
         --header "Authorization: Bearer $IAM_TOKEN" \
-        --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<cluster_ID>'
+        --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<cluster_ID>' \
         --data '@body.json'
       ```
 
@@ -1429,7 +1429,7 @@ Names of tables and schemas specified in rules are not validated. If a table nam
      * Update the existing ones.
      * Delete the rules you no longer need.
 
-  1. Call the [ClusterService.Update](../api-ref/grpc/Cluster/update.md) method, e.g., via the following {{ api-examples.grpc.tool }} request:
+  1. Call the [ClusterService/Update](../api-ref/grpc/Cluster/update.md) gRPC API method, e.g., via the following {{ api-examples.grpc.tool }} request:
 
       ```bash
       grpcurl \

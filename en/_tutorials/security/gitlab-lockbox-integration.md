@@ -40,7 +40,7 @@ If you no longer need the resources you created, [delete them](#clear-out).
 
 1. [Install {{ GLR }}](../../managed-gitlab/tutorials/install-gitlab-runner.md) on a separate {{ compute-full-name }} VM. When creating a VM, specify the service account you previously created.
 
-   In {{ GLR }} settings, make it only available for [protected branches]({{ gl.docs }}/ee/user/project/protected_branches.html) and specific projects (**Protected** and **Lock to current projects**). If you do not provide these settings, CI scripts with passwords can be run in projects that are not monitored by the information security team. Thus, your passwords could be compromised.
+   In {{ GLR }} settings, make it only available for [protected branches]({{ gl.docs }}/user/project/repository/branches/protected/) and specific projects (**Protected** and **Lock to current projects**). If you do not provide these settings, CI scripts with passwords can be run in projects that are not monitored by the information security team. Thus, your passwords could be compromised.
 
    {% cut "Configuring {{ GLR }}" %}
 
@@ -60,7 +60,7 @@ If you no longer need the resources you created, [delete them](#clear-out).
 
 ## Configure the CI pipeline {#ci}
 
-1. Create a branch for the CI pipeline. [Enable its protection]({{ gl.docs }}/ee/user/project/protected_branches.html#for-one-project) at the project level.
+1. Create a branch for the CI pipeline. [Enable its protection]({{ gl.docs }}/user/project/repository/branches/protected/#protect-a-branch) at the project level.
 1. Switch locally to the branch you created.
 1. In the repository root, create a file named `.gitlab-ci.yml` with the following CI script to output the {{ lockbox-name }} secret value:
 

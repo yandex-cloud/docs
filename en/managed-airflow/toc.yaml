@@ -77,10 +77,10 @@ items:
             href: tutorials/data-processing-automation.md
           - name: '{{ yq-full-name }}: Automating jobs'
             href: tutorials/airflow-auto-tasks.md
-          - name: '{{ msp-name }}: Automating operations'
-            href: tutorials/spark-automation.md
-          - name: Running a PySpark job using {{ maf-full-name }}
+          - name: Running a simple PySpark job in {{ msp-name }}
             href: tutorials/airflow-spark-min.md
+          - name: Automating operations with tables in {{ msp-name }}
+            href: tutorials/spark-automation.md
       - name: Other tutorials
         items:
           - name: Configuring an SMTP server to send e-mail notifications

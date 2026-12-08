@@ -36,4 +36,6 @@ You can enable logging when [creating](../operations/cluster-create.md) or [upda
 
 ### {{ objstorage-name }} {#objstorage-integration}
 
-{{ objstorage-name }} is a service for data storage. To enable {{ mtr-full-name }} to interface with an {{ objstorage-name }} bucket, you need a {{ metastore-full-name }} cluster. The service accounts associated with the {{ mtr-name }} and {{ metastore-full-name }} clusters must be assigned the `storage.editor` role.
+{{ objstorage-name }} is a service for data storage. To read and write data in the bucket, the {{ mtr-name }} cluster's service account must be assigned the `storage.editor` role. If an {{ metastore-full-name }} cluster is used for metadata storage, this role must also be assigned to the {{ metastore-name }} cluster's service account.
+
+The metadata storage method depends on the connector. For example, the [Iceberg connector](../operations/catalog-create.md#iceberg) supports {{ metastore-name }} and REST Catalog. To use a bucket as an [Exchange Manager intermediate results storage](retry-policy.md#exchange-manager-storage), an {{ metastore-name }} cluster is not required.

@@ -106,6 +106,14 @@
 `saml.UpdateSignatureCertificate` | Изменение сертификата для подписи
 `saml.UploadSignatureCertificate` | Загрузка сертификата для подписи
 `saml.ValidateFederationDomain` | Валидация домена, привязываемого к федерации 
+`scim.client.CreateScimIntegration` | Создание интеграции SCIM
+`scim.client.DeleteScimIntegration` | Удаление интеграции SCIM
+`scim.client.PauseScimIntegrationSync` | Приостановка синхронизации интеграции SCIM
+`scim.client.ResumeScimIntegrationSync` | Возобновление синхронизации интеграции SCIM
+`scim.client.RunIncrementalScimIntegrationSync` | Запуск частичной синхронизации интеграции SCIM
+`scim.client.StartScimIntegrationSync` | Запуск синхронизации интеграции SCIM
+`scim.client.StopScimIntegrationSync` | Остановка синхронизации интеграции SCIM
+`scim.client.UpdateScimIntegration` | Изменение интеграции SCIM
 `SetDefaultProfile` | Назначение профиля по умолчанию
 `SetGroupAccessBindings` | Назначение прав доступа к группе пользователей
 `SetOrganizationAccessBindings` | Назначение прав доступа к организации

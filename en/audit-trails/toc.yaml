@@ -1515,50 +1515,6 @@ items:
             href: audit/iam/events-ref/UpdateUserCredential.md
           - name: VerifyUserCredential
             href: audit/iam/events-ref/VerifyUserCredential.md
-      - name: iot
-        items:
-          - name: AddBrokerCertificate
-            href: audit/iot/events-ref/AddBrokerCertificate.md
-          - name: AddBrokerPassword
-            href: audit/iot/events-ref/AddBrokerPassword.md
-          - name: AddDeviceCertificate
-            href: audit/iot/events-ref/AddDeviceCertificate.md
-          - name: AddDevicePassword
-            href: audit/iot/events-ref/AddDevicePassword.md
-          - name: AddRegistryCertificate
-            href: audit/iot/events-ref/AddRegistryCertificate.md
-          - name: AddRegistryPassword
-            href: audit/iot/events-ref/AddRegistryPassword.md
-          - name: CreateBroker
-            href: audit/iot/events-ref/CreateBroker.md
-          - name: CreateDevice
-            href: audit/iot/events-ref/CreateDevice.md
-          - name: CreateRegistry
-            href: audit/iot/events-ref/CreateRegistry.md
-          - name: DeleteBroker
-            href: audit/iot/events-ref/DeleteBroker.md
-          - name: DeleteBrokerCertificate
-            href: audit/iot/events-ref/DeleteBrokerCertificate.md
-          - name: DeleteBrokerPassword
-            href: audit/iot/events-ref/DeleteBrokerPassword.md
-          - name: DeleteDevice
-            href: audit/iot/events-ref/DeleteDevice.md
-          - name: DeleteDeviceCertificate
-            href: audit/iot/events-ref/DeleteDeviceCertificate.md
-          - name: DeleteDevicePassword
-            href: audit/iot/events-ref/DeleteDevicePassword.md
-          - name: DeleteRegistry
-            href: audit/iot/events-ref/DeleteRegistry.md
-          - name: DeleteRegistryCertificate
-            href: audit/iot/events-ref/DeleteRegistryCertificate.md
-          - name: DeleteRegistryPassword
-            href: audit/iot/events-ref/DeleteRegistryPassword.md
-          - name: UpdateBroker
-            href: audit/iot/events-ref/UpdateBroker.md
-          - name: UpdateDevice
-            href: audit/iot/events-ref/UpdateDevice.md
-          - name: UpdateRegistry
-            href: audit/iot/events-ref/UpdateRegistry.md
       - name: k8s
         items:
           - name: ApiServerApprove
@@ -1782,42 +1738,6 @@ items:
             href: audit/loadbalancer/events-ref/UpdateNetworkLoadBalancer.md
           - name: UpdateTargetGroup
             href: audit/loadbalancer/events-ref/UpdateTargetGroup.md
-      - name: loadtesting
-        items:
-          - name: CreateAgent
-            href: audit/loadtesting/events-ref/CreateAgent.md
-          - name: CreateConfig
-            href: audit/loadtesting/events-ref/CreateConfig.md
-          - name: CreateMigration
-            href: audit/loadtesting/events-ref/CreateMigration.md
-          - name: CreateRegressionDashboard
-            href: audit/loadtesting/events-ref/CreateRegressionDashboard.md
-          - name: CreateTest
-            href: audit/loadtesting/events-ref/CreateTest.md
-          - name: DeleteAgent
-            href: audit/loadtesting/events-ref/DeleteAgent.md
-          - name: DeleteConfig
-            href: audit/loadtesting/events-ref/DeleteConfig.md
-          - name: DeleteRegressionDashboard
-            href: audit/loadtesting/events-ref/DeleteRegressionDashboard.md
-          - name: DeleteTest
-            href: audit/loadtesting/events-ref/DeleteTest.md
-          - name: RestartAgent
-            href: audit/loadtesting/events-ref/RestartAgent.md
-          - name: StartAgent
-            href: audit/loadtesting/events-ref/StartAgent.md
-          - name: StopAgent
-            href: audit/loadtesting/events-ref/StopAgent.md
-          - name: StopTest
-            href: audit/loadtesting/events-ref/StopTest.md
-          - name: UpdateAgent
-            href: audit/loadtesting/events-ref/UpdateAgent.md
-          - name: UpdateRegressionDashboard
-            href: audit/loadtesting/events-ref/UpdateRegressionDashboard.md
-          - name: UpdateTest
-            href: audit/loadtesting/events-ref/UpdateTest.md
-          - name: UpgradeImageAgent
-            href: audit/loadtesting/events-ref/UpgradeImageAgent.md
       - name: lockbox
         items:
           - name: ActivateSecret
@@ -1850,50 +1770,6 @@ items:
             href: audit/lockbox/events-ref/UpdateSecret.md
           - name: UpdateSecretAccessBindings
             href: audit/lockbox/events-ref/UpdateSecretAccessBindings.md
-      - name: logging
-        items:
-          - name: ChangeLogGroupAccessBindings
-            href: audit/logging/events-ref/ChangeLogGroupAccessBindings.md
-          - name: CreateExport
-            href: audit/logging/events-ref/CreateExport.md
-          - name: CreateLogGroup
-            href: audit/logging/events-ref/CreateLogGroup.md
-          - name: CreateRoutingRule
-            href: audit/logging/events-ref/CreateRoutingRule.md
-          - name: CreateSink
-            href: audit/logging/events-ref/CreateSink.md
-          - name: DeleteExport
-            href: audit/logging/events-ref/DeleteExport.md
-          - name: DeleteLogGroup
-            href: audit/logging/events-ref/DeleteLogGroup.md
-          - name: DeleteRoutingRule
-            href: audit/logging/events-ref/DeleteRoutingRule.md
-          - name: DeleteSink
-            href: audit/logging/events-ref/DeleteSink.md
-          - name: SetExportAccessBindings
-            href: audit/logging/events-ref/SetExportAccessBindings.md
-          - name: SetLogGroupAccessBindings
-            href: audit/logging/events-ref/SetLogGroupAccessBindings.md
-          - name: SetRoutingRuleAccessBindings
-            href: audit/logging/events-ref/SetRoutingRuleAccessBindings.md
-          - name: SetSinkAccessBindings
-            href: audit/logging/events-ref/SetSinkAccessBindings.md
-          - name: UpdateExport
-            href: audit/logging/events-ref/UpdateExport.md
-          - name: UpdateExportAccessBindings
-            href: audit/logging/events-ref/UpdateExportAccessBindings.md
-          - name: UpdateLogGroup
-            href: audit/logging/events-ref/UpdateLogGroup.md
-          - name: UpdateLogGroupAccessBindings
-            href: audit/logging/events-ref/UpdateLogGroupAccessBindings.md
-          - name: UpdateRoutingRule
-            href: audit/logging/events-ref/UpdateRoutingRule.md
-          - name: UpdateRoutingRuleAccessBindings
-            href: audit/logging/events-ref/UpdateRoutingRuleAccessBindings.md
-          - name: UpdateSink
-            href: audit/logging/events-ref/UpdateSink.md
-          - name: UpdateSinkAccessBindings
-            href: audit/logging/events-ref/UpdateSinkAccessBindings.md
       - name: marketplace.licensemanager
         items:
           - name: ActivateSubscriptionAutoRenewal
@@ -2678,15 +2554,6 @@ items:
             href: audit/organizationmanager/events-ref/DeleteUserpoolDomain.md
           - name: DeleteUserSshKey
             href: audit/organizationmanager/events-ref/DeleteUserSshKey.md
-          - name: OAuthFederationPrivateTlsCreateCertificate
-            href: >-
-              audit/organizationmanager/events-ref/OAuthFederationPrivateTlsCreateCertificate.md
-          - name: OAuthFederationPrivateTlsDeleteCertificate
-            href: >-
-              audit/organizationmanager/events-ref/OAuthFederationPrivateTlsDeleteCertificate.md
-          - name: OAuthFederationPrivateTlsUpdateCertificate
-            href: >-
-              audit/organizationmanager/events-ref/OAuthFederationPrivateTlsUpdateCertificate.md
           - name: PauseScimIntegrationSync
             href: audit/organizationmanager/events-ref/PauseScimIntegrationSync.md
           - name: ReactivateApplication
@@ -3013,15 +2880,6 @@ items:
           - name: UpdateBranding
             href: >-
               audit/organizationmanager/idp/branding/events-ref/UpdateBranding.md
-          - name: OAuthFederationPrivateTlsCreateCertificate
-            href: >-
-              audit/organizationmanager/oauth/events-ref/OAuthFederationPrivateTlsCreateCertificate.md
-          - name: OAuthFederationPrivateTlsDeleteCertificate
-            href: >-
-              audit/organizationmanager/oauth/events-ref/OAuthFederationPrivateTlsDeleteCertificate.md
-          - name: OAuthFederationPrivateTlsUpdateCertificate
-            href: >-
-              audit/organizationmanager/oauth/events-ref/OAuthFederationPrivateTlsUpdateCertificate.md
           - name: ActivateAuthenticationPolicyRule
             href: >-
               audit/organizationmanager/policy/events-ref/ActivateAuthenticationPolicyRule.md
@@ -4005,28 +3863,6 @@ items:
             href: audit/ymq/events-ref/DeleteMessageQueue.md
           - name: UpdateMessageQueue
             href: audit/ymq/events-ref/UpdateMessageQueue.md
-      - name: yq
-        items:
-          - name: ControlQuery
-            href: audit/yq/events-ref/ControlQuery.md
-          - name: CreateBinding
-            href: audit/yq/events-ref/CreateBinding.md
-          - name: CreateConnection
-            href: audit/yq/events-ref/CreateConnection.md
-          - name: CreateQuery
-            href: audit/yq/events-ref/CreateQuery.md
-          - name: DeleteBinding
-            href: audit/yq/events-ref/DeleteBinding.md
-          - name: DeleteConnection
-            href: audit/yq/events-ref/DeleteConnection.md
-          - name: DeleteQuery
-            href: audit/yq/events-ref/DeleteQuery.md
-          - name: UpdateBinding
-            href: audit/yq/events-ref/UpdateBinding.md
-          - name: UpdateConnection
-            href: audit/yq/events-ref/UpdateConnection.md
-          - name: UpdateQuery
-            href: audit/yq/events-ref/UpdateQuery.md
       - name: ytsaurus
         items:
           - name: CreateCluster

@@ -1,9 +1,9 @@
 > Let’s calculate the cost of Network Protection for December (31 days, 744 hours) using the formula:
-> 6.96721 × max(p95, average speed) × T / M, without VAT.
+> {{ sku|USD|sws.antiddos_network.protected_bandwidth|string }} × max(p95, average speed) × T / M, without VAT.
 
 Where:
 
-* 6.96721: Price per 1 Mbps of billable bandwidth, $.
+* {{ sku|USD|sws.antiddos_network.protected_bandwidth|string }}: Price per 1 Mbps of billable bandwidth.
 * max(p95, average speed): Billable bandwidth, Mbps.
 * T: Duration of the proxy server connection to protection in the billing month, including intervals without traffic.
 * M: Duration of the full calendar month.
@@ -14,13 +14,13 @@ The examples bill cleaned incoming traffic passed by Network Protection, includi
 
 The proxy server is connected to protection all December, but there is no incoming traffic. p95 and average speed are zero.
 
-**Cost:** 6.96721 × 0 × 31 / 31 = **{% calc [currency=USD] round((6.96721 × 0 × 31 / 31) × 100) / 100 %}**, without VAT.
+**Cost:** {{ sku|USD|sws.antiddos_network.protected_bandwidth|string }} × 0 × 31 / 31 = **{% calc [currency=USD] round(({{ sku|USD|sws.antiddos_network.protected_bandwidth|number }} × 0 × 31 / 31) × 100) / 100 %}**, without VAT.
 
 ##### Partial month {#np-example-partial-month}
 
 The proxy server is created and connected to protection on December 16 at 12:00. Until the end of the month, it constantly receives 120 Mbps. The connection period is 15.5 days; p95 and average speed for this period are 120 Mbps.
 
-**Cost:** 6.96721 × 120 × 15.5 / 31 = **{% calc [currency=USD] round((6.96721 × 120 × 15.5 / 31) × 100) / 100 %}**, without VAT.
+**Cost:** {{ sku|USD|sws.antiddos_network.protected_bandwidth|string }} × 120 × 15.5 / 31 = **{% calc [currency=USD] round(({{ sku|USD|sws.antiddos_network.protected_bandwidth|number }} × 120 × 15.5 / 31) × 100) / 100 %}**, without VAT.
 
 ##### Stop and restart {#np-example-stop-restart}
 
@@ -28,7 +28,7 @@ The proxy server is created and connected to protection on December 16 at 12:00.
 
 The connection period is 31 days. p95 is 120 Mbps, and the average speed is `120 × 21 / 31 ≈ 81.29 Mbps`. Billing uses p95.
 
-**Cost:** 6.96721 × 120 × 31 / 31 = **{% calc [currency=USD] round((6.96721 × 120 × 31 / 31) × 100) / 100 %}**, without VAT.
+**Cost:** {{ sku|USD|sws.antiddos_network.protected_bandwidth|string }} × 120 × 31 / 31 = **{% calc [currency=USD] round(({{ sku|USD|sws.antiddos_network.protected_bandwidth|number }} × 120 × 31 / 31) × 100) / 100 %}**, without VAT.
 
 In this example, stopping and restarting does not reduce the total cost.
 
@@ -38,20 +38,20 @@ For the old proxy server, half of the five-minute values are 120 Mbps, and the o
 
 For the new proxy server, p95 and average speed are 120 Mbps; the protection period is 15.5 days.
 
-* Old proxy server: 6.96721 × 120 × 31 / 31 = **{% calc [currency=USD] round((6.96721 × 120 × 31 / 31) × 100) / 100 %}**, without VAT.
-* New proxy server: 6.96721 × 120 × 15.5 / 31 = **{% calc [currency=USD] round((6.96721 × 120 × 15.5 / 31) × 100) / 100 %}**, without VAT.
+* Old proxy server: {{ sku|USD|sws.antiddos_network.protected_bandwidth|string }} × 120 × 31 / 31 = **{% calc [currency=USD] round(({{ sku|USD|sws.antiddos_network.protected_bandwidth|number }} × 120 × 31 / 31) × 100) / 100 %}**, without VAT.
+* New proxy server: {{ sku|USD|sws.antiddos_network.protected_bandwidth|string }} × 120 × 15.5 / 31 = **{% calc [currency=USD] round(({{ sku|USD|sws.antiddos_network.protected_bandwidth|number }} × 120 × 15.5 / 31) × 100) / 100 %}**, without VAT.
 
-**Total cost:** 6.96721 × 120 × 31 / 31 + 6.96721 × 120 × 15.5 / 31 = **{% calc [currency=USD] round((6.96721 × 120 × 31 / 31 + 6.96721 × 120 × 15.5 / 31) × 100) / 100 %}**, without VAT.
+**Total cost:** {{ sku|USD|sws.antiddos_network.protected_bandwidth|string }} × 120 × 31 / 31 + {{ sku|USD|sws.antiddos_network.protected_bandwidth|string }} × 120 × 15.5 / 31 = **{% calc [currency=USD] round(({{ sku|USD|sws.antiddos_network.protected_bandwidth|number }} × 120 × 31 / 31 + {{ sku|USD|sws.antiddos_network.protected_bandwidth|number }} × 120 × 15.5 / 31) × 100) / 100 %}**, without VAT.
 
 **Deleting the old proxy server and creating a new one.** The conditions are the same, but at 12:00 on December 16, the old proxy server is deleted and a new one is created immediately. The protection period of each is 15.5 days; p95 and average speed of each are 120 Mbps.
 
-**Total cost:** 6.96721 × 120 × 15.5 / 31 + 6.96721 × 120 × 15.5 / 31 = **{% calc [currency=USD] round((2 × 6.96721 × 120 × 15.5 / 31) × 100) / 100 %}**, without VAT.
+**Total cost:** {{ sku|USD|sws.antiddos_network.protected_bandwidth|string }} × 120 × 15.5 / 31 + {{ sku|USD|sws.antiddos_network.protected_bandwidth|string }} × 120 × 15.5 / 31 = **{% calc [currency=USD] round((2 × {{ sku|USD|sws.antiddos_network.protected_bandwidth|number }} × 120 × 15.5 / 31) × 100) / 100 %}**, without VAT.
 
 ##### Full month {#np-example-full-month}
 
 **Constant traffic.** The proxy server is connected to protection all December and constantly receives 120 Mbps. p95 and average speed are 120 Mbps.
 
-**Cost:** 6.96721 × 120 × 31 / 31 = **{% calc [currency=USD] round((6.96721 × 120 × 31 / 31) × 100) / 100 %}**, without VAT.
+**Cost:** {{ sku|USD|sws.antiddos_network.protected_bandwidth|string }} × 120 × 31 / 31 = **{% calc [currency=USD] round(({{ sku|USD|sws.antiddos_network.protected_bandwidth|number }} × 120 × 31 / 31) × 100) / 100 %}**, without VAT.
 
 **Traffic with short spikes.** The proxy server is connected to protection all December. Out of 744 hours, it receives 120 Mbps for 714 hours and 300 Mbps for 30 hours. The speed change boundaries match the five-minute interval boundaries.
 
@@ -61,4 +61,4 @@ p95 remains 120 Mbps. The average speed is higher:
 
 Billing uses the average speed. The cost is calculated without rounding the average in advance:
 
-**Cost:** 6.96721 × (120 × 714 + 300 × 30) / 744 = **{% calc [currency=USD] round((6.96721 × (120 × 714 + 300 × 30) / 744) × 100) / 100 %}**, without VAT.
+**Cost:** {{ sku|USD|sws.antiddos_network.protected_bandwidth|string }} × (120 × 714 + 300 × 30) / 744 = **{% calc [currency=USD] round(({{ sku|USD|sws.antiddos_network.protected_bandwidth|number }} × (120 × 714 + 300 × 30) / 744) × 100) / 100 %}**, without VAT.

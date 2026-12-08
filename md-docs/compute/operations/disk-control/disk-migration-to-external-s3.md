@@ -46,7 +46,7 @@
 
      {% endnote %}
 
-1. На вкладке **Подключение** [создайте](https://docs.selectel.ru/access-control/manage/edit-user-data-or-role/#issue-s3-key) ключ S3 с именем `disk-snapshot-bucket-key`. В поле владельца ключа выберите **Мне** для разового переноса либо отдельного [сервисного пользователя Selectel](https://docs.selectel.ru/access-control/manage/add-user/#add-service-user) для постоянного использования.
+1. На вкладке **Подключение** [создайте](https://docs.selectel.ru/access-control/manage/edit-user-data-or-role/#issue-s3-key) ключ S3 с именем `disk-snapshot-bucket-key`. В поле владельца ключа выберите **Мне** для разового переноса либо отдельного [сервисного пользователя Selectel](https://docs.selectel.ru/access-control/users/manage-service-users/add-service-user/) для постоянного использования.
 1. Для сервисного пользователя предоставьте доступ к нужному проекту и бакету:
     * чтение и запись объектов;
     * просмотр содержимого бакета;

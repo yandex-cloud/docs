@@ -78,6 +78,8 @@ Yandex Cloud Video — комплексная платформа управле�
 
  - [Получить код вставки или ссылку](operations/streams/get-link.md)
 
+ - [Скачать запись трансляции](operations/streams/download.md)
+
  - [Отозвать доступ к трансляции](operations/streams/revoke-access.md)
 
  - [Добавить завершенную трансляцию в плейлист](operations/streams/add-to-playlist.md)

@@ -15,5 +15,5 @@
 
     * **Access key ID**: ID of an AWS-compatible static access key.
     * **Secret key**: Secret key of an AWS-compatible static access key.
-    * **Endpoint**: File storage endpoint, e.g., `storage.yandexcloud.net`.
+    * **Endpoint**: File storage endpoint, e.g., `https://storage.yandexcloud.net`.
     * **Region**: File storage region, e.g., `ru-central1`.

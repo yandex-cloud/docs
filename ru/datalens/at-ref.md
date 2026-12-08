@@ -9,7 +9,7 @@ alternate:
 
 # Справочник аудитных логов {{ at-full-name }}
 
-В {{ at-name }} для {{ datalens-full-name }} поддерживается отслеживание [событий уровня конфигурации]({{ link-docs }}/audit-trails/concepts/format) (Control Plane).
+В {{ at-name }} для {{ datalens-full-name }} поддерживается отслеживание [событий уровня конфигурации]({{ link-docs }}/audit-trails/concepts/format) (Control Plane) и [событий уровня сервисов]({{ link-docs }}/audit-trails/concepts/format-data-plane) (Data Plane).
 
 Общий вид значения поля `event_type` (_тип события_):
 
@@ -20,3 +20,7 @@ alternate:
 ## Справочник событий уровня конфигурации {#control-plane-events}
 
 {% include [datalens-events](../_includes/audit-trails/events/datalens-events.md) %}
+
+## Справочник событий уровня сервисов {#data-plane-events}
+
+{% include [datalens-events-dp](../_includes/audit-trails/events/datalens-events-dp.md) %}

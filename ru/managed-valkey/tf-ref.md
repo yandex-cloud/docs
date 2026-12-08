@@ -31,4 +31,4 @@ alternate:
 | [yandex_mdb_redis_cluster_v2]({{ tf-provider-datasources-link }}/mdb_redis_cluster_v2) | Информация о [кластере](./concepts/index.md) |
 | [yandex_mdb_redis_user]({{ tf-provider-datasources-link }}/mdb_redis_user) | Информация о пользователе {{ VLK }} |
 | [yandex_mdb_redis_backup_retention_policy]({{ tf-provider-datasources-link }}/mdb_redis_backup_retention_policy) | Информация о политике резервного копирования |
-| [yandex_mdb_redis_change_freeze]({{ tf-provider-resources-link }}/mdb_redis_change_freeze) | [Настройка моратория на обслуживание](concepts/maintenance.md#freeze-maintenances) |
+| [yandex_mdb_redis_cluster_change_freeze]({{ tf-provider-resources-link }}/mdb_redis_cluster_change_freeze) | [Настройка моратория на обслуживание](concepts/maintenance.md#freeze-maintenances) |

@@ -97,7 +97,7 @@ alternate:
         1. (Опционально) Включите защиту от удаления кластера.
         1. (Опционально) Выберите время [технического обслуживания](../concepts/maintenance.md) кластера:
 
-            {% include [Maintenance window](../../_includes/mdb/console/maintenance-window-description.md) %}
+            {% include [Maintenance window](../../_includes/mdb/console/maintenance-windows.md) %}
 
         1. (Опционально) Задайте параметры [TLS](../../glossary/tls.md).
 

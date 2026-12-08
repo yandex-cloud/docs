@@ -28,8 +28,6 @@
 
 
 
-* **{{ ui-key.yacloud.mdb.forms.additional-field-metrika }}**: This option enables you to [import data from AppMetrica](https://appmetrica.yandex.ru/docs/en/common/cloud) to a cluster.
-
 * **{{ ui-key.yacloud.mdb.forms.additional-field-serverless }}**: Enable this option to allow cluster access from [{{ sf-full-name }}](../../../functions/concepts/index.md). Learn more about access setup in [this {{ sf-name }} guide](../../../functions/operations/database-connection.md).
 
 

@@ -148,8 +148,8 @@ Ask each member of your group or project to create an SSH key pair in this manne
 
 To start working with a local copy of your repository using the account you created, follow the steps below on your local computer:
 
-1. [Install Git](https://docs.gitlab.com/ee/gitlab-basics/start-using-git.html#install-git).
-1. [Clone the repository](https://docs.gitlab.com/ee/gitlab-basics/start-using-git.html#clone-a-repository) over SSH.
+1. [Install Git](https://docs.gitlab.com/topics/git/how_to_install_git/).
+1. [Clone the repository](https://docs.gitlab.com/topics/git/clone/) over SSH.
 
    {% cut "What to do if you get the `Permission denied (publickey)` error" %}
 
@@ -193,7 +193,7 @@ To start working with a local copy of your repository using the account you crea
    ```
 
 1. Make changes to the repository files.
-1. [Index and commit the changes](https://docs.gitlab.com/ee/gitlab-basics/start-using-git.html#add-and-commit-local-changes) in the local repository:
+1. [Index and commit the changes](https://docs.gitlab.com/topics/git/commit/#add-and-commit-local-changes) in the local repository:
 
    ```bash
    git add . && git commit -m "<commit_name>"

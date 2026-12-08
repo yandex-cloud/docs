@@ -107,7 +107,7 @@ Before connecting:
 
 ## WebSQL {#websql}
 
-1. In the [management console]({{ link-console-main }}), select a folder.
+1. In the [management console]({{ link-console-main }}), select the folder.
 1. [Navigate]({{ link-console-main }}/link/managed-trino) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-trino }}**.
 1. Open your {{ mtr-name }} cluster.
 1. Navigate to the **{{ ui-key.yacloud.mdb.cluster.switch_explore-websql }}** tab.
@@ -187,7 +187,7 @@ Before connecting:
 1. Install the dependencies:
 
     ```bash
-    sudo apt update && sudo apt install --yes openjdk-21-jre maven
+    sudo apt update && sudo apt install --yes openjdk-21-jdk maven
     ```
 
 1. Create a directory for the Maven project:
@@ -296,7 +296,7 @@ Before connecting:
           public static void main(String[] args) {
               String url = String.format("jdbc:trino://%s", COORDINATOR_URL);
               String iamToken = System.getenv("TOKEN");
-        
+
               Properties properties = new Properties();
               properties.setProperty("user", "iam");
               properties.setProperty("password", iamToken);
@@ -354,7 +354,7 @@ Before connecting:
     "use strict";
     import {BasicAuth, Trino} from 'trino-client';
 
-    const COORDINATOR_URL = 'c-<cluster_ID>.trino.yandexcloud.net'
+    const COORDINATOR_URL = 'https://c-<cluster_ID>.trino.yandexcloud.net'
     let TOKEN = process.env.TOKEN
 
     async function get_version() {

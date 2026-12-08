@@ -21,17 +21,19 @@
 `DeleteWorkbooks` | Удаление одного или нескольких воркбуков
 `platform.CreateAirflowCluster` | Создание кластера {{ AF }}
 `platform.CreateCloudEnvironment` | Создание облачного окружения
-`platform.CreateJob` | Создание задания
+`platform.CreateJob` | Создание задачи
 `platform.CreateRestCatalog` | Создание REST-каталога
 `platform.CreateRestCatalogNamespace` | Создание пространства имен REST-каталога
 `platform.CreateSparkCluster` | Создание кластера {{ SPRK }}
 `platform.CreateTrinoCluster` | Создание кластера {{ TR }}
 `platform.DeleteAirflowCluster` | Удаление кластера {{ AF }}
 `platform.DeleteCloudEnvironment` | Удаление облачного окружения
+`platform.DeleteJob` | Удаление задачи
 `platform.DeleteRestCatalog` | Удаление REST-каталога
 `platform.DeleteRestCatalogNamespace` | Удаление пространства имен REST-каталога
 `platform.DeleteSparkCluster` | Удаление кластера {{ SPRK }}
 `platform.DeleteTrinoCluster` | Удаление кластера {{ TR }}
+`platform.ExecuteJob` | Запуск выполнения задачи
 `platform.UpdateCloudEnvironment` | Изменение облачного окружения
 `platform.UpdateSparkCluster` | Изменение кластера {{ SPRK }}
 `platform.UpdateTrinoCluster` | Изменение кластера {{ TR }}

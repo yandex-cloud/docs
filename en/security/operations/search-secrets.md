@@ -194,7 +194,7 @@ If a valid secret is detected, the organization owner or user indicated as the {
 If your secret got leaked to a public repository:
 
 1. Re-issue or revoke the secret according to [this guide](../../iam/operations/compromised-credentials.md). Delete the affected resources, if required.
-1. Delete the secret from the repository or commit history. To do this, follow the guides for [GitHub](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository) or [GitLab](https://docs.gitlab.com/ee/user/project/repository/reducing_the_repo_size_using_git.html#purge-files-from-repository-history).
+1. Delete the secret from the repository or commit history. To do this, follow the guides for [GitHub](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository) or [GitLab](https://docs.gitlab.com/user/project/repository/repository_size/#purge-files-from-repository-history).
 
 {% note warning %}
 

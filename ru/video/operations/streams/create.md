@@ -47,7 +47,7 @@ alternate:
   1. В поле **{{ ui-key.yacloud_video.streams.label_episode-type }}** выберите режим:
      
      * **{{ ui-key.yacloud_video.streams.label_episode-type-live }}** — непрерывный эфир без заданного времени окончания. Запись не сохраняется: доступна только перемотка назад в пределах [буфера перемотки](*rewind-buffer).
-     * **Эфир с записью** — эфир с заданными временем начала и окончания. Запись сохраняется и остается доступной после эфира.
+     * **{{ ui-key.yacloud_video.streams.label_episode-type-broadcast }}** — эфир с заданными временем начала и окончания. Запись сохраняется и остается доступной после эфира.
   
   1. Введите имя и описание эпизода.
   1. В списке **Доступ** выберите тип доступа к эпизоду:
@@ -59,7 +59,7 @@ alternate:
       {% include [video-temporary-links](../../../_includes/video/video-temporary-links.md) %}
 
   1. При выборе типа эпизода **{{ ui-key.yacloud_video.streams.label_episode-type-live }}** в поле **{{ ui-key.yacloud_video.streams.label_rewind-buffer }}** укажите время в секундах, на которое зритель может перематывать эфир назад.
-  1. При выборе типа эпизода **Эфир с записью** в полях **{{ ui-key.yacloud_video.streams.label_stream-episode-start }}** и **{{ ui-key.yacloud_video.streams.label_stream-episode-end }}** укажите даты и время периода трансляции.
+  1. При выборе типа эпизода **{{ ui-key.yacloud_video.streams.label_episode-type-broadcast }}** в полях **{{ ui-key.yacloud_video.streams.label_stream-episode-start }}** и **{{ ui-key.yacloud_video.streams.label_stream-episode-end }}** укажите даты и время периода трансляции.
   
       {% note tip %}
 

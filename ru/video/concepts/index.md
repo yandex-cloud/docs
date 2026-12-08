@@ -32,5 +32,6 @@ _Канал_ — это способ организации контента в 
 * [{#T}](../security/index.md)
 * [{#T}](../hosting.md)
 * [{#T}](../streaming.md)
+* [Как интернет-магазину организовать хранение и трансляцию видео](https://yandex.cloud/ru/blog/cloud-video-ecommerce-infrastructure)
 * [Как работать с видео без своей инфраструктуры: шесть сценариев {{ video-full-name }}](https://yandex.cloud/ru/blog/cloud-video-use-cases)
 * [Нейрофункции и возможность монетизации контента: обновили {{ video-full-name }}](https://yandex.cloud/ru/blog/cloud-video-update)

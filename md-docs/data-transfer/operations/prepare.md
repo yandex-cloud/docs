@@ -992,7 +992,7 @@ Data Transfer взаимодействует с Greenplum® по-разному 
     
     1. Для параллельного чтения из таблицы по диапазонам убедитесь, что указан первичный ключ. После этого укажите количество [воркеров](../concepts/index.md#worker) и потоков в блоке **Среда выполнения** в [параметрах трансфера](transfer.md#create).
     
-    1. Если на источнике настроена репликация через [Patroni](https://github.com/zalando/patroni), добавьте в его конфигурацию [блок ignore_slots](https://patroni.readthedocs.io/en/latest/SETTINGS.html?highlight=ignore_slots#dynamic-configuration-settings):
+    1. Если на источнике настроена репликация через [Patroni](https://github.com/zalando/patroni), добавьте в его конфигурацию [блок ignore_slots](https://patroni.readthedocs.io/en/latest/dynamic_configuration.html#dynamic-configuration-settings):
     
        ```yaml
        ignore_slots:

@@ -27,10 +27,6 @@
 
 
 
-
-* **{{ ui-key.yacloud.mdb.forms.additional-field-metrika }}** — опция разрешает [импортировать данные из AppMetrica](https://appmetrica.yandex.ru/docs/common/cloud/about.html) в кластер.
-
-
 * {% include [Deletion protection](../console/deletion-protection.md) %}
 
    {% include [Ограничения защиты от удаления](../deletion-protection-limits-db.md) %}

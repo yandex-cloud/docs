@@ -58,6 +58,8 @@ This section describes the {{ maf-name }} pricing [policy](#rules) and [current 
 
 {% include [vat](../_includes/vat.md) %}
 
+{% include [payg-model](../_includes/payg-model.md) %}
+
 ## What goes into the cost of using {{ maf-name }} {#rules}
 
 When using {{ maf-name }}, you pay for:
@@ -105,5 +107,4 @@ Let's calculate the cost of using a cluster with the following properties for 30
 
 
 {% include [egress-traffic-pricing](../_includes/egress-traffic-pricing.md) %}
-
 

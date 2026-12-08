@@ -47,7 +47,7 @@ The code uses the following variables:
 
 - Java {#java}
 
-    Create an [AEAD](https://google.github.io/tink/javadoc/tink/1.3.0/index.html?com/google/crypto/tink/Aead.html) object and use the encrypt and decrypt methods for data encryption and decryption:
+    Create an [AEAD](https://developers.google.com/tink/aead) object and use the encrypt and decrypt methods for data encryption and decryption:
 
     ```text
     AeadConfig.register();

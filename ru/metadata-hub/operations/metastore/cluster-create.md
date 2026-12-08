@@ -72,7 +72,7 @@ alternate:
 
         1. Выберите время [технического обслуживания](../../concepts/metastore-maintenance.md) кластера:
 
-            {% include [Maintenance window](../../../_includes/metadata-hub/metastore-maintenance-window-console.md) %}
+            {% include [Maintenance window](../../../_includes/mdb/console/maintenance-windows.md) %}
 
     1. Нажмите кнопку **{{ ui-key.yacloud.common.create }}**.
 

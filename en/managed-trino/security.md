@@ -10,7 +10,7 @@ alternate:
 # Managing access to {{ mtr-name }}
 
 
-In this section, you will learn about the following:
+In this section, you will learn about:
 
 * [Resources you can assign a role for](#resources).
 * [Roles this service has](#roles-list).
@@ -32,7 +32,7 @@ To allow access to {{ mtr-name }} resources, such as clusters and accounts, give
 
 You can assign a role for an individual cluster in the [management console]({{ link-console-main }}), via the [CLI](../cli), or [API](./api-ref/authentication.md).
 
-## Roles existing in this service {#roles-list}
+## Roles this service has {#roles-list}
 
 The list below shows all the roles used for access control in this service.
 
@@ -80,9 +80,11 @@ The list below shows all the roles used for access control in this service.
 
 ## Required roles {#required-roles}
 
-As a user, you need the `managed-trino.editor` role or higher for the folder that will contain the new cluster. The `managed-trino.viewer` role only allows you to view the list of clusters.
+To run queries against {{ TR }} and use its web UI, the [managed-trino.user](#managed-trino-user) role is required for the cluster or folder where it resides.
 
-To create an {{ mtr-name }} cluster, the following roles are required: [{{ roles-vpc-user }}](../vpc/security/index.md#vpc-user), [iam.serviceAccounts.user](../iam/security/index.md#iam-serviceAccounts-user), and `managed-trino.admin` or higher.
+To view info on {{ TR }} clusters and access permissions granted for them, their maintenance tasks, and quotas, the [managed-trino.viewer](#managed-trino-viewer) for the resources in question is sufficient.
+
+To create a {{ mtr-name }} cluster, you need the [managed-trino.editor](#managed-trino-editor) role for the folder, as well as [{{ roles-vpc-user }}](../vpc/security/index.md#vpc-user) roles for working with the network and [iam.serviceAccounts.user](../iam/security/index.md#iam-serviceAccounts-user) for attaching a service account. Additional roles for working with logs are listed in the [cluster creation guide](operations/cluster-create.md#roles).
 
 You can always assign a role with more permissions, e.g., `managed-trino.admin` instead of `managed-trino.editor`.
 

@@ -14,17 +14,21 @@ alternate:
 
 ### 2026: Статьи {#article-2026}
 
-* Как использовать {{ VLK }}: три практических сценария для приложений и ИИ. 
+* Valkey-JSON и Valkey-Bloom: работа с документами и большими списками.
+
+  * [Текст статьи](https://yandex.cloud/ru/blog/valkey-json-bloom-modules).
+
+* Как использовать {{ VLK }}: три практических сценария для приложений и ИИ.
 
   * [Текст статьи](https://yandex.cloud/ru/blog/valkey-cache-locks-rag).
 
-* {{ VLK }} и {{ RD }}® два года спустя — за кем будущее. 
+* {{ VLK }} и {{ RD }}® два года спустя — за кем будущее.
 
   * [Текст статьи](https://yandex.cloud/ru/blog/valkey-vs-redis).
 
 ### 2025: Статьи {#article-2025}
 
-* Прирост производительности управляемых сервисов по работе с данными {{ yandex-cloud }}. 
+* Прирост производительности управляемых сервисов по работе с данными {{ yandex-cloud }}.
 
   * [Текст статьи](https://yandex.cloud/ru/blog/performance-gains).
 

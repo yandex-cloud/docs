@@ -48,7 +48,7 @@ Before deleting a cluster, disable its deletion protection if it is enabled.
 
         {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
 
-    1. Call the [Cluster.delete](../api-ref/Cluster/delete.md) method, e.g., via the following {{ api-examples.rest.tool }} request:
+    1. Use the [delete](../api-ref/Cluster/delete.md) REST API method for the [Cluster](../api-ref/Cluster/index.md) resource and run your request, e.g., using {{ api-examples.rest.tool }}:
 
         ```bash
         curl \
@@ -69,7 +69,7 @@ Before deleting a cluster, disable its deletion protection if it is enabled.
 
     1. {% include [grpc-api-setup-repo](../../_includes/mdb/grpc-api-setup-repo.md) %}
 
-    1. Call the [ClusterService/Delete](../api-ref/grpc/Cluster/delete.md) method, e.g., via the following {{ api-examples.grpc.tool }} request:
+    1. Use the [ClusterService/Delete](../api-ref/grpc/Cluster/delete.md) gRPC API call and run your request, e.g., using {{ api-examples.grpc.tool }}:
 
         ```bash
         grpcurl \

@@ -1,9 +1,9 @@
-# Running a PySpark job using {{ maf-full-name }}
+# Running a simple PySpark job in {{ msp-full-name }} using {{ maf-full-name }}
 
 
 {% include [af-restriction-version](../../../_includes/mdb/maf/af-restriction-version.md) %}
 
-Using the {{ maf-full-name }} cluster, you can automate work with [{{ msp-full-name }}](../../../managed-spark/index.yaml), including creating {{ msp-full-name }} clusters, running jobs, and other operations. Do it by creating a [directed acyclic graph (DAG) for jobs](../../../managed-airflow/concepts/index.md). The {{ AF }} cluster will use this DAG to automatically perform all its {{ msp-full-name }}-related actions.
+With a {{ maf-full-name }} cluster, you can automate your [{{ msp-full-name }}](../../../managed-spark/index.yaml) work, including operations like creating {{ msp-full-name }} clusters, running jobs, etc. Do it by creating a [directed acyclic graph (DAG) for jobs](../../../managed-airflow/concepts/index.md). The {{ AF }} cluster will use this DAG to automatically perform all its {{ msp-full-name }}-related actions.
 
 This approach allows you to:
 * Run jobs on a schedule to create reports and data snapshots, perform maintenance, metric updates, etc.
@@ -26,7 +26,7 @@ If you no longer need the resources you created, [delete them](#clear-out).
 
 {% note info %}
 
-The {{ msp-full-name }} cluster we create here does not use the S3 [{{ objstorage-full-name }}](../../../storage/concepts/index.md) or the [{{ metastore-name }}](../../../metadata-hub/concepts/metastore.md) global catalog. In this configuration, the {{ msp-full-name }} cluster can only work with in-memory data. To work with permanent databases and tables and for long-term storage of results, connect an external {{ objstorage-name }} and, if necessary, an {{ metastore-name }} cluster for metadata management. For more information, see [this tutorial](../../../managed-spark/tutorials/airflow-automation.md).
+In this example, we use a [{{ objstorage-full-name }}](../../../storage/concepts/index.md) bucket to store the {{ maf-name }} DAG file and the PySpark job script. The job generates data in the memory and logs the result without saving tables to the bucket. A [{{ metastore-name }}](../../../metadata-hub/concepts/metastore.md) cluster is not used. For an example of saving tables to {{ objstorage-name }} using {{ metastore-name }}, see [{#T}](../../../managed-spark/tutorials/airflow-automation.md).
 
 {% endnote %}
 
@@ -44,7 +44,7 @@ The {{ msp-full-name }} cluster we create here does not use the S3 [{{ objstorag
 This tutorial uses a simplified infrastructure setup:
 
 * Single service account with advanced privileges.
-* Single bucket for the whole data.
+* Single bucket for the DAG file and PySpark job script.
 * Default security group.
 
 This setup is good for testing but does not ensure a sufficient security level for real-world scenarios. To make the solution more secure, adhere to the [principle of least privilege](../../../iam/best-practices/using-iam-securely.md#restrict-access).
@@ -84,7 +84,7 @@ For a PySpark job, we will use a Python script that:
 
 1. Creates a dataframe with numbers from 0 to 9.
 1. Outputs the number of rows in the new dataframe.
-1. Outputs the first five rows in table format. 
+1. Outputs the first five rows in table format.
 
 The script will be stored in the {{ objstorage-name }} bucket.
 
@@ -96,12 +96,12 @@ Prepare a script file:
    from pyspark.sql import SparkSession
 
    spark = (SparkSession.builder.appName("hello_spark").getOrCreate())
-   
+
    df = spark.range(10).toDF("id")
 
    print("Row count:", df.count())
    df.show(5, truncate=False)
-   
+
    spark.stop()
    ```
 
@@ -178,8 +178,8 @@ To prepare a DAG:
        if cluster_id:
            spark_client = yc_hook.sdk.wrappers.Spark()
            spark_client.delete_cluster(cluster_id=cluster_id)
-    else:
-        raise AirflowSkipException("cluster_id is empty; nothing to delete")
+       else:
+           raise AirflowSkipException("cluster_id is empty; nothing to delete")
 
    # DAG settings
    with DAG(
@@ -237,10 +237,10 @@ To prepare a DAG:
 
 ## Check the result {#check-out}
 
-1. In the [{{ AF }} web interface](../../../managed-airflow/operations/af-interfaces.md#web-gui), click the `example_spark` DAG name and monitor the progress of the jobs.
-1. Wait until all three jobs in the DAG get **Success** status. 
+1. In the [{{ AF }} web UI](../../../managed-airflow/operations/af-interfaces.md#web-gui), click the `example_spark` DAG name and monitor the progress of the jobs.
+1. Wait until all three jobs in the DAG get **Success** status.
 1. Navigate to the `Graph` tab.
-1. In the graph that opens, click the job named `run_spark_job` and go to the `Logs` tab.
+1. In the graph that opens, click the jobs named `run_spark_job` and go to the `Logs` tab.
 1. Make sure the [PySpark job](#prepare-a-job) has produced a correct output to the log. Do it by finding these log lines:
 
    ```
@@ -267,7 +267,7 @@ In the [management console]({{ link-console-main }}), you can monitor the {{ msp
 
 ## Delete the resources you created {#clear-out}
 
-Some resources are not free of charge. Delete the resources you no longer need to avoid paying for them:
+Some resources are not free of charge. Delete the resources you no longer need, so you will not be charged for them:
 
 1. [Service account](../../../iam/operations/sa/delete.md).
 1. [{{ objstorage-name }} bucket](../../../storage/operations/buckets/delete.md).

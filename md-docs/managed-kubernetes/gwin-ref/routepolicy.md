@@ -2,7 +2,7 @@
 
 # RoutePolicy
 
-RoutePolicy is a Gwin custom resource for configuring route-level policies in Yandex Application Load Balancer. It allows you to define backend settings, routing configuration, virtual host options, and security policies that apply to HTTPRoute, GRPCRoute, and TLSRoute resources.
+RoutePolicy is a Gwin custom resource for configuring route-level policies in Yandex Application Load Balancer. It allows you to define backend settings, routing configuration, virtual host options, and security policies that apply to HTTPRoute, GRPCRoute, TLSRoute and TCPRoute resources.
 
 * [Cheatsheet](#cheatsheet)
 * [RoutePolicySpec](#routepolicyspec)
@@ -11,7 +11,6 @@ RoutePolicy is a Gwin custom resource for configuring route-level policies in Ya
   * [LabelSelectorRequirement](#labelselectorrequirement)
   * [Route](#route)
   * [RouteRule](#routerule)
-  * [BackendGroup](#backendgroup)
   * [Backend](#backend)
   * [HTTPBackend](#httpbackend)
   * [GRPCBackend](#grpcbackend)
@@ -258,7 +257,7 @@ RoutePolicySpec defines the desired state of RoutePolicy.
 
 | Field | Description |
 |-------|-------------|
-| targetRefs | **[[]LocalObjectReference](#localobjectreference)** <br> References to Route resources (HTTPRoute, GRPCRoute, TLSRoute) that this policy should apply to. |
+| targetRefs | **[[]LocalObjectReference](#localobjectreference)** <br> References to Route resources (HTTPRoute, GRPCRoute, TLSRoute, TCPRoute) that this policy should apply to. |
 | selector | **[LabelSelector](#labelselector)** <br> Label selector for Route resources that this policy should apply to. |
 | policy | **[Route](#route)** <br> Route policy configuration. |
 
@@ -602,17 +601,6 @@ Regular expression-based path rewriting configuration for HTTP routes.
 |-------|-------------|
 | regex | **string** <br> Regular expression pattern to match portions of the path for rewriting. <br> Example: `^/service/([^/]+)(/.*)$` |
 | substitute | **string** <br> Substitution string for path rewriting with capture group support. Pattern `^/service/([^/]+)(/.*)$` with substitution `\\2/instance/\\1` transforms `/service/foo/v1/api` to `/v1/api/instance/foo`. <br> Example: `\\2/instance/\\1` |
-
-## RoutePolicyStatus
-
-RoutePolicyStatus defines the observed state of RoutePolicy.
-
-*Appears in:* [RoutePolicy](#cheatsheet)
-
-| Field | Description |
-|-------|-------------|
-| conditions | **[]Condition** <br> Current state conditions of the route policy. |
-| attachedRoutes | **int32** <br> Number of currently attached routes. |
 
 ### RBAC
 

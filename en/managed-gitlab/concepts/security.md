@@ -26,11 +26,11 @@ See the table below for a complete list of pipeline security tools by license ty
 Pipeline security tools | Free | Premium | Ultimate
 --- | :---: | :---: | :---:
 [API Fuzzing](https://docs.gitlab.com/ee/user/application_security/api_fuzzing/index.html) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) | ![yes](../../_assets/common/yes.svg)
-[Cluster Image Scanning](https://docs.gitlab.com/ee/user/application_security/cluster_image_scanning/index.html) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) | ![yes](../../_assets/common/yes.svg)
+[Operational container scanning](https://docs.gitlab.com/user/clusters/agent/vulnerabilities/) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) | ![yes](../../_assets/common/yes.svg)
 [Container Scanning](https://docs.gitlab.com/ee/user/application_security/container_scanning/index.html) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) | ![yes](../../_assets/common/yes.svg)
 [Dependency Scanning](https://docs.gitlab.com/ee/user/application_security/dependency_scanning/index.html) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) | ![yes](../../_assets/common/yes.svg)
 [Dynamic Application Security Testing (DAST)](https://docs.gitlab.com/ee/user/application_security/dast/index.html) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) | ![yes](../../_assets/common/yes.svg)
-[License Compliance](https://docs.gitlab.com/ee/user/compliance/license_compliance/index.html) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) | ![yes](../../_assets/common/yes.svg)
+[License scanning of CycloneDX files](https://docs.gitlab.com/user/compliance/license_scanning_of_cyclonedx_files/) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) | ![yes](../../_assets/common/yes.svg)
 [Secret Detection](https://docs.gitlab.com/ee/user/application_security/secret_detection/index.html) | ![yes](../../_assets/common/yes.svg) | ![yes](../../_assets/common/yes.svg) | ![yes](../../_assets/common/yes.svg)
 [Security Dashboard](https://docs.gitlab.com/ee/user/application_security/security_dashboard/index.html) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) | ![yes](../../_assets/common/yes.svg)
 [Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/index.html) | ![yes](../../_assets/common/yes.svg) | ![yes](../../_assets/common/yes.svg) | ![yes](../../_assets/common/yes.svg)
@@ -59,10 +59,10 @@ Before configuring an instance, review the [general {{ GL }} security recommenda
 {% endnote %}
 
 Use these recommendations to ensure security of your {{ GL }} instance:
-* For audit and analysis of security events, [configure export of audit logs](https://docs.gitlab.com/ee/administration/audit_event_streaming.html) to a third-party event analysis system, e.g., [Splunk](https://www.splunk.com/).
-* Sign your commits using a [GPG key](https://docs.gitlab.com/ee/user/project/repository/gpg_signed_commits/).
+* For audit and analysis of security events, [configure export of audit logs](https://docs.gitlab.com/administration/compliance/audit_event_streaming/) to a third-party event analysis system, e.g., [Splunk](https://www.splunk.com/).
+* Sign your commits using a [GPG key](https://docs.gitlab.com/user/project/repository/signed_commits/gpg/).
 * Ensure that at least two team members [`approve` code changes](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/). This will help reduce the number of errors.
-* To prevent denial of service, use the [`User and IP rate limits` limitations](https://docs.gitlab.com/ee/user/admin_area/settings/user_and_ip_rate_limits.html).
+* To prevent denial of service, use the [`User and IP rate limits` limitations](https://docs.gitlab.com/administration/settings/user_and_ip_rate_limits/).
 
 ### Working with Docker from inside {{ GL }} {#using-docker}
 
@@ -81,7 +81,7 @@ Use these recommendations to ensure security of your {{ GL }} instance:
 
 * For secure integration, use [{{ GL }} Agent for {{ k8s }}](https://docs.gitlab.com/ee/user/clusters/agent/).
 * Do not use [certificate-based integration](https://docs.gitlab.com/ee/user/infrastructure/clusters/) to prevent using [service accounts](../../iam/concepts/users/service-accounts.md) with the `cluster-admin` role and exposing the {{ k8s }} API to the internet.
-* To prevent tight coupling between {{ GL }} Runner and {{ k8s }}, use deployment via a [CI/CD tunnel](https://docs.gitlab.com/ee/user/clusters/agent/ci_cd_tunnel.html).
+* To prevent tight coupling between {{ GL }} Runner and {{ k8s }}, use deployment via a [CI/CD workflow](https://docs.gitlab.com/user/clusters/agent/ci_cd_workflow/).
 
 ### Use cases {#examples-k8s}
 

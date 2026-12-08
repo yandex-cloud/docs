@@ -144,7 +144,8 @@ alternate:
 
 #### Полезные ссылки {#see-also}
 
-[Индексируем диапазоны с помощью битовых масок, чтобы {{ k8s }}® не ломал индекс](https://yandex.cloud/ru/blog/range-encoded-bit-sliced)
-[{{ monium-full-name }}: платформа для мониторинга и управления состоянием IT-систем](https://yandex.cloud/ru/blog/yandex-monium)
-[{{ monium-full-name }}: от сбоя к решению за минуты](https://yandex.cloud/ru/blog/monium-observability-incident-resolution)
+* [Мониторинг приложений в {{ k8s }}®: self-hosted или {{ monium-full-name }}](https://yandex.cloud/ru/blog/kubernetes-monitoring-guide)
+* [Индексируем диапазоны с помощью битовых масок, чтобы {{ k8s }}® не ломал индекс](https://yandex.cloud/ru/blog/range-encoded-bit-sliced)
+* [{{ monium-full-name }}: платформа для мониторинга и управления состоянием IT-систем](https://yandex.cloud/ru/blog/yandex-monium)
+* [{{ monium-full-name }}: от сбоя к решению за минуты](https://yandex.cloud/ru/blog/monium-observability-incident-resolution)
 

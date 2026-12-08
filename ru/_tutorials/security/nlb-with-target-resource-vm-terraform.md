@@ -8,6 +8,18 @@
 1. [Проверьте работу L7-балансировщика](#test).
 1. [Мигрируйте пользовательскую нагрузку с сетевого балансировщика на L7-балансировщик](#migration-nlb-to-alb).
 
+{% note warning %}
+
+Перед началом прохождения руководства у вас должен быть создан сетевой балансировщик и как минимум две виртуальные машины в его целевой группе. Для каждой виртуальной машины подготовьте идентификатор подсети и внутренний IP-адрес.
+
+{% endnote %}
+
+Если созданные ресурсы вам больше не нужны, [удалите их](#clear-out).
+
+## Необходимые платные ресурсы {#paid-resources}
+
+{% include [nlb-with-target-resource-vm-paid-resources](../_tutorials_includes/nlb-with-target-resource-vm/paid-resources.md) %}
+
 ## Рекомендации по миграции сервисов {#recommendations}
 
 {% include [recommendations](../_tutorials_includes/migration-from-nlb-to-alb/recommendations.md) %}
@@ -102,6 +114,8 @@
     1. В блоке **{{ ui-key.yacloud.alb.section_autoscale-settings }}** укажите ограничения на количество [ресурсных единиц](../../application-load-balancer/concepts/application-load-balancer.md#lcu-scaling).
     1. Нажмите кнопку **{{ ui-key.yacloud.common.save }}**.
 
+    Минимальное количество ресурсных единиц — две в каждой зоне. Максимальное суммарное количество должно быть не меньше удвоенного числа зон. При выборе максимума учитывайте ожидаемую нагрузку и стоимость: при достижении лимита балансировщик не сможет увеличить количество ресурсных единиц сверх него.
+
 ## Проверьте работу L7-балансировщика {#test}
 
 1. В [консоли управления]({{ link-console-main }}) перейдите в созданный L7-балансировщик и откройте вкладку **{{ ui-key.yacloud.alb.label_healthchecks }}**. Убедитесь, что все проверки состояния L7-балансировщика показывают состояние `HEALTHY`.
@@ -178,3 +192,12 @@
 ### Не сохранять публичный IP-адрес для вашего сервиса {#not-save-public-ip}
 
 {% include [vm-not-save-public-ip](../_tutorials_includes/migration-from-nlb-to-alb/vm-not-save-public-ip.md) %}
+
+## Как удалить созданные ресурсы {#clear-out}
+
+Чтобы перестать платить за созданные ресурсы:
+
+1. Откройте конфигурационный файл {{ TF }} и удалите из него описание созданной инфраструктуры.
+1. Примените изменения:
+
+    {% include [terraform-validate-plan-apply](../_tutorials_includes/terraform-validate-plan-apply.md) %}

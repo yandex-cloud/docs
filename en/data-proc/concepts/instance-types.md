@@ -23,8 +23,6 @@ A suitable host class depends on driver deploy mode:
 
 The full list of possible host configurations on each platform is provided below.
 
-{% include [zone-d-host-restrictions](../../_includes/mdb/ru-central1-d-broadwell.md) %}
-
 {% include [burstable-hosts-deprecation-2023](../../_includes/mdb/burstable-hosts-deprecation-2023.md) %}
 
 | Host class name | Number of CPUs | CPU performance | RAM, GB | Disk <br>size, GB |

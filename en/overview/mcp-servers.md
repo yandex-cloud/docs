@@ -422,7 +422,7 @@ Below is an example of connecting the Toolkit MCP server via the `npm` client. T
 
 - OpenAI Codex
 
-  [Codex](https://github.com/openai/codex) configures MCP servers in the `~/.codex/config.toml` file. For more information, see [this Codex guide](https://mintlify.wiki/openai/codex/configuration/mcp-servers).
+  [Codex](https://github.com/openai/codex) configures MCP servers in the `~/.codex/config.toml` file. For more information, see [this Codex guide](https://learn.chatgpt.com/docs/extend/mcp?surface=cli).
 
   1. Open the `~/.codex/config.toml` file.
   1. Add the following configuration to the file:

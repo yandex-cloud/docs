@@ -1504,50 +1504,6 @@ Yandex Audit Trails — сервис сбора и выгрузки аудитн
 
  - [VerifyUserCredential](audit/iam/events-ref/VerifyUserCredential.md)
 
-### iot
-
- - [AddBrokerCertificate](audit/iot/events-ref/AddBrokerCertificate.md)
-
- - [AddBrokerPassword](audit/iot/events-ref/AddBrokerPassword.md)
-
- - [AddDeviceCertificate](audit/iot/events-ref/AddDeviceCertificate.md)
-
- - [AddDevicePassword](audit/iot/events-ref/AddDevicePassword.md)
-
- - [AddRegistryCertificate](audit/iot/events-ref/AddRegistryCertificate.md)
-
- - [AddRegistryPassword](audit/iot/events-ref/AddRegistryPassword.md)
-
- - [CreateBroker](audit/iot/events-ref/CreateBroker.md)
-
- - [CreateDevice](audit/iot/events-ref/CreateDevice.md)
-
- - [CreateRegistry](audit/iot/events-ref/CreateRegistry.md)
-
- - [DeleteBroker](audit/iot/events-ref/DeleteBroker.md)
-
- - [DeleteBrokerCertificate](audit/iot/events-ref/DeleteBrokerCertificate.md)
-
- - [DeleteBrokerPassword](audit/iot/events-ref/DeleteBrokerPassword.md)
-
- - [DeleteDevice](audit/iot/events-ref/DeleteDevice.md)
-
- - [DeleteDeviceCertificate](audit/iot/events-ref/DeleteDeviceCertificate.md)
-
- - [DeleteDevicePassword](audit/iot/events-ref/DeleteDevicePassword.md)
-
- - [DeleteRegistry](audit/iot/events-ref/DeleteRegistry.md)
-
- - [DeleteRegistryCertificate](audit/iot/events-ref/DeleteRegistryCertificate.md)
-
- - [DeleteRegistryPassword](audit/iot/events-ref/DeleteRegistryPassword.md)
-
- - [UpdateBroker](audit/iot/events-ref/UpdateBroker.md)
-
- - [UpdateDevice](audit/iot/events-ref/UpdateDevice.md)
-
- - [UpdateRegistry](audit/iot/events-ref/UpdateRegistry.md)
-
 ### k8s
 
  - [ApiServerApprove](audit/k8s/events-ref/ApiServerApprove.md)
@@ -1768,42 +1724,6 @@ Yandex Audit Trails — сервис сбора и выгрузки аудитн
 
  - [UpdateTargetGroup](audit/loadbalancer/events-ref/UpdateTargetGroup.md)
 
-### loadtesting
-
- - [CreateAgent](audit/loadtesting/events-ref/CreateAgent.md)
-
- - [CreateConfig](audit/loadtesting/events-ref/CreateConfig.md)
-
- - [CreateMigration](audit/loadtesting/events-ref/CreateMigration.md)
-
- - [CreateRegressionDashboard](audit/loadtesting/events-ref/CreateRegressionDashboard.md)
-
- - [CreateTest](audit/loadtesting/events-ref/CreateTest.md)
-
- - [DeleteAgent](audit/loadtesting/events-ref/DeleteAgent.md)
-
- - [DeleteConfig](audit/loadtesting/events-ref/DeleteConfig.md)
-
- - [DeleteRegressionDashboard](audit/loadtesting/events-ref/DeleteRegressionDashboard.md)
-
- - [DeleteTest](audit/loadtesting/events-ref/DeleteTest.md)
-
- - [RestartAgent](audit/loadtesting/events-ref/RestartAgent.md)
-
- - [StartAgent](audit/loadtesting/events-ref/StartAgent.md)
-
- - [StopAgent](audit/loadtesting/events-ref/StopAgent.md)
-
- - [StopTest](audit/loadtesting/events-ref/StopTest.md)
-
- - [UpdateAgent](audit/loadtesting/events-ref/UpdateAgent.md)
-
- - [UpdateRegressionDashboard](audit/loadtesting/events-ref/UpdateRegressionDashboard.md)
-
- - [UpdateTest](audit/loadtesting/events-ref/UpdateTest.md)
-
- - [UpgradeImageAgent](audit/loadtesting/events-ref/UpgradeImageAgent.md)
-
 ### lockbox
 
  - [ActivateSecret](audit/lockbox/events-ref/ActivateSecret.md)
@@ -1835,50 +1755,6 @@ Yandex Audit Trails — сервис сбора и выгрузки аудитн
  - [UpdateSecret](audit/lockbox/events-ref/UpdateSecret.md)
 
  - [UpdateSecretAccessBindings](audit/lockbox/events-ref/UpdateSecretAccessBindings.md)
-
-### logging
-
- - [ChangeLogGroupAccessBindings](audit/logging/events-ref/ChangeLogGroupAccessBindings.md)
-
- - [CreateExport](audit/logging/events-ref/CreateExport.md)
-
- - [CreateLogGroup](audit/logging/events-ref/CreateLogGroup.md)
-
- - [CreateRoutingRule](audit/logging/events-ref/CreateRoutingRule.md)
-
- - [CreateSink](audit/logging/events-ref/CreateSink.md)
-
- - [DeleteExport](audit/logging/events-ref/DeleteExport.md)
-
- - [DeleteLogGroup](audit/logging/events-ref/DeleteLogGroup.md)
-
- - [DeleteRoutingRule](audit/logging/events-ref/DeleteRoutingRule.md)
-
- - [DeleteSink](audit/logging/events-ref/DeleteSink.md)
-
- - [SetExportAccessBindings](audit/logging/events-ref/SetExportAccessBindings.md)
-
- - [SetLogGroupAccessBindings](audit/logging/events-ref/SetLogGroupAccessBindings.md)
-
- - [SetRoutingRuleAccessBindings](audit/logging/events-ref/SetRoutingRuleAccessBindings.md)
-
- - [SetSinkAccessBindings](audit/logging/events-ref/SetSinkAccessBindings.md)
-
- - [UpdateExport](audit/logging/events-ref/UpdateExport.md)
-
- - [UpdateExportAccessBindings](audit/logging/events-ref/UpdateExportAccessBindings.md)
-
- - [UpdateLogGroup](audit/logging/events-ref/UpdateLogGroup.md)
-
- - [UpdateLogGroupAccessBindings](audit/logging/events-ref/UpdateLogGroupAccessBindings.md)
-
- - [UpdateRoutingRule](audit/logging/events-ref/UpdateRoutingRule.md)
-
- - [UpdateRoutingRuleAccessBindings](audit/logging/events-ref/UpdateRoutingRuleAccessBindings.md)
-
- - [UpdateSink](audit/logging/events-ref/UpdateSink.md)
-
- - [UpdateSinkAccessBindings](audit/logging/events-ref/UpdateSinkAccessBindings.md)
 
 ### marketplace.licensemanager
 
@@ -2648,12 +2524,6 @@ Yandex Audit Trails — сервис сбора и выгрузки аудитн
 
  - [DeleteUserSshKey](audit/organizationmanager/events-ref/DeleteUserSshKey.md)
 
- - [OAuthFederationPrivateTlsCreateCertificate](audit/organizationmanager/events-ref/OAuthFederationPrivateTlsCreateCertificate.md)
-
- - [OAuthFederationPrivateTlsDeleteCertificate](audit/organizationmanager/events-ref/OAuthFederationPrivateTlsDeleteCertificate.md)
-
- - [OAuthFederationPrivateTlsUpdateCertificate](audit/organizationmanager/events-ref/OAuthFederationPrivateTlsUpdateCertificate.md)
-
  - [PauseScimIntegrationSync](audit/organizationmanager/events-ref/PauseScimIntegrationSync.md)
 
  - [ReactivateApplication](audit/organizationmanager/events-ref/ReactivateApplication.md)
@@ -2919,12 +2789,6 @@ Yandex Audit Trails — сервис сбора и выгрузки аудитн
  - [DeleteBranding](audit/organizationmanager/idp/branding/events-ref/DeleteBranding.md)
 
  - [UpdateBranding](audit/organizationmanager/idp/branding/events-ref/UpdateBranding.md)
-
- - [OAuthFederationPrivateTlsCreateCertificate](audit/organizationmanager/oauth/events-ref/OAuthFederationPrivateTlsCreateCertificate.md)
-
- - [OAuthFederationPrivateTlsDeleteCertificate](audit/organizationmanager/oauth/events-ref/OAuthFederationPrivateTlsDeleteCertificate.md)
-
- - [OAuthFederationPrivateTlsUpdateCertificate](audit/organizationmanager/oauth/events-ref/OAuthFederationPrivateTlsUpdateCertificate.md)
 
  - [ActivateAuthenticationPolicyRule](audit/organizationmanager/policy/events-ref/ActivateAuthenticationPolicyRule.md)
 
@@ -3885,28 +3749,6 @@ Yandex Audit Trails — сервис сбора и выгрузки аудитн
  - [DeleteMessageQueue](audit/ymq/events-ref/DeleteMessageQueue.md)
 
  - [UpdateMessageQueue](audit/ymq/events-ref/UpdateMessageQueue.md)
-
-### yq
-
- - [ControlQuery](audit/yq/events-ref/ControlQuery.md)
-
- - [CreateBinding](audit/yq/events-ref/CreateBinding.md)
-
- - [CreateConnection](audit/yq/events-ref/CreateConnection.md)
-
- - [CreateQuery](audit/yq/events-ref/CreateQuery.md)
-
- - [DeleteBinding](audit/yq/events-ref/DeleteBinding.md)
-
- - [DeleteConnection](audit/yq/events-ref/DeleteConnection.md)
-
- - [DeleteQuery](audit/yq/events-ref/DeleteQuery.md)
-
- - [UpdateBinding](audit/yq/events-ref/UpdateBinding.md)
-
- - [UpdateConnection](audit/yq/events-ref/UpdateConnection.md)
-
- - [UpdateQuery](audit/yq/events-ref/UpdateQuery.md)
 
 ### ytsaurus
 

@@ -46,7 +46,7 @@ In {{ mtr-name }}, you can manage [resource group](../concepts/resource-groups.m
 
         {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
 
-    1. Call the [Cluster.Get](../api-ref/Cluster/get.md) method, e.g., via the following {{ api-examples.rest.tool }} request:
+    1. Use the [get](../api-ref/Cluster/get.md) REST API method for the [Cluster](../api-ref/Cluster/index.md) resource and run your request, e.g., using {{ api-examples.rest.tool }}:
 
         ```bash
         curl \
@@ -67,7 +67,7 @@ In {{ mtr-name }}, you can manage [resource group](../concepts/resource-groups.m
 
     1. {% include [grpc-api-setup-repo](../../_includes/mdb/grpc-api-setup-repo.md) %}
 
-    1. Call the [ClusterService.Get](../api-ref/grpc/Cluster/get.md) method, e.g., via the following {{ api-examples.grpc.tool }} request:
+    1. Use the [ClusterService/Get](../api-ref/grpc/Cluster/get.md) gRPC API call and run your request, e.g., using {{ api-examples.grpc.tool }}:
 
         ```bash
         grpcurl \
@@ -240,7 +240,7 @@ In {{ mtr-name }}, you can manage [resource group](../concepts/resource-groups.m
                  "group": "<resource_group_name>"
                },
                {
-                 <selector_rule_2> 
+                 <selector_rule_2>
                },
                ...
                {
@@ -259,20 +259,20 @@ In {{ mtr-name }}, you can manage [resource group](../concepts/resource-groups.m
 
      {% include [resources-params-cli-tf-rest](../../_includes/managed-trino/resources-params-cli-tf-rest.md) %}
 
-  1. Call the [Cluster.Create](../api-ref/Cluster/create.md) method, e.g., via the following {{ api-examples.rest.tool }} request:
+  1. Call the [create](../api-ref/Cluster/create.md) REST API method for the [Cluster](../api-ref/Cluster/index.md) resource, e.g., via the following {{ api-examples.rest.tool }} request:
 
      ```bash
      curl \
          --request POST \
          --header "Authorization: Bearer $IAM_TOKEN" \
-         --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters'
+         --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters' \
          --data '@body.json'
      ```
 
   1. View the [server response](../api-ref/Cluster/create.md#yandex.cloud.operation.Operation) to make sure your request was successful.
 
 - gRPC API {#grpc-api}
-  
+
   1. [Get an IAM token for API authentication](../api-ref/authentication.md) and put it into an environment variable:
 
       {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
@@ -337,7 +337,7 @@ In {{ mtr-name }}, you can manage [resource group](../concepts/resource-groups.m
                  "group": "<resource_group_name>"
                },
                {
-                 <selector_rule_2> 
+                 <selector_rule_2>
                },
                ...
                {
@@ -358,7 +358,7 @@ In {{ mtr-name }}, you can manage [resource group](../concepts/resource-groups.m
 
      For available cluster parameters and their descriptions, see [this guide](cluster-create.md#create-cluster).
 
-  1. Call the [ClusterService.Create](../api-ref/grpc/Cluster/create.md) method, e.g., via the following {{ api-examples.grpc.tool }} request:
+  1. Call the [ClusterService/Create](../api-ref/grpc/Cluster/create.md) gRPC API method, e.g., via the following {{ api-examples.grpc.tool }} request:
 
       ```bash
       grpcurl \
@@ -435,14 +435,14 @@ In {{ mtr-name }}, you can manage [resource group](../concepts/resource-groups.m
      --from-file resource-groups.yaml
   ```
 
-  You can get the cluster name and ID with the [list of clusters](cluster-list.md#list-clusters) in the folder.   
+  You can get the cluster name and ID with the [list of clusters](cluster-list.md#list-clusters) in the folder.
 
 - {{ TF }} {#tf}
 
   1. Open the current {{ TF }} configuration file with the infrastructure plan.
-  
+
      Learn how to create this file in [Creating a cluster](cluster-create.md).
-  
+
   1. If no description of resource groups and selector rules in the {{ mtr-name }} cluster has been given yet, add the `resource_groups` section to the cluster description:
 
      {% include [resources-syntax-tf](../../_includes/managed-trino/resources-syntax-tf.md) %}
@@ -539,7 +539,7 @@ In {{ mtr-name }}, you can manage [resource group](../concepts/resource-groups.m
                  "group": "<resource_group_name>"
                },
                {
-                 <selector_rule_2> 
+                 <selector_rule_2>
                },
                ...
                {
@@ -566,13 +566,13 @@ In {{ mtr-name }}, you can manage [resource group](../concepts/resource-groups.m
 
      {% include [resources-params-cli-tf-rest](../../_includes/managed-trino/resources-params-cli-tf-rest.md) %}
 
-  1. Call the [Cluster.Update](../api-ref/Cluster/update.md) method, e.g., via the following {{ api-examples.rest.tool }} request:
+  1. Call the [update](../api-ref/Cluster/update.md) REST API method for the [Cluster](../api-ref/Cluster/index.md) resource, e.g., via the following {{ api-examples.rest.tool }} request:
 
      ```bash
      curl \
        --request PATCH \
        --header "Authorization: Bearer $IAM_TOKEN" \
-       --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<cluster_ID>'
+       --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<cluster_ID>' \
        --data '@body.json'
      ```
 
@@ -649,7 +649,7 @@ In {{ mtr-name }}, you can manage [resource group](../concepts/resource-groups.m
                  "group": "<resource_group_name>"
                },
                {
-                 <selector_rule_2> 
+                 <selector_rule_2>
                },
                ...
                {
@@ -692,7 +692,7 @@ In {{ mtr-name }}, you can manage [resource group](../concepts/resource-groups.m
 
      {% include [resources-params-grpc](../../_includes/managed-trino/resources-params-grpc.md) %}
 
-  1. Call the [ClusterService.Update](../api-ref/grpc/Cluster/update.md) method, e.g., via the following {{ api-examples.grpc.tool }} request:
+  1. Call the [ClusterService/Update](../api-ref/grpc/Cluster/update.md) gRPC API method, e.g., via the following {{ api-examples.grpc.tool }} request:
 
      ```bash
      grpcurl \
@@ -746,17 +746,17 @@ In {{ mtr-name }}, you can manage [resource group](../concepts/resource-groups.m
 - {{ TF }} {#tf}
 
   1. Open the current {{ TF }} configuration file with the infrastructure plan.
-  
+
       Learn how to create this file in [Creating a cluster](cluster-create.md).
-  
+
   1. To delete all resource groups and selector rules, delete the `resource_groups` parameter from the cluster description.
 
   1. Make sure the settings are correct.
-  
+
       {% include [terraform-validate](../../_includes/mdb/terraform/validate.md) %}
-  
+
   1. Confirm updating the resources.
-  
+
       {% include [terraform-apply](../../_includes/mdb/terraform/apply.md) %}
 
 - REST API {#api}
@@ -790,13 +790,13 @@ In {{ mtr-name }}, you can manage [resource group](../concepts/resource-groups.m
 
         * `resourceGroups`: Description of resource groups and selector rules.
 
-    1. Call the [Cluster.Update](../api-ref/Cluster/update.md) method, e.g., via the following {{ api-examples.rest.tool }} request:
+    1. Call the [update](../api-ref/Cluster/update.md) REST API method for the [Cluster](../api-ref/Cluster/index.md) resource, e.g., via the following {{ api-examples.rest.tool }} request:
 
         ```bash
         curl \
           --request PATCH \
           --header "Authorization: Bearer $IAM_TOKEN" \
-          --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<cluster_ID>'
+          --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<cluster_ID>' \
           --data '@body.json'
         ```
 
@@ -833,7 +833,7 @@ In {{ mtr-name }}, you can manage [resource group](../concepts/resource-groups.m
       Where:
 
       * `cluster_id`: Cluster ID.
-          
+
           You can get the cluster ID with the [list of clusters](cluster-list.md#list-clusters) in the folder.
 
       * `update_mask`: List of parameters to update as an array of strings (`paths[]`).
@@ -861,7 +861,7 @@ In {{ mtr-name }}, you can manage [resource group](../concepts/resource-groups.m
 
       * `resource_groups`: Description of resource groups and selector rules.
 
-  1. Call the [ClusterService.Update](../api-ref/grpc/Cluster/update.md) method, e.g., via the following {{ api-examples.grpc.tool }} request:
+  1. Call the [ClusterService/Update](../api-ref/grpc/Cluster/update.md) gRPC API method, e.g., via the following {{ api-examples.grpc.tool }} request:
 
       ```bash
       grpcurl \

@@ -14,6 +14,17 @@
 1. [Проверьте работу L7-балансировщика](#test).
 1. [Мигрируйте пользовательскую нагрузку с сетевого балансировщика на L7-балансировщик](#migration-nlb-to-alb).
 
+Если созданные ресурсы вам больше не нужны, [удалите их](#clear-out).
+
+## Необходимые платные ресурсы {#paid-resources}
+
+В стоимость поддержки инфраструктуры для миграции сервиса с сетевого балансировщика на L7-балансировщик входят:
+
+* плата за постоянно запущенные [ВМ](../../../../compute/concepts/vm.md) ([тарифы Yandex Compute Cloud](../../../../compute/pricing.md));
+* плата за использование [публичного статического IP-адреса](../../../../vpc/concepts/address.md#public-addresses) ([тарифы Yandex Virtual Private Cloud](../../../../vpc/pricing.md));
+* плата за использование вычислительных ресурсов [L7-балансировщика](../../../concepts/index.md) ([тарифы Application Load Balancer](../../../pricing.md));
+* плата за публичные [DNS-запросы](../../../../glossary/dns.md) и [зоны DNS](../../../../dns/concepts/dns-zone.md), если вы используете [Yandex Cloud DNS](../../../../dns/index.md) ([тарифы Cloud DNS](../../../../dns/pricing.md)).
+
 ## Рекомендации по миграции сервисов {#recommendations}
 
 1. Подключите защиту от DDoS-атак на уровне L3-L4 ([модель OSI](https://ru.wikipedia.org/wiki/Сетевая_модель_OSI)). Она станет дополнением к защите на уровне L7, которую после миграции обеспечит [Yandex Smart Web Security](../../../../smartwebsecurity/index.md).
@@ -234,3 +245,26 @@
 1. Наблюдайте за снижением нагрузки на сетевой балансировщик с помощью [метрик балансировщика](../../../../network-load-balancer/metrics.md) `processed_bytes` и `processed_packets`. Для визуализации этих метрик можно [создать дашборд](../../../../monium/operations/dashboard/create.md). Если нагрузка на сетевом балансировщике долгое время отсутствует, то перенос на L7-балансировщик завершен.
 
 1. (Опционально) После переноса пользовательской нагрузки на L7-балансировщик [удалите сетевой балансировщик](../../../../network-load-balancer/operations/load-balancer-delete.md).
+
+## Как удалить созданные ресурсы {#clear-out}
+
+Чтобы перестать платить за созданные ресурсы:
+
+1. [Удалите](../../../operations/application-load-balancer-delete.md) L7-балансировщик.
+1. [Удалите](../../../operations/http-router-delete.md) HTTP-роутер.
+1. [Удалите](../../../operations/backend-group-delete.md) группу бэкендов.
+1. Отключите [интеграцию группы ВМ с Application Load Balancer](../../../../compute/concepts/instance-groups/balancers.md#settings-alb):
+   
+   1. В [консоли управления](https://console.yandex.cloud) выберите каталог, в котором находится группа ВМ.
+   1. [Перейдите](https://console.yandex.cloud/link/compute) в сервис **Compute Cloud**.
+   1. На панели слева выберите ![image](../../../../_assets/console-icons/layers-3-diagonal.svg) **Группы виртуальных машин**.
+   1. Выберите группу ВМ и нажмите **Редактировать**.
+   1. В блоке **Интеграция с Application Load Balancer** отключите опцию **Создать целевую группу**.
+   1. Нажмите **Сохранить**.
+   
+   Дождитесь завершения обновления группы ВМ и автоматического удаления ее целевой группы Application Load Balancer. Не удаляйте эту целевую группу вручную.
+1. [Удалите](../../../operations/target-group-delete.md) целевую группу L7-балансировщика, которую создали вручную перед миграцией.
+1. [Удалите](../../../../smartwebsecurity/operations/profile-delete.md) профиль безопасности Smart Web Security.
+1. Если для L7-балансировщика вы зарезервировали отдельный статический IP-адрес, [удалите](../../../../vpc/operations/address-delete.md) его.
+1. [Удалите](../../../../vpc/operations/security-group-delete.md) группу безопасности L7-балансировщика.
+1. [Удалите](../../../../vpc/operations/subnet-delete.md) созданные для L7-балансировщика подсети.

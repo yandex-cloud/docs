@@ -31,4 +31,5 @@ _Входящее DNS-подключение_ — это специальный 
 * [{#T}](../operations/connection-inbound-create.md)
 * [{#T}](../../interconnect/concepts/index.md)
 * [{#T}](../tutorials/dns-integration.md)
+* [DNS Inbound Endpoint: разрешение доменных имен облачных ресурсов с {{ baremetal-full-name }}](https://yandex.cloud/ru/blog/dns-inbound-endpoint)
 * [Запустили {{ cr-full-name }}, обновили {{ vpc-full-name }} и {{ dns-full-name }}](https://yandex.cloud/ru/blog/yandex-cloud-router)

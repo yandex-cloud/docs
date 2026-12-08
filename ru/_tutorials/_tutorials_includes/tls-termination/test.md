@@ -22,4 +22,4 @@
 
     {% include [upload-files](../upload-web-site-files.md) %}
 
-1. В браузере откройте сайт по адресу `http://my-site.com` — должно произойти перенаправление на страницу `https://my-site.com`, где уже подключен TLS-сертификат из {{ certificate-manager-name }}.
+1. В браузере откройте сайт по адресу `http://<домен>`. Должно произойти перенаправление на `https://<домен>`, где подключен TLS-сертификат из {{ certificate-manager-name }}.

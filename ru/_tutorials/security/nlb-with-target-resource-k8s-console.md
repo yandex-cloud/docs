@@ -10,6 +10,19 @@
 1. [Проверьте работу L7-балансировщика](#test).
 1. [Мигрируйте пользовательскую нагрузку с сетевого балансировщика на L7-балансировщик](#migration-nlb-to-alb).
 
+Если созданные ресурсы вам больше не нужны, [удалите их](#clear-out).
+
+
+## Необходимые платные ресурсы {#paid-resources}
+
+* Публичные DNS-запросы и зоны DNS ([тарифы {{ dns-full-name }}](../../dns/pricing.md)).
+* Мастер {{ managed-k8s-name }} ([тарифы {{ managed-k8s-name }}](../../managed-kubernetes/pricing.md)).
+* Узлы кластера {{ managed-k8s-name }}: использование вычислительных ресурсов и хранилища ([тарифы {{ compute-full-name }}](../../compute/pricing.md)).
+* Каждый активный L7-балансировщик: использование вычислительных ресурсов ([тарифы {{ alb-full-name }}](../../application-load-balancer/pricing.md)).
+* Публичные IP-адреса ([тарифы {{ vpc-full-name }}](../../vpc/pricing.md#prices-public-ip)).
+* Сервис {{ sws-name }}: количество запросов к сервису ([тарифы {{ sws-name }}](../../smartwebsecurity/pricing.md)).
+
+
 ## Рекомендации по миграции сервисов {#recommendations}
 
 {% include [k8s-recommendations](../_tutorials_includes/migration-from-nlb-to-alb/k8s-recommendations.md) %}
@@ -86,3 +99,20 @@
 ### Не сохранять публичный IP-адрес для вашего сервиса {#not-save-public-ip}
 
 {% include [k8s-not-save-public-ip](../_tutorials_includes/migration-from-nlb-to-alb/k8s-not-save-public-ip.md) %}
+
+## Как удалить созданные ресурсы {#clear-out}
+
+Чтобы перестать платить за созданные ресурсы:
+
+1. Удалите ресурс `Ingress` в кластере {{ managed-k8s-name }} с помощью команды:
+
+    ```bash
+    kubectl delete ingress <имя_ресурса_Ingress>
+    ```
+
+    Вместе с ресурсом `Ingress` будут удалены L7-балансировщик и связанный с ним HTTP-роутер. Профиль безопасности {{ sws-name }} будет отключен от виртуальных хостов, указанных в ресурсе `Ingress`.
+
+1. Если профиль безопасности {{ sws-name }} больше не используется, [удалите](../../smartwebsecurity/operations/profile-delete.md) его.
+1. Если для L7-балансировщика вы зарезервировали отдельный статический IP-адрес, [удалите](../../vpc/operations/address-delete.md) его.
+1. [Удалите](../../vpc/operations/security-group-delete.md) группу безопасности L7-балансировщика.
+1. [Удалите](../../vpc/operations/subnet-delete.md) созданные для L7-балансировщика подсети.

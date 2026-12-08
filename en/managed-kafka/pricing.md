@@ -52,7 +52,6 @@ blocks:
 
 This section describes the {{ mkf-name }} pricing [policy](#rules) and [current prices](#prices) for its resources.
 
-
 {% include [currency-choice](../_includes/pricing/currency-choice.md) %}
 
 {% include [vat](../_includes/vat.md) %}

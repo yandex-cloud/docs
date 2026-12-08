@@ -26,7 +26,7 @@ To get started:
 
 1. [Assign](../iam/operations/roles/grant.md) the following roles to your {{ yandex-cloud }} account:
 
-    * [managed-trino.admin](security.md#managed-trino-admin): To create a cluster.
+    * [managed-trino.editor](security.md#managed-trino-editor): To create a cluster.
     * [{{ roles-vpc-user }}](../vpc/security/index.md#vpc-user): To use the cluster [network](../vpc/concepts/network.md#network).
     * [{{ roles-logging-reader }}](../logging/migration-to-monium.md): To view cluster logs.
     * [logging.editor](../logging/migration-to-monium.md): To manage cluster logging settings.
@@ -69,7 +69,7 @@ To get started:
 
             * **{{ ui-key.yacloud.trino.catalogs.field_catalog-name }}**: `data`.
             * **{{ ui-key.yacloud.trino.catalogs.field_catalog-type }}**: `TPC-H`.
-   
+
         You can add folders both when you are creating a cluster and after you have done so.
 
     1. Optionally, under **{{ ui-key.yacloud.mdb.forms.section_additional }}**, configure logging:
@@ -132,9 +132,9 @@ To get started:
    Expected response:
 
    ```sql
-     count  
+     count
    ---------
-    1000000 
+    1000000
    (1 row)
    ```
 
@@ -149,7 +149,7 @@ SELECT COUNT(*) FROM tpch_postgresql.customers;
 Expected response:
 
 ```sql
-  count  
+  count
 ---------
  1000000
 (1 row)

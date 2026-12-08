@@ -2,6 +2,10 @@
 
 В этом разделе собраны наиболее частые запросы для поиска событий в аудитных логах для различных ресурсов {{ yandex-cloud }}. Чтобы получить нужные события, выполните запрос из приведенных примеров.
 
+{% include [retired-scenario](../../../_includes/query/retired-scenario.md) %}
+
+{% include [deprecation-warning](../../../_includes/logging/deprecation-warning.md) %}
+
 **Инфраструктура и сеть**   
 * [{{ compute-full-name }}](#compute)
     * [Любые действия с виртуальной машиной](#any-actions-vm)

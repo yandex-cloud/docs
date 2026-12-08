@@ -109,9 +109,9 @@ You can set access rules for catalog objects when creating a {{ mtr-name }} clus
 - {{ TF }} {#tf}
 
   1. Create a {{ TF }} configuration file describing your [infrastructure](cluster-create.md).
-  
+
   1. Add the `yandex_trino_access_control` resource with the `catalogs` rule list to the configuration file.
- 
+
      ```hcl
      resource "yandex_trino_cluster" "<cluster_name>" {
        ...
@@ -142,7 +142,7 @@ You can set access rules for catalog objects when creating a {{ mtr-name }} clus
              ids         = [
                yandex_trino_catalog.<catalog_1_name>.id,
                yandex_trino_catalog.<catalog_2_name>.id,
-               ... 
+               ...
                yandex_trino_catalog.<catalog_N_name>.id
              ]
              name_regexp = "<regular_expression>"
@@ -153,12 +153,12 @@ You can set access rules for catalog objects when creating a {{ mtr-name }} clus
          },
          # Rule 2
          {
-           ... 
+           ...
          },
          ...
          # Rule N
          {
-           ... 
+           ...
          }
        ]
        ...
@@ -183,13 +183,13 @@ You can set access rules for catalog objects when creating a {{ mtr-name }} clus
      {% include [groups-users-description](../../_includes/managed-trino/groups-users-description.md) %}
 
   1. Make sure the settings are correct.
-  
+
       {% include [terraform-validate](../../_includes/mdb/terraform/validate.md) %}
-  
-  1. Confirm updating the resources.
-  
+
+  1. Confirm resource changes.
+
       {% include [terraform-apply](../../_includes/mdb/terraform/apply.md) %}
- 
+
   For more information, see [this {{ TF }} provider guide]({{ tf-provider-mtr-access }}).
 
 - REST API {#api}
@@ -269,7 +269,7 @@ You can set access rules for catalog objects when creating a {{ mtr-name }} clus
         * `ALL`: All operations are allowed. In which case user access to catalog objects is controlled by more granular rules, e.g., table rules.
 
       * `catalog`: Catalogs the rule applies to. If the `catalog` section is not specified, the rule applies to all cluster catalogs.
-        * `names`: List of catalog names. You must create catalogs within the same [Cluster.Create](../api-ref/Cluster/create.md) call.
+        * `names`: List of catalog names. Catalogs should be created in the same [create](../api-ref/Cluster/create.md) REST API method call for the [Cluster](../api-ref/Cluster/index.md) resource.
         * `nameRegexp`: Regular expression. The rule applies to the catalogs whose names match the regular expression.
 
         The `catalog` section must contain either the nested `names` section or the `nameRegexp` parameter.
@@ -278,13 +278,13 @@ You can set access rules for catalog objects when creating a {{ mtr-name }} clus
 
       For available cluster parameters and their descriptions, see [this guide](cluster-create.md#create-cluster).
 
-  1. Call the [Cluster.Create](../api-ref/Cluster/create.md) method, e.g., via the following {{ api-examples.rest.tool }} request:
+  1. Call the [create](../api-ref/Cluster/create.md) REST API method for the [Cluster](../api-ref/Cluster/index.md) resource, e.g., via the following {{ api-examples.rest.tool }} request:
 
       ```bash
       curl \
           --request POST \
           --header "Authorization: Bearer $IAM_TOKEN" \
-          --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters'
+          --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters' \
           --data '@body.json'
       ```
 
@@ -369,7 +369,7 @@ You can set access rules for catalog objects when creating a {{ mtr-name }} clus
         * `ALL`: All operations are allowed. In which case user access to catalog objects is controlled by more granular rules, e.g., table rules.
 
       * `catalog`: Catalogs the rule applies to. If the `catalog` section is not specified, the rule applies to all cluster catalogs.
-        * `names`: List of catalog names. You must create catalogs within the same [ClusterService/Create](../api-ref/grpc/Cluster/create.md) call.
+        * `names`: List of catalog names. Catalogs should be created in the same [ClusterService/Create](../api-ref/grpc/Cluster/create.md) gRPC API call.
         * `name_regexp`: Regular expression. The rule applies to the catalogs whose names match the regular expression.
 
         The `catalog` section must contain either the nested `names` section or the `name_regexp` parameter.
@@ -378,7 +378,7 @@ You can set access rules for catalog objects when creating a {{ mtr-name }} clus
 
       For available cluster parameters and their descriptions, see [this guide](cluster-create.md#create-cluster).
 
-  1. Call the [ClusterService/Create](../api-ref/grpc/Cluster/create.md) method, e.g., via the following {{ api-examples.grpc.tool }} request:
+  1. Call the [ClusterService/Create](../api-ref/grpc/Cluster/create.md) gRPC API method, e.g., via the following {{ api-examples.grpc.tool }} request:
 
       ```bash
       grpcurl \
@@ -405,7 +405,7 @@ You can set or update access rules for catalog objects in an existing {{ mtr-nam
 
 - Management console {#console}
 
-  1. In the [management console]({{ link-console-main }}), select a folder.
+  1. In the [management console]({{ link-console-main }}), select the folder.
   1. [Navigate]({{ link-console-main }}/link/managed-trino) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-trino }}**.
   1. Click the cluster name.
   1. Go to **{{ ui-key.yacloud.trino.ClusterView.RBACView.label_rbac-settings_o2F64 }}** → **{{ ui-key.yacloud.trino.label_rbac-catalog }}**.
@@ -501,11 +501,11 @@ You can set or update access rules for catalog objects in an existing {{ mtr-nam
 - {{ TF }} {#tf}
 
   1. Open the current {{ TF }} configuration file with the infrastructure plan.
-  
+
       To learn how to create this file, refer to [Creating a cluster](cluster-create.md).
-  
+
   1. If you have not set any access rules yet, add the `yandex_trino_access_control` resource containing the `catalogs` rule list.
- 
+
      ```hcl
      resource "yandex_trino_cluster" "<cluster_name>" {
        ...
@@ -536,7 +536,7 @@ You can set or update access rules for catalog objects in an existing {{ mtr-nam
              ids         = [
                yandex_trino_catalog.<catalog_1_name>.id,
                yandex_trino_catalog.<catalog_2_name>.id,
-               ... 
+               ...
                yandex_trino_catalog.<catalog_N_name>.id
              ]
              name_regexp = "<regular_expression>"
@@ -547,12 +547,12 @@ You can set or update access rules for catalog objects in an existing {{ mtr-nam
          },
          # Rule 2
          {
-           ... 
+           ...
          },
          ...
          # Rule N
          {
-           ... 
+           ...
          }
        ]
        ...
@@ -583,13 +583,13 @@ You can set or update access rules for catalog objects in an existing {{ mtr-nam
      * Delete the rules you no longer need.
 
   1. Make sure the settings are correct.
-  
+
       {% include [terraform-validate](../../_includes/mdb/terraform/validate.md) %}
-  
-  1. Confirm updating the resources.
-  
+
+  1. Confirm resource changes.
+
       {% include [terraform-apply](../../_includes/mdb/terraform/apply.md) %}
- 
+
   For more information, see [this {{ TF }} provider guide]({{ tf-provider-mtr-access }}).
 
 - REST API {#api}
@@ -676,13 +676,13 @@ You can set or update access rules for catalog objects in an existing {{ mtr-nam
      * Update the existing ones.
      * Delete the rules you no longer need.
 
-  1. Call the [Cluster.Update](../api-ref/Cluster/update.md) method, e.g., via the following {{ api-examples.rest.tool }} request:
+  1. Call the [update](../api-ref/Cluster/update.md) REST API method for the [Cluster](../api-ref/Cluster/index.md) resource, e.g., via the following {{ api-examples.rest.tool }} request:
 
       ```bash
       curl \
         --request PATCH \
         --header "Authorization: Bearer $IAM_TOKEN" \
-        --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<cluster_ID>'
+        --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<cluster_ID>' \
         --data '@body.json'
       ```
 
@@ -750,7 +750,7 @@ You can set or update access rules for catalog objects in an existing {{ mtr-nam
       Where:
 
       * `cluster_id`: Cluster ID.
-          
+
           You can get the cluster ID with the [list of clusters](cluster-list.md#list-clusters) in the folder.
 
       * `update_mask`: List of parameters to update as an array of strings (`paths[]`).
@@ -800,7 +800,7 @@ You can set or update access rules for catalog objects in an existing {{ mtr-nam
      * Update the existing ones.
      * Delete the rules you no longer need.
 
-  1. Call the [ClusterService.Update](../api-ref/grpc/Cluster/update.md) method, e.g., via the following {{ api-examples.grpc.tool }} request:
+  1. Call the [ClusterService/Update](../api-ref/grpc/Cluster/update.md) gRPC API method, e.g., via the following {{ api-examples.grpc.tool }} request:
 
       ```bash
       grpcurl \

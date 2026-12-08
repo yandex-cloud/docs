@@ -230,7 +230,7 @@ https://docs.mcp.cloud.yandex.net/mcp
 
 - OpenAI Codex
 
-  [Codex](https://github.com/openai/codex) поддерживает удаленные MCP-серверы через Streamable HTTP: для такого сервера нужно указать поле `url`. MCP-серверы настраиваются в файле `~/.codex/config.toml`. Подробнее в [документации Codex](https://mintlify.wiki/openai/codex/configuration/mcp-servers).
+  [Codex](https://github.com/openai/codex) поддерживает удаленные MCP-серверы через Streamable HTTP: для такого сервера нужно указать поле `url`. MCP-серверы настраиваются в файле `~/.codex/config.toml`. Подробнее в [документации Codex](https://learn.chatgpt.com/docs/extend/mcp?surface=cli).
 
   {% list tabs %}
   

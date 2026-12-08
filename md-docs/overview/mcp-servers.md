@@ -393,7 +393,7 @@ AI-агент сам найдет файл конфигурации и доба�
 
 - OpenAI Codex
 
-  [Codex](https://github.com/openai/codex) настраивает MCP-серверы в файле `~/.codex/config.toml`. Подробнее в [документации Codex](https://mintlify.wiki/openai/codex/configuration/mcp-servers).
+  [Codex](https://github.com/openai/codex) настраивает MCP-серверы в файле `~/.codex/config.toml`. Подробнее в [документации Codex](https://learn.chatgpt.com/docs/extend/mcp?surface=cli).
 
   1. Откройте файл `~/.codex/config.toml`.
   1. Добавьте конфигурацию в файл:

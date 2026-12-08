@@ -33,7 +33,8 @@ Required field. The ID of the Helm release to update. ||
         // end of the list of possible fields
       }
     }
-  ]
+  ],
+  "federationId": "string"
 }
 ```
 
@@ -45,6 +46,9 @@ The ID of the new product version for the release. ||
 || userValues[] | **[ValueWithKey](#yandex.cloud.k8s.marketplace.v1.ValueWithKey)**
 
 Custom user values to apply during the update. ||
+|| federationId | **string**
+
+Federation ID stored as installation metadata. Omit to preserve the current ID or pass an empty string to clear it. ||
 |#
 
 ## ValueWithKey {#yandex.cloud.k8s.marketplace.v1.ValueWithKey}

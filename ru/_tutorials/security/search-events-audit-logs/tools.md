@@ -9,6 +9,8 @@
 
 ## {{ cloud-logging-name }} {#tool-logging}
 
+{% include [deprecation-warning](../../../_includes/logging/deprecation-warning.md) %}
+
 Сервис [{{ cloud-logging-name }}](../../../logging/migration-to-monium.md) применяется для работы с логами, которые загружаются в лог-группу.
 
 Можно анализировать события ресурсов {{ yandex-cloud }}, фильтруя логи с помощью [языка фильтрующих выражений](../../../logging/migration-to-monium.md).
@@ -30,7 +32,7 @@
 
 1. Смонтируйте бакет с аудитными логами к вашей файловой системе через [s3fs](../../../storage/tools/s3fs.md#mounting-bucket) или [goofys](../../../storage/tools/goofys.md#bucket-mounting).
 
-1. Установите утилиту [jq](https://stedolan.github.io/jq).
+1. Установите утилиту [jq](https://jqlang.github.io/jq/).
 
 1. Выполните [команду](../../../audit-trails/tutorials/search-events-audit-logs/examples.md) с нужным фильтром `jq`.
 

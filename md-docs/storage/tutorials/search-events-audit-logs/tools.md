@@ -14,6 +14,16 @@
 
 ## Cloud Logging {#tool-logging}
 
+{% note warning %}
+
+С 22 октября 2026 года прекращено подключение сервиса Yandex Cloud Logging для новых клиентов, включая клиентов платформы Yandex Cloud, ранее не использовавших этот сервис. Ограничение распространяется на платное и бесплатное использование.
+
+Используйте вместо Cloud Logging Observability-платформу [Monium](../../../monium/index.md).
+
+Для выгрузки исторических логов из Cloud Logging обратитесь в [техническую поддержку](https://center.yandex.cloud/support).
+
+{% endnote %}
+
 Сервис [Cloud Logging](../../../logging/migration-to-monium.md) применяется для работы с логами, которые загружаются в лог-группу.
 
 Можно анализировать события ресурсов Yandex Cloud, фильтруя логи с помощью [языка фильтрующих выражений](../../../logging/migration-to-monium.md).
@@ -35,7 +45,7 @@
 
 1. Смонтируйте бакет с аудитными логами к вашей файловой системе через [s3fs](../../tools/s3fs.md#mounting-bucket) или [goofys](../../tools/goofys.md#bucket-mounting).
 
-1. Установите утилиту [jq](https://stedolan.github.io/jq).
+1. Установите утилиту [jq](https://jqlang.github.io/jq/).
 
 1. Выполните [команду](../../../audit-trails/tutorials/search-events-audit-logs/examples.md) с нужным фильтром `jq`.
 

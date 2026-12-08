@@ -175,6 +175,12 @@
 
    {% endlist %}
 
+   {% note info %}
+
+   Загруженный в бакет набор ключей (JWKS) не обновляется автоматически. При ротации ключей `kube-apiserver` повторно получите файл командой `kubectl get --raw /openid/v1/jwks > cluster-jwks.json` и заново загрузите его в бакет.
+
+   {% endnote %}
+
 1. Получите ссылку на загруженный файл:
 
    {% list tabs group=instructions %}
@@ -252,7 +258,7 @@
 
    {% endlist %}
 
-### Привяжите сервисный аккаунт к Федерации
+### Привяжите сервисный аккаунт к федерации
 
 {% list tabs group=instructions %}
 
@@ -273,7 +279,7 @@
 
 {% endlist %}
 
-## Настройте сценарий в Kubernetes { #k8s-workflow }
+## Настройте сценарий в Kubernetes {#k8s-workflow}
 
 1. Заполните переменные:
 
@@ -308,7 +314,7 @@
    Результат:
 
    ```json
-   { "entries": [ { "key": "secret", "textValue": "67cH2£?pO********" } ], "versionId": "e6q8isknpcp7********" }
+   { "entries": [ { "key": "secret", "textValue": "67cH2espO********" } ], "versionId": "e6q8isknpcp7********" }
    ```
 
 ## Удалите созданные ресурсы {#clear-out}

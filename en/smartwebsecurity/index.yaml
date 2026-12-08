@@ -35,7 +35,7 @@ meta:
 links:
   - title: Getting started
     description: Create your first security profile and connect it to the L7 load balancer
-    href: quickstart/
+    href: quickstart
   - title: Step-by-step guides
     description: How to perform routine operations
     href: operations/

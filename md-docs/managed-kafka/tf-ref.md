@@ -16,6 +16,7 @@ Terraform распространяется под лицензией [Business S
 | **Ресурс Terraform** | **Ресурс Yandex Cloud** |
 | --- | --- |
 | [yandex_mdb_kafka_cluster](../terraform/resources/mdb_kafka_cluster.md) | [Кластер Apache Kafka®](concepts/index.md) |
+| [yandex_mdb_kafka_cluster_change_freeze](../terraform/resources/mdb_kafka_cluster_change_freeze.md) | [Мораторий на обслуживание](concepts/maintenance.md#freeze-maintenances) |
 | [yandex_mdb_kafka_cluster_iam_binding](../terraform/resources/mdb_kafka_cluster_iam_binding.md) | [Настройка](../iam/concepts/access-control/index.md#access-bindings) прав доступа к кластеру |
 | [yandex_mdb_kafka_connect](../terraform/resources/mdb_kafka_connector.md) | [Коннектор](concepts/connectors.md) |
 | [yandex_mdb_kafka_topic](../terraform/resources/mdb_kafka_topic.md) | [Топик](concepts/topics.md) |

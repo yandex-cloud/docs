@@ -218,8 +218,8 @@
         ```SQL
         SELECT * FROM bindings.`audit-trails-logsyq-object_storage`
         WHERE
-            JSON_VALUE(data, "$.event_type") = '{{ at-event-prefix }}.audit.resourcemanager.DeleteFolder' 
-            and JSON_VALUE(data, "$.details.folder_name") = '<идентификатор_каталога>' 
+            JSON_VALUE(data, "$.event_type") = '{{ at-event-prefix }}.audit.resourcemanager.DeleteFolder'
+            and JSON_VALUE(data, "$.details.folder_id") = '<идентификатор_каталога>'
             LIMIT 100;
         ```
 
@@ -231,7 +231,7 @@
     1. Отредактируйте запрос, указав количество отображаемых записей:
 
         ```SQL
-        SELECT * FROM bindings.`<audit-trails-logsyq-object_storage>`
+        SELECT * FROM bindings.`audit-trails-logsyq-object_storage`
         WHERE
             JSON_VALUE(data, "$.event_type") = '{{ at-event-prefix }}.audit.compute.UpdateInstance' 
             and JSON_VALUE(data, "$.details.metadata_serial_port_enable") = '1' 

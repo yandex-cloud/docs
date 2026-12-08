@@ -73,6 +73,8 @@ items:
             href: operations/streams/monitoring.md
           - name: Получить код вставки или ссылку
             href: operations/streams/get-link.md
+          - name: Скачать запись трансляции
+            href: operations/streams/download.md
           - name: Отозвать доступ к трансляции
             href: operations/streams/revoke-access.md
           - name: Добавить завершенную трансляцию в плейлист

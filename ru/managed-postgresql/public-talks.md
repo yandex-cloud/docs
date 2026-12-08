@@ -14,6 +14,7 @@ alternate:
 
 ### 2026 год {#2026-articles}
 
+* Новые плагины в {{ mpg-full-name }}: восемь расширений. [Статья](https://yandex.cloud/ru/blog/new-postgresql-cluster-extensions).
 * Как запустить 1С в облаке на {{ mpg-full-name }} и ускорить базу данных. [Статья](https://yandex.cloud/ru/blog/managed-postgresql-1c-cloud-performance-diagnostics).
 * Своя база данных или управляемый сервис: считаем реальную стоимость на горизонте трех лет. [Статья](https://yandex.cloud/ru/blog/database-or-managed-service).
 * Выбираем конфигурацию для нового кластера {{ PG }}. [Статья](https://yandex.cloud/ru/blog/postgresql-configurations).

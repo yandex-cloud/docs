@@ -4,6 +4,7 @@
 
 Installs Helm release into specified Kubernetes Cluster.
 
+
 ## HTTP request
 
 ```
@@ -25,7 +26,8 @@ POST https://mks.api.cloud.yandex.net/managed-kubernetes/marketplace/v1/helm-rel
         // end of the list of possible fields
       }
     }
-  ]
+  ],
+  "federationId": "string"
 }
 ```
 
@@ -40,6 +42,9 @@ The product version ID to install. ||
 || userValues[] | **[ValueWithKey](#yandex.cloud.k8s.marketplace.v1.ValueWithKey)**
 
 User-defined values for the Helm chart during installation. ||
+|| federationId | **string**
+
+Federation ID stored as installation metadata. Omit or pass an empty string to store no ID. ||
 |#
 
 ## ValueWithKey {#yandex.cloud.k8s.marketplace.v1.ValueWithKey}

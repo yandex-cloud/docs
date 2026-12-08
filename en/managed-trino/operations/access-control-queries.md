@@ -69,7 +69,7 @@ You can set query access rules when creating a {{ mtr-name }} cluster.
   1. Click **{{ ui-key.yacloud.common.create }}**.
 
 - CLI {#cli}
-  
+
   {% include [cli-install](../../_includes/cli-install.md) %}
 
   {% include [default-catalogue](../../_includes/default-catalogue.md) %}
@@ -101,7 +101,7 @@ You can set query access rules when creating a {{ mtr-name }} cluster.
        * `VIEW`: View query information.
        * `KILL`: Cancel a query.
        * `EXECUTE`: Run a query.
-        
+
        {% include notitle [queries-privileges](../../_includes/managed-trino/access-control-src.md#queries-privileges) %}
 
      * `query_owners`: List of query owner IDs. The rule will apply to queries whose owners are listed in `query_owners`. If not specified, the rule will apply to queries from all users.
@@ -127,9 +127,9 @@ You can set query access rules when creating a {{ mtr-name }} cluster.
 - {{ TF }} {#tf}
 
   1. Create a {{ TF }} configuration file describing your [infrastructure](cluster-create.md).
-  
+
   1. Add the `yandex_trino_access_control` resource with the `queries` rule list to the configuration file.
- 
+
      ```hcl
      resource "yandex_trino_cluster" "<cluster_name>" {
        ...
@@ -149,12 +149,12 @@ You can set query access rules when creating a {{ mtr-name }} cluster.
          },
          # Rule 2
          {
-           ... 
+           ...
          },
          ...
          # Rule N
          {
-           ... 
+           ...
          }
        ]
        ...
@@ -169,7 +169,7 @@ You can set query access rules when creating a {{ mtr-name }} cluster.
        * `VIEW`: View query information.
        * `KILL`: Cancel a query.
        * `EXECUTE`: Run a query.
-        
+
        {% include notitle [queries-privileges](../../_includes/managed-trino/access-control-src.md#queries-privileges) %}
 
      * `query_owners`: List of query owner IDs. The rule will apply to queries whose owners are listed in `query_owners`. If not specified, the rule will apply to queries from all users.
@@ -177,13 +177,13 @@ You can set query access rules when creating a {{ mtr-name }} cluster.
      {% include [groups-users-description](../../_includes/managed-trino/groups-users-description.md) %}
 
   1. Make sure the settings are correct.
-  
+
       {% include [terraform-validate](../../_includes/mdb/terraform/validate.md) %}
-  
-  1. Confirm updating the resources.
-  
+
+  1. Confirm resource changes.
+
       {% include [terraform-apply](../../_includes/mdb/terraform/apply.md) %}
- 
+
   For more information, see [this {{ TF }} provider guide]({{ tf-provider-mtr-access }}).
 
 - REST API {#api}
@@ -248,13 +248,13 @@ You can set query access rules when creating a {{ mtr-name }} cluster.
 
       For available cluster parameters and their descriptions, see [this guide](cluster-create.md#create-cluster).
 
-  1. Call the [Cluster.Create](../api-ref/Cluster/create.md) method, e.g., via the following {{ api-examples.rest.tool }} request:
+  1. Call the [create](../api-ref/Cluster/create.md) REST API method for the [Cluster](../api-ref/Cluster/index.md) resource, e.g., via the following {{ api-examples.rest.tool }} request:
 
       ```bash
       curl \
           --request POST \
           --header "Authorization: Bearer $IAM_TOKEN" \
-          --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters'
+          --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters' \
           --data '@body.json'
       ```
 
@@ -315,7 +315,7 @@ You can set query access rules when creating a {{ mtr-name }} cluster.
         * `VIEW`: View query information.
         * `KILL`: Cancel a query.
         * `EXECUTE`: Run a query.
-        
+
         {% include notitle [queries-privileges](../../_includes/managed-trino/access-control-src.md#queries-privileges) %}
 
       * `query_owners`: List of query owner IDs. The rule will apply to queries whose owners are listed in `query_owners`. If not specified, the rule will apply to queries from all users.
@@ -324,7 +324,7 @@ You can set query access rules when creating a {{ mtr-name }} cluster.
 
       For available cluster parameters and their descriptions, see [this guide](cluster-create.md#create-cluster).
 
-  1. Call the [ClusterService/Create](../api-ref/grpc/Cluster/create.md) method, e.g., via the following {{ api-examples.grpc.tool }} request:
+  1. Call the [ClusterService/Create](../api-ref/grpc/Cluster/create.md) gRPC API method, e.g., via the following {{ api-examples.grpc.tool }} request:
 
       ```bash
       grpcurl \
@@ -351,7 +351,7 @@ You can set or update query access rules in an existing {{ mtr-name }} cluster.
 
 - Management console {#console}
 
-  1. In the [management console]({{ link-console-main }}), select a folder.
+  1. In the [management console]({{ link-console-main }}), select the folder.
   1. [Navigate]({{ link-console-main }}/link/managed-trino) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-trino }}**.
   1. Click the cluster name.
   1. Go to **{{ ui-key.yacloud.trino.ClusterView.RBACView.label_rbac-settings_o2F64 }}** → **{{ ui-key.yacloud.trino.label_rbac-query }}**.
@@ -423,7 +423,7 @@ You can set or update query access rules in an existing {{ mtr-name }} cluster.
        * `VIEW`: View query information.
        * `KILL`: Cancel a query.
        * `EXECUTE`: Run a query.
-        
+
        {% include notitle [queries-privileges](../../_includes/managed-trino/access-control-src.md#queries-privileges) %}
 
      * `query_owners`: List of query owner IDs. The rule will apply to queries whose owners are listed in `query_owners`. If not specified, the rule will apply to queries from all users.
@@ -448,9 +448,9 @@ You can set or update query access rules in an existing {{ mtr-name }} cluster.
 - {{ TF }} {#tf}
 
   1. Open the current {{ TF }} configuration file with the infrastructure plan.
-  
-      To learn how to create this file, refer to [Creating a cluster](cluster-create.md).
-  
+
+      Learn how to create this file in [Creating a cluster](cluster-create.md).
+
   1. If you have not set any access rules yet, add the `yandex_trino_access_control` resource containing the `queries` rule list.
 
      ```hcl
@@ -472,12 +472,12 @@ You can set or update query access rules in an existing {{ mtr-name }} cluster.
          },
          # Rule 2
          {
-           ... 
+           ...
          },
          ...
          # Rule N
          {
-           ... 
+           ...
          }
        ]
        ...
@@ -492,7 +492,7 @@ You can set or update query access rules in an existing {{ mtr-name }} cluster.
        * `VIEW`: View query information.
        * `KILL`: Cancel a query.
        * `EXECUTE`: Run a query.
-        
+
        {% include notitle [queries-privileges](../../_includes/managed-trino/access-control-src.md#queries-privileges) %}
 
      * `query_owners`: List of query owner IDs. The rule will apply to queries whose owners are listed in `query_owners`. If not specified, the rule will apply to queries from all users.
@@ -506,13 +506,13 @@ You can set or update query access rules in an existing {{ mtr-name }} cluster.
      * Delete the rules you no longer need.
 
   1. Make sure the settings are correct.
-  
+
       {% include [terraform-validate](../../_includes/mdb/terraform/validate.md) %}
-  
-  1. Confirm updating the resources.
-  
+
+  1. Confirm resource changes.
+
       {% include [terraform-apply](../../_includes/mdb/terraform/apply.md) %}
- 
+
   For more information, see [this {{ TF }} provider guide]({{ tf-provider-mtr-access }}).
 
 - REST API {#api}
@@ -588,13 +588,13 @@ You can set or update query access rules in an existing {{ mtr-name }} cluster.
      * Update the existing ones.
      * Delete the rules you no longer need.
 
-  1. Call the [Cluster.Update](../api-ref/Cluster/update.md) method, e.g., via the following {{ api-examples.rest.tool }} request:
+  1. Call the [update](../api-ref/Cluster/update.md) REST API method for the [Cluster](../api-ref/Cluster/index.md) resource, e.g., via the following {{ api-examples.rest.tool }} request:
 
       ```bash
       curl \
         --request PATCH \
         --header "Authorization: Bearer $IAM_TOKEN" \
-        --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<cluster_ID>'
+        --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<cluster_ID>' \
         --data '@body.json'
       ```
 
@@ -654,7 +654,7 @@ You can set or update query access rules in an existing {{ mtr-name }} cluster.
       Where:
 
       * `cluster_id`: Cluster ID.
-          
+
           You can get the cluster ID with the [list of clusters](cluster-list.md#list-clusters) in the folder.
 
       * `update_mask`: List of parameters to update as an array of strings (`paths[]`).
@@ -688,7 +688,7 @@ You can set or update query access rules in an existing {{ mtr-name }} cluster.
         * `VIEW`: View query information.
         * `KILL`: Cancel a query.
         * `EXECUTE`: Run a query.
-        
+
         {% include notitle [queries-privileges](../../_includes/managed-trino/access-control-src.md#queries-privileges) %}
 
       * `query_owners`: List of query owner IDs. The rule will apply to queries whose owners are listed in `query_owners`. If not specified, the rule will apply to queries from all users.
@@ -701,7 +701,7 @@ You can set or update query access rules in an existing {{ mtr-name }} cluster.
      * Update the existing ones.
      * Delete the rules you no longer need.
 
-  1. Call the [ClusterService.Update](../api-ref/grpc/Cluster/update.md) method, e.g., via the following {{ api-examples.grpc.tool }} request:
+  1. Call the [ClusterService/Update](../api-ref/grpc/Cluster/update.md) gRPC API method, e.g., via the following {{ api-examples.grpc.tool }} request:
 
       ```bash
       grpcurl \
@@ -742,7 +742,7 @@ Let's configure query access rules as follows:
         - KILL
         - EXECUTE
 
-    - groups: 
+    - groups:
         - security_group_id
       query_owners:
         - suspicious_user_id
@@ -794,7 +794,7 @@ Let's configure query access rules as follows:
             "privileges": [
               "VIEW",
               "KILL",
-              "EXECUTE"              
+              "EXECUTE"
             ],
             "groups": [
               "admins_group_id"
@@ -842,7 +842,7 @@ Let's configure query access rules as follows:
             "privileges": [
               "VIEW",
               "KILL",
-              "EXECUTE"              
+              "EXECUTE"
             ],
             "groups": [
               "admins_group_id"

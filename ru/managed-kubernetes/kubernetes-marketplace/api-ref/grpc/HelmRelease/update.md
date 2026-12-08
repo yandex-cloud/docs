@@ -29,7 +29,8 @@ Updates Helm release.
         // end of the list of possible fields
       }
     }
-  ]
+  ],
+  "federation_id": "google.protobuf.StringValue"
 }
 ```
 
@@ -44,6 +45,9 @@ The ID of the new product version for the release. ||
 || user_values[] | **[ValueWithKey](#yandex.cloud.k8s.marketplace.v1.ValueWithKey)**
 
 Custom user values to apply during the update. ||
+|| federation_id | **[google.protobuf.StringValue](https://developers.google.com/protocol-buffers/docs/reference/csharp/class/google/protobuf/well-known-types/string-value)**
+
+Federation ID stored as installation metadata. Omit to preserve the current ID or pass an empty string to clear it. ||
 |#
 
 ## ValueWithKey {#yandex.cloud.k8s.marketplace.v1.ValueWithKey}

@@ -2,6 +2,7 @@
 
 # История изменений в Yandex Audit Trails
 
+
 ## Ноябрь 2026 {#nov-2026}
 
 * Добавлена возможность [загружать аудитные логи в Monium](operations/create-trail.md#monium). Логи записываются в проект каталога, в котором находится трейл. Настройка записи логов в доступна через CLI, API и Terraform.
@@ -63,7 +64,7 @@
 
   Событие | Описание
   --- | ---
-  `platform.CreateJob` | Создание задания
+  `platform.CreateJob` | Создание задачи
   `platform.UpdateSparkCluster` | Изменение кластера Apache Spark™
 
   {% endcut %}

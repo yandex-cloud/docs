@@ -10,6 +10,7 @@ alternate:
 
 Installs Helm release into specified Kubernetes Cluster.
 
+
 ## gRPC request
 
 **rpc Install ([InstallHelmReleaseRequest](#yandex.cloud.k8s.marketplace.v1.InstallHelmReleaseRequest)) returns ([operation.Operation](#yandex.cloud.operation.Operation))**
@@ -29,7 +30,8 @@ Installs Helm release into specified Kubernetes Cluster.
         // end of the list of possible fields
       }
     }
-  ]
+  ],
+  "federation_id": "google.protobuf.StringValue"
 }
 ```
 
@@ -44,6 +46,9 @@ The product version ID to install. ||
 || user_values[] | **[ValueWithKey](#yandex.cloud.k8s.marketplace.v1.ValueWithKey)**
 
 User-defined values for the Helm chart during installation. ||
+|| federation_id | **[google.protobuf.StringValue](https://developers.google.com/protocol-buffers/docs/reference/csharp/class/google/protobuf/well-known-types/string-value)**
+
+Federation ID stored as installation metadata. Omit or pass an empty string to store no ID. ||
 |#
 
 ## ValueWithKey {#yandex.cloud.k8s.marketplace.v1.ValueWithKey}

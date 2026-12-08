@@ -38,6 +38,8 @@ alternate:
 
 #### Полезные ссылки {#see-also}
 
+* [Удобно или безопасно? Как мы перестали выбирать в защите от роботов](https://yandex.cloud/ru/blog/sws-cockie-challenge-js-challenge)
+* [Под капотом одного ползунка: как устроена защита от ботов в Яндексе](https://yandex.cloud/ru/blog/sws-bot-score)
 * [Yandex Security: запускаем направление для защиты любой инфраструктуры](https://yandex.cloud/ru/blog/yandex-security-scale-2026)
 * [Защита от DDoS на уровнях L3, L4 и L7: гайд с практическими советами](https://yandex.cloud/ru/blog/l3-l4-l7-ddos-protection)
 * [Защита облаков в России: основные тенденции и тренды киберугроз в 2025 году](https://yandex.cloud/ru/blog/posts/2025/04/cloud-protection)

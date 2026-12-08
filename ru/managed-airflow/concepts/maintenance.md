@@ -18,9 +18,11 @@ alternate:
 
 Предпочтительное время технического обслуживания можно задать при [создании кластера](../operations/cluster-create.md) или [изменении его настроек](../operations/cluster-update.md):
 
-{% include [Maintenance window](../../_includes/mdb/maintenance-window.md) %}
+{% include [maintenance-windows](../../_includes/mdb/maintenance-windows.md) %}
 
-В консоли управления время начала обслуживания выбирается в виде часового интервала. В других интерфейсах задается порядковый номер этого интервала от `1` до `24`.
+Настройка расписания в консоли управления описана в [инструкции](../operations/cluster-maintenance.md#set-maintenance-window).
+
+При настройке часового окна с помощью параметра `hour` укажите порядковый номер интервала от `1` до `24`.
 
 > Например, чтобы начать обслуживание в интервале с `00:00` до `01:00`, укажите `1`, а с `04:00` до `05:00` — `5`.
 
@@ -32,6 +34,12 @@ alternate:
 
 {% endnote %}
 
+## Мораторий на обслуживание {#freeze-maintenances}
+
+{% include [freeze-info](../../_includes/mdb/freeze-info.md) %}
+
+О том, как настроить мораторий на обслуживание, в [инструкции](../operations/cluster-maintenance.md#manage-maintenance-freeze).
+
 ## Полезные ссылки {#see-also}
 
-* [Управление техническим обслуживанием в кластере {{ maf-name }}](../operations/cluster-maintenance.md)
+[Управление техническим обслуживанием в кластере {{ maf-name }}](../operations/cluster-maintenance.md)

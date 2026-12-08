@@ -337,7 +337,7 @@ We also recommend that you:
 
 You can do this by using the following tools:
 * [OPA Gatekeeper](https://github.com/open-policy-agent/gatekeeper-library/tree/master/library/pod-security-policy/users)
-* [Kyverno](https://kyverno.io/policies/pod-security/restricted/require-run-as-nonroot/require-run-as-nonroot/)
+* [Kyverno](https://kyverno.io/policies/pod-security-vpol/restricted/require-run-as-non-root-user/require-run-as-non-root-user/)
 
 ### Additional information
 

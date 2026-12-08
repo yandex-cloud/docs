@@ -8,6 +8,12 @@
 1. [Проверьте работу L7-балансировщика](#test).
 1. [Мигрируйте пользовательскую нагрузку с сетевого балансировщика на L7-балансировщик](#migration-nlb-to-alb).
 
+Если созданные ресурсы вам больше не нужны, [удалите их](#clear-out).
+
+## Необходимые платные ресурсы {#paid-resources}
+
+{% include [nlb-with-target-resource-vm-paid-resources](../_tutorials_includes/nlb-with-target-resource-vm/paid-resources.md) %}
+
 ## Рекомендации по миграции сервисов {#recommendations}
 
 {% include [group-vm-recommendations](../_tutorials_includes/migration-from-nlb-to-alb/group-vm-recommendations.md) %}
@@ -209,3 +215,14 @@
 ### Обработчик сетевого балансировщика использует публичный IP-адрес без защиты от DDoS {#ip-without-ddos-protection}
 
 {% include [group-vm-not-save-public-ip](../_tutorials_includes/migration-from-nlb-to-alb/group-vm-not-save-public-ip.md) %}
+
+## Как удалить созданные ресурсы {#clear-out}
+
+Чтобы перестать платить за созданные ресурсы:
+
+1. Откройте конфигурационный файл {{ TF }} и удалите из него описание созданной инфраструктуры.
+1. Примените изменения:
+
+    {% include [terraform-validate-plan-apply](../_tutorials_includes/terraform-validate-plan-apply.md) %}
+
+1. {% include [disable-group-vm-alb-integration](../_tutorials_includes/migration-from-nlb-to-alb/disable-group-vm-alb-integration.md) %}

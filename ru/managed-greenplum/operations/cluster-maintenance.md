@@ -877,6 +877,12 @@ alternate:
 
 {% list tabs group=instructions %}
 
+- Консоль управления {#console}
+
+  1. [Перейдите]({{ link-console-main }}/link/managed-greenplum) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-greenplum }}**.
+  1. Выберите кластер и на вкладке **{{ ui-key.yacloud.mdb.maintenance.title_maintenance }}** перейдите к мораториям на обслуживание.
+  1. Посмотрите список мораториев. При необходимости отфильтруйте список по статусу или найдите мораторий по идентификатору или автору с помощью поля над списком.
+
 - CLI {#cli}
 
   {% include [cli-install](../../_includes/cli-install.md) %}
@@ -963,6 +969,12 @@ alternate:
 
 {% list tabs group=instructions %}
 
+- Консоль управления {#console}
+
+  1. [Перейдите]({{ link-console-main }}/link/managed-greenplum) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-greenplum }}**.
+  1. Выберите кластер и на вкладке **{{ ui-key.yacloud.mdb.maintenance.title_maintenance }}** перейдите к мораториям на обслуживание.
+  1. Найдите нужный мораторий в списке. В строке моратория указаны его идентификатор, статус, даты начала и окончания по UTC, продолжительность, автор и причина.
+
 - CLI {#cli}
 
   {% include [cli-install](../../_includes/cli-install.md) %}
@@ -1044,6 +1056,12 @@ alternate:
 
 {% list tabs group=instructions %}
 
+- Консоль управления {#console}
+
+  1. [Перейдите]({{ link-console-main }}/link/managed-greenplum) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-greenplum }}**.
+  1. Выберите кластер и на вкладке **{{ ui-key.yacloud.mdb.maintenance.title_maintenance }}** перейдите к мораториям на обслуживание.
+  1. Нажмите кнопку со значком ![image](../../_assets/console-icons/calendar.svg) над списком мораториев. В открывшемся окне показано использованное и доступное время мораториев.
+
 - CLI {#cli}
 
   {% include [cli-install](../../_includes/cli-install.md) %}
@@ -1115,6 +1133,18 @@ alternate:
 ### Создать мораторий {#create-freeze}
 
 {% list tabs group=instructions %}
+
+- Консоль управления {#console}
+
+  1. [Перейдите]({{ link-console-main }}/link/managed-greenplum) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-greenplum }}**.
+  1. Выберите кластер и на вкладке **{{ ui-key.yacloud.mdb.maintenance.title_maintenance }}** перейдите к мораториям на обслуживание.
+  1. Нажмите кнопку со значком ![image](../../_assets/console-icons/calendar.svg) над списком мораториев.
+  1. Укажите даты и время начала и окончания периода по UTC. При необходимости укажите причину моратория длиной до 256 символов.
+  1. Чтобы создать несколько мораториев, нажмите кнопку **Добавить период** под последним периодом и укажите параметры нового периода.
+
+     Если периодов несколько, вы можете удалить любой из них с помощью значка ![image](../../_assets/console-icons/trash-bin.svg) в блоке периода. В форме должен остаться хотя бы один период.
+
+  1. Нажмите **{{ ui-key.yacloud.common.save }}**.
 
 - CLI {#cli}
 
@@ -1262,6 +1292,12 @@ alternate:
 ### Отменить мораторий {#cancel-freeze}
 
 {% list tabs group=instructions %}
+
+- Консоль управления {#console}
+
+  1. [Перейдите]({{ link-console-main }}/link/managed-greenplum) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-greenplum }}**.
+  1. Выберите кластер и на вкладке **{{ ui-key.yacloud.mdb.maintenance.title_maintenance }}** перейдите к мораториям на обслуживание.
+  1. В строке нужного моратория нажмите значок ![image](../../_assets/console-icons/ellipsis.svg) и выберите действие отмены моратория.
 
 - CLI {#cli}
 

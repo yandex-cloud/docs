@@ -24,7 +24,7 @@ would use 14.10 GiB (attempt to allocate chunk of 4219924 bytes), maximum: 14.10
 (MEMORY_LIMIT_EXCEEDED), Stack trace (when copying this message, always include the lines below)
 ```
 
-The **Max memory usage** value cannot exceed the limit set by **Max server memory usage**. If **Max memory usage** is set to `0`, the `MEMORY_LIMIT_EXCEEDED` error may be caused by the server reaching its overall memory limit. Increasing **Max memory usage** will not resolve the issue in this case. [Optimize the query]({{ ch.docs }}resources/support-center/knowledge-base/performance-optimization/memory-limit-exceeded-for-query) to reduce memory usage or [change the host class](../../managed-clickhouse/operations/update.md#change-resource-preset). For more information, see [{#T}](../../managed-clickhouse/concepts/memory-management.md).
+The **Max memory usage** value cannot exceed the limit set by **Max server memory usage**. If **Max memory usage** is set to `0`, the `MEMORY_LIMIT_EXCEEDED` error may be caused by the server reaching its overall memory limit. Increasing **Max memory usage** will not resolve the issue in this case. [Optimize the query]({{ ch.docs }}{{ lang }}/resources/support-center/knowledge-base/performance-optimization/memory-limit-exceeded-for-query) to reduce memory usage or [change the host class](../../managed-clickhouse/operations/update.md#change-resource-preset). For more information, see [{#T}](../../managed-clickhouse/concepts/memory-management.md).
 
 You can [increase](../../managed-clickhouse/operations/cluster-users.md#update-settings) the **Max memory usage** value in the user settings or using SQL queries:
 

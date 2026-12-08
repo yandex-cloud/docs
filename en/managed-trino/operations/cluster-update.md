@@ -36,7 +36,7 @@ Learn more about other cluster updates:
 
 - Management console {#console}
 
-    1. In the [management console]({{ link-console-main }}), select a folder.
+    1. In the [management console]({{ link-console-main }}), select the folder.
     1. [Navigate]({{ link-console-main }}/link/managed-trino) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-trino }}**.
     1. Select your cluster and click **{{ ui-key.yacloud.mdb.clusters.button_action-edit }}** in the top panel.
     1. Under **{{ ui-key.yacloud.mdb.forms.section_base }}**, change the cluster's name and description.
@@ -61,7 +61,7 @@ Learn more about other cluster updates:
         ```bash
         {{ yc-mdb-tr }} cluster update <cluster_name_or_ID> \
           --new-name <cluster_name> \
-          --description <cluster_description> 
+          --description <cluster_description>
         ```
 
         Where:
@@ -69,7 +69,7 @@ Learn more about other cluster updates:
         * `--new-name`: Cluster name, unique within the cloud.
         * `--description`: Cluster description.
 
-        You can get the cluster name and ID with the [list of clusters](cluster-list.md#list-clusters) in the folder.   
+        You can get the cluster name and ID with the [list of clusters](cluster-list.md#list-clusters) in the folder.
 
 - {{ TF }} {#tf}
 
@@ -82,9 +82,9 @@ Learn more about other cluster updates:
     1. Open the current {{ TF }} configuration file with the infrastructure plan.
 
         To learn how to create this file, refer to [Creating a cluster](cluster-create.md).
-        
+
     1. Edit the `description` parameter in the cluster's description:
-      
+
         ```hcl
         resource "yandex_trino_cluster" "<cluster_name>" {
           ...
@@ -132,13 +132,13 @@ Learn more about other cluster updates:
         * `name`: Cluster name, unique within the cloud.
         * `description`: Cluster description.
 
-    1. Call the [Cluster.Update](../api-ref/Cluster/update.md) method, e.g., via the following {{ api-examples.rest.tool }} request:
+    1. Call the [update](../api-ref/Cluster/update.md) REST API method for the [Cluster](../api-ref/Cluster/index.md) resource, e.g., via the following {{ api-examples.rest.tool }} request:
 
         ```bash
         curl \
           --request PATCH \
           --header "Authorization: Bearer $IAM_TOKEN" \
-          --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<cluster_ID>'
+          --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<cluster_ID>' \
           --data '@body.json'
         ```
 
@@ -172,7 +172,7 @@ Learn more about other cluster updates:
         Where:
 
         * `cluster_id`: Cluster ID.
-            
+
             You can get the cluster ID with the [list of clusters](cluster-list.md#list-clusters) in the folder.
 
         * `update_mask`: List of parameters to update as an array of strings (`paths[]`).
@@ -201,7 +201,7 @@ Learn more about other cluster updates:
         * `name`: Cluster name, unique within the cloud.
         * `description`: Cluster description.
 
-    1. Call the [ClusterService.Update](../api-ref/grpc/Cluster/update.md) method, e.g., via the following {{ api-examples.grpc.tool }} request:
+    1. Call the [ClusterService/Update](../api-ref/grpc/Cluster/update.md) gRPC API method, e.g., via the following {{ api-examples.grpc.tool }} request:
 
         ```bash
         grpcurl \
@@ -226,7 +226,7 @@ Learn more about other cluster updates:
 
 - Management console {#console}
 
-    1. In the [management console]({{ link-console-main }}), select a folder.
+    1. In the [management console]({{ link-console-main }}), select the folder.
     1. [Navigate]({{ link-console-main }}/link/managed-trino) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-trino }}**.
     1. Select your cluster and click **{{ ui-key.yacloud.mdb.clusters.button_action-edit }}** in the top panel.
     1. Under **{{ ui-key.yacloud.mdb.forms.section_base }}**, select a service account or [create a new one](../../iam/operations/sa/create.md#create-sa) with the `managed-trino.integrationProvider` and `storage.editor` roles. The cluster will thus get the permissions it needs to work with user resources. For more information, see [Impersonation](../concepts/impersonation.md).
@@ -260,7 +260,7 @@ Learn more about other cluster updates:
 
         Where `--service-account-id` is the service account ID.
 
-        You can get the cluster name and ID with the [list of clusters](cluster-list.md#list-clusters) in the folder.   
+        You can get the cluster name and ID with the [list of clusters](cluster-list.md#list-clusters) in the folder.
 
 - {{ TF }} {#tf}
 
@@ -269,7 +269,7 @@ Learn more about other cluster updates:
         Learn how to create this file in [Creating a cluster](cluster-create.md).
 
     1. Edit the `service_account_id` parameter in the cluster's description:
-      
+
         ```hcl
         resource "yandex_trino_cluster" "<cluster_name>" {
           ...
@@ -315,13 +315,13 @@ Learn more about other cluster updates:
 
         * `serviceAccountId`: Service account ID.
 
-    1. Call the [Cluster.Update](../api-ref/Cluster/update.md) method, e.g., via the following {{ api-examples.rest.tool }} request:
+    1. Call the [update](../api-ref/Cluster/update.md) REST API method for the [Cluster](../api-ref/Cluster/index.md) resource, e.g., via the following {{ api-examples.rest.tool }} request:
 
         ```bash
         curl \
             --request PATCH \
             --header "Authorization: Bearer $IAM_TOKEN" \
-            --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<cluster_ID>'
+            --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<cluster_ID>' \
             --data '@body.json'
         ```
 
@@ -354,7 +354,7 @@ Learn more about other cluster updates:
         Where:
 
         * `cluster_id`: Cluster ID.
-            
+
             You can get the cluster ID with the [list of clusters](cluster-list.md#list-clusters) in the folder.
 
         * `update_mask`: List of parameters to update as an array of strings (`paths[]`).
@@ -382,7 +382,7 @@ Learn more about other cluster updates:
 
         * `service_account_id`: Service account ID.
 
-    1. Call the [ClusterService.Update](../api-ref/grpc/Cluster/update.md) method, e.g., via the following {{ api-examples.grpc.tool }} request:
+    1. Call the [ClusterService/Update](../api-ref/grpc/Cluster/update.md) gRPC API method, e.g., via the following {{ api-examples.grpc.tool }} request:
 
         ```bash
         grpcurl \
@@ -407,7 +407,7 @@ Learn more about other cluster updates:
 
 - Management console {#console}
 
-    1. In the [management console]({{ link-console-main }}), select a folder.
+    1. In the [management console]({{ link-console-main }}), select the folder.
     1. [Navigate]({{ link-console-main }}/link/managed-trino) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-trino }}**.
     1. Select your cluster and click **{{ ui-key.yacloud.mdb.clusters.button_action-edit }}** in the top panel.
     1. Under **{{ ui-key.yacloud.mdb.forms.section_network-settings }}**, select security groups for the cluster.
@@ -436,7 +436,7 @@ Learn more about other cluster updates:
 
         Where `--security-group-ids` is the list of security group IDs.
 
-        You can get the cluster name and ID with the [list of clusters](cluster-list.md#list-clusters) in the folder.   
+        You can get the cluster name and ID with the [list of clusters](cluster-list.md#list-clusters) in the folder.
 
 - {{ TF }} {#tf}
 
@@ -445,7 +445,7 @@ Learn more about other cluster updates:
         Learn how to create this file in [Creating a cluster](cluster-create.md).
 
     1. Edit the `security_group_ids` parameter in the cluster's description:
-      
+
         ```hcl
         resource "yandex_trino_cluster" "<cluster_name>" {
           ...
@@ -494,16 +494,16 @@ Learn more about other cluster updates:
             {% endnote %}
 
         * `networkSpec`: Network settings:
-          
+
             * `securityGroupIds`: List of security group IDs.
 
-    1. Call the [Cluster.Update](../api-ref/Cluster/update.md) method, e.g., via the following {{ api-examples.rest.tool }} request:
+    1. Call the [update](../api-ref/Cluster/update.md) REST API method for the [Cluster](../api-ref/Cluster/index.md) resource, e.g., via the following {{ api-examples.rest.tool }} request:
 
         ```bash
         curl \
           --request PATCH \
           --header "Authorization: Bearer $IAM_TOKEN" \
-          --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<cluster_ID>'
+          --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<cluster_ID>' \
           --data '@body.json'
         ```
 
@@ -538,7 +538,7 @@ Learn more about other cluster updates:
         Where:
 
         * `cluster_id`: Cluster ID.
-            
+
             You can get the cluster ID with the [list of clusters](cluster-list.md#list-clusters) in the folder.
 
         * `update_mask`: List of parameters to update as an array of strings (`paths[]`).
@@ -568,7 +568,7 @@ Learn more about other cluster updates:
 
             * `security_group_ids`: List of security group IDs.
 
-    1. Call the [ClusterService.Update](../api-ref/grpc/Cluster/update.md) method, e.g., via the following {{ api-examples.grpc.tool }} request:
+    1. Call the [ClusterService/Update](../api-ref/grpc/Cluster/update.md) gRPC API method, e.g., via the following {{ api-examples.grpc.tool }} request:
 
         ```bash
         grpcurl \
@@ -593,11 +593,11 @@ Learn more about other cluster updates:
 
 - Management console {#console}
 
-    1. In the [management console]({{ link-console-main }}), select a folder.
+    1. In the [management console]({{ link-console-main }}), select the folder.
     1. [Navigate]({{ link-console-main }}/link/managed-trino) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-trino }}**.
     1. Select your cluster and click **{{ ui-key.yacloud.mdb.clusters.button_action-edit }}** in the top panel.
     1. Under **Retry policy**, update the [fault-tolerant query execution](../concepts/retry-policy.md) parameters:
-        
+
         * Change the **Retry object type**.
         
         * Add or delete additional parameters in `key:value` format in the **Retry parameters** field. Learn more about parameters in [this {{ TR }} guide](https://trino.io/docs/current/admin/fault-tolerant-execution.html#advanced-configuration).
@@ -631,7 +631,7 @@ Learn more about other cluster updates:
 
         ```bash
         {{ yc-mdb-tr }} cluster update <cluster_name_or_ID> \
-          --retry-policy-enabled \ 
+          --retry-policy-enabled \
           --retry-policy <object_type_for_retry> \
           --retry-policy-additional-properties <list_of_additional_parameters> \
           --retry-policy-exchange-manager-service-s3 \
@@ -642,8 +642,8 @@ Learn more about other cluster updates:
         Where:
 
         * `--retry-policy-enabled`: Enables the retry policy.
-          
-        * `--retry-policy`: Query retry method. The possible values are:
+
+        * `--retry-policy`: Query retry method. The possible values are as follows:
 
             * `query`: Retries all [stages of the query](../concepts/index.md#query-execution) in which the worker failed.
             * `task`: Retries the intermediate task within the query that caused worker failure.
@@ -668,7 +668,7 @@ Learn more about other cluster updates:
         Learn how to create this file in [Creating a cluster](cluster-create.md).
 
     1. To enable a [fault-tolerant query execution](../concepts/retry-policy.md) policy, add a `retry_policy` section to the cluster description:
-      
+
         {% include [Terraform retry policy parameters description](../../_includes/managed-trino/terraform/retry-policy-parameters.md) %}
 
     1. Make sure the settings are correct.
@@ -720,7 +720,7 @@ Learn more about other cluster updates:
 
         * `trino.retryPolicy`: [Fault-tolerant query execution](../concepts/retry-policy.md) parameters.
 
-            * `policy`: Query retry method. The possible values are:
+            * `policy`: Query retry method. The possible values are as follows:
 
                 * `TASK`: Retries the intermediate task within the query that caused worker failure.
                 * `QUERY`: Retries all [stages of the query](../concepts/index.md#query-execution) where worker failure occurred.
@@ -736,13 +736,13 @@ Learn more about other cluster updates:
 
             * `additionalProperties`: Additional parameters in `key: value` format. Learn more about parameters in [this {{ TR }} guide](https://trino.io/docs/current/admin/fault-tolerant-execution.html#advanced-configuration).
 
-    1. Call the [Cluster.Update](../api-ref/Cluster/update.md) method, e.g., via the following {{ api-examples.rest.tool }} request:
+    1. Call the [update](../api-ref/Cluster/update.md) REST API method for the [Cluster](../api-ref/Cluster/index.md) resource, e.g., via the following {{ api-examples.rest.tool }} request:
 
         ```bash
         curl \
           --request PATCH \
           --header "Authorization: Bearer $IAM_TOKEN" \
-          --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<cluster_ID>'
+          --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<cluster_ID>' \
           --data '@body.json'
         ```
 
@@ -789,7 +789,7 @@ Learn more about other cluster updates:
         Where:
 
         * `cluster_id`: Cluster ID.
-            
+
             You can get the cluster ID with the [list of clusters](cluster-list.md#list-clusters) in the folder.
 
         * `update_mask`: List of parameters to update as an array of strings (`paths[]`).
@@ -817,7 +817,7 @@ Learn more about other cluster updates:
 
         * `trino.retry_policy`: [Fault-tolerant query execution](../concepts/retry-policy.md) parameters.
 
-            * `policy`: Query retry method. The possible values are:
+            * `policy`: Query retry method. The possible values are as follows:
 
                 * `TASK`: Retries the intermediate task within the query that caused worker failure.
                 * `QUERY`: Retries all [stages of the query](../concepts/index.md#query-execution) where worker failure occurred.
@@ -833,7 +833,7 @@ Learn more about other cluster updates:
 
             * `additional_properties`: Additional parameters in `key: value` format. Learn more about parameters in [this {{ TR }} guide](https://trino.io/docs/current/admin/fault-tolerant-execution.html#advanced-configuration).
 
-    1. Call the [ClusterService.Update](../api-ref/grpc/Cluster/update.md) method, e.g., via the following {{ api-examples.grpc.tool }} request:
+    1. Call the [ClusterService/Update](../api-ref/grpc/Cluster/update.md) gRPC API method, e.g., via the following {{ api-examples.grpc.tool }} request:
 
         ```bash
         grpcurl \
@@ -947,13 +947,13 @@ Learn more about other cluster updates:
 
           Learn more about the [settings of cluster resource allocation for queries]({{ tr.docs}}/admin/properties-resource-management.html) and [query execution settings]({{ tr.docs}}/admin/properties-query-management.html).
 
-    1. Call the [Cluster.Update](../api-ref/Cluster/update.md) method, e.g., via the following {{ api-examples.rest.tool }} request:
+    1. Call the [update](../api-ref/Cluster/update.md) REST API method for the [Cluster](../api-ref/Cluster/index.md) resource, e.g., via the following {{ api-examples.rest.tool }} request:
 
         ```bash
         curl \
           --request PATCH \
           --header "Authorization: Bearer $IAM_TOKEN" \
-          --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<cluster_ID>'
+          --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<cluster_ID>' \
           --data '@body.json'
         ```
 
@@ -1010,7 +1010,7 @@ Learn more about other cluster updates:
 
           Learn more about the [settings of cluster resource allocation for queries]({{ tr.docs}}/admin/properties-resource-management.html) and [query execution settings]({{ tr.docs}}/admin/properties-query-management.html).
 
-    1. Call the [ClusterService.Update](../api-ref/grpc/Cluster/update.md) method, e.g., via the following {{ api-examples.grpc.tool }} request:
+    1. Call the [ClusterService/Update](../api-ref/grpc/Cluster/update.md) gRPC API method, e.g., via the following {{ api-examples.grpc.tool }} request:
 
         ```bash
         grpcurl \
@@ -1035,7 +1035,7 @@ Learn more about other cluster updates:
 
 - Management console {#console}
 
-    1. In the [management console]({{ link-console-main }}), select a folder.
+    1. In the [management console]({{ link-console-main }}), select the folder.
     1. [Navigate]({{ link-console-main }}/link/managed-trino) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-trino }}**.
     1. Select your cluster and click **{{ ui-key.yacloud.mdb.clusters.button_action-edit }}** in the top panel.
     1. Change the configuration of the [coordinator](../concepts/index.md#coordinator) and [workers](../concepts/index.md#workers).
@@ -1069,19 +1069,20 @@ Learn more about other cluster updates:
         Where:
 
         * `--coordinator`: [Coordinator](../concepts/index.md#coordinator) configuration.
-            
+
             * `resource-preset-id`: [Class](../concepts/instance-types.md) of coordinator hosts.
-        
+
         * `--worker`: [Worker](../concepts/index.md#workers) configuration:
 
             * `resource-preset-id`: [Class](../concepts/instance-types.md) of worker hosts.
+
             * `count`: Number of workers.
             * `min-count`: Minimum number of workers.
             * `max-count`: Maximum number of workers.
-                
+
             For worker count to automatically vary based on load, use `min-count` and `max-count`. If you need to set a fixed number of workers, use `count`.
 
-        You can get the cluster name and ID with the [list of clusters](cluster-list.md#list-clusters) in the folder.   
+        You can get the cluster name and ID with the [list of clusters](cluster-list.md#list-clusters) in the folder.
 
 - {{ TF }} {#tf}
 
@@ -1090,14 +1091,14 @@ Learn more about other cluster updates:
         Learn how to create this file in [Creating a cluster](cluster-create.md).
 
     1. Edit the [coordinator](../concepts/index.md#coordinator) and [worker](../concepts/index.md#workers) configuration under `coordinator` and `worker`, respectively:
-      
+
         ```hcl
         resource "yandex_trino_cluster" "<cluster_name>" {
           ...
           coordinator = {
             resource_preset_id = "<class_of_computing_resources>"
           }
-          
+
           worker = {
             fixed_scale = {
               count = <number_of_instances>
@@ -1111,26 +1112,26 @@ Learn more about other cluster updates:
           ...
         }
         ```
-        
+
         Where:
-        
+
         * `coordinator`: [Coordinator](../concepts/index.md#coordinator) configuration.
-            
+
             * `resource_preset_id`: [Class](../concepts/instance-types.md) of coordinator hosts.
 
         * `worker`: [Worker](../concepts/index.md#workers) configuration:
-        
+
             * `resource_preset_id`: [Class](../concepts/instance-types.md) of worker hosts.
-            
+
             * `fixed_scale`: Fixed number of workers.
-                
-                * `count`: Number of workers
+
+                * `count`: Number of workers.
 
             * `auto_scale`: Worker number autoscaling.
-                
+
                 * `min_count`: Minimum number of workers.
                 * `max_count`: Maximum number of workers.
-            
+
             For worker count to automatically vary based on load, use the `auto_scale` section and set the minimum and maximum values. For a fixed number of workers, use the `fixed_scale` section and specify the required value.
 
     1. Make sure the settings are correct.
@@ -1189,13 +1190,13 @@ Learn more about other cluster updates:
         * `trino.coordinatorConfig`: [Coordinator](../concepts/index.md#coordinator) configuration.
 
             * `resources.resourcePresetId`: [Class](../concepts/instance-types.md) of coordinator hosts.
-              
+
         * `trino.workerConfig`: [Worker](../concepts/index.md#workers) configuration:
 
             * `resources.resourcePresetId`: [Class](../concepts/instance-types.md) of worker hosts.
 
             * `scalePolicy.fixedScale`: Fixed number of workers.
-                
+
                 * `count`: Number of workers.
 
             * `scalePolicy.autoScale`: Worker number autoscaling.
@@ -1205,13 +1206,13 @@ Learn more about other cluster updates:
 
             For worker count to automatically vary based on load, use the `scalePolicy.autoScale` setting to set the minimum and maximum values. For a fixed number of workers, use the `scalePolicy.fixedScale` setting to set the required value.
 
-    1. Call the [Cluster.Update](../api-ref/Cluster/update.md) method, e.g., via the following {{ api-examples.rest.tool }} request:
+    1. Call the [update](../api-ref/Cluster/update.md) REST API method for the [Cluster](../api-ref/Cluster/index.md) resource, e.g., via the following {{ api-examples.rest.tool }} request:
 
         ```bash
         curl \
           --request PATCH \
           --header "Authorization: Bearer $IAM_TOKEN" \
-          --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<cluster_ID>'
+          --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<cluster_ID>' \
           --data '@body.json'
         ```
 
@@ -1264,7 +1265,7 @@ Learn more about other cluster updates:
         Where:
 
         * `cluster_id`: Cluster ID.
-            
+
             You can get the cluster ID with the [list of clusters](cluster-list.md#list-clusters) in the folder.
 
         * `update_mask`: List of parameters to update as an array of strings (`paths[]`).
@@ -1293,13 +1294,13 @@ Learn more about other cluster updates:
         * `trino.coordinator_config"`: [Coordinator](../concepts/index.md#coordinator) configuration.
 
             * `resources.resource_preset_id`: [Class](../concepts/instance-types.md) of coordinator hosts.
-              
+
         * `trino.worker_config`: [Worker](../concepts/index.md#workers) configuration:
 
             * `resources.resource_preset_id`: [Class](../concepts/instance-types.md) of worker hosts.
 
             * `scale_policy.fixed_scale`: Fixed number of workers.
-                
+
                 * `count`: Number of workers.
 
             * `scale_policy.auto_scale`: Worker number autoscaling.
@@ -1309,7 +1310,7 @@ Learn more about other cluster updates:
 
             For worker count to automatically vary based on load, use the `scale_policy.auto_scale` setting to set the minimum and maximum values. For a fixed number of workers, use the `scale_policy.fixed_scale` setting to set the required value.
 
-    1. Call the [ClusterService.Update](../api-ref/grpc/Cluster/update.md) method, e.g., via the following {{ api-examples.grpc.tool }} request:
+    1. Call the [ClusterService/Update](../api-ref/grpc/Cluster/update.md) gRPC API method, e.g., via the following {{ api-examples.grpc.tool }} request:
 
         ```bash
         grpcurl \
@@ -1328,27 +1329,27 @@ Learn more about other cluster updates:
 
 {% endlist %}
 
-## Configuring advanced cluster settings {#change-additional-settings}
+## Changing additional cluster settings {#change-additional-settings}
 
 {% list tabs group=instructions %}
 
 - Management console {#console}
 
-    1. In the [management console]({{ link-console-main }}), select a folder.
+    1. In the [management console]({{ link-console-main }}), select the folder.
     1. [Navigate]({{ link-console-main }}/link/managed-trino) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-trino }}**.
     1. Select your cluster and click **{{ ui-key.yacloud.mdb.clusters.button_action-edit }}** in the top panel.
     1. Configure advanced cluster settings:
-        
+
         * **{{ ui-key.yacloud.mdb.forms.label_deletion-protection }}**: Cluster protection from accidental deletion by a user.
 
             Even with deletion protection on, one can still connect to the cluster manually and delete the data.
-        
+
         * **{{ ui-key.yacloud.mdb.forms.maintenance-window-type }}**: [Maintenance window](../concepts/maintenance.md) settings.
 
             {% include [Maintenance window](../../_includes/mdb/console/maintenance-window-description.md) %}
 
-        * **{{ ui-key.yacloud.logging.field_logging }}**: Enables logging. 
-        
+        * **{{ ui-key.yacloud.logging.field_logging }}**: Enables logging.
+
           * Select the log destination:
             * **{{ ui-key.yacloud.common.folder }}**: Select a folder from the list. Logs will be written to the selected folder's default log group.
                 
@@ -1394,9 +1395,9 @@ Learn more about other cluster updates:
         Where:
 
         * `--deletion-protection`: Enables cluster protection against accidental deletion.
-          
+
             Even with deletion protection on, one can still connect to the cluster manually and delete the data.
-        
+
         * `--maintenance-window`: [Maintenance window](../concepts/maintenance.md) settings (including for disabled clusters), where `type` is the maintenance type:
 
             {% include [maintenance-window](../../_includes/mdb/cli/maintenance-window-description.md) %}
@@ -1410,11 +1411,11 @@ Learn more about other cluster updates:
             You can specify either `--log-folder-id` or `--log-group-id` but not both.
 
           * `--log-min-level`: Minimum logging level. Possible values: `TRACE`, `DEBUG`, `INFO` (default), `WARN`, `ERROR`, and `FATAL`.
-        
+
           {% include [logging-roles](../../_includes/managed-trino/logging-roles.md) %}
-        
-        * `--trusted-certs-from-files`: List of paths to files with trusted certificates. 
-        
+
+        * `--trusted-certs-from-files`: List of paths to files with trusted certificates.
+
           If you want to delete all certificates, provide `--remove-trusted-certs`.
 
         You can get the cluster name and ID with the [list of clusters](cluster-list.md#list-clusters) in the folder.
@@ -1426,7 +1427,7 @@ Learn more about other cluster updates:
         Learn how to create this file in [Creating a cluster](cluster-create.md).
 
     1. To enable cluster protection against accidental deletion, add the `deletion_protection = true` parameter:
-        
+
         ```hcl
         resource "yandex_trino_cluster" "<cluster_name>" {
           ...
@@ -1521,7 +1522,7 @@ Learn more about other cluster updates:
 
             * `anytime`: Maintenance takes place at any time.
             * `weeklyMaintenanceWindow`: Maintenance takes place once a week at the specified time:
-            
+
               * `day`: Day of week, i.e., `MON`, `TUE`, `WED`, `THU`, `FRI`, `SAT`, or `SUN`.
               * `hour`: UTC hour interval, from `1` to `24`.
 
@@ -1534,16 +1535,16 @@ Learn more about other cluster updates:
            * `trustedCertificates`: Comma-separated list of certificates.
 
               {% include notitle [tls](../../_includes/managed-trino/cluster-settings.md#cert-list) %}
-               
+
            {% include notitle [tls-pg-ch](../../_includes/managed-trino/cluster-settings.md#tls-pg-ch) %}
 
-    1. Call the [Cluster.Update](../api-ref/Cluster/update.md) method, e.g., via the following {{ api-examples.rest.tool }} request:
+    1. Call the [update](../api-ref/Cluster/update.md) REST API method for the [Cluster](../api-ref/Cluster/index.md) resource, e.g., via the following {{ api-examples.rest.tool }} request:
 
         ```bash
         curl \
           --request PATCH \
           --header "Authorization: Bearer $IAM_TOKEN" \
-          --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<cluster_ID>'
+          --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<cluster_ID>' \
           --data '@body.json'
         ```
 
@@ -1591,7 +1592,7 @@ Learn more about other cluster updates:
         Where:
 
         * `cluster_id`: Cluster ID.
-            
+
             You can get the cluster ID with the [list of clusters](cluster-list.md#list-clusters) in the folder.
 
         * `update_mask`: List of parameters to update as an array of strings (`paths[]`).
@@ -1637,12 +1638,12 @@ Learn more about other cluster updates:
 
             * `anytime`: Maintenance takes place at any time.
             * `weekly_maintenance_window`: Maintenance takes place once a week at the specified time:
-            
+
               * `day`: Day of week, i.e., `MON`, `TUE`, `WED`, `THU`, `FRI`, `SAT`, or `SUN`.
               * `hour`: UTC hour interval, from `1` to `24`.
 
                 > For example, `1` stands for the interval from `00:00` to `01:00`, and `5`, from `04:00` to `05:00`.
-        
+
         * `tls`: TLS parameters.
 
           {% include notitle [tls](../../_includes/managed-trino/cluster-settings.md#tls) %}
@@ -1650,10 +1651,10 @@ Learn more about other cluster updates:
           * `trusted_certificates`: Comma-separated list of certificates.
 
             {% include notitle [tls](../../_includes/managed-trino/cluster-settings.md#cert-list) %}
-               
+
           {% include notitle [tls-pg-ch](../../_includes/managed-trino/cluster-settings.md#tls-pg-ch) %}
 
-    1. Call the [ClusterService.Update](../api-ref/grpc/Cluster/update.md) method, e.g., via the following {{ api-examples.grpc.tool }} request:
+    1. Call the [ClusterService/Update](../api-ref/grpc/Cluster/update.md) gRPC API method, e.g., via the following {{ api-examples.grpc.tool }} request:
 
         ```bash
         grpcurl \

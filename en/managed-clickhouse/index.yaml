@@ -79,7 +79,7 @@ links:
     href: concepts/limits
   - title: Access management
     description: Configure access permissions for the service
-    href: security/
+    href: security
   - title: Pricing policy
     description: Service pricing and cost calculation
     href: pricing

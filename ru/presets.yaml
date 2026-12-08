@@ -461,14 +461,14 @@ default:
         nginx:
           repository:
             name: >-
-              cr.yandex/yc-marketplace/yandex-cloud/bitrix-env/bitrix/bitrix-admin-nginx1789566872190363361228058870643905000661686010862
+              cr.yandex/yc-marketplace/yandex-cloud/bitrix-env/bitrix/bitrix-admin-nginx1792758345542945599461954577338548977721829405833
         php:
           repository:
             name: >-
-              cr.yandex/yc-marketplace/yandex-cloud/bitrix-env/bitrix/bitrix-admin-php1789566872190363361228058870643905000661686010862
+              cr.yandex/yc-marketplace/yandex-cloud/bitrix-env/bitrix/bitrix-admin-php1792758345542945599461954577338548977721829405833
       helmChart:
         name: cr.yandex/yc-marketplace/yandex-cloud/bitrix-env/chart/bitrix-env
-        tag: 1.0.7
+        tag: 1.0.8
     yc_cert-manager-webhook-yandex:
       helmChart:
         name: >-
@@ -525,11 +525,11 @@ default:
     yc_gwin:
       helmChart:
         name: cr.yandex/yc-marketplace/yandex-cloud/gwin/charts/gwin-chart
-        tag: v1.11.0
+        tag: v1.14.0
     yc_istio:
       helmChart:
-        name: cr.yandex/yc-marketplace/yandex-cloud/istio/istio
-        tag: 1.21.2-1
+        name: cr.yandex/yc-marketplace/yandex-cloud/istio/charts/istio
+        tag: 1.31.4-3
     yc_keda:
       helmChart:
         name: cr.yandex/yc-marketplace/yandex-cloud/keda/charts/keda
@@ -541,8 +541,8 @@ default:
         tag: 1.0.1
     yc_kyverno:
       helmChart:
-        name: cr.yandex/yc-marketplace/yandex-cloud/kyverno/charts/kyverno
-        tag: 3.8.2
+        name: cr.yandex/crp30hc0058iod41r1pv/yandex-cloud/kyverno/charts/kyverno
+        tag: 3.9.2
     yc_loki:
       helmChart:
         name: cr.yandex/yc-marketplace/yandex-cloud/grafana/loki/chart/loki
@@ -664,78 +664,6 @@ default:
       subnet-29: dn2tkuvap6istmk4dz5a
       subnet-31: dn2gf7ncn54qfzez6xhp
     server:
-      bf25-i201-h:
-        1-day: dn2b2g5qopu74rjflyan
-        1-month: dn2gzvgszwupi2ksy4yz
-        12-month: dn2475ofo3x5kvfmhy6a
-        3-month: dn2ty2kygkjscmkj6mbb
-        6-month: dn2j65mpdqb6wej5c5xi
-      bf25-i202-s:
-        1-day: dn2aus4mxp7yuknydhpg
-        1-month: dn27zieq5yc5p2l4qs75
-        12-month: dn2j6htm2lyoz456lj62
-        3-month: dn2kdlvs55vyryxmd2pc
-        6-month: dn2kqcaiurudgqhxbjup
-      bf25-i204-s:
-        1-day: dn225qqwdy2tlp5fwlpi
-        1-month: dn2n2pqs5xxm2ehhxtwx
-        12-month: dn2hzvar7dlq6cdxx6oc
-        3-month: dn2qkhn3ui2ncbjhwclj
-        6-month: dn2366igvzrb7fkgaxgn
-      bf25-i205-s:
-        1-day: dn2zkldyv4ona3effti4
-        1-month: dn2rqmzd3hrtk4sjltcj
-        12-month: dn25hwpkrssemaq7vhw5
-        3-month: dn24i3flk7h7us7ereho
-        6-month: dn2zadeby6pmzuwge6cf
-      bf261-i203:
-        1-day: dn26a35wnvxwa5sgmu7t
-        1-month: dn2byn2wdoaxyjww5gdc
-        12-month: dn2hdvjj3vzgxfqb3ufr
-        3-month: dn2rhz4o25an5dfbsuh3
-        6-month: dn2tqk4xny5nne2zudct
-      bf261-i206:
-        1-day: dn26jtblnavigreh6b66
-        1-month: dn2fvnfjytafpwgch77a
-        12-month: dn2ljuma6jkt2ljhmml2
-        3-month: dn2i3aosxrrlbr6o7fit
-        6-month: dn27gbr3i2s354nf6pjc
-      bf261-i208:
-        1-day: dn2ccunv5arpgsgpyhzh
-        1-month: dn2tlnntuwqj3ajlu36f
-        12-month: dn26woblcyic2w2jkxls
-        3-month: dn2r5og6a3rktscvyt3u
-        6-month: dn2wd4haaztuyp23ddvf
-      bf261-i209:
-        1-day: dn2o5zr2wju3h4igd7pr
-        1-month: dn2wpntyyyjp74snjwto
-        12-month: dn22225727nosasxpx7x
-        3-month: dn2mdisqxt7ovcghhqxf
-        6-month: dn2w4l2apfrkoziy3q5y
-      bf261-i215:
-        1-day: dn2f7gymv2zkuqdkw5zd
-        1-month: dn2buics75hq2s2kpgqp
-        12-month: dn2stcjgbglx5sltdmt5
-        3-month: dn2cqmk6cjzipg3q4yrp
-        6-month: dn2hgvcfcpmhnbnt47gq
-      bf261-i216:
-        1-day: dn2azxgn2mxg54yg5nez
-        1-month: dn2cz5wqhjypentqpoiw
-        12-month: dn2tvmid7ri7e6mzrdwj
-        3-month: dn2bkjhmcb7m5dwkb775
-        6-month: dn2hibmi2r6x7sclto7b
-      bf261-i302:
-        1-day: dn2enmbd76owfw7smwra
-        1-month: dn2lskpe3xu5d7jadhj7
-        12-month: dn2y2e3cozywf6367wsw
-        3-month: dn2s7lb3kkq4ev3bgjlp
-        6-month: dn24qijoyjjcduohp7f6
-      bf261-i502:
-        1-day: dn26bqijeboutklaqbzn
-        1-month: dn2uuzaajwzdmsh4kluk
-        12-month: dn2ajehb5v5zgudjtf7n
-        3-month: dn2cym764mbfzb5ocdyi
-        6-month: dn2ddsgk7wsbw7d2zuol
       bms-publicannounce-pi-prefix-any:
         1-month: dn2waf73ew5izjrkgflw
       ha-i502-n-25g-gxl4-p1:
@@ -1705,6 +1633,9 @@ default:
           v1|number: 25000
           v1|string: "25\_000\_₸"
   sku|KZT|sws:
+    antiddos_network:
+      protected_bandwidth|number: 4250
+      protected_bandwidth|string: "4\_250\_₸"
     proxy-server:
       v1|number: 12.2
       v1|string: "12,2\_₸"
@@ -1721,6 +1652,13 @@ default:
         100|number: 768.6
         100|string: "768,6\_₸"
         1000|number: 274.5
+    solidwall:
+      t1:
+        applications|number: 22500
+        applications|string: "22\_500\_₸"
+        rps:
+          300|number: 2135
+          300|string: "2\_135\_₸"
     waf:
       requests:
         v1|pricingRate:
@@ -2218,6 +2156,9 @@ default:
           v1|number: 5000
           v1|string: "5\_000\_₽"
   sku|RUB|sws:
+    antiddos_network:
+      protected_bandwidth|number: 850
+      protected_bandwidth|string: "850\_₽"
     proxy-server:
       v1|number: 2.44
       v1|string: "2,44\_₽"
@@ -2234,6 +2175,13 @@ default:
         100|number: 153.72
         100|string: "153,72\_₽"
         1000|number: 54.9
+    solidwall:
+      t1:
+        applications|number: 4500
+        applications|string: "4\_500\_₽"
+        rps:
+          300|number: 427
+          300|string: "427\_₽"
     waf:
       requests:
         v1|pricingRate:
@@ -4717,6 +4665,7 @@ default:
         label_episode-hidden: Скрывать элементы управления в плеере
         label_episode-mute: По умолчанию воспроизводить без звука
         label_episode-type: Тип эпизода
+        label_episode-type-broadcast: Эфир с записью
         label_episode-type-live: Прямой эфир
         label_player-template: Шаблон плеера
         label_rewind-buffer: Буфер перемотки (сек.)

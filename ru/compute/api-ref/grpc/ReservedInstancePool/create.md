@@ -46,6 +46,19 @@ Method starts an asynchronous operation that can be cancelled while it is in pro
     }
     // end of the list of possible fields
   },
+  "placement_policy": {
+    "placement_group_id": "string",
+    "placement_group_partition": "int64",
+    "host_affinity_rules": [
+      {
+        "key": "string",
+        "op": "Operator",
+        "values": [
+          "string"
+        ]
+      }
+    ]
+  },
   "network_settings": {
     "type": "Type"
   },
@@ -101,6 +114,11 @@ GPU settings. ||
 || boot_disk_spec | **[BootDiskSpec](#yandex.cloud.compute.v1.BootDiskSpec)**
 
 Spec is used to determine which License IDs should be allowed for instances created in the pool. ||
+|| placement_policy | **[PlacementPolicy](#yandex.cloud.compute.v1.PlacementPolicy)**
+
+Placement policy configuration.
+Placement policies have limitations when used with pools.
+For details, see [Reserved Instance Pools](/docs/compute/concepts/reserved-pools). ||
 || network_settings | **[NetworkSettings](#yandex.cloud.compute.v1.NetworkSettings)**
 
 Network settings. ||
@@ -196,6 +214,41 @@ Only one field must by specified. ||
 
 License IDs that indicate which licenses are attached to resource.
 License IDs are used to calculate additional charges for the use of the virtual machine. ||
+|#
+
+## PlacementPolicy {#yandex.cloud.compute.v1.PlacementPolicy}
+
+#|
+||Field | Description ||
+|| placement_group_id | **string**
+
+Placement group ID. ||
+|| placement_group_partition | **int64**
+
+Placement group partition ||
+|| host_affinity_rules[] | **[HostAffinityRule](#yandex.cloud.compute.v1.PlacementPolicy.HostAffinityRule)**
+
+List of affinity rules. Scheduler will attempt to allocate instances according to order of rules. ||
+|#
+
+## HostAffinityRule {#yandex.cloud.compute.v1.PlacementPolicy.HostAffinityRule}
+
+Affinity definition
+
+#|
+||Field | Description ||
+|| key | **string**
+
+Affinity label or one of reserved values - 'yc.hostId', 'yc.hostGroupId' ||
+|| op | enum **Operator**
+
+Include or exclude action
+
+- `IN`: Include action
+- `NOT_IN`: Exclude action ||
+|| values[] | **string**
+
+Affinity value or host ID or host group ID ||
 |#
 
 ## NetworkSettings {#yandex.cloud.compute.v1.NetworkSettings}

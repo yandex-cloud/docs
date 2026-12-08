@@ -56,7 +56,8 @@ Required field. The ID of the Helm release to retrieve. ||
   "productName": "string",
   "productVersion": "string",
   "status": "string",
-  "createdAt": "string"
+  "createdAt": "string",
+  "federationId": "string"
 }
 ```
 
@@ -108,4 +109,7 @@ String in [RFC3339](https://www.ietf.org/rfc/rfc3339.txt) text format. The range
 To work with values in this field, use the APIs described in the
 [Protocol Buffers reference](https://developers.google.com/protocol-buffers/docs/reference/overview).
 In some languages, built-in datetime utilities do not support nanosecond precision (9 digits). ||
+|| federationId | **string**
+
+Workload identity federation ID recorded for the installation. Empty if no ID is recorded. ||
 |#

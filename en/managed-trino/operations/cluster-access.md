@@ -38,11 +38,11 @@ This way, you can granularly assign different roles for specific clusters to dif
 
 - REST API {#api}
 
-  1. [Get an IAM token for API authentication](../api-ref/authentication.md) and place it in an environment variable:
+  1. [Get an IAM token for API authentication](../api-ref/authentication.md) and put it into an environment variable:
 
       {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
 
-  1. Call the [Cluster.ListAccessBindings](../api-ref/Cluster/listAccessBindings.md) method, e.g., via the following {{ api-examples.rest.tool }} request:
+  1. Call the [listAccessBindings](../api-ref/Cluster/listAccessBindings.md) REST API method for the [Cluster](../api-ref/Cluster/index.md) resource, e.g., via the following {{ api-examples.rest.tool }} request:
 
       ```bash
       curl \
@@ -56,12 +56,12 @@ This way, you can granularly assign different roles for specific clusters to dif
 
 - gRPC API {#grpc-api}
 
-  1. [Get an IAM token for API authentication](../api-ref/authentication.md) and place it in an environment variable:
+  1. [Get an IAM token for API authentication](../api-ref/authentication.md) and put it into an environment variable:
 
       {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
 
   1. {% include [grpc-api-setup-repo](../../_includes/mdb/grpc-api-setup-repo.md) %}
-  1. Call the [ClusterService.ListAccessBindings](../api-ref/grpc/Cluster/listAccessBindings.md) method, e.g., via the following {{ api-examples.grpc.tool }} request:
+  1. Call the [ClusterService/ListAccessBindings](../api-ref/grpc/Cluster/listAccessBindings.md) gRPC API method, e.g., via the following {{ api-examples.grpc.tool }} request:
 
       ```bash
       grpcurl \
@@ -109,7 +109,7 @@ This way, you can granularly assign different roles for specific clusters to dif
       Where:
 
       * `--role`: [Role](../security.md#roles-list), e.g., `managed-trino.editor`.
-      * `--subject`: [Subject](../../iam/concepts/access-control/index.md#subject) getting the role.
+      * `--subject`: Designation of the [subject](../../iam/concepts/access-control/index.md#subject) to assign the role to.
 
           Here is an example:
 
@@ -135,7 +135,7 @@ This way, you can granularly assign different roles for specific clusters to dif
 
       {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
 
-  1. Call the [Cluster.UpdateAccessBindings](../api-ref/Cluster/updateAccessBindings.md) method, e.g., via the following {{ api-examples.rest.tool }} request:
+  1. Call the [updateAccessBindings](../api-ref/Cluster/updateAccessBindings.md) REST API method for the [Cluster](../api-ref/Cluster/index.md) resource, e.g., via the following {{ api-examples.rest.tool }} request:
 
       ```bash
       curl \
@@ -175,12 +175,12 @@ This way, you can granularly assign different roles for specific clusters to dif
 
 - gRPC API {#grpc-api}
 
-  1. [Get an IAM token for API authentication](../api-ref/authentication.md) and place it in an environment variable:
+  1. [Get an IAM token for API authentication](../api-ref/authentication.md) and put it into an environment variable:
 
      {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
 
   1. {% include [grpc-api-setup-repo](../../_includes/mdb/grpc-api-setup-repo.md) %}
-  1. Call the [ClusterService.UpdateAccessBindings](../api-ref/grpc/Cluster/updateAccessBindings.md) method, e.g., via the following {{ api-examples.grpc.tool }} request:
+  1. Call the [ClusterService/UpdateAccessBindings](../api-ref/grpc/Cluster/updateAccessBindings.md) gRPC API method, e.g., via the following {{ api-examples.grpc.tool }} request:
 
       ```bash
       grpcurl \
@@ -264,7 +264,7 @@ This way, you can granularly assign different roles for specific clusters to dif
       Where `--access-binding` assigns a role to a subject. You can assign multiple roles at once by describing each of them in a separate `--access-binding` parameter.
 
       * `role`: [Role](../security.md#roles-list), e.g., `managed-trino.editor`.
-      * `subject`: [Subject](../../iam/concepts/access-control/index.md#subject) getting the role.
+      * `subject`: Designation of the [subject](../../iam/concepts/access-control/index.md#subject) to assign the role to.
 
           Here is an example:
 
@@ -286,11 +286,11 @@ This way, you can granularly assign different roles for specific clusters to dif
 
   {% endnote %}
 
-  1. [Get an IAM token for API authentication](../api-ref/authentication.md) and place it in an environment variable:
+  1. [Get an IAM token for API authentication](../api-ref/authentication.md) and put it into an environment variable:
 
       {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
 
-  1. Call the [Cluster.SetAccessBindings](../api-ref/Cluster/setAccessBindings.md) method, e.g., via the following {{ api-examples.rest.tool }} request:
+  1. Call the [setAccessBindings](../api-ref/Cluster/setAccessBindings.md) REST API method for the [Cluster](../api-ref/Cluster/index.md) resource, e.g., via the following {{ api-examples.rest.tool }} request:
 
       ```bash
       curl \
@@ -348,12 +348,12 @@ This way, you can granularly assign different roles for specific clusters to dif
 
   {% endnote %}
 
-  1. [Get an IAM token for API authentication](../api-ref/authentication.md) and place it in an environment variable:
+  1. [Get an IAM token for API authentication](../api-ref/authentication.md) and put it into an environment variable:
 
      {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
 
   1. {% include [grpc-api-setup-repo](../../_includes/mdb/grpc-api-setup-repo.md) %}
-  1. Call the [ClusterService.SetAccessBindings](../api-ref/grpc/Cluster/setAccessBindings.md) method, e.g., via the following {{ api-examples.grpc.tool }} request:
+  1. Call the [ClusterService/SetAccessBindings](../api-ref/grpc/Cluster/setAccessBindings.md) gRPC API method, e.g., via the following {{ api-examples.grpc.tool }} request:
 
       ```bash
       grpcurl \
@@ -458,11 +458,11 @@ This way, you can granularly assign different roles for specific clusters to dif
 
 - REST API {#api}
 
-  1. [Get an IAM token for API authentication](../api-ref/authentication.md) and place it in an environment variable:
+  1. [Get an IAM token for API authentication](../api-ref/authentication.md) and put it into an environment variable:
 
       {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
 
-  1. Call the [Cluster.UpdateAccessBindings](../api-ref/Cluster/updateAccessBindings.md) method, e.g., via the following {{ api-examples.rest.tool }} request:
+  1. Call the [updateAccessBindings](../api-ref/Cluster/updateAccessBindings.md) REST API method for the [Cluster](../api-ref/Cluster/index.md) resource, e.g., via the following {{ api-examples.rest.tool }} request:
 
       ```bash
       curl \
@@ -502,12 +502,12 @@ This way, you can granularly assign different roles for specific clusters to dif
 
 - gRPC API {#grpc-api}
 
-  1. [Get an IAM token for API authentication](../api-ref/authentication.md) and place it in an environment variable:
+  1. [Get an IAM token for API authentication](../api-ref/authentication.md) and put it into an environment variable:
 
      {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
 
   1. {% include [grpc-api-setup-repo](../../_includes/mdb/grpc-api-setup-repo.md) %}
-  1. Call the [ClusterService.UpdateAccessBindings](../api-ref/grpc/Cluster/updateAccessBindings.md) method, e.g., via the following {{ api-examples.grpc.tool }} request:
+  1. Call the [ClusterService/UpdateAccessBindings](../api-ref/grpc/Cluster/updateAccessBindings.md) gRPC API method, e.g., via the following {{ api-examples.grpc.tool }} request:
 
       ```bash
       grpcurl \
@@ -585,7 +585,7 @@ For a service account to be able to view the info of all {{ mtr-name }} clusters
 
 - REST API {#api}
 
-  1. [Get an IAM token for API authentication](../api-ref/authentication.md) and place it in an environment variable:
+  1. [Get an IAM token for API authentication](../api-ref/authentication.md) and put it into an environment variable:
 
       {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
 
@@ -615,7 +615,7 @@ For a service account to be able to view the info of all {{ mtr-name }} clusters
 
       `access_binding_deltas.subject.id`: ID of the service account the role is assigned to.
 
-  1. Call the [Cluster.UpdateAccessBindings](../api-ref/Cluster/updateAccessBindings.md) method, e.g., via the following {{ api-examples.rest.tool }} request:
+  1. Call the [updateAccessBindings](../api-ref/Cluster/updateAccessBindings.md) REST API method for the [Cluster](../api-ref/Cluster/index.md) resource, e.g., via the following {{ api-examples.rest.tool }} request:
 
       ```bash
       curl \
@@ -663,7 +663,7 @@ For a service account to be able to view the info of all {{ mtr-name }} clusters
 
 - gRPC API {#grpc-api}
 
-  1. [Get an IAM token for API authentication](../api-ref/authentication.md) and place it in an environment variable:
+  1. [Get an IAM token for API authentication](../api-ref/authentication.md) and put it into an environment variable:
 
      {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
 

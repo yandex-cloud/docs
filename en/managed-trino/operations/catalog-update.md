@@ -42,10 +42,11 @@ alternate:
 
         ```bash
         {{ yc-mdb-tr }} catalog update <connector_type> <{{ TR }}_catalog_name> \
+            --cluster-id <cluster_ID> \
             --new-name <new_{{ TR }}_catalog_name>
         ```
 
-        You can get the {{ TR }} catalog name together with the [list of {{ TR }} catalogs in the cluster](catalog-list.md#list-catalogs).
+        You can get the cluster ID with the [list of clusters](cluster-list.md#list-clusters), and the catalog name, with the [list of {{ TR }} catalogs in the cluster](catalog-list.md#list-catalogs).
 
         In the command, you can also provide the settings for your {{ TR }} catalog depending on the connector type. [Learn more about settings for various connector types](catalog-create.md#catalog-settings).
 
@@ -82,7 +83,7 @@ alternate:
 
         {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
 
-    1. Use the [Catalog.Update](../api-ref/Catalog/update.md) method and send the following request, e.g., via {{ api-examples.rest.tool }}:
+    1. Call the [update](../api-ref/Catalog/update.md) REST API method for the [Catalog](../api-ref/Catalog/index.md) resource, e.g., via the following {{ api-examples.rest.tool }} request:
 
         {% include [note-updatemask](../../_includes/note-api-updatemask.md) %}
 
@@ -121,7 +122,7 @@ alternate:
 
     1. {% include [grpc-api-setup-repo](../../_includes/mdb/grpc-api-setup-repo.md) %}
 
-    1. Call the [CatalogService.Update](../api-ref/grpc/Catalog/update.md) method, e.g., via the following {{ api-examples.grpc.tool }} request:
+    1. Call the [CatalogService/Update](../api-ref/grpc/Catalog/update.md) gRPC API method, e.g., via the following {{ api-examples.grpc.tool }} request:
 
         {% include [note-grpc-updatemask](../../_includes/note-grpc-api-updatemask.md) %}
 

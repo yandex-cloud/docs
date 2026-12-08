@@ -99,6 +99,10 @@ Terraform распространяется под лицензией [Business S
             type = string
           }
           
+          variable "zone" {
+            type = string
+          }
+          
           variable "ssh_key_path" {
             type = string
           }
@@ -118,11 +122,10 @@ Terraform распространяется под лицензией [Business S
             sa_trail_name  = "kuma-trail-sa"
             sym_key_name   = "kuma-key"
             trail_name     = "kuma-trail"
-            zone           = "ru-central1-b"
             network_name   = "kuma-network"
-            subnet_name    = "kuma-network-ru-central1-b"
+            subnet_name    = "kuma-subnet"
             vm_name        = "kuma-server"
-            image_id       = "fd8ulbhv5dpakf3io1mf"
+            image_id       = "fd8ulbhv5dpakf3io1mf" # Идентификатор конкретной сборки публичного образа Ubuntu 22.04 LTS
           }
           
           # Создание сервисных аккаунтов
@@ -164,7 +167,7 @@ Terraform распространяется под лицензией [Business S
           
           resource "yandex_resourcemanager_folder_iam_member" "sa-bucket-storage-viewer" {
             folder_id   = "${var.folder_id}"
-            role        = "storage.admin"
+            role        = "storage.viewer"
             member      = "serviceAccount:${yandex_iam_service_account.sa-bucket.id}"
           }
           
@@ -176,7 +179,7 @@ Terraform распространяется под лицензией [Business S
           
           resource "yandex_resourcemanager_folder_iam_member" "sa-trail-at-viewer" {
             folder_id   = "${var.folder_id}"
-            role        = "audit-trails.admin"
+            role        = "audit-trails.viewer"
             member      = "serviceAccount:${yandex_iam_service_account.sa-trail.id}"
           }
           
@@ -237,9 +240,9 @@ Terraform распространяется под лицензией [Business S
             name = local.network_name
           }
           
-          resource "yandex_vpc_subnet" "kuma-network-subnet-b" {
+          resource "yandex_vpc_subnet" "kuma-subnet" {
             name           = local.subnet_name
-            zone           = local.zone
+            zone           = var.zone
             v4_cidr_blocks = ["10.1.0.0/24"]
             network_id     = yandex_vpc_network.kuma-network.id
           }
@@ -249,7 +252,7 @@ Terraform распространяется под лицензией [Business S
           resource "yandex_compute_disk" "boot-disk" {
             name     = "bootvmdisk"
             type     = "network-hdd"
-            zone     = local.zone
+            zone     = var.zone
             size     = "20"
             image_id = local.image_id
           }
@@ -257,7 +260,7 @@ Terraform распространяется под лицензией [Business S
           resource "yandex_compute_instance" "kuma-vm" {
             name               = local.vm_name
             platform_id        = "standard-v3"
-            zone               = local.zone
+            zone               = var.zone
           
             resources {
               cores         = 2
@@ -270,7 +273,7 @@ Terraform распространяется под лицензией [Business S
             }
           
             network_interface {
-              subnet_id          = yandex_vpc_subnet.kuma-network-subnet-b.id
+              subnet_id          = yandex_vpc_subnet.kuma-subnet.id
               nat                = true
             }
           
@@ -292,6 +295,7 @@ Terraform распространяется под лицензией [Business S
           ssh_key_path       = "<путь_к_публичному_SSH-ключу>"
           bucket_name        = "<имя_бакета>"
           object_prefix      = "<префикс>"
+          zone               = "<зона_доступности>"
           ```
 
           {% endcut %}
@@ -331,7 +335,8 @@ Terraform распространяется под лицензией [Business S
         
         {% endnote %}
 
-    * `object_prefix` — [префикс](../../../storage/concepts/object.md#folder), который будет добавлен к именам объектов с аудитными логами в бакете. Например: `/`. Префикс участвует в [полном имени](../../concepts/format.md#log-file-name) файла аудитного лога. 
+    * `object_prefix` — [префикс](../../../storage/concepts/object.md#folder), который будет добавлен к именам объектов с аудитными логами в бакете. Например: `/`. Префикс участвует в [полном имени](../../concepts/format.md#log-file-name) файла аудитного лога.
+    * `zone` — [зона доступности](../../../overview/concepts/geo-scope.md), в которой будут созданы подсеть, диск и ВМ.
 
 1. Создайте ресурсы:
 
@@ -411,7 +416,7 @@ Terraform распространяется под лицензией [Business S
 
     ```bash
     sudo apt install s3fs
-    ````
+    ```
 
 1. Создайте директорию, которая будет служить точкой монтирования для бакета, и выдайте пользователю `kuma` права на эту директорию:
 

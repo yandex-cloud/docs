@@ -19,10 +19,10 @@ Updates and fixes within a version are installed automatically during [maintenan
 
 - Management console {#console}
 
-    1. In the [management console]({{ link-console-main }}), select a folder.
+    1. In the [management console]({{ link-console-main }}), select the folder.
     1. [Navigate]({{ link-console-main }}/link/managed-trino) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-trino }}**.
     1. Select a cluster and click **{{ ui-key.yacloud.mdb.clusters.button_action-edit }}** on the top panel. This will open the cluster editing page.
-      
+
         You can see the list of available versions in the **{{ ui-key.yacloud.mdb.forms.base_field_version }}** field.
 
 {% endlist %}
@@ -40,7 +40,7 @@ Make sure the upgrade will not disrupt your applications:
 
 - Management console {#console}
 
-    1. In the [management console]({{ link-console-main }}), select a folder.
+    1. In the [management console]({{ link-console-main }}), select the folder.
     1. [Navigate]({{ link-console-main }}/link/managed-trino) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-trino }}**.
     1. Select a cluster and click **{{ ui-key.yacloud.mdb.clusters.button_action-edit }}** on the top panel.
     1. Under **{{ ui-key.yacloud.mdb.forms.section_base }}**, select {{ TR }}.
@@ -67,16 +67,16 @@ Make sure the upgrade will not disrupt your applications:
           --version <{{ TR }}_version>
         ```
 
-        You can get the cluster name and ID with the [list of clusters](cluster-list.md#list-clusters) in the folder.   
+        You can get the cluster name and ID with the [list of clusters](cluster-list.md#list-clusters) in the folder.
 
 - {{ TF }} {#tf}
 
     1. Open the current {{ TF }} configuration file with the infrastructure plan.
 
-        To learn how to create this file, refer to [Creating a cluster](cluster-create.md).
-        
+        Learn how to create this file in [Creating a cluster](cluster-create.md).
+
     1. Edit the `version` parameter in the cluster's description:
-      
+
         ```hcl
         resource "yandex_trino_cluster" "<cluster_name>" {
           ...
@@ -122,13 +122,13 @@ Make sure the upgrade will not disrupt your applications:
 
         * `trino.version`: {{ TR }} version.
 
-    1. Call the [Cluster.Update](../api-ref/Cluster/update.md) method, e.g., via the following {{ api-examples.rest.tool }} request:
+    1. Call the [update](../api-ref/Cluster/update.md) REST API method for the [Cluster](../api-ref/Cluster/index.md) resource, e.g., via the following {{ api-examples.rest.tool }} request:
 
         ```bash
         curl \
           --request PATCH \
           --header "Authorization: Bearer $IAM_TOKEN" \
-          --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<cluster_ID>'
+          --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<cluster_ID>' \
           --data '@body.json'
         ```
 
@@ -163,7 +163,7 @@ Make sure the upgrade will not disrupt your applications:
         Where:
 
         * `cluster_id`: Cluster ID.
-            
+
             You can get the cluster ID with the [list of clusters](cluster-list.md#list-clusters) in the folder.
 
         * `update_mask`: List of parameters to update as an array of strings (`paths[]`).
@@ -191,7 +191,7 @@ Make sure the upgrade will not disrupt your applications:
 
         * `version`: {{ TR }} version.
 
-    1. Call the [ClusterService.Update](../api-ref/grpc/Cluster/update.md) method, e.g., via the following {{ api-examples.grpc.tool }} request:
+    1. Call the [ClusterService/Update](../api-ref/grpc/Cluster/update.md) gRPC API method, e.g., via the following {{ api-examples.grpc.tool }} request:
 
         ```bash
         grpcurl \

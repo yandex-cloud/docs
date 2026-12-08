@@ -16,4 +16,5 @@ Terraform распространяется под лицензией [Business S
 | **Ресурс Terraform** | **Ресурс Yandex Cloud** |
 | --- | --- |
 | [yandex_spark_cluster](../terraform/resources/spark_cluster.md) | Кластер |
+| [yandex_spark_cluster_change_freeze](../terraform/resources/spark_cluster_change_freeze.md) | [Мораторий на обслуживание](concepts/maintenance.md#freeze-maintenances) |
 | [yandex_spark_cluster_iam_binding](../terraform/resources/spark_cluster_iam_binding.md) | [Настройка](../iam/concepts/access-control/index.md#access-bindings) прав доступа к кластеру |

@@ -27,9 +27,9 @@ For each user-schema pair, the rules apply as follows:
 You can set schema access rules when creating a {{ mtr-name }} cluster.
 
 {% note warning %}
-  
+
 Schema names specified in the rules are not validated. If a schema name contains an error, the rule will not apply correctly.
-  
+
 {% endnote %}
 
 {% list tabs group=instructions %}
@@ -140,9 +140,9 @@ Schema names specified in the rules are not validated. If a schema name contains
 - {{ TF }} {#tf}
 
   1. Create a {{ TF }} configuration file describing your [infrastructure](cluster-create.md).
-  
+
   1. Add the `yandex_trino_access_control` resource with the `schemas` rule list to the configuration file.
- 
+
      ```hcl
      resource "yandex_trino_cluster" "<cluster_name>" {
        ...
@@ -173,7 +173,7 @@ Schema names specified in the rules are not validated. If a schema name contains
              ids         = [
                yandex_trino_catalog.<catalog_1_name>.id,
                yandex_trino_catalog.<catalog_2_name>.id,
-               ... 
+               ...
                yandex_trino_catalog.<catalog_N_name>.id
              ]
              name_regexp = "<regular_expression>"
@@ -188,12 +188,12 @@ Schema names specified in the rules are not validated. If a schema name contains
          },
          # Rule 2
          {
-           ... 
+           ...
          },
          ...
          # Rule N
          {
-           ... 
+           ...
          }
        ]
        ...
@@ -231,13 +231,13 @@ Schema names specified in the rules are not validated. If a schema name contains
      {% include [groups-users-description](../../_includes/managed-trino/groups-users-description.md) %}
 
   1. Make sure the settings are correct.
-  
+
       {% include [terraform-validate](../../_includes/mdb/terraform/validate.md) %}
-  
-  1. Confirm updating the resources.
-  
+
+  1. Confirm resource changes.
+
       {% include [terraform-apply](../../_includes/mdb/terraform/apply.md) %}
- 
+
   For more information, see [this {{ TF }} provider guide]({{ tf-provider-mtr-access }}).
 
 - REST API {#api}
@@ -326,7 +326,7 @@ Schema names specified in the rules are not validated. If a schema name contains
       * Combined, `catalog` and `schema` define the schemas the rule will apply to. Each of them is optional.
 
         * `catalog`: Catalogs specified by one of the following:
-          * `names`: List of catalog names. You must create catalogs within the same [Cluster.Create](../api-ref/Cluster/create.md) call.
+          * `names`: List of catalog names. Catalogs should be created in the same [create](../api-ref/Cluster/create.md) REST API method call for the [Cluster](../api-ref/Cluster/index.md) resource.
           * `nameRegexp`: Regular expression for catalog names.
 
           Omitting the `catalog` section is equivalent to using the `.*` regular expression.
@@ -347,13 +347,13 @@ Schema names specified in the rules are not validated. If a schema name contains
 
       For available cluster parameters and their descriptions, see [this guide](cluster-create.md#create-cluster).
 
-  1. Call the [Cluster.Create](../api-ref/Cluster/create.md) method, e.g., via the following {{ api-examples.rest.tool }} request:
+  1. Call the [create](../api-ref/Cluster/create.md) REST API method for the [Cluster](../api-ref/Cluster/index.md) resource, e.g., via the following {{ api-examples.rest.tool }} request:
 
       ```bash
       curl \
           --request POST \
           --header "Authorization: Bearer $IAM_TOKEN" \
-          --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters'
+          --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters' \
           --data '@body.json'
       ```
 
@@ -447,7 +447,7 @@ Schema names specified in the rules are not validated. If a schema name contains
       * Combined, `catalog` and `schema` define the schemas the rule will apply to. Each of them is optional.
 
         * `catalog`: Catalogs specified by one of the following:
-          * `names`: List of catalog names. You must create catalogs within the same [ClusterService/Create](../api-ref/grpc/Cluster/create.md) call.
+          * `names`: List of catalog names. Catalogs should be created in the same [ClusterService/Create](../api-ref/grpc/Cluster/create.md) gRPC API call.
           * `name_regexp`: Regular expression for catalog names.
 
           Omitting the `catalog` section is equivalent to using the `.*` regular expression.
@@ -468,7 +468,7 @@ Schema names specified in the rules are not validated. If a schema name contains
 
       For available cluster parameters and their descriptions, see [this guide](cluster-create.md#create-cluster).
 
-  1. Call the [ClusterService/Create](../api-ref/grpc/Cluster/create.md) method, e.g., via the following {{ api-examples.grpc.tool }} request:
+  1. Call the [ClusterService/Create](../api-ref/grpc/Cluster/create.md) gRPC API method, e.g., via the following {{ api-examples.grpc.tool }} request:
 
       ```bash
       grpcurl \
@@ -492,16 +492,16 @@ Schema names specified in the rules are not validated. If a schema name contains
 You can set or update schema access rules for an existing {{ mtr-name }} cluster.
 
 {% note warning %}
-  
+
 Schema names specified in the rules are not validated. If a schema name contains an error, the rule will not apply correctly.
-  
+
 {% endnote %}
 
 {% list tabs group=instructions %}
 
 - Management console {#console}
 
-  1. In the [management console]({{ link-console-main }}), select a folder.
+  1. In the [management console]({{ link-console-main }}), select the folder.
   1. [Navigate]({{ link-console-main }}/link/managed-trino) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-trino }}**.
   1. Click the cluster name.
   1. Go to **{{ ui-key.yacloud.trino.ClusterView.RBACView.label_rbac-settings_o2F64 }}** → **{{ ui-key.yacloud.trino.label_rbac-schema }}**.
@@ -613,11 +613,11 @@ Schema names specified in the rules are not validated. If a schema name contains
 - {{ TF }} {#tf}
 
   1. Open the current {{ TF }} configuration file with the infrastructure plan.
-  
-      To learn how to create this file, refer to [Creating a cluster](cluster-create.md).
-  
+
+      Learn how to create this file in [Creating a cluster](cluster-create.md).
+
   1. If you have not set any access rules yet, add the `yandex_trino_access_control` resource containing the `schemas` rule list.
- 
+
      ```hcl
      resource "yandex_trino_cluster" "<cluster_name>" {
        ...
@@ -648,7 +648,7 @@ Schema names specified in the rules are not validated. If a schema name contains
              ids         = [
                yandex_trino_catalog.<catalog_1_name>.id,
                yandex_trino_catalog.<catalog_2_name>.id,
-               ... 
+               ...
                yandex_trino_catalog.<catalog_N_name>.id
              ]
              name_regexp = "<regular_expression>"
@@ -663,12 +663,12 @@ Schema names specified in the rules are not validated. If a schema name contains
          },
          # Rule 2
          {
-           ... 
+           ...
          },
          ...
          # Rule N
          {
-           ... 
+           ...
          }
        ]
        ...
@@ -712,13 +712,13 @@ Schema names specified in the rules are not validated. If a schema name contains
      * Delete the rules you no longer need.
 
   1. Make sure the settings are correct.
-  
+
       {% include [terraform-validate](../../_includes/mdb/terraform/validate.md) %}
-  
-  1. Confirm updating the resources.
-  
+
+  1. Confirm resource changes.
+
       {% include [terraform-apply](../../_includes/mdb/terraform/apply.md) %}
- 
+
   For more information, see [this {{ TF }} provider guide]({{ tf-provider-mtr-access }}).
 
 - REST API {#api}
@@ -826,13 +826,13 @@ Schema names specified in the rules are not validated. If a schema name contains
      * Update the existing ones.
      * Delete the rules you no longer need.
 
-  1. Call the [Cluster.Update](../api-ref/Cluster/update.md) method, e.g., via the following {{ api-examples.rest.tool }} request:
+  1. Call the [update](../api-ref/Cluster/update.md) REST API method for the [Cluster](../api-ref/Cluster/index.md) resource, e.g., via the following {{ api-examples.rest.tool }} request:
 
       ```bash
       curl \
         --request PATCH \
         --header "Authorization: Bearer $IAM_TOKEN" \
-        --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<cluster_ID>'
+        --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<cluster_ID>' \
         --data '@body.json'
       ```
 
@@ -908,7 +908,7 @@ Schema names specified in the rules are not validated. If a schema name contains
       Where:
 
       * `cluster_id`: Cluster ID.
-          
+
           You can get the cluster ID with the [list of clusters](cluster-list.md#list-clusters) in the folder.
 
       * `update_mask`: List of parameters to update as an array of strings (`paths[]`).
@@ -971,7 +971,7 @@ Schema names specified in the rules are not validated. If a schema name contains
      * Update the existing ones.
      * Delete the rules you no longer need.
 
-  1. Call the [ClusterService.Update](../api-ref/grpc/Cluster/update.md) method, e.g., via the following {{ api-examples.grpc.tool }} request:
+  1. Call the [ClusterService/Update](../api-ref/grpc/Cluster/update.md) gRPC API method, e.g., via the following {{ api-examples.grpc.tool }} request:
 
       ```bash
       grpcurl \
@@ -1039,7 +1039,7 @@ Let's assume you need to specify schema owners in a {{ TR }} cluster as shown be
         groups        = ["data_engineering_group_id", "admins_group_id"]
         schema        = {
           names       = ["b2b", "b2c"]
-        }        
+        }
         catalog       = {
           name_regexp = "dwh_.*"
         }

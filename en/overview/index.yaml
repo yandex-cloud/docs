@@ -143,7 +143,7 @@ blocks:
         title: SDK
         text: Development tools for interfacing with cloud infrastructure
         urlTitle: SDK
-        url: sdk/overview/
+        url: sdk/overview
         border: shadow
         controlPosition: content
         animated: false

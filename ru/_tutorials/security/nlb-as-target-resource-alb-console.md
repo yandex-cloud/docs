@@ -11,6 +11,19 @@
 1. [Проверьте работу L7-балансировщика](#test).
 1. [Мигрируйте пользовательскую нагрузку с внешнего сетевого балансировщика на L7-балансировщик](#migration-nlb-to-alb).
 
+Если созданные ресурсы вам больше не нужны, [удалите их](#clear-out).
+
+
+## Необходимые платные ресурсы {#paid-resources}
+
+* Публичные DNS-запросы и зоны DNS ([тарифы {{ dns-full-name }}](../../dns/pricing.md)).
+* Мастер {{ managed-k8s-name }} ([тарифы {{ managed-k8s-name }}](../../managed-kubernetes/pricing.md)).
+* Узлы кластера {{ managed-k8s-name }}: использование вычислительных ресурсов и хранилища ([тарифы {{ compute-full-name }}](../../compute/pricing.md)).
+* Внутренний сетевой балансировщик нагрузки и каждый активный L7-балансировщик: использование вычислительных ресурсов ([тарифы {{ network-load-balancer-full-name }}](../../network-load-balancer/pricing.md) и [тарифы {{ alb-full-name }}](../../application-load-balancer/pricing.md)).
+* Публичные IP-адреса ([тарифы {{ vpc-full-name }}](../../vpc/pricing.md#prices-public-ip)).
+* Сервис {{ sws-name }}: количество запросов к сервису ([тарифы {{ sws-name }}](../../smartwebsecurity/pricing.md)).
+
+
 ## Рекомендации по миграции сервисов {#recommendations}
 
 {% include [recommendations](../_tutorials_includes/migration-from-nlb-to-alb/recommendations.md) %}
@@ -182,3 +195,18 @@
 ### Не сохранять публичный IP-адрес для вашего сервиса {#not-save-public-ip}
 
 {% include [nlb-alb-not-save-public-ip](../_tutorials_includes/migration-from-nlb-to-alb/nlb-alb-not-save-public-ip.md) %}
+
+## Как удалить созданные ресурсы {#clear-out}
+
+Чтобы перестать платить за созданные ресурсы:
+
+1. [Удалите](../../application-load-balancer/operations/application-load-balancer-delete.md) L7-балансировщик.
+1. [Удалите](../../application-load-balancer/operations/http-router-delete.md) HTTP-роутер.
+1. [Удалите](../../application-load-balancer/operations/backend-group-delete.md) группу бэкендов.
+1. [Удалите](../../application-load-balancer/operations/target-group-delete.md) целевую группу L7-балансировщика.
+1. Если профиль безопасности {{ sws-name }} больше не используется, [удалите](../../smartwebsecurity/operations/profile-delete.md) его.
+1. {% include [delete-internal-nlb](../_tutorials_includes/migration-from-nlb-to-alb/delete-internal-nlb.md) %}
+
+1. Если для L7-балансировщика вы зарезервировали отдельный статический IP-адрес, [удалите](../../vpc/operations/address-delete.md) его.
+1. [Удалите](../../vpc/operations/security-group-delete.md) группу безопасности L7-балансировщика.
+1. [Удалите](../../vpc/operations/subnet-delete.md) созданные для L7-балансировщика подсети.

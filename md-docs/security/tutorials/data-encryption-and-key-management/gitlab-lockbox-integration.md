@@ -42,7 +42,7 @@
 
     Чтобы зарегистрировать GitLab Runner, получите токен раннера: в проекте GitLab перейдите в раздел **Settings** → **CI/CD** → **Runners** и нажмите кнопку **New project runner**. Подробнее читайте в [инструкции по установке GitLab Runner](../../../managed-gitlab/tutorials/install-gitlab-runner.md).
 
-    В настройках GitLab Runner укажите, что он доступен только для [защищенных веток](https://docs.gitlab.com/ee/user/project/protected_branches.html) и конкретных проектов (опции **Protected** и **Lock to current projects**). Если не указать эти настройки, CI-скрипты с паролями можно будет запустить в проектах, которые не отслеживают сотрудники информационной безопасности. В результате пароли могут быть скомпрометированы.
+    В настройках GitLab Runner укажите, что он доступен только для [защищенных веток](https://docs.gitlab.com/user/project/repository/branches/protected/) и конкретных проектов (опции **Protected** и **Lock to current projects**). Если не указать эти настройки, CI-скрипты с паролями можно будет запустить в проектах, которые не отслеживают сотрудники информационной безопасности. В результате пароли могут быть скомпрометированы.
 
     {% cut "Как настроить GitLab Runner" %}
 
@@ -62,7 +62,7 @@
 
 ## Настройте сценарий CI {#ci}
 
-1. Создайте ветку для сценария CI. [Включите для нее защиту](https://docs.gitlab.com/ee/user/project/protected_branches.html#for-one-project) на уровне проекта.
+1. Создайте ветку для сценария CI. [Включите для нее защиту](https://docs.gitlab.com/user/project/repository/branches/protected/#protect-a-branch) на уровне проекта.
 1. Переключитесь локально на созданную ветку.
 1. В корне репозитория создайте файл `.gitlab-ci.yml` и вставьте в него CI-скрипт, который извлекает значение секрета Yandex Lockbox в переменную окружения:
 

@@ -59,8 +59,8 @@ Istio обеспечивает:
 1. Для установки [Helm-чарта](https://helm.sh/docs/topics/charts/) с Istio выполните команду:
 
    ```bash
-   helm pull oci://cr.yandex/yc-marketplace/yandex-cloud/istio/istio \
-     --version 1.21.2-1 \
+   helm pull oci://cr.yandex/yc-marketplace/yandex-cloud/istio/charts/istio \
+     --version 1.31.4-3 \
      --untar && \
    helm install \
      --namespace <пространство_имен> \

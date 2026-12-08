@@ -599,7 +599,7 @@ alternate:
 
 ## Настроить окно обслуживания {#set-maintenance-window}
 
-По умолчанию техническое обслуживание может выполняться в произвольное время. Чтобы задать конкретное окно, укажите день недели и интервал времени, в которые обслуживание должно выполняться. Например, в период наименьшей нагрузки на кластер.
+По умолчанию [техническое обслуживание](../concepts/maintenance.md) может быть запланировано на любое время. В консоли управления можно настроить несколько окон обслуживания в течение недели с разной продолжительностью и допустимой временной недоступностью кластера.
 
 {% list tabs group=instructions %}
 
@@ -609,9 +609,11 @@ alternate:
     1. [Перейдите]({{ link-console-main }}/link/managed-kafka) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_kafka }}**.
     1. Нажмите на имя нужного кластера и выберите вкладку **{{ ui-key.yacloud.mdb.maintenance.title_maintenance }}**.
     1. Нажмите кнопку ![image](../../_assets/console-icons/calendar.svg) **{{ ui-key.yacloud.mdb.maintenance.action_maintenance-window-setup }}**.
-    1. В открывшемся окне:
-        * Чтобы разрешить обслуживание в произвольное время, выберите пункт **{{ ui-key.yacloud.mdb.forms.value_maintenance-type-anytime }}** (по умолчанию).
-        * Чтобы задать конкретное окно обслуживания, выберите пункт **{{ ui-key.yacloud.mdb.forms.value_maintenance-type-weekly }}** и укажите день недели и интервал времени по UTC.
+    1. В открывшемся окне настройте время обслуживания:
+
+        {% include [maintenance-windows](../../_includes/mdb/console/maintenance-windows.md) %}
+
+    1. Нажмите **{{ ui-key.yacloud.common.save }}**.
 
 - CLI {#cli}
 
@@ -748,7 +750,7 @@ alternate:
 
         Где:
 
-        * `update_mask` — перечень изменяемых параметров в виде массива строк `paths[]`. 
+        * `update_mask` — перечень изменяемых параметров в виде массива строк `paths[]`.
 
             В данном случае передается только один параметр.
 
@@ -767,3 +769,693 @@ alternate:
     1. Убедитесь, что запрос был выполнен успешно, изучив [ответ сервера](../api-ref/grpc/Cluster/update.md#yandex.cloud.operation.Operation).
 
 {% endlist %}
+
+## Настроить мораторий на обслуживание {#manage-maintenance-freeze}
+
+Для кластера {{ mkf-name }} можно настроить [мораторий на обслуживание](../concepts/maintenance.md#freeze-maintenances). Мораторий учитывается при планировании новых обслуживаний и не изменяет уже запланированные задания.
+
+Доступны следующие действия:
+
+* [Создать мораторий](#create-maintenance-freeze).
+* [Отменить мораторий](#cancel-maintenance-freeze).
+* [Досрочно завершить мораторий](#finish-maintenance-freeze).
+* [Получить список мораториев в кластере](#list-maintenance-freezes).
+* [Получить информацию о моратории](#get-maintenance-freeze).
+* [Получить информацию о лимитах моратория для кластера](#get-maintenance-freeze-limits).
+
+### Создать мораторий {#create-maintenance-freeze}
+
+{% list tabs group=instructions %}
+
+- Консоль управления {#console}
+
+    1. В [консоли управления]({{ link-console-main }}) выберите каталог.
+
+    1. [Перейдите]({{ link-console-main }}/link/managed-kafka) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_kafka }}**.
+
+    1. Нажмите на имя нужного кластера и перейдите в раздел **{{ ui-key.yacloud.mdb.maintenance.title_maintenance }}**.
+
+    1. Выберите вкладку **Моратории на обслуживание**.
+
+    1. Нажмите **Настроить период**.
+
+    1. В поле **Период (UTC)** задайте даты и время начала и окончания моратория по UTC.
+
+    1. Укажите причину моратория.
+
+    1. Чтобы задать несколько мораториев, нажмите **Добавить период** и заполните параметры каждого периода. Учитывайте [ограничения](*freeze-limits) на продолжительность мораториев и интервалы между ними.
+
+    1. Проверьте доступную продолжительность мораториев в блоке **Лимиты использования** и нажмите **Сохранить**.
+
+- CLI {#cli}
+
+    {% include [cli-install](../../_includes/cli-install.md) %}
+
+    {% include [default-catalogue](../../_includes/default-catalogue.md) %}
+
+    1. Посмотрите описание команды CLI:
+
+        ```bash
+        {{ yc-mdb-kf }} maintenance change-freeze create --help
+        ```
+
+    1. Выполните команду:
+
+        ```bash
+        {{ yc-mdb-kf }} maintenance change-freeze create <идентификатор_кластера> \
+          --start-at "<время_начала>" \
+          --end-at "<время_окончания>" \
+          --reason "<причина_моратория>"
+        ```
+
+    Идентификатор кластера можно получить со [списком кластеров](cluster-list.md#list-clusters) в каталоге.
+
+    Параметры `--start-at` и `--end-at` обязательны. Укажите время в формате [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt), например `2027-01-01T00:00:00Z`. Параметр `--reason` необязателен, максимальная длина причины — 256 символов.
+
+
+- {{ TF }} {#tf}
+
+    1. Откройте актуальный конфигурационный файл {{ TF }} с планом инфраструктуры. Инструкция по созданию файла приведена в разделе [Создание кластера](cluster-create.md).
+
+    1. Добавьте отдельный ресурс `yandex_mdb_kafka_cluster_change_freeze`:
+
+        ```hcl
+        resource "yandex_mdb_kafka_cluster_change_freeze" "maintenance_freeze" {
+          resource_id = yandex_mdb_kafka_cluster.<локальное_имя_кластера>.id
+          start_at    = "<время_начала>"
+          end_at      = "<время_окончания>"
+          reason      = "<причина_моратория>"
+        }
+        ```
+
+        Параметры `resource_id`, `start_at` и `end_at` обязательны. Укажите время в формате [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt), например `2027-01-01T00:00:00Z`. Параметр `reason` необязателен, максимальная длина причины — 256 символов.
+
+        Подробнее о параметрах ресурса в [документации провайдера]({{ tf-provider-resources-link }}/mdb_kafka_cluster_change_freeze).
+
+    1. Проверьте корректность настроек и планируемые изменения:
+
+        {% include [terraform-validate](../../_includes/mdb/terraform/validate.md) %}
+
+    1. Примените изменения:
+
+        {% include [terraform-apply](../../_includes/mdb/terraform/apply.md) %}
+
+
+- REST API {#api}
+
+    1. [Получите IAM-токен для аутентификации в API](../api-ref/authentication.md) и поместите токен в переменную окружения:
+
+        {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
+
+    1. Создайте файл `body.json` со следующим содержимым:
+
+        ```json
+        {
+          "resourceId": "<идентификатор_кластера>",
+          "startAt": "<время_начала>",
+          "endAt": "<время_окончания>",
+          "reason": "<причина_моратория>"
+        }
+        ```
+
+    1. Воспользуйтесь методом REST API [create](../api-ref/ChangeFreeze/create.md) для ресурса [ChangeFreeze](../api-ref/ChangeFreeze/index.md) и выполните запрос:
+
+        ```bash
+        curl \
+          --request POST \
+          --header "Authorization: Bearer $IAM_TOKEN" \
+          --header "Content-Type: application/json" \
+          --url 'https://{{ api-host-mdb }}/managed-kafka/v1/changeFreezes' \
+          --data '@body.json'
+        ```
+
+    1. Убедитесь, что операция завершилась успешно: поле `done` в [ответе сервера](../api-ref/ChangeFreeze/create.md#yandex.cloud.operation.Operation) должно иметь значение `true`, а поле `error` должно отсутствовать.
+
+    В полях `startAt` и `endAt` укажите время в формате [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt), например `2027-01-01T00:00:00Z`. Поле `reason` необязательное, максимальная длина причины — 256 символов.
+
+    Идентификатор кластера можно получить со [списком кластеров](cluster-list.md#list-clusters) в каталоге.
+
+- gRPC API {#grpc-api}
+
+    1. [Получите IAM-токен для аутентификации в API](../api-ref/authentication.md) и поместите токен в переменную окружения:
+
+        {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
+
+    1. {% include [grpc-api-setup-repo](../../_includes/mdb/grpc-api-setup-repo.md) %}
+
+    1. Создайте файл `body.json` со следующим содержимым:
+
+        ```json
+        {
+          "resource_id": "<идентификатор_кластера>",
+          "start_at": "<время_начала>",
+          "end_at": "<время_окончания>",
+          "reason": "<причина_моратория>"
+        }
+        ```
+
+    1. Воспользуйтесь вызовом gRPC API [ChangeFreezeService/Create](../api-ref/grpc/ChangeFreeze/create.md) и выполните запрос:
+
+        ```bash
+        grpcurl \
+          -format json \
+          -import-path ~/cloudapi/ \
+          -import-path ~/cloudapi/third_party/googleapis/ \
+          -proto ~/cloudapi/yandex/cloud/mdb/kafka/v1/change_freeze_service.proto \
+          -rpc-header "Authorization: Bearer $IAM_TOKEN" \
+          -d @ \
+          {{ api-host-mdb }}:{{ port-https }} \
+          yandex.cloud.mdb.kafka.v1.ChangeFreezeService.Create \
+          < body.json
+        ```
+
+    1. Убедитесь, что операция завершилась успешно: поле `done` в [ответе сервера](../api-ref/grpc/ChangeFreeze/create.md#yandex.cloud.operation.Operation) должно иметь значение `true`, а поле `error` должно отсутствовать.
+
+    В полях `start_at` и `end_at` укажите время в формате [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt), например `2027-01-01T00:00:00Z`. Поле `reason` необязательное, максимальная длина причины — 256 символов.
+
+    Идентификатор кластера можно получить со [списком кластеров](cluster-list.md#list-clusters) в каталоге.
+
+{% endlist %}
+
+### Отменить мораторий {#cancel-maintenance-freeze}
+
+{% include [freeze-cancel](../../_includes/mdb/freeze-cancel.md) %}
+
+{% list tabs group=instructions %}
+
+- Консоль управления {#console}
+
+    1. В [консоли управления]({{ link-console-main }}) выберите каталог.
+
+    1. [Перейдите]({{ link-console-main }}/link/managed-kafka) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_kafka }}**.
+
+    1. Нажмите на имя нужного кластера и перейдите в раздел **{{ ui-key.yacloud.mdb.maintenance.title_maintenance }}**.
+
+    1. Выберите вкладку **Моратории на обслуживание**.
+
+    1. Отмените мораторий:
+
+        {% include [freeze-cancel-console](../../_includes/mdb/console/freeze-cancel.md) %}
+
+- CLI {#cli}
+
+    {% include [cli-install](../../_includes/cli-install.md) %}
+
+    {% include [default-catalogue](../../_includes/default-catalogue.md) %}
+
+    1. Посмотрите описание команды CLI:
+
+        ```bash
+        {{ yc-mdb-kf }} maintenance change-freeze terminate --help
+        ```
+
+    1. Выполните команду, указав идентификатор запланированного моратория:
+
+        ```bash
+        {{ yc-mdb-kf }} maintenance change-freeze terminate <идентификатор_моратория>
+        ```
+
+    Идентификатор моратория можно получить со [списком мораториев](#list-maintenance-freezes).
+
+
+- {{ TF }} {#tf}
+
+    1. Откройте актуальный конфигурационный файл {{ TF }} с планом инфраструктуры.
+
+    1. Удалите только блок ресурса `yandex_mdb_kafka_cluster_change_freeze`, соответствующий запланированному мораторию, который нужно отменить. Сохраните описание кластера и остальных ресурсов.
+
+    1. Проверьте корректность настроек и планируемые изменения:
+
+        {% include [terraform-validate](../../_includes/mdb/terraform/validate.md) %}
+
+    1. Примените изменения:
+
+        {% include [terraform-apply](../../_includes/mdb/terraform/apply.md) %}
+
+
+- REST API {#api}
+
+    1. [Получите IAM-токен для аутентификации в API](../api-ref/authentication.md) и поместите токен в переменную окружения:
+
+        {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
+
+    1. Воспользуйтесь методом REST API [terminate](../api-ref/ChangeFreeze/terminate.md) для ресурса [ChangeFreeze](../api-ref/ChangeFreeze/index.md) и выполните запрос:
+
+        ```bash
+        curl \
+          --request POST \
+          --header "Authorization: Bearer $IAM_TOKEN" \
+          --url 'https://{{ api-host-mdb }}/managed-kafka/v1/changeFreezes/<идентификатор_моратория>:terminate'
+        ```
+
+    1. Убедитесь, что операция завершилась успешно: поле `done` в [ответе сервера](../api-ref/ChangeFreeze/terminate.md#yandex.cloud.operation.Operation) должно иметь значение `true`, а поле `error` должно отсутствовать.
+
+    Идентификатор моратория можно получить со [списком мораториев](#list-maintenance-freezes).
+
+- gRPC API {#grpc-api}
+
+    1. [Получите IAM-токен для аутентификации в API](../api-ref/authentication.md) и поместите токен в переменную окружения:
+
+        {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
+
+    1. {% include [grpc-api-setup-repo](../../_includes/mdb/grpc-api-setup-repo.md) %}
+
+    1. Создайте файл `body.json` со следующим содержимым:
+
+        ```json
+        {
+          "change_freeze_id": "<идентификатор_моратория>"
+        }
+        ```
+
+    1. Воспользуйтесь вызовом gRPC API [ChangeFreezeService/Terminate](../api-ref/grpc/ChangeFreeze/terminate.md) и выполните запрос:
+
+        ```bash
+        grpcurl \
+          -format json \
+          -import-path ~/cloudapi/ \
+          -import-path ~/cloudapi/third_party/googleapis/ \
+          -proto ~/cloudapi/yandex/cloud/mdb/kafka/v1/change_freeze_service.proto \
+          -rpc-header "Authorization: Bearer $IAM_TOKEN" \
+          -d @ \
+          {{ api-host-mdb }}:{{ port-https }} \
+          yandex.cloud.mdb.kafka.v1.ChangeFreezeService.Terminate \
+          < body.json
+        ```
+
+    1. Убедитесь, что операция завершилась успешно: поле `done` в [ответе сервера](../api-ref/grpc/ChangeFreeze/terminate.md#yandex.cloud.operation.Operation) должно иметь значение `true`, а поле `error` должно отсутствовать.
+
+    Идентификатор моратория можно получить со [списком мораториев](#list-maintenance-freezes).
+
+{% endlist %}
+
+### Досрочно завершить мораторий {#finish-maintenance-freeze}
+
+{% include [freeze-finish](../../_includes/mdb/freeze-finish.md) %}
+
+{% list tabs group=instructions %}
+
+- Консоль управления {#console}
+
+    1. В [консоли управления]({{ link-console-main }}) выберите каталог.
+
+    1. [Перейдите]({{ link-console-main }}/link/managed-kafka) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_kafka }}**.
+
+    1. Нажмите на имя нужного кластера и перейдите в раздел **{{ ui-key.yacloud.mdb.maintenance.title_maintenance }}**.
+
+    1. Выберите вкладку **Моратории на обслуживание**.
+
+    1. Завершите мораторий досрочно:
+
+        {% include [freeze-finish-console](../../_includes/mdb/console/freeze-finish.md) %}
+
+- CLI {#cli}
+
+    {% include [cli-install](../../_includes/cli-install.md) %}
+
+    {% include [default-catalogue](../../_includes/default-catalogue.md) %}
+
+    1. Посмотрите описание команды CLI:
+
+        ```bash
+        {{ yc-mdb-kf }} maintenance change-freeze terminate --help
+        ```
+
+    1. Выполните команду, указав идентификатор действующего моратория:
+
+        ```bash
+        {{ yc-mdb-kf }} maintenance change-freeze terminate <идентификатор_моратория>
+        ```
+
+    Идентификатор моратория можно получить со [списком мораториев](#list-maintenance-freezes).
+
+
+- {{ TF }} {#tf}
+
+    1. Откройте актуальный конфигурационный файл {{ TF }} с планом инфраструктуры.
+
+    1. Удалите только блок ресурса `yandex_mdb_kafka_cluster_change_freeze`, соответствующий действующему мораторию, который нужно завершить досрочно. Сохраните описание кластера и остальных ресурсов.
+
+    1. Проверьте корректность настроек и планируемые изменения:
+
+        {% include [terraform-validate](../../_includes/mdb/terraform/validate.md) %}
+
+    1. Примените изменения:
+
+        {% include [terraform-apply](../../_includes/mdb/terraform/apply.md) %}
+
+
+- REST API {#api}
+
+    1. [Получите IAM-токен для аутентификации в API](../api-ref/authentication.md) и поместите токен в переменную окружения:
+
+        {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
+
+    1. Воспользуйтесь методом REST API [terminate](../api-ref/ChangeFreeze/terminate.md) для ресурса [ChangeFreeze](../api-ref/ChangeFreeze/index.md) и выполните запрос:
+
+        ```bash
+        curl \
+          --request POST \
+          --header "Authorization: Bearer $IAM_TOKEN" \
+          --url 'https://{{ api-host-mdb }}/managed-kafka/v1/changeFreezes/<идентификатор_моратория>:terminate'
+        ```
+
+    1. Убедитесь, что операция завершилась успешно: поле `done` в [ответе сервера](../api-ref/ChangeFreeze/terminate.md#yandex.cloud.operation.Operation) должно иметь значение `true`, а поле `error` должно отсутствовать.
+
+    Идентификатор моратория можно получить со [списком мораториев](#list-maintenance-freezes).
+
+- gRPC API {#grpc-api}
+
+    1. [Получите IAM-токен для аутентификации в API](../api-ref/authentication.md) и поместите токен в переменную окружения:
+
+        {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
+
+    1. {% include [grpc-api-setup-repo](../../_includes/mdb/grpc-api-setup-repo.md) %}
+
+    1. Создайте файл `body.json` со следующим содержимым:
+
+        ```json
+        {
+          "change_freeze_id": "<идентификатор_моратория>"
+        }
+        ```
+
+    1. Воспользуйтесь вызовом gRPC API [ChangeFreezeService/Terminate](../api-ref/grpc/ChangeFreeze/terminate.md) и выполните запрос:
+
+        ```bash
+        grpcurl \
+          -format json \
+          -import-path ~/cloudapi/ \
+          -import-path ~/cloudapi/third_party/googleapis/ \
+          -proto ~/cloudapi/yandex/cloud/mdb/kafka/v1/change_freeze_service.proto \
+          -rpc-header "Authorization: Bearer $IAM_TOKEN" \
+          -d @ \
+          {{ api-host-mdb }}:{{ port-https }} \
+          yandex.cloud.mdb.kafka.v1.ChangeFreezeService.Terminate \
+          < body.json
+        ```
+
+    1. Убедитесь, что операция завершилась успешно: поле `done` в [ответе сервера](../api-ref/grpc/ChangeFreeze/terminate.md#yandex.cloud.operation.Operation) должно иметь значение `true`, а поле `error` должно отсутствовать.
+
+    Идентификатор моратория можно получить со [списком мораториев](#list-maintenance-freezes).
+
+{% endlist %}
+
+### Получить список мораториев в кластере {#list-maintenance-freezes}
+
+{% list tabs group=instructions %}
+
+- Консоль управления {#console}
+
+    1. В [консоли управления]({{ link-console-main }}) выберите каталог.
+
+    1. [Перейдите]({{ link-console-main }}/link/managed-kafka) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_kafka }}**.
+
+    1. Нажмите на имя нужного кластера и перейдите в раздел **{{ ui-key.yacloud.mdb.maintenance.title_maintenance }}**.
+
+    1. Выберите вкладку **Моратории на обслуживание**.
+
+    В списке отображаются идентификатор, статус, даты начала и окончания, продолжительность, автор и причина каждого моратория. Чтобы найти мораторий, введите его идентификатор или автора в поле над списком. Чтобы отфильтровать список, выберите нужный статус в поле **Статус**.
+
+- CLI {#cli}
+
+    {% include [cli-install](../../_includes/cli-install.md) %}
+
+    {% include [default-catalogue](../../_includes/default-catalogue.md) %}
+
+    1. Посмотрите описание команды CLI:
+
+        ```bash
+        {{ yc-mdb-kf }} maintenance change-freeze list --help
+        ```
+
+    1. Выполните команду:
+
+        ```bash
+        {{ yc-mdb-kf }} maintenance change-freeze list \
+          --resource-path id=<идентификатор_кластера>,type=managed-kafka.cluster
+        ```
+
+    Идентификатор кластера можно получить со [списком кластеров](cluster-list.md#list-clusters) в каталоге.
+
+- REST API {#api}
+
+    1. [Получите IAM-токен для аутентификации в API](../api-ref/authentication.md) и поместите токен в переменную окружения:
+
+        {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
+
+    1. Воспользуйтесь методом REST API [list](../api-ref/ChangeFreeze/list.md) для ресурса [ChangeFreeze](../api-ref/ChangeFreeze/index.md) и выполните запрос:
+
+        ```bash
+        curl \
+          --request POST \
+          --header "Authorization: Bearer $IAM_TOKEN" \
+          --header "Content-Type: application/json" \
+          --url 'https://{{ api-host-mdb }}/managed-kafka/v1/changeFreezes:list' \
+          --data '{
+            "resourcePath": [
+              {
+                "id": "<идентификатор_кластера>",
+                "type": "managed-kafka.cluster"
+              }
+            ]
+          }'
+        ```
+
+    1. Проверьте результат в [ответе сервера](../api-ref/ChangeFreeze/list.md).
+
+    Идентификатор кластера можно получить со [списком кластеров](cluster-list.md#list-clusters) в каталоге.
+
+- gRPC API {#grpc-api}
+
+    1. [Получите IAM-токен для аутентификации в API](../api-ref/authentication.md) и поместите токен в переменную окружения:
+
+        {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
+
+    1. {% include [grpc-api-setup-repo](../../_includes/mdb/grpc-api-setup-repo.md) %}
+
+    1. Создайте файл `body.json` со следующим содержимым:
+
+        ```json
+        {
+          "resource_path": [
+            {
+              "id": "<идентификатор_кластера>",
+              "type": "managed-kafka.cluster"
+            }
+          ]
+        }
+        ```
+
+    1. Воспользуйтесь вызовом gRPC API [ChangeFreezeService/List](../api-ref/grpc/ChangeFreeze/list.md) и выполните запрос:
+
+        ```bash
+        grpcurl \
+          -format json \
+          -import-path ~/cloudapi/ \
+          -import-path ~/cloudapi/third_party/googleapis/ \
+          -proto ~/cloudapi/yandex/cloud/mdb/kafka/v1/change_freeze_service.proto \
+          -rpc-header "Authorization: Bearer $IAM_TOKEN" \
+          -d @ \
+          {{ api-host-mdb }}:{{ port-https }} \
+          yandex.cloud.mdb.kafka.v1.ChangeFreezeService.List \
+          < body.json
+        ```
+
+    1. Проверьте результат в [ответе сервера](../api-ref/grpc/ChangeFreeze/list.md).
+
+    Идентификатор кластера можно получить со [списком кластеров](cluster-list.md#list-clusters) в каталоге.
+
+{% endlist %}
+
+### Получить информацию о моратории {#get-maintenance-freeze}
+
+{% list tabs group=instructions %}
+
+- Консоль управления {#console}
+
+    1. В [консоли управления]({{ link-console-main }}) выберите каталог.
+
+    1. [Перейдите]({{ link-console-main }}/link/managed-kafka) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_kafka }}**.
+
+    1. Нажмите на имя нужного кластера и перейдите в раздел **{{ ui-key.yacloud.mdb.maintenance.title_maintenance }}**.
+
+    1. Выберите вкладку **Моратории на обслуживание**.
+
+    1. Найдите мораторий по идентификатору в поле над списком.
+
+    В строке моратория отображаются его статус, даты начала и окончания, продолжительность, автор и причина.
+
+- CLI {#cli}
+
+    {% include [cli-install](../../_includes/cli-install.md) %}
+
+    {% include [default-catalogue](../../_includes/default-catalogue.md) %}
+
+    1. Посмотрите описание команды CLI:
+
+        ```bash
+        {{ yc-mdb-kf }} maintenance change-freeze get --help
+        ```
+
+    1. Выполните команду:
+
+        ```bash
+        {{ yc-mdb-kf }} maintenance change-freeze get <идентификатор_моратория>
+        ```
+
+    Идентификатор моратория можно получить со [списком мораториев](#list-maintenance-freezes).
+
+- REST API {#api}
+
+    1. [Получите IAM-токен для аутентификации в API](../api-ref/authentication.md) и поместите токен в переменную окружения:
+
+        {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
+
+    1. Воспользуйтесь методом REST API [get](../api-ref/ChangeFreeze/get.md) для ресурса [ChangeFreeze](../api-ref/ChangeFreeze/index.md) и выполните запрос:
+
+        ```bash
+        curl \
+          --request GET \
+          --header "Authorization: Bearer $IAM_TOKEN" \
+          --url 'https://{{ api-host-mdb }}/managed-kafka/v1/changeFreezes/<идентификатор_моратория>'
+        ```
+
+    1. Проверьте результат в [ответе сервера](../api-ref/ChangeFreeze/get.md).
+
+    Идентификатор моратория можно получить со [списком мораториев](#list-maintenance-freezes).
+
+- gRPC API {#grpc-api}
+
+    1. [Получите IAM-токен для аутентификации в API](../api-ref/authentication.md) и поместите токен в переменную окружения:
+
+        {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
+
+    1. {% include [grpc-api-setup-repo](../../_includes/mdb/grpc-api-setup-repo.md) %}
+
+    1. Создайте файл `body.json` со следующим содержимым:
+
+        ```json
+        {
+          "change_freeze_id": "<идентификатор_моратория>"
+        }
+        ```
+
+    1. Воспользуйтесь вызовом gRPC API [ChangeFreezeService/Get](../api-ref/grpc/ChangeFreeze/get.md) и выполните запрос:
+
+        ```bash
+        grpcurl \
+          -format json \
+          -import-path ~/cloudapi/ \
+          -import-path ~/cloudapi/third_party/googleapis/ \
+          -proto ~/cloudapi/yandex/cloud/mdb/kafka/v1/change_freeze_service.proto \
+          -rpc-header "Authorization: Bearer $IAM_TOKEN" \
+          -d @ \
+          {{ api-host-mdb }}:{{ port-https }} \
+          yandex.cloud.mdb.kafka.v1.ChangeFreezeService.Get \
+          < body.json
+        ```
+
+    1. Проверьте результат в [ответе сервера](../api-ref/grpc/ChangeFreeze/get.md).
+
+    Идентификатор моратория можно получить со [списком мораториев](#list-maintenance-freezes).
+
+{% endlist %}
+
+### Получить информацию о лимитах моратория для кластера {#get-maintenance-freeze-limits}
+
+Можно узнать использованную и оставшуюся продолжительность мораториев в текущем календарном году. Также доступны [ограничения](*freeze-limits) на общую продолжительность, длительность одного периода, интервал между периодами и время до начала моратория. В CLI и API значения продолжительности указываются в секундах.
+
+{% list tabs group=instructions %}
+
+- Консоль управления {#console}
+
+    1. В [консоли управления]({{ link-console-main }}) выберите каталог.
+
+    1. [Перейдите]({{ link-console-main }}/link/managed-kafka) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_kafka }}**.
+
+    1. Нажмите на имя нужного кластера и перейдите в раздел **{{ ui-key.yacloud.mdb.maintenance.title_maintenance }}**.
+
+    1. Выберите вкладку **Моратории на обслуживание**.
+
+    1. Нажмите **Настроить период**.
+
+    В блоке **Лимиты использования** отображаются использованная и доступная продолжительность мораториев. [Ограничения](*freeze-limits) на продолжительность одного периода и интервал между периодами приведены в подсказке к полю **Период (UTC)**.
+
+- CLI {#cli}
+
+    {% include [cli-install](../../_includes/cli-install.md) %}
+
+    {% include [default-catalogue](../../_includes/default-catalogue.md) %}
+
+    1. Посмотрите описание команды CLI:
+
+        ```bash
+        {{ yc-mdb-kf }} maintenance change-freeze get-limits --help
+        ```
+
+    1. Выполните команду:
+
+        ```bash
+        {{ yc-mdb-kf }} maintenance change-freeze get-limits <идентификатор_кластера>
+        ```
+
+    Идентификатор кластера можно получить со [списком кластеров](cluster-list.md#list-clusters) в каталоге.
+
+- REST API {#api}
+
+    1. [Получите IAM-токен для аутентификации в API](../api-ref/authentication.md) и поместите токен в переменную окружения:
+
+        {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
+
+    1. Воспользуйтесь методом REST API [getLimits](../api-ref/ChangeFreeze/getLimits.md) для ресурса [ChangeFreeze](../api-ref/ChangeFreeze/index.md) и выполните запрос:
+
+        ```bash
+        curl \
+          --request GET \
+          --header "Authorization: Bearer $IAM_TOKEN" \
+          --url 'https://{{ api-host-mdb }}/managed-kafka/v1/changeFreezeLimits?resourceId=<идентификатор_кластера>'
+        ```
+
+    1. Проверьте результат в [ответе сервера](../api-ref/ChangeFreeze/getLimits.md).
+
+    Идентификатор кластера можно получить со [списком кластеров](cluster-list.md#list-clusters) в каталоге.
+
+- gRPC API {#grpc-api}
+
+    1. [Получите IAM-токен для аутентификации в API](../api-ref/authentication.md) и поместите токен в переменную окружения:
+
+        {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
+
+    1. {% include [grpc-api-setup-repo](../../_includes/mdb/grpc-api-setup-repo.md) %}
+
+    1. Создайте файл `body.json` со следующим содержимым:
+
+        ```json
+        {
+          "resource_id": "<идентификатор_кластера>"
+        }
+        ```
+
+    1. Воспользуйтесь вызовом gRPC API [ChangeFreezeService/GetLimits](../api-ref/grpc/ChangeFreeze/getLimits.md) и выполните запрос:
+
+        ```bash
+        grpcurl \
+          -format json \
+          -import-path ~/cloudapi/ \
+          -import-path ~/cloudapi/third_party/googleapis/ \
+          -proto ~/cloudapi/yandex/cloud/mdb/kafka/v1/change_freeze_service.proto \
+          -rpc-header "Authorization: Bearer $IAM_TOKEN" \
+          -d @ \
+          {{ api-host-mdb }}:{{ port-https }} \
+          yandex.cloud.mdb.kafka.v1.ChangeFreezeService.GetLimits \
+          < body.json
+        ```
+
+    1. Проверьте результат в [ответе сервера](../api-ref/grpc/ChangeFreeze/getLimits.md).
+
+    Идентификатор кластера можно получить со [списком кластеров](cluster-list.md#list-clusters) в каталоге.
+
+{% endlist %}
+
+[*freeze-limits]: {% include notitle [freeze-limits](../../_popups/mdb/maintenance-freeze.md#freeze-limits) %}

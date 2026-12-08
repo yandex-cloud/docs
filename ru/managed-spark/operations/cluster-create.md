@@ -58,7 +58,7 @@ alternate:
 
        * **{{ ui-key.yacloud.spark.section_driver }}** — количество хостов и [их класс](../concepts/instance-types.md) для драйвера (driver). Может быть фиксированным или автомасштабируемым.
        * **{{ ui-key.yacloud.spark.section_executor }}** — количество хостов и [их класс](../concepts/instance-types.md) для исполнителя (executor). Может быть фиксированным или автомасштабируемым.
-       
+
           
           Чтобы запускать исполнителей на [прерываемых хостах](../concepts/instance-types.md#preemptible), включите настройку **{{ ui-key.yacloud.spark.ClusterForm.sections.field_preemptible_dM3qG }}**.
 
@@ -78,18 +78,18 @@ alternate:
                 ```text
                 py4j>=0.10.9.7 pandas>=1.05 grpcio>=1.48,<1.57 grpcio-status>=1.48,<1.57 googleapis-common-protos==1.56.4
                 ```
-                
+
                 Формат названия пакета и выбор версии определены командой установки: `pip install` — для pip-пакетов, `apt install` — для deb-пакетов.
 
              {% note warning %}
 
              Указание версии и добавление пакетов без создания окружения устарело и скоро будет недоступно. Используйте базовое окружение или [создайте пользовательское окружение](environment-create.md) с нужными пакетами.
-           
+
              {% endnote %}
-        
+
        1. **{{ ui-key.yacloud.mdb.forms.maintenance-window-type }}** — настройки времени [технического обслуживания](../concepts/maintenance.md):
 
-          {% include [Maintenance window](../../_includes/managed-spark/maintenance-window-console.md) %}
+          {% include [Maintenance window](../../_includes/mdb/console/maintenance-windows.md) %}
 
        1. **{{ ui-key.yacloud.spark.label_metastore }}** — [metastore-сервер](../../metadata-hub/concepts/metastore.md), подключенный к вашему кластеру.
 
@@ -263,11 +263,11 @@ alternate:
 - gRPC API {#grpc-api}
 
     1. [Получите IAM-токен для аутентификации в API](../api-ref/authentication.md) и поместите токен в переменную среды окружения:
-    
+
        {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
-    
+
     1. {% include [grpc-api-setup-repo](../../_includes/mdb/grpc-api-setup-repo.md) %}
-    
+
     1. Создайте файл `body.json` и добавьте в него следующее содержимое:
 
        
@@ -367,7 +367,7 @@ alternate:
                            * `min_size` — минимальное количество хостов для исполнителя.
                            * `max_size` — максимальное количество для исполнителя.
 
-                           Укажите один из двух параметров: `fixed_scale` либо `auto_scale`. 
+                           Укажите один из двух параметров: `fixed_scale` либо `auto_scale`.
 
            * `history_server` — параметры сервера истории.
               * `enabled` — флаг включения сервера истории. Позволяет использовать сервис для мониторинга приложений Spark History Server.
@@ -393,11 +393,11 @@ alternate:
               ```
 
               Формат названия пакета и выбор версии определяются командами установки: `pip install` — для pip-пакетов, `apt install` — для deb-пакетов.
-          
+
            * `spark_version` — версия {{ SPRK }}.
 
-           * `environment_id` — идентификатор базового или пользовательского окружения. Идентификатор базового окружения можно получить с помощью вызова [EnvironmentService/ListBase](../environment/api-ref/grpc/Environment/listBase.md), пользовательского окружения — с помощью вызова [EnvironmentService/List](../environment/api-ref/grpc/Environment/list.md). 
-           
+           * `environment_id` — идентификатор базового или пользовательского окружения. Идентификатор базового окружения можно получить с помощью вызова [EnvironmentService/ListBase](../environment/api-ref/grpc/Environment/listBase.md), пользовательского окружения — с помощью вызова [EnvironmentService/List](../environment/api-ref/grpc/Environment/list.md).
+
               Пользовательское окружение необходимо [создать самостоятельно](environment-create.md).
 
               {% note warning %}

@@ -1,6 +1,6 @@
 ---
 title: Migrating a lightweight {{ dataproc-full-name }} cluster to a different availability zone
-description: Follow this guide to migrate a lightweight {{ dataproc-name }} cluster to another availability zone.
+description: Follow this guide to migrate a lightweight {{ dataproc-name }} cluster to a different availability zone.
 alternate:
   - href: en/data-proc/operations/migration-to-an-availability-zone.md
     type: text/markdown
@@ -17,9 +17,7 @@ Subclusters of each {{ dataproc-name }} cluster reside in the same [cloud networ
 To migrate a lightweight cluster to a different availability zone:
 
 1. Make sure [security groups are configured](cluster-create.md#change-security-groups) in your network.
-1. [Create a subnet](../../vpc/operations/subnet-create.md) in the availability zone you are migrating you cluster to.
+1. [Create a subnet](../../vpc/operations/subnet-create.md) in the target availability zone.
 1. [Set up a NAT gateway and link a route table](../../vpc/operations/create-nat-gateway.md) to the new subnet.
-1. [Create a cluster](cluster-create.md#create) in the appropriate availability zone.
+1. [Create a cluster](cluster-create.md#create) in the target availability zone.
 1. [Delete the cluster](cluster-delete.md) in the source availability zone.
-
-{% include [zone-d-host-restrictions](../../_includes/mdb/ru-central1-d-broadwell.md) %}

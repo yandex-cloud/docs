@@ -25,7 +25,7 @@ For {{ mtr-name }}, you can get a list of maintenance jobs in a [cloud](#list-cl
 
         {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
 
-    1. Call the [Maintenance.List](../api-ref/Maintenance/list.md) method, e.g., via the following {{ api-examples.rest.tool }} request:
+    1. Call the[list](../api-ref/Maintenance/list.md) REST API method for the [Maintenance](../api-ref/Maintenance/index.md) resource, e.g., via the following {{ api-examples.rest.tool }} request:
 
         ```bash
         curl \
@@ -47,7 +47,8 @@ For {{ mtr-name }}, you can get a list of maintenance jobs in a [cloud](#list-cl
         {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
 
     1. {% include [grpc-api-setup-repo](../../_includes/mdb/grpc-api-setup-repo.md) %}
-    1. Call the [MaintenanceService.List](../api-ref/grpc/Maintenance/list.md) method, e.g., via the following {{ api-examples.grpc.tool }} request:
+
+    1. Call the [MaintenanceService/List](../api-ref/grpc/Maintenance/list.md) API method, e.g., via the following {{ api-examples.grpc.tool }} request:
 
         ```bash
         grpcurl \
@@ -81,7 +82,7 @@ For {{ mtr-name }}, you can get a list of maintenance jobs in a [cloud](#list-cl
 
         {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
 
-    1. Call the [Maintenance.List](../api-ref/Maintenance/list.md) method, e.g., via the following {{ api-examples.rest.tool }} request:
+    1. Call the[list](../api-ref/Maintenance/list.md) REST API method for the [Maintenance](../api-ref/Maintenance/index.md) resource, e.g., via the following {{ api-examples.rest.tool }} request:
 
         ```bash
         curl \
@@ -103,7 +104,8 @@ For {{ mtr-name }}, you can get a list of maintenance jobs in a [cloud](#list-cl
         {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
 
     1. {% include [grpc-api-setup-repo](../../_includes/mdb/grpc-api-setup-repo.md) %}
-    1. Call the [MaintenanceService.List](../api-ref/grpc/Maintenance/list.md) method, e.g., via the following {{ api-examples.grpc.tool }} request:
+
+    1. Call the [MaintenanceService/List](../api-ref/grpc/Maintenance/list.md) API method, e.g., via the following {{ api-examples.grpc.tool }} request:
 
         ```bash
         grpcurl \
@@ -145,7 +147,7 @@ For {{ mtr-name }}, you can get a list of maintenance jobs in a [cloud](#list-cl
 
         {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
 
-    1. Call the [Maintenance.List](../api-ref/Maintenance/list.md) method, e.g., via the following {{ api-examples.rest.tool }} request:
+    1. Call the[list](../api-ref/Maintenance/list.md) REST API method for the [Maintenance](../api-ref/Maintenance/index.md) resource, e.g., via the following {{ api-examples.rest.tool }} request:
 
         ```bash
         curl \
@@ -154,7 +156,9 @@ For {{ mtr-name }}, you can get a list of maintenance jobs in a [cloud](#list-cl
           --url 'https://{{ api-host-trino }}/managed-trino/v1/maintenances?resourceId=<cluster_ID>'
         ```
 
-        You can get the cluster ID with the [list of clusters in the folder](cluster-list.md#list-clusters).
+        You can get the cluster ID from the [cluster list](cluster-list.md#list-clusters).
+
+        If the response includes a `nextPageToken`, provide it in `pageToken` of your next request to get the next page of the list.
 
     1. Check the [server response](../api-ref/Maintenance/list.md#yandex.cloud.maintenance.v2.ListMaintenancesResponse) to make sure your request was successful.
 
@@ -165,7 +169,8 @@ For {{ mtr-name }}, you can get a list of maintenance jobs in a [cloud](#list-cl
         {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
 
     1. {% include [grpc-api-setup-repo](../../_includes/mdb/grpc-api-setup-repo.md) %}
-    1. Call the [MaintenanceService.List](../api-ref/grpc/Maintenance/list.md) method, e.g., via the following {{ api-examples.grpc.tool }} request:
+
+    1. Call the [MaintenanceService/List](../api-ref/grpc/Maintenance/list.md) API method, e.g., via the following {{ api-examples.grpc.tool }} request:
 
         ```bash
         grpcurl \
@@ -181,7 +186,9 @@ For {{ mtr-name }}, you can get a list of maintenance jobs in a [cloud](#list-cl
           yandex.cloud.trino.v1.MaintenanceService.List
         ```
 
-        You can get the cluster ID with the [list of clusters in the folder](cluster-list.md#list-clusters).
+        You can get the cluster ID from the [cluster list](cluster-list.md#list-clusters).
+
+        If the response includes a `nextPageToken`, provide it in `page_token` of your next request to get the next page of the list.
 
     1. Check the [server response](../api-ref/grpc/Maintenance/list.md#yandex.cloud.maintenance.v2.ListMaintenancesResponse) to make sure your request was successful.
 
@@ -191,13 +198,18 @@ For {{ mtr-name }}, you can get a list of maintenance jobs in a [cloud](#list-cl
 
 {% list tabs group=instructions %}
 
+- Management console {#console}
+
+    1. [Open the list of maintenance jobs](#list-cluster-maintenance) for the cluster in question.
+    1. Click the ID of the maintenance job you need.
+
 - REST API {#api}
 
     1. [Get an IAM token for API authentication](../api-ref/authentication.md) and put it into an environment variable:
 
         {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
 
-    1. Call the [Maintenance.Get](../api-ref/Maintenance/get.md) method, e.g., via the following {{ api-examples.rest.tool }} request:
+    1. Call the[get](../api-ref/Maintenance/get.md) REST API method for the [Maintenance](../api-ref/Maintenance/index.md) resource, e.g., via the following {{ api-examples.rest.tool }} request:
 
         ```bash
         curl \
@@ -206,7 +218,7 @@ For {{ mtr-name }}, you can get a list of maintenance jobs in a [cloud](#list-cl
           --url 'https://{{ api-host-trino }}/managed-trino/v1/maintenances/<maintenance_job_ID>'
         ```
 
-        You can request the maintenance job ID along with the [list of maintenance jobs](#list-maintenance) in a cloud, folder, or cluster.
+        You can get the maintenance job ID with the [list of maintenance jobs](#list-maintenance) in your cloud, folder, or cluster.
 
     1. Check the [server response](../api-ref/Maintenance/get.md#yandex.cloud.maintenance.v2.Maintenance) to make sure your request was successful.
 
@@ -217,7 +229,8 @@ For {{ mtr-name }}, you can get a list of maintenance jobs in a [cloud](#list-cl
         {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
 
     1. {% include [grpc-api-setup-repo](../../_includes/mdb/grpc-api-setup-repo.md) %}
-    1. Call the [MaintenanceService.Get](../api-ref/grpc/Maintenance/get.md) method, e.g., via the following {{ api-examples.grpc.tool }} request:
+
+    1. Call the [MaintenanceService/Get](../api-ref/grpc/Maintenance/get.md) API method, e.g., via the following {{ api-examples.grpc.tool }} request:
 
         ```bash
         grpcurl \
@@ -233,7 +246,7 @@ For {{ mtr-name }}, you can get a list of maintenance jobs in a [cloud](#list-cl
           yandex.cloud.trino.v1.MaintenanceService.Get
         ```
 
-        You can request the maintenance job ID along with the [list of maintenance jobs](#list-maintenance) in a cloud, folder, or cluster.
+        You can get the maintenance job ID with the [list of maintenance jobs](#list-maintenance) in your cloud, folder, or cluster.
 
     1. Check the [server response](../api-ref/grpc/Maintenance/get.md#yandex.cloud.maintenance.v2.Maintenance) to make sure your request was successful.
 
@@ -245,11 +258,11 @@ For {{ mtr-name }}, you can get a list of maintenance jobs in a [cloud](#list-cl
 
 - Management console {#console}
 
-  1. In the [management console]({{ link-console-main }}), select the folder.
-  1. [Navigate]({{ link-console-main }}/link/managed-trino) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-trino }}**.
-  1. Click the name of your cluster and select the **{{ ui-key.yacloud.mdb.maintenance.title_maintenance }}** tab.
-  1. Click the ID of the maintenance job you need.
-  1. Click **{{ ui-key.yacloud.mdb.maintenance.label_task-logs }}**.
+    1. In the [management console]({{ link-console-main }}), select the folder.
+    1. [Navigate]({{ link-console-main }}/link/managed-trino) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-trino }}**.
+    1. Click the name of your cluster and select the **{{ ui-key.yacloud.mdb.maintenance.title_maintenance }}** tab.
+    1. Click the ID of the maintenance job you need.
+    1. Click **{{ ui-key.yacloud.mdb.maintenance.label_task-logs }}**.
 
 {% endlist %}
 
@@ -269,51 +282,50 @@ To reschedule maintenance for a new date and time:
     1. Click ![image](../../_assets/console-icons/ellipsis.svg) next to the maintenance with the **{{ ui-key.yacloud.mdb.maintenance.label_task-status-planned }}** status.
     1. In the drop-down menu, select ![image](../../_assets/console-icons/arrow-uturn-cw-right.svg) **{{ ui-key.yacloud.mdb.maintenance.action_change-task-time }}**.
     1. In the window that opens:
+
         * To postpone the maintenance until the next available window, click **{{ ui-key.yacloud.component.maintenance-alert.value_next-available-window }}** and then **{{ ui-key.yacloud.component.maintenance-alert.button_reschedule }}**.
         * To move a maintenance forward or backward to a specific UTC date and time, click **{{ ui-key.yacloud.component.maintenance-alert.value_specific-time }}**, then select a new date and time and click **{{ ui-key.yacloud.component.maintenance-alert.button_reschedule }}**.
 
 - REST API {#api}
 
-    To reschedule maintenance for a new date and time:
-
     1. [Get an IAM token for API authentication](../api-ref/authentication.md) and put it into an environment variable:
 
-       {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
+        {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
 
-    1. Call the [Maintenance.Reschedule](../api-ref/Maintenance/reschedule.md) method, e.g., via the following {{ api-examples.rest.tool }} request:
+    1. Call the [reschedule](../api-ref/Maintenance/reschedule.md) REST API method for the [Maintenance](../api-ref/Maintenance/index.md) resource, e.g., via the following {{ api-examples.rest.tool }} request:
 
         ```bash
         curl \
-        --request POST \
-        --header "Authorization: Bearer $IAM_TOKEN" \
-        --header "Content-Type: application/json" \
-        --url 'https://{{ api-host-trino }}/managed-trino/v1/maintenances/<maintenance_job_ID>:reschedule' \
-        --data '{
+          --request POST \
+          --header "Authorization: Bearer $IAM_TOKEN" \
+          --header "Content-Type: application/json" \
+          --url 'https://{{ api-host-trino }}/managed-trino/v1/maintenances/<maintenance_job_ID>:reschedule' \
+          --data '{
                     "rescheduleType": "<reschedule_type>",
                     "scheduledAt": "<timestamp>"
-                }'
+                  }'
         ```
 
         Where `rescheduleType` is the reschedule type that can be one of the  following values:
 
         * `NEXT_AVAILABLE_WINDOW`: Postpone maintenance until the next available window.
-        * `SPECIFIC_TIME`: Move the maintenance to a specific date and time.
+        * `SPECIFIC_TIME`: Reschedule maintenance to a specific date and time.
 
         The timestamp must be in [RFC-3339](https://www.ietf.org/rfc/rfc3339.txt) format, e.g., `2006-01-02T15:04:05Z`. With the `NEXT_AVAILABLE_WINDOW` reschedule type, you do not need to specify `scheduledAt`.
 
-        You can request the maintenance job ID along with the [list of maintenance jobs](#list-maintenance) in a cloud, folder, or cluster.
+        You can get the maintenance job ID with the [list of maintenance jobs](#list-maintenance) in your cloud, folder, or cluster.
 
-    1. Check the [server response](../api-ref/Maintenance/reschedule.md#yandex.cloud.operation.Operation) to make sure your request was successful.
+    1. Check the [server response](../api-ref/Maintenance/reschedule.md#yandex.cloud.operation.Operation) to make sure your request was successful. Wait for the [operation](../../api-design-guide/concepts/operation.md) to complete and [get maintenance information](#get-maintenance) to check the new time window.
 
 - gRPC API {#grpc-api}
 
     1. [Get an IAM token for API authentication](../api-ref/authentication.md) and put it into an environment variable:
 
-       {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
+        {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
 
     1. {% include [grpc-api-setup-repo](../../_includes/mdb/grpc-api-setup-repo.md) %}
 
-    1. Call the [MaintenanceService.Reschedule](../api-ref/grpc/Maintenance/reschedule.md) method, e.g., via the following {{ api-examples.grpc.tool }} request:
+    1. Call the [MaintenanceService/Reschedule](../api-ref/grpc/Maintenance/reschedule.md) API method, e.g., via the following {{ api-examples.grpc.tool }} request:
 
         ```bash
         grpcurl \
@@ -333,14 +345,14 @@ To reschedule maintenance for a new date and time:
 
         Where `reschedule_type` is the reschedule type that can be one of the following values:
 
-        * `NEXT_AVAILABLE_WINDOW`: Move the maintenance to the nearest window.
-        * `SPECIFIC_TIME`: Move the maintenance to a specific date and time.
+        * `NEXT_AVAILABLE_WINDOW`: Postpone maintenance until the next available window.
+        * `SPECIFIC_TIME`: Reschedule maintenance to a specific date and time.
 
         The timestamp must be in [RFC-3339](https://www.ietf.org/rfc/rfc3339.txt) format, e.g., `2006-01-02T15:04:05Z`. With the `NEXT_AVAILABLE_WINDOW` reschedule type, you do not need to specify `scheduled_at`.
 
-        You can request the maintenance job ID along with the [list of maintenance jobs](#list-maintenance) in a cloud, folder, or cluster.
+        You can get the maintenance job ID with the [list of maintenance jobs](#list-maintenance) in your cloud, folder, or cluster.
 
-    1. Check the [server response](../api-ref/grpc/Maintenance/reschedule.md#yandex.cloud.operation.Operation) to make sure your request was successful.
+    1. Check the [server response](../api-ref/grpc/Maintenance/reschedule.md#yandex.cloud.operation.Operation) to make sure your request was successful. Wait for the [operation](../../api-design-guide/concepts/operation.md) to complete and [get maintenance information](#get-maintenance) to check the new time window.
 
 {% endlist %}
 
@@ -364,34 +376,34 @@ To run a scheduled cluster maintenance job immediately:
 
     1. [Get an IAM token for API authentication](../api-ref/authentication.md) and put it into an environment variable:
 
-       {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
+        {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
 
-    1. Call the [Maintenance.Reschedule](../api-ref/Maintenance/reschedule.md) method, e.g., via the following {{ api-examples.rest.tool }} request:
+    1. Call the [reschedule](../api-ref/Maintenance/reschedule.md) REST API method for the [Maintenance](../api-ref/Maintenance/index.md) resource, e.g., via the following {{ api-examples.rest.tool }} request:
 
         ```bash
         curl \
-        --request POST \
-        --header "Authorization: Bearer $IAM_TOKEN" \
-        --header "Content-Type: application/json" \
-        --url 'https://{{ api-host-trino }}/managed-trino/v1/maintenances/<maintenance_job_ID>:reschedule' \
-        --data '{
+          --request POST \
+          --header "Authorization: Bearer $IAM_TOKEN" \
+          --header "Content-Type: application/json" \
+          --url 'https://{{ api-host-trino }}/managed-trino/v1/maintenances/<maintenance_job_ID>:reschedule' \
+          --data '{
                     "rescheduleType": "IMMEDIATE"
-                }'
+                  }'
         ```
 
-       You can request the maintenance job ID along with the [list of maintenance jobs](#list-maintenance) in a cloud, folder, or cluster.
+        You can get the maintenance job ID with the [list of maintenance jobs](#list-maintenance) in your cloud, folder, or cluster.
 
-    1. Check the [server response](../api-ref/Maintenance/reschedule.md#yandex.cloud.operation.Operation) to make sure your request was successful.
+    1. Check the [server response](../api-ref/Maintenance/reschedule.md#yandex.cloud.operation.Operation) to make sure your request was successful. To check the job state, [get maintenance job details](#get-maintenance).
 
 - gRPC API {#grpc-api}
 
     1. [Get an IAM token for API authentication](../api-ref/authentication.md) and put it into an environment variable:
 
-       {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
+        {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
 
     1. {% include [grpc-api-setup-repo](../../_includes/mdb/grpc-api-setup-repo.md) %}
 
-    1. Call the [MaintenanceService.Reschedule](../api-ref/grpc/Maintenance/reschedule.md) method, e.g., via the following {{ api-examples.grpc.tool }} request:
+    1. Call the [MaintenanceService/Reschedule](../api-ref/grpc/Maintenance/reschedule.md) API method, e.g., via the following {{ api-examples.grpc.tool }} request:
 
         ```bash
         grpcurl \
@@ -408,9 +420,9 @@ To run a scheduled cluster maintenance job immediately:
           yandex.cloud.trino.v1.MaintenanceService.Reschedule
         ```
 
-       You can request the maintenance job ID along with the [list of maintenance jobs](#list-maintenance) in a cloud, folder, or cluster.
+        You can get the maintenance job ID with the [list of maintenance jobs](#list-maintenance) in your cloud, folder, or cluster.
 
-    1. Check the [server response](../api-ref/grpc/Maintenance/reschedule.md#yandex.cloud.operation.Operation) to make sure your request was successful.
+    1. Check the [server response](../api-ref/grpc/Maintenance/reschedule.md#yandex.cloud.operation.Operation) to make sure your request was successful. To check the job state, [get maintenance job details](#get-maintenance).
 
 {% endlist %}
 
@@ -422,33 +434,33 @@ By default, [maintenance](../concepts/maintenance.md) can be scheduled for any t
 
 - Management console {#console}
 
-  1. In the [management console]({{ link-console-main }}), select the folder.
-  1. [Navigate]({{ link-console-main }}/link/managed-trino) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-trino }}**.
-  1. Click the name of your cluster and select the **{{ ui-key.yacloud.mdb.maintenance.title_maintenance }}** tab.
-  1. Click ![image](../../_assets/console-icons/calendar.svg) **{{ ui-key.yacloud.mdb.maintenance.action_maintenance-window-setup }}**.
-  1. In the window that opens:
-     * To allow maintenance at any time, select **{{ ui-key.yacloud.mdb.forms.value_maintenance-type-anytime }}**, which is also the default option.
-     * To allow weekly maintenance at a specific time, select **{{ ui-key.yacloud.mdb.forms.value_maintenance-type-weekly }}** and specify the day of the week and UTC time interval.
+    1. In the [management console]({{ link-console-main }}), select the folder.
+    1. [Navigate]({{ link-console-main }}/link/managed-trino) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-trino }}**.
+    1. Click the name of your cluster and select the **{{ ui-key.yacloud.mdb.maintenance.title_maintenance }}** tab.
+    1. Click ![image](../../_assets/console-icons/calendar.svg) **{{ ui-key.yacloud.mdb.maintenance.action_maintenance-window-setup }}**.
+    1. In the window that opens:
+
+        * To allow maintenance at any time, select **{{ ui-key.yacloud.mdb.forms.value_maintenance-type-anytime }}**, which is also the default option.
+        * To allow weekly maintenance at a specific time, select **{{ ui-key.yacloud.mdb.forms.value_maintenance-type-weekly }}** and specify the day of the week and UTC time interval.
 
 - CLI {#cli}
 
-  {% include [cli-install](../../_includes/cli-install.md) %}
+    {% include [cli-install](../../_includes/cli-install.md) %}
 
-  {% include [default-catalogue](../../_includes/default-catalogue.md) %}
+    {% include [default-catalogue](../../_includes/default-catalogue.md) %}
 
-  To change your maintenance window settings:
+    To change your maintenance window settings:
 
-  1. View the description of the CLI command for updating a cluster:
+    1. View the description of the CLI command for updating a cluster:
 
-      ```bash
-      {{ yc-mdb-tr }} cluster update --help
-      ```
+        ```bash
+        {{ yc-mdb-tr }} cluster update --help
+        ```
 
-  1. Run this command:
+    1. Run this command:
 
         ```bash
         {{ yc-mdb-tr }} cluster update <cluster_name_or_ID> \
-          --deletion-protection \
           --maintenance-window type=<maintenance_type>,`
                               `day=<day_of_week>,`
                               `hour=<sequence_number_of_hour_interval>
@@ -462,134 +474,133 @@ By default, [maintenance](../concepts/maintenance.md) can be scheduled for any t
 
 - {{ TF }} {#tf}
 
-  1. Open the current {{ TF }} configuration file with the infrastructure plan.
+    1. Open the current {{ TF }} configuration file with the infrastructure plan.
 
-     Learn how to create this file in [Creating a cluster](cluster-create.md).
+        Learn how to create this file in [Creating a cluster](cluster-create.md).
 
-  1. To change maintenance time (including for disabled clusters), add the `maintenance_window` section to the cluster description:
+    1. To change maintenance time (including for disabled clusters), add the `maintenance_window` section to the cluster description:
 
-     {% include [Terraform maintenance window parameters description](../../_includes/managed-trino/terraform/maintenance-window-parameters.md) %}
+        {% include [Terraform maintenance window parameters description](../../_includes/managed-trino/terraform/maintenance-window-parameters.md) %}
 
-     You can get the cluster name with the [list of clusters](cluster-list.md#list-clusters) in the folder.
+        You can get the cluster name with the [list of clusters](cluster-list.md#list-clusters) in the folder.
 
-  1. Make sure the settings are correct.
+    1. Make sure the settings are correct.
 
-     {% include [terraform-validate](../../_includes/mdb/terraform/validate.md) %}
+        {% include [terraform-validate](../../_includes/mdb/terraform/validate.md) %}
 
-  1. Confirm updating the resources.
+    1. Confirm updating the resources.
 
-     {% include [terraform-apply](../../_includes/mdb/terraform/apply.md) %}
+        {% include [terraform-apply](../../_includes/mdb/terraform/apply.md) %}
 
 - REST API {#api}
 
-  1. [Get an IAM token for API authentication](../api-ref/authentication.md) and put it into an environment variable:
+    1. [Get an IAM token for API authentication](../api-ref/authentication.md) and put it into an environment variable:
 
-     {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
+        {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
 
-  1. Create a file named `body.json` and paste the following code into it:
+    1. Create a file named `body.json` and paste the following code into it:
 
-      ```json
-      {
-        "updateMask": "maintenanceWindow",
-        "maintenanceWindow": {
-          "weeklyMaintenanceWindow": {
-            "day": "<day_of_week>",
-            "hour": "<sequence_number_of_hour_interval>"
+        ```json
+        {
+          "updateMask": "maintenanceWindow",
+          "maintenanceWindow": {
+            "weeklyMaintenanceWindow": {
+              "day": "<day_of_week>",
+              "hour": "<sequence_number_of_hour_interval>"
+            }
           }
         }
-      }
-      ```
+        ```
 
-      Where:
+        Where:
 
-      * `updateMask`: Comma-separated string of settings to update.
+        * `updateMask`: Comma-separated string of settings to update.
 
-          Here, we provide only one setting.
+            Here, we provide only one setting.
 
-      * `maintenanceWindow`: Maintenance window settings, applying to both running and stopped clusters. Provide one of these two properties:
+        * `maintenanceWindow`: Maintenance window settings, applying to both running and stopped clusters. Provide one of these two properties:
 
-          * `anytime`: Maintenance takes place at any time.
-          * `weeklyMaintenanceWindow`: Maintenance takes place once a week at the specified time:
+            * `anytime`: Maintenance takes place at any time. Provide an empty object: `{}`.
+            * `weeklyMaintenanceWindow`: Maintenance takes place once a week at the specified time:
 
-              * `day`: Day of week, i.e., `MON`, `TUE`, `WED`, `THU`, `FRI`, `SAT`, or `SUN`.
-              * `hour`: UTC hour interval, from `1` to `24`.
+                * `day`: Day of week, i.e., `MON`, `TUE`, `WED`, `THU`, `FRI`, `SAT`, or `SUN`.
+                * `hour`: UTC hour interval, from `1` to `24`.
 
-                  > For example, `1` stands for the interval from `00:00` to `01:00`, and `5`, from `04:00` to `05:00`.
+                    > For example, `1` stands for the interval from `00:00` to `01:00`, and `5`, from `04:00` to `05:00`.
 
-  1. Call the [Cluster.Update](../api-ref/Cluster/update.md) method, e.g., via the following {{ api-examples.rest.tool }} request:
+    1. Call the [update](../api-ref/Cluster/update.md) REST API method for the [Cluster](../api-ref/Cluster/index.md) resource, e.g., via the following {{ api-examples.rest.tool }} request:
 
-      ```bash
-      curl \
-        --request PATCH \
-        --header "Authorization: Bearer $IAM_TOKEN" \
-        --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<cluster_ID>'
-        --data '@body.json'
-      ```
+        ```bash
+        curl \
+          --request PATCH \
+          --header "Authorization: Bearer $IAM_TOKEN" \
+          --header "Content-Type: application/json" \
+          --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<cluster_ID>' \
+          --data '@body.json'
+        ```
 
-      You can get the cluster ID with the [list of clusters](cluster-list.md#list-clusters) in the folder.
+        You can get the cluster ID with the [list of clusters](cluster-list.md#list-clusters) in the folder.
 
-  1. Check the [server response](../api-ref/Cluster/update.md#yandex.cloud.operation.Operation) to make sure your request was successful.
+    1. Check the [server response](../api-ref/Cluster/update.md#yandex.cloud.operation.Operation) to make sure your request was successful.
 
 - gRPC API {#grpc-api}
 
-  1. [Get an IAM token for API authentication](../api-ref/authentication.md) and put it into an environment variable:
+    1. [Get an IAM token for API authentication](../api-ref/authentication.md) and put it into an environment variable:
 
-      {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
+        {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
 
-  1. {% include [grpc-api-setup-repo](../../_includes/mdb/grpc-api-setup-repo.md) %}
+    1. {% include [grpc-api-setup-repo](../../_includes/mdb/grpc-api-setup-repo.md) %}
 
-  1. Create a file named `body.json` and paste the following code into it:
+    1. Create a file named `body.json` and paste the following code into it:
 
-      ```json
-      {
-        "cluster_id": "<cluster_ID>",
-        "update_mask": {
-          "paths": ["maintenance_window"]
-        },
-        "maintenance_window": {
-          "weekly_maintenance_window": {
-            "day": "<day_of_week>",
-            "hour": "<sequence_number_of_hour_interval>"
+        ```json
+        {
+          "cluster_id": "<cluster_ID>",
+          "update_mask": "maintenanceWindow",
+          "maintenance_window": {
+            "weekly_maintenance_window": {
+              "day": "<day_of_week>",
+              "hour": "<sequence_number_of_hour_interval>"
+            }
           }
         }
-      }
-      ```
+        ```
 
-      Where:
+        Where:
 
-      * `cluster_id`: Cluster ID.
+        * `cluster_id`: Cluster ID.
 
-          You can get the cluster ID with the [list of clusters](cluster-list.md#list-clusters) in the folder.
+            You can get the cluster ID with the [list of clusters](cluster-list.md#list-clusters) in the folder.
 
-      * `update_mask`: List of settings to update as an array of strings (`paths[]`).
+        * `update_mask`: Comma-separated string of settings to update. In JSON, use `lowerCamelCase` to specify the names of the settings.
 
-          Here, we provide only one setting.
+            Here, we provide only one setting.
 
-      * `maintenance_window`: Maintenance window settings (including for disabled clusters). Provide one of these two properties:
+        * `maintenance_window`: Maintenance window settings (including for disabled clusters). Provide one of these two properties:
 
-          * `anytime`: Maintenance takes place at any time.
-          * `weekly_maintenance_window`: Maintenance takes place once a week at the specified time:
+            * `anytime`: Maintenance takes place at any time. Provide an empty object: `{}`.
+            * `weekly_maintenance_window`: Maintenance takes place once a week at the specified time:
 
-            * `day`: Day of week, i.e., `MON`, `TUE`, `WED`, `THU`, `FRI`, `SAT`, or `SUN`.
-            * `hour`: UTC hour interval, from `1` to `24`.
+                * `day`: Day of week, i.e., `MON`, `TUE`, `WED`, `THU`, `FRI`, `SAT`, or `SUN`.
+                * `hour`: UTC hour interval, from `1` to `24`.
 
-              > For example, `1` stands for the interval from `00:00` to `01:00`, and `5`, from `04:00` to `05:00`.
+                    > For example, `1` stands for the interval from `00:00` to `01:00`, and `5`, from `04:00` to `05:00`.
 
-  1. Call the [ClusterService.Update](../api-ref/grpc/Cluster/update.md) method, e.g., via the following {{ api-examples.grpc.tool }} request:
+    1. Call the [ClusterService/Update](../api-ref/grpc/Cluster/update.md) gRPC API method, e.g., via the following {{ api-examples.grpc.tool }} request:
 
-      ```bash
-      grpcurl \
-        -format json \
-        -import-path ~/cloudapi/ \
-        -import-path ~/cloudapi/third_party/googleapis/ \
-        -proto ~/cloudapi/yandex/cloud/trino/v1/cluster_service.proto \
-        -rpc-header "Authorization: Bearer $IAM_TOKEN" \
-        -d @ \
-        {{ api-host-trino }}:{{ port-https }} \
-        yandex.cloud.trino.v1.ClusterService.Update \
-        < body.json
-      ```
+        ```bash
+        grpcurl \
+          -format json \
+          -import-path ~/cloudapi/ \
+          -import-path ~/cloudapi/third_party/googleapis/ \
+          -proto ~/cloudapi/yandex/cloud/trino/v1/cluster_service.proto \
+          -rpc-header "Authorization: Bearer $IAM_TOKEN" \
+          -d @ \
+          {{ api-host-trino }}:{{ port-https }} \
+          yandex.cloud.trino.v1.ClusterService.Update \
+          < body.json
+        ```
 
-  1. Check the [server response](../api-ref/grpc/Cluster/create.md#yandex.cloud.operation.Operation) to make sure your request was successful.
+    1. Check the [server response](../api-ref/grpc/Cluster/update.md#yandex.cloud.operation.Operation) to make sure your request was successful.
 
 {% endlist %}

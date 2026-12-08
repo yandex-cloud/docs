@@ -768,7 +768,7 @@ alternate:
 
      * В настройке **{{ ui-key.yacloud.mdb.forms.maintenance-window-type }}** измените время [технического обслуживания](../concepts/maintenance.md) кластера:
 
-        {% include [Maintenance window](../../_includes/mdb/console/maintenance-window-description.md) %}
+        {% include [Maintenance window](../../_includes/mdb/console/maintenance-windows.md) %}
 
      * **{{ ui-key.yacloud.spark.label_metastore }}** —  выберите кластер [{{ metastore-name }}](../../metadata-hub/concepts/metastore.md) для подключения в качестве хранилища метаданных.
      * **{{ ui-key.yacloud.mdb.forms.label_deletion-protection }}** — защита кластера от непреднамеренного удаления пользователем.

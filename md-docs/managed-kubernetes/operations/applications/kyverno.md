@@ -52,8 +52,8 @@
 1. Для установки [Helm-чарта](https://helm.sh/docs/topics/charts/) с Kyverno выполните команду:
 
    ```bash
-   helm pull oci://cr.yandex/yc-marketplace/yandex-cloud/kyverno/charts/kyverno \
-     --version 3.8.2 \
+   helm pull oci://cr.yandex/crp30hc0058iod41r1pv/yandex-cloud/kyverno/charts/kyverno \
+     --version 3.9.2 \
      --untar && \
    helm install \
      --namespace <пространство_имен> \

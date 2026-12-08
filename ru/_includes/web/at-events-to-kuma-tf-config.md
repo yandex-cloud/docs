@@ -24,6 +24,10 @@ variable "vm_user" {
   type = string
 }
 
+variable "zone" {
+  type = string
+}
+
 variable "ssh_key_path" {
   type = string
 }
@@ -43,11 +47,10 @@ locals {
   sa_trail_name  = "kuma-trail-sa"
   sym_key_name   = "kuma-key"
   trail_name     = "kuma-trail"
-  zone           = "{{ region-id }}-b"
   network_name   = "kuma-network"
-  subnet_name    = "kuma-network-{{ region-id }}-b"
+  subnet_name    = "kuma-subnet"
   vm_name        = "kuma-server"
-  image_id       = "fd8ulbhv5dpakf3io1mf"
+  image_id       = "fd8ulbhv5dpakf3io1mf" # Идентификатор конкретной сборки публичного образа Ubuntu 22.04 LTS
 }
 
 # Создание сервисных аккаунтов
@@ -89,7 +92,7 @@ resource "yandex_kms_symmetric_key" "sym_key" {
 
 resource "yandex_resourcemanager_folder_iam_member" "sa-bucket-storage-viewer" {
   folder_id   = "${var.folder_id}"
-  role        = "storage.admin"
+  role        = "storage.viewer"
   member      = "serviceAccount:${yandex_iam_service_account.sa-bucket.id}"
 }
 
@@ -101,7 +104,7 @@ resource "yandex_resourcemanager_folder_iam_member" "sa-trail-storage-uploader" 
 
 resource "yandex_resourcemanager_folder_iam_member" "sa-trail-at-viewer" {
   folder_id   = "${var.folder_id}"
-  role        = "audit-trails.admin"
+  role        = "audit-trails.viewer"
   member      = "serviceAccount:${yandex_iam_service_account.sa-trail.id}"
 }
 
@@ -162,9 +165,9 @@ resource "yandex_vpc_network" "kuma-network" {
   name = local.network_name
 }
 
-resource "yandex_vpc_subnet" "kuma-network-subnet-b" {
+resource "yandex_vpc_subnet" "kuma-subnet" {
   name           = local.subnet_name
-  zone           = local.zone
+  zone           = var.zone
   v4_cidr_blocks = ["10.1.0.0/24"]
   network_id     = yandex_vpc_network.kuma-network.id
 }
@@ -174,7 +177,7 @@ resource "yandex_vpc_subnet" "kuma-network-subnet-b" {
 resource "yandex_compute_disk" "boot-disk" {
   name     = "bootvmdisk"
   type     = "network-hdd"
-  zone     = local.zone
+  zone     = var.zone
   size     = "20"
   image_id = local.image_id
 }
@@ -182,7 +185,7 @@ resource "yandex_compute_disk" "boot-disk" {
 resource "yandex_compute_instance" "kuma-vm" {
   name               = local.vm_name
   platform_id        = "standard-v3"
-  zone               = local.zone
+  zone               = var.zone
 
   resources {
     cores         = 2
@@ -195,7 +198,7 @@ resource "yandex_compute_instance" "kuma-vm" {
   }
 
   network_interface {
-    subnet_id          = yandex_vpc_subnet.kuma-network-subnet-b.id
+    subnet_id          = yandex_vpc_subnet.kuma-subnet.id
     nat                = true
   }
 

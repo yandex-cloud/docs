@@ -23,8 +23,6 @@ Customer journey — это последовательность действи�
 
 В сценарии используется файл с предварительно выгруженными данными из AppMetrica, поэтому вы можете пройти сценарий без доступа к мобильному приложению и AppMetrica.
 
-Для решения ваших рабочих задач рекомендуем напрямую [экспортировать данные](https://appmetrica.yandex.ru/docs/common/cloud/about.html) из AppMetrica в ClickHouse®.
-
 {% endnote %}
 
 [Подготовьте облако к работе](#before-you-begin), затем исследуйте и визуализируйте данные по шагам:
@@ -139,7 +137,7 @@ Customer journey — это последовательность действи�
 
 ### 2.2. Выгрузите данные из AppMetrica {#uploading-data-from-appmetrica}
 
-Для настройки подключения и выгрузки данных из своего приложения воспользуйтесь инструкцией [Экспорт данных в Yandex Cloud](https://appmetrica.yandex.ru/docs/common/cloud/about.html).
+Для настройки подключения и выгрузки данных из своего приложения воспользуйтесь инструкцией [Выгрузка данных в файл](https://appmetrica.yandex.ru/docs/ru/common/export).
 
 ### 2.3. ClickHouse®. Получите адрес кластера {#getting-ch-cluster-host}
 

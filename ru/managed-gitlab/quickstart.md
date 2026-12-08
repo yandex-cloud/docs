@@ -148,8 +148,8 @@ alternate:
 
 Чтобы начать работу с локальной копией вашего репозитория от имени созданного аккаунта, выполните следующие действия на локальном компьютере:
 
-1. [Установите клиент Git](https://docs.gitlab.com/ee/gitlab-basics/start-using-git.html#install-git).
-1. [Клонируйте репозиторий](https://docs.gitlab.com/ee/gitlab-basics/start-using-git.html#clone-a-repository) по протоколу SSH.
+1. [Установите клиент Git](https://docs.gitlab.com/topics/git/how_to_install_git/).
+1. [Клонируйте репозиторий](https://docs.gitlab.com/topics/git/clone/) по протоколу SSH.
 
    {% cut "Что делать в случае ошибки `Permission denied (publickey)`" %}
 
@@ -193,7 +193,7 @@ alternate:
    ```
 
 1. Внесите изменения в файлы репозитория.
-1. [Проиндексируйте и примените изменения](https://docs.gitlab.com/ee/gitlab-basics/start-using-git.html#add-and-commit-local-changes) в локальном репозитории:
+1. [Проиндексируйте и примените изменения](https://docs.gitlab.com/topics/git/commit/#add-and-commit-local-changes) в локальном репозитории:
 
    ```bash
    git add . && git commit -m "<название_коммита>"

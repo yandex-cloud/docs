@@ -404,7 +404,7 @@ Active Directory VMs do not have internet access. To configure them, use `fsw-vm
    mkdir c:\distrib
    ```
 
-1. Download the [Exchange Server distribution](https://www.microsoft.com/en-us/download/confirmation.aspx?id=58395) kit and required dependencies:
+1. Download the [Exchange Server distribution](https://www.microsoft.com/en-us/download/details.aspx?id=108244) kit and required dependencies:
    1. [.NET Framework 4.7.2](https://go.microsoft.com/fwlink/p/?linkid=863265).
    1. [Visual C++ Redistributable Package for Visual Studio 2012](https://go.microsoft.com/fwlink/?linkid=327788). Rename the downloaded file to `vcredist_x64_2012.exe`.
    1. [Visual C++ Redistributable Package for Visual Studio 2013](https://go.microsoft.com/fwlink/?linkid=2002913). Rename the downloaded file to `vcredist_x64_2013.exe`.

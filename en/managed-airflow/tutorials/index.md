@@ -1,6 +1,6 @@
 ---
 title: '{{ maf-full-name }} use cases'
-description: Different use cases for {{ maf-full-name }} in {{ yandex-cloud }}.
+description: Use cases for {{ maf-full-name }} in {{ yandex-cloud }}.
 alternate:
   - href: en/managed-airflow/tutorials/index.md
     type: text/markdown
@@ -13,8 +13,8 @@ alternate:
 
 * [{#T}](data-processing-automation.md)
 * [{#T}](airflow-auto-tasks.md)
-* [{#T}](spark-automation.md)
 * [{#T}](airflow-spark-min.md)
+* [{#T}](spark-automation.md)
 
 ## Other tutorials {#other}
 

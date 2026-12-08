@@ -48,6 +48,7 @@ alternate:
 
 #### Полезные ссылки {#see-also}
 
+* [Как защитить данные, когда сотрудники и клиенты банка работают с ИИ](https://yandex.cloud/ru/blog/ai-security-bank-assistant-data-protection)
 * [Yandex Security: запускаем направление для защиты любой инфраструктуры](https://yandex.cloud/ru/blog/yandex-security-scale-2026)
 * [Запустили AI-SPM: инструмент для комплексной защиты ИИ-систем компаний](https://yandex.cloud/ru/blog/security-deck-ai-spm)
 * [Как автоматизировать безопасность облака: от комплаенса до {{ k8s }}®](https://yandex.cloud/ru/blog/security-deck-cloud-security-automation)

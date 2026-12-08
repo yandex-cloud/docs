@@ -30,8 +30,6 @@ The full list of possible host configurations on each platform is provided below
 
 {% include [disk-flavor-dependencies](../../_includes/mdb/disk-flavor-dependencies.md) %}
 
-For example, you cannot use local SSD storage in `{{ region-id }}-d` if you select Intel Cascade Lake.
-
 {% include [instance-types-code](../../_includes/mdb/mkf-instance-types-code.md) %}
 
 | Host class name | Number of vCPUs | Guaranteed vCPU share | RAM, GB | Disk <br>size, GB |

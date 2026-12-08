@@ -10,7 +10,7 @@
 
 {% note info %}
 
-В настоящий момент в Yandex DataLens Platform поддерживаются поставки данных из подключений PostgreSQL, MySQL® и ClickHouse®.
+В настоящий момент в Yandex DataLens Platform поддерживаются поставки данных из подключений PostgreSQL, MySQL®, Greenplum® и ClickHouse®.
 
 {% endnote %}
 
@@ -54,7 +54,7 @@
 
 {% note info %}
 
-Поставка в режиме CDC доступна для подключения типа PostgreSQL.
+Поставка в режиме CDC доступна для подключения типа PostgreSQL. Для поставки пользователю подключения необходимы права репликации: роль `mdb_replication` в Managed Service for PostgreSQL или атрибут `REPLICATION` во внешней базе данных PostgreSQL. Попросите администратора настроить права в источнике данных.
 
 {% endnote %}
 

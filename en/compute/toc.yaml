@@ -2052,6 +2052,12 @@ items:
                 href: api-ref/grpc/ReservedInstancePool/listOperations.md
               - name: ListInstances
                 href: api-ref/grpc/ReservedInstancePool/listInstances.md
+              - name: ListAccessBindings
+                href: api-ref/grpc/ReservedInstancePool/listAccessBindings.md
+              - name: SetAccessBindings
+                href: api-ref/grpc/ReservedInstancePool/setAccessBindings.md
+              - name: UpdateAccessBindings
+                href: api-ref/grpc/ReservedInstancePool/updateAccessBindings.md
           - name: SnapshotSchedule
             items:
               - name: Overview
@@ -2468,6 +2474,12 @@ items:
                 href: api-ref/ReservedInstancePool/listOperations.md
               - name: ListInstances
                 href: api-ref/ReservedInstancePool/listInstances.md
+              - name: ListAccessBindings
+                href: api-ref/ReservedInstancePool/listAccessBindings.md
+              - name: SetAccessBindings
+                href: api-ref/ReservedInstancePool/setAccessBindings.md
+              - name: UpdateAccessBindings
+                href: api-ref/ReservedInstancePool/updateAccessBindings.md
           - name: SnapshotSchedule
             items:
               - name: Overview

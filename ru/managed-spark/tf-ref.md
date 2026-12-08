@@ -18,4 +18,5 @@ alternate:
 | **Ресурс {{ TF }}** | **Ресурс {{ yandex-cloud }}** |
 | --- | --- |
 | [yandex_spark_cluster]({{ tf-provider-msp }}) | Кластер |
+| [yandex_spark_cluster_change_freeze]({{ tf-provider-resources-link }}/spark_cluster_change_freeze) | [Мораторий на обслуживание](./concepts/maintenance.md#freeze-maintenances) |
 | [yandex_spark_cluster_iam_binding]({{ tf-provider-resources-link }}/spark_cluster_iam_binding) | [Настройка](../iam/concepts/access-control/index.md#access-bindings) прав доступа к кластеру |

@@ -11,7 +11,7 @@
 
 * `--filesystem-external-s3-aws-access-key`: ID of AWS-compatible static access key.
 * `--filesystem-external-s3-aws-secret-key`: Secret key of AWS-compatible static access key.
-* `--filesystem-external-s3-aws-endpoint`: File storage endpoint, e.g., `storage.yandexcloud.net`.
+* `--filesystem-external-s3-aws-endpoint`: File storage endpoint, e.g., `https://storage.yandexcloud.net`.
 * `--filesystem-external-s3-aws-region`: File storage region, e.g., `ru-central1`.
 
   {% note info %}

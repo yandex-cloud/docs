@@ -14,6 +14,19 @@
 1. [Проверьте работу L7-балансировщика](#test).
 1. [Мигрируйте пользовательскую нагрузку с сетевого балансировщика на L7-балансировщик](#migration-nlb-to-alb).
 
+Если созданные ресурсы вам больше не нужны, [удалите их](#clear-out).
+
+
+## Необходимые платные ресурсы {#paid-resources}
+
+* Публичные DNS-запросы и зоны DNS ([тарифы Yandex Cloud DNS](../../../../dns/pricing.md)).
+* Мастер Managed Service for Kubernetes ([тарифы Managed Service for Kubernetes](../../../../managed-kubernetes/pricing.md)).
+* Узлы кластера Managed Service for Kubernetes: использование вычислительных ресурсов и хранилища ([тарифы Yandex Compute Cloud](../../../../compute/pricing.md)).
+* Каждый активный L7-балансировщик: использование вычислительных ресурсов ([тарифы Yandex Application Load Balancer](../../../pricing.md)).
+* Публичные IP-адреса ([тарифы Yandex Virtual Private Cloud](../../../../vpc/pricing.md#prices-public-ip)).
+* Сервис Smart Web Security: количество запросов к сервису ([тарифы Smart Web Security](../../../../smartwebsecurity/pricing.md)).
+
+
 ## Рекомендации по миграции сервисов {#recommendations}
 
 1. Подключите защиту от DDoS-атак на уровне L3-L4 ([модель OSI](https://ru.wikipedia.org/wiki/Сетевая_модель_OSI)). Она станет дополнением к защите на уровне L7, которую после миграции обеспечит [Yandex Smart Web Security](../../../../smartwebsecurity/index.md).
@@ -284,3 +297,20 @@
 1. Наблюдайте за снижением нагрузки на сетевой балансировщик с помощью [метрик балансировщика](../../../../network-load-balancer/metrics.md) `processed_bytes` и `processed_packets`. Для визуализации этих метрик можно [создать дашборд](../../../../monium/operations/dashboard/create.md). Если нагрузка на сетевом балансировщике долгое время отсутствует, то перенос на L7-балансировщик завершен.
 
 1. (Опционально) После переноса пользовательской нагрузки на L7-балансировщик [удалите сетевой балансировщик](../../../../network-load-balancer/operations/load-balancer-delete.md).
+
+## Как удалить созданные ресурсы {#clear-out}
+
+Чтобы перестать платить за созданные ресурсы:
+
+1. Удалите ресурс `Ingress` в кластере Managed Service for Kubernetes с помощью команды:
+
+    ```bash
+    kubectl delete ingress <имя_ресурса_Ingress>
+    ```
+
+    Вместе с ресурсом `Ingress` будут удалены L7-балансировщик и связанный с ним HTTP-роутер. Профиль безопасности Smart Web Security будет отключен от виртуальных хостов, указанных в ресурсе `Ingress`.
+
+1. Если профиль безопасности Smart Web Security больше не используется, [удалите](../../../../smartwebsecurity/operations/profile-delete.md) его.
+1. Если для L7-балансировщика вы зарезервировали отдельный статический IP-адрес, [удалите](../../../../vpc/operations/address-delete.md) его.
+1. [Удалите](../../../../vpc/operations/security-group-delete.md) группу безопасности L7-балансировщика.
+1. [Удалите](../../../../vpc/operations/subnet-delete.md) созданные для L7-балансировщика подсети.

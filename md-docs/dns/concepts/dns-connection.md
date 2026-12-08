@@ -32,4 +32,5 @@ _Входящее DNS-подключение_ — это специальный 
 * [Создать входящее DNS-подключение](../operations/connection-inbound-create.md)
 * [Обзор Cloud Interconnect](../../interconnect/concepts/index.md)
 * [Разрешение облачных DNS-имен в корпоративной сети](../tutorials/dns-integration.md)
+* [DNS Inbound Endpoint: разрешение доменных имен облачных ресурсов с Yandex BareMetal](https://yandex.cloud/ru/blog/dns-inbound-endpoint)
 * [Запустили Yandex Cloud Router, обновили Yandex Virtual Private Cloud и Yandex Cloud DNS](https://yandex.cloud/ru/blog/yandex-cloud-router)

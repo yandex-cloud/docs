@@ -66,7 +66,7 @@ Now you can select a {{ TR }} version when [creating](operations/cluster-create.
 ## August 2025 {#august-2025}
 
 Now you can use the [REST](api-ref/Catalog/index.md) methods and the [gRPC](api-ref/grpc/Catalog/index.md) call to work with [catalogs in a {{ TR }} cluster](operations/index.md#catalogs).
- 
+
 ## July 2025 {#july-2025}
 
 * On July 21, 2025, {{ mtr-name }} entered the [General Availability](../overview/concepts/launch-stages.md) stage and is now subject to the [pricing policy](pricing.md).

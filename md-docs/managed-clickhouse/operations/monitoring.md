@@ -181,7 +181,7 @@
   
     {% note info %}
 
-    Подробнее об объектах Znode, Ephemeral node и Watch в [документации ZooKeeper](https://zookeeper.apache.org/doc/current/zookeeperOver.html). {#zookeeper-objects}
+    Подробнее об объектах Znode, Ephemeral node и Watch в [документации ZooKeeper](https://zookeeper.apache.org/doc/r3.10.0/). {#zookeeper-objects}
 
     {% endnote %}
 

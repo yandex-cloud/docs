@@ -61,7 +61,7 @@ blocks:
 {{ sws-name }} offers two billing options:
 
 * [Subscription billing](#subscription) is suitable for large volumes of traffic processed by security profile rules, with optional Cloud WAF checks.
-* [Billing by request count](#requests) is required for [external domain protection](#domain-protection-charges) and [SolidWall WAF](#requests-solidwall-waf), regardless of traffic volume. It is also suitable for small volumes of traffic processed by security profile rules, with or without Cloud WAF. Separate rates apply to SolidWall WAF, [proxy server resources](#proxy-resources), and [Network Protection](#network-protection).
+* [Billing by request count](#requests) is required for [external domain protection](#domain-protection-charges) and [SolidWall WAF](#requests-solidwall-waf), regardless of traffic volume. It is also suitable for small volumes of traffic processed by security profile rules, with or without Cloud WAF. Separate rates apply to SolidWall WAF, [proxy server resources](#proxy-resources), and [Network DDoS Protection (Network Protection)](#network-protection).
 
 Under both options, only [legitimate requests](concepts/rules.md#rule-action) count toward security profile and Cloud WAF usage. These are requests the service allows through to the protected resource. The service counts them per calendar month across all [clouds](../resource-manager/concepts/resources-hierarchy.md#cloud) linked to the same [billing account](../billing/concepts/billing-account.md).
 
@@ -74,7 +74,7 @@ You can enable [Logging only](concepts/rules.md#dry-run) (dry run) for individua
 
 ARL checks carry no separate charge.
 
-If you use [Network Protection](#network-protection-traffic), traffic that passes through its scrubbing nodes counts toward Network Protection charges even if a rule later blocks the request at L7.
+If you use [Network DDoS Protection (Network Protection)](#network-protection-traffic), traffic that passes through its scrubbing nodes counts toward Network DDoS Protection (Network Protection) charges even if a rule later blocks the request at L7.
 
 ## Subscription billing {#subscription}
 
@@ -98,7 +98,7 @@ If your security profile is connected to an [{{ alb-name }} L7 load balancer](..
 
 ### Domain protection {#domain-protection-charges}
 
-With [domain protection](concepts/domain-protect.md), you pay for [proxy server resources](#proxy-resources) and [Network Protection](#network-protection) in addition to request processing. If you enable [SolidWall WAF](#requests-solidwall-waf), it is billed separately.
+With [domain protection](concepts/domain-protect.md), you pay for [proxy server resources](#proxy-resources) and [Network DDoS Protection (Network Protection)](#network-protection) in addition to request processing. If you enable [SolidWall WAF](#requests-solidwall-waf), it is billed separately.
 
 #### Proxy server resources {#proxy-resources}
 
@@ -113,19 +113,19 @@ A resource unit is an internal VM that runs the proxy server in an availability 
 * 300 new connections per second.
 * 22 MB (176 Mbit) per second of incoming and outgoing traffic combined.
 
-#### Network Protection {#network-protection}
+#### Network DDoS Protection (Network Protection) {#network-protection}
 
-[Network Protection](https://yandex.cloud/ru/docs/smartwebsecurity/concepts/network-protection) (in Russian) protects the proxy server against L3–L4 DDoS attacks. Each proxy server is billed at the [same rate per Mbps](#network-protection-prices) regardless of bandwidth. There is no minimum fee, minimum billable bandwidth, or minimum usage period.
+[Network Protection](https://yandex.cloud/ru/docs/smartwebsecurity/concepts/network-protection) (in Russian) protects the proxy server against L3–L4 DDoS attacks. Each proxy server is billed at the [same rate per Mbps](#calculator-price-list) regardless of bandwidth. There is no minimum fee, minimum billable bandwidth, or minimum usage period.
 
 ##### Billable incoming traffic {#network-protection-traffic}
 
-Billing includes incoming traffic that the scrubbing nodes pass through to any port on the proxy server, even if a request is later blocked at L7. Traffic dropped by the scrubbing nodes and outgoing responses to clients are excluded. If the nodes pass no incoming traffic during the billing period, the Network Protection charge is zero.
+Billing includes incoming traffic that the scrubbing nodes pass through to any port on the proxy server, even if a request is later blocked at L7. Traffic dropped by the scrubbing nodes and outgoing responses to clients are excluded. If the proxy server receives no incoming traffic from the scrubbing nodes during the billing period, no Network DDoS Protection (Network Protection) charges apply.
 
 ##### Protection period {#network-protection-period}
 
 Protection for the proxy server's address starts automatically when you create the server and lasts until you delete it. The protection period continues while the proxy server is stopped. Five-minute intervals without traffic count as zero when calculating p95 and average speed, so stopping the server may leave the charge unchanged.
 
-If you restart the same proxy server, its traffic statistics for the month carry over. If you create a new server and keep the old one, the protection charge is calculated for each. The [Network Protection pricing examples](#network-protection-price-example) show how this affects the total.
+If you restart the same proxy server, its traffic statistics for the month carry over. If you create a new server and keep the old one, the protection charge is calculated for each. For details, see the [cost calculation examples](#network-protection-price-example).
 
 ##### Monthly cost calculation {#network-protection-formula}
 
@@ -143,7 +143,7 @@ For each proxy server, the billable bandwidth is the higher of two incoming traf
 
 ##### Checking charges {#network-protection-billing}
 
-[Usage details](../billing/operations/check-charges.md) in {{ billing-name }} shows charges since the beginning of the month. Charges may rise unevenly as the load changes. The service calculates the final cost using the [monthly formula](#network-protection-formula) after the month ends. To verify the charge, check how much incoming traffic Network Protection passed through to the same proxy server that month. The [monitoring instructions](https://yandex.cloud/ru/docs/smartwebsecurity/operations/monitoring#network-protection) (in Russian) show how to find this data in {{ monium-full-name }}.
+[Usage details](../billing/operations/check-charges.md) in {{ billing-name }} shows charges since the beginning of the month. Charges may rise unevenly as the load changes. The service calculates the final cost using the [monthly formula](#network-protection-formula) after the month ends. To verify the charge, check how much incoming traffic Network DDoS Protection (Network Protection) passed through to the same proxy server that month. The [monitoring instructions](https://yandex.cloud/ru/docs/smartwebsecurity/operations/monitoring#network-protection) (in Russian) show how to find this data in {{ monium-full-name }}.
 
 #### SolidWall WAF {#requests-solidwall-waf}
 
@@ -158,7 +158,7 @@ The [plan](concepts/solidwall-waf.md#tariffs) determines which checks SolidWall 
 * **{{ ui-key.yacloud.smart-web-security.solidWallBasicTariff_hB5xS }}** checks requests against attack signatures and supports loads of up to 1,000 RPS.
 * **{{ ui-key.yacloud.smart-web-security.solidWallAdvancedTariff_6mLtW }}** also analyzes responses and user sessions based on application logic.
 
-Choose the RPS capacity based on the expected combined peak load across all applications in the profile. For example, a capacity of 700 RPS covers a peak of 600 requests per second. In the [price table](#solidwall-waf-prices), each capacity is listed under its plan. The **Price** column gives the monthly rate per RPS for that capacity. Once the profile receives its first traffic, changes to the plan or capacity take effect on the first day of the following month.
+Choose the RPS capacity based on the expected combined peak load across all applications in the profile. For example, a capacity of 700 RPS covers a peak of 600 requests per second. The plan and capacity determine the [monthly rate per RPS](#calculator-price-list). Once the profile receives its first traffic, changes to the plan or capacity take effect on the first day of the following month.
 
 ##### Cost of legitimate traffic {#solidwall-waf-traffic}
 
@@ -186,32 +186,6 @@ The [proxy server and SolidWall WAF pricing example](#proxy-solidwall-waf-price-
 
 
 ### Request-based pricing {#request-prices}
-
-#### Network Protection {#network-protection-prices}
-
-{% note warning %}
-
-Network Protection rates apply from December 1, 2026.
-
-{% endnote %}
-
-
-
-{% include [usd-network-protection-pricing](../_pricing/smartwebsecurity/usd-network-protection-pricing.md) %}
-
-
-#### SolidWall WAF {#solidwall-waf-prices}
-
-{% note warning %}
-
-SolidWall WAF rates apply from December 1, 2026.
-
-{% endnote %}
-
-
-
-{% include [usd-solidwall-waf-pricing](../_pricing/smartwebsecurity/usd-solidwall-waf-pricing.md) %}
-
 
 #### Calculator and price list {#calculator-price-list}
 
@@ -254,7 +228,7 @@ The examples below assume that there are no other requests under the billing acc
 {% include [usd-requests-pricing-examples](../_includes/smartwebsecurity/usd-requests-pricing-examples.md) %}
 
 
-### Examples of Network Protection cost calculation {#network-protection-price-example}
+### Examples of Network DDoS Protection (Network Protection) cost calculation {#network-protection-price-example}
 
 
 
@@ -281,7 +255,7 @@ The first 10,000 requests processed by security profile rules are free. The rema
 
 If you use Cloud WAF, you also pay for requests processed by its rules.
 
-The [Network Protection](#network-protection) fee is calculated separately based on the rate of incoming traffic that passed through and the time protection was active. See the [Network Protection examples](#network-protection-price-example) for the calculation.
+The [Network DDoS Protection (Network Protection)](#network-protection) fee is calculated separately based on the rate of incoming traffic that passed through and the time protection was active. See the [Network DDoS Protection (Network Protection) examples](#network-protection-price-example) for the calculation.
 
 
 

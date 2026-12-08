@@ -25,6 +25,11 @@ apiPlayground:
           type: array
           items:
             $ref: '#/definitions/ValueWithKey'
+        federationId:
+          description: |-
+            **string**
+            Federation ID stored as installation metadata. Omit or pass an empty string to store no ID.
+          type: string
       required:
         - clusterId
       additionalProperties: false
@@ -66,6 +71,7 @@ alternate:
 
 Installs Helm release into specified Kubernetes Cluster.
 
+
 ## HTTP request
 
 ```
@@ -87,7 +93,8 @@ POST https://mks.{{ api-host }}/managed-kubernetes/marketplace/v1/helm-releases:
         // end of the list of possible fields
       }
     }
-  ]
+  ],
+  "federationId": "string"
 }
 ```
 
@@ -102,6 +109,9 @@ The product version ID to install. ||
 || userValues[] | **[ValueWithKey](#yandex.cloud.k8s.marketplace.v1.ValueWithKey)**
 
 User-defined values for the Helm chart during installation. ||
+|| federationId | **string**
+
+Federation ID stored as installation metadata. Omit or pass an empty string to store no ID. ||
 |#
 
 ## ValueWithKey {#yandex.cloud.k8s.marketplace.v1.ValueWithKey}

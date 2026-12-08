@@ -3405,7 +3405,7 @@ NGINX до версии 1.9.0.
 
 1. Добавить в конфигурацию (Configmap) контроллера опцию `strict-validate-path-type`.
 
-1. Использовать Policy Engine, например [Kyverno](https://yandex.cloud/ru/marketplace/products/yc/kyverno) для валидации путей, используемых в правилах Ingress. [Подходящую политику](https://kyverno.io/policies/nginx-ingress/restrict-ingress-paths/restrict-ingress-paths/) можно найти на сайте Kyverno.
+1. Использовать Policy Engine, например [Kyverno](https://yandex.cloud/ru/marketplace/products/yc/kyverno) для валидации путей, используемых в правилах Ingress. [Подходящую политику](https://kyverno.io/policies/) можно найти на сайте Kyverno.
 
 ### Безопасная версия уязвимого продукта или патч {#safe-version-CVE-2023-5043}
 
@@ -5124,7 +5124,7 @@ Yandex Managed Service for Kubernetes не поддерживает аноним
 
 Для этого можно использовать следующие инструменты:
 * [OPA Gatekeeper](https://github.com/open-policy-agent/gatekeeper-library/tree/master/library/pod-security-policy/users)
-* [Kyverno](https://kyverno.io/policies/pod-security/restricted/require-run-as-nonroot/require-run-as-nonroot/)
+* [Kyverno](https://kyverno.io/policies/pod-security-vpol/restricted/require-run-as-non-root-user/require-run-as-non-root-user/)
 
 ### Дополнительная информация
 

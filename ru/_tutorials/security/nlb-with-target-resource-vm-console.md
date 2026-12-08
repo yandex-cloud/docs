@@ -10,6 +10,12 @@
 1. [Проверьте работу L7-балансировщика](#test).
 1. [Мигрируйте пользовательскую нагрузку с сетевого балансировщика на L7-балансировщик](#migration-nlb-to-alb).
 
+Если созданные ресурсы вам больше не нужны, [удалите их](#clear-out).
+
+## Необходимые платные ресурсы {#paid-resources}
+
+{% include [nlb-with-target-resource-vm-paid-resources](../_tutorials_includes/nlb-with-target-resource-vm/paid-resources.md) %}
+
 ## Рекомендации по миграции сервисов {#recommendations}
 
 {% include [recommendations](../_tutorials_includes/migration-from-nlb-to-alb/recommendations.md) %}
@@ -135,3 +141,16 @@
 ### Не сохранять публичный IP-адрес для вашего сервиса {#not-save-public-ip}
 
 {% include [vm-not-save-public-ip](../_tutorials_includes/migration-from-nlb-to-alb/vm-not-save-public-ip.md) %}
+
+## Как удалить созданные ресурсы {#clear-out}
+
+Чтобы перестать платить за созданные ресурсы:
+
+1. [Удалите](../../application-load-balancer/operations/application-load-balancer-delete.md) L7-балансировщик.
+1. [Удалите](../../application-load-balancer/operations/http-router-delete.md) HTTP-роутер.
+1. [Удалите](../../application-load-balancer/operations/backend-group-delete.md) группу бэкендов.
+1. [Удалите](../../application-load-balancer/operations/target-group-delete.md) целевую группу L7-балансировщика.
+1. [Удалите](../../smartwebsecurity/operations/profile-delete.md) профиль безопасности {{ sws-name }}.
+1. Если для L7-балансировщика вы зарезервировали отдельный статический IP-адрес, [удалите](../../vpc/operations/address-delete.md) его.
+1. [Удалите](../../vpc/operations/security-group-delete.md) группу безопасности L7-балансировщика.
+1. [Удалите](../../vpc/operations/subnet-delete.md) созданные для L7-балансировщика подсети.

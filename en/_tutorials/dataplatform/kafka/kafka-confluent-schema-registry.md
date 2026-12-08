@@ -1,5 +1,5 @@
 
-In {{ mkf-name }}, you can use the integrated [{{ mkf-msr }}](../../../managed-kafka/concepts/managed-schema-registry.md#msr). For more information, see [{#T}](../../../managed-kafka/tutorials/managed-schema-registry.md). To use [Confluent Schema Registry](https://docs.confluent.io/platform/current/schema-registry/index.html), follow this tutorial.
+In {{ mkf-name }}, you can use the integrated [{{ mkf-msr }}](../../../managed-kafka/concepts/managed-schema-registry.md#msr). For details, see [{#T}](../../../managed-kafka/tutorials/managed-schema-registry.md). To use [Confluent Schema Registry](https://docs.confluent.io/platform/current/schema-registry/index.html), follow this tutorial.
 
 {% note info %}
 
@@ -87,10 +87,10 @@ If you no longer need the resources you created, [delete them](#clear-out).
 
     ```bash
     sudo apt-get update && \
-    sudo apt-get install \
+    sudo apt-get install -y \
          confluent-schema-registry \
          openjdk-11-jre-headless \
-         python3-pip --yes
+         python3-pip
     ```
 
 1. [Get an SSL certificate](../../../managed-kafka/operations/connect/index.md#get-ssl-cert).
@@ -194,9 +194,12 @@ If you no longer need the resources you created, [delete them](#clear-out).
         kafkastore.ssl.truststore.password=<secure_certificate_storage_password>
         kafkastore.sasl.mechanism=SCRAM-SHA-512
         kafkastore.security.protocol=SASL_SSL
+        schema.registry.group.id=<group_name>
         ```
 
         You can get a list of broker hosts [with a list of cluster hosts](../../../managed-kafka/operations/cluster-hosts.md).
+
+        The `schema.registry.group.id` parameter specifies the name of the group in which leader election takes place among Confluent Schema Registry instances. Set a name different from `schema-registry`: the default group is already used by the {{ mkf-name }} cluster's built-in schema registry. If the group name matches, the built-in registry becomes the leader, and schema registration in Confluent Schema Registry fails with an error.
 
 1. Edit the `/lib/systemd/system/confluent-schema-registry.service` file which describes the _systemd_ module.
 
@@ -240,8 +243,10 @@ If you no longer need the resources you created, [delete them](#clear-out).
 1. Install the required Python packages:
 
     ```bash
-    sudo pip3 install avro confluent_kafka
+    sudo pip3 install avro confluent_kafka==1.9.2
     ```
+
+    {% include [version-confluent-kafka](../../../_includes/mdb/note-version-confluent-kafka.md) %}
 
 1. Create a Python script for the consumer.
 

@@ -58,6 +58,19 @@ This field is required. ||
   "product_ids": [
     "string"
   ],
+  "placement_policy": {
+    "placement_group_id": "string",
+    "placement_group_partition": "int64",
+    "host_affinity_rules": [
+      {
+        "key": "string",
+        "op": "Operator",
+        "values": [
+          "string"
+        ]
+      }
+    ]
+  },
   "network_settings": {
     "type": "Type"
   },
@@ -73,7 +86,8 @@ This field is required. ||
   },
   "instance_stats": {
     "total": "int64"
-  }
+  },
+  "status": "Status"
 }
 ```
 
@@ -116,6 +130,9 @@ GPU settings. ||
 
 License IDs that indicate which licenses are attached to resource.
 License IDs are used to calculate additional charges for the use of the virtual machine. ||
+|| placement_policy | **[PlacementPolicy](#yandex.cloud.compute.v1.PlacementPolicy)**
+
+Placement policy configuration. ||
 || network_settings | **[NetworkSettings](#yandex.cloud.compute.v1.NetworkSettings)**
 
 Network Settings. ||
@@ -136,6 +153,14 @@ Statuses of the pool slots ||
 || instance_stats | **[InstanceStats](#yandex.cloud.compute.v1.ReservedInstancePool.InstanceStats)**
 
 Stats for instances of the pool ||
+|| status | enum **Status**
+
+Status of the pool.
+
+- `CREATING`: Pool is being created.
+- `UPDATING`: Pool is being updated.
+- `READY`: Pool is ready to use.
+- `DELETING`: Pool is being deleted. ||
 |#
 
 ## ResourcesSpec {#yandex.cloud.compute.v1.ResourcesSpec}
@@ -172,6 +197,41 @@ The value must satisfy: 0,1,2,4. ||
 || gpu_cluster_id | **string**
 
 Attach instance to specified GPU cluster. ||
+|#
+
+## PlacementPolicy {#yandex.cloud.compute.v1.PlacementPolicy}
+
+#|
+||Field | Description ||
+|| placement_group_id | **string**
+
+Placement group ID. ||
+|| placement_group_partition | **int64**
+
+Placement group partition ||
+|| host_affinity_rules[] | **[HostAffinityRule](#yandex.cloud.compute.v1.PlacementPolicy.HostAffinityRule)**
+
+List of affinity rules. Scheduler will attempt to allocate instances according to order of rules. ||
+|#
+
+## HostAffinityRule {#yandex.cloud.compute.v1.PlacementPolicy.HostAffinityRule}
+
+Affinity definition
+
+#|
+||Field | Description ||
+|| key | **string**
+
+Affinity label or one of reserved values - 'yc.hostId', 'yc.hostGroupId' ||
+|| op | enum **Operator**
+
+Include or exclude action
+
+- `IN`: Include action
+- `NOT_IN`: Exclude action ||
+|| values[] | **string**
+
+Affinity value or host ID or host group ID ||
 |#
 
 ## NetworkSettings {#yandex.cloud.compute.v1.NetworkSettings}

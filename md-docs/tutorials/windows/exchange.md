@@ -440,7 +440,7 @@ Get-LocalUser | Where-Object SID -like *-500 | Set-LocalUser -Password (ConvertT
    mkdir c:\distrib
    ```
 
-1. Загрузите [дистрибутив Exchange Server](https://www.microsoft.com/ru-ru/download/confirmation.aspx?id=58395) и необходимые зависимости:
+1. Загрузите [дистрибутив Exchange Server](https://www.microsoft.com/en-us/download/details.aspx?id=108244) и необходимые зависимости:
    1. [.NET Framework 4.7.2](https://go.microsoft.com/fwlink/p/?linkid=863265).
    1. [Visual C++ Redistributable Package for Visual Studio 2012](https://go.microsoft.com/fwlink/?linkid=327788). Переименуйте скачанный файл в `vcredist_x64_2012.exe`.
    1. [Visual C++ Redistributable Package for Visual Studio 2013](https://go.microsoft.com/fwlink/?linkid=2002913). Переименуйте скачанный файл в `vcredist_x64_2013.exe`.

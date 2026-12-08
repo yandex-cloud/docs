@@ -161,6 +161,7 @@ graph LR
 
 #### Полезные ссылки {#see-also}
 
-[Индексируем диапазоны с помощью битовых масок, чтобы Kubernetes® не ломал индекс](https://yandex.cloud/ru/blog/range-encoded-bit-sliced)
-[Yandex Monium: платформа для мониторинга и управления состоянием IT-систем](https://yandex.cloud/ru/blog/yandex-monium)
-[Yandex Monium: от сбоя к решению за минуты](https://yandex.cloud/ru/blog/monium-observability-incident-resolution)
+* [Мониторинг приложений в Kubernetes®: self-hosted или Yandex Monium](https://yandex.cloud/ru/blog/kubernetes-monitoring-guide)
+* [Индексируем диапазоны с помощью битовых масок, чтобы Kubernetes® не ломал индекс](https://yandex.cloud/ru/blog/range-encoded-bit-sliced)
+* [Yandex Monium: платформа для мониторинга и управления состоянием IT-систем](https://yandex.cloud/ru/blog/yandex-monium)
+* [Yandex Monium: от сбоя к решению за минуты](https://yandex.cloud/ru/blog/monium-observability-incident-resolution)

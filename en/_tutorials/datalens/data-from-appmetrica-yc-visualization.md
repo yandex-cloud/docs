@@ -21,8 +21,6 @@ As a data source, we will use sampled and anonymized data from the [auto.ru](htt
 
 This tutorial uses a file with pre-exported AppMetrica data so you can follow this tutorial without accessing the mobile app and AppMetrica.
 
-For your own tasks, we recommend directly [exporting data](https://appmetrica.yandex.com/docs/common/cloud/about.html) from AppMetrica to {{ CH }}.
-
 {% endnote %}
 
 [First get your cloud ready](#before-you-begin) and then explore and visualize the data step-by-step:
@@ -131,7 +129,7 @@ Skip this step if you are using your own app data.
 
 ### 2.2. Export the data from AppMetrica {#uploading-data-from-appmetrica}
 
-To set up the connection and export data from your app, see the guide in [Exporting data in {{ yandex-cloud }}](https://appmetrica.yandex.ru/docs/common/cloud/about.html).
+To set up the connection and export data from your app, see the guide in [Exporting data to a file](https://appmetrica.yandex.ru/docs/{{ lang }}/common/export).
 
 ### 2.3. {{ CH }}. Get the cluster address {#getting-ch-cluster-host}
 

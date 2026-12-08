@@ -1,4 +1,4 @@
-# Working with an {{ IBRG }} table from a PySpark job
+# Working with an {{ IBRG }} table in {{ msp-full-name }}
 
 
 {{ msp-full-name }} features the integrated {{ IBRG }} library. To use {{ IBRG }} in a PySpark job, connect the {{ metastore-name }} server to the {{ msp-full-name }} cluster.
@@ -100,7 +100,7 @@ For a PySpark job, we will use a Python script that:
 1. Stores the ID of the current table snapshot.
 1. Writes 10 more rows of data to the table.
 1. Displays the number of rows in the current table state.
-1. Displays the number of rows in the table state at the time of the snapshot. 
+1. Displays the number of rows in the table state at the time of the snapshot.
 
 Prepare a script file:
 
@@ -164,10 +164,10 @@ Prepare a script file:
 1. Open the [job execution logs](../../../managed-spark/operations/jobs-pyspark.md#get-logs).
 1. In the logs, navigate to this string: `now_count: 20 | past_count: 10`.
 1. Make sure the `warehouse/demo_db` folder appears in your output data bucket. The data from the new database, `demo_db`, is now stored in the {{ objstorage-name }} bucket, and the DB metadata, in the {{ metastore-name }} cluster.
- 
+
 ## Delete the resources you created {#clear-out}
 
-Some resources are not free of charge. Delete the resources you no longer need to avoid paying for them:
+Some resources are not free of charge. Delete the resources you no longer need, so you will not be charged for them:
 
 1. [{{ objstorage-name }} buckets](../../../storage/operations/buckets/delete.md). Before deleting your buckets, make sure to [have deleted all objects from those buckets](../../../storage/operations/objects/delete.md).
 1. [{{ metastore-name }} cluster](../../../metadata-hub/operations/metastore/cluster-delete.md).

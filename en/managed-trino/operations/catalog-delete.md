@@ -13,7 +13,7 @@ alternate:
 
 - Management console {#console}
 
-  1. In the [management console]({{ link-console-main }}), select a folder.
+  1. In the [management console]({{ link-console-main }}), select the folder.
   1. [Navigate]({{ link-console-main }}/link/managed-trino) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-trino }}**.
   1. Click the cluster name.
   1. Navigate to the **{{ ui-key.yacloud.trino.title_catalogs }}** tab.
@@ -43,7 +43,7 @@ alternate:
 
         {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
 
-    1. Use the [Catalog.Delete](../api-ref/Catalog/delete.md) method and send the following request, e.g., via {{ api-examples.rest.tool }}:
+    1. Call the [delete](../api-ref/Catalog/delete.md) REST API method for the [Catalog](../api-ref/Catalog/index.md) resource, e.g., via the following {{ api-examples.rest.tool }} request:
 
         ```bash
         curl \
@@ -64,24 +64,24 @@ alternate:
 
     1. {% include [grpc-api-setup-repo](../../_includes/mdb/grpc-api-setup-repo.md) %}
 
-    1. Call the [CatalogService.Delete](../api-ref/grpc/Catalog/delete.md) method, e.g., via the following {{ api-examples.grpc.tool }} request:
+    1. Call the [CatalogService/Delete](../api-ref/grpc/Catalog/delete.md) gRPC API method, e.g., via the following {{ api-examples.grpc.tool }} request:
 
         ```bash
         grpcurl \
             -format json \
             -import-path ~/cloudapi/ \
             -import-path ~/cloudapi/third_party/googleapis/ \
-            -proto ~/cloudapi/yandex/cloud/trino/v1/cluster_service.proto \
+            -proto ~/cloudapi/yandex/cloud/trino/v1/catalog_service.proto \
             -rpc-header "Authorization: Bearer $IAM_TOKEN" \
             -d '{
                     "cluster_id": "<cluster_ID>",
                     "catalog_id": "<{{ TR }}_catalog_ID>"
                 }' \
             {{ api-host-trino }}:{{ port-https }} \
-            yandex.cloud.trino.v1.ClusterService.Delete
+            yandex.cloud.trino.v1.CatalogService.Delete
         ```
 
-        You can request the cluster ID with the [list of clusters in the folder](cluster-list.md#list-clusters) and the folder ID with the [list of {{ TR }} catalogs in the cluster](catalog-list.md).
+        You can get the cluster ID with the [list of clusters in the folder](cluster-list.md#list-clusters), and the folder ID, with the [list of {{ TR }} catalogs in the cluster](catalog-list.md).
 
     1. Check the [server response](../api-ref/grpc/Catalog/delete.md#yandex.cloud.operation.Operation) to make sure your request was successful.
 

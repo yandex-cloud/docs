@@ -9,6 +9,7 @@ alternate:
 
 # История изменений в {{ at-full-name }}
 
+
 ## Ноябрь 2026 {#nov-2026}
 
 * Добавлена возможность [загружать аудитные логи в {{ monium-name }}](./operations/create-trail.md#monium). Логи записываются в проект каталога, в котором находится трейл. Настройка записи логов в доступна через CLI, API и {{ TF }}.
@@ -70,7 +71,7 @@ alternate:
 
   Событие | Описание
   --- | ---
-  `platform.CreateJob` | Создание задания
+  `platform.CreateJob` | Создание задачи
   `platform.UpdateSparkCluster` | Изменение кластера {{ SPRK }}
 
   {% endcut %}

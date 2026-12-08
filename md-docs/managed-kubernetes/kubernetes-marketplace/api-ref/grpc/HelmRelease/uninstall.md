@@ -4,6 +4,7 @@
 
 Uninstalls Helm release.
 
+
 ## gRPC request
 
 **rpc Uninstall ([UninstallHelmReleaseRequest](#yandex.cloud.k8s.marketplace.v1.UninstallHelmReleaseRequest)) returns ([operation.Operation](#yandex.cloud.operation.Operation))**

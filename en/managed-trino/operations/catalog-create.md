@@ -93,7 +93,7 @@ For more information about assigning roles, see [this {{ iam-full-name }} guide]
 
         {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
 
-    1. Use the [Catalog.Create](../api-ref/Catalog/create.md) method and run the request, e.g., using {{ api-examples.rest.tool }}:
+    1. Call the [create](../api-ref/Catalog/create.md) REST API method for the [Catalog](../api-ref/Catalog/index.md) resource, e.g., via the following {{ api-examples.rest.tool }} request:
 
         ```bash
         curl \
@@ -127,7 +127,7 @@ For more information about assigning roles, see [this {{ iam-full-name }} guide]
 
     1. {% include [grpc-api-setup-repo](../../_includes/mdb/grpc-api-setup-repo.md) %}
 
-    1. Call the [CatalogService.Create](../api-ref/grpc/Catalog/create.md) method, e.g., via the following {{ api-examples.grpc.tool }} request:
+    1. Call the [CatalogService/Create](../api-ref/grpc/Catalog/create.md) gRPC API method, e.g., via the following {{ api-examples.grpc.tool }} request:
 
         ```bash
         grpcurl \
@@ -214,7 +214,7 @@ Connectors marked with {{ preview-stage }} are at the preview stage. Their stabi
       To find out the connection ID:
         1. In the [management console]({{ link-console-main }}), select the folder.
         1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-        1. Click the cluster name and navigate to the **{{ ui-key.yacloud.connection-manager.label_connections }}** tab.   
+        1. Click the cluster name and navigate to the **{{ ui-key.yacloud.connection-manager.label_connections }}** tab.
 
     * `--connection-manager-database`: DB name in the {{ CH }} cluster.
     * `--connection-manager-connection-properties`: {{ CH }} client parameters in `key=value` format.
@@ -1335,9 +1335,18 @@ Where the `hive.hive-views.run-as-invoker` parameter value is explicitly specifi
 
 ### Iceberg connector {#iceberg}
 
+Select the metadata storage type:
+
+* [{{ metastore-name }}](#iceberg-hive-metastore).
+* [REST Metastore](#iceberg-rest-metastore).
+
+#### {{ metastore-name }} {#iceberg-hive-metastore}
+
 {% list tabs group=instructions %}
 
 - Management console {#console}
+
+    * **Metastore type**: **Hive Metastore**.
 
     {% include [connector-settings](../../_includes/managed-trino/connector-settings.md) %}
 
@@ -1352,10 +1361,6 @@ Where the `hive.hive-views.run-as-invoker` parameter value is explicitly specifi
       --cluster-id <cluster_ID> \
       --metastore-hive-uri <URI_for_connection> \
       --filesystem-native-s3 \
-      --filesystem-external-s3-aws-access-key <access_key_ID> \
-      --filesystem-external-s3-aws-secret-key <secret_key> \
-      --filesystem-external-s3-aws-endpoint <endpoint> \
-      --filesystem-external-s3-aws-region <region> \
       --additional-properties <list_of_additional_settings>
     ```
 
@@ -1472,6 +1477,219 @@ Where the `hive.hive-views.run-as-invoker` parameter value is explicitly specifi
 
     {% include [connector-settings-grpc-api](../../_includes/managed-trino/api/connector-settings-grpc.md) %}
 
+    * `additional_properties`: List of additional settings in `"key": "value"` format. For a list of available settings, see [this official guide]({{ tr.docs }}/connector/iceberg.html).
+
+    You can get the cluster ID with the [list of clusters in the folder](cluster-list.md#list-clusters).
+
+{% endlist %}
+
+#### REST Metastore {#iceberg-rest-metastore}
+
+The examples use a REST Catalog without authentication.
+
+{% list tabs group=instructions %}
+
+- Management console {#console}
+
+    * **Metastore type**: **REST Metastore**.
+    * **URI**: URL for connecting to the REST Catalog, e.g., `https://<REST_Catalog_address>`.
+    * **File storage**: File storage type. The available options are [{{ objstorage-full-name }}](../../storage/quickstart/overview.md) and external storage.
+
+        To interact with {{ objstorage-name }}, assign the `storage.editor` [role](../../storage/security/index.md#storage-editor) to the {{ mtr-name }} cluster's service account.
+
+        For external storage, specify:
+
+        * **Access key ID**: ID of an AWS-compatible static access key.
+        * **Secret key**: Secret key of an AWS-compatible static access key.
+        * **Endpoint**: File storage endpoint, e.g., `https://storage.yandexcloud.net`.
+        * **Region**: File storage region, e.g., `ru-central1`.
+
+    * **Additional settings**: Provide in `key: value` format. For a list of available settings, see [this official guide]({{ tr.docs }}/connector/iceberg.html).
+
+- CLI {#cli}
+
+    Command example:
+
+    ```bash
+    {{ yc-mdb-tr }} catalog create iceberg <{{ TR }}_catalog_name> \
+      --cluster-id <cluster_ID> \
+      --metastore-rest-uri https://<REST_Catalog_address> \
+      --filesystem-native-s3 \
+      --additional-properties <list_of_additional_settings>
+    ```
+
+    Where:
+
+    * `--cluster-id`: ID of the cluster you are creating the {{ TR }} catalog in. You can get the cluster ID with the [list of clusters](cluster-list.md#list-clusters).
+    * `--metastore-rest-uri`: URL for connecting to the REST Catalog.
+    * `--filesystem-native-s3`: [{{ objstorage-full-name }}](../../storage/quickstart/overview.md).
+
+      To interact with {{ objstorage-name }}, assign the `storage.editor` [role](../../storage/security/index.md#storage-editor) to the {{ mtr-name }} cluster's service account.
+
+    * `--filesystem-external-s3-aws-access-key`: ID of AWS-compatible static access key.
+    * `--filesystem-external-s3-aws-secret-key`: Secret key of AWS-compatible static access key.
+    * `--filesystem-external-s3-aws-endpoint`: File storage endpoint, e.g., `https://storage.yandexcloud.net`.
+    * `--filesystem-external-s3-aws-region`: File storage region, e.g., `ru-central1`.
+
+      {% note info %}
+
+      Specify either the `--filesystem-native-s3` flag to use an {{ objstorage-name }}, or flags of the `--filesystem-external-s3-aws` group to use an external storage.
+
+      {% endnote %}
+
+    * `--additional-properties`: Additional settings in `key=value` format. For a list of available settings, see [this official guide]({{ tr.docs }}/connector/iceberg.html).
+
+- {{ TF }} {#tf}
+
+    Configuration example:
+
+    ```hcl
+    resource "yandex_trino_catalog" "<{{ TR }}_catalog_name>" {
+      ...
+      iceberg = {
+        file_system = {
+          s3 = {}
+        }
+        metastore = {
+          rest_uri = "https://<REST_Catalog_address>"
+        }
+        additional_properties = {
+          <list_of_additional_settings>
+        }
+      }
+    }
+    ```
+
+    Where:
+
+    * `file_system`: File storage type. Here are available options:
+
+        * `s3`: [{{ objstorage-full-name }}](../../storage/quickstart/overview.md).
+
+            To interact with {{ objstorage-name }}, assign the `storage.editor` [role](../../storage/security/index.md#storage-editor) to the {{ mtr-name }} cluster's service account.
+
+        * `external_s3`: External storage. You need to specify additional parameters for this one:
+
+            * `aws_access_key`: ID of AWS-compatible static access key.
+            * `aws_secret_key`: Secret key of AWS-compatible static access key.
+            * `aws_endpoint`: File storage endpoint, e.g., `https://storage.yandexcloud.net`.
+            * `aws_region`: File storage region, e.g., `ru-central1`.
+
+    * `metastore.rest_uri`: URL for connecting to the REST Catalog.
+    * `additional_properties`: List of additional settings in `"key" = "value"` format. For a list of available settings, see [this official guide]({{ tr.docs }}/connector/iceberg.html).
+
+- REST API {#api}
+
+    Command example:
+
+    ```bash
+    curl \
+        --request POST \
+        --header "Authorization: Bearer $IAM_TOKEN" \
+        --header "Content-Type: application/json" \
+        --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<cluster_ID>/catalogs' \
+        --data '{
+                  "catalog": {
+                    "name": "<{{ TR }}_catalog_name>",
+                    "connector": {
+                      "iceberg": {
+                        "filesystem": {
+                          "s3": {}
+                        },
+                        "metastore": {
+                          "rest": {
+                            "uri": "https://<REST_Catalog_address>",
+                            "authorization": {
+                              "none": {}
+                            }
+                          }
+                        },
+                        "additionalProperties": {
+                          <list_of_additional_settings>
+                        }
+                      }
+                    }
+                  }
+                }'
+    ```
+
+    Where:
+
+    * `filesystem`: File storage type. Here are available options:
+
+        * `s3`: [{{ objstorage-full-name }}](../../storage/quickstart/overview.md).
+
+            To interact with {{ objstorage-name }}, assign the `storage.editor` [role](../../storage/security/index.md#storage-editor) to the {{ mtr-name }} cluster's service account.
+
+        * `externalS3`: External storage. You need to specify additional parameters for this one:
+
+            * `awsAccessKey`: ID of AWS-compatible static access key.
+            * `awsSecretKey`: Secret key of AWS-compatible static access key.
+            * `awsEndpoint`: File storage endpoint, e.g., `https://storage.yandexcloud.net`.
+            * `awsRegion`: File storage region, e.g., `ru-central1`.
+
+    * `metastore.rest.uri`: URL for connecting to the REST Catalog.
+    * `metastore.rest.authorization.none`: {{ IBRG }} connection to the REST catalog without authentication.
+    * `additionalProperties`: List of additional settings in `"key": "value"` format. For a list of available settings, see [this official guide]({{ tr.docs }}/connector/iceberg.html).
+
+    You can get the cluster ID with the [list of clusters in the folder](cluster-list.md#list-clusters).
+
+- gRPC API {#grpc-api}
+
+    Command example:
+
+    ```bash
+    grpcurl \
+        -format json \
+        -import-path ~/cloudapi/ \
+        -import-path ~/cloudapi/third_party/googleapis/ \
+        -proto ~/cloudapi/yandex/cloud/trino/v1/catalog_service.proto \
+        -rpc-header "Authorization: Bearer $IAM_TOKEN" \
+        -d '{
+              "cluster_id": "<cluster_ID>",
+              "catalog": {
+                "name": "<{{ TR }}_catalog_name>",
+                "connector": {
+                  "iceberg": {
+                    "filesystem": {
+                      "s3": {}
+                    },
+                    "metastore": {
+                      "rest": {
+                        "uri": "https://<REST_Catalog_address>",
+                        "authorization": {
+                          "none": {}
+                        }
+                      }
+                    },
+                    "additional_properties": {
+                      <list_of_additional_settings>
+                    }
+                  }
+                }
+              }
+            }' \
+        {{ api-host-trino }}:{{ port-https }} \
+        yandex.cloud.trino.v1.CatalogService.Create
+    ```
+
+    Where:
+
+    * `filesystem`: File storage type. Here are available options:
+
+        * `s3`: [{{ objstorage-full-name }}](../../storage/quickstart/overview.md).
+
+            To interact with {{ objstorage-name }}, assign the `storage.editor` [role](../../storage/security/index.md#storage-editor) to the {{ mtr-name }} cluster's service account.
+
+        * `external_s3`: External storage. You need to specify additional parameters for this one:
+
+            * `aws_access_key`: ID of AWS-compatible static access key.
+            * `aws_secret_key`: Secret key of AWS-compatible static access key.
+            * `aws_endpoint`: File storage endpoint, e.g., `https://storage.yandexcloud.net`.
+            * `aws_region`: File storage region, e.g., `ru-central1`.
+
+    * `metastore.rest.uri`: URL for connecting to the REST Catalog.
+    * `metastore.rest.authorization.none`: {{ IBRG }} connection to the REST catalog without authentication.
     * `additional_properties`: List of additional settings in `"key": "value"` format. For a list of available settings, see [this official guide]({{ tr.docs }}/connector/iceberg.html).
 
     You can get the cluster ID with the [list of clusters in the folder](cluster-list.md#list-clusters).
@@ -2513,12 +2731,12 @@ The TPC-DS connector has no required settings. Optionally, you can configure adv
     {{ yc-mdb-tr }} catalog create tpcds <{{ TR }}_catalog_name> \
       --cluster-id <cluster_ID> \
       --additional-properties <list_of_additional_settings>
-    ```  
+    ```
 
     Where:
 
     * `--cluster-id`: ID of the cluster you are creating the {{ TR }} catalog in. You can get the cluster ID with the [list of clusters](cluster-list.md#list-clusters).
-    * `--additional-properties`: Additional settings in `key=value` format. For a list of available settings, see [this official guide]({{ tr.docs }}/connector/tpcds.html).  
+    * `--additional-properties`: Additional settings in `key=value` format. For a list of available settings, see [this official guide]({{ tr.docs }}/connector/tpcds.html).
 
 - {{ TF }} {#tf}
 
@@ -2617,12 +2835,12 @@ The TPC-H connector has no required settings. Optionally, you can configure adva
     {{ yc-mdb-tr }} catalog create tpch <{{ TR }}_catalog_name> \
       --cluster-id <cluster_ID> \
       --additional-properties <list_of_additional_settings>
-    ```  
+    ```
 
     Where:
 
     * `--cluster-id`: ID of the cluster you are creating the {{ TR }} catalog in. You can get the cluster ID with the [list of clusters](cluster-list.md#list-clusters).
-    * `--additional-properties`: Additional settings in `key=value` format. For a list of available settings, see [this official guide]({{ tr.docs }}/connector/tpch.html).      
+    * `--additional-properties`: Additional settings in `key=value` format. For a list of available settings, see [this official guide]({{ tr.docs }}/connector/tpch.html).
 
 - {{ TF }} {#tf}
 

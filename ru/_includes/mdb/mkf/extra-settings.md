@@ -1,6 +1,6 @@
 * **{{ ui-key.yacloud.mdb.forms.maintenance-window-type }}** — настройки времени [технического обслуживания](../../../managed-kafka/concepts/maintenance.md):
 
-    {% include [Maintenance window](../console/maintenance-window-description.md) %}
+    {% include [Maintenance window](../console/maintenance-windows.md) %}
 
 
 * {% include [Deletion protection](../console/deletion-protection.md) %}
@@ -17,9 +17,9 @@
    Подробнее о шифровании дисков читайте в разделе [Хранилище](../../../managed-kafka/concepts/storage.md#disk-encryption).
 
    {% note warning %}
-   
+
    Включить шифрование дисков можно только при создании кластера.
-   
+
    {% endnote %}
 
 

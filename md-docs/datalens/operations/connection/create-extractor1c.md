@@ -8,7 +8,7 @@
 
 1. Перейдите на [страницу создания нового подключения](https://datalens.ru/connections/new).
 1. В разделе **Партнерские подключения** выберите подключение **Экстрактор 1С**.
-1. Получите токен для подключения: в 1С откройте раздел **Экстрактор 1С**, выберите **Ключ лицензирования** → **Получить токен** и скопируйте токен. Подробнее в [инструкции](https://docs.denvic.tech/extractor_docs/extractor_docs/ustanovka-2/licenzirovanie-i-prava/licenzirovanie-i-token-dlya-konnektora-1s-k-yande/nastroyka-extraktora-1s-dlya-licenzii-datalens/).
+1. Получите токен для подключения: в 1С откройте раздел **Экстрактор 1С**, выберите **Ключ лицензирования** → **Получить токен** и скопируйте токен. Подробнее в [инструкции](https://docs.denvic.tech/extractor_docs/extractor_docs/ustanovka-2/licenzirovanie-i-prava/license-datalens/nastroyka-extraktora-1s-dlya-licenzii-datalens/).
 1. В поле **Токен доступа** вставьте скопированный токен.
 1. Нажмите кнопку **Создать подключение**.
 1. Выберите [воркбук](../../workbooks-collections/index.md), в котором сохранится подключение, или создайте новый. Если вы пользуетесь старой навигацией по папкам, выберите папку для сохранения подключения. Нажмите кнопку **Создать**.

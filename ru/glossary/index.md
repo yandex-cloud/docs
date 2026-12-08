@@ -8,6 +8,13 @@ alternate:
 
 Здесь мы собрали некоторые термины, которые помогут вам погрузиться в облачные технологии.
 
+## Отказоустойчивость {#fault-tolerance}
+
+* [{#T}](backup.md)
+* [{#T}](backup-3-2-1.md)
+* [{#T}](rpo.md)
+* [{#T}](rto.md)
+
 ## Базы данных {#databases}
 
 * [{#T}](datalake.md)
@@ -122,9 +129,3 @@ alternate:
 * [{#T}](pkce.md)
 * [{#T}](sso.md)
 * [{#T}](ssh-keygen.md)
-
-## Отказоустойчивость {#fault-tolerance}
-
-* [{#T}](backup.md)
-* [{#T}](backup-3-2-1.md)
-

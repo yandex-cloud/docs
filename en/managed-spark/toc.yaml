@@ -33,7 +33,7 @@ items:
             href: operations/environment-create.md
           - name: Updating a workspace
             href: operations/environment-update.md
-          - name: Delete the environments.
+          - name: Deleting an environment
             href: operations/environment-delete.md
       - name: Jobs
         items:
@@ -59,22 +59,28 @@ items:
     items:
       - name: All tutorials
         href: tutorials/index.md
-      - name: Working with {{ objstorage-full-name }} using a local Hive catalog
-        href: tutorials/spark-objstorage-integration.md
-      - name: >-
-          Working with {{ objstorage-full-name }} using a {{ metastore-full-name
-          }} cluster
-        href: tutorials/metastore-and-spark.md
-      - name: Working with an {{ IBRG }} table from a PySpark job
-        href: tutorials/spark-simple-rw-job.md
-      - name: Running a PySpark job using {{ maf-full-name }}
-        href: tutorials/airflow-spark-min.md
+      - name: Working with data in {{ objstorage-name }}
+        items:
+          - name: Overview
+            href: tutorials/object-storage-overview.md
+          - name: Using a local Hive catalog
+            href: tutorials/spark-objstorage-integration.md
+          - name: Integration with {{ metastore-name }}
+            href: tutorials/metastore-and-spark.md
+          - name: Working with an {{ IBRG }} table
+            href: tutorials/spark-simple-rw-job.md
+      - name: Integration with {{ maf-name }}
+        items:
+          - name: Overview
+            href: tutorials/airflow-overview.md
+          - name: Running a simple PySpark job
+            href: tutorials/airflow-spark-min.md
+          - name: Working with tables through {{ metastore-name }}
+            href: tutorials/airflow-automation.md
       - name: >-
           Using a {{ lockbox-name }} secret in a PySpark job to connect to {{
           mpg-full-name }}
         href: tutorials/job-pyspark-secret-access.md
-      - name: Automating operations using {{ maf-full-name }}
-        href: tutorials/airflow-automation.md
       - name: Integration with {{ ml-platform-name }}
         href: tutorials/spark-and-datasphere.md
   - name: Concepts

@@ -44,7 +44,7 @@ If you no longer need the resources you created, [delete](#cleanup) them.
 
      {% endnote %}
 
-1. On the **Connection** tab, [create](https://docs.selectel.ru/access-control/manage/edit-user-data-or-role/#issue-s3-key) an S3 key named `disk-snapshot-bucket-key`. In the key owner field, select **Me** for a one-time transfer or an individual [Selectel service user](https://docs.selectel.ru/access-control/manage/add-user/#add-service-user) for regular use.
+1. On the **Connection** tab, [create](https://docs.selectel.ru/access-control/manage/edit-user-data-or-role/#issue-s3-key) an S3 key named `disk-snapshot-bucket-key`. In the key owner field, select **Me** for a one-time transfer or an individual [Selectel service user](https://docs.selectel.ru/access-control/users/manage-service-users/add-service-user/) for regular use.
 1. Give the service user permissions for the correct project and bucket:
     * Object reading and writing.
     * Viewing bucket contents.

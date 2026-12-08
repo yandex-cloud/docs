@@ -7,6 +7,7 @@
 
 ### 2026 год {#2026-articles}
 
+* Новые плагины в Yandex Managed Service for PostgreSQL: восемь расширений. [Статья](https://yandex.cloud/ru/blog/new-postgresql-cluster-extensions).
 * Как запустить 1С в облаке на Yandex Managed Service for PostgreSQL и ускорить базу данных. [Статья](https://yandex.cloud/ru/blog/managed-postgresql-1c-cloud-performance-diagnostics).
 * Своя база данных или управляемый сервис: считаем реальную стоимость на горизонте трех лет. [Статья](https://yandex.cloud/ru/blog/database-or-managed-service).
 * Выбираем конфигурацию для нового кластера PostgreSQL. [Статья](https://yandex.cloud/ru/blog/postgresql-configurations).

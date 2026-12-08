@@ -137,7 +137,7 @@ Gwin — инструмент для управления балансировщ
 
       ```bash
       helm pull oci://cr.yandex/yc-marketplace/yandex-cloud/gwin/charts/gwin-chart \
-        --version v1.11.0 \
+        --version v1.14.0 \
         --untar \
       helm install \
         --namespace <пространство_имен> \
@@ -151,7 +151,7 @@ Gwin — инструмент для управления балансировщ
 
       ```bash
       helm pull oci://cr.yandex/yc-marketplace/yandex-cloud/gwin/charts/gwin-chart \
-        --version v1.11.0 \
+        --version v1.14.0 \
         --untar \
       helm install \
         --namespace <пространство_имен> \

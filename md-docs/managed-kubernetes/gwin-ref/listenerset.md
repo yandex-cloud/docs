@@ -75,6 +75,9 @@ spec:
       allowedRoutes:
         namespaces:
           from: Same  # only routes in the same namespace as this ListenerSet
+    - name: tcp
+      port: 5432
+      protocol: TCP  # forwards connections using a TCPRoute
 ```
 
 | Field | Description |
@@ -196,10 +199,10 @@ A listener to add to the parent Gateway. The fields are identical to the Gateway
 | Field | Description |
 |-------|-------------|
 | name | **string** <br> Listener internal name. Unique within this ListenerSet. Does not need to be unique across the parent Gateway. The name must match `[a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*` and be at most 63 characters. <br> Example: `http`, `example.com`. |
-| hostname | **string** <br> Virtual hostname to match. Supports wildcard prefix (`*.example.com`). If omitted, all hostnames are matched. <br> Example: `*.example.com` |
+| hostname | **string** <br> Virtual hostname to match. Supports wildcard prefix (`*.example.com`). If omitted, all hostnames are matched. Must not be set for `TCP`. <br> Example: `*.example.com` |
 | port | **int32** <br> Network port to listen on (1–65535). <br> Example: `80`, `443`. |
-| protocol | **string** <br> Protocol for incoming traffic: `HTTP`, `HTTPS`, or `TLS`. <br> Example: `HTTP`, `HTTPS`, `TLS`. |
-| tls | **[ListenerTLSConfig](#listenertlsconfig)** <br> TLS settings. Required when `protocol` is `HTTPS` or `TLS`. Must not be set for `HTTP`. |
+| protocol | **string** <br> Protocol for incoming traffic: `HTTP`, `HTTPS`, `TLS`, or `TCP`. <br> Example: `HTTP`, `HTTPS`, `TLS`, `TCP`. |
+| tls | **[ListenerTLSConfig](#listenertlsconfig)** <br> TLS settings. Required when `protocol` is `HTTPS` or `TLS`. Must not be set for `HTTP` or `TCP`. |
 | allowedRoutes | **[AllowedRoutes](#allowedroutes)** <br> Namespaces from which routes may attach to this listener. Defaults to `Same` namespace. |
 
 ### ListenerTLSConfig

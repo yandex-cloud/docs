@@ -24,6 +24,8 @@ This section describes the {{ myt-name }} pricing [policy](#rules) and [current 
 
 {% include [vat](../_includes/vat.md) %}
 
+{% include [payg-model](../_includes/payg-model.md) %}
+
 ## Cluster status {#running-stopped}
 
 Pricing applies differently depending on the cluster status:
@@ -148,5 +150,4 @@ Suppose we calculate the 30-day usage cost of a cluster with the following confi
 
 
 {% include [egress-traffic-pricing](../_includes/egress-traffic-pricing.md) %}
-
 

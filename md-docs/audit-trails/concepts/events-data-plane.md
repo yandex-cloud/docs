@@ -29,6 +29,7 @@ yandex.cloud.audit.<имя_сервиса>.<имя_события>
 * [Yandex AI Studio](events-data-plane.md#ai-studio)
 * [Yandex Identity Hub](events-data-plane.md#organization)
 * [SourceCraft](events-data-plane.md#sourcecraft)
+* [Yandex DataLens](events-data-plane.md#datalens)
 * [Yandex Identity and Access Management](events-data-plane.md#iam)
 * [Yandex Key Management Service](events-data-plane.md#kms)
 * [Yandex Lockbox](events-data-plane.md#lockbox)
@@ -154,6 +155,14 @@ yandex.cloud.audit.<имя_сервиса>.<имя_события>
 `GetSecretPayload` | Получение данных секрета
 `ListSecrets` | Получение списка секретов
 `NewAppSecDefect` | Обнаружение нового дефекта в [SourceCraft Security](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/security-dashboard)
+
+## Yandex DataLens {#datalens}
+
+Имя сервиса — `datalens`.
+
+Имя события | Описание
+--- | ---
+`platform.DownloadJobFiles` | Скачивание файлов задачи
 
 ## Yandex Identity and Access Management {#iam}
 

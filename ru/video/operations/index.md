@@ -39,6 +39,7 @@ alternate:
 * [{#T}](streams/get-key.md)
 * [{#T}](streams/start.md)
 * [{#T}](streams/get-link.md)
+* [{#T}](streams/download.md)
 * [{#T}](streams/revoke-access.md)
 * [{#T}](streams/add-to-playlist.md)
 * [{#T}](streams/delete.md)

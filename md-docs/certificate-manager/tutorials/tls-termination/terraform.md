@@ -55,7 +55,7 @@ Terraform распространяется под лицензией [Business S
 
      1. Перейдите в директорию с репозиторием. В ней должны появиться файлы:
         * `tls-termination-config.tf` — конфигурация создаваемой инфраструктуры.
-        * `tls-terminationg.auto.tfvars` — файл с пользовательскими данными.
+        * `tls-termination.auto.tfvars` — файл с пользовательскими данными.
 
    - Вручную {#manual}
 
@@ -222,8 +222,8 @@ Terraform распространяется под лицензией [Business S
              name    = local.cert_name
            
              self_managed {
-               certificate = "${file("${var.certificate}")}"
-               private_key = "${file("${var.private_key}")}"
+               certificate = file(var.certificate)
+               private_key = file(var.private_key)
              }
            }
            
@@ -236,7 +236,7 @@ Terraform распространяется под лицензией [Business S
            resource "yandex_compute_instance_group" "site-ig" {
              name                = local.site_ig_name
              folder_id           = var.folder_id
-             service_account_id  = "${yandex_iam_service_account.ig-sa.id}"
+             service_account_id  = yandex_iam_service_account.ig-sa.id
              instance_template {
                platform_id = "standard-v2"
                resources {
@@ -313,7 +313,7 @@ Terraform распространяется под лицензией [Business S
            
            resource "yandex_alb_virtual_host" "alb-host" {
              name                    = local.alb_host_name
-             authority               = ["${var.domain}"]
+             authority               = [var.domain]
              http_router_id          = yandex_alb_http_router.alb-router.id
              route {
                name                  = "alb-route"
@@ -380,7 +380,7 @@ Terraform распространяется под лицензией [Business S
                  }
                  sni_handler {
                    name         = "mysite-sni"
-                   server_names = ["${var.domain}"]
+                   server_names = [var.domain]
                    handler {
                      http_handler {
                        http_router_id = yandex_alb_http_router.alb-router.id
@@ -457,6 +457,7 @@ Terraform распространяется под лицензией [Business S
        Чтобы получить доступ к именам из публичной зоны, вам нужно делегировать домен. Укажите адреса серверов `ns1.yandexcloud.net` и `ns2.yandexcloud.net` в личном кабинете вашего регистратора.
    * `certificate` — путь к файлу с [пользовательским сертификатом](../../operations/import/cert-create.md#create-file).
    * `private_key` — путь к файлу с закрытым ключом пользовательского сертификата.
+
 1. Создайте ресурсы:
 
    1. В терминале перейдите в директорию с конфигурационным файлом.
@@ -487,9 +488,9 @@ Terraform распространяется под лицензией [Business S
    
    1. Подтвердите изменения: введите в терминале слово `yes` и нажмите **Enter**.
 
-1. [Получите публичные IP-адреса](../../../compute/operations/instance-groups/get-info.md) — они потребуются далее, чтобы [проверить работу хостинга](#test).
+1. [Получите публичные IP-адреса группы ВМ](../../../compute/operations/instance-groups/get-info.md) — они потребуются далее, чтобы [проверить работу хостинга](#test).
 
-После создания инфраструктуры, [проверьте работу хостинга](#test).
+После создания инфраструктуры [проверьте работу хостинга](#test).
 
 ## Проверьте работу хостинга {#test}
 
@@ -554,13 +555,13 @@ Terraform распространяется под лицензией [Business S
     
        {% endlist %}
 
-1. В браузере откройте сайт по адресу `http://my-site.com` — должно произойти перенаправление на страницу `https://my-site.com`, где уже подключен TLS-сертификат из Certificate Manager.
+1. В браузере откройте сайт по адресу `http://<домен>`. Должно произойти перенаправление на `https://<домен>`, где подключен TLS-сертификат из Certificate Manager.
 
 ## Как удалить созданные ресурсы {#clear-out}
 
 Чтобы перестать платить за созданные ресурсы:
 
-1. Откройте конфигурационный файл `tls-termination-config.tf` и удалите описание создаваемой инфраструктуры из файла.
+1. Откройте конфигурационный файл `tls-termination-config.tf` и удалите из него описание создаваемой инфраструктуры.
 1. Примените изменения:
 
     1. В терминале перейдите в директорию с конфигурационным файлом.

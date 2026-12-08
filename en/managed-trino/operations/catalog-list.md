@@ -15,7 +15,7 @@ alternate:
 
 - Management console {#console}
 
-    1. In the [management console]({{ link-console-main }}), select a folder.
+    1. In the [management console]({{ link-console-main }}), select the folder.
     1. [Navigate]({{ link-console-main }}/link/managed-trino) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-trino }}**.
     1. Click the cluster name.
     1. Navigate to the **{{ ui-key.yacloud.trino.title_catalogs }}** tab.
@@ -51,7 +51,7 @@ alternate:
 
         {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
 
-    1. Use the [Catalog.List](../api-ref/Catalog/list.md) method and send the following request, e.g., via {{ api-examples.rest.tool }}:
+    1. Call the[list](../api-ref/Catalog/list.md) REST API method for the [Catalog](../api-ref/Catalog/index.md) resource, e.g., via the following {{ api-examples.rest.tool }} request:
 
         ```bash
         curl \
@@ -72,14 +72,14 @@ alternate:
 
     1. {% include [grpc-api-setup-repo](../../_includes/mdb/grpc-api-setup-repo.md) %}
 
-    1. Call the [CatalogService.List](../api-ref/grpc/Catalog/list.md) method, e.g., via the following {{ api-examples.grpc.tool }} request:
+    1. Call the [CatalogService/List](../api-ref/grpc/Catalog/list.md) gRPC API method, e.g., via the following {{ api-examples.grpc.tool }} request:
 
         ```bash
         grpcurl \
             -format json \
             -import-path ~/cloudapi/ \
             -import-path ~/cloudapi/third_party/googleapis/ \
-            -proto ~/cloudapi/yandex/cloud/trino/v1/cluster_service.proto \
+            -proto ~/cloudapi/yandex/cloud/trino/v1/catalog_service.proto \
             -rpc-header "Authorization: Bearer $IAM_TOKEN" \
             -d '{
                     "cluster_id": "<cluster_ID>"
@@ -100,7 +100,7 @@ alternate:
 
 - Management console {#console}
 
-    1. In the [management console]({{ link-console-main }}), select a folder.
+    1. In the [management console]({{ link-console-main }}), select the folder.
     1. [Navigate]({{ link-console-main }}/link/managed-trino) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-trino }}**.
     1. Click the cluster name.
     1. Navigate to the **{{ ui-key.yacloud.trino.title_catalogs }}** tab.
@@ -119,7 +119,7 @@ alternate:
         --cluster-id <cluster_ID>
     ```
 
-    You can get the {{ TR }} catalog ID and name together with the [list of {{ TR }} catalogs in the cluster](#list-catalogs.md).
+    You can get the {{ TR }} catalog ID and name together with the [list of {{ TR }} catalogs in the cluster](#list-catalogs).
 
     You can get the cluster ID with the [list of clusters](cluster-list.md#list-clusters).
 
@@ -142,7 +142,7 @@ alternate:
 
         {% include [api-auth-token](../../_includes/mdb/api-auth-token.md) %}
 
-    1. Use the [Catalog.Get](../api-ref/Catalog/get.md) method and send the following request, e.g., via {{ api-examples.rest.tool }}:
+    1. Call the [get](../api-ref/Catalog/get.md) REST API method for the [Catalog](../api-ref/Catalog/index.md) resource, e.g., via the following {{ api-examples.rest.tool }} request:
 
         ```bash
         curl \
@@ -163,14 +163,14 @@ alternate:
 
     1. {% include [grpc-api-setup-repo](../../_includes/mdb/grpc-api-setup-repo.md) %}
 
-    1. Call the [CatalogService.Get](../api-ref/grpc/Catalog/get.md) method, e.g., via the following {{ api-examples.grpc.tool }} request:
+    1. Call the [CatalogService/Get](../api-ref/grpc/Catalog/get.md) gRPC API method, e.g., via the following {{ api-examples.grpc.tool }} request:
 
         ```bash
         grpcurl \
             -format json \
             -import-path ~/cloudapi/ \
             -import-path ~/cloudapi/third_party/googleapis/ \
-            -proto ~/cloudapi/yandex/cloud/trino/v1/cluster_service.proto \
+            -proto ~/cloudapi/yandex/cloud/trino/v1/catalog_service.proto \
             -rpc-header "Authorization: Bearer $IAM_TOKEN" \
             -d '{
                     "cluster_id": "<cluster_ID>",

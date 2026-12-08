@@ -43,7 +43,7 @@ alternate:
 {% list tabs group=instructions %}
 
 - Консоль управления {#console}
-  
+
   1. В [консоли управления]({{ link-console-main }}) выберите каталог, в котором планируется создать кластер {{ maf-name }}.
   1. Перейдите в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_vpc }}**.
   1. На панели слева выберите **{{ ui-key.yacloud.vpc.switch_gateways }}**.
@@ -51,7 +51,7 @@ alternate:
      1. В поле **{{ ui-key.yacloud.vpc.gateways.field_name }}** задайте имя NAT-шлюза.
      1. В поле **{{ ui-key.yacloud.vpc.gateways.field_type }}** выберите `{{ ui-key.yacloud.vpc.gateways.value_gateway-type-egress-nat }}`.
      1. Нажмите кнопку **{{ ui-key.yacloud.common.create }}**.
-  
+
 - CLI {#cli}
 
   1. Посмотрите описание команды CLI для создания NAT-шлюза:
@@ -59,7 +59,7 @@ alternate:
      ```bash
      yc vpc gateway create --help
      ```
-  
+
   1. Создайте шлюз в каталоге по умолчанию:
 
      ```bash
@@ -100,7 +100,7 @@ alternate:
 
      * Идентификатор каталога, в котором будет размещен шлюз, в параметре `folderId`.
      * Имя шлюза в параметре `name`.
-  
+
 {% endlist %}
 
 {% endcut %}
@@ -108,7 +108,7 @@ alternate:
 {% cut "Создайте и привяжите таблицу маршрутизации" %}
 
 {% list tabs group=instructions %}
-  
+
 - Консоль управления {#console}
 
   1. На панели слева выберите **{{ ui-key.yacloud.vpc.network.switch_route-table }}**.
@@ -129,7 +129,7 @@ alternate:
   1. В открывшемся окне выберите созданную таблицу в списке.
   1. Нажмите кнопку **{{ ui-key.yacloud.vpc.subnet.add-route-table.button_add }}**.
   1. Повторите действия для всех подсетей будущего кластера.
-  
+
 - CLI {#cli}
 
   1. Создайте таблицу маршрутизации со шлюзом в качестве next hop и префиксом назначения `0.0.0.0/0`:
@@ -140,11 +140,11 @@ alternate:
        --network-name=<имя_сети> \
        --route destination=0.0.0.0/0,gateway-id=<идентификатор_NAT-шлюза>
      ```
-    
+
      Где `--network-name` — имя сети, в которой создается таблица и в которой будет размещен кластер {{ maf-name }}.
 
   1. Привяжите таблицу ко всем подсетям будущего кластера:
-    
+
      ```bash
      yc vpc subnet update <имя_подсети> \
        --route-table-name=<имя_таблицы_маршрутизации>
@@ -194,7 +194,7 @@ alternate:
 - API {#api}
 
   1. Создайте таблицу маршрутизации.
-  
+
      1. Создайте файл `body.json` и добавьте в него следующее содержимое:
 
         ```json
@@ -217,7 +217,7 @@ alternate:
         * `networkId` — идентификатор сети, в которой будет размещена таблица маршрутизации.
         * `staticRoutes.destinationPrefix` — префикс подсети назначения.
         * `staticRoutes.gatewayId` — идентификатор NAT-шлюза, который будет использоваться для маршрутизации трафика.
-  
+
      1. Воспользуйтесь методом REST API [create](../../vpc/api-ref/RouteTable/create.md) для ресурса [RouteTable](../../vpc/api-ref/RouteTable/index.md) и выполните запрос, например с помощью {{ api-examples.rest.tool }}:
 
         ```bash
@@ -227,7 +227,7 @@ alternate:
            --url 'https://vpc.api.cloud.yandex.net/vpc/v1/routeTables' \
            --data '@body.json'
         ```
-  
+
   1. Привяжите таблицу маршрутизации ко всем подсетям будущего кластера.
 
      1. Воспользуйтесь методом REST API [update](../../vpc/api-ref/Subnet/update.md) для ресурса [Subnet](../../vpc/api-ref/Subnet/index.md) и выполните запрос, например с помощью {{ api-examples.rest.tool }}:
@@ -245,7 +245,7 @@ alternate:
                       "routeTableId": "<идентификатор_таблицы_маршрутизации>"
                    }'
         ```
-  
+
 {% endlist %}
 
 {% endcut %}
@@ -389,12 +389,12 @@ alternate:
 
       * Выберите время [технического обслуживания](../concepts/maintenance.md) кластера:
 
-        {% include [Maintenance window](../../_includes/mdb/console/maintenance-window-description.md) %}
+        {% include [Maintenance window](../../_includes/mdb/console/maintenance-windows.md) %}
 
       * Включите защиту кластера от удаления.
 
   1. (Опционально) В блоке **{{ ui-key.yacloud.airflow.section_airflow-configuration }}**:
-  
+
       * Задайте [дополнительные свойства {{ AF }}](https://airflow.apache.org/docs/apache-airflow/2.2.4/configurations-ref.html), например: ключ — `api.maximum_page_limit`, значение — `150`.
 
         Заполните поля вручную или загрузите конфигурацию из файла (смотрите [пример конфигурационного файла](https://{{ s3-storage-host }}/doc-files/managed-airflow/airflow.cfg)).
@@ -450,7 +450,7 @@ alternate:
            --triggerer count=<количество_экземпляров>,`
                       `resource-preset-id=<идентификатор_ресурсов> \
            --dag-processor count=<количество_экземпляров>,`
-                      `resource-preset-id=<идентификатор_ресурсов> \         
+                      `resource-preset-id=<идентификатор_ресурсов> \
            --deb-packages <список_deb-пакетов> \
            --pip-packages <список_pip-пакетов> \
            --dags-bucket <имя_бакета> \
@@ -458,7 +458,7 @@ alternate:
            --maintenance-window type=<тип_технического_обслуживания>,`
                                 `day=<день_недели>,`
                                 `hour=<порядковый_номер_часового_интервала> \
-           --deletion-protection \                   
+           --deletion-protection \
            --lockbox-secrets-backend \
            --airflow-config <список_свойств> \
            --log-enabled \
@@ -889,7 +889,7 @@ alternate:
                     * `c4-m16` — 4 vCPU, 16 ГБ RAM.
                     * `c8-m16` — 8 vCPU, 16 ГБ RAM.
                     * `c8-m32` — 8 vCPU, 32 ГБ RAM.
-                
+
                 {% include notitle [dag-processor](../../_includes/mdb/maf/dag-processor.md) %}
 
             * `dependencies` — списки пакетов, которые позволяют установить в кластер дополнительные библиотеки и приложения для запуска DAG-файлов:
@@ -1052,7 +1052,7 @@ alternate:
     * Пароль администратора — `Password*1`.
     * Сервисный аккаунт с идентификатором `aje8r2rp7fkl********`.
     * Подсети с идентификаторами:
-      
+
       * `e9bhbia2scnk********`
       * `e2lfqbm5nt9r********`
       * `fl8beqmjckv8********`
@@ -1091,19 +1091,19 @@ alternate:
     * Версия Python — `3.12`.
     * Пароль администратора — `Password*1`.
     * Новый сервисный аккаунт `af-sa` со следующими ролями:
-      
+
       * `managed-airflow.integrationProvider`
       * `storage.editor`
       * `monitoring.editor`
-    
+
     * Новая сеть `af-net` с подсетями:
-      
+
       * `af-subnet-a` в зоне доступности `ru-central1-a` и с диапазоном адресов `10.1.0.0/24`;
       * `af-subnet-b` в зоне доступности `ru-central1-b` и с диапазоном адресов `10.2.0.0/24`;
       * `af-subnet-d` в зоне доступности `ru-central1-d` и с диапазоном адресов `10.3.0.0/24`.
-    
+
     * Новая группа безопасности `af-sg`, разрешающая весь входящий и исходящий трафик.
-    
+
     * Один веб-сервер для размещения экземпляра {{ AF }} с классом хостов `c1-m2`.
     * Один планировщик с классом хостов `c1-m2`.
     * Задачи выполняют воркеры с классом хостов `c1-m2`, количество таких воркеров — от `1` до `4`.
@@ -1116,7 +1116,7 @@ alternate:
     locals {
       folder_id = "b1g4unjqq856********"
     }
-    
+
     resource "yandex_airflow_cluster" "myaf" {
       name               = "myaf"
       airflow_version    = "3.0"
@@ -1182,7 +1182,7 @@ alternate:
     resource "yandex_vpc_security_group" "af-sg" {
       name       = "af-sg"
       network_id = yandex_vpc_network.af-net.id
-  
+
       ingress {
         protocol       = "ANY"
         v4_cidr_blocks = ["0.0.0.0/0"]

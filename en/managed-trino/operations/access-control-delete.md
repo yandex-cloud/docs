@@ -15,7 +15,7 @@ alternate:
 
 - Management console {#console}
 
-  1. In the [management console]({{ link-console-main }}), select a folder.
+  1. In the [management console]({{ link-console-main }}), select the folder.
   1. [Navigate]({{ link-console-main }}/link/managed-trino) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-trino }}**.
   1. Click the cluster name.
   1. Go to the **{{ ui-key.yacloud.trino.ClusterView.RBACView.label_rbac-settings_o2F64 }}** section.
@@ -41,19 +41,19 @@ alternate:
 - {{ TF }} {#tf}
 
   1. Open the current {{ TF }} configuration file with the infrastructure plan.
-  
+
       To learn how to create this file, refer to [Creating a cluster](cluster-create.md).
-  
+
   1. Delete the rule from the `yandex_trino_access_control` resource description.
 
   1. Make sure the settings are correct.
-  
+
       {% include [terraform-validate](../../_includes/mdb/terraform/validate.md) %}
-  
-  1. Confirm updating the resources.
-  
+
+  1. Confirm resource changes.
+
       {% include [terraform-apply](../../_includes/mdb/terraform/apply.md) %}
- 
+
   For more information, see [this {{ TF }} provider guide]({{ tf-provider-mtr-access }}).
 
 - REST API {#api}
@@ -64,13 +64,13 @@ alternate:
 
   1. Open the existing `body.json` rule file and delete the rule.
 
-  1. Call the [Cluster.Update](../api-ref/Cluster/update.md) method, e.g., via the following {{ api-examples.rest.tool }} request:
+  1. Call the [update](../api-ref/Cluster/update.md) REST API method for the [Cluster](../api-ref/Cluster/index.md) resource, e.g., via the following {{ api-examples.rest.tool }} request:
 
      ```bash
      curl \
        --request PATCH \
        --header "Authorization: Bearer $IAM_TOKEN" \
-       --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<cluster_ID>'
+       --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<cluster_ID>' \
        --data '@body.json'
      ```
 
@@ -88,7 +88,7 @@ alternate:
 
   1. Open the existing `body.json` rule file and delete the rule.
 
-  1. Call the [ClusterService.Update](../api-ref/grpc/Cluster/update.md) method, e.g., via the following {{ api-examples.grpc.tool }} request:
+  1. Call the [ClusterService/Update](../api-ref/grpc/Cluster/update.md) gRPC API method, e.g., via the following {{ api-examples.grpc.tool }} request:
 
       ```bash
       grpcurl \
@@ -130,19 +130,19 @@ You can delete all access rules applied within the cluster in one step.
 - {{ TF }} {#tf}
 
   1. Open the current {{ TF }} configuration file with the infrastructure plan.
-  
-      To learn how to create this file, refer to [Creating a cluster](cluster-create.md).
-  
+
+      Learn how to create this file in [Creating a cluster](cluster-create.md).
+
   1. Delete the `yandex_trino_access_control` resource from the configuration file.
 
   1. Make sure the settings are correct.
-  
+
       {% include [terraform-validate](../../_includes/mdb/terraform/validate.md) %}
-  
-  1. Confirm updating the resources.
-  
+
+  1. Confirm resource changes.
+
       {% include [terraform-apply](../../_includes/mdb/terraform/apply.md) %}
- 
+
   For more information, see [this {{ TF }} provider guide]({{ tf-provider-mtr-access }}).
 
 - REST API {#api}
@@ -174,13 +174,13 @@ You can delete all access rules applied within the cluster in one step.
 
       * `accessControl`: Access rule configuration in the cluster.
 
-  1. Call the [Cluster.Update](../api-ref/Cluster/update.md) method, e.g., via the following {{ api-examples.rest.tool }} request:
+  1. Call the [update](../api-ref/Cluster/update.md) REST API method for the [Cluster](../api-ref/Cluster/index.md) resource, e.g., via the following {{ api-examples.rest.tool }} request:
 
      ```bash
      curl \
        --request PATCH \
        --header "Authorization: Bearer $IAM_TOKEN" \
-       --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<cluster_ID>'
+       --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<cluster_ID>' \
        --data '@body.json'
      ```
 
@@ -215,7 +215,7 @@ You can delete all access rules applied within the cluster in one step.
       Where:
 
       * `cluster_id`: Cluster ID.
-          
+
           You can get the cluster ID with the [list of clusters](cluster-list.md#list-clusters) in the folder.
 
       * `update_mask`: List of parameters to update as an array of strings (`paths[]`).
@@ -243,7 +243,7 @@ You can delete all access rules applied within the cluster in one step.
 
       * `access_control`: Access rule configuration in the cluster.
 
-  1. Call the [ClusterService.Update](../api-ref/grpc/Cluster/update.md) method, e.g., via the following {{ api-examples.grpc.tool }} request:
+  1. Call the [ClusterService/Update](../api-ref/grpc/Cluster/update.md) gRPC API method, e.g., via the following {{ api-examples.grpc.tool }} request:
 
       ```bash
       grpcurl \

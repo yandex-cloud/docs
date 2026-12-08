@@ -26,11 +26,11 @@ alternate:
 Средства защиты пайплайна | Free | Premium | Ultimate
 --- | :---: | :---: | :---:
 [API Fuzzing](https://docs.gitlab.com/ee/user/application_security/api_fuzzing/index.html) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) | ![yes](../../_assets/common/yes.svg)
-[Cluster Image Scanning](https://docs.gitlab.com/ee/user/application_security/cluster_image_scanning/index.html) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) | ![yes](../../_assets/common/yes.svg)
+[Operational container scanning](https://docs.gitlab.com/user/clusters/agent/vulnerabilities/) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) | ![yes](../../_assets/common/yes.svg)
 [Container Scanning](https://docs.gitlab.com/ee/user/application_security/container_scanning/index.html) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) | ![yes](../../_assets/common/yes.svg)
 [Dependency Scanning](https://docs.gitlab.com/ee/user/application_security/dependency_scanning/index.html) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) | ![yes](../../_assets/common/yes.svg)
 [Dynamic Application Security Testing (DAST)](https://docs.gitlab.com/ee/user/application_security/dast/index.html) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) | ![yes](../../_assets/common/yes.svg)
-[License Compliance](https://docs.gitlab.com/ee/user/compliance/license_compliance/index.html) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) | ![yes](../../_assets/common/yes.svg)
+[License scanning of CycloneDX files](https://docs.gitlab.com/user/compliance/license_scanning_of_cyclonedx_files/) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) | ![yes](../../_assets/common/yes.svg)
 [Secret Detection](https://docs.gitlab.com/ee/user/application_security/secret_detection/index.html) | ![yes](../../_assets/common/yes.svg) | ![yes](../../_assets/common/yes.svg) | ![yes](../../_assets/common/yes.svg)
 [Security Dashboard](https://docs.gitlab.com/ee/user/application_security/security_dashboard/index.html) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) | ![yes](../../_assets/common/yes.svg)
 [Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/index.html) | ![yes](../../_assets/common/yes.svg) | ![yes](../../_assets/common/yes.svg) | ![yes](../../_assets/common/yes.svg)
@@ -59,10 +59,10 @@ alternate:
 {% endnote %}
 
 Используйте эти наборы рекомендаций для обеспечения безопасности вашего инстанса {{ GL }}:
-* Для аудита и анализа событий безопасности [настройте экспорт логов аудита](https://docs.gitlab.com/ee/administration/audit_event_streaming.html) в стороннюю систему анализа событий, например, [Splunk](https://www.splunk.com/).
-* Подписывайте коммиты с помощью [GPG-ключа](https://docs.gitlab.com/ee/user/project/repository/gpg_signed_commits/).
+* Для аудита и анализа событий безопасности [настройте экспорт логов аудита](https://docs.gitlab.com/administration/compliance/audit_event_streaming/) в стороннюю систему анализа событий, например, [Splunk](https://www.splunk.com/).
+* Подписывайте коммиты с помощью [GPG-ключа](https://docs.gitlab.com/user/project/repository/signed_commits/gpg/).
 * Организуйте [`approve` изменений в коде](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/) как минимум двумя сотрудниками — это поможет снизить количество ошибок.
-* Для предотвращения отказа обслуживания используйте [ограничения `User and IP rate limits`](https://docs.gitlab.com/ee/user/admin_area/settings/user_and_ip_rate_limits.html).
+* Для предотвращения отказа обслуживания используйте [ограничения `User and IP rate limits`](https://docs.gitlab.com/administration/settings/user_and_ip_rate_limits/).
 
 ### Работа с Docker изнутри {{ GL }} {#using-docker}
 
@@ -81,7 +81,7 @@ alternate:
 
 * Для безопасной интеграции используйте [{{ GL }} Agent for {{ k8s }}](https://docs.gitlab.com/ee/user/clusters/agent/).
 * Чтобы исключить использование [сервисных аккаунтов](../../iam/concepts/users/service-accounts.md) с ролью `cluster-admin` и открытия API {{ k8s }} в интернет, не используйте [certificate-based интеграцию](https://docs.gitlab.com/ee/user/infrastructure/clusters/).
-* Чтобы исключить связанность агента {{ GL }} Runner и {{ k8s }}, используйте развертывание с помощью [CI/CD tunnel](https://docs.gitlab.com/ee/user/clusters/agent/ci_cd_tunnel.html).
+* Чтобы исключить связанность агента {{ GL }} Runner и {{ k8s }}, используйте развертывание с помощью [CI/CD workflow](https://docs.gitlab.com/user/clusters/agent/ci_cd_workflow/).
 
 ### Примеры использования {#examples-k8s}
 

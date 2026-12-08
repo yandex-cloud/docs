@@ -1,12 +1,12 @@
 ---
-title: Running a PySpark job using {{ maf-full-name }}
-description: Follow this guide to run a PySpark job using {{ maf-name }}.
+title: Running a simple PySpark job in {{ msp-full-name }} using {{ maf-full-name }}
+description: In this tutorial, you will run a simple PySpark job in {{ msp-name }} using {{ maf-name }}. DAG will create a temporary cluster, run a job, log the result, and delete the cluster.
 alternate:
   - href: en/tutorials/dataplatform/airflow-spark-min.md
     type: text/markdown
     title: Markdown version
 ---
 
-# Running a PySpark job using {{ maf-full-name }}
+# Running a simple PySpark job in {{ msp-full-name }} using {{ maf-full-name }}
 
 {% include notitle [airflow-spark](../../_tutorials/dataplatform/spark/airflow-spark.md) %}

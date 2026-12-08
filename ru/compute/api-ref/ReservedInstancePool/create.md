@@ -73,6 +73,13 @@ apiPlayground:
             **[BootDiskSpec](#yandex.cloud.compute.v1.BootDiskSpec)**
             Spec is used to determine which License IDs should be allowed for instances created in the pool.
           $ref: '#/definitions/BootDiskSpec'
+        placementPolicy:
+          description: |-
+            **[PlacementPolicy](#yandex.cloud.compute.v1.PlacementPolicy)**
+            Placement policy configuration.
+            Placement policies have limitations when used with pools.
+            For details, see [Reserved Instance Pools](/docs/compute/concepts/reserved-pools).
+          $ref: '#/definitions/PlacementPolicy'
         networkSettings:
           description: |-
             **[NetworkSettings](#yandex.cloud.compute.v1.NetworkSettings)**
@@ -189,6 +196,53 @@ apiPlayground:
               - snapshotId
           - required:
               - productIds
+      HostAffinityRule:
+        type: object
+        properties:
+          key:
+            description: |-
+              **string**
+              Affinity label or one of reserved values - 'yc.hostId', 'yc.hostGroupId'
+            type: string
+          op:
+            description: |-
+              **enum** (Operator)
+              Include or exclude action
+              - `IN`: Include action
+              - `NOT_IN`: Exclude action
+            type: string
+            enum:
+              - OPERATOR_UNSPECIFIED
+              - IN
+              - NOT_IN
+          values:
+            description: |-
+              **string**
+              Affinity value or host ID or host group ID
+            type: array
+            items:
+              type: string
+      PlacementPolicy:
+        type: object
+        properties:
+          placementGroupId:
+            description: |-
+              **string**
+              Placement group ID.
+            type: string
+          placementGroupPartition:
+            description: |-
+              **string** (int64)
+              Placement group partition
+            type: string
+            format: int64
+          hostAffinityRules:
+            description: |-
+              **[HostAffinityRule](#yandex.cloud.compute.v1.PlacementPolicy.HostAffinityRule)**
+              List of affinity rules. Scheduler will attempt to allocate instances according to order of rules.
+            type: array
+            items:
+              $ref: '#/definitions/HostAffinityRule'
       NetworkSettings:
         type: object
         properties:
@@ -253,6 +307,19 @@ POST https://compute.{{ api-host }}/compute/v1/reservedInstancePools
     }
     // end of the list of possible fields
   },
+  "placementPolicy": {
+    "placementGroupId": "string",
+    "placementGroupPartition": "string",
+    "hostAffinityRules": [
+      {
+        "key": "string",
+        "op": "string",
+        "values": [
+          "string"
+        ]
+      }
+    ]
+  },
   "networkSettings": {
     "type": "string"
   },
@@ -308,6 +375,11 @@ GPU settings. ||
 || bootDiskSpec | **[BootDiskSpec](#yandex.cloud.compute.v1.BootDiskSpec)**
 
 Spec is used to determine which License IDs should be allowed for instances created in the pool. ||
+|| placementPolicy | **[PlacementPolicy](#yandex.cloud.compute.v1.PlacementPolicy)**
+
+Placement policy configuration.
+Placement policies have limitations when used with pools.
+For details, see [Reserved Instance Pools](/docs/compute/concepts/reserved-pools). ||
 || networkSettings | **[NetworkSettings](#yandex.cloud.compute.v1.NetworkSettings)**
 
 Network settings. ||
@@ -403,6 +475,41 @@ Only one field must by specified. ||
 
 License IDs that indicate which licenses are attached to resource.
 License IDs are used to calculate additional charges for the use of the virtual machine. ||
+|#
+
+## PlacementPolicy {#yandex.cloud.compute.v1.PlacementPolicy}
+
+#|
+||Field | Description ||
+|| placementGroupId | **string**
+
+Placement group ID. ||
+|| placementGroupPartition | **string** (int64)
+
+Placement group partition ||
+|| hostAffinityRules[] | **[HostAffinityRule](#yandex.cloud.compute.v1.PlacementPolicy.HostAffinityRule)**
+
+List of affinity rules. Scheduler will attempt to allocate instances according to order of rules. ||
+|#
+
+## HostAffinityRule {#yandex.cloud.compute.v1.PlacementPolicy.HostAffinityRule}
+
+Affinity definition
+
+#|
+||Field | Description ||
+|| key | **string**
+
+Affinity label or one of reserved values - 'yc.hostId', 'yc.hostGroupId' ||
+|| op | **enum** (Operator)
+
+Include or exclude action
+
+- `IN`: Include action
+- `NOT_IN`: Exclude action ||
+|| values[] | **string**
+
+Affinity value or host ID or host group ID ||
 |#
 
 ## NetworkSettings {#yandex.cloud.compute.v1.NetworkSettings}

@@ -11,8 +11,9 @@
 
 ## Перед началом работы {#before-you-begin}
 
-1. [Создайте сервисный аккаунт](../../iam/operations/sa/create.md) с ролью `logging.writer` на каталог.
-1. [Создайте ВМ](../../compute/operations/vm-create/create-linux-vm.md) из публичного образа [Ubuntu 24.04](/marketplace/products/yc/ubuntu-24-04-lts). В блоке **{{ ui-key.yacloud.compute.instances.create.section_access }}** укажите сервисный аккаунт, который создали на предыдущем шаге.
+1. [Создайте сервисный аккаунт](../../iam/operations/sa/create.md) в каталоге, куда будете передавать логи.
+1. [Назначьте сервисному аккаунту роль](../../resource-manager/operations/folder/set-access-bindings.md) `logging.writer` на этот каталог.
+1. [Создайте ВМ](../../compute/operations/vm-create/create-linux-vm.md) из публичного образа [Ubuntu 24.04](/marketplace/products/yc/ubuntu-24-04-lts). В блоке **{{ ui-key.yacloud.compute.instances.create.section_access }}** укажите сервисный аккаунт, созданный на предыдущих шагах.
 1. [Подключитесь к ВМ](../../compute/operations/vm-connect/ssh.md#vm-connect) по [SSH](../../glossary/ssh-keygen.md).
 1. Установите на ВМ пакеты для разработки:
 
@@ -139,16 +140,17 @@
     After=network.target
 
     [Service]
-    ExecStart=/home/$USER/venv/bin/python3 /usr/local/bin/logtest/logtest.py
-    Environment=PYTHONPATH=/home/$USER/venv/lib/python3.12/site-packages
+    ExecStart=/home/yc-user/venv/bin/python3 /usr/local/bin/logtest/logtest.py
     Restart=always
-    User=$USER
+    User=yc-user
     StandardOutput=journal
     StandardError=journal
 
     [Install]
     WantedBy=multi-user.target
     ```
+
+    В примере используется пользователь `yc-user` — если вы подключаетесь к ВМ под другим пользователем, замените `yc-user` в путях и директиве `User`.
 
 1. Перезапустите `systemd`:
 
@@ -166,16 +168,15 @@
     Результат:
 
     ```
-    ● logtest.service - Sample to show logging from a Python application to systemd
-         Loaded: loaded (/etc/systemd/system/logtest.service; linked; vendor preset: enabled)
-         Active: active (running) since Thu 2024-05-30 12:34:56 UTC; 5s ago
-       Main PID: 12345 (logtest.sh)
-          Tasks: 2 (limit: 2311)
-         Memory: 18.5M
-            CPU: 156ms
+    ● logtest.service - Log Test Service
+         Loaded: loaded (/etc/systemd/system/logtest.service; disabled; preset: enabled)
+         Active: active (running)
+       Main PID: 7617 (python3)
+          Tasks: 1 (limit: 2313)
+         Memory: 2.8M
+            CPU: 9ms
          CGroup: /system.slice/logtest.service
-                 ├─12345 /bin/bash /usr/local/bin/logtest/logtest.sh
-                 └─12346 python /usr/local/bin/logtest/logtest.py
+                 └─7617 /home/yc-user/venv/bin/python3 /usr/local/bin/logtest/logtest.py
     ```
 
 ## Установите и настройте Fluent Bit {#install-fluent-bit}
@@ -183,8 +184,9 @@
 1. Добавьте GPG-ключ и репозиторий Fluent Bit:
 
     ```bash
-    wget -qO - https://packages.fluentbit.io/fluentbit.key | sudo apt-key add -
-    echo "deb https://packages.fluentbit.io/ubuntu/focal focal main" | sudo tee /etc/apt/sources.list.d/fluent-bit.list
+    sudo install -d -m 0755 /usr/share/keyrings
+    wget -qO - https://packages.fluentbit.io/fluentbit.key | sudo gpg --dearmor --yes -o /usr/share/keyrings/fluentbit-keyring.gpg
+    echo "deb [signed-by=/usr/share/keyrings/fluentbit-keyring.gpg] https://packages.fluentbit.io/ubuntu/noble noble main" | sudo tee /etc/apt/sources.list.d/fluent-bit.list
     ```
 
 1. Установите Fluent Bit:
@@ -201,20 +203,6 @@
     ```bash
     git clone https://github.com/yandex-cloud/fluent-bit-plugin-yandex.git
     cd fluent-bit-plugin-yandex
-    ```
-
-1. Создайте и настройте файл с версиями:
-
-    ```bash
-    cat > versions.sh << 'EOL'
-    #!/bin/bash
-    export fluent_bit_version=3.0.3
-    export golang_version=1.22.2
-    export plugin_version=dev
-    EOL
-
-    chmod +x versions.sh
-    source ./versions.sh
     ```
 
 1. Соберите плагин:
@@ -265,11 +253,11 @@
     ```
 
     Где:
-    - `folder_id` — идентификатор каталога Yandex Cloud, в лог-группу по умолчанию которого будут передаваться логи.
-    - `authorization` — настройки авторизации. Значение `instance-service-account` используется для авторизации от имени сервисного аккаунта, указанного при создании ВМ.
-    - `level_key` — поле, содержащее уровень логирования.
-    - `message_key` — поле, содержащее текст сообщения.
-    - `default_level` — уровень логирования по умолчанию, если не указан в сообщении.
+    * `folder_id` — идентификатор каталога, в лог-группу по умолчанию которого будут передаваться логи.
+    * `authorization` — настройки авторизации. Значение `instance-service-account` используется для авторизации от имени сервисного аккаунта, указанного при создании ВМ.
+    * `level_key` — имя поля, содержащего уровень логирования. В примере это `SEVERITY`.
+    * `message_key` — имя поля, содержащего текст сообщения. В примере это `MESSAGE`.
+    * `default_level` — уровень логирования по умолчанию, если не указан в сообщении.
 
 1. Перезапустите Fluent Bit:
 
@@ -319,8 +307,8 @@
 
       1. Оба сервиса должны иметь статус "active (running)".
       1. В логах тестового сервиса должны появляться сообщения вида:
-          - `Path: /admin?query=90` для успешных запросов.
-          - `Error: /docs?bar=44` для ошибочных запросов.
+          * `Path: /admin?query=90` для успешных запросов.
+          * `Error: /docs?bar=44` для ошибочных запросов.
       1. В логах Fluent Bit не должно быть ошибок.
 
   1. Проверьте логи в консоли управления:
@@ -329,8 +317,8 @@
        1. [Перейдите]({{ link-console-main }}/link/logging) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_logging }}**.
        1. Откройте лог-группу по умолчанию `default`.
        1. На вкладке **{{ ui-key.yacloud.common.logs }}** настройте фильтры:
-          - `resource_type=logtest` для просмотра логов тестового сервиса.
-          - `timestamp > now()-1h` для просмотра логов за последний час.
+          * `resource_type=logtest` для просмотра логов тестового сервиса.
+          * `timestamp > now()-1h` для просмотра логов за последний час.
 
 - CLI {#cli}
 
@@ -355,7 +343,7 @@
 ## Устранение возможных неполадок {#troubleshooting}
 
 1. Ошибки доступа к файлам и системные проблемы:
-   - Проверьте права доступа к критическим файлам:
+   * Проверьте права доступа к критическим файлам:
   
      ```bash
      ls -l /usr/local/lib/fluent-bit/yc-logging.so
@@ -371,7 +359,7 @@
      -rw-r--r-- 1 root root 456 May 30 12:34 /etc/fluent-bit/fluent-bit.conf
      ```
 
-   - Проверьте системные логи на наличие ошибок:
+   * Проверьте системные логи на наличие ошибок:
 
      ```bash
      sudo tail -f /var/log/syslog
@@ -394,14 +382,14 @@
      ```
      May 30 12:34:56 vm-name systemd[1]: Started Fluent Bit.
      May 30 12:34:56 vm-name fluent-bit[12347]: Fluent Bit v3.0.3
-     May 30 12:34:56 vm-name logtest.sh[12345]: [INFO] 200 Path: /hello?query=42
+     May 30 12:34:56 vm-name logtest[12345]: Path: /hello?query=42
      ```
 
-1. Ошибка "Permission denied":
-   - Проверьте права сервисного аккаунта:
+1. Ошибка `Permission denied`:
+   * Убедитесь, что сервисный аккаунт создан в нужном каталоге:
 
      ```bash
-     yc iam service-account list
+     yc iam service-account list --folder-id=<идентификатор_каталога>
      ```
 
      Результат должен показать ваш сервисный аккаунт:
@@ -410,53 +398,45 @@
      +----------------------+---------------+
      |          ID          |     NAME      |
      +----------------------+---------------+
-     | aje5n27q235g8m3...   | service-acc-1 |
+     | aje5n27q23********   | service-acc-1 |
      +----------------------+---------------+
      ```
 
-   - Проверьте роли сервисного аккаунта:
+   * Проверьте, что сервисному аккаунту назначена роль `logging.writer` на каталог:
 
      ```bash
-     yc iam service-account get service-acc-1
+     yc resource-manager folder list-access-bindings <идентификатор_каталога>
      ```
 
-     В результате должна быть роль `logging.writer`:
-
-     ```
-     id: aje5n27q235g8m3...
-     folder_id: b1g4c2a3v000000000000
-     name: service-acc-1
-     roles:
-       - logging.writer
-     ```
+     В выводе найдите назначение роли `logging.writer` субъекту типа `serviceAccount` с идентификатором вашего сервисного аккаунта. Используйте идентификатор из результата предыдущей команды. Если назначения нет, [назначьте роль на каталог](../../resource-manager/operations/folder/set-access-bindings.md).
 
 1. Логи не появляются в Cloud Logging:
-   - Проверьте правильность `folder_id` в конфигурации:
+   * Проверьте правильность `folder_id` в конфигурации:
 
      ```bash
      grep folder_id /etc/fluent-bit/fluent-bit.conf
      ```
 
-     Результат должен показать ваш folder_id:
+     Результат должен показать ваш `folder_id`:
 
      ```
-     folder_id b1g4c2a3v000000000000
+     folder_id b1g4c2a3v********
      ```
 
-   - Проверьте, что плагин yc-logging правильно загружен:
+   * Проверьте, что плагин yc-logging правильно загружен:
 
      ```bash
-     sudo systemctl status fluent-bit | grep yc-logging
+     sudo journalctl -u fluent-bit -n 50 --no-pager | grep yc-logging
      ```
 
      Корректный результат:
 
      ```
-     May 30 12:34:56 vm-name fluent-bit[12347]: [2024/05/30 12:34:56] [ info] [output:yc-logging:yc-logging.0] worker #0 started
+     Nov 23 12:00:22 vm-name fluent-bit[12347]: [2026/11/23 12:00:22] [ info] [output:yc-logging:yc-logging.0] worker #0 started
      ```
 
 1. Проблемы с форматом логов:
-   - Проверьте настройки в конфигурации:
+   * Проверьте настройки в конфигурации:
 
      ```bash
      grep -A 5 '\[OUTPUT\]' /etc/fluent-bit/fluent-bit.conf
@@ -473,7 +453,7 @@
          level_key       SEVERITY
      ```
 
-   - Проверьте формат логов в journald:
+   * Проверьте формат логов в journald:
 
      ```bash
      journalctl -u logtest -n 5
@@ -482,12 +462,12 @@
      Корректный формат логов:
 
      ```
-     May 30 12:34:56 vm-name logtest.sh[12345]: [INFO] 200 Path: /hello?query=42
-     May 30 12:34:57 vm-name logtest.sh[12345]: [ERROR] 404 Error: /admin?foo=13
+     May 30 12:34:56 vm-name logtest[12345]: Path: /hello?query=42
+     May 30 12:34:57 vm-name logtest[12345]: Error: /admin?foo=13
      ```
 
 1. Ошибки доступа к файлам и системные проблемы:
-   - Проверьте права доступа к критическим файлам:
+   * Проверьте права доступа к критическим файлам:
   
      ```bash
      ls -l /usr/local/lib/fluent-bit/yc-logging.so
@@ -495,66 +475,63 @@
      ls -l /etc/fluent-bit/fluent-bit.conf
      ```
 
-   - Проверьте системные логи на наличие ошибок:
+   * Проверьте системные логи на наличие ошибок:
 
      ```bash
      sudo tail -f /var/log/syslog
      journalctl -xe
      ```
 
-   - Убедитесь, что все файлы имеют корректные права доступа (644 для конфигурационных файлов, 755 для библиотек).
+   * Убедитесь, что все файлы имеют корректные права доступа (644 для конфигурационных файлов, 755 для библиотек).
 
 1. Ошибка "Permission denied":
-   - Проверьте права сервисного аккаунта.
-   - Убедитесь, что роль `logging.writer` назначена на нужный каталог.
-   - Проверьте, что токен сервисного аккаунта действителен.
+   * Проверьте права сервисного аккаунта.
+   * Убедитесь, что роль `logging.writer` назначена на нужный каталог.
+   * Проверьте, что токен сервисного аккаунта действителен.
 
 1. Логи не появляются в Cloud Logging:
-   - Проверьте правильность `folder_id` в конфигурации.
-   - Убедитесь, что формат логов соответствует ожидаемому.
-   - Проверьте, что плагин yc-logging правильно загружен:
+   * Проверьте правильность `folder_id` в конфигурации.
+   * Убедитесь, что формат логов соответствует ожидаемому.
+   * Проверьте, что плагин yc-logging правильно загружен:
   
      ```bash
      sudo systemctl status fluent-bit | grep yc-logging
      ```
 
 1. Проблемы с форматом логов:
-   - Проверьте настройки `message_key` и `level_key`.
-   - Убедитесь, что логи содержат необходимые поля.
-   - Проверьте формат времени в логах.
+   * Проверьте настройки `message_key` и `level_key`.
+   * Убедитесь, что логи содержат необходимые поля.
+   * Проверьте формат времени в логах.
 
 ## Полезные команды для диагностики {#diagnostic-commands}
 
-1. Просмотр расширенных логов Fluent Bit:
-   - Отслеживание логов в реальном времени:
+1. Отслеживание логов в реальном времени:
 
-     ```bash
-     sudo journalctl -u fluent-bit -n 100 -f
-     ```
+   ```bash
+   sudo journalctl -u fluent-bit -n 100 -f
+   ```
 
-     Пример вывода:
+   Пример вывода:
 
-     ```
-     May 30 12:34:56 vm-name fluent-bit[1234]: [info] [engine] started (pid=1234)
-     May 30 12:34:56 vm-name fluent-bit[1234]: [info] [storage] version=1.1.6, initializing...
-     May 30 12:34:57 vm-name fluent-bit[1234]: [info] [yc-logging] plugin initialized successfully
-     ```
+   ```
+   May 30 12:34:56 vm-name fluent-bit[1234]: [info] [engine] started (pid=1234)
+   May 30 12:34:56 vm-name fluent-bit[1234]: [info] [storage] version=1.1.6, initializing...
+   May 30 12:34:57 vm-name fluent-bit[1234]: [info] [yc-logging] plugin initialized successfully
+   ```
 
-1. Проверка использования CPU и памяти:
-   - Отслеживание процесса Fluent Bit:
+1. Проверка использования CPU и памяти через отслеживание процесса Fluent Bit:
 
-     ```
-     ps aux | grep fluent-bit
-     top -p $(pgrep fluent-bit)
-     ```
-     
-     Пример вывода ps:
-     ```
-     fluent  1234  0.5  1.2 256892 12644 ?  Ssl  12:34  0:02 /opt/fluent-bit/bin/fluent-bit -c /etc/fluent-bit/fluent-bit.conf
-     ```
+   ```
+   ps aux | grep fluent-bit
+   top -p $(pgrep fluent-bit)
+   ```
 
-1. Мониторинг сетевых соединений:
-   - Проверка открытых портов и соединений:
+   Пример вывода ps:
+   ```
+   fluent  1234  0.5  1.2 256892 12644 ?  Ssl  12:34  0:02 /opt/fluent-bit/bin/fluent-bit -c /etc/fluent-bit/fluent-bit.conf
+   ```
+
+1. Мониторинг открытых портов и соединений:
 
      ```bash
      sudo netstat -tupn | grep fluent-bit
@@ -567,7 +544,6 @@
      ```
 
 1. Проверка загрузки плагина:
-   - Просмотр открытых файлов процесса:
 
      ```bash
      sudo lsof -p $(pgrep fluent-bit) | grep yc-logging
@@ -578,8 +554,7 @@
      fluent-bit 1234 fluent-bit  mem REG 8,1 2890144 /usr/local/lib/fluent-bit/yc-logging.so
      ```
 
-1. Проверка конфигурационных файлов:
-   - Получение контрольных сумм:
+1. Проверка конфигурационных файлов через их контрольные суммы:
 
      ```
      find /etc/fluent-bit/ -type f -exec md5sum {} \;
@@ -594,7 +569,8 @@
 
 ## Удалите созданные ресурсы {#delete-resources}
 
-Если созданные ресурсы вам больше не нужны, удалите их:
+Чтобы перестать платить за созданные ресурсы:
 
 1. [Удалите виртуальную машину](../../compute/operations/vm-control/vm-delete.md).
+1. [Удалите сервисный аккаунт](../../iam/operations/sa/delete.md).
 1. [Удалите лог-группу](../../logging/migration-to-monium.md).

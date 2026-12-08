@@ -139,6 +139,8 @@ Let's assume an {{ KF }} message in the `messages` topic must consist of a key a
 
 Create the relevant data format schemas:
 
+In API requests, you can specify the FQDN of any broker host in the {{ mkf-name }} cluster in the `<broker_host_FQDN>` parameter: the {{ mkf-msr }} schema registry is deployed on every broker host and is accessible over HTTPS on port 443.
+
 1. Create a file named `schema-key.json` containing the data format schema for the {{ KF }} message key.
 
     {% cut "schema-key.json" %}
@@ -173,8 +175,8 @@ Create the relevant data format schemas:
         -n --slurpfile data schema-key.json \
         '{
            "schemaType": "AVRO",
-           "schema": "\($data)"
-        }' \
+           "schema": "\($data[0])"
+         }' \
     | curl \
           --request POST \
           --url 'https://<broker_host_FQDN>:{{ port-https }}/subjects/messages-key/versions' \
@@ -223,8 +225,8 @@ Create the relevant data format schemas:
         -n --slurpfile data schema-value.json \
         '{
            "schemaType": "AVRO",
-           "schema": "\($data)"
-        }' \
+           "schema": "\($data[0])"
+         }' \
     | curl \
           --request POST \
           --url 'https://<broker_host_FQDN>:{{ port-https }}/subjects/messages-value/versions' \

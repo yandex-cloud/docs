@@ -836,39 +836,41 @@
 
 #### Конфигурация ресурсов (англ.)
 
- - [BackendTLSPolicy](gwin-ref/backendtlspolicy.md)
+ - [Gateway](gwin-ref/gateway.md)
+
+ - [GRPCRoute](gwin-ref/grpcroute.md)
 
  - [DirectResponse](gwin-ref/directresponse.md)
 
  - [GatewayPolicy](gwin-ref/gatewaypolicy.md)
 
- - [Gateway](gwin-ref/gateway.md)
-
- - [HTTPRoute](gwin-ref/httproute.md)
+ - [IngressBackendGroup](gwin-ref/ingressbackendgroup.md)
 
  - [Ingress](gwin-ref/ingress.md)
 
- - [IngressBackendGroup](gwin-ref/ingressbackendgroup.md)
-
- - [GRPCRoute](gwin-ref/grpcroute.md)
-
- - [ListenerSetPolicy](gwin-ref/listenersetpolicy.md)
+ - [IngressPolicy](gwin-ref/ingresspolicy.md)
 
  - [ListenerSet](gwin-ref/listenerset.md)
-
- - [IngressPolicy](gwin-ref/ingresspolicy.md)
 
  - [RoutePolicy](gwin-ref/routepolicy.md)
 
  - [Service](gwin-ref/service.md)
 
- - [YCCertificate](gwin-ref/yccertificate.md)
-
  - [ServicePolicy](gwin-ref/servicepolicy.md)
+
+ - [TCPRoute](gwin-ref/tcproute.md)
+
+ - [YCCertificate](gwin-ref/yccertificate.md)
 
  - [TLSRoute](gwin-ref/tlsroute.md)
 
  - [YCStorageBucket](gwin-ref/ycstoragebucket.md)
+
+ - [ListenerSetPolicy](gwin-ref/listenersetpolicy.md)
+
+ - [BackendTLSPolicy](gwin-ref/backendtlspolicy.md)
+
+ - [HTTPRoute](gwin-ref/httproute.md)
 
 ### Ingress-контроллер
 

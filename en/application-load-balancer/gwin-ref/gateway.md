@@ -71,6 +71,9 @@ spec:
           - kind: Secret  # Kubernetes secret certificate
             name: some-secret
             namespace: some-ns
+    - name: tcp
+      port: 5432
+      protocol: TCP  # forwards connections using a TCPRoute
   addresses:
     - type: IPAddress
       value: <IP> # ipv4 address preallocated with vpc
@@ -310,11 +313,11 @@ Gateway listener configuration.
 | Field | Description |
 |-------|-------------|
 | name | **string** <br> Listener internal name. This name is only used by Kubernetes. Do not mistake it for the ALB listener name. The internal name should be in domain format, i.e., match the following regular expression: `[a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*`. For example, `example`, `example.com`, and `foo.example.com` are valid internal names, while `example.com/bar` and `-example.` are not. The name can be up to 63 characters long. <br> Example: `http`, `example.com`. |
-| hostname | **string** <br> Listener domain name. The listener will only process routes, i.e., HTTPRoute, GRPCRoute and TLSRoute resources, with domain names, i.e `spec.hostnames` fields, matching the value specified in this setting. <br> Example: `*.example.com` |
+| hostname | **string** <br> Listener domain name. The listener will only process routes, i.e., HTTPRoute, GRPCRoute and TLSRoute resources, with domain names, i.e `spec.hostnames` fields, matching the value specified in this setting. Must not be set for `TCP`. <br> Example: `*.example.com` |
 | port | **int32** <br> Listener incoming traffic port. <br> Example: `80`, `443`. |
-| protocol | **string** <br> Listener incoming traffic protocol: `HTTP`, `HTTPS` or `TLS`. <br> Example: `HTTP`, `HTTPS`, `TLS`. |
+| protocol | **string** <br> Listener incoming traffic protocol: `HTTP`, `HTTPS`, `TLS` or `TCP`. <br> Example: `HTTP`, `HTTPS`, `TLS`, `TCP`. |
 | tls | **[GatewayTlsConfig](#gatewaytlsconfig)** <br> TLS settings for incoming HTTPS and TLS traffic. |
-| allowedRoutes | **[AllowedRoutes](#allowedroutes)** <br> Rules for selection of listener routes, i.e., HTTPRoute, GRPCRoute and TLSRoute resources. To ensure route selection, these resources must have `Gateway` specified in their `spec.parentRefs` fields. The system will use these routes to create backend groups you can link to the listener. The system will automatically create HTTP routers for `HTTPRoute` resources. |
+| allowedRoutes | **[AllowedRoutes](#allowedroutes)** <br> Rules for selection of listener routes, i.e., HTTPRoute, GRPCRoute, TLSRoute and TCPRoute resources. To ensure route selection, these resources must have `Gateway` specified in their `spec.parentRefs` fields. The system will use these routes to create backend groups you can link to the listener. The system will automatically create HTTP routers for `HTTPRoute` resources. |
 
 ### GatewayTlsConfig
 
@@ -364,11 +367,11 @@ Rules for selecting which routes can use this listener.
 
 | Field | Description |
 |-------|-------------|
-| namespaces | **[RouteNamespaces](#routenamespaces)** <br> Namespace selection rule for HTTPRoute and TLSRoute resources. |
+| namespaces | **[RouteNamespaces](#routenamespaces)** <br> Namespace selection rule for routes. |
 
 ### RouteNamespaces
 
-Namespace selection rules for HTTPRoute and TLSRoute resources.
+Namespace selection rules for routes.
 
 *Appears in*: [AllowedRoutes](#allowedroutes)
 

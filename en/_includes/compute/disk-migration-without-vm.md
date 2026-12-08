@@ -40,7 +40,7 @@ To export into a bucket hosted by a third-party provider, e.g., Selectel:
 
      {% endnote %}
 
-1. On the **Connection** tab, [create](https://docs.selectel.ru/en/access-control/users/manage-panel-users/edit-panel-user-data/) an S3 key named `disk-snapshot-bucket-key`. In the key owner field, select **Me** for a one-time transfer or an individual [Selectel service user](https://docs.selectel.ru/access-control/manage/add-user/#add-service-user) for regular use.
+1. On the **Connection** tab, [create](https://docs.selectel.ru/en/access-control/users/manage-panel-users/edit-panel-user-data/) an S3 key named `disk-snapshot-bucket-key`. In the key owner field, select **Me** for a one-time transfer or an individual [Selectel service user](https://docs.selectel.ru/access-control/users/manage-service-users/add-service-user/) for regular use.
 1. Grant the service user full access to the bucket, including the following operations:
 
    * Object reading and writing.

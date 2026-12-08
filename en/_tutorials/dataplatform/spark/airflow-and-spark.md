@@ -1,4 +1,4 @@
-# Automating operations with {{ msp-full-name }} using {{ maf-full-name }}
+# Automating operations with tables in {{ msp-full-name }} with the help of {{ maf-full-name }}
 
 
 {% include [af-restriction-version](../../../_includes/mdb/maf/af-restriction-version.md) %}
@@ -21,7 +21,7 @@ If you no longer need the resources you created, [delete them](#clear-out).
 
 {% note info %}
 
-Unlike the simple use case from [{#T}](../../../managed-spark/tutorials/airflow-spark-min.md), the {{ msp-full-name }} cluster you create will be integrated with an {{ objstorage-name }} bucket and a global {{ metastore-name }} catalog. This approach allows for building portable and scalable pipelines: {{ maf-name }} takes care of orchestration, {{ msp-full-name }} is the computation layer, {{ objstorage-name }} stores the data, and {{ metastore-name }} manages stores the metadata.
+In this example, {{ maf-name }} is responsible for orchestration, {{ msp-full-name }} performs the job, {{ objstorage-name }} stores table data, and {{ metastore-name }} stores table metadata. For an introduction to service integration, you can start with the guide titled [{#T}](../../../managed-spark/tutorials/airflow-spark-min.md), where the job creates data in the memory and logs the result.
 
 {% endnote %}
 
@@ -164,7 +164,7 @@ The example below illustrates two scenarios. Select the one you find most releva
      * [mdb.viewer](../../../iam/roles-reference.md#mdb-viewer): To get operation statuses.
      * [{{ roles.metastore.viewer }}](../../../iam/roles-reference.md#managed-metastore-viewer): To view information about {{ metastore-name }} clusters.
      * [{{ roles.metastore.integrationProvider }}](../../../iam/roles-reference.md#managed-metastore-integrationProvider): To enable the {{ metastore-name }} cluster to [interact with other resources](../../../metadata-hub/concepts/metastore-impersonation.md).
-     * [managed-spark.integrationProvider](../../../iam/roles-reference.md#managed-spark-integrationProvider): To enable the {{ msp-full-name }} cluster to interact with other resources. 
+     * [managed-spark.integrationProvider](../../../iam/roles-reference.md#managed-spark-integrationProvider): To enable the {{ msp-full-name }} cluster to interact with other resources.
 
   1. [Create a bucket](../../../storage/operations/buckets/create.md) named `<bucket_for_jobs_and_data>` and [grant](../../../storage/operations/buckets/edit-acl.md) `READ and WRITE` permissions to the `integration-agent` service account.
 
@@ -180,9 +180,9 @@ The example below illustrates two scenarios. Select the one you find most releva
      * **{{ ui-key.yacloud.mdb.forms.field_security-group }}**: Default group in `datalake-network`.
 
      {% note info %}
-   
+
      Wait for the operation to complete.
-   
+
      {% endnote %}
 
   1. [Create a {{ maf-name }} cluster](../../../managed-airflow/operations/cluster-create.md) with the following parameters:
@@ -357,9 +357,9 @@ To prepare a DAG:
      * `SUBNET_IDS`: Subnet ID.
 
         {% note info %}
-      
+
         {{ msp-full-name }} and {{ metastore-name }} must have the same subnet.
-      
+
         {% endnote %}
 
      * `SECURITY_GROUP_IDS`: ID of the security group for the {{ msp-full-name }} cluster.
@@ -496,9 +496,9 @@ To prepare a DAG:
      * `SUBNET_IDS`: Subnet ID.
 
         {% note info %}
-      
+
         {{ msp-full-name }} and {{ metastore-name }} must have the same subnet.
-      
+
         {% endnote %}
 
      * `SECURITY_GROUP_IDS`: ID of the security group for the {{ msp-full-name }} cluster.
@@ -527,17 +527,17 @@ To prepare a DAG:
 * High security level
 
   1. To monitor task execution results, click the DAG name.
-  1. Wait until all three jobs in the DAG get **Success** status. Simultaneously, you can check that an {{ msp-full-name }} cluster is being created, the PySpark job is running, and the same cluster is being deleted in the [management console]({{ link-console-main }}).
+  1. Wait until the status of all the three tasks in the DAG changes to **Success**. Simultaneously, you can check that an {{ msp-full-name }} cluster is being created, the PySpark job is running, and the same cluster is being deleted in the [management console]({{ link-console-main }}).
   1. Make sure `<bucket_for_PySpark_job_output_data>` now contains `database_1`. The data from the new DB is now stored in the {{ objstorage-name }} bucket, and the DB metadata is stored in the {{ metastore-name }} cluster.
 
 * Simplified setup
 
   1. To monitor task execution results, click the DAG name.
-  1. Wait until all three jobs in the DAG get **Success** status. Simultaneously, you can check that an {{ msp-full-name }} cluster is being created, the PySpark job is running, and the same cluster is being deleted in the [management console]({{ link-console-main }}).
+  1. Wait until the status of all the three tasks in the DAG changes to **Success**. Simultaneously, you can check that an {{ msp-full-name }} cluster is being created, the PySpark job is running, and the same cluster is being deleted in the [management console]({{ link-console-main }}).
   1. Make sure `<bucket_for_jobs_and_data>` now contains `database_1`. The data from the new DB is now stored in the {{ objstorage-name }} bucket, and the DB metadata is stored in the {{ metastore-name }} cluster.
 
 {% endlist %}
- 
+
 ## Delete the resources you created {#clear-out}
 
 Some resources are not free of charge. Delete the resources you no longer need to avoid paying for them:

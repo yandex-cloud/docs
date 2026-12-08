@@ -229,7 +229,7 @@ Where:
 
 - OpenAI Codex
 
-  [Codex](https://github.com/openai/codex) supports remote MCP servers via Streamable HTTP. For such a server, you must specify the `url` field in the configuration. MCP servers are configured in the `~/.codex/config.toml` file. For more information, see [this Codex guide](https://mintlify.wiki/openai/codex/configuration/mcp-servers).
+  [Codex](https://github.com/openai/codex) supports remote MCP servers via Streamable HTTP. For such a server, you must specify the `url` field in the configuration. MCP servers are configured in the `~/.codex/config.toml` file. For more information, see [this Codex guide](https://learn.chatgpt.com/docs/extend/mcp?surface=cli).
 
   {% list tabs %}
   

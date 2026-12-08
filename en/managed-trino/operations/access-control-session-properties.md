@@ -28,9 +28,9 @@ For each user-property pair, the rules apply as follows:
 You can set access rules for session system properties when creating a {{ mtr-name }} cluster.
 
 {% note warning %}
-  
+
 Property names specified in the rules are not validated. If a property name contains an error, the rule will not apply correctly.
-  
+
 {% endnote %}
 
 {% list tabs group=instructions %}
@@ -64,7 +64,7 @@ Property names specified in the rules are not validated. If a property name cont
   1. Click **{{ ui-key.yacloud.common.create }}**.
 
 - CLI {#cli}
-  
+
   {% include [cli-install](../../_includes/cli-install.md) %}
 
   {% include [default-catalogue](../../_includes/default-catalogue.md) %}
@@ -126,9 +126,9 @@ Property names specified in the rules are not validated. If a property name cont
 - {{ TF }} {#tf}
 
   1. Create a {{ TF }} configuration file describing your [infrastructure](cluster-create.md).
-  
+
   1. Add the `yandex_trino_access_control` resource with the `system_session_properties` rule list to the configuration file.
- 
+
      ```hcl
      resource "yandex_trino_cluster" "<cluster_name>" {
        ...
@@ -151,12 +151,12 @@ Property names specified in the rules are not validated. If a property name cont
          },
          # Rule 2
          {
-           ... 
+           ...
          },
          ...
          # Rule N
          {
-           ... 
+           ...
          }
        ]
        ...
@@ -180,13 +180,13 @@ Property names specified in the rules are not validated. If a property name cont
      {% include [groups-users-description](../../_includes/managed-trino/groups-users-description.md) %}
 
   1. Make sure the settings are correct.
-  
+
       {% include [terraform-validate](../../_includes/mdb/terraform/validate.md) %}
-  
-  1. Confirm updating the resources.
-  
+
+  1. Confirm resource changes.
+
       {% include [terraform-apply](../../_includes/mdb/terraform/apply.md) %}
- 
+
   For more information, see [this {{ TF }} provider guide]({{ tf-provider-mtr-access }}).
 
 - REST API {#api}
@@ -255,13 +255,13 @@ Property names specified in the rules are not validated. If a property name cont
 
       For available cluster parameters and their descriptions, see [this guide](cluster-create.md#create-cluster).
 
-  1. Call the [Cluster.Create](../api-ref/Cluster/create.md) method, e.g., via the following {{ api-examples.rest.tool }} request:
+  1. Call the [create](../api-ref/Cluster/create.md) REST API method for the [Cluster](../api-ref/Cluster/index.md) resource, e.g., via the following {{ api-examples.rest.tool }} request:
 
       ```bash
       curl \
           --request POST \
           --header "Authorization: Bearer $IAM_TOKEN" \
-          --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters'
+          --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters' \
           --data '@body.json'
       ```
 
@@ -335,7 +335,7 @@ Property names specified in the rules are not validated. If a property name cont
 
       For available cluster parameters and their descriptions, see [this guide](cluster-create.md#create-cluster).
 
-  1. Call the [ClusterService/Create](../api-ref/grpc/Cluster/create.md) method, e.g., via the following {{ api-examples.grpc.tool }} request:
+  1. Call the [ClusterService/Create](../api-ref/grpc/Cluster/create.md) gRPC API method, e.g., via the following {{ api-examples.grpc.tool }} request:
 
       ```bash
       grpcurl \
@@ -359,16 +359,16 @@ Property names specified in the rules are not validated. If a property name cont
 You can set or update access rules for session system properties in an existing {{ mtr-name }} cluster.
 
 {% note warning %}
-  
+
 Property names specified in the rules are not validated. If a property name contains an error, the rule will not apply correctly.
-  
+
 {% endnote %}
 
 {% list tabs group=instructions %}
 
 - Management console {#console}
 
-  1. In the [management console]({{ link-console-main }}), select a folder.
+  1. In the [management console]({{ link-console-main }}), select the folder.
   1. [Navigate]({{ link-console-main }}/link/managed-trino) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-trino }}**.
   1. Click the cluster name.
   1. Go to **{{ ui-key.yacloud.trino.ClusterView.RBACView.label_rbac-settings_o2F64 }}** → **{{ ui-key.yacloud.trino.ClusterForm.label_system-session-property_grCye }}**.
@@ -458,9 +458,9 @@ Property names specified in the rules are not validated. If a property name cont
 - {{ TF }} {#tf}
 
   1. Open the current {{ TF }} configuration file with the infrastructure plan.
-  
+
       To learn how to create this file, refer to [Creating a cluster](cluster-create.md).
-  
+
   1. If you have not set any access rules yet, add the `yandex_trino_access_control` resource containing the `system_session_properties` rule list.
 
      ```hcl
@@ -485,12 +485,12 @@ Property names specified in the rules are not validated. If a property name cont
          },
          # Rule 2
          {
-           ... 
+           ...
          },
          ...
          # Rule N
          {
-           ... 
+           ...
          }
        ]
        ...
@@ -520,13 +520,13 @@ Property names specified in the rules are not validated. If a property name cont
      * Delete the rules you no longer need.
 
   1. Make sure the settings are correct.
-  
+
       {% include [terraform-validate](../../_includes/mdb/terraform/validate.md) %}
-  
-  1. Confirm updating the resources.
-  
+
+  1. Confirm resource changes.
+
       {% include [terraform-apply](../../_includes/mdb/terraform/apply.md) %}
- 
+
   For more information, see [this {{ TF }} provider guide]({{ tf-provider-mtr-access }}).
 
 - REST API {#api}
@@ -606,13 +606,13 @@ Property names specified in the rules are not validated. If a property name cont
      * Update the existing ones.
      * Delete the rules you no longer need.
 
-  1. Call the [Cluster.Update](../api-ref/Cluster/update.md) method, e.g., via the following {{ api-examples.rest.tool }} request:
+  1. Call the [update](../api-ref/Cluster/update.md) REST API method for the [Cluster](../api-ref/Cluster/index.md) resource, e.g., via the following {{ api-examples.rest.tool }} request:
 
       ```bash
       curl \
         --request PATCH \
         --header "Authorization: Bearer $IAM_TOKEN" \
-        --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<cluster_ID>'
+        --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<cluster_ID>' \
         --data '@body.json'
       ```
 
@@ -675,7 +675,7 @@ Property names specified in the rules are not validated. If a property name cont
       Where:
 
       * `cluster_id`: Cluster ID.
-          
+
           You can get the cluster ID with the [list of clusters](cluster-list.md#list-clusters) in the folder.
 
       * `update_mask`: List of parameters to update as an array of strings (`paths[]`).
@@ -723,7 +723,7 @@ Property names specified in the rules are not validated. If a property name cont
      * Update the existing ones.
      * Delete the rules you no longer need.
 
-  1. Call the [ClusterService.Update](../api-ref/grpc/Cluster/update.md) method, e.g., via the following {{ api-examples.grpc.tool }} request:
+  1. Call the [ClusterService/Update](../api-ref/grpc/Cluster/update.md) gRPC API method, e.g., via the following {{ api-examples.grpc.tool }} request:
 
       ```bash
       grpcurl \
@@ -757,11 +757,11 @@ Let's configure access rules for session system properties:
 
   ```yaml
   system_session_properties:
-    - groups: 
+    - groups:
         - admins_group_id
       allow: YES
 
-    - groups: 
+    - groups:
         - data_engineers_group_id
       property:
         name_regexp: "query_.*"

@@ -1436,18 +1436,30 @@ items:
               Executing analytical queries in {{ mpg-name }} with processing in
               {{ mch-name }}
             href: dataplatform/mpg-pg-clickhouse-extension.md
-      - name: '{{ maf-full-name }}'
+      - name: '{{ msp-name }}'
         items:
-          - name: Automating operations using {{ maf-full-name }}
-            href: dataplatform/airflow-and-spark.md
-          - name: Working with an {{ objstorage-name }} table from a PySpark job
-            href: dataplatform/spark-simple-rw-job.md
-          - name: Integrating {{ msp-full-name }} with {{ metastore-full-name }}
-            href: dataplatform/metastore-and-spark.md
-          - name: Running a PySpark job using {{ maf-full-name }}
-            href: dataplatform/airflow-spark-min.md
-          - name: Using {{ objstorage-full-name }} in {{ msp-full-name }}
-            href: dataplatform/spark-objstorage-integration.md
+          - name: Working with data in {{ objstorage-name }} from {{ msp-name }}
+            items:
+              - name: Overview
+                href: dataplatform/spark-object-storage-overview.md
+              - name: Using {{ objstorage-full-name }} in {{ msp-full-name }}
+                href: dataplatform/spark-objstorage-integration.md
+              - name: '{{ msp-name }} integration with {{ metastore-name }}'
+                href: dataplatform/metastore-and-spark.md
+              - name: Working with an {{ IBRG }} table in {{ msp-name }}
+                href: dataplatform/spark-simple-rw-job.md
+          - name: '{{ msp-name }} integration with {{ maf-name }}'
+            items:
+              - name: Overview
+                href: dataplatform/spark-airflow-overview.md
+              - name: >-
+                  Running a simple PySpark job in {{ msp-name }} using {{
+                  maf-name }}
+                href: dataplatform/airflow-spark-min.md
+              - name: >-
+                  Automating operations with tables in {{ msp-name }} using {{
+                  maf-name }}
+                href: dataplatform/airflow-and-spark.md
           - name: '{{ msp-full-name }} integration with {{ ml-platform-name }}'
             href: dataplatform/spark-and-datasphere.md
           - name: >-
