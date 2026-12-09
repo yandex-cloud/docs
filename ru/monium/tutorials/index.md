@@ -13,3 +13,4 @@ alternate:
 * [{#T}](alerts-monitoring.md)
 * [{#T}](mpg-performance-problems.md)
 * [{#T}](collect-metrics-1c-cluster.md)
+* [{#T}](prometheus-to-monium-cns-migration.md)
