@@ -187,6 +187,7 @@ alternate:
 * [{#T}](clickhouse-hybrid-storage.md)
 * [{#T}](clickhouse-sharding.md)
 * [{#T}](storedoc-sharding.md)
+* [{#T}](spqr-fault-tolerant-cell-architecture.md)
 * [{#T}](opensearch-cold-storage-policy.md)
 * [{#T}](opensearch-index-policy.md)
 * [{#T}](greenplum-yezzey.md)

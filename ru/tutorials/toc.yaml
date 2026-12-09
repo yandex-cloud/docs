@@ -1313,6 +1313,10 @@ items:
             href: dataplatform/mpg-pg-clickhouse-extension.md
           - name: Выполнение векторного поиска в {{ mpg-name }} с помощью vector
             href: dataplatform/mpg-vector-extension.md
+      - name: '{{ mspqr-name }}'
+        items:
+          - name: Отказоустойчивая ячеистая архитектура на {{ mspqr-name }}
+            href: dataplatform/spqr-fault-tolerant-cell-architecture.md
       - name: '{{ VLK }}'
         items:
           - name: Миграция БД из стороннего кластера {{ VLK }} в {{ mrd-name }}
