@@ -161,6 +161,8 @@ alternate:
 * [{#T}](sqoop-mmy.md)
 * [{#T}](sqoop-mpg.md)
 
+* [{#T}](object-storage-trino-iceberg-lakehouse.md)
+
 {% endcut %}
 
 ## Оркестрация пайплайнов {#pipeline-orchestration}

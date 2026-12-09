@@ -142,6 +142,7 @@ alternate:
 * [{#T}](./sqoop-mpg.md)
 * [{#T}](yq-federative-queries.md)
 * [{#T}](./data-from-yandex-query-visualization.md)
+* [{#T}](./object-storage-trino-iceberg-lakehouse.md)
 
 
 

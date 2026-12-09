@@ -1512,6 +1512,12 @@ items:
               Использование секрета {{ lockbox-name }} в PySpark-задании для
               подключения к {{ mpg-full-name }}
             href: dataplatform/job-pyspark-secret-access.md
+      - name: '{{ mtr-name }}'
+        items:
+          - name: >-
+              Создание Data Lakehouse на {{ objstorage-full-name }} и {{
+              mtr-full-name }} с маскированием ПДн
+            href: dataplatform/object-storage-trino-iceberg-lakehouse.md
   - name: Продукты Microsoft в {{ yandex-cloud }}
     items:
       - name: Все руководства

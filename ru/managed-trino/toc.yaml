@@ -69,6 +69,12 @@ items:
             href: operations/access-control-catalog-properties.md
           - name: Удаление правил доступа
             href: operations/access-control-delete.md
+  - name: Практические руководства
+    items:
+      - name: >-
+          Создание Data Lakehouse на {{ objstorage-full-name }} и {{
+          mtr-full-name }} с маскированием ПДн
+        href: tutorials/object-storage-trino-iceberg-lakehouse.md
   - name: Концепции
     items:
       - name: Взаимосвязь ресурсов сервиса
