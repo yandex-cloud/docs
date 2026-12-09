@@ -7,7 +7,7 @@ alternate:
     title: Markdown version
 ---
 
-# Справочник метрик {{ metrics-name }}
+# Справочник метрик
 
 {% include notitle [storage](../_includes/monitoring/metrics-ref/storage.md) %}
 

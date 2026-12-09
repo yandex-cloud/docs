@@ -49,6 +49,6 @@ If you have successfully created an image, you can [delete the image file](../..
 
 You can create a VM with disks from a pre-built image.
 
-{% include notitle [How to create a VM from custom image](../../operations/vm-create/create-from-user-image.md#create-vm-from-image) %}
+{% include [How to create a VM from custom image](../../../_includes/compute/create-vm-from-image.md) %}
 
 For information about the {{ objstorage-name }} pricing, see [{#T}](../../../storage/pricing.md).

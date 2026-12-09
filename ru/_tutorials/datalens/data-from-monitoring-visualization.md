@@ -1,9 +1,9 @@
-# Визуализация данных {{ monitoring-full-name }}
+# Визуализация данных {{ monium-full-name }}
 
 
 Сценарий будет полезен пользователям, у которых уже развернут и запущен один из сервисов {{ yandex-cloud }}.
 
-Вы создадите чарт на основе [языка запросов {{ monitoring-full-name }}]({{ link-docs }}/monitoring/concepts/querying) и разместите его на дашборде.
+Вы создадите чарт на основе [языка запросов {{ monium-full-name }}]({{ link-docs }}/monitoring/concepts/querying) и разместите его на дашборде.
 
 
 Для визуализации и исследования данных [подготовьте {{ datalens-short-name }} к работе](#before-you-begin), затем выполните следующие шаги:
@@ -43,17 +43,17 @@
 {% note info %}
 
 Для создания подключения требуется [сервисный аккаунт]({{ link-docs }}/iam/concepts/users/service-accounts) с [ролью]({{ link-docs }}/iam/operations/sa/assign-role-for-sa) `{{ roles-monitoring-viewer }}` (или `{{ roles-viewer }}`).
-Для написания запросов в QL-чартах используйте [язык запросов {{ monitoring-full-name }}]({{ link-docs }}/monitoring/concepts/querying).
+Для написания запросов в QL-чартах используйте [язык запросов {{ monium-full-name }}]({{ link-docs }}/monitoring/concepts/querying).
 
 {% endnote %}
 
-### Подключение к {{ monitoring-name }} {#monitoring-connection}
+### Подключение к {{ monium-name }} {#monitoring-connection}
 
-Чтобы создать подключение к {{ monitoring-name }}:
+Чтобы создать подключение к {{ monium-name }}:
 
 1. Перейдите на [страницу подключений]({{ link-datalens-main }}/connections).
 1. Нажмите кнопку **Создать подключение**.
-1. Выберите подключение **{{ monitoring-name }}**.
+1. Выберите подключение **{{ monium-name }}**.
 1. Укажите параметры подключения:
 
    * **Облако и каталог**. Выберите каталог, в котором находится ваш сервисный аккаунт.
@@ -66,11 +66,11 @@
 
 1. Перейдите к уже созданному подключению.
 1. В правом верхнем углу нажмите **Создать QL-чарт**.
-1. На вкладке **Запрос** введите текст запроса. Его можно написать самостоятельно, либо скопировать из {{ monitoring-name }}.
+1. На вкладке **Запрос** введите текст запроса. Его можно написать самостоятельно, либо скопировать из {{ monium-name }}.
 
-   {% cut "Как скопировать запрос из {{ monitoring-name }}" %}
+   {% cut "Как скопировать запрос из {{ monium-name }}" %}
    
-   1. Перейдите на интересующий вас дашборд в сервисе {{ monitoring-name }}. Для доступности дашбордов у вас должен быть запущен один из сервисов {{ yandex-cloud }}.
+   1. Перейдите на интересующий вас дашборд в сервисе {{ monium-name }}. Для доступности дашбордов у вас должен быть запущен один из сервисов {{ yandex-cloud }}.
    1. Откройте нужный график в Metric Explorer. Для этого нажмите значок ![image](../../_assets/console-icons/compass.svg) в правом верхнем углу графика.
    
       ![metrica-memory-usage](../../_assets/datalens/monitoring-visualization/metrica-memory-usage.png)
@@ -78,7 +78,7 @@
    1. В нижней части экрана перейдите на вкладку **Запросы**.
    1. В строке с нужным запросом нажмите ![image](../../_assets/console-icons/ellipsis.svg) и выберите пункт **Скопировать как текст**. В {{ datalens-short-name }} запрос нужно вводить без параметра `folderId`.
       
-      Пример запроса в {{ monitoring-name }}:
+      Пример запроса в {{ monium-name }}:
       
       ```sql
       "cpu_usage"{folderId="b1g9r5h41935********", service="compute", resource_id="charts-prod-vla-1"}

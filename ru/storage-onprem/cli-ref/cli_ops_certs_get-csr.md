@@ -24,6 +24,7 @@ cli ops certs get-csr <csr-name> [flags]
   -c, --config-dir string   path to configuration directory
       --debug               enable debug mode
       --insecure            use if console has self-signed certificate
+      --out format          output format (json, text) (default text)
   -p, --profile string      configuration profile
 ```
 

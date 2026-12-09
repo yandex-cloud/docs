@@ -323,7 +323,7 @@ done
 * откройте во входящих правилах группы безопасности только порт `8883/TCP`;
 * ограничьте доступ по SSH;
 * храните TLS-ключи и пароли в {{ lockbox-full-name }} или в другом защищенном хранилище секретов;
-* подключите {{ monitoring-full-name }} и {{ cloud-logging-full-name }}.
+* подключите {{ monium-full-name }} и {{ cloud-logging-full-name }}.
 
 Перед созданием ВМ выберите SSH-ключ и административный CIDR, с которого разрешен доступ по SSH:
 
@@ -1249,5 +1249,5 @@ ThingsBoard CE не является drop-in-заменой {{ iot-full-name }}.
 * [Документация {{ managed-k8s-full-name }}](../../managed-kubernetes/)
 * [Документация {{ objstorage-full-name }}](../../storage/)
 * [Документация {{ lockbox-full-name }}](../../lockbox/)
-* [Документация {{ monitoring-full-name }}](../../monium/)
+* [Документация {{ monium-full-name }}](../../monium/)
 * [Документация {{ cloud-logging-full-name }}](../../logging/migration-to-monium.md)

@@ -7,6 +7,6 @@ alternate:
     title: Markdown version
 ---
 
-# Справочник метрик {{ metrics-name }}
+# Справочник метрик
 
 {% include [postbox](../_includes/monitoring/metrics-ref/postbox.md) %}

@@ -1,6 +1,6 @@
 [Документация Yandex Cloud](../index.md) > [Yandex Cloud Backup](index.md) > Справочник метрик
 
-# Справочник метрик Monium Metrics
+# Справочник метрик
 
 
 Метрики сервиса Cloud Backup автоматически передаются в [Monium](../monium/metrics/overview.md) в [проект каталога](*monium-folder-project), в котором находятся защищаемые ресурсы.

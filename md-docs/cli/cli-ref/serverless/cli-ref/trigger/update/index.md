@@ -16,10 +16,6 @@ Syntax:
 
 - [yc serverless trigger update container-registry](container-registry.md) — Update container registry trigger
 
-- [yc serverless trigger update internet-of-things](internet-of-things.md) — Update internet of things trigger
-
-- [yc serverless trigger update iot-broker](iot-broker.md) — Update IoT broker trigger
-
 - [yc serverless trigger update logging](logging.md) — Update logging trigger
 
 - [yc serverless trigger update mail](mail.md) — Update Mail trigger

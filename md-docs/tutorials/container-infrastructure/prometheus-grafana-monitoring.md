@@ -1,6 +1,6 @@
 [Документация Yandex Cloud](../../index.md) > [Практические руководства](../index.md) > [Контейнерная инфраструктура](index.md) > Managed Service for Kubernetes > Мониторинг > Мониторинг кластера с помощью Prometheus и Grafana
 
-# Мониторинг кластера Yandex Managed Service for Kubernetes с помощью Prometheus Operator с поддержкой Yandex Monitoring
+# Мониторинг кластера Yandex Managed Service for Kubernetes с помощью Prometheus Operator с поддержкой Yandex Monium
 
 # Мониторинг кластера с помощью Prometheus Operator с поддержкой Yandex Monium
 
@@ -10,7 +10,7 @@ Managed Service for Kubernetes позволяет выгружать метри�
 
 Prometheus Operator с поддержкой Monium упрощает установку Prometheus Operator, популярного решения для мониторинга кластеров Kubernetes, и добавляет интеграцию с системой мониторинга Yandex Monium. С ее помощью можно собирать, хранить и читать метрики из контейнеров, приложений и инфраструктуры. Система использует модель данных Prometheus и язык запросов [PromQL](https://prometheus.io/docs/prometheus/latest/querying/basics/).
 
-В Yandex Cloud Marketplace приложение опубликовано под названием «Prometheus Operator с поддержкой Yandex Monitoring».
+В Yandex Cloud Marketplace приложение опубликовано под названием «Prometheus Operator с поддержкой Yandex Monium».
 
 Чтобы настроить мониторинг кластера Managed Service for Kubernetes:
 
@@ -138,7 +138,7 @@ Prometheus Operator с поддержкой Monium упрощает устано
    1. [Перейдите](https://console.yandex.cloud/link/managed-kubernetes) в сервис **Managed Service for&nbsp;Kubernetes**.
    1. Выберите [кластер Managed Service for Kubernetes](../../managed-kubernetes/concepts/index.md#kubernetes-cluster).
    1. Нажмите на вкладку **Другое** ![chevron-down](../../_assets/console-icons/chevron-down.svg) и выберите **Marketplace**.
-   1. В разделе **Доступные для установки приложения** выберите [Prometheus Operator с поддержкой Monitoring](https://yandex.cloud/ru/marketplace/products/yc/prometheus-operator) и нажмите кнопку **Перейти к установке**.
+   1. В разделе **Доступные для установки приложения** выберите [Prometheus Operator с поддержкой Monium](https://yandex.cloud/ru/marketplace/products/yc/prometheus-operator) и нажмите кнопку **Перейти к установке**.
    1. Задайте настройки приложения:
 
       * **Пространство имен** — создайте новое [пространство имен](../../managed-kubernetes/concepts/index.md#namespace), например `prometheus-operator-space`. Если вы оставите пространство имен по умолчанию, Prometheus Operator может работать некорректно.

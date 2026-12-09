@@ -49,6 +49,6 @@ alternate:
 
 Вы можете создать виртуальную машину с дисками, из подготовленного заранее образа.
 
-{% include notitle [Как создать ВМ из своего образа](../../operations/vm-create/create-from-user-image.md#create-vm-from-image) %}
+{% include [Как создать ВМ из своего образа](../../../_includes/compute/create-vm-from-image.md) %}
 
 О стоимости использования {{ objstorage-name }} читайте в разделе [{#T}](../../../storage/pricing.md).

@@ -35,7 +35,7 @@ alternate:
   * [Анализ логов {{ objstorage-name }}](storage-logs-analysis.md)
   * [Подкасты Яндекс Музыки: статистика](data-from-podcasts.md)
   * [Визуализация данных {{ yq-full-name }}](data-from-yandex-query-visualization.md)
-  * [Визуализация данных {{ monitoring-full-name }}](data-from-monitoring-visualization.md)
+  * [Визуализация данных {{ monium-full-name }}](data-from-monitoring-visualization.md)
   * [Визуализация данных из {{ ytsaurus-name }} CHYT](data-from-ch-over-yt.md)
   * [Передача событий {{ postbox-full-name }} в {{ yds-full-name }} и их анализ с помощью {{ datalens-full-name }}](events-from-postbox-to-yds.md)
   * [{#T}](forms-and-datalens-integration/index.md)

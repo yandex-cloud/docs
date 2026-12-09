@@ -2,7 +2,7 @@
 
 # Метрики Yandex Cloud Backup
 
-В этом разделе описаны метрики сервиса [Cloud Backup](../../backup/index.md), поставляемые в Monium Metrics.
+В этом разделе описаны метрики сервиса [Cloud Backup](../../backup/index.md), поставляемые в Monium.
 
 Метрики сервиса Cloud Backup автоматически передаются в [Monium](../metrics/overview.md) в [проект каталога](*monium-folder-project), в котором находятся защищаемые ресурсы.
 

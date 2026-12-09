@@ -214,6 +214,8 @@ items:
                 href: cli-ref/cli_license_show.md
               - name: usage
                 href: cli-ref/cli_license_usage.md
+              - name: usage-exports
+                href: cli-ref/cli_license_usage-exports.md
           - name: login
             items:
               - name: Overview
@@ -256,6 +258,40 @@ items:
                     href: cli-ref/cli_ops_certs_upload-private.md
                   - name: upload-s3
                     href: cli-ref/cli_ops_certs_upload-s3.md
+              - name: hardware
+                items:
+                  - name: Overview
+                    href: cli-ref/cli_ops_hardware.md
+                  - name: disks
+                    items:
+                      - name: Overview
+                        href: cli-ref/cli_ops_hardware_disks.md
+                      - name: disable
+                        href: cli-ref/cli_ops_hardware_disks_disable.md
+                      - name: enable
+                        href: cli-ref/cli_ops_hardware_disks_enable.md
+                      - name: get
+                        href: cli-ref/cli_ops_hardware_disks_get.md
+                      - name: list
+                        href: cli-ref/cli_ops_hardware_disks_list.md
+                      - name: locate
+                        href: cli-ref/cli_ops_hardware_disks_locate.md
+                  - name: operations
+                    items:
+                      - name: Overview
+                        href: cli-ref/cli_ops_hardware_operations.md
+                      - name: get
+                        href: cli-ref/cli_ops_hardware_operations_get.md
+                      - name: wait
+                        href: cli-ref/cli_ops_hardware_operations_wait.md
+                  - name: servers
+                    items:
+                      - name: Overview
+                        href: cli-ref/cli_ops_hardware_servers.md
+                      - name: get
+                        href: cli-ref/cli_ops_hardware_servers_get.md
+                      - name: list
+                        href: cli-ref/cli_ops_hardware_servers_list.md
               - name: tasks
                 items:
                   - name: Overview

@@ -28,7 +28,7 @@
   * [Анализ логов Object Storage](storage-logs-analysis.md)
   * [Подкасты Яндекс Музыки: статистика](data-from-podcasts.md)
   * [Визуализация данных Yandex Query](data-from-yandex-query-visualization.md)
-  * [Визуализация данных Yandex Monitoring](data-from-monitoring-visualization.md)
+  * [Визуализация данных Yandex Monium](data-from-monitoring-visualization.md)
   * [Визуализация данных из YTsaurus CHYT](data-from-ch-over-yt.md)
   * [Передача событий Yandex Cloud Postbox в Yandex Data Streams и их анализ с помощью Yandex DataLens](events-from-postbox-to-yds.md)
   * [Поставка данных из Яндекс Формы в Yandex DataLens с использованием Yandex Cloud Functions и Yandex Query](forms-and-datalens-integration/index.md)

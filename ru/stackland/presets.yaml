@@ -62,7 +62,6 @@ default:
   model-gallery-name: Model Gallery
   monitoring-full-name: Yandex Monitoring
   monitoring-name: Monitoring
-  monitoring-short-name: Monitoring
   mpg-full-name: Yandex Managed Service for PostgreSQL
   mpg-name: Managed Service for PostgreSQL
   mpg-short-name: Managed Service for PostgreSQL

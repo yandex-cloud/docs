@@ -34,7 +34,7 @@ alternate:
 
 ### Исправления и улучшения {#fixes-improvements}
 
-* Исправлено вычисление [метрик](metrics.md) {{ monitoring-name }}.
+* Исправлено вычисление [метрик](metrics.md) {{ monium-name }}.
 
 ## Сентябрь 2025 {#september-2025}
 

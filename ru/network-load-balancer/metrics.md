@@ -7,6 +7,6 @@ alternate:
     title: Markdown version
 ---
 
-# Справочник метрик {{ metrics-name }}
+# Справочник метрик
 
 {% include [network-load-balancer](../_includes/monitoring/metrics-ref/network-load-balancer.md) %}

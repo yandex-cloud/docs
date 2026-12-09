@@ -72,7 +72,7 @@
     * **Shard time quantiles, ms** — время выполнения запросов от роутера к хостам шардов в квантилях, заданных настройкой **Time Quantiles**.
 
 
-## Настройка алертов в Yandex Monitoring {#monitoring-integration}
+## Настройка алертов в Yandex Monium {#monitoring-integration}
 
 Чтобы настроить автоматический мониторинг основных показателей состояния кластера:
 
@@ -81,12 +81,12 @@
 - Консоль управления {#console}
 
     1. В [консоли управления](https://console.yandex.cloud) выберите каталог с кластером, для которого нужно настроить алерты.
-    1. [Перейдите](https://monitoring.yandex.cloud) в сервис ![image](../../_assets/console-icons/display-pulse.svg) **Monitoring**.
+    1. [Перейдите](https://monium.yandex.cloud) в сервис ![image](../../_assets/console-icons/display-pulse.svg) **Monitoring**.
     1. В блоке **Сервисные дашборды** выберите:
         * **Managed Service for Sharded PostgreSQL — Cluster Overview** для настройки алертов кластера;
         * **Managed Service for Sharded PostgreSQL — Host Overview** для настройки алертов хостов.
     1. На нужном графике нажмите на значок ![options](../../_assets/console-icons/ellipsis.svg) и выберите пункт **Создать алерт**.
-    1. Если на графике несколько показателей, выберите запрос данных для формирования метрики и нажмите **Продолжить**. Подробнее о языке запросов читайте в [документации Yandex Monitoring](../../monium/concepts/querying.md).
+    1. Если на графике несколько показателей, выберите запрос данных для формирования метрики и нажмите **Продолжить**. Подробнее о языке запросов читайте в [документации Yandex Monium](../../monium/concepts/querying.md).
     1. Задайте значения порогов `Alarm` и `Warning` для срабатывания алерта.
     1. Нажмите кнопку **Создать алерт**.
 

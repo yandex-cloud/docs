@@ -9,7 +9,7 @@ alternate:
 
 # Поставка метрик с хостов вне {{ yandex-cloud }}
 
-Для поставки в {{ monitoring-full-name }} метрик с хостов, расположенных за пределами {{ yandex-cloud }}:
+Для поставки в {{ monium-full-name }} метрик с хостов, расположенных за пределами {{ yandex-cloud }}:
 
 1. Создайте [авторизованный ключ](../../../iam/concepts/authorization/key.md) сервисного аккаунта для доступа к каталогу, в который будут поставляться метрики.
 
@@ -25,7 +25,7 @@ alternate:
 
 ## Поставка метрик с использованием авторизованного ключа {#example}
 
-1. Настройте сервисный аккаунт, от имени которого будут записываться метрики в {{ monitoring-full-name }} и создайте авторизованный ключ.
+1. Настройте сервисный аккаунт, от имени которого будут записываться метрики в {{ monium-full-name }} и создайте авторизованный ключ.
 
    1. [Создайте сервисный аккаунт](../../../iam/operations/sa/create.md) в каталоге, куда будут записываться метрики и [назначьте ему роль](../../../iam/operations/sa/assign-role-for-sa.md) `{{ roles-monitoring-editor }}`.
 
@@ -147,9 +147,9 @@ alternate:
 
        Другие способы установки агента описаны в разделе [{#T}](../../concepts/data-collection/unified-agent/installation.md).
 
-1. Убедитесь, что метрики поступают в {{ monitoring-full-name }}:
+1. Убедитесь, что метрики поступают в {{ monium-full-name }}:
 
-    1. На [главной странице]({{ link-monitoring }}) сервиса {{ monitoring-full-name }} перейдите в раздел **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.explorer.title }}**.
+    1. На [главной странице]({{ link-monium }}) сервиса {{ monium-full-name }} перейдите в раздел **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.explorer.title }}**.
 
     1. В строке запроса выберите:
       - каталог, в который собираются метрики;

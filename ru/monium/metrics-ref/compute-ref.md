@@ -10,6 +10,6 @@ alternate:
 
 # Метрики {{ compute-full-name }}
 
-В этом разделе описаны метрики сервиса [{{ compute-name }}](../../compute/), поставляемые в {{ monitoring-name }}.
+В этом разделе описаны метрики сервиса [{{ compute-name }}](../../compute/), поставляемые в {{ monium-name }}.
 
 {% include [compute.md](../../_includes/monitoring/metrics-ref/compute.md) %}

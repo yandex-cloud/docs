@@ -18,7 +18,7 @@ alternate:
 | **Ресурс {{ TF }}** | **Ресурс {{ yandex-cloud }}** |
 | --- | --- |
 | [yandex_dataproc_cluster]({{ tf-provider-resources-link }}/dataproc_cluster) | [Кластер {{ dataproc-name }}](./concepts/index.md#resources) |
-| [yandex_dataproc_cluster_iam_binding]({{ tf-provider-resources-link }}/dataproc_cluster_iam_binding) | [Настройка](../iam/concepts/access-control/index.md#access-bindings) прав доступа к кластеру |
+| [yandex_dataproc_cluster_iam_binding]({{ tf-provider-resources-link }}/dataproc_cluster_iam_binding) | [Настройка](./operations/cluster-access.md) прав доступа к кластеру |
 
 ## Источники данных {#data-sources}
 

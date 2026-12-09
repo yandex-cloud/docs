@@ -197,7 +197,7 @@
 * Ресурсы и управление:
   * [Управляйте ресурсами в каталогах и облаках с помощью Resource Manager](../../resource-manager/quickstart.md).
   * [Настраивайте корпоративные аккаунты в Yandex Identity Hub](../../organization/quickstart.md).
-  * [Задавайте метрики и следите за состоянием ресурсов с помощью Monitoring](../../monium/quickstart.md).
+  * [Задавайте метрики и следите за состоянием ресурсов с помощью Monium](../../monium/quickstart.md).
   * [Визуализируйте данные в DataLens](../../datalens/quickstart.md).
   * [Собирайте логи работы ресурсов с помощью Cloud Logging](../../logging/migration-to-monium.md).
 * Контейнерная разработка:

@@ -23,6 +23,7 @@ cli tenants update <tenant_id> -n <new_name> -s <max_size> -b <max_buckets> [fla
   -c, --config-dir string   path to configuration directory
       --debug               enable debug mode
       --insecure            use if console has self-signed certificate
+      --out format          output format (json, text) (default text)
   -p, --profile string      configuration profile
 ```
 

@@ -198,6 +198,133 @@
     modified_at: "2024-11-30T16:11:16.243323Z"
     ```
 
+- Terraform {#tf}
+
+    [Terraform](https://www.terraform.io/) позволяет быстро создать облачную инфраструктуру в Yandex Cloud и управлять ею с помощью файлов конфигураций. В файлах конфигураций хранится описание инфраструктуры на языке HCL (HashiCorp Configuration Language). При изменении файлов конфигураций Terraform автоматически определяет, какая часть вашей конфигурации уже развернута, что следует добавить или удалить.
+    
+    Terraform распространяется под лицензией [Business Source License](https://github.com/hashicorp/terraform/blob/main/LICENSE), а [провайдер Yandex Cloud для Terraform](https://github.com/yandex-cloud/terraform-provider-yandex) — под лицензией [MPL-2.0](https://www.mozilla.org/en-US/MPL/2.0/).
+    
+    Подробная информация о ресурсах провайдера в документации на сайте [Terraform](https://www.terraform.io/docs/providers/yandex/index.html) или в [зеркале](../../../terraform/index.md).
+
+    Если у вас еще нет Terraform, [установите его и настройте провайдер Yandex Cloud](../../../tutorials/infrastructure-management/terraform-quickstart.md#install-terraform).
+    
+    
+    Чтобы управлять инфраструктурой с помощью Terraform от имени сервисного аккаунта или пользовательских аккаунтов: аккаунта на Яндексе, федеративного аккаунта и локального пользователя, [аутентифицируйтесь](../../../terraform/authentication.md) соответствующим способом.
+
+    1. Опишите в конфигурационном файле параметры удаленного реестра:
+
+       ```hcl
+       resource "yandex_cloudregistry_registry" "my-registry" {
+         name        = "<имя_реестра>"
+         description = "<описание_реестра>"
+         folder_id   = "<идентификатор_каталога>"
+         kind        = "<формат_реестра>"
+         type        = "REMOTE"
+
+         properties = {
+           source                 = "<источник>"
+           authorizationType      = "<тип_авторизации>"
+           authorizationSecretId  = "<идентификатор_секрета>"
+           authorizationUsername  = "<имя_пользователя>"
+         }
+       }
+       ```
+
+       Где:
+       * `name` — имя реестра.
+       * `description` — описание реестра. Необязательный параметр.
+       * `folder_id` — идентификатор каталога, в котором создается реестр. Необязательный параметр.
+       * `kind` — формат реестра. Доступные форматы: `MAVEN`, `NPM`, `DOCKER`, `DEBIAN`, `NUGET`, `PYPI`.
+       * `type` — [тип](../../concepts/registry.md#registry-types) реестра.
+       * `properties` — свойства реестра в формате `key:value`. Необязательный параметр. Доступные свойства для удаленных реестров:
+
+           * `source` — реестр-источник. Можно указать публичный источник или [пользовательский](../../concepts/registry.md#custom-registry). Доступные публичные источники:
+
+               Формат реестра | Адреса публичных источников
+               --- | ---
+               `MAVEN` | `@maven-central`<br/>`@gradle-plugin-portal`<br/>`@gradle-distributions`<br/>`@confluent`<br/>`@axiom`
+               `NPM` | `@npmjs`
+               `DOCKER` | `@docker-hub`<br/>`@ecr-public`<br/>`@k8s`<br/>`@ghcr`<br/>`@gitlab`<br/>`@kyverno`<br/>`@mcr`<br/>`@nvcr`<br/>`@quay`
+               `DEBIAN` | `@debian`<br/>`@ubuntu`
+               `NUGET` | `@nuget`
+               `PYPI` | `@pypi`<br/>`@pypi-test`
+
+               {% note info %}
+
+               Публичный источник `@axiom` доступен по запросу. Чтобы активировать доступ к `@axiom`, [создайте](https://center.yandex.cloud/support/tickets/create) обращение в службу технической поддержки.
+
+               {% endnote %}
+
+           * `authorizationType` — тип авторизации. Доступные типы: `NONE`, `BASIC`, `BEARER`. Значение по умолчанию — `NONE`. Указывайте этот параметр явно, даже если используете значение по умолчанию.
+
+               {% note info %}
+
+               Авторизация доступна для пользовательских источников и публичного источника `@docker-hub`. Для публичного источника `@docker-hub` доступен только тип авторизации `BASIC`.
+
+               {% endnote %}
+
+               Если вы указали `authorizationType` — `BASIC` или `BEARER`:
+
+                   1. [Создайте](../../../lockbox/operations/secret-create.md) секрет Yandex Lockbox. В параметре `key` укажите `value`, в качестве значения ключа укажите:
+
+                       * пароль, если `authorizationType` — `BASIC`.
+                       * Bearer-токен, если `authorizationType` — `BEARER`.
+
+                   1. Предоставьте [сервисному агенту](../../../iam/concepts/service-control.md#service-agent) сервиса Cloud Registry доступ к содержимому секрета, назначив ему на этот секрет [роль](../../../lockbox/security/index.md#lockbox-payloadViewer) `lockbox.payloadViewer`.
+
+                       В настоящее время такой доступ можно выдать только с помощью команды [Yandex Cloud CLI](../../../cli/quickstart.md), указав в ней идентификатор секрета Yandex Lockbox, содержащего пароль или Bearer-токен, и [идентификатор облака](../../../organization/operations/organization-get-id.md), в котором вы создаете реестр:
+
+                       ```bash
+                       yc lockbox secret add-access-binding \
+                         --id <идентификатор_секрета> \
+                         --role lockbox.payloadViewer \
+                         --agent cloud-registry:data-plane \
+                         --cloud-id <идентификатор_облака>
+                       ```
+
+           * `authorizationSecretId` — идентификатор секрета пользователя, в котором хранится пароль или Bearer-токен. Требуется, если `authorizationType` — `BASIC` или `BEARER`.
+           * `authorizationUsername` — имя пользователя. Требуется, если `authorizationType` — `BASIC`.
+
+           * `privateEndpointIds` — идентификаторы [сервисных подключений](../../../vpc/concepts/private-endpoint.md) Yandex Virtual Private Cloud, из которых будет доступ к реестру.
+             
+             {% note warning %}
+             
+             Если параметр задан, доступ к реестру есть только из указанных сервисных подключений.
+             
+             {% endnote %}
+
+       Более подробная информация о параметрах ресурса `yandex_cloudregistry_registry` в [документации провайдера](../../../terraform/resources/cloudregistry_registry.md).
+       
+    1. Создайте реестр:
+
+       1. В терминале перейдите в директорию с конфигурационным файлом.
+       1. Проверьте корректность конфигурации с помощью команды:
+       
+          ```bash
+          terraform validate
+          ```
+       
+          Если конфигурация является корректной, появится сообщение:
+       
+          ```bash
+          Success! The configuration is valid.
+          ```
+       
+       1. Выполните команду:
+       
+          ```bash
+          terraform plan
+          ```
+       
+          В терминале будет выведен список планируемых изменений: ресурсы и/или выходные переменные. На этом этапе изменения не будут внесены. Если в конфигурации есть ошибки, Terraform на них укажет.
+       1. Примените изменения конфигурации:
+       
+          ```bash
+          terraform apply
+          ```
+       
+       1. Подтвердите изменения: введите в терминале слово `yes` и нажмите **Enter**.
+
 - API {#api}
 
     Чтобы создать удаленный реестр, воспользуйтесь методом REST API [create](../../api-ref/Registry/create.md) для ресурса [Registry](../../api-ref/Registry/index.md) или вызовом gRPC API [RegistryService/Create](../../api-ref/grpc/Registry/create.md).

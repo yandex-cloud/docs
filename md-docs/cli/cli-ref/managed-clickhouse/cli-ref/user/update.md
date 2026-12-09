@@ -1201,7 +1201,7 @@ If column type is nullable, then NULL values are inserted as is, regardless of t
 
 - `join_algorithm`: Specifies which JOIN algorithm to use.
 
-  Default value: **JOIN_ALGORITHM_DIRECT,JOIN_ALGORITHM_PARALLEL_HASH,JOIN_ALGORITHM_HASH** for versions 24.12 and higher, **JOIN_ALGORITHM_DIRECT,JOIN_ALGORITHM_AUTO** for versions 24.11 and lower.
+  Default value: **JOIN_ALGORITHM_DIRECT,JOIN_ALGORITHM_HASH** for versions 26.11 and higher, **JOIN_ALGORITHM_DIRECT,JOIN_ALGORITHM_PARALLEL_HASH,JOIN_ALGORITHM_HASH** for versions from 24.12 to 26.10, **JOIN_ALGORITHM_DIRECT,JOIN_ALGORITHM_AUTO** for versions 24.11 and lower.
 
   For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#join_algorithm).
 

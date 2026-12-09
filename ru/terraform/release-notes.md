@@ -8,6 +8,17 @@ alternate:
     title: Markdown version
 ---
 
+## 0.262.0 (December 9, 2026)
+
+##### ENHANCEMENTS:
+* mdb_greenplum_user: support all optional user pool settings with cluster inheritance and read/import support; expose the settings in the data source
+
+##### WARNING:
+* spark: `yandex_spark_cluster` uses Monium logging. Set `logging = { monium = {} }` to enable delivery, or omit `logging` to disable it.
+* iot_core: resources and data sources `yandex_iot_core_broker`, `yandex_iot_core_device` and `yandex_iot_core_registry` are removed because Yandex IoT Core is being decommissioned.
+
+
+
 ## 0.261.0 (December 7, 2026)
 
 ##### WARNING:
@@ -1452,8 +1463,9 @@ alternate:
 ##### ENHANCEMENTS:
 * CDN: resource.disable_cache is deprecated. You can safely delete it
 * CDN: cdn_resource.cache_http_headers marked deprecated
-##### :
-* mongodb: fix empty diff when permission block change empty to null## 0.168.0 (October 23, 2025)
+
+## 0.168.0 (October 23, 2025)
+
 ##### FEATURES:
 * CDN: shielding feature for cdn_resource
 ##### BUG FIXES:

@@ -7,7 +7,7 @@ alternate:
     title: Markdown version
 ---
 
-# Справочник метрик {{ metrics-name }}
+# Справочник метрик
 
 
 {% include [data-transfer](../_includes/monitoring/metrics-ref/data-transfer.md) %}

@@ -181,6 +181,94 @@ alternate:
     modified_at: "2024-11-30T16:11:16.243323Z"
     ```
 
+- {{ TF }} {#tf}
+
+    {% include [terraform-definition](../../../_tutorials/_tutorials_includes/terraform-definition.md) %}
+
+    {% include [terraform-install](../../../_includes/terraform-install.md) %}
+
+    1. Опишите в конфигурационном файле параметры удаленного реестра:
+
+       ```hcl
+       resource "yandex_cloudregistry_registry" "my-registry" {
+         name        = "<имя_реестра>"
+         description = "<описание_реестра>"
+         folder_id   = "<идентификатор_каталога>"
+         kind        = "<формат_реестра>"
+         type        = "REMOTE"
+
+         properties = {
+           source                 = "<источник>"
+           authorizationType      = "<тип_авторизации>"
+           authorizationSecretId  = "<идентификатор_секрета>"
+           authorizationUsername  = "<имя_пользователя>"
+         }
+       }
+       ```
+
+       Где:
+       * `name` — имя реестра.
+       * `description` — описание реестра. Необязательный параметр.
+       * `folder_id` — идентификатор каталога, в котором создается реестр. Необязательный параметр.
+       * `kind` — формат реестра. Доступные форматы: `MAVEN`, `NPM`, `DOCKER`, `DEBIAN`, `NUGET`, `PYPI`.
+       * `type` — [тип](../../concepts/registry.md#registry-types) реестра.
+       * `properties` — свойства реестра в формате `key:value`. Необязательный параметр. Доступные свойства для удаленных реестров:
+
+           * `source` — реестр-источник. Можно указать публичный источник или [пользовательский](../../concepts/registry.md#custom-registry). Доступные публичные источники:
+
+               Формат реестра | Адреса публичных источников
+               --- | ---
+               `MAVEN` | `@maven-central`<br/>`@gradle-plugin-portal`<br/>`@gradle-distributions`<br/>`@confluent`<br/>`@axiom`
+               `NPM` | `@npmjs`
+               `DOCKER` | `@docker-hub`<br/>`@ecr-public`<br/>`@k8s`<br/>`@ghcr`<br/>`@gitlab`<br/>`@kyverno`<br/>`@mcr`<br/>`@nvcr`<br/>`@quay`
+               `DEBIAN` | `@debian`<br/>`@ubuntu`
+               `NUGET` | `@nuget`
+               `PYPI` | `@pypi`<br/>`@pypi-test`
+
+               {% note info %}
+
+               Публичный источник `@axiom` доступен по запросу. Чтобы активировать доступ к `@axiom`, [создайте]({{ link-console-support }}/tickets/create) обращение в службу технической поддержки.
+
+               {% endnote %}
+
+           * `authorizationType` — тип авторизации. Доступные типы: `NONE`, `BASIC`, `BEARER`. Значение по умолчанию — `NONE`. Указывайте этот параметр явно, даже если используете значение по умолчанию.
+
+               {% note info %}
+
+               Авторизация доступна для пользовательских источников и публичного источника `@docker-hub`. Для публичного источника `@docker-hub` доступен только тип авторизации `BASIC`.
+
+               {% endnote %}
+
+               Если вы указали `authorizationType` — `BASIC` или `BEARER`:
+
+                   1. [Создайте](../../../lockbox/operations/secret-create.md) секрет {{ lockbox-full-name }}. В параметре `key` укажите `value`, в качестве значения ключа укажите:
+
+                       * пароль, если `authorizationType` — `BASIC`.
+                       * Bearer-токен, если `authorizationType` — `BEARER`.
+
+                   1. Предоставьте [сервисному агенту](../../../iam/concepts/service-control.md#service-agent) сервиса {{ cloud-registry-name }} доступ к содержимому секрета, назначив ему на этот секрет [роль](../../../lockbox/security/index.md#lockbox-payloadViewer) `lockbox.payloadViewer`.
+
+                       В настоящее время такой доступ можно выдать только с помощью команды [{{ yandex-cloud }} CLI](../../../cli/quickstart.md), указав в ней идентификатор секрета {{ lockbox-full-name }}, содержащего пароль или Bearer-токен, и [идентификатор облака](../../../organization/operations/organization-get-id.md), в котором вы создаете реестр:
+
+                       ```bash
+                       yc lockbox secret add-access-binding \
+                         --id <идентификатор_секрета> \
+                         --role lockbox.payloadViewer \
+                         --agent cloud-registry:data-plane \
+                         --cloud-id <идентификатор_облака>
+                       ```
+
+           * `authorizationSecretId` — идентификатор секрета пользователя, в котором хранится пароль или Bearer-токен. Требуется, если `authorizationType` — `BASIC` или `BEARER`.
+           * `authorizationUsername` — имя пользователя. Требуется, если `authorizationType` — `BASIC`.
+
+           * {% include [private-endpoints-cli](../../../_includes/cloud-registry/private-endpoints-cli.md) %}
+
+       Более подробная информация о параметрах ресурса `yandex_cloudregistry_registry` в [документации провайдера]({{ tf-provider-resources-link }}/cloudregistry_registry).
+       
+    1. Создайте реестр:
+
+       {% include [terraform-validate-plan-apply](../../../_tutorials/_tutorials_includes/terraform-validate-plan-apply.md) %}
+
 - API {#api}
 
     Чтобы создать удаленный реестр, воспользуйтесь методом REST API [create](../../api-ref/Registry/create.md) для ресурса [Registry](../../api-ref/Registry/index.md) или вызовом gRPC API [RegistryService/Create](../../api-ref/grpc/Registry/create.md).

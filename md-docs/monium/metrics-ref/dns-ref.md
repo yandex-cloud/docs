@@ -2,7 +2,7 @@
 
 # Метрики Yandex Cloud DNS
 
-В этом разделе описаны метрики сервиса [Cloud DNS](../../dns/index.md), поставляемые в Monium Metrics.
+В этом разделе описаны метрики сервиса [Cloud DNS](../../dns/index.md), поставляемые в Monium.
 
 Метрики сервиса Cloud DNS автоматически передаются в [Monium](../metrics/overview.md) в [проект каталога](*monium-folder-project), в котором находится зона DNS.
 

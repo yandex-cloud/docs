@@ -55,6 +55,7 @@ config:
 ---
 flowchart BT
     cic.auditor --> cic.viewer
+    cic.viewer --> cic.user
     cic.viewer --> cic.editor
     cic.editor --> cic.admin
     cic.secretViewer --> cic.secretEditor
@@ -97,6 +98,12 @@ flowchart BT
 {% endcut %}
 
 Включает разрешения, предоставляемые ролью `cic.auditor`.
+
+#### cic.user {#cic-user}
+
+Роль `cic.user` позволяет использовать [приватные соединения](../concepts/priv-con.md).
+
+Включает разрешения, предоставляемые ролью `cic.viewer`.
 
 #### cic.editor {#cic-editor}
 

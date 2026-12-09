@@ -46,8 +46,7 @@ resource "yandex_spark_cluster" "my_spark_cluster" {
   }
 
   logging = {
-    enabled   = true
-    folder_id = var.folder_id
+    monium = {}
   }
 
   maintenance_window = {
@@ -87,10 +86,8 @@ resource "yandex_spark_cluster" "my_spark_cluster" {
 - `folder_id` (String). ID of the cloud folder that the cluster belongs to.
 - `id` (*Read-Only*) (String). Unique ID of the cluster.
 - `labels` (Map Of String). Cluster labels as key/value pairs.
-- `logging` [Block]. Cloud Logging configuration.
-  - `enabled` (Bool). Enable log delivery to Cloud Logging. Default: true.
-  - `folder_id` (String). Logs will be written to **default log group** of specified folder. Exactly one of the attributes `folder_id` or `log_group_id` should be specified.
-  - `log_group_id` (String). Logs will be written to the **specified log group**. Exactly one of the attributes `folder_id` or `log_group_id` should be specified.
+- `logging` [Block]. Monium logging configuration. Omit this attribute to disable log delivery.
+  - `monium` [Block]. Enables delivery of cluster logs to the default Monium cluster.
 - `maintenance_window` [Block]. Configuration of the window for maintenance operations.
   - `day` (String). Day of week for maintenance window. One of `MON`, `TUE`, `WED`, `THU`, `FRI`, `SAT`, `SUN`.
   - `hour` (Number). Hour of day in UTC time zone (1-24) for maintenance window.

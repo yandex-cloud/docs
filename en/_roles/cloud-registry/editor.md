@@ -11,6 +11,7 @@ Users with this role can:
 * View registry access policies.
 * View info on the [access permissions](../../iam/concepts/access-control/index.md) granted for registries, folders within registries, and artifacts.
 * View info on registry [lifecycle policies](../../cloud-registry/concepts/lifecycle-policy.md) as well as create, modify, or delete such policies and test them in `dry run` mode.
+* View info on the status of [migration](../../container-registry/tutorials/container-registry-migration.md) jobs from {{ container-registry-name }} to {{ cloud-registry-name }}.
 * View info on the {{ cloud-registry-name }} quotas.
 * View info on the relevant [cloud](../../resource-manager/concepts/resources-hierarchy.md#cloud) and [folder](../../resource-manager/concepts/resources-hierarchy.md#folder).
 

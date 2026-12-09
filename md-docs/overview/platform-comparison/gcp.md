@@ -61,7 +61,7 @@
 | Looker Studio | [Yandex DataLens](../../datalens/index.md) |
 | Managed Service for Apache Airflow | [Yandex Managed Service for Apache Airflow™](../../managed-airflow/index.md) |
 | MongoDB Atlas | [Yandex StoreDoc](../../storedoc/index.md) |
-| Operations suite | [Yandex Monitoring](../../monium/index.md) |
+| Operations suite | [Yandex Monium](../../monium/index.md) |
 | reCAPTCHA Enterprise | [Yandex SmartCaptcha](../../smartcaptcha/index.md) |
 | Resource Manager | [Yandex Resource Manager](../../resource-manager/index.md) |
 | Secret Manager | [Yandex Lockbox](../../lockbox/index.md) |

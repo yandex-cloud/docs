@@ -2,9 +2,9 @@
 
 Сборка [HashiCorp Vault](https://www.vaultproject.io/) с поддержкой {{ kms-full-name }} доступна в виде [образа ВМ](/marketplace/products/yc/vault-yckms) в {{ marketplace-name }} и docker-образа. Она отличается от [основной](https://hub.docker.com/_/vault) только одним из бинарных файлов Vault, в который добавлена поддержка {{ kms-name }}.
 
-Данная сборка позволяет использовать {{ kms-name }} в качестве доверенного сервиса для шифрования секретов. Реализуется это через механизм [Auto Unseal](https://www.vaultproject.io/docs/concepts/seal#auto-unseal).
+Эта сборка позволяет использовать {{ kms-name }} в качестве доверенного сервиса для шифрования секретов. Реализуется это через механизм [Auto Unseal](https://www.vaultproject.io/docs/concepts/seal#auto-unseal).
 
-Из этого руководства вы узнаете как настроить механизм Auto Unseal для работы с {{ kms-short-name }}.
+Из этого руководства вы узнаете, как настроить механизм Auto Unseal для работы с {{ kms-short-name }}.
 
 Чтобы настроить Auto Unseal:
 1. [Подготовьте облако к работе](#before-you-begin).
@@ -12,7 +12,7 @@
 
 ## Подготовьте облако к работе {#before-you-begin}
 
-1. Скачайте последнюю версию docker-образа, используйте команду:
+1. Скачайте последнюю версию docker-образа с помощью команды:
 
       ```bash
    docker pull {{ registry }}/yc/vault
@@ -24,7 +24,7 @@
 
     - Сервисный аккаунт, привязанный к ВМ {#service-account-vm}
 
-        Для аутентификации будет использоваться [{{ iam-short-name }}-токен](../../iam/concepts/authorization/iam-token.md), автоматически извлекаемый из [метаданных ВМ](../../compute/concepts/vm-metadata.md). Подробнее об этом читайте в разделе [{#T}](../../compute/operations/vm-connect/auth-inside-vm.md).
+        Для аутентификации будет использоваться [{{ iam-short-name }}-токен](../../iam/concepts/authorization/iam-token.md), автоматически извлекаемый из [метаданных ВМ](../../compute/concepts/vm-metadata.md). Подробнее в разделе [{#T}](../../compute/operations/vm-connect/auth-inside-vm.md).
 
         {% note tip %}
 
@@ -34,7 +34,7 @@
 
     - Произвольный сервисный аккаунт {#service-account}
 
-        Для аутентификации будет использован авторизованный ключ. Подробнее о том, как работать с авторизованным ключом читайте в разделе [{#T}](../../iam/operations/iam-token/create-for-sa.md#via-cli).
+        Для аутентификации будет использован авторизованный ключ. Подробнее в разделе [{#T}](../../iam/operations/iam-token/create-for-sa.md#via-cli).
 
     - Федеративный, локальный или аккаунт на Яндексе {#yandex-account}
 
@@ -56,7 +56,7 @@
 В стоимость поддержки инфраструктуры входят:
 * плата за постоянно запущенную ВМ ([тарифы {{ compute-full-name }}](../../compute/pricing.md));
 * плата за использование динамического или статического [внешнего IP-адреса](../../vpc/concepts/address.md#public-addresses) ([тарифы {{ vpc-full-name }}](../../vpc/pricing.md));
-* плата за количество активных версий {{ kms-short-name }}-ключа и число выполненных криптографических операций ([тарифы {{ vpc-full-name }}](../../kms/pricing.md)).
+* плата за количество активных версий {{ kms-short-name }}-ключа и число выполненных криптографических операций ([тарифы {{ kms-full-name }}](../../kms/pricing.md)).
 
 ## Настройте Auto Unseal {#setup}
 
@@ -76,7 +76,7 @@
 
     - Сервисный аккаунт, привязанный к ВМ {#service-account-vm}
 
-      Привяжите сервисный аккаунт к ВМ в соответствии с [инструкцией](../../compute/operations/vm-connect/auth-inside-vm.md).
+      [Привяжите](../../compute/operations/vm-connect/auth-inside-vm.md) сервисный аккаунт к ВМ.
 
     - Произвольный сервисный аккаунт {#service-account}
 
@@ -84,11 +84,9 @@
 
     - Федеративный, локальный или аккаунт на Яндексе {#yandex-account}
 
-      Укажите IAM-токен.
+      Укажите {{ iam-short-name }}-токен.
 
     {% endlist %}
-
-1. Измените конфигурацию в рамках [процедуры миграции](https://www.vaultproject.io/docs/concepts/seal#seal-migration), соответствующей используемой версии Vault.
 
 {% note info %}
 
@@ -106,7 +104,7 @@
 
 - Сервисный аккаунт, привязанный к ВМ {#service-account-vm}
 
-    ```json
+    ```hcl
     ...
     seal "yandexcloudkms" {
       kms_key_id = "<идентификатор_KMS-ключа>"
@@ -116,10 +114,10 @@
 
 - Произвольный сервисный аккаунт {#service-account}
 
-    ```json
+    ```hcl
     ...
     seal "yandexcloudkms" {
-      kms_key_id               = "<идентификатор_KMS-ключа>"
+      kms_key_id               = "<идентификатор_KMS_ключа>"
       service_account_key_file = "<путь_к_JSON-файлу>"
     }
     ...
@@ -129,11 +127,11 @@
 
 - Федеративный, локальный или аккаунт на Яндексе {#yandex-account}
 
-    ```json
+    ```hcl
     ...
     seal "yandexcloudkms" {
-      kms_key_id  = "<идентификатор_KMS-ключа>"
-      iam_token = "<токен_пользователя>"
+      kms_key_id = "<идентификатор_KMS_ключа>"
+      iam_token  = "<токен_пользователя>"
     }
     ...
     ```
@@ -144,9 +142,9 @@
 
 При шифровании master-ключа Vault {{ kms-short-name }}-ключом Vault дополнительно сохраняет [версию ключа](../../kms/concepts/version.md), которой он был зашифрован.
 
-При расшифровании master-ключа Vault (при рестарте Vault) сохраненная версия {{ kms-short-name }}-ключа, на которой зашифрован master-ключ Vault, сравнивается с primary-версией {{ kms-short-name }}-ключа. Если версии различаются, происходит перешифрование master-ключа Vault новой primary-версией {{ kms-short-name }}-ключа.
+При расшифровании master-ключа Vault (при рестарте Vault) сохраненная версия ключа сравнивается с primary-версией. Если версии различаются, master-ключ Vault перешифровывается новой primary-версией ключа.
 
-Таким образом перешифрование master-ключа Vault можно осуществлять [ротацией ключа в {{ kms-short-name }}](../../kms/concepts/version.md#rotate-key). Ротация ключа в {{ kms-name }} приведет к автоматическому перешифрованию master-ключа Vault во время следующего рестарта Vault.
+Таким образом, перешифровать master-ключ Vault можно с помощью [ротации ключа в {{ kms-short-name }}](../../kms/concepts/version.md#rotate-key). После ротации master-ключ Vault будет автоматически перешифрован во время следующего рестарта Vault.
 
 ## Как удалить созданные ресурсы {#clear-out}
 

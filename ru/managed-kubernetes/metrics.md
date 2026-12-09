@@ -7,7 +7,7 @@ alternate:
     title: Markdown version
 ---
 
-# Справочник метрик {{ metrics-name }}
+# Справочник метрик
 
 {% include [managed-kubernetes](../_includes/monitoring/metrics-ref/managed-kubernetes.md) %}
 

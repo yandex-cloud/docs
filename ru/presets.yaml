@@ -335,7 +335,6 @@ default:
   link-forms-cloudless: https://yandex.ru/support/forms/ru
   link-keycloak-example: http://keycloak.example.com:8080/realms/master
   link-keycloak-example-old: http://keycloak.example.com:8080/auth/realms/master
-  link-monitoring: https://monitoring.yandex.cloud
   link-monium: https://monium.yandex.cloud
   link-my-account: https://myaccount.yandex.cloud/
   link-org-cloud-center: https://center.yandex.cloud/organization
@@ -595,7 +594,6 @@ default:
   monitoring-doc-links: ../monium/overview.md
   monitoring-full-name: Yandex Monitoring
   monitoring-name: Monitoring
-  monitoring-short-name: Monitoring
   monium-full-name: Yandex Monium
   monium-logs-name: Monium Logs
   monium-name: Monium
@@ -2588,6 +2586,13 @@ default:
         section_country: Страна
         section_organization: Организация
         section_payment_method: Способ оплаты
+      detail-grpc:
+        button_demo-ask-assistant: Спросить AI-ассистента
+        button_demo-forecast: Прогноз расходов
+        button_demo-more: Показать ещё
+        label_demo-prompt-comparison: Сравнить расходы с прошлым месяцем
+        label_demo-prompt-consumption: Проанализировать потребление в текущем месяце
+        label_demo-prompt-growth: Объяснить изменения расходов
     yacloud_billing:
       alb:
         button_add-modification: Изменить заголовок
@@ -2885,6 +2890,7 @@ default:
         button_submit: Подтвердить
         field_email: Адрес
         field_phone: Номер телефона
+        field_timezone: Часовой пояс
         label_add-empty-webhookOutgoing: Добавить URL вебхука
         label_alerting-name: Мониторинг
         label_billing-name: Биллинг
@@ -3425,6 +3431,8 @@ default:
         accounts:
           dialog_button_create: Создать аккаунт
           listing_button_create: Создать аккаунт
+        ai-assistant:
+          button_open: AI-ассистент
         exports:
           ServiceAccountAddField:
             addNewServiceAccount: Создать сервисный аккаунт
@@ -4876,6 +4884,12 @@ default:
         section_external-address-specs: Публичный IP-адрес
         section_internal-address-specs: Внутренний IP-адрес
         section_logs-settings: Настройки логов
+      app:
+        ai-assistant:
+          Chat:
+            default_chat-name_s9XxP: Новый чат
+          ChatHeaderMenu:
+            user-instructions-menu-item_e5Fg6: Пользовательские инструкции
       audit-trails:
         button_create-encryption-key: Создать ключ
         button_create-trail: Создать трейл
@@ -5734,6 +5748,7 @@ default:
       components:
         AsideNavigation:
           label_all-services_6sGQy: Все сервисы
+          label_settings_kWbE2: Настройки
         BalancerAllocationDialog:
           AllocationForm:
             disable_block_after_bqnjE: Отключить блокировку через

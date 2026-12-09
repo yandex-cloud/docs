@@ -181,7 +181,7 @@ index: 1
 #### Решенные проблемы {#problems-solved-feb26}
 
 * Улучшена стабильность трансферов из [Apache Kafka®](../operations/endpoint/source/kafka.md).
-* Исправлена отправка метрик в Monitoring для [источника Oracle](../operations/endpoint/source/oracle.md).
+* Исправлена отправка метрик в Monium для [источника Oracle](../operations/endpoint/source/oracle.md).
 * Исправлена проблема передачи данных из [PostgreSQL](../operations/endpoint/source/postgresql.md) в [PostgreSQL](../operations/endpoint/target/postgresql.md), когда при указании списка таблиц на уровне трансфера (не в эндпоинте) переносилась вся схема целиком.
 * Устранен множественный перезапуск трансфера при одновременном изменении настроек эндпоинтов и трансфера через API и Terraform.
 * Для [приемника Managed Service for YDB](../operations/endpoint/target/yandex-database.md) исправлена проблема с очисткой таблиц.

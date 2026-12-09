@@ -19,4 +19,4 @@ alternate:
 | --- | --- |
 | [yandex_airflow_cluster]({{ tf-provider-maf }}) | [Кластер](./concepts/index.md#cluster) |
 | [yandex_airflow_cluster_change_freeze]({{ tf-provider-resources-link }}/airflow_cluster_change_freeze) | [Мораторий на обслуживание](./concepts/maintenance.md#freeze-maintenances) |
-| [yandex_airflow_cluster_iam_binding]({{ tf-provider-resources-link }}/airflow_cluster_iam_binding) | [Настройка](../iam/concepts/access-control/index.md#access-bindings) прав доступа к кластеру |
+| [yandex_airflow_cluster_iam_binding]({{ tf-provider-resources-link }}/airflow_cluster_iam_binding) | [Настройка](./operations/cluster-access.md) прав доступа к кластеру |

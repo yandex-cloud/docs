@@ -10,15 +10,15 @@
 
 #### Как добавить метрику места на диске виртуальной машины? {#add-metrics-space}
 
-Monium Metrics не имеет доступа к гостевым ОС, поэтому такой метрики нет.
+Monium не имеет доступа к гостевым ОС, поэтому такой метрики нет.
 
 Вы можете самостоятельно настроить сбор пользовательских метрик [Запись пользовательских метрик через API](../operations/metric/add.md), а для Linux-совместимых ОС — с помощью [агента для поставки системных метрик](../operations/unified-agent/linux_metrics.md). Агент позволяет собирать статистику использования большинства системных ресурсов: процессор, память, сеть, диск.
 
 #### Как собирать свои метрики из приложения? {#collect-1st-party}
 
-[Unified Agent](../operations/unified-agent/pull_prometheus.md) поддерживает сбор метрик в формате Prometheus и конвертацию метрик в формат Monium Metrics. Таким образом, при помощи Unified Agent можно собирать метрики любых приложений, предоставляющих метрики в формате Prometheus.
+[Yandex Unified Agent](../operations/unified-agent/pull_prometheus.md) поддерживает сбор метрик в формате Prometheus и конвертацию метрик в формат Monium. Таким образом, при помощи Unified Agent можно собирать метрики любых приложений, предоставляющих метрики в формате Prometheus.
 
-Воспользуйтесь [клиентской библиотекой](https://prometheus.io/docs/instrumenting/clientlibs/) для языка программирования, на котором написано ваше приложение, и передавайте метрики в Monium Metrics в формате Prometheus.
+Воспользуйтесь [клиентской библиотекой](https://prometheus.io/docs/instrumenting/clientlibs/) для языка программирования, на котором написано ваше приложение, и передавайте метрики в Monium в формате Prometheus.
 
 {% list tabs group=programming_language %}
 
@@ -52,19 +52,19 @@ Monium Metrics не имеет доступа к гостевым ОС, поэт
 * [Поставка метрик пользовательских приложений](../operations/unified-agent/pull_prometheus.md).
 * [Поставка метрик HAProxy и других сторонних приложений](../operations/unified-agent/haproxy.md).
 
-#### Можно ли поставлять в Monium Metrics метрики кластера Yandex Managed Service for Kubernetes? {#collect-k8s}
+#### Можно ли поставлять в Monium метрики кластера Yandex Managed Service for Kubernetes? {#collect-k8s}
 
 Да, для этого используйте приложение [Metrics Provider](https://yandex.cloud/ru/marketplace/products/yc/metric-provider). Чтобы установить его, [воспользуйтесь инструкцией](../../managed-kubernetes/operations/applications/metrics-provider.md).
 
-#### Как поставлять в Monium Metrics метрики сторонних приложений? {#collect-3rd-party}
+#### Как поставлять в Monium метрики сторонних приложений? {#collect-3rd-party}
 
-Для поставки в Monium Metrics метрик сторонних приложений используется Unified Agent, в котором сконфигурирован вход `metrics_pull`. Unified Agent периодически опрашивает напрямую стороннее приложение, если оно поддерживает метрики в формате Prometheus, или специальное приложение-экспортер, реализующее интеграцию с Prometheus.
+Для поставки в Monium метрик сторонних приложений используется Unified Agent, в котором сконфигурирован вход `metrics_pull`. Unified Agent периодически опрашивает напрямую стороннее приложение, если оно поддерживает метрики в формате Prometheus, или специальное приложение-экспортер, реализующее интеграцию с Prometheus.
 
 В разделе [Поставка метрик HAProxy и других сторонних приложений](../operations/unified-agent/haproxy.md) приведен пример настройки поставки метрик HAProxy.
 
 #### Как поставлять метрики с хостов вне Yandex Cloud? {#collect-external}
 
-Настройте [авторизованные ключи сервисных аккаунтов](../operations/unified-agent/non-yc.md) для передачи метрик в Monium Metrics через Unified Agent.
+Настройте [авторизованные ключи сервисных аккаунтов](../operations/unified-agent/non-yc.md) для передачи метрик в Monium через Unified Agent.
 
 Используйте эту методику и для отправки метрик с ВМ Yandex Cloud без привязанного сервисного аккаунта.
 

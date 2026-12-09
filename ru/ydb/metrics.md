@@ -7,7 +7,7 @@ alternate:
     title: Markdown version
 ---
 
-# Справочник метрик {{ metrics-name }}
+# Справочник метрик
 
 {% include [ydb](../_includes/monitoring/metrics-ref/ydb.md) %}
 

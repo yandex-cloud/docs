@@ -17,7 +17,7 @@
 * Ресурсы и управление:
   * [Управляйте ресурсами в каталогах и облаках с помощью {{ resmgr-name }}](../resource-manager/quickstart.md).
   * [Настраивайте корпоративные аккаунты в {{ org-full-name }}](../organization/quickstart.md).
-  * [Задавайте метрики и следите за состоянием ресурсов с помощью {{ monitoring-name }}](../monium/quickstart.md).
+  * [Задавайте метрики и следите за состоянием ресурсов с помощью {{ monium-name }}](../monium/quickstart.md).
   * [Визуализируйте данные в {{ datalens-name }}](../datalens/quickstart.md).
   * [Собирайте логи работы ресурсов с помощью {{ cloud-logging-name }}](../logging/migration-to-monium.md).
 * Контейнерная разработка:

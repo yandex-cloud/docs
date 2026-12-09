@@ -3,7 +3,7 @@
 # Метрики Yandex Cloud Postbox
 
 
-В этом разделе описаны метрики сервиса [Yandex Cloud Postbox](../../postbox/index.md), поставляемые в Monium Metrics.
+В этом разделе описаны метрики сервиса [Yandex Cloud Postbox](../../postbox/index.md), поставляемые в Monium.
 
 Метрики сервиса Yandex Cloud Postbox автоматически передаются в [Monium](../metrics/overview.md) в [проект каталога](*monium-folder-project), в котором находится адрес отправителя.
 

@@ -32,7 +32,7 @@
    * `managed-valkey` — Yandex Managed Service for Valkey™.
    * `managed-sqlserver` — Managed Service for SQL Server.
    * `message-queue` — Message Queue.
-   * `monitoring` — Monium Metrics.
+   * `monitoring` — Monium.
    * `network-load-balancer` — Network Load Balancer.
    * `postbox` — Yandex Cloud Postbox.
    * `serverless-apigateway` — API Gateway.

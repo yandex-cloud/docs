@@ -11,7 +11,8 @@ cli version [flags]
 ## Options
 
 ```
-  -h, --help   help for version
+  -h, --help         help for version
+      --out format   output format (json, text) (default text)
 ```
 
 ## Options inherited from parent commands

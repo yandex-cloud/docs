@@ -1,13 +1,13 @@
 ---
-title: Как визуализировать метрики в {{ monitoring-name }}
-description: Следуя данной инструкции, вы сможете прочитать и визуализировать метрики {{ prometheus-name }} в {{ monitoring-name }}.
+title: Как визуализировать метрики в {{ monium-name }}
+description: Следуя данной инструкции, вы сможете прочитать и визуализировать метрики {{ prometheus-name }} в {{ monium-name }}.
 alternate:
   - href: ru/monium/operations/prometheus/querying/monitoring.md
     type: text/markdown
     title: Markdown version
 ---
 
-# Чтение и визуализация метрик в {{ monitoring-name }}
+# Чтение и визуализация метрик в {{ monium-name }}
 
 На основе метрик {{ prometheus-name }} можно построить графики:
 
@@ -20,14 +20,14 @@ alternate:
 
 {% endnote %}
 
-## Добавление графиков в {{ monitoring-name }} {#prometheus-metrics}
+## Добавление графиков в {{ monium-name }} {#prometheus-metrics}
 
 {% list tabs group=instructions %}
 
 - Консоль управления {#console}
 
   1. Если вы еще не используете {{ managed-prometheus-name }}, настройте [запись метрик](../ingestion/index.md).
-  1. Откройте [главную страницу сервиса]({{ link-monitoring }}).
+  1. Откройте [главную страницу сервиса]({{ link-monium }}).
   1. Слева выберите раздел **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.explorer.title }}**.
   1. Вверху в списке **Источник данных** выберите **{{ prometheus-name }}**.
   1. Выберите воркспейс. Если воркспейс только один, он будет выбран по умолчанию.
@@ -71,7 +71,7 @@ alternate:
 
 - Консоль управления {#console}
 
-  1. Откройте [главную страницу сервиса]({{ link-monitoring }}).
+  1. Откройте [главную страницу сервиса]({{ link-monium }}).
   1. Выберите раздел **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.dashboards.title }}**.
   1. Выберите существующий дашборд или [создайте новый](../../dashboard/create.md).
   1. Справа вверху нажмите ![image](../../../../_assets/console-icons/plus.svg) и выберите **{{ ui-key.yacloud_monitoring.dashboard.widget-placeholder.add-graph }}**.

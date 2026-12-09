@@ -42,7 +42,7 @@ Free tier распространяется на сервисы:
 * [{{ ydb-full-name }}](#ydb)
 * [{{ message-queue-full-name }}](#message-queue)
 * [{{ monium-name }}](#monium)
-* [{{ monitoring-full-name }}](#monitoring)
+* [{{ monium-full-name }}](#monitoring)
 * [{{ objstorage-full-name }}](#objstorage)
 * [{{ serverless-containers-full-name }}](#serverless-containers)
 * [{{ captcha-full-name }}](#smartcaptcha)
@@ -171,9 +171,9 @@ Free tier распространяется на сервисы:
 
 {% include [if-not-used-amount.md](../../_includes/pricing/price-formula/if-not-used-amount.md) %}
 
-## {{ monitoring-full-name }} {#monitoring}
+## {{ monium-full-name }} {#monitoring}
 
-[{{ monitoring-full-name }}](../../monium/quickstart.md) позволяет собирать и хранить метрики, а также отображать их в виде графиков на дашбордах.
+[{{ monium-full-name }}](../../monium/quickstart.md) позволяет собирать и хранить метрики, а также отображать их в виде графиков на дашбордах.
 
 {% include [not-charged-monitoring.md](../../_includes/pricing/price-formula/not-charged-monitoring.md) %}
 

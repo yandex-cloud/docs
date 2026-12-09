@@ -198,7 +198,7 @@
      
      {% endnote %}
      
-     Подробнее читайте в разделе [Подключение виртуальных машин Yandex Compute Cloud к Cloud Backup](../../../backup/concepts/vm-connection/compute.md). 
+     Подробнее читайте в разделе [Подключение виртуальных машин Yandex Compute Cloud к Cloud Backup](../../../backup/concepts/vm-connection/compute.md).
   1. В блоке **Общая информация** задайте имя ВМ:
 
       * длина — от 3 до 63 символов;

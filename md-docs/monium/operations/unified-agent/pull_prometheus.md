@@ -2,9 +2,9 @@
 
 # Поставка метрик пользовательских приложений
 
-Unified Agent собирает метрики в формате Prometheus и конвертирует их в формат Monium Metrics. При помощи Unified Agent вы сможете собирать метрики любых приложений, которые предоставляют метрики в формате Prometheus.
+Yandex Unified Agent собирает метрики в формате Prometheus и конвертирует их в формат Yandex Monium. При помощи Unified Agent вы сможете собирать метрики любых приложений, которые предоставляют метрики в формате Prometheus.
 
-Для поставки в Monium Metrics метрик пользовательских приложений используется [вход metrics_pull](../../concepts/data-collection/unified-agent/inputs.md#metrics_pull_input), который периодически опрашивает приложение по HTTP, ожидая получить метрики в формате Prometheus.
+Для поставки в Yandex Monium метрик пользовательских приложений используется [вход metrics_pull](../../concepts/data-collection/unified-agent/inputs.md#metrics_pull_input), который периодически опрашивает приложение по HTTP, ожидая получить метрики в формате Prometheus.
 
 Для примера рассмотрим поставку метрик тестового приложения на Python. Тестовое приложение и Unified Agent могут быть запущены как на разных виртуальных машинах, так и на одной. Если ВМ разные, используемые ими [группы безопасности](../../../vpc/concepts/security-groups.md) должны разрешать входящий и исходящий трафик на порт `8000` по протоколу `TCP`.
 
@@ -12,7 +12,7 @@ Unified Agent собирает метрики в формате Prometheus и к
 
 Описанная методика может также применяться для поставки метрик любых пользовательских приложений, использующих [клиентские библиотеки Prometheus](https://prometheus.io/docs/instrumenting/clientlibs/).
 
-1. Настройте сервисный аккаунт, от имени которого будут записываться метрики в Monium Metrics.
+1. Настройте сервисный аккаунт, от имени которого будут записываться метрики в Yandex Monium.
 
    1. [Создайте сервисный аккаунт](../../../iam/operations/sa/create.md) в каталоге, куда будут записываться метрики и [назначьте ему роль](../../../iam/operations/sa/assign-role-for-sa.md) `monitoring.editor`.
 
@@ -78,7 +78,7 @@ Unified Agent собирает метрики в формате Prometheus и к
         # TYPE python_gc_objects_uncollectable_total counter
         ```
 
-1. Установите и настройте Unified Agent:
+1. Установите и настройте Yandex Unified Agent:
 
    1. При необходимости установите Docker:
 
@@ -174,11 +174,11 @@ Unified Agent собирает метрики в формате Prometheus и к
 
       Где `FOLDER_ID` — идентификатор каталога, в который будут записываться метрики.
       
-      Другие способы установки агента описаны в разделе [Установка и обновление Unified Agent](../../concepts/data-collection/unified-agent/installation.md).
+      Другие способы установки агента описаны в разделе [Установка и обновление Yandex Unified Agent](../../concepts/data-collection/unified-agent/installation.md).
 
- 1. Убедитесь, что метрики поступают в Monium Metrics:
+ 1. Убедитесь, что метрики поступают в Yandex Monium:
 
-    1. На [главной странице](https://monium.yandex.cloud) сервиса Monium Metrics перейдите в раздел **Метрики**.
+    1. На [главной странице](https://monium.yandex.cloud) сервиса Yandex Monium перейдите в раздел **Метрики**.
 
     1. В строке запроса выберите:
       - каталог, в который собираются метрики;

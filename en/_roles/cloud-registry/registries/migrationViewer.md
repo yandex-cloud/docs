@@ -1,0 +1,2 @@
+
+The `cloud-registry.registries.migrationViewer` role enables viewing info on the status of [migration](../../../container-registry/tutorials/container-registry-migration.md) jobs from {{ container-registry-name }} to {{ cloud-registry-name }}.

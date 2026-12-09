@@ -2,7 +2,7 @@
 
 # Метрики Yandex Compute Cloud
 
-В этом разделе описаны метрики сервиса [Compute Cloud](../../compute/index.md), поставляемые в Monium Metrics.
+В этом разделе описаны метрики сервиса [Compute Cloud](../../compute/index.md), поставляемые в Monium.
 
 Метрики сервиса Compute Cloud автоматически передаются в [Monium](../metrics/overview.md) в [проект каталога](*monium-folder-project), в котором находятся ресурсы сервиса.
 

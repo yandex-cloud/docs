@@ -1,6 +1,6 @@
 [Документация Yandex Cloud](../index.md) > [Yandex BareMetal](index.md) > Концепции > Настройка и управление > Справочник метрик
 
-# Справочник метрик Monium Metrics
+# Справочник метрик
 
 Метрики сервиса BareMetal автоматически передаются в [Monium](../monium/metrics/overview.md) в [проект каталога](*monium-folder-project), в котором находится сервер.
 

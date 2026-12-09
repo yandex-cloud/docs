@@ -10,6 +10,6 @@ alternate:
 
 # Метрики {{ cloud-registry-full-name }}
 
-В этом разделе описаны метрики сервиса [{{ cloud-registry-name }}](../../cloud-registry/), поставляемые в {{ monitoring-name }}.
+В этом разделе описаны метрики сервиса [{{ cloud-registry-name }}](../../cloud-registry/), поставляемые в {{ monium-name }}.
 
 {% include [cloud-registry.md](../../_includes/monitoring/metrics-ref/cloud-registry.md) %}

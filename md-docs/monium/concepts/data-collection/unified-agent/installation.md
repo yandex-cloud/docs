@@ -1,6 +1,6 @@
 [Документация Yandex Cloud](../../../../index.md) > [Monium](../../../index.md) > Поставка данных > [Unified Agent](index.md) > Установка и обновление
 
-# Установка и обновление Unified Agent
+# Установка и обновление Yandex Unified Agent
 
 {% note info %}
 
@@ -22,7 +22,7 @@ Unified Agent с версии 25.03.80 может собирать и перед
 
 ## Подготовка к установке {#before-you-begin}
 
-Перед установкой Unified Agent выполните следующие шаги:
+Перед установкой Yandex Unified Agent выполните следующие шаги:
 
 1. Создайте виртуальную машину в Yandex Cloud или хост вне Yandex Cloud на одной из [поддерживаемых операционных систем](#supported-os), например Ubuntu 16.04 или выше.
 

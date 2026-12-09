@@ -1,6 +1,6 @@
-[Документация Yandex Cloud](../../../index.md) > [Yandex DataLens](../../index.md) > Подключения > Файлы и сервисы > Создание подключения к Yandex Monitoring
+[Документация Yandex Cloud](../../../index.md) > [Yandex DataLens](../../index.md) > Подключения > Файлы и сервисы > Создание подключения к Yandex Monium
 
-# Создание подключения к Monitoring
+# Создание подключения к Monium
 
 {% note info %}
 
@@ -10,7 +10,7 @@
 
 {% endnote %}
 
-Чтобы создать подключение к Monitoring:
+Чтобы создать подключение к Monium:
 
 1. Перейдите на [страницу создания нового подключения](https://datalens.ru/connections/new).
 1. В разделе **Файлы и сервисы** выберите подключение **Мониторинг**.
@@ -26,4 +26,4 @@
 
 ## Примеры использования {#examples}
 
-* [Визуализация данных Yandex Monitoring](../../tutorials/data-from-monitoring-visualization.md)
+* [Визуализация данных Yandex Monium](../../tutorials/data-from-monitoring-visualization.md)

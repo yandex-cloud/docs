@@ -117,6 +117,52 @@ alternate:
         * `--scan-lang-packages` — включить сканирование языковых пакетов. Необязательный параметр.
         * `--rules` — путь к JSON-файлу с правилами сканирования. Необязательный параметр.
 
+- {{ TF }} {#tf}
+
+    {% include [terraform-definition](../../../_tutorials/_tutorials_includes/terraform-definition.md) %}
+
+    {% include [terraform-install](../../../_includes/terraform-install.md) %}
+
+    1. Опишите в конфигурационном файле параметры политики автоматического сканирования:
+
+       ```hcl
+       resource "yandex_cloudregistry_scan_policy" "my-scan-policy" {
+         registry_id        = "<идентификатор_реестра>"
+         name               = "<имя_политики>"
+         description        = "<описание_политики>"
+         scan_lang_packages = <включить_сканирование_языковых_пакетов>
+
+         rules = {
+           push_rule = {
+             paths = ["*"]
+           }
+
+           schedule_rules = [
+             {
+               amount        = 7
+               interval_unit = "DAYS"
+               paths         = ["*"]
+             }
+           ]
+         }
+       }
+       ```
+
+       Где:
+       * `registry_id` — идентификатор реестра, для которого создается политика.
+       * `name` — имя политики. Необязательный параметр.
+       * `description` — описание политики. Необязательный параметр.
+       * `scan_lang_packages` — включить сканирование языковых пакетов. Необязательный параметр.
+       * `rules` — объект с правилами политики сканирования:
+
+           * `push_rule` — сканировать артефакты при добавлении в реестр. Параметр `paths` — список путей до артефактов, которые нужно сканировать. Укажите путь (например, `ubuntu/nginx`) или значение `*`, чтобы сканировать все артефакты в реестре.
+           * `schedule_rules` — список правил периодического сканирования артефактов в реестре. Параметры каждого правила: `amount` — количество единиц времени в периоде сканирования, `interval_unit` — единица времени (доступное значение: `DAYS`), `paths` — список путей до артефактов, которые нужно сканировать.
+
+       Более подробная информация о параметрах ресурса `yandex_cloudregistry_scan_policy` в [документации провайдера]({{ tf-provider-resources-link }}/cloudregistry_scan_policy).
+    1. Создайте политику автоматического сканирования:
+
+       {% include [terraform-validate-plan-apply](../../../_tutorials/_tutorials_includes/terraform-validate-plan-apply.md) %}
+
 - API {#api}
 
     Чтобы создать политику автоматического сканирования реестра, воспользуйтесь методом REST API [create](../../api-ref/ScanPolicy/create.md) для ресурса [ScanPolicy](../../api-ref/ScanPolicy/index.md) или вызовом gRPC API [ScanPolicyService/Create](../../api-ref/grpc/ScanPolicy/create.md).

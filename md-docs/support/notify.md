@@ -70,7 +70,7 @@
     * ![image](../_assets/console-icons/at.svg) — письмом на электронную почту;
     * ![image](../_assets/console-icons/smartphone.svg) — SMS-сообщением;
     * ![image](../_assets/console-icons/logo-telegram.svg) — сообщением в Telegram-бот;
-    * ![image](../_assets/console-icons/handset.svg) — прозвоном на указанный номер телефона (работает только для эскалаций сервиса Monitoring);
+    * ![image](../_assets/console-icons/handset.svg) — прозвоном на указанный номер телефона (работает только для эскалаций сервиса Monium);
     * ![image](../_assets/console-icons/antenna-signal.svg) — отправкой сообщений на заданные URL-адреса;
     * ![image](../_assets/console-icons/logo-yandex-messenger.svg) — сообщением в Яндекс Мессенджер.
 

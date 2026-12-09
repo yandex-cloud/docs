@@ -22,17 +22,6 @@
 
    {% list tabs group=infrastructure_description %}
 
-   - Готовая конфигурация {#ready}
-
-     1. Клонируйте репозиторий с конфигурационными файлами.
-
-        ```bash
-        git clone https://github.com/yandex-cloud-examples/yc-alb-with-sws-profile.git
-        ```
-
-     1. Перейдите в директорию с репозиторием. В ней должны появиться файлы:
-        * `alb-smartwebsecurity-config.tf` — конфигурация создаваемой инфраструктуры.
-        * `alb-smartwebsecurity.auto.tfvars` — файл с пользовательскими данными.
 
    - Вручную {#manual}
 
@@ -77,13 +66,19 @@
    * `ssh_key_path` — путь к файлу с публичным SSH-ключом. Подробнее в разделе [{#T}](../../../compute/operations/vm-connect/ssh.md#creating-ssh-keys).
    * `allowed_ip` — публичный IP-адрес устройства, с которого вы будете отправлять запросы L7-балансировщику.
 
+1. Чтобы инициализировать {{ TF }}, выполните в папке с конфигурационными файлами команду:
+
+   ```bash
+   terraform init
+   ```
+
 1. Создайте ресурсы:
 
    {% include [terraform-validate-plan-apply](../terraform-validate-plan-apply.md) %}
 
 1. [Получите IP-адрес](../../../application-load-balancer/operations/application-load-balancer-get.md) L7-балансировщика — он потребуется далее, чтобы [проверить работу профиля безопасности](#test).
 
-После создания инфраструктуры проверьте работу профиля безопасности (#test).
+После создания инфраструктуры [проверьте работу профиля безопасности](#test).
 
 ## Протестируйте работу профиля безопасности {#test}
 

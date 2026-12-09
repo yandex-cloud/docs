@@ -38,7 +38,7 @@
 * Добавлены новые настройки для [политик резервного копирования](concepts/policy.md):
     * выполнение команд до и после резервного копирования;
     * новый тип расписания запуска — интервал между завершением предыдущего копирования и началом нового.
-* Добавлены новые метрики Yandex Monitoring:
+* Добавлены новые метрики Yandex Monium:
     * `agent_alive` — индикатор активности [агента Cloud Backup](concepts/agent.md);
     * `agent_version_available` — индикатор доступности новой версии агента Cloud Backup;
     * `error` — ошибки резервного копирования.
@@ -79,7 +79,7 @@
 * Добавлена возможность задать существующую политику резервного копирования при [создании ВМ с подключением к Cloud Backup](operations/create-vm.md) в консоли управления, CLI, Terraform и API.
 * Поддержан новый источник данных в Terraform [yandex_backup_policy](../terraform/data-sources/backup_policy.md) — для получения информации о политике резервного копирования.
 * Добавлен новый ресурс в Terraform [yandex_backup_policy_bindings](../terraform/resources/backup_policy_bindings.md) — для привязки ВМ к политикам резервного копирования.
-* Реализована отправка [метрик сервиса](metrics.md) в Yandex Monitoring.
+* Реализована отправка [метрик сервиса](metrics.md) в Yandex Monium.
 * Добавлена возможность [создавать](operations/backup-vm/create.md) резервные копии ВМ вне расписания политики резервного копирования с помощью CLI.
 * Поддержана возможность [резервного копирования серверов Yandex BareMetal](tutorials/backup-baremetal.md).
 

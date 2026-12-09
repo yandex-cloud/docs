@@ -37,7 +37,7 @@
   * [Metrica](../operations/connection/create-metrica-api.md)
   * [AppMetrica](../operations/connection/create-appmetrica.md)
   * [Yandex Cloud Billing](../operations/connection/create-cloud-billing.md)
-  * [Yandex Monitoring](../operations/connection/create-monitoring.md)
+  * [Yandex Monium](../operations/connection/create-monitoring.md)
 
 * При создании нового объекта (подключение, датасет, чарт, дашборд) в статистике некоторое время, но не более суток, вместо названия будет отображаться `__unknown__`. При переименовании объекта некоторое время, но не более суток, будет видно его старое название.
 * Агрегированные данные обновляются один раз в день.

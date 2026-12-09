@@ -360,7 +360,7 @@ Managed Service for Kubernetes автоматически отправляет �
 
 Подробнее читайте в разделе [Мониторинг состояния кластера Managed Service for Kubernetes](../operations/kubernetes-cluster/kubernetes-cluster-get-stats.md).
 
-Описание метрик приводится в разделе [Справочник метрик Monium Metrics](../metrics.md).
+Описание метрик приводится в разделе [Справочник метрик](../metrics.md).
 
 ## Примеры использования {#examples}
 

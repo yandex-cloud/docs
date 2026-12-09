@@ -78,7 +78,7 @@ _Сервис_ в составе {{ yandex-cloud }} позволяет упра�
 || [{{ container-registry-full-name }}](../../container-registry/index.yaml) | Сервис для управления образами и контейнерами | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/yes.svg) ||
 || [{{ mgl-full-name }}](../../managed-gitlab/index.yaml) | Сервис для управления DevOps-платформой {{ GL }} | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/no.svg) ||
 || [{{ managed-k8s-full-name }}®](../../managed-kubernetes/index.yaml) | Сервис для создания и управления кластерами Kubernetes | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/yes.svg) ||
-|| [{{ monitoring-full-name }}](../../monium/index.yaml) | Сервис для сбора и визуализации метрик | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/yes.svg) ||
+|| [{{ monium-full-name }}](../../monium/index.yaml) | Сервис для сбора и визуализации метрик | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/yes.svg) ||
 || [{{ monium-full-name }}](../../monium/index.yaml) | Сервис для сбора, хранения и анализа телеметрии (метрик, логов и трейсов) облачных ресурсов и приложений, расположенных в любой инфраструктуре | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/yes.svg) ||
 || **Бессерверные вычисления** | > | > | > ||
 || [{{ api-gw-full-name }}](../../api-gateway/index.yaml) | Сервис для управления API-шлюзами | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/no.svg) ||

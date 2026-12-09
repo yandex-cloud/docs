@@ -2211,6 +2211,12 @@
 
 Включает разрешения, предоставляемые ролью `cic.auditor`.
 
+#### cic.user {#cic-user}
+
+Роль `cic.user` позволяет использовать [приватные соединения](../interconnect/concepts/priv-con.md).
+
+Включает разрешения, предоставляемые ролью `cic.viewer`.
+
 #### cic.editor {#cic-editor}
 
 Роль `cic.editor` позволяет управлять транковыми подключениями, приватными и публичными соединениями, а также просматривать информацию о квотах и ресурсах сервиса Cloud Interconnect.
@@ -2615,10 +2621,11 @@
 * просматривать информацию о назначенных [правах доступа](concepts/access-control/index.md) к реестрам, папкам внутри реестров и артефактам;
 * просматривать информацию о [политиках жизненного цикла](../cloud-registry/concepts/lifecycle-policy.md) реестров;
 * просматривать настройки и результаты сканирования артефактов на наличие уязвимостей;
+* просматривать информацию о статусе заданий [миграции](../container-registry/tutorials/container-registry-migration.md) с Container Registry на Cloud Registry;
 * просматривать информацию о квотах сервиса Cloud Registry;
 * просматривать информацию об [облаке](../resource-manager/concepts/resources-hierarchy.md#cloud) и [каталоге](../resource-manager/concepts/resources-hierarchy.md#folder).
 
-Включает разрешения, предоставляемые ролью `cloud-registry.auditor`.
+Включает разрешения, предоставляемые ролями `cloud-registry.auditor` и `cloud-registry.registries.migrationViewer`.
 
 #### cloud-registry.editor {#cloud-registry-editor}
 
@@ -2634,6 +2641,7 @@
 * просматривать политики доступа к реестрам;
 * просматривать информацию о назначенных [правах доступа](concepts/access-control/index.md) к реестрам, папкам внутри реестров и артефактам;
 * просматривать информацию о [политиках жизненного цикла](../cloud-registry/concepts/lifecycle-policy.md) реестров, а также создавать, изменять, тестировать в режиме `dry run` и удалять такие политики;
+* просматривать информацию о статусе заданий [миграции](../container-registry/tutorials/container-registry-migration.md) с Container Registry на Cloud Registry;
 * просматривать информацию о квотах сервиса Cloud Registry;
 * просматривать информацию об [облаке](../resource-manager/concepts/resources-hierarchy.md#cloud) и [каталоге](../resource-manager/concepts/resources-hierarchy.md#folder).
 
@@ -2654,10 +2662,11 @@
 * просматривать и изменять настройки сканирования артефактов на наличие уязвимостей;
 * просматривать результаты сканирования артефактов на наличие уязвимостей;
 * просматривать информацию о [политиках жизненного цикла](../cloud-registry/concepts/lifecycle-policy.md) реестров, а также создавать, изменять, тестировать в режиме `dry run` и удалять такие политики;
+* запускать задания [миграции](../container-registry/tutorials/container-registry-migration.md) с Container Registry на Cloud Registry, а также просматривать информацию о статусе таких заданий;
 * просматривать информацию о квотах сервиса Cloud Registry;
 * просматривать информацию об [облаке](../resource-manager/concepts/resources-hierarchy.md#cloud) и [каталоге](../resource-manager/concepts/resources-hierarchy.md#folder).
 
-Включает разрешения, предоставляемые ролью `cloud-registry.editor`.
+Включает разрешения, предоставляемые ролями `cloud-registry.editor` и `cloud-registry.registries.migrationRunner`.
 
 #### cloud-registry.artifacts.puller {#cloud-registry-artifacts-puller}
 
@@ -2685,10 +2694,19 @@
 * просматривать политики доступа к реестрам;
 * просматривать информацию о назначенных [правах доступа](concepts/access-control/index.md) к реестрам, папкам внутри реестров и артефактам;
 * просматривать информацию о [политиках жизненного цикла](../cloud-registry/concepts/lifecycle-policy.md) реестров;
+* просматривать информацию о статусе заданий [миграции](../container-registry/tutorials/container-registry-migration.md) с Container Registry на Cloud Registry;
 * просматривать информацию о квотах сервиса Cloud Registry;
 * просматривать информацию об [облаке](../resource-manager/concepts/resources-hierarchy.md#cloud) и [каталоге](../resource-manager/concepts/resources-hierarchy.md#folder).
 
 Включает разрешения, предоставляемые ролью `cloud-registry.viewer`.
+
+#### cloud-registry.registries.migrationViewer {#cloud-registry-registries-migrationViewer}
+
+Роль `cloud-registry.registries.migrationViewer` позволяет просматривать информацию о статусе заданий [миграции](../container-registry/tutorials/container-registry-migration.md) с Container Registry на Cloud Registry.
+
+#### cloud-registry.registries.migrationRunner {#cloud-registry-registries-migrationRunner}
+
+Роль `cloud-registry.registries.migrationRunner` позволяет запускать задания [миграции](../container-registry/tutorials/container-registry-migration.md) с Container Registry на Cloud Registry, а также просматривать информацию о статусе таких заданий.
 
 Подробнее в [Управление доступом в Yandex Cloud Registry](../cloud-registry/security/index.md).
 

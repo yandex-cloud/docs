@@ -324,7 +324,7 @@ done
 * откройте во входящих правилах группы безопасности только порт `8883/TCP`;
 * ограничьте доступ по SSH;
 * храните TLS-ключи и пароли в Yandex Lockbox или в другом защищенном хранилище секретов;
-* подключите Yandex Monitoring и Yandex Cloud Logging.
+* подключите Yandex Monium и Yandex Cloud Logging.
 
 Перед созданием ВМ выберите SSH-ключ и административный CIDR, с которого разрешен доступ по SSH:
 
@@ -1250,5 +1250,5 @@ ThingsBoard CE не является drop-in-заменой Yandex IoT Core. У�
 * [Документация Yandex Managed Service for Kubernetes](../../managed-kubernetes/index.md)
 * [Документация Yandex Object Storage](../../storage/index.md)
 * [Документация Yandex Lockbox](../../lockbox/index.md)
-* [Документация Yandex Monitoring](../../monium/index.md)
+* [Документация Yandex Monium](../../monium/index.md)
 * [Документация Yandex Cloud Logging](../../logging/migration-to-monium.md)

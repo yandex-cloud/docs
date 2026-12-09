@@ -49,7 +49,7 @@
        * `--registry-id` — идентификатор реестра, для которого создается политика. На количество политик жизненного цикла для одного реестра действуют [квоты и лимиты](../../concepts/limits.md).
        * `--state` — состояние политики после создания: выключена (`DISABLED`) или включена (`ENABLED`).
 
-         {% note info %}
+          {% note info %}
         
           Чтобы избежать ошибок, рекомендуем создавать политику в состоянии `DISABLED` и включать ее после проверки правил.
         
@@ -79,6 +79,91 @@
        created_by: bfb7vsfljr3j********
        modified_by: bfb7vsfljr3********
        ```
+
+- Terraform {#tf}
+
+    [Terraform](https://www.terraform.io/) позволяет быстро создать облачную инфраструктуру в Yandex Cloud и управлять ею с помощью файлов конфигураций. В файлах конфигураций хранится описание инфраструктуры на языке HCL (HashiCorp Configuration Language). При изменении файлов конфигураций Terraform автоматически определяет, какая часть вашей конфигурации уже развернута, что следует добавить или удалить.
+    
+    Terraform распространяется под лицензией [Business Source License](https://github.com/hashicorp/terraform/blob/main/LICENSE), а [провайдер Yandex Cloud для Terraform](https://github.com/yandex-cloud/terraform-provider-yandex) — под лицензией [MPL-2.0](https://www.mozilla.org/en-US/MPL/2.0/).
+    
+    Подробная информация о ресурсах провайдера в документации на сайте [Terraform](https://www.terraform.io/docs/providers/yandex/index.html) или в [зеркале](../../../terraform/index.md).
+
+    Если у вас еще нет Terraform, [установите его и настройте провайдер Yandex Cloud](../../../tutorials/infrastructure-management/terraform-quickstart.md#install-terraform).
+    
+    
+    Чтобы управлять инфраструктурой с помощью Terraform от имени сервисного аккаунта или пользовательских аккаунтов: аккаунта на Яндексе, федеративного аккаунта и локального пользователя, [аутентифицируйтесь](../../../terraform/authentication.md) соответствующим способом.
+
+    1. Опишите в конфигурационном файле параметры политики жизненного цикла:
+
+       ```hcl
+       resource "yandex_cloudregistry_lifecycle_policy" "my-lifecycle-policy" {
+         name        = "<имя_политики>"
+         description = "<описание_политики>"
+         registry_id = "<идентификатор_реестра>"
+         state       = "<состояние_политики>"
+
+         rules = [
+           {
+             path_prefix = "<префикс_пути>"
+
+             delete = {
+               type                 = "SOFT_DELETE"
+               cooldown_period_days = 10
+               older_than_days      = 30
+             }
+
+             docker_filters = {
+               tag_status = "TAGGED"
+             }
+           }
+         ]
+       }
+       ```
+
+       Где:
+       * `name` — имя политики. Необязательный параметр.
+       * `description` — описание политики. Необязательный параметр.
+       * `registry_id` — идентификатор реестра, для которого создается политика. На количество политик жизненного цикла для одного реестра действуют [квоты и лимиты](../../concepts/limits.md).
+       * `state` — состояние политики после создания: выключена (`DISABLED`) или включена (`ENABLED`).
+
+         {% note info %}
+
+         Чтобы избежать ошибок, рекомендуем создавать политику в состоянии `DISABLED` и включать ее после проверки правил.
+
+         {% endnote %}
+
+       * `rules` — список [правил политики жизненного цикла](../../concepts/lifecycle-policy.md#rule-types). Можно указать несколько объектов в списке.
+
+       Более подробная информация о параметрах ресурса `yandex_cloudregistry_lifecycle_policy` в [документации провайдера](../../../terraform/resources/cloudregistry_lifecycle_policy.md).
+    1. Создайте политику жизненного цикла:
+
+       1. В терминале перейдите в директорию с конфигурационным файлом.
+       1. Проверьте корректность конфигурации с помощью команды:
+       
+          ```bash
+          terraform validate
+          ```
+       
+          Если конфигурация является корректной, появится сообщение:
+       
+          ```bash
+          Success! The configuration is valid.
+          ```
+       
+       1. Выполните команду:
+       
+          ```bash
+          terraform plan
+          ```
+       
+          В терминале будет выведен список планируемых изменений: ресурсы и/или выходные переменные. На этом этапе изменения не будут внесены. Если в конфигурации есть ошибки, Terraform на них укажет.
+       1. Примените изменения конфигурации:
+       
+          ```bash
+          terraform apply
+          ```
+       
+       1. Подтвердите изменения: введите в терминале слово `yes` и нажмите **Enter**.
 
 - API {#api}
 

@@ -2,7 +2,7 @@
 
 # Метрики Yandex Certificate Manager
 
-В этом разделе описаны метрики сервиса [Certificate Manager](../../certificate-manager/index.md), поставляемые в Monium Metrics.
+В этом разделе описаны метрики сервиса [Certificate Manager](../../certificate-manager/index.md), поставляемые в Monium.
 
 Метрики сервиса Certificate Manager автоматически передаются в [Monium](../metrics/overview.md) в [проект каталога](*monium-folder-project), в котором находятся сертификаты.
 

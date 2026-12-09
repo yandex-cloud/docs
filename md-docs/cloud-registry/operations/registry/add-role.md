@@ -81,6 +81,100 @@
   done (4s)
   ```
 
+- Terraform {#tf}
+
+  [Terraform](https://www.terraform.io/) позволяет быстро создать облачную инфраструктуру в Yandex Cloud и управлять ею с помощью файлов конфигураций. В файлах конфигураций хранится описание инфраструктуры на языке HCL (HashiCorp Configuration Language). При изменении файлов конфигураций Terraform автоматически определяет, какая часть вашей конфигурации уже развернута, что следует добавить или удалить.
+  
+  Terraform распространяется под лицензией [Business Source License](https://github.com/hashicorp/terraform/blob/main/LICENSE), а [провайдер Yandex Cloud для Terraform](https://github.com/yandex-cloud/terraform-provider-yandex) — под лицензией [MPL-2.0](https://www.mozilla.org/en-US/MPL/2.0/).
+  
+  Подробная информация о ресурсах провайдера в документации на сайте [Terraform](https://www.terraform.io/docs/providers/yandex/index.html) или в [зеркале](../../../terraform/index.md).
+
+  Если у вас еще нет Terraform, [установите его и настройте провайдер Yandex Cloud](../../../tutorials/infrastructure-management/terraform-quickstart.md#install-terraform).
+  
+  
+  Чтобы управлять инфраструктурой с помощью Terraform от имени сервисного аккаунта или пользовательских аккаунтов: аккаунта на Яндексе, федеративного аккаунта и локального пользователя, [аутентифицируйтесь](../../../terraform/authentication.md) соответствующим способом.
+
+  1. Опишите в конфигурационном файле параметры ресурса `yandex_cloudregistry_registry_iam_member`, чтобы назначить роль на реестр:
+
+     ```hcl
+     resource "yandex_cloudregistry_registry_iam_member" "имя_реестра" {
+       registry_id = "<идентификатор_реестра>"
+       role        = "<роль>"
+       member      = "<тип_субъекта>:<идентификатор_субъекта>"
+     }
+     ```
+
+     Где:
+     * `registry_id` — идентификатор реестра, на который назначается роль.
+     * `role` — [роль](../../security/index.md#service-roles), которую необходимо назначить.
+     * `member` — обозначение [субъекта](../../../iam/concepts/access-control/index.md#subject), которому назначается роль.
+
+         {% cut "Обозначения субъектов" %}
+
+         Для обозначения субъекта используется комбинация типа и уникального идентификатора — `<тип_субъекта>:<идентификатор>`. Возможные обозначения субъектов:
+         
+         #|
+         || **Тип субъекта** | **Обозначение субъекта** ||
+         || `userAccount`    | `userAccount:<идентификатор_пользователя>` ||
+         || `serviceAccount` | `serviceAccount:<идентификатор_сервисного_аккаунта>` ||
+         || `federatedUser`  | `federatedUser:<идентификатор_пользователя>` ||
+         || `group`          | `group:<идентификатор_группы>` ||
+         || `system`         | `system:allAuthenticatedUsers`
+         
+         (группа `All authenticated users`) ||
+         || ^                | `system:allUsers`
+         
+         (группа `All users`) ||
+         || ^                | `system:group:organization:<идентификатор_организации>:users`
+         
+         (группа `All users in organization X`) ||
+         || ^                | `system:group:federation:<идентификатор_федерации>:users`
+         
+         (группа `All users in federation N`) ||
+         || ^                | `system:group:userpool:<идентификатор_пула>:users`
+         
+         (группа `All users in userpool P`) ||
+         |#
+
+         {% endcut %}
+
+     Более подробная информация о параметрах ресурса `yandex_cloudregistry_registry_iam_member` в [документации провайдера](../../../terraform/resources/cloudregistry_registry_iam_member.md).
+  1. Создайте ресурсы:
+
+     1. В терминале перейдите в директорию с конфигурационным файлом.
+     1. Проверьте корректность конфигурации с помощью команды:
+     
+        ```bash
+        terraform validate
+        ```
+     
+        Если конфигурация является корректной, появится сообщение:
+     
+        ```bash
+        Success! The configuration is valid.
+        ```
+     
+     1. Выполните команду:
+     
+        ```bash
+        terraform plan
+        ```
+     
+        В терминале будет выведен список планируемых изменений: ресурсы и/или выходные переменные. На этом этапе изменения не будут внесены. Если в конфигурации есть ошибки, Terraform на них укажет.
+     1. Примените изменения конфигурации:
+     
+        ```bash
+        terraform apply
+        ```
+     
+     1. Подтвердите изменения: введите в терминале слово `yes` и нажмите **Enter**.
+
+  Проверить назначение роли можно в [консоли управления](https://console.yandex.cloud) или с помощью команды [CLI](../../../cli/quickstart.md):
+
+  ```bash
+  yc cloud-registry registry list-access-bindings <имя_или_идентификатор_реестра>
+  ```
+
 - API {#api}
 
   Воспользуйтесь методом REST API [updateAccessBindings](../../api-ref/Registry/updateAccessBindings.md) для ресурса [Registry](../../api-ref/Registry/index.md) или вызовом gRPC API [RegistryService/UpdateAccessBindings](../../api-ref/grpc/Registry/updateAccessBindings.md). В теле запроса в свойстве `action` укажите `ADD`, а в свойстве `subject` — тип и идентификатор [субъекта](../../../iam/concepts/access-control/index.md#subject).

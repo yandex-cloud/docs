@@ -35,7 +35,7 @@ Free tier распространяется на сервисы:
 * [Yandex Managed Service for YDB](#ydb)
 * [Yandex Message Queue](#message-queue)
 * [Monium](#monium)
-* [Yandex Monitoring](#monitoring)
+* [Yandex Monium](#monitoring)
 * [Yandex Object Storage](#objstorage)
 * [Yandex Serverless Containers](#serverless-containers)
 * [Yandex SmartCaptcha](#smartcaptcha)
@@ -189,13 +189,13 @@ Free tier распространяется на сервисы:
 
 Если вы не израсходовали нетарифицируемый объем услуг до конца календарного месяца, остаток обнуляется.
 
-## Yandex Monitoring {#monitoring}
+## Yandex Monium {#monitoring}
 
-[Yandex Monitoring](../../monium/quickstart.md) позволяет собирать и хранить метрики, а также отображать их в виде графиков на дашбордах.
+[Yandex Monium](../../monium/quickstart.md) позволяет собирать и хранить метрики, а также отображать их в виде графиков на дашбордах.
 
 Каждый месяц не тарифицируются:
 * запись метрик ресурсов Yandex Cloud, собираемых автоматически;
-* чтение метрик при помощи интерфейса Monitoring и при помощи консоли Yandex Cloud;
+* чтение метрик при помощи интерфейса Monium и при помощи консоли Yandex Cloud;
 * запись первых 50 000 000 значений метрик через Prometheus Remote API;
 * чтение значений метрик через Prometheus Remote API.
 

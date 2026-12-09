@@ -22,7 +22,7 @@
 
 В [консоли управления](https://console.yandex.cloud) перейдите на страницу кластера. Чтобы просмотреть [графики кластера](../operations/monitoring.md#monitoring-cluster), перейдите в раздел **Мониторинг**. Для [графиков отдельных хостов](../operations/monitoring.md#monitoring-hosts) перейдите в раздел **Хосты** → **Мониторинги**.
 
-Чтобы посмотреть графики в сервисе [Yandex Monitoring](https://monitoring.yandex.cloud), на главной странице выберите сервисный дашборд **Managed Service for&nbsp;MySQL**. Для просмотра отдельных метрик перейдите в раздел **Метрики** и задайте параметру `service` значение **Managed Service for MySQL**.
+Чтобы посмотреть графики в сервисе [Yandex Monium](https://monium.yandex.cloud), на главной странице выберите сервисный дашборд **Managed Service for&nbsp;MySQL**. Для просмотра отдельных метрик перейдите в раздел **Метрики** и задайте параметру `service` значение **Managed Service for MySQL**.
 
 #### Как посмотреть логи? {#logs}
 
@@ -87,14 +87,14 @@ yc managed-mysql user update \
 
 #### Как настроить алерты? {#alerts}
 
-Используйте сервис [Yandex Monitoring](https://monitoring.yandex.cloud), инструкция по настройке в разделе [Создание алерта](../../monium/operations/alert/create-alert.md).
+Используйте сервис [Yandex Monium](https://monium.yandex.cloud), инструкция по настройке в разделе [Создание алерта](../../monium/operations/alert/create-alert.md).
 
 При выборе метрики задайте параметру `service` значение **Managed Service for MySQL**.
 
 
 #### Как настроить алерт, который срабатывает при заполнении определенного процента дискового пространства? {#disk-space-percentage}
 
-[Создайте алерт](../operations/monitoring.md#monitoring-integration) с метрикой `disk.used_bytes` в сервисе Yandex Monitoring. Метрика показывает размер использованного дискового пространства в кластере Managed Service for MySQL®.
+[Создайте алерт](../operations/monitoring.md#monitoring-integration) с метрикой `disk.used_bytes` в сервисе Yandex Monium. Метрика показывает размер использованного дискового пространства в кластере Managed Service for MySQL®.
 
 Для `disk.used_bytes` используются пороги для оповещения. Их рекомендуемые значения:
 

@@ -3,7 +3,7 @@
 # Метрики Yandex Managed Service for Trino
 
 
-В этом разделе описаны метрики сервиса [Managed Service for Trino](../../managed-trino/index.md), поставляемые в Monium Metrics.
+В этом разделе описаны метрики сервиса [Managed Service for Trino](../../managed-trino/index.md), поставляемые в Monium.
 
 Метрики сервиса Managed Service for Trino автоматически передаются в [Monium](../metrics/overview.md) — в [проект каталога](*monium-folder-project), в котором находится кластер.
 

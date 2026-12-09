@@ -1,6 +1,6 @@
 [Документация Yandex Cloud](../index.md) > [Yandex Network Load Balancer](index.md) > Справочник метрик
 
-# Справочник метрик Monium Metrics
+# Справочник метрик
 
 Метрики сервиса Network Load Balancer автоматически передаются в [Monium](../monium/metrics/overview.md) в [проект каталога](*monium-folder-project), в котором находится балансировщик.
 

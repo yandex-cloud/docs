@@ -29,11 +29,11 @@
 
 Подробнее читайте в разделе [{#T}](../../../audit-trails/concepts/control-plane-vs-data-plane.md).
 
- Для сбора метрик, анализа некоторых событий уровня {{ yandex-cloud }} и настройки оповещений рекомендуется использовать сервис [{{ monitoring-full-name }}](../../../monium/).  С его помощью возможно отслеживать, например, резкое возрастание нагрузки на {{ compute-name }}, RPS сервиса {{ alb-name }}, значительные изменения в статистике событий сервиса {{ iam-name }}.
+ Для сбора метрик, анализа некоторых событий уровня {{ yandex-cloud }} и настройки оповещений рекомендуется использовать сервис [{{ monium-full-name }}](../../../monium/).  С его помощью возможно отслеживать, например, резкое возрастание нагрузки на {{ compute-name }}, RPS сервиса {{ alb-name }}, значительные изменения в статистике событий сервиса {{ iam-name }}.
 
-Кроме того, {{ monitoring-name }} можно применять для мониторинга работоспособности самого сервиса {{ at-name }} и мониторинга событий безопасности. Выгрузка метрик в SIEM-систему возможна через [API](../../../glossary/rest-api.md), смотрите [инструкцию](../../../monium/operations/metric/get.md).
+Кроме того, {{ monium-name }} можно применять для мониторинга работоспособности самого сервиса {{ at-name }} и мониторинга событий безопасности. Выгрузка метрик в SIEM-систему возможна через [API](../../../glossary/rest-api.md), смотрите [инструкцию](../../../monium/operations/metric/get.md).
 
-[Решение: Мониторинг {{ at-name }} и событий безопасности с помощью {{ monitoring-name }}](https://github.com/yandex-cloud-examples/yc-audit-trails-monitoring)
+[Решение: Мониторинг {{ at-name }} и событий безопасности с помощью {{ monium-name }}](https://github.com/yandex-cloud-examples/yc-audit-trails-monitoring)
 
 Аудитные логи возможно экспортировать в лог-группу [{{ cloud-logging-name }}](../../../logging/migration-to-monium.md) или {{ yds-name }} и в SIEM-систему клиента для анализа информации о событиях и инцидентах.
 
@@ -138,7 +138,7 @@ C помощью {{ sf-full-name }} можно настроить оповеще
 
 Дополнительные опции генерации событий возможно реализовать с помощью утилиты Auditd для Linux, Sysmon для Windows.
 
-Системные метрики Linux (процессор, память, диск) можно собирать с помощью компонента [{{ unified-agent-short-name }}](../../../monium/concepts/data-collection/unified-agent/index.md) сервиса {{ monitoring-name }}.
+Системные метрики Linux (процессор, память, диск) можно собирать с помощью компонента [{{ unified-agent-short-name }}](../../../monium/concepts/data-collection/unified-agent/index.md) сервиса {{ monium-name }}.
 
 Также события ОС возможно экспортировать в {{ cloud-logging-name }} с  помощью [плагина Fluent bit](https://github.com/yandex-cloud/fluent-bit-plugin-yandex) либо в {{ yds-name }}.
 

@@ -1,14 +1,14 @@
 ---
-title: Справочник метрик сервиса {{ mspqr-full-name }} в {{ monitoring-full-name }}
-description: На этой странице приведен справочник метрик сервиса {{ mspqr-name }}, поставляемых в {{ monitoring-full-name }}.
+title: Справочник метрик сервиса {{ mspqr-full-name }} в {{ monium-full-name }}
+description: На этой странице приведен справочник метрик сервиса {{ mspqr-name }}, поставляемых в {{ monium-full-name }}.
 alternate:
   - href: ru/managed-spqr/metrics.md
     type: text/markdown
     title: Markdown version
 ---
 
-# Справочник метрик {{ monitoring-full-name }}
+# Справочник метрик {{ monium-full-name }}
 
-В этом разделе описаны метрики сервиса {{ mspqr-name }}, поставляемые в [{{ monitoring-name }}]({{ monitoring-doc-links }}).
+В этом разделе описаны метрики сервиса {{ mspqr-name }}, поставляемые в [{{ monium-name }}]({{ monitoring-doc-links }}).
 
 {% include [managed-spqr](../_includes/monitoring/metrics-ref/managed-spqr.md) %}

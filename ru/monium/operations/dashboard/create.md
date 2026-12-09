@@ -1,6 +1,6 @@
 ---
 title: Создание дашборда в {{ monium-name }}
-description: Для создания дашборда в {{ monium-name }} необходимо на главной странице платформы нажать на Создать дашборд. Добавьте виджет на дашборд. Нажмите Заголовок в блоке Добавить виджет, или нажмите Добавить в заголовке дашборда, а затем Заголовок. Введите текст в поле ввода. Выберите размер заголовка. Нажмите Добавить. Виджет с заголовком добавится на дашборд. Нажмите Сохранить в правом верхнем углу. Введите имя дашборда и нажмите Сохранить.
+description: Как создать и настроить дашборд в {{ monium-name }}, добавить лейблы, найти дашборд и создать его снапшот или скриншот.
 alternate:
   - href: ru/monium/operations/dashboard/create.md
     type: text/markdown
@@ -12,8 +12,6 @@ alternate:
 [Дашборды](../../concepts/visualization/dashboard.md) — это визуальные панели, которые позволяют быстро оценить состояние и производительность ваших облачных ресурсов. Вы можете воспользоваться готовыми дашбордами, которые предоставляют многие сервисы, или создать свой собственный. 
 
 Если у вас уже есть дашборд в {{ grafana-name }}, [импортируйте его конфигурацию](grafana-import.md) в {{ monium-name }}.
-
-Для более удобной работы с дашбордами используйте [лейблы](#labels). Они помогают фильтровать дашборды и быстрее находить нужные данные.
 
 ## Создание дашборда {#create}
 
@@ -57,16 +55,20 @@ alternate:
 
 ## Настройка лейблов на дашборде {#labels}
 
+Лейбл — характеристика дашборда в формате `ключ=значение`, например `team=backend`. По лейблам можно искать и фильтровать дашборды.
+
+Лейблы отличаются от [меток](../../concepts/data-model.md#label), которые описывают метрики, логи и трейсы и используются в запросах для поиска данных.
+
+Чтобы добавить лейблы на дашборд:
+
 {% list tabs group=instructions %}
 
 - Интерфейс {{ monium-name }} {#console}
-
-  Для настройки лейблов на дашборде выполните следующее:
   
   1. Перейдите в раздел ![alt](../../../_assets/console-icons/layout-cells-large.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.dashboards.title }}**.
   1. Выберите нужный дашборд.
   1. Справа вверху нажмите ![image](../../../_assets/console-icons/gear.svg) **{{ ui-key.yacloud_monitoring.header.action.settings }}** и выберите **{{ ui-key.yacloud_monitoring.dashboard.settings.tab.general }}**.
-  1. В открывшемся окне в блоке **{{ ui-key.yacloud_monitoring.dashboard.settings.general.labels.title }}** введите значения лейблов в формате `ключ=значение`.
+  1. В блоке **{{ ui-key.yacloud_monitoring.dashboard.settings.general.labels.title }}** введите значения в формате `ключ=значение`.
   1. Нажмите **{{ ui-key.yacloud_monitoring.navigation.dialogs.button_save }}**.
   1. Справа вверху нажмите ![image](../../../_assets/console-icons/floppy-disk.svg) **{{ ui-key.yacloud_monitoring.dashboard.dash.save }}**.
 
@@ -118,19 +120,38 @@ alternate:
 
 ## Поиск дашбордов {#search}
 
-Искать дашборды в списке можно по основным параметрам дашборда: **ID** (идентификатор), **Заголовок**, **Имя**, **Описание**, **Лейблы**.
-
-Для поиска дашбордов выполните следующее:
-
 {% list tabs group=instructions %}
 
 - Интерфейс {{ monium-name }} {#console}
 
   1. Перейдите в раздел ![alt](../../../_assets/console-icons/layout-cells-large.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.dashboards.title }}**.
-  1. В поле **{{ ui-key.yacloud_monitoring.component.entities-list.common-filter-placeholder }}** введите ключ или значение лейбла, заголовок, имя или описание.
+  1. В поле **{{ ui-key.yacloud_monitoring.component.entities-list.common-filter-placeholder }}** начните вводить один из параметров поиска:
+     * ID (идентификатор);
+     * заголовок;
+     * имя или описание дашборда;
+     * ключ или значение лейбла.
 
 {% endlist %}
 
+## Создание снапшота и скриншота дашборда {#create-snapshot}
+
+{% list tabs group=instructions %}
+
+- Интерфейс {{ monium-name }} {#console}
+
+  1. В разделе ![alt](../../../_assets/console-icons/layout-cells-large.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.dashboards.title }}** откройте нужный дашборд.
+  1. Задайте временной интервал и, если нужно, значения параметров.
+  1. Справа вверху рядом с кнопкой ![image](../../../_assets/console-icons/arrow-shape-turn-up-right.svg) **Поделиться** нажмите ![image](../../../_assets/console-icons/chevron-down.svg) и выберите:
+
+     * В разделе **Поделиться снапшотом** → **Короткая ссылка** или **Код для вставки в Трекер**. Ссылка или код сохранится в буфере обмена.
+     * В разделе **Поделиться скриншотом** → **Получить ссылку** или **Копировать в буфер обмена**.
+
+{% endlist %}
+
+Чтобы вернуться из снапшота к исходному дашборду с актуальными данными, нажмите **Перейти к актуальному дашборду**. Подробнее в разделе [{#T}](../../concepts/visualization/snapshots.md).
+
 #### Что дальше {#what-is-next}
-- [{#T}](add-widget.md)
+
 - [Концепции дашбордов](../../concepts/visualization/dashboard.md)
+- [Концепции виджетов](../../concepts/visualization/widget.md)
+- [{#T}](add-widget.md)

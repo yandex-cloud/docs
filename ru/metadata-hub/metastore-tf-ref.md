@@ -19,7 +19,7 @@ alternate:
 |--------------------------------------------------------------------------------|---------------------------------------------------------|
 | [yandex_metastore_cluster]({{ tf-provider-resources-link }}/metastore_cluster) | [Кластер {{ metastore-name }}](./concepts/metastore.md) |
 | [yandex_metastore_cluster_change_freeze]({{ tf-provider-resources-link }}/metastore_cluster_change_freeze) | [Мораторий на обслуживание](./concepts/metastore-maintenance.md#freeze-maintenances) |
-| [yandex_metastore_cluster_iam_binding]({{ tf-provider-resources-link }}/metastore_cluster_iam_binding) | [Настройка](../iam/concepts/access-control/index.md#access-bindings) прав доступа к кластеру |
+| [yandex_metastore_cluster_iam_binding]({{ tf-provider-resources-link }}/metastore_cluster_iam_binding) | [Настройка](./operations/metastore/cluster-access.md) прав доступа к кластеру |
 
 ## Источники данных {#data-sources}
 

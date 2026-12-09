@@ -246,7 +246,7 @@ alternate:
 
 {% include notitle [metastore-quotas](../_includes/metadata-hub/metastore-quotas.md) %}
 
-## {{ monitoring-full-name }} {#monitoring}
+## {{ monium-full-name }} {#monitoring}
 
 Сервис — `monitoring`, тип ресурса — `resource-manager.cloud`.
 

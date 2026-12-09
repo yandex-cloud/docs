@@ -2,11 +2,11 @@
 
 # Поставка метрик HAProxy и других сторонних приложений
 
-Unified Agent поддерживает сбор метрик в формате Prometheus и конвертацию метрик в формат Monium Metrics. При помощи Unified Agent вы сможете собирать метрики любых приложений, которые предоставляют метрики в формате Prometheus.
+Yandex Unified Agent поддерживает сбор метрик в формате Prometheus и конвертацию метрик в формат Yandex Monium. При помощи Unified Agent вы сможете собирать метрики любых приложений, которые предоставляют метрики в формате Prometheus.
 
-Для поставки в Monium Metrics метрик сторонних приложений используется [вход metrics_pull](../../concepts/data-collection/unified-agent/inputs.md#metrics_pull_input), который периодически опрашивает напрямую стороннее приложение (если оно поддерживает метрики в формате Prometheus) или специальное приложение-экспортер, реализующее интеграцию с Prometheus.
+Для поставки в Yandex Monium метрик сторонних приложений используется [вход metrics_pull](../../concepts/data-collection/unified-agent/inputs.md#metrics_pull_input), который периодически опрашивает напрямую стороннее приложение (если оно поддерживает метрики в формате Prometheus) или специальное приложение-экспортер, реализующее интеграцию с Prometheus.
 
-Для примера рассмотрим поставку в Monium Metrics метрик [HAProxy](https://www.haproxy.org).
+Для примера рассмотрим поставку в Yandex Monium метрик [HAProxy](https://www.haproxy.org).
 
 ## Пример поставки метрик HAProxy {#example}
 
@@ -57,13 +57,13 @@ Unified Agent поддерживает сбор метрик в формате P
       haproxy_process_pool_failures_total 0
       ```
 
-1. Настройте сервисный аккаунт, от имени которого будут записываться метрики в Monium Metrics.
+1. Настройте сервисный аккаунт, от имени которого будут записываться метрики в Yandex Monium.
 
    1. [Создайте сервисный аккаунт](../../../iam/operations/sa/create.md) в каталоге, куда будут записываться метрики и [назначьте ему роль](../../../iam/operations/sa/assign-role-for-sa.md) `monitoring.editor`.
 
    1. [Привяжите сервисный аккаунт](../../../compute/operations/vm-connect/auth-inside-vm.md#link-sa-with-instance) к виртуальной машине, на которой установлен Unified Agent.
 
-1. Установите и настройте Unified Agent:
+1. Установите и настройте Yandex Unified Agent:
 
    1. Создайте в домашнем каталоге файл `config.yml`:
 
@@ -136,12 +136,12 @@ Unified Agent поддерживает сбор метрик в формате P
       cr.yandex/yc/unified-agent
       ```
 
-       Другие способы установки агента описаны в разделе [Установка и обновление Unified Agent](../../concepts/data-collection/unified-agent/installation.md).
+       Другие способы установки агента описаны в разделе [Установка и обновление Yandex Unified Agent](../../concepts/data-collection/unified-agent/installation.md).
 
 
-1. Убедитесь, что метрики поступают в Monium Metrics:
+1. Убедитесь, что метрики поступают в Yandex Monium:
 
-    1. На [главной странице](https://monium.yandex.cloud) сервиса Monium Metrics перейдите в раздел **Метрики**.
+    1. На [главной странице](https://monium.yandex.cloud) сервиса Yandex Monium перейдите в раздел **Метрики**.
 
     1. В строке запроса выберите:
       - каталог, в который собираются метрики;

@@ -100,7 +100,10 @@ derived from the host class; when disabled, a single thread is used.
 
 - `set_max_listpack_value`: Controls max value size in set before conversion from memory-efficient listpack to CPU-efficient hash table.
 
-- `zset_max_listpack_value`: Controls max value size in zset before conversion from memory-efficient listpack to CPU-efficient hash table and skiplist. ||
+- `zset_max_listpack_value`: Controls max value size in zset before conversion from memory-efficient listpack to CPU-efficient hash table and skiplist.
+
+- `prefer_forkless`: Prefer forkless RDB saves and full replication syncs when eligible (Valkey 9.2+).
+Disabled by default. Enabling reserves four additional bytes per key. Changing this setting requires a restart. ||
 |#
 
 #### Global Flags

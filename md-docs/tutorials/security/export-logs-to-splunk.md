@@ -175,7 +175,7 @@
       ```
       yc kms symmetric-key add-access-binding \
       --role kms.keys.encrypterDecrypter \
-      --id <идентификатор_KMS-ключа> \
+      --id <идентификатор_KMS_ключа> \
       --service-account-id <идентификатор_сервисного_аккаунта>
       ```
   

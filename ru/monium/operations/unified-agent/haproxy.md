@@ -6,11 +6,11 @@ alternate:
 ---
 # Поставка метрик HAProxy и других сторонних приложений
 
-{{ unified-agent-full-name }} поддерживает сбор метрик в формате {{ prometheus-name }} и конвертацию метрик в формат {{ monitoring-full-name }}. При помощи {{ unified-agent-short-name }} вы сможете собирать метрики любых приложений, которые предоставляют метрики в формате {{ prometheus-name }}.
+{{ unified-agent-full-name }} поддерживает сбор метрик в формате {{ prometheus-name }} и конвертацию метрик в формат {{ monium-full-name }}. При помощи {{ unified-agent-short-name }} вы сможете собирать метрики любых приложений, которые предоставляют метрики в формате {{ prometheus-name }}.
 
-Для поставки в {{ monitoring-full-name }} метрик сторонних приложений используется [вход metrics_pull](../../concepts/data-collection/unified-agent/inputs.md#metrics_pull_input), который периодически опрашивает напрямую стороннее приложение (если оно поддерживает метрики в формате {{ prometheus-name }}) или специальное приложение-экспортер, реализующее интеграцию с {{ prometheus-name }}.
+Для поставки в {{ monium-full-name }} метрик сторонних приложений используется [вход metrics_pull](../../concepts/data-collection/unified-agent/inputs.md#metrics_pull_input), который периодически опрашивает напрямую стороннее приложение (если оно поддерживает метрики в формате {{ prometheus-name }}) или специальное приложение-экспортер, реализующее интеграцию с {{ prometheus-name }}.
 
-Для примера рассмотрим поставку в {{ monitoring-full-name }} метрик [HAProxy](https://www.haproxy.org).
+Для примера рассмотрим поставку в {{ monium-full-name }} метрик [HAProxy](https://www.haproxy.org).
 
 ## Пример поставки метрик HAProxy {#example}
 
@@ -61,7 +61,7 @@ alternate:
       haproxy_process_pool_failures_total 0
       ```
 
-1. Настройте сервисный аккаунт, от имени которого будут записываться метрики в {{ monitoring-full-name }}.
+1. Настройте сервисный аккаунт, от имени которого будут записываться метрики в {{ monium-full-name }}.
 
    1. [Создайте сервисный аккаунт](../../../iam/operations/sa/create.md) в каталоге, куда будут записываться метрики и [назначьте ему роль](../../../iam/operations/sa/assign-role-for-sa.md) `{{ roles-monitoring-editor }}`.
 
@@ -143,9 +143,9 @@ alternate:
        Другие способы установки агента описаны в разделе [{#T}](../../concepts/data-collection/unified-agent/installation.md).
 
 
-1. Убедитесь, что метрики поступают в {{ monitoring-full-name }}:
+1. Убедитесь, что метрики поступают в {{ monium-full-name }}:
 
-    1. На [главной странице]({{ link-monitoring }}) сервиса {{ monitoring-full-name }} перейдите в раздел **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.explorer.title }}**.
+    1. На [главной странице]({{ link-monium }}) сервиса {{ monium-full-name }} перейдите в раздел **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.explorer.title }}**.
 
     1. В строке запроса выберите:
       - каталог, в который собираются метрики;

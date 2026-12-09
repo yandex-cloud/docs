@@ -22,7 +22,7 @@
       {% include [name-format](../../_includes/name-format.md) %}
 
    * `description` — описание ключа.
-   * `default_algorithm` — алгоритм шифрования. Возможные значения: `AES-128`, `AES-192` или `AES-256`.
+   * `default_algorithm` — алгоритм шифрования. Возможные значения: `AES_128`, `AES_192`, `AES_256`, `AES_256_HSM` или `GOST_R_3412_2015_K`.
    * `rotation_period` — период [ротации](../../kms/concepts/version.md#rotate-key) (частота смены версии ключа по умолчанию). Чтобы создать ключ без автоматической ротации, не указывайте параметр `rotation_period`.
    * `deletion_protection` — защита от удаления ключа. Чтобы создать ключ без защиты от удаления, не указывайте параметр `deletion_protection`.
    * `lifecycle.prevent_destroy` — защита от удаления ключа при выполнении команд {{ TF }}. Чтобы создать ключ без такой защиты, не указывайте блок `lifecycle`.
@@ -33,7 +33,7 @@
 
    {% endnote %}
 
-   Более подробную информацию о параметрах ресурсов в {{ TF }} смотрите в [документации провайдера]({{ tf-provider-resources-link }}/kms_symmetric_key).
+   Более подробная информация о параметрах ресурса `yandex_kms_symmetric_key` в [документации провайдера]({{ tf-provider-resources-link }}/kms_symmetric_key).
 
 1. Проверьте конфигурацию командой:
 

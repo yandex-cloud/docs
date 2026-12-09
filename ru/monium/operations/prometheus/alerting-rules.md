@@ -127,7 +127,7 @@ groups:
 
 После создания правил алертинга они будут вычисляться и создавать метрики `ALERTS` и `ALERTS_FOR_STATE`. Для отправки уведомлений настройте Alert Manager.
 
-Следить за статусами алертов можно на отдельной вкладке **{{ prometheus-name }}** → **{{ ui-key.yacloud_monitoring.prometheus.managing-rule.tabs.alerts }}** в [консоли управления]({{ link-monitoring }}).
+Следить за статусами алертов можно на отдельной вкладке **{{ prometheus-name }}** → **{{ ui-key.yacloud_monitoring.prometheus.managing-rule.tabs.alerts }}** в [консоли управления]({{ link-monium }}).
 
 Действия с файлами и вычисление правил описаны в разделе [{#T}](./recording-rules.md).
 
@@ -137,7 +137,7 @@ groups:
 
 ### Особенности настройки каналов уведомлений {#rule-processing}
 
-* Каналы уведомлений из файла конфигурации сопоставляются с [каналами уведомлений](../../concepts/alerting/notification-channel.md) в {{ monitoring-full-name }}, которые заданы в каталоге воркспейса.
+* Каналы уведомлений из файла конфигурации сопоставляются с [каналами уведомлений](../../concepts/alerting/notification-channel.md) в {{ monium-full-name }}, которые заданы в каталоге воркспейса.
 * Сейчас поддерживается отправка в каналы [Email](https://prometheus.io/docs/alerting/latest/configuration/#email_config), [Telegram](https://prometheus.io/docs/alerting/latest/configuration/#telegram_config), SMS и Push. Остальные каналы будут проигнорированы без уведомлений об ошибках.
 * Канал выбирается согласно [правилам маршрутизации](https://prometheus.io/docs/alerting/latest/configuration/#route) в конфигурации Alert Manager, в секции `routes`. В правилах маршрутизации каналы сопоставляются меткам, заданным в правилах алертинга в секции `labels`. Например `severity: critical`.
 

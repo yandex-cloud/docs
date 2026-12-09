@@ -16,7 +16,7 @@ alternate:
 | Amazon Aurora PostgreSQL Limitless Database | [{{ mspqr-full-name }}](../../managed-spqr/) |
 | Amazon CloudFront | [{{ cdn-full-name }}](../../cdn/) |
 | Amazon CloudSearch | [{{ search-api-full-name }}]({{ link-docs-ai }}search-api/concepts/index) |
-| Amazon CloudWatch | [{{ monitoring-full-name }}](../../monium/) |
+| Amazon CloudWatch | [{{ monium-full-name }}](../../monium/) |
 | Amazon CloudWatch + AWS CloudTrail | [{{ monium-full-name }}](../../monium/) |
 | Amazon CloudWatch Logs | [{{ cloud-logging-full-name }}](../../logging/migration-to-monium.md) |
 | Amazon CodeArtifact | [{{ cloud-registry-full-name }}](../../cloud-registry/) |

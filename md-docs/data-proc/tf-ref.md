@@ -16,7 +16,7 @@ Terraform распространяется под лицензией [Business S
 | **Ресурс Terraform** | **Ресурс Yandex Cloud** |
 | --- | --- |
 | [yandex_dataproc_cluster](../terraform/resources/dataproc_cluster.md) | [Кластер Yandex Data Processing](concepts/index.md#resources) |
-| [yandex_dataproc_cluster_iam_binding](../terraform/resources/dataproc_cluster_iam_binding.md) | [Настройка](../iam/concepts/access-control/index.md#access-bindings) прав доступа к кластеру |
+| [yandex_dataproc_cluster_iam_binding](../terraform/resources/dataproc_cluster_iam_binding.md) | [Настройка](operations/cluster-access.md) прав доступа к кластеру |
 
 ## Источники данных {#data-sources}
 

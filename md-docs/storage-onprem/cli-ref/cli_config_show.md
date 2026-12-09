@@ -11,7 +11,8 @@ cli config show [flags]
 ## Options
 
 ```
-  -h, --help   help for show
+  -h, --help         help for show
+      --out format   output format (json, text) (default text)
 ```
 
 ## Options inherited from parent commands

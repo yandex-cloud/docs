@@ -1572,7 +1572,7 @@ ZIP-архив через S3 бакет | 128 МБ
 `managed-metastore.clusters.count` | 5 ||
 |#
 
-## Yandex Monitoring {#monitoring}
+## Yandex Monium {#monitoring}
 
 Сервис — `monitoring`, тип ресурса — `resource-manager.cloud`.
 

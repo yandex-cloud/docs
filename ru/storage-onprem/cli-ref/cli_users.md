@@ -11,7 +11,8 @@ Manage users
 ## Options
 
 ```
-  -h, --help   help for users
+  -h, --help         help for users
+      --out format   output format (json, text) (default text)
 ```
 
 ## Options inherited from parent commands

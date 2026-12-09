@@ -1,26 +1,26 @@
 # Сбор метрик кластера «1С:Предприятие» на базе Linux
 
-В этом руководстве вы настроите сбор метрик кластера «1С:Предприятие» на базе Linux в формате {{ prometheus-name }} и их визуализацию в сервисе [{{ monitoring-full-name }}](../../monium/metrics/metric-explorer.md). Помимо визуализации, {{ monitoring-name }} позволяет настраивать алерты, гибридные дашборды с метриками различных сервисов {{ yandex-cloud }} и обладает большими возможностями по масштабированию.
+В этом руководстве вы настроите сбор метрик кластера «1С:Предприятие» на базе Linux в формате {{ prometheus-name }} и их визуализацию в сервисе [{{ monium-full-name }}](../../monium/metrics/metric-explorer.md). Помимо визуализации, {{ monium-name }} позволяет настраивать алерты, гибридные дашборды с метриками различных сервисов {{ yandex-cloud }} и обладает большими возможностями по масштабированию.
 
-Метрики кластера будут собираться с помощью свободно распространяемой утилиты [{{ prometheus-name }} 1C Exporter](https://github.com/LazarenkoA/prometheus_1C_exporter), передаваться в [{{ unified-agent-full-name }}](../../monium/concepts/data-collection/unified-agent/index.md) и затем в {{ monitoring-name }}.
+Метрики кластера будут собираться с помощью свободно распространяемой утилиты [{{ prometheus-name }} 1C Exporter](https://github.com/LazarenkoA/prometheus_1C_exporter), передаваться в [{{ unified-agent-full-name }}](../../monium/concepts/data-collection/unified-agent/index.md) и затем в {{ monium-name }}.
 
 ![metrics-1c](../../_assets/monitoring/best-practices/metrics-1c.svg)
 
 Руководство предполагает, что у вас уже развернут кластер «1С:Предприятие» на виртуальной машине в сервисе [{{ compute-full-name }}](../../compute/quickstart/index.md). Пример развертывания смотрите в руководстве [{#T}](../../tutorials/infrastructure-management/1c-postgresql-linux.md).
 
-Чтобы начать работать с метриками в {{ monitoring-full-name }}:
+Чтобы начать работать с метриками в {{ monium-full-name }}:
 
 1. [Установите и настройте {{ prometheus-name }} 1C Exporter](#configure-exporter)
 1. [Установите и настройте {{ unified-agent-short-name }}](#configure-ua)
 1. [Создайте сервисный аккаунт и привяжите его к ВМ](#sa-create)
-1. [Проверьте, что метрики передаются в {{ monitoring-name }}](#check-metrics)
+1. [Проверьте, что метрики передаются в {{ monium-name }}](#check-metrics)
 1. [Создайте дашборд для наблюдения за метриками](#dashboard-create)
 
 Если созданные ресурсы больше не нужны, [удалите их](#clear-out).
 
 ## Необходимые платные ресурсы {#paid-resources}
 
-Плата за передачу метрик в {{ monitoring-name }} ([тарифы {{ monitoring-name }}](../../monium/pricing.md)).
+Плата за передачу метрик в {{ monium-name }} ([тарифы {{ monium-name }}](../../monium/pricing.md)).
 
 ## Установите и настройте {{ prometheus-name }} 1C Exporter {#configure-exporter}
 
@@ -161,12 +161,12 @@
    sudo systemctl status exporter_1C.service
    ```
 
-После запуска экспортера метрики доступны по адресу `curl http://localhost:9095/metrics`. Чтобы работать с метриками в {{ monitoring-full-name }}, нужно установить {{ unified-agent-short-name }} и настроить его на прием метрик по этому адресу и передачу метрик в {{ monitoring-name }}.
+После запуска экспортера метрики доступны по адресу `curl http://localhost:9095/metrics`. Чтобы работать с метриками в {{ monium-full-name }}, нужно установить {{ unified-agent-short-name }} и настроить его на прием метрик по этому адресу и передачу метрик в {{ monium-name }}.
 
 
 ## Создайте сервисный аккаунт и привяжите его к ВМ {#sa-create}
 
-Сервисный аккаунт нужен для передачи метрик из ВМ в {{ monitoring-name }}.
+Сервисный аккаунт нужен для передачи метрик из ВМ в {{ monium-name }}.
 
 1. [Создайте](../../iam/operations/sa/create.md) сервисный аккаунт `sa-1c-monitoring` в каталоге, куда будут записываться метрики.
 1. [Назначьте](../../iam/operations/roles/grant.md) сервисному аккаунту [роль](../../iam/roles-reference.md#monitoring-editor) `monitoring.editor`.
@@ -288,7 +288,7 @@
 
    В конфигурации для меток с эндпоинта `/metrics` задан префикс `app1c_`. Префикс может быть произвольным.
 
-   В {{ monitoring-full-name }} есть ограничения на метки и их значения:
+   В {{ monium-full-name }} есть ограничения на метки и их значения:
 
     * имя метки не может быть пустым;
     * имя метки и значение метрики могут содержать только латинские буквы;
@@ -320,13 +320,13 @@
    sudo systemctl status unified-agent.service
    ```
 
-## Проверьте, что метрики передаются в {{ monitoring-name }} {#check-metrics}
+## Проверьте, что метрики передаются в {{ monium-name }} {#check-metrics}
 
 {% list tabs group=instructions %}
 
 - Консоль управления {#console}
 
-    1. На [главной странице]({{ link-monitoring }}) сервиса {{ monitoring-name }} на панели слева выберите **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.explorer.title }}**.
+    1. На [главной странице]({{ link-monium }}) сервиса {{ monium-name }} на панели слева выберите **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.explorer.title }}**.
     1. В строке запроса выберите:
        * Каталог, в который собираются метрики.
        * Значение метки `service` — `custom`.
@@ -345,7 +345,7 @@
 
 - Консоль управления {#console}
 
-    1. На [главной странице]({{ link-monitoring }}) сервиса {{ monitoring-name }} нажмите **{{ ui-key.yacloud_monitoring.homepage.button_dashboards-action }}**.
+    1. На [главной странице]({{ link-monium }}) сервиса {{ monium-name }} нажмите **{{ ui-key.yacloud_monitoring.homepage.button_dashboards-action }}**.
     1. Справа вверху нажмите ![image](../../_assets/console-icons/plus.svg) и выберите ![image](../../_assets/console-icons/chart-column.svg) **{{ ui-key.yacloud_monitoring.dashboard.widget-placeholder.add-graph }}**.
     1. Переключите строку запроса в [текстовый режим](../../monium/concepts/visualization/query-string.md#query-text). Для этого справа от строки нажмите ![raw](../../_assets/console-icons/code.svg). В текстовом режиме удобно добавлять уже готовые запросы.
     1. Укажите запрос для доступной производительности хоста:

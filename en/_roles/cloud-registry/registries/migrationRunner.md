@@ -1,0 +1,2 @@
+
+The `cloud-registry.registries.migrationRunner` role enables running [migration](../../../container-registry/tutorials/container-registry-migration.md) jobs from {{ container-registry-name }} to {{ cloud-registry-name }}, as well as viewing info on the status of such jobs.

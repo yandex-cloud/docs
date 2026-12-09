@@ -1,8 +1,8 @@
 [Документация Yandex Cloud](../index.md) > [Yandex Managed Service for Sharded PostgreSQL](index.md) > Справочник метрик
 
-# Справочник метрик Yandex Monitoring
+# Справочник метрик Yandex Monium
 
-В этом разделе описаны метрики сервиса Managed Service for Sharded PostgreSQL, поставляемые в [Monitoring](../monium/overview.md).
+В этом разделе описаны метрики сервиса Managed Service for Sharded PostgreSQL, поставляемые в [Monium](../monium/overview.md).
 
 Имя метрики пишется в метку `name`.
 

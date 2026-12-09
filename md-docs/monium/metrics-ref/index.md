@@ -41,13 +41,13 @@
 * [Yandex Managed Service for YDB](ydb-ref.md)
 * [Yandex Managed Service for YTsaurus](managed-ytsaurus-ref.md)
 * [Yandex Message Queue](message-queue-ref.md)
-* [Monium Metrics](monitoring-ref.md)
+* [Yandex Monium](monitoring-ref.md)
 * [Yandex Network Load Balancer](network-load-balancer-ref.md)
 * [Yandex Object Storage](storage-ref.md)
 * [Yandex Serverless Containers](serverless-containers-ref.md)
 * [Yandex SmartCaptcha](captcha-ref.md)
 * [Yandex Smart Web Security](smartwebsecurity-ref.md)
 * [Yandex Virtual Private Cloud](vpc-ref.md)
-* [Unified Agent](unifiedagent-ref.md)
+* [Yandex Unified Agent](unifiedagent-ref.md)
 
 _ClickHouse® является зарегистрированным товарным знаком [ClickHouse, Inc](https://clickhouse.com)._

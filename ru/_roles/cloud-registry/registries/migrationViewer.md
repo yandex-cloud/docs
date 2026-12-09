@@ -1,0 +1,2 @@
+
+Роль `cloud-registry.registries.migrationViewer` позволяет просматривать информацию о статусе заданий [миграции](../../../container-registry/tutorials/container-registry-migration.md) с {{ container-registry-name }} на {{ cloud-registry-name }}.

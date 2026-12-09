@@ -2464,6 +2464,8 @@
 
  - [list-operations](cli-ref/cloudrouter/cli-ref/v2/routing-instance/list-operations.md)
 
+ - [list-peerings](cli-ref/cloudrouter/cli-ref/v2/routing-instance/list-peerings.md)
+
  - [move](cli-ref/cloudrouter/cli-ref/v2/routing-instance/move.md)
 
  - [update](cli-ref/cloudrouter/cli-ref/v2/routing-instance/update.md)
@@ -11256,10 +11258,6 @@
 
  - [container-registry](cli-ref/serverless/cli-ref/v0/trigger/v1/create/container-registry.md)
 
- - [internet-of-things](cli-ref/serverless/cli-ref/v0/trigger/v1/create/internet-of-things.md)
-
- - [iot-broker](cli-ref/serverless/cli-ref/v0/trigger/v1/create/iot-broker.md)
-
  - [logging](cli-ref/serverless/cli-ref/v0/trigger/v1/create/logging.md)
 
  - [mail](cli-ref/serverless/cli-ref/v0/trigger/v1/create/mail.md)
@@ -11294,10 +11292,6 @@
 
  - [container-registry](cli-ref/serverless/cli-ref/v0/trigger/v1/update/container-registry.md)
 
- - [internet-of-things](cli-ref/serverless/cli-ref/v0/trigger/v1/update/internet-of-things.md)
-
- - [iot-broker](cli-ref/serverless/cli-ref/v0/trigger/v1/update/iot-broker.md)
-
  - [logging](cli-ref/serverless/cli-ref/v0/trigger/v1/update/logging.md)
 
  - [mail](cli-ref/serverless/cli-ref/v0/trigger/v1/update/mail.md)
@@ -11323,10 +11317,6 @@
  - [billing-budget](cli-ref/serverless/cli-ref/v0/trigger/v2/create/billing-budget.md)
 
  - [container-registry](cli-ref/serverless/cli-ref/v0/trigger/v2/create/container-registry.md)
-
- - [internet-of-things](cli-ref/serverless/cli-ref/v0/trigger/v2/create/internet-of-things.md)
-
- - [iot-broker](cli-ref/serverless/cli-ref/v0/trigger/v2/create/iot-broker.md)
 
  - [logging](cli-ref/serverless/cli-ref/v0/trigger/v2/create/logging.md)
 
@@ -11376,10 +11366,6 @@
 
  - [container-registry](cli-ref/serverless/cli-ref/v0/trigger/v2/update/container-registry.md)
 
- - [internet-of-things](cli-ref/serverless/cli-ref/v0/trigger/v2/update/internet-of-things.md)
-
- - [iot-broker](cli-ref/serverless/cli-ref/v0/trigger/v2/update/iot-broker.md)
-
  - [logging](cli-ref/serverless/cli-ref/v0/trigger/v2/update/logging.md)
 
  - [mail](cli-ref/serverless/cli-ref/v0/trigger/v2/update/mail.md)
@@ -11414,10 +11400,6 @@
 
  - [container-registry](cli-ref/serverless/cli-ref/v0/trigger/create/container-registry.md)
 
- - [internet-of-things](cli-ref/serverless/cli-ref/v0/trigger/create/internet-of-things.md)
-
- - [iot-broker](cli-ref/serverless/cli-ref/v0/trigger/create/iot-broker.md)
-
  - [logging](cli-ref/serverless/cli-ref/v0/trigger/create/logging.md)
 
  - [mail](cli-ref/serverless/cli-ref/v0/trigger/create/mail.md)
@@ -11451,10 +11433,6 @@
  - [billing-budget](cli-ref/serverless/cli-ref/v0/trigger/update/billing-budget.md)
 
  - [container-registry](cli-ref/serverless/cli-ref/v0/trigger/update/container-registry.md)
-
- - [internet-of-things](cli-ref/serverless/cli-ref/v0/trigger/update/internet-of-things.md)
-
- - [iot-broker](cli-ref/serverless/cli-ref/v0/trigger/update/iot-broker.md)
 
  - [logging](cli-ref/serverless/cli-ref/v0/trigger/update/logging.md)
 
@@ -11830,10 +11808,6 @@
 
  - [container-registry](cli-ref/serverless/cli-ref/trigger/v1/create/container-registry.md)
 
- - [internet-of-things](cli-ref/serverless/cli-ref/trigger/v1/create/internet-of-things.md)
-
- - [iot-broker](cli-ref/serverless/cli-ref/trigger/v1/create/iot-broker.md)
-
  - [logging](cli-ref/serverless/cli-ref/trigger/v1/create/logging.md)
 
  - [mail](cli-ref/serverless/cli-ref/trigger/v1/create/mail.md)
@@ -11868,10 +11842,6 @@
 
  - [container-registry](cli-ref/serverless/cli-ref/trigger/v1/update/container-registry.md)
 
- - [internet-of-things](cli-ref/serverless/cli-ref/trigger/v1/update/internet-of-things.md)
-
- - [iot-broker](cli-ref/serverless/cli-ref/trigger/v1/update/iot-broker.md)
-
  - [logging](cli-ref/serverless/cli-ref/trigger/v1/update/logging.md)
 
  - [mail](cli-ref/serverless/cli-ref/trigger/v1/update/mail.md)
@@ -11897,10 +11867,6 @@
  - [billing-budget](cli-ref/serverless/cli-ref/trigger/v2/create/billing-budget.md)
 
  - [container-registry](cli-ref/serverless/cli-ref/trigger/v2/create/container-registry.md)
-
- - [internet-of-things](cli-ref/serverless/cli-ref/trigger/v2/create/internet-of-things.md)
-
- - [iot-broker](cli-ref/serverless/cli-ref/trigger/v2/create/iot-broker.md)
 
  - [logging](cli-ref/serverless/cli-ref/trigger/v2/create/logging.md)
 
@@ -11950,10 +11916,6 @@
 
  - [container-registry](cli-ref/serverless/cli-ref/trigger/v2/update/container-registry.md)
 
- - [internet-of-things](cli-ref/serverless/cli-ref/trigger/v2/update/internet-of-things.md)
-
- - [iot-broker](cli-ref/serverless/cli-ref/trigger/v2/update/iot-broker.md)
-
  - [logging](cli-ref/serverless/cli-ref/trigger/v2/update/logging.md)
 
  - [mail](cli-ref/serverless/cli-ref/trigger/v2/update/mail.md)
@@ -11988,10 +11950,6 @@
 
  - [container-registry](cli-ref/serverless/cli-ref/trigger/create/container-registry.md)
 
- - [internet-of-things](cli-ref/serverless/cli-ref/trigger/create/internet-of-things.md)
-
- - [iot-broker](cli-ref/serverless/cli-ref/trigger/create/iot-broker.md)
-
  - [logging](cli-ref/serverless/cli-ref/trigger/create/logging.md)
 
  - [mail](cli-ref/serverless/cli-ref/trigger/create/mail.md)
@@ -12025,10 +11983,6 @@
  - [billing-budget](cli-ref/serverless/cli-ref/trigger/update/billing-budget.md)
 
  - [container-registry](cli-ref/serverless/cli-ref/trigger/update/container-registry.md)
-
- - [internet-of-things](cli-ref/serverless/cli-ref/trigger/update/internet-of-things.md)
-
- - [iot-broker](cli-ref/serverless/cli-ref/trigger/update/iot-broker.md)
 
  - [logging](cli-ref/serverless/cli-ref/trigger/update/logging.md)
 

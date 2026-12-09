@@ -234,6 +234,8 @@ items:
                 href: cli-ref/v2/routing-instance/list.md
               - name: list-operations
                 href: cli-ref/v2/routing-instance/list-operations.md
+              - name: list-peerings
+                href: cli-ref/v2/routing-instance/list-peerings.md
               - name: move
                 href: cli-ref/v2/routing-instance/move.md
               - name: update

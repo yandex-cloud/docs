@@ -153,7 +153,7 @@ vNUMA позволяет сообщить гостевой ОС в ВМ вирт
 || _VMware Tools_ — набор драйверов синтетических устройств и служб для гостевых операционных систем. Компоненты интеграции посредством опроса служб VMware Tools со стороны хоста ESXi позволяют получать данные о гостевой ОС: hostname, IP-адреса сетевых адаптеров, а также информацию о состоянии ОС. Также VMware Tools позволяют через _PowerCLI_ (модули PowerShell с поддержкой продуктов VMware) со стороны администратора виртуализации выполнять операции копирования файлов в ВМ и исполнять команды на стороне гостевой ОС с указанием пароля администратора без подключения к гостю через SSH/RDP. 
 | В Yandex Cloud компоненты интеграции являются опциональными. Централизованного пакета с IC нет. На текущий момент доступны следующие гостевые службы для взаимодействия с внешними сервисами облака:
 
-  * [Yandex Unified Agent](../../../monium/concepts/data-collection/unified-agent/index.md) — поставка метрик гостевой ОС в Yandex Monitoring.
+  * [Yandex Unified Agent](../../../monium/concepts/data-collection/unified-agent/index.md) — поставка метрик гостевой ОС в Yandex Monium.
   * [Агент для сброса пароля администратора ОС Windows](../../../compute/operations/vm-guest-agent/install.md).
   * [Yandex Cloud Backup Agent](../../../backup/operations/connect-vm-linux.md) — агент Cloud Backup, обеспечивающий консистентность резервной копии.
   * [OSLogin](../../../organization/concepts/os-login.md) — агент для доступа по SSH в контексте пользователя IAM. ||

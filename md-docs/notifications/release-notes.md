@@ -35,7 +35,7 @@
   
    Подробнее в разделе [Логи Cloud Logging](concepts/logging.md).
 
-* Добавлена возможность строить графики по метрикам уведомлений в Yandex Monitoring.
+* Добавлена возможность строить графики по метрикам уведомлений в Yandex Monium.
 
    Подробнее в разделе [Справочник метрик Cloud Notification Service](metrics.md).
 

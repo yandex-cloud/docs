@@ -68,6 +68,38 @@ alternate:
      | PUSH   | 10.1.2.11 |
      +--------+-----------+
      ```
+- {{ TF }} {#tf}
+
+  {% include [terraform-definition](../../../_tutorials/_tutorials_includes/terraform-definition.md) %}
+
+  {% include [terraform-install](../../../_includes/terraform-install.md) %}
+
+  1. Опишите в конфигурационном файле {{ TF }} настройки политики доступа к реестру:
+
+     ```hcl
+     resource "yandex_cloudregistry_registry_ip_permission" "my_ip_permission" {
+       registry_id = "<идентификатор_реестра>"
+       pull        = ["<IP-адрес>", "<IP-адрес>"]
+       push        = ["<IP-адрес>", "<IP-адрес>"]
+     }
+     ```
+
+     Где:
+     * `registry_id` — идентификатор реестра. Если в конфигурации уже есть ресурс [yandex_cloudregistry_registry]({{ tf-provider-resources-link }}/cloudregistry_registry), можно указать на него, например `yandex_cloudregistry_registry.my_registry.id`.
+     * `pull` — IP-адреса, с которых разрешено скачивание [артефактов](../../concepts/artifacts/index.md) из реестра. Необязательный параметр.
+     * `push` — IP-адреса, с которых разрешена загрузка артефактов в реестр. Необязательный параметр.
+
+     Более подробная информация о параметрах ресурса `yandex_cloudregistry_registry_ip_permission` в [документации провайдера]({{ tf-provider-resources-link }}/cloudregistry_registry_ip_permission).
+  1. Создайте ресурсы:
+
+     {% include [terraform-validate-plan-apply](../../../_tutorials/_tutorials_includes/terraform-validate-plan-apply.md) %}
+
+     Проверить появление ресурсов можно в [консоли управления]({{ link-console-main }}) или с помощью команды [CLI](../../../cli/):
+
+     ```bash
+     yc cloud-registry registry list-ip-permissions <имя_или_идентификатор_реестра>
+     ```
+
 - API {#api}
 
   Чтобы настроить политику доступа к реестру, воспользуйтесь методом REST API [updateIpPermissions](../../api-ref/Registry/updateIpPermissions.md) для ресурса [Registry](../../api-ref/Registry/index.md) или вызовом gRPC API [RegistryService/UpdateIpPermissions](../../api-ref/grpc/Registry/updateIpPermissions.md).

@@ -12,6 +12,8 @@ Monium платформа для сбора, хранения и анализа 
 
  - [Обзор](overview.md)
 
+ - [Настроить часовой пояс](operations/set-time-zone.md)
+
 ## Поставка данных
 
  - [Обзор](collector/index.md)
@@ -200,7 +202,7 @@ Monium платформа для сбора, хранения и анализа 
 
  - [Message Queue](metrics-ref/message-queue-ref.md)
 
- - [Monium Metrics](metrics-ref/monitoring-ref.md)
+ - [Monium](metrics-ref/monitoring-ref.md)
 
  - [Network Load Balancer](metrics-ref/network-load-balancer-ref.md)
 

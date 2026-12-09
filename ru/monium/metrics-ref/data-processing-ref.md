@@ -11,6 +11,6 @@ alternate:
 # Метрики {{ dataproc-full-name }}
 
 
-В этом разделе описаны метрики сервиса [{{ dataproc-name }}](../../data-proc/), поставляемые в {{ monitoring-name }}.
+В этом разделе описаны метрики сервиса [{{ dataproc-name }}](../../data-proc/), поставляемые в {{ monium-name }}.
 
 {% include [data-processing.md](../../_includes/monitoring/metrics-ref/data-processing.md) %}

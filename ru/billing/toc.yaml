@@ -62,6 +62,8 @@ items:
                 href: operations/charges-index.md
               - name: Посмотреть детализацию в консоли
                 href: operations/check-charges.md
+              - name: Анализировать детализацию с помощью AI-ассистента
+                href: operations/check-charges-ai.md
               - name: Посмотреть детализацию в {{ datalens-full-name }}
                 href: operations/dashboard.md
               - name: Экспортировать расширенную детализацию

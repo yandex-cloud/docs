@@ -1,5 +1,5 @@
 ---
-title: Как удалить виджет с дашборда в {{ monitoring-full-name }}
+title: Как удалить виджет с дашборда в {{ monium-full-name }}
 description: Следуя данной инструкции, вы сможете удалить виджет с дашборда.
 alternate:
   - href: ru/monium/operations/dashboard/delete-widget.md
@@ -11,7 +11,7 @@ alternate:
 
 Чтобы удалить виджет:
 
-1. Откройте [главную страницу сервиса]({{ link-monitoring }}).
+1. Откройте [главную страницу сервиса]({{ link-monium }}).
 1. В левой части окна выберите раздел **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.dashboards.title }}**.
 1. Напротив нужного дашборда нажмите ![image](../../../_assets/console-icons/ellipsis.svg) и выберите пункт **{{ ui-key.yacloud_monitoring.actions.common.edit }}**.
 1. В правом верхнем углу удаляемого виджета нажмите значок ![image](../../../_assets/console-icons/xmark.svg).

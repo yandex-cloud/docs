@@ -77,6 +77,9 @@ Start time for the daily backup in UTC timezone. Format: HH:MM:SS ||
 || `--backup-retain-period-days` | `int`
 
 Retention policy of automated backups. ||
+|| `--client-tls-mode` | `string`
+
+TLS mode for client connections to Odyssey. When omitted, empty or set to CLIENT_TLS_MODE_UNSPECIFIED, the mode is inherited from the source cluster. CLIENT_TLS_MODE_ALLOW requires TLS for connections to hosts with public access and allows connections with or without TLS to other hosts. CLIENT_TLS_MODE_REQUIRE requires TLS for all client connections. Values: 'client-tls-mode-allow', 'client-tls-mode-require' ||
 || `--labels` | `key=value[,key=value...]`
 
 A list of label KEY=VALUE pairs to add. For example, to add two labels named 'foo' and 'bar', both with the value 'baz', use '--labels foo=baz,bar=baz'. ||

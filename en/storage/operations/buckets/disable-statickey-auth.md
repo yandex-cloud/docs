@@ -19,7 +19,7 @@ Once disabled, access with static keys will be denied to all tools using this ac
 
 {% endnote %}
 
-The minimum required role to disable access with static keys is `storage.admin`. For more information, see the [role description](../../security/index.md#storage-admin).
+The minimum required role to disable access with static keys is `storage.admin`. For more information, see the [role](../../security/index.md#storage-admin) description.
 
 To disable bucket access with static keys, follow these steps:
 

@@ -3,7 +3,7 @@
 # Метрики Yandex Smart Web Security
 
 
-В этом разделе описаны метрики сервиса [Smart Web Security](../../smartwebsecurity/index.md), поставляемые в Monium Metrics сервисом [Yandex Application Load Balancer](../../application-load-balancer/index.md).
+В этом разделе описаны метрики сервиса [Smart Web Security](../../smartwebsecurity/index.md), поставляемые в Monium сервисом [Yandex Application Load Balancer](../../application-load-balancer/index.md).
 
 Имя метрики пишется в метку `name`.
 

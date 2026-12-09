@@ -70,6 +70,14 @@ In {{ cloud-registry-name }}, you can manage access using both service and primi
 
 {% include [cloud-registry-artifacts-scanner](../../_roles/cloud-registry/artifacts/scanner.md) %}
 
+#### cloud-registry.registries.migrationViewer {#cloud-registry-registries-migrationViewer}
+
+{% include [cloud-registry-registries-migrationViewer](../../_roles/cloud-registry/registries/migrationViewer.md) %}
+
+#### cloud-registry.registries.migrationRunner {#cloud-registry-registries-migrationRunner}
+
+{% include [cloud-registry-registries-migrationRunner](../../_roles/cloud-registry/registries/migrationRunner.md) %}
+
 ### Primitive roles {#primitive-roles}
 
 {% include [roles-primitive](../../_includes/roles-primitive.md) %}

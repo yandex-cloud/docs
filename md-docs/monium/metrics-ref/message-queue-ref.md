@@ -2,7 +2,7 @@
 
 # Метрики Yandex Message Queue
 
-В этом разделе описаны метрики сервиса [Message Queue](../../message-queue/index.md), поставляемые в Monium Metrics.
+В этом разделе описаны метрики сервиса [Message Queue](../../message-queue/index.md), поставляемые в Monium.
 
 Метрики сервиса Message Queue автоматически передаются в [Monium](../metrics/overview.md) в [проект каталога](*monium-folder-project), в котором находится очередь.
 

@@ -2,7 +2,7 @@
 
 # Метрики Yandex Object Storage
 
-В этом разделе описаны метрики сервиса [Object Storage](../../storage/index.md), поставляемые в Monium Metrics.
+В этом разделе описаны метрики сервиса [Object Storage](../../storage/index.md), поставляемые в Monium.
 
 Метрики сервиса Object Storage автоматически передаются в [Monium](../metrics/overview.md) в [проект каталога](*monium-folder-project), в котором находится бакет.
 

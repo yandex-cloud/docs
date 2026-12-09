@@ -10,6 +10,6 @@ alternate:
 
 # Метрики {{ metastore-full-name }}
 
-В этом разделе описаны метрики сервиса [{{ metastore-name }}](../../metadata-hub/concepts/metastore.md), поставляемые в {{ monitoring-name }}.
+В этом разделе описаны метрики сервиса [{{ metastore-name }}](../../metadata-hub/concepts/metastore.md), поставляемые в {{ monium-name }}.
 
 {% include [managed-metastore.md](../../_includes/monitoring/metrics-ref/managed-metastore.md) %}

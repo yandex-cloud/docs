@@ -794,42 +794,6 @@ items:
                     title: ''
                 title: ''
             title: ''
-          - name: IoT Core Broker
-            items:
-              - name: Data Sources
-                items:
-                  - name: iot_core_broker
-                    href: data-sources/iot_core_broker.md
-                    title: ''
-                title: ''
-              - name: Resources
-                items:
-                  - name: iot_core_broker
-                    href: resources/iot_core_broker.md
-                    title: ''
-                title: ''
-            title: ''
-          - name: IoT Core Devices
-            items:
-              - name: Data Sources
-                items:
-                  - name: iot_core_device
-                    href: data-sources/iot_core_device.md
-                    title: ''
-                  - name: iot_core_registry
-                    href: data-sources/iot_core_registry.md
-                    title: ''
-                title: ''
-              - name: Resources
-                items:
-                  - name: iot_core_device
-                    href: resources/iot_core_device.md
-                    title: ''
-                  - name: iot_core_registry
-                    href: resources/iot_core_registry.md
-                    title: ''
-                title: ''
-            title: ''
           - name: Key Management Service
             items:
               - name: Data Sources

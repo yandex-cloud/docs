@@ -140,9 +140,9 @@ blocks:
 * [{{ myt-full-name }}](../managed-ytsaurus/pricing.md)
 * [{{ message-queue-full-name }}](../message-queue/pricing.md)
 * [{{ metadata-hub-full-name }}](../metadata-hub/pricing.md)
-* [{{ monitoring-full-name }}](../monium/pricing.md)
+* [{{ monium-full-name }}](../monium/pricing.md)
     
-    * [{{ monitoring-short-name }} API](../monium/pricing.md#rules)
+    * [{{ monium-name }} API](../monium/pricing.md#rules)
     * [{{ prometheus-name }} Remote API](../monium/pricing.md#rules)
 
 * [{{ network-load-balancer-full-name }}](../network-load-balancer/pricing.md)

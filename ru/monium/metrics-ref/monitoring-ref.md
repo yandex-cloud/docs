@@ -1,6 +1,6 @@
 ---
-title: Метрики {{ monitoring-full-name }}
-description: Из статьи вы узнаете про метрики {{ monitoring-name }}.
+title: Метрики {{ monium-full-name }}
+description: Из статьи вы узнаете про метрики {{ monium-name }}.
 editable: false
 alternate:
   - href: ru/monium/metrics-ref/monitoring-ref.md
@@ -8,9 +8,9 @@ alternate:
     title: Markdown version
 ---
 
-# Метрики {{ monitoring-full-name }}
+# Метрики {{ monium-full-name }}
 
-В этом разделе описаны метрики сервиса {{ monitoring-name }}, поставляемые в него.
+В этом разделе описаны метрики сервиса {{ monium-name }}, поставляемые в него.
 
 {% include [monitoring.md](../../_includes/monitoring/metrics-ref/monitoring.md) %}
 

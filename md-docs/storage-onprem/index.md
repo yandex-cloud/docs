@@ -226,6 +226,8 @@ HTTP API продукта совместим с API AWS S3, то есть для
 
  - [usage](cli-ref/cli_license_usage.md)
 
+ - [usage-exports](cli-ref/cli_license_usage-exports.md)
+
 #### login
 
  - [Overview](cli-ref/cli_login.md)
@@ -267,6 +269,40 @@ HTTP API продукта совместим с API AWS S3, то есть для
  - [upload-private](cli-ref/cli_ops_certs_upload-private.md)
 
  - [upload-s3](cli-ref/cli_ops_certs_upload-s3.md)
+
+##### hardware
+
+ - [Overview](cli-ref/cli_ops_hardware.md)
+
+###### disks
+
+ - [Overview](cli-ref/cli_ops_hardware_disks.md)
+
+ - [disable](cli-ref/cli_ops_hardware_disks_disable.md)
+
+ - [enable](cli-ref/cli_ops_hardware_disks_enable.md)
+
+ - [get](cli-ref/cli_ops_hardware_disks_get.md)
+
+ - [list](cli-ref/cli_ops_hardware_disks_list.md)
+
+ - [locate](cli-ref/cli_ops_hardware_disks_locate.md)
+
+###### operations
+
+ - [Overview](cli-ref/cli_ops_hardware_operations.md)
+
+ - [get](cli-ref/cli_ops_hardware_operations_get.md)
+
+ - [wait](cli-ref/cli_ops_hardware_operations_wait.md)
+
+###### servers
+
+ - [Overview](cli-ref/cli_ops_hardware_servers.md)
+
+ - [get](cli-ref/cli_ops_hardware_servers_get.md)
+
+ - [list](cli-ref/cli_ops_hardware_servers_list.md)
 
 ##### tasks
 

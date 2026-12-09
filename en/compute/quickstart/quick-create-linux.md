@@ -30,7 +30,7 @@ Create a Linux [VM](../concepts/vm.md) in the {{ yandex-cloud }} management cons
 
 ## Connect to the VM {#connect-to-vm}
 
-{% include notitle [vm-connect-ssh](../operations/vm-connect/ssh.md#vm-connect) %}
+{% include [vm-connect-ssh](../../_includes/compute/vm-connect-ssh.md) %}
 
 ## Configure the serial console {#serial-console}
 

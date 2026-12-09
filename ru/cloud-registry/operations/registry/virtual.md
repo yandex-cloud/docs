@@ -79,6 +79,49 @@ alternate:
     modified_at: "2024-11-30T16:11:16.243323Z"
     ```
 
+- {{ TF }} {#tf}
+
+    {% include [terraform-definition](../../../_tutorials/_tutorials_includes/terraform-definition.md) %}
+
+    {% include [terraform-install](../../../_includes/terraform-install.md) %}
+
+    1. Опишите в конфигурационном файле параметры виртуального реестра:
+
+       ```hcl
+       resource "yandex_cloudregistry_registry" "my-registry" {
+         name        = "<имя_реестра>"
+         description = "<описание_реестра>"
+         folder_id   = "<идентификатор_каталога>"
+         kind        = "<формат_реестра>"
+         type        = "VIRTUAL"
+
+         properties = {
+           registryIds          = "<идентификатор_реестра_1>;<идентификатор_реестра_2>"
+           readOnly             = "<разрешение_загрузки_артефактов>"
+           deploymentRegistryId = "<идентификатор_реестра_для_загрузки>"
+         }
+       }
+       ```
+
+       Где:
+       * `name` — имя реестра.
+       * `description` — описание реестра. Необязательный параметр.
+       * `folder_id` — идентификатор каталога, в котором создается реестр. Необязательный параметр.
+       * `kind` — формат реестра. Доступные форматы: `MAVEN`, `NPM`, `DOCKER`, `NUGET`, `PYPI`, `BINARY`.
+       * `type` — [тип](../../concepts/registry.md#registry-types) реестра.
+       * `properties` — свойства реестра. Необязательный параметр. Доступные свойства для виртуальных реестров:
+
+           * `registryIds` — список идентификаторов локальных и удаленных реестров в порядке их обхода, разделенных `;`. Все указанные реестры, включая сам виртуальный реестр, должны иметь одинаковый формат (`kind`) — например, все `DOCKER`.
+           * `readOnly` — разрешение загрузки артефактов в реестр. Доступные значения: `true` — загрузка запрещена, `false` — загрузка разрешена.
+           * `deploymentRegistryId` — идентификатор реестра для загрузки артефактов. Требуется, если `readOnly` — `false`.
+
+           * {% include [private-endpoints-cli](../../../_includes/cloud-registry/private-endpoints-cli.md) %}
+
+       Более подробная информация о параметрах ресурса `yandex_cloudregistry_registry` в [документации провайдера]({{ tf-provider-resources-link }}/cloudregistry_registry).
+    1. Создайте реестр:
+
+       {% include [terraform-validate-plan-apply](../../../_tutorials/_tutorials_includes/terraform-validate-plan-apply.md) %}
+
 - API {#api}
 
     Чтобы создать виртуальный реестр, воспользуйтесь методом REST API [create](../../api-ref/Registry/create.md) для ресурса [Registry](../../api-ref/Registry/index.md) или вызовом gRPC API [RegistryService/Create](../../api-ref/grpc/Registry/create.md).

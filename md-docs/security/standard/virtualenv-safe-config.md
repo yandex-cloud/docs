@@ -443,7 +443,7 @@ ACL позволяет предоставить доступ к объекту �
 
 При этом будут записываться именно логи data-plane c объектами: PUT, DELETE, GET, POST, OPTIONS, HEAD.
 
-[Запись](../../audit-trails/concepts/events.md#objstorage) данных логов, кроме событий чтения объектов из бакета, можно запросить в Audit Trails. В сервисе [Monitoring](../../storage/metrics.md) с помощью метрики `traffic` можно увидеть объем исходящего трафика из бакета. В будущем все логи будут записываться в Audit Trails.
+[Запись](../../audit-trails/concepts/events.md#objstorage) данных логов, кроме событий чтения объектов из бакета, можно запросить в Audit Trails. В сервисе [Monium](../../storage/metrics.md) с помощью метрики `traffic` можно увидеть объем исходящего трафика из бакета. В будущем все логи будут записываться в Audit Trails.
 
 Дополнительно возможен анализ логов Object Storage при помощи DataLens. Подробнее в статье [Анализ логов Object Storage при помощи DataLens](../../tutorials/datalens/storage-logs-analysis.md).
 

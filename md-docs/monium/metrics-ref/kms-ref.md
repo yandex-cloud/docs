@@ -2,7 +2,7 @@
 
 # Метрики Yandex Key Management Service
 
-В этом разделе описаны метрики сервиса [Key Management Service](../../kms/index.md), поставляемые в Monium Metrics.
+В этом разделе описаны метрики сервиса [Key Management Service](../../kms/index.md), поставляемые в Monium.
 
 Метрики сервиса Key Management Service автоматически передаются в [Monium](../metrics/overview.md) в [проект каталога](*monium-folder-project), в котором находятся ключи.
 

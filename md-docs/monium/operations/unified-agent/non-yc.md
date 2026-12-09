@@ -2,23 +2,23 @@
 
 # Поставка метрик с хостов вне Yandex Cloud
 
-Для поставки в Monium Metrics метрик с хостов, расположенных за пределами Yandex Cloud:
+Для поставки в Yandex Monium метрик с хостов, расположенных за пределами Yandex Cloud:
 
 1. Создайте [авторизованный ключ](../../../iam/concepts/authorization/key.md) сервисного аккаунта для доступа к каталогу, в который будут поставляться метрики.
 
-1. [Установите и настройте Unified Agent](../../concepts/data-collection/unified-agent/installation.md) для сбора и отправки метрик.
+1. [Установите и настройте Yandex Unified Agent](../../concepts/data-collection/unified-agent/installation.md) для сбора и отправки метрик.
 
 Описанная методика может также применяться для отправки метрик с виртуальных машин Yandex Cloud без привязанного сервисного аккаунта.
 
 {% note warning %}
 
-Поставка системных метрик возможна только с хостов Linux на платформе AMD. Поддержка Windows и macOS запланирована в будущих релизах Unified Agent.
+Поставка системных метрик возможна только с хостов Linux на платформе AMD. Поддержка Windows и macOS запланирована в будущих релизах Yandex Unified Agent.
 
 {% endnote %}
 
 ## Поставка метрик с использованием авторизованного ключа {#example}
 
-1. Настройте сервисный аккаунт, от имени которого будут записываться метрики в Monium Metrics и создайте авторизованный ключ.
+1. Настройте сервисный аккаунт, от имени которого будут записываться метрики в Yandex Monium и создайте авторизованный ключ.
 
    1. [Создайте сервисный аккаунт](../../../iam/operations/sa/create.md) в каталоге, куда будут записываться метрики и [назначьте ему роль](../../../iam/operations/sa/assign-role-for-sa.md) `monitoring.editor`.
 
@@ -46,7 +46,7 @@
        }
        ```
 
-1. [Установите и настройте на хосте Unified Agent](../../concepts/data-collection/unified-agent/installation.md):
+1. [Установите и настройте на хосте Yandex Unified Agent](../../concepts/data-collection/unified-agent/installation.md):
 
    1. Установите [Docker](https://docs.docker.com).
 
@@ -138,11 +138,11 @@
       cr.yandex/yc/unified-agent
       ```
 
-       Другие способы установки агента описаны в разделе [Установка и обновление Unified Agent](../../concepts/data-collection/unified-agent/installation.md).
+       Другие способы установки агента описаны в разделе [Установка и обновление Yandex Unified Agent](../../concepts/data-collection/unified-agent/installation.md).
 
-1. Убедитесь, что метрики поступают в Monium Metrics:
+1. Убедитесь, что метрики поступают в Yandex Monium:
 
-    1. На [главной странице](https://monium.yandex.cloud) сервиса Monium Metrics перейдите в раздел **Метрики**.
+    1. На [главной странице](https://monium.yandex.cloud) сервиса Yandex Monium перейдите в раздел **Метрики**.
 
     1. В строке запроса выберите:
       - каталог, в который собираются метрики;

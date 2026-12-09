@@ -1,6 +1,6 @@
 ---
-title: Как управлять элементами дашборда в {{ monitoring-full-name }}
-description: Из статьи вы узнаете, как управлять элементами дашборда в {{ monitoring-name }}.
+title: Как управлять элементами дашборда в {{ monium-full-name }}
+description: Из статьи вы узнаете, как управлять элементами дашборда в {{ monium-name }}.
 alternate:
   - href: ru/monium/operations/dashboard/widget-management.md
     type: text/markdown
@@ -24,13 +24,13 @@ alternate:
     * **{{ ui-key.yacloud_monitoring.dashboard.widget-settings.addToSelection }}** — добавить виджет в список выбранных. После выбора нескольких виджетов их можно копировать в буфер и вставить на дашборд.
     * **{{ ui-key.yacloud_monitoring.dashboard.widget.share }}** — передать график в одном из форматов:
       
-      * **Публикация** — ссылка на дашборд в сервисе {{ monitoring-name }}.
+      * **Публикация** — ссылка на дашборд в сервисе {{ monium-name }}.
       * **Экспорт** — сохранить в `CSV` или `JSON`.
     
     * **{{ ui-key.yacloud_monitoring.dashboard.widget.share-screenshot-key-value }}**:
       
       * **Скопировать скриншот в буфер** — сохранить снимок графика в формате `PNG` в буфер обмена.
-      * **Скопировать ссылку на скриншот** — сохранить снимок графика в формате `PNG` в хранилище {{ monitoring-name }} и скопировать в буфер ссылку на него.
+      * **Скопировать ссылку на скриншот** — сохранить снимок графика в формате `PNG` в хранилище {{ monium-name }} и скопировать в буфер ссылку на него.
     
     * **{{ ui-key.yacloud_monitoring.dashboard.widget-settings.fix-time }}** — установить для графика постоянный временной диапазон: `1 час`, `1 день`, `1 неделя`, `1 месяц`.
     * **{{ ui-key.yacloud_monitoring.dashboard.widget-settings.display-legend }}** — отобразить легенду графика.
@@ -51,6 +51,6 @@ alternate:
     * **{{ ui-key.yacloud_monitoring.dashboard.widget.share-screenshot-key-value }}**:
       
       * **Скопировать скриншот в буфер** — сохранить снимок виджета в формате `PNG` в буфер обмена.
-      * **Скопировать ссылку на скриншот** — сохранить снимок виджета в формате `PNG` в хранилище {{ monitoring-name }} и скопировать в буфер ссылку на него.
+      * **Скопировать ссылку на скриншот** — сохранить снимок виджета в формате `PNG` в хранилище {{ monium-name }} и скопировать в буфер ссылку на него.
     
     * **{{ ui-key.yacloud_monitoring.dashboard.widget.delete-key-value }}** — удалить виджет.

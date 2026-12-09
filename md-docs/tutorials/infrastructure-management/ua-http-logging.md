@@ -63,7 +63,7 @@
    sudo dpkg -i yandex-unified-agent_24.09.03_amd64.deb
    ```
    
-   Другие способы установки описаны в разделе [Установка и обновление Unified Agent](../../monium/concepts/data-collection/unified-agent/installation.md).
+   Другие способы установки описаны в разделе [Установка и обновление Yandex Unified Agent](../../monium/concepts/data-collection/unified-agent/installation.md).
 
 1. Проверьте, что Unified Agent запущен:
 

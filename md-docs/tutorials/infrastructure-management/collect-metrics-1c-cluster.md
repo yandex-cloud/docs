@@ -2,27 +2,27 @@
 
 # Сбор метрик кластера «1С:Предприятие» на базе Linux
 
-В этом руководстве вы настроите сбор метрик кластера «1С:Предприятие» на базе Linux в формате Prometheus и их визуализацию в сервисе [Yandex Monitoring](../../monium/metrics/metric-explorer.md). Помимо визуализации, Monitoring позволяет настраивать алерты, гибридные дашборды с метриками различных сервисов Yandex Cloud и обладает большими возможностями по масштабированию.
+В этом руководстве вы настроите сбор метрик кластера «1С:Предприятие» на базе Linux в формате Prometheus и их визуализацию в сервисе [Yandex Monium](../../monium/metrics/metric-explorer.md). Помимо визуализации, Monium позволяет настраивать алерты, гибридные дашборды с метриками различных сервисов Yandex Cloud и обладает большими возможностями по масштабированию.
 
-Метрики кластера будут собираться с помощью свободно распространяемой утилиты [Prometheus 1C Exporter](https://github.com/LazarenkoA/prometheus_1C_exporter), передаваться в [Yandex Unified Agent](../../monium/concepts/data-collection/unified-agent/index.md) и затем в Monitoring.
+Метрики кластера будут собираться с помощью свободно распространяемой утилиты [Prometheus 1C Exporter](https://github.com/LazarenkoA/prometheus_1C_exporter), передаваться в [Yandex Unified Agent](../../monium/concepts/data-collection/unified-agent/index.md) и затем в Monium.
 
 ![metrics-1c](../../_assets/monitoring/best-practices/metrics-1c.svg)
 
 Руководство предполагает, что у вас уже развернут кластер «1С:Предприятие» на виртуальной машине в сервисе [Yandex Compute Cloud](../../compute/quickstart/index.md). Пример развертывания смотрите в руководстве [Создание кластера Linux-серверов «1С:Предприятия» с кластером Managed Service for PostgreSQL](1c-postgresql-linux.md).
 
-Чтобы начать работать с метриками в Yandex Monitoring:
+Чтобы начать работать с метриками в Yandex Monium:
 
 1. [Установите и настройте Prometheus 1C Exporter](#configure-exporter)
 1. [Установите и настройте Unified Agent](#configure-ua)
 1. [Создайте сервисный аккаунт и привяжите его к ВМ](#sa-create)
-1. [Проверьте, что метрики передаются в Monitoring](#check-metrics)
+1. [Проверьте, что метрики передаются в Monium](#check-metrics)
 1. [Создайте дашборд для наблюдения за метриками](#dashboard-create)
 
 Если созданные ресурсы больше не нужны, [удалите их](#clear-out).
 
 ## Необходимые платные ресурсы {#paid-resources}
 
-Плата за передачу метрик в Monitoring ([тарифы Monitoring](../../monium/pricing.md)).
+Плата за передачу метрик в Monium ([тарифы Monium](../../monium/pricing.md)).
 
 ## Установите и настройте Prometheus 1C Exporter {#configure-exporter}
 
@@ -163,12 +163,12 @@
    sudo systemctl status exporter_1C.service
    ```
 
-После запуска экспортера метрики доступны по адресу `curl http://localhost:9095/metrics`. Чтобы работать с метриками в Yandex Monitoring, нужно установить Unified Agent и настроить его на прием метрик по этому адресу и передачу метрик в Monitoring.
+После запуска экспортера метрики доступны по адресу `curl http://localhost:9095/metrics`. Чтобы работать с метриками в Yandex Monium, нужно установить Unified Agent и настроить его на прием метрик по этому адресу и передачу метрик в Monium.
 
 
 ## Создайте сервисный аккаунт и привяжите его к ВМ {#sa-create}
 
-Сервисный аккаунт нужен для передачи метрик из ВМ в Monitoring.
+Сервисный аккаунт нужен для передачи метрик из ВМ в Monium.
 
 1. [Создайте](../../iam/operations/sa/create.md) сервисный аккаунт `sa-1c-monitoring` в каталоге, куда будут записываться метрики.
 1. [Назначьте](../../iam/operations/roles/grant.md) сервисному аккаунту [роль](../../iam/roles-reference.md#monitoring-editor) `monitoring.editor`.
@@ -196,7 +196,7 @@
    sudo dpkg -i yandex-unified-agent_<версия>_amd64.deb
    ```
 
-   Другие способы установки описаны в разделе [Установка и обновление Unified Agent](../../monium/concepts/data-collection/unified-agent/installation.md).
+   Другие способы установки описаны в разделе [Установка и обновление Yandex Unified Agent](../../monium/concepts/data-collection/unified-agent/installation.md).
 
 1. Проверьте, что Unified Agent запущен:
 
@@ -290,7 +290,7 @@
 
    В конфигурации для меток с эндпоинта `/metrics` задан префикс `app1c_`. Префикс может быть произвольным.
 
-   В Yandex Monitoring есть ограничения на метки и их значения:
+   В Yandex Monium есть ограничения на метки и их значения:
 
     * имя метки не может быть пустым;
     * имя метки и значение метрики могут содержать только латинские буквы;
@@ -322,13 +322,13 @@
    sudo systemctl status unified-agent.service
    ```
 
-## Проверьте, что метрики передаются в Monitoring {#check-metrics}
+## Проверьте, что метрики передаются в Monium {#check-metrics}
 
 {% list tabs group=instructions %}
 
 - Консоль управления {#console}
 
-    1. На [главной странице](https://monitoring.yandex.cloud) сервиса Monitoring на панели слева выберите **Метрики**.
+    1. На [главной странице](https://monium.yandex.cloud) сервиса Monium на панели слева выберите **Метрики**.
     1. В строке запроса выберите:
        * Каталог, в который собираются метрики.
        * Значение метки `service` — `custom`.
@@ -347,7 +347,7 @@
 
 - Консоль управления {#console}
 
-    1. На [главной странице](https://monitoring.yandex.cloud) сервиса Monitoring нажмите **Создать дашборд**.
+    1. На [главной странице](https://monium.yandex.cloud) сервиса Monium нажмите **Создать дашборд**.
     1. Справа вверху нажмите ![image](../../_assets/console-icons/plus.svg) и выберите ![image](../../_assets/console-icons/chart-column.svg) **График**.
     1. Переключите строку запроса в [текстовый режим](../../monium/concepts/visualization/query-string.md#query-text). Для этого справа от строки нажмите ![raw](../../_assets/console-icons/code.svg). В текстовом режиме удобно добавлять уже готовые запросы.
     1. Укажите запрос для доступной производительности хоста:

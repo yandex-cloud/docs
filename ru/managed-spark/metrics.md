@@ -7,7 +7,7 @@ alternate:
     title: Markdown version
 ---
 
-# Справочник метрик {{ metrics-name }}
+# Справочник метрик
 
 {% include [managed-spark](../_includes/monitoring/metrics-ref/managed-spark.md) %}
 

@@ -36,7 +36,7 @@ alternate:
    * `managed-valkey` — {{ mrd-name }}.
    * `managed-sqlserver` — {{ mms-name }}.
    * `message-queue` — {{ message-queue-name }}.
-   * `monitoring` — {{ monitoring-name }}.
+   * `monitoring` — {{ monium-name }}.
    * `network-load-balancer` — {{ network-load-balancer-name }}.
    * `postbox` — {{ postbox-name }}.
    * `serverless-apigateway` — {{ api-gw-name }}.

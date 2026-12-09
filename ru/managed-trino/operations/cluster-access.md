@@ -18,6 +18,13 @@ alternate:
 
 {% list tabs group=instructions %}
 
+- Консоль управления {#console}
+
+  1. В [консоли управления]({{ link-console-main }}) выберите каталог, в котором находится кластер.
+  1. [Перейдите]({{ link-console-main }}/link/managed-trino) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-trino }}**.
+  1. Нажмите на имя нужного кластера.
+  1. Выберите вкладку **{{ ui-key.yacloud.common.resource-acl.label_access-bindings }}**.
+
 - CLI {#cli}
 
   {% include [cli-install](../../_includes/cli-install.md) %}
@@ -86,6 +93,16 @@ alternate:
 
 {% list tabs group=instructions %}
 
+- Консоль управления {#console}
+
+  1. В [консоли управления]({{ link-console-main }}) выберите каталог, в котором находится кластер.
+  1. [Перейдите]({{ link-console-main }}/link/managed-trino) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-trino }}**.
+  1. Нажмите на имя нужного кластера.
+  1. Выберите вкладку **{{ ui-key.yacloud.common.resource-acl.label_access-bindings }}** и нажмите кнопку **{{ ui-key.yacloud_components.acl.action.assign-roles }}**.
+  1. Выберите пользователя или сервисный аккаунт, которому нужно назначить роль. При необходимости воспользуйтесь поиском по имени или идентификатору аккаунта.
+  1. Нажмите кнопку ![image](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud_components.acl.button.add-role }}** и выберите нужную [роль](../security.md#roles-list).
+  1. Нажмите кнопку **{{ ui-key.yacloud_components.acl.AclEditDialogNew.action_apply }}**.
+
 - CLI {#cli}
 
   {% include [cli-install](../../_includes/cli-install.md) %}
@@ -128,6 +145,42 @@ alternate:
       ```bash
       {{ yc-mdb-tr }} cluster list-access-bindings <имя_или_идентификатор_кластера>
       ```
+
+- {{ TF }} {#tf}
+
+  {% include [terraform-definition](../../_tutorials/_tutorials_includes/terraform-definition.md) %}
+
+  {% include [terraform-install](../../_includes/terraform-install.md) %}
+
+  {% include [cluster-iam-binding-warning](../../_includes/mdb/terraform/cluster-iam-binding-warning.md) %}
+
+  1. Опишите в конфигурационном файле параметры назначения роли на кластер:
+
+     ```hcl
+     resource "yandex_trino_cluster_iam_binding" "cluster_role" {
+       cluster_id = "<идентификатор_кластера>"
+       role       = "<роль>"
+       members    = ["<тип_субъекта>:<идентификатор_субъекта>"]
+     }
+     ```
+
+     Где:
+
+     * `cluster_id` — идентификатор кластера.
+     * `role` — назначаемая [роль](../security.md#roles-list), например `managed-trino.editor`.
+     * `members` — список [субъектов](../../iam/concepts/access-control/index.md#subject), которым назначается роль. Чтобы назначить роль нескольким субъектам, перечислите их в списке `members`.
+
+       {% cut "Обозначения субъектов" %}
+
+       {% include [subjects-designations-terraform](../../_includes/iam/subjects-designations-terraform.md) %}
+
+       {% endcut %}
+
+     Подробная информация о параметрах ресурса `yandex_trino_cluster_iam_binding` приведена в [документации провайдера]({{ tf-provider-resources-link }}/trino_cluster_iam_binding).
+
+  1. Примените изменения:
+
+     {% include [terraform-validate-plan-apply](../../_tutorials/_tutorials_includes/terraform-validate-plan-apply.md) %}
 
 - REST API {#api}
 
@@ -229,6 +282,14 @@ alternate:
 
 {% list tabs group=instructions %}
 
+- Консоль управления {#console}
+
+  1. Выполните шаги [назначения роли](#add-access-binding) в консоли управления до выбора роли включительно.
+  1. Для каждой дополнительной роли нажмите кнопку ![image](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud_components.acl.button.add-role }}** и выберите нужную роль.
+  1. Нажмите кнопку **{{ ui-key.yacloud_components.acl.AclEditDialogNew.action_apply }}**.
+
+  Чтобы назначить роли другому пользователю или сервисному аккаунту, повторите эти действия для нужного аккаунта.
+
 - CLI {#cli}
 
   {% include [cli-install](../../_includes/cli-install.md) %}
@@ -277,6 +338,42 @@ alternate:
           {% include [subjects-designations-cli](../../_includes/iam/subjects-designations-cli.md) %}
 
           {% endcut %}
+
+- {{ TF }} {#tf}
+
+  {% include [terraform-definition](../../_tutorials/_tutorials_includes/terraform-definition.md) %}
+
+  {% include [terraform-install](../../_includes/terraform-install.md) %}
+
+  {% include [cluster-iam-binding-warning](../../_includes/mdb/terraform/cluster-iam-binding-warning.md) %}
+
+  1. Опишите в конфигурационном файле отдельный ресурс `yandex_trino_cluster_iam_binding` для каждой роли:
+
+     ```hcl
+     resource "yandex_trino_cluster_iam_binding" "cluster_role_1" {
+       cluster_id = "<идентификатор_кластера>"
+       role       = "<роль_1>"
+       members    = ["<тип_субъекта>:<идентификатор_субъекта_1>"]
+     }
+
+     resource "yandex_trino_cluster_iam_binding" "cluster_role_2" {
+       cluster_id = "<идентификатор_кластера>"
+       role       = "<роль_2>"
+       members    = ["<тип_субъекта>:<идентификатор_субъекта_2>"]
+     }
+     ```
+
+     Где:
+
+     * `cluster_id` — идентификатор кластера.
+     * `role` — назначаемая [роль](../security.md#roles-list). Значения `role` в этих ресурсах должны различаться.
+     * `members` — список [субъектов](../../iam/concepts/access-control/index.md#subject), которым назначается роль. Укажите всех субъектов, которым нужна соответствующая роль на кластере.
+
+     Подробная информация о параметрах ресурса `yandex_trino_cluster_iam_binding` приведена в [документации провайдера]({{ tf-provider-resources-link }}/trino_cluster_iam_binding).
+
+  1. Примените изменения:
+
+     {% include [terraform-validate-plan-apply](../../_tutorials/_tutorials_includes/terraform-validate-plan-apply.md) %}
 
 - REST API {#api}
 
@@ -414,6 +511,16 @@ alternate:
 
 {% list tabs group=instructions %}
 
+- Консоль управления {#console}
+
+  1. В [консоли управления]({{ link-console-main }}) выберите каталог, в котором находится кластер.
+  1. [Перейдите]({{ link-console-main }}/link/managed-trino) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-trino }}**.
+  1. Нажмите на имя нужного кластера.
+  1. Выберите вкладку **{{ ui-key.yacloud.common.resource-acl.label_access-bindings }}**.
+  1. В строке с нужным аккаунтом нажмите на значок ![image](../../_assets/console-icons/ellipsis.svg) и выберите **{{ ui-key.yacloud_components.acl.action.edit-roles }}**.
+  1. В списке ролей нажмите на значок ![image](../../_assets/console-icons/xmark.svg) рядом с ролью, которую нужно отозвать.
+  1. Нажмите кнопку **{{ ui-key.yacloud_components.acl.AclEditDialogNew.action_apply }}**.
+
 - CLI {#cli}
 
   {% include [cli-install](../../_includes/cli-install.md) %}
@@ -455,6 +562,21 @@ alternate:
           {% include [subjects-designations-cli](../../_includes/iam/subjects-designations-cli.md) %}
 
           {% endcut %}
+
+- {{ TF }} {#tf}
+
+  {% include [cluster-iam-binding-warning](../../_includes/mdb/terraform/cluster-iam-binding-warning.md) %}
+
+  1. Откройте актуальный конфигурационный файл {{ TF }} с описанием назначенных на кластер ролей.
+  1. Найдите ресурс `yandex_trino_cluster_iam_binding` с нужными значениями `cluster_id` и `role` и удалите из списка `members` субъект, у которого нужно отозвать роль. Сохраните в списке всех субъектов, которым роль по-прежнему нужна.
+
+     Чтобы отозвать роль у всех субъектов кластера, удалите целиком соответствующий ресурс `yandex_trino_cluster_iam_binding` из конфигурационного файла.
+
+     Подробная информация о параметрах ресурса `yandex_trino_cluster_iam_binding` приведена в [документации провайдера]({{ tf-provider-resources-link }}/trino_cluster_iam_binding).
+
+  1. Примените изменения:
+
+     {% include [terraform-validate-plan-apply](../../_tutorials/_tutorials_includes/terraform-validate-plan-apply.md) %}
 
 - REST API {#api}
 
@@ -560,6 +682,11 @@ alternate:
 
 {% list tabs group=instructions %}
 
+- Консоль управления {#console}
+
+  1. [Назначьте сервисному аккаунту роль](../../iam/operations/sa/assign-role-for-sa.md#binding-role-resource) `managed-trino.viewer` на каталог, в котором находится кластер.
+  1. [Назначьте тому же сервисному аккаунту роль](#add-access-binding) `managed-trino.editor` на нужный кластер.
+
 - CLI {#cli}
 
   1. Назначьте роль на каталог:
@@ -582,6 +709,38 @@ alternate:
       ```bash
       {{ yc-mdb-tr }} cluster list-access-bindings <имя_или_идентификатор_кластера>
       ```
+
+- {{ TF }} {#tf}
+
+  {% include [terraform-definition](../../_tutorials/_tutorials_includes/terraform-definition.md) %}
+
+  {% include [terraform-install](../../_includes/terraform-install.md) %}
+
+  {% include [cluster-iam-binding-warning](../../_includes/mdb/terraform/cluster-iam-binding-warning.md) %}
+
+  1. Опишите в конфигурационном файле назначения ролей на каталог и кластер:
+
+     ```hcl
+     resource "yandex_resourcemanager_folder_iam_member" "trino_viewer" {
+       folder_id = "<идентификатор_каталога>"
+       role      = "managed-trino.viewer"
+       member    = "serviceAccount:<идентификатор_сервисного_аккаунта>"
+     }
+
+     resource "yandex_trino_cluster_iam_binding" "trino_editor" {
+       cluster_id = "<идентификатор_кластера>"
+       role       = "managed-trino.editor"
+       members    = ["serviceAccount:<идентификатор_сервисного_аккаунта>"]
+     }
+     ```
+
+     Укажите каталог, в котором находится кластер, и один и тот же идентификатор сервисного аккаунта в обоих ресурсах.
+
+     Подробная информация о параметрах ресурсов приведена в документации провайдера: [yandex_resourcemanager_folder_iam_member]({{ tf-provider-resources-link }}/resourcemanager_folder_iam_member) и [yandex_trino_cluster_iam_binding]({{ tf-provider-resources-link }}/trino_cluster_iam_binding).
+
+  1. Примените изменения:
+
+     {% include [terraform-validate-plan-apply](../../_tutorials/_tutorials_includes/terraform-validate-plan-apply.md) %}
 
 - REST API {#api}
 

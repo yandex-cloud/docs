@@ -56,7 +56,7 @@ alternate:
 | {{ ydb-full-name }}                     | [gRPC](../ydb/api-ref/grpc/)<br>[REST](../ydb/api-ref/)<br>[Document API](../ydb/docapi/api-ref/) |
 | {{ myt-full-name }}                     | [gRPC](../managed-ytsaurus/api-ref/grpc/)<br>[REST](../managed-ytsaurus/api-ref/) |
 | {{ message-queue-full-name }}           | [REST](../message-queue/api-ref/) |
-| {{ monitoring-full-name }}              | [gRPC](../monium/api-ref/api-ref-grpc/)<br>[REST](../monium/api-ref/) |
+| {{ monium-full-name }}              | [gRPC](../monium/api-ref/api-ref-grpc/)<br>[REST](../monium/api-ref/) |
 | {{ network-load-balancer-full-name }}   | [gRPC](../network-load-balancer/api-ref/grpc/)<br>[REST](../network-load-balancer/api-ref/) |
 | {{ objstorage-full-name }}              | [gRPC](../storage/api-ref/grpc/)<br>[REST](../storage/api-ref/)<br>[S3 REST](../storage/s3/) |
 | {{ resmgr-full-name }}                  | [gRPC](../resource-manager/api-ref/grpc/)<br>[REST](../resource-manager/api-ref/) |

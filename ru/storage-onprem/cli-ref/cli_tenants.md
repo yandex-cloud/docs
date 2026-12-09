@@ -11,7 +11,8 @@ Tenants management
 ## Options
 
 ```
-  -h, --help   help for tenants
+  -h, --help         help for tenants
+      --out format   output format (json, text) (default text)
 ```
 
 ## Options inherited from parent commands

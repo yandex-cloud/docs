@@ -15,11 +15,11 @@ cli license export-usage [flags]
 ## Options
 
 ```
-  -f, --force           Overwrite an existing output file
-      --from string     Export range start in RFC3339 format
-  -h, --help            help for export-usage
-  -o, --output string   Output file path
-      --to string       Export range end in RFC3339 format
+      --export-id string    Replay a previously formed export by UUID
+  -f, --force               Overwrite an existing output file
+  -h, --help                help for export-usage
+  -o, --output string       Output file path
+      --request-id string   UUIDv4 for NEXT retries (default: persist beside the output file)
 ```
 
 ## Options inherited from parent commands
@@ -28,6 +28,7 @@ cli license export-usage [flags]
   -c, --config-dir string   path to configuration directory
       --debug               enable debug mode
       --insecure            use if console has self-signed certificate
+      --out format          output format (json, text) (default text)
   -p, --profile string      configuration profile
 ```
 

@@ -19,6 +19,8 @@ alternate:
 
 {% endnote %}
 
+{% include [job-sa-role](../../_includes/managed-spark/job-sa-role.md) %}
+
 {% list tabs group=instructions %}
 
 - Консоль управления {#console}

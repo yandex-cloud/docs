@@ -7,6 +7,8 @@ items:
         href: backup.md
       - name: Правило резервного копирования 3-2-1
         href: backup-3-2-1.md
+      - name: Air gap
+        href: air-gap.md
       - name: RPO
         href: rpo.md
       - name: RTO

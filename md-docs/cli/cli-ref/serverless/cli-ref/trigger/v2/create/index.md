@@ -16,10 +16,6 @@ Syntax:
 
 - [yc serverless trigger v2 create container-registry](container-registry.md) — Create container registry trigger
 
-- [yc serverless trigger v2 create internet-of-things](internet-of-things.md) — Create internet of things trigger
-
-- [yc serverless trigger v2 create iot-broker](iot-broker.md) — Create IoT broker trigger
-
 - [yc serverless trigger v2 create logging](logging.md) — Create logging trigger
 
 - [yc serverless trigger v2 create mail](mail.md) — Create Mail trigger

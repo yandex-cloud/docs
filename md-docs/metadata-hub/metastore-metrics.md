@@ -1,6 +1,6 @@
 [Документация Yandex Cloud](../index.md) > [Yandex MetaData Hub](index.md) > Apache Hive™ Metastore > Справочник метрик
 
-# Справочник метрик Monium Metrics
+# Справочник метрик
 
 Метрики сервиса Apache Hive™ Metastore автоматически передаются в [Monium](../monium/metrics/overview.md) — в [проект каталога](*monium-folder-project), в котором находится кластер.
 

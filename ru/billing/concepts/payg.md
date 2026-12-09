@@ -33,7 +33,7 @@ _Pay as you go_ (PAYG, оплата по мере использования) �
 Модель PAYG используется при расчете стоимости некоторых ресурсов [тарифицируемых](../../billing/pricing.md#billable) сервисов {{ yandex-cloud }}, например:
 
 * [{{ dns-name }}](../../dns/pricing.md) — плата за размещение публичных зон и обработку DNS-запросов.
-* [{{ monitoring-name }}](../../monium/pricing.md) — плата за запись и чтение пользовательских метрик.
+* [{{ monium-name }}](../../monium/pricing.md) — плата за запись и чтение пользовательских метрик.
 * [{{ data-transfer-name }}](../../data-transfer/pricing.md) — плата за объем переданных данных и вычислительные ресурсы трансфера.
 * [{{ serverless-containers-full-name }}](../../serverless-containers/pricing.md) — плата за количество запросов, время выполнения и потребляемую память.
 

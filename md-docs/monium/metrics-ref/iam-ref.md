@@ -2,7 +2,7 @@
 
 # Метрики Yandex Identity and Access Management
 
-В этом разделе описаны метрики сервиса [Identity and Access Management](../../iam/index.md), поставляемые в Monium Metrics.
+В этом разделе описаны метрики сервиса [Identity and Access Management](../../iam/index.md), поставляемые в Monium.
 
 Метрики сервиса Identity and Access Management автоматически передаются в [Monium](../metrics/overview.md) в [проект каталога](*monium-folder-project), в котором находятся ресурсы сервиса.
 

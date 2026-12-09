@@ -538,30 +538,6 @@ Yandex Cloud предоставляет провайдер, набор моду�
 
  - [iam_workload_identity_oidc_federation_iam_binding](resources/iam_workload_identity_oidc_federation_iam_binding.md)
 
-#### IoT Core Broker
-
-##### Data Sources
-
- - [iot_core_broker](data-sources/iot_core_broker.md)
-
-##### Resources
-
- - [iot_core_broker](resources/iot_core_broker.md)
-
-#### IoT Core Devices
-
-##### Data Sources
-
- - [iot_core_device](data-sources/iot_core_device.md)
-
- - [iot_core_registry](data-sources/iot_core_registry.md)
-
-##### Resources
-
- - [iot_core_device](resources/iot_core_device.md)
-
- - [iot_core_registry](resources/iot_core_registry.md)
-
 #### Key Management Service
 
 ##### Data Sources

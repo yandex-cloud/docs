@@ -1,19 +1,19 @@
-[Документация Yandex Cloud](../../index.md) > [Monium](../index.md) > [Метрики](../metrics/overview.md) > [Справочник метрик](index.md) > Monium Metrics
+[Документация Yandex Cloud](../../index.md) > [Monium](../index.md) > [Метрики](../metrics/overview.md) > [Справочник метрик](index.md) > Monium
 
-# Метрики Monium Metrics
+# Метрики Yandex Monium
 
-В этом разделе описаны метрики сервиса Monium Metrics, поставляемые в него.
+В этом разделе описаны метрики сервиса Monium, поставляемые в него.
 
 Имя метрики пишется в метку `name`.
 
-Все метрики сервиса [Monium Metrics](../index.md) имеют общую метку `service=monitoring`. Метрики могут поступать от Monium Metrics API и Yandex Managed Service for Prometheus® API.
+Все метрики сервиса [Monium](../index.md) имеют общую метку `service=monitoring`. Метрики могут поступать от Monium API и Yandex Managed Service for Prometheus® API.
 
-## Monium Metrics API
+## Monium API
 
 Имя метрики<br/>Тип, единицы измерения | Описание<br/>Метки
 -------------------------------------- | ------------------
-`api.http.requests_count_per_second`<br/>`RATE`, запросы/с | Количество запросов в секунду к Monium Metrics API. <br/>Метки:<br/>- *method* – метод Monium Metrics API, к которому выполняются запросы. Например, `/v2/prometheusMetrics`.
-`api.http.errors_count_per_second`, <br/>`RATE`, запросы/с | Количество ошибочных запросов в секунду к Monium Metrics API. <br/>Метки:<br/>- *method* – метод Monium Metrics API, к которому выполняются запросы. Например, `/v2/prometheusMetrics`.
+`api.http.requests_count_per_second`<br/>`RATE`, запросы/с | Количество запросов в секунду к Yandex Monium API. <br/>Метки:<br/>- *method* – метод Yandex Monium API, к которому выполняются запросы. Например, `/v2/prometheusMetrics`.
+`api.http.errors_count_per_second`, <br/>`RATE`, запросы/с | Количество ошибочных запросов в секунду к Yandex Monium API. <br/>Метки:<br/>- *method* – метод Yandex Monium API, к которому выполняются запросы. Например, `/v2/prometheusMetrics`.
 
 ## Yandex Managed Service for Prometheus® API
 

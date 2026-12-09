@@ -380,6 +380,14 @@ apiPlayground:
               **[ListsMatcher](#yandex.cloud.smartwebsecurity.v1.Condition.ListsMatcher)**
               ASN lists to not match with.
             $ref: '#/definitions/ListsMatcher'
+      BodyMatcher:
+        type: object
+        properties:
+          bodyMatcher:
+            description: |-
+              **[StringMatcher](#yandex.cloud.smartwebsecurity.v1.Condition.StringMatcher)**
+              HTTP request body matcher.
+            $ref: '#/definitions/StringMatcher'
       CookieMatcher:
         type: object
         properties:
@@ -584,6 +592,11 @@ apiPlayground:
               **[IpMatcher](#yandex.cloud.smartwebsecurity.v1.Condition.IpMatcher)**
               Match IP.
             $ref: '#/definitions/IpMatcher'
+          body:
+            description: |-
+              **[BodyMatcher](#yandex.cloud.smartwebsecurity.v1.Condition.BodyMatcher)**
+              Match HTTP request body.
+            $ref: '#/definitions/BodyMatcher'
           cookies:
             description: |-
               **[CookieMatcher](#yandex.cloud.smartwebsecurity.v1.Condition.CookieMatcher)**
@@ -1186,6 +1199,41 @@ Required field. ID of the security profile to update. ||
               ]
             }
           },
+          "body": {
+            "bodyMatcher": {
+              // Includes only one of the fields `exactMatch`, `exactNotMatch`, `prefixMatch`, `prefixNotMatch`, `pireRegexMatch`, `pireRegexNotMatch`, `defined`, `listsMatchers`
+              "exactMatch": "string",
+              "exactNotMatch": "string",
+              "prefixMatch": "string",
+              "prefixNotMatch": "string",
+              "pireRegexMatch": "string",
+              "pireRegexNotMatch": "string",
+              "defined": "boolean",
+              "listsMatchers": {
+                "strListsMatch": {
+                  "listIds": [
+                    "string"
+                  ]
+                },
+                "strListsNotMatch": {
+                  "listIds": [
+                    "string"
+                  ]
+                },
+                "regExpListsMatch": {
+                  "listIds": [
+                    "string"
+                  ]
+                },
+                "regExpListsNotMatch": {
+                  "listIds": [
+                    "string"
+                  ]
+                }
+              }
+              // end of the list of possible fields
+            }
+          },
           "cookies": [
             {
               "name": "string",
@@ -1717,6 +1765,41 @@ Required field. ID of the security profile to update. ||
               "listIds": [
                 "string"
               ]
+            }
+          },
+          "body": {
+            "bodyMatcher": {
+              // Includes only one of the fields `exactMatch`, `exactNotMatch`, `prefixMatch`, `prefixNotMatch`, `pireRegexMatch`, `pireRegexNotMatch`, `defined`, `listsMatchers`
+              "exactMatch": "string",
+              "exactNotMatch": "string",
+              "prefixMatch": "string",
+              "prefixNotMatch": "string",
+              "pireRegexMatch": "string",
+              "pireRegexNotMatch": "string",
+              "defined": "boolean",
+              "listsMatchers": {
+                "strListsMatch": {
+                  "listIds": [
+                    "string"
+                  ]
+                },
+                "strListsNotMatch": {
+                  "listIds": [
+                    "string"
+                  ]
+                },
+                "regExpListsMatch": {
+                  "listIds": [
+                    "string"
+                  ]
+                },
+                "regExpListsNotMatch": {
+                  "listIds": [
+                    "string"
+                  ]
+                }
+              }
+              // end of the list of possible fields
             }
           },
           "cookies": [
@@ -2252,6 +2335,41 @@ Required field. ID of the security profile to update. ||
               ]
             }
           },
+          "body": {
+            "bodyMatcher": {
+              // Includes only one of the fields `exactMatch`, `exactNotMatch`, `prefixMatch`, `prefixNotMatch`, `pireRegexMatch`, `pireRegexNotMatch`, `defined`, `listsMatchers`
+              "exactMatch": "string",
+              "exactNotMatch": "string",
+              "prefixMatch": "string",
+              "prefixNotMatch": "string",
+              "pireRegexMatch": "string",
+              "pireRegexNotMatch": "string",
+              "defined": "boolean",
+              "listsMatchers": {
+                "strListsMatch": {
+                  "listIds": [
+                    "string"
+                  ]
+                },
+                "strListsNotMatch": {
+                  "listIds": [
+                    "string"
+                  ]
+                },
+                "regExpListsMatch": {
+                  "listIds": [
+                    "string"
+                  ]
+                },
+                "regExpListsNotMatch": {
+                  "listIds": [
+                    "string"
+                  ]
+                }
+              }
+              // end of the list of possible fields
+            }
+          },
           "cookies": [
             {
               "name": "string",
@@ -2657,6 +2775,9 @@ The maximum number of elements is 20. ||
 || sourceIp | **[IpMatcher](#yandex.cloud.smartwebsecurity.v1.Condition.IpMatcher)**
 
 Match IP. ||
+|| body | **[BodyMatcher](#yandex.cloud.smartwebsecurity.v1.Condition.BodyMatcher)**
+
+Match HTTP request body. ||
 || cookies[] | **[CookieMatcher](#yandex.cloud.smartwebsecurity.v1.Condition.CookieMatcher)**
 
 Match cookies.
@@ -2927,6 +3048,17 @@ AsnRangesMatcher object.
 List of ASN values to match against. OR semantics implied.
 
 The maximum number of elements is 10000. Acceptable values are 0 to 4294967295, inclusive. ||
+|#
+
+## BodyMatcher {#yandex.cloud.smartwebsecurity.v1.Condition.BodyMatcher}
+
+Matcher for the HTTP request body.
+
+#|
+||Field | Description ||
+|| bodyMatcher | **[StringMatcher](#yandex.cloud.smartwebsecurity.v1.Condition.StringMatcher)**
+
+HTTP request body matcher. ||
 |#
 
 ## CookieMatcher {#yandex.cloud.smartwebsecurity.v1.Condition.CookieMatcher}

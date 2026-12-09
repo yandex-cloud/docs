@@ -5,6 +5,8 @@ items:
     href: quickstart.md
   - name: Обзор
     href: overview.md
+  - name: Настроить часовой пояс
+    href: operations/set-time-zone.md
   - name: Поставка данных
     items:
       - name: Обзор
@@ -193,7 +195,7 @@ items:
             href: metrics-ref/managed-ytsaurus-ref.md
           - name: '{{ message-queue-name }}'
             href: metrics-ref/message-queue-ref.md
-          - name: '{{ monitoring-name }}'
+          - name: '{{ monium-name }}'
             href: metrics-ref/monitoring-ref.md
           - name: '{{ network-load-balancer-name }}'
             href: metrics-ref/network-load-balancer-ref.md

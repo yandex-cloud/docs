@@ -1,6 +1,6 @@
 ---
-title: Обзор gRPC API {{ monitoring-full-name }}
-description: 'Справочник gRPC API {{ monitoring-name }}: описание сервисов, методов и обработки ответов и ошибок.'
+title: Обзор gRPC API {{ monium-full-name }}
+description: 'Справочник gRPC API {{ monium-name }}: описание сервисов, методов и обработки ответов и ошибок.'
 alternate:
   - href: ru/monium/api-ref/api-ref-grpc/index.md
     type: text/markdown
@@ -36,7 +36,7 @@ message: "ALREADY_EXISTS: Name must be uniq in parentId"
 
 ## Обработка ошибок {#error-handling}
 
-Если возникает ошибка, {{ monitoring-name }} API возвращает gRPC `status != OK`. В теле ответа содержится подробное описание ошибки в следующем формате:
+Если возникает ошибка, {{ monium-name }} API возвращает gRPC `status != OK`. В теле ответа содержится подробное описание ошибки в следующем формате:
 
 ```text
 code: <number> код ошибки
@@ -49,7 +49,7 @@ code: 6
 message: "ALREADY_EXISTS: Name must be uniq in parentId"
 ```
 
-На данный момент нет фиксированного списка кодов ошибок, поэтому поле `code` зарезервировано для использования в следующих версиях {{ monitoring-name }}.
+На данный момент нет фиксированного списка кодов ошибок, поэтому поле `code` зарезервировано для использования в следующих версиях {{ monium-name }}.
 
 {% note tip %}
 

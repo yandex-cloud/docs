@@ -6,7 +6,7 @@
 
 {{ prometheus-name }} Operator с поддержкой {{ monium-name }} упрощает установку {{ prometheus-name }} Operator, популярного решения для мониторинга кластеров {{ k8s }}, и добавляет интеграцию с системой мониторинга {{ monium-full-name }}. С ее помощью можно собирать, хранить и читать метрики из контейнеров, приложений и инфраструктуры. Система использует модель данных {{ prometheus-name }} и язык запросов [{{ promql-name }}](https://prometheus.io/docs/prometheus/latest/querying/basics/).
 
-В {{ marketplace-full-name }} приложение опубликовано под названием «{{ prometheus-name }} Operator с поддержкой {{ monitoring-full-name }}».
+В {{ marketplace-full-name }} приложение опубликовано под названием «{{ prometheus-name }} Operator с поддержкой {{ monium-full-name }}».
 
 Чтобы настроить мониторинг кластера {{ managed-k8s-name }}:
 

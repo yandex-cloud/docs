@@ -56,7 +56,7 @@ To debug the process of generating a [canonical request](../concepts/pre-signed-
 
 {% note info %}
 
-Make sure that the service account you are using to run `aws` commands has the permissions required to perform the requested actions. For example, to create a bucket, [assign](../../iam/operations/sa/assign-role-for-sa.md) the `storage.editor` [role](../security/index.md#storage-uploader) for the [folder](../../resource-manager/concepts/resources-hierarchy.md#folder) to the service account. For more information, see [{#T}](../security/overview.md).
+Make sure that the service account you are using to run `aws` commands has the permissions required to perform the requested actions. For example, to create a bucket, [assign](../../iam/operations/sa/assign-role-for-sa.md) the `storage.editor` [role](../security/index.md#storage-editor) for the [folder](../../resource-manager/concepts/resources-hierarchy.md#folder) to the service account. For more information, see [{#T}](../security/overview.md).
 
 {% endnote %}
 

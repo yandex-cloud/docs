@@ -234,7 +234,7 @@
    * Managed Service for PostgreSQL, Managed Service for ClickHouse®, Yandex StoreDoc, Managed Service for MySQL®, Yandex Managed Service for Valkey™ и Managed Service for Apache Kafka® — идентификатор хоста в кластере.
    * Message Queue — идентификатор запроса.
    * Cloud Functions — идентификатор функции.
-   * Monitoring, Yandex IoT Core, SpeechKit, Translate и Vision OCR — пустое значение.
+   * Monium, Yandex IoT Core, SpeechKit, Translate и Vision OCR — пустое значение.
    * DataLens — идентификатор экземпляра DataLens.
    * Техническая поддержка — идентификатор подписки.
 * `service_id` — идентификатор сервиса, которому принадлежит потребленный продукт.

@@ -10,6 +10,6 @@ alternate:
 
 # Метрики {{ myt-full-name }}
 
-В этом разделе описаны метрики сервиса [{{ myt-name }}](../../managed-ytsaurus/), поставляемые в {{ monitoring-name }}.
+В этом разделе описаны метрики сервиса [{{ myt-name }}](../../managed-ytsaurus/), поставляемые в {{ monium-name }}.
 
 {% include [managed-ytsaurus.md](../../_includes/monitoring/metrics-ref/managed-ytsaurus.md) %}

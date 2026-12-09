@@ -1,13 +1,13 @@
 ---
-title: Как создать подключение к {{ monitoring-name }}
-description: Следуя данной инструкции, вы сможете создать подключение к {{ monitoring-name }}.
+title: Как создать подключение к {{ monium-name }}
+description: Следуя данной инструкции, вы сможете создать подключение к {{ monium-name }}.
 alternate:
   - href: ru/datalens/operations/connection/create-monitoring.md
     type: text/markdown
     title: Markdown version
 ---
 
-# Создание подключения к {{ monitoring-name }}
+# Создание подключения к {{ monium-name }}
 
 {% note info %}
 
@@ -17,7 +17,7 @@ alternate:
 
 {% endnote %}
 
-Чтобы создать подключение к {{ monitoring-name }}:
+Чтобы создать подключение к {{ monium-name }}:
 
 1. Перейдите на [страницу создания нового подключения]({{ link-datalens-main }}/connections/new).
 1. В разделе **Файлы и сервисы** выберите подключение **Мониторинг**.

@@ -288,7 +288,7 @@ alternate:
 Лимиты для {{ metadata-hub-full-name }} не установлены.
 
 
-### {{ monitoring-full-name }} {#monitoring}
+### {{ monium-full-name }} {#monitoring}
 
 {% include [monitoring-limits.md](../../_includes/monitoring/monitoring-limits.md) %}
 

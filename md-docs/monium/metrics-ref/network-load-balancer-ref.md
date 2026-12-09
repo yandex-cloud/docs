@@ -2,7 +2,7 @@
 
 # Метрики Yandex Network Load Balancer
 
-В этом разделе описаны метрики сервиса [Network Load Balancer](../../network-load-balancer/index.md), поставляемые в Monium Metrics.
+В этом разделе описаны метрики сервиса [Network Load Balancer](../../network-load-balancer/index.md), поставляемые в Monium.
 
 Метрики сервиса Network Load Balancer автоматически передаются в [Monium](../metrics/overview.md) в [проект каталога](*monium-folder-project), в котором находится балансировщик.
 

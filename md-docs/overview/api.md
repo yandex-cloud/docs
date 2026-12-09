@@ -52,7 +52,7 @@
 | Yandex Managed Service for YDB                     | [gRPC](../ydb/api-ref/grpc/index.md)<br>[REST](../ydb/api-ref/index.md)<br>[Document API](../ydb/docapi/api-ref/index.md) |
 | Yandex Managed Service for YTsaurus                     | [gRPC](../managed-ytsaurus/api-ref/grpc/index.md)<br>[REST](../managed-ytsaurus/api-ref/index.md) |
 | Yandex Message Queue           | [REST](../message-queue/api-ref/index.md) |
-| Yandex Monitoring              | [gRPC](../monium/api-ref/api-ref-grpc/index.md)<br>[REST](../monium/api-ref/index.md) |
+| Yandex Monium              | [gRPC](../monium/api-ref/api-ref-grpc/index.md)<br>[REST](../monium/api-ref/index.md) |
 | Yandex Network Load Balancer   | [gRPC](../network-load-balancer/api-ref/grpc/index.md)<br>[REST](../network-load-balancer/api-ref/index.md) |
 | Yandex Object Storage              | [gRPC](../storage/api-ref/grpc/index.md)<br>[REST](../storage/api-ref/index.md)<br>[S3 REST](../storage/s3/index.md) |
 | Yandex Resource Manager                  | [gRPC](../resource-manager/api-ref/grpc/index.md)<br>[REST](../resource-manager/api-ref/index.md) |

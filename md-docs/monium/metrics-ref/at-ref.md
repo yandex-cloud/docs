@@ -2,7 +2,7 @@
 
 # Метрики Yandex Audit Trails
 
-В этом разделе описаны метрики сервиса [Audit Trails](../../audit-trails/index.md), поставляемые в Monium Metrics.
+В этом разделе описаны метрики сервиса [Audit Trails](../../audit-trails/index.md), поставляемые в Monium.
 
 Метрики сервиса Audit Trails автоматически передаются в [Monium](../metrics/overview.md) в [проект каталога](*monium-folder-project), в котором находится трейл.
 

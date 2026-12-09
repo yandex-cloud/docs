@@ -47,6 +47,33 @@ alternate:
 
      Чтобы удалить все настроенные политики доступа к реестру и сразу задать новые, используйте команду `yc cloud-registry registry set-ip-permissions`.
 
+- {{ TF }} {#tf}
+
+  {% include [terraform-install](../../../_includes/terraform-install.md) %}
+
+  1. Откройте конфигурационный файл и удалите IP-адрес из списков `pull` и (или) `push` ресурса `yandex_cloudregistry_registry_ip_permission`, либо удалите ресурс целиком, если политика доступа больше не нужна:
+
+     ```hcl
+     resource "yandex_cloudregistry_registry_ip_permission" "my_ip_permission" {
+       registry_id = "<идентификатор_реестра>"
+       pull        = ["<IP-адрес>"]
+       push        = ["<IP-адрес>"]
+     }
+     ```
+
+     Где:
+     * `pull` — IP-адреса, с которых разрешено скачивание [артефактов](../../concepts/artifacts/index.md) из реестра. Необязательный параметр.
+     * `push` — IP-адреса, с которых разрешена загрузка артефактов в реестр. Необязательный параметр.
+
+     Более подробная информация о параметрах ресурса `yandex_cloudregistry_registry_ip_permission` в [документации провайдера]({{ tf-provider-resources-link }}/cloudregistry_registry_ip_permission).
+  1. {% include [terraform-validate-plan-apply](../../../_tutorials/_tutorials_includes/terraform-validate-plan-apply.md) %}
+
+  Проверить изменение политики доступа можно в [консоли управления]({{ link-console-main }}) или с помощью команды [CLI](../../../cli/):
+
+  ```bash
+  yc cloud-registry registry list-ip-permissions <имя_или_идентификатор_реестра>
+  ```
+
 - API {#api}
 
   Чтобы удалить политику доступа к реестру, воспользуйтесь методом REST API [updateIpPermissions](../../api-ref/Registry/updateIpPermissions.md) для ресурса [Registry](../../api-ref/Registry/index.md) или вызовом gRPC API [RegistryService/UpdateIpPermissions](../../api-ref/grpc/Registry/updateIpPermissions.md).

@@ -12,7 +12,8 @@ Users with this role can:
 * View and edit vulnerability scanning settings for artifacts.
 * View vulnerability scanning results.
 * View info on registry [lifecycle policies](../../cloud-registry/concepts/lifecycle-policy.md) as well as create, modify, or delete such policies and test them in `dry run` mode.
+* Run [migration](../../container-registry/tutorials/container-registry-migration.md) jobs from {{ container-registry-name }} to {{ cloud-registry-name }}, as well as view info on the status of such jobs.
 * View info on the {{ cloud-registry-name }} quotas.
 * View info on the relevant [cloud](../../resource-manager/concepts/resources-hierarchy.md#cloud) and [folder](../../resource-manager/concepts/resources-hierarchy.md#folder).
 
-This role includes the `cloud-registry.editor` permissions.
+This role includes the `cloud-registry.editor` and `cloud-registry.registries.migrationRunner` permissions.

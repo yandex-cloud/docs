@@ -1,6 +1,6 @@
 [Документация Yandex Cloud](../index.md) > [Yandex MPP Analytics for PostgreSQL](index.md) > Справочник метрик
 
-# Справочник метрик Monium Metrics
+# Справочник метрик
 
 
 Метрики сервиса Yandex MPP Analytics for PostgreSQL автоматически передаются в [Monium](../monium/metrics/overview.md) в [проект каталога](*monium-folder-project), в котором находится кластер.

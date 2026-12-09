@@ -2094,7 +2094,7 @@ gt4.1 ^1^ | 0
 Лимиты для Yandex MetaData Hub не установлены.
 
 
-### Yandex Monitoring {#monitoring}
+### Yandex Monium {#monitoring}
 
 #### Квоты {#monitoring-quotas}
 

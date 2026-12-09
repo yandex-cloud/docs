@@ -38,7 +38,7 @@
 | Azure Marketplace | [Yandex Cloud Marketplace](../../marketplace/index.md) |
 | Azure Media Services | [Yandex Cloud Video](../../video/index.md) |
 | Azure Machine Learning, Azure Databricks, ONNX Runtime | [Yandex DataSphere](../../datasphere/index.md) |
-| Azure Monitor | [Yandex Monitoring](../../monium/index.md) |
+| Azure Monitor | [Yandex Monium](../../monium/index.md) |
 | Azure Monitor Logs | [Yandex Cloud Logging](../../logging/migration-to-monium.md) |
 | Azure Monitor (Activity Log) | [Yandex Audit Trails](../../audit-trails/index.md) |
 | Azure Monitor (частично) | [Yandex Monium](../../monium/index.md) |

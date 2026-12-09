@@ -75,6 +75,11 @@ apiPlayground:
             and `auto_line` after creation. However, the parameters inside
             the existing type structure can be modified.
           $ref: '#/definitions/AutoLineParams'
+        audioSettings:
+          description: |-
+            **[StreamLineAudioSettings](#yandex.cloud.video.v1.StreamLineAudioSettings)**
+            Audio tracks settings.
+          $ref: '#/definitions/StreamLineAudioSettings'
         processingSettings:
           description: |-
             **[StreamLineProcessingSettings](#yandex.cloud.video.v1.StreamLineProcessingSettings)**
@@ -164,6 +169,41 @@ apiPlayground:
       AutoLineParams:
         type: object
         properties: {}
+      AudioTrack:
+        type: object
+        properties:
+          trackIndex:
+            description: |-
+              **string** (int64)
+              Audio track index (one-based).
+            type: string
+            format: int64
+          label:
+            description: |-
+              **string**
+              Audio track label (e.g. "English").
+              The maximum string length in characters is 50.
+            type: string
+          lang:
+            description: |-
+              **string**
+              Required field. Audio track language in ISO 639-2/T format (e.g. "eng").
+              @see https://www.loc.gov/standards/iso639-2/php/code_list.php
+              Value must match the regular expression ` aar|abk|afr|aka|amh|ara|arg|asm|ava|ave|aym|aze|bak|bam|bel|ben|bis|bod|bos|bre|bul|cat|ces|cha|che|chu|chv|cor|cos|cre|cym|dan|deu|div|dzo|ell|eng|epo|est|eus|ewe|fao|fas|fij|fin|fra|fry|ful|gla|gle|glg|glv|grn|guj|hat|hau|heb|her|hin|hmo|hrv|hun|hye|ibo|ido|iii|iku|ile|ina|ind|ipk|isl|ita|jav|jpn|kal|kan|kas|kat|kau|kaz|khm|kik|kin|kir|kom|kon|kor|kua|kur|lao|lat|lav|lim|lin|lit|ltz|lub|lug|mah|mal|mar|mkd|mlg|mlt|mon|mri|msa|mya|nau|nav|nbl|nde|ndo|nep|nld|nno|nob|nor|nya|oci|oji|ori|orm|oss|pan|pli|pol|por|pus|que|roh|ron|run|rus|sag|san|sin|slk|slv|sme|smo|sna|snd|som|sot|spa|sqi|srd|srp|ssw|sun|swa|swe|tah|tam|tat|tel|tgk|tgl|tha|tir|ton|tsn|tso|tuk|tur|twi|uig|ukr|und|urd|uzb|ven|vie|vol|wln|wol|xho|yid|yor|zha|zho|zul|zxx `.
+            pattern: aar|abk|afr|aka|amh|ara|arg|asm|ava|ave|aym|aze|bak|bam|bel|ben|bis|bod|bos|bre|bul|cat|ces|cha|che|chu|chv|cor|cos|cre|cym|dan|deu|div|dzo|ell|eng|epo|est|eus|ewe|fao|fas|fij|fin|fra|fry|ful|gla|gle|glg|glv|grn|guj|hat|hau|heb|her|hin|hmo|hrv|hun|hye|ibo|ido|iii|iku|ile|ina|ind|ipk|isl|ita|jav|jpn|kal|kan|kas|kat|kau|kaz|khm|kik|kin|kir|kom|kon|kor|kua|kur|lao|lat|lav|lim|lin|lit|ltz|lub|lug|mah|mal|mar|mkd|mlg|mlt|mon|mri|msa|mya|nau|nav|nbl|nde|ndo|nep|nld|nno|nob|nor|nya|oci|oji|ori|orm|oss|pan|pli|pol|por|pus|que|roh|ron|run|rus|sag|san|sin|slk|slv|sme|smo|sna|snd|som|sot|spa|sqi|srd|srp|ssw|sun|swa|swe|tah|tam|tat|tel|tgk|tgl|tha|tir|ton|tsn|tso|tuk|tur|twi|uig|ukr|und|urd|uzb|ven|vie|vol|wln|wol|xho|yid|yor|zha|zho|zul|zxx
+            type: string
+        required:
+          - lang
+      StreamLineAudioSettings:
+        type: object
+        properties:
+          audioTracks:
+            description: |-
+              **[AudioTrack](#yandex.cloud.video.v1.StreamLineAudioSettings.AudioTrack)**
+              List of audio tracks.
+            type: array
+            items:
+              $ref: '#/definitions/AudioTrack'
       InputTrack:
         type: object
         properties:
@@ -208,18 +248,6 @@ apiPlayground:
             type: string
         required:
           - dstLang
-      AudioTrack:
-        type: object
-        properties:
-          dstLang:
-            description: |-
-              **string**
-              Required field. Target language represented as a three-letter code according to ISO 639-2/T.
-              Value must match the regular expression ` eng|kaz|rus `.
-            pattern: eng|kaz|rus
-            type: string
-        required:
-          - dstLang
       TranslationTrack:
         type: object
         properties:
@@ -237,7 +265,7 @@ apiPlayground:
               $ref: '#/definitions/SubtitleTrack'
           audios:
             description: |-
-              **[AudioTrack](#yandex.cloud.video.v1.StreamLineProcessingSettings.AudioTrack)**
+              **[AudioTrack](#yandex.cloud.video.v1.StreamLineAudioSettings.AudioTrack)**
               Settings for target audio tracks.
             type: array
             items:
@@ -312,6 +340,15 @@ POST https://video.{{ api-host }}/video/v1/streamLines
   "manualLine": "object",
   "autoLine": "object",
   // end of the list of possible fields
+  "audioSettings": {
+    "audioTracks": [
+      {
+        "trackIndex": "string",
+        "label": "string",
+        "lang": "string"
+      }
+    ]
+  },
   "processingSettings": {
     "summarization": {
       "enable": "boolean",
@@ -411,6 +448,9 @@ Line type.
 The line type selection is permanent and cannot be switched between `manual_line`
 and `auto_line` after creation. However, the parameters inside
 the existing type structure can be modified. ||
+|| audioSettings | **[StreamLineAudioSettings](#yandex.cloud.video.v1.StreamLineAudioSettings)**
+
+Audio tracks settings. ||
 || processingSettings | **[StreamLineProcessingSettings](#yandex.cloud.video.v1.StreamLineProcessingSettings)**
 
 Processing settings. ||
@@ -460,6 +500,38 @@ Value must match the regular expression ` srt://.* `. ||
 The backup SRT URL from which to pull the video stream.
 
 Value must match the regular expression ``` (|srt://.*) ```. ||
+|#
+
+## StreamLineAudioSettings {#yandex.cloud.video.v1.StreamLineAudioSettings}
+
+Overrides labels and language codes for selected input audio tracks.
+Use labels to customize audio track names displayed in the player.
+
+#|
+||Field | Description ||
+|| audioTracks[] | **[AudioTrack](#yandex.cloud.video.v1.StreamLineAudioSettings.AudioTrack)**
+
+List of audio tracks. ||
+|#
+
+## AudioTrack {#yandex.cloud.video.v1.StreamLineAudioSettings.AudioTrack}
+
+#|
+||Field | Description ||
+|| trackIndex | **string** (int64)
+
+Audio track index (one-based). ||
+|| label | **string**
+
+Audio track label (e.g. "English").
+
+The maximum string length in characters is 50. ||
+|| lang | **string**
+
+Required field. Audio track language in ISO 639-2/T format (e.g. "eng").
+@see https://www.loc.gov/standards/iso639-2/php/code_list.php
+
+Value must match the regular expression ``` aar|abk|afr|aka|amh|ara|arg|asm|ava|ave|aym|aze|bak|bam|bel|ben|bis|bod|bos|bre|bul|cat|ces|cha|che|chu|chv|cor|cos|cre|cym|dan|deu|div|dzo|ell|eng|epo|est|eus|ewe|fao|fas|fij|fin|fra|fry|ful|gla|gle|glg|glv|grn|guj|hat|hau|heb|her|hin|hmo|hrv|hun|hye|ibo|ido|iii|iku|ile|ina|ind|ipk|isl|ita|jav|jpn|kal|kan|kas|kat|kau|kaz|khm|kik|kin|kir|kom|kon|kor|kua|kur|lao|lat|lav|lim|lin|lit|ltz|lub|lug|mah|mal|mar|mkd|mlg|mlt|mon|mri|msa|mya|nau|nav|nbl|nde|ndo|nep|nld|nno|nob|nor|nya|oci|oji|ori|orm|oss|pan|pli|pol|por|pus|que|roh|ron|run|rus|sag|san|sin|slk|slv|sme|smo|sna|snd|som|sot|spa|sqi|srd|srp|ssw|sun|swa|swe|tah|tam|tat|tel|tgk|tgl|tha|tir|ton|tsn|tso|tuk|tur|twi|uig|ukr|und|urd|uzb|ven|vie|vol|wln|wol|xho|yid|yor|zha|zho|zul|zxx ```. ||
 |#
 
 ## StreamLineProcessingSettings {#yandex.cloud.video.v1.StreamLineProcessingSettings}

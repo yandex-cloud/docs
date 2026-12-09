@@ -10,6 +10,6 @@ alternate:
 
 # Метрики {{ unified-agent-full-name }}
 
-В этом разделе описаны метрики {{ unified-agent-short-name }}, поставляемые в {{ monitoring-name }}.
+В этом разделе описаны метрики {{ unified-agent-short-name }}, поставляемые в {{ monium-name }}.
 
 {% include [storage.md](../../_includes/monitoring/metrics-ref/unifiedagent.md) %}

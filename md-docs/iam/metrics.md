@@ -1,6 +1,6 @@
 [Документация Yandex Cloud](../index.md) > [Yandex Identity and Access Management](index.md) > Справочник метрик
 
-# Справочник метрик Monium Metrics
+# Справочник метрик
 
 Метрики сервиса Identity and Access Management автоматически передаются в [Monium](../monium/metrics/overview.md) в [проект каталога](*monium-folder-project), в котором находятся ресурсы сервиса.
 

@@ -11,6 +11,65 @@ alternate:
 
 ## Текущая версия {#latest-release}
 
+### Версия 1.51.0 (07.12.26) {#v-1-51-0}
+
+#### {{ cr-name }} {#v-1-51-0-cr-name}
+
+Добавлена команда `yc cloudrouter v2 routing-instance list-peerings` для просмотра списка пирингов экземпляра маршрутизации.
+
+#### {{ mmy-name }} {#v-1-51-0-mmy-name}
+
+Добавлена поддержка чтения и изменения настроек кластеров MySQL 9.7 в командах:
+
+* `yc managed-mysql cluster get`;
+* `yc managed-mysql cluster update-config`.
+
+#### {{ mpg-name }} {#v-1-51-0-mpg-name}
+
+* Добавлен параметр `--client-tls-mode` для настройки режима TLS клиентских подключений к Odyssey в команды:
+
+  * `yc managed-postgresql cluster create`;
+  * `yc managed-postgresql cluster update`;
+  * `yc managed-postgresql cluster restore`.
+
+  Режим `CLIENT_TLS_MODE_ALLOW` требует TLS для подключений к хостам с публичным доступом и допускает подключения с TLS и без него к остальным хостам. Режим `CLIENT_TLS_MODE_REQUIRE` требует TLS для всех клиентских подключений.
+
+  Если параметр не указан, пуст или равен `CLIENT_TLS_MODE_UNSPECIFIED`, при создании кластера используется `CLIENT_TLS_MODE_REQUIRE`, при изменении сохраняется текущий режим, а при восстановлении наследуется режим исходного кластера.
+
+* В табличный вывод команд для просмотра нескольких кластеров добавлен столбец `CLIENT TLS MODE`:
+
+  * `yc managed-postgresql cluster get`;
+  * `yc managed-postgresql cluster list`.
+
+  При просмотре одного кластера команда `yc managed-postgresql cluster get` выводит режим TLS в поле `config.client_tls_mode`, если значение отличается от `CLIENT_TLS_MODE_UNSPECIFIED`.
+
+#### {{ objstorage-name }} {#v-1-51-0-objstorage-name}
+
+* Добавлен параметр `--encoding-type` со значением `url` в команду `yc storage s3api list-objects` для получения ключей объектов в URL-кодировке.
+* В пример конфигурации жизненного цикла, генерируемый с помощью параметра `--generate-lifecycle-skeleton` команды `yc storage bucket update`, добавлен параметр `newer_noncurrent_versions`.
+
+#### {{ sf-name }} {#v-1-51-0-sf-name}
+
+Удалены команды создания и изменения триггеров для IoT Core в связи с прекращением поддержки источников IoT Core и IoT Core Broker:
+
+* `yc serverless trigger create internet-of-things`;
+* `yc serverless trigger create iot-broker`;
+* `yc serverless trigger update internet-of-things`;
+* `yc serverless trigger update iot-broker`;
+* `yc serverless trigger v2 create internet-of-things`;
+* `yc serverless trigger v2 create iot-broker`;
+* `yc serverless trigger v2 update internet-of-things`;
+* `yc serverless trigger v2 update iot-broker`.
+
+#### {{ sws-name }} {#v-1-51-0-sws-name}
+
+Исправлен табличный вывод списков профилей ARL и WAF в командах:
+
+* `yc smartwebsecurity advanced-rate-limiter advanced-rate-limiter-profile list`;
+* `yc smartwebsecurity waf waf-profile list`.
+
+## Предыдущие релизы {#previous-release}
+
 ### Версия 1.50.0 (03.12.26) {#v-1-50-0}
 
 #### {{ baremetal-name }} {#v-1-50-0-baremetal-name}
@@ -63,8 +122,6 @@ alternate:
 * Добавлен параметр `--agent` для работы с `yc` через JSON. Агенты могут получать список команд, узнавать их параметры и обрабатывать результаты и ошибки в одном формате.
 * Команда `yc components update` использует меньше оперативной памяти при скачивании обновления.
 * Команда `yc --version` снова выводит версию CLI вместо справки.
-
-## Предыдущие релизы {#previous-release}
 
 ### Версия 1.49.0 (30.11.26) {#v-1-49-0}
 

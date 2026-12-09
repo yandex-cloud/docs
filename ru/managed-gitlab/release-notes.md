@@ -58,7 +58,7 @@ alternate:
 
 ## Октябрь 2024 {#oct-2024}
 
-Добавлена возможность мониторинга состояния инстанса {{ GL }} в консоли управления {{ yandex-cloud }}. Графики состояния можно посмотреть на вкладке **{{ ui-key.yacloud.common.monitoring }}** или в сервисе [{{ monitoring-full-name }}](../monium/overview.md). Функциональность находится на стадии [Preview](../overview/concepts/launch-stages.md).
+Добавлена возможность мониторинга состояния инстанса {{ GL }} в консоли управления {{ yandex-cloud }}. Графики состояния можно посмотреть на вкладке **{{ ui-key.yacloud.common.monitoring }}** или в сервисе [{{ monium-full-name }}](../monium/overview.md). Функциональность находится на стадии [Preview](../overview/concepts/launch-stages.md).
 
 ## Сентябрь 2024 {#sep-2024}
 

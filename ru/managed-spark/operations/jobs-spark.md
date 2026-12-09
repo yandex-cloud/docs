@@ -17,6 +17,8 @@ alternate:
 
 {% endnote %}
 
+{% include [job-sa-role](../../_includes/managed-spark/job-sa-role.md) %}
+
 Чтобы создать задание:
 
 {% list tabs group=instructions %}

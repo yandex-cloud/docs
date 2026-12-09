@@ -694,6 +694,10 @@ alternate:
 
 {% include [cic.viewer](../_roles/cic/viewer.md) %}
 
+#### cic.user {#cic-user}
+
+{% include [cic.user](../_roles/cic/user.md) %}
+
 #### cic.editor {#cic-editor}
 
 {% include [cic.editor](../_roles/cic/editor.md) %}
@@ -896,6 +900,14 @@ alternate:
 #### cloud-registry.artifacts.scanner {#cloud-registry-artifacts-scanner}
 
 {% include [cloud-registry-artifacts-scanner](../_roles/cloud-registry/artifacts/scanner.md) %}
+
+#### cloud-registry.registries.migrationViewer {#cloud-registry-registries-migrationViewer}
+
+{% include [cloud-registry-registries-migrationViewer](../_roles/cloud-registry/registries/migrationViewer.md) %}
+
+#### cloud-registry.registries.migrationRunner {#cloud-registry-registries-migrationRunner}
+
+{% include [cloud-registry-registries-migrationRunner](../_roles/cloud-registry/registries/migrationRunner.md) %}
 
 Подробнее в [{#T}](../cloud-registry/security/index.md).
 

@@ -7,7 +7,8 @@ Manage service accounts
 ## Options
 
 ```
-  -h, --help   help for service-accounts
+  -h, --help         help for service-accounts
+      --out format   output format (json, text) (default text)
 ```
 
 ## Options inherited from parent commands

@@ -1,6 +1,6 @@
 [Документация Yandex Cloud](../index.md) > [Yandex Managed Service for Apache Airflow™](index.md) > Справочник метрик
 
-# Справочник метрик Monium Metrics
+# Справочник метрик
 
 Метрики сервиса Managed Service for Apache Airflow™ автоматически передаются в [Monium](../monium/metrics/overview.md) в [проект каталога](*monium-folder-project), в котором находится кластер.
 

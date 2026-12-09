@@ -1,6 +1,6 @@
 [Документация Yandex Cloud](../index.md) > [Yandex Compute Cloud](index.md) > Справочник метрик
 
-# Справочник метрик Monium Metrics
+# Справочник метрик
 
 Метрики сервиса Compute Cloud автоматически передаются в [Monium](../monium/metrics/overview.md) в [проект каталога](*monium-folder-project), в котором находятся ресурсы сервиса.
 

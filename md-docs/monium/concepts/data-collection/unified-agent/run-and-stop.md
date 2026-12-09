@@ -1,10 +1,10 @@
 [Документация Yandex Cloud](../../../../index.md) > [Monium](../../../index.md) > Поставка данных > [Unified Agent](index.md) > Запуск и остановка
 
-# Запуск и остановка Unified Agent
+# Запуск и остановка Yandex Unified Agent
 
 ## Запуск {#run}
 
-[Установите](installation.md#setup) Unified Agent и запустите его одним из способов:
+[Установите](installation.md#setup) Yandex Unified Agent и запустите его одним из способов:
 
 {% list tabs group=unified_agent %}
 
@@ -95,7 +95,7 @@
 
 - При создании ВМ {#vm}
 
-  После разворачивания ВМ Unified Agent запустится автоматически и начнет передавать базовые метрики ВМ в сервис Monium Metrics.
+  После разворачивания ВМ Unified Agent запустится автоматически и начнет передавать базовые метрики ВМ в сервис Yandex Monium.
 
   Обновление и поддержка агента выполняются самостоятельно.
 

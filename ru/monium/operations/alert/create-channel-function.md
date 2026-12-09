@@ -1,5 +1,5 @@
 ---
-title: Как создать канал уведомлений с вызовом функции в {{ monitoring-full-name }}
+title: Как создать канал уведомлений с вызовом функции в {{ monium-full-name }}
 description: Следуя данной инструкции, вы сможете создать канал уведомлений с вызовом функции {{ sf-full-name }}.
 alternate:
   - href: ru/monium/operations/alert/create-channel-function.md

@@ -24,8 +24,8 @@ There are two types of object locks that are set for a certain period, i.e., unt
 
 Governance-mode retention
 
-: Users with the permission to upload objects (the [`storage.uploader`](../security/index.md#storage-uploader) role) can set locks.
-: Users with the {{ objstorage-name }} admin permissions (the [`storage.admin`](../security/index.md#storage-admin) role) can override locks (delete or overwrite object versions), change their retention period, and remove them. Users need to explicitly confirm such actions, e.g., when sending a request via an Amazon S3-compatible REST API with the `X-Amz-Bypass-Governance-Retention: true` header.
+: Users with the permission to upload objects (the `storage.uploader` [role](../security/index.md#storage-uploader)) can set locks.
+: Users with the {{ objstorage-name }} admin permissions (the `storage.admin` [role](../security/index.md#storage-admin)) can override locks (delete or overwrite object versions), change their retention period, and remove them. Users need to explicitly confirm such actions, e.g., when sending a request via an Amazon S3-compatible REST API with the `X-Amz-Bypass-Governance-Retention: true` header.
 
 Compliance-mode retention
 

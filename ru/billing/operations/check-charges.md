@@ -28,7 +28,7 @@ alternate:
   1. {% include [move-to-billing-step](../_includes/move-to-billing-step.md) %}
   1. Выберите аккаунт, для которого хотите получить детализацию.
   1. На панели слева выберите ![image](../../_assets/console-icons/square-chart-column.svg) **{{ ui-key.yacloud_billing.billing.account.switch_detail }}**.
-  1. Выберите глубину детализации.
+  1. Выберите [глубину детализации](#granularity).
 
 - Консоль управления {#console}
 
@@ -38,9 +38,11 @@ alternate:
 
         {% include [hide-private-data](../_includes/billing-widget-hide-private-data.md) %}
     1. Чтобы перейти к детализации в виде графиков и таблицы в сервисе {{ billing-name }}, нажмите **{{ ui-key.yacloud_billing_account.billing-widget.details }}**.
-    1. Выберите глубину детализации.
+    1. Выберите [глубину детализации](#granularity).
 
 {% endlist %}
+
+## Глубина детализации {#granularity}
 
 В зависимости от выбранной глубины детализации вы сможете просматривать разные данные:
 

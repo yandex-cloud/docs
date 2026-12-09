@@ -3,7 +3,7 @@
 # Метрики Yandex Serverless Containers
 
 
-В этом разделе описаны метрики сервиса [Serverless Containers](../../serverless-containers/index.md), поставляемые в Monium Metrics.
+В этом разделе описаны метрики сервиса [Serverless Containers](../../serverless-containers/index.md), поставляемые в Monium.
 
 Имя метрики пишется в метку `name`.
 

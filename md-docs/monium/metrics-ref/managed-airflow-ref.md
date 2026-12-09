@@ -3,7 +3,7 @@
 # Метрики Yandex Managed Service for Apache Airflow™
 
 
-В этом разделе описаны метрики сервиса [Managed Service for Apache Airflow™](../../managed-airflow/index.md), поставляемые в Monium Metrics.
+В этом разделе описаны метрики сервиса [Managed Service for Apache Airflow™](../../managed-airflow/index.md), поставляемые в Monium.
 
 Метрики сервиса Managed Service for Apache Airflow™ автоматически передаются в [Monium](../metrics/overview.md) в [проект каталога](*monium-folder-project), в котором находится кластер.
 

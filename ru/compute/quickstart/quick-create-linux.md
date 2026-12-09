@@ -30,7 +30,7 @@ alternate:
 
 ## Подключитесь к ВМ {#connect-to-vm}
 
-{% include notitle [vm-connect-ssh](../operations/vm-connect/ssh.md#vm-connect) %}
+{% include [vm-connect-ssh](../../_includes/compute/vm-connect-ssh.md) %}
 
 ## Настройте серийную консоль {#serial-console}
 

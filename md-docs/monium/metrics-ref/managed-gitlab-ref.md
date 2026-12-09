@@ -3,7 +3,7 @@
 # Метрики Yandex Managed Service for GitLab
 
 
-В этом разделе описаны метрики сервиса [Managed Service for GitLab](../../managed-gitlab/index.md), поставляемые в Monium Metrics.
+В этом разделе описаны метрики сервиса [Managed Service for GitLab](../../managed-gitlab/index.md), поставляемые в Monium.
 
 Метрики сервиса Managed Service for GitLab автоматически передаются в [Monium](../metrics/overview.md) в [проект каталога](*monium-folder-project), в котором находится инстанс.
 

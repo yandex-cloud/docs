@@ -25,7 +25,7 @@ For examples of bucket policies for specific use cases, see [Configuration examp
 
 ## Applying or updating a policy {#apply-policy}
 
-The minimum role required to apply or update a bucket policy is `storage.configurer`. For more information, see the [role description](../../../storage/security/index.md#storage-configurer).
+The minimum role required to apply or update a bucket policy is `storage.configurer`. For more information, see the [role](../../../storage/security/index.md#storage-configurer) description.
 
 {% note info %}
 
@@ -369,7 +369,7 @@ To delete a rule from an access policy:
 
 ## Viewing a policy {#view-policy}
 
-The minimum role required to view a bucket policy is `storage.configViewer`. For more information, see the [role description](../../../storage/security/index.md#storage-config-viewer).
+The minimum role required to view a bucket policy is `storage.configViewer`. For more information, see the [role](../../../storage/security/index.md#storage-config-viewer) description.
 
 To view the bucket policy applied to a bucket:
 
@@ -410,7 +410,7 @@ To view the bucket policy applied to a bucket:
 
 ## Deleting a policy {#delete-policy}
 
-The minimum role required to delete a bucket policy is `storage.configurer`. For more information, see the [role description](../../../storage/security/index.md#storage-configurer).
+The minimum role required to delete a bucket policy is `storage.configurer`. For more information, see the [role](../../../storage/security/index.md#storage-configurer) description.
 
 To delete a bucket policy:
 

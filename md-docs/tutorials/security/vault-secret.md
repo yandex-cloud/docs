@@ -4,9 +4,9 @@
 
 Сборка [HashiCorp Vault](https://www.vaultproject.io/) с поддержкой Yandex Key Management Service доступна в виде [образа ВМ](https://yandex.cloud/ru/marketplace/products/yc/vault-yckms) в Cloud Marketplace и docker-образа. Она отличается от [основной](https://hub.docker.com/_/vault) только одним из бинарных файлов Vault, в который добавлена поддержка Key Management Service.
 
-Данная сборка позволяет использовать Key Management Service в качестве доверенного сервиса для шифрования секретов. Реализуется это через механизм [Auto Unseal](https://www.vaultproject.io/docs/concepts/seal#auto-unseal).
+Эта сборка позволяет использовать Key Management Service в качестве доверенного сервиса для шифрования секретов. Реализуется это через механизм [Auto Unseal](https://www.vaultproject.io/docs/concepts/seal#auto-unseal).
 
-Из этого руководства вы узнаете как настроить механизм Auto Unseal для работы с KMS.
+Из этого руководства вы узнаете, как настроить механизм Auto Unseal для работы с KMS.
 
 Чтобы настроить Auto Unseal:
 1. [Подготовьте облако к работе](#before-you-begin).
@@ -14,7 +14,7 @@
 
 ## Подготовьте облако к работе {#before-you-begin}
 
-1. Скачайте последнюю версию docker-образа, используйте команду:
+1. Скачайте последнюю версию docker-образа с помощью команды:
 
       ```bash
    docker pull cr.yandex/yc/vault
@@ -26,7 +26,7 @@
 
     - Сервисный аккаунт, привязанный к ВМ {#service-account-vm}
 
-        Для аутентификации будет использоваться [IAM-токен](../../iam/concepts/authorization/iam-token.md), автоматически извлекаемый из [метаданных ВМ](../../compute/concepts/vm-metadata.md). Подробнее об этом читайте в разделе [Работа с Yandex Cloud изнутри виртуальной машины](../../compute/operations/vm-connect/auth-inside-vm.md).
+        Для аутентификации будет использоваться [IAM-токен](../../iam/concepts/authorization/iam-token.md), автоматически извлекаемый из [метаданных ВМ](../../compute/concepts/vm-metadata.md). Подробнее в разделе [Работа с Yandex Cloud изнутри виртуальной машины](../../compute/operations/vm-connect/auth-inside-vm.md).
 
         {% note tip %}
 
@@ -36,7 +36,7 @@
 
     - Произвольный сервисный аккаунт {#service-account}
 
-        Для аутентификации будет использован авторизованный ключ. Подробнее о том, как работать с авторизованным ключом читайте в разделе [Получить IAM-токен с помощью CLI](../../iam/operations/iam-token/create-for-sa.md#via-cli).
+        Для аутентификации будет использован авторизованный ключ. Подробнее в разделе [Получить IAM-токен с помощью CLI](../../iam/operations/iam-token/create-for-sa.md#via-cli).
 
     - Федеративный, локальный или аккаунт на Яндексе {#yandex-account}
 
@@ -58,7 +58,7 @@
 В стоимость поддержки инфраструктуры входят:
 * плата за постоянно запущенную ВМ ([тарифы Yandex Compute Cloud](../../compute/pricing.md));
 * плата за использование динамического или статического [внешнего IP-адреса](../../vpc/concepts/address.md#public-addresses) ([тарифы Yandex Virtual Private Cloud](../../vpc/pricing.md));
-* плата за количество активных версий KMS-ключа и число выполненных криптографических операций ([тарифы Yandex Virtual Private Cloud](../../kms/pricing.md)).
+* плата за количество активных версий KMS-ключа и число выполненных криптографических операций ([тарифы Yandex Key Management Service](../../kms/pricing.md)).
 
 ## Настройте Auto Unseal {#setup}
 
@@ -78,7 +78,7 @@
 
     - Сервисный аккаунт, привязанный к ВМ {#service-account-vm}
 
-      Привяжите сервисный аккаунт к ВМ в соответствии с [инструкцией](../../compute/operations/vm-connect/auth-inside-vm.md).
+      [Привяжите](../../compute/operations/vm-connect/auth-inside-vm.md) сервисный аккаунт к ВМ.
 
     - Произвольный сервисный аккаунт {#service-account}
 
@@ -89,8 +89,6 @@
       Укажите IAM-токен.
 
     {% endlist %}
-
-1. Измените конфигурацию в рамках [процедуры миграции](https://www.vaultproject.io/docs/concepts/seal#seal-migration), соответствующей используемой версии Vault.
 
 {% note info %}
 
@@ -108,7 +106,7 @@
 
 - Сервисный аккаунт, привязанный к ВМ {#service-account-vm}
 
-    ```json
+    ```hcl
     ...
     seal "yandexcloudkms" {
       kms_key_id = "<идентификатор_KMS-ключа>"
@@ -118,10 +116,10 @@
 
 - Произвольный сервисный аккаунт {#service-account}
 
-    ```json
+    ```hcl
     ...
     seal "yandexcloudkms" {
-      kms_key_id               = "<идентификатор_KMS-ключа>"
+      kms_key_id               = "<идентификатор_KMS_ключа>"
       service_account_key_file = "<путь_к_JSON-файлу>"
     }
     ...
@@ -131,11 +129,11 @@
 
 - Федеративный, локальный или аккаунт на Яндексе {#yandex-account}
 
-    ```json
+    ```hcl
     ...
     seal "yandexcloudkms" {
-      kms_key_id  = "<идентификатор_KMS-ключа>"
-      iam_token = "<токен_пользователя>"
+      kms_key_id = "<идентификатор_KMS_ключа>"
+      iam_token  = "<токен_пользователя>"
     }
     ...
     ```
@@ -146,9 +144,9 @@
 
 При шифровании master-ключа Vault KMS-ключом Vault дополнительно сохраняет [версию ключа](../../kms/concepts/version.md), которой он был зашифрован.
 
-При расшифровании master-ключа Vault (при рестарте Vault) сохраненная версия KMS-ключа, на которой зашифрован master-ключ Vault, сравнивается с primary-версией KMS-ключа. Если версии различаются, происходит перешифрование master-ключа Vault новой primary-версией KMS-ключа.
+При расшифровании master-ключа Vault (при рестарте Vault) сохраненная версия ключа сравнивается с primary-версией. Если версии различаются, master-ключ Vault перешифровывается новой primary-версией ключа.
 
-Таким образом перешифрование master-ключа Vault можно осуществлять [ротацией ключа в KMS](../../kms/concepts/version.md#rotate-key). Ротация ключа в Key Management Service приведет к автоматическому перешифрованию master-ключа Vault во время следующего рестарта Vault.
+Таким образом, перешифровать master-ключ Vault можно с помощью [ротации ключа в KMS](../../kms/concepts/version.md#rotate-key). После ротации master-ключ Vault будет автоматически перешифрован во время следующего рестарта Vault.
 
 ## Как удалить созданные ресурсы {#clear-out}
 

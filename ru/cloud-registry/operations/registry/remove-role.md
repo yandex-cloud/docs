@@ -71,6 +71,42 @@ alternate:
      done (9s)
      ```
 
+- {{ TF }} {#tf}
+
+  {% include [terraform-install](../../../_includes/terraform-install.md) %}
+
+  1. Откройте конфигурационный файл и удалите фрагмент с описанием назначения роли.
+
+     Пример описания назначения роли в конфигурации:
+
+     ```hcl
+     resource "yandex_cloudregistry_registry_iam_member" "имя_реестра" {
+       registry_id = "<идентификатор_реестра>"
+       role        = "<роль>"
+       member      = "<тип_субъекта>:<идентификатор_субъекта>"
+     }
+     ```
+
+     Где:
+     * `registry_id` — идентификатор реестра, на который назначена роль.
+     * `role` — [роль](../../security/index.md#service-roles), которую необходимо отозвать.
+     * `member` — обозначение [субъекта](../../../iam/concepts/access-control/index.md#subject), у которого отзывается роль.
+
+         {% cut "Обозначения субъектов" %}
+
+         {% include [subjects-designations-terraform](../../../_includes/iam/subjects-designations-terraform.md) %}
+
+         {% endcut %}
+
+     Подробнее о параметрах ресурса `yandex_cloudregistry_registry_iam_member` см. в [документации провайдера]({{ tf-provider-resources-link }}/cloudregistry_registry_iam_member).
+  1. {% include [terraform-validate-plan-apply](../../../_tutorials/_tutorials_includes/terraform-validate-plan-apply.md) %}
+
+  Проверить отзыв роли можно в [консоли управления]({{ link-console-main }}) или с помощью команды [CLI](../../../cli/quickstart.md):
+
+  ```bash
+  yc cloud-registry registry list-access-bindings <имя_или_идентификатор_реестра>
+  ```
+
 - API {#api}
 
   [Просмотрите](list-role.md#api) роли, назначенные на реестр.

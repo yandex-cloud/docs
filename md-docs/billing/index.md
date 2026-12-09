@@ -68,6 +68,8 @@ Yandex Cloud Billing позволяет получать информацию о
 
  - [Посмотреть детализацию в консоли](operations/check-charges.md)
 
+ - [Анализировать детализацию с помощью AI-ассистента](operations/check-charges-ai.md)
+
  - [Посмотреть детализацию в Yandex DataLens](operations/dashboard.md)
 
  - [Экспортировать расширенную детализацию](operations/get-folder-report.md)

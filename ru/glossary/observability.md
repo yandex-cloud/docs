@@ -133,7 +133,7 @@ _Observability (наблюдаемость)_ — возможность поня
 
 {{ yandex-cloud }} предлагает следующие сервисы для внедрения наблюдаемости в ваши проекты:
 
-* [{{ monitoring-full-name }}](/services/monitoring/) — сервис для сбора, хранения и визуализации метрик, а также настройки алертов. Подробнее в документации [{{ monitoring-name }}](../monium/).
+* [{{ monium-full-name }}](/services/monitoring/) — сервис для сбора, хранения и визуализации метрик, а также настройки алертов. Подробнее в документации [{{ monium-name }}](../monium/).
 * [{{ cloud-logging-full-name }}](/services/logging/) — сервис для сбора и анализа логов. Подробнее в документации [{{ cloud-logging-name }}](../logging/migration-to-monium.md).
 * [{{ managed-prometheus-full-name }}](/services/managed-prometheus/) — система мониторинга, совместимая с [Prometheus](https://prometheus.io/docs/introduction/overview/). Подробнее в документации [{{ managed-prometheus-name }}](../monium/operations/prometheus/index.md).
 
@@ -143,5 +143,5 @@ _Observability (наблюдаемость)_ — возможность поня
 * [Сбор метрик кластера «1С:Предприятие» на базе Linux](../monium/tutorials/collect-metrics-1c-cluster.md)
 * [Видео: Observability для выявления аномалий и нахождения полезных инсайтов для бизнеса](/blog/posts/2024/03/monthly-cloud-news-observability-engineering)
 * [Вебинар: Эффективный мониторинг облачных решений](/events/1161)
-* [Вебинар: Звонки и эскалации в {{ monitoring-name }}](/events/1017)
+* [Вебинар: Звонки и эскалации в {{ monium-name }}](/events/1017)
 * [Вебинар: Инструменты Observability в {{ yandex-cloud }}](/events/674)

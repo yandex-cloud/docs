@@ -89,6 +89,94 @@
      done (9s)
      ```
 
+- Terraform {#tf}
+
+  Если у вас еще нет Terraform, [установите его и настройте провайдер Yandex Cloud](../../../tutorials/infrastructure-management/terraform-quickstart.md#install-terraform).
+  
+  
+  Чтобы управлять инфраструктурой с помощью Terraform от имени сервисного аккаунта или пользовательских аккаунтов: аккаунта на Яндексе, федеративного аккаунта и локального пользователя, [аутентифицируйтесь](../../../terraform/authentication.md) соответствующим способом.
+
+  1. Откройте конфигурационный файл и удалите фрагмент с описанием назначения роли.
+
+     Пример описания назначения роли в конфигурации:
+
+     ```hcl
+     resource "yandex_cloudregistry_registry_iam_member" "имя_реестра" {
+       registry_id = "<идентификатор_реестра>"
+       role        = "<роль>"
+       member      = "<тип_субъекта>:<идентификатор_субъекта>"
+     }
+     ```
+
+     Где:
+     * `registry_id` — идентификатор реестра, на который назначена роль.
+     * `role` — [роль](../../security/index.md#service-roles), которую необходимо отозвать.
+     * `member` — обозначение [субъекта](../../../iam/concepts/access-control/index.md#subject), у которого отзывается роль.
+
+         {% cut "Обозначения субъектов" %}
+
+         Для обозначения субъекта используется комбинация типа и уникального идентификатора — `<тип_субъекта>:<идентификатор>`. Возможные обозначения субъектов:
+         
+         #|
+         || **Тип субъекта** | **Обозначение субъекта** ||
+         || `userAccount`    | `userAccount:<идентификатор_пользователя>` ||
+         || `serviceAccount` | `serviceAccount:<идентификатор_сервисного_аккаунта>` ||
+         || `federatedUser`  | `federatedUser:<идентификатор_пользователя>` ||
+         || `group`          | `group:<идентификатор_группы>` ||
+         || `system`         | `system:allAuthenticatedUsers`
+         
+         (группа `All authenticated users`) ||
+         || ^                | `system:allUsers`
+         
+         (группа `All users`) ||
+         || ^                | `system:group:organization:<идентификатор_организации>:users`
+         
+         (группа `All users in organization X`) ||
+         || ^                | `system:group:federation:<идентификатор_федерации>:users`
+         
+         (группа `All users in federation N`) ||
+         || ^                | `system:group:userpool:<идентификатор_пула>:users`
+         
+         (группа `All users in userpool P`) ||
+         |#
+
+         {% endcut %}
+
+     Подробнее о параметрах ресурса `yandex_cloudregistry_registry_iam_member` см. в [документации провайдера](../../../terraform/resources/cloudregistry_registry_iam_member.md).
+  1. 1. В терминале перейдите в директорию с конфигурационным файлом.
+     1. Проверьте корректность конфигурации с помощью команды:
+     
+        ```bash
+        terraform validate
+        ```
+     
+        Если конфигурация является корректной, появится сообщение:
+     
+        ```bash
+        Success! The configuration is valid.
+        ```
+     
+     1. Выполните команду:
+     
+        ```bash
+        terraform plan
+        ```
+     
+        В терминале будет выведен список планируемых изменений: ресурсы и/или выходные переменные. На этом этапе изменения не будут внесены. Если в конфигурации есть ошибки, Terraform на них укажет.
+     1. Примените изменения конфигурации:
+     
+        ```bash
+        terraform apply
+        ```
+     
+     1. Подтвердите изменения: введите в терминале слово `yes` и нажмите **Enter**.
+
+  Проверить отзыв роли можно в [консоли управления](https://console.yandex.cloud) или с помощью команды [CLI](../../../cli/quickstart.md):
+
+  ```bash
+  yc cloud-registry registry list-access-bindings <имя_или_идентификатор_реестра>
+  ```
+
 - API {#api}
 
   [Просмотрите](list-role.md#api) роли, назначенные на реестр.

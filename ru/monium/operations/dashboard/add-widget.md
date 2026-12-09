@@ -1,6 +1,6 @@
 ---
-title: Как добавить виджет на дашборд в {{ monitoring-full-name }}
-description: Из статьи вы узнаете, как добавить виджет на дашборд в {{ monitoring-name }}.
+title: Как добавить виджет на дашборд в {{ monium-full-name }}
+description: Из статьи вы узнаете, как добавить виджет на дашборд в {{ monium-name }}.
 alternate:
   - href: ru/monium/operations/dashboard/add-widget.md
     type: text/markdown

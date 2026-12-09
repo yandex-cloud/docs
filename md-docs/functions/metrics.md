@@ -1,6 +1,6 @@
 [Документация Yandex Cloud](../index.md) > [Yandex Cloud Functions](index.md) > Справочник метрик
 
-# Справочник метрик Monium Metrics
+# Справочник метрик
 
 Метрики сервиса Cloud Functions автоматически передаются в [Monium](../monium/metrics/overview.md) — в [проект каталога](*monium-folder-project), в котором находится функция или триггер.
 

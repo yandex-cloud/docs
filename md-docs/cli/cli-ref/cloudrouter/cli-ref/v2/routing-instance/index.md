@@ -22,6 +22,8 @@ Syntax:
 
 - [yc cloudrouter v2 routing-instance list-operations](list-operations.md) — Lists operations for the specified routing instance.
 
+- [yc cloudrouter v2 routing-instance list-peerings](list-peerings.md) — Lists peerings associated with the specified routing instance.
+
 - [yc cloudrouter v2 routing-instance move](move.md) — Moves the specified routing instance to another folder.
 
 - [yc cloudrouter v2 routing-instance update](update.md) — Updates the specified routing instance.

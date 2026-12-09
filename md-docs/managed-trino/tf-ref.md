@@ -17,7 +17,7 @@ Terraform распространяется под лицензией [Business S
 | --- | --- |
 | [yandex_trino_cluster](../terraform/resources/trino_cluster.md) | Кластер |
 | [yandex_trino_cluster_change_freeze](../terraform/resources/trino_cluster_change_freeze.md) | [Мораторий на обслуживание](concepts/maintenance.md#freeze-maintenances) |
-| [yandex_trino_cluster_iam_binding](../terraform/resources/trino_cluster_iam_binding.md) | [Настройка](../iam/concepts/access-control/index.md#access-bindings) прав доступа к кластеру |
+| [yandex_trino_cluster_iam_binding](../terraform/resources/trino_cluster_iam_binding.md) | [Настройка](operations/cluster-access.md) прав доступа к кластеру |
 | [yandex_trino_catalog](../terraform/resources/trino_catalog.md) | Каталог |
 | [yandex_trino_access_control](../terraform/resources/trino_access_control.md) | Настройка правил доступа к объектам |
 

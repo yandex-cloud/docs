@@ -27,7 +27,7 @@
 
 ### Исправления и улучшения {#fixes-improvements}
 
-* Исправлено вычисление [метрик](metrics.md) Monitoring.
+* Исправлено вычисление [метрик](metrics.md) Monium.
 
 ## Сентябрь 2025 {#september-2025}
 

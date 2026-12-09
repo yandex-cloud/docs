@@ -2,7 +2,7 @@
 
 # Метрики Apache Hive™ Metastore
 
-В этом разделе описаны метрики сервиса [Apache Hive™ Metastore](../../metadata-hub/concepts/metastore.md), поставляемые в Monium Metrics.
+В этом разделе описаны метрики сервиса [Apache Hive™ Metastore](../../metadata-hub/concepts/metastore.md), поставляемые в Monium.
 
 Метрики сервиса Apache Hive™ Metastore автоматически передаются в [Monium](../metrics/overview.md) — в [проект каталога](*monium-folder-project), в котором находится кластер.
 

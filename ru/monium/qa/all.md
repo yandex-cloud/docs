@@ -1,13 +1,13 @@
 ---
-title: Вопросы и ответы про {{ monitoring-full-name }}
-description: На странице представлены вопросы и ответы про {{ monitoring-name }}.
+title: Вопросы и ответы про {{ monium-full-name }}
+description: На странице представлены вопросы и ответы про {{ monium-name }}.
 alternate:
   - href: ru/monium/qa/all.md
     type: text/markdown
     title: Markdown version
 ---
 
-# Вопросы и ответы про {{ monitoring-name }}
+# Вопросы и ответы про {{ monium-name }}
 
 ## Общие вопросы {#general}
 

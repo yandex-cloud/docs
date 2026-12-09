@@ -35,7 +35,7 @@
   * [Анализ логов Object Storage](storage-logs-analysis.md)
   * [Подкасты Яндекс Музыки: статистика](data-from-podcasts.md)
   * [Визуализация данных Yandex Query](data-from-yandex-query-visualization.md)
-  * [Визуализация данных Yandex Monitoring](data-from-monitoring-visualization.md)
+  * [Визуализация данных Yandex Monium](data-from-monitoring-visualization.md)
   * [Визуализация данных из YTsaurus CHYT](data-from-ch-over-yt.md)
 
 * Функциональные

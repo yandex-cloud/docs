@@ -79,7 +79,7 @@ alternate:
 * [{{ container-registry-full-name }}](../container-registry/qa/index.md)
 * [{{ mgl-full-name }}](../managed-gitlab/qa/index.md)
 * [{{ managed-k8s-full-name }}®](../managed-kubernetes/qa/all.md)
-* [{{ monitoring-full-name }}](../monium/qa/all.md)
+* [{{ monium-full-name }}](../monium/qa/all.md)
 * [{{ monium-full-name }}](../monium/qa/general.md)
 
 

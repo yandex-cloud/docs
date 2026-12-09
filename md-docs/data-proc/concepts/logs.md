@@ -28,7 +28,7 @@
    * `cloud-init` — кластеры Yandex Data Processing с [версией образа](environment.md) 2.0 или выше;
    * `salt-minion` — лог сервисной инициализации кластера Yandex Data Processing;
    * `syslog` — системный лог;
-   * `telegraf` — лог отправки метрик кластера Yandex Data Processing в сервис [Monitoring](../../monium/index.md).
+   * `telegraf` — лог отправки метрик кластера Yandex Data Processing в сервис [Monium](../../monium/index.md).
 
 * Хост-мастер:
    * `flume` — кластеры Yandex Data Processing с [версией образа](environment.md) ниже 2.0;

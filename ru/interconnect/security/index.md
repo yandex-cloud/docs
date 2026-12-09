@@ -50,6 +50,10 @@ alternate:
 
 {% include [cic.viewer](../../_roles/cic/viewer.md) %}
 
+#### cic.user {#cic-user}
+
+{% include [cic.user](../../_roles/cic/user.md) %}
+
 #### cic.editor {#cic-editor}
 
 {% include [cic.editor](../../_roles/cic/editor.md) %}

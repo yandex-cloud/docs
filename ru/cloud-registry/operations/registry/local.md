@@ -104,6 +104,48 @@ alternate:
     modified_at: "2024-11-30T16:11:16.243323Z"
     ```
 
+- {{ TF }} {#tf}
+
+    {% include [terraform-definition](../../../_tutorials/_tutorials_includes/terraform-definition.md) %}
+
+    {% include [terraform-install](../../../_includes/terraform-install.md) %}
+
+    1. Опишите в конфигурационном файле параметры локального реестра:
+
+       ```hcl
+       resource "yandex_cloudregistry_registry" "my-registry" {
+         name        = "<имя_реестра>"
+         description = "<описание_реестра>"
+         folder_id   = "<идентификатор_каталога>"
+         kind        = "<формат_реестра>"
+         type        = "LOCAL"
+
+         properties = {
+           "<ключ_свойства>" = "<значение_свойства>"
+         }
+       }
+       ```
+
+       Где:
+       * `name` — имя реестра.
+       * `description` — описание реестра. Необязательный параметр.
+       * `folder_id` — идентификатор каталога, в котором создается реестр. Необязательный параметр.
+       * `kind` — формат реестра. Доступные форматы: `MAVEN`, `NPM`, `DOCKER`, `DEBIAN`, `NUGET`, `PYPI`, `BINARY`, `GO`.
+       * `type` — [тип](../../concepts/registry.md#registry-types) реестра.
+       * `properties` — свойства реестра. Необязательный параметр. Доступные свойства для локальных реестров:
+
+           * `immutableArtifactsPolicy` — политика неизменяемости артефактов. Поддерживается только для формата реестра `DOCKER`. Доступные политики: `DISABLED`, `SIMPLE`, `FULL`. Значение по умолчанию — `DISABLED`. Если вы хотите использовать значение по умолчанию, не указывайте этот параметр в конфигурации: задавайте `immutableArtifactsPolicy` явно только для значений `SIMPLE` или `FULL`.
+           * `versionPolicy` — политика версий. Поддерживается только для формата реестра `MAVEN`. Доступные политики: `MIXED`, `RELEASE`, `SNAPSHOT`. Значение по умолчанию — `MIXED`.
+           * `signingGpgKeySecretId` — идентификатор секрета {{ lockbox-full-name }}, содержащего GPG-ключ для подписи метаданных. Поддерживается только для формата реестра `DEBIAN`. Подробнее о подготовке GPG-ключа и создании секрета в разделе [{#T}](../debian/installation.md#prepare-gpg-key).
+
+           * {% include [private-endpoints-cli](../../../_includes/cloud-registry/private-endpoints-cli.md) %}
+
+       Более подробная информация о параметрах ресурса `yandex_cloudregistry_registry` в [документации провайдера]({{ tf-provider-resources-link }}/cloudregistry_registry).
+
+    1. Создайте реестр:
+
+       {% include [terraform-validate-plan-apply](../../../_tutorials/_tutorials_includes/terraform-validate-plan-apply.md) %}
+
 - API {#api}
 
     Чтобы создать локальный реестр, воспользуйтесь методом REST API [create](../../api-ref/Registry/create.md) для ресурса [Registry](../../api-ref/Registry/index.md) или вызовом gRPC API [RegistryService/Create](../../api-ref/grpc/Registry/create.md).

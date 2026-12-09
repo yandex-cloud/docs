@@ -189,7 +189,7 @@ index: 1
 #### Решенные проблемы {#problems-solved-feb26}
 
 * Улучшена стабильность трансферов из [{{ KF }}](../operations/endpoint/source/kafka.md).
-* Исправлена отправка метрик в {{ monitoring-name }} для [источника Oracle](../operations/endpoint/source/oracle.md).
+* Исправлена отправка метрик в {{ monium-name }} для [источника Oracle](../operations/endpoint/source/oracle.md).
 * Исправлена проблема передачи данных из [{{ PG }}](../operations/endpoint/source/postgresql.md) в [{{ PG }}](../operations/endpoint/target/postgresql.md), когда при указании списка таблиц на уровне трансфера (не в эндпоинте) переносилась вся схема целиком.
 * Устранен множественный перезапуск трансфера при одновременном изменении настроек эндпоинтов и трансфера через API и {{ TF }}.
 * Для [приемника {{ ydb-name }}](../operations/endpoint/target/yandex-database.md) исправлена проблема с очисткой таблиц.

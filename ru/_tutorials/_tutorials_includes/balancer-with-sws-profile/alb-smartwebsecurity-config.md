@@ -131,6 +131,7 @@ resource "yandex_compute_instance" "vm" {
 # Создание профиля безопасности
 
 resource "yandex_sws_security_profile" "demo-profile-simple" {
+  disallow_data_processing = true
   name           = "test-profile"
   default_action = "DENY"
   

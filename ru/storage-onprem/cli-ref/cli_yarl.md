@@ -11,7 +11,8 @@ Yarl rate-limit quotas
 ## Options
 
 ```
-  -h, --help   help for yarl
+  -h, --help         help for yarl
+      --out format   output format (json, text) (default text)
 ```
 
 ## Options inherited from parent commands

@@ -1,6 +1,6 @@
 [Документация Yandex Cloud](../index.md) > [Yandex Data Transfer](index.md) > Справочник метрик
 
-# Справочник метрик Monium Metrics
+# Справочник метрик
 
 
 Метрики сервиса Data Transfer автоматически передаются в [Monium](../monium/metrics/overview.md) в [проект каталога](*monium-folder-project), в котором находятся ресурсы сервиса.

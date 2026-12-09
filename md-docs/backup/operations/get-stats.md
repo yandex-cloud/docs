@@ -34,4 +34,4 @@ Cloud Backup автоматически передает в [Monium Metrics](../
 #### Полезные ссылки {#see-also}
 
 * [Настроить алерты Yandex Monium для ресурсов Yandex Cloud Backup](configure-alerts.md)
-* [Справочник метрик Monium Metrics](../metrics.md)
+* [Справочник метрик](../metrics.md)

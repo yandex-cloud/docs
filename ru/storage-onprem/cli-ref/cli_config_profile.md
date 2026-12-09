@@ -15,7 +15,8 @@ cli config profile [<profile>] [flags]
 ## Options
 
 ```
-  -h, --help   help for profile
+  -h, --help         help for profile
+      --out format   output format (json, text) (default text)
 ```
 
 ## Options inherited from parent commands

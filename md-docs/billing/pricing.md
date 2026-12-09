@@ -138,9 +138,9 @@ blocks:
 * [Yandex Managed Service for YTsaurus](../managed-ytsaurus/pricing.md)
 * [Yandex Message Queue](../message-queue/pricing.md)
 * [Yandex MetaData Hub](../metadata-hub/pricing.md)
-* [Yandex Monitoring](../monium/pricing.md)
+* [Yandex Monium](../monium/pricing.md)
     
-    * [Monitoring API](../monium/pricing.md#rules)
+    * [Monium API](../monium/pricing.md#rules)
     * [Prometheus Remote API](../monium/pricing.md#rules)
 
 * [Yandex Network Load Balancer](../network-load-balancer/pricing.md)

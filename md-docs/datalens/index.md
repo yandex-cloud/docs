@@ -76,7 +76,7 @@
 
  - [Визуализация данных Yandex Query](tutorials/data-from-yandex-query-visualization.md)
 
- - [Визуализация данных Yandex Monitoring](tutorials/data-from-monitoring-visualization.md)
+ - [Визуализация данных Yandex Monium](tutorials/data-from-monitoring-visualization.md)
 
  - [Визуализация данных из YTsaurus CHYT](tutorials/data-from-ch-over-yt.md)
 
@@ -164,7 +164,7 @@
 
  - [Создание подключения к Yandex Cloud Billing](operations/connection/create-cloud-billing.md)
 
- - [Создание подключения к Yandex Monitoring](operations/connection/create-monitoring.md)
+ - [Создание подключения к Yandex Monium](operations/connection/create-monitoring.md)
 
 #### Создание подключения к DataLens Usage Analytics
 
@@ -1544,7 +1544,9 @@
 
 ## История изменений
 
- - [Октябрь 2026](release-notes/index.md)
+ - [Ноябрь 2026](release-notes/index.md)
+
+ - [Октябрь 2026](release-notes/2610.md)
 
  - [Сентябрь 2026](release-notes/2609.md)
 
@@ -1554,11 +1556,11 @@
 
  - [Июнь 2026](release-notes/2606.md)
 
- - [Май 2026](release-notes/2605.md)
-
  - [Обзорные видео обновлений](release-notes/videos.md)
 
 ### Архив
+
+ - [Май 2026](release-notes/2605.md)
 
  - [Апрель 2026](release-notes/2604.md)
 

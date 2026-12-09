@@ -1,8 +1,8 @@
 [Документация Yandex Cloud](../index.md) > [Yandex Data Processing](index.md) > Справочник метрик
 
-# Справочник метрик Yandex Monitoring
+# Справочник метрик Monium
 
-В этом разделе описаны метрики сервиса Yandex Data Processing, поставляемые в [Monitoring](../monium/index.md).
+В этом разделе описаны метрики сервиса Yandex Data Processing, поставляемые в [Monium](../monium/index.md).
 
 Имя метрики пишется в метку `name`.
 
@@ -86,4 +86,4 @@ host | FQDN хоста
 
 #### Полезные ссылки {#see-also}
 
-* [Мониторинг состояния кластера и хостов Yandex Data Processing](operations/monitoring.md)
+[Мониторинг состояния кластера и хостов Yandex Data Processing](operations/monitoring.md)

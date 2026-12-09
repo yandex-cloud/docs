@@ -2,7 +2,7 @@
 
 В [консоли управления]({{ link-console-main }}) перейдите на страницу кластера. Чтобы просмотреть [графики кластера](../../managed-mysql/operations/monitoring.md#monitoring-cluster), перейдите в раздел **{{ ui-key.yacloud.mysql.cluster.switch_monitoring }}**. Для [графиков отдельных хостов](../../managed-mysql/operations/monitoring.md#monitoring-hosts) перейдите в раздел **{{ ui-key.yacloud.mysql.cluster.switch_hosts }}** → **{{ ui-key.yacloud.mdb.cluster.hosts.switch_monitoring }}**.
 
-Чтобы посмотреть графики в сервисе [{{ monitoring-full-name }}]({{ link-monitoring }}), на главной странице выберите сервисный дашборд **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-mysql }}**. Для просмотра отдельных метрик перейдите в раздел **{{ ui-key.yacloud_monitoring.header.title.mx-mode }}** и задайте параметру `service` значение **{{ ui-key.yacloud_monitoring.services.label_mysql }}**.
+Чтобы посмотреть графики в сервисе [{{ monium-full-name }}]({{ link-monium }}), на главной странице выберите сервисный дашборд **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-mysql }}**. Для просмотра отдельных метрик перейдите в раздел **{{ ui-key.yacloud_monitoring.header.title.mx-mode }}** и задайте параметру `service` значение **{{ ui-key.yacloud_monitoring.services.label_mysql }}**.
 
 #### Как посмотреть логи? {#logs}
 
@@ -63,14 +63,14 @@ SHOW PROCESSLIST;
 
 #### Как настроить алерты? {#alerts}
 
-Используйте сервис [{{ monitoring-full-name }}]({{ link-monitoring }}), инструкция по настройке в разделе [{#T}](../../monium/operations/alert/create-alert.md).
+Используйте сервис [{{ monium-full-name }}]({{ link-monium }}), инструкция по настройке в разделе [{#T}](../../monium/operations/alert/create-alert.md).
 
 При выборе метрики задайте параметру `service` значение **{{ ui-key.yacloud_monitoring.services.label_mysql }}**.
 
 
 #### Как настроить алерт, который срабатывает при заполнении определенного процента дискового пространства? {#disk-space-percentage}
 
-[Создайте алерт](../../managed-mysql/operations/monitoring.md#monitoring-integration) с метрикой `disk.used_bytes` в сервисе {{ monitoring-full-name }}. Метрика показывает размер использованного дискового пространства в кластере {{ mmy-name }}.
+[Создайте алерт](../../managed-mysql/operations/monitoring.md#monitoring-integration) с метрикой `disk.used_bytes` в сервисе {{ monium-full-name }}. Метрика показывает размер использованного дискового пространства в кластере {{ mmy-name }}.
 
 Для `disk.used_bytes` используются пороги для оповещения. Их рекомендуемые значения:
 

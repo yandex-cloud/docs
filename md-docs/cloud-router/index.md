@@ -226,6 +226,8 @@ Yandex Cloud Router — сервис для управления сетевым�
 
  - [list-operations](cli-ref/v2/routing-instance/list-operations.md)
 
+ - [list-peerings](cli-ref/v2/routing-instance/list-peerings.md)
+
  - [move](cli-ref/v2/routing-instance/move.md)
 
  - [update](cli-ref/v2/routing-instance/update.md)

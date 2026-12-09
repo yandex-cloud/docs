@@ -1,5 +1,5 @@
 ---
-title: Маршрутизация сообщений в {{ monitoring-full-name }}
+title: Маршрутизация сообщений в {{ monium-full-name }}
 description: К маршрутизации сообщений можно отнести маршруты, каналы и цепочки преобразования.
 alternate:
   - href: ru/monium/concepts/data-collection/unified-agent/routing.md

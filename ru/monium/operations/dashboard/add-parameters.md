@@ -1,6 +1,6 @@
 ---
-title: Как добавить параметр дашборда в {{ monitoring-full-name }}
-description: Из статьи вы узнаете, как добавить параметр дашборда в {{ monitoring-name }}.
+title: Как добавить параметр дашборда в {{ monium-full-name }}
+description: Из статьи вы узнаете, как добавить параметр дашборда в {{ monium-name }}.
 alternate:
   - href: ru/monium/operations/dashboard/add-parameters.md
     type: text/markdown
@@ -15,7 +15,7 @@ alternate:
 
 Чтобы добавить параметр дашборда:
 
-1. Откройте [главную страницу сервиса]({{ link-monitoring }}).
+1. Откройте [главную страницу сервиса]({{ link-monium }}).
 1. В левой части окна выберите раздел **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.dashboards.title }}**.
 1. Выберите нужный дашборд.
 1. Справа вверху нажмите ![image](../../../_assets/console-icons/gear.svg) **{{ ui-key.yacloud_monitoring.header.action.settings }}** и выберите **{{ ui-key.yacloud_monitoring.component.parametrizer.parameters }}**.

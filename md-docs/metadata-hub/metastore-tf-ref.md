@@ -17,7 +17,7 @@ Terraform распространяется под лицензией [Business S
 |--------------------------------------------------------------------------------|---------------------------------------------------------|
 | [yandex_metastore_cluster](../terraform/resources/metastore_cluster.md) | [Кластер Apache Hive™ Metastore](concepts/metastore.md) |
 | [yandex_metastore_cluster_change_freeze](../terraform/resources/metastore_cluster_change_freeze.md) | [Мораторий на обслуживание](concepts/metastore-maintenance.md#freeze-maintenances) |
-| [yandex_metastore_cluster_iam_binding](../terraform/resources/metastore_cluster_iam_binding.md) | [Настройка](../iam/concepts/access-control/index.md#access-bindings) прав доступа к кластеру |
+| [yandex_metastore_cluster_iam_binding](../terraform/resources/metastore_cluster_iam_binding.md) | [Настройка](operations/metastore/cluster-access.md) прав доступа к кластеру |
 
 ## Источники данных {#data-sources}
 

@@ -341,24 +341,6 @@
 
 Вы можете создать виртуальную машину с дисками, из подготовленного заранее образа.
 
-# Создать виртуальную машину из пользовательского образа
-
-{% note info %}
-
-Чтобы создавать, изменять и редактировать [ВМ](../../concepts/vm.md), необходима _минимальная_ [роль](../../security/index.md#compute-editor) `compute.editor` на [каталоге](../../../resource-manager/concepts/resources-hierarchy.md#folder). Для создания ВМ с лицензируемым образом дополнительно потребуется [роль](../../../marketplace/security/index.md#license-manager-viewer) `license-manager.viewer`.
-
-Для создания ВМ с [публичным IP-адресом](../../../vpc/concepts/address.md#public-addresses) дополнительно потребуется [роль](../../../vpc/security/index.md#vpc-public-admin) `vpc.publicAdmin`.
-
-{% endnote %}
-
-## Перед началом работы {#before-you-begin}
-
-[Подготовьте и загрузите](upload.md) [образ](../../concepts/image.md) в Compute Cloud, из которого будет создаваться ВМ.
-
-Убедитесь, что загруженный образ находится в состоянии `READY`.
-
-## Создайте ВМ из подготовленного образа {#create-vm-from-image}
-
 {% note info %}
 
 [Диски](../../concepts/disk.md), [снимки дисков](../../concepts/snapshot.md) и [образы](../../concepts/image.md) — это отдельные ресурсы, которые работают независимо друг от друга в Compute Cloud. Вы можете создавать, удалять и управлять ими по отдельности. Ваши действия с диском не влияют на снимок этого диска или на образ, по которому был создан диск. Даже если вы удалите диск или ВМ с диском, снимок диска и образ останутся.
@@ -539,7 +521,7 @@
      
      {% endnote %}
      
-     Подробнее читайте в разделе [Подключение виртуальных машин Yandex Compute Cloud к Cloud Backup](../../../backup/concepts/vm-connection/compute.md). 
+     Подробнее читайте в разделе [Подключение виртуальных машин Yandex Compute Cloud к Cloud Backup](../../../backup/concepts/vm-connection/compute.md).
   1. В блоке **Общая информация** задайте имя ВМ:
 
       * длина — от 3 до 63 символов;
@@ -860,23 +842,5 @@
   Воспользуйтесь методом REST API [create](../../api-ref/Instance/create.md) для ресурса [Instance](../../api-ref/Instance/index.md) или вызовом gRPC API [InstanceService/Create](../../api-ref/grpc/Instance/create.md).
 
 {% endlist %}
-
-## Отключите проверку метаданных {#disable-metadata-check}
-
-Если вы создаете ВМ из образа на основе Amazon Machine Image, `cloud-init` проверит, что ВМ запускается в Amazon EC2. ВМ в Yandex Compute Cloud не пройдут проверку и могут работать некорректно.
-
-Чтобы этого не произошло, отключите проверку метаданных на ВМ. Для этого создайте в директории `/etc/cloud/cloud.cfg.d` конфигурационный файл, например `99-ec2-datasource.cfg`, и добавьте в него код:
-
-```yaml
-#cloud-config
-datasource:
-  Ec2:
-    strict_id: false
-```
-
-#### Полезные ссылки {#see-also}
-
-* [Подготовить свой образ диска](custom-image.md)
-* [Подключиться к виртуальной машине Linux по SSH](../vm-connect/ssh.md)
 
 О стоимости использования Object Storage читайте в разделе [Правила тарификации для Object Storage](../../../storage/pricing.md).

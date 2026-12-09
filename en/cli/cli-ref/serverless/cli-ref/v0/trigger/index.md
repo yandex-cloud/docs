@@ -79,10 +79,6 @@ Syntax:
 
   - [yc serverless v0 trigger create container-registry](create/container-registry.md) — Create container registry trigger
 
-  - [yc serverless v0 trigger create internet-of-things](create/internet-of-things.md) — Create internet of things trigger
-
-  - [yc serverless v0 trigger create iot-broker](create/iot-broker.md) — Create IoT broker trigger
-
   - [yc serverless v0 trigger create logging](create/logging.md) — Create logging trigger
 
   - [yc serverless v0 trigger create mail](create/mail.md) — Create Mail trigger
@@ -100,10 +96,6 @@ Syntax:
   - [yc serverless v0 trigger update billing-budget](update/billing-budget.md) — Update billing budget trigger
 
   - [yc serverless v0 trigger update container-registry](update/container-registry.md) — Update container registry trigger
-
-  - [yc serverless v0 trigger update internet-of-things](update/internet-of-things.md) — Update internet of things trigger
-
-  - [yc serverless v0 trigger update iot-broker](update/iot-broker.md) — Update IoT broker trigger
 
   - [yc serverless v0 trigger update logging](update/logging.md) — Update logging trigger
 

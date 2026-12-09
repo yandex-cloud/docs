@@ -10,7 +10,7 @@ Managed Service for Kubernetes автоматически отправляет �
 * [под](../../concepts/index.md#pod);
 * [постоянный том](../../concepts/volume.md#persistent-volume).
 
-Описание метрик приводится в разделе [Справочник метрик Monium Metrics](../../metrics.md).
+Описание метрик приводится в разделе [Справочник метрик](../../metrics.md).
 
 ## Как получить статистику {#methods}
 

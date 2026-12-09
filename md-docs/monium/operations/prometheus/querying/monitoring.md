@@ -1,6 +1,6 @@
 [Документация Yandex Cloud](../../../../index.md) > [Monium](../../../index.md) > [Yandex Managed Service for Prometheus®](../index.md) > [Чтение метрик](index.md) > Визуализация
 
-# Чтение и визуализация метрик в Monium Metrics
+# Чтение и визуализация метрик в Monium
 
 На основе метрик Prometheus можно построить графики:
 
@@ -13,7 +13,7 @@
 
 {% endnote %}
 
-## Добавление графиков в Monium Metrics {#prometheus-metrics}
+## Добавление графиков в Monium {#prometheus-metrics}
 
 {% list tabs group=instructions %}
 

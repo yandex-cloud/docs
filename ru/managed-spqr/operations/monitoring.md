@@ -1,6 +1,6 @@
 ---
 title: Мониторинг состояния кластера {{ SPQR }} и хостов
-description: Вы можете отслеживать состояние кластера {{ SPQR }} и отдельных его хостов с помощью инструментов мониторинга в консоли управления. Эти инструменты предоставляют диагностическую информацию в виде графиков. Также вы можете настроить алерты {{ monitoring-full-name }} для автоматического мониторинга состояния кластера.
+description: Вы можете отслеживать состояние кластера {{ SPQR }} и отдельных его хостов с помощью инструментов мониторинга в консоли управления. Эти инструменты предоставляют диагностическую информацию в виде графиков. Также вы можете настроить алерты {{ monium-full-name }} для автоматического мониторинга состояния кластера.
 alternate:
   - href: ru/managed-spqr/operations/monitoring.md
     type: text/markdown
@@ -70,7 +70,7 @@ alternate:
     * **Shard time quantiles, ms** — время выполнения запросов от роутера к хостам шардов в квантилях, заданных настройкой **Time Quantiles**.
 
 
-## Настройка алертов в {{ monitoring-full-name }} {#monitoring-integration}
+## Настройка алертов в {{ monium-full-name }} {#monitoring-integration}
 
 Чтобы настроить автоматический мониторинг основных показателей состояния кластера:
 
@@ -79,12 +79,12 @@ alternate:
 - Консоль управления {#console}
 
     1. В [консоли управления]({{ link-console-main }}) выберите каталог с кластером, для которого нужно настроить алерты.
-    1. [Перейдите]({{ link-monitoring }}) в сервис ![image](../../_assets/console-icons/display-pulse.svg) **{{ ui-key.yacloud.iam.folder.dashboard.label_monitoring }}**.
+    1. [Перейдите]({{ link-monium }}) в сервис ![image](../../_assets/console-icons/display-pulse.svg) **{{ ui-key.yacloud.iam.folder.dashboard.label_monitoring }}**.
     1. В блоке **{{ ui-key.yacloud_monitoring.homepage.title_service-dashboards }}** выберите:
         * **{{ mspqr-name }} — Cluster Overview** для настройки алертов кластера;
         * **{{ mspqr-name }} — Host Overview** для настройки алертов хостов.
     1. На нужном графике нажмите на значок ![options](../../_assets/console-icons/ellipsis.svg) и выберите пункт **{{ ui-key.yacloud_monitoring.alert.button_create-alert }}**.
-    1. Если на графике несколько показателей, выберите запрос данных для формирования метрики и нажмите **{{ ui-key.yacloud.common.continue }}**. Подробнее о языке запросов читайте в [документации {{ monitoring-full-name }}](../../monium/concepts/querying.md).
+    1. Если на графике несколько показателей, выберите запрос данных для формирования метрики и нажмите **{{ ui-key.yacloud.common.continue }}**. Подробнее о языке запросов читайте в [документации {{ monium-full-name }}](../../monium/concepts/querying.md).
     1. Задайте значения порогов `{{ ui-key.yacloud_monitoring.alert-template.threshold-status.alarm }}` и `{{ ui-key.yacloud_monitoring.alert-template.threshold-status.warn }}` для срабатывания алерта.
     1. Нажмите кнопку **{{ ui-key.yacloud_monitoring.alert.button_create-alert }}**.
 

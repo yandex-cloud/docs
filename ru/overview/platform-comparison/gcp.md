@@ -68,7 +68,7 @@ alternate:
 | Looker Studio | [{{ datalens-full-name }}](../../datalens/) |
 | Managed Service for Apache Airflow | [{{ maf-full-name }}](../../managed-airflow/) |
 | MongoDB Atlas | [{{ mmg-full-name }}](../../storedoc/) |
-| Operations suite | [{{ monitoring-full-name }}](../../monium/) |
+| Operations suite | [{{ monium-full-name }}](../../monium/) |
 | reCAPTCHA Enterprise | [{{ captcha-full-name }}](../../smartcaptcha/) |
 | Resource Manager | [{{ resmgr-full-name }}](../../resource-manager/) |
 | Secret Manager | [{{ lockbox-name }}](../../lockbox/) |

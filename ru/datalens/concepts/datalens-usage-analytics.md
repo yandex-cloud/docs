@@ -35,7 +35,7 @@ alternate:
   * [Metrica](../operations/connection/create-metrica-api.md)
   * [AppMetrica](../operations/connection/create-appmetrica.md)
   * [{{ billing-name }}](../operations/connection/create-cloud-billing.md)
-  * [{{ monitoring-full-name }}](../operations/connection/create-monitoring.md)
+  * [{{ monium-full-name }}](../operations/connection/create-monitoring.md)
 
 * При создании нового объекта (подключение, датасет, чарт, дашборд) в статистике некоторое время, но не более суток, вместо названия будет отображаться `__unknown__`. При переименовании объекта некоторое время, но не более суток, будет видно его старое название.
 * Агрегированные данные обновляются один раз в день.

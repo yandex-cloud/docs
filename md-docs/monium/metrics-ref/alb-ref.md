@@ -2,7 +2,7 @@
 
 # Метрики Yandex Application Load Balancer
 
-В этом разделе описаны метрики сервиса [Application Load Balancer](../../application-load-balancer/index.md), поставляемые в Monium Metrics.
+В этом разделе описаны метрики сервиса [Application Load Balancer](../../application-load-balancer/index.md), поставляемые в Monium.
 
 Метрики сервиса Application Load Balancer автоматически передаются в [Monium](../metrics/overview.md) в [проект каталога](*monium-folder-project), в котором находится балансировщик.
 

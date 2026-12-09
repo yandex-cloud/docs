@@ -2855,6 +2855,9 @@ items:
                   - name: list-operations
                     href: >-
                       cli-ref/cloudrouter/cli-ref/v2/routing-instance/list-operations.md
+                  - name: list-peerings
+                    href: >-
+                      cli-ref/cloudrouter/cli-ref/v2/routing-instance/list-peerings.md
                   - name: move
                     href: cli-ref/cloudrouter/cli-ref/v2/routing-instance/move.md
                   - name: update
@@ -12993,12 +12996,6 @@ items:
                           - name: container-registry
                             href: >-
                               cli-ref/serverless/cli-ref/v0/trigger/v1/create/container-registry.md
-                          - name: internet-of-things
-                            href: >-
-                              cli-ref/serverless/cli-ref/v0/trigger/v1/create/internet-of-things.md
-                          - name: iot-broker
-                            href: >-
-                              cli-ref/serverless/cli-ref/v0/trigger/v1/create/iot-broker.md
                           - name: logging
                             href: >-
                               cli-ref/serverless/cli-ref/v0/trigger/v1/create/logging.md
@@ -13044,12 +13041,6 @@ items:
                           - name: container-registry
                             href: >-
                               cli-ref/serverless/cli-ref/v0/trigger/v1/update/container-registry.md
-                          - name: internet-of-things
-                            href: >-
-                              cli-ref/serverless/cli-ref/v0/trigger/v1/update/internet-of-things.md
-                          - name: iot-broker
-                            href: >-
-                              cli-ref/serverless/cli-ref/v0/trigger/v1/update/iot-broker.md
                           - name: logging
                             href: >-
                               cli-ref/serverless/cli-ref/v0/trigger/v1/update/logging.md
@@ -13085,12 +13076,6 @@ items:
                           - name: container-registry
                             href: >-
                               cli-ref/serverless/cli-ref/v0/trigger/v2/create/container-registry.md
-                          - name: internet-of-things
-                            href: >-
-                              cli-ref/serverless/cli-ref/v0/trigger/v2/create/internet-of-things.md
-                          - name: iot-broker
-                            href: >-
-                              cli-ref/serverless/cli-ref/v0/trigger/v2/create/iot-broker.md
                           - name: logging
                             href: >-
                               cli-ref/serverless/cli-ref/v0/trigger/v2/create/logging.md
@@ -13157,12 +13142,6 @@ items:
                           - name: container-registry
                             href: >-
                               cli-ref/serverless/cli-ref/v0/trigger/v2/update/container-registry.md
-                          - name: internet-of-things
-                            href: >-
-                              cli-ref/serverless/cli-ref/v0/trigger/v2/update/internet-of-things.md
-                          - name: iot-broker
-                            href: >-
-                              cli-ref/serverless/cli-ref/v0/trigger/v2/update/iot-broker.md
                           - name: logging
                             href: >-
                               cli-ref/serverless/cli-ref/v0/trigger/v2/update/logging.md
@@ -13211,12 +13190,6 @@ items:
                       - name: container-registry
                         href: >-
                           cli-ref/serverless/cli-ref/v0/trigger/create/container-registry.md
-                      - name: internet-of-things
-                        href: >-
-                          cli-ref/serverless/cli-ref/v0/trigger/create/internet-of-things.md
-                      - name: iot-broker
-                        href: >-
-                          cli-ref/serverless/cli-ref/v0/trigger/create/iot-broker.md
                       - name: logging
                         href: >-
                           cli-ref/serverless/cli-ref/v0/trigger/create/logging.md
@@ -13256,12 +13229,6 @@ items:
                       - name: container-registry
                         href: >-
                           cli-ref/serverless/cli-ref/v0/trigger/update/container-registry.md
-                      - name: internet-of-things
-                        href: >-
-                          cli-ref/serverless/cli-ref/v0/trigger/update/internet-of-things.md
-                      - name: iot-broker
-                        href: >-
-                          cli-ref/serverless/cli-ref/v0/trigger/update/iot-broker.md
                       - name: logging
                         href: >-
                           cli-ref/serverless/cli-ref/v0/trigger/update/logging.md
@@ -13683,12 +13650,6 @@ items:
                       - name: container-registry
                         href: >-
                           cli-ref/serverless/cli-ref/trigger/v1/create/container-registry.md
-                      - name: internet-of-things
-                        href: >-
-                          cli-ref/serverless/cli-ref/trigger/v1/create/internet-of-things.md
-                      - name: iot-broker
-                        href: >-
-                          cli-ref/serverless/cli-ref/trigger/v1/create/iot-broker.md
                       - name: logging
                         href: >-
                           cli-ref/serverless/cli-ref/trigger/v1/create/logging.md
@@ -13728,12 +13689,6 @@ items:
                       - name: container-registry
                         href: >-
                           cli-ref/serverless/cli-ref/trigger/v1/update/container-registry.md
-                      - name: internet-of-things
-                        href: >-
-                          cli-ref/serverless/cli-ref/trigger/v1/update/internet-of-things.md
-                      - name: iot-broker
-                        href: >-
-                          cli-ref/serverless/cli-ref/trigger/v1/update/iot-broker.md
                       - name: logging
                         href: >-
                           cli-ref/serverless/cli-ref/trigger/v1/update/logging.md
@@ -13765,12 +13720,6 @@ items:
                       - name: container-registry
                         href: >-
                           cli-ref/serverless/cli-ref/trigger/v2/create/container-registry.md
-                      - name: internet-of-things
-                        href: >-
-                          cli-ref/serverless/cli-ref/trigger/v2/create/internet-of-things.md
-                      - name: iot-broker
-                        href: >-
-                          cli-ref/serverless/cli-ref/trigger/v2/create/iot-broker.md
                       - name: logging
                         href: >-
                           cli-ref/serverless/cli-ref/trigger/v2/create/logging.md
@@ -13828,12 +13777,6 @@ items:
                       - name: container-registry
                         href: >-
                           cli-ref/serverless/cli-ref/trigger/v2/update/container-registry.md
-                      - name: internet-of-things
-                        href: >-
-                          cli-ref/serverless/cli-ref/trigger/v2/update/internet-of-things.md
-                      - name: iot-broker
-                        href: >-
-                          cli-ref/serverless/cli-ref/trigger/v2/update/iot-broker.md
                       - name: logging
                         href: >-
                           cli-ref/serverless/cli-ref/trigger/v2/update/logging.md
@@ -13877,11 +13820,6 @@ items:
                   - name: container-registry
                     href: >-
                       cli-ref/serverless/cli-ref/trigger/create/container-registry.md
-                  - name: internet-of-things
-                    href: >-
-                      cli-ref/serverless/cli-ref/trigger/create/internet-of-things.md
-                  - name: iot-broker
-                    href: cli-ref/serverless/cli-ref/trigger/create/iot-broker.md
                   - name: logging
                     href: cli-ref/serverless/cli-ref/trigger/create/logging.md
                   - name: mail
@@ -13919,11 +13857,6 @@ items:
                   - name: container-registry
                     href: >-
                       cli-ref/serverless/cli-ref/trigger/update/container-registry.md
-                  - name: internet-of-things
-                    href: >-
-                      cli-ref/serverless/cli-ref/trigger/update/internet-of-things.md
-                  - name: iot-broker
-                    href: cli-ref/serverless/cli-ref/trigger/update/iot-broker.md
                   - name: logging
                     href: cli-ref/serverless/cli-ref/trigger/update/logging.md
                   - name: mail

@@ -7,7 +7,8 @@ Cluster maintenance operations
 ## Options
 
 ```
-  -h, --help   help for ops
+  -h, --help         help for ops
+      --out format   output format (json, text) (default text)
 ```
 
 ## Options inherited from parent commands
@@ -23,5 +24,6 @@ Cluster maintenance operations
 
 * [cli](cli.md)	 — Yandex Object Storage control tool
 * [cli ops certs](cli_ops_certs.md)	 — Manage certificates
+* [cli ops hardware](cli_ops_hardware.md)	 — Manage cluster hardware
 * [cli ops tasks](cli_ops_tasks.md)	 — Manage maintenance tasks
 * [cli ops updates](cli_ops_updates.md)	 — Manage updates

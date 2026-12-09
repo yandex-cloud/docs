@@ -55,7 +55,7 @@
 
 ### Мониторинг {#monitoring}
 
-* [Мониторинг кластера Yandex Managed Service for Kubernetes с помощью Prometheus Operator с поддержкой Yandex Monitoring](prometheus-grafana-monitoring.md)
+* [Мониторинг кластера Yandex Managed Service for Kubernetes с помощью Prometheus Operator с поддержкой Yandex Monium](prometheus-grafana-monitoring.md)
 * [Мониторинг кластера Yandex Managed Service for Kubernetes с помощью Filebeat OSS](filebeat-oss-monitoring.md)
 
 ### Использование продуктов Yandex Cloud Marketplace {#marketplace-tutorials}

@@ -2,7 +2,7 @@
 
 # Метрики Yandex BareMetal
 
-В этом разделе описаны метрики сервиса [BareMetal](../../baremetal/index.md), поставляемые в Monium Metrics.
+В этом разделе описаны метрики сервиса [BareMetal](../../baremetal/index.md), поставляемые в Monium.
 
 Метрики сервиса BareMetal автоматически передаются в [Monium](../metrics/overview.md) в [проект каталога](*monium-folder-project), в котором находится сервер.
 

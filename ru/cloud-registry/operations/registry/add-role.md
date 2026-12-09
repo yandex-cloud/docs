@@ -63,6 +63,44 @@ alternate:
   done (4s)
   ```
 
+- {{ TF }} {#tf}
+
+  {% include [terraform-definition](../../../_tutorials/_tutorials_includes/terraform-definition.md) %}
+
+  {% include [terraform-install](../../../_includes/terraform-install.md) %}
+
+  1. Опишите в конфигурационном файле параметры ресурса `yandex_cloudregistry_registry_iam_member`, чтобы назначить роль на реестр:
+
+     ```hcl
+     resource "yandex_cloudregistry_registry_iam_member" "имя_реестра" {
+       registry_id = "<идентификатор_реестра>"
+       role        = "<роль>"
+       member      = "<тип_субъекта>:<идентификатор_субъекта>"
+     }
+     ```
+
+     Где:
+     * `registry_id` — идентификатор реестра, на который назначается роль.
+     * `role` — [роль](../../security/index.md#service-roles), которую необходимо назначить.
+     * `member` — обозначение [субъекта](../../../iam/concepts/access-control/index.md#subject), которому назначается роль.
+
+         {% cut "Обозначения субъектов" %}
+
+         {% include [subjects-designations-terraform](../../../_includes/iam/subjects-designations-terraform.md) %}
+
+         {% endcut %}
+
+     Более подробная информация о параметрах ресурса `yandex_cloudregistry_registry_iam_member` в [документации провайдера]({{ tf-provider-resources-link }}/cloudregistry_registry_iam_member).
+  1. Создайте ресурсы:
+
+     {% include [terraform-validate-plan-apply](../../../_tutorials/_tutorials_includes/terraform-validate-plan-apply.md) %}
+
+  Проверить назначение роли можно в [консоли управления]({{ link-console-main }}) или с помощью команды [CLI](../../../cli/quickstart.md):
+
+  ```bash
+  yc cloud-registry registry list-access-bindings <имя_или_идентификатор_реестра>
+  ```
+
 - API {#api}
 
   Воспользуйтесь методом REST API [updateAccessBindings](../../api-ref/Registry/updateAccessBindings.md) для ресурса [Registry](../../api-ref/Registry/index.md) или вызовом gRPC API [RegistryService/UpdateAccessBindings](../../api-ref/grpc/Registry/updateAccessBindings.md). В теле запроса в свойстве `action` укажите `ADD`, а в свойстве `subject` — тип и идентификатор [субъекта](../../../iam/concepts/access-control/index.md#subject).

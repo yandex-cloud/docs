@@ -7,7 +7,8 @@ Manage the cluster license
 ## Options
 
 ```
-  -h, --help   help for license
+  -h, --help         help for license
+      --out format   output format (json, text) (default text)
 ```
 
 ## Options inherited from parent commands
@@ -27,3 +28,4 @@ Manage the cluster license
 * [cli license setup-online](cli_license_setup-online.md)	 — Configure online licensing with a service account key
 * [cli license show](cli_license_show.md)	 — Show the current license
 * [cli license usage](cli_license_usage.md)	 — Show current license usage statistics as JSON
+* [cli license usage-exports](cli_license_usage-exports.md)	 — List formed usage exports available for replay as JSON

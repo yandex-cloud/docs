@@ -2,7 +2,7 @@
 
 # Метрики Yandex Cloud Registry
 
-В этом разделе описаны метрики сервиса [Cloud Registry](../../cloud-registry/index.md), поставляемые в Monium Metrics.
+В этом разделе описаны метрики сервиса [Cloud Registry](../../cloud-registry/index.md), поставляемые в Monium.
 
 Метрики сервиса Cloud Registry автоматически передаются в [Monium](../metrics/overview.md) в [проект каталога](*monium-folder-project), в котором находится реестр.
 

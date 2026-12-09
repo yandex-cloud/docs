@@ -7,7 +7,8 @@ Buckets management
 ## Options
 
 ```
-  -h, --help   help for buckets
+  -h, --help         help for buckets
+      --out format   output format (json, text) (default text)
 ```
 
 ## Options inherited from parent commands

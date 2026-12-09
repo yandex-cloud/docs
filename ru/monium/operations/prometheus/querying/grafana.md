@@ -11,7 +11,7 @@ alternate:
 
 {{ managed-prometheus-name }} поддерживает [{{ prometheus-name }} data source](https://grafana.com/docs/grafana/latest/datasources/prometheus/) и позволяет работать с дашбордами, которые созданы вами или сообществом, в {{ grafana-name }}.
 
-Рекомендуемый способ визуализации — графики и дашборды в [{{ monitoring-name }}](monitoring.md).
+Рекомендуемый способ визуализации — графики и дашборды в [{{ monium-name }}](monitoring.md).
 
 {% include [grafana-export](../../../../_includes/monitoring/grafana-export.md) %}
 

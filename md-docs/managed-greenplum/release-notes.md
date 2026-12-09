@@ -93,7 +93,7 @@
 
 * Добавлена поддержка [инкрементных резервных копий](concepts/backup.md).
 * Добавлена возможность [резервирования](../billing/concepts/cvos.md) определенного объема ресурсов. Получить скидку до 22% могут все пользователи платформы с 1 августа 2023 года. Стоимость ресурсов не изменится на протяжении всего срока действия предложения.
-* Добавлены [метрики PXF](metrics.md#managed-greenplum-pxf-metrics) в Yandex Monitoring.
+* Добавлены [метрики PXF](metrics.md#managed-greenplum-pxf-metrics) в Yandex Monium.
 * Добавлены логи PXF и менеджера подключений Odyssey.
 * Добавлены [аудитные логи](at-ref.md) в сервисе Yandex Audit Trails.
 

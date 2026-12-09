@@ -1,8 +1,8 @@
 [Документация Yandex Cloud](../index.md) > [Yandex Serverless Containers](index.md) > Справочник метрик
 
-# Справочник метрик Yandex Monitoring
+# Справочник метрик Yandex Monium
 
-В этом разделе описаны метрики сервиса Serverless Containers, поставляемые в [Monitoring](../monium/index.md).
+В этом разделе описаны метрики сервиса Serverless Containers, поставляемые в [Monium](../monium/index.md).
 
 Имя метрики пишется в метку `name`.
 

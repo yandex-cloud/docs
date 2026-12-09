@@ -1,6 +1,6 @@
 [Документация Yandex Cloud](../../../../index.md) > [Monium](../../../index.md) > Поставка данных > [Unified Agent](index.md) > Возможные ошибки
 
-# Возможные ошибки Unified Agent
+# Возможные ошибки Yandex Unified Agent
 
 В этом разделе описаны типичные проблемы, которые могут возникнуть при работе Unified Agent, и методы их решения.
 
@@ -10,7 +10,7 @@
 
 * `ERROR agent/[plugin_id]...` — ошибки при получении метрик от приложения, поставляющего данные. `plugin_id` — идентификатор [плагина](inputs.md), с помощью которого агент получает данные.
 
-* `ERROR agent/output-yc_metrics...` — ошибки при отправке метрик в Monium Metrics.
+* `ERROR agent/output-yc_metrics...` — ошибки при отправке метрик в Monium.
 
 #### Message size [value] is greater than inflight limit [value], message dropped {#message-size-error}
 

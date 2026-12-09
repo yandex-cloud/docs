@@ -12,7 +12,8 @@
 * просматривать и изменять настройки сканирования артефактов на наличие уязвимостей;
 * просматривать результаты сканирования артефактов на наличие уязвимостей;
 * просматривать информацию о [политиках жизненного цикла](../../cloud-registry/concepts/lifecycle-policy.md) реестров, а также создавать, изменять, тестировать в режиме `dry run` и удалять такие политики;
+* запускать задания [миграции](../../container-registry/tutorials/container-registry-migration.md) с {{ container-registry-name }} на {{ cloud-registry-name }}, а также просматривать информацию о статусе таких заданий;
 * просматривать информацию о квотах сервиса {{ cloud-registry-name }};
 * просматривать информацию об [облаке](../../resource-manager/concepts/resources-hierarchy.md#cloud) и [каталоге](../../resource-manager/concepts/resources-hierarchy.md#folder).
 
-Включает разрешения, предоставляемые ролью `cloud-registry.editor`.
+Включает разрешения, предоставляемые ролями `cloud-registry.editor` и `cloud-registry.registries.migrationRunner`.

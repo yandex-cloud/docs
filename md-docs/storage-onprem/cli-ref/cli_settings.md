@@ -7,7 +7,8 @@ Show settings
 ## Options
 
 ```
-  -h, --help   help for settings
+  -h, --help         help for settings
+      --out format   output format (json, text) (default text)
 ```
 
 ## Options inherited from parent commands

@@ -27,6 +27,9 @@ Limits the response to keys that begin with the specified prefix. ||
 || `--delimiter` | `string`
 
 A delimiter is a character that is used to group keys. ||
+|| `--encoding-type` | `string`
+
+Set to 'url' to request URL-encoded object keys in the response. ||
 || `--start-after` | `string`
 
 Starts listing after this specified key. StartAfter can be used with listing objects in a bucket. ||

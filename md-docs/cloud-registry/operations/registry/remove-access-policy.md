@@ -42,6 +42,62 @@
 
      Чтобы удалить все настроенные политики доступа к реестру и сразу задать новые, используйте команду `yc cloud-registry registry set-ip-permissions`.
 
+- Terraform {#tf}
+
+  Если у вас еще нет Terraform, [установите его и настройте провайдер Yandex Cloud](../../../tutorials/infrastructure-management/terraform-quickstart.md#install-terraform).
+  
+  
+  Чтобы управлять инфраструктурой с помощью Terraform от имени сервисного аккаунта или пользовательских аккаунтов: аккаунта на Яндексе, федеративного аккаунта и локального пользователя, [аутентифицируйтесь](../../../terraform/authentication.md) соответствующим способом.
+
+  1. Откройте конфигурационный файл и удалите IP-адрес из списков `pull` и (или) `push` ресурса `yandex_cloudregistry_registry_ip_permission`, либо удалите ресурс целиком, если политика доступа больше не нужна:
+
+     ```hcl
+     resource "yandex_cloudregistry_registry_ip_permission" "my_ip_permission" {
+       registry_id = "<идентификатор_реестра>"
+       pull        = ["<IP-адрес>"]
+       push        = ["<IP-адрес>"]
+     }
+     ```
+
+     Где:
+     * `pull` — IP-адреса, с которых разрешено скачивание [артефактов](../../concepts/artifacts/index.md) из реестра. Необязательный параметр.
+     * `push` — IP-адреса, с которых разрешена загрузка артефактов в реестр. Необязательный параметр.
+
+     Более подробная информация о параметрах ресурса `yandex_cloudregistry_registry_ip_permission` в [документации провайдера](../../../terraform/resources/cloudregistry_registry_ip_permission.md).
+  1. 1. В терминале перейдите в директорию с конфигурационным файлом.
+     1. Проверьте корректность конфигурации с помощью команды:
+     
+        ```bash
+        terraform validate
+        ```
+     
+        Если конфигурация является корректной, появится сообщение:
+     
+        ```bash
+        Success! The configuration is valid.
+        ```
+     
+     1. Выполните команду:
+     
+        ```bash
+        terraform plan
+        ```
+     
+        В терминале будет выведен список планируемых изменений: ресурсы и/или выходные переменные. На этом этапе изменения не будут внесены. Если в конфигурации есть ошибки, Terraform на них укажет.
+     1. Примените изменения конфигурации:
+     
+        ```bash
+        terraform apply
+        ```
+     
+     1. Подтвердите изменения: введите в терминале слово `yes` и нажмите **Enter**.
+
+  Проверить изменение политики доступа можно в [консоли управления](https://console.yandex.cloud) или с помощью команды [CLI](../../../cli/index.md):
+
+  ```bash
+  yc cloud-registry registry list-ip-permissions <имя_или_идентификатор_реестра>
+  ```
+
 - API {#api}
 
   Чтобы удалить политику доступа к реестру, воспользуйтесь методом REST API [updateIpPermissions](../../api-ref/Registry/updateIpPermissions.md) для ресурса [Registry](../../api-ref/Registry/index.md) или вызовом gRPC API [RegistryService/UpdateIpPermissions](../../api-ref/grpc/Registry/updateIpPermissions.md).

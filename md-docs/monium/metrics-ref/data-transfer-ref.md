@@ -2,7 +2,7 @@
 
 # Метрики Yandex Data Transfer
 
-В этом разделе описаны метрики сервиса [Data Transfer](../../data-transfer/index.md), поставляемые в Monium Metrics.
+В этом разделе описаны метрики сервиса [Data Transfer](../../data-transfer/index.md), поставляемые в Monium.
 
 Метрики сервиса Data Transfer автоматически передаются в [Monium](../metrics/overview.md) в [проект каталога](*monium-folder-project), в котором находятся ресурсы сервиса.
 

@@ -32,7 +32,7 @@ alternate:
    * `cloud-init` — кластеры {{ dataproc-name }} с [версией образа](../concepts/environment.md) 2.0 или выше;
    * `salt-minion` — лог сервисной инициализации кластера {{ dataproc-name }};
    * `syslog` — системный лог;
-   * `telegraf` — лог отправки метрик кластера {{ dataproc-name }} в сервис [{{ monitoring-name }}](../../monium/).
+   * `telegraf` — лог отправки метрик кластера {{ dataproc-name }} в сервис [{{ monium-name }}](../../monium/).
 
 * Хост-мастер:
    * `flume` — кластеры {{ dataproc-name }} с [версией образа](../concepts/environment.md) ниже 2.0;

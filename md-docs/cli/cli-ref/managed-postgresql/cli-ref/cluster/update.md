@@ -44,6 +44,9 @@ Network name. ||
 
 Connection pooler pooling mode ||
 || `--connection-pool-discard` | Indicates whether client parameters should be discarded before using a server from the pool ||
+|| `--client-tls-mode` | `string`
+
+TLS mode for client connections to Odyssey. When omitted, empty or set to CLIENT_TLS_MODE_UNSPECIFIED, the current mode is preserved. CLIENT_TLS_MODE_ALLOW requires TLS for connections to hosts with public access and allows connections with or without TLS to other hosts. CLIENT_TLS_MODE_REQUIRE requires TLS for all client connections. Values: 'client-tls-mode-allow', 'client-tls-mode-require' ||
 || `--postgresql-version` | `string`
 
 Version of PostgreSQL used in the cluster ||

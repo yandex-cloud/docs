@@ -2,7 +2,7 @@
 
 # Метрики Yandex Lockbox
 
-В этом разделе описаны метрики сервиса [Yandex Lockbox](../../lockbox/index.md), поставляемые в Monium Metrics.
+В этом разделе описаны метрики сервиса [Yandex Lockbox](../../lockbox/index.md), поставляемые в Monium.
 
 Метрики сервиса Yandex Lockbox автоматически передаются в [Monium](../metrics/overview.md) в [проект каталога](*monium-folder-project), в котором находятся секреты.
 

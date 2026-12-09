@@ -18,7 +18,7 @@
 
 ## Применить или изменить политику {#apply-policy}
 
-Минимально необходимая роль для применения или изменения политики доступа — `storage.configurer`. Смотрите [описание роли](../../security/index.md#storage-configurer).
+Минимально необходимая роль для применения или изменения политики доступа — `storage.configurer`. Смотрите описание [роли](../../security/index.md#storage-configurer).
 
 {% note info %}
 
@@ -487,7 +487,7 @@
 
 ## Просмотреть политику {#view-policy}
 
-Минимально необходимая роль для просмотра политики доступа — `storage.configViewer`. Смотрите [описание роли](../../security/index.md#storage-config-viewer).
+Минимально необходимая роль для просмотра политики доступа — `storage.configViewer`. Смотрите описание [роли](../../security/index.md#storage-config-viewer).
 
 Чтобы просмотреть примененную к бакету политику доступа:
 
@@ -528,7 +528,7 @@
 
 ## Удалить политику {#delete-policy}
 
-Минимально необходимая роль для удаления политики доступа — `storage.configurer`. Смотрите [описание роли](../../security/index.md#storage-configurer).
+Минимально необходимая роль для удаления политики доступа — `storage.configurer`. Смотрите описание [роли](../../security/index.md#storage-configurer).
 
 Чтобы удалить политику доступа:
 

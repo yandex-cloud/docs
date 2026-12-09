@@ -1,0 +1,2 @@
+
+Роль `cloud-registry.registries.migrationRunner` позволяет запускать задания [миграции](../../../container-registry/tutorials/container-registry-migration.md) с {{ container-registry-name }} на {{ cloud-registry-name }}, а также просматривать информацию о статусе таких заданий.

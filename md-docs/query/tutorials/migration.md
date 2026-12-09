@@ -138,7 +138,7 @@
 || Запись результата в бакет `INSERT INTO <соединение>.<путь>` | Поддерживается с тем же синтаксисом ||
 || Соединения с Managed Service for PostgreSQL, Managed Service for ClickHouse®, Managed Service for MySQL® и Yandex MPP Analytics for PostgreSQL | [Федеративные запросы](https://ydb.tech/docs/ru/concepts/query_execution/federated_query/) к внешним базам данных ||
 || Потоковые запросы к Yandex Data Streams | Нет аналога ||
-|| Соединение с Monitoring | Нет аналога ||
+|| Соединение с Monium | Нет аналога ||
 || Сохраненные запросы | Храните тексты запросов в своем репозитории ||
 |#
 

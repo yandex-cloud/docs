@@ -7,7 +7,8 @@ Manage access keys
 ## Options
 
 ```
-  -h, --help   help for access-keys
+  -h, --help         help for access-keys
+      --out format   output format (json, text) (default text)
 ```
 
 ## Options inherited from parent commands

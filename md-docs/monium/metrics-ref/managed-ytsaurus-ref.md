@@ -2,7 +2,7 @@
 
 # Метрики Yandex Managed Service for YTsaurus
 
-В этом разделе описаны метрики сервиса [Managed Service for YTsaurus](../../managed-ytsaurus/index.md), поставляемые в Monium Metrics.
+В этом разделе описаны метрики сервиса [Managed Service for YTsaurus](../../managed-ytsaurus/index.md), поставляемые в Monium.
 
 Метрики сервиса Managed Service for YTsaurus автоматически передаются в [Monium](../metrics/overview.md) в [проект каталога](*monium-folder-project), в котором находится кластер.
 

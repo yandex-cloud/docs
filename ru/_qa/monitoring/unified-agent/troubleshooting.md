@@ -8,7 +8,7 @@
 
 * `ERROR agent/[plugin_id]...` — ошибки при получении метрик от приложения, поставляющего данные. `plugin_id` — идентификатор [плагина](../../../monium/concepts/data-collection/unified-agent/inputs.md), с помощью которого агент получает данные.
 
-* `ERROR agent/output-yc_metrics...` — ошибки при отправке метрик в {{ monitoring-name }}.
+* `ERROR agent/output-yc_metrics...` — ошибки при отправке метрик в {{ monium-name }}.
 
 #### Message size [value] is greater than inflight limit [value], message dropped {#message-size-error}
 

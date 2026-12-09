@@ -1372,7 +1372,7 @@
 
  - [Визуализация данных Query](datalens/data-from-yandex-query-visualization.md)
 
- - [Визуализация данных Monitoring](datalens/data-from-monitoring-visualization.md)
+ - [Визуализация данных Monium](datalens/data-from-monitoring-visualization.md)
 
  - [Визуализация данных из YTsaurus CHYT](datalens/data-from-ch-over-yt.md)
 

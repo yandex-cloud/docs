@@ -1,6 +1,6 @@
 ---
 title: Список справочников метрик сервисов {{ yandex-cloud }}
-description: На странице приведен список справочников метрик сервисов {{ yandex-cloud }}, которые автоматически собираются в {{ monitoring-full-name }}.
+description: На странице приведен список справочников метрик сервисов {{ yandex-cloud }}, которые автоматически собираются в {{ monium-full-name }}.
 alternate:
   - href: ru/monium/metrics-ref/index.md
     type: text/markdown
@@ -48,7 +48,7 @@ alternate:
 * [{{ ydb-full-name }}](ydb-ref.md)
 * [{{ myt-full-name }}](managed-ytsaurus-ref.md)
 * [{{ message-queue-full-name }}](message-queue-ref.md)
-* [{{ monitoring-full-name }}](monitoring-ref.md)
+* [{{ monium-full-name }}](monitoring-ref.md)
 * [{{ network-load-balancer-full-name }}](network-load-balancer-ref.md)
 * [{{ objstorage-full-name }}](storage-ref.md)
 * [{{ serverless-containers-full-name }}](serverless-containers-ref.md)

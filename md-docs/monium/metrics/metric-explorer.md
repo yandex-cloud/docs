@@ -8,7 +8,7 @@
 
 ## Построить графики по метрикам {#add-graph}
 
-Графики по метрикам Prometheus — в разделе [Чтение и визуализация метрик в Monium Metrics](../operations/prometheus/querying/monitoring.md).
+Графики по метрикам Prometheus — в разделе [Чтение и визуализация метрик в Monium](../operations/prometheus/querying/monitoring.md).
 
 {% list tabs group=instructions %}
 
@@ -63,6 +63,8 @@
 {% endlist %}
 
 ## Выбрать промежуток времени {#set-time}
+
+Дата и время отображаются в [выбранном часовом поясе](../operations/set-time-zone.md). Его смещение относительно UTC указано на шкале времени и в подсказках графиков.
 
 Выбранный интервал влияет на [поиск метрик](../concepts/querying.md#time-range-filtering) и подсказки в строке запроса. Чтобы найти метрику, запись которой прекратилась, выберите период с ее данными. При загрузке исторических данных соблюдайте [порядок записи точек](../concepts/querying.md#backfill).
 

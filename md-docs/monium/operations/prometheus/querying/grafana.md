@@ -4,7 +4,7 @@
 
 Yandex Managed Service for Prometheus® поддерживает [Prometheus data source](https://grafana.com/docs/grafana/latest/datasources/prometheus/) и позволяет работать с дашбордами, которые созданы вами или сообществом, в Grafana.
 
-Рекомендуемый способ визуализации — графики и дашборды в [Monium Metrics](monitoring.md).
+Рекомендуемый способ визуализации — графики и дашборды в [Monium](monitoring.md).
 
 Чтобы перенести дашборды из существующих инсталляций Grafana, воспользуйтесь [скриптом импорта](https://github.com/yandex-cloud-examples/yc-monitoring-dashboard-importer). Он автоматизирует процесс и позволяет избежать ошибок при ручном переносе конфигураций.
 

@@ -3,7 +3,7 @@
 # Метрики Yandex API Gateway
 
 
-В этом разделе описаны метрики сервиса [API Gateway](../../api-gateway/index.md), поставляемые в Monium Metrics.
+В этом разделе описаны метрики сервиса [API Gateway](../../api-gateway/index.md), поставляемые в Monium.
 
 Метрики API-шлюзов и триггеров автоматически передаются в [Monium](../metrics/overview.md) в [проект каталога](*monium-folder-project), в котором находится API-шлюз или триггер.
 

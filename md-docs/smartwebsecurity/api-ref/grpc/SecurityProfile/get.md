@@ -342,6 +342,41 @@ Required field. ID of the SecurityProfile resource to return. ||
               ]
             }
           },
+          "body": {
+            "body_matcher": {
+              // Includes only one of the fields `exact_match`, `exact_not_match`, `prefix_match`, `prefix_not_match`, `pire_regex_match`, `pire_regex_not_match`, `defined`, `lists_matchers`
+              "exact_match": "string",
+              "exact_not_match": "string",
+              "prefix_match": "string",
+              "prefix_not_match": "string",
+              "pire_regex_match": "string",
+              "pire_regex_not_match": "string",
+              "defined": "bool",
+              "lists_matchers": {
+                "str_lists_match": {
+                  "list_ids": [
+                    "string"
+                  ]
+                },
+                "str_lists_not_match": {
+                  "list_ids": [
+                    "string"
+                  ]
+                },
+                "reg_exp_lists_match": {
+                  "list_ids": [
+                    "string"
+                  ]
+                },
+                "reg_exp_lists_not_match": {
+                  "list_ids": [
+                    "string"
+                  ]
+                }
+              }
+              // end of the list of possible fields
+            }
+          },
           "cookies": [
             {
               "name": "string",
@@ -873,6 +908,41 @@ Required field. ID of the SecurityProfile resource to return. ||
               "list_ids": [
                 "string"
               ]
+            }
+          },
+          "body": {
+            "body_matcher": {
+              // Includes only one of the fields `exact_match`, `exact_not_match`, `prefix_match`, `prefix_not_match`, `pire_regex_match`, `pire_regex_not_match`, `defined`, `lists_matchers`
+              "exact_match": "string",
+              "exact_not_match": "string",
+              "prefix_match": "string",
+              "prefix_not_match": "string",
+              "pire_regex_match": "string",
+              "pire_regex_not_match": "string",
+              "defined": "bool",
+              "lists_matchers": {
+                "str_lists_match": {
+                  "list_ids": [
+                    "string"
+                  ]
+                },
+                "str_lists_not_match": {
+                  "list_ids": [
+                    "string"
+                  ]
+                },
+                "reg_exp_lists_match": {
+                  "list_ids": [
+                    "string"
+                  ]
+                },
+                "reg_exp_lists_not_match": {
+                  "list_ids": [
+                    "string"
+                  ]
+                }
+              }
+              // end of the list of possible fields
             }
           },
           "cookies": [
@@ -1408,6 +1478,41 @@ Required field. ID of the SecurityProfile resource to return. ||
               ]
             }
           },
+          "body": {
+            "body_matcher": {
+              // Includes only one of the fields `exact_match`, `exact_not_match`, `prefix_match`, `prefix_not_match`, `pire_regex_match`, `pire_regex_not_match`, `defined`, `lists_matchers`
+              "exact_match": "string",
+              "exact_not_match": "string",
+              "prefix_match": "string",
+              "prefix_not_match": "string",
+              "pire_regex_match": "string",
+              "pire_regex_not_match": "string",
+              "defined": "bool",
+              "lists_matchers": {
+                "str_lists_match": {
+                  "list_ids": [
+                    "string"
+                  ]
+                },
+                "str_lists_not_match": {
+                  "list_ids": [
+                    "string"
+                  ]
+                },
+                "reg_exp_lists_match": {
+                  "list_ids": [
+                    "string"
+                  ]
+                },
+                "reg_exp_lists_not_match": {
+                  "list_ids": [
+                    "string"
+                  ]
+                }
+              }
+              // end of the list of possible fields
+            }
+          },
           "cookies": [
             {
               "name": "string",
@@ -1831,6 +1936,9 @@ The maximum number of elements is 20. ||
 || source_ip | **[IpMatcher](#yandex.cloud.smartwebsecurity.v1.Condition.IpMatcher)**
 
 Match IP. ||
+|| body | **[BodyMatcher](#yandex.cloud.smartwebsecurity.v1.Condition.BodyMatcher)**
+
+Match HTTP request body. ||
 || cookies[] | **[CookieMatcher](#yandex.cloud.smartwebsecurity.v1.Condition.CookieMatcher)**
 
 Match cookies.
@@ -2101,6 +2209,17 @@ AsnRangesMatcher object.
 List of ASN values to match against. OR semantics implied.
 
 The maximum number of elements is 10000. Acceptable values are 0 to 4294967295, inclusive. ||
+|#
+
+## BodyMatcher {#yandex.cloud.smartwebsecurity.v1.Condition.BodyMatcher}
+
+Matcher for the HTTP request body.
+
+#|
+||Field | Description ||
+|| body_matcher | **[StringMatcher](#yandex.cloud.smartwebsecurity.v1.Condition.StringMatcher)**
+
+HTTP request body matcher. ||
 |#
 
 ## CookieMatcher {#yandex.cloud.smartwebsecurity.v1.Condition.CookieMatcher}

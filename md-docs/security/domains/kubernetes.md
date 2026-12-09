@@ -316,9 +316,9 @@ Managed Service for Kubernetes регулярно выпускает обнов�
 
 ### Метрики Kubernetes {#kubernetes-metrics}
 
-Monitoring содержит ряд метрик, применимых для анализа доступности объектов Kubernetes и аномалий в поведении.
+Monium содержит ряд метрик, применимых для анализа доступности объектов Kubernetes и аномалий в поведении.
 
-Инструкция по экспорту метрик Monitoring приведена в разделе [Экспорт событий в SIEM](../standard/audit-logs.md#events).
+Инструкция по экспорту метрик Monium приведена в разделе [Экспорт событий в SIEM](../standard/audit-logs.md#events).
 
 ### Flow logs Kubernetes {#flow-logs-kubernetes}
 

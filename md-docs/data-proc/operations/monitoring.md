@@ -65,28 +65,36 @@
 {% endlist %}
 
 
-## Интеграция с Yandex Monitoring {#monitoring-integration}
+## Интеграция с Monium {#monitoring-integration}
 
 {% list tabs group=instructions %}
 
-- Консоль управления {#console}
+- Интерфейс Monium {#console}
 
-  Чтобы настроить алерты показателей состояния [кластера](#monitoring-cluster) и [хостов](#monitoring-hosts):
+  1. [Перейдите](https://monium.yandex.cloud) в **Monium**.
+  1. На панели сверху выберите [проект](../../monium/concepts/glossary.md#project), в который поступают метрики кластера.
 
-  1. В [консоли управления](https://console.yandex.cloud) выберите каталог с кластером, для которого нужно настроить алерты.
-  1. [Перейдите](https://monitoring.yandex.cloud) в сервис ![image](../../_assets/console-icons/display-pulse.svg) **Monitoring**.
-  1. В блоке **Сервисные дашборды** выберите **Yandex Data Processing**:
-  1. На нужном графике с показателями нажмите на значок ![options](../../_assets/console-icons/ellipsis.svg) и выберите пункт **Создать алерт**.
-  1. Если показателей на графике больше одного, выберите запрос данных для формирования метрики и нажмите **Продолжить**. Подробнее о языке запросов в [документации Yandex Monitoring](../../monium/concepts/querying.md).
-  1. Задайте значения порогов `Alarm` и `Warning` для оповещения.
+      Метрики кластера передаются в проект Monium `folder__<идентификатор_каталога>`, автоматически созданный для [каталога](../../resource-manager/concepts/resources-hierarchy.md#folder), в котором расположен этот кластер.
+
+  1. На панели слева выберите ![layout-cells-large](../../_assets/console-icons/layout-cells-large.svg) **Дашборды** и перейдите на вкладку **Сервисные дашборды**.
+  1. В открывшемся списке выберите:
+
+      * **Yandex Data Processing — Cluster Overview** для настройки алертов кластера;
+      * **Yandex Data Processing — Host Overview** для настройки алертов хостов.
+
+  1. В параметрах дашборда выберите нужный кластер и, при необходимости, хосты.
+  1. На нужном графике нажмите ![rectangle-pulse](../../_assets/console-icons/rectangle-pulse.svg) **Перейти в Метрики**.
+  1. На панели нужного запроса справа вверху нажмите ![options](../../_assets/console-icons/ellipsis.svg) и выберите **Создать алерт по запросу** или **Создать алерт по всем запросам**.
+  1. Укажите название алерта.
+  1. В блоке **Условия срабатывания** выберите запрос для проверки, функции агрегации и сравнения. Задайте пороги `Warning` и `Alarm`, окно и задержку вычисления. Подробнее о параметрах в разделе [Создание алерта](../../monium/operations/alert/create-alert.md).
+  1. Чтобы получать уведомления, добавьте [канал уведомлений](../../monium/operations/alert/create-channel.md).
   1. Нажмите кнопку **Создать**.
 
 {% endlist %}
 
 Чтобы отслеживать другие показатели состояния кластера, [создайте алерт](../../monium/operations/alert/create-alert.md) для нужной метрики и задайте условия срабатывания.
 
-Полный список поддерживаемых метрик в [документации Monitoring](../../monium/metrics-ref/data-processing-ref.md).
-
+Полный список поддерживаемых метрик в [документации Monium](../../monium/metrics-ref/data-processing-ref.md).
 
 
 ## Состояние и статус кластера {#cluster-health-and-status}

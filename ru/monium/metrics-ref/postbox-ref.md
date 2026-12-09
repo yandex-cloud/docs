@@ -11,6 +11,6 @@ alternate:
 # Метрики {{ postbox-full-name }}
 
 
-В этом разделе описаны метрики сервиса [{{ postbox-name }}](../../postbox/), поставляемые в {{ monitoring-name }}.
+В этом разделе описаны метрики сервиса [{{ postbox-name }}](../../postbox/), поставляемые в {{ monium-name }}.
 
 {% include [postbox](../../_includes/monitoring/metrics-ref/postbox.md) %}

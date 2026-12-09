@@ -1708,7 +1708,7 @@ items:
                 href: datalens/data-from-podcasts.md
               - name: Визуализация данных {{ yq-name }}
                 href: datalens/data-from-yandex-query-visualization.md
-              - name: Визуализация данных {{ monitoring-name }}
+              - name: Визуализация данных {{ monium-name }}
                 href: datalens/data-from-monitoring-visualization.md
               - name: Визуализация данных из {{ ytsaurus-name }} CHYT
                 href: datalens/data-from-ch-over-yt.md

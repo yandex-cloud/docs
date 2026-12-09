@@ -54,7 +54,7 @@ alternate:
        * `--registry-id` — идентификатор реестра, для которого создается политика. На количество политик жизненного цикла для одного реестра действуют [квоты и лимиты](../../concepts/limits.md).
        * `--state` — состояние политики после создания: выключена (`DISABLED`) или включена (`ENABLED`).
 
-         {% note info %}
+          {% note info %}
         
           Чтобы избежать ошибок, рекомендуем создавать политику в состоянии `DISABLED` и включать ее после проверки правил.
         
@@ -84,6 +84,58 @@ alternate:
        created_by: bfb7vsfljr3j********
        modified_by: bfb7vsfljr3********
        ```
+
+- {{ TF }} {#tf}
+
+    {% include [terraform-definition](../../../_tutorials/_tutorials_includes/terraform-definition.md) %}
+
+    {% include [terraform-install](../../../_includes/terraform-install.md) %}
+
+    1. Опишите в конфигурационном файле параметры политики жизненного цикла:
+
+       ```hcl
+       resource "yandex_cloudregistry_lifecycle_policy" "my-lifecycle-policy" {
+         name        = "<имя_политики>"
+         description = "<описание_политики>"
+         registry_id = "<идентификатор_реестра>"
+         state       = "<состояние_политики>"
+
+         rules = [
+           {
+             path_prefix = "<префикс_пути>"
+
+             delete = {
+               type                 = "SOFT_DELETE"
+               cooldown_period_days = 10
+               older_than_days      = 30
+             }
+
+             docker_filters = {
+               tag_status = "TAGGED"
+             }
+           }
+         ]
+       }
+       ```
+
+       Где:
+       * `name` — имя политики. Необязательный параметр.
+       * `description` — описание политики. Необязательный параметр.
+       * `registry_id` — идентификатор реестра, для которого создается политика. На количество политик жизненного цикла для одного реестра действуют [квоты и лимиты](../../concepts/limits.md).
+       * `state` — состояние политики после создания: выключена (`DISABLED`) или включена (`ENABLED`).
+
+         {% note info %}
+
+         Чтобы избежать ошибок, рекомендуем создавать политику в состоянии `DISABLED` и включать ее после проверки правил.
+
+         {% endnote %}
+
+       * `rules` — список [правил политики жизненного цикла](../../concepts/lifecycle-policy.md#rule-types). Можно указать несколько объектов в списке.
+
+       Более подробная информация о параметрах ресурса `yandex_cloudregistry_lifecycle_policy` в [документации провайдера]({{ tf-provider-resources-link }}/cloudregistry_lifecycle_policy).
+    1. Создайте политику жизненного цикла:
+
+       {% include [terraform-validate-plan-apply](../../../_tutorials/_tutorials_includes/terraform-validate-plan-apply.md) %}
 
 - API {#api}
 

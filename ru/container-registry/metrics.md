@@ -7,6 +7,6 @@ alternate:
     title: Markdown version
 ---
 
-# Справочник метрик {{ metrics-name }}
+# Справочник метрик
 
 {% include [container-registry](../_includes/monitoring/metrics-ref/container-registry.md) %}
