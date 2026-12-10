@@ -27,7 +27,7 @@
 
 ## Yandex Cloud Functions {#cloud-functions}
 
-* Как настроить CI/CD для Cloud Functions из SourceCraft, 2025 — [Статья](https://yandex.cloud/ru/blog/ci-cd-for-cloud-functions-sourcecraft).
+* Как настроить CI/CD для Cloud Functions из Sourcecraft, 2025 — [Статья](https://yandex.cloud/ru/blog/ci-cd-for-cloud-functions-sourcecraft).
 * Как настроить CI/CD для Cloud Functions из GitHub, 2025 — [Статья](https://yandex.cloud/ru/blog/posts/2023/04/telegram-chat-analytics).
 * Конвейер обработки запросов в платформе Serverless, 2024 — Видео на [YouTube](https://youtu.be/KOxfeiK6kJI) и [Яндекс](https://runtime.strm.yandex.ru/player/video/vplvw5f3pnscc2kcxng2).
 * Путь от FaaS к платформе для EDA‑приложений, 2024 — Видео на [YouTube](https://youtu.be/xUK5IIxkHGI) и [Яндекс](https://runtime.strm.yandex.ru/player/video/vplvc7mkuxy7tnqgrebc).

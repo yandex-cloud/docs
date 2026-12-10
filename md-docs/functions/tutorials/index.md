@@ -14,7 +14,7 @@
 * [Подключение к базе данных Yandex Managed Service for YDB из функции Cloud Functions на Node.js](connect-to-ydb-nodejs.md)
 * [Канареечный релиз функции Cloud Functions](canary-release.md)
 * [Интерактивная отладка функций Cloud Functions](serverless-live-debug.md)
-* [Веб-приложение на SourceCraft Sites и Yandex Cloud Functions](sourcecraft-sites-web-app.md)
+* [Веб-приложение на Sourcecraft Sites и Yandex Cloud Functions](sourcecraft-sites-web-app.md)
 * [Подключение к управляемым БД из функции Cloud Functions через пользовательскую сеть VPC](database-connection-via-vpc.md)
 
 ## Боты на Serverless {#bots}
@@ -40,7 +40,7 @@
 * [Создание триггеров, которые вызывают функции Cloud Functions для остановки ВМ и отправки уведомлений в Telegram](serverless-trigger-budget-queue-vm-tg.md)
 * [Масштабирование группы виртуальных машин по расписанию](vm-scale-scheduled/index.md)
 * [Запуск вычислений в Yandex DataSphere с помощью API](batch-code-execution.md)
-* [Настройка CI/CD с SourceCraft](ci-cd-sourcecraft-functions.md)
+* [Настройка CI/CD с Sourcecraft](ci-cd-sourcecraft-functions.md)
 * [Настройка CI/CD с GitHub](ci-cd-github-functions.md)
 * [Разработка функций в Functions Framework и их развертывание в Yandex Serverless Containers](functions-framework-to-container.md)
 

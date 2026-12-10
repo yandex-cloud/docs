@@ -66,8 +66,8 @@
 
 ### Инструменты DevOps {#developer-tools}
 
-* [SourceCraft](https://sourcecraft.dev/portal/docs/ru/sourcecraft/qa/common)
-* [SourceCraft Code Assistant](https://sourcecraft.dev/portal/docs/ru/code-assistant/qa)
+* [Sourcecraft](https://sourcecraft.dev/portal/docs/ru/sourcecraft/qa/common)
+* [Sourcecraft Code Assistant](https://sourcecraft.dev/portal/docs/ru/code-assistant/qa)
 * [Yandex Cloud Logging](../logging/migration-to-monium.md)
 * [Yandex Container Registry](../container-registry/qa/index.md)
 * [Yandex Managed Service for GitLab](../managed-gitlab/qa/index.md)

@@ -49,9 +49,9 @@ https://docs.mcp.cloud.yandex.net/mcp
 
 {% list tabs %}
 
-- SourceCraft Code Assistant
+- Sourcecraft Code Assistant
 
-  SourceCraft Code Assistant поддерживает два уровня конфигурации: глобальный и проектный. Для удаленных серверов Code Assistant использует транспорт Streamable HTTP, где поле `type` должно быть задано как `streamable-http`. Подробнее в [документации Code Assistant](https://sourcecraft.dev/portal/docs/ru/code-assistant/operations/agent/mcp/overview).
+  Sourcecraft Code Assistant поддерживает два уровня конфигурации: глобальный и проектный. Для удаленных серверов Code Assistant использует транспорт Streamable HTTP, где поле `type` должно быть задано как `streamable-http`. Подробнее в [документации Code Assistant](https://sourcecraft.dev/portal/docs/ru/code-assistant/operations/agent/mcp/overview).
 
   Вы можете редактировать как глобальные, так и проектные файлы конфигурации MCP прямо из меню настроек MCP в Code Assistant:
   

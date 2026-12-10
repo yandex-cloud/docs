@@ -23,9 +23,6 @@ Optional description of the peering. ||
 || `--folder-id` | `string`
 
 ID of the folder to create the peering in. ||
-|| `--region-id` | `string`
-
-ID of the region to create the peering in. If omitted or empty, the service's default region is used. ||
 || `--labels` | `map<string><string>`
 
 Resource labels as 'key:value' pairs. ||

@@ -157,7 +157,7 @@
      * `image_id` — идентификатор публичного образа Container Optimized Image.
      * `type_id` — тип диска.
      * `size` — размер диска. Должен быть не менее 30 ГБ.
-     * `network_id` — идентификатор сети `default-net`.
+     * `network_id` — идентификатор сети, в которой будет создана группа ВМ.
      * `primary_v4_address_spec` — спецификация версии интернет протокола IPv4. На данный момент доступен только протокол IPv4. Вы можете [предоставить публичный доступ к ВМ группы](../../compute/concepts/instance-groups/instance-template.md#instance-template), указав версию IP для публичного IP-адреса.
      * `security_group_ids` — список идентификаторов [групп безопасности](../../vpc/concepts/security-groups.md).
      * `metadata` — значения, которые будут переданы в метаданные ВМ.
@@ -175,7 +175,7 @@
          size: 3
      allocation_policy:
        zones:
-         - zone_id: ru-central1-a
+         - zone_id: <зона_доступности>
            instance_tags_pool:
            - first
            - second
@@ -187,6 +187,8 @@
      * `deploy_policy` — политика развертывания ВМ в группе.
      * `scale_policy` — политика масштабирования ВМ в группе.
      * `allocation_policy` — политика распределения ВМ по [зонам доступности](../../overview/concepts/geo-scope.md).
+
+        Список зон доступности можно получить командой `yc compute zone list`.
 
      Полный код файла `specification.yaml`:
 
@@ -231,7 +233,7 @@
          size: 3
      allocation_policy:
        zones:
-          - zone_id: ru-central1-a
+          - zone_id: <зона_доступности>
             instance_tags_pool:
             - first
             - second
@@ -240,7 +242,7 @@
 
      {% note info %}
 
-     Чтобы использовать в `specification.yaml` [Docker Compose спецификацию](../../cos/concepts/coi-specifications.md#compose-spec),  вместо ключа `docker-container-declaration` укажите ключ `docker-compose`.
+     Чтобы использовать в `specification.yaml` [Docker Compose спецификацию](../../cos/concepts/coi-specifications.md#compose-spec), вместо ключа `docker-container-declaration` укажите ключ `docker-compose`.
 
      {% endnote %}
 
@@ -255,12 +257,37 @@
      ```
 
      Команда создаст группу из трех однотипных ВМ со следующими характеристиками:
+
      * С именем `container-optimized-group`.
      * Из последней версии публичного образа Container Optimized Image.
      * С запущенным Docker-контейнером на основе `cr.yandex/mirror/nginx:1.17.4-alpine`.
-     * В сети `default-net`.
-     * В зоне доступности `ru-central1-a`.
+     * В сети, указанной в параметре `network_id`.
+     * В зоне доступности, указанной в параметере `zone_id`.
      * С 2 vCPU и 2 ГБ RAM.
      * С сетевым HDD-диском объемом 32 ГБ.
 
    {% endlist %}
+
+1. Проверьте результат.
+
+   1. [Подключитесь к ВМ по SSH](../../compute/operations/vm-connect/ssh.md).
+   1. Посмотрите список запущенных Docker-контейнеров:
+
+       ```bash
+       sudo docker ps
+       ```
+
+       Результат:
+
+       ```bash
+       CONTAINER ID  IMAGE                                            COMMAND                  CREATED         STATUS         PORTS  NAMES
+       5f3*********  cr.yandex/mirror/nginx:1.17.4-alpine             "nginx -g 'daemon of…"   2 minutes ago   Up 2 minutes          nginx
+       ```
+
+## Как удалить созданные ресурсы {#clear-out}
+
+Некоторые ресурсы платные. Чтобы за них не списывалась плата, удалите ресурсы, которые вы больше не будете использовать.
+
+1. [Удалите группу ВМ](../../compute/operations/instance-groups/delete.md).
+1. Если вы создавали сервисный аккаунт, [удалите](../../iam/operations/sa/delete.md) его.
+1. Если вы создавали сеть, [удалите](../../vpc/operations/network-delete.md) ее.

@@ -29,7 +29,7 @@
 | Amazon MSK | [Yandex Managed Service for Apache Kafka®](../../managed-kafka/index.md) |
 | Amazon OpenSearch Service | [Yandex Managed Service for OpenSearch](../../managed-opensearch/index.md) |
 | Amazon Polly, Amazon Transcribe | [Yandex SpeechKit](https://aistudio.yandex.ru/docs/ru/speechkit/overview) |
-| Amazon Q Developer | [SourceCraft Code Assistant](https://sourcecraft.dev/portal/docs/ru/code-assistant/) |
+| Amazon Q Developer | [Sourcecraft Code Assistant](https://sourcecraft.dev/portal/docs/ru/code-assistant/) |
 | Amazon QuickSight | [Yandex DataLens](../../datalens/index.md) |
 | Amazon RDS for MySQL | [Yandex Managed Service for MySQL®](../../managed-mysql/index.md) |
 | Amazon RDS for PostgreSQL | [Yandex Managed Service for PostgreSQL](../../managed-postgresql/index.md) |
@@ -49,7 +49,7 @@
 | AWS Billing Console | [Yandex Cloud Billing](../../billing/index.md) |
 | AWS Certificate Manager | [Yandex Certificate Manager](../../certificate-manager/index.md) |
 | AWS CloudTrail | [Yandex Audit Trails](../../audit-trails/index.md) |
-| AWS CodeCommit, AWS CodePipeline (частично) | [SourceCraft](https://sourcecraft.dev/portal/docs/ru) |
+| AWS CodeCommit, AWS CodePipeline (частично) | [Sourcecraft](https://sourcecraft.dev/portal/docs/ru) |
 | AWS Database Migration Service | [Yandex Data Transfer](../../data-transfer/index.md) |
 | AWS Databricks | [Yandex Managed Service for YTsaurus](../../managed-ytsaurus/index.md) |
 | AWS DataZone | [Yandex MetaData Hub](../../metadata-hub/index.md) |

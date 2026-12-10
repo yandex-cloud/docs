@@ -24,7 +24,7 @@
 
 После создания задания (Job) GitLab отправляет вебхук-запрос в созданный контейнер Serverless Containers. Контейнер запускается на базе публичного образа из [Yandex Container Registry](../../container-registry/index.md) и получает необходимые секреты из [Yandex Lockbox](../../lockbox/index.md). В контейнере разворачивается GitLab Runner, который подключается к GitLab, забирает задание на исполнение, запускает выполнение в изолированном Docker-контейнере и по итогу завершает свою работу. Такой подход позволяет отказаться от поддержки постоянно работающих [виртуальных машин](../../compute/concepts/vm.md), оплачивая лишь фактическое время выполнения каждого задания.
 
-Вы можете ознакомиться с исходным кодом в [репозитории](https://sourcecraft.dev/yandex-cloud-examples/serverless-gitlab-runner) SourceCraft.
+Вы можете ознакомиться с исходным кодом в [репозитории](https://sourcecraft.dev/yandex-cloud-examples/serverless-gitlab-runner) Sourcecraft.
 
 **Ключевые этапы работы**
 

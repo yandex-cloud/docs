@@ -7,7 +7,7 @@
 
 ## Перед началом работы {#before-you-begin}
 
-Если нужный Docker-образ загружен в Yandex Container Registry, создайте [сервисный аккаунт](../../iam/operations/sa/create.md) с ролью [container-registry.images.puller](../../container-registry/security/index.md#choosing-roles) на используемый [реестр](../../container-registry/concepts/registry.md). От его имени ВМ на базе Container Optimized Image будет скачивать из реестра Docker-образ.
+Если нужный Docker-образ загружен в Yandex Cloud Registry, создайте [сервисный аккаунт](../../iam/operations/sa/create.md) с ролью [`cloud-registry.artifacts.puller`](../../cloud-registry/security/index.md#cloud-registry-artifacts-puller) на используемый [реестр](../../cloud-registry/concepts/registry.md). От его имени ВМ на базе Container Optimized Image будет скачивать из реестра Docker-образ.
 
 ## Создайте ВМ на базе образа Container Optimized Image и дополнительным томом для Docker-контейнера {#create-vm}
 
@@ -47,12 +47,13 @@
      ```
 
      При создании ВМ через CLI, создается пользователь по умолчанию — `yc-user`.
+
   1. Создайте ВМ с несколькими дисками:
 
      ```bash
      yc compute instance create-with-container \
        --name coi-vm \
-       --zone ru-central1-a \
+       --zone <зона_доступности> \
        --create-boot-disk size=30 \
        --create-disk name=data-disk,size=10,device-name=coi-data \
        --network-interface subnet-name=<имя_подсети>,nat-ip-version=ipv4 \
@@ -62,8 +63,12 @@
      ```
 
      Где:
+
      * `--name` — имя ВМ.
      * `--zone` — [зона доступности](../../overview/concepts/geo-scope.md).
+
+       Список зон доступности можно получить командой `yc compute zone list`.
+
      * `--create-boot-disk` — параметры [диска](../concepts/disk.md) ВМ.
 
         Чтобы узнать минимальный размер загрузочного диска, необходимый для установки образа, выполните команду:
@@ -80,8 +85,25 @@
      * `--docker-compose-file` — YAML-файл со спецификацией контейнера.
 
      После создания ВМ появится в списке ВМ в разделе **Compute Cloud** в [консоли управления](https://console.yandex.cloud).
+
   1. Проверьте результат.
+
      1. [Подключитесь к ВМ по SSH](../operations/vm-connect/ssh.md).
+     1. Если Docker-образ загружен в Cloud Registry, [пройдите аутентификацию в Docker](../../cloud-registry/operations/docker/authentication.md) в реестре, например с помощью [API-ключа](../../iam/operations/authentication/manage-api-keys.md#create-api-key) сервисного аккаунта:
+
+        ```bash
+        echo <API-ключ> | sudo docker login \
+          --username api_key \
+          --password-stdin \
+          registry.yandexcloud.net
+        ```
+
+        Перезапустите сервис `yc-container-daemon`, чтобы Docker-контейнер запустился:
+
+        ```bash
+        sudo systemctl restart yc-container-daemon
+        ```
+
      1. Получите идентификатор запущенного Docker-контейнера:
 
         ```bash
@@ -91,8 +113,8 @@
         Результат:
 
         ```text
-        CONTAINER ID  IMAGE         COMMAND                 CREATED        STATUS        PORTS      NAMES
-        1f71********  mongo:latest  "docker-entrypoint.s…"  5 minutes ago  Up 5 minutes  27017/tcp  container-name
+        CONTAINER ID   IMAGE         COMMAND                 CREATED        STATUS         PORTS         NAMES
+        1f71********   mongo:latest  "docker-entrypoint.s…"  5 minutes ago  Up 5 minutes  0.0.0.0:27017->27017/tcp  container-name
         ```
 
      1. Подключитесь к запущенному Docker-контейнеру:
@@ -101,7 +123,7 @@
         sudo docker exec -it 1f71******** bash
         ```
 
-     1. Посмотрите список подключенных дисков. Обратите внимание на смонтированный диск `/dev/vdb 11G 24M 9.9G 1% /data`:
+     1. Посмотрите список подключенных дисков. Обратите внимание на смонтированный диск `/dev/vdb 11G 33k 10G 1% /data`:
 
         ```bash
         df -H
@@ -111,14 +133,22 @@
 
         ```text
         Filesystem  Size  Used  Avail  Use%  Mounted on
-        overlay     32G   4.0G    27G   14%  /
-        tmpfs       68M      0    68M    0%  /dev
+        overlay     32G   4.1G    27G   14%  /
+        tmpfs       68M      0    68M   0%  /dev
         ...
-        tmpfs       1.1G     0   1.1G    0%  /proc/acpi
-        tmpfs       1.1G     0   1.1G    0%  /proc/scsi
-        tmpfs       1.1G     0   1.1G    0%  /sys/firmware
+        /dev/vdb    11G    33k    10G   1%  /data
+        tmpfs       1.1G     0   1.1G   0%  /proc/acpi
+        tmpfs       1.1G     0   1.1G   0%  /proc/scsi
+        tmpfs       1.1G     0   1.1G   0%  /sys/firmware
         ```
 
 {% endlist %}
 
 Подробнее о работе с ВМ читайте в [пошаговых инструкциях](../operations/index.md).
+
+## Как удалить созданные ресурсы {#clear-out}
+
+Некоторые ресурсы платные. Чтобы за них не списывалась плата, удалите ресурсы, которые вы больше не будете использовать.
+
+1. [Удалите ВМ](../operations/vm-control/vm-delete.md).
+1. Если вы создавали сервисный аккаунт, [удалите](../../iam/operations/sa/delete.md) его.

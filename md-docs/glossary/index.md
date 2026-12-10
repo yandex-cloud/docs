@@ -126,6 +126,7 @@
 * [Proof Key for Code Exchange (PKCE)](pkce.md)
 * [Технология единого входа (SSO)](sso.md)
 * [Протокол SSH и аутентификация с помощью ключей](ssh-keygen.md)
+* [Персональные данные](personal-data.md)
 
 # Облачная терминология
 
@@ -294,3 +295,5 @@
  - [Технология единого входа (SSO)](sso.md)
 
  - [Протокол SSH](ssh-keygen.md)
+
+ - [Персональные данные](personal-data.md)

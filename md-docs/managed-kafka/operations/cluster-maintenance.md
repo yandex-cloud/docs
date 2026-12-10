@@ -297,7 +297,7 @@
     Чтобы перенести обслуживание на другую дату и время:
 
     1. В [консоли управления](https://console.yandex.cloud) выберите каталог.
-    1. [Перейдите](https://console.yandex.cloud/link/) в сервис **Managed Service for&nbsp;Kafka**.
+    1. [Перейдите](https://console.yandex.cloud/link/managed-kafka) в сервис **Managed Service for&nbsp;Kafka**.
     1. Нажмите на имя нужного кластера и выберите вкладку **Обслуживание**.
     1. Нажмите на значок ![image](../../_assets/console-icons/ellipsis.svg) в строке обслуживания со статусом **Запланировано**.
     1. В выпадающем меню выберите ![image](../../_assets/console-icons/arrow-uturn-cw-right.svg) **Перенести**.

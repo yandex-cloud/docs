@@ -85,7 +85,7 @@ default:
   billing-oferta-url: https://yandex.ru/legal/cloud_oferta/?lang=ru
   bitrix24-name: Битрикс24
   brand-voice-name: SpeechKit Brand Voice
-  ca-full-name: SourceCraft Code Assistant
+  ca-full-name: Sourcecraft Code Assistant
   ca-name: Code Assistant
   ca-short-name: Code Assistant
   captcha-domain: smartcaptcha.cloud.yandex.ru
@@ -2284,8 +2284,8 @@ default:
     docs: https://docs.pg-sharding.tech
   SPRK: Apache Spark™
   SR: StarRocks
-  src-full-name: SourceCraft
-  src-name: SourceCraft
+  src-full-name: Sourcecraft
+  src-name: Sourcecraft
   src-registry-endpoint: pkg.sourcecraft.tech
   stackland-full-name: Yandex Cloud Stackland
   stackland-name: Stackland
@@ -3443,6 +3443,7 @@ default:
           organization-description_kvoUz: Пользователи и приложения
         MyAccountLayout:
           activity_kyqSv: Активность
+          apps_kv3qN: Приложения
           groups_pqQRu: Группы
           profile_8kyBA: Профиль
           security_7zQ3g: Вход и безопасность
@@ -3679,6 +3680,8 @@ default:
       mfa-policy-exclusions:
         action_add-exclusion: Добавить исключение
       my-account:
+        AppsPageLayout:
+          header: Мои приложения
         GroupsPageLayout:
           header: Мои группы
         login:
@@ -3730,6 +3733,8 @@ default:
             assignments_kKzJS: Пользователи и группы
             attributes_to71e: Атрибуты
             overview_b5LJQ: Обзор
+          AssignmentsTable:
+            action_remove: Отозвать
           AttributeFormDialogNew:
             field_attribute_value_dgUAv: Значение
           AttributeTransformationsSection:
@@ -7477,6 +7482,9 @@ default:
           websql-connections:
             action_create-connection: Создать подключение
             action_go-to-websql: Перейти в WebSQL
+        ClusterPresetsCard:
+          title_cluster-preset_2LyvN: Конфигурация кластера
+          title_custom-config_kvzbk: Расширенная настройка
         clusters:
           button_action-connect: Подключиться
           button_action-delete: Удалить

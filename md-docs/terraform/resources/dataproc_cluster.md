@@ -29,6 +29,7 @@ resource "yandex_dataproc_cluster" "foo" {
     hadoop {
       services = ["HDFS", "YARN", "SPARK", "TEZ", "MAPREDUCE", "HIVE"]
       properties = {
+        "dataproc:logging_min_level"                = "WARN"
         "yarn:yarn.resourcemanager.am.max-attempts" = 5
       }
       ssh_public_keys = [
@@ -159,7 +160,7 @@ resource "yandex_storage_bucket" "foo" {
 - `host_group_ids` (Set Of String). A list of host group IDs to place VMs of the cluster on.
 - `id` (String). 
 - `labels` (Map Of String). A set of key/value label pairs which assigned to resource.
-- `log_group_id` (String). ID of the cloud logging group for cluster logs.
+- `log_group_id` (String). Deprecated. This field has no effect on log delivery. The data source returns `null`.
 - `name` (**Required**)(String). The resource name.
 - `security_group_ids` (Set Of String). The list of security groups applied to resource or their components.
 - `service_account_id` (**Required**)(String). Service account to be used by the Yandex Data Processing agent to access resources of Yandex Cloud. Selected service account should have `mdb.dataproc.agent` role on the folder where the Yandex Data Processing cluster will be located.
@@ -169,7 +170,7 @@ resource "yandex_storage_bucket" "foo" {
   - `version_id` (String). Version of Yandex Data Processing image.
   - `hadoop` [Block]. Yandex Data Processing specific options.
     - `oslogin` (Bool). Whether to enable authorization via OS Login.
-    - `properties` (Map Of String). A set of key/value pairs that are used to configure cluster services.
+    - `properties` (Map Of String). A set of key/value pairs that configure cluster services. On supported images, Data Proc sends logs to Monium in the cluster folder by default. Set `dataproc:disable_logging` to `true` to disable delivery, or set `dataproc:logging_min_level` to `TRACE` (default), `DEBUG`, `INFO`, `WARN`, `ERROR`, or `FATAL` to filter by severity.
     - `services` (Set Of String). List of services to run on Yandex Data Processing cluster.
     - `ssh_public_keys` (Set Of String). List of SSH public keys to put to the hosts of the cluster. For information on how to connect to the cluster, see [the official documentation](../../data-proc/operations/connect.md).
     - `initialization_action` [Block]. List of initialization scripts.

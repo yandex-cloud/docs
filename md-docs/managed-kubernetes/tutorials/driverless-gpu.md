@@ -58,7 +58,6 @@
 
 * GPU Operator версии `24.9.2`.
 
-
 * Драйвер NVIDIA версии `550.144.03` или выше.
 
 При использовании компонентов более старых версий могут возникнуть ошибки компиляции драйверов.
@@ -75,11 +74,12 @@
     helm install \
       --namespace gpu-operator \
       --create-namespace \
-      --set driver.version=<версия_драйвера> \
+      --version 24.9.2 \
+      --set driver.version=550.144.03 \
       gpu-operator nvidia/gpu-operator
     ```
 
-    Где `driver.version` — версия драйвера NVIDIA®. Вы можете не указывать параметр с версией драйвера, в этом случае будет установлена версия [по умолчанию](https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/platform-support.html#gpu-operator-component-matrix).
+    В параметре `driver.version` укажите версию драйвера NVIDIA®. В примере используется минимальная рекомендуемая версия `550.144.03`. Если ее не указать, GPU Operator установит версию [по умолчанию](https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/platform-support.html#gpu-operator-component-matrix).
 
     {% note info %}
 
@@ -97,11 +97,16 @@
 
 ## Проверьте правильность установки драйверов {#check-install}
 
-Получите логи пода `nvidia-driver-daemonset`:
+Найдите под с драйвером NVIDIA:
 
 ```bash
-DRIVERS_POD_NAME="$(kubectl get pods --namespace gpu-operator | grep nvidia-driver-daemonset | awk '{print $1}')" && \
-kubectl --namespace gpu-operator logs "${DRIVERS_POD_NAME}"
+kubectl get pods --namespace gpu-operator
+```
+
+В выводе найдите под с именем, начинающимся с `nvidia-driver-daemonset-`, и получите логи его контейнера `nvidia-driver-ctr`. Укажите фактическое имя пода из вывода команды:
+
+```bash
+kubectl --namespace gpu-operator logs <имя_пода> --container nvidia-driver-ctr
 ```
 
 Они должны содержать сообщение об успешной установке драйвера, например:
@@ -144,8 +149,9 @@ Done, now waiting for signal
     ```bash
     helm upgrade gpu-operator nvidia/gpu-operator \
       --namespace gpu-operator \
+      --version 24.9.2 \
       --set driver.usePrecompiled=true \
-      --set driver.version=550.144.03
+      --set driver.version=550
     ```
 
 ## Удалите созданные ресурсы {#clear-out}

@@ -63,8 +63,8 @@
 
 ## Инструменты DevOps {#dev-tools}
 
-* [SourceCraft](https://sourcecraft.dev/portal/docs/ru/sourcecraft/release-notes)
-* [SourceCraft Code Assistant](https://sourcecraft.dev/portal/docs/ru/code-assistant/release-notes)
+* [Sourcecraft](https://sourcecraft.dev/portal/docs/ru/sourcecraft/release-notes)
+* [Sourcecraft Code Assistant](https://sourcecraft.dev/portal/docs/ru/code-assistant/release-notes)
 * [Yandex Cloud Logging](../logging/migration-to-monium.md)
 * [Yandex Managed Service for GitLab](../managed-gitlab/release-notes.md)
 * [Yandex Managed Service for Kubernetes](../managed-kubernetes/release-notes.md)

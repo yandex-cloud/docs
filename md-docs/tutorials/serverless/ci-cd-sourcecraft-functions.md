@@ -1,11 +1,11 @@
-[Документация Yandex Cloud](../../index.md) > [Практические руководства](../index.md) > [Бессерверные технологии](index.md) > Рабочие процессы и автоматизация на Serverless > Настройка CI/CD между Cloud Functions и SourceCraft
+[Документация Yandex Cloud](../../index.md) > [Практические руководства](../index.md) > [Бессерверные технологии](index.md) > Рабочие процессы и автоматизация на Serverless > Настройка CI/CD между Cloud Functions и Sourcecraft
 
-# Настройка CI/CD между Yandex Cloud Functions и SourceCraft
+# Настройка CI/CD между Yandex Cloud Functions и Sourcecraft
 
 
-[SourceCraft](https://sourcecraft.dev/portal/docs/ru/) дает возможность хранить код функции [Yandex Cloud Functions](../../functions/index.md) и развертывать новые версии [функции](../../functions/concepts/function.md) при изменениях в [репозитории](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/#repos).
+[Sourcecraft](https://sourcecraft.dev/portal/docs/ru/) дает возможность хранить код функции [Yandex Cloud Functions](../../functions/index.md) и развертывать новые версии [функции](../../functions/concepts/function.md) при изменениях в [репозитории](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/#repos).
 
-В этом руководстве вы настроите [CI/CD](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/ci-cd) между Cloud Functions и SourceCraft. Для этого вы создадите репозиторий, настроите развертывание функции и проверите результат. Интеграция между SourceCraft и Yandex Cloud будет выполнена с помощью [сервисного подключения](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/service-connections).
+В этом руководстве вы настроите [CI/CD](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/ci-cd) между Cloud Functions и Sourcecraft. Для этого вы создадите репозиторий, настроите развертывание функции и проверите результат. Интеграция между Sourcecraft и Yandex Cloud будет выполнена с помощью [сервисного подключения](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/service-connections).
 
 {% note warning %}
 
@@ -13,7 +13,7 @@
 
 {% endnote %}
 
-Чтобы настроить CI/CD для развертывания функции Cloud Functions из репозитория SourceCraft:
+Чтобы настроить CI/CD для развертывания функции Cloud Functions из репозитория Sourcecraft:
 1. [Создайте сервисный аккаунт](#create-sa).
 1. [Создайте репозиторий](#repository).
 1. [Создайте сервисное подключение](#create-service-connection).
@@ -95,7 +95,7 @@
 
 {% list tabs group=instructions %}
 
-- Интерфейс SourceCraft {#src}
+- Интерфейс Sourcecraft {#src}
 
   1. Откройте [главную страницу сервиса](https://sourcecraft.dev).
   1. На панели слева нажмите ![image](../../_assets/console-icons/plus.svg) **Создать репозиторий**.
@@ -125,9 +125,9 @@
 
 {% list tabs group=instructions %}
 
-- Интерфейс SourceCraft {#src}
+- Интерфейс Sourcecraft {#src}
 
-  1. Откройте [главную страницу](https://sourcecraft.dev) SourceCraft.
+  1. Откройте [главную страницу](https://sourcecraft.dev) Sourcecraft.
   1. Перейдите на вкладку ![image](../../_assets/console-icons/briefcase.svg) **Организации**.
   1. Выберите организацию, в которой вы создали сервисный аккаунт в Yandex Cloud.
   1. На странице организации в разделе ![image](../../_assets/console-icons/gear.svg) **Настройки** перейдите в секцию ![image](../../_assets/console-icons/cloud-nut-hex.svg) **Сервисные подключения**.
@@ -165,9 +165,9 @@
 
 {% list tabs group=instructions %}
 
-- Интерфейс SourceCraft {#src}
+- Интерфейс Sourcecraft {#src}
 
-  1. Откройте [главную страницу](https://sourcecraft.dev) SourceCraft.
+  1. Откройте [главную страницу](https://sourcecraft.dev) Sourcecraft.
   1. На вкладке ![image](../../_assets/console-icons/house.svg) **Домой** в секции ![image](../../_assets/console-icons/layout-tabs.svg) **Ваша мастерская** перейдите в раздел ![image](../../_assets/console-icons/archive.svg) **Репозитории**.
   1. Выберите созданный ранее репозиторий.
   1. Выберите файл `.sourcecraft/ci.yaml`.
@@ -214,7 +214,7 @@ on:
 
 {% endnote %}
 
-Для развертывания функции Cloud Functions в конфигурации CI/CD используется готовый [кубик](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/ci-cd#cubes) SourceCraft `yc-function`, подходящий для базовых сценариев.
+Для развертывания функции Cloud Functions в конфигурации CI/CD используется готовый [кубик](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/ci-cd#cubes) Sourcecraft `yc-function`, подходящий для базовых сценариев.
 
 Для более сложных сценариев развертывания функции Cloud Functions со всеми возможностями [Yandex Cloud CLI](../../cli/cli-ref/serverless/cli-ref/function/index.md) вы можете использовать готовые кубики `yc-iam` и `yc-cli`.
 
@@ -246,7 +246,7 @@ workflows:
           YC_FUNCTION_NAME: "test-function-nodejs"
           YC_FUNCTION_RUNTIME: "nodejs22"
           YC_FUNCTION_ENTRYPOINT: "index.handler"
-          # Кубик обменивает токен SourceCraft на IAM-токен Yandex Cloud
+          # Кубик обменивает токен Sourcecraft на IAM-токен Yandex Cloud
           # и сохраняет его в переменную IAM_TOKEN в блоке outputs.
         cubes:
           - name: get-iam-token
@@ -309,9 +309,9 @@ workflows:
 
 {% list tabs group=instructions %}
 
-- Интерфейс SourceCraft {#src}
+- Интерфейс Sourcecraft {#src}
 
-  1. Откройте [главную страницу](https://sourcecraft.dev) SourceCraft.
+  1. Откройте [главную страницу](https://sourcecraft.dev) Sourcecraft.
   1. На вкладке ![image](../../_assets/console-icons/house.svg) **Домой** в секции ![image](../../_assets/console-icons/layout-tabs.svg) **Ваша мастерская** перейдите в раздел ![image](../../_assets/console-icons/archive.svg) **Репозитории**.
   1. Выберите созданный ранее репозиторий.
   1. На странице репозитория в разделе ![image](../../_assets/console-icons/code.svg) **Код** перейдите в секцию ![image](../../_assets/console-icons/arrows-3-rotate-right.svg) **CI/CD**.
@@ -419,7 +419,7 @@ workflows:
 ## Полезные ссылки {#see-also}
 
 * [Настроить CI/CD для развертывания приложения в Yandex Serverless Containers с помощью GitHub Actions](https://sourcecraft.dev/portal/docs/ru/sourcecraft/tutorials/ci-cd-sourcecraft-github-actions)
-* [Настроить в SourceCraft сервисное подключение к Yandex Cloud](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/service-connections)
-* [Интеграция с GitHub Actions в SourceCraft](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/gh-actions)
-* Репозиторий [yc-cloud-functions-template](https://sourcecraft.dev/sourcecraft/yc-cloud-functions-template) в SourceCraft
-* Репозиторий [yc-ci-cd-serverless](https://sourcecraft.dev/sourcecraft/yc-ci-cd-serverless) в SourceCraft
+* [Настроить в Sourcecraft сервисное подключение к Yandex Cloud](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/service-connections)
+* [Интеграция с GitHub Actions в Sourcecraft](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/gh-actions)
+* Репозиторий [yc-cloud-functions-template](https://sourcecraft.dev/sourcecraft/yc-cloud-functions-template) в Sourcecraft
+* Репозиторий [yc-ci-cd-serverless](https://sourcecraft.dev/sourcecraft/yc-ci-cd-serverless) в Sourcecraft

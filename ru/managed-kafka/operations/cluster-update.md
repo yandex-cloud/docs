@@ -16,6 +16,7 @@ alternate:
 * [изменить класс и количество хостов-брокеров](#change-brokers);
 * [изменить класс хостов {{ ZK }}](#change-zookeeper);
 * [изменить класс хостов {{ kraft-short-name }}](#change-kraft);
+* [изменить зону доступности отдельного хоста сервиса координации](host-migration.md#change-coordination-zones);
 * [изменить настройки групп безопасности и публичного доступа](#change-sg-set);
 * [изменить дополнительные настройки кластера](#change-additional-settings);
 * [изменить настройки {{ KF }}](#change-kafka-settings);

@@ -167,4 +167,6 @@ items:
         href: sso.md
       - name: Протокол SSH
         href: ssh-keygen.md
+      - name: Персональные данные
+        href: personal-data.md
 path: ru/glossary/toc.yaml

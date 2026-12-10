@@ -293,7 +293,7 @@ MCP-сервер [mcp-memory-ydb](https://github.com/ydb-platform/mcp-memory-ydb
 
    - {{ ca-full-name }}
 
-     Подключите MCP-сервер через настройки SourceCraft. Подробнее — в [документации SourceCraft]({{ link-docs }}/sourcecraft/operations/work-with-mcp).
+     Подключите MCP-сервер через настройки Sourcecraft. Подробнее — в [документации Sourcecraft]({{ link-docs }}/sourcecraft/operations/work-with-mcp).
 
    {% endlist %}
 

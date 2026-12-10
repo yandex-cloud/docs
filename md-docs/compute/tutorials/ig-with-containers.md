@@ -322,3 +322,11 @@
      ```
 
    {% endlist %}
+
+## Как удалить созданные ресурсы {#clear-out}
+
+Некоторые ресурсы платные. Чтобы за них не списывалась плата, удалите ресурсы, которые вы больше не будете использовать.
+
+1. [Удалите группу ВМ](../operations/instance-groups/delete.md).
+1. [Удалите сервисный аккаунт](../../iam/operations/sa/delete.md).
+1. [Удалите подсеть](../../vpc/operations/subnet-delete.md) и [сеть](../../vpc/operations/network-delete.md).

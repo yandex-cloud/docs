@@ -1,4 +1,4 @@
-[Документация Yandex Cloud](../../../index.md) > [Yandex Identity Hub](../../index.md) > [Пошаговые инструкции](../index.md) > Управление приложениями (SSO) > OIDC-приложения > Получить информацию о приложении
+[Документация Yandex Cloud](../../../index.md) > [Yandex Identity Hub](../../index.md) > [Пошаговые инструкции](../index.md) > Управление приложениями > OIDC-приложения > Получить информацию о приложении
 
 # Получить информацию об OIDC-приложении в Yandex Identity Hub
 
@@ -10,6 +10,8 @@
   1. Войдите в сервис [Yandex Identity Hub](https://center.yandex.cloud/organization).
   1. На панели слева выберите ![shapes-4](../../../_assets/console-icons/shapes-4.svg) **Приложения**.
   1. Нажмите на строку с [OIDC-приложением](../../concepts/applications/oidc.md), о котором вы хотите получить информацию.
+
+      Чтобы быстрее найти нужное приложение, воспользуйтесь фильтром в верхней части экрана.
 
 - CLI {#cli}
 

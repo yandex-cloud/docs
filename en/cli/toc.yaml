@@ -1186,6 +1186,9 @@ items:
                 items:
                   - name: Overview
                     href: cli-ref/baremetal/cli-ref/v2/configuration/index.md
+                  - name: list-server-products
+                    href: >-
+                      cli-ref/baremetal/cli-ref/v2/configuration/list-server-products.md
                   - name: resolve-configuration-default-storage
                     href: >-
                       cli-ref/baremetal/cli-ref/v2/configuration/resolve-configuration-default-storage.md
@@ -2818,6 +2821,19 @@ items:
                   - name: upsert-prefixes
                     href: >-
                       cli-ref/cloudrouter/cli-ref/v1/routing-instance/upsert-prefixes.md
+              - name: zonal-shift
+                items:
+                  - name: Overview
+                    href: cli-ref/cloudrouter/cli-ref/v1/zonal-shift/index.md
+                  - name: disable-routing-instances
+                    href: >-
+                      cli-ref/cloudrouter/cli-ref/v1/zonal-shift/disable-routing-instances.md
+                  - name: enable-routing-instances
+                    href: >-
+                      cli-ref/cloudrouter/cli-ref/v1/zonal-shift/enable-routing-instances.md
+                  - name: list-disabled-routing-instances
+                    href: >-
+                      cli-ref/cloudrouter/cli-ref/v1/zonal-shift/list-disabled-routing-instances.md
           - name: v2
             items:
               - name: Overview
@@ -2911,6 +2927,19 @@ items:
               - name: upsert-prefixes
                 href: >-
                   cli-ref/cloudrouter/cli-ref/routing-instance/upsert-prefixes.md
+          - name: zonal-shift
+            items:
+              - name: Overview
+                href: cli-ref/cloudrouter/cli-ref/zonal-shift/index.md
+              - name: disable-routing-instances
+                href: >-
+                  cli-ref/cloudrouter/cli-ref/zonal-shift/disable-routing-instances.md
+              - name: enable-routing-instances
+                href: >-
+                  cli-ref/cloudrouter/cli-ref/zonal-shift/enable-routing-instances.md
+              - name: list-disabled-routing-instances
+                href: >-
+                  cli-ref/cloudrouter/cli-ref/zonal-shift/list-disabled-routing-instances.md
       - name: components
         items:
           - name: Overview

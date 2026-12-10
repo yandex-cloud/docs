@@ -15,5 +15,5 @@
 
 * [Построение пайплайна CI/CD с использованием serverless-продуктов](ci-cd-serverless.md)
 * [Запуск GitLab Runner в Yandex Serverless Containers](serverless-gitlab-runner.md)
-* [Настройка CI/CD в SourceCraft для развертывания приложения в Yandex Serverless Containers с помощью GitHub Actions](ci-cd-sourcecraft-github-actions.md)
+* [Настройка CI/CD в Sourcecraft для развертывания приложения в Yandex Serverless Containers с помощью GitHub Actions](ci-cd-sourcecraft-github-actions.md)
 * [Регулярное распознавание изображений и PDF-документов из бакета Object Storage](vision-ocrrecognizer-storage.md)

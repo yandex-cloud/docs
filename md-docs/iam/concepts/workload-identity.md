@@ -7,7 +7,7 @@
 Популярные варианты использования этого инструмента:
 
 * Запрос пода Kubernetes к API Yandex Cloud для получения содержимого [секрета](../../lockbox/concepts/secret.md) Yandex Lockbox.
-* Запрос к API Yandex Cloud из [CI/CD](https://yandex.cloud/ru/blog/posts/2022/10/ci-cd) системы, такой как GitLab или [SourceCraft](https://sourcecraft.dev/portal/docs/ru/), для развертывания облачных сервисов с помощью [Terraform](../../tutorials/infrastructure-management/terraform-quickstart.md).
+* Запрос к API Yandex Cloud из [CI/CD](https://yandex.cloud/ru/blog/posts/2022/10/ci-cd) системы, такой как GitLab или [Sourcecraft](https://sourcecraft.dev/portal/docs/ru/), для развертывания облачных сервисов с помощью [Terraform](../../tutorials/infrastructure-management/terraform-quickstart.md).
 
 Такое взаимодействие не предусматривает создания долгоживущих ключей, что повышает удобство и безопасность пользователей.
 
@@ -31,7 +31,7 @@
 
 Федерация сервисных аккаунтов состоит из набора [_привязок_](#federated-credentials), каждая из которых содержит информацию о связи определенного [сервисного аккаунта](users/service-accounts.md) с определенным _внешним субъектом_.
 
-Внешний субъект — это авторизованный у стороннего OIDC-провайдера субъект внешнего по отношению к Yandex Cloud сервиса, которому требуется получить IAM-токен Yandex Cloud. Например, это может быть [сервисный аккаунт Kubernetes](../../managed-kubernetes/concepts/index.md#service-accounts), задание [GitLab](../../managed-gitlab/index.md) или [кубик](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/ci-cd#cubes) в SourceCraft.
+Внешний субъект — это авторизованный у стороннего OIDC-провайдера субъект внешнего по отношению к Yandex Cloud сервиса, которому требуется получить IAM-токен Yandex Cloud. Например, это может быть [сервисный аккаунт Kubernetes](../../managed-kubernetes/concepts/index.md#service-accounts), задание [GitLab](../../managed-gitlab/index.md) или [кубик](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/ci-cd#cubes) в Sourcecraft.
 
 Этапы получения IAM-токена с помощью сервисного аккаунта, привязанного к федерации:
 

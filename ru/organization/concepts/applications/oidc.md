@@ -1,6 +1,19 @@
 ---
 title: OIDC-приложения в {{ org-full-name }}
 description: В {{ org-full-name }} вы можете аутентифицировать пользователей {{ yandex-cloud }} во внешних приложениях с помощью OIDC-приложений с использованием технологии единого входа OpenID Connect.
+keywords:
+  - sso oidc
+  - single sign-on oidc
+  - единый вход oidc
+  - sso openid connect
+  - single sign-on openid connect
+  - единый вход openid connect
+  - приложение oidc
+  - ipd oidc
+  - поставщик удостоверений oidc
+  - приложение openid connect
+  - ipd openid connect
+  - поставщик удостоверений openid connect
 alternate:
   - href: ru/organization/concepts/applications/oidc.md
     type: text/markdown
@@ -13,6 +26,8 @@ alternate:
 В {{ org-full-name }} вы можете [создавать](../../operations/applications/oidc-create.md) OIDC-приложения. Они позволяют настроить единый вход по стандарту OpenID Connect (OIDC) на стороне {{ org-full-name }} и предоставляют необходимые значения для настройки интеграции на стороне поставщика услуг.
 
 Доступ к внешнему приложению разрешен только тем пользователям организации {{ yandex-cloud }}, которые явно [добавлены](../../operations/applications/oidc-create.md#users-and-groups) в соответствующее OIDC-приложение, или участникам [групп пользователей](../groups.md), добавленных в это приложение.
+
+Ссылку на страницу входа в OIDC-приложение вы можете опубликовать у выбранных пользователей на [портале «Мой аккаунт»](../my-account.md) в разделе «{{ ui-key.yacloud_org.center-layout.MyAccountLayout.apps_kv3qN }}». Для этого включите и настройте опцию **Видимость приложения**. Подробнее читайте в [инструкции по изменению базовых настроек OIDC-приложений](../../operations/applications/oidc-update.md#update-basic-settings).
 
 {% include [auth-policy-applications-tip](../../../_includes/organization/auth-policy-applications-tip.md) %}
 

@@ -450,7 +450,7 @@
 
  - [Интерактивная отладка функций](tutorials/serverless-live-debug.md)
 
- - [Веб-приложение на SourceCraft Sites и Cloud Functions](tutorials/sourcecraft-sites-web-app.md)
+ - [Веб-приложение на Sourcecraft Sites и Cloud Functions](tutorials/sourcecraft-sites-web-app.md)
 
  - [Подключение к управляемым БД из функции через пользовательскую сеть VPC](tutorials/database-connection-via-vpc.md)
 
@@ -508,7 +508,7 @@
 
  - [Запуск вычислений в DataSphere с помощью API](tutorials/batch-code-execution.md)
 
- - [Настройка CI/CD с SourceCraft](tutorials/ci-cd-sourcecraft-functions.md)
+ - [Настройка CI/CD с Sourcecraft](tutorials/ci-cd-sourcecraft-functions.md)
 
  - [Настройка CI/CD с GitHub](tutorials/ci-cd-github-functions.md)
 

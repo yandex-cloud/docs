@@ -1,14 +1,14 @@
-[Документация Yandex Cloud](../../index.md) > [Yandex Compute Cloud](../index.md) > [Практические руководства](index.md) > Развертывание воркера SourceCraft на ВМ
+[Документация Yandex Cloud](../../index.md) > [Yandex Compute Cloud](../index.md) > [Практические руководства](index.md) > Развертывание воркера Sourcecraft на ВМ
 
-# Развертывание пользовательского (self-hosted) воркера SourceCraft на виртуальной машине Yandex Compute Cloud
+# Развертывание пользовательского (self-hosted) воркера Sourcecraft на виртуальной машине Yandex Compute Cloud
 
-[Пользовательские (self-hosted) воркеры](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/workers#self-hosted-workers) — личные серверы пользователей, как виртуальные, так и физические, на которых выполняются [CI/CD-процессы](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/ci-cd) SourceCraft. В этом случае для процессов будет доступно окружение пользовательского сервера.
+[Пользовательские (self-hosted) воркеры](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/workers#self-hosted-workers) — личные серверы пользователей, как виртуальные, так и физические, на которых выполняются [CI/CD-процессы](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/ci-cd) Sourcecraft. В этом случае для процессов будет доступно окружение пользовательского сервера.
 
 На пользовательские воркеры не действуют ограничения на [объем вычислительных ресурсов](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/workers#cloud-worker-resources), а также не расходуется [квота на суммарное время работы CI/CD-процессов](https://sourcecraft.dev/portal/docs/ru/sourcecraft/pricing#tariff-differences).
 
-При наличии компьютера с подходящей конфигурацией, можно самостоятельно на нем [настроить пользовательский воркер для SourceCraft](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/self-hosted-worker). В ином случае можно создать виртуальную машину в Compute Cloud и установить пользовательский воркер на ней. Более того, можно автоматизировать не только процессы создания ВМ, установки, настройки и запуска пользовательского воркера, но и процесс удаления ВМ после выполнения [рабочего процесса](https://sourcecraft.dev/portal/docs/ru/sourcecraft/ci-cd-ref/workflows) CI/CD. Таким образом, можно оптимально использовать ресурсы Compute Cloud.
+При наличии компьютера с подходящей конфигурацией, можно самостоятельно на нем [настроить пользовательский воркер для Sourcecraft](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/self-hosted-worker). В ином случае можно создать виртуальную машину в Compute Cloud и установить пользовательский воркер на ней. Более того, можно автоматизировать не только процессы создания ВМ, установки, настройки и запуска пользовательского воркера, но и процесс удаления ВМ после выполнения [рабочего процесса](https://sourcecraft.dev/portal/docs/ru/sourcecraft/ci-cd-ref/workflows) CI/CD. Таким образом, можно оптимально использовать ресурсы Compute Cloud.
 
-В руководстве рассматривается пример, как реализовать такую автоматизацию с помощью CI/CD-процессов SourceCraft с использованием [сервисного подключения](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/service-connections).
+В руководстве рассматривается пример, как реализовать такую автоматизацию с помощью CI/CD-процессов Sourcecraft с использованием [сервисного подключения](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/service-connections).
 
 Варианты использования пользовательского воркера:
 * В том же репозитории, из которого воркер был создан. Для такого случая предусмотрено автоматическое удаление ВМ после выполнения рабочего процесса.
@@ -41,7 +41,7 @@
 
 * В любом другом репозитории [организации](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/#org). Удалять ВМ с пользовательским воркером в таком случае нужно [вручную](#clear-out).
 
-Чтобы развернуть пользовательский воркер SourceCraft на ВМ Compute Cloud:
+Чтобы развернуть пользовательский воркер Sourcecraft на ВМ Compute Cloud:
 1. [Подготовьтесь к работе](#prepare).
 1. [Разверните инфраструктуру](#infra).
 1. [Создайте репозиторий с конфигурацией CI/CD](#clone-repo).
@@ -61,7 +61,7 @@
    Если у вас есть активный платежный аккаунт, вы можете создать или выбрать [каталог](../../resource-manager/concepts/resources-hierarchy.md#folder), в котором будет работать ваша инфраструктура, на [странице облака](https://console.yandex.cloud/cloud).
    
    [Подробнее об облаках и каталогах](../../resource-manager/concepts/resources-hierarchy.md).
-1. Аутентифицируйтесь в SourceCraft на [главной странице](https://sourcecraft.dev) сервиса или [зарегистрируйтесь](https://sourcecraft.dev/portal/docs/ru/sourcecraft/security/registration).
+1. Аутентифицируйтесь в Sourcecraft на [главной странице](https://sourcecraft.dev) сервиса или [зарегистрируйтесь](https://sourcecraft.dev/portal/docs/ru/sourcecraft/security/registration).
 
 ### Необходимые платные ресурсы {#paid-resources}
 
@@ -110,7 +110,7 @@
 
 1. В каталоге Yandex Cloud, в котором вы хотите разместить ВМ с пользовательским воркером, [создайте](../../iam/operations/sa/create.md) сервисный аккаунт с [ролью](../security/index.md#compute-editor) `compute.editor` на каталог.
 
-    От имени этого сервисного аккаунта будут создаваться ВМ в Compute Cloud, и осуществляться [сервисное подключение](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/service-connections) SourceCraft.
+    От имени этого сервисного аккаунта будут создаваться ВМ в Compute Cloud, и осуществляться [сервисное подключение](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/service-connections) Sourcecraft.
 
 ## Создайте репозиторий с конфигурацией CI/CD {#clone-repo}
 
@@ -143,7 +143,7 @@
 
     ```text
     ├── .sourcecraft
-    │   └── ci.yaml                      # конфигурация CI/CD SourceCraft
+    │   └── ci.yaml                      # конфигурация CI/CD Sourcecraft
     ├── .gitignore
     ├── compute-instance-create.sh       # скрипт для создания ВМ
     ├── compute-instance-delete-async.sh # скрипт для удаления ВМ в асинхронном режиме
@@ -176,22 +176,22 @@
 
     {% endnote %}
 
-    С помощью этого токена воркер аутентифицируется в SourceCraft.
+    С помощью этого токена воркер аутентифицируется в Sourcecraft.
 
 1. [Сгенерируйте SSH-ключи](../operations/vm-connect/ssh.md#creating-ssh-keys) для доступа на ВМ с воркером.
-1. [Создайте](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/secrets#create-secret) следующие секреты SourceCraft:
+1. [Создайте](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/secrets#create-secret) следующие секреты Sourcecraft:
     * с названием `PAT` и значением токена;
     * с названием `SSH_PUB` и публичным SSH-ключом.
 
 ## Настройте сервисное подключение {#service-connection}
 
-[Сервисные подключения](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/service-connections) — это безопасный способ интеграции ваших проектов SourceCraft с ресурсами Yandex Cloud.
+[Сервисные подключения](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/service-connections) — это безопасный способ интеграции ваших проектов Sourcecraft с ресурсами Yandex Cloud.
 
 [Создайте](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/service-connections#create-service-connection) сервисное подключение с названием `default-service-connection`, используйте для него [созданный ранее](#infra) сервисный аккаунт с [ролью](../security/index.md#compute-editor) `compute.editor` на каталог.
 
 {% note warning %}
 
-Действие [гранта от SourceCraft](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/grant), который выдается при создании сервисного подключения в персональной организации SourceCraft, не распространяется на сервисы Yandex Compute Cloud и Yandex Virtual Private Cloud.
+Действие [гранта от Sourcecraft](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/grant), который выдается при создании сервисного подключения в персональной организации Sourcecraft, не распространяется на сервисы Yandex Compute Cloud и Yandex Virtual Private Cloud.
 
 {% endnote %}
 
@@ -210,7 +210,7 @@ CI/CD-процесс [настраивается](https://sourcecraft.dev/portal
 
 {% note info %}
 
-Рабочие процессы `create-vm` и `delete-vm` выполняются на стандартных [облачных воркерах SourceCraft](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/workers#cloud-workers). Процесс `test-task-and-delete-vm-async` выполняется на пользовательском воркере.
+Рабочие процессы `create-vm` и `delete-vm` выполняются на стандартных [облачных воркерах Sourcecraft](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/workers#cloud-workers). Процесс `test-task-and-delete-vm-async` выполняется на пользовательском воркере.
 
 {% endnote %}
 
@@ -327,7 +327,7 @@ write_files:
 
 ## Полезные ссылки {#see-also}
 
-* [Настроить пользовательский воркер для SourceCraft](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/self-hosted-worker)
+* [Настроить пользовательский воркер для Sourcecraft](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/self-hosted-worker)
 * [Создать виртуальную машину с пользовательским скриптом конфигурации](../operations/vm-create/create-with-cloud-init-scripts.md)
 * [Получить список публичных образов](../operations/images-with-pre-installed-software/get-list.md)
 * [Платформы](../concepts/vm-platforms.md)

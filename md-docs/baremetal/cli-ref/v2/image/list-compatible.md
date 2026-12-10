@@ -59,6 +59,8 @@ ID of the RAM from configurator.
 Ram size.
 > - device-id (string)\
 Selects one device instead of CPU, RAM, disks, NIC, PSU and GPU components.
+> - server-product-id (string)\
+ID of the product selected for the server order. To get available product IDs, use [ConfigurationService.ListServerProducts]. Leave empty to order a general-purpose server.
 
 {% endcut %}
 
@@ -82,7 +84,8 @@ Selects one device instead of CPU, RAM, disks, NIC, PSU and GPU components.
   ram = {
     id = string,
     size-bytes = integer
-  }
+  },
+  server-product-id = string
 }
 ```
 
@@ -108,7 +111,8 @@ Selects one device instead of CPU, RAM, disks, NIC, PSU and GPU components.
   "ram": {
     "id": "string",
     "size-bytes": "integer"
-  }
+  },
+  "server-product-id": "string"
 }
 ```
 

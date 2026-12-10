@@ -57,11 +57,11 @@
               {% endnote %}
 
           * Укажите [токен GitLab](../approval-rules.md#gitlab-token) для активации правил ревью кода.
-      1. (Опционально) В блоке **Интеграция с SourceCraft** включите или отключите опцию **Включить интеграцию с SourceCraft**. Подробнее об [интеграции с SourceCraft Security](../../concepts/sourcecraft-security.md) и ее [настройке](../sourcecraft-security.md).
+      1. (Опционально) В блоке **Интеграция с SourceCraft** включите или отключите опцию **Включить интеграцию с SourceCraft**. Подробнее об [интеграции с Sourcecraft Security](../../concepts/sourcecraft-security.md) и ее [настройке](../sourcecraft-security.md).
 
           {% note warning %}
           
-          Перед включением интеграции [подключите платное дополнение SourceCraft Security](../sourcecraft-security.md#enable-security) к организации Yandex Cloud, в которой находится или будет создан инстанс. Все репозитории инстанса, независимо от настроек видимости, будут зеркалироваться в приватные репозитории SourceCraft в этой организации. Включая интеграцию, вы подтверждаете передачу исходного кода в SourceCraft.
+          Перед включением интеграции [подключите платное дополнение Sourcecraft Security](../sourcecraft-security.md#enable-security) к организации Yandex Cloud, в которой находится или будет создан инстанс. Все репозитории инстанса, независимо от настроек видимости, будут зеркалироваться в приватные репозитории Sourcecraft в этой организации. Включая интеграцию, вы подтверждаете передачу исходного кода в Sourcecraft.
           
           {% endnote %}
 

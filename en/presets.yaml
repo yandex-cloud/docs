@@ -86,7 +86,7 @@ default:
   billing-oferta-url: https://yandex.ru/legal/cloud_oferta/?lang=en
   bitrix24-name: Bitrix24
   brand-voice-name: SpeechKit Brand Voice
-  ca-full-name: SourceCraft Code Assistant
+  ca-full-name: Sourcecraft Code Assistant
   ca-name: Code Assistant
   captcha-domain: smartcaptcha.cloud.yandex.ru
   captcha-full-name: Yandex SmartCaptcha
@@ -1813,8 +1813,8 @@ default:
     docs: https://docs.pg-sharding.tech
   SPRK: Apache Spark™
   SR: StarRocks
-  src-full-name: SourceCraft
-  src-name: SourceCraft
+  src-full-name: Sourcecraft
+  src-name: Sourcecraft
   src-registry-endpoint: pkg.sourcecraft.tech
   stackland-full-name: Yandex Cloud Stackland
   stackland-name: Stackland

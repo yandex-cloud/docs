@@ -610,6 +610,8 @@ items:
                     items:
                       - name: Overview
                         href: cli-ref/v2/configuration/index.md
+                      - name: list-server-products
+                        href: cli-ref/v2/configuration/list-server-products.md
                       - name: resolve-configuration-default-storage
                         href: >-
                           cli-ref/v2/configuration/resolve-configuration-default-storage.md

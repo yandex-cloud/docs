@@ -14,6 +14,7 @@ Prometheus Operator с поддержкой Monium упрощает устано
 
 Чтобы настроить мониторинг кластера Managed Service for Kubernetes:
 
+1. [Подготовьтесь к работе](#before-you-begin).
 1. Установите Prometheus Operator с помощью [Helm-чарта](#helm-install) или [Yandex Cloud Marketplace](#marketplace-install).
 1. [Настройте и проверьте алерты](#set-alerting).
 1. [Визуализируйте метрики](#check-metrics).
@@ -21,14 +22,25 @@ Prometheus Operator с поддержкой Monium упрощает устано
 Если созданные ресурсы вам больше не нужны, [удалите их](#clear-out).
 
 
-## Необходимые платные ресурсы {#paid-resources}
+## Перед началом работы {#before-you-begin}
+
+Зарегистрируйтесь в Yandex Cloud и создайте [платежный аккаунт](../../billing/concepts/billing-account.md):
+1. Перейдите в [консоль управления](https://console.yandex.cloud), затем войдите в Yandex Cloud или зарегистрируйтесь.
+1. На странице **[Yandex Cloud Billing](https://center.yandex.cloud/billing/accounts)** убедитесь, что у вас подключен платежный аккаунт, и он находится в [статусе](../../billing/concepts/billing-account-statuses.md) `ACTIVE` или `TRIAL_ACTIVE`. Если платежного аккаунта нет, [создайте его](../../billing/quickstart/index.md) и [привяжите](../../billing/operations/pin-cloud.md) к нему облако.
+
+Если у вас есть активный платежный аккаунт, вы можете создать или выбрать [каталог](../../resource-manager/concepts/resources-hierarchy.md#folder), в котором будет работать ваша инфраструктура, на [странице облака](https://console.yandex.cloud/cloud).
+
+[Подробнее об облаках и каталогах](../../resource-manager/concepts/resources-hierarchy.md).
+
+### Необходимые платные ресурсы {#paid-resources}
 
 * Мастер Managed Service for Kubernetes ([тарифы Managed Service for Kubernetes](../../managed-kubernetes/pricing.md)).
 * Узлы кластера Managed Service for Kubernetes: использование вычислительных ресурсов и хранилища ([тарифы Yandex Compute Cloud](../../compute/pricing.md)).
 * Публичные IP-адреса для мастера и узлов кластера Managed Service for Kubernetes, если для них включен публичный доступ ([тарифы Yandex Virtual Private Cloud](../../vpc/pricing.md#prices-public-ip)).
+* Запись метрик и вычисление алертов в Monium ([тарифы Monium](../../monium/pricing.md#rules)).
 
 
-## Перед началом работы {#before-you-begin}
+### Подготовьте облако к работе {#prepare-cloud}
 
 1. [Создайте группы безопасности](../../managed-kubernetes/operations/connect/security-groups.md) для кластера Managed Service for Kubernetes и входящих в него групп узлов.
 
@@ -273,3 +285,4 @@ Prometheus Operator с поддержкой Monium упрощает устано
 
 1. [Удалите кластер Managed Service for Kubernetes](../../managed-kubernetes/operations/kubernetes-cluster/kubernetes-cluster-delete.md).
 1. Если вы зарезервировали для кластера Managed Service for Kubernetes [публичный статический IP-адрес](../../vpc/concepts/address.md#public-addresses), [удалите его](../../vpc/operations/address-delete.md).
+1. Если в Monium остались алерты, созданные для проверки, [удалите их](../../monium/operations/alert/delete-alert.md).

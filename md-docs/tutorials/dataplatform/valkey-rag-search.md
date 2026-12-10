@@ -17,7 +17,7 @@ RAG (Retrieval-Augmented Generation) — это подход, при котор�
 
 Для работы с примером необходима Unix-подобная среда, а также кластер Yandex Managed Service for Valkey™ версии `9.0` или выше.
 
-Исходный код примера RAG-системы хранится в [репозитории](https://sourcecraft.dev/valkey/webinar-260624-rag-example) SourceCraft.
+Исходный код примера RAG-системы хранится в [репозитории](https://sourcecraft.dev/valkey/webinar-260624-rag-example) Sourcecraft.
 
 Чтобы настроить RAG-систему, выполните следующие шаги:
 
@@ -146,7 +146,7 @@ RAG (Retrieval-Augmented Generation) — это подход, при котор�
 1. [Установите Git](https://git-scm.com/downloads).
 1. [Создайте сервисный аккаунт](../../iam/operations/sa/create.md#create-sa) `sa-ai` и назначьте ему роль [ai.languageModels.user](https://aistudio.yandex.ru/docs/ru/ai-studio/security/index.html#languageModels-user) для использования моделей Yandex AI Studio.
 1. [Создайте API-ключ](../../iam/operations/authentication/manage-api-keys.md) для сервисного аккаунта `sa-ai`.
-1. [Создайте локальную копию репозитория](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/repo-clone) SourceCraft с исходным кодом примера:
+1. [Создайте локальную копию репозитория](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/repo-clone) Sourcecraft с исходным кодом примера:
 
     ```bash
     git clone https://git@git.sourcecraft.dev/valkey/webinar-260624-rag-example.git

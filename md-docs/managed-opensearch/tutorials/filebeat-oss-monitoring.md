@@ -9,19 +9,30 @@
 
 Чтобы настроить мониторинг кластера Managed Service for Kubernetes с помощью Filebeat OSS:
 
+1. [Подготовьтесь к работе](#before-you-begin).
 1. [Установите Filebeat OSS](#filebeat-oss-install).
 1. [Проверьте результат](#check-result).
 
 Если созданные ресурсы вам больше не нужны, [удалите их](#clear-out).
 
-## Необходимые платные ресурсы {#paid-resources}
+## Перед началом работы {#before-you-begin}
+
+Зарегистрируйтесь в Yandex Cloud и создайте [платежный аккаунт](../../billing/concepts/billing-account.md):
+1. Перейдите в [консоль управления](https://console.yandex.cloud), затем войдите в Yandex Cloud или зарегистрируйтесь.
+1. На странице **[Yandex Cloud Billing](https://center.yandex.cloud/billing/accounts)** убедитесь, что у вас подключен платежный аккаунт, и он находится в [статусе](../../billing/concepts/billing-account-statuses.md) `ACTIVE` или `TRIAL_ACTIVE`. Если платежного аккаунта нет, [создайте его](../../billing/quickstart/index.md) и [привяжите](../../billing/operations/pin-cloud.md) к нему облако.
+
+Если у вас есть активный платежный аккаунт, вы можете создать или выбрать [каталог](../../resource-manager/concepts/resources-hierarchy.md#folder), в котором будет работать ваша инфраструктура, на [странице облака](https://console.yandex.cloud/cloud).
+
+[Подробнее об облаках и каталогах](../../resource-manager/concepts/resources-hierarchy.md).
+
+### Необходимые платные ресурсы {#paid-resources}
 
 * Мастер Managed Service for Kubernetes ([тарифы Managed Service for Kubernetes](../../managed-kubernetes/pricing.md)).
 * Узлы кластера Managed Service for Kubernetes: использование вычислительных ресурсов и хранилища ([тарифы Yandex Compute Cloud](../../compute/pricing.md)).
 * Кластер Managed Service for OpenSearch: использование вычислительных ресурсов, объем хранилища и резервных копий ([тарифы Managed Service for OpenSearch](../pricing.md)).
 * Публичные IP-адреса для хостов кластера Managed Service for OpenSearch, а также мастера и узлов кластера Managed Service for Kubernetes, если для них включен публичный доступ ([тарифы Yandex Virtual Private Cloud](../../vpc/pricing.md#prices-public-ip)).
 
-## Перед началом работы {#before-you-begin}
+### Подготовьте облако к работе {#prepare-cloud}
 
 1. Создайте кластер Managed Service for Kubernetes и [группу узлов](../../managed-kubernetes/concepts/index.md#node-group).
 
@@ -98,11 +109,17 @@
    {% endlist %}
 
 1. [Установите kubectl](https://kubernetes.io/ru/docs/tasks/tools/install-kubectl) и [настройте его на работу с созданным кластером](../../managed-kubernetes/operations/connect/index.md#kubectl-connect).
-1. [Создайте кластер Managed Service for OpenSearch](../operations/cluster-create.md) любой подходящей конфигурации.
+1. [Создайте кластер Managed Service for OpenSearch](../operations/cluster-create.md) версии 2.19 с подходящей конфигурацией.
 
 ## Установите Filebeat OSS {#filebeat-oss-install}
 
 Установите Filebeat OSS согласно [инструкции](../../managed-kubernetes/operations/applications/filebeat-oss.md).
+
+{% note warning %}
+
+При проверке подключения убедитесь, что Filebeat проверяет цепочку сертификатов кластера Managed Service for OpenSearch. Если в логах Filebeat появляется предупреждение об отключенной проверке, настройте доверенный CA и включите проверку перед использованием в production.
+
+{% endnote %}
 
 ## Проверьте результат {#check-result}
 
@@ -137,7 +154,15 @@
 
 Некоторые ресурсы платные. Чтобы за них не списывалась плата, удалите ресурсы, которые вы больше не будете использовать.
 
-[Удалите кластер Managed Service for OpenSearch](../operations/cluster-delete.md).
+1. Перед удалением кластера Managed Service for OpenSearch остановите Filebeat OSS, чтобы он не продолжал отправлять логи:
+   * Если вы установили Filebeat OSS через Marketplace, [удалите приложение](../../managed-kubernetes/operations/applications/marketplace.md#delete-apps).
+   * Если вы установили Filebeat OSS с помощью Helm-чарта, выполните команду:
+
+     ```bash
+     helm uninstall filebeatoss --namespace <пространство_имен>
+     ```
+
+1. [Удалите кластер Managed Service for OpenSearch](../operations/cluster-delete.md).
 
 Остальные ресурсы удалите в зависимости от способа их создания:
 

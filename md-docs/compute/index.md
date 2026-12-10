@@ -622,7 +622,7 @@
 
  - [Запуск Docker-образа на ВМ с помощью Cloud Registry](tutorials/docker-cloud-registry.md)
 
- - [Развертывание воркера SourceCraft на ВМ](tutorials/self-hosted-worker-sourcecraft.md)
+ - [Развертывание воркера Sourcecraft на ВМ](tutorials/self-hosted-worker-sourcecraft.md)
 
 ## Концепции
 

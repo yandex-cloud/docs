@@ -12,8 +12,6 @@ Monium платформа для сбора, хранения и анализа 
 
  - [Обзор](overview.md)
 
- - [Настроить часовой пояс](operations/set-time-zone.md)
-
 ## Поставка данных
 
  - [Обзор](collector/index.md)
@@ -79,6 +77,8 @@ Monium платформа для сбора, хранения и анализа 
  - [Проект](collector/project.md)
 
  - [Шард](collector/shard.md)
+
+ - [Часовой пояс](operations/set-time-zone.md)
 
 ## Метрики
 

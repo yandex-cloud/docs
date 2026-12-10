@@ -113,13 +113,13 @@ Harness помогает организовать выполнение зада�
 
 Yandex Cloud предоставляет инструменты для создания и развертывания ИИ-агентов:
 
-### SourceCraft {#src}
+### Sourcecraft {#src}
 
-[SourceCraft](https://sourcecraft.dev) — платформа для разработки со встроенным [ИИ-ассистентом](https://sourcecraft.dev/portal/docs/ru/code-assistant/). Code Assistant использует принципы agent harness для помощи разработчикам: анализирует код, предлагает исправления, генерирует документацию и выполняет другие задачи, взаимодействуя с репозиторием через контролируемый интерфейс.
+[Sourcecraft](https://sourcecraft.dev) — платформа для разработки со встроенным [ИИ-ассистентом](https://sourcecraft.dev/portal/docs/ru/code-assistant/). Code Assistant использует принципы agent harness для помощи разработчикам: анализирует код, предлагает исправления, генерирует документацию и выполняет другие задачи, взаимодействуя с репозиторием через контролируемый интерфейс.
 
-SourceCraft Code Assistant доступен в двух вариантах:
+Sourcecraft Code Assistant доступен в двух вариантах:
 
-* SourceCraft CLI — интерфейс командной строки для работы с платформой SourceCraft, включающий harness OpenCode с настроенным доступом к моделям Code Assistant и инструментам платформы.
+* Sourcecraft CLI — интерфейс командной строки для работы с платформой Sourcecraft, включающий harness OpenCode с настроенным доступом к моделям Code Assistant и инструментам платформы.
 * Плагин для Visual Studio Code и IntelliJ IDEA — позволяет выполнять многошаговые задачи с сохранением контекста между операциями.
 
 Подробнее в [документации](https://sourcecraft.dev/portal/docs/ru).
@@ -138,4 +138,4 @@ SourceCraft Code Assistant доступен в двух вариантах:
 
 * [Стандарт безопасности для внедрения и эксплуатации ИИ-систем в Yandex Cloud](../security/standard-ai/all.md)
 * [Фреймворк безопасной работы с агентами AI-SAFE](../security/ai-safe.md)
-* [Документация SourceCraft Code Assistant](https://sourcecraft.dev/portal/docs/ru/code-assistant/)
+* [Документация Sourcecraft Code Assistant](https://sourcecraft.dev/portal/docs/ru/code-assistant/)

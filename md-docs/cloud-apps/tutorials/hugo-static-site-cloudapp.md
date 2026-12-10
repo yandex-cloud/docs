@@ -7,9 +7,9 @@
 
 {% note info %}
 
-Для работы с репозиторием в руководстве используется платформа [SourceCraft](https://sourcecraft.dev). Конфигурационные файлы для сайта соответствуют спецификации платформы.
+Для работы с репозиторием в руководстве используется платформа [Sourcecraft](https://sourcecraft.dev). Конфигурационные файлы для сайта соответствуют спецификации платформы.
 
-Предварительно ознакомьтесь с [документацией](https://sourcecraft.dev/portal/docs/ru/) по работе с SourceCraft.
+Предварительно ознакомьтесь с [документацией](https://sourcecraft.dev/portal/docs/ru/) по работе с Sourcecraft.
 
 {% endnote %}
 
@@ -148,7 +148,7 @@
 
 ## Подготовьте репозиторий {#prepare-repo}
 
-После установки приложения подготовьте репозиторий в SourceCraft с исходным кодом сайта:
+После установки приложения подготовьте репозиторий в Sourcecraft с исходным кодом сайта:
 
 1. Если у вас еще не установлен Git, установите его по [инструкции](https://git-scm.com/book/ru/v2/Введение-Установка-Git).
 
@@ -286,12 +286,12 @@
 
 1. [Удалите](../../dns/operations/zone-delete.md) публичную DNS-зону.
 
-1. Удалите сервисное подключение SourceCraft:
+1. Удалите сервисное подключение Sourcecraft:
 
-   1. Откройте [главную страницу](https://sourcecraft.dev) SourceCraft.
+   1. Откройте [главную страницу](https://sourcecraft.dev) Sourcecraft.
    1. На вкладке ![image](../../_assets/console-icons/house.svg) **Домой** в секции ![image](../../_assets/console-icons/layout-tabs.svg) **Ваша мастерская** перейдите в раздел ![image](../../_assets/console-icons/archive.svg) **Репозитории**.
    1. Выберите репозиторий, созданный из шаблона `cloudapp-hugo`.
    1. В разделе ![image](../../_assets/console-icons/gear.svg) **Настройки репозитория** перейдите в секцию ![image](../../_assets/console-icons/cloud-nut-hex.svg) **Сервисные подключения** и выберите нужное сервисное подключение.
    1. В правом верхнем углу нажмите ![image](../../_assets/console-icons/trash-bin.svg) **Удалить** и подтвердите удаление.
 
-1. [Удалите](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/repo-delete) репозиторий, созданный из шаблона в SourceCraft.
+1. [Удалите](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/repo-delete) репозиторий, созданный из шаблона в Sourcecraft.

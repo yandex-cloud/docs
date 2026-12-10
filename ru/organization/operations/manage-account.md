@@ -22,6 +22,7 @@ alternate:
 [Завершение сессий](#end-sessions) | ![alt](../../_assets/common/yes.svg) | ![alt](../../_assets/common/yes.svg) | ![alt](../../_assets/common/yes.svg) |
 [Удаление refresh-токенов](#delete-refresh-token) | ![alt](../../_assets/common/yes.svg) | ![alt](../../_assets/common/yes.svg) | ![alt](../../_assets/common/yes.svg) |
 [Просмотр групп](#view-groups) | ![alt](../../_assets/common/yes.svg) | ![alt](../../_assets/common/yes.svg) | ![alt](../../_assets/common/yes.svg)
+[Просмотр доступных приложений](#view-apps) | ![alt](../../_assets/common/yes.svg) | ![alt](../../_assets/common/yes.svg) | ![alt](../../_assets/common/yes.svg)
 [Просмотр логов](#view-logs) | ![alt](../../_assets/common/yes.svg) | ![alt](../../_assets/common/yes.svg) | ![alt](../../_assets/common/yes.svg)
 
 ## Посмотреть атрибуты {#view-profile}
@@ -211,6 +212,23 @@ alternate:
   1. Перейдите в портал [Мой аккаунт]({{ link-my-account }}).
   1. На панели слева выберите ![alt](../../_assets/console-icons/persons.svg) **{{ ui-key.yacloud_org.center-layout.MyAccountLayout.groups_pqQRu }}**.
   1. На странице **{{ ui-key.yacloud_org.my-account.GroupsPageLayout.header }}** отобразятся все ваши группы и их идентификаторы.
+
+{% endlist %}
+
+## Посмотреть доступные приложения {#view-apps}
+
+{% list tabs group=instructions %}
+
+- Интерфейс {{ cloud-center }} {#cloud-center}
+
+  1. Перейдите в портал [Мой аккаунт]({{ link-my-account }}).
+  1. На панели слева выберите ![shapes-4](../../_assets/console-icons/shapes-4.svg) **{{ ui-key.yacloud_org.center-layout.MyAccountLayout.apps_kv3qN }}**.
+  1. На странице **{{ ui-key.yacloud_org.my-account.AppsPageLayout.header }}** отобразятся все [приложения](../concepts/applications/index.md), для которых администратором включена видимость на портале «Мой аккаунт» и доступ к которым разрешен вам на уровне [организации](../concepts/organization.md).
+
+      * Чтобы перейти в приложение, нажмите на него.
+      * Чтобы добавить приложение в избранное, наведите на него курсор мыши и нажмите появившуюся кнопку ![pin](../../_assets/console-icons/pin.svg).
+
+          В результате выбранное приложение будет закреплено вверху списка.
 
 {% endlist %}
 

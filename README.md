@@ -31,7 +31,7 @@
 
 Для HTML-превью используйте [локальный инструмент](tools/preview/README.md). Он
 фиксирует версии Diplodoc и поддерживает таргеты YC, Internal, External,
-DataLens, SourceCraft и AI Studio. Из корня репозитория:
+DataLens, Sourcecraft и AI Studio. Из корня репозитория:
 
 ```bash
 npm ci --prefix tools/preview

@@ -3,11 +3,11 @@
 # Создание ВМ с Container Optimized Image и несколькими Docker-контейнерами
 
 
-В этой инструкции вы создадите виртуальную машину из образа [Container Optimized Image](../../cos/concepts/index.md) с несколькими [Docker-контейнерами](https://yandex.cloud/ru/blog/posts/2022/03/docker-containers) внутри. Для создания ВМ будет использована [Docker Compose спецификация](../../cos/concepts/coi-specifications.md#compose-spec).
+Создайте виртуальную машину из образа [Container Optimized Image](../../cos/concepts/index.md) с несколькими [Docker-контейнерами](https://yandex.cloud/ru/blog/posts/2022/03/docker-containers) внутри. Для создания ВМ будет использована [Docker Compose спецификация](../../cos/concepts/coi-specifications.md#compose-spec).
 
 ## Перед началом работы {#before-you-begin}
 
-Если нужный Docker-образ загружен в Yandex Container Registry, то создайте [сервисный аккаунт](../../iam/operations/sa/create.md) с ролью [container-registry.images.puller](../../container-registry/security/index.md#choosing-roles) на используемый реестр. От его имени ВМ на базе Container Optimized Image будет скачивать из реестра Docker-образ.
+Если нужный Docker-образ загружен в Yandex Cloud Registry, то создайте [сервисный аккаунт](../../iam/operations/sa/create.md) с ролью [`cloud-registry.artifacts.puller`](../../cloud-registry/security/index.md#cloud-registry-artifacts-puller) на используемый реестр. От его имени ВМ на базе Container Optimized Image будет скачивать из реестра Docker-образ. Если вы используете только публичные Docker-образы, например из Docker Hub, сервисный аккаунт не требуется.
 
 ## Создайте ВМ с несколькими Docker-контейнерами {#docker-compose}
 
@@ -21,7 +21,8 @@
   
   Если вы обращаетесь к ресурсу по имени, поиск будет выполнен в каталоге по умолчанию. Если вы обращаетесь к ресурсу по идентификатору, поиск будет выполнен глобально — во всех каталогах с учетом прав доступа.
 
-  Чтобы создать ВМ на базе образа Container Optimized Image и несколькими Docker-контейнерами.
+  Чтобы создать ВМ на базе образа Container Optimized Image и несколькими Docker-контейнерами:
+
   1. Посмотрите описание команды CLI для создания ВМ на базе образа Container Optimized Image:
 
      ```bash
@@ -31,7 +32,6 @@
   1. Подготовьте спецификацию Docker-контейнеров. Сохраните следующие данные в файл `docker-compose.yaml`:
 
      ```yaml
-     version: '3.7'
      services:
        app1:
          container_name: nginx
@@ -50,7 +50,7 @@
      ```bash
      yc compute instance create-with-container \
        --name my-vm \
-       --zone ru-central1-a \
+       --zone <зона_доступности> \
        --ssh-key ssh-key.pub \
        --create-boot-disk size=30 \
        --network-interface subnet-name=<имя_подсети>,nat-ip-version=ipv4 \
@@ -59,8 +59,12 @@
      ```
 
      Где:
+
      * `--name` — имя ВМ.
      * `--zone` — зона доступности.
+       
+       Список зон доступности можно получить командой `yc compute zone list`.
+
      * `--ssh-key` — путь к файлу и имя файла с [открытым ключом](../operations/vm-connect/ssh.md#creating-ssh-keys).
      * `--create-boot-disk size` — размер загрузочного диска.
 
@@ -75,14 +79,16 @@
      * `--docker-compose-file` — YAML-файл со спецификацией контейнеров.
 
      После создания ВМ появится в списке ВМ в разделе **Compute Cloud** в [консоли управления](https://console.yandex.cloud).
+
   1. Проверьте результат.
+
      1. [Подключитесь к ВМ по SSH](../operations/vm-connect/ssh.md).
      1. Посмотрите список запущенных Docker-контейнеров:
 
         ```bash
         sudo docker ps -a
         ```
-
+  
         Результат:
 
         ```text
@@ -92,3 +98,10 @@
         ```
 
 {% endlist %}
+
+## Как удалить созданные ресурсы {#clear-out}
+
+Некоторые ресурсы платные. Чтобы за них не списывалась плата, удалите ресурсы, которые вы больше не будете использовать.
+
+1. [Удалите ВМ](../operations/vm-control/vm-delete.md).
+1. Если вы создавали сервисный аккаунт, [удалите](../../iam/operations/sa/delete.md) его.

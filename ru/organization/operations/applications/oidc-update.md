@@ -24,14 +24,30 @@ alternate:
 
   1. Войдите в сервис [{{ org-full-name }}]({{ link-org-cloud-center }}).
   1. На панели слева выберите ![shapes-4](../../../_assets/console-icons/shapes-4.svg) **{{ ui-key.yacloud_org.pages.apps }}** и выберите нужное OIDC-приложение.
+
+      {% include [find-app-console-filter-tip](../../../_includes/organization/find-app-console-filter-tip.md) %}
+
   1. Справа сверху нажмите кнопку ![pencil](../../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.common.edit }}** и в открывшемся окне:
 
-      1. В поле **{{ ui-key.yacloud_org.organization.apps.OauthAppEditForm.field-name_kxMrU }}** измените имя приложения. Имя должно быть уникальным в пределах организации и соответствовать требованиям:
+      1. В поле **{{ ui-key.yacloud_org.organization.apps.OauthAppEditForm.field-name_kxMrU }}** измените имя приложения ([имя ресурса](../../../api-design-guide/concepts/standard-fields.md) {{ yandex-cloud }}). Имя должно быть уникальным в пределах организации и соответствовать требованиям:
 
           {% include [group-name-format](../../../_includes/organization/group-name-format.md) %}
 
       1. В поле **{{ ui-key.yacloud_org.organization.apps.OauthAppEditForm.field-description_fcXBi }}** измените описание приложения.
+      1. {% include [app-update-change-icon-console](../../../_includes/organization/app-update-change-icon-console.md) %}
       1. В поле **{{ ui-key.yacloud_org.organization.apps.OauthAppEditForm.field-labels_kc4MN }}** добавьте новые [метки](../../../resource-manager/concepts/labels.md) с помощью кнопки **{{ ui-key.yacloud.component.label-set.button_add-label }}**. Чтобы удалить существующую метку, используйте значок ![xmark](../../../_assets/console-icons/xmark.svg).
+      1. В блоке **{{ ui-key.yacloud_org.application.overview.oauth_service_section_title }}** включите или отключите опцию **Видимость приложения**, чтобы, соответственно, отобразить или скрыть приложение у пользователей на портале «Мой аккаунт».
+
+          Если видимость приложения включена:
+
+          1. В поле **Initiate login URI** задайте или измените точку входа в приложение, которая будет открываться у пользователей при переходе по ссылке из раздела «{{ ui-key.yacloud_org.center-layout.MyAccountLayout.apps_kv3qN }}» на портале «Мой аккаунт».
+
+              {% include [app-no-initiale-login-url](../../../_includes/organization/app-no-initiale-login-url.md) %}
+
+          1. В поле **Отображаемое название** задайте или измените название, которое будет отображаться для приложения у пользователей на портале «Мой аккаунт».
+
+              {% include [app-no-display-name](../../../_includes/organization/app-no-display-name.md) %}
+
       1. Нажмите кнопку **{{ ui-key.yacloud.common.save }}**.
 
 - CLI {#cli}
@@ -201,6 +217,9 @@ alternate:
 
   1. Войдите в сервис [{{ org-full-name }}]({{ link-org-cloud-center }}).
   1. На панели слева выберите ![shapes-4](../../../_assets/console-icons/shapes-4.svg) **{{ ui-key.yacloud_org.pages.apps }}** и выберите нужное OIDC-приложение.
+
+      {% include [find-app-console-filter-tip](../../../_includes/organization/find-app-console-filter-tip.md) %}
+
   1. {% include [oidc-app-update-sp-settings](../../../_includes/organization/oidc-app-update-sp-settings.md) %}
 
 - CLI {#cli}
@@ -324,6 +343,9 @@ alternate:
 
   1. Войдите в сервис [{{ org-full-name }}]({{ link-org-cloud-center }}).
   1. На панели слева выберите ![shapes-4](../../../_assets/console-icons/shapes-4.svg) **{{ ui-key.yacloud_org.pages.apps }}** и выберите нужное OIDC-приложение.
+
+      {% include [find-app-console-filter-tip](../../../_includes/organization/find-app-console-filter-tip.md) %}
+
   1. Справа сверху нажмите кнопку ![pencil](../../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.common.edit }}**.
   1. {% include [oidc-app-update-security-settings](../../../_includes/organization/oidc-app-update-security-settings.md) %}
   1. Нажмите кнопку **{{ ui-key.yacloud.common.save }}**.
@@ -389,6 +411,9 @@ alternate:
 
   1. Войдите в сервис [{{ org-full-name }}]({{ link-org-cloud-center }}).
   1. На панели слева выберите ![shapes-4](../../../_assets/console-icons/shapes-4.svg) **{{ ui-key.yacloud_org.pages.apps }}** и выберите нужное OIDC-приложение.
+
+      {% include [find-app-console-filter-tip](../../../_includes/organization/find-app-console-filter-tip.md) %}
+
   1. {% include [oidc-generate-secret](../../../_includes/organization/oidc-generate-secret.md) %}
   1. Не забудьте указать новый секрет в настройках на стороне поставщика услуг. При необходимости обратитесь к документации или в службу поддержки вашего поставщика услуг.
 

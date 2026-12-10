@@ -618,6 +618,8 @@ Yandex BareMetal предоставляет возможность арендо�
 
  - [Overview](cli-ref/v2/configuration/index.md)
 
+ - [list-server-products](cli-ref/v2/configuration/list-server-products.md)
+
  - [resolve-configuration-default-storage](cli-ref/v2/configuration/resolve-configuration-default-storage.md)
 
  - [resolve-configurations-default-storages](cli-ref/v2/configuration/resolve-configurations-default-storages.md)

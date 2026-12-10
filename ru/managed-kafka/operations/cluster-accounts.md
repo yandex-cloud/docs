@@ -639,6 +639,7 @@ alternate:
   1. Нажмите на значок ![image](../../_assets/console-icons/plus.svg) в столбце **{{ ui-key.yacloud.mdb.dialogs.popup_field_roles }}** для нужного топика и выберите роль:
      * `ACCESS_ROLE_CONSUMER`: потребителям, которые используют этого пользователя, будет разрешен доступ к топику.
      * `ACCESS_ROLE_PRODUCER`: производителям, которые используют этого пользователя, будет разрешен доступ к топику.
+     * `ACCESS_ROLE_TOPIC_PRODUCER`: позволяет записывать сообщения и создавать топики без доступа к схемам данных. [Подробнее о правах роли](../concepts/account-roles.md#access-role-topic-producer).
      * `ACCESS_ROLE_ADMIN`: роль доступна только если выбран доступ к любым топикам.
      * `ACCESS_ROLE_TOPIC_ADMIN`: роль с максимальными правами на управление топиками через [Admin API {{ KF }}](https://kafka.apache.org/42/apis/#admin-api).
 

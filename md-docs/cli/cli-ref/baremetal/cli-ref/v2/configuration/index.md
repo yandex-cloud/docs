@@ -12,6 +12,8 @@ Syntax:
 
 #### Command Tree
 
+- [yc baremetal v2 configuration list-server-products](list-server-products.md) — Lists products available for custom server orders.
+
 - [yc baremetal v2 configuration resolve-configuration-default-storage](resolve-configuration-default-storage.md) — Returns the default storage for the specified configuration.
 
 - [yc baremetal v2 configuration resolve-configurations-default-storages](resolve-configurations-default-storages.md) — Returns the default storages for the specified configurations.

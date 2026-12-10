@@ -94,7 +94,7 @@
 
   {% endcut %}
 
-  {% cut "SourceCraft" %}
+  {% cut "Sourcecraft" %}
 
   [События уровня конфигурации](concepts/format.md):
 
@@ -364,7 +364,7 @@
 
 Добавлены новые события для сервисов:
 
-  {% cut "SourceCraft" %}
+  {% cut "Sourcecraft" %}
 
   [События уровня конфигурации](concepts/format.md):
 
@@ -405,7 +405,7 @@
   `GetSecret` | Получение секрета
   `GetSecretPayload` | Получение данных секрета
   `ListSecrets` | Получение списка секретов
-  `NewAppSecDefect` | Обнаружение нового дефекта в SourceCraft Security
+  `NewAppSecDefect` | Обнаружение нового дефекта в Sourcecraft Security
 
   {% endcut %}
 

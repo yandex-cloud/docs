@@ -1010,6 +1010,8 @@
 
  - [Overview](cli-ref/baremetal/cli-ref/v2/configuration/index.md)
 
+ - [list-server-products](cli-ref/baremetal/cli-ref/v2/configuration/list-server-products.md)
+
  - [resolve-configuration-default-storage](cli-ref/baremetal/cli-ref/v2/configuration/resolve-configuration-default-storage.md)
 
  - [resolve-configurations-default-storages](cli-ref/baremetal/cli-ref/v2/configuration/resolve-configurations-default-storages.md)
@@ -2428,6 +2430,16 @@
 
  - [upsert-prefixes](cli-ref/cloudrouter/cli-ref/v1/routing-instance/upsert-prefixes.md)
 
+##### zonal-shift
+
+ - [Overview](cli-ref/cloudrouter/cli-ref/v1/zonal-shift/index.md)
+
+ - [disable-routing-instances](cli-ref/cloudrouter/cli-ref/v1/zonal-shift/disable-routing-instances.md)
+
+ - [enable-routing-instances](cli-ref/cloudrouter/cli-ref/v1/zonal-shift/enable-routing-instances.md)
+
+ - [list-disabled-routing-instances](cli-ref/cloudrouter/cli-ref/v1/zonal-shift/list-disabled-routing-instances.md)
+
 #### v2
 
  - [Overview](cli-ref/cloudrouter/cli-ref/v2/index.md)
@@ -2509,6 +2521,16 @@
  - [update-prefix-mask](cli-ref/cloudrouter/cli-ref/routing-instance/update-prefix-mask.md)
 
  - [upsert-prefixes](cli-ref/cloudrouter/cli-ref/routing-instance/upsert-prefixes.md)
+
+#### zonal-shift
+
+ - [Overview](cli-ref/cloudrouter/cli-ref/zonal-shift/index.md)
+
+ - [disable-routing-instances](cli-ref/cloudrouter/cli-ref/zonal-shift/disable-routing-instances.md)
+
+ - [enable-routing-instances](cli-ref/cloudrouter/cli-ref/zonal-shift/enable-routing-instances.md)
+
+ - [list-disabled-routing-instances](cli-ref/cloudrouter/cli-ref/zonal-shift/list-disabled-routing-instances.md)
 
 ### components
 

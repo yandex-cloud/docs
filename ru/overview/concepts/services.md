@@ -89,7 +89,7 @@ _Сервис_ в составе {{ yandex-cloud }} позволяет упра�
 || [{{ message-queue-full-name }}](../../message-queue/index.yaml) | Сервис обмена сообщениями между приложениями | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/yes.svg) ||
 || [{{ serverless-containers-full-name }}](../../serverless-containers/index.yaml) | Сервис бессерверного запуска контейнеризированных приложений | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/no.svg) ||
 || **Управление ресурсами** | > | > | > ||
-|| [{{ cloud-apps-full-name }}](../../cloud-apps/index.yaml) | Сервис для разворачивания приложений на базе {{ yandex-cloud }} | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/no.svg) ||
+|| [{{ cloud-apps-full-name }}](../../cloud-apps/index.yaml) | Сервис для разворачивания приложений на базе {{ yandex-cloud }} | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/yes.svg) ||
 || [{{ billing-name }}](../../billing/index.yaml) | Сервис для оплаты и детализации расходов | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/yes.svg) ||
 || [{{ console-full-name }}](../../console/index.yaml) | Консоль управления ресурсами {{ yandex-cloud }} | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/yes.svg) ||
 || [{{ quota-manager-full-name }}](../../quota-manager/index.yaml) | Сервис для управления квотами ваших ресурсов в облаке | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/yes.svg) ||

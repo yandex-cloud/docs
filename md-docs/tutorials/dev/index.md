@@ -12,6 +12,6 @@
 * [Получение статистики запросов к объектам Yandex Object Storage с использованием Yandex Query](../testing/server-logs-yq.md)
 * [Получение количества запросов к объектам Yandex Object Storage](../testing/server-logs.md)
 * [Развертывание GitLab Runner на виртуальной машине Yandex Compute Cloud](install-gitlab-runner.md)
-* [Развертывание пользовательского (self-hosted) воркера SourceCraft на виртуальной машине Yandex Compute Cloud](self-hosted-worker-sourcecraft.md)
+* [Развертывание пользовательского (self-hosted) воркера Sourcecraft на виртуальной машине Yandex Compute Cloud](self-hosted-worker-sourcecraft.md)
 * [Миграция нагрузочного тестирования с Load Testing на k6](../testing/loadtesting-migration-to-k6.md)
 * [ИИ-ревью пул-реквестов на GitHub с помощью Yandex Workflows и GitHub Actions](ai-powered-github-pr-review.md)

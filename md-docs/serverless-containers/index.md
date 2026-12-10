@@ -226,7 +226,7 @@
 
  - [Запуск GitLab Runner в Serverless Containers](tutorials/serverless-gitlab-runner.md)
 
- - [Настройка CI/CD в SourceCraft для развертывания Serverless Containers с помощью GitHub Actions](tutorials/ci-cd-sourcecraft-github-actions.md)
+ - [Настройка CI/CD в Sourcecraft для развертывания Serverless Containers с помощью GitHub Actions](tutorials/ci-cd-sourcecraft-github-actions.md)
 
  - [Регулярное распознавание изображений и PDF-документов из бакета Object Storage](tutorials/vision-ocrrecognizer-storage.md)
 

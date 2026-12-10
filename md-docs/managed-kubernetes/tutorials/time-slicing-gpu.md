@@ -40,6 +40,10 @@
 
 1. [Создайте группу узлов Managed Service for Kubernetes](../operations/node-group/node-group-create.md) c [GPU NVIDIA® Tesla® T4](../../compute/concepts/gpus.md#tesla-t4) и с группами безопасности, подготовленными ранее.
 
+   Подробнее об узлах с GPU и требованиях к ним читайте на странице [Группы узлов с GPU](../concepts/node-group/node-group-gpu.md).
+
+1. Назначьте узлам [публичные IP-адреса](../../vpc/concepts/address.md#public-addresses) или настройте для подсети маршрут через [NAT-шлюз](../../vpc/concepts/gateways.md#nat-gateway), чтобы загрузить образ. В группе безопасности узлов разрешите исходящий трафик к внешним ресурсам по [правилам для группы узлов](../operations/connect/security-groups.md#rules-internal-nodegroup).
+
 1. [Установите kubectl](https://kubernetes.io/ru/docs/tasks/tools/install-kubectl) и [настройте его на работу с созданным кластером](../operations/connect/index.md#kubectl-connect).
 
 ## Настройте Time-Slicing GPUs {#configure-time-slicing}
@@ -93,7 +97,7 @@
 1. Установите [GPU Operator](https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/overview.html):
 
    ```bash
-   helm repo add nvidia https://helm.ngc.nvidia.com/nvidia && \
+   helm repo add nvidia https://nvidia.github.io/gpu-operator && \
    helm repo update && \
    helm install \
      --namespace gpu-operator \
@@ -118,7 +122,7 @@
    - Группа узлов Managed Service for Kubernetes
 
      ```bash
-     yc managed-kubernetes node-group add-labels <идентификатор_или_имя_группы_узлов> \
+     yc managed-kubernetes node-group add-node-labels <идентификатор_или_имя_группы_узлов> \
        --labels nvidia.com/device-plugin.config=tesla-t4
      ```
 

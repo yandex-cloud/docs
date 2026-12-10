@@ -124,7 +124,7 @@ alternate:
 
               {% include [auth-policy-incl-excl-same-usr-ids-notice](../../../_includes/organization/auth-policy-incl-excl-same-usr-ids-notice.md) %}
 
-      * Группа параметров, задающих условия для [приложений](*applications), аутентификацией в которых будет управлять политика:
+      * Группа параметров, задающих условия для [SAML- и OIDC-приложений](*applications), аутентификацией в которых будет управлять политика:
 
           * `--applications-include` — один или несколько идентификаторов [SAML](../applications/saml-get.md)- и [OIDC](../applications/oidc-get.md)-приложений, которые будут включены в область применения политики.
           

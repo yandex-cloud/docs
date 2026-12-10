@@ -1,11 +1,11 @@
 # Создание ВМ с {{ coi }} и несколькими Docker-контейнерами
 
 
-В этой инструкции вы создадите виртуальную машину из образа [{{ coi }}](../../cos/concepts/index.md) с несколькими [Docker-контейнерами](/blog/posts/2022/03/docker-containers) внутри. Для создания ВМ будет использована [Docker Compose спецификация](../../cos/concepts/coi-specifications.md#compose-spec).
+Создайте виртуальную машину из образа [{{ coi }}](../../cos/concepts/index.md) с несколькими [Docker-контейнерами](/blog/posts/2022/03/docker-containers) внутри. Для создания ВМ будет использована [Docker Compose спецификация](../../cos/concepts/coi-specifications.md#compose-spec).
 
 ## Перед началом работы {#before-you-begin}
 
-Если нужный Docker-образ загружен в {{ container-registry-full-name }}, то создайте [сервисный аккаунт](../../iam/operations/sa/create.md) с ролью [{{ roles-cr-puller }}](../../container-registry/security/index.md#choosing-roles) на используемый реестр. От его имени ВМ на базе {{ coi }} будет скачивать из реестра Docker-образ.
+Если нужный Docker-образ загружен в {{ cloud-registry-full-name }}, то создайте [сервисный аккаунт](../../iam/operations/sa/create.md) с ролью [`cloud-registry.artifacts.puller`](../../cloud-registry/security/index.md#cloud-registry-artifacts-puller) на используемый реестр. От его имени ВМ на базе {{ coi }} будет скачивать из реестра Docker-образ. Если вы используете только публичные Docker-образы, например из Docker Hub, сервисный аккаунт не требуется.
 
 ## Создайте ВМ с несколькими Docker-контейнерами {#docker-compose}
 
@@ -17,7 +17,8 @@
 
   {% include [default-catalogue](../../_includes/default-catalogue.md) %}
 
-  Чтобы создать ВМ на базе образа {{ coi }} и несколькими Docker-контейнерами.
+  Чтобы создать ВМ на базе образа {{ coi }} и несколькими Docker-контейнерами:
+
   1. Посмотрите описание команды CLI для создания ВМ на базе образа {{ coi }}:
 
      ```bash
@@ -27,7 +28,6 @@
   1. Подготовьте спецификацию Docker-контейнеров. Сохраните следующие данные в файл `docker-compose.yaml`:
 
      ```yaml
-     version: '3.7'
      services:
        app1:
          container_name: nginx
@@ -46,7 +46,7 @@
      ```bash
      yc compute instance create-with-container \
        --name my-vm \
-       --zone {{ region-id }}-a \
+       --zone <зона_доступности> \
        --ssh-key ssh-key.pub \
        --create-boot-disk size=30 \
        --network-interface subnet-name=<имя_подсети>,nat-ip-version=ipv4 \
@@ -55,8 +55,12 @@
      ```
 
      Где:
+
      * `--name` — имя ВМ.
      * `--zone` — зона доступности.
+       
+       {% include [list-zones](../../_includes/list-zones-yc.md) %}
+
      * `--ssh-key` — путь к файлу и имя файла с [открытым ключом](../../compute/operations/vm-connect/ssh.md#creating-ssh-keys).
      * `--create-boot-disk size` — размер загрузочного диска.
 
@@ -67,14 +71,16 @@
      * `--docker-compose-file` — YAML-файл со спецификацией контейнеров.
 
      После создания ВМ появится в списке ВМ в разделе **{{ ui-key.yacloud.iam.folder.dashboard.label_compute }}** в [консоли управления]({{ link-console-main }}).
+
   1. Проверьте результат.
+
      1. [Подключитесь к ВМ по SSH](../../compute/operations/vm-connect/ssh.md).
      1. Посмотрите список запущенных Docker-контейнеров:
 
         ```bash
         sudo docker ps -a
         ```
-
+  
         Результат:
 
         ```text
@@ -84,3 +90,10 @@
         ```
 
 {% endlist %}
+
+## Как удалить созданные ресурсы {#clear-out}
+
+Некоторые ресурсы платные. Чтобы за них не списывалась плата, удалите ресурсы, которые вы больше не будете использовать.
+
+1. [Удалите ВМ](../../compute/operations/vm-control/vm-delete.md).
+1. Если вы создавали сервисный аккаунт, [удалите](../../iam/operations/sa/delete.md) его.

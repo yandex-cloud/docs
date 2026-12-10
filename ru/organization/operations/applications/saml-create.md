@@ -23,12 +23,13 @@ alternate:
   1. Войдите в сервис [{{ org-full-name }}]({{ link-org-cloud-center }}).
   1. На панели слева выберите ![shapes-4](../../../_assets/console-icons/shapes-4.svg) **{{ ui-key.yacloud_org.pages.apps }}**.
   1. В правом верхнем углу страницы нажмите ![Circles3Plus](../../../_assets/console-icons/circles-3-plus.svg) **{{ ui-key.yacloud_org.action.applications.components.create-app }}** и в открывшемся окне:
-      1. Выберите метод единого входа **{{ ui-key.yacloud_org.organization.apps.AppCreateForm.saml-title_kyofk }}**.
-      1. В поле **{{ ui-key.yacloud_org.organization.apps.AppCreateForm.field-name_1VbM1 }}** задайте имя создаваемого приложения. Имя должно быть уникальным в пределах организации и соответствовать требованиям:
+      1. Выберите способ подключения приложения **{{ ui-key.yacloud_org.organization.apps.AppCreateForm.saml-title_kyofk }}**.
+      1. В поле **{{ ui-key.yacloud_org.organization.apps.AppCreateForm.field-name_1VbM1 }}** задайте имя приложения ([имя ресурса](../../../api-design-guide/concepts/standard-fields.md) {{ yandex-cloud }}). Имя должно быть уникальным в пределах организации и соответствовать требованиям:
 
           {% include [group-name-format](../../../_includes/organization/group-name-format.md) %}
 
       1. (Опционально) В поле **{{ ui-key.yacloud_org.organization.apps.AppCreateForm.field-description_kzkNB }}** задайте описание приложения.
+      1. {% include [app-create-choose-icon](../../../_includes/organization/app-create-choose-icon.md) %}
       1. (Опционально) Добавьте [метки](../../../resource-manager/concepts/labels.md):
 
           1. Нажмите **{{ ui-key.yacloud.component.label-set.button_add-label }}**.

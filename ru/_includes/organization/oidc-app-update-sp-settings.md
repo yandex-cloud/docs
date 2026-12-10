@@ -6,6 +6,17 @@
 1. (Опционально) В поле **Post Logout Redirect URI** укажите полученный у поставщика услуг [адрес Post Logout Redirect URI](../../organization/concepts/applications/oidc.md#oidc-post-logout-redirect-uri).
 
     Можно указать несколько адресов. К ним применяются те же требования, что и к [Redirect URI](../../organization/concepts/applications/oidc.md#oidc-redirect-uri).
+1. (Опционально) Настройте видимость приложения на [портале «Мой аккаунт»](../../organization/concepts/my-account.md):
+
+    1. Включите опцию **Видимость приложения**, чтобы отображать его у пользователей в разделе «{{ ui-key.yacloud_org.center-layout.MyAccountLayout.apps_kv3qN }}» на [портале «Мой аккаунт»](../../organization/concepts/my-account.md).
+    1. В поле **Initiate login URI** укажите точку входа в приложение, которая будет открываться у пользователей при переходе по ссылке с портала «Мой аккаунт».
+
+        {% include [app-no-initiale-login-url](./app-no-initiale-login-url.md) %}
+
+    1. В поле **Отображаемое название** задайте название, которое будет отображаться для приложения у пользователей на портале «Мой аккаунт».
+
+          {% include [app-no-display-name](./app-no-display-name.md) %}
+
 1. {% include [oidc-app-update-security-settings](./oidc-app-update-security-settings.md) %}
 1. В поле **{{ ui-key.yacloud_org.organization.apps.OauthAppEditForm.field-scopes_hEuar }}** выберите набор атрибутов пользователей, которые будут доступны поставщику услуг:
 

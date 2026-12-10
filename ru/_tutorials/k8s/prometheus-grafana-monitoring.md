@@ -10,6 +10,7 @@
 
 Чтобы настроить мониторинг кластера {{ managed-k8s-name }}:
 
+1. [Подготовьтесь к работе](#before-you-begin).
 1. Установите {{ prometheus-name }} Operator с помощью [Helm-чарта](#helm-install) или [{{ marketplace-full-name }}](#marketplace-install).
 1. [Настройте и проверьте алерты](#set-alerting).
 1. [Визуализируйте метрики](#check-metrics).
@@ -17,14 +18,19 @@
 Если созданные ресурсы вам больше не нужны, [удалите их](#clear-out).
 
 
-## Необходимые платные ресурсы {#paid-resources}
+## Перед началом работы {#before-you-begin}
+
+{% include [before-you-begin](../_tutorials_includes/before-you-begin.md) %}
+
+### Необходимые платные ресурсы {#paid-resources}
 
 * Мастер {{ managed-k8s-name }} ([тарифы {{ managed-k8s-name }}](../../managed-kubernetes/pricing.md)).
 * Узлы кластера {{ managed-k8s-name }}: использование вычислительных ресурсов и хранилища ([тарифы {{ compute-full-name }}](../../compute/pricing.md)).
 * Публичные IP-адреса для мастера и узлов кластера {{ managed-k8s-name }}, если для них включен публичный доступ ([тарифы {{ vpc-full-name }}](../../vpc/pricing.md#prices-public-ip)).
+* Запись метрик и вычисление алертов в {{ monium-name }} ([тарифы {{ monium-name }}](../../monium/pricing.md#rules)).
 
 
-## Перед началом работы {#before-you-begin}
+### Подготовьте облако к работе {#prepare-cloud}
 
 1. {% include [configure-sg-manual](../../_includes/managed-kubernetes/security-groups/configure-sg-manual-lvl3.md) %}
 
@@ -101,3 +107,4 @@
 
 1. [Удалите кластер {{ managed-k8s-name }}](../../managed-kubernetes/operations/kubernetes-cluster/kubernetes-cluster-delete.md).
 1. Если вы зарезервировали для кластера {{ managed-k8s-name }} [публичный статический IP-адрес](../../vpc/concepts/address.md#public-addresses), [удалите его](../../vpc/operations/address-delete.md).
+1. Если в {{ monium-name }} остались алерты, созданные для проверки, [удалите их](../../monium/operations/alert/delete-alert.md).

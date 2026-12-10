@@ -35,7 +35,7 @@
 | Cloud SDK | [Yandex Cloud CLI](../../cli/index.md) |
 | Cloud Search | [Yandex Search API](https://aistudio.yandex.ru/docs/ru/search-api/concepts/) |
 | Cloud Security Command Center | [Yandex Security Deck](../../security-deck/index.md) |
-| Cloud Source Repositories (частично) | [SourceCraft](https://sourcecraft.dev/portal/docs/ru) |
+| Cloud Source Repositories (частично) | [Sourcecraft](https://sourcecraft.dev/portal/docs/ru) |
 | Cloud Spanner | [Yandex Managed Service for YDB](../../ydb/index.md) |
 | Cloud Speech-to-Text,<br/>Cloud Text-to-Speech | [Yandex SpeechKit](https://aistudio.yandex.ru/docs/ru/speechkit/overview) |
 | Cloud SQL for MySQL | [Yandex Managed Service for MySQL®](../../managed-mysql/index.md) |
@@ -51,7 +51,7 @@
 | Dataplex Universal Catalog | [Yandex MetaData Hub](../../metadata-hub/index.md) |
 | External Application Load Balancer | [Yandex Application Load Balancer](../../application-load-balancer/index.md) |
 | Firebase Cloud Messaging | [Yandex Cloud Notification Service](../../notifications/index.md) |
-| Gemini Code Assist | [SourceCraft Code Assistant](https://sourcecraft.dev/portal/docs/ru/code-assistant/) |
+| Gemini Code Assist | [Sourcecraft Code Assistant](https://sourcecraft.dev/portal/docs/ru/code-assistant/) |
 | Google Distributed Cloud | [Yandex Cloud Stackland](../../stackland/index.md) |
 | Google SecOps + Mandiant Threat Defense | [Yandex Cloud Detection and Response](../../ycdr/index.md) |
 | Google Security Operations | [Yandex SIEM](../../siem/index.md) |

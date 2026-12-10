@@ -256,7 +256,7 @@ RAG использует асимметричную пару, потому чт�
 
 ## Память для ИИ-агента через MCP {#mcp-memory}
 
-MCP-сервер [mcp-memory-ydb](https://github.com/ydb-platform/mcp-memory-ydb) хранит долговременную память агента в Managed Service for YDB в режиме Serverless. Сервер работает с любым агентом, который поддерживает [MCP-серверы](*mcp), например с Claude Code или [ИИ-ассистентом](https://sourcecraft.dev/portal/docs/ru/code-assistant/) SourceCraft Code Assistant. Агент самостоятельно сохраняет и ищет факты, пользователь не вызывает инструменты вручную.
+MCP-сервер [mcp-memory-ydb](https://github.com/ydb-platform/mcp-memory-ydb) хранит долговременную память агента в Managed Service for YDB в режиме Serverless. Сервер работает с любым агентом, который поддерживает [MCP-серверы](*mcp), например с Claude Code или [ИИ-ассистентом](https://sourcecraft.dev/portal/docs/ru/code-assistant/) Sourcecraft Code Assistant. Агент самостоятельно сохраняет и ищет факты, пользователь не вызывает инструменты вручную.
 
 Сервер предоставляет агенту четыре инструмента:
 
@@ -299,9 +299,9 @@ MCP-сервер [mcp-memory-ydb](https://github.com/ydb-platform/mcp-memory-ydb
 
      Затем выполните команду `/mcp`.
 
-   - SourceCraft Code Assistant
+   - Sourcecraft Code Assistant
 
-     Подключите MCP-сервер через настройки SourceCraft. Подробнее — в [документации SourceCraft](../../sourcecraft/operations/work-with-mcp).
+     Подключите MCP-сервер через настройки Sourcecraft. Подробнее — в [документации Sourcecraft](../../sourcecraft/operations/work-with-mcp).
 
    {% endlist %}
 

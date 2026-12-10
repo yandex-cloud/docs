@@ -18,6 +18,8 @@ alternate:
   1. На панели слева выберите ![shapes-4](../../../_assets/console-icons/shapes-4.svg) **{{ ui-key.yacloud_org.pages.apps }}**.
   1. Нажмите на строку с [SAML-приложением](../../concepts/applications/saml.md), о котором вы хотите получить информацию.
 
+      {% include [find-app-console-filter-tip](../../../_includes/organization/find-app-console-filter-tip.md) %}
+
 - CLI {#cli}
 
   {% include [cli-install](../../../_includes/cli-install.md) %}

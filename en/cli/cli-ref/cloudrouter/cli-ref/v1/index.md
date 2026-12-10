@@ -57,6 +57,14 @@ Syntax:
 
   - [yc cloudrouter v1 routing-instance upsert-prefixes](routing-instance/upsert-prefixes.md) — Upsert announced VPC network prefixes to the routingInstance.
 
+- [yc cloudrouter v1 zonal-shift](zonal-shift/index.md) — Manages zonal shift for routing instances.
+
+  - [yc cloudrouter v1 zonal-shift disable-routing-instances](zonal-shift/disable-routing-instances.md) — Disables routing instances in the specified zone (turns zonal shift on).
+
+  - [yc cloudrouter v1 zonal-shift enable-routing-instances](zonal-shift/enable-routing-instances.md) — Enables routing instances in the specified zone (turns zonal shift off).
+
+  - [yc cloudrouter v1 zonal-shift list-disabled-routing-instances](zonal-shift/list-disabled-routing-instances.md) — Lists disabled routing instances (with zonal shift turned on).
+
 #### Global Flags
 
 #|

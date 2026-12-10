@@ -28,7 +28,7 @@ yandex.cloud.audit.<имя_сервиса>.<имя_события>
 * [Yandex Compute Cloud](events-data-plane.md#compute)
 * [Yandex AI Studio](events-data-plane.md#ai-studio)
 * [Yandex Identity Hub](events-data-plane.md#organization)
-* [SourceCraft](events-data-plane.md#sourcecraft)
+* [Sourcecraft](events-data-plane.md#sourcecraft)
 * [Yandex DataLens](events-data-plane.md#datalens)
 * [Yandex Identity and Access Management](events-data-plane.md#iam)
 * [Yandex Key Management Service](events-data-plane.md#kms)
@@ -145,7 +145,7 @@ yandex.cloud.audit.<имя_сервиса>.<имя_события>
 --- | ---
 `idp.AuthenticateByPassword` | Аутентификация по паролю
 
-## SourceCraft {#sourcecraft}
+## Sourcecraft {#sourcecraft}
 
 Имя сервиса — `sourcecraft`.
 
@@ -154,7 +154,7 @@ yandex.cloud.audit.<имя_сервиса>.<имя_события>
 `GetSecret` | Получение [секрета](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/secrets)
 `GetSecretPayload` | Получение данных секрета
 `ListSecrets` | Получение списка секретов
-`NewAppSecDefect` | Обнаружение нового дефекта в [SourceCraft Security](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/security-dashboard)
+`NewAppSecDefect` | Обнаружение нового дефекта в [Sourcecraft Security](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/security-dashboard)
 
 ## Yandex DataLens {#datalens}
 

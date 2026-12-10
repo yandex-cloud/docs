@@ -4,7 +4,7 @@
 1. [Создайте группы безопасности](#create-sg).
 1. [Подготовьте ресурсы {{ k8s }}](#create-k8s-res).
 1. [Подключитесь к кластеру {{ managed-k8s-name }}](#cluster-connect).
-1. [Подготовьте ресурсы {{ container-registry-name }}](#create-cr-res).
+1. [Подготовьте ресурсы {{ cloud-registry-name }}](#create-cloud-registry-res).
 1. [Установите {{ alb-name }}](#setup-alb).
 1. [Создайте балансировщик нагрузки](#create-ingress).
 
@@ -17,7 +17,7 @@
 * Мастер {{ managed-k8s-name }} ([тарифы {{ managed-k8s-name }}](../../managed-kubernetes/pricing.md)).
 * Узлы кластера {{ managed-k8s-name }}: использование вычислительных ресурсов и хранилища ([тарифы {{ compute-full-name }}](../../compute/pricing.md)).
 * Каждый активный L7-балансировщик: использование вычислительных ресурсов ([тарифы {{ alb-name }}](../../application-load-balancer/pricing.md)).
-* Сервис {{ container-registry-name }}: хранение созданных Docker-образов и использование сканера уязвимостей ([тарифы {{ container-registry-name }}](../../container-registry/pricing.md)).
+* Сервис {{ cloud-registry-name }}: хранение созданных Docker-образов и исходящий трафик ([тарифы {{ cloud-registry-name }}](../../cloud-registry/pricing.md)).
 * Публичные IP-адреса ([тарифы {{ vpc-full-name }}](../../vpc/pricing.md#prices-public-ip)).
 
 
@@ -27,7 +27,7 @@
 
    {% include [default-catalogue](../../_includes/default-catalogue.md) %}
 
-1. Установите [утилиту потоковой обработки JSON-файлов](https://stedolan.github.io/jq/) `jq`:
+1. Установите [утилиту потоковой обработки JSON-файлов](https://jqlang.github.io/jq/) `jq`:
 
    ```bash
    sudo apt update && sudo apt install jq
@@ -57,9 +57,12 @@
 
 1. {% include [create-zone](../../_includes/managed-kubernetes/create-public-zone.md) %}
 
+   Если зона уже настроена, используйте ее и не создавайте дубликат.
+
 1. Если у вас уже есть [сертификат](../../certificate-manager/concepts/index.md#types) для [доменной зоны](../../dns/concepts/dns-zone.md), [добавьте сведения о нем](../../certificate-manager/operations/import/cert-create.md) в сервис [{{ certificate-manager-full-name }}](../../certificate-manager/).
 
-   Если у вас нет сертификата, выпустите новый сертификат от Let's Encrypt® и [добавьте](../../certificate-manager/operations/managed/cert-create.md) его в {{ certificate-manager-name }}.
+   Если у вас нет сертификата, [запросите](../../certificate-manager/operations/managed/cert-create.md) сертификат от Let's Encrypt®, [пройдите проверку прав на домен](../../certificate-manager/operations/managed/cert-validate.md) и дождитесь статуса `ISSUED`.
+
 1. Получите идентификатор сертификата:
 
    ```bash
@@ -80,7 +83,7 @@
 
 Для работы кластера {{ managed-k8s-name }} и [балансировщика нагрузки](../../application-load-balancer/concepts/application-load-balancer.md) нужны [сервисные аккаунты](../../iam/concepts/users/service-accounts.md):
 * Сервисный аккаунт с [ролями](../../managed-kubernetes/security/index.md#yc-api) `k8s.clusters.agent` и `vpc.publicAdmin` на [каталог](../../resource-manager/concepts/resources-hierarchy.md#folder), в котором создается кластер {{ managed-k8s-name }}. От имени этого сервисного аккаунта будут создаваться ресурсы, необходимые кластеру {{ managed-k8s-name }}.
-* Сервисный аккаунт с ролью [{{ roles-cr-puller }}](../../container-registry/security/index.md#container-registry-images-puller) на каталог с [реестром](../../container-registry/concepts/registry.md) [Docker-образов](../../container-registry/concepts/docker-image.md). От имени этого сервисного аккаунта [узлы](../../managed-kubernetes/concepts/index.md#node-group) будут скачивать из реестра необходимые Docker-образы.
+* Сервисный аккаунт с ролью [`cloud-registry.artifacts.puller`](../../cloud-registry/security/index.md#cloud-registry-artifacts-puller) на [реестр](../../cloud-registry/concepts/registry.md) [Docker-образов](../../cloud-registry/concepts/artifacts/docker.md). От имени этого сервисного аккаунта [узлы](../../managed-kubernetes/concepts/index.md#node-group) будут скачивать из реестра необходимые Docker-образы.
 * Для работы Ingress-контроллера {{ alb-name }}, с ролями:
   * [alb.editor](../../application-load-balancer/security/index.md#alb-editor) — для создания необходимых ресурсов.
   * [vpc.publicAdmin](../../vpc/security/index.md#vpc-public-admin) — для управления [внешней связностью](../../vpc/security/index.md#roles-list).
@@ -210,14 +213,6 @@
 
    {% endlist %}
 
-1. Назначьте сервисному аккаунту роль [{{ roles-cr-puller }}](../../container-registry/security/index.md#container-registry-images-puller) на каталог:
-
-   ```bash
-   yc resource-manager folder add-access-binding \
-     --id $FOLDER_ID \
-     --role container-registry.images.puller \
-     --subject serviceAccount:$NODE_SA_ID
-   ```
 
 ### Сервисный аккаунт, необходимый для работы {{ alb-name }} Ingress-контроллера {#ic-sa}
 
@@ -270,7 +265,7 @@
    - PowerShell {#powershell}
 
      ```shell script
-     $RES_SA_ID = (yc iam service-account get --name k8s-ic-sa-$FOLDER_ID --format json | ConvertFrom-Json).id
+     $IC_SA_ID = (yc iam service-account get --name k8s-ic-sa-$FOLDER_ID --format json | ConvertFrom-Json).id
      ```
 
    {% endlist %}
@@ -303,7 +298,7 @@
 
 {% include [configure-sg-manual](../../_includes/managed-kubernetes/security-groups/configure-sg-manual-lvl3.md) %}
 
-Для доступа к {{ container-registry-name }} в группе безопасности узлов [добавьте правило](../../managed-kubernetes/operations/connect/security-groups.md#rules-internal-nodegroup) для исходящего трафика, разрешающее узлам подключаться к внешним ресурсам.
+Для доступа к {{ cloud-registry-name }} в группе безопасности узлов [добавьте правило](../../managed-kubernetes/operations/connect/security-groups.md#rules-internal-nodegroup) для исходящего трафика, разрешающее узлам подключаться к внешним ресурсам.
 
 {% include [configure-sg-alb-manual](../../_includes/managed-kubernetes/security-groups/configure-sg-alb-manual.md) %}
 
@@ -317,90 +312,93 @@
 
 {% include [Install and configure kubectl](../../_includes/managed-kubernetes/kubectl-install.md) %}
 
-## Подготовьте ресурсы {{ container-registry-name }} {#create-cr-res}
+## Подготовьте ресурсы {{ cloud-registry-name }} {#create-cloud-registry-res}
 
 ### Создайте реестр {#registry-create}
 
-Создайте реестр контейнеров:
+Создайте локальный реестр Docker-образов:
 
 ```bash
-yc container registry create --name yc-auto-cr
+yc cloud-registry registry create "$FOLDER_ID" \
+  --name yc-auto-cr \
+  --registry-kind docker \
+  --registry-type local
 ```
 
 ### Сконфигурируйте Docker credential helper {#config-ch}
 
-Для упрощения аутентификации в {{ container-registry-name }} сконфигурируйте [Docker credential helper](../../container-registry/operations/authentication.md#cred-helper). Он позволяет работать с приватными реестрами {{ yandex-cloud }}, не выполняя команду `docker login`.
+Для упрощения аутентификации в {{ cloud-registry-name }} сконфигурируйте [Docker credential helper](../../cloud-registry/operations/docker/authentication.md#cred-helper). Он позволяет работать с приватными реестрами {{ yandex-cloud }}, не выполняя команду `docker login`.
 
 Для настройки credential helper выполните команду:
 
 ```bash
-yc container registry configure-docker
+yc cloud-registry configure-docker
 ```
 
 ### Подготовьте Docker-образ {#docker-image}
 
-Соберите Docker-образ и загрузите его в реестр.
+Подготовьте и загрузите Docker-образ:
+
 1. Создайте Dockerfile `hello.dockerfile` и сохраните в него следующие строки:
 
-   ```docker
-   FROM nginx
-   CMD echo "Hi, I'm inside"
+   ```dockerfile
+   FROM nginx:alpine
+   RUN printf 'Hi, I am inside\n' > /usr/share/nginx/html/index.html
    ```
 
-1. Соберите Docker-образ.
-   1. Получите идентификатор реестра, [созданного ранее](#registry-create), и запишите его в переменную:
+1. Получите идентификатор реестра, [созданного ранее](#registry-create), и запишите его в переменную:
 
-      {% list tabs group=programming_language %}
+   {% list tabs group=programming_language %}
 
-      - Bash {#bash}
+   - Bash {#bash}
 
-        ```bash
-        REGISTRY_ID=$(yc container registry get --name yc-auto-cr --format json | jq .id -r)
-        ```
+     ```bash
+     REGISTRY_ID=$(yc cloud-registry registry list "$FOLDER_ID" --format json | jq -r '.[] | select(.name == "yc-auto-cr") | .id')
+     ```
 
-      - PowerShell {#powershell}
+   - PowerShell {#powershell}
 
-        ```shell script
-        $REGISTRY_ID = (yc container registry get --name yc-auto-cr --format json | ConvertFrom-Json).id
-        ```
+     ```shell script
+     $REGISTRY_ID = (yc cloud-registry registry list $FOLDER_ID --format json | ConvertFrom-Json | Where-Object name -eq "yc-auto-cr").id
+     ```
 
-      {% endlist %}
+   {% endlist %}
 
-   1. Соберите Docker-образ:
+1. Назначьте сервисному аккаунту узлов роль [`cloud-registry.artifacts.puller`](../../cloud-registry/security/index.md#cloud-registry-artifacts-puller) на реестр:
 
-      ```bash
-      docker build . -f hello.dockerfile -t {{ registry }}/$REGISTRY_ID/nginx:hello
-      ```
+   ```bash
+   yc cloud-registry registry add-access-binding "$REGISTRY_ID" \
+     --role cloud-registry.artifacts.puller \
+     --subject serviceAccount:$NODE_SA_ID
+   ```
 
-   1. Загрузите Docker-образ в реестр:
+1. Соберите Docker-образ:
 
-      ```bash
-      docker push {{ registry }}/$REGISTRY_ID/nginx:hello
-      ```
+   ```bash
+   docker build . -f hello.dockerfile -t {{ cloud-registry }}/$REGISTRY_ID/nginx:hello
+   ```
+
+1. Загрузите Docker-образ в реестр:
+
+   ```bash
+   docker push {{ cloud-registry }}/$REGISTRY_ID/nginx:hello
+   ```
 
 1. Проверьте, что Docker-образ загрузился в реестр:
 
    ```bash
-   yc container image list
+   yc cloud-registry artifact list --registry-id "$REGISTRY_ID"
    ```
 
-   Результат:
-
-   ```text
-   +----------------------+---------------------+----------------------------+-------+-----------------+
-   |          ID          |       CREATED       |            NAME            | TAGS  | COMPRESSED SIZE |
-   +----------------------+---------------------+----------------------------+-------+-----------------+
-   | crpa2mf008mp******** | 2019-11-20 11:52:17 | crp71hkgiolp********/nginx | hello | 27.5 MB         |
-   +----------------------+---------------------+----------------------------+-------+-----------------+
-   ```
+   В выводе команды найдите артефакт `nginx` и сохраните его идентификатор. Он понадобится при удалении артефакта.
 
 ### Запустите тестовое приложение {#test-app}
 
-Создайте [под](../../managed-kubernetes/concepts/index.md#pod) с приложением из Docker-образа и убедитесь, что для загрузки Docker-образа не потребовалась дополнительная аутентификация в {{ container-registry-name }}.
+Создайте [под](../../managed-kubernetes/concepts/index.md#pod) с приложением из Docker-образа. Перед этим убедитесь, что группа узлов создана и узлы перешли в состояние `Ready` (выполните `kubectl get nodes`). Узлы скачивают Docker-образ из {{ cloud-registry-name }} с помощью назначенной роли, без дополнительной аутентификации.
 1. Запустите под с приложением из Docker-образа:
 
    ```bash
-   kubectl run --attach hello-nginx --image {{ registry }}/$REGISTRY_ID/nginx:hello
+   kubectl run hello-nginx --image {{ cloud-registry }}/$REGISTRY_ID/nginx:hello --port 80 --labels run=hello-nginx
    ```
 
 1. Убедитесь, что под перешел в состояние `Running`, и узнайте его полное имя:
@@ -413,22 +411,18 @@ yc container registry configure-docker
 
    ```text
    NAME                          READY  STATUS   RESTARTS  AGE
-   hello-nginx-5847fb96**-*****  1/1    Running  0         1h
+   hello-nginx                  1/1    Running  0         1m
    ```
 
-1. Посмотрите логи контейнера, запущенного на этом поде:
+1. Проверьте, что веб-сервер отвечает. В команде укажите имя пода из вывода предыдущего шага:
 
    ```bash
-   kubectl logs hello-nginx-5847fb96**-*****
+   kubectl port-forward pod/<имя_пода> 8080:80
    ```
 
-   Результат:
+   Откройте `http://localhost:8080` и убедитесь, что на странице отображается `Hi, I am inside`. Остановите переадресацию портов сочетанием клавиш `Ctrl` + `C`.
 
-   ```text
-   Hi, I'm inside
-   ```
-
-   Под загрузил Docker-образ без дополнительной аутентификации на стороне {{ container-registry-name }}.
+   Успешный запуск пода подтверждает, что узел скачал образ из {{ cloud-registry-name }} с помощью роли сервисного аккаунта узлов.
 
 ## Установите {{ alb-name }} {#setup-alb}
 
@@ -446,9 +440,9 @@ yc container registry configure-docker
       metadata:
         name: alb-demo-tls
         annotations:
-          ingress.alb.yc.io/subnets: <список_идентификаторов_подсетей>
-          ingress.alb.yc.io/security-groups: <список_идентификаторов_групп_безопасности>
-          ingress.alb.yc.io/external-ipv4-address: <способ_назначения_IP-адреса>
+          ingress.alb.yc.io/subnets: <идентификатор_подсети>
+          ingress.alb.yc.io/security-groups: <идентификатор_группы_безопасности>
+          ingress.alb.yc.io/external-ipv4-address: auto
           ingress.alb.yc.io/group-name: <имя_группы_ресурсов_Ingress>
       spec:
         tls:
@@ -486,7 +480,7 @@ yc container registry configure-docker
       Где:
       * `ingress.alb.yc.io/subnets` — укажите одну или несколько [подсетей](../../vpc/concepts/network.md#subnet), с которыми будет работать {{ alb-name }}.
       * `ingress.alb.yc.io/security-groups` — укажите одну или несколько [групп безопасности](../../application-load-balancer/concepts/application-load-balancer.md#security-groups) для {{ alb-name }}. Если параметр не задан, используется группа безопасности по умолчанию. Хотя бы одна из групп безопасности должна разрешать исходящее TCP-соединение к порту 10501 в подсети группы узлов или в ее группу безопасности.
-      * `ingress.alb.yc.io/external-ipv4-address` — чтобы получить новый и предоставить публичный доступ к {{ alb-name }} из интернета, укажите [заранее полученный IP-адрес](../../vpc/operations/get-static-ip.md), либо установите значение `auto`.
+      * `ingress.alb.yc.io/external-ipv4-address` — для автоматического назначения публичного IP-адреса укажите `auto`. Чтобы использовать заранее полученный IP-адрес, укажите его значение и следуйте [инструкции](../../vpc/operations/get-static-ip.md).
 
         Если вы указали значение `auto`, то при удалении Ingress-контроллера IP-адрес также будет удален из облака. Чтобы избежать этого, используйте имеющийся зарезервированный адрес.
       * `ingress.alb.yc.io/group-name` — укажите имя группы. Группа объединяет ресурсы {{ k8s }} Ingress, обслуживаемые отдельным экземпляром {{ alb-name }}.
@@ -510,13 +504,32 @@ yc container registry configure-docker
       ```
 
       По конфигурации балансировщика нагрузки будет автоматически развернут [L7-балансировщик](../../application-load-balancer/concepts/application-load-balancer.md).
-1. Перейдите по ссылке `https://<доменное_имя>` и убедитесь, что ваше приложение успешно опубликовано.
+
+1. В публичной DNS-зоне создайте A-запись для домена и укажите в ней IP-адрес из поля `ADDRESS`. Если DNS-зона размещена в {{ dns-name }}, выполните команду:
+
+   ```bash
+   yc dns zone add-records <имя_зоны_DNS> \
+     --record "<доменное_имя>. 600 A <IP-адрес_балансировщика>"
+   ```
+
+   Если DNS обслуживает другой провайдер, создайте такую же A-запись у этого провайдера.
+   Подробнее о создании ресурсной записи — в [инструкции {{ dns-name }}](../../dns/operations/resource-record-create.md).
+
+1. Дождитесь обновления DNS-записи, затем перейдите по адресу `https://<доменное_имя>` и убедитесь, что приложение опубликовано.
 
     {% include [Настройка групп безопасности при недоступности ресурса](../../_includes/managed-kubernetes/security-groups/check-sg-if-url-unavailable-lvl3.md) %}
 
 ## Удалите созданные ресурсы {#clear-out}
 
-Некоторые ресурсы платные. Чтобы за них не списывалась плата, удалите ресурсы, которые вы больше не будете использовать:
+Некоторые ресурсы платные. Чтобы за них не списывалась плата, сначала удалите Ingress и созданный для него L7-балансировщик, а затем остальные ресурсы:
+
+1. Удалите созданные ресурсы Kubernetes и дождитесь удаления балансировщика:
+
+   ```bash
+   kubectl delete -f ingress.yaml
+   ```
+
+   Ingress-контроллер удалит созданный для Ingress L7-балансировщик. Проверьте в консоли {{ alb-name }}, что балансировщик удален.
 
 1. [Удалите кластер {{ managed-k8s-name }}](../../managed-kubernetes/operations/kubernetes-cluster/kubernetes-cluster-delete.md):
 
@@ -543,35 +556,22 @@ yc container registry configure-docker
      yc iam service-account delete --id $IC_SA_ID
      ```
 
-1. Удалите ресурсы {{ container-registry-name }}.
-   1. Узнайте идентификатор Docker-образа, загруженного в реестр:
+1. Если вы создали для этого руководства A-запись в существующей DNS-зоне, удалите только эту запись по [инструкции](../../dns/operations/resource-record-delete.md). Не удаляйте ресурсы, которые используются другими приложениями.
 
-      {% list tabs group=programming_language %}
+1. Если вы создали для этого руководства отдельные публичную DNS-зону и сертификат, удалите их, следуя инструкциям [{{ dns-name }}](../../dns/operations/zone-delete.md) и [{{ certificate-manager-name }}](../../certificate-manager/operations/managed/cert-delete.md) или [удаления импортированного сертификата](../../certificate-manager/operations/import/cert-delete.md).
 
-      - Bash {#bash}
+1. Если вы создали отдельный реестр для этого руководства, удалите его Docker-образ и реестр:
 
-        ```bash
-        IMAGE_ID=$(yc container image list --format json | jq .[0].id -r)
-        ```
-
-      - PowerShell {#powershell}
-
-        ```powershell
-        $IMAGE_ID = (yc container image list --format json | ConvertFrom-Json).id
-        ```
-
-      {% endlist %}
-
-   1. [Удалите Docker-образ](../../container-registry/operations/docker-image/docker-image-delete.md):
+   1. Получите список артефактов командой `yc cloud-registry artifact list --registry-id "$REGISTRY_ID"` и сохраните ID созданного Docker-артефакта `nginx` в переменную:
 
       ```bash
-      yc container image delete --id $IMAGE_ID
+      IMAGE_ID=<идентификатор_артефакта_nginx>
       ```
 
-   1. [Удалите реестр](../../container-registry/operations/registry/registry-delete.md):
+   1. Удалите Docker-образ и реестр:
 
       ```bash
-      yc container registry delete --name yc-auto-cr
+      yc cloud-registry artifact delete --id "$IMAGE_ID"
+      yc cloud-registry registry delete "$REGISTRY_ID"
       ```
 
-1. Удалите [L7-балансировщик нагрузки](../../application-load-balancer/operations/application-load-balancer-delete.md).

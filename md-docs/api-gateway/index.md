@@ -144,7 +144,7 @@ Yandex API Gateway — сервис для управления API-шлюзам
 
  - [Интерактивная отладка функций Cloud Functions](tutorials/serverless-live-debug.md)
 
- - [Веб-приложение на SourceCraft Sites и Cloud Functions](tutorials/sourcecraft-sites-web-app.md)
+ - [Веб-приложение на Sourcecraft Sites и Cloud Functions](tutorials/sourcecraft-sites-web-app.md)
 
 ### Боты на Serverless
 

@@ -18,6 +18,9 @@ Terraform распространяется под лицензией [Business S
 | [sws_security_profile](../terraform/resources/sws_security_profile.md) | [Профиль безопасности](concepts/profiles.md) |
 | [sws_waf_profile](../terraform/resources/sws_waf_profile.md) | [Профили WAF](concepts/waf.md) |
 | [sws_advanced_rate_limiter_profile](../terraform/resources/sws_advanced_rate_limiter_profile.md) | [Профиль ARL](concepts/arl.md) |
+| [sws_load_balancer](../terraform/resources/sws_load_balancer.md) | [Прокси-сервер](concepts/domain-protect.md#proxy) |
+| [sws_domain](../terraform/resources/sws_domain.md) | [Домен](concepts/domain-protect.md#domain) |
+| [sws_match_list](../terraform/resources/sws_match_list.md) | [Пользовательский список](concepts/lists.md#user-rules) |
 
 ## Источники данных {#data-sources}
 
@@ -25,7 +28,10 @@ Terraform распространяется под лицензией [Business S
 
 | **Источник данных Terraform** | **Описание** |
 | --- | --- |
-| [security_profile](../terraform/data-sources/sws_security_profile.md) | Информация о [профиле безопасности](concepts/profiles.md) |
+| [sws_security_profile](../terraform/data-sources/sws_security_profile.md) | Информация о [профиле безопасности](concepts/profiles.md) |
 | [sws_waf_profile](../terraform/data-sources/sws_waf_profile.md) | Информация о [профиле WAF](concepts/waf.md) |
 | [sws_waf_rule_set_descriptor](../terraform/data-sources/sws_waf_rule_set_descriptor.md) | Информация о [наборе базовых правил](concepts/waf.md#rules-set) |
 | [sws_advanced_rate_limiter_profile](../terraform/data-sources/sws_advanced_rate_limiter_profile.md) | Информация о [профиле ARL](concepts/arl.md) |
+| [sws_load_balancer](../terraform/data-sources/sws_load_balancer.md) | Информация о [прокси-сервере](concepts/domain-protect.md#proxy) |
+| [sws_domain](../terraform/data-sources/sws_domain.md) | Информация о [домене](concepts/domain-protect.md#domain) |
+| [sws_match_list](../terraform/data-sources/sws_match_list.md) | Информация о [пользовательском списке](concepts/lists.md#user-rules) |

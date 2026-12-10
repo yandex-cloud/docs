@@ -1,6 +1,13 @@
 ---
 title: SAML-приложения в {{ org-full-name }}
 description: В {{ org-full-name }} вы можете аутентифицировать пользователей {{ yandex-cloud }} во внешних приложениях с помощью SAML-приложений с использованием технологии единого входа SAML.
+keywords:
+  - sso saml
+  - single sign-on saml
+  - единый вход saml
+  - приложение saml
+  - ipd saml
+  - поставщик удостоверений saml
 alternate:
   - href: ru/organization/concepts/applications/saml.md
     type: text/markdown
@@ -13,6 +20,8 @@ alternate:
 В {{ org-full-name }} вы можете [создавать](../../operations/applications/saml-create.md) SAML-приложения, которые позволяют настроить единый вход по стандарту SAML на стороне {{ org-full-name }}, а также предоставляют необходимые значения для настройки интеграции на стороне поставщика услуг.
 
 Доступ к внешнему приложению разрешен только тем пользователям организации {{ yandex-cloud }}, которые явно [добавлены](../../operations/applications/saml-create.md#users-and-groups) в соответствующее SAML-приложение или входят в [группы пользователей](../groups.md), явно добавленные в это SAML-приложение.
+
+Ссылку на страницу входа в SAML-приложение вы можете опубликовать у выбранных пользователей на [портале «Мой аккаунт»](../my-account.md) в разделе «{{ ui-key.yacloud_org.center-layout.MyAccountLayout.apps_kv3qN }}». Для этого включите и настройте опцию **Видимость приложения**. Подробнее читайте в [инструкции по изменению базовых настроек SAML-приложений](../../operations/applications/saml-update.md#update-basic-settings).
 
 {% include [auth-policy-applications-tip](../../../_includes/organization/auth-policy-applications-tip.md) %}
 

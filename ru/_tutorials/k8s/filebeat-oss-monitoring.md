@@ -5,19 +5,24 @@
 
 Чтобы настроить мониторинг кластера {{ managed-k8s-name }} с помощью Filebeat OSS:
 
+1. [Подготовьтесь к работе](#before-you-begin).
 1. [Установите Filebeat OSS](#filebeat-oss-install).
 1. [Проверьте результат](#check-result).
 
 Если созданные ресурсы вам больше не нужны, [удалите их](#clear-out).
 
-## Необходимые платные ресурсы {#paid-resources}
+## Перед началом работы {#before-you-begin}
+
+{% include [before-you-begin](../_tutorials_includes/before-you-begin.md) %}
+
+### Необходимые платные ресурсы {#paid-resources}
 
 * Мастер {{ managed-k8s-name }} ([тарифы {{ managed-k8s-name }}](../../managed-kubernetes/pricing.md)).
 * Узлы кластера {{ managed-k8s-name }}: использование вычислительных ресурсов и хранилища ([тарифы {{ compute-full-name }}](../../compute/pricing.md)).
 * Кластер {{ mos-name }}: использование вычислительных ресурсов, объем хранилища и резервных копий ([тарифы {{ mos-name }}](../../managed-opensearch/pricing.md)).
 * Публичные IP-адреса для хостов кластера {{ mos-name }}, а также мастера и узлов кластера {{ managed-k8s-name }}, если для них включен публичный доступ ([тарифы {{ vpc-full-name }}](../../vpc/pricing.md#prices-public-ip)).
 
-## Перед началом работы {#before-you-begin}
+### Подготовьте облако к работе {#prepare-cloud}
 
 1. Создайте кластер {{ managed-k8s-name }} и [группу узлов](../../managed-kubernetes/concepts/index.md#node-group).
 
@@ -69,11 +74,17 @@
    {% endlist %}
 
 1. {% include [kubectl-install-links](../../_includes/managed-kubernetes/kubectl-install.md) %}
-1. [Создайте кластер {{ mos-name }}](../../managed-opensearch/operations/cluster-create.md) любой подходящей конфигурации.
+1. [Создайте кластер {{ mos-name }}](../../managed-opensearch/operations/cluster-create.md) версии 2.19 с подходящей конфигурацией.
 
 ## Установите Filebeat OSS {#filebeat-oss-install}
 
 Установите Filebeat OSS согласно [инструкции](../../managed-kubernetes/operations/applications/filebeat-oss.md).
+
+{% note warning %}
+
+При проверке подключения убедитесь, что Filebeat проверяет цепочку сертификатов кластера {{ mos-name }}. Если в логах Filebeat появляется предупреждение об отключенной проверке, настройте доверенный CA и включите проверку перед использованием в production.
+
+{% endnote %}
 
 ## Проверьте результат {#check-result}
 
@@ -108,7 +119,15 @@
 
 Некоторые ресурсы платные. Чтобы за них не списывалась плата, удалите ресурсы, которые вы больше не будете использовать.
 
-[Удалите кластер {{ mos-name }}](../../managed-opensearch/operations/cluster-delete.md).
+1. Перед удалением кластера {{ mos-name }} остановите Filebeat OSS, чтобы он не продолжал отправлять логи:
+   * Если вы установили Filebeat OSS через Marketplace, [удалите приложение](../../managed-kubernetes/operations/applications/marketplace.md#delete-apps).
+   * Если вы установили Filebeat OSS с помощью Helm-чарта, выполните команду:
+
+     ```bash
+     helm uninstall filebeatoss --namespace <пространство_имен>
+     ```
+
+1. [Удалите кластер {{ mos-name }}](../../managed-opensearch/operations/cluster-delete.md).
 
 Остальные ресурсы удалите в зависимости от способа их создания:
 

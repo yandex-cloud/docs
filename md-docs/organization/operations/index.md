@@ -97,6 +97,14 @@
 * [Получить информацию об OIDC-приложении в Yandex Identity Hub](applications/oidc-get.md)
 * [Деактивировать и удалить OIDC-приложение в Yandex Identity Hub](applications/oidc-deactivate-remove.md)
 
+## Управление приложениями-ссылками {#manage-linked-applications}
+
+* [Создать приложение-ссылку в Yandex Identity Hub](applications/linked-create.md)
+* [Изменить приложение-ссылку в Yandex Identity Hub](applications/linked-update.md)
+* [Настроить доступ к приложению-ссылке в Yandex Identity Hub](applications/linked-set-access-bindings.md)
+* [Получить информацию о приложении-ссылке в Yandex Identity Hub](applications/linked-get.md)
+* [Деактивировать и удалить приложение-ссылку в Yandex Identity Hub](applications/linked-deactivate-remove.md)
+
 ## Авторизация и аутентификация {#auths}
 
 * [Добавить SSH-ключ](add-ssh.md)

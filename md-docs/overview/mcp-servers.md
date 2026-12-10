@@ -310,9 +310,9 @@ AI-агент сам найдет файл конфигурации и доба�
 
 {% list tabs %}
 
-- SourceCraft Code Assistant
+- Sourcecraft Code Assistant
 
-  SourceCraft Code Assistant поддерживает два уровня конфигурации: глобальный и проектный. Подробнее в [документации Code Assistant](https://sourcecraft.dev/portal/docs/ru/code-assistant/operations/agent/mcp/overview).
+  Sourcecraft Code Assistant поддерживает два уровня конфигурации: глобальный и проектный. Подробнее в [документации Code Assistant](https://sourcecraft.dev/portal/docs/ru/code-assistant/operations/agent/mcp/overview).
 
   1. Нажмите ![image](../_assets/console-icons/ellipsis.svg) в верхней панели чата и выберите MCP-серверы.
   1. Выберите соответствующую опцию:

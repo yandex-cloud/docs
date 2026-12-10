@@ -2,6 +2,12 @@
 
 # История изменений в Yandex Managed Service for Apache Kafka®
 
+
+## Ноябрь 2026 {#november-2026}
+
+* Добавлена возможность [изменять зону доступности отдельного хоста ZooKeeper или выделенного контроллера KRaft](operations/host-migration.md#change-coordination-zones) в существующем кластере.
+
+
 ## Октябрь 2026 {#october-2026}
 
 

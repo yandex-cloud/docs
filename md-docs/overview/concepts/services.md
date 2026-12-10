@@ -67,8 +67,8 @@ _Сервис_ в составе Yandex Cloud позволяет управля�
 || [Yandex SmartCaptcha](../../smartcaptcha/index.md) | Сервис для распознавания пользователей системы | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/no.svg) ||
 || [Yandex Smart Web Security](../../smartwebsecurity/index.md) | Сервис для защиты от DDoS-атак и ботов на уровне приложений (L7) | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/no.svg) ||
 || **Инструменты DevOps** | > | > | > ||
-|| [SourceCraft](https://sourcecraft.dev/portal/docs/ru) | Платформа для совместной разработки, объединяющая управление исходным кодом, CI/CD и инструменты работы с AI | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/no.svg) ||
-|| [SourceCraft Code Assistant](https://sourcecraft.dev/portal/docs/ru/code-assistant/) | AI-ассистент разработчика с функцией автодополнения кода | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/no.svg) ||
+|| [Sourcecraft](https://sourcecraft.dev/portal/docs/ru) | Платформа для совместной разработки, объединяющая управление исходным кодом, CI/CD и инструменты работы с AI | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/no.svg) ||
+|| [Sourcecraft Code Assistant](https://sourcecraft.dev/portal/docs/ru/code-assistant/) | AI-ассистент разработчика с функцией автодополнения кода | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/no.svg) ||
 || [Yandex Cloud Logging](../../logging/migration-to-monium.md) | Сервис для агрегации и чтения логов пользовательских приложений и ресурсов Yandex Cloud | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/yes.svg) ||
 || [Yandex Cloud Marketplace](../../marketplace/index.md) | Магазин готовых инструментов для разработки, анализа данных, обеспечения безопасности, создания бизнес‑приложений и других задач | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/yes.svg) ||
 || [Yandex Container Registry](../../container-registry/index.md) | Сервис для управления образами и контейнерами | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/yes.svg) ||
@@ -85,7 +85,7 @@ _Сервис_ в составе Yandex Cloud позволяет управля�
 || [Yandex Message Queue](../../message-queue/index.md) | Сервис обмена сообщениями между приложениями | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/yes.svg) ||
 || [Yandex Serverless Containers](../../serverless-containers/index.md) | Сервис бессерверного запуска контейнеризированных приложений | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/no.svg) ||
 || **Управление ресурсами** | > | > | > ||
-|| [Yandex Cloud Apps](../../cloud-apps/index.md) | Сервис для разворачивания приложений на базе Yandex Cloud | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/no.svg) ||
+|| [Yandex Cloud Apps](../../cloud-apps/index.md) | Сервис для разворачивания приложений на базе Yandex Cloud | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/yes.svg) ||
 || [Yandex Cloud Billing](../../billing/index.md) | Сервис для оплаты и детализации расходов | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/yes.svg) ||
 || [Yandex Cloud Console](../../console/index.md) | Консоль управления ресурсами Yandex Cloud | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/yes.svg) ||
 || [Yandex Cloud Quota Manager](../../quota-manager/index.md) | Сервис для управления квотами ваших ресурсов в облаке | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/yes.svg) ||

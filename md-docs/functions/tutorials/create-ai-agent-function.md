@@ -62,18 +62,18 @@ AI-агент — это программный помощник на базе �
 * Плата за хранение секрета и операции с ним ([тарифы Yandex Lockbox](../../lockbox/pricing.md)).
 * Плата за запись и хранение данных в [лог-группе](../../logging/migration-to-monium.md) ([тарифы Yandex Cloud Logging](../../logging/migration-to-monium.md)), если вы используете сервис [Cloud Logging](../../logging/migration-to-monium.md).
 
-## Автоматизированное развертывание AI-агента с использованием SourceCraft CI/CD {#automatic-sourcecraft-setup}
+## Автоматизированное развертывание AI-агента с использованием Sourcecraft CI/CD {#automatic-sourcecraft-setup}
 
-Запустите в [SourceCraft](https://sourcecraft.dev/portal/docs/ru/) CI/CD-процесс, который автоматически создаст в выбранном вами каталоге все необходимые ресурсы и развернет готового AI-агента, с которым вы сможете поэкспериментировать.
+Запустите в [Sourcecraft](https://sourcecraft.dev/portal/docs/ru/) CI/CD-процесс, который автоматически создаст в выбранном вами каталоге все необходимые ресурсы и развернет готового AI-агента, с которым вы сможете поэкспериментировать.
 
-### Почему SourceCraft CI/CD — самый быстрый и безопасный способ для развертывания AI-агента {#why-sourcecraft}
+### Почему Sourcecraft CI/CD — самый быстрый и безопасный способ для развертывания AI-агента {#why-sourcecraft}
 
-В SourceCraft при развертывании AI-агентов предоставляется несколько преимуществ:
+В Sourcecraft при развертывании AI-агентов предоставляется несколько преимуществ:
 
-* Отсутствие необходимости настраивать среду разработки локально — все необходимые настройки происходят удаленно в процессе запуска CI/CD-процессов в SourceCraft.
-* Безопасность — для развертывания не нужно хранить секреты от сервисных аккаунтов локально. SourceCraft через [сервисное подключение](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/service-connections) предоставляет безопасный способ запроса короткоживущих IAM-токенов для доступа к сервисам Yandex Cloud.
+* Отсутствие необходимости настраивать среду разработки локально — все необходимые настройки происходят удаленно в процессе запуска CI/CD-процессов в Sourcecraft.
+* Безопасность — для развертывания не нужно хранить секреты от сервисных аккаунтов локально. Sourcecraft через [сервисное подключение](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/service-connections) предоставляет безопасный способ запроса короткоживущих IAM-токенов для доступа к сервисам Yandex Cloud.
 
-Чтобы создать AI-агента в автоматическом режиме с использованием SourceCraft CI/CD:
+Чтобы создать AI-агента в автоматическом режиме с использованием Sourcecraft CI/CD:
 
 1. [Сделайте ответвление (fork)](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/fork-work#create-fork) для [репозитория](https://sourcecraft.dev/yandex-cloud-examples/yc-serverless-ai-agent) со скриптами для создания AI-агента.
 
@@ -95,13 +95,13 @@ AI-агент — это программный помощник на базе �
 
     {% endlist %}
 
-1. [Настройте сервисное подключение](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/service-connections) в SourceCraft для доступа к вашему облаку Yandex Cloud.
+1. [Настройте сервисное подключение](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/service-connections) в Sourcecraft для доступа к вашему облаку Yandex Cloud.
 
 1. [Запустите рабочий процесс](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/run-workflow-manually), например `create-simple-ai-agent-workflow`.
 
 1. Протестируйте работу AI-агента.
 
-   Вы можете увидеть результат работы функции, [посмотрев логи](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/ci-cd#check-ci-cd) кубика SourceCraft CI/CD, например, для `create-simple-ai-agent-workflow` этот кубик называется `deploy-simple-ai-agent`. Дополнительно вы можете [протестировать работу функции](#test-function) в консоли управления Yandex Cloud.
+   Вы можете увидеть результат работы функции, [посмотрев логи](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/ci-cd#check-ci-cd) кубика Sourcecraft CI/CD, например, для `create-simple-ai-agent-workflow` этот кубик называется `deploy-simple-ai-agent`. Дополнительно вы можете [протестировать работу функции](#test-function) в консоли управления Yandex Cloud.
 
 1. Если созданные ресурсы вам больше не нужны, [удалите их](#clear-out).
 

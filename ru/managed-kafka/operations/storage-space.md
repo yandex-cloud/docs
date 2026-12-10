@@ -293,9 +293,11 @@ alternate:
     1. В [консоли управления]({{ link-console-main }}) выберите каталог.
     1. [Перейдите]({{ link-console-main }}/link/managed-kafka) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-kafka }}**.
     1. В строке с нужным кластером нажмите на значок ![image](../../_assets/console-icons/ellipsis.svg), затем выберите **{{ ui-key.yacloud.mdb.clusters.button_action-edit }}**.
-    1. В блоке **{{ ui-key.yacloud.mdb.cluster.section_disk-scaling }}** задайте [пороги заполненности](../concepts/storage.md#auto-rescale) хранилища, при достижении которых его размер будет увеличиваться: 
-    
-        {% include [autoscale-settings](../../_includes/mdb/mkf/autoscale-settings.md) %}        
+    1. В блоке **{{ ui-key.yacloud.mdb.cluster.section_disk-scaling }}** задайте [пороги заполненности](../concepts/storage.md#auto-rescale) хранилища, при достижении которых его размер будет увеличиваться:
+
+        {% include [autoscale-settings](../../_includes/mdb/mkf/autoscale-settings.md) %}
+
+    1. Нажмите кнопку **{{ ui-key.yacloud.common.save }}**.
 
 * CLI {#cli}
 

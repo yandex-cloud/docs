@@ -141,7 +141,7 @@ items:
             href: operations/user-pools/get-domain.md
           - name: Удалить домен
             href: operations/user-pools/delete-domain.md
-      - name: Управление приложениями (SSO)
+      - name: Управление приложениями
         items:
           - name: SAML-приложения
             items:
@@ -169,6 +169,18 @@ items:
                 href: operations/applications/oidc-get.md
               - name: Деактивировать и удалить приложение
                 href: operations/applications/oidc-deactivate-remove.md
+          - name: Приложения-ссылки
+            items:
+              - name: Создать приложение
+                href: operations/applications/linked-create.md
+              - name: Изменить приложение
+                href: operations/applications/linked-update.md
+              - name: Настроить доступ к приложению
+                href: operations/applications/linked-set-access-bindings.md
+              - name: Получить информацию о приложении
+                href: operations/applications/linked-get.md
+              - name: Деактивировать и удалить приложение
+                href: operations/applications/linked-deactivate-remove.md
       - name: Аутентификация
         items:
           - name: Добавить SSH-ключ
@@ -407,7 +419,7 @@ items:
         href: concepts/add-federation.md
       - name: Домены
         href: concepts/domains.md
-      - name: Приложения (SSO)
+      - name: Приложения
         items:
           - name: Обзор
             href: concepts/applications/index.md
@@ -415,6 +427,8 @@ items:
             href: concepts/applications/saml.md
           - name: OIDC-приложения
             href: concepts/applications/oidc.md
+          - name: Приложения-ссылки
+            href: concepts/applications/linked.md
       - name: Безопасность учетных записей пользователей
         items:
           - name: Обзор

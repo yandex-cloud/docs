@@ -4,6 +4,28 @@
 
 ## Текущая версия {#latest-release}
 
+### Версия 1.52.0 (10.12.26) {#v-1-52-0}
+
+#### Cloud Router {#v-1-52-0-cr-name}
+
+* Добавлена группа команд `yc cloudrouter zonal-shift` для снятия нагрузки с экземпляров маршрутизации в зоне:
+
+  * `yc cloudrouter zonal-shift disable-routing-instances`;
+  * `yc cloudrouter zonal-shift enable-routing-instances`;
+  * `yc cloudrouter zonal-shift list-disabled-routing-instances`.
+
+* Из команд `yc cloudrouter v2 peering create` и `yc cloudrouter v2 routing-instance create` удален параметр `--region-id`. Сервис выбирает регион по умолчанию. Поле `region_id` удалено из вывода пирингов и экземпляров маршрутизации.
+
+#### Smart Web Security {#v-1-52-0-sws-name}
+
+Исправлен подсчет наборов правил в выводе команды `yc smartwebsecurity waf waf-profile list` для профилей с основным набором правил старого формата.
+
+#### Изменения в системных командах CLI {#v-1-52-0-yc}
+
+При одновременном запуске нескольких команд с истекшим токеном федеративного аккаунта браузер для аутентификации открывается один раз. Остальные команды ожидают завершения аутентификации и используют полученный токен.
+
+## Предыдущие релизы {#previous-release}
+
 ### Версия 1.51.0 (07.12.26) {#v-1-51-0}
 
 #### Cloud Router {#v-1-51-0-cr-name}
@@ -60,8 +82,6 @@
 
 * `yc smartwebsecurity advanced-rate-limiter advanced-rate-limiter-profile list`;
 * `yc smartwebsecurity waf waf-profile list`.
-
-## Предыдущие релизы {#previous-release}
 
 ### Версия 1.50.0 (03.12.26) {#v-1-50-0}
 

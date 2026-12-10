@@ -1,11 +1,11 @@
-[Документация Yandex Cloud](../../index.md) > [Практические руководства](../index.md) > [Бессерверные технологии](index.md) > Рабочие процессы и автоматизация на Serverless > Настройка CI/CD в SourceCraft для развертывания приложения в Serverless Containers с помощью GitHub Actions
+[Документация Yandex Cloud](../../index.md) > [Практические руководства](../index.md) > [Бессерверные технологии](index.md) > Рабочие процессы и автоматизация на Serverless > Настройка CI/CD в Sourcecraft для развертывания приложения в Serverless Containers с помощью GitHub Actions
 
-# Настройка CI/CD в SourceCraft для развертывания приложения в Yandex Serverless Containers с помощью GitHub Actions
+# Настройка CI/CD в Sourcecraft для развертывания приложения в Yandex Serverless Containers с помощью GitHub Actions
 
 # Настройка CI/CD для развертывания приложения в Yandex Serverless Containers с помощью GitHub Actions
 
 
-В этом практическом руководстве вы настроите [CI/CD-процесс](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/ci-cd) для развертывания контейнеризированного приложения в [Serverless Containers](../../serverless-containers/concepts/index.md) из [репозитория](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/#repos) SourceCraft с помощью [GitHub Actions](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/gh-actions). Интеграция между SourceCraft и Yandex Cloud будет выполнена с помощью [сервисного подключения](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/service-connections).
+В этом практическом руководстве вы настроите [CI/CD-процесс](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/ci-cd) для развертывания контейнеризированного приложения в [Serverless Containers](../../serverless-containers/concepts/index.md) из [репозитория](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/#repos) Sourcecraft с помощью [GitHub Actions](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/gh-actions). Интеграция между Sourcecraft и Yandex Cloud будет выполнена с помощью [сервисного подключения](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/service-connections).
 
 {% note warning %}
 
@@ -13,7 +13,7 @@
 
 {% endnote %}
 
-Чтобы настроить CI/CD для развертывания приложения в Serverless Containers из репозитория SourceCraft с помощью GitHub Actions:
+Чтобы настроить CI/CD для развертывания приложения в Serverless Containers из репозитория Sourcecraft с помощью GitHub Actions:
 1. [Создайте сервисный аккаунт](#create-sa).
 1. [Создайте реестр](#create-registry).
 1. [Создайте репозиторий](#create-repository-sc).
@@ -160,7 +160,7 @@
 
 {% list tabs group=instructions %}
 
-- Интерфейс SourceCraft {#src}
+- Интерфейс Sourcecraft {#src}
 
   1. Откройте [главную страницу сервиса](https://sourcecraft.dev).
   1. На панели слева нажмите ![image](../../_assets/console-icons/plus.svg) **Создать репозиторий**.
@@ -196,9 +196,9 @@
 
 {% list tabs group=instructions %}
 
-- Интерфейс SourceCraft {#src}
+- Интерфейс Sourcecraft {#src}
 
-  1. Откройте [главную страницу](https://sourcecraft.dev) SourceCraft.
+  1. Откройте [главную страницу](https://sourcecraft.dev) Sourcecraft.
   1. Перейдите на вкладку ![image](../../_assets/console-icons/briefcase.svg) **Организации**.
   1. Выберите организацию, в которой вы создали сервисный аккаунт в Yandex Cloud.
   1. На странице организации в разделе ![image](../../_assets/console-icons/gear.svg) **Настройки** перейдите в секцию ![image](../../_assets/console-icons/cloud-nut-hex.svg) **Сервисные подключения**.
@@ -236,9 +236,9 @@
 
 {% list tabs group=instructions %}
 
-- Интерфейс SourceCraft {#src}
+- Интерфейс Sourcecraft {#src}
 
-  1. Откройте [главную страницу](https://sourcecraft.dev) SourceCraft.
+  1. Откройте [главную страницу](https://sourcecraft.dev) Sourcecraft.
   1. На вкладке ![image](../../_assets/console-icons/house.svg) **Домой** в секции ![image](../../_assets/console-icons/layout-tabs.svg) **Ваша мастерская** перейдите в раздел ![image](../../_assets/console-icons/archive.svg) **Репозитории**.
   1. Выберите созданный ранее репозиторий.
   1. Выберите файл `.sourcecraft/ci.yaml`.
@@ -265,9 +265,9 @@
 
 {% list tabs group=instructions %}
 
-- Интерфейс SourceCraft {#src}
+- Интерфейс Sourcecraft {#src}
 
-  1. Откройте [главную страницу](https://sourcecraft.dev) SourceCraft.
+  1. Откройте [главную страницу](https://sourcecraft.dev) Sourcecraft.
   1. На вкладке ![image](../../_assets/console-icons/house.svg) **Домой** в секции ![image](../../_assets/console-icons/layout-tabs.svg) **Ваша мастерская** перейдите в раздел ![image](../../_assets/console-icons/archive.svg) **Репозитории**.
   1. Выберите созданный ранее репозиторий.
   1. На странице репозитория в разделе ![image](../../_assets/console-icons/code.svg) **Код** перейдите в секцию ![image](../../_assets/console-icons/arrows-3-rotate-right.svg) **CI/CD**.
@@ -323,12 +323,12 @@
 
 ## Полезные ссылки {#see-also}
 
-* [Настроить CI/CD между SourceCraft и Yandex Cloud Functions](ci-cd-sourcecraft-functions.md)
+* [Настроить CI/CD между Sourcecraft и Yandex Cloud Functions](ci-cd-sourcecraft-functions.md)
 * [Сервисные подключения](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/service-connections)
-* [Настроить в SourceCraft сервисное подключение к Yandex Cloud](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/service-connections)
-* [Интеграция с GitHub Actions в SourceCraft](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/gh-actions)
-* [Использовать GitHub Actions в CI/CD SourceCraft](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/gh-actions)
-* [Пайплайны GitLab в CI/CD SourceCraft](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/gl-pipelines)
-* [Использовать пайплайн GitLab в CI/CD SourceCraft](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/gl-pipelines)
-* [Репозиторий serverless-functions в SourceCraft](https://sourcecraft.dev/yandex-cloud-examples/serverless-functions)
-* [Репозиторий yc-ci-cd-serverless в SourceCraft](https://sourcecraft.dev/sourcecraft/yc-ci-cd-serverless)
+* [Настроить в Sourcecraft сервисное подключение к Yandex Cloud](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/service-connections)
+* [Интеграция с GitHub Actions в Sourcecraft](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/gh-actions)
+* [Использовать GitHub Actions в CI/CD Sourcecraft](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/gh-actions)
+* [Пайплайны GitLab в CI/CD Sourcecraft](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/gl-pipelines)
+* [Использовать пайплайн GitLab в CI/CD Sourcecraft](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/gl-pipelines)
+* [Репозиторий serverless-functions в Sourcecraft](https://sourcecraft.dev/yandex-cloud-examples/serverless-functions)
+* [Репозиторий yc-ci-cd-serverless в Sourcecraft](https://sourcecraft.dev/sourcecraft/yc-ci-cd-serverless)

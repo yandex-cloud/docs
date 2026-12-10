@@ -1,16 +1,16 @@
-[Документация Yandex Cloud](../../index.md) > [Yandex API Gateway](../index.md) > [Практические руководства](index.md) > Бэкенд на Serverless > Веб-приложение на SourceCraft Sites и Cloud Functions
+[Документация Yandex Cloud](../../index.md) > [Yandex API Gateway](../index.md) > [Практические руководства](index.md) > Бэкенд на Serverless > Веб-приложение на Sourcecraft Sites и Cloud Functions
 
-# Веб-приложение на SourceCraft Sites и Yandex Cloud Functions
+# Веб-приложение на Sourcecraft Sites и Yandex Cloud Functions
 
-В этом практическом руководстве вы развернете веб-приложение из [репозитория](https://sourcecraft.dev/examples/sourcecraft-sites-web-app) с помощью [CI/CD](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/ci-cd) SourceCraft. Приложение состоит из следующих компонентов:
+В этом практическом руководстве вы развернете веб-приложение из [репозитория](https://sourcecraft.dev/examples/sourcecraft-sites-web-app) с помощью [CI/CD](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/ci-cd) Sourcecraft. Приложение состоит из следующих компонентов:
 
-* Фронтенд — статический сайт на [SourceCraft Sites](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/sites) с полем для ввода имени и кнопкой **Hello**.
+* Фронтенд — статический сайт на [Sourcecraft Sites](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/sites) с полем для ввода имени и кнопкой **Hello**.
 * Бэкенд — [функция](../../functions/concepts/function.md) Yandex Cloud Functions на Python, которая возвращает приветствие `Hello, <имя>!`.
 * [шлюз](../concepts/index.md) Yandex API Gateway, который принимает запросы от фронтенда и [вызывает функцию](../concepts/extensions/cloud-functions.md).
 
-Код приложения и конфигурация CI/CD хранятся в [репозитории](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/#repos) SourceCraft. Ресурсы Yandex Cloud создаются через [сервисное подключение](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/service-connections).
+Код приложения и конфигурация CI/CD хранятся в [репозитории](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/#repos) Sourcecraft. Ресурсы Yandex Cloud создаются через [сервисное подключение](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/service-connections).
 
-Этот сценарий подходит для прототипов и небольших проектов: вам не нужно управлять серверами, а SourceCraft Sites предоставляет бесплатный хостинг с доступом по HTTPS без загрузки собственного TLS-сертификата.
+Этот сценарий подходит для прототипов и небольших проектов: вам не нужно управлять серверами, а Sourcecraft Sites предоставляет бесплатный хостинг с доступом по HTTPS без загрузки собственного TLS-сертификата.
 
 Чтобы создать веб-приложение:
 
@@ -29,14 +29,14 @@
 1. Войдите в [консоль управления](https://console.yandex.cloud) Yandex Cloud или зарегистрируйтесь.
 1. Убедитесь, что у вас есть [платежный аккаунт](../../billing/concepts/billing-account.md) в статусе `ACTIVE` или `TRIAL_ACTIVE`. Если платежного аккаунта нет, [создайте его](../../billing/quickstart/index.md) и [привяжите к нему облако](../../billing/operations/pin-cloud.md).
 1. Выберите или [создайте каталог](../../resource-manager/operations/folder/create.md), в котором будут размещены функция и API-шлюз.
-1. Аутентифицируйтесь в SourceCraft на [главной странице](https://sourcecraft.dev) сервиса или [зарегистрируйтесь](https://sourcecraft.dev/portal/docs/ru/sourcecraft/security/registration).
-1. Выберите или [создайте публичную организацию](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/org-create) в SourceCraft.
+1. Аутентифицируйтесь в Sourcecraft на [главной странице](https://sourcecraft.dev) сервиса или [зарегистрируйтесь](https://sourcecraft.dev/portal/docs/ru/sourcecraft/security/registration).
+1. Выберите или [создайте публичную организацию](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/org-create) в Sourcecraft.
 
     Для создания сервисного подключения на уровне организации нужна роль [Администратор организации](https://sourcecraft.dev/portal/docs/ru/sourcecraft/security/#organization-manager-admin) (`organization-manager.admin`) или [Владелец организации](https://sourcecraft.dev/portal/docs/ru/sourcecraft/security/#organization-manager-organizations-owner) (`organization-manager.organizations.owner`).
 
 {% note warning %}
 
-Публикация сайта возможна только из публичного репозитория в публичной организации SourceCraft. Файлы репозитория будут доступны всем пользователям интернета. Не сохраняйте в них токены, ключи доступа и другие секреты. Сервисное подключение позволяет обращаться к Yandex Cloud без хранения долгоживущих ключей в коде.
+Публикация сайта возможна только из публичного репозитория в публичной организации Sourcecraft. Файлы репозитория будут доступны всем пользователям интернета. Не сохраняйте в них токены, ключи доступа и другие секреты. Сервисное подключение позволяет обращаться к Yandex Cloud без хранения долгоживущих ключей в коде.
 
 {% endnote %}
 
@@ -51,7 +51,7 @@
 
 Для Cloud Functions и API Gateway доступен [нетарифицируемый объем услуг](../../billing/concepts/serverless-free-tier.md). Использование сверх этого объема оплачивается по тарифам сервисов.
 
-Хостинг сайта на SourceCraft Sites бесплатный. Условия использования CI/CD приведены в [правилах тарификации SourceCraft](https://sourcecraft.dev/portal/docs/ru/sourcecraft/pricing#tariff-differences).
+Хостинг сайта на Sourcecraft Sites бесплатный. Условия использования CI/CD приведены в [правилах тарификации Sourcecraft](https://sourcecraft.dev/portal/docs/ru/sourcecraft/pricing#tariff-differences).
 
 {% endnote %}
 
@@ -73,7 +73,7 @@
 
 ## Создайте ответвление репозитория {#create-repository}
 
-[Ответвление](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/#forks) (fork) позволяет скопировать пример в свою организацию вместе с настройками CI/CD и SourceCraft Sites.
+[Ответвление](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/#forks) (fork) позволяет скопировать пример в свою организацию вместе с настройками CI/CD и Sourcecraft Sites.
 
 1. Откройте [репозиторий примера](https://sourcecraft.dev/examples/sourcecraft-sites-web-app).
 1. В правом верхнем углу нажмите ![image](../../_assets/console-icons/code-fork.svg) **Ответвить**.
@@ -90,7 +90,7 @@
 
 {% note info %}
 
-Клонирование примера на локальный компьютер не создает репозиторий в вашей организации. Для выполнения руководства используйте созданное ответвление в SourceCraft.
+Клонирование примера на локальный компьютер не создает репозиторий в вашей организации. Для выполнения руководства используйте созданное ответвление в Sourcecraft.
 
 {% endnote %}
 
@@ -98,7 +98,7 @@
 
 Создайте подключение на уровне организации. Имя `default-service-connection` должно совпадать с указанным в `.sourcecraft/ci.yaml`.
 
-1. В SourceCraft откройте организацию, в которой вы создали ответвление репозитория.
+1. В Sourcecraft откройте организацию, в которой вы создали ответвление репозитория.
 1. В разделе ![image](../../_assets/console-icons/gear.svg) **Настройки** перейдите в секцию ![image](../../_assets/console-icons/cloud-nut-hex.svg) **Сервисные подключения**.
 1. В правом верхнем углу нажмите ![image](../../_assets/console-icons/plus.svg) **Новое сервисное подключение**.
 1. В блоке **Базовая информация** укажите название `default-service-connection`.
@@ -117,7 +117,7 @@
 
 ## Подготовьте конфигурацию и код приложения {#configure}
 
-Чтобы отредактировать файл в интерфейсе SourceCraft, откройте его и нажмите ![image](../../_assets/console-icons/pencil.svg) **Редактировать**. После редактирования каждого файла нажмите **Сохранить изменения** и выполните коммит в ветку `master`.
+Чтобы отредактировать файл в интерфейсе Sourcecraft, откройте его и нажмите ![image](../../_assets/console-icons/pencil.svg) **Редактировать**. После редактирования каждого файла нажмите **Сохранить изменения** и выполните коммит в ветку `master`.
 
 1. Откройте файл `.sourcecraft/ci.yaml`.
 1. Убедитесь, что в блоке `tokens:SERVICE_CONNECTION_WITH_TOKEN:service_connection` указано название сервисного подключения, созданного ранее.
@@ -169,6 +169,6 @@ site:
 
 #### Полезные ссылки {#see-also}
 
-* [Хостинг статического сайта с помощью SourceCraft Sites](https://sourcecraft.dev/portal/docs/ru/sourcecraft/tutorials/sites)
+* [Хостинг статического сайта с помощью Sourcecraft Sites](https://sourcecraft.dev/portal/docs/ru/sourcecraft/tutorials/sites)
 * [Настройка CI/CD с Cloud Functions](../../tutorials/serverless/ci-cd-sourcecraft-functions.md)
 * [Подключение к базе данных Managed Service for YDB из функции Cloud Functions на Python](../../tutorials/serverless/connect-from-cf.md)

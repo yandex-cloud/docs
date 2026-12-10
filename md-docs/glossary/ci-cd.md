@@ -90,7 +90,7 @@ CI/CD можно смело рекомендовать любой команде
 
 Yandex Cloud предоставляет следующие инструменты для построения CI/CD-пайплайнов любой сложности:
 
-* [SourceCraft](https://sourcecraft.dev) — платформа для совместной разработки со встроенными инструментами CI/CD, управлением репозиториями, код-ревью и сканерами безопасности. Подробнее в [документации](https://sourcecraft.dev/portal/docs/ru).
+* [Sourcecraft](https://sourcecraft.dev) — платформа для совместной разработки со встроенными инструментами CI/CD, управлением репозиториями, код-ревью и сканерами безопасности. Подробнее в [документации](https://sourcecraft.dev/portal/docs/ru).
 * [Yandex Managed Service for GitLab](https://yandex.cloud/ru/services/managed-gitlab/) — управляемый сервис на базе GitLab, позволяющий настроить полный CI/CD-пайплайн. Подробнее в [документации](../managed-gitlab/index.md).
 * Хранилища артефактов сборки:
 
@@ -109,7 +109,7 @@ Yandex Cloud предоставляет следующие инструмент�
     * [Kubernetes® Security Posture Management (KSPM)](../security-deck/concepts/kspm.md) — контроль безопасности конфигурации кластеров Kubernetes.
     * [Управление уязвимостями](../security-deck/concepts/vulnerability-management.md) — обнаружение уязвимостей в облачной инфраструктуре.
   * Сканирование образов в [Yandex Container Registry](../container-registry/concepts/vulnerability-scanner.md) — автоматическая проверка Docker-образов на уязвимости при загрузке или по расписанию.
-  * Встроенные [сканеры безопасности](https://sourcecraft.dev/portal/docs/ru/sourcecraft/security/security-overview) в SourceCraft: сканирование секретов, анализ зависимостей, статический анализ кода, анализ уязвимостей с помощью ИИ и история сканирований.
+  * Встроенные [сканеры безопасности](https://sourcecraft.dev/portal/docs/ru/sourcecraft/security/security-overview) в Sourcecraft: сканирование секретов, анализ зависимостей, статический анализ кода, анализ уязвимостей с помощью ИИ и история сканирований.
 
 #### Полезные материалы {#see-also}
 

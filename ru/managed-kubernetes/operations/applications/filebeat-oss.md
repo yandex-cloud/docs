@@ -27,7 +27,7 @@ alternate:
 1. Включите режим совместимости для поддержки клиента Filebeat OSS в {{ OS }}. Для этого выполните запрос:
 
    ```bash
-   wget "{{ crt-web-path }}" && \
+   wget -O CA.pem "{{ crt-web-path }}" && \
    curl \
    --user <имя_пользователя>:<пароль> --cacert CA.pem \
    --request PUT https://<имя_хоста_с_ролью_DATA>:{{ port-mos }}/_cluster/settings \

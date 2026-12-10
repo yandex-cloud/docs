@@ -142,7 +142,7 @@
 
  - [Удалить домен](operations/user-pools/delete-domain.md)
 
-### Управление приложениями (SSO)
+### Управление приложениями
 
 #### SAML-приложения
 
@@ -169,6 +169,18 @@
  - [Получить информацию о приложении](operations/applications/oidc-get.md)
 
  - [Деактивировать и удалить приложение](operations/applications/oidc-deactivate-remove.md)
+
+#### Приложения-ссылки
+
+ - [Создать приложение](operations/applications/linked-create.md)
+
+ - [Изменить приложение](operations/applications/linked-update.md)
+
+ - [Настроить доступ к приложению](operations/applications/linked-set-access-bindings.md)
+
+ - [Получить информацию о приложении](operations/applications/linked-get.md)
+
+ - [Деактивировать и удалить приложение](operations/applications/linked-deactivate-remove.md)
 
 ### Аутентификация
 
@@ -400,13 +412,15 @@
 
  - [Домены](concepts/domains.md)
 
-### Приложения (SSO)
+### Приложения
 
  - [Обзор](concepts/applications/index.md)
 
  - [SAML-приложения](concepts/applications/saml.md)
 
  - [OIDC-приложения](concepts/applications/oidc.md)
+
+ - [Приложения-ссылки](concepts/applications/linked.md)
 
 ### Безопасность учетных записей пользователей
 

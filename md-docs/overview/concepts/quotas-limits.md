@@ -322,7 +322,7 @@
 || Количество [сообществ DataSphere](../../datasphere/concepts/community.md), привязанных к одному платежному аккаунту | 100 ||
 || Количество [экземпляров SpeechSense](https://aistudio.yandex.ru/docs/ru/speechsense/quickstart), привязанных к одному платежному аккаунту | 100 ||
 || Количество [экземпляров Трекер](https://yandex.ru/support/tracker/ru/), привязанных к одному платежному аккаунту | 5 ||
-|| Количество [экземпляров SourceCraft](https://sourcecraft.dev/portal/docs/ru), привязанных к одному платежному аккаунту | 5 ||
+|| Количество [экземпляров Sourcecraft](https://sourcecraft.dev/portal/docs/ru), привязанных к одному платежному аккаунту | 5 ||
 || Количество [экземпляров Яндекс 360](https://360.yandex.ru/business/help/), привязанных к одному платежному аккаунту | 5 ||
 || Количество экземпляров [Алиса Про](https://yandex.ru/support/yandex-360/business/alice-pro/ru/?utm_source=b2bsupport), привязанных к одному платежному аккаунту | 5 ||
 |#
@@ -2531,11 +2531,11 @@ gt4.1 ^1^ | 0
 Увеличить лимиты можно через службу поддержки.
 
 
-### SourceCraft {#scr}
+### Sourcecraft {#scr}
 
 ### Квоты {#quotas}
 
-Квоты SourceCraft устанавливаются в зависимости от используемой подписки. Подробнее в разделе [Правила тарификации для SourceCraft](https://sourcecraft.dev/portal/docs/ru/sourcecraft/pricing#tariff-differences).
+Квоты Sourcecraft устанавливаются в зависимости от используемой подписки. Подробнее в разделе [Правила тарификации для Sourcecraft](https://sourcecraft.dev/portal/docs/ru/sourcecraft/pricing#tariff-differences).
 
 На платной подписке можно самостоятельно [увеличить квоту нейрокредитов](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/increase-neurocredit-quota), а также [квоты на время работы CI-процессов и объем хранилищ приватных репозиториев](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/increase-resource-quotas). Фактическое потребление сверх объема, включенного в подписку, [оплачивается отдельно](https://sourcecraft.dev/portal/docs/ru/sourcecraft/pricing#payg).
 
@@ -2570,27 +2570,27 @@ gt4.1 ^1^ | 0
 Количество заданий в [рабочем процессе](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/ci-cd#workflows) | 10
 Количество рабочих процессов в запуске CI | 3
 
-#### SourceCraft Spaces {#spaces-limits}
+#### Sourcecraft Spaces {#spaces-limits}
 
 Вид ограничения | Значение
 --- | ---
 Количество рабочих пространств в организации на пользователя, включая остановленные | 3
 
 
-### SourceCraft Code Assistant {#ca}
+### Sourcecraft Code Assistant {#ca}
 
 #### Квоты {#ca-quotas}
 
-Квоты SourceCraft Code Assistant устанавливаются в зависимости от используемого тарифного плана. Подробнее на странице [Тарифные планы Code Assistant](https://sourcecraft.dev/portal/docs/ru/sourcecraft/pricing).
+Квоты Sourcecraft Code Assistant устанавливаются в зависимости от используемого тарифного плана. Подробнее на странице [Тарифные планы Code Assistant](https://sourcecraft.dev/portal/docs/ru/sourcecraft/pricing).
 
 
 ### VibeCraft {#vc}
 
 #### Квоты {#vc-quotas}
 
-VibeCraft основывается на компонентах SourceCraft и Yandex Cloud, в которых установлены определенные ограничения:
-* [Квоты в SourceCraft Code Assistant](https://sourcecraft.dev/portal/docs/ru/code-assistant/concepts/limits)
-* [Квоты и лимиты в SourceCraft](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/limits)
+VibeCraft основывается на компонентах Sourcecraft и Yandex Cloud, в которых установлены определенные ограничения:
+* [Квоты в Sourcecraft Code Assistant](https://sourcecraft.dev/portal/docs/ru/code-assistant/concepts/limits)
+* [Квоты и лимиты в Sourcecraft](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/limits)
 * [Квоты и лимиты Yandex Container Registry](../../container-registry/concepts/limits.md)
 * [Квоты и лимиты Yandex Serverless Containers](../../serverless-containers/concepts/limits.md)
 * [Квоты и лимиты Yandex Lockbox](../../lockbox/concepts/limits.md)
@@ -2607,9 +2607,9 @@ VibeCraft основывается на компонентах SourceCraft и Ya
 
 {% note tip %}
 
-Помимо лимитов учитывайте квоты SourceCraft и Yandex Cloud.
+Помимо лимитов учитывайте квоты Sourcecraft и Yandex Cloud.
 
-На платной подписке SourceCraft можно самостоятельно [увеличить квоту нейрокредитов](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/increase-neurocredit-quota) или [квоты на время работы CI-процессов и хранилища приватных репозиториев](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/increase-resource-quotas). Фактическое потребление сверх объема, включенного в подписку, [оплачивается отдельно](https://sourcecraft.dev/portal/docs/ru/sourcecraft/pricing#payg).
+На платной подписке Sourcecraft можно самостоятельно [увеличить квоту нейрокредитов](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/increase-neurocredit-quota) или [квоты на время работы CI-процессов и хранилища приватных репозиториев](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/increase-resource-quotas). Фактическое потребление сверх объема, включенного в подписку, [оплачивается отдельно](https://sourcecraft.dev/portal/docs/ru/sourcecraft/pricing#payg).
 
 Для увеличения квот публичных репозиториев образовательных и опенсорс-проектов обратитесь в [техническую поддержку](https://center.yandex.cloud/support?createTicket=true).
 

@@ -74,8 +74,8 @@ blocks:
 
 * <code><b><small>Preview</small></b></code> [GOST Gateway](../gost-gateway/pricing.md)
 * [Monium](../monium/pricing.md)
-* [SourceCraft](https://sourcecraft.dev/portal/docs/ru/sourcecraft/pricing)
-* [SourceCraft Code Assistant](https://sourcecraft.dev/portal/docs/ru/sourcecraft/pricing)
+* [Sourcecraft](https://sourcecraft.dev/portal/docs/ru/sourcecraft/pricing)
+* [Sourcecraft Code Assistant](https://sourcecraft.dev/portal/docs/ru/sourcecraft/pricing)
 * [VibeCraft](https://sourcecraft.dev/portal/docs/ru/vibecraft/pricing)
 * [Yandex AI Studio](https://aistudio.yandex.ru/docs/ru/ai-studio/pricing)
     

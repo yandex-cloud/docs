@@ -26,7 +26,7 @@
 | Azure Data Lake | [Yandex Managed Service for YTsaurus](../../managed-ytsaurus/index.md) |
 | Azure DDoS Protection | [Yandex DDoS Protection](../../vpc/ddos-protection/index.md) |
 | Azure Dedicated Hosts | [Yandex BareMetal](../../baremetal/index.md) |
-| Azure DevOps (частично) | [SourceCraft](https://sourcecraft.dev/portal/docs/ru) |
+| Azure DevOps (частично) | [Sourcecraft](https://sourcecraft.dev/portal/docs/ru) |
 | Azure DNS | [Yandex Cloud DNS](../../dns/index.md) |
 | Azure Event Hubs | [Yandex Data Streams](../../data-streams/index.md) |
 | Azure Front Door (WAF) | [Yandex Smart Web Security](../../smartwebsecurity/index.md) |
@@ -56,7 +56,7 @@
 | Communication Services | [Yandex Cloud Notification Service](../../notifications/index.md) |
 | Container Registry | [Yandex Container Registry](../../container-registry/index.md) |
 | ExpressRoute | [Yandex Cloud Interconnect](../../interconnect/index.md) |
-| GitHub Copilot (сторонний сервис) | [SourceCraft Code Assistant](https://sourcecraft.dev/portal/docs/ru/code-assistant/) |
+| GitHub Copilot (сторонний сервис) | [Sourcecraft Code Assistant](https://sourcecraft.dev/portal/docs/ru/code-assistant/) |
 | HDInsight | [Yandex Data Processing](../../data-proc/index.md) |
 | HDInsight | [Yandex Managed Service for ClickHouse®](../../managed-clickhouse/index.md) |
 | HDInsight | [Yandex Managed Service for Apache Kafka®](../../managed-kafka/index.md) |

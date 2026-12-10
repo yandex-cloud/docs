@@ -241,22 +241,22 @@ alternate:
 
                Если вы указали `authorizationType` — `BASIC` или `BEARER`:
 
-                   1. [Создайте](../../../lockbox/operations/secret-create.md) секрет {{ lockbox-full-name }}. В параметре `key` укажите `value`, в качестве значения ключа укажите:
+               1. [Создайте](../../../lockbox/operations/secret-create.md) секрет {{ lockbox-full-name }}. В параметре `key` укажите `value`, в качестве значения ключа укажите:
 
-                       * пароль, если `authorizationType` — `BASIC`.
-                       * Bearer-токен, если `authorizationType` — `BEARER`.
+                  * пароль, если `authorizationType` — `BASIC`.
+                  * Bearer-токен, если `authorizationType` — `BEARER`.
 
-                   1. Предоставьте [сервисному агенту](../../../iam/concepts/service-control.md#service-agent) сервиса {{ cloud-registry-name }} доступ к содержимому секрета, назначив ему на этот секрет [роль](../../../lockbox/security/index.md#lockbox-payloadViewer) `lockbox.payloadViewer`.
+               1. Предоставьте [сервисному агенту](../../../iam/concepts/service-control.md#service-agent) сервиса {{ cloud-registry-name }} доступ к содержимому секрета, назначив ему на этот секрет [роль](../../../lockbox/security/index.md#lockbox-payloadViewer) `lockbox.payloadViewer`.
 
-                       В настоящее время такой доступ можно выдать только с помощью команды [{{ yandex-cloud }} CLI](../../../cli/quickstart.md), указав в ней идентификатор секрета {{ lockbox-full-name }}, содержащего пароль или Bearer-токен, и [идентификатор облака](../../../organization/operations/organization-get-id.md), в котором вы создаете реестр:
+                  В настоящее время такой доступ можно выдать только с помощью команды [{{ yandex-cloud }} CLI](../../../cli/quickstart.md), указав в ней идентификатор секрета {{ lockbox-full-name }}, содержащего пароль или Bearer-токен, и [идентификатор облака](../../../organization/operations/organization-get-id.md), в котором вы создаете реестр:
 
-                       ```bash
-                       yc lockbox secret add-access-binding \
-                         --id <идентификатор_секрета> \
-                         --role lockbox.payloadViewer \
-                         --agent cloud-registry:data-plane \
-                         --cloud-id <идентификатор_облака>
-                       ```
+                  ```bash
+                  yc lockbox secret add-access-binding \
+                    --id <идентификатор_секрета> \
+                    --role lockbox.payloadViewer \
+                    --agent cloud-registry:data-plane \
+                    --cloud-id <идентификатор_облака>
+                  ```
 
            * `authorizationSecretId` — идентификатор секрета пользователя, в котором хранится пароль или Bearer-токен. Требуется, если `authorizationType` — `BASIC` или `BEARER`.
            * `authorizationUsername` — имя пользователя. Требуется, если `authorizationType` — `BASIC`.

@@ -12,4 +12,4 @@ alternate:
 {% include [telegram-bot-serverless](../../../_tutorials/serverless/telegram-bot-serverless.md) %}
 
 * [Management console](console.md): Create your URL shortener step by step in the {{ yandex-cloud }} management console.
-* [{{ TF }}](terraform.md): Streamline creating and managing your resources with the _infrastructure as code_ (IaC) approach. Download a {{ TF }} configuration example from the SourceCraft repository and then deploy your infrastructure using the [{{ yandex-cloud }} {{ TF }} provider]({{ tf-docs-link }}).
+* [{{ TF }}](terraform.md): Streamline creating and managing your resources with the _infrastructure as code_ (IaC) approach. Download a {{ TF }} configuration example from the Sourcecraft repository and then deploy your infrastructure using the [{{ yandex-cloud }} {{ TF }} provider]({{ tf-docs-link }}).

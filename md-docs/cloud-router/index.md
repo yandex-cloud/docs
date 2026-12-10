@@ -190,6 +190,16 @@ Yandex Cloud Router — сервис для управления сетевым�
 
  - [upsert-prefixes](cli-ref/v1/routing-instance/upsert-prefixes.md)
 
+#### zonal-shift
+
+ - [Overview](cli-ref/v1/zonal-shift/index.md)
+
+ - [disable-routing-instances](cli-ref/v1/zonal-shift/disable-routing-instances.md)
+
+ - [enable-routing-instances](cli-ref/v1/zonal-shift/enable-routing-instances.md)
+
+ - [list-disabled-routing-instances](cli-ref/v1/zonal-shift/list-disabled-routing-instances.md)
+
 ### v2
 
  - [Overview](cli-ref/v2/index.md)
@@ -271,6 +281,16 @@ Yandex Cloud Router — сервис для управления сетевым�
  - [update-prefix-mask](cli-ref/routing-instance/update-prefix-mask.md)
 
  - [upsert-prefixes](cli-ref/routing-instance/upsert-prefixes.md)
+
+### zonal-shift
+
+ - [Overview](cli-ref/zonal-shift/index.md)
+
+ - [disable-routing-instances](cli-ref/zonal-shift/disable-routing-instances.md)
+
+ - [enable-routing-instances](cli-ref/zonal-shift/enable-routing-instances.md)
+
+ - [list-disabled-routing-instances](cli-ref/zonal-shift/list-disabled-routing-instances.md)
 
 ## Справочник API
 

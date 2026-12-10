@@ -104,6 +104,14 @@ alternate:
 * [{#T}](./applications/oidc-get.md)
 * [{#T}](./applications/oidc-deactivate-remove.md)
 
+## Управление приложениями-ссылками {#manage-linked-applications}
+
+* [{#T}](./applications/linked-create.md)
+* [{#T}](./applications/linked-update.md)
+* [{#T}](./applications/linked-set-access-bindings.md)
+* [{#T}](./applications/linked-get.md)
+* [{#T}](./applications/linked-deactivate-remove.md)
+
 ## Авторизация и аутентификация {#auths}
 
 * [{#T}](./add-ssh.md)

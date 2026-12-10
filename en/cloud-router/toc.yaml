@@ -188,6 +188,16 @@ items:
                 href: cli-ref/v1/routing-instance/update-prefix-mask.md
               - name: upsert-prefixes
                 href: cli-ref/v1/routing-instance/upsert-prefixes.md
+          - name: zonal-shift
+            items:
+              - name: Overview
+                href: cli-ref/v1/zonal-shift/index.md
+              - name: disable-routing-instances
+                href: cli-ref/v1/zonal-shift/disable-routing-instances.md
+              - name: enable-routing-instances
+                href: cli-ref/v1/zonal-shift/enable-routing-instances.md
+              - name: list-disabled-routing-instances
+                href: cli-ref/v1/zonal-shift/list-disabled-routing-instances.md
       - name: v2
         items:
           - name: Overview
@@ -270,6 +280,16 @@ items:
             href: cli-ref/routing-instance/update-prefix-mask.md
           - name: upsert-prefixes
             href: cli-ref/routing-instance/upsert-prefixes.md
+      - name: zonal-shift
+        items:
+          - name: Overview
+            href: cli-ref/zonal-shift/index.md
+          - name: disable-routing-instances
+            href: cli-ref/zonal-shift/disable-routing-instances.md
+          - name: enable-routing-instances
+            href: cli-ref/zonal-shift/enable-routing-instances.md
+          - name: list-disabled-routing-instances
+            href: cli-ref/zonal-shift/list-disabled-routing-instances.md
   - name: API reference
     items:
       - name: gRPC

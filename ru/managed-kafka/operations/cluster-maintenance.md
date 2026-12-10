@@ -264,7 +264,7 @@ alternate:
     Чтобы перенести обслуживание на другую дату и время:
 
     1. В [консоли управления]({{ link-console-main }}) выберите каталог.
-    1. [Перейдите]({{ link-console-main }}/link/) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_kafka }}**.
+    1. [Перейдите]({{ link-console-main }}/link/managed-kafka) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_kafka }}**.
     1. Нажмите на имя нужного кластера и выберите вкладку **{{ ui-key.yacloud.mdb.maintenance.title_maintenance }}**.
     1. Нажмите на значок ![image](../../_assets/console-icons/ellipsis.svg) в строке обслуживания со статусом **{{ ui-key.yacloud.mdb.maintenance.label_task-status-planned }}**.
     1. В выпадающем меню выберите ![image](../../_assets/console-icons/arrow-uturn-cw-right.svg) **{{ ui-key.yacloud.mdb.maintenance.action_change-task-time }}**.

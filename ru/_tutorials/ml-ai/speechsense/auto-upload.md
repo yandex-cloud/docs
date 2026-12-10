@@ -90,7 +90,7 @@
 
       Результат:
 
-      ```
+      ```yaml
       id: nfersamh4sjq********
       folder_id: b1gc1t4cb638********
       created_at: "2023-09-21T10:36:29.726397755Z"

@@ -31,9 +31,6 @@ Optional description of the routing instance. ||
 || `--folder-id` | `string`
 
 ID of the folder to create the routing instance in. ||
-|| `--region-id` | `string`
-
-ID of the region to create the routing instance in. If omitted or empty, the service's default region is used. ||
 || `--labels` | `map<string><string>`
 
 Resource labels as 'key:value' pairs. ||

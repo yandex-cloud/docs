@@ -42,7 +42,7 @@
 * [Доставка USB-устройств на виртуальную машину или сервер BareMetal](usb-over-ip.md)
 * [Развертывание Nextcloud в Yandex Cloud](integrate-nextcloud/index.md)
 * [Запуск Docker-образа на виртуальной машине с помощью Yandex Cloud Registry](docker-cloud-registry.md)
-* [Развертывание пользовательского (self-hosted) воркера SourceCraft на виртуальной машине Yandex Compute Cloud](self-hosted-worker-sourcecraft.md)
+* [Развертывание пользовательского (self-hosted) воркера Sourcecraft на виртуальной машине Yandex Compute Cloud](self-hosted-worker-sourcecraft.md)
 
 ## Container Optimized Image {#coi}
 

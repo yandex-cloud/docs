@@ -25,7 +25,7 @@ keywords:
   - Yandex Cloud docs MCP Cursor
   - Yandex Cloud documentation MCP Claude Code
   - Yandex Cloud MCP OpenAI Codex
-  - MCP server for Yandex Cloud SourceCraft Code Assistant
+  - MCP server for Yandex Cloud Sourcecraft Code Assistant
   - Zoo Code Yandex Cloud MCP
   - documentation_generative_search
   - docs.mcp.cloud.yandex.net

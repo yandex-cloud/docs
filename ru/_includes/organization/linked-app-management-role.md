@@ -1,0 +1,1 @@
+Управлять приложениями-ссылками может пользователь, которому назначена [роль](../../organization/security/index.md#organization-manager-editor) `organization-manager.editor` или выше.

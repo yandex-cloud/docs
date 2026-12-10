@@ -71,7 +71,7 @@ yandex.cloud.audit.<имя_сервиса>.<имя_события>
 * [Yandex Cloud Notification Service](events.md#notifications)
 * [Yandex Resource Manager](events.md#resmgr)
 * [Yandex Search API](events.md#searchapi)
-* [SourceCraft](events.md#sourcecraft)
+* [Sourcecraft](events.md#sourcecraft)
 * [Yandex Security Deck](events.md#security-deck)
 * [Yandex SIEM](events.md#siem)
 * [Yandex Serverless Containers](events.md#serverless-containers)
@@ -650,7 +650,7 @@ yandex.cloud.audit.<имя_сервиса>.<имя_события>
 `UpdateRegistryAccessBindings` | Изменение прав доступа на реестр
 `UpdateRegistryFolderAccessBindings` | Изменение прав доступа к каталогу реестра
 
-## SourceCraft {#sourcecraft}
+## Sourcecraft {#sourcecraft}
 
 Имя сервиса — `sourcecraft`.
 
@@ -683,7 +683,7 @@ yandex.cloud.audit.<имя_сервиса>.<имя_события>
 `SetUserCUExtraLimit` | Установка [дополнительной квоты нейрокредитов](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/increase-neurocredit-quota) для участника организации
 `SetUserCUExtraLimitBulk` | Установка дополнительной квоты нейрокредитов для нескольких участников организации
 `SetUserTariff` | Назначение подписки участнику организации
-`UpdateAppsecSettings` | Изменение настроек [SourceCraft Security](https://sourcecraft.dev/portal/docs/ru/sourcecraft/security/security-overview)
+`UpdateAppsecSettings` | Изменение настроек [Sourcecraft Security](https://sourcecraft.dev/portal/docs/ru/sourcecraft/security/security-overview)
 `UpdateOrganization` | Изменение организации
 `UpdatePersonalAccessToken` | Изменение персонального токена (PAT)
 `UpdateProject` | Изменение проекта

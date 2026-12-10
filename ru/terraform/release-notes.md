@@ -8,6 +8,13 @@ alternate:
     title: Markdown version
 ---
 
+## 0.263.0 (December 10, 2026)
+
+##### WARNING:
+* dataproc: The `log_group_id` argument in `yandex_dataproc_cluster` is deprecated and no longer affects log delivery. Existing configurations can still use it. On supported images, Data Proc sends logs to Monium in the cluster folder by default. Use `dataproc:logging_min_level` or `dataproc:disable_logging` in the Hadoop properties to change delivery.
+
+
+
 ## 0.262.0 (December 9, 2026)
 
 ##### ENHANCEMENTS:
@@ -1463,9 +1470,8 @@ alternate:
 ##### ENHANCEMENTS:
 * CDN: resource.disable_cache is deprecated. You can safely delete it
 * CDN: cdn_resource.cache_http_headers marked deprecated
-
-## 0.168.0 (October 23, 2025)
-
+##### :
+* mongodb: fix empty diff when permission block change empty to null## 0.168.0 (October 23, 2025)
 ##### FEATURES:
 * CDN: shielding feature for cdn_resource
 ##### BUG FIXES:
@@ -3478,7 +3484,7 @@ See `storage_bucket` documentation for important information.
 ## 0.41.1 (June 24, 2020)
 
 ##### BUG FIXES:
-* vpc: fix panic on empty subnet dhcp options on `yandex_vpc_subnet` resource ([#82](https://github.com/yandex-cloud/terraform-provider-yandex/issues/82))
+* vpc: fix panic on empty subnet dhcp options on `yandex_vpc_subnet` resource ([#82](https://github.com/terraform-providers/terraform-provider-yandex/issues/82))
 
 ## 0.41.0 (June 23, 2020)
 ##### FEATURES:
@@ -3569,7 +3575,7 @@ See `storage_bucket` documentation for important information.
 * **New Resource:** `yandex_iot_core_device`
 
 ##### ENHANCEMENTS:
-* managed-kubernetes: support network policy provider for `yandex_kubernetes_cluster` ([#45](https://github.com/yandex-cloud/terraform-provider-yandex/issues/45))
+* managed-kubernetes: support network policy provider for `yandex_kubernetes_cluster` ([#45](https://github.com/terraform-providers/terraform-provider-yandex/issues/45))
 * managed-kubernetes: add `node_labels`, `node_taints` and `allowed_unsafe_sysctls` fields for `yandex_kubernetes_node_group`
 
 ##### BUG FIXES:
@@ -3626,7 +3632,7 @@ See `storage_bucket` documentation for important information.
 * lb: `yandex_lb_network_load_balancer` now supports UDP for `protocol` attribute.
 
 ##### BUG FIXES:
-* provider: fix `message type "google.protobuf.Empty" isn't linked in` ([#35](https://github.com/yandex-cloud/terraform-provider-yandex/issues/35))
+* provider: fix `message type "google.protobuf.Empty" isn't linked in` ([#35](https://github.com/terraform-providers/terraform-provider-yandex/issues/35))
 
 ## 0.27.0 (December 20, 2019)
 ##### FEATURES:
@@ -3716,7 +3722,7 @@ See `storage_bucket` documentation for important information.
 * **New Resource:** `yandex_kubernetes_node_group`
 
 ## 0.14.0 (September 27, 2019)
-* provider: migrate to standalone Terraform SDK module ([#22](https://github.com/yandex-cloud/terraform-provider-yandex/issues/22))
+* provider: migrate to standalone Terraform SDK module ([#22](https://github.com/terraform-providers/terraform-provider-yandex/issues/22))
 * provider: support graceful shutdown
 * iam: use logic lock on cloud while create SA to prevent simultaneous IAM membership changes
 * container: resolve data source `yandex_container_registry` by name.
@@ -3773,7 +3779,7 @@ See `storage_bucket` documentation for important information.
 
 ##### ENHANCEMENTS:
 * compute: instance_group data source and resource support new fields in `load_balancer` section.
-* resourcemanager: support lookup `yandex_resourcemanager_folder` at specific cloud_id. ([#17](https://github.com/yandex-cloud/terraform-provider-yandex/issues/17))
+* resourcemanager: support lookup `yandex_resourcemanager_folder` at specific cloud_id. ([#17](https://github.com/terraform-providers/terraform-provider-yandex/issues/17))
 
 ## 0.9.1 (August 14, 2019)
 ##### ENHANCEMENTS:
@@ -3791,11 +3797,11 @@ See `storage_bucket` documentation for important information.
 * compute: update instance resource spec and platform type in one request.
 
 ##### BUG FIXES:
-* compute: change attribute `folder_id` from Required to Optional for `yandex_compute_instance_group` resource [[#14](https://github.com/yandex-cloud/terraform-provider-yandex/issues/14)].
+* compute: change attribute `folder_id` from Required to Optional for `yandex_compute_instance_group` resource [[#14](https://github.com/terraform-providers/terraform-provider-yandex/issues/14)].
 
 ## 0.8.1 (July 04, 2019)
 ##### BUG FIXES:
-* compute: fix `yandex_compute_instance_group` with `load_balancer_spec` defined [[#13](https://github.com/yandex-cloud/terraform-provider-yandex/issues/13)].
+* compute: fix `yandex_compute_instance_group` with `load_balancer_spec` defined [[#13](https://github.com/terraform-providers/terraform-provider-yandex/issues/13)].
 
 ## 0.8.0 (June 25, 2019)
 ##### FEATURES:
@@ -3809,7 +3815,7 @@ See `storage_bucket` documentation for important information.
 ## 0.6.0 (May 29, 2019)
 NOTES:
 * provider: This release includes a Terraform SDK upgrade with compatibility for Terraform v0.12.
-* provider: Switch dependency management to Go modules. ([#5](https://github.com/yandex-cloud/terraform-provider-yandex/issues/5))
+* provider: Switch dependency management to Go modules. ([#5](https://github.com/terraform-providers/terraform-provider-yandex/issues/5))
 
 ## 0.5.2 (April 24, 2019)
 ##### ENHANCEMENTS:
@@ -3844,7 +3850,7 @@ NOTES:
 
 ## 0.2.0 (March 26, 2019)
 ##### ENHANCEMENTS:
-* provider: authentication with service account key file. ([#3](https://github.com/yandex-cloud/terraform-provider-yandex/issues/3))
+* provider: authentication with service account key file. ([#3](https://github.com/terraform-providers/terraform-provider-yandex/issues/3))
 * vpc: increase subnet create/update/delete timeout.
 * vpc: resolve data source `network`, `subnet` by name.
 * compute: resolve data source `instance`, `disk`, `image`, `snapshot` objects by names.

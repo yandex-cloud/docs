@@ -9,6 +9,7 @@
 * [изменить класс и количество хостов-брокеров](#change-brokers);
 * [изменить класс хостов ZooKeeper](#change-zookeeper);
 * [изменить класс хостов KRaft](#change-kraft);
+* [изменить зону доступности отдельного хоста сервиса координации](host-migration.md#change-coordination-zones);
 * [изменить настройки групп безопасности и публичного доступа](#change-sg-set);
 * [изменить дополнительные настройки кластера](#change-additional-settings);
 * [изменить настройки Apache Kafka®](#change-kafka-settings);

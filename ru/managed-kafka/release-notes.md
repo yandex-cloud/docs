@@ -9,6 +9,12 @@ alternate:
 
 # История изменений в {{ mkf-full-name }}
 
+
+## Ноябрь 2026 {#november-2026}
+
+* Добавлена возможность [изменять зону доступности отдельного хоста {{ ZK }} или выделенного контроллера {{ kraft-short-name }}](operations/host-migration.md#change-coordination-zones) в существующем кластере.
+
+
 ## Октябрь 2026 {#october-2026}
 
 

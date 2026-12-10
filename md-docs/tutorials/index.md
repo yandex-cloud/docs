@@ -410,7 +410,7 @@
 
  - [Развертывание GitLab Runner на виртуальной машине Compute Cloud](dev/install-gitlab-runner.md)
 
- - [Развертывание воркера SourceCraft на виртуальной машине Compute Cloud](dev/self-hosted-worker-sourcecraft.md)
+ - [Развертывание воркера Sourcecraft на виртуальной машине Compute Cloud](dev/self-hosted-worker-sourcecraft.md)
 
  - [Миграция нагрузочного тестирования на k6](testing/loadtesting-migration-to-k6.md)
 
@@ -1438,7 +1438,7 @@
 
  - [Настройка Postfix для отправки через Yandex Cloud Postbox](serverless/postfix-integration.md)
 
- - [Веб-приложение на SourceCraft Sites и Cloud Functions](serverless/sourcecraft-sites-web-app.md)
+ - [Веб-приложение на Sourcecraft Sites и Cloud Functions](serverless/sourcecraft-sites-web-app.md)
 
 ### Боты на Serverless
 
@@ -1502,11 +1502,11 @@
 
  - [Запуск вычислений в DataSphere с помощью API](serverless/batch-code-execution.md)
 
- - [Настройка CI/CD между Cloud Functions и SourceCraft](serverless/ci-cd-sourcecraft-functions.md)
+ - [Настройка CI/CD между Cloud Functions и Sourcecraft](serverless/ci-cd-sourcecraft-functions.md)
 
  - [Настройка CI/CD между Cloud Functions и GitHub](serverless/ci-cd-github-functions.md)
 
- - [Настройка CI/CD в SourceCraft для развертывания приложения в Serverless Containers с помощью GitHub Actions](serverless/ci-cd-sourcecraft-github-actions.md)
+ - [Настройка CI/CD в Sourcecraft для развертывания приложения в Serverless Containers с помощью GitHub Actions](serverless/ci-cd-sourcecraft-github-actions.md)
 
  - [Автоматическая загрузка данных в Yandex SpeechSense с помощью Yandex Workflows](serverless/auto-upload.md)
 

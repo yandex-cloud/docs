@@ -68,7 +68,7 @@ output "service_account_id" {
 - `host_group_ids` (*Read-Only*) (Set Of String). A list of host group IDs to place VMs of the cluster on.
 - `id` (String). 
 - `labels` (*Read-Only*) (Map Of String). A set of key/value label pairs which assigned to resource.
-- `log_group_id` (*Read-Only*) (String). ID of the cloud logging group for cluster logs.
+- `log_group_id` (*Read-Only*) (String). Deprecated. This field has no effect on log delivery. The data source returns `null`.
 - `name` (String). The resource name.
 - `security_group_ids` (*Read-Only*) (Set Of String). The list of security groups applied to resource or their components.
 - `service_account_id` (*Read-Only*) (String). Service account to be used by the Yandex Data Processing agent to access resources of Yandex Cloud. Selected service account should have `mdb.dataproc.agent` role on the folder where the Yandex Data Processing cluster will be located.

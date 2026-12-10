@@ -23,7 +23,7 @@
 || Количество [сообществ DataSphere](../../datasphere/concepts/community.md), привязанных к одному платежному аккаунту | 100 ||
 || Количество [экземпляров SpeechSense](https://aistudio.yandex.ru/docs/ru/speechsense/quickstart), привязанных к одному платежному аккаунту | 100 ||
 || Количество [экземпляров Трекер](https://yandex.ru/support/tracker/ru/), привязанных к одному платежному аккаунту | 5 ||
-|| Количество [экземпляров SourceCraft](https://sourcecraft.dev/portal/docs/ru), привязанных к одному платежному аккаунту | 5 ||
+|| Количество [экземпляров Sourcecraft](https://sourcecraft.dev/portal/docs/ru), привязанных к одному платежному аккаунту | 5 ||
 || Количество [экземпляров Яндекс 360](https://360.yandex.ru/business/help/), привязанных к одному платежному аккаунту | 5 ||
 || Количество экземпляров [Алиса Про](https://yandex.ru/support/yandex-360/business/alice-pro/ru/?utm_source=b2bsupport), привязанных к одному платежному аккаунту | 5 ||
 |#

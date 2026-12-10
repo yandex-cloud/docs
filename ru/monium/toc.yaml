@@ -5,8 +5,6 @@ items:
     href: quickstart.md
   - name: Обзор
     href: overview.md
-  - name: Настроить часовой пояс
-    href: operations/set-time-zone.md
   - name: Поставка данных
     items:
       - name: Обзор
@@ -73,6 +71,8 @@ items:
             href: collector/project.md
           - name: Шард
             href: collector/shard.md
+          - name: Часовой пояс
+            href: operations/set-time-zone.md
   - name: Метрики
     items:
       - name: Начало работы с метриками приложений
