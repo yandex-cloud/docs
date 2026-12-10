@@ -45,6 +45,7 @@ alternate:
 * [{#T}](archive-from-vision-to-object-storage.md)
 * [{#T}](recognizer-bot.md)
 * [{#T}](batch-recognition-stt.md)
+* [{#T}](video-dubbing-speechkit.md)
 * [{#T}](vision-ocrrecognizer-storage.md)
 
 ## Речевая аналитика {#speech-analytics}
