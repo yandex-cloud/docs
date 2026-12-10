@@ -86,5 +86,6 @@ _Блокировка версии объекта_ (object lock) в [верси�
 
 ## Примеры использования {#examples}
 
+* [{#T}](../tutorials/storage-backup-object-lock.md)
 * [{#T}](../tutorials/backup-with-veeam.md)
 
