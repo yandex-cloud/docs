@@ -527,13 +527,13 @@
 - Проверка в консоли управления {#console}
 
   1. В [консоли управления]({{ link-console-main }}) перейдите в нужный каталог.
-  1. Перейдите на вкладку **Права доступа**.
-  1. Нажмите кнопку **Назначить роли**.
-  1. В окне **Настройка прав доступа** нажмите кнопку **Выбрать пользователя**.
+  1. Выберите вкладку ![persons-lock](../../../_assets/console-icons/persons-lock.svg) **{{ ui-key.yacloud.common.resource-acl.label_access-bindings }}**.
+  1. Нажмите кнопку ![lock-open](../../../_assets/console-icons/lock-open.svg) **{{ ui-key.yacloud.common.resource-acl.button_configure-access }}**.
+  1. В открывшемся окне выберите раздел **{{ ui-key.yacloud_components.acl.label.user-accounts }}**.
   1. Выберите пользователя из списка или воспользуйтесь поиском по пользователям.
-  1. Нажмите кнопку **Добавить роль**.
+  1. Нажмите кнопку ![image](../../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud_components.acl.button.add-role }}**.
   1. Выберите роль `{{ roles-auditor }}` в каталоге.
-  1. Нажмите кнопку **Сохранить**.
+  1. Нажмите кнопку **{{ ui-key.yacloud_components.acl.AclEditDialogNew.action_apply }}**.
 
 - Проверка через CLI {#cli}
 

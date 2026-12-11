@@ -2,7 +2,6 @@
 
 # Развертывание S2S VPN с помощью strongSwan в Yandex Cloud
 
-
 В этом руководстве вы развернете защищенное site-to-site (S2S) VPN-соединение между облачной инфраструктурой в Yandex Cloud и удаленной площадкой с помощью IPsec-шлюза на базе [strongSwan](https://www.strongswan.org/). Для этого будет использоваться приложение [strongSwan S2S VPN](https://yandex.cloud/ru/marketplace/products/yc/ipsec-sgw) из каталога [Yandex Cloud Apps](https://yandex.cloud/ru/services/cloud-apps/). Приложение автоматизирует развертывание и базовую настройку IPsec-туннеля, позволяя:
 
 * быстро создать защищенный канал поверх публичного интернета;
@@ -176,7 +175,7 @@
 
   1. [Перейдите](https://console.yandex.cloud/link/vpc) в сервис **Virtual Private Cloud**.
   1. На панели слева выберите ![image](../../_assets/console-icons/map-pin.svg) **Публичные IP-адреса** и нажмите **Зарезервировать публичный IP-адрес**.
-  1. В открывшемся окне в поле **Зона доступности** выберите `ru-central1-b` и нажмите **Зарезервировать**.
+  1. В открывшемся окне в поле **Зона доступности** выберите [зону доступности](../../overview/concepts/geo-scope.md) и нажмите **Зарезервировать**.
 
 {% endlist %}
 
@@ -297,7 +296,7 @@
       * **Сервисный аккаунт** — `s2s-vpn-sa`.
       * **Сеть VPC** — `s2s-vpn-network`.
       * **CIDR новой подсети** — `10.130.0.0/24`.
-      * **Зона новой подсети** — `ru-central1-b`.
+      * **Зона новой подсети** — зона доступности.
       * **IP-адрес удалённого шлюза** — IP-адрес удаленного VPN-шлюза, который будет добавлен в конфигурацию strongSwan.
       * **CIDR удаленных подсетей** — список подсетей в виде перечисления CIDR через запятую, которые будут автоматически добавлены в таблицу маршрутизации.
       * **Ключ SSH** — содержимое открытого SSH-ключа, созданного [ранее](#create-ssh-keys).
@@ -338,9 +337,9 @@
   id: e9b6n3jj3gh6********
   folder_id: b1g681qpemb4********
   created_at: "2024-05-19T13:24:58Z"
-  name: ipsec-sgw-ru-central1-b
+  name: ipsec-sgw-******
   network_id: enppoggov6ub********
-  zone_id: ru-central1-b
+  zone_id: ******
   v4_cidr_blocks:
     - 10.1.0.0/16
   route_table_id: enp4v8foko6s********

@@ -26,7 +26,7 @@ alternate:
     1. В [консоли управления]({{ link-console-main }}) выберите каталог, в котором нужно создать кластер {{ CH }}.
     1. [Перейдите]({{ link-console-main }}/link/managed-clickhouse) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
     1. Нажмите кнопку **{{ ui-key.yacloud.mdb.clusters.button_create }}** и задайте параметры кластера. Подробнее о параметрах читайте в [инструкции по созданию кластера](cluster-create.md).
-    1. В блоке **{{ ui-key.yacloud.mdb.forms.section_settings }}** включите опцию **{{ ui-key.yacloud.mdb.forms.additional-field-cloud-storage }}** и (опционально) задайте настройки гибридного хранилища:
+    1. В блоке **{{ ui-key.yacloud.mdb.forms.section_settings }}** включите опцию **{{ ui-key.yacloud.mdb.forms.additional-field-cloud-storage }}** и задайте настройки гибридного хранилища:
 
         {% include [hybrid-storage-settings-console](../../_includes/mdb/mch/hybrid-storage-settings-console.md) %}
 
@@ -38,7 +38,7 @@ alternate:
 
     {% include [default-catalogue](../../_includes/default-catalogue.md) %}
 
-    Чтобы создать кластер с включенным гибридным хранилищем и (опционально) задать его настройки:
+    Чтобы создать кластер с включенным гибридным хранилищем и задать его настройки:
 
     1. Посмотрите описание команды CLI для создания кластера:
 
@@ -55,7 +55,8 @@ alternate:
            --cloud-storage-data-cache=<кешировать_данные> \
            --cloud-storage-data-cache-max-size=<максимальный_объем_памяти_в_байтах> \
            --cloud-storage-move-factor=<доля_свободного_места> \
-           --cloud-storage-prefer-not-to-merge=<отключить_слияние_кусков_данных>
+           --cloud-storage-bucket-max-size=<максимальный_размер_бакета> \
+           --cloud-storage-prefer-not-to-merge=<отключить_слияние_фрагментов_данных>
           ...
         ```
 
@@ -80,7 +81,8 @@ alternate:
             move_factor         = <доля_свободного_места>
             data_cache_enabled  = <кешировать_данные>
             data_cache_max_size = <максимальный_объем_памяти_в_байтах>
-            prefer_not_to_merge = <отключить_слияние_кусков_данных>
+            bucket_max_size     = <максимальный_размер_бакета_в_байтах>
+            prefer_not_to_merge = <отключить_слияние_фрагментов_данных>
           }
         }
         ```
@@ -89,7 +91,8 @@ alternate:
 
         * `enabled` — включает гибридное хранилище.
 
-        {% include [tf-hybrid-storage-settings](../../_includes/mdb/mch/api/grpc-cloud-storage-settings.md) %}
+        {% include [tf-hybrid-storage-settings](../../_includes/mdb/mch/terraform/hybrid-storage-settings.md) %}
+
 
     1. Проверьте корректность файла конфигурации {{ TF }}:
 
@@ -121,7 +124,8 @@ alternate:
                   "moveFactor": <доля_свободного_места>,
                   "dataCacheEnabled": <кешировать_данные>,
                   "dataCacheMaxSize": "<максимальный_объем_памяти_в_байтах>",
-                  "preferNotToMerge": <отключить_слияние_кусков_данных>
+                  "bucketMaxSize": "<максимальный_размер_бакета_в_байтах>",
+                  "preferNotToMerge": <отключить_слияние_фрагментов_данных>
                 },
                 ...
               }
@@ -171,7 +175,8 @@ alternate:
                   "move_factor": <доля_свободного_места>,
                   "data_cache_enabled": <кешировать_данные>,
                   "data_cache_max_size": "<максимальный_объем_памяти_в_байтах>",
-                  "prefer_not_to_merge": <отключить_слияние_кусков_данных>
+                  "bucket_max_size": "<максимальный_размер_бакета_в_байтах>",
+                  "prefer_not_to_merge": <отключить_слияние_фрагментов_данных>
                 },
                 ...
               }
@@ -215,7 +220,7 @@ alternate:
     1. В [консоли управления]({{ link-console-main }}) выберите каталог, в котором находится кластер.
     1. [Перейдите]({{ link-console-main }}/link/managed-clickhouse) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
     1. Выберите кластер и нажмите кнопку ![pencil](../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.mdb.clusters.button_action-edit }}** на панели сверху.
-    1. В блоке **{{ ui-key.yacloud.mdb.forms.section_settings }}** включите опцию **{{ ui-key.yacloud.mdb.forms.additional-field-cloud-storage }}** и (опционально) задайте настройки гибридного хранилища:
+    1. В блоке **{{ ui-key.yacloud.mdb.forms.section_settings }}** включите опцию **{{ ui-key.yacloud.mdb.forms.additional-field-cloud-storage }}** и задайте настройки гибридного хранилища:
 
         {% include [hybrid-storage-settings-console](../../_includes/mdb/mch/hybrid-storage-settings-console.md) %}
 
@@ -235,7 +240,8 @@ alternate:
        --cloud-storage-data-cache=<кешировать_данные> \
        --cloud-storage-data-cache-max-size=<максимальный_объем_памяти_в_байтах> \
        --cloud-storage-move-factor=<доля_свободного_места> \
-       --cloud-storage-prefer-not-to-merge=<отключить_слияние_кусков_данных>
+       --cloud-storage-bucket-max-size=<максимальный_размер_бакета> \
+       --cloud-storage-prefer-not-to-merge=<отключить_слияние_фрагментов_данных>
     ```
 
     Где:
@@ -265,7 +271,8 @@ alternate:
             move_factor         = <доля_свободного_места>
             data_cache_enabled  = <кешировать_данные>
             data_cache_max_size = <максимальный_объем_памяти_в_байтах>
-            prefer_not_to_merge = <отключить_слияние_кусков_данных>
+            bucket_max_size     = <максимальный_размер_бакета_в_байтах>
+            prefer_not_to_merge = <отключить_слияние_фрагментов_данных>
           }
         }
         ```
@@ -274,7 +281,8 @@ alternate:
 
         * `enabled` — включает гибридное хранилище.
 
-        {% include [tf-hybrid-storage-settings](../../_includes/mdb/mch/api/grpc-cloud-storage-settings.md) %}
+        {% include [tf-hybrid-storage-settings](../../_includes/mdb/mch/terraform/hybrid-storage-settings.md) %}
+
 
     1. Проверьте корректность файла конфигурации {{ TF }}:
 
@@ -310,7 +318,8 @@ alternate:
                           "moveFactor": <доля_свободного_места>,
                           "dataCacheEnabled": <кешировать_данные>,
                           "dataCacheMaxSize": "<максимальный_объем_памяти_в_байтах>",
-                          "preferNotToMerge": <отключить_слияние_кусков_данных>
+                          "bucketMaxSize": "<максимальный_размер_бакета_в_байтах>",
+                          "preferNotToMerge": <отключить_слияние_фрагментов_данных>
                         }
                       }
                     }'
@@ -360,7 +369,8 @@ alternate:
                       "move_factor": <доля_свободного_места>,
                       "data_cache_enabled": <кешировать_данные>,
                       "data_cache_max_size": "<максимальный_объем_памяти_в_байтах>",
-                      "prefer_not_to_merge": <отключить_слияние_кусков_данных>
+                      "bucket_max_size": "<максимальный_размер_бакета_в_байтах>",
+                      "prefer_not_to_merge": <отключить_слияние_фрагментов_данных>
                     }
                   }
                 }' \
@@ -415,7 +425,8 @@ alternate:
         --cloud-storage-data-cache=<кешировать_данные> \
         --cloud-storage-data-cache-max-size=<максимальный_объем_памяти_в_байтах> \
         --cloud-storage-move-factor=<доля_свободного_места> \
-        --cloud-storage-prefer-not-to-merge=<отключить_слияние_кусков_данных>
+        --cloud-storage-bucket-max-size=<максимальный_размер_бакета> \
+        --cloud-storage-prefer-not-to-merge=<отключить_слияние_фрагментов_данных>
     ```
 
     Где:
@@ -442,14 +453,16 @@ alternate:
             move_factor         = <доля_свободного_места>
             data_cache_enabled  = <кешировать_данные>
             data_cache_max_size = <максимальный_объем_памяти_в_байтах>
-            prefer_not_to_merge = <отключить_слияние_кусков_данных>
+            bucket_max_size     = <максимальный_размер_бакета_в_байтах>
+            prefer_not_to_merge = <отключить_слияние_фрагментов_данных>
           }
         }
         ```
 
         Где:
 
-        {% include [tf-hybrid-storage-settings](../../_includes/mdb/mch/api/grpc-cloud-storage-settings.md) %}
+        {% include [tf-hybrid-storage-settings](../../_includes/mdb/mch/terraform/hybrid-storage-settings.md) %}
+
 
     1. Проверьте корректность файла конфигурации {{ TF }}:
 
@@ -484,7 +497,8 @@ alternate:
                           "moveFactor": <доля_свободного_места>,
                           "dataCacheEnabled": <кешировать_данные>,
                           "dataCacheMaxSize": "<максимальный_объем_памяти_в_байтах>",
-                          "preferNotToMerge": <отключить_слияние_кусков_данных>
+                          "bucketMaxSize": "<максимальный_размер_бакета_в_байтах>",
+                          "preferNotToMerge": <отключить_слияние_фрагментов_данных>
                         }
                       }
                     }'
@@ -531,7 +545,8 @@ alternate:
                       "move_factor": <доля_свободного_места>,
                       "data_cache_enabled": <кешировать_данные>,
                       "data_cache_max_size": "<максимальный_объем_памяти_в_байтах>",
-                      "prefer_not_to_merge": <отключить_слияние_кусков_данных>
+                      "bucket_max_size": "<максимальный_размер_бакета_в_байтах>",
+                      "prefer_not_to_merge": <отключить_слияние_фрагментов_данных>
                     }
                   }
                 }' \

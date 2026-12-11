@@ -14,7 +14,6 @@
 
   1. В [консоли управления](https://console.yandex.cloud) откройте каталог, в котором находится контейнер.
   1. [Перейдите](https://console.yandex.cloud/link/serverless-containers) в сервис **Serverless Containers**.
-  1. На панели слева выберите ![image](../../_assets/console-icons/boxes-3.svg) **Контейнеры**.
   1. Выберите нужный контейнер.
   1. Перейдите на вкладку **Операции** для выбранного контейнера.
 

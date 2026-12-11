@@ -61,7 +61,7 @@ alternate:
 
   1. В [консоли управления]({{ link-console-main }}) выберите [подготовленный ранее](#before-you-begin) каталог ресурсов.
   1. [Перейдите]({{ link-console-main }}/link/metadata-hub) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_metadata-hub }}**.
-  1. В блоке **{{ ui-key.yacloud.metadata-hub.label_manage-metadata }}** выберите **{{ ui-key.yacloud.iam.folder.dashboard.label_data-catalog }}**.
+  1. На вкладке **{{ ui-key.yacloud.metadata-hub.MetadataHub.Overview.label_manage-metadata }}** выберите **{{ ui-key.yacloud.iam.folder.dashboard.label_data-catalog }}**.
   1. Нажмите кнопку **{{ ui-key.yacloud.data-catalog.action_create-catalog }}**.
   1. Задайте **{{ ui-key.yacloud.common.name }}** [каталога метаданных](*каталог).
   1. Задайте **{{ ui-key.yacloud.common.description }}** каталога метаданных.

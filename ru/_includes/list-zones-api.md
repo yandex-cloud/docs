@@ -1,0 +1,1 @@
+Список зон доступности можно получить с помощью метода REST API [list](../compute/api-ref/Zone/list.md) для ресурса [Zone](../compute/api-ref/Zone/index.md) или вызова gRPC API [ZoneService/List](../compute/api-ref/grpc/Zone/list.md).

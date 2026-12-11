@@ -125,6 +125,8 @@ alternate:
 
        Приоритет хоста используется при [выборе мастера в случае переключения](../concepts/replication.md#master-failover).
 
+     * Приоритет хоста при [резервном копировании](../concepts/backup.md#size): от `0` до `100`.
+
 
 - CLI {#cli}
 
@@ -173,6 +175,7 @@ alternate:
               `subnet-id=<идентификатор_подсети>,`
               `assign-public-ip=<разрешить_публичный_доступ_к_хосту>,`
               `replication-source=<имя_хоста-источника>,`
+              `backup-priority=<приоритет_хоста_при_резервном_копировании>,`
               `priority=<приоритет_хоста>
      ```
 
@@ -193,6 +196,8 @@ alternate:
        * `priority` — приоритет хоста. Возможные значения: от `0` до `100`. По умолчанию — `0`.
 
          Приоритет хоста используется при [выборе мастера в случае переключения](../concepts/replication.md#master-failover).
+
+       * `backup-priority` — приоритет хоста при [резервном копировании](../concepts/backup.md#size): от `0` до `100`.
 
 
 - {{ TF }} {#tf}
@@ -215,6 +220,7 @@ alternate:
          replication_source_name = "<источник_репликации>"
          assign_public_ip        = <публичный_доступ_к_хосту>
          priority                = <приоритет_хоста>
+         backup_priority         = <приоритет_хоста_при_резервном_копировании>
        }
      }
      ```
@@ -229,6 +235,8 @@ alternate:
      * `priority` — приоритет хоста. Возможные значения: от `0` до `100`. По умолчанию — `0`. Параметр `priority` можно использовать, только если для хоста задан параметр `name`.
 
        Приоритет хоста используется при [выборе мастера в случае переключения](../concepts/replication.md#master-failover).
+
+     * `backup_priority` — приоритет хоста при [резервном копировании](../concepts/backup.md#size): от `0` до `100`.
 
   1. Проверьте корректность настроек.
 
@@ -264,6 +272,7 @@ alternate:
                      "assignPublicIp": <разрешить_публичный_доступ_к_хосту>,
                      "replicationSource": "<FQDN_хоста>",
                      "priority": "<приоритет_хоста>",
+                     "backupPriority": "<приоритет_хоста_при_резервном_копировании>",
                      "configSpec": {
                        "postgresqlConfig_<версия_{{ PG }}>": {
                          <настройки_{{ PG }}>
@@ -291,6 +300,8 @@ alternate:
      * `priority` — приоритет хоста. Возможные значения: от `0` до `100`. По умолчанию — `0`.
 
        Приоритет хоста используется при [выборе мастера в случае переключения](../concepts/replication.md#master-failover).
+
+     * `backupPriority` — приоритет хоста при [резервном копировании](../concepts/backup.md#size): от `0` до `100`.
 
      * `configSpec.postgresqlConfig_<версия_{{ PG }}>` — набор настроек {{ PG }}. Укажите каждую настройку на отдельной строке через запятую.
 
@@ -326,6 +337,7 @@ alternate:
                  "assign_public_ip": <разрешить_публичный_доступ_к_хосту>,
                  "replication_source": "<FQDN_хоста>",
                  "priority": "<приоритет_хоста>",
+                 "backup_priority": "<приоритет_хоста_при_резервном_копировании>",
                  "config_spec": {
                    "postgresql_config_<версия_{{ PG }}>": {
                      <настройки_{{ PG }}>
@@ -355,6 +367,8 @@ alternate:
      * `priority` — приоритет хоста. Возможные значения: от `0` до `100`. По умолчанию — `0`.
 
        Приоритет хоста используется при [выборе мастера в случае переключения](../concepts/replication.md#master-failover).
+
+     * `backup_priority` — приоритет хоста при [резервном копировании](../concepts/backup.md#size): от `0` до `100`.
 
      * `config_spec.postgresql_config_<версия_{{ PG }}>` — набор настроек {{ PG }}. Укажите каждую настройку на отдельной строке через запятую.
 
@@ -394,6 +408,7 @@ alternate:
 
 
      1. В поле **{{ ui-key.yacloud.postgresql.new.entities.MasterPriority.label_title_9nL4q }}** укажите приоритет хоста. Возможные значения: от `0` до `100`. По умолчанию — `0`. Приоритет хоста используется при [выборе мастера в случае переключения](../concepts/replication.md#master-failover).
+     1. Задайте приоритет хоста при [резервном копировании](../concepts/backup.md#size): от `0` до `100`.
 
   1. Нажмите кнопку **{{ ui-key.yacloud.postgresql.hosts.dialog.button_choose }}**.
 
@@ -411,6 +426,7 @@ alternate:
     --cluster-name <имя_кластера> \
     --replication-source <имя_хоста-источника> \
     --assign-public-ip=<публичный_доступ_к_хосту> \
+    --backup-priority=<приоритет_хоста_при_резервном_копировании> \
     --priority <приоритет_хоста>
   ```
 
@@ -427,6 +443,8 @@ alternate:
   * `--priority` — приоритет хоста. Возможные значения: от `0` до `100`. По умолчанию — `0`.
 
     Приоритет хоста используется при [выборе мастера в случае переключения](../concepts/replication.md#master-failover).
+
+  * `--backup-priority` — приоритет хоста при [резервном копировании](../concepts/backup.md#size): от `0` до `100`.
 
   Имя хоста можно запросить со [списком хостов в кластере](#list), имя кластера — со [списком кластеров в каталоге](cluster-list.md#list-clusters).
 
@@ -448,6 +466,7 @@ alternate:
          replication_source_name = "<источник_репликации>"
          assign_public_ip        = <публичный_доступ_к_хосту>
          priority                = <приоритет_хоста>
+         backup_priority         = <приоритет_хоста_при_резервном_копировании>
        }
      }
      ```
@@ -459,6 +478,8 @@ alternate:
      * `priority` — приоритет хоста. Возможные значения: от `0` до `100`. По умолчанию — `0`. Параметр `priority` можно использовать, только если для хоста задан параметр `name`.
 
        Приоритет хоста используется при [выборе мастера в случае переключения](../concepts/replication.md#master-failover).
+
+     * `backup_priority` — приоритет хоста при [резервном копировании](../concepts/backup.md#size): от `0` до `100`.
 
   1. Проверьте корректность настроек.
 
@@ -491,11 +512,12 @@ alternate:
        --data '{
                  "updateHostSpecs": [
                    {
-                     "updateMask": "assignPublicIp,replicationSource,priority,configSpec.postgresqlConfig_<версия_{{ PG }}>",
+                     "updateMask": "assignPublicIp,replicationSource,priority,backupPriority,configSpec.postgresqlConfig_<версия_{{ PG }}>",
                      "hostName": "<FQDN_хоста>",
                      "assignPublicIp": <разрешить_публичный_доступ_к_хосту>,
                      "replicationSource": "<FQDN_хоста>",
                      "priority": "<приоритет_хоста>",
+                     "backupPriority": "<приоритет_хоста_при_резервном_копировании>",
                      "configSpec": {
                        "postgresqlConfig_<версия_{{ PG }}>": {
                          <настройки_{{ PG }}>
@@ -523,6 +545,8 @@ alternate:
      * `priority` — приоритет хоста. Возможные значения: от `0` до `100`. По умолчанию — `0`.
 
        Приоритет хоста используется при [выборе мастера в случае переключения](../concepts/replication.md#master-failover).
+
+     * `backupPriority` — приоритет хоста при [резервном копировании](../concepts/backup.md#size): от `0` до `100`.
 
      * `configSpec.postgresqlConfig_<версия_{{ PG }}>` — набор настроек {{ PG }}. Укажите каждую настройку на отдельной строке через запятую.
 
@@ -559,6 +583,7 @@ alternate:
                      "paths": [
                        "assign_public_ip",
                        "replication_source",
+                       "backup_priority",
                        "priority",
                        "config_spec.postgresql_config_16"
                      ]
@@ -567,6 +592,7 @@ alternate:
                  "assign_public_ip": <разрешить_публичный_доступ_к_хосту>,
                  "replication_source": "<FQDN_хоста>",
                  "priority": "<приоритет_хоста>",
+                 "backup_priority": "<приоритет_хоста_при_резервном_копировании>",
                  "config_spec": {
                    "postgresql_config_<версия_{{ PG }}>": {
                      <настройки_{{ PG }}>
@@ -593,6 +619,8 @@ alternate:
      * `priority` — приоритет хоста. Возможные значения: от `0` до `100`. По умолчанию — `0`.
 
        Приоритет хоста используется при [выборе мастера в случае переключения](../concepts/replication.md#master-failover).
+
+     * `backup_priority` — приоритет хоста при [резервном копировании](../concepts/backup.md#size): от `0` до `100`.
 
      * `config_spec.postgresql_config_<версия_{{ PG }}>` — набор настроек {{ PG }}. Укажите каждую настройку на отдельной строке через запятую.
 

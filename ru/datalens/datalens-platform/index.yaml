@@ -207,6 +207,17 @@ blocks:
         controlPosition: content
         animated: false
       - type: basic-card
+        title: Рабочие пространства
+        text: Пишите код на Python, Scala и Spark SQL в браузере
+        gravityIcon:
+          name: Display
+          color: text-color
+        urlTitle: Рабочие пространства
+        url: concepts/workspaces/index
+        size: s
+        controlPosition: content
+        animated: false
+      - type: basic-card
         title: Кластеры и окружения
         text: Настраивайте окружения и вычислительные ресурсы для обработки данных
         gravityIcon:

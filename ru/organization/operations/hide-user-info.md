@@ -53,7 +53,7 @@ alternate:
 
   1. В верхней части экрана выберите **Security**.
 
-  1. На панели слева выберите **{{ ui-key.yacloud_org.pages.securitySettings }}**.
+  1. На панели слева выберите ![sliders](../../_assets/console-icons/sliders.svg) **{{ ui-key.yacloud_org.pages.securitySettings }}**.
 
   1. Перейдите на вкладку **{{ ui-key.yacloud_org.organization.security-settings.SecuritySettingsPageLayout.tab_other_kJgk8 }}**.
 

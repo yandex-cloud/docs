@@ -4,7 +4,6 @@
 
 # Создать группу ВМ с Container Optimized Image
 
-
 Для запуска нескольких экземпляров сервиса в Docker-контейнерах вы можете создать группу виртуальных машин на базе образа [Container Optimized Image](../../../cos/concepts/index.md). В такой группе обновлять Docker-контейнер можно с помощью метаданных ВМ используя [COI или Docker Compose спецификацию](../../../cos/concepts/coi-specifications.md).
 
 {% note alert %}

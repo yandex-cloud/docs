@@ -1,5 +1,12 @@
 [Документация Yandex Cloud](../index.md) > [Terraform в Yandex Cloud](index.md) > Справочник Terraform > История изменений (англ.)
 
+## 0.264.0 (December 11, 2026)
+
+##### BUG FIXES:
+* mdb_clickhouse_cluster_v2: Preserve unset external dictionary layout options to avoid recreating unchanged dictionaries.
+
+
+
 ## 0.263.0 (December 10, 2026)
 
 ##### WARNING:

@@ -53,7 +53,7 @@
      ```bash
      yc compute instance create-with-container \
        --name my-vm \
-       --zone ru-central1-b \
+       --zone <зона_доступности> \
        --ssh-key ssh-key.pub \
        --service-account-name my-robot \
        --platform standard-v3 \
@@ -71,6 +71,9 @@
 
      * `--name` — имя ВМ.
      * `--zone` — зона доступности.
+
+        Список зон доступности можно получить командой `yc compute zone list`.
+
      * `--ssh-key` — содержимое файла [открытого ключа](../compute/operations/vm-connect/ssh.md#creating-ssh-keys).
      * `--service-account-name` — имя сервисного аккаунта.
      * `--create-boot-disk size` — размер загрузочного диска.

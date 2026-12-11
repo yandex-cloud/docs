@@ -9,14 +9,6 @@ alternate:
 
 # Trial period for new customers
 
-{% note warning %}
-
-Currently, the trial period and introduction grant are unavailable for new clients.
-
-Please proceed to [upgrading to the paid version](../../getting-started/free-trial/concepts/upgrade-to-paid.md).
-
-{% endnote %}
-
 {% include [free-trial-invoice-only](../../_includes/billing/free-trial-invoice-only.md) %}
 
 {% include [free-trial-conditions](../../_includes/free-trial-conditions.md) %}

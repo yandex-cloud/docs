@@ -151,8 +151,8 @@ export PATH=$PATH:/path/to/terraform
      Чтобы назначить сервисному аккаунту роль на каталог:
 
      1. В [консоли управления](https://console.yandex.cloud) на панели сверху нажмите ![image](../../_assets/console-icons/layout-side-content-left.svg) или ![image](../../_assets/console-icons/chevron-down.svg) и выберите нужный [каталог](../../resource-manager/concepts/resources-hierarchy.md#folder).
-     1. Перейдите на вкладку **Права доступа**.
-     1. Нажмите кнопку **Настроить доступ**.
+     1. Перейдите на вкладку ![persons-lock](../../_assets/console-icons/persons-lock.svg) **Права доступа**.
+     1. Нажмите кнопку ![lock-open](../../_assets/console-icons/lock-open.svg) **Настроить доступ**.
      1. В открывшемся окне выберите раздел **Сервисные аккаунты**.
      1. Выберите сервисный аккаунт из списка или воспользуйтесь поиском.
      1. Нажмите кнопку ![image](../../_assets/console-icons/plus.svg) **Добавить роль** и выберите роль в каталоге.

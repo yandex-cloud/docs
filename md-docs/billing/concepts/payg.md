@@ -179,5 +179,5 @@ Yandex Cloud использует модель PAYG.
 
 Чтобы контролировать расходы:
 
-* Настройте [уведомления о расходах](../operations/budgets.md#create-budget).
+* Настройте [уведомления о расходах](../operations/budgets.md#create-notification).
 * Анализируйте [детализацию расходов](../operations/check-charges.md).

@@ -114,5 +114,5 @@ _Pay as you go_ (PAYG, оплата по мере использования) �
 
 Чтобы контролировать расходы:
 
-* Настройте [уведомления о расходах](../operations/budgets.md#create-budget).
+* Настройте [уведомления о расходах](../operations/budgets.md#create-notification).
 * Анализируйте [детализацию расходов](../operations/check-charges.md).

@@ -273,7 +273,7 @@ git clone https://github.com/yandex-cloud-examples/yc-serverless-apigw-dynamodb-
    locals {
      cloud_id    = "<идентификатор_облака>"
      folder_id   = "<идентификатор_каталога>"
-     zone        = "ru-central1-d"
+     zone        = "<зона_доступности>"
    }
 
    module "crud-api" {
@@ -312,6 +312,8 @@ git clone https://github.com/yandex-cloud-examples/yc-serverless-apigw-dynamodb-
      value = module.crud-api.api_gateway_domain
    }
    ```
+
+   Список зон доступности можно получить командой `yc compute zone list`.
 
 1. Создайте файл `table.json` и скопируйте в него спецификацию схемы таблицы создаваемой YDB:
 

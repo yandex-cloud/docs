@@ -235,7 +235,10 @@ if __name__ == '__main__':
 ## Создайте ВМ из образа {{ coi }} {#create-vm}
 
 Укажите в поле:
-* `--zone` — [зону доступности](../../overview/concepts/geo-scope.md), например `{{ region-id }}-a`.
+* `--zone` — [зону доступности](../../overview/concepts/geo-scope.md).
+
+  {% include [list-zones-yc](../../_includes/list-zones-yc.md) %}
+
 * `--subnet-name` — имя [подсети](../../vpc/concepts/network.md#subnet) в указанной зоне.
 * `--service-account-name` — имя [сервисного аккаунта](../../iam/concepts/users/service-accounts.md).
 

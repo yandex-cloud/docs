@@ -23,7 +23,7 @@ alternate:
 
   1. В [консоли управления]({{ link-console-main }}) выберите [каталог ресурсов](../../../resource-manager/concepts/resources-hierarchy.md#folder), в котором создан каталог метаданных.
   1. [Перейдите]({{ link-console-main }}/link/metadata-hub) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_metadata-hub }}**.
-  1. В блоке **{{ ui-key.yacloud.metadata-hub.label_manage-metadata }}** выберите **{{ ui-key.yacloud.iam.folder.dashboard.label_data-catalog }}**.
+  1. На вкладке **{{ ui-key.yacloud.metadata-hub.MetadataHub.Overview.label_manage-metadata }}** выберите **{{ ui-key.yacloud.iam.folder.dashboard.label_data-catalog }}**.
   1. В открывшемся списке выберите каталог метаданных с глоссарием, в котором вы хотите изменить термин.
   1. Перейдите на вкладку **{{ ui-key.yacloud.data-catalog.label_terms-and-glossaries }}** и нажмите на строку с нужным глоссарием.
   1. В списке терминов нажмите на значок ![image](../../../_assets/console-icons/ellipsis.svg) в строке с нужным термином и выберите **{{ ui-key.yacloud.common.edit }}**.
@@ -36,10 +36,12 @@ alternate:
      * (Опционально) Измените описание термина.
      * {% include [markup-rules](../../../_includes/metadata-hub/data-catalog-ai-markup-rules.md) %}
      * (Опционально) В поле **{{ ui-key.yacloud.data-catalog.label_term-synonyms }}** добавьте или удалите один или несколько синонимов термина:
+        
         * Нажмите кнопку **{{ ui-key.yacloud.data-catalog.label_term-synonyms-add }}**, введите новый синоним и нажмите **Enter**.
         * Справа от синонима, который вы хотите удалить, нажмите ![image](../../../_assets/console-icons/xmark.svg) .
      * (Опционально) Добавьте [тег](../../concepts/data-catalog.md#classifications-and-tags) для разметки термина.
      * (Опционально) В поле **{{ ui-key.yacloud.data-catalog.label_connected-terms }}** добавьте или удалите близкие по смыслу термины этого глоссария:
+        
         * Нажмите кнопку **{{ ui-key.yacloud.data-catalog.label_add }}**, в открывшемся окне выберите нужные термины и нажмите кнопку **{{ ui-key.yacloud.common.save }}**.
         * Нажмите ![image](../../../_assets/console-icons/xmark.svg) справа от термина, связь с которым вы хотите удалить, или выделите сразу несколько терминов и нажмите внизу кнопку **{{ ui-key.yacloud.common.delete }}**.
 

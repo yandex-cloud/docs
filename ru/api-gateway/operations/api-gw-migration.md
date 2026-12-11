@@ -1,5 +1,5 @@
 ---
-title: Миграция API-шлюзов в зону {{ region-id }}-d
+title: Миграция API-шлюзов в другую зону доступности
 description: В статье вы узнаете, как перенести подсети для API-шлюзов в другую зону.
 alternate:
   - href: ru/api-gateway/operations/api-gw-migration.md
@@ -7,6 +7,6 @@ alternate:
     title: Markdown version
 ---
 
-# Миграция API-шлюзов в зону {{ region-id }}-d
+# Миграция API-шлюзов в другую зону доступности
 
 {% include notitle [migration](../../_includes/functions/migration.md) %}

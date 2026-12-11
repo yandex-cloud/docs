@@ -54,7 +54,7 @@
 * [Посмотреть графики мониторинга](function/function-monitoring.md)
 * [Посмотреть логи](function/function-logs.md)
 * [Записать логи в журнал выполнения](function/logs-write.md)
-* [Миграция функций в зону ru-central1-d](function/migration.md)
+* [Миграция функций в другую зону доступности](function/migration.md)
 * [Удалить версию функции](function/version-delete.md)
 * [Удалить функцию](function/function-delete.md)
 
@@ -73,6 +73,7 @@
 * [Создать триггер для бюджетов](trigger/budget-trigger-create.md)
 * [Создать триггер для Data Streams](trigger/data-streams-trigger-create.md)
 * [Создать триггер для почты](trigger/mail-trigger-create.md)
+* [Создать триггер для Яндекс Формы](trigger/yandex-forms-trigger-create.md)
 * [Создать триггер для Telegram](trigger/telegram-trigger-create.md)
 
 ## Управление триггером {#trigger-manage}

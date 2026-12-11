@@ -237,7 +237,10 @@ if __name__ == '__main__':
 ## Создайте ВМ из образа Container Optimized Image {#create-vm}
 
 Укажите в поле:
-* `--zone` — [зону доступности](../../../overview/concepts/geo-scope.md), например `ru-central1-a`.
+* `--zone` — [зону доступности](../../../overview/concepts/geo-scope.md).
+
+  Список зон доступности можно получить командой `yc compute zone list`.
+
 * `--subnet-name` — имя [подсети](../../../vpc/concepts/network.md#subnet) в указанной зоне.
 * `--service-account-name` — имя [сервисного аккаунта](../../../iam/concepts/users/service-accounts.md).
 

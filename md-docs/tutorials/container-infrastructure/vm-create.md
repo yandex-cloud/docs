@@ -2,7 +2,6 @@
 
 # Создание ВМ с Container Optimized Image
 
-
 Создайте виртуальную машину из образа [Container Optimized Image](../../cos/concepts/index.md) и запустите на ней [Docker-контейнер](https://yandex.cloud/ru/blog/posts/2022/03/docker-containers).
 
 ## Перед началом работы {#before-you-begin}

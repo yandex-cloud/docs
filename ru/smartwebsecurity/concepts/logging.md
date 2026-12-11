@@ -55,6 +55,7 @@ alternate:
 || `http_path` | Путь в HTTP-запросе. ||
 || `http_queries` | Параметры запроса, переданные в URL после знака вопроса. ||
 || `headers` | Заголовки HTTP-запроса. ||
+|| `static_resource` | Запрос к статическому ресурсу (`true`) или к другому ресурсу (`false`). ||
 || `security_profile_id` | Идентификатор профиля безопасности. ||
 || `security_profile_name` | Имя профиля безопасности. ||
 || `module_type` | [Модуль SWS](index.md), который принял окончательное решение по запросу. Возможные значения: `RULE_CONDITION`, `SMART_PROTECTION`, `WAF`, `ARL` или `DEFAULT` ([базовое правило по умолчанию](rules.md#base-rules) в профиле безопасности). ||

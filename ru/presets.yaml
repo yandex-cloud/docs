@@ -392,7 +392,7 @@ default:
   mdb-lb: DB Proxy
   mdb-versions:
     clickhouse-version:
-      supported: 26.9.25.15, 26.8.34.13 LTS, 25.8.33.6 LTS
+      supported: 26.10.17.2, 26.9.42.15, 26.3.75.5 LTS, 25.8.33.6 LTS
     mysql-version:
       supported: 5.7, 8.0
     postgresql-version:
@@ -401,6 +401,8 @@ default:
       supported: 15, 15-1c, 16, 16-1c, 17, 17-1c
     storedoc-version:
       supported: '7.0'
+    trino-version:
+      actual: '483'
     valkey-version:
       supported: 7.2-valkey, 8.0-valkey, 8.1-valkey, 9.0-valkey
   mes-full-name: Yandex Managed Service for Elasticsearch
@@ -2612,20 +2614,9 @@ default:
           bind-cloud:
             button_bind: Привязать
           budgets:
-            button_create: Создать бюджет
             label_amount: Сумма
-            label_budgets: Бюджеты
             label_expire: Дата окончания
             label_notify: Уведомить
-            label_type: Тип бюджета
-            label_type-balance: Остаток средств
-            label_type-cost: Стоимость потребления
-            label_type-expense: К оплате
-            reset-period_value_annually: Ежегодный
-            reset-period_value_custom: Настраиваемый
-            reset-period_value_monthly: Месячный
-            reset-period_value_quarter: Квартальный
-            section_scope: Область действия
           button_billing-payment-action: Перейти на платную версию
           button_download-action: Скачать
           create-new:
@@ -3433,6 +3424,9 @@ default:
           listing_button_create: Создать аккаунт
         ai-assistant:
           button_open: AI-ассистент
+        budget:
+          create:
+            button_add-limit: Добавить порог
         exports:
           ServiceAccountAddField:
             addNewServiceAccount: Создать сервисный аккаунт
@@ -5322,6 +5316,7 @@ default:
           challenge_label_http-content: Содержимое
           challenge_label_http-url: Ссылка для размещения файла
           challenge_label_value: Значение
+          general_label_not-after: Дата окончания
           general_label_validation: Validation
           section_challenges: Проверка прав на домены
         request:
@@ -5618,6 +5613,7 @@ default:
         updated-at: Дата изменения
         user: Пользователь
         value: Значение
+        'yes': Да
       component:
         acl-dialog:
           button_remove-new: Отменить
@@ -5842,7 +5838,9 @@ default:
           section_encryption: Шифрование
         disk:
           overview:
+            label_source-id: Идентификатор
             label_status: Статус
+            section_source: Источник
         disks_ddfdb: Диски
         disks:
           button_action-attach: Присоединить
@@ -5977,6 +5975,7 @@ default:
             button_edit-network-interface: Изменить
             button_remove-public-ip: Отвязать публичный IP-адрес
             field_access: Доступ
+            field_access-advanced: Дополнительно
             field_serial-port-enable: Доступ к серийной консоли
             field_ua-enabled: Агент для поставки метрик
             label_cert-connect-tab: По сертификату
@@ -7107,6 +7106,8 @@ default:
             button_action-schedule-destruction: Запланировать удаление
             button_action-set-primary: Сделать основной
             column_version-destroy: Дата удаления
+            label_algorithm: Алгоритм шифрования для новых версий
+            label_deletion-protection: Защита от удаления
             label_rotation: Период ротации
             label_title-versions: Версии
         symmetric-keys:
@@ -7209,6 +7210,7 @@ default:
         label_filter-levels: Уровень
         label_filter-query: Запрос
         label_group: Группа
+        label_logging: Запись логов
         label_loggroup: Лог-группа
         label_minlevel: Минимальный уровень логирования
         label_title: Логирование
@@ -7679,6 +7681,9 @@ default:
             ProfileHeader:
               title_profile-parameters_26kSu: Параметры профилирования
         label_manage-metadata: Управляйте метаданными
+        MetadataHub:
+          Overview:
+            label_manage-metadata: Управляйте метаданными
       metastore:
         action_export: Экспорт
         action_import: Импорт
@@ -7967,6 +7972,7 @@ default:
           domains:
             button_acton-delete: Отключить
             button_add: Подключить
+            label_title: Домены
           form:
             button_create-gateway: Создать
             button_update-gateway: Сохранить
@@ -7983,6 +7989,7 @@ default:
           overview:
             label_domain: Служебный домен
             label_wss_domain: Служебный домен для WebSocket
+            section_spec: Спецификация
         item:
           editor:
             button_action-continue: Продолжить

@@ -21,8 +21,8 @@
 Чтобы назначить пользователю роль:
 
 1. При необходимости [добавьте](../../organization/operations/add-account.md) нужного пользователя.
-1. В [консоли управления](https://console.yandex.cloud) слева [выберите](../../resource-manager/operations/cloud/switch-cloud.md) облако.
-1. Перейдите на вкладку **Права доступа**.
+1. В [консоли управления](https://console.yandex.cloud) [выберите](../../resource-manager/operations/cloud/switch-cloud.md) облако.
+1. Перейдите на вкладку ![persons-lock](../../_assets/console-icons/persons-lock.svg) **Права доступа**.
 1. Нажмите кнопку **Настроить доступ**.
 1. В открывшемся окне выберите раздел **Пользовательские аккаунты**.
 1. Выберите пользователя из списка или воспользуйтесь поиском.

@@ -154,12 +154,12 @@
   1. [Перейдите](https://console.yandex.cloud/link/vpc) в сервис **Virtual Private Cloud**.
   1. Нажмите **Создать сеть**.
   1. В поле **Имя** укажите `mongo-express-network`.
-  1. В поле **Дополнительно** выберите опцию **Создать подсети**.
+  1. В поле **Дополнительно** отключите опцию **Создать подсети**.
   1. Нажмите **Создать сеть**.
   1. На панели слева выберите ![subnets](../../_assets/vpc/subnets.svg) **Подсети**.
   1. Нажмите **Создать подсеть**.
-  1. В поле **Имя** укажите `mongo-express-subnet-ru-central1-b`.
-  1. В поле **Зона доступности** выберите [зону доступности](../../overview/concepts/geo-scope.md) `ru-central1-b`.
+  1. В поле **Имя** укажите `mongo-express-subnet`.
+  1. В поле **Зона доступности** выберите [зону доступности](../../overview/concepts/geo-scope.md).
   1. В поле **Сеть** выберите облачную сеть `mongo-express-network`.
   1. В поле **CIDR** укажите `192.168.1.0/24`.
   1. Нажмите **Создать подсеть**.
@@ -189,11 +189,11 @@
 
       ```bash
       yc vpc subnet create \
-         --name mongo-express-subnet-ru-central1-b \
-         --zone ru-central1-b \
-         --network-id <идентификатор_сети> \
-         --range 192.168.1.0/24
-      ```
+        --name mongo-express-subnet \
+        --zone <зона_доступности> \
+        --network-id <идентификатор_сети> \
+        --range 192.168.1.0/24
+     ```
 
       Где:
 
@@ -208,9 +208,9 @@
       id: e2l9i0eaq32t********
       folder_id: b1g681qpemb4********
       created_at: "2025-06-14T09:27:37Z"
-      name: mongo-express-subnet-ru-central1-b
+      name: mongo-express-subnet
       network_id: enp1b4okmg57********
-      zone_id: ru-central1-b
+      zone_id: ******
       v4_cidr_blocks:
         - 192.168.1.0/24
       ```
@@ -339,7 +339,7 @@
   1. В блоке **Расположение** выберите [зону доступности](../../overview/concepts/geo-scope.md), в которой будет создана ВМ. Если вы не знаете, какая зона доступности вам нужна, оставьте выбранную по умолчанию.
   1. В блоке **Сетевые настройки**:
 
-      * В поле **Подсеть** выберите подсеть `mongo-express-subnet-ru-central1-b`.
+      * В поле **Подсеть** выберите подсеть `mongo-express-subnet`.
       * В поле **Публичный IP-адрес** выберите `Автоматически`.
 
   1. В блоке **Доступ** выберите вариант **SSH-ключ** и укажите данные для доступа на ВМ:
@@ -395,8 +395,8 @@
       yc compute instance create-with-container \
         --docker-compose-file docker-spec.yaml \
         --name mongo-vm \
-        --zone ru-central1-b \
-        --network-interface subnet-name=mongo-express-subnet-ru-central1-b,nat-ip-version=ipv4 \
+        --zone <зона_доступности> \
+        --network-interface subnet-name=mongo-express-subnet,nat-ip-version=ipv4 \
         --ssh-key <путь_к_файлу_открытого_ключа> \
         --create-boot-disk size=30
       ```
@@ -406,6 +406,9 @@
       * `--docker-compose-file` — путь к [файлу спецификации](../concepts/coi-specifications.md#coi-spec) Docker-контейнера.
       * `--name` — имя ВМ.
       * `--zone` — зона доступности.
+
+        Список зон доступности можно получить командой `yc compute zone list`.
+
       * `--network-interface` — сетевые настройки ВМ.
       * `--ssh-key` — путь к файлу открытого ключа SSH, например `./ssh-key.pub`. Имя пользователя по умолчанию для доступа по SSH — `yc-user`.
       * `--create-boot-disk size` — размер загрузочного диска. Должен быть не менее 30 ГБ.

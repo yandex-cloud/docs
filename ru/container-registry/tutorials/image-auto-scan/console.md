@@ -47,7 +47,7 @@ alternate:
    - Консоль управления {#console}
 
      1. В [консоли управления]({{ link-console-main }}) выберите [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder), в котором будет создан реестр.
-     1. В списке сервисов выберите **{{ ui-key.yacloud.iam.folder.dashboard.label_container-registry }}**.
+     1. [Перейдите]({{ link-console-main }}/link/container-registry) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_container-registry }}**.
      1. Нажмите кнопку **{{ ui-key.yacloud.cr.overview.button_create }}**.
      1. Задайте имя реестра.
      1. Нажмите кнопку **{{ ui-key.yacloud.cr.overview.popup-create_button_create }}**.
@@ -84,7 +84,7 @@ alternate:
    - Консоль управления {#console}
 
      1. В [консоли управления]({{ link-console-main }}) выберите нужный каталог.
-     1. Перейдите в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_iam }}**.
+     1. [Перейдите]({{ link-console-main }}/link/iam) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_iam }}**.
      1. Нажмите **{{ ui-key.yacloud.iam.folder.service-accounts.button_add }}**.
      1. Введите имя [сервисного аккаунта](../../../iam/concepts/users/service-accounts.md).
      1. Нажмите ![image](../../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.iam.folder.service-account.label_add-role }}** и выберите `container-registry.images.scanner`.
@@ -232,7 +232,7 @@ alternate:
 
   1. В [консоли управления]({{ link-console-main }}) перейдите в каталог, в котором хотите создать триггер.
   1. [Перейдите]({{ link-console-main }}/link/functions) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_serverless-functions }}**.
-  1. Перейдите на вкладку **{{ ui-key.yacloud.serverless-functions.switch_list-triggers }}**.
+  1. На панели слева выберите ![gear-play](../../../_assets/console-icons/gear-play.svg) **{{ ui-key.yacloud.serverless-functions.switch_list-triggers }}**.
   1. Нажмите кнопку **{{ ui-key.yacloud.serverless-functions.triggers.list.button_create }}**.
   1. В блоке **{{ ui-key.yacloud.serverless-functions.triggers.form.section_base }}**:
      * Введите имя и описание триггера.

@@ -288,8 +288,8 @@ label: "{{ input.type | capitalize }}"
 Значение по умолчанию:
 
 ```yaml
-region: "{{ input.region | default('ru-central1-a') }}"
-# Если input.region не заполнен или null, будет использовано 'ru-central1-a'
+region: "{{ input.region | default('<зона_доступности>') }}"
+# Если input.region не заполнен или null, будет использовано '<зона_доступности>'
 ```
 
 ### ident {#ident}
@@ -484,7 +484,7 @@ final_name: "{{ input.custom_name | default('default-app') | upper }}"
 ```yaml
 # Всегда задавайте разумные значения по умолчанию для полей с необязательными значениями
 instance_type: "{{ input.instance_type | default('s3-c4-m8') }}"
-region: "{{ input.region | default('ru-central1-a') }}"
+region: "{{ input.region | default('<зона_доступности>') }}"
 ```
 
 ### Валидация значений {#value-validation}

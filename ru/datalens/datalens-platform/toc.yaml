@@ -62,6 +62,12 @@ items:
         href: operations/sql/neuroanalyst.md
       - name: История запросов
         href: operations/sql/query-history.md
+  - name: Рабочие пространства
+    items:
+      - name: Обзор
+        href: concepts/workspaces/index.md
+      - name: Управление рабочими пространствами
+        href: operations/workspaces/manage-workspaces.md
   - name: Кластеры и окружения
     items:
       - name: Обзор

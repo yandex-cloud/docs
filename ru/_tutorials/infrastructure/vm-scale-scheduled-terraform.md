@@ -14,6 +14,7 @@
 
 ## Создайте инфраструктуру {#deploy}
 
+
 {% include [terraform-definition](../_tutorials_includes/terraform-definition.md) %}
 
 Создайте инфраструктуру с помощью {{ TF }}:
@@ -57,6 +58,8 @@
           folder_id    = "<идентификатор_каталога>"
           username     = "<имя_пользователя_ВМ>"
           ssh_key_path = "<путь_к_публичному_SSH-ключу>"
+          zone1        = "<зона_доступности1>"
+          zone2        = "<зона_доступности2>"
           ```
 
           {% endcut %}
@@ -90,6 +93,10 @@
    * `folder_id` — [идентификатор каталога](../../resource-manager/operations/folder/get-id.md), в котором будут создаваться ресурсы.
    * `username` — имя пользователя, который будет создан на ВМ.
    * `ssh_key_path` — путь к файлу с открытым SSH-ключом для аутентификации пользователя на ВМ. Создать пару ключей можно по [инструкции](../../compute/operations/vm-connect/ssh.md#creating-ssh-keys).
+   * `zone1` — первая [зона доступности](../../overview/concepts/geo-scope.md), в которой будет создана подсеть `vm-scale-scheduled-subnet-1`.
+   * `zone2` — вторая зона доступности, отличная от `zone1`, в которой будет создана подсеть `vm-scale-scheduled-subnet-2`.
+
+   {% include [list-zones-yc](../../_includes/list-zones-yc.md) %}
 
 1. Создайте ресурсы:
 

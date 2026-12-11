@@ -2,7 +2,6 @@
 
 # Создание группы виртуальных машин с Container Optimized Image и несколькими Docker-контейнерами
 
-
 Вы можете создать [группу виртуальных машин](../concepts/instance-groups/index.md) на базе [образа](../concepts/image.md) [Container Optimized Image](../../cos/concepts/index.md) с несколькими [Docker-контейнерами](https://yandex.cloud/ru/blog/posts/2022/03/docker-containers) внутри.
 
 Для создания Docker-контейнеров будет использоваться [Docker Compose спецификация](../../cos/concepts/coi-specifications.md#compose-spec).
@@ -97,11 +96,14 @@
         name: yc-auto-network
         ```
 
-     1. Создайте подсеть в зоне доступности `ru-central1-a`:
+     1. Создайте подсеть:
 
         ```bash
-        yc vpc subnet create --network-id enpabce123hd******** --range 192.168.1.0/24 --zone ru-central1-a
+        yc vpc subnet create --network-id enpabce123hd******** --range 192.168.1.0/24 --zone <зона_доступности>
         ```
+        Где `--zone` - [зона доступности](../../overview/concepts/geo-scope.md).
+
+        Список зон доступности можно получить командой `yc compute zone list`.
 
         Результат:
 
@@ -110,7 +112,7 @@
         folder_id: b0g12ga82bcv********
         created_at: "2023-03-13T16:23:12Z"
         network_id: enpabce123hd********
-        zone_id: ru-central1-a
+        zone_id: ******
         v4_cidr_blocks:
         - 192.168.1.0/24
         ```
@@ -118,7 +120,7 @@
    - API {#api}
 
      1. Создайте сеть с помощью метода [Create](../../vpc/api-ref/Network/create.md) для ресурса `Networks`.
-     1. Создать подсеть в зоне доступности `ru-central1-a` с помощью метода [Create](../../vpc/api-ref/Subnet/create.md) для ресурса `Subnets`.
+     1. Создайте подсеть с помощью метода [Create](../../vpc/api-ref/Subnet/create.md) для ресурса `Subnets`.
 
    {% endlist %}
 
@@ -205,7 +207,7 @@
        size: 2
    allocation_policy: # Политика распределения ВМ по зонам доступности.
      zones:
-       - zone_id: ru-central1-a
+       - zone_id: <зона_доступности>
    ```
 
    {% note info %}

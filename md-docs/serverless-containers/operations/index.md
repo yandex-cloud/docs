@@ -53,7 +53,7 @@
 * [Посмотреть графики мониторинга](monitoring.md)
 * [Посмотреть логи](logs.md)
 * [Записать логи в журнал выполнения](logs-write.md)
-* [Миграция контейнеров в зону ru-central1-d](migration.md)
+* [Миграция контейнеров в другую зону доступности](migration.md)
 * [Удалить контейнер](delete.md)
 
 ## Получение информации о триггере {#get-trigger}
@@ -70,6 +70,7 @@
 * [Создать триггер для бюджетов](budget-trigger-create.md)
 * [Создать триггер для Data Streams](data-streams-trigger-create.md)
 * [Создать триггер для почты](mail-trigger-create.md)
+* [Создать триггер для Яндекс Формы](yandex-forms-trigger-create.md)
 * [Создать триггер для Telegram](telegram-trigger-create.md)
 
 ## Управление триггером {#manage-trigger}

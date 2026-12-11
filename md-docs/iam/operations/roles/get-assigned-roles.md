@@ -27,7 +27,7 @@
   Чтобы посмотреть роли [пользователя с аккаунтом на Яндексе](../../concepts/users/accounts.md#passport), [федеративного](../../concepts/users/accounts.md#saml-federation), [локального](../../concepts/users/accounts.md#local) пользователя или [сервисного аккаунта](../../concepts/users/service-accounts.md) на облако:
 
     1. В [консоли управления](https://console.yandex.cloud) на панели сверху нажмите ![image](../../../_assets/console-icons/layout-side-content-left.svg) или ![image](../../../_assets/console-icons/chevron-down.svg) и выберите облако.
-    1. Перейдите на вкладку **Права доступа**.
+    1. Перейдите на вкладку ![persons-lock](../../../_assets/console-icons/persons-lock.svg) **Права доступа**.
     1. Найдите в списке нужного пользователя. Назначенные ему роли указаны в столбце **Роли**.
 
   Чтобы посмотреть роли [сервисного аккаунта](../../concepts/users/service-accounts.md) на каталог и его дочерние ресурсы:

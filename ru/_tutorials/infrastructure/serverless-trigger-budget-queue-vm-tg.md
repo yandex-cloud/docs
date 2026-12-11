@@ -1,7 +1,7 @@
 # Создание триггеров, которые вызывают функции {{ sf-name }} для остановки ВМ и отправки уведомлений в Telegram
 
 
-В этом руководстве вы создадите serverless-инфраструктуру, которая при превышении пороговых значений [бюджета](../../billing/concepts/budget.md) будет останавливать запущенные виртуальные машины и отправлять пользователю уведомления в Telegram.
+В этом руководстве вы создадите serverless-инфраструктуру, которая при превышении пороговых значений [уведомления о потреблении](../../billing/concepts/budget.md) будет останавливать запущенные виртуальные машины и отправлять пользователю уведомления в Telegram.
 
 [Триггер для бюджетов](../../functions/concepts/trigger/budget-trigger.md) будет вызывать [функцию](../../functions/concepts/function.md) {{ sf-name }}, а функция — останавливать [виртуальные машины](../../compute/concepts/vm.md#project) {{ compute-name }} и отправлять сообщение в [очередь](../../message-queue/concepts/queue.md) {{ message-queue-full-name }}.
 
@@ -10,7 +10,7 @@
 Чтобы развернуть проект:
 
 1. [Подготовьте облако к работе](#before-you-begin).
-1. [Создайте бюджет](#create-budget).
+1. [Создайте уведомление о потреблении](#create-budget).
 1. [Создайте очередь {{ message-queue-name }}](#create-queue).
 1. [Создайте функцию {{ sf-name }}, которую будет вызывать триггер для бюджетов](#create-budget-function).
 1. [Создайте триггер для бюджетов](#create-budget-trigger).
@@ -218,6 +218,10 @@ git clone https://github.com/yandex-cloud-examples/yc-telegram-bot-with-trigger-
         --range 192.168.1.0/24
       ```
 
+      Где `--zone` — [зона доступности](../../overview/concepts/geo-scope.md).
+
+      {% include [list-zones-yc](../../_includes/list-zones-yc.md) %}
+
       Результат:
 
       ```text
@@ -226,7 +230,7 @@ git clone https://github.com/yandex-cloud-examples/yc-telegram-bot-with-trigger-
       created_at: "2024-02-23T18:40:26Z"
       name: sample-subnet
       network_id: enp2gjcvrd59********
-      zone_id: <зона_доступности>
+      zone_id: ******
       v4_cidr_blocks:
         - 192.168.1.0/24
       ```
@@ -241,7 +245,7 @@ git clone https://github.com/yandex-cloud-examples/yc-telegram-bot-with-trigger-
 
 {% endlist %}
 
-## Создайте бюджет {#create-budget}
+## Создайте уведомление о потреблении {#create-budget}
 
 {% include [create-budget-for-triggering](../_tutorials_includes/create-budget-for-triggering.md) %}
 
@@ -462,7 +466,7 @@ git clone https://github.com/yandex-cloud-examples/yc-telegram-bot-with-trigger-
 
       * В поле **{{ ui-key.yacloud.serverless-functions.triggers.form.field_name }}** укажите имя триггера `trigger-for-budget-from-yc`.
       * В поле **{{ ui-key.yacloud.serverless-functions.triggers.form.field_type }}** выберите `{{ ui-key.yacloud.serverless-functions.triggers.form.label_billing-budget }}`.
-  1. В блоке **{{ ui-key.yacloud.serverless-functions.triggers.form.section_billing-budget }}** выберите ваш платежный аккаунт, затем укажите бюджет `vm-budget`, который создали ранее.
+  1. В блоке **{{ ui-key.yacloud.serverless-functions.triggers.form.section_billing-budget }}** выберите ваш платежный аккаунт, затем укажите уведомление о потреблении `vm-budget`, которое создали ранее.
   1. В блоке **Приёмники**:
 
       1. В поле **Тип приёмника** выберите `{{ ui-key.yacloud.serverless-functions.triggers.form.label_function }}`.
@@ -480,14 +484,14 @@ git clone https://github.com/yandex-cloud-examples/yc-telegram-bot-with-trigger-
     --invoke-function-name budget-trigger-handler \
     --invoke-function-service-account-id <идентификатор_сервисного_аккаунта>  \
     --billing-account-id <идентификатор_платежного_аккаунта>  \
-    --budget-id <идентификатор_бюджета>
+    --budget-id <идентификатор_уведомления_о_потреблении>
   ```
 
   Где:
 
   * `--invoke-function-service-account-id` — [идентификатор](../../iam/operations/sa/get-id.md) сервисного аккаунта `service-account-for-budget`, сохраненный ранее. Сервисный аккаунт будет использоваться для вызова функции.
-  * `--billing-account-id` — идентификатор [платежного аккаунта](../../billing/concepts/billing-account.md), сохраненный ранее при создании бюджета.
-  * `--budget-id` — идентификатор бюджета `vm-budget`, сохраненный ранее.
+  * `--billing-account-id` — идентификатор [платежного аккаунта](../../billing/concepts/billing-account.md), сохраненный ранее при создании уведомления о потреблении.
+  * `--budget-id` — идентификатор уведомления о потреблении `vm-budget`, сохраненный ранее.
 
   Результат:
 
@@ -878,7 +882,7 @@ git clone https://github.com/yandex-cloud-examples/yc-telegram-bot-with-trigger-
 
 ## Убедитесь, что по триггеру останавливаются ВМ и отправляются уведомления в Telegram {#test}
 
-Дождитесь, когда будут достигнуты пороговые значения, которые вы указали в бюджете. Убедитесь, что при достижении пороговых значений бюджета виртуальные машины `target-instance-1` и `target-instance-2` остановились, а Telegram-бот отправил вам уведомление о срабатывании триггера для бюджета:
+Дождитесь, когда будут достигнуты пороговые значения, которые вы указали в уведомлении о потреблении. Убедитесь, что при достижении пороговых значений уведомления виртуальные машины `target-instance-1` и `target-instance-2` остановились, а Telegram-бот отправил вам уведомление о срабатывании триггера для бюджета:
 
 ```text
 Budget trigger was triggered!

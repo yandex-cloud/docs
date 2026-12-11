@@ -11,7 +11,7 @@
 - Консоль управления {#console}
 
   1. В [консоли управления](https://console.yandex.cloud) на панели сверху нажмите ![image](../../../_assets/console-icons/layout-side-content-left.svg) или ![image](../../../_assets/console-icons/chevron-down.svg) и выберите нужный каталог. Если необходимо, [переключитесь на другое облако](../cloud/switch-cloud.md).
-  1. Перейдите на вкладку **Уведомления сервисов**.
+  1. На панели слева выберите ![megaphone](../../../_assets/console-icons/megaphone.svg) **Уведомления**.
   1. Нажмите кнопку ![image](../../../_assets/console-icons/plus.svg) **Добавить уведомление**.
   1. В открывшемся окне **Добавление пользователей** выберите:
 

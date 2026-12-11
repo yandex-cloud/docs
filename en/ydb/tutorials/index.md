@@ -1,6 +1,6 @@
 ---
 title: '{{ ydb-full-name }} use cases'
-description: Various use cases for {{ ydb-full-name }} in {{ yandex-cloud }}.
+description: Use cases for {{ ydb-full-name }} in {{ yandex-cloud }}.
 alternate:
   - href: en/ydb/tutorials/index.md
     type: text/markdown
@@ -38,3 +38,4 @@ alternate:
 * [{#T}](websocket-app.md)
 * [{#T}](maxpatrol/index.md)
 * [{#T}](postbox-webhook.md)
+* [{#T}](deploy-ydb-cluster-on-premise.md)

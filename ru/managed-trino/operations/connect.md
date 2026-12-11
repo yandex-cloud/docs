@@ -220,7 +220,7 @@ alternate:
             <dependency>
                 <groupId>io.trino</groupId>
                 <artifactId>trino-jdbc</artifactId>
-                <version>483</version>
+                <version>{{ mdb-versions.trino-version.actual }}</version>
             </dependency>
         </dependencies>
         <build>

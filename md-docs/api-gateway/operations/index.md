@@ -19,7 +19,7 @@
 * [Записать логи в журнал выполнения](api-gw-logs-write.md)
 * [Отключить домен](api-gw-domain-detach.md)
 * [Остановить и запустить API-шлюз](api-gw-stop-resume.md)
-* [Миграция API-шлюзов в зону ru-central1-d](api-gw-migration.md)
+* [Миграция API-шлюзов в другую зону доступности](api-gw-migration.md)
 * [Удалить API-шлюз](api-gw-delete.md)
 
 ## Получение информации о триггере {#trigger-info}
@@ -36,6 +36,7 @@
 * [Создать триггер для бюджетов](trigger/budget-trigger-create.md)
 * [Создать триггер для Data Streams](trigger/data-streams-trigger-create.md)
 * [Создать триггер для почты](trigger/mail-trigger-create.md)
+* [Создать триггер для Яндекс Формы](trigger/yandex-forms-trigger-create.md)
 * [Создать триггер для Telegram](trigger/telegram-trigger-create.md)
 
 ## Управление триггером {#trigger-manage}

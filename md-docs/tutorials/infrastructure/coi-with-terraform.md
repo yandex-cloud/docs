@@ -4,6 +4,7 @@
 
 Чтобы с помощью Terraform создать конфигурации и запустить [виртуальную машину](../../compute/concepts/vm.md) или [группу виртуальных машин](../../compute/concepts/instance-groups/index.md) на базе образа [Container Optimized Image](../../cos/concepts/index.md), выполните следующие действия.
 
+
 ## Перед началом работы {#before-begin}
 
 Если у вас еще нет Terraform, [установите его и настройте провайдер Yandex Cloud](../infrastructure-management/terraform-quickstart.md#install-terraform).
@@ -104,7 +105,10 @@
 
     * `cloud_id` — [идентификатор](../../resource-manager/operations/cloud/get-id.md) облака, в котором вы будете создавать инфраструктуру.
     * `folder_id` — [идентификатор](../../resource-manager/operations/folder/get-id.md) каталога, в котором вы будете создавать инфраструктуру.
-    * `zone` — [зона доступности](*availability_zone), в которой вы будете создавать инфраструктуру. Например: `ru-central1-a`.
+    * `zone` — [зона доступности](*availability_zone), в которой вы будете создавать инфраструктуру.
+
+      Список зон доступности можно получить командой `yc compute zone list`.
+
     * `cidr` — [CIDR подсети](../../vpc/concepts/network.md#subnet), в которой вы будете создавать виртуальную машину. Например: `192.168.1.0/24`.
 1. Используйте образ Container Optimized Image из [семейства образов](../../compute/concepts/image.md#family) Yandex Cloud. Для этого в конфигурационный файл `example.tf` добавьте строки:
 
@@ -523,7 +527,10 @@
 
     * `cloud_id` — [идентификатор](../../resource-manager/operations/cloud/get-id.md) облака, в котором вы будете создавать инфраструктуру.
     * `folder_id` — [идентификатор](../../resource-manager/operations/folder/get-id.md) каталога, в котором вы будете создавать инфраструктуру.
-    * `zone1`, `zone2` — [зоны доступности](*availability_zone), в которых вы будете создавать подсети и в которых будут распределяться виртуальные машины группы. Например: `ru-central1-a` и `ru-central1-b`.
+    * `zone1`, `zone2` — [зоны доступности](*availability_zone), в которых вы будете создавать подсети и в которых будут распределяться виртуальные машины группы.
+
+      Список зон доступности можно получить командой `yc compute zone list`.
+
     * `cidr1`, `cidr2` — [CIDR подсетей](../../vpc/concepts/network.md#subnet), в которых будут располагаться виртуальные машины группы. Например: `192.168.1.0/24` и `172.16.1.0/24`.
 1. Используйте файлы `cloud_config.yaml` и `declaration.yaml` из раздела [Создайте файлы конфигурации ВМ](#create-config-vm).
 1. В директории `~/cloud-terraform` создайте файл `output.tf`, чтобы отобразить публичные IP-адреса каждой ВМ из группы:

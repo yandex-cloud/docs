@@ -1,6 +1,5 @@
 # Создание группы виртуальных машин с {{ coi }} и несколькими Docker-контейнерами
 
-
 Вы можете создать [группу виртуальных машин](../../compute/concepts/instance-groups/index.md) на базе [образа](../../compute/concepts/image.md) [{{ coi }}](../../cos/concepts/index.md) с несколькими [Docker-контейнерами](/blog/posts/2022/03/docker-containers) внутри.
 
 Для создания Docker-контейнеров будет использоваться [Docker Compose спецификация](../../cos/concepts/coi-specifications.md#compose-spec).
@@ -89,11 +88,14 @@
         name: yc-auto-network
         ```
 
-     1. Создайте подсеть в зоне доступности `{{ region-id }}-a`:
+     1. Создайте подсеть:
 
         ```bash
-        yc vpc subnet create --network-id enpabce123hd******** --range 192.168.1.0/24 --zone {{ region-id }}-a
+        yc vpc subnet create --network-id enpabce123hd******** --range 192.168.1.0/24 --zone <зона_доступности>
         ```
+        Где `--zone` - [зона доступности](../../overview/concepts/geo-scope.md).
+
+        {% include [list-zones-yc](../../_includes/list-zones-yc.md) %}
 
         Результат:
 
@@ -102,7 +104,7 @@
         folder_id: b0g12ga82bcv********
         created_at: "2023-03-13T16:23:12Z"
         network_id: enpabce123hd********
-        zone_id: {{ region-id }}-a
+        zone_id: ******
         v4_cidr_blocks:
         - 192.168.1.0/24
         ```
@@ -110,7 +112,7 @@
    - API {#api}
 
      1. Создайте сеть с помощью метода [Create](../../vpc/api-ref/Network/create.md) для ресурса `Networks`.
-     1. Создать подсеть в зоне доступности `{{ region-id }}-a` с помощью метода [Create](../../vpc/api-ref/Subnet/create.md) для ресурса `Subnets`.
+     1. Создайте подсеть с помощью метода [Create](../../vpc/api-ref/Subnet/create.md) для ресурса `Subnets`.
 
    {% endlist %}
 
@@ -168,7 +170,7 @@
        size: 2
    allocation_policy: # Политика распределения ВМ по зонам доступности.
      zones:
-       - zone_id: {{ region-id }}-a
+       - zone_id: <зона_доступности>
    ```
 
    {% note info %}

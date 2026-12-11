@@ -1,5 +1,5 @@
 ---
-title: Миграция контейнеров в зону {{ region-id }}-d
+title: Миграция контейнеров в другую зону доступности
 description: В статье вы узнаете, как перенести подсети для контейнеров в другую зону.
 alternate:
   - href: ru/serverless-containers/operations/migration.md
@@ -7,6 +7,6 @@ alternate:
     title: Markdown version
 ---
 
-# Миграция контейнеров в зону {{ region-id }}-d
+# Миграция контейнеров в другую зону доступности
 
 {% include notitle [migration](../../_includes/functions/migration.md) %}

@@ -48,7 +48,7 @@
    - Консоль управления {#console}
 
      1. В [консоли управления](https://console.yandex.cloud) выберите [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder), в котором будет создан реестр.
-     1. В списке сервисов выберите **Container Registry**.
+     1. [Перейдите](https://console.yandex.cloud/link/container-registry) в сервис **Container Registry**.
      1. Нажмите кнопку **Создать реестр**.
      1. Задайте имя реестра.
      1. Нажмите кнопку **Создать реестр**.
@@ -85,7 +85,7 @@
    - Консоль управления {#console}
 
      1. В [консоли управления](https://console.yandex.cloud) выберите нужный каталог.
-     1. Перейдите в сервис **Identity and Access Management**.
+     1. [Перейдите](https://console.yandex.cloud/link/iam) в сервис **Identity and Access Management**.
      1. Нажмите **Создать сервисный аккаунт**.
      1. Введите имя [сервисного аккаунта](../../../iam/concepts/users/service-accounts.md).
      1. Нажмите ![image](../../../_assets/console-icons/plus.svg) **Добавить роль** и выберите `container-registry.images.scanner`.
@@ -239,7 +239,7 @@
 
   1. В [консоли управления](https://console.yandex.cloud) перейдите в каталог, в котором хотите создать триггер.
   1. [Перейдите](https://console.yandex.cloud/link/functions) в сервис **Cloud Functions**.
-  1. Перейдите на вкладку **Триггеры**.
+  1. На панели слева выберите ![gear-play](../../../_assets/console-icons/gear-play.svg) **Триггеры**.
   1. Нажмите кнопку **Создать триггер**.
   1. В блоке **Базовые параметры**:
      * Введите имя и описание триггера.

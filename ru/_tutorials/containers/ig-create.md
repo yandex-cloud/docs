@@ -1,6 +1,5 @@
 # Создать группу ВМ с {{ coi }}
 
-
 Для запуска нескольких экземпляров сервиса в Docker-контейнерах вы можете создать группу виртуальных машин на базе образа [{{ coi }}](../../cos/concepts/index.md). В такой группе обновлять Docker-контейнер можно с помощью метаданных ВМ используя [COI или Docker Compose спецификацию](../../cos/concepts/coi-specifications.md).
 
 {% include [warning.md](../../_includes/instance-groups/warning.md) %}

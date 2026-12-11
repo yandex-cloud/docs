@@ -6,14 +6,6 @@ alternate:
 ---
 # Upgrading to the paid version
 
-{% note warning %}
-
-Currently, the trial period and introduction grant are unavailable for new clients.
-
-Please proceed to [upgrading to the paid version](./upgrade-to-paid.md).
-
-{% endnote %}
-
 You do not upgrade to the paid version automatically after the trial period ends. To upgrade to the paid version, go to [{{ billing-name }}]({{ link-console-billing }}), open the billing account page, and click **{{ ui-key.yacloud_billing.billing.account.dashboard.button_go-pay }}**.
 
 

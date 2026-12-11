@@ -1,6 +1,5 @@
 # Создание ВМ с {{ coi }}
 
-
 Создайте виртуальную машину из образа [{{ coi }}](../../cos/concepts/index.md) и запустите на ней [Docker-контейнер](/blog/posts/2022/03/docker-containers).
 
 ## Перед началом работы {#before-you-begin}

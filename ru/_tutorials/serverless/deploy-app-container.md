@@ -144,12 +144,12 @@
   1. [Перейдите]({{ link-console-main }}/link/vpc) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_vpc }}**.
   1. Нажмите **{{ ui-key.yacloud.vpc.networks.button_create }}**.
   1. В поле **{{ ui-key.yacloud.vpc.networks.create.field_name }}** укажите `mongo-express-network`.
-  1. В поле **{{ ui-key.yacloud.vpc.networks.create.field_advanced }}** выберите опцию **{{ ui-key.yacloud.vpc.networks.create.field_is-default }}**.
+  1. В поле **{{ ui-key.yacloud.vpc.networks.create.field_advanced }}** отключите опцию **{{ ui-key.yacloud.vpc.networks.create.field_is-default }}**.
   1. Нажмите **{{ ui-key.yacloud.vpc.networks.button_create }}**.
   1. На панели слева выберите ![subnets](../../_assets/vpc/subnets.svg) **{{ ui-key.yacloud.vpc.switch_networks }}**.
   1. Нажмите **{{ ui-key.yacloud.vpc.subnetworks.button_action-create }}**.
-  1. В поле **{{ ui-key.yacloud.vpc.subnetworks.create.field_name }}** укажите `mongo-express-subnet-{{ region-id }}-b`.
-  1. В поле **{{ ui-key.yacloud.vpc.subnetworks.create.field_zone }}** выберите [зону доступности](../../overview/concepts/geo-scope.md) `{{ region-id }}-b`.
+  1. В поле **{{ ui-key.yacloud.vpc.subnetworks.create.field_name }}** укажите `mongo-express-subnet`.
+  1. В поле **{{ ui-key.yacloud.vpc.subnetworks.create.field_zone }}** выберите [зону доступности](../../overview/concepts/geo-scope.md).
   1. В поле **{{ ui-key.yacloud.vpc.subnetworks.create.field_network }}** выберите облачную сеть `mongo-express-network`.
   1. В поле **{{ ui-key.yacloud.vpc.subnetworks.create.field_ip }}** укажите `192.168.1.0/24`.
   1. Нажмите **{{ ui-key.yacloud.vpc.subnetworks.create.button_create }}**.
@@ -179,11 +179,11 @@
 
       ```bash
       yc vpc subnet create \
-         --name mongo-express-subnet-{{ region-id }}-b \
-         --zone {{ region-id }}-b \
-         --network-id <идентификатор_сети> \
-         --range 192.168.1.0/24
-      ```
+        --name mongo-express-subnet \
+        --zone <зона_доступности> \
+        --network-id <идентификатор_сети> \
+        --range 192.168.1.0/24
+     ```
 
       Где:
 
@@ -198,9 +198,9 @@
       id: e2l9i0eaq32t********
       folder_id: b1g681qpemb4********
       created_at: "2025-06-14T09:27:37Z"
-      name: mongo-express-subnet-ru-central1-b
+      name: mongo-express-subnet
       network_id: enp1b4okmg57********
-      zone_id: ru-central1-b
+      zone_id: ******
       v4_cidr_blocks:
         - 192.168.1.0/24
       ```
@@ -329,7 +329,7 @@
   1. В блоке **{{ ui-key.yacloud.k8s.node-groups.create.section_allocation-policy }}** выберите [зону доступности](../../overview/concepts/geo-scope.md), в которой будет создана ВМ. Если вы не знаете, какая зона доступности вам нужна, оставьте выбранную по умолчанию.
   1. В блоке **{{ ui-key.yacloud.compute.instances.create.section_network }}**:
 
-      * В поле **{{ ui-key.yacloud.component.compute.network-select.field_subnetwork }}** выберите подсеть `mongo-express-subnet-{{ region-id }}-b`.
+      * В поле **{{ ui-key.yacloud.component.compute.network-select.field_subnetwork }}** выберите подсеть `mongo-express-subnet`.
       * В поле **{{ ui-key.yacloud.component.compute.network-select.field_external }}** выберите `{{ ui-key.yacloud.component.compute.network-select.switch_auto }}`.
 
   1. В блоке **{{ ui-key.yacloud.compute.instances.create.section_access }}** выберите вариант **{{ ui-key.yacloud.compute.instance.access-method.label_oslogin-control-ssh-option-title }}** и укажите данные для доступа на ВМ:
@@ -369,8 +369,8 @@
       yc compute instance create-with-container \
         --docker-compose-file docker-spec.yaml \
         --name mongo-vm \
-        --zone {{ region-id }}-b \
-        --network-interface subnet-name=mongo-express-subnet-{{ region-id }}-b,nat-ip-version=ipv4 \
+        --zone <зона_доступности> \
+        --network-interface subnet-name=mongo-express-subnet,nat-ip-version=ipv4 \
         --ssh-key <путь_к_файлу_открытого_ключа> \
         --create-boot-disk size=30
       ```
@@ -380,6 +380,9 @@
       * `--docker-compose-file` — путь к [файлу спецификации](../../cos/concepts/coi-specifications.md#coi-spec) Docker-контейнера.
       * `--name` — имя ВМ.
       * `--zone` — зона доступности.
+
+        {% include [list-zones-yc](../../_includes/list-zones-yc.md) %}
+
       * `--network-interface` — сетевые настройки ВМ.
       * `--ssh-key` — путь к файлу открытого ключа SSH, например `./ssh-key.pub`. Имя пользователя по умолчанию для доступа по SSH — `yc-user`.
       * `--create-boot-disk size` — размер загрузочного диска. Должен быть не менее 30 ГБ.

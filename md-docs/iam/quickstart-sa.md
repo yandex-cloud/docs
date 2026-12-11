@@ -26,7 +26,7 @@
 1. Убедитесь, что у вас есть нужные [роли](concepts/access-control/roles.md):
 
     1. В консоли управления на панели сверху нажмите ![image](../_assets/console-icons/layout-side-content-left.svg) или ![image](../_assets/console-icons/chevron-down.svg) и выберите нужное облако.
-    1. Перейдите на вкладку **Права доступа**.
+    1. Перейдите на вкладку ![persons-lock](../_assets/console-icons/persons-lock.svg) **Права доступа**.
     1. В строке поиска введите свою учетную запись.
     1. Проверьте, что для вашей учетной записи указаны роли:
 

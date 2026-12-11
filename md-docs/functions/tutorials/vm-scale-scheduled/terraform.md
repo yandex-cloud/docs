@@ -29,6 +29,7 @@
 
 ## Создайте инфраструктуру {#deploy}
 
+
 [Terraform](https://www.terraform.io/) позволяет быстро создать облачную инфраструктуру в Yandex Cloud и управлять ею с помощью файлов конфигураций. В файлах конфигураций хранится описание инфраструктуры на языке HCL (HashiCorp Configuration Language). При изменении файлов конфигураций Terraform автоматически определяет, какая часть вашей конфигурации уже развернута, что следует добавить или удалить.
 
 Terraform распространяется под лицензией [Business Source License](https://github.com/hashicorp/terraform/blob/main/LICENSE), а [провайдер Yandex Cloud для Terraform](https://github.com/yandex-cloud/terraform-provider-yandex) — под лицензией [MPL-2.0](https://www.mozilla.org/en-US/MPL/2.0/).
@@ -79,6 +80,14 @@ Terraform распространяется под лицензией [Business S
             type = string
           }
           
+          variable "zone1" {
+            type = string
+          }
+          
+          variable "zone2" {
+            type = string
+          }
+          
           # Настройка провайдера
           
           terraform {
@@ -124,16 +133,16 @@ Terraform распространяется под лицензией [Business S
             name = "vm-scale-scheduled-network"
           }
           
-          resource "yandex_vpc_subnet" "vm-scale-scheduled-subnet-a" {
-            name           = "vm-scale-scheduled-subnet-a"
-            zone           = "ru-central1-a"
+          resource "yandex_vpc_subnet" "vm-scale-scheduled-subnet-1" {
+            name           = "vm-scale-scheduled-subnet-1"
+            zone           = var.zone1
             v4_cidr_blocks = ["192.168.1.0/24"]
             network_id     = yandex_vpc_network.vm-scale-scheduled-network.id
           }
           
-          resource "yandex_vpc_subnet" "vm-scale-scheduled-subnet-b" {
-            name           = "vm-scale-scheduled-subnet-b"
-            zone           = "ru-central1-b"
+          resource "yandex_vpc_subnet" "vm-scale-scheduled-subnet-2" {
+            name           = "vm-scale-scheduled-subnet-2"
+            zone           = var.zone2
             v4_cidr_blocks = ["192.168.2.0/24"]
             network_id     = yandex_vpc_network.vm-scale-scheduled-network.id
           }
@@ -152,8 +161,8 @@ Terraform распространяется под лицензией [Business S
           
             allocation_policy {
               zones = [
-                "ru-central1-a",
-                "ru-central1-b"
+                var.zone1,
+                var.zone2
               ]
             }
           
@@ -176,8 +185,8 @@ Terraform распространяется под лицензией [Business S
               network_interface {
                 network_id = yandex_vpc_network.vm-scale-scheduled-network.id
                 subnet_ids = [
-                  yandex_vpc_subnet.vm-scale-scheduled-subnet-a.id,
-                  yandex_vpc_subnet.vm-scale-scheduled-subnet-b.id
+                  yandex_vpc_subnet.vm-scale-scheduled-subnet-1.id,
+                  yandex_vpc_subnet.vm-scale-scheduled-subnet-2.id
                 ]
               }
           
@@ -261,6 +270,8 @@ Terraform распространяется под лицензией [Business S
           folder_id    = "<идентификатор_каталога>"
           username     = "<имя_пользователя_ВМ>"
           ssh_key_path = "<путь_к_публичному_SSH-ключу>"
+          zone1        = "<зона_доступности1>"
+          zone2        = "<зона_доступности2>"
           ```
 
           {% endcut %}
@@ -315,6 +326,10 @@ Terraform распространяется под лицензией [Business S
    * `folder_id` — [идентификатор каталога](../../../resource-manager/operations/folder/get-id.md), в котором будут создаваться ресурсы.
    * `username` — имя пользователя, который будет создан на ВМ.
    * `ssh_key_path` — путь к файлу с открытым SSH-ключом для аутентификации пользователя на ВМ. Создать пару ключей можно по [инструкции](../../../compute/operations/vm-connect/ssh.md#creating-ssh-keys).
+   * `zone1` — первая [зона доступности](../../../overview/concepts/geo-scope.md), в которой будет создана подсеть `vm-scale-scheduled-subnet-1`.
+   * `zone2` — вторая зона доступности, отличная от `zone1`, в которой будет создана подсеть `vm-scale-scheduled-subnet-2`.
+
+   Список зон доступности можно получить командой `yc compute zone list`.
 
 1. Создайте ресурсы:
 

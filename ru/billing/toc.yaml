@@ -40,7 +40,7 @@ items:
             href: operations/change-payment-method.md
       - name: Оптимизация расходов
         items:
-          - name: Установить уведомления
+          - name: Настроить уведомления о потреблении
             href: operations/budgets.md
           - name: Зарезервировать потребление (CVoS)
             href: operations/purchase-cvos.md
@@ -100,7 +100,7 @@ items:
         href: concepts/cvos.md
       - name: Free tier
         href: concepts/serverless-free-tier.md
-      - name: Бюджет
+      - name: Уведомления о потреблении
         href: concepts/budget.md
       - name: Договор
         href: concepts/contract.md

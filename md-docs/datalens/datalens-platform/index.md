@@ -62,6 +62,12 @@
 
  - [История запросов](operations/sql/query-history.md)
 
+## Рабочие пространства
+
+ - [Обзор](concepts/workspaces/index.md)
+
+ - [Управление рабочими пространствами](operations/workspaces/manage-workspaces.md)
+
 ## Кластеры и окружения
 
  - [Обзор](concepts/clusters/index.md)

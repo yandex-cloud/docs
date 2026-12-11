@@ -135,6 +135,8 @@ items:
             href: tutorials/maxpatrol/terraform.md
       - name: '{{ postbox-full-name }} integration with external systems via webhooks'
         href: tutorials/postbox-webhook.md
+      - name: Deploying a {{ ydb-short-name }} cluster in an external infrastructure
+        href: tutorials/deploy-ydb-cluster-on-premise.md
   - name: Concepts
     items:
       - name: Overview

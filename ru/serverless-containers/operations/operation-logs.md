@@ -18,7 +18,6 @@ alternate:
 
   1. В [консоли управления]({{ link-console-main }}) откройте каталог, в котором находится контейнер.
   1. [Перейдите]({{ link-console-main }}/link/serverless-containers) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_serverless-containers }}**.
-  1. На панели слева выберите ![image](../../_assets/console-icons/boxes-3.svg) **{{ ui-key.yacloud.serverless-containers.label_containers }}**.
   1. Выберите нужный контейнер.
   1. Перейдите на вкладку **{{ ui-key.yacloud.common.operations-key-value }}** для выбранного контейнера.
 

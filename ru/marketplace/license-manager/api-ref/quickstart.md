@@ -115,7 +115,7 @@ alternate:
       "virtualClock": {
         "driftToken": 0
       },
-      "zone": "projects/b1g681qpemb4********/zones/ru-central1-b"
+      "zone": "projects/b1g681qpemb4********/zones/******"
     }
     ```
 

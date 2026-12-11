@@ -4,8 +4,9 @@
 
   1. Войдите в [консоль управления]({{ link-console-main }}) с учетной записью администратора или владельца облака.
   1. В левой части экрана нажмите на строку с именем [облака](../../resource-manager/concepts/resources-hierarchy.md#cloud) или [каталога](../../resource-manager/concepts/resources-hierarchy.md#folder), на который вы хотите назначить роль группе пользователей.
-  1. В верхней части экрана перейдите на вкладку **{{ ui-key.yacloud.common.resource-acl.label_access-bindings }}** и нажмите кнопку **{{ ui-key.yacloud.common.resource-acl.button_configure-access }}**. В открывшемся окне:
-
+  1. Перейдите на вкладку ![persons-lock](../../_assets/console-icons/persons-lock.svg) **{{ ui-key.yacloud.common.resource-acl.label_access-bindings }}**.
+  1. Нажмите кнопку ![lock-open](../../_assets/console-icons/lock-open.svg) **{{ ui-key.yacloud.common.resource-acl.button_configure-access }}**. В открывшемся окне:
+      1. Выберите раздел **{{ ui-key.yacloud_org.pages.groups }}** и выберите [группу](../../organization/concepts/groups.md) или воспользуйтесь поиском по названию группы.
       1. Перейдите на вкладку **{{ ui-key.yacloud_org.pages.groups }}** и выберите [группу](../../organization/concepts/groups.md) или воспользуйтесь поиском по названию группы.
 
           Вы также можете назначить роль одной из [системных](../../iam/concepts/access-control/system-group.md) групп:

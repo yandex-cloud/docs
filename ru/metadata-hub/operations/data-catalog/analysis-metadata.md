@@ -25,7 +25,7 @@ alternate:
 
   1. В [консоли управления]({{ link-console-main }}) выберите [каталог ресурсов](../../../resource-manager/concepts/resources-hierarchy.md#folder), в котором создан каталог метаданных.
   1. [Перейдите]({{ link-console-main }}/link/metadata-hub) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_metadata-hub }}**.
-  1. В блоке **{{ ui-key.yacloud.metadata-hub.label_manage-metadata }}** выберите **{{ ui-key.yacloud.iam.folder.dashboard.label_data-catalog }}**.
+  1. На вкладке **{{ ui-key.yacloud.metadata-hub.MetadataHub.Overview.label_manage-metadata }}** выберите **{{ ui-key.yacloud.iam.folder.dashboard.label_data-catalog }}**.
   1. В открывшемся списке выберите каталог метаданных.
   1. Перейдите на вкладку **{{ ui-key.yacloud.data-catalog.layout.label.search-new-layout_Y7pK2 }}**.
   1. Выберите в списке строку с типом **Набор данных** и перейдите на вкладку **Связи**. На вкладке отобразится граф связей выбранной таблицы с объектами БД источника, а также связей вида `таблица` → `сервис {{ data-transfer-full-name }}` → `таблица`.
@@ -33,6 +33,7 @@ alternate:
      Каждая вершина графа представляет таблицу и содержит раскрывающийся список колонок таблицы.
 
   1. Настройте отображение объектов и их связей на графе:
+      
       * Выберите глубину отображения объектов в поле **{{ ui-key.yacloud.data-catalog.label_asset-lineage-depth }}**. По умолчанию глубина равна двум, т. е. отображаются объекты, удаленные не более чем на две связи от выбранной таблицы.
       * Выберите опцию **{{ ui-key.yacloud.data-catalog.label_asset-lineage-weak }}** для отображения всех связей объектов на графе.
       * Чтобы посмотреть список колонок объекта, раскройте список **Колонки**.

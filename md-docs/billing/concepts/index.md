@@ -14,7 +14,7 @@
 * [Pay as you go (оплата по мере использования)](payg.md)
 * [Резервируемое потребление](cvos.md)
 * [Уровень нетарифицируемого использования (free tier)](serverless-free-tier.md)
-* [Бюджет](budget.md)
+* [Уведомления о потреблении](budget.md)
 * [Договор](contract.md)
 * [Квоты и лимиты в сервисе Yandex Cloud Billing](limits.md)
 * [Глоссарий](glossary.md)

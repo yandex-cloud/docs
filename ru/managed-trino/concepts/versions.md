@@ -11,17 +11,9 @@ alternate:
 
 ## Доступные версии {{ TR }} {#available-versions}
 
-Сервис {{ mtr-name }} поддерживает следующие версии {{ TR }}:
 
-#|
-|| **Версия {{ TR }}** | **История изменений** ||
-|| `461` | [Описание версии](https://trino.io/docs/current/release/release-461.html) ||
-|| `468` | [Описание версии](https://trino.io/docs/current/release/release-468.html) ||
-|| `476` | [Описание версии](https://trino.io/docs/current/release/release-476.html) ||
-|| `483` | [Описание версии](https://trino.io/docs/current/release/release-483.html) ||
-|#
+Список доступных версий {{ TR }} и версию по умолчанию можно посмотреть в форме [создания кластера](../operations/cluster-create.md).
 
-При создании кластера по умолчанию используется версия `483`.
 
 ## Обновление версий {#update}
 

@@ -110,7 +110,7 @@
       ```bash
       yc compute instance create \
         --name postfix-server \
-        --zone {{ region-id }}-b \
+        --zone <зона_доступности> \
         --platform-id standard-v3 \
         --cores 2 \
         --core-fraction 100 \
@@ -129,6 +129,9 @@
           {% include [name-fqdn](../../_includes/compute/name-fqdn.md) %}
 
       * `--zone` — [зона доступности](../../overview/concepts/geo-scope.md), которая соответствует выбранной подсети.
+
+          {% include [list-zones-yc](../../_includes/list-zones-yc.md) %}
+
       * `--platform-id` — [платформа](../../compute/concepts/vm-platforms.md)
       * `--cores` — [количество vCPU](../../compute/concepts/vm.md) ВМ.
       * `--core-fraction` — гарантированная доля vCPU в %.
@@ -148,7 +151,7 @@
       folder_id: b1g681qpemb4********
       created_at: "2025-08-20T11:01:11Z"
       name: postfix-server
-      zone_id: {{ region-id }}-b
+      zone_id: ******
       platform_id: standard-v3
       resources:
         memory: "2147483648"

@@ -132,13 +132,20 @@
      ```
 
      Подробнее о команде `yc vpc network create` смотрите в [справочнике CLI](../../cli/cli-ref/vpc/cli-ref/network/create.md).
-  1. Создайте подсеть `vm-scale-scheduled-subnet-a` в [зоне доступности](../../overview/concepts/geo-scope.md) `{{ region-id }}-a`:
+  1. Создайте подсети `vm-scale-scheduled-subnet-1` и `vm-scale-scheduled-subnet-2` в двух разных [зонах доступности](../../overview/concepts/geo-scope.md):
 
      ```bash
-     yc vpc subnet create --name vm-scale-scheduled-subnet-a \
+     yc vpc subnet create --name vm-scale-scheduled-subnet-1 \
        --folder-name example-folder \
        --network-name vm-scale-scheduled-network --range 192.168.1.0/24 \
-       --zone {{ region-id }}-a
+       --zone <зона_доступности1>
+     ```
+
+     ```bash
+     yc vpc subnet create --name vm-scale-scheduled-subnet-2 \
+       --folder-name example-folder \
+       --network-name vm-scale-scheduled-network --range 192.168.2.0/24 \
+       --zone <зона_доступности2>
      ```
 
      Результат:
@@ -147,40 +154,21 @@
      id: e1lnabc23r1c********
      folder_id: b0g12ga82bcv********
      created_at: "2022-03-15T09:56:51.859345Z"
-     name: vm-scale-scheduled-subnet-a
+     name: vm-scale-scheduled-subnet-1
      network_id: enpabce123hd********
-     zone_id: {{ region-id }}-a
+     zone_id: ******
      v4_cidr_blocks:
      - 192.168.1.0/24
      ```
 
+     {% include [list-zones-yc](../../_includes/list-zones-yc.md) %}
+
      Подробнее о команде `yc vpc subnet create` смотрите в [справочнике CLI](../../cli/cli-ref/vpc/cli-ref/subnet/create.md).
-  1. Создайте подсеть `vm-scale-scheduled-network-b` в зоне доступности `{{ region-id }}-b`:
-
-     ```bash
-     yc vpc subnet create --name vm-scale-scheduled-subnet-b \
-       --folder-name example-folder \
-       --network-name vm-scale-scheduled-network --range 192.168.2.0/24 \
-       --zone {{ region-id }}-b
-     ```
-
-     Результат:
-
-     ```yaml
-     id: b1csa2b3clid********
-     folder_id: b0g12ga82bcv********
-     created_at: "2022-03-15T09:57:48.934429Z"
-     name: vm-scale-scheduled-subnet-b
-     network_id: enpabce123hd********
-     zone_id: {{ region-id }}-b
-     v4_cidr_blocks:
-     - 192.168.2.0/24
-     ```
 
 - API {#api}
 
   1. Создайте сеть `vm-scale-scheduled-network` с помощью метода REST API [create](../../vpc/api-ref/Network/create.md) для ресурса [Network](../../vpc/api-ref/Network/index.md) или вызова gRPC API [NetworkService/Create](../../vpc/api-ref/grpc/Network/create.md).
-  1. Создайте подсети `vm-scale-scheduled-subnet-a` в зоне доступности `{{ region-id }}-a` и `vm-scale-scheduled-subnet-b` в зоне `{{ region-id }}-b` с помощью метода REST API [create](../../vpc/api-ref/Subnet/create.md) для ресурса [Subnet](../../vpc/api-ref/Subnet/index.md) или вызова gRPC API [SubnetService/Create](../../vpc/api-ref/grpc/Subnet/create.md).
+  1. Создайте подсети `vm-scale-scheduled-subnet-1` и `vm-scale-scheduled-subnet-2` в двух разных [зонах доступности](../../overview/concepts/geo-scope.md) с помощью метода REST API [create](../../vpc/api-ref/Subnet/create.md) для ресурса [Subnet](../../vpc/api-ref/Subnet/index.md) или вызова gRPC API [SubnetService/Create](../../vpc/api-ref/grpc/Subnet/create.md).
 
 {% endlist %}
 
@@ -199,7 +187,7 @@
   1. В блоке **{{ ui-key.yacloud.compute.groups.create.section_base }}**:
      * В поле **{{ ui-key.yacloud.compute.groups.create.field_name }}** укажите `vm-scale-scheduled-ig`.
      * Выберите **{{ ui-key.yacloud.compute.groups.create.field_service-account }}** `vm-scale-scheduled-sa`.
-  1. В блоке **{{ ui-key.yacloud.compute.groups.create.section_allocation }}** в поле **{{ ui-key.yacloud.compute.groups.create.field_zone }}** выберите `{{ region-id }}-a` и `{{ region-id }}-b`.
+  1. В блоке **{{ ui-key.yacloud.compute.groups.create.section_allocation }}** в поле **{{ ui-key.yacloud.compute.groups.create.field_zone }}** выберите ранее созданные зоны доступности.
   1. В блоке **{{ ui-key.yacloud.compute.groups.create.section_instance }}** нажмите **{{ ui-key.yacloud.compute.groups.create.button_instance_empty-create }}** и в открывшемся окне:
      * В блоке **{{ ui-key.yacloud.compute.instances.create.section_image }}** на вкладке **{{ ui-key.yacloud.compute.instances.create.section_image }}** выберите [Ubuntu 20.04](/marketplace/products/yc/ubuntu-20-04-lts).
      * В блоке **{{ ui-key.yacloud.compute.instances.create.section_platform }}** укажите следующие настройки:
@@ -256,10 +244,10 @@
        ```
 
        Подробнее о команде `yc vpc network get` смотрите в [справочнике CLI](../../cli/cli-ref/vpc/cli-ref/network/get.md).
-     * Идентификатор подсети `vm-scale-scheduled-subnet-a`:
+     * Идентификатор подсети `vm-scale-scheduled-subnet-1`:
 
        ```bash
-       yc vpc subnet get vm-scale-scheduled-subnet-a \
+       yc vpc subnet get vm-scale-scheduled-subnet-1 \
          --folder-name example-folder | grep "^id"
        ```
 
@@ -270,10 +258,10 @@
        ```
 
        Подробнее о команде `yc vpc subnet get` смотрите в [справочнике CLI](../../cli/cli-ref/vpc/cli-ref/subnet/get.md).
-     * Идентификатор подсети `vm-scale-scheduled-subnet-b`:
+     * Идентификатор подсети `vm-scale-scheduled-subnet-2`:
 
        ```bash
-       yc vpc subnet get vm-scale-scheduled-subnet-b \
+       yc vpc subnet get vm-scale-scheduled-subnet-2 \
          --folder-name example-folder | grep "^id"
        ```
 
@@ -284,7 +272,8 @@
        ```
 
        Подробнее о команде `yc vpc subnet get` смотрите в [справочнике CLI](../../cli/cli-ref/vpc/cli-ref/subnet/get.md).
-  1. Получите идентификатор последней версии публичного образа [Ubuntu 20.04 LTS](/marketplace/products/yc/ubuntu-20-04-lts):
+ 
+    1. Получите идентификатор последней версии публичного образа [Ubuntu 20.04 LTS](/marketplace/products/yc/ubuntu-20-04-lts):
 
      ```bash
      yc compute image get-latest-from-family ubuntu-2004-lts \
@@ -325,7 +314,8 @@
   1. Получите идентификаторы ресурсов, созданных ранее:
      * Идентификатор сервисного аккаунта `vm-scale-scheduled-sa` — с помощью метода REST API [get](../../iam/api-ref/ServiceAccount/get.md) для ресурса [ServiceAccount](../../iam/api-ref/ServiceAccount/index.md) или вызова gRPC API [ServiceAccountService/Get](../../iam/api-ref/grpc/ServiceAccount/get.md).
      * Идентификатор сети `vm-scale-scheduled-network` — с помощью метода REST API [get](../../vpc/api-ref/Network/get.md) для ресурса [Network](../../vpc/api-ref/Network/index.md) или вызова gRPC API [NetworkService/Get](../../vpc/api-ref/grpc/Network/get.md).
-     * Идентификаторы подсетей `vm-scale-scheduled-subnet-a` и `vm-scale-scheduled-subnet-b` — с помощью метода REST API [get](../../vpc/api-ref/Subnet/get.md) для ресурса [Subnet](../../vpc/api-ref/Subnet/index.md) или вызова gRPC API [SubnetService/Get](../../vpc/api-ref/grpc/Subnet/get.md).
+     * Идентификаторы подсетей `vm-scale-scheduled-subnet-1` и `vm-scale-scheduled-subnet-2` — с помощью метода REST API [get](../../vpc/api-ref/Subnet/get.md) для ресурса [Subnet](../../vpc/api-ref/Subnet/index.md) или вызова gRPC API [SubnetService/Get](../../vpc/api-ref/grpc/Subnet/get.md).
+     * Список зон доступности — с помощью метода REST API [list](../../compute/api-ref/Zone/list.md) для ресурса [Zone](../../compute/api-ref/Zone/index.md) или вызова gRPC API [ZoneService/List](../../compute/api-ref/grpc/Zone/list.md). Выберите те же две зоны доступности, которые использовались при создании подсетей.
   1. Получите идентификатор последней версии публичного образа [Ubuntu 20.04](/marketplace/products/yc/ubuntu-20-04-lts) в семействе `standard-images` с помощью метода REST API [getLatestByFamily](../../compute/api-ref/Image/getLatestByFamily.md) для ресурса [Image](../../compute/api-ref/Image/index.md) или вызова gRPC API [ImageService/GetLatestByFamily](../../compute/api-ref/grpc/Image/getLatestByFamily.md).
   1. Вставьте полученные идентификаторы в файл `specification.yaml` со спецификацией группы ВМ:
 

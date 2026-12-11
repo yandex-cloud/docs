@@ -158,7 +158,7 @@
       forProvider:
         name: crossplane-vm
         platformId: standard-v1
-        zone: {{ region-id }}-a
+        zone: <зона_доступности>
         resources:
           - cores: 2
             memory: 4
@@ -181,7 +181,10 @@
       ```
 
    В блоке с конфигурацией ВМ:
-   * `zone: {{ region-id }}-a` — [зона доступности](../../overview/concepts/geo-scope.md), в которой будет развернута ВМ.
+   * `zone` — [зона доступности](../../overview/concepts/geo-scope.md), в которой будет развернута ВМ.
+
+     {% include [list-zones-yc](../../_includes/list-zones-yc.md) %}
+
    * `name: crossplane-vm` — имя ВМ, которая будет создана средствами Crossplane.
    * `imageId: fd80bm0rh4rkepi5ksdi` — идентификатор загрузочного образа ВМ. Его можно получить вместе [со списком образов](../../compute/operations/image-control/get-list.md). В данном примере используется образ [Ubuntu 22.04 LTS](https://yandex.cloud/ru/marketplace/products/yc/ubuntu-22-04-lts).
 

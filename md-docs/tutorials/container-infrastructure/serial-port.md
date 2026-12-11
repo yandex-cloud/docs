@@ -108,7 +108,7 @@
         ```bash
         yc compute instance create \
           --name coi-vm-with-sp \
-          --zone ru-central1-a \
+          --zone <зона_доступности> \
           --network-interface subnet-name=<имя_подсети>,nat-ip-version=ipv4 \
           --metadata-from-file user-data=cloud-config-ports.yaml,docker-container-declaration=container-spec-ports.yaml \
           --create-boot-disk image-id=$IMAGE_ID \
@@ -118,6 +118,9 @@
         Где:
         * `--name` — имя ВМ.
         * `--zone` — [зона доступности](../../overview/concepts/geo-scope.md).
+
+            Список зон доступности можно получить командой `yc compute zone list`.
+
         * `--network-interface` — сетевые настройки ВМ.
         * `--metadata-from-file` — YAML-файлы [метаданных](../../compute/concepts/vm-metadata.md) для создания ВМ.
 
@@ -130,6 +133,7 @@
             Подробнее в разделе [Особенности передачи переменных окружения в метаданных через CLI](../../compute/concepts/metadata/sending-metadata.md#environment-variables).
             
             {% endnote %}
+
         * `--create-boot-disk` — идентификатор образа для создания загрузочного диска.
         * `--service-account-name` — имя сервисного аккаунта, созданного [ранее](#before-you-begin).
 
@@ -177,7 +181,7 @@
   ```bash
   yc compute instance create \
     --name coi-vm-with-sp \
-    --zone ru-central1-d \
+    --zone <зона_доступности> \
     --network-interface subnet-name=<имя_подсети>,nat-ip-version=ipv4 \
     --metadata-from-file user-data=cloud-config-ports.yaml,docker-container-declaration=container-spec-ports.yaml \
     --create-boot-disk image-id=$IMAGE_ID

@@ -10,7 +10,7 @@
 1. Убедитесь, что у вас есть нужные [роли](concepts/access-control/roles.md):
 
     1. В консоли управления на панели сверху нажмите ![image](../_assets/console-icons/layout-side-content-left.svg) или ![image](../_assets/console-icons/chevron-down.svg) и выберите нужное облако.
-    1. Перейдите на вкладку **Права доступа**.
+    1. Перейдите на вкладку ![persons-lock](../_assets/console-icons/persons-lock.svg) **Права доступа**.
     1. В строке поиска введите свою учетную запись.
     1. Проверьте, что для вашей учетной записи указаны роли:
 
@@ -28,7 +28,7 @@
   
     1. [Войдите в аккаунт](https://passport.yandex.ru/auth) администратора облака.
     1. В [консоли управления](https://console.yandex.cloud) на панели сверху нажмите ![image](../_assets/console-icons/layout-side-content-left.svg) или ![image](../_assets/console-icons/chevron-down.svg) и выберите нужное облако.
-    1. Перейдите на вкладку **Права доступа**.
+    1. Перейдите на вкладку ![persons-lock](../_assets/console-icons/persons-lock.svg) **Права доступа**.
     1. В правом верхнем углу нажмите на значок ![icon-users](../_assets/console-icons/ellipsis.svg) и выберите **Пригласить пользователей**.
     1. Введите почтовые адреса пользователей, которых вы хотите пригласить в организацию (например, `login@yandex.ru`).
 
@@ -70,16 +70,16 @@
     * Чтобы отозвать роль только в каталоге:
 
         1. В [консоли управления](https://console.yandex.cloud) на панели сверху нажмите ![image](../_assets/console-icons/layout-side-content-left.svg) или ![image](../_assets/console-icons/chevron-down.svg) и выберите нужный [каталог](../resource-manager/concepts/resources-hierarchy.md#folder).
-        1. Перейдите на вкладку **Права доступа**.
+        1. Перейдите на вкладку ![persons-lock](../_assets/console-icons/persons-lock.svg) **Права доступа**.
         1. Выберите пользователя в списке и нажмите значок ![image](../_assets/console-icons/ellipsis.svg) напротив имени пользователя.
-        1. Нажмите кнопку **Изменить роли**.
+        1. Нажмите кнопку ![lock-open](../_assets/console-icons/lock-open.svg) **Изменить роли**.
         1. Нажмите значок ![image](../_assets/console-icons/xmark.svg) напротив роли, которую хотите отозвать.
         1. Нажмите кнопку **Сохранить**.
 
     * Чтобы отозвать роль в облаке:
 
         1. В [консоли управления](https://console.yandex.cloud) на панели сверху нажмите ![image](../_assets/console-icons/layout-side-content-left.svg) или ![image](../_assets/console-icons/chevron-down.svg) и выберите нужное облако.
-        1. Перейдите на вкладку **Права доступа**.
+        1. Перейдите на вкладку ![persons-lock](../_assets/console-icons/persons-lock.svg) **Права доступа**.
         1. Выберите пользователя в списке и нажмите значок ![image](../_assets/console-icons/ellipsis.svg) напротив имени пользователя.
         1. Нажмите кнопку **Изменить роли**.
         1. Нажмите значок ![image](../_assets/console-icons/xmark.svg) напротив роли, которую хотите отозвать.

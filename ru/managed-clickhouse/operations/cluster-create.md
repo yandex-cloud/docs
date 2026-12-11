@@ -383,7 +383,8 @@ alternate:
                --cloud-storage-data-cache=<хранение_файлов> \
                --cloud-storage-data-cache-max-size=<объем_памяти_в_байтах> \
                --cloud-storage-move-factor=<доля_свободного_места> \
-               --cloud-storage-prefer-not-to-merge=<слияние_кусков_данных>
+               --cloud-storage-bucket-max-size=<максимальный_размер_бакета> \
+               --cloud-storage-prefer-not-to-merge=<слияние_фрагментов_данных>
               ...
             ```
 
@@ -668,7 +669,8 @@ alternate:
               move_factor         = <доля_свободного_места>
               data_cache_enabled  = <кешировать_данные>
               data_cache_max_size = <максимальный_объем_памяти_в_байтах>
-              prefer_not_to_merge = <отключить_слияние_кусков_данных>
+              bucket_max_size     = <максимальный_размер_бакета_в_байтах>
+              prefer_not_to_merge = <отключить_слияние_фрагментов_данных>
             }
           }
           ```
@@ -677,7 +679,8 @@ alternate:
 
           * `enabled` — включает гибридное хранилище.
 
-          {% include [tf-hybrid-storage-settings](../../_includes/mdb/mch/api/grpc-cloud-storage-settings.md) %}
+          {% include [tf-hybrid-storage-settings](../../_includes/mdb/mch/terraform/hybrid-storage-settings.md) %}
+
 
        Более подробную информацию о ресурсах, которые вы можете создать с помощью {{ TF }}, читайте в [документации провайдера]({{ tf-provider-mch }}).
 
@@ -745,7 +748,8 @@ alternate:
                   "moveFactor": "<доля_свободного_места>",
                   "dataCacheEnabled": <временное_хранение_файлов>,
                   "dataCacheMaxSize": "<максимальный_объем_памяти_для_хранения_файлов>",
-                  "preferNotToMerge": <отключение_слияния_кусков_данных>
+                  "bucketMaxSize": "<максимальный_размер_бакета_в_байтах>",
+                  "preferNotToMerge": <отключение_слияния_фрагментов_данных>
                 },
                 "adminPassword": "<пароль_пользователя_admin>",
                 "sqlUserManagement": <управление_пользователями_через_SQL>,
@@ -994,7 +998,8 @@ alternate:
                   "move_factor": "<доля_свободного_места>",
                   "data_cache_enabled": <временное_хранение_файлов>,
                   "data_cache_max_size": "<максимальный_объем_памяти_для_хранения_файлов>",
-                  "prefer_not_to_merge": <отключение_слияния_кусков_данных>
+                  "bucket_max_size": "<максимальный_размер_бакета_в_байтах>",
+                  "prefer_not_to_merge": <отключение_слияния_фрагментов_данных>
                 },
                 "admin_password": "<пароль_пользователя_admin>",
                 "sql_user_management": <управление_пользователями_через_SQL>,
@@ -1510,7 +1515,7 @@ alternate:
                --cloud-storage-data-cache=<хранение_файлов> \
                --cloud-storage-data-cache-max-size=<объем_памяти_в_байтах> \
                --cloud-storage-move-factor=<доля_свободного_места> \
-               --cloud-storage-prefer-not-to-merge=<слияние_кусков_данных>
+               --cloud-storage-prefer-not-to-merge=<слияние_фрагментов_данных>
               ...
             ```
 
@@ -1792,7 +1797,7 @@ alternate:
               move_factor         = <доля_свободного_места>
               data_cache_enabled  = <кешировать_данные>
               data_cache_max_size = <максимальный_объем_памяти_в_байтах>
-              prefer_not_to_merge = <отключить_слияние_кусков_данных>
+              prefer_not_to_merge = <отключить_слияние_фрагментов_данных>
             }
           }
           ```
@@ -1801,7 +1806,7 @@ alternate:
 
           * `enabled` — включает гибридное хранилище.
 
-          {% include [tf-hybrid-storage-settings](../../_includes/mdb/mch/api/grpc-cloud-storage-settings.md) %}
+          {% include [tf-hybrid-storage-settings](../../_includes/mdb/mch/terraform/hybrid-storage-settings.md) %}
 
        Более подробную информацию о ресурсах, которые вы можете создать с помощью {{ TF }}, читайте в [документации провайдера]({{ tf-provider-mch }}).
 
@@ -1880,7 +1885,7 @@ alternate:
                   "moveFactor": "<доля_свободного_места>",
                   "dataCacheEnabled": <временное_хранение_файлов>,
                   "dataCacheMaxSize": "<максимальный_объем_памяти_для_хранения_файлов>",
-                  "preferNotToMerge": <отключение_слияния_кусков_данных>
+                  "preferNotToMerge": <отключение_слияния_фрагментов_данных>
                 },
                 "adminPassword": "<пароль_пользователя_admin>",
                 "sqlUserManagement": <управление_пользователями_через_SQL>,
@@ -2143,7 +2148,7 @@ alternate:
                   "move_factor": "<доля_свободного_места>",
                   "data_cache_enabled": <временное_хранение_файлов>,
                   "data_cache_max_size": "<максимальный_объем_памяти_для_хранения_файлов>",
-                  "prefer_not_to_merge": <отключение_слияния_кусков_данных>
+                  "prefer_not_to_merge": <отключение_слияния_фрагментов_данных>
                 },
                 "admin_password": "<пароль_пользователя_admin>",
                 "sql_user_management": <управление_пользователями_через_SQL>,

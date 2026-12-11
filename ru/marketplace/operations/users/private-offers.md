@@ -23,12 +23,13 @@ alternate:
 
 1. Войдите в [консоль управления]({{ link-console-main }}).
 1. [Перейдите]({{ link-console-main }}/link/marketplace) в {{ marketplace-short-name }}.
-1. Перейдите на вкладку **{{ ui-key.yacloud.marketplace-v2.label_private-offers }}**.
+1. На панели слева выберите ![seal-percent](../../../_assets/console-icons/seal-percent.svg) **{{ ui-key.yacloud.marketplace-v2.label_private-offers }}**.
 1. Выберите персональное предложение в статусе `{{ ui-key.yacloud.marketplace.privateOfferStatusInfo.label_status-pending }}`.
 1. Изучите условия персонального предложения и убедитесь, что собираетесь принять его на нужный платежный аккаунт.
 1. Нажмите **{{ ui-key.yacloud.marketplace.privateOfferCardFooter.action_accept }}**.
 
 Вам станет доступна покупка подписки по персональным условиям. Вы можете приобрести ее:
+
 * на странице принятого персонального предложения в консоли управления;
 * на странице продукта на сайте {{ marketplace-name }}.
 

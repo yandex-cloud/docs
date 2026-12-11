@@ -22,7 +22,7 @@ The payment amount depends on the CPU capacity actually used and the I/O operati
 
 ### Database on dedicated resources {#resource-presets}
 
-A {{ ydb-name }} DB is provided on VMs running on platforms supported by {{ compute-full-name }}. For more information, see [{#T}](../../compute/concepts/vm-platforms.md).
+A {{ ydb-name }} DB is provided on VMs running on platforms supported by {{ compute-full-name }}. For details, see [{#T}](../../compute/concepts/vm-platforms.md).
 
 {% note warning %}
 
@@ -54,7 +54,7 @@ For more information about {{ ydb-short-name }} clusters, see the [documentation
 
 ## Storage groups {#storage-groups}
 
-{{ ydb-full-name }} uses three disks in each of the three availability zones, both for databases on dedicated resources and serverless databases. This configuration ensures fault tolerance if a zone or disk fails, as well as provides a redundancy factor of 3.
+In {{ ydb-full-name }}, both databases on dedicated resources and serverless databases use multiple availability zones, with three disks per each. This configuration ensures fault tolerance if a zone or disk fails, as well as provides a redundancy factor of 3.
 
 For more information about storage groups in {{ ydb-short-name }}, see the [documentation]({{ ydb.docs }}/concepts/glossary#storage-group).
 
@@ -66,6 +66,6 @@ For more information about spilling in {{ ydb-short-name }}, see [this guide]({{
 
 ## Regions and availability zones {#regions-az}
 
-{{ ydb-name }} databases are hosted in three availability zones of the central Russia `{{ region-id }}` region. {{ ydb-name }} ensures the databases are fully available if any availability zone fails.
+{{ ydb-name }} databases are located in several availability zones of the `{{ region-id }}` central Russia region. {{ ydb-name }} ensures the databases are fully available if any availability zone fails.
 
 You can learn more about {{ yandex-cloud }} availability zones in [{#T}](../../overview/concepts/geo-scope.md). To move a database to a different availability zone, follow [this guide](../operations/migration-to-an-availability-zone.md).

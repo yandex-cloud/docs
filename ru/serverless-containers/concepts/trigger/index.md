@@ -23,6 +23,7 @@ _Триггер_ — условие, при выполнении которог�
 * [триггер для бюджетов](budget-trigger.md);
 * [триггер для {{ yds-name }}](data-streams-trigger.md);
 * [триггер для почты](mail-trigger.md);
+* [триггер для {{ forms-full-name }}](yandex-forms-trigger.md);
 * [триггер для Telegram](telegram-trigger.md).
 
 {% include [trigger-intro-note](../../../_includes/functions/trigger-intro-note.md) %}

@@ -99,9 +99,10 @@ _Организация_ — это высший ресурс в иерархи�
 
   1. В [консоли управления]({{ link-console-main }}) на панели сверху нажмите ![image](../_assets/console-icons/layout-side-content-left.svg) или ![image](../_assets/console-icons/chevron-down.svg) и выберите [облако](../resource-manager/concepts/resources-hierarchy.md#cloud) или [каталог](../resource-manager/concepts/resources-hierarchy.md#folder), на который вы хотите назначить роль группе пользователей.
 
-  1. В верхней части экрана перейдите на вкладку **{{ ui-key.yacloud.common.resource-acl.label_access-bindings }}** и нажмите кнопку **{{ ui-key.yacloud.common.resource-acl.button_configure-access }}**. В открывшемся окне:
-
-      1. Перейдите на вкладку **{{ ui-key.yacloud_org.pages.groups }}** и выберите [группу](../organization/concepts/groups.md) или воспользуйтесь поиском по названию группы.
+  1. Перейдите на вкладку ![persons-lock](../_assets/console-icons/persons-lock.svg) **{{ ui-key.yacloud.common.resource-acl.label_access-bindings }}**.
+  1. Нажмите кнопку ![lock](../_assets/console-icons/lock-open.svg) **{{ ui-key.yacloud.common.resource-acl.button_configure-access }}**. В открывшемся окне:
+      1. Выберите раздел **{{ ui-key.yacloud_org.pages.groups }}** и выберите [группу](../organization/concepts/groups.md) или воспользуйтесь поиском по названию группы.
+      1. Выберите раздел **{{ ui-key.yacloud_org.pages.groups }}** и выберите [группу](../organization/concepts/groups.md) или воспользуйтесь поиском по названию группы.
 
           Вы также можете назначить роль одной из [системных](../iam/concepts/access-control/system-group.md) групп:
 
@@ -124,9 +125,9 @@ _Организация_ — это высший ресурс в иерархи�
 
   1. На панели слева выберите ![persons-lock](../_assets/console-icons/persons-lock.svg) **{{ ui-key.yacloud_org.pages.acl }}**.
 
-  1. Справа сверху нажмите кнопку **{{ ui-key.yacloud_components.acl.action.assign-roles }}**.
+  1. Справа сверху нажмите кнопку ![lock](../_assets/console-icons/lock-open.svg) **{{ ui-key.yacloud_components.acl.action.assign-roles }}**.
 
-  1. Перейдите на вкладку **{{ ui-key.yacloud_org.pages.groups }}** и выберите [группу](../organization/concepts/groups.md) или воспользуйтесь поиском по названию группы.
+  1. В открывшемся окне выберите раздел **{{ ui-key.yacloud_org.pages.groups }}** и выберите [группу](../organization/concepts/groups.md) или воспользуйтесь поиском по названию группы.
 
      Вы также можете назначить роль одной из [системных](../iam/concepts/access-control/system-group.md) групп:
 

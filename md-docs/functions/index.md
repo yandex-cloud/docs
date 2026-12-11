@@ -166,6 +166,8 @@
 
  - [Создать триггер для почты](operations/trigger/mail-trigger-create.md)
 
+ - [Создать триггер для Яндекс Формы](operations/trigger/yandex-forms-trigger-create.md)
+
  - [Создать триггер для Telegram](operations/trigger/telegram-trigger-create.md)
 
 ### Управление триггером
@@ -233,6 +235,8 @@
  - [Триггер для Data Streams](concepts/trigger/data-streams-trigger.md)
 
  - [Триггер для почты](concepts/trigger/mail-trigger.md)
+
+ - [Триггер для Яндекс Формы](concepts/trigger/yandex-forms-trigger.md)
 
  - [Триггер для Telegram](concepts/trigger/telegram-trigger.md)
 

@@ -46,7 +46,7 @@ Yandex Cloud Billing позволяет получать информацию о
 
 ### Оптимизация расходов
 
- - [Установить уведомления](operations/budgets.md)
+ - [Настроить уведомления о потреблении](operations/budgets.md)
 
  - [Зарезервировать потребление (CVoS)](operations/purchase-cvos.md)
 
@@ -106,7 +106,7 @@ Yandex Cloud Billing позволяет получать информацию о
 
  - [Free tier](concepts/serverless-free-tier.md)
 
- - [Бюджет](concepts/budget.md)
+ - [Уведомления о потреблении](concepts/budget.md)
 
  - [Договор](concepts/contract.md)
 

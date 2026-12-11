@@ -13,6 +13,14 @@ variable "ssh_key_path" {
   type = string
 }
 
+variable "zone1" {
+  type = string
+}
+
+variable "zone2" {
+  type = string
+}
+
 # Настройка провайдера
 
 terraform {
@@ -58,16 +66,16 @@ resource "yandex_vpc_network" "vm-scale-scheduled-network" {
   name = "vm-scale-scheduled-network"
 }
 
-resource "yandex_vpc_subnet" "vm-scale-scheduled-subnet-a" {
-  name           = "vm-scale-scheduled-subnet-a"
-  zone           = "{{ region-id }}-a"
+resource "yandex_vpc_subnet" "vm-scale-scheduled-subnet-1" {
+  name           = "vm-scale-scheduled-subnet-1"
+  zone           = var.zone1
   v4_cidr_blocks = ["192.168.1.0/24"]
   network_id     = yandex_vpc_network.vm-scale-scheduled-network.id
 }
 
-resource "yandex_vpc_subnet" "vm-scale-scheduled-subnet-b" {
-  name           = "vm-scale-scheduled-subnet-b"
-  zone           = "{{ region-id }}-b"
+resource "yandex_vpc_subnet" "vm-scale-scheduled-subnet-2" {
+  name           = "vm-scale-scheduled-subnet-2"
+  zone           = var.zone2
   v4_cidr_blocks = ["192.168.2.0/24"]
   network_id     = yandex_vpc_network.vm-scale-scheduled-network.id
 }
@@ -86,8 +94,8 @@ resource "yandex_compute_instance_group" "vm-scale-scheduled-ig" {
 
   allocation_policy {
     zones = [
-      "{{ region-id }}-a",
-      "{{ region-id }}-b"
+      var.zone1,
+      var.zone2
     ]
   }
 
@@ -110,8 +118,8 @@ resource "yandex_compute_instance_group" "vm-scale-scheduled-ig" {
     network_interface {
       network_id = yandex_vpc_network.vm-scale-scheduled-network.id
       subnet_ids = [
-        yandex_vpc_subnet.vm-scale-scheduled-subnet-a.id,
-        yandex_vpc_subnet.vm-scale-scheduled-subnet-b.id
+        yandex_vpc_subnet.vm-scale-scheduled-subnet-1.id,
+        yandex_vpc_subnet.vm-scale-scheduled-subnet-2.id
       ]
     }
 

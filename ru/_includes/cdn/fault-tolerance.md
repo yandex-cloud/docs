@@ -36,7 +36,8 @@
 
 ## Включите кеширование на ресурсе {#enable-caching}
 
-1. В [консоли управления]({{ link-console-main }}) выберите каталог, в котором расположен ресурс, и перейдите в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_cdn }}**.
+1. В [консоли управления]({{ link-console-main }}) выберите каталог, в котором расположен ресурс.
+1. [Перейдите]({{ link-console-main }}/cdn) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_cdn }}**.
 1. Нажмите на имя нужного ресурса.
 1. Перейдите на вкладку **{{ ui-key.yacloud.cdn.label_resource-cache }}** и нажмите **{{ ui-key.yacloud.common.edit }}**.
 1. В блоке **{{ ui-key.yacloud.cdn.label_resource-cache-cdn-cache }}** включите опцию **{{ ui-key.yacloud.cdn.label_resource-cache-cdn-cache-enabled }}**.

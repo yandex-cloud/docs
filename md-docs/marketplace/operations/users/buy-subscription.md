@@ -17,7 +17,7 @@
 
   1. В [консоли управления](https://console.yandex.cloud) выберите [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder), в котором хотите создать ВМ.
   1. [Перейдите](https://console.yandex.cloud/link/compute) в сервис **Compute Cloud**.
-  1. Справа сверху нажмите **Создать виртуальную машину**.
+  1. Нажмите кнопку **Создать виртуальную машину**.
   1. В блоке **Образ загрузочного диска** перейдите на вкладку **Marketplace** и выберите продукт, который доступен по [подписке](../../concepts/users/subscription.md).
   1. Если нужного продукта нет в списке, нажмите **Показать все продукты Marketplace**.
   1. В открывшемся окне выберите продукт. Чтобы найти продукты, доступные по подписке, используйте фильтр **Тип тарификации** → **Subscription**.
@@ -103,7 +103,7 @@
 - Compute Cloud {#compute}
 
   1. В [консоли управления](https://console.yandex.cloud) выберите [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder), для которого хотите оформить подписку.
-  1. В верхней части экрана нажмите ![image](../../../_assets/console-icons/shopping-cart.svg) **Marketplace**.
+  1. Перейдите на вкладку ![image](../../../_assets/console-icons/shopping-cart.svg) **Marketplace**.
   1. Выберите продукт. Чтобы найти продукты, доступные по подписке, используйте фильтр **Тип тарификации** → **Subscription**.
   1. В блоке **Варианты тарификации** выберите подходящий вариант и нажмите **Купить подписку**. В открывшемся окне:
   
@@ -121,8 +121,7 @@
 - Managed Service for Kubernetes {#managed-k8s}
 
   1. В [консоли управления](https://console.yandex.cloud) выберите [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder), в котором находится кластер Managed Service for Kubernetes.
-  1. В верхней части экрана нажмите ![image](../../../_assets/console-icons/shopping-cart.svg) **Marketplace**.
-  1. На панели слева выберите ![image](../../../_assets/console-icons/circles-4-square.svg) **Доступные продукты**.
+  1. Перейдите на вкладку ![image](../../../_assets/console-icons/shopping-cart.svg) **Marketplace**.
   1. Выберите продукт. Чтобы найти продукты, доступные по подписке, используйте фильтр **Тип тарификации** → **Subscription**.
   1. В блоке **Варианты тарификации** выберите подходящий вариант и нажмите **Купить подписку**. В открывшемся окне:
   
@@ -143,8 +142,7 @@
 - SaaS {#saas}
 
   1. В [консоли управления](https://console.yandex.cloud) выберите [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder), в котором будут действовать подписки.
-  1. В верхней части экрана нажмите ![image](../../../_assets/console-icons/shopping-cart.svg) **Marketplace**.
-  1. На панели слева выберите ![image](../../../_assets/console-icons/circles-4-square.svg) **Доступные продукты**.
+  1. Перейдите на вкладку ![image](../../../_assets/console-icons/shopping-cart.svg) **Marketplace**.
   1. Выберите продукт. Чтобы найти продукты, доступные по подписке, используйте фильтр **Тип тарификации** → **Subscription**.
   1. В блоке **Варианты тарификации** выберите подходящий вариант и нажмите **Купить подписку**. В открывшемся окне:
   

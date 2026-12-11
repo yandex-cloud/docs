@@ -195,13 +195,15 @@ alternate:
   1. В [консоли управления]({{ link-console-main }}) на панели сверху нажмите ![image](../../../_assets/console-icons/layout-side-content-left.svg) или ![image](../../../_assets/console-icons/chevron-down.svg) и выберите каталог, в котором находится сервисный аккаунт.
   
       При необходимости [создайте](../sa/create.md) новый сервисный аккаунт.
+  
   1. [Перейдите]({{ link-console-main }}/link/iam) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_iam }}**.
   1. В списке выберите нужный сервисный аккаунт.
-  1. На верхней панели нажмите ![image](../../../_assets/console-icons/cpus.svg) **{{ ui-key.yacloud.iam.folder.service-account.overview.action_connect-federation }}**.
+  1. На панели над вкладками нажмите ![image](../../../_assets/console-icons/cpus.svg) **{{ ui-key.yacloud.iam.folder.service-account.overview.action_connect-federation }}**.
   1. В поле **{{ ui-key.yacloud.iam.connected-federation.field_federation }}** выберите ранее созданную федерацию.
   1. В поле **{{ ui-key.yacloud.iam.connected-federation.field_subject }}** укажите идентификатор внешнего субъекта.
 
       Чтобы узнать это значение, обратитесь к документации или в службу технической поддержки используемого OIDC-провайдера.
+  
   1. Нажмите кнопку **{{ ui-key.yacloud.iam.connected-federation.action_connect }}**.
 
 - CLI {#cli}

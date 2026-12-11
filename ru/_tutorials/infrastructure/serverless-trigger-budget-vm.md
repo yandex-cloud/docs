@@ -1,14 +1,14 @@
 # Создание триггера для бюджетов, который вызывает функцию {{ sf-name }} для остановки ВМ
 
 
-Создайте триггер для [бюджетов](../../billing/concepts/budget.md), который вызывает [функцию](../../functions/concepts/function.md) {{ sf-name }}. Функция будет останавливать [виртуальные машины](../../compute/concepts/vm.md#project) {{ compute-name }} при превышении пороговых значений, заданных в бюджете.
+Создайте триггер для [бюджетов](../../billing/concepts/budget.md), который вызывает [функцию](../../functions/concepts/function.md) {{ sf-name }}. Функция будет останавливать [виртуальные машины](../../compute/concepts/vm.md#project) {{ compute-name }} при превышении пороговых значений, заданных в уведомлении о потреблении.
 
 Чтобы развернуть проект:
 1. [Скачайте проект](#download).
 1. [Создайте сервисный аккаунт](#create-sa).
 1. [Подготовьте ZIP-архив с кодом функции](#prepare-zip).
 1. [Создайте функцию {{ sf-name }}](#create-function).
-1. [Создайте бюджет](#create-budget).
+1. [Создайте уведомление о потреблении](#create-budget).
 1. [Создайте триггер для бюджетов](#create-trigger).
 1. [Создайте виртуальные машины {{ compute-name }}](#create-vm).
 1. [Проверьте, что ВМ останавливаются по триггеру](#test).
@@ -241,7 +241,7 @@ zip src.zip index.go go.mod
 
 {% endlist %}
 
-## Создайте бюджет {#create-budget}
+## Создайте уведомление о потреблении {#create-budget}
 
 {% include [create-budget-for-triggering](../_tutorials_includes/create-budget-for-triggering.md) %}
 
@@ -251,7 +251,7 @@ zip src.zip index.go go.mod
 
 - Консоль управления {#console}
 
-    1. В [консоли управления]({{ link-console-main }}) выберите каталог, в котором создали сервисный аккаунт, функцию и бюджет.
+    1. В [консоли управления]({{ link-console-main }}) выберите каталог, в котором создали сервисный аккаунт и функцию.
     1. [Перейдите]({{ link-console-main }}/link/functions) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_serverless-functions }}**.
     1. На панели слева выберите ![image](../../_assets/console-icons/gear-play.svg) **{{ ui-key.yacloud.serverless-functions.switch_list-triggers }}**.
     1. Нажмите кнопку **{{ ui-key.yacloud.serverless-functions.triggers.list.button_create }}**.
@@ -261,7 +261,7 @@ zip src.zip index.go go.mod
         * В поле **{{ ui-key.yacloud.serverless-functions.triggers.form.field_type }}** выберите `{{ ui-key.yacloud.serverless-functions.triggers.form.label_billing-budget }}`.
         * В поле **{{ ui-key.yacloud.serverless-functions.triggers.form.field_invoke }}** выберите `{{ ui-key.yacloud.serverless-functions.triggers.form.label_function }}`.
 
-    1. В блоке **{{ ui-key.yacloud.serverless-functions.triggers.form.section_billing-budget }}** выберите платежный аккаунт и бюджет `vm-budget`, который создали на предыдущем шаге.
+    1. В блоке **{{ ui-key.yacloud.serverless-functions.triggers.form.section_billing-budget }}** выберите платежный аккаунт и уведомление о потреблении `vm-budget`, которое создали на предыдущем шаге.
     1. В блоке **{{ ui-key.yacloud.serverless-functions.triggers.form.section_function }}** выберите функцию `function-for-budget` и укажите сервисный аккаунт `service-account-for-budget`. От его имени будет вызываться функция.
     1. Нажмите кнопку **{{ ui-key.yacloud.serverless-functions.triggers.form.button_create-trigger }}**.
 
@@ -273,7 +273,7 @@ zip src.zip index.go go.mod
     yc serverless trigger create billing-budget \
       --name vm-stop-trigger \
       --billing-account-id <идентификатор_платежного_аккаунта> \
-      --budget-id <идентификатор_бюджета> \
+      --budget-id <идентификатор_уведомления_о_потреблении> \
       --invoke-function-id <идентификатор_функции> \
       --invoke-function-service-account-id <идентификатор_сервисного_аккаунта>
     ```
@@ -282,7 +282,7 @@ zip src.zip index.go go.mod
 
     * `--name` — имя триггера.
     * `--billing-account-id` — идентификатор [платежного аккаунта](../../billing/concepts/billing-account.md).
-    * `--budget-id` — идентификатор бюджета `vm-budget`.
+    * `--budget-id` — идентификатор уведомления о потреблении `vm-budget`.
     * `--invoke-function-id` — идентификатор функции `function-for-budget`.
     * `--invoke-function-service-account-id` — идентификатор сервисного аккаунта `service-account-for-budget`.
 
@@ -328,7 +328,7 @@ zip src.zip index.go go.mod
         yc compute instance create \
            --name target-instance-1 \
            --labels target-for-stop=true \
-           --zone {{ region-id }}-d \
+           --zone <зона_доступности> \
            --network-interface subnet-name=<имя_подсети>,nat-ip-version=ipv4 \
            --create-boot-disk image-folder-id=standard-images,image-family=ubuntu-2004-lts-oslogin \
            --ssh-key ~/.ssh/<имя_ключа>.pub
@@ -339,6 +339,9 @@ zip src.zip index.go go.mod
         * `--name` — имя виртуальной машины.
         * `--labels` — метка. Триггер для бюджетов будет останавливать виртуальную машину при достижении пороговых значений, если значение метки `target-for-stop` равно `true`.
         * `--zone` — [зона доступности](../../overview/concepts/geo-scope.md), которая соответствует выбранной подсети.
+
+          {% include [list-zones-yc](../../_includes/list-zones-yc.md) %}
+
         * `subnet-name` — имя выбранной подсети.
         * `nat-ip-version` — версия публичного IP-адреса, которая будет присвоена ВМ.
         * `image-family` — [семейство образов](../../compute/concepts/image.md#family). Эта опция позволит установить последнюю версию операционной системы из указанного семейства.
@@ -353,7 +356,7 @@ zip src.zip index.go go.mod
         name: target-instance-1
         labels:
           target-for-stop: "true"
-        zone_id: {{ region-id }}-d
+        zone_id: ******
         platform_id: standard-v2
         resources:
           memory: "2147483648"
@@ -394,9 +397,9 @@ zip src.zip index.go go.mod
 
 Аналогичным образом создайте еще две виртуальные машины — `target-instance-2` и `target-instance-3`. У последней укажите значение `false` для метки `target-for-stop`.
 
-## Проверьте, что ВМ останавливаются по триггеру {#test}
+## Убедитесь, что ВМ останавливаются по триггеру {#test}
 
-Дождитесь, когда будут достигнуты пороговые значения, которые вы указали в бюджете. Убедитесь, что триггер для бюджетов запустил функцию и виртуальные машины `target-instance-1` и `target-instance-2` остановились.
+Дождитесь, когда будут достигнуты пороговые значения, которые вы указали в уведомлении о потреблении. Убедитесь, что триггер для бюджетов запустил функцию и виртуальные машины `target-instance-1` и `target-instance-2` остановились.
 
 ## Как удалить созданные ресурсы {#clear-out}
 

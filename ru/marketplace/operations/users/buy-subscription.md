@@ -24,7 +24,7 @@ alternate:
 
   1. В [консоли управления]({{ link-console-main }}) выберите [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder), в котором хотите создать ВМ.
   1. [Перейдите]({{ link-console-main }}/link/compute) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_compute }}**.
-  1. Справа сверху нажмите **{{ ui-key.yacloud.compute.instances.button_create }}**.
+  1. Нажмите кнопку **{{ ui-key.yacloud.compute.instances.button_create }}**.
   1. В блоке **{{ ui-key.yacloud.compute.instances.create.section_image }}** перейдите на вкладку **{{ ui-key.yacloud.compute.instances.create.image_value_marketplace }}** и выберите продукт, который доступен по [подписке](../../concepts/users/subscription.md).
   1. Если нужного продукта нет в списке, нажмите **{{ ui-key.yacloud.compute.instances.create.button_show-all-marketplace-products }}**.
   1. В открывшемся окне выберите продукт. Чтобы найти продукты, доступные по подписке, используйте фильтр **{{ ui-key.yacloud.marketplace-v2.label_tariff-type }}** → **{{ ui-key.yacloud_components.marketplace.product-pricing-type_license }}**.
@@ -110,7 +110,7 @@ alternate:
 - {{ compute-name }} {#compute}
 
   1. В [консоли управления]({{ link-console-main }}) выберите [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder), для которого хотите оформить подписку.
-  1. В верхней части экрана нажмите ![image](../../../_assets/console-icons/shopping-cart.svg) **{{ ui-key.yacloud.marketplace-v2.label_service-name }}**.
+  1. Перейдите на вкладку ![image](../../../_assets/console-icons/shopping-cart.svg) **{{ ui-key.yacloud.marketplace-v2.label_service-name }}**.
   1. Выберите продукт. Чтобы найти продукты, доступные по подписке, используйте фильтр **{{ ui-key.yacloud.marketplace-v2.label_tariff-type }}** → **{{ ui-key.yacloud_components.marketplace.product-pricing-type_license }}**.
   1. В блоке **{{ ui-key.yacloud_components.marketplace.label_subscriptions }}** выберите подходящий вариант и нажмите **{{ ui-key.yacloud.marketplace-v2.action_purchase-license }}**. В открывшемся окне:
   
@@ -128,8 +128,7 @@ alternate:
 - {{ managed-k8s-name }} {#managed-k8s}
 
   1. В [консоли управления]({{ link-console-main }}) выберите [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder), в котором находится кластер {{ managed-k8s-name }}.
-  1. В верхней части экрана нажмите ![image](../../../_assets/console-icons/shopping-cart.svg) **{{ ui-key.yacloud.marketplace-v2.label_service-name }}**.
-  1. На панели слева выберите ![image](../../../_assets/console-icons/circles-4-square.svg) **Доступные продукты**.
+  1. Перейдите на вкладку ![image](../../../_assets/console-icons/shopping-cart.svg) **{{ ui-key.yacloud.marketplace-v2.label_service-name }}**.
   1. Выберите продукт. Чтобы найти продукты, доступные по подписке, используйте фильтр **{{ ui-key.yacloud.marketplace-v2.label_tariff-type }}** → **{{ ui-key.yacloud_components.marketplace.product-pricing-type_license }}**.
   1. В блоке **{{ ui-key.yacloud_components.marketplace.label_subscriptions }}** выберите подходящий вариант и нажмите **{{ ui-key.yacloud.marketplace-v2.action_purchase-license }}**. В открывшемся окне:
   
@@ -150,8 +149,7 @@ alternate:
 - SaaS {#saas}
 
   1. В [консоли управления]({{ link-console-main }}) выберите [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder), в котором будут действовать подписки.
-  1. В верхней части экрана нажмите ![image](../../../_assets/console-icons/shopping-cart.svg) **{{ ui-key.yacloud.marketplace-v2.label_service-name }}**.
-  1. На панели слева выберите ![image](../../../_assets/console-icons/circles-4-square.svg) **Доступные продукты**.
+  1. Перейдите на вкладку ![image](../../../_assets/console-icons/shopping-cart.svg) **{{ ui-key.yacloud.marketplace-v2.label_service-name }}**.
   1. Выберите продукт. Чтобы найти продукты, доступные по подписке, используйте фильтр **{{ ui-key.yacloud.marketplace-v2.label_tariff-type }}** → **{{ ui-key.yacloud_components.marketplace.product-pricing-type_license }}**.
   1. В блоке **{{ ui-key.yacloud_components.marketplace.label_subscriptions }}** выберите подходящий вариант и нажмите **{{ ui-key.yacloud.marketplace-v2.action_purchase-license }}**. В открывшемся окне:
   

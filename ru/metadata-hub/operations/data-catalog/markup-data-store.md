@@ -34,7 +34,7 @@ alternate:
 
   1. В [консоли управления]({{ link-console-main }}) выберите [каталог ресурсов](../../../resource-manager/concepts/resources-hierarchy.md#folder), в котором создан каталог метаданных.
   1. [Перейдите]({{ link-console-main }}/link/metadata-hub) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_metadata-hub }}**.
-  1. В блоке **{{ ui-key.yacloud.metadata-hub.label_manage-metadata }}** выберите **{{ ui-key.yacloud.iam.folder.dashboard.label_data-catalog }}**.
+  1. На вкладке **{{ ui-key.yacloud.metadata-hub.MetadataHub.Overview.label_manage-metadata }}** выберите **{{ ui-key.yacloud.iam.folder.dashboard.label_data-catalog }}**.
   1. В открывшемся списке выберите каталог метаданных, содержащий нужные хранилища данных.
   1. Перейдите на вкладку **{{ ui-key.yacloud.data-catalog.layout.label.storage-new-layout_L4xQ8 }}**.
   1. Чтобы назначить домен для одного хранилища данных:
@@ -58,7 +58,7 @@ alternate:
 
   1. В [консоли управления]({{ link-console-main }}) выберите [каталог ресурсов](../../../resource-manager/concepts/resources-hierarchy.md#folder), в котором создан каталог метаданных.
   1. [Перейдите]({{ link-console-main }}/link/metadata-hub) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_metadata-hub }}**.
-  1. В блоке **{{ ui-key.yacloud.metadata-hub.label_manage-metadata }}** выберите **{{ ui-key.yacloud.iam.folder.dashboard.label_data-catalog }}**.
+  1. На вкладке **{{ ui-key.yacloud.metadata-hub.MetadataHub.Overview.label_manage-metadata }}** выберите **{{ ui-key.yacloud.iam.folder.dashboard.label_data-catalog }}**.
   1. В открывшемся списке выберите каталог метаданных, содержащий нужные хранилища данных.
   1. Перейдите на вкладку **{{ ui-key.yacloud.data-catalog.layout.label.storage-new-layout_L4xQ8 }}**.
   1. Выберите одно или несколько хранилищ данных и на панели снизу нажмите **{{ ui-key.yacloud.data-catalog.label_add-terms }}**.
@@ -78,7 +78,7 @@ alternate:
 
   1. В [консоли управления]({{ link-console-main }}) выберите [каталог ресурсов](../../../resource-manager/concepts/resources-hierarchy.md#folder), в котором создан каталог метаданных.
   1. [Перейдите]({{ link-console-main }}/link/metadata-hub) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_metadata-hub }}**.
-  1. В блоке **{{ ui-key.yacloud.metadata-hub.label_manage-metadata }}** выберите **{{ ui-key.yacloud.iam.folder.dashboard.label_data-catalog }}**.
+  1. На вкладке **{{ ui-key.yacloud.metadata-hub.MetadataHub.Overview.label_manage-metadata }}** выберите **{{ ui-key.yacloud.iam.folder.dashboard.label_data-catalog }}**.
   1. В открывшемся списке выберите каталог метаданных, содержащий нужные хранилища данных.
   1. Перейдите на вкладку **{{ ui-key.yacloud.data-catalog.layout.label.storage-new-layout_L4xQ8 }}**.
   1. Выберите одно или несколько хранилищ данных и на панели снизу нажмите **{{ ui-key.yacloud.data-catalog.label_add-tags }}**.
@@ -96,7 +96,7 @@ alternate:
 
   1. В [консоли управления]({{ link-console-main }}) выберите [каталог ресурсов](../../../resource-manager/concepts/resources-hierarchy.md#folder), в котором создан каталог метаданных.
   1. [Перейдите]({{ link-console-main }}/link/metadata-hub) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_metadata-hub }}**.
-  1. В блоке **{{ ui-key.yacloud.metadata-hub.label_manage-metadata }}** выберите **{{ ui-key.yacloud.iam.folder.dashboard.label_data-catalog }}**.
+  1. На вкладке **{{ ui-key.yacloud.metadata-hub.MetadataHub.Overview.label_manage-metadata }}** выберите **{{ ui-key.yacloud.iam.folder.dashboard.label_data-catalog }}**.
   1. В открывшемся списке выберите каталог метаданных, содержащий нужное хранилище данных.
   1. Перейдите на вкладку **{{ ui-key.yacloud.data-catalog.layout.label.storage-new-layout_L4xQ8 }}**.
   1. Нажмите на значок ![image](../../../_assets/console-icons/ellipsis.svg) в строке нужного хранилища и выберите **{{ ui-key.yacloud.common.edit }}**.

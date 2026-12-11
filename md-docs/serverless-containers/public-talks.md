@@ -9,7 +9,7 @@
 * Проектирование, разработка и эксплуатация serverless-приложений, 2023 — Видео на [YouTube](https://youtu.be/8sRBbkbkRPc) и [Яндекс](https://runtime.strm.yandex.ru/player/video/vplvljcsecqyrxkcal7m).
 * Все, что вы хотели знать о бессерверных технологиях, но боялись спросить, 2023 — [Статья](https://yandex.cloud/ru/blog/posts/2023/11/about-serverless).
 * Безопасное использование секретов Yandex Lockbox в бессерверных средах, 2023 — [Статья](https://yandex.cloud/ru/blog/posts/2023/06/serverless-and-secrets).
-* Запускаем FinOps в организации с помощью бюджетов и serverless, 2023 — [Статья](https://yandex.cloud/ru/blog/posts/2023/01/finops-how-to-save-money).
+* Запускаем FinOps в организации с помощью бюджетов (уведомлений о потреблении) и serverless, 2023 — [Статья](https://yandex.cloud/ru/blog/posts/2023/01/finops-how-to-save-money).
 * Serverless, который работает, 2022 — Видео на [YouTube](https://youtu.be/dPOfjX-cLhE) и [Яндекс](https://runtime.strm.yandex.ru/player/video/vplv4i6kyzlzzfo7oumi).
 * Serverless — это не страшно, 2022 — Видео на [YouTube](https://youtu.be/7gl7ECjXdIs) и [Яндекс](https://runtime.strm.yandex.ru/player/video/vplvkv4q5uldhz52ss25).
 * Создаем чат‑бот в Telegram на функциях: пошаговая инструкция, 2021 — [Статья](https://yandex.cloud/ru/blog/posts/2021/06/telegram-chat-bot).

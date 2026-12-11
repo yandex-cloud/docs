@@ -4,8 +4,8 @@
 
   1. Войдите в сервис [{{ org-full-name }}]({{ link-org-cloud-center }}) с учетной записью администратора или владельца организации.
   1. На панели слева выберите ![persons-lock](../../_assets/console-icons/persons-lock.svg) **{{ ui-key.yacloud_org.pages.acl }}**.
-  1. Справа сверху нажмите кнопку **{{ ui-key.yacloud_components.acl.action.assign-roles }}**.
-  1. Перейдите на вкладку **{{ ui-key.yacloud_org.pages.groups }}** и выберите [группу](../../organization/concepts/groups.md) или воспользуйтесь поиском по названию группы.
+  1. Справа сверху нажмите кнопку ![lock-ipen](../../_assets/console-icons/lock-open.svg) **{{ ui-key.yacloud_components.acl.action.assign-roles }}**.
+  1. В открывшемся окне выберите раздел **{{ ui-key.yacloud_org.pages.groups }}** и выберите [группу](../../organization/concepts/groups.md) или воспользуйтесь поиском по названию группы.
 
       Вы также можете назначить роль одной из [системных](../../iam/concepts/access-control/system-group.md) групп:
 
