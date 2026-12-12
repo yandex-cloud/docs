@@ -76,6 +76,12 @@ items:
             href: operations/topics/subscription-manage.md
       - name: Настроить логирование
         href: operations/configure-logging.md
+  - name: Практические руководства
+    items:
+      - name: >-
+          Маршрутизация алертов из {{ monium-name }} через {{ cns-name }}
+          в {{ message-queue-name }}
+        href: tutorials/prometheus-to-monium-cns-migration.md
   - name: Концепции
     expanded: true
     items:
