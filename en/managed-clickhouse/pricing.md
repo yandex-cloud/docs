@@ -128,6 +128,10 @@ Let's calculate the cost of using a cluster with the following properties for 30
 
 
 
+## Discount for committed volume of services (CVoS) {#cvos}
+
+{% include [cvos](../_includes/mdb/cvos.md) %}
+
 ## Prices for the Russia region {#prices}
 
 

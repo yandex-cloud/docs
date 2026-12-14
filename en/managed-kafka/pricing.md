@@ -120,6 +120,10 @@ Suppose we calculate the 30-day usage cost of a cluster with the following confi
 
 
 
+## Discount for committed volume of services (CVoS) {#cvos}
+
+{% include [cvos](../_includes/mdb/cvos.md) %}
+
 ## Prices for the Russia region {#prices}
 
 

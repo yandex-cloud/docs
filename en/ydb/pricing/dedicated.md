@@ -105,6 +105,10 @@ The price covers one month of use. The minimum billing unit is 1 GB per hour; e.
 
 
 
+## Discount for committed volume of services (CVoS) {#cvos}
+
+{% include [cvos](../../_includes/mdb/cvos.md) %}
+
 ## Prices {#prices}
 
 

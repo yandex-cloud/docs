@@ -126,6 +126,10 @@ Calculation for the storage cost and total cost:
 
 
 
+## Discount for committed volume of services (CVoS) {#cvos}
+
+{% include [cvos](../_includes/mdb/cvos.md) %}
+
 ## Prices for the Russia region {#prices}
 
 
