@@ -111,7 +111,6 @@ API-ключи в качестве способа аутентификации �
 * [Yandex Vision OCR](https://aistudio.yandex.ru/docs/ru/vision/ocr/api-ref/)
 * Yandex Data Streams — [Kafka API](../../../data-streams/kafkaapi/index.md)
 * Yandex Managed Service for YDB — только в режиме совместимости с PostgreSQL. Для других режимов работы используйте соответствующий [способ аутентификации](../../../ydb/operations/connection.md#auth).
-* [Yandex MetaData Hub](../../../metadata-hub/concepts/index.md) — в рамках [Yandex Schema Registry](../../../metadata-hub/operations/connect-to-namespace.md).
 * [Yandex Cloud Registry](../../../cloud-registry/index.md)
 
 ## Примеры использования {#examples}

@@ -57,10 +57,11 @@ alternate:
 ### Искусственный интеллект {#ml-ai}
 
 * [{{ vc-name }}]({{ link-src-docs }}/vibecraft/qa)
-* [{{ ai-studio-full-name }}]({{ link-docs-ai }}ai-studio/qa/index)
+* [{{ alice-ai-pro-full-name.i }}]({{ link-docs-ai }}alice-ai-pro/qa/troubleshooting)
 * [{{ ml-platform-full-name }}](../datasphere/qa/index.md)
 * [{{ search-api-full-name }}]({{ link-docs-ai }}search-api/reference/error-codes)
 * [{{ speechsense-full-name }}]({{ link-docs-ai }}speechsense/qa/)
+* [{{ ai-studio-full-name }}]({{ link-docs-ai }}ai-studio/qa/index)
 
 ### Безопасность {#security}
 
@@ -75,12 +76,10 @@ alternate:
 
 * [{{ src-full-name }}]({{ link-src-docs }}/sourcecraft/qa/common)
 * [{{ ca-full-name }}]({{ link-src-docs }}/code-assistant/qa)
-* [{{ cloud-logging-full-name }}](../logging/migration-to-monium.md)
 * [{{ container-registry-full-name }}](../container-registry/qa/index.md)
 * [{{ mgl-full-name }}](../managed-gitlab/qa/index.md)
 * [{{ managed-k8s-full-name }}®](../managed-kubernetes/qa/all.md)
 * [{{ monium-full-name }}](../monium/qa/all.md)
-* [{{ monium-full-name }}](../monium/qa/general.md)
 
 
 ### Бессерверные вычисления {#serverless}

@@ -1,6 +1,6 @@
 ---
 title: Инструкции по работе с {{ certificate-manager-full-name }} (TLS-сертификаты)
-description: Из статьи вы узнаете, как работать с {{ certificate-manager-full-name }} в {{ yandex-cloud }}. Рассказываем об управлении собственными сертификатами и сертификатами от Let's Encrypt. Научитесь создавать собственный домен и привязывать к нему TLS-сертификаты.
+description: 'Инструкции по работе с управляемыми и пользовательскими сертификатами в {{ certificate-manager-name }}: добавление, проверка прав на домен, экспорт, изменение и удаление.'
 alternate:
   - href: ru/certificate-manager/operations/index.md
     type: text/markdown
@@ -10,11 +10,13 @@ alternate:
 # Пошаговые инструкции для {{ certificate-manager-name }}
 
 
-## Сертификат от Let's Encrypt {#managed-certificate}
+## Управляемые сертификаты {#managed-certificate}
+
+Для сертификатов от Let's Encrypt и НУЦ Минцифры используйте общие инструкции:
 
 - [{#T}](managed/cert-create.md)
-- [{#T}](managed/cert-get-content.md)
 - [{#T}](managed/cert-validate.md)
+- [{#T}](managed/cert-get-content.md)
 - [{#T}](managed/cert-update.md)
 - [{#T}](managed/cert-modify.md)
 - [{#T}](managed/cert-delete.md)

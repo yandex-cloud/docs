@@ -17,7 +17,7 @@ alternate:
 
   1. В [консоли управления]({{ link-console-main }}) перейдите в нужный каталог.
   1. [Перейдите]({{ link-console-main }}/link/metadata-hub) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_metadata-hub }}**.
-  1. В блоке **{{ ui-key.yacloud.metadata-hub.label_manage-metadata }}** выберите **{{ ui-key.yacloud.metastore.label_metastore }}**.
+  1. На вкладке **{{ ui-key.yacloud.metadata-hub.MetadataHub.Overview.label_manage-metadata }}** выберите **{{ ui-key.yacloud.metastore.label_metastore }}**.
 
 
 - CLI {#cli}
@@ -101,7 +101,7 @@ alternate:
 
   1. В [консоли управления]({{ link-console-main }}) перейдите в каталог, где находится нужный кластер.
   1. [Перейдите]({{ link-console-main }}/link/metadata-hub) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_metadata-hub }}**.
-  1. В блоке **{{ ui-key.yacloud.metadata-hub.label_manage-metadata }}** выберите **{{ ui-key.yacloud.metastore.label_metastore }}**.
+  1. На вкладке **{{ ui-key.yacloud.metadata-hub.MetadataHub.Overview.label_manage-metadata }}** выберите **{{ ui-key.yacloud.metastore.label_metastore }}**.
   1. Нажмите на имя нужного кластера.
 
 - CLI {#cli}
@@ -179,7 +179,7 @@ alternate:
 
   1. В [консоли управления]({{ link-console-main }}) перейдите в каталог, где находится нужный кластер.
   1. [Перейдите]({{ link-console-main }}/link/metadata-hub) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_metadata-hub }}**.
-  1. В блоке **{{ ui-key.yacloud.metadata-hub.label_manage-metadata }}** выберите **{{ ui-key.yacloud.metastore.label_metastore }}**.
+  1. На вкладке **{{ ui-key.yacloud.metadata-hub.MetadataHub.Overview.label_manage-metadata }}** выберите **{{ ui-key.yacloud.metastore.label_metastore }}**.
   1. Нажмите на имя нужного кластера.
   1. Перейдите на вкладку **{{ ui-key.yacloud.common.operations-key-value }}**.
 

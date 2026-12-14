@@ -11,6 +11,52 @@ alternate:
 
 ## Текущая версия {#latest-release}
 
+### Версия 1.53.0 (14.12.26) {#v-1-52-0}
+
+#### {{ baremetal-name }} {#v-1-53-0-baremetal-name}
+
+* В списках образов, подключений Private Cloud Connection, кластеров и версий {{ stackland-name }} в {{ baremetal-name }} v2 теперь видны идентификаторы.
+
+#### {{ compute-name }} {#v-1-53-0-compute-name}
+
+* Добавлены команды для управления правами доступа к пулам резервов ВМ:
+
+  * `yc compute reserved-instance-pool list-access-bindings`;
+  * `yc compute reserved-instance-pool set-access-bindings`;
+  * `yc compute reserved-instance-pool add-access-binding`;
+  * `yc compute reserved-instance-pool remove-access-binding`.
+  
+* Добавлены параметры `--placement-group-id` и `--placement-group-partition` в команду `yc compute reserved-instance-pool create` для настройки группы размещения пула.
+
+#### {{ org-full-name }} {#v-1-53-0-org-name}
+
+* Добавлена поддержка условий CEL через флаг `--cel-expression` и поле `cel-expression` параметра `--access-binding` в командах:
+
+  * `yc organization-manager organization add-access-binding`;
+  * `yc organization-manager organization remove-access-binding`;
+  * `yc organization-manager organization set-access-bindings`.
+
+#### {{ resmgr-name }} {#v-1-53-0-resmgr-name}
+
+* Добавлена поддержка условий Common Expression Language (CEL) через флаг `--cel-expression` и поле `cel-expression` параметра `--access-binding` в командах:
+
+  * `yc resource-manager cloud add-access-binding`;
+  * `yc resource-manager cloud remove-access-binding`;
+  * `yc resource-manager cloud set-access-bindings`;
+  * `yc resource-manager folder add-access-binding`;
+  * `yc resource-manager folder remove-access-binding`;
+  * `yc resource-manager folder set-access-bindings`.
+
+#### {{ serverless-containers-name }} {#v-1-53-0-serverless-containers-name}
+
+* Добавлена опция `aws-v2-http-endpoint` параметра `--metadata-options` в команду `yc serverless container revision deploy` для настройки IMDSv2 при развертывании ревизии контейнера.
+
+#### {{ sf-name }} {#v-1-53-0-sf-name}
+
+* Добавлена опция `aws-v2-http-endpoint` параметра `--metadata-options` в команду `yc serverless function version create` для настройки IMDSv2 при создании версии функции.
+
+## Предыдущие релизы {#previous-release}
+
 ### Версия 1.52.0 (10.12.26) {#v-1-52-0}
 
 #### {{ cr-name }} {#v-1-52-0-cr-name}
@@ -30,8 +76,6 @@ alternate:
 #### Изменения в системных командах CLI {#v-1-52-0-yc}
 
 При одновременном запуске нескольких команд с истекшим токеном федеративного аккаунта браузер для аутентификации открывается один раз. Остальные команды ожидают завершения аутентификации и используют полученный токен.
-
-## Предыдущие релизы {#previous-release}
 
 ### Версия 1.51.0 (07.12.26) {#v-1-51-0}
 

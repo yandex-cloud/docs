@@ -1,4 +1,4 @@
-[Документация Yandex Cloud](../../index.md) > [Yandex MetaData Hub](../index.md) > Schema Registry > Справочник API > Аутентификация в API
+[Документация Yandex Cloud](../../index.md) > [Yandex MetaData Hub](../index.md) > Аутентификация в API
 
 # Аутентификация в API Yandex MetaData Hub
 

@@ -88,6 +88,9 @@
         * Версию Kubernetes для кластера и групп узлов Kubernetes.
         * CIDR кластера Kubernetes.
         * Имя сервисного аккаунта кластера Managed Service for Kubernetes.
+     1. Скачайте файл [k8s-cluster.auto.tfvars](https://github.com/yandex-cloud-examples/yc-mk8s-cluster-infrastructure/blob/main/k8s-cluster.auto.tfvars) и укажите зону доступности в переменной `zone`:
+
+        Список зон доступности можно получить командой `yc compute zone list`.
      1. Проверьте корректность файлов конфигурации Terraform с помощью команды:
 
         ```bash

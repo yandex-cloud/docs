@@ -9,80 +9,84 @@ alternate:
 
 # Резервное копирование сертификатов
 
+
 ## Сохранить сертификат {#backup}
 
-Чтобы сохранить сертификат:
+Для резервной копии сохраните цепочку сертификатов и приватный ключ. Для получения содержимого нужна [роль](../security/index.md#certificate-manager-certificates-downloader) `certificate-manager.certificates.downloader` на сертификат или каталог либо роль, которая включает эти разрешения.
 
-1. Получите идентификатор сертификата.
+{% list tabs group=instructions %}
 
-   {% list tabs group=instructions %}
+- Консоль управления {#console}
 
-   - Консоль управления {#console}
+  1. В [консоли управления]({{ link-console-main }}) выберите [каталог](../../resource-manager/concepts/resources-hierarchy.md#folder), в котором находится сертификат.
+  1. [Перейдите]({{ link-console-main }}/link/certificate-manager) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_certificate-manager }}**.
+  1. В строке с нужным сертификатом нажмите значок ![image](../../_assets/console-icons/ellipsis.svg) и выберите **{{ ui-key.yacloud.certificate-manager.overview.certificate_content_export }}**.
 
-     1. В [консоли управления]({{ link-console-main }}) выберите [каталог](../../resource-manager/concepts/resources-hierarchy.md#folder), в котором находится сертификат.
-     1. [Перейдите]({{ link-console-main }}/link/certificate-manager) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_certificate-manager }}**.
-     1. Скопируйте содержимое поля **{{ ui-key.yacloud.common.id }}** для сохраняемого сертификата.
+     Экспорт доступен для сертификатов в статусе `Issued`.
 
-   - CLI {#cli}
+  1. Выберите `{{ ui-key.yacloud.certificate-manager.overview.certificate_content_select_no_private_key }}` и нажмите **{{ ui-key.yacloud.certificate-manager.overview.certificate_content_download }}**. Скачанный файл `certificate.pem` содержит сертификат и его цепочку. Переименуйте файл в `certificate-chain.pem`.
+  1. Снова откройте экспорт этого сертификата, выберите `{{ ui-key.yacloud.certificate-manager.overview.certificate_content_select_private_key_only }}` и нажмите **{{ ui-key.yacloud.certificate-manager.overview.certificate_content_download }}**. Сохраните скачанный файл как `private-key.pem`.
+  1. Поместите оба файла в надежное долговременное хранилище, в отдельную папку для этого сертификата. Ограничьте доступ к файлу приватного ключа.
+  1. Повторите процедуру для каждого сертификата, резервную копию которого необходимо создать.
 
-     {% include [cli-install](../../_includes/cli-install.md) %}
+- CLI {#cli}
 
-     {% include [default-catalogue](../../_includes/default-catalogue.md) %}
+  {% include [cli-install](../../_includes/cli-install.md) %}
 
-     1. Посмотрите описание команды CLI для получения списка сертификатов:
+  {% include [default-catalogue](../../_includes/default-catalogue.md) %}
 
-        ```bash
-        yc cm certificate list --help
-        ```
+  1. Посмотрите описание команды для получения списка сертификатов:
 
-     1. Выполните команду:
+     ```bash
+     yc cm certificate list --help
+     ```
 
-        ```bash
-        yc cm certificate list
-        ```
+  1. Получите список сертификатов и скопируйте идентификатор нужного сертификата:
 
-   - API {#api}
+     ```bash
+     yc cm certificate list
+     ```
 
-     Чтобы получить идентификатор сертификата, воспользуйтесь методом REST API [list](../api-ref/Certificate/list.md) для ресурса [Certificate](../api-ref/Certificate/) или вызовом gRPC API [CertificateService/List](../api-ref/grpc/Certificate/list.md).
+  1. Посмотрите описание команды для получения содержимого сертификата:
 
+     ```bash
+     yc cm certificate content --help
+     ```
 
-   {% endlist %}
+  1. Сохраните цепочку сертификатов и приватный ключ в файлы:
 
-1. Получите содержимое сертификата.
+     ```bash
+     yc cm certificate content \
+       --id <идентификатор_сертификата> \
+       --chain certificate-chain.pem \
+       --key private-key.pem
+     ```
 
-   {% list tabs group=instructions %}
+     Где:
 
-   - CLI {#cli}
+     * `--id` — идентификатор сертификата. Вместо него можно указать имя в параметре `--name`.
+     * `--chain` — файл для сохранения цепочки сертификатов в формате PEM. Необязательный параметр команды, необходимый для сохранения цепочки в файл.
+     * `--key` — файл для сохранения приватного ключа в формате PEM. Необязательный параметр команды, необходимый для сохранения ключа в файл.
 
-     {% include [cli-install](../../_includes/cli-install.md) %}
+  1. Поместите оба файла в надежное долговременное хранилище, в отдельную папку для этого сертификата. Ограничьте доступ к файлу приватного ключа.
+  1. Повторите процедуру для каждого сертификата, резервную копию которого необходимо создать.
 
-     {% include [default-catalogue](../../_includes/default-catalogue.md) %}
+- API {#api}
 
-     1. Посмотрите описание команды CLI для получения содержимого сертификатов:
+    1. Получите идентификатор сертификата с помощью метода REST API [list](../api-ref/Certificate/list.md) для ресурса [Certificate](../api-ref/Certificate/index.md) или вызова gRPC API [CertificateService/List](../api-ref/grpc/Certificate/list.md). Укажите идентификатор каталога в поле `folderId` для REST API или `folder_id` для gRPC API.
+    1. Получите содержимое сертификата с помощью метода REST API [get](../api-ref/CertificateContent/get.md) для ресурса [CertificateContent](../api-ref/CertificateContent/index.md) или вызова gRPC API [CertificateContentService/Get](../api-ref/grpc/CertificateContent/get.md). Передайте идентификатор сертификата в поле `certificateId` для REST API или `certificate_id` для gRPC API.
+    1. Сохраните полученные данные в формате PEM, сохраняя переводы строк:
 
-        ```bash
-        yc cm certificate content --help
-        ```
+       * Последовательно запишите элементы массива `certificateChain` в файл `certificate-chain.pem`.
+       * Запишите значение `privateKey` в файл `private-key.pem`.
 
-     1. Выполните команду:
+       В gRPC API эти поля называются `certificate_chain` и `private_key`.
 
-        ```bash
-        yc cm certificate content \
-          --id <идентификатор_сертификата> \
-          --chain <путь_к_файлу_цепочки_сертификатов> \
-          --key <путь_к_файлу_закрытого_ключа>
-        ...
-        ```
+    1. Поместите оба файла в надежное долговременное хранилище, в отдельную папку для этого сертификата. Ограничьте доступ к файлу приватного ключа.
+    1. Повторите процедуру для каждого сертификата, резервную копию которого необходимо создать.
 
-   - API {#api}
+{% endlist %}
 
-     Чтобы получить содержимое сертификата, воспользуйтесь методом REST API [get](../api-ref/CertificateContent/get.md) для ресурса [CertificateContent](../api-ref/CertificateContent/) или вызовом gRPC API [CertificateContentService/Get](../api-ref/grpc/CertificateContent/get.md).
-
-   {% endlist %}
-
-   Поместите полученные файлы в надежное долговременное хранилище.
-
-1. Повторите процедуру для каждого сертификата, резервную копию которого необходимо создать.
 
 ## Восстановить сертификат {#restore}
 
@@ -92,76 +96,93 @@ alternate:
 
 {% endnote %}
 
-Чтобы восстановить пользовательский сертификат из файлов с цепочкой сертификатов и ключом:
+Восстановите сертификат из файлов с цепочкой сертификатов и приватным ключом:
 
-1. Подготовьте файлы с содержимым сертификата.
-1. Импортируйте сертификат.
+{% list tabs group=instructions %}
 
-   {% list tabs group=instructions %}
+- Консоль управления {#console}
 
-   - Консоль управления {#console}
+  1. Подготовьте файлы из резервной копии. Откройте `certificate-chain.pem` в текстовом редакторе и сохраните первый блок от `-----BEGIN CERTIFICATE-----` до `-----END CERTIFICATE-----` включительно в отдельный файл сертификата. Остальные блоки, если они есть, сохраните в файл цепочки промежуточных сертификатов.
+  1. В [консоли управления]({{ link-console-main }}) выберите [каталог](../../resource-manager/concepts/resources-hierarchy.md#folder), в котором будет восстановлен сертификат.
+  1. [Перейдите]({{ link-console-main }}/link/certificate-manager) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_certificate-manager }}**.
+  1. Нажмите кнопку **{{ ui-key.yacloud.certificate-manager.button_empty-action }}**.
+  1. В открывшемся меню выберите **{{ ui-key.yacloud.certificate-manager.action_import }}**.
+  1. В открывшемся окне в поле **{{ ui-key.yacloud.certificate-manager.metadata.field_name }}** введите имя сертификата.
+  1. (Опционально) Добавьте описание сертификата.
+  1. (Опционально) Включите опцию защиты от удаления.
+  1. (Опционально) Добавьте метки.
+  1. В поле **{{ ui-key.yacloud.certificate-manager.import.field_certificate }}** нажмите кнопку **{{ ui-key.yacloud.certificate-manager.import.button_add-certificate }}**:
 
-     1. В [консоли управления]({{ link-console-main }}) выберите [каталог](../../resource-manager/concepts/resources-hierarchy.md#folder), в котором будет восстановлен сертификат.
-     1. [Перейдите]({{ link-console-main }}/link/certificate-manager) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_certificate-manager }}**.
-     1. Нажмите кнопку **{{ ui-key.yacloud.certificate-manager.button_empty-action }}**.
-     1. В открывшемся меню выберите **{{ ui-key.yacloud.certificate-manager.action_import }}**.
-     1. В открывшемся окне в поле **{{ ui-key.yacloud.certificate-manager.metadata.field_name }}** введите имя сертификата.
-     1. (Опционально) Добавьте описание сертификата.
-     1. (Опционально) Включите опцию защиты от удаления.
-     1. (Опционально) Добавьте метки.
-     1. В поле **{{ ui-key.yacloud.certificate-manager.import.field_certificate }}** нажмите кнопку **{{ ui-key.yacloud.certificate-manager.import.button_add-certificate }}**.
+     1. Выберите способ добавления `{{ ui-key.yacloud.component.file-content-dialog.value_upload }}`.
+     1. Нажмите кнопку **Прикрепить файл** и укажите подготовленный файл сертификата.
+     1. Нажмите кнопку **{{ ui-key.yacloud.component.file-content-dialog.button_submit }}**.
 
-        1. Выберите способ добавления: `{{ ui-key.yacloud.component.file-content-dialog.value_upload }}`.
-        1. Нажмите кнопку **Прикрепить файл** и укажите файл сертификата.
-        1. Нажмите кнопку **{{ ui-key.yacloud.component.file-content-dialog.button_submit }}**.
+  1. Если в резервной копии есть промежуточные сертификаты, в поле **{{ ui-key.yacloud.certificate-manager.import.field_chain }}** нажмите кнопку **{{ ui-key.yacloud.certificate-manager.import.button_add-chain }}**:
 
-     1. (Опционально) В поле **{{ ui-key.yacloud.certificate-manager.import.field_chain }}** нажмите кнопку **{{ ui-key.yacloud.certificate-manager.import.button_add-chain }}**.
+     1. Выберите способ добавления `{{ ui-key.yacloud.component.file-content-dialog.value_upload }}`.
+     1. Нажмите кнопку **Прикрепить файл** и укажите подготовленный файл цепочки промежуточных сертификатов.
+     1. Нажмите кнопку **{{ ui-key.yacloud.component.file-content-dialog.button_submit }}**.
 
-        1. Выберите способ добавления: `{{ ui-key.yacloud.component.file-content-dialog.value_upload }}`.
-        1. Нажмите кнопку **Прикрепить файл** и укажите файл цепочки сертификатов.
-        1. Нажмите кнопку **{{ ui-key.yacloud.component.file-content-dialog.button_submit }}**.
+  1. В поле **{{ ui-key.yacloud.certificate-manager.import.field_privateKey }}** нажмите кнопку **{{ ui-key.yacloud.certificate-manager.import.button_add-privateKey }}**:
 
-     1. В поле **{{ ui-key.yacloud.certificate-manager.import.field_privateKey }}** нажмите кнопку **{{ ui-key.yacloud.certificate-manager.import.button_add-privateKey }}**.
+     1. Выберите способ добавления `{{ ui-key.yacloud.component.file-content-dialog.value_upload }}`.
+     1. Нажмите кнопку **Прикрепить файл** и укажите файл `private-key.pem` из резервной копии.
+     1. Нажмите кнопку **{{ ui-key.yacloud.component.file-content-dialog.button_submit }}**.
 
-        1. Выберите способ добавления: `{{ ui-key.yacloud.component.file-content-dialog.value_upload }}` или `{{ ui-key.yacloud.component.file-content-dialog.value_manual }}`.
-        1. Нажмите кнопку **Прикрепить файл** и укажите файл приватного ключа.
-        1. Нажмите кнопку **{{ ui-key.yacloud.component.file-content-dialog.button_submit }}**.
+  1. Нажмите кнопку **{{ ui-key.yacloud.common.create }}**.
+  1. Повторите процедуру для каждого сертификата, который необходимо восстановить.
 
-     1. Нажмите кнопку **{{ ui-key.yacloud.common.create }}**.
+- CLI {#cli}
 
-   - CLI {#cli}
+  {% include [cli-install](../../_includes/cli-install.md) %}
 
-     {% include [cli-install](../../_includes/cli-install.md) %}
+  {% include [default-catalogue](../../_includes/default-catalogue.md) %}
 
-     {% include [default-catalogue](../../_includes/default-catalogue.md) %}
+  1. Посмотрите описание команды для импорта сертификата:
 
-     1. Посмотрите описание команды:
+     ```bash
+     yc cm certificate create --help
+     ```
 
-        ```bash
-        yc cm certificate create --help
-        ```
+  1. Подготовьте файлы `certificate-chain.pem` и `private-key.pem` из резервной копии.
+  1. Импортируйте сертификат:
 
-     1. Выполните команду:
+     ```bash
+     yc cm certificate create \
+       --name <имя_сертификата> \
+       --chain <путь_к_файлу_цепочки_сертификатов> \
+       --key <путь_к_файлу_приватного_ключа>
+     ```
 
-        ```bash
-        yc cm certificate create \
-          --name <имя_сертификата> \
-          --chain <путь_к_файлу_цепочки_сертификатов> \
-          --key <путь_к_файлу_закрытого_ключа>
-        ...
-        ```
+     Где:
 
-   - API {#api}
+     * `--name` — имя восстановленного сертификата. Необязательный параметр.
+     * `--chain` — путь к файлу `certificate-chain.pem`. Обязательный параметр.
+     * `--key` — путь к файлу `private-key.pem`. Обязательный параметр.
 
-     Чтобы импортировать сертификат, воспользуйтесь методом REST API [create](../api-ref/Certificate/create.md) для ресурса [Certificate](../api-ref/Certificate/) или вызовом gRPC API [CertificateService/Create](../api-ref/grpc/Certificate/create.md).
+  1. Повторите процедуру для каждого сертификата, который необходимо восстановить.
 
-   {% endlist %}
+- API {#api}
 
-   Идентификатор восстановленного сертификата будет отличаться от идентификатора, который был у сертификата в момент сохранения.
+    1. Подготовьте содержимое файлов с цепочкой сертификатов и приватным ключом из резервной копии.
+    1. Импортируйте сертификат с помощью метода REST API [create](../api-ref/Certificate/create.md) для ресурса [Certificate](../api-ref/Certificate/index.md) или вызова gRPC API [CertificateService/Create](../api-ref/grpc/Certificate/create.md). Для REST API укажите:
 
-1. Повторите процедуру для каждого сертификата, содержимое которого надо восстановить.
+       * `folderId` — идентификатор каталога, в котором будет восстановлен сертификат.
+       * `name` — имя восстановленного сертификата.
+       * `certificate` — первый сертификат из сохраненной цепочки в формате PEM.
+       * `chain` — остальные сертификаты цепочки в формате PEM, если они есть.
+       * `privateKey` — приватный ключ в формате PEM.
 
-Сохраненный [сертификат от Let's Encrypt](../concepts/managed-certificate.md) после восстановления станет [пользовательским](../concepts/imported-certificate.md). Для [обновления](../operations/import/cert-update.md) такого сертификата необходимо загружать новую версию самостоятельно.
+       В gRPC API идентификатор каталога и приватный ключ передаются в полях `folder_id` и `private_key`.
+
+    1. Повторите процедуру для каждого сертификата, который необходимо восстановить.
+
+{% endlist %}
+
+Восстановленный сертификат получит новый идентификатор. Подключите его к ресурсам, которые использовали прежний сертификат.
+
+[Управляемый сертификат](../concepts/managed-certificate.md) после восстановления станет [пользовательским](../concepts/imported-certificate.md). Для [обновления](import/cert-update.md) такого сертификата загружайте новую версию самостоятельно.
+
 
 #### Полезные ссылки {#see-also}
 

@@ -34,24 +34,6 @@
 * [Удаление кластера Apache Hive™ Metastore](metastore/cluster-delete.md)
 
 
-## Schema Registry <code><b><small>Preview</small></b></code> {#instructions-schema-registry}
-
-* Пространство имен:
-  * [Создание пространства имен](create-name-space.md)
-  * [Просмотр списка пространств имен](list-name-space.md)
-  * [Изменение пространства имен](update-name-space.md)
-  * [Подключение к пространству имен](connect-to-namespace.md)
-  * [Удаление пространства имен](delete-name-space.md)
-* Схемы:
-  * [Загрузка схемы в новый субъект](upload-schema-to-subject.md)
-  * [Добавление схемы в существующий субъект](add-schema.md)
-  * [Просмотр схемы](view-schema.md)
-  * [Сравнение схем в субъекте](compare-schemas.md)
-  * [Удаление схемы](delete-schema.md)
-* Субъекты:
-  * [Создание субъекта](create-subject.md)
-  * [Изменение настроек субъекта](update-subject.md)
-  * [Удаление субъекта](delete-subject.md)
 
 
 ## Data Catalog <code><b><small>Preview</small></b></code> {#instructions-data-catalog}

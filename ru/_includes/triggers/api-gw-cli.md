@@ -5,3 +5,5 @@
         * `gateway_id` — идентификатор API-шлюза.
         * `path` — путь в OpenAPI-спецификации. Через WebSocket-соединения, которые установлены по этому пути, будут отправляться события.
         * `service_account_id` — идентификатор сервисного аккаунта с правами на отправку событий в WebSocket-соединения.
+
+    {% include [filter-transformer](filter-transformer.md) %}

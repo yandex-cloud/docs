@@ -2716,26 +2716,33 @@ alternate:
 
 Подробнее в [{#T}](../resource-manager/security/index.md).
 
+## {{ search-api-full-name }} {#search-api-roles}
 
-## {{ schema-registry-full-name }} {#schema-registry-roles}
+#### search-api.executor {#search-api-executor}
 
-#### schema-registry.auditor {#schema-registry-auditor}
+{% include [searchapi-executor](../_roles/search-api/executor.md) %}
 
-{% include [schema-registry.auditor](../_roles/schema-registry/auditor.md) %}
+#### search-api.webSearch.user {#search-api-webSearch-user}
 
-#### schema-registry.viewer {#schema-registry-viewer}
+{% include [search-api-webSearch-user](../_roles/search-api/webSearch/user.md) %}
 
-{% include [schema-registry.viewer](../_roles/schema-registry/viewer.md) %}
+#### search-api.auditor {#search-api-auditor}
 
-#### schema-registry.editor {#schema-registry-editor}
+{% include [searchapi-auditor](../_roles/search-api/auditor.md) %}
 
-{% include [schema-registry.editor](../_roles/schema-registry/editor.md) %}
+#### search-api.viewer {#search-api-viewer}
 
-#### schema-registry.admin {#schema-registry-admin}
+{% include [searchapi-viewer](../_roles/search-api/viewer.md) %}
 
-{% include [schema-registry.admin](../_roles/schema-registry/admin.md) %}
+#### search-api.editor {#search-api-editor}
 
-Подробнее в [{#T}](../metadata-hub/security/schema-registry-roles.md).
+{% include [searchapi-editor](../_roles/search-api/editor.md) %}
+
+#### search-api.admin {#search-api-admin}
+
+{% include [searchapi-admin](../_roles/search-api/admin.md) %}
+
+Подробнее в [Управление доступом в {{ search-api-full-name }}]({{ link-docs-ai }}search-api/security/index).
 
 
 ## {{ sd-full-name }} {#security-deck-roles}

@@ -1,8 +1,6 @@
 # Автоматизация работы с {{ dataproc-full-name }} с помощью {{ maf-full-name }}
 
 
-{% include [af-restriction-version](../../../_includes/mdb/maf/af-restriction-version.md) %}
-
 В сервисе {{ maf-full-name }} можно создать DAG — [направленный ациклический граф задач](../../../managed-airflow/concepts/index.md), который позволит автоматизировать работу с [сервисом {{ dataproc-full-name }}](../../../data-proc/index.yaml). Ниже рассматривается DAG, который включает в себя несколько задач:
 
 1. Создать кластер {{ dataproc-name }}.
@@ -99,63 +97,70 @@
 
       * Для входящего трафика от клиентов:
 
-         * диапазон портов — `30000-32767`;
-         * протокол — `Любой` (`Any`);
-         * источник — `CIDR`;
-         * CIDR блоки — `0.0.0.0/0`.
+         * **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-direction }}** — `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-direction-ingress }}`.
+         * **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-port-range }}** — `30000-32767`.
+         * **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-protocol }}** — `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_any }}`.
+         * **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-source }}** — `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-destination-cidr }}`.
+         * **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-cidr-blocks }}** — `0.0.0.0/0`.
 
       * Для входящего трафика от балансировщика:
 
-         * диапазон портов — `10256`;
-         * протокол — `Любой` (`Any`);
-         * источник — `Проверки состояния балансировщика`.
+         * **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-direction }}** — `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-direction-ingress }}`.
+         * **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-port-range }}** — `10256`.
+         * **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-protocol }}** — `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_any }}`.
+         * **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-source }}** — `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-destination-sg }}`.
+         * **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-sg-type }}** — `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-sg-type-balancer }}`.
 
    1. Для кластеров {{ maf-name }} и {{ dataproc-name }} создайте группу безопасности `airflow-sg` в сети `data-processing-network`. Добавьте в группу следующие правила:
 
       * Для входящего служебного трафика:
 
-         * диапазон портов — `{{ port-any }}`;
-         * протокол — `Любой` (`Any`);
-         * источник — `Группа безопасности`;
-         * группа безопасности — `Текущая` (`Self`).
+         * **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-direction }}** — `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-direction-ingress }}`.
+         * **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-port-range }}** — `{{ port-any }}`.
+         * **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-protocol }}** — `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_any }}`.
+         * **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-source }}** — `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-destination-sg }}`.
+         * **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-sg-type }}** — `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-sg-type-self }}`.
 
       * Для исходящего служебного трафика:
 
-         * диапазон портов — `{{ port-any }}`;
-         * протокол — `Любой` (`Any`);
-         * назначение — `Группа безопасности`;
-         * группа безопасности — `Текущая` (`Self`).
+         * **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-direction }}** — `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-direction-egress }}`.
+         * **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-port-range }}** — `{{ port-any }}`.
+         * **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-protocol }}** — `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_any }}`.
+         * **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-destination }}** — `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-destination-sg }}`.
+         * **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-sg-type }}** — `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-sg-type-self }}`.
 
       * Для исходящего HTTPS-трафика:
 
-         * диапазон портов — `{{ port-https }}`;
-         * протокол — `TCP`;
-         * назначение — `CIDR`;
-         * CIDR блоки — `0.0.0.0/0`.
+         * **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-direction }}** — `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-direction-egress }}`.
+         * **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-port-range }}** — `{{ port-https }}`.
+         * **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-protocol }}** — `TCP`.
+         * **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-destination }}** — `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-destination-cidr }}`.
+         * **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-cidr-blocks }}** — `0.0.0.0/0`.
 
       * Для исходящего трафика, чтобы разрешить подключение кластера {{ dataproc-name }} к {{ metastore-name }}:
 
-         * диапазон портов — `{{ port-metastore }}`;
-         * протокол — `Любой` (`Any`);
-         * назначение — `Группа безопасности`;
-         * группа безопасности — `metastore-sg` (`Из списка`).
+         * **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-direction }}** — `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-direction-egress }}`.
+         * **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-port-range }}** — `{{ port-metastore }}`.
+         * **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-protocol }}** — `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_any }}`.
+         * **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-destination }}** — `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-destination-sg }}`.
+         * **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-sg-type }}** — `metastore-sg`.
 
    1. [Создайте кластер {{ metastore-name }}](../../../metadata-hub/operations/metastore/cluster-create.md) с параметрами:
 
-      * **Сервисный аккаунт** — `metastore-agent`.
-      * **Версия** — `{{ metastore.integration-version }}`.
-      * **Сеть** — `data-processing-network`.
-      * **Подсеть** — `data-processing-network-{{ region-id }}-a`.
-      * **Группа безопасности** — `metastore-sg`.
+      * **{{ ui-key.yacloud.mdb.forms.base_field_service-account }}** — `metastore-agent`.
+      * **{{ ui-key.yacloud.mdb.forms.base_field_version }}** — `Metastore {{ metastore.integration-version }}`.
+      * **{{ ui-key.yacloud.mdb.forms.label_network }}** — `data-processing-network`.
+      * **{{ ui-key.yacloud.mdb.forms.label_subnetwork }} в зоне {{ region-id }}-a** — `data-processing-network-{{ region-id }}-a`.
+      * **{{ ui-key.yacloud.mdb.forms.field_security-group }}** — `metastore-sg`.
 
    1. [Создайте кластер {{ maf-name }}](../../../managed-airflow/operations/cluster-create.md) с параметрами:
 
-      * **Сервисный аккаунт** — `airflow-agent`.
-      * **Зона доступности** — `{{ region-id }}-a`.
-      * **Сеть** — `data-processing-network`.
-      * **Подсеть** — `data-processing-network-{{ region-id }}-a`.
-      * **Группа безопасности** — `airflow-sg`.
-      * **Имя бакета** — `<бакет_для_Managed_Airflow>`.
+      * **{{ ui-key.yacloud.mdb.forms.base_field_service-account }}** — `airflow-agent`.
+      * **{{ ui-key.yacloud.compute.groups.create.field_zone }}** — `{{ region-id }}-a`.
+      * **{{ ui-key.yacloud.mdb.forms.label_network }}** — `data-processing-network`.
+      * **{{ ui-key.yacloud.mdb.forms.label_subnetwork }} в зоне {{ region-id }}-a** — `data-processing-network-{{ region-id }}-a`.
+      * **{{ ui-key.yacloud.mdb.forms.field_security-group }}** — `airflow-sg`.
+      * **{{ ui-key.yacloud.airflow.field_connector-bucket-name }}** — `<бакет_для_Managed_Airflow>`.
 
 - Упрощенная настройка
 
@@ -164,6 +169,7 @@
    1. [Создайте сервисный аккаунт](../../../iam/operations/sa/create.md) `my-editor` со следующими ролями:
 
       * [dataproc.editor](../../../iam/roles-reference.md#dataproc-editor) — для управления кластером {{ dataproc-name }} из DAG;
+      * [dataproc.agent](../../../iam/roles-reference.md#dataproc-agent) — чтобы кластер {{ dataproc-name }} мог взаимодействовать с сервисом;
       * [editor](../../../iam/roles-reference.md#editor) — для остальных необходимых операций.
 
    1. [Создайте бакет](../../../storage/operations/buckets/create.md) `<бакет_для_заданий_и_данных>`.
@@ -177,20 +183,20 @@
    1. [Настройте NAT-шлюз](../../../vpc/operations/create-nat-gateway.md) для подсети `data-processing-network-{{ region-id }}-a`.
    1. [Создайте кластер {{ metastore-name }}](../../../metadata-hub/operations/metastore/cluster-create.md) с параметрами:
 
-      * **Сервисный аккаунт** — `my-editor`.
-      * **Версия** — `{{ metastore.integration-version }}`.
-      * **Сеть** — `data-processing-network`.
-      * **Подсеть** — `data-processing-network-{{ region-id }}-a`.
-      * **Группа безопасности** — группа по умолчанию в сети `data-processing-network`.
+      * **{{ ui-key.yacloud.mdb.forms.base_field_service-account }}** — `my-editor`.
+      * **{{ ui-key.yacloud.mdb.forms.base_field_version }}** — `Metastore {{ metastore.integration-version }}`.
+      * **{{ ui-key.yacloud.mdb.forms.label_network }}** — `data-processing-network`.
+      * **{{ ui-key.yacloud.mdb.forms.label_subnetwork }} в зоне {{ region-id }}-a** — `data-processing-network-{{ region-id }}-a`.
+      * **{{ ui-key.yacloud.mdb.forms.field_security-group }}** — группа по умолчанию в сети `data-processing-network`.
 
    1. [Создайте кластер {{ maf-name }}](../../../managed-airflow/operations/cluster-create.md) с параметрами:
 
-      * **Сервисный аккаунт** — `my-editor`.
-      * **Зона доступности** — `{{ region-id }}-a`.
-      * **Сеть** — `data-processing-network`.
-      * **Подсеть** — `data-processing-network-{{ region-id }}-a`.
-      * **Группа безопасности** — группа по умолчанию в сети `data-processing-network`.
-      * **Имя бакета** — `<бакет_для_заданий_и_данных>`.
+      * **{{ ui-key.yacloud.mdb.forms.base_field_service-account }}** — `my-editor`.
+      * **{{ ui-key.yacloud.compute.groups.create.field_zone }}** — `{{ region-id }}-a`.
+      * **{{ ui-key.yacloud.mdb.forms.label_network }}** — `data-processing-network`.
+      * **{{ ui-key.yacloud.mdb.forms.label_subnetwork }} в зоне {{ region-id }}-a** — `data-processing-network-{{ region-id }}-a`.
+      * **{{ ui-key.yacloud.mdb.forms.field_security-group }}** — группа по умолчанию в сети `data-processing-network`.
+      * **{{ ui-key.yacloud.airflow.field_connector-bucket-name }}** — `<бакет_для_заданий_и_данных>`.
 
 {% endlist %}
 
@@ -292,7 +298,7 @@ DAG будет состоять из нескольких вершин, кото
       import datetime
       from airflow import DAG
       from airflow.utils.trigger_rule import TriggerRule
-      from airflow.providers.yandex.operators.yandexcloud_dataproc import (
+      from airflow.providers.yandex.operators.dataproc import (
           DataprocCreateClusterOperator,
           DataprocCreatePysparkJobOperator,
           DataprocDeleteClusterOperator,
@@ -345,12 +351,14 @@ DAG будет состоять из нескольких вершин, кото
           # 2 этап: запуск задания PySpark
           poke_spark_processing = DataprocCreatePysparkJobOperator(
               task_id='dp-cluster-pyspark-task',
+              cluster_id=create_spark_cluster.output,
               main_python_file_uri=f's3a://{YC_SOURCE_BUCKET}/scripts/create-table.py',
           )
 
           # 3 этап: удаление кластера {{ dataproc-name }}
           delete_spark_cluster = DataprocDeleteClusterOperator(
               task_id='dp-cluster-delete-task',
+              cluster_id=create_spark_cluster.output,
               trigger_rule=TriggerRule.ALL_DONE,
           )
 
@@ -370,13 +378,14 @@ DAG будет состоять из нескольких вершин, кото
 
       {% endcut %}
 
+   1. [Измените настройки кластера](../../../managed-airflow/operations/cluster-update.md#change-dependencies) {{ maf-name }}: в блоке **{{ ui-key.yacloud.mdb.forms.section_dependencies }}** добавьте `apache-airflow-providers-yandex` в список pip-пакетов и сохраните изменения.
    1. Загрузите DAG в кластер {{ maf-name }}: создайте в бакете `<бакет_для_Managed_Airflow>` папку `dags` и загрузите в нее файл `Data-Processing-DAG.py`.
    1. Откройте веб-интерфейс {{ AF }}.
    1. Убедитесь, что в разделе **DAGs** появился новый DAG `DATA_INGEST` с тегом `data-processing-and-airflow`.
 
       Загрузка DAG-файла из бакета может занять несколько минут.
 
-   1. Чтобы запустить DAG, в строке с его именем нажмите кнопку ![image](../../../_assets/managed-airflow/trigger-dag.png =18x).
+   1. Чтобы запустить DAG, в строке с его именем нажмите кнопку ![image](../../../_assets/managed-airflow/trigger-dag.svg), затем — ![trigger-dag](../../../_assets/managed-airflow/trigger-dag.svg) **Trigger**.
 
 - Упрощенная настройка
 
@@ -390,7 +399,7 @@ DAG будет состоять из нескольких вершин, кото
       import datetime
       from airflow import DAG
       from airflow.utils.trigger_rule import TriggerRule
-      from airflow.providers.yandex.operators.yandexcloud_dataproc import (
+      from airflow.providers.yandex.operators.dataproc import (
           DataprocCreateClusterOperator,
           DataprocCreatePysparkJobOperator,
           DataprocDeleteClusterOperator,
@@ -442,12 +451,14 @@ DAG будет состоять из нескольких вершин, кото
           # 2 этап: запуск задания PySpark
           poke_spark_processing = DataprocCreatePysparkJobOperator(
               task_id='dp-cluster-pyspark-task',
+              cluster_id=create_spark_cluster.output,
               main_python_file_uri=f's3a://{YC_BUCKET}/scripts/create-table.py',
           )
 
           # 3 этап: удаление кластера {{ dataproc-name }}
           delete_spark_cluster = DataprocDeleteClusterOperator(
               task_id='dp-cluster-delete-task',
+              cluster_id=create_spark_cluster.output,
               trigger_rule=TriggerRule.ALL_DONE,
           )
 
@@ -466,13 +477,14 @@ DAG будет состоять из нескольких вершин, кото
 
       {% endcut %}
 
+   1. [Измените настройки кластера](../../../managed-airflow/operations/cluster-update.md#change-dependencies) {{ maf-name }}: в блоке **{{ ui-key.yacloud.mdb.forms.section_dependencies }}** добавьте `apache-airflow-providers-yandex` в список pip-пакетов и сохраните изменения.
    1. Загрузите DAG в кластер {{ maf-name }}: создайте в бакете `<бакет_для_заданий_и_данных>` папку `dags` и загрузите в нее файл `Data-Processing-DAG.py`.
    1. Откройте веб-интерфейс {{ AF }}.
    1. Убедитесь, что в разделе **DAGs** появился новый DAG `DATA_INGEST` с тегом `data-processing-and-airflow`.
 
       Загрузка DAG-файла из бакета может занять несколько минут.
 
-   1. Чтобы запустить DAG, в строке с его именем нажмите кнопку ![image](../../../_assets/managed-airflow/trigger-dag.png =18x).
+   1. Чтобы запустить DAG, в строке с его именем нажмите кнопку ![image](../../../_assets/managed-airflow/trigger-dag.svg).
 
 {% endlist %}
 
@@ -482,14 +494,40 @@ DAG будет состоять из нескольких вершин, кото
 
 - Высокий уровень безопасности
 
-   1. Чтобы отслеживать результаты выполнения задач, нажмите на название DAG. Результаты отображаются во вкладке **Grid**.
+   1. Чтобы отслеживать результаты выполнения задач, нажмите на название DAG.
+
+      {% list tabs %}
+
+      - Версия {{ AF }} ниже 3.0
+
+        Результаты отображаются во вкладке **Grid**.
+
+      - Версия {{ AF }} 3.0 и выше
+
+        В центральной панели во вкладке **Overview** под графиком **Last Dag Run** нажмите на дату и время конкретного запуска.
+
+      {% endlist %}
+
    1. Дождитесь, когда все три задачи в DAG перейдут в статус **Success**. Параллельно вы можете проверить, что в [консоли управления]({{ link-console-main }}) создается кластер {{ dataproc-name }}, выполняется задание PySpark и удаляется тот же кластер.
    1. Убедитесь, что в бакете `<бакет_для_выходных_данных_PySpark_задания>` появилась папка `countries`, а в ней — файл `part-00000-...`. Теперь данные из созданной таблицы хранятся в бакете {{ objstorage-name }}, а метаинформация о ней — в кластере {{ metastore-name }}.
    1. Проверьте, что в бакете `<бакет_для_сбора_логов_Spark>` появились логи выполнения PySpark-задания.
 
 - Упрощенная настройка
 
-   1. Чтобы отслеживать результаты выполнения задач, нажмите на название DAG. Результаты отображаются во вкладке **Grid**.
+   1. Чтобы отслеживать результаты выполнения задач, нажмите на название DAG.
+
+      {% list tabs %}
+
+      - Версия {{ AF }} ниже 3.0
+
+        Результаты отображаются во вкладке **Grid**.
+
+      - Версия {{ AF }} 3.0 и выше
+
+        В центральной панели во вкладке **Overview** под графиком **Last Dag Run** нажмите на дату и время конкретного запуска.
+
+      {% endlist %}
+
    1. Дождитесь, когда все три задачи в DAG перейдут в статус **Success**. Параллельно вы можете проверить, что в [консоли управления]({{ link-console-main }}) создается кластер {{ dataproc-name }}, выполняется задание PySpark и удаляется тот же кластер.
    1. Убедитесь, что в бакете `<бакет_для_заданий_и_данных>` появилась папка `countries`, а в ней — файл `part-00000-...`. Теперь данные из созданной таблицы хранятся в бакете {{ objstorage-name }}, а метаинформация о ней — в кластере {{ metastore-name }}.
    1. Проверьте, что в бакете `<бакет_для_заданий_и_данных>` появились логи выполнения PySpark-задания. Они записываются в папки `dataproc`, `user` и `var`.

@@ -116,12 +116,13 @@ mv-expand grant = grants
 | project event_class = "Alert", time, foundHostid = hostid
 ```
 
-### Top и Sort {#top-sort-operators}
+### Top, Sort и Order {#top-sort-operators}
 
-Операторы `top` и `sort` сортируют и ограничивают результат.
+Операторы `top` и `sort` (алиас — `order`) сортируют и ограничивают результат.
 
 ```sql
 sort by field desc
+order by field asc
 top 5 by anotherField
 ```
 
@@ -213,8 +214,17 @@ file_category@object matches regex "app\.compute\..*"
 || Функция | Описание ||
 || `isnull()` / `isnotnull()` | Проверка на null ||
 || `bag_pack_columns()` | Создает dynamic (JSON) с полями из указанных колонок ||
+|| `pack_array()` | Создает dynamic (JSON) массив из переданных значений любых типов ||
 || `case()` | Выбор значения в зависимости от условия ||
+|| `coalesce()` | Возвращает первое не-null значение из списка переданных (null, если все значения null) ||
+|| `tolower()` | Преобразует входную строку в нижний регистр ||
 |#
+
+```sql
+pack_array(intColumn, str, jsonColumn)
+coalesce(someColumn, maybeDefaultValue)
+tolower(message)
+```
 
 ```sql
 case([predicate, valueIfTrue]+, defaultValue)
@@ -230,7 +240,57 @@ case([predicate, valueIfTrue]+, defaultValue)
 || `max()` | Возвращает максимальное значение ||
 || `min()` | Возвращает минимальное значение ||
 || `percentile()` | Возвращает значение на заданном процентиле ||
+|| `stdev()` | Вычисляет стандартное отклонение ||
 || `sum()` | Суммирует значения ||
-|| `dcount()` | Подсчитывает количество уникальных значений ||
-|| `bin()` | Группирует по временным окнам ||
+|| `dcount()` | Подсчитывает количество уникальных значений с заданной точностью (от 0 до 4) ||
+|| `make_list()` | Создает список значений переданной колонки ||
+|| `make_set()` | Создает сет уникальных значений переданной колонки (порядок не сохраняется) ||
+|| `bin()` | Определяет бакет, к которому относится временное значение. Обычно используется для группировки по временным окнам ||
 |#
+
+```sql
+summarize s = make_list(ip) by hostid
+summarize s = make_set(ip) by hostid
+summarize c = count() by bin(time, 1h)
+```
+
+## UDF-функции {#udf-functions}
+
+#|
+|| Функция | Описание ||
+|| `geo_ip_resolve()` | Определяет географическое положение по IP-адресу ||
+|| `pan()` | Проверяет, является ли переданная строка допустимым номером платежной карты или нет. Пример: `pan(message)` ||
+|| `in_subnet()` | Проверяет, входит ли IP-адрес в указанную подсеть. Пример: `in_subnet(ip, [ "2a02:6b8::/32" ])` ||
+|#
+
+## Пример запроса {#example-query}
+
+```sql
+set window_step = 55m;
+set runtime = "database";
+
+let suspiciousHostTimes = Events
+| where class == "OsQDaemonMonitoring"
+| where time between (ago(60m) .. now())
+| where osquery_tag matches regex "ycloud-mdb-*"
+| where hostid matches regex "*mdb.yandexcloud.net"
+| summarize lastHostEventTime = max(time) by hostid
+| where lastHostEventTime < ago(20m);
+
+let filteredDeletedEvents = Events
+| where class == "ATComputeDeleteInstance"
+| where time > ago(20m)
+| extend deleted_host = extract("^([^.]+)", 1, compute_instance_name@object)
+| project deleted_at = time, deleted_host;
+
+suspiciousHostTimes
+| lookup filteredDeletedEvents on $left.hostid == $right.deleted_host
+| where isnull(deleted_at)
+| project lastHostEventTime, hostid, event_class = "test_base_detect", description = "test on kql";
+```
+
+Описание работы запроса:
+
+* **`suspiciousHostTimes`**. Запрос фильтрует по тегу и имени хоста события `OsQDaemonMonitoring` за последний час. Затем с помощью `summarize max(time)` находит последнее подходящее событие для каждого `hostid`. В результате остаются хосты, для которых последнее событие произошло более 20 минут назад. Если за последний час от хоста не поступало подходящих событий, строка для него не появляется.
+* **`filteredDeletedEvents`** собирает события удаления. Запрос обрабатывает события `ATComputeDeleteInstance` за последние 20 минут. Он извлекает из имени ВМ часть до первой точки и сохраняет ее в поле `deleted_host`, а время события — в поле `deleted_at`.
+* **`lookup`** убирает совпавшие удаления. В YCDR этот оператор выполняет левое внешнее объединение. Для хоста без совпадения справа значение `deleted_at` остается `null`, поэтому строка проходит фильтр `where isnull(deleted_at)`. Последний `project` формирует поля результата: время последнего события, `hostid`, класс и описание.

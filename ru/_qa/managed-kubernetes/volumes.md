@@ -10,9 +10,10 @@
 
 #### Как правильно подключить постоянный том к контейнеру? {#persistent-volume}
 
-Вы можете выбрать режим для подключения [дисков](../../compute/concepts/disk.md) {{ compute-name }} в зависимости от ваших нужд:
+Выберите ресурс и способ подготовки постоянного тома:
 * Чтобы {{ k8s }} автоматически подготовил объект `PersistentVolume` и настроил новый диск, создайте под с [динамически подготовленным](../../managed-kubernetes/operations/volumes/dynamic-create-pv.md) томом.
 * Чтобы использовать уже существующие диски {{ compute-name }}, создайте под со [статически подготовленным](../../managed-kubernetes/operations/volumes/static-create-pv.md) томом.
+* Чтобы несколько подов на разных узлах могли одновременно записывать данные в один том, [создайте том на основе файлового хранилища](../../managed-kubernetes/operations/volumes/filesystem-pv.md). Все узлы должны находиться в одной зоне доступности с хранилищем.
 
 Подробнее читайте в разделе [Работа с постоянными томами](../../managed-kubernetes/concepts/volume.md#persistent-volume).
 
@@ -24,6 +25,6 @@
 
 Сетевой диск, на котором основан постоянный том, можно подключить только к одному узлу одновременно. Ошибка `Multi-Attach error for volume` возникает, когда {{ k8s }} пытается подключить том к узлу, пока том еще подключен к другому узлу. Например, это происходит, если поды используют один PVC, но размещены на разных узлах. Несколько подов на одном узле могут использовать один том в режиме `ReadWriteOnce`.
 
-Проверьте размещение подов, использующих PVC, и события подключения тома. Если приложению нужен доступ с нескольких узлов в режиме `ReadWriteMany`, выберите хранилище с поддержкой этого режима, например [{{ objstorage-name }} через CSI](../../managed-kubernetes/operations/volumes/s3-csi-integration.md). Также доступна [установка CSI для S3 из {{ marketplace-name }} или с помощью Helm](../../managed-kubernetes/operations/applications/csi-s3.md).
+Проверьте размещение подов, использующих PVC, и события подключения тома. Если приложению нужен доступ с нескольких узлов в режиме `ReadWriteMany`, создайте [том на основе файлового хранилища](../../managed-kubernetes/operations/volumes/filesystem-pv.md) в пределах одной зоны доступности или используйте [{{ objstorage-name }} через CSI](../../managed-kubernetes/operations/volumes/s3-csi-integration.md). Также доступна [установка CSI для S3 из {{ marketplace-name }} или с помощью Helm](../../managed-kubernetes/operations/applications/csi-s3.md).
 
 Подробнее о [режимах доступа к томам](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#access-modes).

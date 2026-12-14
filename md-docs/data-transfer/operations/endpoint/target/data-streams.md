@@ -119,7 +119,7 @@
         * **Yandex Schema Registry**:
     
           * Выберите схему сообщения (формат данных).
-          * Выберите из списка [пространство имен](../../../../metadata-hub/operations/list-name-space.md) реестра схем Yandex Schema Registry.
+          * Выберите из списка пространство имен реестра схем Yandex Schema Registry.
     
         * **On Premise**:
     
@@ -134,7 +134,7 @@
     
         * При необходимости задайте [**Настройки сериализации Debezium**](../../../concepts/serializer.md#debezium) в формате `Параметр`-`Значение`.
     
-    Если вы хотите использовать JSON-схемы в Yandex Schema Registry, сохраняя [совместимость схем при добавлении и удалении опциональных полей](../../../../metadata-hub/concepts/schema-registry-content-model.md#optional-parameters-compatibility-solution), укажите следующие настройки:
+    Если вы хотите использовать JSON-схемы в Yandex Schema Registry, сохраняя совместимость схем при добавлении и удалении опциональных полей, укажите следующие настройки:
     
     **Настройки сериализации** — **Debezium** — **On Premise**
     
@@ -143,7 +143,7 @@
     
           {% note warning %}
     
-          В пространстве имен должна быть [выставлена](../../../../metadata-hub/operations/update-name-space.md) **Политика проверок совместимости для JSON** — `optional friendly`.
+          В пространстве имен должна быть выставлена **Политика проверок совместимости для JSON** — `optional friendly`.
     
           {% endnote %}
     

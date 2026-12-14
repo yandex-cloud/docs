@@ -420,66 +420,6 @@
 
  - [Закрытие Schema Registry](concepts/schema-registry-sunset.md)
 
- - [Начало работы](quickstart/schema-registry.md)
-
-### Пошаговые инструкции
-
-#### Пространство имен
-
- - [Создание пространства имен](operations/create-name-space.md)
-
- - [Просмотр списка пространств имен](operations/list-name-space.md)
-
- - [Изменение пространства имен](operations/update-name-space.md)
-
- - [Подключение к пространству имен](operations/connect-to-namespace.md)
-
- - [Удаление пространства имен](operations/delete-name-space.md)
-
-#### Схемы
-
- - [Загрузка схемы в новый субъект](operations/upload-schema-to-subject.md)
-
- - [Добавление схемы в существующий субъект](operations/add-schema.md)
-
- - [Просмотр схемы](operations/view-schema.md)
-
- - [Сравнение схем](operations/compare-schemas.md)
-
- - [Удаление схемы](operations/delete-schema.md)
-
-#### Субъекты
-
- - [Создание субъекта](operations/create-subject.md)
-
- - [Изменение субъекта](operations/update-subject.md)
-
- - [Удаление субъекта](operations/delete-subject.md)
-
-### Практические руководства
-
- - [Поставка данных в формате Debezium CDC из Apache Kafka®](tutorials/schema-registry-cdc-debezium-kafka.md)
-
-### Концепции
-
- - [Реестр схем](concepts/schema-registry.md)
-
- - [Совместимость JSON-схем](concepts/schema-compatibility.md)
-
- - [Контентные модели и проблемы эволюции JSON-схем](concepts/schema-registry-content-model.md)
-
- - [Политики проверки совместимости](concepts/compatibility-check-policy.md)
-
- - [Сервисные роли для управления доступом](security/schema-registry-roles.md)
-
- - [Решение проблем](qa/schema-registry-qa.md)
-
-### Справочник API
-
- - [Аутентификация в API](api-ref/authentication.md)
-
- - [Schema Registry](api-ref/schema-registry/index.md)
-
 ## Data Catalog
 
 ### Начало работы
@@ -675,6 +615,8 @@
  - [Cancel](datacatalog/api-ref/Operation/cancel.md)
 
  - [Управление доступом](security/index.md)
+
+ - [Аутентификация в API](api-ref/authentication.md)
 
  - [Квоты и лимиты](concepts/limits.md)
 

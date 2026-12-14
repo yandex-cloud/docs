@@ -6,7 +6,7 @@
 
 * [Monium Metrics](../../monium/metrics/overview.md) — *метрики* позволяют отслеживать числовые показатели работы системы: нагрузку, частоту ошибок и время ответа.
 * [Monium Traces](../../monium/traces/index.md) (только для [Yandex AI Studio](https://aistudio.yandex.ru/docs/ru/ai-studio/concepts/logging/tracing)) — *трейсы* показывают последовательность и длительность операций при обработке запроса и помогают находить причины ошибок и задержек.
-* [Yandex Cloud Logging](../../logging/migration-to-monium.md) — *логи* содержат записи о событиях в приложениях и сервисах и помогают разбирать ошибки и отдельные запросы.
+* [Monium Logs](../../monium/logs/quickstart.md) — *логи* содержат записи о событиях в приложениях и сервисах и помогают разбирать ошибки и отдельные запросы.
 * [Yandex Audit Trails](../../audit-trails/index.md) — *аудитные логи* фиксируют, кто, когда и какие действия выполнял с ресурсами Yandex Cloud.
 
 Метрики, логи и трейсы используют [SRE](https://en.wikipedia.org/wiki/Site_reliability_engineering)-, [DevOps](https://ru.wikipedia.org/wiki/DevOps) и инженерные команды. Аудитные логи используют администраторы безопасности, [SOC](https://yandex.cloud/ru/blog/soc-security-operations-center)- и [compliance](https://yandex.cloud/ru/security/compliance-portal)-команды.
@@ -16,7 +16,7 @@
 В таблице указаны доступные для каждого сервиса инструменты мониторинга, логирования и аудита. В Audit Trails [Control Plane](../../audit-trails/concepts/control-plane-vs-data-plane.md#control-plane-events) — события уровня конфигурации ресурсов, [Data Plane](../../audit-trails/concepts/control-plane-vs-data-plane.md#data-plane-events) — события уровня сервисов.
 
 #|
-|| **Сервис** | **Monium Metrics** | **Audit Trails Control&nbsp;Plane** | **Audit Trails Data&nbsp;Plane** | **Cloud Logging** ||
+|| **Сервис** | **Метрики (Monium Metrics)** | **Audit Trails Control&nbsp;Plane** | **Audit Trails Data&nbsp;Plane** | **Логи (Monium Logs)** ||
 || **Инфраструктура и сеть** | > | > | > | > ||
 || [Yandex Application Load Balancer](../../application-load-balancer/index.md) | ![yes](../../_assets/common/yes.svg) | ![yes](../../_assets/common/yes.svg) | ![yes](../../_assets/common/yes.svg) | ![yes](../../_assets/common/yes.svg) ||
 || [Yandex BareMetal](../../baremetal/index.md) | ![yes](../../_assets/common/yes.svg) | ![yes](../../_assets/common/yes.svg) | ![yes](../../_assets/common/yes.svg) | ![no](../../_assets/common/no.svg) ||
@@ -34,7 +34,7 @@
 || **Платформа данных** | > | > | > | > ||
 || [Yandex Data Processing](../../data-proc/index.md) | ![yes](../../_assets/common/yes.svg) | ![yes](../../_assets/common/yes.svg) | ![no](../../_assets/common/no.svg) | ![yes](../../_assets/common/yes.svg) ||
 || [Yandex Data Transfer](../../data-transfer/index.md) | ![yes](../../_assets/common/yes.svg) | ![yes](../../_assets/common/yes.svg) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) ||
-|| [Yandex DataLens](../../datalens/index.md) | ![no](../../_assets/common/no.svg) | ![yes](../../_assets/common/yes.svg) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) ||
+|| [Yandex DataLens](../../datalens/index.md) | ![no](../../_assets/common/no.svg) | ![yes](../../_assets/common/yes.svg) | ![yes](../../_assets/common/yes.svg) | ![no](../../_assets/common/no.svg) ||
 || [Yandex Managed Service for Apache Airflow™](../../managed-airflow/index.md) | ![yes](../../_assets/common/yes.svg) | ![yes](../../_assets/common/yes.svg) | ![no](../../_assets/common/no.svg) | ![yes](../../_assets/common/yes.svg) ||
 || [Yandex Managed Service for Apache Kafka®](../../managed-kafka/index.md) | ![yes](../../_assets/common/yes.svg) | ![yes](../../_assets/common/yes.svg) | ![yes](../../_assets/common/yes.svg) | ![no](../../_assets/common/no.svg) ||
 || [Yandex Managed Service for Apache Spark™](../../managed-spark/index.md) | ![yes](../../_assets/common/yes.svg) | ![yes](../../_assets/common/yes.svg) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) ||
@@ -49,7 +49,6 @@
 || [Yandex Managed Service for YTsaurus](../../managed-ytsaurus/index.md) | ![yes](../../_assets/common/yes.svg) | ![yes](../../_assets/common/yes.svg) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) ||
 || [Yandex MetaData Hub: Yandex Connection Manager](../../metadata-hub/quickstart/connection-manager.md) | ![no](../../_assets/common/no.svg) | ![yes](../../_assets/common/yes.svg) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) ||
 || [Yandex MetaData Hub: Apache Hive™ Metastore](../../metadata-hub/quickstart/metastore.md) | ![no](../../_assets/common/no.svg) | ![yes](../../_assets/common/yes.svg) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) ||
-|| [Yandex MetaData Hub: Yandex Schema Registry](../../metadata-hub/quickstart/schema-registry.md) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) ||
 || [Yandex MetaData Hub: Yandex Data Catalog](../../metadata-hub/quickstart/data-steward-quickstart.md) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) ||
 || [Yandex MPP Analytics for PostgreSQL](../../managed-greenplum/index.md) | ![yes](../../_assets/common/yes.svg) | ![yes](../../_assets/common/yes.svg) | ![yes](../../_assets/common/yes.svg) | ![yes](../../_assets/common/yes.svg) ||
 || [Yandex StoreDoc](../../storedoc/index.md) | ![yes](../../_assets/common/yes.svg) | ![yes](../../_assets/common/yes.svg) | ![yes](../../_assets/common/yes.svg) | ![no](../../_assets/common/no.svg) ||
@@ -63,6 +62,7 @@
 || [VibeCraft](https://sourcecraft.dev/portal/docs/ru/vibecraft/) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) ||
 || [Yandex DataSphere](../../datasphere/index.md) | ![yes](../../_assets/common/yes.svg) | ![yes](../../_assets/common/yes.svg) | ![no](../../_assets/common/no.svg) | ![yes](../../_assets/common/yes.svg) ||
 || [Yandex SpeechSense](https://aistudio.yandex.ru/docs/ru/speechsense/) | ![no](../../_assets/common/no.svg) | ![yes](../../_assets/common/yes.svg) | ![yes](../../_assets/common/yes.svg) | ![no](../../_assets/common/no.svg) ||
+|| [Алиса AI Про для бизнеса](https://aistudio.yandex.ru/docs/ru/alice-ai-pro/) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) ||
 || **Безопасность** | > | > | > | > ||
 || [GOST Gateway](../../gost-gateway/index.md) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) ||
 || [Yandex Audit Trails](../../audit-trails/index.md) | ![yes](../../_assets/common/yes.svg) | ![yes](../../_assets/common/yes.svg) | ![no](../../_assets/common/no.svg) | ![yes](../../_assets/common/yes.svg) ||
@@ -79,12 +79,10 @@
 || **Инструменты DevOps** | > | > | > | > ||
 || [Sourcecraft](https://sourcecraft.dev/portal/docs/ru) | ![no](../../_assets/common/no.svg) | ![yes](../../_assets/common/yes.svg) | ![yes](../../_assets/common/yes.svg) | ![no](../../_assets/common/no.svg) ||
 || [Sourcecraft Code Assistant](https://sourcecraft.dev/portal/docs/ru/code-assistant/) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) ||
-|| [Yandex Cloud Logging](../../logging/migration-to-monium.md) | ![yes](../../_assets/common/yes.svg) | ![yes](../../_assets/common/yes.svg) | ![no](../../_assets/common/no.svg) | ![yes](../../_assets/common/yes.svg) ||
 || [Yandex Cloud Marketplace](../../marketplace/index.md) | ![no](../../_assets/common/no.svg) | ![yes](../../_assets/common/yes.svg) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) ||
 || [Yandex Container Registry](../../container-registry/index.md) | ![yes](../../_assets/common/yes.svg) | ![yes](../../_assets/common/yes.svg) | ![no](../../_assets/common/no.svg) | ![yes](../../_assets/common/yes.svg) ||
 || [Yandex Managed Service for GitLab](../../managed-gitlab/index.md) | ![yes](../../_assets/common/yes.svg) | ![yes](../../_assets/common/yes.svg) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) ||
 || [Yandex Managed Service for Kubernetes®](../../managed-kubernetes/index.md) | ![yes](../../_assets/common/yes.svg) | ![yes](../../_assets/common/yes.svg) | ![yes](../../_assets/common/yes.svg) | ![yes](../../_assets/common/yes.svg) ||
-|| [Yandex Monium](../../monium/index.md) | ![yes](../../_assets/common/yes.svg) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) ||
 || [Yandex Monium](../../monium/index.md) | ![yes](../../_assets/common/yes.svg) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) | ![no](../../_assets/common/no.svg) ||
 || **Бессерверные вычисления** | > | > | > | > ||
 || [Yandex API Gateway](../../api-gateway/index.md) | ![yes](../../_assets/common/yes.svg) | ![yes](../../_assets/common/yes.svg) | ![no](../../_assets/common/no.svg) | ![yes](../../_assets/common/yes.svg) ||
@@ -108,6 +106,6 @@
 
 ## Полезные ссылки {#see-also}
 
-* [Справочник метрик Monitoring](../../monium/metrics-ref/index.md)
+* [Справочник метрик Monium](../../monium/metrics-ref/index.md)
 * [Справочник событий уровня конфигурации Audit Trails](../../audit-trails/concepts/events.md)
 * [Справочник событий уровня сервисов Audit Trails](../../audit-trails/concepts/events-data-plane.md)

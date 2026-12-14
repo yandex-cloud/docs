@@ -149,5 +149,7 @@ alternate:
 * [{#T}](../../operations/applications/saml-create.md)
 * [{#T}](../../operations/applications/saml-update.md)
 * [{#T}](../../operations/applications/saml-deactivate-remove.md)
+* [{#T}](./scim.md)
+* [{#T}](../../operations/applications/scim-create.md)
 * [{#T}](../../../security/domains/iam-checklist.md)
 * [{#T}](./oidc.md)

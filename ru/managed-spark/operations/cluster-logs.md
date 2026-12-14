@@ -10,6 +10,8 @@ alternate:
 
 {% include [log-duration](../../_includes/mdb/log-duration.md) %}
 
+Чтобы просматривать логи, включите настройку **{{ ui-key.yacloud.logging.field_logging }}** при [создании](cluster-create.md#create-cluster) или [изменении](cluster-update.md#change-additional-settings) кластера.
+
 ## Получить лог кластера {#get-log}
 
 {% list tabs group=instructions %}

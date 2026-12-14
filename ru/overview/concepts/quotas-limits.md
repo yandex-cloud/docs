@@ -105,11 +105,6 @@ alternate:
 {% include [cloud-router-limits.md](../../_includes/cloud-router-limits.md) %}
 
 
-### {{ cloud-logging-full-name }} {#logging}
-
-{% include [logging-limits.md](../../_includes/logging/logging-limits.md) %}
-
-
 ### {{ cns-full-name }} {#cns}
 
 {% include [cns-limits.md](../../_includes/cns-limits.md) %}
@@ -288,10 +283,6 @@ alternate:
 Лимиты для {{ metadata-hub-full-name }} не установлены.
 
 
-### {{ monium-full-name }} {#monitoring}
-
-{% include [monitoring-limits.md](../../_includes/monitoring/monitoring-limits.md) %}
-
 
 ### {{ monium-name }} {#monium}
 
@@ -386,3 +377,7 @@ alternate:
 ### {{ websql-full-name }} {#websql}
 
 {% include [websql-limits](../../_includes/websql-limits.md) %}
+
+### {{ alice-ai-pro-full-name.i }} {#alice-ai-pro}
+
+Лимиты {{ alice-ai-pro-name.r }} зависят от подписки. Подробнее в [документации сервиса]({{ link-docs-ai }}alice-ai-pro/concepts/limits).

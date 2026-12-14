@@ -1192,8 +1192,6 @@
 
  - [Миграция кластера PostgreSQL](dataplatform/managed-postgresql.md)
 
- - [Создание реестра схем для поставки данных в формате Debezium CDC из Apache Kafka®](dataplatform/schema-registry-cdc-debezium-kafka.md)
-
  - [Выполнение аналитических запросов в Managed Service for PostgreSQL с обработкой в Managed Service for ClickHouse®](dataplatform/mpg-pg-clickhouse-extension.md)
 
 ### Managed Service for Apache Spark™

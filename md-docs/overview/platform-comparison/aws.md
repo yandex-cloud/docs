@@ -11,7 +11,6 @@
 | Amazon CloudSearch | [Yandex Search API](https://aistudio.yandex.ru/docs/ru/search-api/concepts/index) |
 | Amazon CloudWatch | [Yandex Monium](../../monium/index.md) |
 | Amazon CloudWatch + AWS CloudTrail | [Yandex Monium](../../monium/index.md) |
-| Amazon CloudWatch Logs | [Yandex Cloud Logging](../../logging/migration-to-monium.md) |
 | Amazon CodeArtifact | [Yandex Cloud Registry](../../cloud-registry/index.md) |
 | Amazon DocumentDB (with MongoDB compatibility) | [Yandex StoreDoc](../../storedoc/index.md) |
 | Amazon DynamoDB | [Yandex Managed Service for YDB](../../ydb/index.md) |

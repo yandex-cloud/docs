@@ -415,7 +415,7 @@ Yandex Data Transfer поддерживает CDC-режим для трансф
         * **Yandex Schema Registry**:
     
           * Выберите схему сообщения (формат данных).
-          * Выберите из списка [пространство имен](../../../../metadata-hub/operations/list-name-space.md) реестра схем Yandex Schema Registry.
+          * Выберите из списка пространство имен реестра схем Yandex Schema Registry.
     
         * **On Premise**:
     
@@ -430,7 +430,7 @@ Yandex Data Transfer поддерживает CDC-режим для трансф
     
         * При необходимости задайте [**Настройки сериализации Debezium**](../../../concepts/serializer.md#debezium) в формате `Параметр`-`Значение`.
     
-    Если вы хотите использовать JSON-схемы в Yandex Schema Registry, сохраняя [совместимость схем при добавлении и удалении опциональных полей](../../../../metadata-hub/concepts/schema-registry-content-model.md#optional-parameters-compatibility-solution), укажите следующие настройки:
+    Если вы хотите использовать JSON-схемы в Yandex Schema Registry, сохраняя совместимость схем при добавлении и удалении опциональных полей, укажите следующие настройки:
     
     **Настройки сериализации** — **Debezium** — **On Premise**
     
@@ -439,7 +439,7 @@ Yandex Data Transfer поддерживает CDC-режим для трансф
     
           {% note warning %}
     
-          В пространстве имен должна быть [выставлена](../../../../metadata-hub/operations/update-name-space.md) **Политика проверок совместимости для JSON** — `optional friendly`.
+          В пространстве имен должна быть выставлена **Политика проверок совместимости для JSON** — `optional friendly`.
     
           {% endnote %}
     
@@ -478,7 +478,7 @@ Yandex Data Transfer поддерживает CDC-режим для трансф
     
         Для этого типа можно указать параметры [сериализации Debezium](../../../concepts/serializer.md#debezium), задав их в блоке `serializer_debezium.serializer_parameters` в виде пар `key`/`value`.
     
-    Если вы хотите использовать JSON-схемы в Yandex Schema Registry, сохраняя [совместимость схем при добавлении и удалении опциональных полей](../../../../metadata-hub/concepts/schema-registry-content-model.md#optional-parameters-compatibility-solution), добавьте в конфигурационный файл блок `serializer` с описанием настроек сериализации. Чтобы генерировать закрытую схему для ключей, добавьте в блок `serializer` переменную `key.converter.dt.json.generate.closed.content.schema` со значением `true`. Чтобы генерировать закрытую схему для значений, добавьте в блок `serializer` переменную `value.converter.dt.json.generate.closed.content.schema` со значением `true`.
+    Если вы хотите использовать JSON-схемы в Yandex Schema Registry, сохраняя совместимость схем при добавлении и удалении опциональных полей, добавьте в конфигурационный файл блок `serializer` с описанием настроек сериализации. Чтобы генерировать закрытую схему для ключей, добавьте в блок `serializer` переменную `key.converter.dt.json.generate.closed.content.schema` со значением `true`. Чтобы генерировать закрытую схему для значений, добавьте в блок `serializer` переменную `value.converter.dt.json.generate.closed.content.schema` со значением `true`.
     
     ```hcl
     resource "yandex_datatransfer_endpoint" "<имя_эндпоинта_в_Terraform>" {
@@ -520,7 +520,7 @@ Yandex Data Transfer поддерживает CDC-режим для трансф
     
         {% note warning %}
     
-        В пространстве имен должна быть [выставлена](../../../../metadata-hub/operations/update-name-space.md) **Политика проверок совместимости для JSON** — `optional friendly`.
+        В пространстве имен должна быть выставлена **Политика проверок совместимости для JSON** — `optional friendly`.
     
         {% endnote %}
     
@@ -553,7 +553,7 @@ Yandex Data Transfer поддерживает CDC-режим для трансф
     
         Для этого типа можно указать параметры [сериализации Debezium](../../../concepts/serializer.md#debezium), задав их в поле `serializerDebezium.serializerParameters` в виде пар `key`/`value`.
     
-    Если вы хотите использовать JSON-схемы в Yandex Schema Registry, сохраняя [совместимость схем при добавлении и удалении опциональных полей](../../../../metadata-hub/concepts/schema-registry-content-model.md#optional-parameters-compatibility-solution), добавьте в тело запроса объект `serializer` с описанием настроек сериализации. Чтобы генерировать закрытую схему для ключей, добавьте в объект `serializer` переменную `key.converter.dt.json.generate.closed.content.schema` со значением `true`. Чтобы генерировать закрытую схему для значений, добавьте в объект `serializer` переменную `value.converter.dt.json.generate.closed.content.schema` со значением `true`.
+    Если вы хотите использовать JSON-схемы в Yandex Schema Registry, сохраняя совместимость схем при добавлении и удалении опциональных полей, добавьте в тело запроса объект `serializer` с описанием настроек сериализации. Чтобы генерировать закрытую схему для ключей, добавьте в объект `serializer` переменную `key.converter.dt.json.generate.closed.content.schema` со значением `true`. Чтобы генерировать закрытую схему для значений, добавьте в объект `serializer` переменную `value.converter.dt.json.generate.closed.content.schema` со значением `true`.
     
     ```json
     "serializer": {
@@ -590,7 +590,7 @@ Yandex Data Transfer поддерживает CDC-режим для трансф
     
         {% note warning %}
     
-        В пространстве имен должна быть [выставлена](../../../../metadata-hub/operations/update-name-space.md) **Политика проверок совместимости для JSON** — `optional friendly`.
+        В пространстве имен должна быть выставлена **Политика проверок совместимости для JSON** — `optional friendly`.
     
         {% endnote %}
     

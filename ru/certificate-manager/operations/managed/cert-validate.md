@@ -1,26 +1,37 @@
 ---
-title: Как проверить права на домены в {{ certificate-manager-full-name }}
-description: Следуя этой инструкции, вы сможете проверить права на домены.
+title: Как подтвердить права на домен в {{ certificate-manager-full-name }}
+description: Подтвердите права на домены для управляемого сертификата в {{ certificate-manager-name }} с помощью DNS или HTTP.
 alternate:
   - href: ru/certificate-manager/operations/managed/cert-validate.md
     type: text/markdown
     title: Markdown version
 ---
 
-# Проверить права на домены
+# Подтвердить права на домен
 
-Чтобы пройти процедуру [проверки прав на домены](../../concepts/challenges.md):
+После [создания запроса на управляемый сертификат](cert-create.md) подтвердите, что можете управлять DNS-записями домена или размещать файлы на его веб-сервере. Проверка нужна для каждого домена, указанного в сертификате.
+
+Чтобы подтвердить права на домен:
+
+1. [Получите данные для проверки](#get-challenge).
+1. Подтвердите права через [DNS](#dns) или [HTTP](#http) — способом, выбранным при создании сертификата.
+1. [Проверьте результат](#check-result).
+
+При [обновлении сертификата](cert-update.md) используйте актуальные данные проверки из {{ certificate-manager-name }}.
+
+
+## Получить данные для проверки {#get-challenge}
+
+Получите данные одним из способов:
 
 {% list tabs group=instructions %}
 
 - Консоль управления {#console}
 
-  1. В [консоли управления]({{ link-console-main }}) выберите [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder), в который был добавлен [сертификат](../../concepts/managed-certificate.md).
-  1. [Перейдите]({{ link-console-main }}/link/certificate-manager) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_certificate-manager }}**.
-  1. Выберите сертификат, для которого необходимо пройти процедуру проверки, и нажмите на него.
-  1. В блоке **{{ ui-key.yacloud.certificate-manager.overview.section_challenges }}** будет указана информация для прохождения процедуры проверки прав.
-  1. После успешного прохождения проверки прав на домен статус проверки домена в блоке **{{ ui-key.yacloud.certificate-manager.overview.section_challenges }}** изменится на `Valid`.
-  1. После того как статус проверки прав всех доменов изменится на `Valid`, сертификат будет выпущен и перейдет в статус `Issued`.
+  1. В [консоли управления]({{ link-console-main }}) выберите каталог, в котором находится сертификат.
+  1. [Перейдите]({{ link-console-main }}/link/certificate-manager) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_certificate-manager }}** и выберите сертификат.
+  1. На вкладке **Обзор** найдите блок **{{ ui-key.yacloud.certificate-manager.overview.section_challenges }}**.
+  1. Раскройте блок с именем домена. В зависимости от выбранного типа проверки в нем отображаются данные DNS-записи или файла для размещения на веб-сервере.
 
 - CLI {#cli}
 
@@ -28,85 +39,66 @@ alternate:
 
   {% include [default-catalogue](../../../_includes/default-catalogue.md) %}
 
-  1. Посмотрите описание команды:
+  1. Посмотрите описание команды для получения информации о сертификате:
 
      ```bash
      yc certificate-manager certificate get --help
      ```
 
-  1. Выполните команду:
+  1. Получите информацию о сертификате вместе с данными проверки:
 
      ```bash
      yc certificate-manager certificate get \
-       --id fpq6gvvm6piu******** \
+       --id <идентификатор_сертификата> \
        --full
      ```
 
      Где:
-     
-     * `--id` — идентификатор [сертификата](../../concepts/managed-certificate.md).
-     * `--full` — показать список активных процедур проверки прав на домены.
 
-     Результат:
+     * `--id` — идентификатор сертификата. Вместо него можно указать имя сертификата в параметре `--name`.
+     * `--full` — вывести данные активных проверок прав на домены. Для получения этих данных параметр необходим.
 
-     ```text
-     id: fpq6gvvm6piu********
-     folder_id: b1g7gvsi89m3********
-     created_at: "2020-09-15T08:49:11.533771Z"
-     name: mymanagedcert
-     type: MANAGED
-     domains:
-     - example.com
-     status: VALIDATING
-     updated_at: "2020-09-15T08:49:11.533771Z"
-     challenges:
-     - domain: example.com
-       type: HTTP
-       created_at: "2020-09-15T08:49:11.533771Z"
-       updated_at: "2020-09-15T08:51:44.991065Z"
-       status: PENDING
-       message: Create a file in your web server's base directory.
-       http_challenge:
-         url: http://example.com/.well-known/acme-challenge/3LiH-nrTC7GdMbRgVqttEvdTODeNeaD0TtX********
-         content: 3LiH-nrTC7GdMbRgVqttEvdTODeNeaD0TtXteWgtAH8.ZHCju15sJiKBwT8G5FTl7UtfmJWp1gKNYYP********
-     ```
+     В списке `challenges` найдите блок `dns_challenge` с типом, именем и значением DNS-записи или блок `http_challenge` с адресом и содержимым файла.
 
-  1. В блоке `http_challenge` указана информация для прохождения процедуры проверки прав.
-  1. После успешного прохождения проверки прав на домен статус проверки изменится на `Valid`:
+- API {#api}
 
-     ```bash
-     yc certificate-manager certificate get \
-       --id fpq6gvvm6piu******** \
-       --full
-     ```
+    Воспользуйтесь методом REST API [get](../../api-ref/Certificate/get.md) для ресурса [Certificate](../../api-ref/Certificate/index.md) или вызовом gRPC API [CertificateService/Get](../../api-ref/grpc/Certificate/get.md).
 
-     Результат:
+    Передайте идентификатор сертификата и параметр `view` со значением `FULL`. В списке `challenges` будут возвращены данные DNS-записи или файла: в поле `dnsChallenge` или `httpChallenge` для REST API, `dns_challenge` или `http_challenge` для gRPC API.
 
-     ```text
-     ...
-     domains:
-     - example.com
-     status: VALID
-     ...
-     ```
+{% endlist %}
 
-  1. После того как статус проверки прав всех доменов изменится на `Valid`, сертификат будет выпущен и перейдет в статус `Issued`:
 
-     ```bash
-     yc certificate-manager certificate get \
-       --id fpq6gvvm6piu******** \
-       --full
-     ```
+## Пройти проверку через DNS {#dns}
 
-     Результат:
+Используйте DNS-запись с данными, полученными на предыдущем шаге. Доступны два способа:
+
+* `TXT` — для Let's Encrypt и НУЦ Минцифры. При обновлении сертификата значение записи потребуется обновить.
+* `CNAME` — только для Let's Encrypt. Запись создает алиас: направляет запросы проверки в {{ certificate-manager-name }}. Это позволяет [автоматически подтверждать права при обновлении сертификата](../../concepts/challenges.md#auto-cname).
+
+Если при обновлении сертификата сохранилась прежняя `TXT`-запись, замените ее значение у своего DNS-провайдера актуальным значением из данных проверки. Для {{ dns-name }} воспользуйтесь инструкцией [Изменить ресурсную запись](../../../dns/operations/resource-record-update.md).
+
+Чтобы добавить новую запись в публичную DNS-зону домена, выберите способ:
+
+{% list tabs group=instructions %}
+
+- {{ dns-full-name }} {#cloud-dns}
+
+  1. На странице сертификата в блоке **{{ ui-key.yacloud.certificate-manager.overview.section_challenges }}** выберите **TXT-запись** или **CNAME-запись** и раскройте блок с именем домена.
+  1. Нажмите **{{ ui-key.yacloud.dns.button_record-set-create }}**.
+  1. Проверьте выбранную зону в поле **{{ ui-key.yacloud.dns.label_zone }}**. Если подходящей зоны нет, [создайте публичную зону DNS](../../../dns/operations/zone-create-public.md) и делегируйте домен на DNS-серверы {{ dns-name }}.
+  1. Нажмите кнопку **{{ ui-key.yacloud.common.create }}**.
+
+- Сторонний DNS-провайдер {#third-party-dns-server}
+
+  1. Скопируйте тип, имя и значение записи из данных проверки. В консоли управления они находятся в блоке **TXT-запись** или **CNAME-запись**.
+  1. В панели DNS-провайдера или на собственном DNS-сервере создайте запись с этими параметрами. Например, для проверки через `TXT` запись имеет вид:
 
      ```text
-     ...
-     domains:
-     - example.com
-     status: ISSUED
-     ...
+     _acme-challenge.example.com. IN TXT "<значение_проверки>"
      ```
+
+     Используйте имя и значение для вашего домена из данных проверки. Если DNS-провайдер автоматически добавляет имя зоны, укажите относительное имя записи, например `_acme-challenge` для зоны `example.com.`.
 
 - {{ TF }} {#tf}
 
@@ -114,82 +106,32 @@ alternate:
 
   {% include [terraform-install](../../../_includes/terraform-install.md) %}
 
-  С помощью {{ TF }} можно создать [DNS-запись](../../../dns/concepts/resource-record.md), необходимую для прохождения проверки прав на домен. Для этого:
-  
-  1. Опишите в конфигурационном файле {{ TF }} параметры ресурсов, которые необходимо создать:
+  1. Убедитесь, что в {{ dns-name }} есть [публичная зона](../../../dns/operations/zone-create-public.md) для домена и домен делегирован на DNS-серверы {{ dns-name }}.
+  1. Добавьте в конфигурацию ресурс `yandex_dns_recordset`. Укажите данные проверки уже запрошенного сертификата:
 
      ```hcl
-     resource "yandex_cm_certificate" "le-certificate" {
-       name    = "<имя_сертификата>"
-       domains = ["<домен>"]
-
-       managed {
-         challenge_type = "DNS_CNAME"
-       }
-     }
-
-     resource "yandex_dns_recordset" "validation-record" {
+     resource "yandex_dns_recordset" "validation" {
        zone_id = "<идентификатор_зоны>"
-       name    = yandex_cm_certificate.le-certificate.challenges[0].dns_name
-       type    = yandex_cm_certificate.le-certificate.challenges[0].dns_type
-       data    = [yandex_cm_certificate.le-certificate.challenges[0].dns_value]
-       ttl     = <время_жизни_записи_секунд>
-     }
-
-     data "yandex_cm_certificate" "example" {
-       depends_on      = [yandex_dns_recordset.validation-record]
-       certificate_id  = yandex_cm_certificate.le-certificate.id
-       wait_validation = true
-     }
-
-     # Используйте data.yandex_cm_certificate.example.id, чтобы получить действительный сертификат.
-
-     output "cert-id" {
-       description = "Certificate ID"
-       value       = data.yandex_cm_certificate.example.id
+       name    = "<имя_записи>"
+       type    = "TXT"
+       data    = ["<значение_записи>"]
+       ttl     = 600
      }
      ```
 
      Где:
-     
-     * Параметры ресурса `yandex_cm_certificate`:
-       
-       * `domains` — домен, для которого нужно создать сертификат.
-       * `challenge_type` — способ проверки владельца домена. Возможные значения:
-         
-         * `DNS_CNAME` — необходимо создать DNS-запись в формате [CNAME](../../../dns/concepts/resource-record.md#cname) с указанным значением. Рекомендуемый способ для автоматического продления сертификата.
-         * `DNS_TXT` — необходимо создать DNS-запись в формате [TXT](../../../dns/concepts/resource-record.md#txt) с указанным значением.
-     
-     * Параметры ресурса `yandex_dns_recordset`:
-       
-       * `zone_id` — идентификатор DNS-зоны, в которой будет находиться запись для проверки владельца.
-       * `name` — имя записи.
-       * `type` — тип DNS-записи.
-       * `data` — значение записи.
-       * `ttl` — время жизни записи (TTL, Time to live) в секундах до актуализации информации о значении записи.
-       * `description` — описание набора записей. Необязательный параметр.
-     
-     * Параметры источника данных `yandex_cm_certificate`:
-       
-       * `depends_on` — указывает зависимость от другого ресурса {{ TF }}.
-       * `certificate_id` — идентификатор сертификата.
-       * `wait_validation` — признак ожидания валидации сертификата. Если значение `true`, операция не будет завершена, пока сертификат находится в статусе `VALIDATING`. Значение по умолчанию — `false`.
 
-     Подробнее о параметрах ресурсов в [документации провайдера {{ TF }}]({{ tf-provider-link }}).
-  
-  1. Создайте ресурсы:
+     * `zone_id` — идентификатор публичной зоны DNS.
+     * `name` — полное имя записи из данных проверки, например `_acme-challenge.example.com.`.
+     * `type` — тип записи: `TXT` или `CNAME`. Для НУЦ Минцифры используйте `TXT`.
+     * `data` — значение записи из данных проверки.
+     * `ttl` — время кеширования записи в секундах. В примере — 600 секунд.
+
+     Все перечисленные параметры обязательны. Подробнее в [документации ресурса `yandex_dns_recordset`]({{ tf-provider-resources-link }}/dns_recordset).
+
+  1. Создайте DNS-запись:
 
      {% include [terraform-validate-plan-apply](../../../_tutorials/_tutorials_includes/terraform-validate-plan-apply.md) %}
-
-  После этого в указанном [каталоге](../../../resource-manager/concepts/resources-hierarchy.md#folder) будут созданы сертификат и DNS-запись. Проверить появление сертификата и его настройки можно в [консоли управления]({{ link-console-main }}) или с помощью команд [CLI](../../../cli/):
-
-  ```bash
-  yc certificate-manager certificate get <имя_сертификата> --full
-  ```
-
-- API {#api}
-
-  Для получения информации, необходимой для прохождения процедуры проверки прав на домены, воспользуйтесь методом REST API [get](../../api-ref/Certificate/get.md) для ресурса [Certificate](../../api-ref/Certificate/) или вызовом gRPC API [CertificateService/Get](../../api-ref/grpc/Certificate/get.md) с параметром `view=FULL`.
 
 {% endlist %}
 
@@ -198,3 +140,38 @@ alternate:
 {% include [checking-domain-rights-cname](../../../_includes/certificate-manager/checking-domain-rights-cname.md) %}
 
 {% endnote %}
+
+Дождитесь, пока запись станет доступна на публичных DNS-серверах. Изменения могут примениться не сразу. Затем [проверьте результат](#check-result).
+
+
+## Пройти проверку через HTTP {#http}
+
+Разместите файл проверки на веб-сервере домена. Он должен быть доступен из интернета по HTTP на порте 80 без авторизации. Проверка через HTTP не подходит для доменов с маской, например `*.example.com`.
+
+Чтобы подготовить файл:
+
+1. Получите адрес и содержимое файла из данных проверки. В консоли управления они находятся в блоке **HTTP-запись**, в полях **{{ ui-key.yacloud.certificate-manager.overview.challenge_label_http-url }}** и **{{ ui-key.yacloud.certificate-manager.overview.challenge_label_http-content }}**.
+1. Создайте на веб-сервере файл по указанному пути. Последняя часть адреса — имя файла:
+
+   ```text
+   http://example.com/.well-known/acme-challenge/<имя_файла>
+   ```
+
+1. Запишите в файл содержимое из данных проверки без изменений.
+1. Если домен обслуживают несколько веб-серверов, разместите файл на каждом из них.
+1. Убедитесь, что по указанному адресу возвращается содержимое файла, и [проверьте результат](#check-result).
+
+
+## Проверить результат {#check-result}
+
+После размещения файла или DNS-записи {{ certificate-manager-name }} автоматически проверяет выполнение условий и передает проверку провайдеру. При успешном подтверждении прав статус проверки домена изменится на `Valid`. Когда проверки всех доменов завершатся успешно, сертификат будет выпущен или обновлен и перейдет в статус `Issued`.
+
+Посмотрите статус на странице сертификата или повторите [запрос данных через CLI или API](#get-challenge).
+
+Если проверка не завершается, [откройте логи выпуска](cert-create.md#view-statuses) и проверьте настройки:
+
+* Для DNS — тип, имя и значение записи, делегирование домена и доступность записи на публичных DNS-серверах.
+* Для HTTP — адрес, содержимое и доступность файла из интернета.
+* Для обоих способов — актуальность данных: используйте значения для текущего выпуска или обновления сертификата.
+
+После перехода сертификата в статус `Issued` можно удалить созданные для проверки `TXT`-записи или файлы. Сохраните `CNAME`-записи: они нужны для автоматической проверки при обновлении сертификата Let's Encrypt.

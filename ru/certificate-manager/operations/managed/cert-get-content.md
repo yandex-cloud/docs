@@ -1,12 +1,12 @@
 ---
-title: Как получить содержимое сертификата от Let's Encrypt
-description: Из статьи вы узнаете, как получить цепочку сертификатов Let's Encrypt® и приватный ключ, чтобы использовать их самостоятельно, например, при настройке веб-сервера на виртуальной машине.
+title: Как получить содержимое управляемого сертификата в {{ certificate-manager-full-name }}
+description: Получите цепочку сертификатов и приватный ключ управляемого сертификата от Let's Encrypt или НУЦ Минцифры из {{ certificate-manager-name }} для самостоятельного использования.
 alternate:
   - href: ru/certificate-manager/operations/managed/cert-get-content.md
     type: text/markdown
     title: Markdown version
 ---
 
-# Получить содержимое сертификата от Let's Encrypt
+# Получить содержимое управляемого сертификата
 
 {% include [certificate-get-content](../../../_includes/certificate-manager/cert-get-content.md) %}

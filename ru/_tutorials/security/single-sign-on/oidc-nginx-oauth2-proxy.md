@@ -434,7 +434,7 @@
 
     Чтобы при использовании приложения браузер не выдавал предупреждение о проблемах с безопасностью, используйте SSL-сертификат, выданный удостоверяющим центром.
     
-    Например, чтобы создать сертификат от Let's Encrypt и сохранить его и закрытый ключ на свой компьютер, воспользуйтесь инструкциями [{#T}](../../../certificate-manager/operations/managed/cert-create.md) и [{#T}](../../../certificate-manager/operations/managed/cert-get-content.md).
+    Чтобы получить сертификат у Let's Encrypt или [НУЦ Минцифры](../../../certificate-manager/concepts/managed-certificate.md#providers) и сохранить его и закрытый ключ на свой компьютер, воспользуйтесь инструкциями [{#T}](../../../certificate-manager/operations/managed/cert-create.md) и [{#T}](../../../certificate-manager/operations/managed/cert-get-content.md).
 
     {% endnote %}
 

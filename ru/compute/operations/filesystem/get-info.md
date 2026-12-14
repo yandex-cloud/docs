@@ -75,17 +75,17 @@ alternate:
       Где:
 
       * `data "yandex_compute_filesystem"` — описание файлового хранилища в качестве источника данных:
-         * `resource_id` — идентификатор файлового хранилища.
+         * `filesystem_id` — идентификатор файлового хранилища.
       * `output "filesystem"` — выходная переменная, которая содержит информацию о размере файлового хранилища:
          * `value` — возвращаемое значение.
 
      Вместо `size` вы можете выбрать любой другой параметр для получения информации. Более подробно о параметрах источника данных `yandex_compute_filesystem` читайте в [документации провайдера]({{ tf-provider-datasources-link }}/compute_filesystem).
 
-  1. Создайте ресурсы:
+  1. Примените конфигурацию:
 
       {% include [terraform-validate-plan-apply](../../../_tutorials/_tutorials_includes/terraform-validate-plan-apply.md) %}
 
-      {{ TF }} создаст все требуемые ресурсы и отобразит значения выходных переменных в терминале. Чтобы проверить результат, выполните команду:
+      {{ TF }} получит информацию о файловом хранилище и отобразит значение выходной переменной в терминале. Чтобы проверить результат, выполните команду:
 
       ```bash
       terraform output
@@ -94,11 +94,11 @@ alternate:
       Результат:
 
       ```text
-      filesystem = "5"
+      filesystem = 5
       ```
 
 - API {#api}
 
-  Чтобы получить подробную информацию о [файловом хранилище](../../concepts/filesystem.md), воспользуйтесь методом REST API [get](../../api-ref/Filesystem/get.md) для ресурса [Filesystem](../../api-ref/Filesystem/index.md), или вызовом gRPC API [FilesystemService/Get](../../api-ref/grpc/Filesystem/get.md).
+    Чтобы получить подробную информацию о [файловом хранилище](../../concepts/filesystem.md), воспользуйтесь методом REST API [get](../../api-ref/Filesystem/get.md) для ресурса [Filesystem](../../api-ref/Filesystem/index.md) или вызовом gRPC API [FilesystemService/Get](../../api-ref/grpc/Filesystem/get.md).
 
 {% endlist %}

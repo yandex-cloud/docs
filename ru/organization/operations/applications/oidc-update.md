@@ -496,6 +496,7 @@ alternate:
 #### Полезные ссылки {#see-also}
 
 * [{#T}](./oidc-create.md)
+* [{#T}](./scim-create.md)
 * [{#T}](./oidc-deactivate-remove.md)
 * [{#T}](../add-account.md)
 * [{#T}](../../concepts/applications/oidc.md)

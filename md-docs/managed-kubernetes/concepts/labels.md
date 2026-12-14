@@ -65,7 +65,7 @@ Managed Service for Kubernetes поддерживает два вида мето
 
 ### Автоматические метки ресурсов {#cloud-labels-infra}
 
-Managed Service for Kubernetes добавляет облачные метки, которые связывают инфраструктурные ресурсы с объектами Kubernetes. Для группы узлов создаются группа ВМ и входящие в нее виртуальные машины. При динамическом выделении постоянного тома (`PersistentVolume`) драйвером Managed Service for Kubernetes создается диск Compute Cloud, а для ресурса `Service` типа `LoadBalancer` — сетевой балансировщик Network Load Balancer.
+Managed Service for Kubernetes добавляет облачные метки, которые связывают инфраструктурные ресурсы с объектами Kubernetes. Для группы узлов создаются группа ВМ и входящие в нее виртуальные машины. При динамическом выделении постоянного тома (`PersistentVolume`) драйвером Managed Service for Kubernetes создается диск или файловое хранилище Compute Cloud в зависимости от класса хранилищ, а для ресурса `Service` типа `LoadBalancer` — сетевой балансировщик Network Load Balancer.
 
 #|
 || **Ресурс** | **Автоматические метки** ||
@@ -79,7 +79,14 @@ Managed Service for Kubernetes добавляет облачные метки, �
 
 * `managed-kubernetes-cluster-id` — идентификатор кластера.
 * `managed-kubernetes-volume-name` — имя `PersistentVolume`.
+* `managed-kubernetes-pvc-name` — имя `PersistentVolumeClaim`.
+* `managed-kubernetes-pvc-namespace` — пространство имен `PersistentVolumeClaim`.
 
+||
+|| Файловое хранилище, созданное для `PersistentVolume` |
+
+* `managed-kubernetes-cluster-id` — идентификатор кластера.
+* `managed-kubernetes-volume-name` — имя `PersistentVolume`.
 
 ||
 || Сетевой балансировщик Network Load Balancer, созданный для `Service` |

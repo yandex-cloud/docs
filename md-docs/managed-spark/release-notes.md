@@ -2,6 +2,12 @@
 
 # История изменений в Yandex Managed Service for Apache Spark™
 
+
+## Декабрь 2026 {#december-2026}
+
+Добавлена возможность [использовать отдельный сервисный аккаунт для каждого задания](concepts/index.md#service-accounts) в одном кластере.
+
+
 ## Октябрь 2026 {#october-2026}
 
 * Добавлена возможность [изменять подсеть кластера](operations/cluster-update.md#change-subnet) в текущей облачной сети.

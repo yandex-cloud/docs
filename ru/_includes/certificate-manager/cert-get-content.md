@@ -1,5 +1,7 @@
 Вы можете сохранить цепочку [сертификатов](../../certificate-manager/concepts/index.md) и приватный ключ для самостоятельного использования, например, при настройке веб-сервера на [виртуальной машине](../../compute/concepts/vm.md).
 
+Для получения цепочки сертификатов и приватного ключа нужна [роль](../../certificate-manager/security/index.md#certificate-manager-certificates-downloader) `certificate-manager.certificates.downloader` на сертификат или каталог либо роль, которая включает эти разрешения.
+
 Чтобы получить содержимое сертификата:
 
 {% list tabs group=instructions %}
@@ -59,23 +61,32 @@
 
 - CLI {#cli}
 
-  Выполните команду:
+  {% include [cli-install](../../_includes/cli-install.md) %}
 
-  ```bash
-  yc certificate-manager certificate content \
-    --id fpqcsmn76v82******** \
-    --chain certificate_full_chain.pem \
-    --key private_key.pem
-  ```
+  {% include [default-catalogue](../../_includes/default-catalogue.md) %}
 
-  Где:
+  1. Посмотрите описание команды для получения содержимого сертификата:
 
-  * `--id` — идентификатор сертификата. Укажите один из параметров: `--id` или `--name`.
-  * `--name` — название сертификата. Укажите один из параметров: `--id` или `--name`.
-  * `--chain` — (опционально) файл, в который будет сохранена цепочка сертификатов в формате PEM.
-  * `--key` — (опционально) файл, в который будет сохранен приватный ключ в формате PEM.
+     ```bash
+     yc certificate-manager certificate content --help
+     ```
 
-  Команда отобразит цепочку сертификатов и приватный ключ и сохранит их в файлы, указанные в параметрах `--chain` и `--key`.
+  1. Сохраните цепочку сертификатов и приватный ключ:
+
+     ```bash
+     yc certificate-manager certificate content \
+       --id <идентификатор_сертификата> \
+       --chain certificate-chain.pem \
+       --key private-key.pem
+     ```
+
+     Где:
+
+     * `--id` — идентификатор сертификата. Вместо него можно указать имя сертификата в параметре `--name`.
+     * `--chain` — файл для сохранения цепочки сертификатов в формате PEM. Необязательный параметр.
+     * `--key` — файл для сохранения приватного ключа в формате PEM. Необязательный параметр.
+
+     Команда выведет содержимое сертификата и приватный ключ, а также сохранит их в указанные файлы.
 
 - {{ TF }} {#tf}
 
@@ -135,14 +146,12 @@
 
 - API {#api}
 
-  Чтобы получить содержимое сертификата, воспользуйтесь методом REST API [get](../../certificate-manager/api-ref/CertificateContent/get.md) для ресурса [CertificateContent](../../certificate-manager/api-ref/CertificateContent/) или вызовом gRPC API [CertificateContentService/Get](../../certificate-manager/api-ref/grpc/CertificateContent/get.md).
+    Воспользуйтесь методом REST API [get](../../certificate-manager/api-ref/CertificateContent/get.md) для ресурса [CertificateContent](../../certificate-manager/api-ref/CertificateContent/index.md) или вызовом gRPC API [CertificateContentService/Get](../../certificate-manager/api-ref/grpc/CertificateContent/get.md).
+
+    Передайте идентификатор сертификата в поле `certificateId` для REST API или `certificate_id` для gRPC API. В ответе будут возвращены цепочка сертификатов и приватный ключ в формате PEM.
 
 {% endlist %}
 
 Для сертификатов Let's Encrypt экспортируемая цепочка содержит конечный сертификат вашего домена и промежуточный сертификат. Корневой сертификат не включается, так как он уже встроен в доверенные хранилища операционных систем и браузеров. Этой цепочки достаточно для настройки веб-серверов, например Nginx или Apache. Если требуется полная цепочка с корневым сертификатом, его можно скачать с [сайта Let's Encrypt](https://letsencrypt.org/certificates/).
 
-{% note info %}
-
-Для чтения содержимого сертификата сервисному аккаунту необходимо выдать [роль](../../iam/concepts/access-control/roles.md) `certificate-manager.certificates.downloader`.
-
-{% endnote %}
+Для сертификатов НУЦ Минцифры учитывайте [поддержку в браузерах](../../certificate-manager/concepts/managed-certificate.md#browser-support): на устройстве пользователя может потребоваться установка сертификатов НУЦ.

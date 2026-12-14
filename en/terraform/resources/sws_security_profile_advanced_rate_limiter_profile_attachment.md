@@ -8,7 +8,7 @@ alternate:
 
 # yandex_sws_security_profile_advanced_rate_limiter_profile_attachment (Resource)
 
-Attaches an Advanced Rate Limiter profile to a Smart Web Security profile. Do not manage `advanced_rate_limiter_profile_id` in `yandex_sws_security_profile` when using this resource.
+Deprecated, do not use.
 
 ## Example usage
 

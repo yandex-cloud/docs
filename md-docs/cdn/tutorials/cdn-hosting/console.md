@@ -35,11 +35,11 @@
 
 ## Добавьте сертификат в Certificate Manager {#add-certificate}
 
-Поддерживаются сертификаты из [Yandex Certificate Manager](../../../certificate-manager/index.md). Вы можете [выпустить новый сертификат Let's Encrypt®](../../../certificate-manager/operations/managed/cert-create.md) или [загрузить собственный](../../../certificate-manager/operations/import/cert-create.md).
+Поддерживаются сертификаты из [Yandex Certificate Manager](../../../certificate-manager/index.md). [Запросите сертификат](../../../certificate-manager/operations/managed/cert-create.md) у Let's Encrypt или [НУЦ Минцифры](../../../certificate-manager/concepts/managed-certificate.md#providers). Если у вас уже есть сертификат, [загрузите его в сервис](../../../certificate-manager/operations/import/cert-create.md).
 
 Сертификат должен находиться в том же [каталоге](../../../resource-manager/concepts/resources-hierarchy.md#folder), в котором расположен ваш CDN-ресурс.
 
-Для сертификата Let's Encrypt® пройдите [проверку прав](../../../certificate-manager/operations/managed/cert-validate.md) на домен, который указан в сертификате.
+Если вы запросили сертификат, [подтвердите права на домен](../../../certificate-manager/operations/managed/cert-validate.md).
 
 ## Создайте бакет в Object Storage и загрузите файлы сайта {#create-bucket}
 

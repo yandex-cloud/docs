@@ -10,34 +10,104 @@ alternate:
 # Увеличение размера тома для подов
 
 
-Чтобы увеличить размер [тома](../../concepts/volume.md):
-1. [Включите механизм увеличения размера тома](#enabling-expansion).
-1. [Создайте объект PersistentVolumeClaim](#create-pvc).
-1. [Создайте под с динамически подготовленным томом](#create-pod).
-1. [Запросите увеличение размера тома](#volume-expansion).
+Увеличить размер [постоянного тома](../../concepts/volume.md) на основе диска или файлового хранилища можно через объект `PersistentVolumeClaim` (PVC), без перезапуска подов. Уменьшить размер тома нельзя.
+
+Для существующего тома:
+
+1. [Проверьте, разрешено ли увеличение размера](#enabling-expansion).
+1. [Запросите увеличение](#volume-expansion).
 1. [Проверьте под с томом](#checking-pod).
+
+Если у вас еще нет тома, воспользуйтесь [примером с диском](#example) или [создайте общий том на основе файлового хранилища](filesystem-pv.md).
 
 {% include [Перед началом установите kubectl](../../../_includes/managed-kubernetes/kubectl-before-you-begin.md) %}
 
-## Включите механизм увеличения размера тома {#enabling-expansion}
+## Проверьте возможность увеличения размера тома {#enabling-expansion}
 
-Чтобы включить механизм увеличения размера тома, в описании [класса хранилища](manage-storage-class.md) (`StorageClass`) должен быть указан параметр `allowVolumeExpansion: true`. В хранилищах сервиса {{ managed-k8s-name }} этот механизм включен по умолчанию:
+1. Узнайте имя класса хранилищ, который используется для PVC:
 
-```yaml
-kind: StorageClass
-apiVersion: storage.k8s.io/v1
-metadata:
-  name: yc-network-hdd
-provisioner: disk-csi-driver.mks.ycloud.io
-volumeBindingMode: WaitForFirstConsumer
-parameters:
-  type: network-hdd
-  csi.storage.k8s.io/fstype: ext4
-allowVolumeExpansion: true
-reclaimPolicy: Delete
-```
+   ```bash
+   kubectl get pvc <имя_PVC> -o yaml
+   ```
 
-## Создайте объект PersistentVolumeClaim {#create-pvc}
+   Имя класса указано в поле `spec.storageClassName`.
+
+1. Проверьте описание класса:
+
+   ```bash
+   kubectl get storageclass <имя_класса> -o yaml
+   ```
+
+   Для увеличения размера должен быть указан параметр `allowVolumeExpansion: true`. В предустановленных классах хранилищ {{ managed-k8s-name }}, в том числе `yc-hdd-filesystem` и `yc-ssd-filesystem`, он включен по умолчанию. Если в собственном классе расширение отключено, разрешите его:
+
+   ```bash
+   kubectl patch storageclass <имя_класса> -p '{"allowVolumeExpansion":true}'
+   ```
+
+   Если вы храните спецификацию класса в файле, также укажите в нем `allowVolumeExpansion: true`.
+
+## Запросите увеличение размера тома {#volume-expansion}
+
+1. Увеличьте значение `spec.resources.requests.storage` в объекте PVC:
+
+   ```bash
+   kubectl patch pvc <имя_PVC> \
+     -p '{"spec":{"resources":{"requests":{"storage":"<новый_размер>"}}}}'
+   ```
+
+   Укажите новый размер с единицей измерения, например `15Gi`. Он должен превышать текущий размер тома. Если вы храните спецификацию PVC в файле, также обновите в нем значение `spec.resources.requests.storage`.
+
+   Например, чтобы увеличить [файловое хранилище из примера совместного доступа](filesystem-pv.md) с 10 до 15 ГиБ:
+
+   ```bash
+   kubectl patch pvc fs-pvc -p '{"spec":{"resources":{"requests":{"storage":"15Gi"}}}}'
+   ```
+
+1. Подождите несколько минут и проверьте размер тома:
+
+   ```bash
+   kubectl get pvc <имя_PVC> -o yaml
+   ```
+
+   Убедитесь, что в поле `status.capacity.storage` появился запрошенный объем, например `15Gi`.
+
+   Если размер не меняется, посмотрите события PVC:
+
+   ```bash
+   kubectl describe pvc <имя_PVC>
+   ```
+
+   Убедитесь, что в `spec.resources.requests.storage` указан новый размер, а в классе хранилищ включен `allowVolumeExpansion`. Если события указывают на нехватку квоты, запросите ее увеличение. Если причина неясна или ошибка повторяется, обратитесь в [техническую поддержку](../../../support/overview.md) и приложите события PVC.
+
+## Проверьте под с томом {#checking-pod}
+
+1. Проверьте, что под продолжает работать:
+
+   ```bash
+   kubectl get pod <имя_пода> -o yaml
+   ```
+
+   В поле `status.containerStatuses[].restartCount` число перезапусков контейнеров не должно увеличиться из-за изменения размера тома.
+
+1. Для тома в режиме `Filesystem` проверьте доступный размер файловой системы из контейнера:
+
+   ```bash
+   kubectl exec <имя_пода> -- df -h <путь_монтирования_тома>
+   ```
+
+   Например, для приложения с общим файловым хранилищем:
+
+   ```bash
+   kubectl exec deployment/multi-node-shared-pv -- df -h /mnt/data
+   ```
+
+Для файлового хранилища расширение выполняется на стороне {{ compute-name }}. Перезапускать поды или вручную расширять файловую систему на узлах не требуется.
+
+## Пример: подготовьте том на основе диска {#example}
+
+Если у вас еще нет тома, создайте диск размером 1 ГиБ и под для проверки увеличения. Используйте предустановленный класс `yc-network-hdd`, в котором разрешено расширение томов.
+
+### Создайте объект PersistentVolumeClaim {#create-pvc}
 
 1. Сохраните следующую спецификацию для [создания объекта PersistentVolumeClaim](dynamic-create-pv.md) в YAML-файл с названием `pvc-expansion.yaml`.
 
@@ -69,7 +139,7 @@ reclaimPolicy: Delete
    persistentvolumeclaim/pvc-expansion created
    ```
 
-## Создайте под с динамически подготовленным томом {#create-pod}
+### Создайте под с динамически подготовленным томом {#create-pod}
 
 1. Сохраните следующую спецификацию для создания [пода](../../concepts/index.md#pod) в YAML-файл с названием `pod.yaml`.
 
@@ -107,48 +177,4 @@ reclaimPolicy: Delete
    pod/pod created
    ```
 
-## Запросите увеличение размера тома {#volume-expansion}
-
-1. Внесите изменения в поле `spec.resources.requests.storage` объекта `PersistentVolumeClaim`.:
-
-   ```bash
-   kubectl patch pvc pvc-expansion -p '{"spec":{"resources":{"requests":{"storage":"2Gi"}}}}'
-   ```
-
-1. Подождите несколько минут пока увеличится размер тома. Проверьте изменения:
-
-   ```bash
-   kubectl get pvc pvc-expansion -o yaml
-   ```
-
-   В поле `status.capacity.storage` появился запрошенный объем тома:
-
-   ```yaml
-   apiVersion: v1
-   kind: PersistentVolumeClaim
-   metadata:
-   ...
-   spec:
-     accessModes:
-     - ReadWriteOnce
-     resources:
-       requests:
-         storage: 2Gi
-   ...
-   status:
-     accessModes:
-     - ReadWriteOnce
-     capacity:
-       storage: 2Gi
-   ...
-   ```
-
-## Проверьте под с томом {#checking-pod}
-
-Проверьте статус пода:
-
-   ```bash
-   kubectl get pod pod -o yaml
-   ```
-
-Под работает. В секции `status` указано, что перезапусков контейнеров не было.
+После запуска пода [увеличьте размер](#volume-expansion) PVC `pvc-expansion` с `1Gi` до `2Gi` и [проверьте](#checking-pod) под `pod`. Том смонтирован в каталог `/data`.

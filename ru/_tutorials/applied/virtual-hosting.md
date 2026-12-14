@@ -119,7 +119,7 @@
 
 Чтобы пользователи могли обращаться к сайтам по защищенному протоколу HTTPS (HTTP over TLS), для них должны быть выпущены [TLS-сертификаты](../../certificate-manager/concepts/managed-certificate.md). Для использования в L7-балансировщике сертификаты нужно импортировать в {{ certificate-manager-name }}.
 
-Если у ваших сайтов нет сертификатов, вы можете [получить в {{ certificate-manager-name }} сертификаты от Let's Encrypt<sup>®</sup>](../../certificate-manager/operations/managed/cert-create.md). В этом случае дополнительных действий после создания сертификатов не требуется: они импортируются автоматически.
+Если у ваших сайтов еще нет сертификатов, [запросите сертификаты](../../certificate-manager/operations/managed/cert-create.md) у Let's Encrypt или [НУЦ Минцифры](../../certificate-manager/concepts/managed-certificate.md#providers). После выпуска выберите их в настройках L7-балансировщика.
 
 Чтобы импортировать уже имеющийся сертификат для сайта `site-a.com`:
 

@@ -36,6 +36,7 @@
 * [Создать триггер для бюджетов](trigger/budget-trigger-create.md)
 * [Создать триггер для Data Streams](trigger/data-streams-trigger-create.md)
 * [Создать триггер для почты](trigger/mail-trigger-create.md)
+* [Создать триггер для Яндекс Мессенджера](trigger/yandex-messenger-trigger-create.md)
 * [Создать триггер для Яндекс Формы](trigger/yandex-forms-trigger-create.md)
 * [Создать триггер для Telegram](trigger/telegram-trigger-create.md)
 

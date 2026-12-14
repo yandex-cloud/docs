@@ -127,11 +127,15 @@ alternate:
 **can-trigger-ci:** `false` ||
 || [run.complete](run-complete.md) | CI run completed - emitted when a CI run completes (terminal status)
 
-**can-trigger-ci:** `false` ||
+**CI execution_ref:** Default branch.
+
+**can-trigger-ci:** `true` ||
 || [webhook.ping](webhook-ping.md) | Ping event - sent when a webhook is tested
 
 **can-trigger-ci:** `false` ||
 || [workflow.complete](workflow-complete.md) | CI workflow completed - emitted when a single CI workflow completes (terminal status)
 
-**can-trigger-ci:** `false` ||
+**CI execution_ref:** Default branch.
+
+**can-trigger-ci:** `true` ||
 |#

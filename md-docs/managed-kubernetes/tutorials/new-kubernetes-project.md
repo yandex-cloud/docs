@@ -76,7 +76,7 @@
 
 1. Если у вас уже есть [сертификат](../../certificate-manager/concepts/index.md#types) для [доменной зоны](../../dns/concepts/dns-zone.md), [добавьте сведения о нем](../../certificate-manager/operations/import/cert-create.md) в сервис [Yandex Certificate Manager](../../certificate-manager/index.md).
 
-   Если у вас нет сертификата, [запросите](../../certificate-manager/operations/managed/cert-create.md) сертификат от Let's Encrypt®, [пройдите проверку прав на домен](../../certificate-manager/operations/managed/cert-validate.md) и дождитесь статуса `ISSUED`.
+   Если нужен новый сертификат, [запросите его](../../certificate-manager/operations/managed/cert-create.md) у Let's Encrypt или [НУЦ Минцифры](../../certificate-manager/concepts/managed-certificate.md#providers). [Подтвердите права на домен](../../certificate-manager/operations/managed/cert-validate.md) и дождитесь статуса `Issued`.
 
 1. Получите идентификатор сертификата:
 

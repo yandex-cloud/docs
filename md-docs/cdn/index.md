@@ -52,6 +52,8 @@ Yandex Cloud CDN позволяет организовать доставку к
 
  - [Включить или отключить экранирование источников](operations/resources/enable-shielding.md)
 
+ - [Оптимизировать изображения](operations/resources/optimize-images.md)
+
  - [Настроить перенаправление запросов](operations/resources/setup-http-rewrite.md)
 
  - [Настроить следование перенаправлениям запросов](operations/resources/setup-follow-redirects.md)
@@ -149,6 +151,8 @@ Yandex Cloud CDN позволяет организовать доставку к
  - [CORS](concepts/cors.md)
 
  - [Сжатие контента](concepts/compression.md)
+
+ - [Оптимизация изображений](concepts/image-optimization.md)
 
 ### Обмен данными между CDN и источниками
 

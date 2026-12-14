@@ -57,6 +57,7 @@ _Сервис_ в составе {{ yandex-cloud }} позволяет упра�
 || [{{ speechsense-full-name }}]({{ link-docs-ai }}speechsense/) | Сервис речевой аналитики для анализа голосовых и текстовых каналов коммуникации | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/no.svg) ||
 || [{{ translate-full-name }}]({{ link-docs-ai }}translate/concepts/index) | Сервис машинного перевода | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/no.svg) ||
 || [{{ vision-full-name }}]({{ link-docs-ai }}vision/concepts/ocr/index) | Сервис компьютерного зрения для распознавания текста на изображениях и в файлах PDF | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/no.svg) ||
+|| [{{ alice-ai-pro-full-name.i }}]({{ link-docs-ai }}alice-ai-pro/) | Корпоративный ИИ-ассистент для рабочих задач с подключением пользовательских систем и знаний | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/no.svg) ||
 || **Безопасность** | > | > | > ||
 || [{{ gost-gateway-name }}](../../gost-gateway/index.yaml) | {{ preview-stage }} Сервис для защиты информации | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/no.svg) ||
 || [{{ at-full-name }}](../../audit-trails/index.yaml) | Сервис сбора и выгрузки аудитных логов | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/yes.svg) ||
@@ -73,19 +74,17 @@ _Сервис_ в составе {{ yandex-cloud }} позволяет упра�
 || **Инструменты DevOps** | > | > | > ||
 || [{{ src-full-name }}]({{ link-src-docs }}) | Платформа для совместной разработки, объединяющая управление исходным кодом, CI/CD и инструменты работы с AI | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/no.svg) ||
 || [{{ ca-full-name }}]({{ link-src-docs }}/code-assistant/) | AI-ассистент разработчика с функцией автодополнения кода | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/no.svg) ||
-|| [{{ cloud-logging-full-name }}](../../logging/migration-to-monium.md) | Сервис для агрегации и чтения логов пользовательских приложений и ресурсов {{ yandex-cloud }} | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/yes.svg) ||
 || [{{ marketplace-full-name }}](../../marketplace/index.yaml) | Магазин готовых инструментов для разработки, анализа данных, обеспечения безопасности, создания бизнес‑приложений и других задач | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/yes.svg) ||
 || [{{ container-registry-full-name }}](../../container-registry/index.yaml) | Сервис для управления образами и контейнерами | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/yes.svg) ||
 || [{{ mgl-full-name }}](../../managed-gitlab/index.yaml) | Сервис для управления DevOps-платформой {{ GL }} | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/no.svg) ||
 || [{{ managed-k8s-full-name }}®](../../managed-kubernetes/index.yaml) | Сервис для создания и управления кластерами Kubernetes | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/yes.svg) ||
-|| [{{ monium-full-name }}](../../monium/index.yaml) | Сервис для сбора и визуализации метрик | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/yes.svg) ||
 || [{{ monium-full-name }}](../../monium/index.yaml) | Сервис для сбора, хранения и анализа телеметрии (метрик, логов и трейсов) облачных ресурсов и приложений, расположенных в любой инфраструктуре | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/yes.svg) ||
 || **Бессерверные вычисления** | > | > | > ||
 || [{{ api-gw-full-name }}](../../api-gateway/index.yaml) | Сервис для управления API-шлюзами | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/no.svg) ||
 || [{{ sf-full-name }}](../../functions/index.yaml) | Сервис бессерверных вычислений | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/no.svg) ||
 || [{{ cns-full-name }}](../../notifications/index.yaml) | Сервис для мультиканальной отправки уведомлений пользователям | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/no.svg) ||
 || [{{ postbox-full-name }}](../../postbox/index.yaml) | Сервис отправки почтовых сообщений | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/no.svg) ||
-|| [{{ yds-full-name }}](../../data-streams/index.yaml) | Сервис для управления потоками данных в режиме реального времени | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/no.svg) ||
+|| [{{ yds-full-name }}](../../data-streams/index.yaml) | Сервис для управления потоками данных в режиме реального времени | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/yes.svg) ||
 || [{{ message-queue-full-name }}](../../message-queue/index.yaml) | Сервис обмена сообщениями между приложениями | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/yes.svg) ||
 || [{{ serverless-containers-full-name }}](../../serverless-containers/index.yaml) | Сервис бессерверного запуска контейнеризированных приложений | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/no.svg) ||
 || **Управление ресурсами** | > | > | > ||

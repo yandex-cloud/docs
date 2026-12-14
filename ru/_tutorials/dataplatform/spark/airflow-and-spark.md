@@ -1,8 +1,6 @@
 # Автоматизация работы с таблицами в {{ msp-full-name }} с помощью {{ maf-full-name }}
 
 
-{% include [af-restriction-version](../../../_includes/mdb/maf/af-restriction-version.md) %}
-
 С помощью кластера {{ maf-full-name }} можно автоматизировать работу с [сервисом {{ msp-full-name }}](../../../managed-spark/index.yaml), включая создание кластеров {{ msp-full-name }}, запуск заданий и другие операции. Для этого создайте DAG — [направленный ациклический граф задач](../../../managed-airflow/concepts/index.md) (DAG). Используя DAG, кластер {{ AF }} автоматически выполнит все необходимые действия по работе с {{ msp-full-name }}.
 
 В этом руководстве показан пример использования DAG, включающего в себя:
@@ -12,6 +10,7 @@
 
 Чтобы реализовать описанный пример:
 
+1. [Перед началом работы](#before-you-begin).
 1. [Подготовьте инфраструктуру](#infra).
 1. [Подготовьте PySpark-задание](#prepare-a-job).
 1. [Подготовьте и запустите DAG-файл](#dag).
@@ -26,12 +25,16 @@
 {% endnote %}
 
 
-## Необходимые платные ресурсы {#paid-resources}
+## Перед началом работы {#before-you-begin}
+
+{% include [before-you-begin](../../_tutorials_includes/before-you-begin.md) %}
+
+### Необходимые платные ресурсы {#paid-resources}
 
 * Кластер {{ maf-name }}: вычислительные ресурсы компонентов кластера ([тарифы {{ maf-name }}](../../../managed-airflow/pricing.md)).
 * Кластер {{ metastore-name }}: вычислительные ресурсы компонентов кластера ([тарифы {{ metadata-hub-full-name }}](../../../metadata-hub/pricing.md#metastore)).
 * Бакеты {{ objstorage-name }}: использование хранилища и выполнение операций с данными ([тарифы {{ objstorage-name }}](../../../storage/pricing.md)).
-* Сервис {{ cloud-logging-full-name }}: объем записываемых данных и время их хранения ([тарифы {{ cloud-logging-name }}](../../../logging/migration-to-monium.md)).
+* Сервис {{ monium-full-name }}: объем записываемых логов ([тарифы {{ monium-name }}](../../../monium/pricing.md)).
 
 
 ## Подготовьте инфраструктуру {#infra}
@@ -65,8 +68,7 @@
      * [managed-spark.editor](../../../iam/roles-reference.md#managed-spark-editor) — чтобы управлять кластером {{ msp-full-name }} из DAG.
      * [iam.serviceAccounts.user](../../../iam/roles-reference.md#iam-serviceAccounts-user) — чтобы указать сервисный аккаунт `spark-agent` при создании кластера {{ msp-full-name }}.
      * [{{ roles-vpc-user }}](../../../iam/roles-reference.md#vpc-user) — чтобы в кластере {{ AF }} использовать [подсеть {{ vpc-full-name }}](../../../vpc/concepts/network.md#subnet).
-     * [logging.editor](../../../iam/roles-reference.md#logging-editor) — чтобы работать с лог-группами.
-     * [logging.reader](../../../iam/roles-reference.md#logging-reader) — чтобы читать логи.
+     * [monium.logs.reader](../../../iam/roles-reference.md#monium-logs-reader) — чтобы получать логи задания из {{ monium-name }} с помощью `get_job_log`.
      * [mdb.viewer](../../../iam/roles-reference.md#mdb-viewer) — чтобы получать статусы операций.
      * [{{ roles.metastore.viewer }}](../../../iam/roles-reference.md#managed-metastore-viewer) — чтобы просматривать информацию о кластерах {{ metastore-name }}. ||
      || `metastore-agent` для кластера {{ metastore-name }}. |
@@ -97,41 +99,45 @@
 
      * Для входящего трафика от клиентов:
 
-        * Диапазон портов — `30000-32767`.
-        * Протокол — `Любой` (`Any`).
-        * Источник — `CIDR`.
-        * CIDR блоки — `0.0.0.0/0`.
+        * **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-direction }}** — `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-direction-ingress }}`.
+        * **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-port-range }}** — `30000-32767`.
+        * **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-protocol }}** — `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_any }}`.
+        * **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-source }}** — `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-destination-cidr }}`.
+        * **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-cidr-blocks }}** — `0.0.0.0/0`.
 
      * Для входящего трафика от балансировщика:
 
-        * Диапазон портов — `10256`.
-        * Протокол — `Любой` (`Any`).
-        * Источник — `Проверки состояния балансировщика`.
+        * **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-direction }}** — `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-direction-ingress }}`.
+        * **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-port-range }}** — `10256`.
+        * **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-protocol }}** — `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_any }}`.
+        * **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-source }}** — `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-sg-type-balancer }}`.
 
   1. Для кластера {{ AF }} создайте группу безопасности `airflow-sg` в сети `datalake-network`. Добавьте в группу следующее правило:
 
-     * Для исходящего HTTPS-трафика:
+       * Для исходящего HTTPS-трафика:
 
-        * Диапазон портов — `{{ port-https }}`.
-        * Протокол — `TCP`.
-        * Назначение — `CIDR`.
-        * CIDR блоки — `0.0.0.0/0`.
+          * **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-direction }}** — `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-direction-egress }}`.
+          * **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-port-range }}** — `{{ port-https }}`.
+          * **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-protocol }}** — `TCP`.
+          * **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-destination }}** — `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-destination-cidr }}`.
+          * **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-cidr-blocks }}** — `0.0.0.0/0`.
 
   1. Для кластера {{ msp-full-name }} создайте группу безопасности `spark-sg` в сети `datalake-network`. Добавьте в группу следующее правило:
 
      * Для исходящего трафика, чтобы разрешить подключение кластера {{ msp-full-name }} к {{ metastore-name }}:
 
-        * Диапазон портов — `{{ port-metastore }}`.
-        * Протокол — `Любой` (`Any`).
-        * Назначение — `CIDR`.
-        * CIDR блоки — `0.0.0.0/0`.
+        * **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-direction }}** — `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-direction-egress }}`.
+        * **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-port-range }}** — `{{ port-metastore }}`.
+        * **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-protocol }}** — `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_any }}`.
+        * **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-destination }}** — `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-destination-cidr }}`.
+        * **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-cidr-blocks }}** — `0.0.0.0/0`.
 
   1. [Создайте кластер {{ metastore-name }}](../../../metadata-hub/operations/metastore/cluster-create.md) с параметрами:
 
      * **{{ ui-key.yacloud.mdb.forms.base_field_service-account }}** — `metastore-agent`.
-     * **{{ ui-key.yacloud.mdb.forms.base_field_version }}** — `{{ metastore.integration-version }}`.
+     * **{{ ui-key.yacloud.mdb.forms.base_field_version }}** — `Metastore {{ metastore.integration-version }}`.
      * **{{ ui-key.yacloud.mdb.forms.label_network }}** — `datalake-network`.
-     * **{{ ui-key.yacloud.mdb.forms.label_subnetwork }}** — `datalake-network-{{ region-id }}-a`.
+     * **{{ ui-key.yacloud.mdb.forms.label_subnetwork }} в зоне {{ region-id }}-a** — `datalake-network-{{ region-id }}-a`.
      * **{{ ui-key.yacloud.mdb.forms.field_security-group }}** — `metastore-sg`.
 
      {% note info %}
@@ -159,8 +165,7 @@
      * [managed-spark.editor](../../../iam/roles-reference.md#managed-spark-editor) — чтобы управлять кластером {{ msp-full-name }} из DAG.
      * [iam.serviceAccounts.user](../../../iam/roles-reference.md#iam-serviceAccounts-user) — чтобы указать сервисный аккаунт `spark-agent` при создании кластера {{ msp-full-name }}.
      * [{{ roles-vpc-user }}](../../../iam/roles-reference.md#vpc-user) — чтобы в кластере {{ AF }} использовать [подсеть {{ vpc-full-name }}](../../../vpc/concepts/network.md#subnet).
-     * [logging.editor](../../../iam/roles-reference.md#logging-editor) — чтобы работать с лог-группами.
-     * [logging.reader](../../../iam/roles-reference.md#logging-reader) — чтобы читать логи.
+     * [monium.logs.reader](../../../iam/roles-reference.md#monium-logs-reader) — чтобы получать логи задания из {{ monium-name }} с помощью `get_job_log`.
      * [mdb.viewer](../../../iam/roles-reference.md#mdb-viewer) — чтобы получать статусы операций.
      * [{{ roles.metastore.viewer }}](../../../iam/roles-reference.md#managed-metastore-viewer) — чтобы просматривать информацию о кластерах {{ metastore-name }}.
      * [{{ roles.metastore.integrationProvider }}](../../../iam/roles-reference.md#managed-metastore-integrationProvider) — чтобы кластер {{ metastore-name }} мог [взаимодействовать с другими ресурсами](../../../metadata-hub/concepts/metastore-impersonation.md).
@@ -328,6 +333,7 @@ DAG будет состоять из нескольких вершин, кото
              service_account_id=SERVICE_ACCOUNT_ID,
              subnet_ids=SUBNET_IDS,
              security_group_ids=SECURITY_GROUP_IDS,
+             logging_enabled=True,
              driver_pool_resource_preset="c2-m8",
              driver_pool_size=1,
              executor_pool_resource_preset="c4-m16",
@@ -351,7 +357,7 @@ DAG будет состоять из нескольких вершин, кото
 
      Где:
 
-     * `YANDEX_CONN_ID` — идентификатор подключения.
+     * `YANDEX_CONN_ID` — идентификатор [подключения](../../../managed-airflow/concepts/impersonation.md#yc-airflow-provider-integration) {{ AF }} к {{ yandex-cloud }}. По умолчанию `yandexcloud_default`. Чтобы узнать идентификатор подключения, перейдите в раздел **Admin** → **Connections** веб-интерфейса {{ AF }}.
      * `FOLDER_ID` — идентификатор каталога, в котором будет создан кластер {{ msp-full-name }}.
      * `SERVICE_ACCOUNT_ID` — идентификатор сервисного аккаунта, который будет использоваться для создания кластера {{ msp-full-name }}.
      * `SUBNET_IDS` — идентификатор подсети.
@@ -377,7 +383,7 @@ DAG будет состоять из нескольких вершин, кото
 
      Загрузка DAG-файла из бакета может занять несколько минут.
 
-  1. Чтобы запустить DAG, в строке с его именем нажмите кнопку ![image](../../../_assets/managed-airflow/trigger-dag.png =18x).
+  1. Чтобы запустить DAG, в строке с его именем нажмите кнопку ![image](../../../_assets/managed-airflow/trigger-dag.svg), затем — ![trigger-dag](../../../_assets/managed-airflow/trigger-dag.svg) **Trigger**.
 
 * Упрощенная настройка
 
@@ -467,6 +473,7 @@ DAG будет состоять из нескольких вершин, кото
              service_account_id=SERVICE_ACCOUNT_ID,
              subnet_ids=SUBNET_IDS,
              security_group_ids=SECURITY_GROUP_IDS,
+             logging_enabled=True,
              driver_pool_resource_preset="c2-m8",
              driver_pool_size=1,
              executor_pool_resource_preset="c4-m16",
@@ -490,7 +497,7 @@ DAG будет состоять из нескольких вершин, кото
 
      Где:
 
-     * `YANDEX_CONN_ID` — идентификатор подключения.
+     * `YANDEX_CONN_ID` — идентификатор [подключения](../../../managed-airflow/concepts/impersonation.md#yc-airflow-provider-integration) {{ AF }} к {{ yandex-cloud }}. По умолчанию `yandexcloud_default`. Чтобы узнать идентификатор подключения, перейдите в раздел **Admin** → **Connections** веб-интерфейса {{ AF }}.
      * `FOLDER_ID` — идентификатор каталога, в котором будет создан кластер {{ msp-full-name }}.
      * `SERVICE_ACCOUNT_ID` — идентификатор сервисного аккаунта, который будет использоваться для создания кластера {{ msp-full-name }}.
      * `SUBNET_IDS` — идентификатор подсети.
@@ -516,9 +523,15 @@ DAG будет состоять из нескольких вершин, кото
 
      Загрузка DAG-файла из бакета может занять несколько минут.
 
-  1. Чтобы запустить DAG, в строке с его именем нажмите кнопку ![image](../../../_assets/managed-airflow/trigger-dag.png =18x).
+  1. Чтобы запустить DAG, в строке с его именем нажмите кнопку ![image](../../../_assets/managed-airflow/trigger-dag.svg).
 
 {% endlist %}
+
+{% note info %}
+
+Параметр `logging_enabled=True` включает доставку логов кластера в {{ monium-name }}. Задача `run_spark_job` получает логи задания из {{ monium-name }} с помощью метода `get_job_log`. Для этого сервисному аккаунту, от имени которого выполняется DAG, нужна роль `monium.logs.reader` на каталог `FOLDER_ID`. Разрешение на чтение заданий входит в назначенную роль `managed-spark.editor`.
+
+{% endnote %}
 
 ## Проверьте результат {#check-out}
 
@@ -537,6 +550,8 @@ DAG будет состоять из нескольких вершин, кото
   1. Убедитесь, что в бакете `<бакет_для_заданий_и_данных>` появилась БД `database_1`. Теперь данные из созданной БД хранятся в бакете {{ objstorage-name }}, а метаинформация о ней — в кластере {{ metastore-name }}.
 
 {% endlist %}
+
+Логи задания также можно [просмотреть в {{ monium-name }}](../../../monium/logs/logs-explorer.md#logs-search). Выберите проект `folder__<идентификатор_каталога>`, где `<идентификатор_каталога>` — значение `FOLDER_ID`, кластер `default`, сервис `__managed-spark__` и период выполнения задания. Для поиска логов конкретного кластера используйте метку `meta.resource_id`, для задания — `meta.job_id`.
 
 ## Удалите созданные ресурсы {#clear-out}
 

@@ -1,20 +1,20 @@
 title: Yandex Certificate Manager
 href: index.yaml
 items:
-  - name: Начало работы
+  - name: Начало работы с управляемыми сертификатами
     href: quickstart/index.md
   - name: Пошаговые инструкции
     items:
       - name: Все инструкции
         href: operations/index.md
-      - name: Сертификат от Let's Encrypt
+      - name: Управляемые сертификаты
         items:
           - name: Добавление сертификата
             href: operations/managed/cert-create.md
+          - name: Подтверждение прав на домен
+            href: operations/managed/cert-validate.md
           - name: Получение содержимого сертификата
             href: operations/managed/cert-get-content.md
-          - name: Прохождение процедуры проверки прав на домен
-            href: operations/managed/cert-validate.md
           - name: Обновление сертификата
             href: operations/managed/cert-update.md
           - name: Изменение сертификата
@@ -63,7 +63,7 @@ items:
     items:
       - name: Обзор
         href: concepts/index.md
-      - name: Сертификат от Let's Encrypt
+      - name: Управляемые сертификаты
         href: concepts/managed-certificate.md
       - name: Пользовательский сертификат
         href: concepts/imported-certificate.md

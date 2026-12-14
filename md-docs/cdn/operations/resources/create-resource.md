@@ -79,7 +79,7 @@
           * `Не использовать` — ресурс будет доступен только по протоколу HTTP.
           * `Сертификат из Certificate Manager` — выберите сертификат. Ресурс будет доступен по протоколам HTTP и HTTPS.
 
-          Поддерживаются сертификаты из [Yandex Certificate Manager](../../../certificate-manager/index.md). Вы можете [выпустить новый сертификат Let's Encrypt®](../../../certificate-manager/operations/managed/cert-create.md) или [загрузить собственный](../../../certificate-manager/operations/import/cert-create.md).
+          Поддерживаются сертификаты из [Yandex Certificate Manager](../../../certificate-manager/index.md). [Запросите сертификат](../../../certificate-manager/operations/managed/cert-create.md) у Let's Encrypt или [НУЦ Минцифры](../../../certificate-manager/concepts/managed-certificate.md#providers). Если у вас уже есть сертификат, [загрузите его в сервис](../../../certificate-manager/operations/import/cert-create.md).
           
           Сертификат должен находиться в том же [каталоге](../../../resource-manager/concepts/resources-hierarchy.md#folder), в котором расположен ваш CDN-ресурс.
 
@@ -311,7 +311,7 @@
      * `--dont-use-ssl-cert` — не использовать сертификат. Ресурс будет доступен только по протоколу HTTP.
      * `--cert-manager-ssl-cert-id` — идентификатор сертификата. Ресурс будет доступен по протоколам HTTP и HTTPS.
      
-       Поддерживаются сертификаты из [Yandex Certificate Manager](../../../certificate-manager/index.md). Вы можете [выпустить новый сертификат Let's Encrypt®](../../../certificate-manager/operations/managed/cert-create.md) или [загрузить собственный](../../../certificate-manager/operations/import/cert-create.md).
+       Поддерживаются сертификаты из [Yandex Certificate Manager](../../../certificate-manager/index.md). [Запросите сертификат](../../../certificate-manager/operations/managed/cert-create.md) у Let's Encrypt или [НУЦ Минцифры](../../../certificate-manager/concepts/managed-certificate.md#providers). Если у вас уже есть сертификат, [загрузите его в сервис](../../../certificate-manager/operations/import/cert-create.md).
        
        Сертификат должен находиться в том же [каталоге](../../../resource-manager/concepts/resources-hierarchy.md#folder), в котором расположен ваш CDN-ресурс.
 
@@ -413,7 +413,7 @@
              * `not_used` — без сертификата. Значение по умолчанию.
              * `certificate_manager` — пользовательский сертификат. Укажите идентификатор сертификата в параметре `certificate_manager_id`.
      
-               Поддерживаются сертификаты из [Yandex Certificate Manager](../../../certificate-manager/index.md). Вы можете [выпустить новый сертификат Let's Encrypt®](../../../certificate-manager/operations/managed/cert-create.md) или [загрузить собственный](../../../certificate-manager/operations/import/cert-create.md).
+               Поддерживаются сертификаты из [Yandex Certificate Manager](../../../certificate-manager/index.md). [Запросите сертификат](../../../certificate-manager/operations/managed/cert-create.md) у Let's Encrypt или [НУЦ Минцифры](../../../certificate-manager/concepts/managed-certificate.md#providers). Если у вас уже есть сертификат, [загрузите его в сервис](../../../certificate-manager/operations/import/cert-create.md).
                
                Сертификат должен находиться в том же [каталоге](../../../resource-manager/concepts/resources-hierarchy.md#folder), в котором расположен ваш CDN-ресурс.
      

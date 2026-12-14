@@ -100,7 +100,6 @@ blocks:
 * [Yandex Cloud DNS](../dns/pricing.md)
 * [Yandex Cloud Functions](../functions/pricing.md)
 * [Yandex Cloud Interconnect](../interconnect/pricing.md)
-* [Yandex Cloud Logging](../logging/migration-to-monium.md)
 * [Yandex Cloud Notification Service](../notifications/pricing.md)
 * [Yandex Cloud Postbox](../postbox/pricing.md)
 * [Yandex Cloud Registry](../cloud-registry/pricing.md)

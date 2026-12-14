@@ -57,7 +57,6 @@
 * [Синхронизация данных из стороннего кластера MySQL® в Yandex Managed Service for MySQL® с помощью Yandex Data Transfer](sync-mysql.md)
 * [Миграция базы данных из Managed Service for PostgreSQL](outbound-replication.md)
 * [Логическая репликация PostgreSQL](mpg-replication-overview.md)
-* [Создание реестра схем для поставки данных в формате Debezium CDC из Apache Kafka®](schema-registry-cdc-debezium-kafka.md)
 
 {% endcut %}
 

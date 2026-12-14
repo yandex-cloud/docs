@@ -1,5 +1,22 @@
 [Документация Yandex Cloud](../index.md) > [Terraform в Yandex Cloud](index.md) > Справочник Terraform > История изменений (англ.)
 
+## 0.265.0 (December 14, 2026)
+
+##### ENHANCEMENTS:
+* iam: add `initiate_login_uri` to `yandex_iam_oauth_client` resource
+* iam: add `initiate_login_uri` to `yandex_iam_oauth_client` data source
+* organizationmanager: add `display_name` to `yandex_organizationmanager_idp_application_oauth_application` data source
+* organizationmanager: add `visible_in_my_apps` to `yandex_organizationmanager_idp_application_oauth_application` resource
+* organizationmanager: add `visible_in_my_apps` to `yandex_organizationmanager_idp_application_oauth_application` data source
+* organizationmanager: add `display_name` to `yandex_organizationmanager_idp_application_oauth_application` resource
+* organizationmanager: add `target_link_uri` to `yandex_organizationmanager_idp_application_oauth_application` resource
+* organizationmanager: add `target_link_uri` to `yandex_organizationmanager_idp_application_oauth_application` data source
+
+##### WARNING:
+* metastore: `yandex_metastore_cluster` uses Monium logging. Replace the Cloud Logging settings with `logging = { monium = {} }` to enable delivery, or remove `logging` to disable it.
+
+
+
 ## 0.264.0 (December 11, 2026)
 
 ##### BUG FIXES:
@@ -1469,8 +1486,6 @@
 ##### ENHANCEMENTS:
 * CDN: resource.disable_cache is deprecated. You can safely delete it
 * CDN: cdn_resource.cache_http_headers marked deprecated
-##### :
-* mongodb: fix empty diff when permission block change empty to null## 0.168.0 (October 23, 2025)
 ##### FEATURES:
 * CDN: shielding feature for cdn_resource
 ##### BUG FIXES:

@@ -97,7 +97,7 @@
 
 По умолчанию сайт доступен только по протоколу HTTP, например `http://example.com.website.yandexcloud.net`. Чтобы поддержать для сайта протокол HTTPS:
 
-1. Добавьте [собственный сертификат безопасности](../../../certificate-manager/operations/import/cert-create.md) или [сертификат от Let's Encrypt](../../../certificate-manager/operations/managed/cert-create.md) в сервисе Yandex Certificate Manager.
+1. В Yandex Certificate Manager [загрузите собственный сертификат](../../../certificate-manager/operations/import/cert-create.md) или [запросите новый сертификат](../../../certificate-manager/operations/managed/cert-create.md) у Let's Encrypt или [НУЦ Минцифры](../../../certificate-manager/concepts/managed-certificate.md#providers).
 1. [Настройте](../../operations/hosting/certificate.md) поддержку HTTPS для бакета. После этого сайт будет доступен по протоколу HTTPS `https://example.com.website.yandexcloud.net`.
 
     {% note info %}

@@ -3,13 +3,11 @@
 {% include [retired-scenario](../../_includes/query/retired-scenario.md) %}
 
 
-{% include [af-restriction-version](../../_includes/mdb/maf/af-restriction-version.md) %}
-
 {{ maf-short-name }} — это популярный инструмент для автоматизации операций с данными. {{ yq-full-name }} поддерживает интеграцию с {{ maf-short-name }} с помощью pip-пакета [`apache-airflow-providers-yandex`](https://pypi.org/project/apache-airflow-providers-yandex/).
 
 Чтобы создать инфраструктуру для автоматизации задач {{ yq-full-name }} c помощью {{ maf-short-name }}, выполните следующие шаги:
 
-1. [Подготовьте облако к работе](#before-you-begin).
+1. [Перед началом работы](#before-you-begin).
 1. [Создайте сервисный аккаунт](#create-service-account).
 1. [Создайте облачную сеть и подсети](#create-network).
 1. [Подготовьте бакет в {{ objstorage-full-name }}](#bucket).
@@ -20,7 +18,7 @@
 
 Если созданные ресурсы вам больше не нужны, [удалите их](#clear-out).
 
-## Подготовьте облако к работе {#before-you-begin}
+## Перед началом работы {#before-you-begin}
 
 {% include [before-you-begin](../_tutorials_includes/before-you-begin.md) %}
 
@@ -225,7 +223,7 @@
   1. Нажмите кнопку **{{ ui-key.yacloud.vpc.gateways.button_create-gateway }}** и в открывшемся окне:
       1. В поле **{{ ui-key.yacloud.vpc.gateways.field_name }}** укажите имя `yq-nat`.
       1. В поле **{{ ui-key.yacloud.vpc.gateways.field_type }}** выберите `{{ ui-key.yacloud.vpc.gateways.value_gateway-type-egress-nat }}`.
-      1. Нажмите кнопку **{{ ui-key.yacloud.common.save }}**.
+      1. Нажмите кнопку **{{ ui-key.yacloud.common.create }}**.
 
 - {{ yandex-cloud }} CLI {#cli}
 

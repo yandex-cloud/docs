@@ -433,66 +433,6 @@ items:
     items:
       - name: Закрытие {{ schema-registry-name }}
         href: concepts/schema-registry-sunset.md
-      - name: Начало работы
-        href: quickstart/schema-registry.md
-      - name: Пошаговые инструкции
-        items:
-          - name: Пространство имен
-            items:
-              - name: Создание пространства имен
-                href: operations/create-name-space.md
-              - name: Просмотр списка пространств имен
-                href: operations/list-name-space.md
-              - name: Изменение пространства имен
-                href: operations/update-name-space.md
-              - name: Подключение к пространству имен
-                href: operations/connect-to-namespace.md
-              - name: Удаление пространства имен
-                href: operations/delete-name-space.md
-          - name: Схемы
-            items:
-              - name: Загрузка схемы в новый субъект
-                href: operations/upload-schema-to-subject.md
-              - name: Добавление схемы в существующий субъект
-                href: operations/add-schema.md
-              - name: Просмотр схемы
-                href: operations/view-schema.md
-              - name: Сравнение схем
-                href: operations/compare-schemas.md
-              - name: Удаление схемы
-                href: operations/delete-schema.md
-          - name: Субъекты
-            items:
-              - name: Создание субъекта
-                href: operations/create-subject.md
-              - name: Изменение субъекта
-                href: operations/update-subject.md
-              - name: Удаление субъекта
-                href: operations/delete-subject.md
-      - name: Практические руководства
-        items:
-          - name: Поставка данных в формате Debezium CDC из {{ KF }}
-            href: tutorials/schema-registry-cdc-debezium-kafka.md
-      - name: Концепции
-        items:
-          - name: Реестр схем
-            href: concepts/schema-registry.md
-          - name: Совместимость JSON-схем
-            href: concepts/schema-compatibility.md
-          - name: Контентные модели и проблемы эволюции JSON-схем
-            href: concepts/schema-registry-content-model.md
-          - name: Политики проверки совместимости
-            href: concepts/compatibility-check-policy.md
-      - name: Сервисные роли для управления доступом
-        href: security/schema-registry-roles.md
-      - name: Решение проблем
-        href: qa/schema-registry-qa.md
-      - name: Справочник API
-        items:
-          - name: Аутентификация в API
-            href: api-ref/authentication.md
-          - name: Schema Registry
-            href: api-ref/schema-registry/index.md
   - name: '{{ data-catalog-name }}'
     items:
       - name: Начало работы
@@ -689,6 +629,8 @@ items:
                     href: datacatalog/api-ref/Operation/cancel.md
   - name: Управление доступом
     href: security/index.md
+  - name: Аутентификация в API
+    href: api-ref/authentication.md
   - name: Квоты и лимиты
     href: concepts/limits.md
   - name: Правила тарификации

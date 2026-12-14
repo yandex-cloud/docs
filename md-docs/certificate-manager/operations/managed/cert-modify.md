@@ -1,21 +1,18 @@
-[Документация Yandex Cloud](../../../index.md) > [Yandex Certificate Manager](../../index.md) > [Пошаговые инструкции](../index.md) > Сертификат от Let's Encrypt > Изменение сертификата
+[Документация Yandex Cloud](../../../index.md) > [Yandex Certificate Manager](../../index.md) > [Пошаговые инструкции](../index.md) > Управляемые сертификаты > Изменение сертификата
 
-# Изменить сертификат от Let's Encrypt
+# Изменить управляемый сертификат
 
-После выпуска и добавления в Certificate Manager [сертификата от Let's Encrypt](../../concepts/managed-certificate.md) вы можете изменить его параметры. Чтобы изменить сертификат:
+Вы можете изменить имя, описание, метки и защиту от удаления [управляемого сертификата](../../concepts/managed-certificate.md) от Let's Encrypt или НУЦ Минцифры. Чтобы изменить параметры:
 
 {% list tabs group=instructions %}
 
 - Консоль управления {#console}
 
-  1. В [консоли управления](https://console.yandex.cloud) выберите [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder), в который был добавлен сертификат.
+  1. В [консоли управления](https://console.yandex.cloud) выберите каталог, в котором находится сертификат.
   1. [Перейдите](https://console.yandex.cloud/link/certificate-manager) в сервис **Certificate Manager**.
-  1. Выберите сертификат, который необходимо изменить.
-  1. Нажмите кнопку ![pencil](../../../_assets/console-icons/pencil.svg) **Изменить**.
-  1. Измените имя или описание сертификата.
-  1. Включите или выключите опцию защиты от удаления.
-  1. Измените метки сертификата.
-  1. Нажмите кнопку **Сохранить**.
+  1. В строке с нужным сертификатом нажмите ![ellipsis](../../../_assets/console-icons/ellipsis.svg) и выберите ![pencil](../../../_assets/console-icons/pencil.svg) **Изменить**.
+  1. Измените имя, описание или метки сертификата. При необходимости включите или выключите опцию **Защита от удаления**.
+  1. Нажмите **Сохранить**.
 
 - CLI {#cli}
 
@@ -25,54 +22,32 @@
   
   Если вы обращаетесь к ресурсу по имени, поиск будет выполнен в каталоге по умолчанию. Если вы обращаетесь к ресурсу по идентификатору, поиск будет выполнен глобально — во всех каталогах с учетом прав доступа.
 
-  1. Посмотрите описание команды:
+  1. Посмотрите описание команды для изменения сертификата:
 
      ```bash
      yc certificate-manager certificate update --help
      ```
 
-  1. Посмотрите список сертификатов:
-
-     ```bash
-     yc certificate-manager certificate list
-     ```
-
-     Результат:
-
-     ```text
-     +----------------------+---------------+-------------+-----------+---------+------------+
-     |          ID          |     NAME      |   DOMAINS   | NOT AFTER |  TYPE   |   STATUS   |
-     +----------------------+---------------+-------------+-----------+---------+------------+
-     | fpq6gvvm6piu******** | mymanagedcert | example.com |           | MANAGED | VALIDATING |
-     +----------------------+---------------+-------------+-----------+---------+------------+
-     ```
-
-  1. Выполните команду:
+  1. Измените параметры сертификата:
 
      ```bash
      yc certificate-manager certificate update \
-       --id fpq6gvvm6piu******** \
-       --new-name myupdatedmanagedcert \
-       --description "description of myupdatedmanagedcert"
+       --id <идентификатор_сертификата> \
+       --new-name <новое_имя> \
+       --description "<описание>" \
+       --labels environment=production \
+       --deletion-protection
      ```
 
      Где:
-     
-     * `--id` — идентификатор сертификата.
-     * `--new-name` — новое имя сертификата.
-     * `--description` — описание сертификата.
 
-     Результат:
+     * `--id` — идентификатор сертификата. Вместо него можно указать имя сертификата в параметре `--name`.
+     * `--new-name` — новое имя сертификата. Необязательный параметр.
+     * `--description` — новое описание сертификата. Необязательный параметр.
+     * `--labels` — метки сертификата в формате `ключ=значение`. Необязательный параметр.
+     * `--deletion-protection` — включить защиту от удаления. Необязательный параметр. Чтобы выключить защиту, используйте `--no-deletion-protection`.
 
-     ```text
-     id: fpq6gvvm6piu********
-     folder_id: b1g7gvsi89m3********
-     created_at: "2020-09-15T08:49:11.533Z"
-     ...
-     - example.com
-     status: VALIDATING
-     updated_at: "2020-09-15T09:10:06.981875Z"
-     ```
+     Укажите только те параметры, которые нужно изменить.
 
 - Terraform {#tf}
 
@@ -86,6 +61,8 @@
   
   
   Чтобы управлять инфраструктурой с помощью Terraform от имени сервисного аккаунта или пользовательских аккаунтов: аккаунта на Яндексе, федеративного аккаунта и локального пользователя, [аутентифицируйтесь](../../../terraform/authentication.md) соответствующим способом.
+
+  Пример ниже относится к сертификату Let's Encrypt, созданному с помощью Terraform.
 
   1. Откройте файл конфигурации Terraform и измените имя или описание сертификата:
 
@@ -145,6 +122,8 @@
 
 - API {#api}
 
-  Чтобы изменить сертификат, воспользуйтесь методом REST API [update](../../api-ref/Certificate/update.md) для ресурса [Certificate](../../api-ref/Certificate/index.md) или вызовом gRPC API [CertificateService/Update](../../api-ref/grpc/Certificate/update.md).
+    Воспользуйтесь методом REST API [update](../../api-ref/Certificate/update.md) для ресурса [Certificate](../../api-ref/Certificate/index.md) или вызовом gRPC API [CertificateService/Update](../../api-ref/grpc/Certificate/update.md).
+
+    Передайте идентификатор сертификата и новые значения параметров. В поле `updateMask` для REST API или `update_mask` для gRPC API укажите изменяемые поля. Например, для изменения имени и описания укажите `name,description`.
 
 {% endlist %}

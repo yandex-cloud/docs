@@ -22,7 +22,7 @@ _Том_ — общее хранилище для совместного исп�
 
 
 Работа с постоянными томами Kubernetes осуществляется с помощью объектов API `PersistentVolume` и `PersistentVolumeClaim`.
-* `PersistentVolumes`, PV — это ресурсы [кластера Managed Service for Kubernetes](index.md#kubernetes-cluster), которые существуют независимо от подов. Это означает, что [диск](../../compute/concepts/disk.md) и данные, предоставленные PV, продолжают существовать при изменении кластера Managed Service for Kubernetes, а также при удалении и повторном создании подов.
+* `PersistentVolume`, PV — ресурс [кластера Managed Service for Kubernetes](index.md#kubernetes-cluster), который существует независимо от подов. [Диск](../../compute/concepts/disk.md) или [файловое хранилище](../../compute/concepts/filesystem.md), на основе которого создан PV, и хранящиеся в нем данные продолжают существовать после удаления и повторного создания подов.
 
   Ресурсы объекта `PersistentVolume` могут быть подготовлены динамически с помощью объектов `PersistentVolumeClaims` или заранее созданы администратором кластера Managed Service for Kubernetes.
 * `PersistentVolumeClaim`, PVC — используются для указания объектов `PersistentVolumes` в спецификации пода, так как объекты `PersistentVolumes` не могут быть указаны напрямую.
@@ -33,31 +33,15 @@ _Том_ — общее хранилище для совместного исп�
 
 {% note alert %}
 
-При удалении кластера Managed Service for Kubernetes диски Compute Cloud, связанные с `PersistentVolumes`, не удаляются автоматически.
+При удалении кластера Managed Service for Kubernetes диски и файловые хранилища Compute Cloud, связанные с `PersistentVolume`, не удаляются автоматически.
 
 {% endnote %}
 
-## Режимы подключения постоянных томов {#volume-mode}
+## Ресурсы для постоянных томов {#volume-resources}
 
-Managed Service for Kubernetes поддерживает два режима подключения (`volumeMode`) постоянных томов (`PersistentVolume`): с файловой системой (`Filesystem`) и без нее (`Block`).
+В Managed Service for Kubernetes можно использовать объекты `PersistentVolumes` на основе [дисков](../../compute/concepts/disk.md) и [файловых хранилищ](../../compute/concepts/filesystem.md) Yandex Compute Cloud. Тип используемого диска или файлового хранилища и другие параметры можно установить с помощью соответствующих [классов хранилищ](../operations/volumes/manage-storage-class.md).
 
-Если `volumeMode` не указан, значение по умолчанию: `Filesystem`.
-
-### Том с файловой системой {#filesystem}
-
-Вы можете указать в `PersistentVolumeClaim` режим подключения `volumeMode: Filesystem`, тогда Managed Service for Kubernetes создаст файловую систему на блочном хранилище перед его первым монтированием к поду.
-
-Как подготовить под с томом в режиме `volumeMode: Filesystem`, читайте в разделе [Динамическая подготовка тома](../operations/volumes/dynamic-create-pv.md).
-
-### Том без файловой системы {#block}
-
-Вы можете установить значение `volumeMode: Block`, чтобы подключить том в качестве блочного хранилища без создания файловой системы. Приложение, запущенное на поде с таким томом, должно уметь работать с хранилищем без файловой системы.
-
-Как подготовить под с томом в режиме `volumeMode: Block`, читайте в разделе [Подключение тома в блочном режиме](../operations/volumes/mode-block.md).
-
-## Подготовка томов {#provisioning-volumes}
-
-В Managed Service for Kubernetes можно использовать объекты `PersistentVolumes` на основе дисков Yandex Compute Cloud. Тип используемого диска и другие параметры можно установить с помощью соответствующих [классов хранилищ](../operations/volumes/manage-storage-class.md).
+### Тома на основе дисков {#disk-volumes}
 
 В Managed Service for Kubernetes доступны следующие [типы дисков](../../compute/concepts/disk.md#disks-types): {#disks-types}
 
@@ -72,11 +56,62 @@ Managed Service for Kubernetes поддерживает два режима по
 
 {% endnote %}
 
+### Тома на основе файловых хранилищ {#filesystem-volumes}
+
+[Файловое хранилище](../../compute/concepts/filesystem.md) Compute Cloud позволяет нескольким подам, в том числе на разных [узлах](index.md#node-group), одновременно читать и записывать данные в один том. Доступны файловые хранилища на HDD- и SSD-накопителях.
+
+Для томов на основе файловых хранилищ действуют ограничения:
+
+* Файловое хранилище — зональный ресурс: том доступен только узлам, которые находятся в одной зоне доступности с хранилищем.
+* Снимки и клонирование томов не поддерживаются.
+* Минимальный размер создаваемого файлового хранилища — 10 ГиБ. Если в `PersistentVolumeClaim` запрошен меньший объем, драйвер создаст хранилище размером 10 ГиБ.
+
+Драйвер подключает файловое хранилище через `virtiofs`. Режимы подключения и доступа задаются отдельно, как описано ниже.
+
+Как создать под с томом на основе файлового хранилища, читайте в разделе [Совместный доступ к тому на основе файлового хранилища](../operations/volumes/filesystem-pv.md).
+
+## Режимы подключения постоянных томов {#volume-mode}
+
+Для постоянных томов (`PersistentVolume`) на основе дисков Managed Service for Kubernetes поддерживает два режима подключения (`volumeMode`): с файловой системой (`Filesystem`) и без нее (`Block`). Тома на основе файловых хранилищ поддерживают только режим `Filesystem`.
+
+Если `volumeMode` не указан, значение по умолчанию: `Filesystem`.
+
+### Том с файловой системой {#filesystem}
+
+В режиме `volumeMode: Filesystem` том подключается к контейнеру как каталог, и приложение работает с файлами. Для тома на основе диска Managed Service for Kubernetes создает файловую систему перед первым монтированием. Для тома на основе файлового хранилища используется готовая файловая система хранилища.
+
+Примеры подключения тома в этом режиме:
+
+* [Динамическая подготовка тома](../operations/volumes/dynamic-create-pv.md) — том на основе диска.
+* [Совместный доступ к тому на основе файлового хранилища](../operations/volumes/filesystem-pv.md) — том на основе файлового хранилища.
+
+### Том без файловой системы {#block}
+
+Вы можете установить значение `volumeMode: Block`, чтобы подключить том в качестве блочного хранилища без создания файловой системы. Приложение, запущенное на поде с таким томом, должно уметь работать с хранилищем без файловой системы.
+
+Как подготовить под с томом в режиме `volumeMode: Block`, читайте в разделе [Подключение тома в блочном режиме](../operations/volumes/mode-block.md).
+
+## Режимы доступа к постоянным томам {#access-modes}
+
+Параметр `accessModes` определяет, с каких узлов можно читать данные и записывать их в том. Он не зависит от способа представления данных приложению — [режима подключения](#volume-mode).
+
+Тома на основе дисков Compute Cloud поддерживают `ReadWriteOnce`: читать и записывать данные могут поды, размещенные на одном узле. Этот режим допускает использование тома несколькими подами на одном узле.
+
+Для томов на основе файловых хранилищ доступны три режима:
+
+* `ReadWriteOnce` — чтение и запись с одного узла.
+* `ReadOnlyMany` — чтение с нескольких узлов.
+* `ReadWriteMany` — чтение и запись с нескольких узлов.
+
+Во всех случаях узлы должны находиться в одной зоне доступности с файловым хранилищем. Пример совместного доступа приведен в разделе [Совместный доступ к тому на основе файлового хранилища](../operations/volumes/filesystem-pv.md).
+
+## Подготовка томов {#provisioning-volumes}
+
 ### Динамическая подготовка тома {#dynamic-provisioning}
 
-В большинстве случаев нет необходимости вручную создавать объекты `PersistentVolumes` и диски Compute Cloud. Вместо этого можно создать объекты `PersistentVolumeClaim`, и Managed Service for Kubernetes автоматически подготовит необходимый объект `PersistentVolume` и создаст диск.
+Для динамической подготовки тома используют объект `PersistentVolumeClaim`. Managed Service for Kubernetes автоматически подготавливает объект `PersistentVolume` и создает диск или файловое хранилище Compute Cloud в зависимости от выбранного класса хранилищ.
 
-Как динамически подготовить том, читайте в разделе [Динамическая подготовка тома](../operations/volumes/dynamic-create-pv.md).
+Примеры динамической подготовки: [том на основе диска](../operations/volumes/dynamic-create-pv.md) и [общий том на основе файлового хранилища](../operations/volumes/filesystem-pv.md).
 
 ### Статическая подготовка тома {#static-provisioning}
 
@@ -88,15 +123,15 @@ Managed Service for Kubernetes поддерживает два режима по
 
 В Managed Service for Kubernetes поддерживается «горячее» увеличение размера томов с помощью объекта `PersistentVolumeClaim` без необходимости перезапуска подов, которые эти тома используют.
 
-Подробнее в разделе [Увеличение размера тома для подов](../operations/volumes/volume-expansion.md).
+Для тома на основе файлового хранилища увеличение выполняется на стороне Compute Cloud, без дополнительных действий на узлах. Порядок действий для обоих типов томов приведен в разделе [Увеличение размера тома для подов](../operations/volumes/volume-expansion.md).
 
 ## Удаление томов {#deleting-volumes}
 
-В зависимости от настроек объектов `PersistentVolume` и `PersistentVolumeClaim` соответствующие тома и диски могут удаляться автоматически или вручную.
+В зависимости от настроек объектов `PersistentVolume` и `PersistentVolumeClaim` соответствующие тома, диски и файловые хранилища могут удаляться автоматически или вручную.
 * При динамической подготовке тома: после удаления объекта `PersistentVolumeClaim` на основе классов хранилищ `yc-network-hdd` или `yc-network-ssd`, соответствующие объект `PersistentVolume` и диск Compute Cloud **будут удалены**.
 * При статической подготовке тома: для спецификации [PersistentVolumeSpec](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.32/#persistentvolumespec-v1-core) всегда используется значение параметра `persistentVolumeReclaimPolicy: Retain`, при этом диск Compute Cloud **не удаляется** при удалении объекта `PersistentVolumeClaim`. Значение параметра `Delete`, заданное вручную, не приведет к удалению диска.
 
-При удалении кластера Managed Service for Kubernetes диски Compute Cloud, связанные с `PersistentVolumes`, не удаляются автоматически.
+При удалении кластера Managed Service for Kubernetes диски и файловые хранилища Compute Cloud, связанные с `PersistentVolume`, не удаляются автоматически.
 
 Подробнее о томах читайте в [документации Kubernetes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/).
 

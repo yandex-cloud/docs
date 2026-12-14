@@ -37,7 +37,7 @@ alternate:
     1. [Перейдите]({{ link-console-main }}/link/managed-spark) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-spark }}**.
     1. Выберите кластер и нажмите **{{ ui-key.yacloud.mdb.clusters.button_action-edit }}** на панели сверху.
     1. В блоке **{{ ui-key.yacloud.mdb.forms.section_base }}** измените имя, описание кластера и метки.
-    1. Нажмите **{{ ui-key.yacloud.mdb.forms.button_edit }}**.
+    1. Нажмите **{{ ui-key.yacloud.common.save }}**.
 
 - CLI {#cli}
 
@@ -187,7 +187,7 @@ alternate:
 
         Для изменения сервисного аккаунта в кластере {{ msp-name }} [убедитесь](../../iam/operations/roles/get-assigned-roles.md), что вашему аккаунту в {{ yandex-cloud }} назначена роль [iam.serviceAccounts.user](../../iam/security/index.md#iam-serviceAccounts-user) или выше.
 
-    1. Нажмите **{{ ui-key.yacloud.mdb.forms.button_edit }}**.
+    1. Нажмите **{{ ui-key.yacloud.common.save }}**.
 
 - CLI {#cli}
 
@@ -332,7 +332,7 @@ alternate:
     1. [Перейдите]({{ link-console-main }}/link/managed-spark) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-spark }}**.
     1. Выберите кластер и нажмите **{{ ui-key.yacloud.mdb.clusters.button_action-edit }}** на панели сверху.
     1. В блоке **{{ ui-key.yacloud.mdb.forms.section_network-settings }}** выберите другую подсеть.
-    1. Нажмите **{{ ui-key.yacloud.mdb.forms.button_edit }}**.
+    1. Нажмите **{{ ui-key.yacloud.common.save }}**.
 
 {% endlist %}
 
@@ -348,7 +348,7 @@ alternate:
     1. [Перейдите]({{ link-console-main }}/link/managed-spark) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-spark }}**.
     1. Выберите кластер и нажмите **{{ ui-key.yacloud.mdb.clusters.button_action-edit }}** на панели сверху.
     1. В блоке **{{ ui-key.yacloud.mdb.forms.section_network-settings }}** выберите группы безопасности для кластера.
-    1. Нажмите **{{ ui-key.yacloud.mdb.forms.button_edit }}**.
+    1. Нажмите **{{ ui-key.yacloud.common.save }}**.
 
 - CLI {#cli}
 
@@ -492,7 +492,7 @@ alternate:
     1. Чтобы запускать исполнителей на [прерываемых хостах](../concepts/instance-types.md#preemptible), в блоке **{{ ui-key.yacloud.spark.section_executor }}** включите настройку **{{ ui-key.yacloud.spark.ClusterForm.sections.field_preemptible_dM3qG }}**. Чтобы использовать обычные хосты, выключите настройку.
 
 
-    1. Нажмите **{{ ui-key.yacloud.mdb.forms.button_edit }}**.
+    1. Нажмите **{{ ui-key.yacloud.common.save }}**.
 
 - CLI {#cli}
 
@@ -766,7 +766,7 @@ alternate:
 
            {% endnote %}
 
-     * В настройке **{{ ui-key.yacloud.mdb.forms.maintenance-window-type }}** измените время [технического обслуживания](../concepts/maintenance.md) кластера:
+     * В настройке **Техническое обслуживание** измените время [технического обслуживания](../concepts/maintenance.md) кластера:
 
         {% include [Maintenance window](../../_includes/mdb/console/maintenance-windows.md) %}
 

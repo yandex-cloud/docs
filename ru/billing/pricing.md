@@ -102,7 +102,6 @@ blocks:
 * [{{ dns-full-name }}](../dns/pricing.md)
 * [{{ sf-full-name }}](../functions/pricing.md)
 * [{{ interconnect-full-name }}](../interconnect/pricing.md)
-* [{{ cloud-logging-full-name }}](../logging/migration-to-monium.md)
 * [{{ cns-full-name }}](../notifications/pricing.md)
 * [{{ postbox-name }}](../postbox/pricing.md)
 * [{{ cloud-registry-full-name }}](../cloud-registry/pricing.md)

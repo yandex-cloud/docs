@@ -506,6 +506,29 @@ apiPlayground:
               For 3xx - Location header
               For other codes - body
             type: string
+      ImageResizerSecrets:
+        type: object
+        properties:
+          values:
+            description: |-
+              **string**
+              Up to four signing keys of at most 256 bytes each.
+            type: array
+            items:
+              type: string
+      ImageResizerOption:
+        type: object
+        properties:
+          enabled:
+            description: |-
+              **boolean**
+              Enables image processing. Setting this to false keeps the signing keys.
+            type: boolean
+          secrets:
+            description: |-
+              **[ImageResizerSecrets](#yandex.cloud.cdn.v1.ImageResizerSecrets)**
+              Replaces the signing keys. Omit to keep them or supply an empty list to clear them.
+            $ref: '#/definitions/ImageResizerSecrets'
       ResourceOptions:
         type: object
         properties:
@@ -666,6 +689,11 @@ apiPlayground:
               **[StaticResponseOption](#yandex.cloud.cdn.v1.ResourceOptions.StaticResponseOption)**
               Configuration for serving a static HTTP response instead of fetching from origin.
             $ref: '#/definitions/StaticResponseOption'
+          imageResizer:
+            description: |-
+              **[ImageResizerOption](#yandex.cloud.cdn.v1.ResourceOptions.ImageResizerOption)**
+              Image processing settings for the resource. Enabling image processing requires origin shielding.
+            $ref: '#/definitions/ImageResizerOption'
 alternate:
   - href: ru/cdn/api-ref/ResourceRules/create.md
     type: text/markdown
@@ -873,6 +901,14 @@ POST https://cdn.{{ api-host }}/cdn/v1/rules
       "enabled": "boolean",
       "code": "string",
       "content": "string"
+    },
+    "imageResizer": {
+      "enabled": "boolean",
+      "secrets": {
+        "values": [
+          "string"
+        ]
+      }
     }
   },
   "weight": "string",
@@ -1029,6 +1065,9 @@ Configuration for referrer-based access control. ||
 || staticResponse | **[StaticResponseOption](#yandex.cloud.cdn.v1.ResourceOptions.StaticResponseOption)**
 
 Configuration for serving a static HTTP response instead of fetching from origin. ||
+|| imageResizer | **[ImageResizerOption](#yandex.cloud.cdn.v1.ResourceOptions.ImageResizerOption)**
+
+Image processing settings for the resource. Enabling image processing requires origin shielding. ||
 |#
 
 ## BoolOption {#yandex.cloud.cdn.v1.ResourceOptions.BoolOption}
@@ -1400,6 +1439,27 @@ HTTP status code. ||
 A string containing the response content.
 For 3xx - Location header
 For other codes - body ||
+|#
+
+## ImageResizerOption {#yandex.cloud.cdn.v1.ResourceOptions.ImageResizerOption}
+
+#|
+||Field | Description ||
+|| enabled | **boolean**
+
+Enables image processing. Setting this to false keeps the signing keys. ||
+|| secrets | **[ImageResizerSecrets](#yandex.cloud.cdn.v1.ImageResizerSecrets)**
+
+Replaces the signing keys. Omit to keep them or supply an empty list to clear them. ||
+|#
+
+## ImageResizerSecrets {#yandex.cloud.cdn.v1.ImageResizerSecrets}
+
+#|
+||Field | Description ||
+|| values[] | **string**
+
+Up to four signing keys of at most 256 bytes each. ||
 |#
 
 ## Response {#yandex.cloud.operation.Operation}

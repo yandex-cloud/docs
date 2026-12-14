@@ -19,6 +19,10 @@ default:
   alerting-metrics-limit: 1 000
   alerts-name: Алерты
   alice-ai: Alice AI LLM
+  alice-ai-pro-full-name:
+    i: Алиса AI Про для бизнеса
+  alice-ai-pro-name:
+    r: Алисы AI Про
   all-mdb:
     max-databases: 1000
   allowed-captcha-request: /tmgrdfrend.*
@@ -2877,6 +2881,7 @@ default:
       settings:
         button_add-empty: Добавить
         button_add-empty-telegram: Настроить
+        button_add-empty-yandexMessenger: Настроить
         button_send-code: Получить код
         button_submit: Подтвердить
         field_email: Адрес
@@ -2885,18 +2890,22 @@ default:
         label_add-empty-webhookOutgoing: Добавить URL вебхука
         label_alerting-name: Мониторинг
         label_billing-name: Биллинг
+        label_datalens-name: DataLens
         label_event-name: Мероприятия
+        label_incidents-name: Инциденты
         label_monitoring-name: Мониторинг
         label_promo_banner-name: Новости сервисов
         label_security-name: Безопасность
+        label_tab_categories: Категории
+        label_tab_channels: Каналы
         label_tech-name: Технические работы
         label_telegram: Telegram
         label_telegram-link: Перейти к боту в Telegram
         label_title_appearance: Оформление
         label_title_communications: Уведомления
         label_title_region: Язык и регион
+        label_yandexMessenger: Яндекс Мессенджер
         label_yandexMessenger-link: Перейти к боту
-        section_settings: Категории
         section_transports: Каналы
         value_theme-system: Системная
       ssh-key-add-dialog:
@@ -3727,9 +3736,13 @@ default:
             assignments_kKzJS: Пользователи и группы
             attributes_to71e: Атрибуты
             overview_b5LJQ: Обзор
+            scim: SCIM
+          AppScimSyncStatus:
+            sync_log_utb2H: Журнал синхронизации
           AssignmentsTable:
             action_remove: Отозвать
           AttributeFormDialogNew:
+            field_attribute_name_sTyet: Имя атрибута
             field_attribute_value_dgUAv: Значение
           AttributeTransformationsSection:
             action_add_transformation_bc8Cd: Добавить трансформацию
@@ -3750,6 +3763,8 @@ default:
           GroupAttributeFormDialog:
             field_attribute_name_rPYTn: Имя атрибута
             field_group_attribute_value_oxrpu: Передаваемые группы
+          GroupsSyncSettingsDialog:
+            field_group-management_6QPLy: Управление существующими группами
           NameIdAttributeFormDialog:
             field_attribute_value_phaZc: Значение
             field_nameId_email_mqNDG: urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress
@@ -3791,7 +3806,32 @@ default:
             signature-mode-assertions_thJgN: Assertions
             signature-mode-response_x7SKD: Response
             signature-mode-response-and-assertions_u2j6T: Assertions and Response
+          scimSync:
+            i18n:
+              ts:
+                action_deactivate_65J48: Деактивировать синхронизацию
+                action_delete_4L3QL: Удалить SCIM-подключение
+                action_enable_vhNQN: Включить синхронизацию
+                action_pause_pxhF2: Поставить на паузу
+                action_resume_pezXG: Возобновить
+                action_sync-now_2Y6Np: Синхронизировать сейчас
+          ScimSyncSettingsSection:
+            action_add_attribute_sAMKr: Добавить атрибут
+            configure_button_e7Vit: Настроить
+            deprovision_deactivate_ea8Ex: Заблокировать пользователя
+            deprovision_delete_g2Vnw: Удалить пользователя из приложения
+            field_allowed-operations_3WjPT: Разрешённые операции
+            field_deprovision-threshold_fh2dc: Безопасный лимит удалений
+            operation_add_gpZrt: Создание
+            operation_modify_9wzZU: Обновление
+            operation_remove_v4Dmw: Удаление
+            tab_groups_7ExoU: Группы
+            tab_users_iPZsn: Пользователи
+            title_tronj: Настройка синхронизации
+            title_x8YQb: Атрибуты
           spa-title_1mhon: Single-Page Application
+          UsersSyncSettingsDialog:
+            field_user-management_2MimJ: Управление существующими пользователями
           web-title_aeKTZ: Web Application
         billing:
           ChangeLimitsBlock:
@@ -5284,7 +5324,6 @@ default:
         value_tls-profile-strict: Усиленный (TLSv1.3)
       certificate-manager:
         action_import: Пользовательский сертификат
-        action_request: Сертификат от Let's Encrypt
         button_empty-action: Добавить сертификат
         CertificateField:
           letsEncryptCertificate_5ack4: Сертификат Let's Encrypt
@@ -5312,7 +5351,6 @@ default:
           certificate_content_select_no_private_key: Сертификат без приватного ключа
           certificate_content_select_private_key_only: Только приватный ключ
           challenge_label_dns-name: Имя
-          challenge_label_dns-record-set: Cloud DNS
           challenge_label_http-content: Содержимое
           challenge_label_http-url: Ссылка для размещения файла
           challenge_label_value: Значение
@@ -5674,8 +5712,6 @@ default:
           title_ml-model-training: Обучение ML-моделей
         dns-integration:
           button_add-domain: Создать запись
-        dyn-string-field:
-          button-upload_file: Загрузить файл
         file-content-dialog:
           button_submit: Добавить
           field_content: Содержимое
@@ -6713,7 +6749,6 @@ default:
             label_monitoring: Monitoring
             label_monium: Monium
             label_postbox: Cloud Postbox
-            label_schema-registry: Schema Registry
             label_serverless-containers: Serverless Containers
             label_serverless-functions: Cloud Functions
             label_serverless-integrations: Serverless Integrations
@@ -7922,18 +7957,6 @@ default:
         switch_backups: Резервные копии
         switch_list: Кластеры
         switch_operations: Операции
-      schema-registry:
-        label_compare: Сравнить
-        label_compare-mode-side-by-side: Две версии
-        label_compare-mode-single: Последняя версия
-        label_create-subject-action: Создать субъект
-        label_schemas: Схемы
-        label_subjects: Субъекты
-        label_upload-schema-action: Загрузить схему
-        label_versions: Версии
-        SchemaRegistry:
-          Namespaces:
-            label_create-namespace-action_kTxW4: Создать пространство имён
       serverless-containers:
         button_create-container: Создать контейнер
         button_deploy-revision: Создать ревизию

@@ -193,7 +193,7 @@ ns1.{{ dns-ns-host-sld }}.
 
 ## Добавьте TLS-сертификат в {{ certificate-manager-full-name }} {#issue-certificate}
 
-Создайте новый [сертификат](../../certificate-manager/concepts/managed-certificate.md) от Let's Encrypt® для вашего домена, чтобы ваш сайт был доступен по защищенному TLS-протоколу:
+Чтобы сайт был доступен по HTTPS, получите TLS-сертификат для его домена. В примере используется сертификат Let's Encrypt. Вы также можете выбрать [НУЦ Минцифры](../../certificate-manager/concepts/managed-certificate.md#providers) и подтвердить права на домен с помощью `TXT`-записи.
 
 1. Добавьте новый сертификат в сервис {{ certificate-manager-name }}:
 
@@ -203,13 +203,12 @@ ns1.{{ dns-ns-host-sld }}.
 
       1. В [консоли управления]({{ link-console-main }}) выберите каталог, в котором вы создаете инфраструктуру.
       1. [Перейдите]({{ link-console-main }}/link/certificate-manager) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_certificate-manager }}**.
-      1. Нажмите **{{ ui-key.yacloud.certificate-manager.button_empty-action }}** и выберите `{{ ui-key.yacloud.certificate-manager.action_request }}`.
-      1. В открывшемся окне:
-
-         1. В поле **{{ ui-key.yacloud.certificate-manager.metadata.field_name }}** укажите `joomla-cert`.
-         1. В поле **{{ ui-key.yacloud.certificate-manager.request.field_domains }}** укажите имя вашего домена. Например: `example.com`.
-         1. Выберите [тип проверки прав на домен](../../certificate-manager/concepts/challenges.md) — `{{ ui-key.yacloud.certificate-manager.request.challenge-type_label_dns }}`.
-         1. Нажмите **{{ ui-key.yacloud.certificate-manager.request.button_request }}**.
+      1. Нажмите **{{ ui-key.yacloud.certificate-manager.button_empty-action }}** и выберите **Управляемый сертификат**.
+      1. Введите имя сертификата `joomla-cert`.
+      1. В поле **Провайдер** выберите **Let's Encrypt**.
+      1. В поле **{{ ui-key.yacloud.certificate-manager.request.field_domains }}** укажите имя вашего домена. Например: `example.com`.
+      1. Выберите [тип проверки прав на домен](../../certificate-manager/concepts/challenges.md) — `{{ ui-key.yacloud.certificate-manager.request.challenge-type_label_dns }}`.
+      1. Нажмите **{{ ui-key.yacloud.certificate-manager.request.button_request }}**.
 
     {% endlist %}
 

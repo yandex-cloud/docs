@@ -314,6 +314,7 @@ alternate:
 #### Полезные ссылки {#see-also}
 
 * [{#T}](./saml-update.md)
+* [{#T}](./scim-create.md)
 * [{#T}](./saml-deactivate-remove.md)
 * [{#T}](../add-account.md)
 * [{#T}](../../concepts/applications/saml.md)

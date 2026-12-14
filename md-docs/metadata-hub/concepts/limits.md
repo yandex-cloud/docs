@@ -23,19 +23,6 @@
 `managed-metastore.clusters.count` | 5 ||
 |#
 
-## Квоты Schema Registry {#schema-registry-quota}
-
-
-Эта функциональность находится на стадии [Preview](../../overview/concepts/launch-stages.md).
-
-#|
-|| Квота | Значение ||
-|| Общее количество пространств имен в облаке 
-`schema-registry.namespaces.count` | 32 ||
-|| Общее количество схем в облаке 
-`schema-registry.schemas.count` | 10 240 ||
-|#
-
 ## Квоты Data Catalog {#data-catalog-quota}
 
 

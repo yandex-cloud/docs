@@ -87,7 +87,7 @@ alternate:
 
              {% endnote %}
 
-       1. **{{ ui-key.yacloud.mdb.forms.maintenance-window-type }}** — настройки времени [технического обслуживания](../concepts/maintenance.md):
+       1. **Техническое обслуживание** — настройки времени [технического обслуживания](../concepts/maintenance.md):
 
           {% include [Maintenance window](../../_includes/mdb/console/maintenance-windows.md) %}
 
@@ -95,13 +95,7 @@ alternate:
 
        1.  **{{ ui-key.yacloud.mdb.forms.label_deletion-protection }}** — управляет защитой кластера от непреднамеренного удаления.
        1. Чтобы использовать сервис для мониторинга приложений [Spark History Server](https://spark.apache.org/docs/latest/monitoring.html), включите настройку **{{ ui-key.yacloud.spark.label_history-server }}**. После создания кластера сервис будет доступен по ссылке.
-       1. Настройте логирование:
-
-          1. Включите настройку **{{ ui-key.yacloud.logging.field_logging }}**.
-          1. Выберите место записи логов:
-             * **{{ ui-key.yacloud.common.folder }}** — выберите каталог из списка.
-             * **{{ ui-key.yacloud.logging.label_group }}** — выберите [лог-группу](../../logging/migration-to-monium.md) из списка или создайте новую.
-           1. Выберите **{{ ui-key.yacloud.logging.label_minlevel }}** из списка.
+       1. Чтобы записывать логи Spark-приложений, включите настройку **{{ ui-key.yacloud.logging.field_logging }}**.
 
     1. Нажмите **{{ ui-key.yacloud.common.create }}**.
 

@@ -40,6 +40,7 @@ resource "yandex_organizationmanager_idp_application_oauth_application" "example
   - `client_id` (**Required**)(String). OAuth client id
 - `created_at` (*Read-Only*) (String). Creation timestamp.
 - `description` (String). Description of the application. 0-256 characters long.
+- `display_name` (String). Convenient name of the application.
 - `group_claims_settings` [Block]. Settings of the group claims
   - `group_claim_value` (String). Source of the group value provided to the application.
   - `group_distribution_type` (String). Represents current distribution type of the groups. I.e. which groups are visible for the application users.
@@ -50,9 +51,12 @@ resource "yandex_organizationmanager_idp_application_oauth_application" "example
  The name is unique within the organization. 3-63 characters long.
 - `organization_id` (**Required**)(String). ID of the organization that the application belongs to.
 - `status` (*Read-Only*) (String). Current status of the application.
+- `target_link_uri` (String). Optional URL used by SP to redirect the user to after successful authentication.
 - `timeouts` [Block]. 
   - `create` (String). A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
   - `delete` (String). A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
   - `read` (String). A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
   - `update` (String). A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
 - `updated_at` (*Read-Only*) (String). Modification timestamp.
+- `visible_in_my_apps` (Bool). Whether the application is visible to assigned users in the My Applications portal.
+ Default value: false.

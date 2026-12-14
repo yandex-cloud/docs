@@ -30,7 +30,10 @@ alternate:
     1. Нажмите на имя нужного кластера и перейдите в раздел **{{ ui-key.yacloud.mdb.cluster.switch_jobs }}**.
     1. Нажмите **{{ ui-key.yacloud.spark.jobs.create_action }}**.
     1. Укажите имя задания.
-    1. Выберите существующий [сервисный аккаунт](../../iam/concepts/users/service-accounts.md) или [создайте новый](../../iam/operations/sa/create.md).
+    1. (Опционально) В поле **{{ ui-key.yacloud.mdb.forms.base_field_service-account }}** выберите существующий [сервисный аккаунт](../../iam/concepts/users/service-accounts.md) или [создайте новый](../../iam/operations/sa/create.md).
+
+        Задание будет использовать права выбранного аккаунта для доступа к облачным ресурсам. Если аккаунт не выбран, используется сервисный аккаунт кластера.
+
     1. Выберите окружение, в котором будет выполнено задание. Доступные варианты:
        * **{{ ui-key.yacloud.spark.EnvironmentSelect.field_environment_cluster_sP4vs }}** — используется окружение, указанное в параметрах кластера.
        * **{{ ui-key.yacloud.spark.EnvironmentSelect.base_environments_fq7iF }}** — одно из нескольких базовых окружений с предустановленными версиями {{ SPRK }} и Python.
@@ -115,7 +118,7 @@ alternate:
           -d '{
             "cluster_id": "<идентификатор_кластера>",
             "name": "<имя_задания>",
-            "service_account_id": "<идентификатор_сервисного_аккаунта>",
+            "service_account_id": "<идентификатор_сервисного_аккаунта_задания>",
             "environment_id": "<идентификатор_окружения>",
             "spark_connect_job": {
               "jar_file_uris": [
@@ -152,7 +155,7 @@ alternate:
             Идентификатор кластера можно получить со [списком кластеров в каталоге](cluster-list.md#list-clusters).
         
         * `name` (Опционально) — имя задания.
-        * `service_account_id` — идентификатор сервисного аккаунта, от имени которого будет выполняться задание.
+        * `service_account_id` — идентификатор сервисного аккаунта задания для доступа к облачным ресурсам. Необязательное поле: если его не передать, используется сервисный аккаунт кластера.
         * `environment_id` — идентификатор базового или пользовательского окружения, в котором будет выполняться задание. Идентификатор пользовательского окружения можно получить с помощью вызова [EnvironmentService/List](../environment/api-ref/grpc/Environment/list.md), базового окружения — с помощью вызова [EnvironmentService/ListBase](../environment/api-ref/grpc/Environment/listBase.md).
         * `spark_connect_job` — параметры SparkConnect-задания:
 

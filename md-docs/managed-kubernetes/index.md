@@ -122,6 +122,8 @@
 
  - [Динамическая подготовка тома](operations/volumes/dynamic-create-pv.md)
 
+ - [Совместный доступ к тому на основе файлового хранилища](operations/volumes/filesystem-pv.md)
+
  - [Статическая подготовка тома](operations/volumes/static-create-pv.md)
 
  - [Управление классами хранилищ](operations/volumes/manage-storage-class.md)

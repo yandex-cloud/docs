@@ -224,7 +224,7 @@ ns1.yandexcloud.net.
 
 ## Добавьте TLS-сертификат в Yandex Certificate Manager {#issue-certificate}
 
-Создайте новый [сертификат](../../../certificate-manager/concepts/managed-certificate.md) от Let's Encrypt® для вашего домена, чтобы ваш сайт был доступен по защищенному TLS-протоколу:
+Чтобы сайт был доступен по HTTPS, получите TLS-сертификат для его домена. В примере используется сертификат Let's Encrypt. Вы также можете выбрать [НУЦ Минцифры](../../../certificate-manager/concepts/managed-certificate.md#providers) и подтвердить права на домен с помощью `TXT`-записи.
 
 1. Добавьте новый сертификат в сервис Certificate Manager:
 
@@ -234,13 +234,12 @@ ns1.yandexcloud.net.
 
       1. В [консоли управления](https://console.yandex.cloud) выберите каталог, в котором вы создаете инфраструктуру.
       1. [Перейдите](https://console.yandex.cloud/link/certificate-manager) в сервис **Certificate Manager**.
-      1. Нажмите **Добавить сертификат** и выберите `Сертификат от Let's Encrypt`.
-      1. В открывшемся окне:
-
-         1. В поле **Имя** укажите `joomla-cert`.
-         1. В поле **Домены** укажите имя вашего домена. Например: `example.com`.
-         1. Выберите [тип проверки прав на домен](../../../certificate-manager/concepts/challenges.md) — `DNS`.
-         1. Нажмите **Создать**.
+      1. Нажмите **Добавить сертификат** и выберите **Управляемый сертификат**.
+      1. Введите имя сертификата `joomla-cert`.
+      1. В поле **Провайдер** выберите **Let's Encrypt**.
+      1. В поле **Домены** укажите имя вашего домена. Например: `example.com`.
+      1. Выберите [тип проверки прав на домен](../../../certificate-manager/concepts/challenges.md) — `DNS`.
+      1. Нажмите **Создать**.
 
     {% endlist %}
 

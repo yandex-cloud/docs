@@ -10,6 +10,8 @@ Yandex Managed Service for Apache Spark™ позволяет [получить 
 
 {% endnote %}
 
+Чтобы просматривать логи, включите настройку **Запись логов** при [создании](cluster-create.md#create-cluster) или [изменении](cluster-update.md#change-additional-settings) кластера.
+
 ## Получить лог кластера {#get-log}
 
 {% list tabs group=instructions %}

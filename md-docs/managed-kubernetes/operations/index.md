@@ -61,6 +61,7 @@
 ## Работа с постоянными томами {#persistent-volumes}
 
 * [Динамическая подготовка тома](volumes/dynamic-create-pv.md)
+* [Совместный доступ к тому на основе файлового хранилища](volumes/filesystem-pv.md)
 * [Статическая подготовка тома](volumes/static-create-pv.md)
 * [Управление классами хранилищ](volumes/manage-storage-class.md)
 * [Использование зашифрованных дисков для постоянных томов](volumes/encrypted-disks.md)

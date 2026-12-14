@@ -3,14 +3,16 @@
 # Пошаговые инструкции для Certificate Manager
 
 
-## Сертификат от Let's Encrypt {#managed-certificate}
+## Управляемые сертификаты {#managed-certificate}
 
-- [Добавить сертификат от Let's Encrypt®](managed/cert-create.md)
-- [Получить содержимое сертификата от Let's Encrypt](managed/cert-get-content.md)
-- [Проверить права на домены](managed/cert-validate.md)
-- [Обновить сертификат](managed/cert-update.md)
-- [Изменить сертификат от Let's Encrypt](managed/cert-modify.md)
-- [Удалить сертификат от Let's Encrypt](managed/cert-delete.md)
+Для сертификатов от Let's Encrypt и НУЦ Минцифры используйте общие инструкции:
+
+- [Добавить управляемый сертификат](managed/cert-create.md)
+- [Подтвердить права на домен](managed/cert-validate.md)
+- [Получить содержимое управляемого сертификата](managed/cert-get-content.md)
+- [Обновить управляемый сертификат](managed/cert-update.md)
+- [Изменить управляемый сертификат](managed/cert-modify.md)
+- [Удалить управляемый сертификат](managed/cert-delete.md)
 
 ## Пользовательский сертификат {#imported-certificate}
 

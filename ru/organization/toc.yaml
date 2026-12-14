@@ -181,6 +181,16 @@ items:
                 href: operations/applications/linked-get.md
               - name: Деактивировать и удалить приложение
                 href: operations/applications/linked-deactivate-remove.md
+          - name: Синхронизация по протоколу SCIM
+            items:
+              - name: Настроить подключение
+                href: operations/applications/scim-create.md
+              - name: Настроить синхронизацию
+                href: operations/applications/scim-configure.md
+              - name: Активировать, приостановить и деактивировать синхронизацию
+                href: operations/applications/scim-activate-deactivate.md
+              - name: Удалить подключение
+                href: operations/applications/scim-delete.md
       - name: Аутентификация
         items:
           - name: Добавить SSH-ключ
@@ -429,6 +439,8 @@ items:
             href: concepts/applications/oidc.md
           - name: Приложения-ссылки
             href: concepts/applications/linked.md
+          - name: Синхронизация пользователей и групп по протоколу SCIM
+            href: concepts/applications/scim.md
       - name: Безопасность учетных записей пользователей
         items:
           - name: Обзор

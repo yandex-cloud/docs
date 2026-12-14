@@ -1,6 +1,9 @@
 ---
 title: workflow.complete
-description: CI workflow completed - emitted when a single CI workflow completes (terminal status)
+description: |-
+  CI workflow completed - emitted when a single CI workflow completes (terminal status)
+
+  **CI execution_ref:** Default branch.
 editable: false
 alternate:
   - href: en/_src-events-ref/events-ref/workflow-complete.md
@@ -12,7 +15,9 @@ alternate:
 
 CI workflow completed - emitted when a single CI workflow completes (terminal status)
 
-**can-trigger-ci:** `false`
+**CI execution_ref:** Default branch.
+
+**can-trigger-ci:** `true`
 
 <a id="payload"></a>
 

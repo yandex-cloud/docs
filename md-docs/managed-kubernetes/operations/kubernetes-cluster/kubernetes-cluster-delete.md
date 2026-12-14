@@ -4,7 +4,7 @@
 
 {% note alert %}
 
-При удалении кластера Managed Service for Kubernetes диски Compute Cloud, связанные с `PersistentVolumes`, не удаляются автоматически.
+При удалении кластера Managed Service for Kubernetes диски и файловые хранилища Compute Cloud, связанные с `PersistentVolume`, не удаляются автоматически.
 
 {% endnote %}
 

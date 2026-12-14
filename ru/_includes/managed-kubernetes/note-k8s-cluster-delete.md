@@ -1,1 +1,1 @@
-При удалении кластера {{ managed-k8s-name }} диски {{ compute-name }}, связанные с `PersistentVolumes`, не удаляются автоматически.
+При удалении кластера {{ managed-k8s-name }} диски и файловые хранилища {{ compute-name }}, связанные с `PersistentVolume`, не удаляются автоматически.

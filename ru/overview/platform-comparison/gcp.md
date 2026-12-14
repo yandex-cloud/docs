@@ -31,14 +31,13 @@ alternate:
 | Cloud Interconnect | [{{ interconnect-full-name }}](../../interconnect/) |
 | Cloud Key Management Service | [{{ kms-full-name }}](../../kms/) |
 | Cloud Load Balancing | [{{ network-load-balancer-full-name }}](../../network-load-balancer/) |
-| Cloud Logging | [{{ cloud-logging-full-name }}](../../logging/migration-to-monium.md) |
 | Cloud Marketplace | [{{ marketplace-full-name }}](../../marketplace/) |
 | Cloud Memorystore | [{{ mrd-full-name }}](../../managed-valkey/) |
 | Cloud Monitoring | [{{ monium-full-name }}](../../monium/) |
 | Cloud Pub/Sub | [{{ postbox-full-name }}](../../postbox/)<br/>[{{ yds-full-name }}](../../data-streams/)<br/>[{{ message-queue-full-name }}](../../message-queue/)<br/>[{{ cns-full-name }}](../../notifications/) |
 | Cloud Quotas | [{{ quota-manager-full-name }}](../../quota-manager/) |
 | Cloud Router | [{{ cr-full-name }}](../../cloud-router/) |
-| Cloud Run | [{{ cos-full-name }}](../../cos/)<br/>[{{ serverless-containers-full-name }}](../../serverless-containers/) |
+| Cloud Run | [{{ serverless-containers-full-name }}](../../serverless-containers/) |
 | Cloud SDK | [{{ yandex-cloud }} CLI](../../cli/) |
 | Cloud Search | [{{ search-api-full-name }}]({{ link-docs-ai }}search-api/concepts/) |
 | Cloud Security Command Center | [{{ sd-full-name }}](../../security-deck/) |

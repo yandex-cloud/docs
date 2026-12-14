@@ -74,13 +74,7 @@ alternate:
   1. В поле **{{ ui-key.yacloud.mdb.forms.base_field_service-account }}** выберите [созданный ранее](#prepare-infrastructure) сервисный аккаунт.
   1. В блоке **{{ ui-key.yacloud.mdb.forms.section_network-settings }}** выберите сеть, подсеть и группу безопасности для кластера.
   1. Задайте вычислительные ресурсы для хостов, на которых будут запускаться драйверы и исполнители.
-  1. В блоке **{{ ui-key.yacloud.mdb.forms.section_additional }}** настройте логирование:
-
-     1. Включите настройку **{{ ui-key.yacloud.logging.field_logging }}**.
-     1. В поле **{{ ui-key.yacloud.logging.label_destination }}** выберите место записи логов — **{{ ui-key.yacloud.common.folder }}**.
-     1. В поле **{{ ui-key.yacloud.mdb.forms.base_field_folder }}** выберите ваш каталог из списка.
-     1. Выберите **{{ ui-key.yacloud.logging.label_minlevel }}** — **INFO**.
-
+  1. Включите настройку **{{ ui-key.yacloud.logging.field_logging }}**.
   1. Нажмите **{{ ui-key.yacloud.common.create }}**.
   1. Дождитесь, когда кластер будет готов к работе: его статус на панели {{ msp-full-name }} сменится на **Running**, а состояние — на **Alive**. Это может занять некоторое время.
 

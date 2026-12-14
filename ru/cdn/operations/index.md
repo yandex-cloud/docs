@@ -26,6 +26,7 @@ alternate:
 * [{#T}](resources/enable-compression.md)
 * [{#T}](resources/enable-segmentation.md)
 * [{#T}](resources/enable-shielding.md)
+* [{#T}](resources/optimize-images.md)
 * [{#T}](resources/setup-http-rewrite.md)
 * [{#T}](resources/setup-follow-redirects.md)
 * [{#T}](resources/hiding-headers.md)

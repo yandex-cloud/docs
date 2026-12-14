@@ -336,7 +336,7 @@ Nextcloud использует базу данных {{ MY }} для хране�
 
 ### Добавьте TLS-сертификат в {{ certificate-manager-full-name }} {#issue-certificate}
 
-Для того чтобы организовать доступ к Nextcloud по протоколу HTTPS, выпустите TLS-сертификат для вашего домена:
+Для доступа к Nextcloud по HTTPS получите TLS-сертификат для вашего домена. В примере используется сертификат Let's Encrypt. Вы также можете выбрать [НУЦ Минцифры](../../../certificate-manager/concepts/managed-certificate.md#providers) и подтвердить права на домен с помощью `TXT`-записи.
 
 1. Добавьте в сервис {{ certificate-manager-name }} [сертификат](../../../certificate-manager/concepts/managed-certificate.md) от Let's Encrypt® для вашего домена:
 
@@ -346,8 +346,9 @@ Nextcloud использует базу данных {{ MY }} для хране�
 
       1. В [консоли управления]({{ link-console-main }}) выберите каталог, в котором вы создаете инфраструктуру.
       1. [Перейдите]({{ link-console-main }}/link/certificate-manager) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_certificate-manager }}**.
-      1. Нажмите **{{ ui-key.yacloud.certificate-manager.button_empty-action }}** и выберите **{{ ui-key.yacloud.certificate-manager.action_request }}**.
-      1. В открывшемся окне в поле **{{ ui-key.yacloud.certificate-manager.metadata.field_name }}** укажите `mymanagedcert`.
+      1. Нажмите **{{ ui-key.yacloud.certificate-manager.button_empty-action }}** и выберите **Управляемый сертификат**.
+      1. Введите имя сертификата `mymanagedcert`.
+      1. В поле **Провайдер** выберите **Let's Encrypt**.
       1. В поле **{{ ui-key.yacloud.certificate-manager.request.field_domains }}** укажите имя вашего домена, например `example.com`.
       1. В поле **{{ ui-key.yacloud.certificate-manager.request.field_challenge-type }}** выберите `{{ ui-key.yacloud.certificate-manager.request.challenge-type_label_dns }}` и нажмите кнопку **{{ ui-key.yacloud.certificate-manager.request.button_request }}**.
 

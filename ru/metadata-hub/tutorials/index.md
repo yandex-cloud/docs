@@ -15,9 +15,6 @@ alternate:
 * [{#T}](conn-man-secret-access.md)
 
 
-## {{ schema-registry-name }} {{ preview-stage }} {#schema-registry}
-
-* [{#T}](./schema-registry-cdc-debezium-kafka.md)
 
 
 ## {{ metastore-full-name }} {#metastore}

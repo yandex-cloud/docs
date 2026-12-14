@@ -2,23 +2,23 @@
 
 # Yandex Certificate Manager
 
-Yandex Certificate Manager — сервис для получения и обновления TLS-сертификатов от Let's Encrypt, а также для загрузки собственных сертификатов, которые можно использовать для доступа к сайтам, шлюзам API Gateway и ресурсам Cloud CDN по протоколу HTTPS, а также для обработки TLS-трафика в Application Load Balancer.
+Yandex Certificate Manager — сервис для управления TLS-сертификатами от Let's Encrypt и НУЦ Минцифры, а также для загрузки собственных сертификатов, которые можно использовать для доступа к сайтам, шлюзам API Gateway и ресурсам Cloud CDN по протоколу HTTPS, а также для обработки TLS-трафика в Application Load Balancer.
 
 # Yandex Certificate Manager
 
- - [Начало работы](quickstart/index.md)
+ - [Начало работы с управляемыми сертификатами](quickstart/index.md)
 
 ## Пошаговые инструкции
 
  - [Все инструкции](operations/index.md)
 
-### Сертификат от Let's Encrypt
+### Управляемые сертификаты
 
  - [Добавление сертификата](operations/managed/cert-create.md)
 
- - [Получение содержимого сертификата](operations/managed/cert-get-content.md)
+ - [Подтверждение прав на домен](operations/managed/cert-validate.md)
 
- - [Прохождение процедуры проверки прав на домен](operations/managed/cert-validate.md)
+ - [Получение содержимого сертификата](operations/managed/cert-get-content.md)
 
  - [Обновление сертификата](operations/managed/cert-update.md)
 
@@ -66,7 +66,7 @@ Yandex Certificate Manager — сервис для получения и обн�
 
  - [Обзор](concepts/index.md)
 
- - [Сертификат от Let's Encrypt](concepts/managed-certificate.md)
+ - [Управляемые сертификаты](concepts/managed-certificate.md)
 
  - [Пользовательский сертификат](concepts/imported-certificate.md)
 

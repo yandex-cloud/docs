@@ -44,7 +44,6 @@ Yandex Cloud поддерживает свой список ролей для к
 
 * [Роли для управления подключениями с помощью Connection Manager](connection-manager-roles.md).
 * [Роли для работы с метаданными в кластере Apache Hive™ Metastore](metastore-roles.md).
-* [Роли для работы со Schema Registry](schema-registry-roles.md).
 * [Роли для работы с Yandex Data Catalog](data-catalog-roles.md).
 
 ### Примитивные роли {#primitive-roles}

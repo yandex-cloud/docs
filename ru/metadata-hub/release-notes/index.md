@@ -107,7 +107,7 @@ index: 1
 
 ### Январь {#jan26}
 
-Параметры подключения к [{{ schema-registry-name }}](../../metadata-hub/concepts/schema-registry.md) теперь можно указывать в настройках источников данных [{{ KF }}](../../data-transfer/operations/endpoint/source/kafka.md) и [{{ yds-name }}](../../data-transfer/operations/endpoint/source/data-streams.md) в сервисе {{ data-transfer-name }}.
+Параметры подключения к {{ schema-registry-name }} теперь можно указывать в настройках источников данных [{{ KF }}](../../data-transfer/operations/endpoint/source/kafka.md) и [{{ yds-name }}](../../data-transfer/operations/endpoint/source/data-streams.md) в сервисе {{ data-transfer-name }}.
 
 ## 2025 год {#2025}
 
@@ -220,7 +220,7 @@ index: 1
 
 #### Новые возможности {#new-features-march25}
 
-* Добавлена кнопка загрузки схемы в существующий [субъект](../concepts/schema-registry.md#subject) {{ schema-registry-name }}.
+* Добавлена кнопка загрузки схемы в существующий субъект {{ schema-registry-name }}.
 * В документации сервиса появился раздел [{#T}](../public-talks.md).
 
 ### Февраль {#february25}
@@ -236,7 +236,7 @@ index: 1
 
 * Добавлена возможность управлять соединениями с пользовательскими инсталляциями [{{ MG }}](../operations/create-connection.md#mongodb-on-premise) и кластерами [{{ mmg-name }}](../operations/create-connection.md#mdb-mongodb).
 * Обновлена настройка ввода пароля в форме [создания](../operations/create-connection.md) и [редактирования](../operations/update-connection.md) соединения. 
-* Появилась возможность настраивать политику совместимости JSON-схем в [реестре схем](../concepts/schema-registry.md).
+* Появилась возможность настраивать политику совместимости JSON-схем в реестре схем.
 
 #### Решенные проблемы {#problems-solved-january25}
 
@@ -257,7 +257,7 @@ index: 1
 
 #### Новые возможности {#new-features-november}
 
-* В консоли управления появилась возможность подключаться к выбранному [пространству имен](../operations/update-name-space.md) {{ schema-registry-name }}.
+* В консоли управления появилась возможность подключаться к выбранному пространству имен {{ schema-registry-name }}.
 
 ### Октябрь {#october}
 
@@ -275,7 +275,7 @@ index: 1
 #### Новые возможности {#new-features-september}
 
 * [Кластеры {{ metastore-full-name }}](../concepts/metastore.md) стали частью сервиса {{ metadata-hub-name }}.
-* [{{ schema-registry-name }}](../quickstart/schema-registry.md) доступен в [Preview](../../overview/concepts/launch-stages.md).
+* {{ schema-registry-name }} доступен в [Preview](../../overview/concepts/launch-stages.md).
 * Пользователи сервиса {{ data-transfer-full-name }} могут указывать идентификатор подключения {{ connection-manager-name }} для [настройки эндпоинта {{ mpg-short-name }}](../../data-transfer/operations/endpoint/source/postgresql.md).
 * Пользователи сервиса {{ datalens-full-name }} могут использовать {{ connection-manager-name }} для создания подключений к [{{ PG }}](../../datalens/operations/connection/create-postgresql.md#conn-man), [{{ CH }}](../../datalens/operations/connection/create-clickhouse.md#conn-man) и [{{ MY }}](../../datalens/operations/connection/create-mysql.md#conn-man).
 

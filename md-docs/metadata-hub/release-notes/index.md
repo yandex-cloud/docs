@@ -100,7 +100,7 @@ index: 1
 
 ### Январь {#jan26}
 
-Параметры подключения к [Schema Registry](../concepts/schema-registry.md) теперь можно указывать в настройках источников данных [Apache Kafka®](../../data-transfer/operations/endpoint/source/kafka.md) и [Data Streams](../../data-transfer/operations/endpoint/source/data-streams.md) в сервисе Data Transfer.
+Параметры подключения к Schema Registry теперь можно указывать в настройках источников данных [Apache Kafka®](../../data-transfer/operations/endpoint/source/kafka.md) и [Data Streams](../../data-transfer/operations/endpoint/source/data-streams.md) в сервисе Data Transfer.
 
 ## 2025 год {#2025}
 
@@ -213,7 +213,7 @@ index: 1
 
 #### Новые возможности {#new-features-march25}
 
-* Добавлена кнопка загрузки схемы в существующий [субъект](../concepts/schema-registry.md#subject) Schema Registry.
+* Добавлена кнопка загрузки схемы в существующий субъект Schema Registry.
 * В документации сервиса появился раздел [Публичные материалы о Yandex MetaData Hub](../public-talks.md).
 
 ### Февраль {#february25}
@@ -229,7 +229,7 @@ index: 1
 
 * Добавлена возможность управлять соединениями с пользовательскими инсталляциями [MongoDB](../operations/create-connection.md#mongodb-on-premise) и кластерами [Yandex StoreDoc](../operations/create-connection.md#mdb-mongodb).
 * Обновлена настройка ввода пароля в форме [создания](../operations/create-connection.md) и [редактирования](../operations/update-connection.md) соединения. 
-* Появилась возможность настраивать политику совместимости JSON-схем в [реестре схем](../concepts/schema-registry.md).
+* Появилась возможность настраивать политику совместимости JSON-схем в реестре схем.
 
 #### Решенные проблемы {#problems-solved-january25}
 
@@ -250,7 +250,7 @@ index: 1
 
 #### Новые возможности {#new-features-november}
 
-* В консоли управления появилась возможность подключаться к выбранному [пространству имен](../operations/update-name-space.md) Schema Registry.
+* В консоли управления появилась возможность подключаться к выбранному пространству имен Schema Registry.
 
 ### Октябрь {#october}
 
@@ -268,7 +268,7 @@ index: 1
 #### Новые возможности {#new-features-september}
 
 * [Кластеры Apache Hive™ Metastore](../concepts/metastore.md) стали частью сервиса Yandex MetaData Hub.
-* [Schema Registry](../quickstart/schema-registry.md) доступен в [Preview](../../overview/concepts/launch-stages.md).
+* Schema Registry доступен в [Preview](../../overview/concepts/launch-stages.md).
 * Пользователи сервиса Yandex Data Transfer могут указывать идентификатор подключения Connection Manager для [настройки эндпоинта Managed Service for PostgreSQL](../../data-transfer/operations/endpoint/source/postgresql.md).
 * Пользователи сервиса Yandex DataLens могут использовать Connection Manager для создания подключений к [PostgreSQL](../../datalens/operations/connection/create-postgresql.md#conn-man), [ClickHouse®](../../datalens/operations/connection/create-clickhouse.md#conn-man) и [MySQL®](../../datalens/operations/connection/create-mysql.md#conn-man).
 

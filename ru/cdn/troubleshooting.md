@@ -25,6 +25,7 @@ alternate:
 * [Что происходит с CDN-ресурсом при блокировке платежного аккаунта за неуплату?](#billing-account-blocked)
 * [Не удается настроить TLS-сертификат](#tls-certificate)
 * [CDN отправляет сжатые файлы пользователям, которые не запрашивают сжатый контент](#compressed-files)
+* [CDN не возвращает обработанное изображение](#image-optimization)
 * [Как включить поддержку протокола WebSocket?](#websocket-support)
 * [Как изменить настройки политики доступа по определенным IP-адресам в созданном CDN-ресурсе?](#access-policy-update)
 * [Почему CDN возвращает один и тот же IP-адрес в разных регионах?](#returning-only-one-ip-address)
@@ -148,6 +149,19 @@ ERROR: operation (id=bcdb6qaiw8mb********) failed: rpc error: code = InvalidArgu
 В такой ситуации в кеше CDN сохраняется сжатый файл, и его будут получать все клиенты. При этом не имеет значения, поддерживают ли их устройства сжатие и включают ли они заголовок `Accept-Encoding: gzip` в свои запросы.
 
 Чтобы этого избежать, [включите сжатие файлов](./operations/resources/enable-compression.md). Тогда {{ cdn-short-name }} будет всегда запрашивать из источника контент без сжатия, а при запросе от клиента с заголовком `Accept-Encoding: gzip` сожмет файлы самостоятельно, без отправки заголовка источнику.
+
+
+## CDN не возвращает обработанное изображение {#image-optimization}
+
+Убедитесь, что для CDN-ресурса [подключена обработка изображений](./operations/resources/optimize-images.md#enable) и [включено экранирование источников](./operations/resources/enable-shielding.md). В начале пути URL должен быть сегмент `ycimg(...)`.
+
+Проверьте [заголовки ответа](./operations/resources/optimize-images.md#verify). Если `X-YC-Image-Fallback: yes`, CDN вернул исходное изображение. При этом HTTP-статус может быть `200`. Дальнейшие действия зависят от значения заголовка `X-YC-Image-Reason`.
+
+* `invalid_parameter` — проверьте параметры запроса. Имя ошибочного параметра может быть указано в заголовке `X-YC-Image-Error-Parameter`. Допустимые значения описаны в разделе [{#T}](./concepts/image-optimization.md#parameters).
+* `result_too_large` — уменьшите запрошенные размеры, чтобы результат укладывался в [ограничения](./concepts/image-optimization.md#limits).
+* `invalid_syntax` (HTTP 400) — проверьте [формат пути URL](./operations/resources/optimize-images.md#transform) и кодирование параметров.
+* `invalid_signature` (HTTP 403) — убедитесь, что URL содержит `img_sig`. [Рассчитайте подпись](./operations/resources/optimize-images.md#sign-url) заново с действующим ключом CDN-ресурса.
+
 
 ## Как включить поддержку протокола WebSocket? {#websocket-support}
 

@@ -214,5 +214,7 @@ sequenceDiagram
 * [Создать SAML-приложение в Yandex Identity Hub](../../operations/applications/saml-create.md)
 * [Изменить SAML-приложение в Yandex Identity Hub](../../operations/applications/saml-update.md)
 * [Деактивировать и удалить SAML-приложение в Yandex Identity Hub](../../operations/applications/saml-deactivate-remove.md)
+* [Синхронизация пользователей и групп по протоколу SCIM](scim.md)
+* [Настроить SCIM-подключение](../../operations/applications/scim-create.md)
 * [Чеклист безопасности аутентификации и авторизации](../../../security/domains/iam-checklist.md)
 * [OIDC-приложения](oidc.md)

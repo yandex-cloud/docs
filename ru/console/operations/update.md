@@ -18,22 +18,24 @@ alternate:
 ## Задать настройки уведомлений {#notifications}
 
 1. В консоли управления на панели слева выберите раздел ![icon](../../_assets/console-icons/gear.svg) **Настройки**.
-1. Перейдите в раздел ![icon](../../_assets/console-icons/envelope.svg) **{{ ui-key.yacloud_components.settings.label_title_communications }}**.
-1. Привяжите нужный адрес электронной почты:
+1. Перейдите в раздел ![icon](../../_assets/console-icons/envelope.svg) **{{ ui-key.yacloud_components.settings.label_title_communications }}** на вкладку **{{ ui-key.yacloud_components.settings.label_tab_channels }}**.
+1. Привяжите адрес электронной почты:
 
    1. В поле ![icon](../../_assets/console-icons/at.svg) **{{ ui-key.yacloud_components.settings.field_email }}** нажмите кнопку ![icon](../../_assets/console-icons/pencil.svg).
    1. Во всплывающем окне укажите новую электронную почту. На нее будет отправлен код подтверждения.
    1. Скопируйте код и введите его в консоли управления.
    1. Подтвердите смену электронной почты.
 
-1. Привяжите нужный номер телефона:
+1. Привяжите номер телефона:
 
    1. В поле ![icon](../../_assets/console-icons/smartphone.svg) **{{ ui-key.yacloud_components.settings.field_phone }}** нажмите кнопку ![icon](../../_assets/console-icons/pencil.svg).
    1. Во всплывающем окне укажите новый номер. На него будет выслан код подтверждения.
    1. Скопируйте код и введите его в консоли управления.
    1. Подтвердите смену номера телефона.
 
-1. Привяжите нужный Telegram-аккаунт:
+   По SMS отправляются только критичные уведомления. Например, блокировка платежного аккаунта или истечение срока действия сертификата.
+
+1. Привяжите Telegram-аккаунт:
 
    1. В поле ![icon](../../_assets/console-icons/logo-telegram.svg) **{{ ui-key.yacloud_components.settings.label_telegram }}** нажмите кнопку **{{ ui-key.yacloud_components.settings.button_add-empty-telegram }}**.
    1. Во всплывающем окне нажмите кнопку **{{ ui-key.yacloud_components.settings.label_telegram-link }}**.
@@ -46,15 +48,31 @@ alternate:
 
    1. В консоли управления введите полученный код.
 
-1. В блоке **{{ ui-key.yacloud_components.settings.section_settings }}** выберите, какие уведомления на какие каналы должны отправляться.
+1. Привяжите аккаунт {{ messenger-full-name }}:
+
+   1. В поле ![icon](../../_assets/console-icons/logo-yandex-messenger.svg) **{{ ui-key.yacloud_components.settings.label_yandexMessenger }}** нажмите кнопку **{{ ui-key.yacloud_components.settings.button_add-empty-yandexMessenger }}**.
+   1. Во всплывающем окне нажмите кнопку **{{ ui-key.yacloud_components.settings.label_yandexMessenger-link }}**.
+
+      Откроется чат с ботом {{ yandex-cloud }} Notify в {{ messenger-full-name }}.
+
+   1. Отправьте в чат команду `/start`.
+
+      Бот пришлет код подтверждения. Код действует в течение десяти минут.
+
+   1. В консоли управления введите полученный код.
+
+1. [Привяжите URL вебхука](../../support/notify.md#webhook).
+
+1. На вкладке **{{ ui-key.yacloud_components.settings.label_tab_categories }}** выберите, какие уведомления на какие каналы должны отправляться.
 
    Доступные каналы:
 
    * ![icon](../../_assets/console-icons/at.svg) — электронная почта;
-   * ![icon](../../_assets/console-icons/smartphone.svg) — телефон;
-   * ![icon](../../_assets/console-icons/logo-telegram.svg) — Telegram.
+   * ![icon](../../_assets/console-icons/logo-telegram.svg) — Telegram;
+   * ![icon](../../_assets/console-icons/logo-yandex-messenger.svg) — {{ messenger-full-name }};
+   * ![icon](../../_assets/console-icons/logo-webhook.svg) — URL вебхука.
 
-   Каналы доступны, только если вы привязали их к консоли управления.
+   Выбор каналов доступен, только если вы привязали их к консоли управления.
 
    Доступные уведомления:
 

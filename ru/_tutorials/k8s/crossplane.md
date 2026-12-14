@@ -74,6 +74,9 @@
         * Версию {{ k8s }} для кластера и групп узлов {{ k8s }}.
         * CIDR кластера {{ k8s }}.
         * Имя сервисного аккаунта кластера {{ managed-k8s-name }}.
+     1. Скачайте файл [k8s-cluster.auto.tfvars](https://github.com/yandex-cloud-examples/yc-mk8s-cluster-infrastructure/blob/main/k8s-cluster.auto.tfvars) и укажите зону доступности в переменной `zone`:
+
+        {% include [list-zones-yc](../../_includes/list-zones-yc.md) %}
      1. Проверьте корректность файлов конфигурации {{ TF }} с помощью команды:
 
         ```bash

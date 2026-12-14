@@ -53,6 +53,7 @@ _Сервис_ в составе Yandex Cloud позволяет управля�
 || [Yandex SpeechSense](https://aistudio.yandex.ru/docs/ru/speechsense/) | Сервис речевой аналитики для анализа голосовых и текстовых каналов коммуникации | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/no.svg) ||
 || [Yandex Translate](https://aistudio.yandex.ru/docs/ru/translate/concepts/index) | Сервис машинного перевода | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/no.svg) ||
 || [Yandex Vision OCR](https://aistudio.yandex.ru/docs/ru/vision/concepts/ocr/index) | Сервис компьютерного зрения для распознавания текста на изображениях и в файлах PDF | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/no.svg) ||
+|| [Алиса AI Про для бизнеса](https://aistudio.yandex.ru/docs/ru/alice-ai-pro/) | Корпоративный ИИ-ассистент для рабочих задач с подключением пользовательских систем и знаний | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/no.svg) ||
 || **Безопасность** | > | > | > ||
 || [GOST Gateway](../../gost-gateway/index.md) | <code><b><small>Preview</small></b></code> Сервис для защиты информации | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/no.svg) ||
 || [Yandex Audit Trails](../../audit-trails/index.md) | Сервис сбора и выгрузки аудитных логов | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/yes.svg) ||
@@ -69,19 +70,17 @@ _Сервис_ в составе Yandex Cloud позволяет управля�
 || **Инструменты DevOps** | > | > | > ||
 || [Sourcecraft](https://sourcecraft.dev/portal/docs/ru) | Платформа для совместной разработки, объединяющая управление исходным кодом, CI/CD и инструменты работы с AI | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/no.svg) ||
 || [Sourcecraft Code Assistant](https://sourcecraft.dev/portal/docs/ru/code-assistant/) | AI-ассистент разработчика с функцией автодополнения кода | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/no.svg) ||
-|| [Yandex Cloud Logging](../../logging/migration-to-monium.md) | Сервис для агрегации и чтения логов пользовательских приложений и ресурсов Yandex Cloud | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/yes.svg) ||
 || [Yandex Cloud Marketplace](../../marketplace/index.md) | Магазин готовых инструментов для разработки, анализа данных, обеспечения безопасности, создания бизнес‑приложений и других задач | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/yes.svg) ||
 || [Yandex Container Registry](../../container-registry/index.md) | Сервис для управления образами и контейнерами | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/yes.svg) ||
 || [Yandex Managed Service for GitLab](../../managed-gitlab/index.md) | Сервис для управления DevOps-платформой GitLab | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/no.svg) ||
 || [Yandex Managed Service for Kubernetes®](../../managed-kubernetes/index.md) | Сервис для создания и управления кластерами Kubernetes | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/yes.svg) ||
-|| [Yandex Monium](../../monium/index.md) | Сервис для сбора и визуализации метрик | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/yes.svg) ||
 || [Yandex Monium](../../monium/index.md) | Сервис для сбора, хранения и анализа телеметрии (метрик, логов и трейсов) облачных ресурсов и приложений, расположенных в любой инфраструктуре | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/yes.svg) ||
 || **Бессерверные вычисления** | > | > | > ||
 || [Yandex API Gateway](../../api-gateway/index.md) | Сервис для управления API-шлюзами | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/no.svg) ||
 || [Yandex Cloud Functions](../../functions/index.md) | Сервис бессерверных вычислений | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/no.svg) ||
 || [Yandex Cloud Notification Service](../../notifications/index.md) | Сервис для мультиканальной отправки уведомлений пользователям | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/no.svg) ||
 || [Yandex Cloud Postbox](../../postbox/index.md) | Сервис отправки почтовых сообщений | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/no.svg) ||
-|| [Yandex Data Streams](../../data-streams/index.md) | Сервис для управления потоками данных в режиме реального времени | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/no.svg) ||
+|| [Yandex Data Streams](../../data-streams/index.md) | Сервис для управления потоками данных в режиме реального времени | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/yes.svg) ||
 || [Yandex Message Queue](../../message-queue/index.md) | Сервис обмена сообщениями между приложениями | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/yes.svg) ||
 || [Yandex Serverless Containers](../../serverless-containers/index.md) | Сервис бессерверного запуска контейнеризированных приложений | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/no.svg) ||
 || **Управление ресурсами** | > | > | > ||

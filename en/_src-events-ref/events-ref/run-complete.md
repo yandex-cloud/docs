@@ -1,6 +1,9 @@
 ---
 title: run.complete
-description: CI run completed - emitted when a CI run completes (terminal status)
+description: |-
+  CI run completed - emitted when a CI run completes (terminal status)
+
+  **CI execution_ref:** Default branch.
 editable: false
 alternate:
   - href: en/_src-events-ref/events-ref/run-complete.md
@@ -12,7 +15,9 @@ alternate:
 
 CI run completed - emitted when a CI run completes (terminal status)
 
-**can-trigger-ci:** `false`
+**CI execution_ref:** Default branch.
+
+**can-trigger-ci:** `true`
 
 <a id="payload"></a>
 

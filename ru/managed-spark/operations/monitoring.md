@@ -35,14 +35,14 @@ alternate:
   * В блоке **Cluster Resource Usage**:
 
     * **Total Allocated Nodes** — количество используемых хостов кластера.
-    * **Total Running Containers & Total Running Jobs** — количество запущенных заданий и контейнеров.
+    * **Total Running Containers & Total Running Jobs** — количество запущенных контейнеров и заданий.
 
       * **Spark Containers** — количество запущенных контейнеров.
       * **Spark Jobs** — количество запущенных заданий.
 
     * **Pending Containers** — количество контейнеров, ожидающих запуска.
     * **CPU Resources** — доступность процессорных ядер.
-  
+
       * **Allocated CPU** — количество используемых CPU.
       * **Allocatable CPU** — количество доступных для контейнеров CPU.
       * **Capacity CPU** — общее количество CPU в кластере. Часть CPU может быть зарезервирована под системные нужды.
@@ -73,9 +73,9 @@ alternate:
 
     * **Driver Pool: Allocated Nodes** — количество хостов драйверов {{ SPRK }}.
     * **Driver Pool: Running Containers** — количество работающих контейнеров в пуле драйверов.
-    * **Spark Drivers: Running Containers By Nodes** — количество работающих контейнеров по хостам драйверов {{ SPRK }}.
+    * **Spark Drivers: Running Containers By Nodes** — количество работающих контейнеров на хостах драйверов {{ SPRK }}.
     * **Spark Drivers: CPU Limits By Nodes** — лимит CPU по хостам драйверов {{ SPRK }}.
-    * **Spark Drivers: Used CPU By Nodes** — используемые CPU по хостам драйверов {{ SPRK }}.
+    * **Spark Drivers: Used CPU By Nodes** — используемый CPU по хостам драйверов {{ SPRK }}.
     * **Driver Pool: Available CPU By Nodes** — доступные CPU по хостам драйверов {{ SPRK }}.
     * **Spark Drivers: Memory Limits By Nodes** — лимит памяти по хостам драйверов {{ SPRK }}.
     * **Spark Drivers: Used Memory By Nodes** — используемая память по хостам драйверов {{ SPRK }}.
@@ -85,7 +85,7 @@ alternate:
 
     * **Executor Pool: Allocated Nodes** — количество хостов исполнителей {{ SPRK }}.
     * **Executor Pool: Running Containers** — количество работающих контейнеров в пуле исполнителей {{ SPRK }}.
-    * **Spark Executors: Running Containers By Node** — количество работающих контейнеров по хостам исполнителей {{ SPRK }}.
+    * **Spark Executors: Running Containers By Nodes** — количество работающих контейнеров по хостам исполнителей {{ SPRK }}.
     * **Spark Executors: CPU Limits By Nodes** — лимит CPU по хостам исполнителей {{ SPRK }}.
     * **Spark Executors: Used CPU By Nodes** — используемые CPU по хостам исполнителей {{ SPRK }}.
     * **Executor Pool: Available CPU By Nodes** — доступные CPU по хостам исполнителей {{ SPRK }}.
@@ -99,7 +99,7 @@ alternate:
     * **Spark Application: Running Stages** — количество выполняемых этапов по заданиям.
     * **Spark Application: Active Tasks** — количество выполняемых задач по заданиям.
     * **Spark CPU Limits By Jobs** — лимит CPU по заданиям.
-    * **Spark Used CPU By Jobs** — используемые CPU по заданиям.
+    * **Spark Used CPU By Jobs** — используемый CPU по заданиям.
     * **Spark Application: Completed Stages** — количество завершенных этапов по заданиям.
     * **Spark Memory Limits By Jobs** — лимит памяти по заданиям.
     * **Spark Used Memory By Jobs** — используемая память по заданиям.

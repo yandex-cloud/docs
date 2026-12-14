@@ -5,12 +5,6 @@
 # Автоматизация работы с Yandex Data Processing с помощью Yandex Managed Service for Apache Airflow™
 
 
-{% note warning %}
-
-Руководство тестировалось на кластерах с версией Apache Airflow™ ниже 3.0.
-
-{% endnote %}
-
 В сервисе Yandex Managed Service for Apache Airflow™ можно создать DAG — [направленный ациклический граф задач](../../managed-airflow/concepts/index.md), который позволит автоматизировать работу с [сервисом Yandex Data Processing](../../data-proc/index.md). Ниже рассматривается DAG, который включает в себя несколько задач:
 
 1. Создать кластер Yandex Data Processing.
@@ -124,62 +118,69 @@
 
       * Для входящего трафика от клиентов:
 
-         * диапазон портов — `30000-32767`;
-         * протокол — `Любой` (`Any`);
-         * источник — `CIDR`;
-         * CIDR блоки — `0.0.0.0/0`.
+         * **Направление трафика** — `Входящий`.
+         * **Диапазон портов** — `30000-32767`.
+         * **Протокол** — `Любой`.
+         * **Источник** — `Диапазон адресов`.
+         * **IPv4 CIDR** — `0.0.0.0/0`.
 
       * Для входящего трафика от балансировщика:
 
-         * диапазон портов — `10256`;
-         * протокол — `Любой` (`Any`);
-         * источник — `Проверки состояния балансировщика`.
+         * **Направление трафика** — `Входящий`.
+         * **Диапазон портов** — `10256`.
+         * **Протокол** — `Любой`.
+         * **Источник** — `Группа безопасности`.
+         * **Группа безопасности** — `Проверки состояния балансировщика`.
 
    1. Для кластеров Managed Service for Apache Airflow™ и Yandex Data Processing создайте группу безопасности `airflow-sg` в сети `data-processing-network`. Добавьте в группу следующие правила:
 
       * Для входящего служебного трафика:
 
-         * диапазон портов — `0-65535`;
-         * протокол — `Любой` (`Any`);
-         * источник — `Группа безопасности`;
-         * группа безопасности — `Текущая` (`Self`).
+         * **Направление трафика** — `Входящий`.
+         * **Диапазон портов** — `0-65535`.
+         * **Протокол** — `Любой`.
+         * **Источник** — `Группа безопасности`.
+         * **Группа безопасности** — `Текущая`.
 
       * Для исходящего служебного трафика:
 
-         * диапазон портов — `0-65535`;
-         * протокол — `Любой` (`Any`);
-         * назначение — `Группа безопасности`;
-         * группа безопасности — `Текущая` (`Self`).
+         * **Направление трафика** — `Исходящий`.
+         * **Диапазон портов** — `0-65535`.
+         * **Протокол** — `Любой`.
+         * **Назначение** — `Группа безопасности`.
+         * **Группа безопасности** — `Текущая`.
 
       * Для исходящего HTTPS-трафика:
 
-         * диапазон портов — `443`;
-         * протокол — `TCP`;
-         * назначение — `CIDR`;
-         * CIDR блоки — `0.0.0.0/0`.
+         * **Направление трафика** — `Исходящий`.
+         * **Диапазон портов** — `443`.
+         * **Протокол** — `TCP`.
+         * **Назначение** — `Диапазон адресов`.
+         * **IPv4 CIDR** — `0.0.0.0/0`.
 
       * Для исходящего трафика, чтобы разрешить подключение кластера Yandex Data Processing к Apache Hive™ Metastore:
 
-         * диапазон портов — `9083`;
-         * протокол — `Любой` (`Any`);
-         * назначение — `Группа безопасности`;
-         * группа безопасности — `metastore-sg` (`Из списка`).
+         * **Направление трафика** — `Исходящий`.
+         * **Диапазон портов** — `9083`.
+         * **Протокол** — `Любой`.
+         * **Назначение** — `Группа безопасности`.
+         * **Группа безопасности** — `metastore-sg`.
 
    1. [Создайте кластер Apache Hive™ Metastore](../../metadata-hub/operations/metastore/cluster-create.md) с параметрами:
 
       * **Сервисный аккаунт** — `metastore-agent`.
-      * **Версия** — `3.1`.
+      * **Версия** — `Metastore 3.1`.
       * **Сеть** — `data-processing-network`.
-      * **Подсеть** — `data-processing-network-ru-central1-a`.
-      * **Группа безопасности** — `metastore-sg`.
+      * **Подсеть в зоне ru-central1-a** — `data-processing-network-ru-central1-a`.
+      * **Группы безопасности** — `metastore-sg`.
 
    1. [Создайте кластер Managed Service for Apache Airflow™](../../managed-airflow/operations/cluster-create.md) с параметрами:
 
       * **Сервисный аккаунт** — `airflow-agent`.
       * **Зона доступности** — `ru-central1-a`.
       * **Сеть** — `data-processing-network`.
-      * **Подсеть** — `data-processing-network-ru-central1-a`.
-      * **Группа безопасности** — `airflow-sg`.
+      * **Подсеть в зоне ru-central1-a** — `data-processing-network-ru-central1-a`.
+      * **Группы безопасности** — `airflow-sg`.
       * **Имя бакета** — `<бакет_для_Managed_Airflow>`.
 
 - Упрощенная настройка
@@ -189,6 +190,7 @@
    1. [Создайте сервисный аккаунт](../../iam/operations/sa/create.md) `my-editor` со следующими ролями:
 
       * [dataproc.editor](../../iam/roles-reference.md#dataproc-editor) — для управления кластером Yandex Data Processing из DAG;
+      * [dataproc.agent](../../iam/roles-reference.md#dataproc-agent) — чтобы кластер Yandex Data Processing мог взаимодействовать с сервисом;
       * [editor](../../iam/roles-reference.md#editor) — для остальных необходимых операций.
 
    1. [Создайте бакет](../../storage/operations/buckets/create.md) `<бакет_для_заданий_и_данных>`.
@@ -203,18 +205,18 @@
    1. [Создайте кластер Apache Hive™ Metastore](../../metadata-hub/operations/metastore/cluster-create.md) с параметрами:
 
       * **Сервисный аккаунт** — `my-editor`.
-      * **Версия** — `3.1`.
+      * **Версия** — `Metastore 3.1`.
       * **Сеть** — `data-processing-network`.
-      * **Подсеть** — `data-processing-network-ru-central1-a`.
-      * **Группа безопасности** — группа по умолчанию в сети `data-processing-network`.
+      * **Подсеть в зоне ru-central1-a** — `data-processing-network-ru-central1-a`.
+      * **Группы безопасности** — группа по умолчанию в сети `data-processing-network`.
 
    1. [Создайте кластер Managed Service for Apache Airflow™](../../managed-airflow/operations/cluster-create.md) с параметрами:
 
       * **Сервисный аккаунт** — `my-editor`.
       * **Зона доступности** — `ru-central1-a`.
       * **Сеть** — `data-processing-network`.
-      * **Подсеть** — `data-processing-network-ru-central1-a`.
-      * **Группа безопасности** — группа по умолчанию в сети `data-processing-network`.
+      * **Подсеть в зоне ru-central1-a** — `data-processing-network-ru-central1-a`.
+      * **Группы безопасности** — группа по умолчанию в сети `data-processing-network`.
       * **Имя бакета** — `<бакет_для_заданий_и_данных>`.
 
 {% endlist %}
@@ -317,7 +319,7 @@ DAG будет состоять из нескольких вершин, кото
       import datetime
       from airflow import DAG
       from airflow.utils.trigger_rule import TriggerRule
-      from airflow.providers.yandex.operators.yandexcloud_dataproc import (
+      from airflow.providers.yandex.operators.dataproc import (
           DataprocCreateClusterOperator,
           DataprocCreatePysparkJobOperator,
           DataprocDeleteClusterOperator,
@@ -370,12 +372,14 @@ DAG будет состоять из нескольких вершин, кото
           # 2 этап: запуск задания PySpark
           poke_spark_processing = DataprocCreatePysparkJobOperator(
               task_id='dp-cluster-pyspark-task',
+              cluster_id=create_spark_cluster.output,
               main_python_file_uri=f's3a://{YC_SOURCE_BUCKET}/scripts/create-table.py',
           )
 
           # 3 этап: удаление кластера Yandex Data Processing
           delete_spark_cluster = DataprocDeleteClusterOperator(
               task_id='dp-cluster-delete-task',
+              cluster_id=create_spark_cluster.output,
               trigger_rule=TriggerRule.ALL_DONE,
           )
 
@@ -395,13 +399,14 @@ DAG будет состоять из нескольких вершин, кото
 
       {% endcut %}
 
+   1. [Измените настройки кластера](../../managed-airflow/operations/cluster-update.md#change-dependencies) Managed Service for Apache Airflow™: в блоке **Зависимости** добавьте `apache-airflow-providers-yandex` в список pip-пакетов и сохраните изменения.
    1. Загрузите DAG в кластер Managed Service for Apache Airflow™: создайте в бакете `<бакет_для_Managed_Airflow>` папку `dags` и загрузите в нее файл `Data-Processing-DAG.py`.
    1. Откройте веб-интерфейс Apache Airflow™.
    1. Убедитесь, что в разделе **DAGs** появился новый DAG `DATA_INGEST` с тегом `data-processing-and-airflow`.
 
       Загрузка DAG-файла из бакета может занять несколько минут.
 
-   1. Чтобы запустить DAG, в строке с его именем нажмите кнопку ![image](../../_assets/managed-airflow/trigger-dag.png =18x).
+   1. Чтобы запустить DAG, в строке с его именем нажмите кнопку ![image](../../_assets/managed-airflow/trigger-dag.svg), затем — ![trigger-dag](../../_assets/managed-airflow/trigger-dag.svg) **Trigger**.
 
 - Упрощенная настройка
 
@@ -415,7 +420,7 @@ DAG будет состоять из нескольких вершин, кото
       import datetime
       from airflow import DAG
       from airflow.utils.trigger_rule import TriggerRule
-      from airflow.providers.yandex.operators.yandexcloud_dataproc import (
+      from airflow.providers.yandex.operators.dataproc import (
           DataprocCreateClusterOperator,
           DataprocCreatePysparkJobOperator,
           DataprocDeleteClusterOperator,
@@ -467,12 +472,14 @@ DAG будет состоять из нескольких вершин, кото
           # 2 этап: запуск задания PySpark
           poke_spark_processing = DataprocCreatePysparkJobOperator(
               task_id='dp-cluster-pyspark-task',
+              cluster_id=create_spark_cluster.output,
               main_python_file_uri=f's3a://{YC_BUCKET}/scripts/create-table.py',
           )
 
           # 3 этап: удаление кластера Yandex Data Processing
           delete_spark_cluster = DataprocDeleteClusterOperator(
               task_id='dp-cluster-delete-task',
+              cluster_id=create_spark_cluster.output,
               trigger_rule=TriggerRule.ALL_DONE,
           )
 
@@ -491,13 +498,14 @@ DAG будет состоять из нескольких вершин, кото
 
       {% endcut %}
 
+   1. [Измените настройки кластера](../../managed-airflow/operations/cluster-update.md#change-dependencies) Managed Service for Apache Airflow™: в блоке **Зависимости** добавьте `apache-airflow-providers-yandex` в список pip-пакетов и сохраните изменения.
    1. Загрузите DAG в кластер Managed Service for Apache Airflow™: создайте в бакете `<бакет_для_заданий_и_данных>` папку `dags` и загрузите в нее файл `Data-Processing-DAG.py`.
    1. Откройте веб-интерфейс Apache Airflow™.
    1. Убедитесь, что в разделе **DAGs** появился новый DAG `DATA_INGEST` с тегом `data-processing-and-airflow`.
 
       Загрузка DAG-файла из бакета может занять несколько минут.
 
-   1. Чтобы запустить DAG, в строке с его именем нажмите кнопку ![image](../../_assets/managed-airflow/trigger-dag.png =18x).
+   1. Чтобы запустить DAG, в строке с его именем нажмите кнопку ![image](../../_assets/managed-airflow/trigger-dag.svg).
 
 {% endlist %}
 
@@ -507,14 +515,40 @@ DAG будет состоять из нескольких вершин, кото
 
 - Высокий уровень безопасности
 
-   1. Чтобы отслеживать результаты выполнения задач, нажмите на название DAG. Результаты отображаются во вкладке **Grid**.
+   1. Чтобы отслеживать результаты выполнения задач, нажмите на название DAG.
+
+      {% list tabs %}
+
+      - Версия Apache Airflow™ ниже 3.0
+
+        Результаты отображаются во вкладке **Grid**.
+
+      - Версия Apache Airflow™ 3.0 и выше
+
+        В центральной панели во вкладке **Overview** под графиком **Last Dag Run** нажмите на дату и время конкретного запуска.
+
+      {% endlist %}
+
    1. Дождитесь, когда все три задачи в DAG перейдут в статус **Success**. Параллельно вы можете проверить, что в [консоли управления](https://console.yandex.cloud) создается кластер Yandex Data Processing, выполняется задание PySpark и удаляется тот же кластер.
    1. Убедитесь, что в бакете `<бакет_для_выходных_данных_PySpark_задания>` появилась папка `countries`, а в ней — файл `part-00000-...`. Теперь данные из созданной таблицы хранятся в бакете Object Storage, а метаинформация о ней — в кластере Apache Hive™ Metastore.
    1. Проверьте, что в бакете `<бакет_для_сбора_логов_Spark>` появились логи выполнения PySpark-задания.
 
 - Упрощенная настройка
 
-   1. Чтобы отслеживать результаты выполнения задач, нажмите на название DAG. Результаты отображаются во вкладке **Grid**.
+   1. Чтобы отслеживать результаты выполнения задач, нажмите на название DAG.
+
+      {% list tabs %}
+
+      - Версия Apache Airflow™ ниже 3.0
+
+        Результаты отображаются во вкладке **Grid**.
+
+      - Версия Apache Airflow™ 3.0 и выше
+
+        В центральной панели во вкладке **Overview** под графиком **Last Dag Run** нажмите на дату и время конкретного запуска.
+
+      {% endlist %}
+
    1. Дождитесь, когда все три задачи в DAG перейдут в статус **Success**. Параллельно вы можете проверить, что в [консоли управления](https://console.yandex.cloud) создается кластер Yandex Data Processing, выполняется задание PySpark и удаляется тот же кластер.
    1. Убедитесь, что в бакете `<бакет_для_заданий_и_данных>` появилась папка `countries`, а в ней — файл `part-00000-...`. Теперь данные из созданной таблицы хранятся в бакете Object Storage, а метаинформация о ней — в кластере Apache Hive™ Metastore.
    1. Проверьте, что в бакете `<бакет_для_заданий_и_данных>` появились логи выполнения PySpark-задания. Они записываются в папки `dataproc`, `user` и `var`.

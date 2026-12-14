@@ -11,9 +11,6 @@ alternate:
 
 В этом разделе описаны проблемы, возникающие в сервисе, а также способы их устранения.
 
-* [{{ metastore-full-name }}](#metastore)
-* [{{ schema-registry-full-name }}](#schema-registry-full-name)
-
 ## Решение проблем в {{ metastore-full-name }} {#metastore}
 
 ### Ошибка при создании базы данных в {{ metastore-full-name }} {#create-db-in-hive}

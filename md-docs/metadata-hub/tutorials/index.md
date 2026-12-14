@@ -8,9 +8,6 @@
 * [Настройка прав доступа к секрету, созданному Yandex Connection Manager, для пользователя Yandex Managed Service for PostgreSQL](conn-man-secret-access.md)
 
 
-## Schema Registry <code><b><small>Preview</small></b></code> {#schema-registry}
-
-* [Создание реестра схем для поставки данных в формате Debezium CDC из Apache Kafka®](schema-registry-cdc-debezium-kafka.md)
 
 
 ## Apache Hive™ Metastore {#metastore}

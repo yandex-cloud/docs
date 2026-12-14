@@ -104,7 +104,7 @@ API-шлюз задается декларативно при помощи сп�
 
 Подробнее о подключении собственного домена к API-шлюзу в разделе [Подключить домен](../operations/api-gw-domains.md).
 
-Подробнее о добавлении сертификатов в разделе [Добавить сертификат от Let's Encrypt®](../../certificate-manager/operations/managed/cert-create.md).
+Подробнее о добавлении сертификатов в разделе [Добавить управляемый сертификат](../../certificate-manager/operations/managed/cert-create.md).
 
 ## Авторизация {#authorization}
 

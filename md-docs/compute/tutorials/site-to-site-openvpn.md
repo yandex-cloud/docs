@@ -494,5 +494,5 @@ rtt min/avg/max/mdev = 5.688/5.976/6.229/0.203 ms
 #### Полезные ссылки {#see-also}
 
 * [OpenVPN Project Wiki](https://community.openvpn.net/openvpn/wiki)
-* [Получить содержимое сертификата от Let's Encrypt](../../certificate-manager/operations/managed/cert-get-content.md)
+* [Получить содержимое управляемого сертификата](../../certificate-manager/operations/managed/cert-get-content.md)
 * [Connecting to Access Server](https://openvpn.net/vpn-server-resources/connecting-to-access-server-with-linux/#openvpn-open-source-openvpn-cli-program)

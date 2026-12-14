@@ -1,8 +1,10 @@
-[Документация Yandex Cloud](../../../index.md) > [Yandex Certificate Manager](../../index.md) > [Пошаговые инструкции](../index.md) > Сертификат от Let's Encrypt > Удаление сертификата
+[Документация Yandex Cloud](../../../index.md) > [Yandex Certificate Manager](../../index.md) > [Пошаговые инструкции](../index.md) > Управляемые сертификаты > Удаление сертификата
 
-# Удалить сертификат от Let's Encrypt
+# Удалить управляемый сертификат
 
-Чтобы удалить [сертификат от Let's Encrypt](../../concepts/managed-certificate.md):
+Если для сертификата включена защита от удаления, сначала [выключите ее](cert-modify.md).
+
+Чтобы удалить [управляемый сертификат](../../concepts/managed-certificate.md):
 
 {% list tabs group=instructions %}
 
@@ -21,48 +23,20 @@
   
   Если вы обращаетесь к ресурсу по имени, поиск будет выполнен в каталоге по умолчанию. Если вы обращаетесь к ресурсу по идентификатору, поиск будет выполнен глобально — во всех каталогах с учетом прав доступа.
 
-  1. Посмотрите описание команды:
+  1. Посмотрите описание команды для удаления сертификата:
 
      ```bash
      yc certificate-manager certificate delete --help
      ```
 
-  1. Посмотрите список сертификатов:
-
-     ```bash
-     yc certificate-manager certificate list
-     ```
-
-     Результат:
-
-     ```text
-     +----------------------+----------------------+-------------+-----------+---------+------------+
-     |          ID          |         NAME         |   DOMAINS   | NOT AFTER |  TYPE   |   STATUS   |
-     +----------------------+----------------------+-------------+-----------+---------+------------+
-     | fpq6gvvm6piu******** | myupdatedmanagedcert | example.com |           | MANAGED | VALIDATING |
-     +----------------------+----------------------+-------------+-----------+---------+------------+
-     ```
-
-  1. Выполните команду:
+  1. Удалите сертификат:
 
      ```bash
      yc certificate-manager certificate delete \
-       --id fpq6gvvm6piu********
+       --id <идентификатор_сертификата>
      ```
 
-     Где `--id` — идентификатор сертификата.
-
-     Результат:
-
-     ```text
-     id: fpq6gvvm6piu********
-     folder_id: b1g7gvsi89m3********
-     created_at: "2020-09-15T08:49:11.533Z"
-     ...
-     - example.com
-     status: VALIDATING
-     updated_at: "2020-09-15T09:10:06.981Z"
-     ```
+     Где `--id` — идентификатор сертификата. Вместо него можно указать имя сертификата в параметре `--name`.
 
 - Terraform {#tf}
 
@@ -76,6 +50,8 @@
   
   
   Чтобы управлять инфраструктурой с помощью Terraform от имени сервисного аккаунта или пользовательских аккаунтов: аккаунта на Яндексе, федеративного аккаунта и локального пользователя, [аутентифицируйтесь](../../../terraform/authentication.md) соответствующим способом.
+
+  Пример ниже относится к сертификату Let's Encrypt, созданному с помощью Terraform.
 
   1. Откройте файл конфигурации Terraform и удалите фрагмент с описанием сертификата:
 
@@ -135,6 +111,8 @@
 
 - API {#api}
 
-  Чтобы удалить сертификат, воспользуйтесь методом REST API [delete](../../api-ref/Certificate/delete.md) для ресурса [Certificate](../../api-ref/Certificate/index.md) или вызовом gRPC API [CertificateService/Delete](../../api-ref/grpc/Certificate/delete.md).
+    Воспользуйтесь методом REST API [delete](../../api-ref/Certificate/delete.md) для ресурса [Certificate](../../api-ref/Certificate/index.md) или вызовом gRPC API [CertificateService/Delete](../../api-ref/grpc/Certificate/delete.md).
+
+    Передайте идентификатор сертификата в поле `certificateId` для REST API или `certificate_id` для gRPC API.
 
 {% endlist %}

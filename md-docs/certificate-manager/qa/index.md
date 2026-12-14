@@ -12,7 +12,7 @@
 
 #### Почему проверка прав на домен по CNAME-записи завершается ошибкой? {#checking-cname}
 
-Чтобы DNS-проверка прав на домен по записи `CNAME` прошла успешно, для поддомена `_acme-challenge` проверяемого доменного имени не должно быть других [ресурсных записей](../../dns/concepts/resource-record.md), кроме `CNAME`. Например, для имени `_acme-challenge.example.com.` должна существовать только CNAME-запись и не должно быть TXT-записи.
+Проверка через `CNAME` доступна только для Let's Encrypt. Для проверочного имени, например `_acme-challenge.example.com.`, нельзя добавлять другие [ресурсные записи](../../dns/concepts/resource-record.md), включая `TXT`.
 
 #### Почему сертификат Let's Encrypt не выпускается или не обновляется? {#certificate-issue-or-renewal-failed}
 

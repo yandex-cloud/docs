@@ -205,6 +205,8 @@ URL с конфигурацией предоставляет поставщик�
 * [Создать OIDC-приложение в Yandex Identity Hub](../../operations/applications/oidc-create.md)
 * [Изменить OIDC-приложение в Yandex Identity Hub](../../operations/applications/oidc-update.md)
 * [Деактивировать и удалить OIDC-приложение в Yandex Identity Hub](../../operations/applications/oidc-deactivate-remove.md)
+* [Синхронизация пользователей и групп по протоколу SCIM](scim.md)
+* [Настроить SCIM-подключение](../../operations/applications/scim-create.md)
 * [Чеклист безопасности аутентификации и авторизации](../../../security/domains/iam-checklist.md)
 * [SAML-приложения](saml.md)
 * [Как настроить безопасную OIDC-аутентификацию в Yandex Identity Hub](https://yandex.cloud/ru/blog/secure-oidc-authentication-identity-hub)

@@ -105,6 +105,13 @@
 * [Получить информацию о приложении-ссылке в Yandex Identity Hub](applications/linked-get.md)
 * [Деактивировать и удалить приложение-ссылку в Yandex Identity Hub](applications/linked-deactivate-remove.md)
 
+## Управление SCIM-подключением и синхронизацией {#manage-scim}
+
+* [Настроить SCIM-подключение](applications/scim-create.md)
+* [Настроить синхронизацию SCIM](applications/scim-configure.md)
+* [Активировать, приостановить или деактивировать синхронизацию SCIM](applications/scim-activate-deactivate.md)
+* [Удалить SCIM-подключение](applications/scim-delete.md)
+
 ## Авторизация и аутентификация {#auths}
 
 * [Добавить SSH-ключ](add-ssh.md)

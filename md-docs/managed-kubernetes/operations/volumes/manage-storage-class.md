@@ -3,15 +3,15 @@
 # Управление классами хранилищ
 
 
-_Класс хранилищ_ (`StorageClass`) предоставляет администраторам возможность разделить хранилища, которые они предлагают, на классы с определенными параметрами. Классы отличаются [типом создаваемого диска](../../../compute/concepts/disk.md#disks-types) и правилами тарификации.
+_Класс хранилищ_ (`StorageClass`) предоставляет администраторам возможность разделить хранилища, которые они предлагают, на классы с определенными параметрами. Классы отличаются типом создаваемого [диска](../../../compute/concepts/disk.md#disks-types) или [файлового хранилища](../../../compute/concepts/filesystem.md#types) и правилами тарификации.
 
 {% note alert %}
 
-Стоимость использования хранилища зависит от типа его [диска](../../../compute/concepts/disk.md). Ознакомьтесь с [ценами на диски Yandex Compute Cloud](../../../compute/concepts/disk.md#disks-types) перед созданием хранилища.
+Стоимость использования хранилища зависит от его типа и размера. Перед созданием хранилища ознакомьтесь с [правилами тарификации Yandex Compute Cloud](../../../compute/pricing.md).
 
 {% endnote %}
 
-В Managed Service for Kubernetes доступны следующие классы хранилищ, которые отличаются [типом создаваемого диска](../../../compute/concepts/disk.md#disks-types):
+В Managed Service for Kubernetes доступны следующие классы хранилищ на основе [дисков](../../../compute/concepts/disk.md#disks-types) Yandex Compute Cloud:
 * `yc-network-hdd` (используется по умолчанию) — хранилище на сетевых HDD-дисках (`network-hdd`).
 * `yc-network-ssd` — хранилище на сетевых SSD-дисках (`network-ssd`).
 * `yc-network-ssd-nonreplicated` — хранилище на нереплицируемых SSD-дисках с повышенной производительностью (`network-ssd-nonreplicated`).
@@ -23,11 +23,17 @@ _Класс хранилищ_ (`StorageClass`) предоставляет адм
 
 {% endnote %}
 
-Все хранилища создаются с параметрами:
+Также доступны классы хранилищ на основе [файловых хранилищ](../../../compute/concepts/filesystem.md) Yandex Compute Cloud:
+* `yc-hdd-filesystem` — файловое хранилище на HDD-накопителях (`network-hdd`).
+* `yc-ssd-filesystem` — файловое хранилище на SSD-накопителях (`network-ssd`).
+
+Эти классы используют CSI-драйвер `filesystem-csi-driver.mks.ycloud.io` и допускают [увеличение размера тома](volume-expansion.md) через PVC (`allowVolumeExpansion: true`). Для тома с общим доступом с нескольких узлов явно укажите один из этих классов в `storageClassName`: класс по умолчанию `yc-network-hdd` создает том на основе диска.
+
+Предустановленные классы хранилищ используют параметры:
 * [Volume Binding Mode](https://kubernetes.io/docs/concepts/storage/storage-classes/#volume-binding-mode) — `WaitForFirstConsumer`.
 * [Reclaim Policy](https://kubernetes.io/docs/concepts/storage/storage-classes/#reclaim-policy) — `Delete`.
 
-Данные классы допускают использование объектов `PersistentVolumeClaim` и `PersistentVolume` только в [режиме доступа](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#access-modes) `ReadWriteOnce`.
+Классы хранилищ на основе дисков допускают использование объектов `PersistentVolumeClaim` и `PersistentVolume` только в [режиме доступа](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#access-modes) `ReadWriteOnce`. Классы хранилищ на основе файловых хранилищ также поддерживают режимы доступа `ReadOnlyMany` и `ReadWriteMany` — подробнее в разделе [Режимы доступа к постоянным томам](../../concepts/volume.md#access-modes).
 
 Вы можете [создать свой класс хранилищ](#sc-create), а также [изменить класс хранилищ по умолчанию](#sc-default).
 
@@ -41,6 +47,10 @@ _Класс хранилищ_ (`StorageClass`) предоставляет адм
 
 
 ## Создайте класс хранилищ {#sc-create}
+
+Выберите ресурс, на основе которого будут создаваться тома: [диск](#sc-disk) или [файловое хранилище](#sc-filesystem). Класс необходимо создать до создания PVC, который будет его использовать.
+
+### Класс хранилищ на основе диска {#sc-disk}
 
 1. Сохраните спецификацию для создания класса хранилищ в YAML-файл `my-sc-hdd.yaml`:
 
@@ -87,9 +97,9 @@ _Класс хранилищ_ (`StorageClass`) предоставляет адм
    yc-network-ssd            disk-csi-driver.mks.ycloud.io  16m
    ```
 
-### Формат спецификации для создания класса хранилищ {#sc-spec}
+#### Формат спецификации класса на основе диска {#sc-spec}
 
-Каждый объект `StorageClass` содержит параметры `parameters`, `allowVolumeExpansion` и `reclaimPolicy`, которые используются для динамического выделения объекта `PersistentVolume`.
+Для класса на основе диска используйте поставщик `disk-csi-driver.mks.ycloud.io` и следующую спецификацию.
 
 Структура YAML-файла:
 
@@ -116,6 +126,53 @@ reclaimPolicy: <политика_переиспользования>
 * `reclaimPolicy` — `Retain` или `Delete`.
 * `allowVolumeExpansion` — `true` или `false`.
 
+
+### Класс хранилищ на основе файлового хранилища {#sc-filesystem}
+
+Перед созданием класса выполните [подготовку к работе с файловым томом](filesystem-pv.md#before-you-begin): проверьте доступность драйвера и квоты. Для приложения из примера также подготовьте три узла в одной зоне доступности.
+
+Чтобы задать размер блока или другие параметры файлового хранилища:
+
+1. Сохраните следующую спецификацию в YAML-файл с названием `sc-fs.yaml`:
+
+   ```yaml
+   apiVersion: storage.k8s.io/v1
+   kind: StorageClass
+   metadata:
+     name: yc-big-hdd-filesystem
+   provisioner: filesystem-csi-driver.mks.ycloud.io
+   reclaimPolicy: Delete
+   volumeBindingMode: WaitForFirstConsumer
+   allowVolumeExpansion: true
+   parameters:
+     type: network-hdd
+     blockSize: "16384"
+   ```
+
+   Где:
+
+   * `type` — [тип файлового хранилища](../../../compute/concepts/filesystem.md#types): `network-hdd` или `network-ssd`. Значение по умолчанию — `network-hdd`.
+   * `blockSize` — [размер блока файлового хранилища](../../../compute/concepts/filesystem.md#block-size) в байтах. Необязательный параметр, который передается строкой с целым числом. В примере задан блок размером 16 КиБ. Если у приложения нет требований к размеру блока, не указывайте параметр: Compute Cloud использует значение по умолчанию — `4096` (4 КиБ).
+   * `reclaimPolicy` — политика удаления хранилища: `Delete` удаляет файловое хранилище и его данные после удаления PVC, `Retain` сохраняет хранилище. В примере используется `Delete`.
+   * `allowVolumeExpansion: true` — разрешает [увеличивать размер тома](volume-expansion.md) через PVC.
+
+   Параметр `blockSize` задает размер блока файлового хранилища и не меняет [режим подключения тома](../../concepts/volume.md#volume-mode): файловые хранилища используют `volumeMode: Filesystem`.
+
+   Тип хранилища и размер блока задаются при его создании. Параметр `csi.storage.k8s.io/fstype`, который используется для томов на основе дисков, здесь не требуется: драйвер подключает готовое файловое хранилище через `virtiofs`.
+
+1. Выполните команду:
+
+   ```bash
+   kubectl create -f sc-fs.yaml
+   ```
+
+   Результат:
+
+   ```text
+   storageclass.storage.k8s.io/yc-big-hdd-filesystem created
+   ```
+
+1. [Создайте PVC и приложение с общим томом](filesystem-pv.md#create-pvc). В спецификации PVC укажите `storageClassName: yc-big-hdd-filesystem`. Изменить класс уже созданного PVC нельзя.
 
 ## Измените класс хранилищ по умолчанию {#sc-default}
 

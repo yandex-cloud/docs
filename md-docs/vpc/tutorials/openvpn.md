@@ -332,5 +332,5 @@ OpenVPN Access Server предоставляет два веб-интерфей�
 #### Полезные ссылки {#see-also}
 
 * [OpenVPN Project Wiki](https://community.openvpn.net/openvpn/wiki)
-* [Получить содержимое сертификата от Let's Encrypt](../../certificate-manager/operations/managed/cert-get-content.md)
+* [Получить содержимое управляемого сертификата](../../certificate-manager/operations/managed/cert-get-content.md)
 * [Connecting to Access Server](https://openvpn.net/vpn-server-resources/connecting-to-access-server-with-linux/#openvpn-open-source-openvpn-cli-program)

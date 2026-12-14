@@ -5,18 +5,11 @@
 Чтобы обновить контроллер [Yandex Cloud Gwin](gwin-index.md) до новой версии, выполните следующие шаги:
 
 1. [Сделайте резервную копию ресурсов Gwin](#backup).
-1. [Обновите CRD (Custom Resource Definitions)](#update-crd).
 1. [Обновите контроллер](#update-controller).
-
-{% note warning %}
-
-Сначала обновляйте [CRD](https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/), а затем сам контроллер. Новая версия Gwin может ожидать появления новых полей или изменений в схеме CRD, которых нет в более ранних версиях. Если обновить контроллер раньше CRD, он может перейти в состояние `CrashLoopBackOff` или перестать обрабатывать ресурсы: API-сервер Kubernetes будет отклонять запросы с неизвестными полями.
-
-{% endnote %}
 
 ## Перед началом работы {#before-you-begin}
 
-Узнать актуальную версию Gwin можно в [карточке продукта Yandex Cloud Gwin](https://yandex.cloud/ru/marketplace/products/yc/gwin) в Cloud Marketplace.
+Выберите версию Gwin, до которой хотите обновить контроллер. Актуальная версия Helm-чарта указана в разделе **Состав продукта** в [карточке продукта Yandex Cloud Gwin](https://yandex.cloud/ru/marketplace/products/yc/gwin) в Cloud Marketplace. При обновлении с помощью Helm можно указать другую опубликованную версию чарта.
 
 Чтобы узнать текущую версию Gwin в кластере, выполните команду:
 
@@ -24,7 +17,18 @@
 helm list --all-namespaces
 ```
 
-Сравните текущую версию Gwin с версией в Cloud Marketplace. Если в Cloud Marketplace доступна более новая версия Gwin, выполните следующие шаги для обновления.
+Версия приложения указана в поле `APP VERSION`, версия Helm-чарта — в поле `CHART` после имени `gwin-chart`. Выберите версию новее установленной и выполните следующие шаги для обновления.
+
+{% note warning %}
+
+Автоматическое обновление CRD может потребовать предварительной миграции ресурсов. Например, при обновлении до Gwin `v1.11.0` задание обновления завершится ошибкой, если:
+
+* В кластере установлены CRD Gateway API версии `v1.2.1` или ниже и существуют ресурсы `BackendLBPolicy`.
+* В кластере существуют ресурсы `GRPCRoute` или `ReferenceGrant`, созданные для соответствующих CRD Gateway API версии `v0.6.2` или ниже.
+
+В этих случаях до обновления согласуйте порядок миграции ресурсов с технической поддержкой.
+
+{% endnote %}
 
 ## Сделайте резервную копию ресурсов Gwin {#backup}
 
@@ -64,46 +68,9 @@ kubectl get all,ingress,gateway,httproute,yccertificate \
 
 {% endcut %}
 
-## Обновите CRD {#update-crd}
-
-Команда `helm upgrade` автоматически не обновляет уже существующие CRD из каталога `crds/`. Обновите CRD вручную командой `kubectl apply`.
-
-1. Скачайте и распакуйте Helm-чарт для новой версии Gwin:
-
-   ```bash
-   helm pull oci://cr.yandex/yc-marketplace/yandex-cloud/gwin/charts/gwin-chart \
-     --version <новая_версия_gwin> \
-     --untar
-   ```
-
-   Где `<новая_версия_gwin>` — версия Gwin, до которой вы хотите обновить контроллер. Например, `v1.11.0`.
-
-   {% note info %}
-   
-   Если вы используете версию Helm ниже 3.8.0, добавьте в начало команды строку `export HELM_EXPERIMENTAL_OCI=1 && \`, чтобы включить поддержку [Open Container Initiative](https://opencontainers.org/) (OCI) в клиенте Helm.
-   
-   {% endnote %}
-
-1. Примените CRD из скачанного чарта:
-
-   ```bash
-   kubectl apply --server-side --force-conflicts -f ./gwin-chart/crds
-   ```
-
-   Результат:
-
-   ```text
-   customresourcedefinition.apiextensions.k8s.io/backendtlspolicies.gateway.networking.k8s.io serverside-applied
-   customresourcedefinition.apiextensions.k8s.io/gatewayclasses.gateway.networking.k8s.io serverside-applied
-   customresourcedefinition.apiextensions.k8s.io/gateways.gateway.networking.k8s.io serverside-applied
-   customresourcedefinition.apiextensions.k8s.io/grpcroutes.gateway.networking.k8s.io serverside-applied
-   customresourcedefinition.apiextensions.k8s.io/httproutes.gateway.networking.k8s.io serverside-applied
-   ...
-   customresourcedefinition.apiextensions.k8s.io/yccertificates.gwin.yandex.cloud serverside-applied
-   customresourcedefinition.apiextensions.k8s.io/ycstoragebuckets.gwin.yandex.cloud serverside-applied
-   ```
-
 ## Обновите контроллер {#update-controller}
+
+При обновлении контроллера Helm-чарт автоматически обновляет [CRD (Custom Resource Definitions)](https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/) с помощью задания Kubernetes (Job), которое запускается перед обновлением контроллера. За это отвечает параметр `crdsAutoUpgrade.enabled`, который по умолчанию имеет значение `true`. Если вы отключали автоматическое обновление CRD, включите его перед обновлением контроллера. В команде Helm ниже параметр задан явно.
 
 В зависимости от того, как вы установили Gwin, обновите контроллер с помощью Helm или консоли управления:
 
@@ -111,17 +78,34 @@ kubectl get all,ingress,gateway,httproute,yccertificate \
 
 - Helm {#helm}
 
-  Выполните команду `helm upgrade` и укажите в параметрах те же значения, что и при установке контроллера. Чтобы не указывать их повторно, используйте [параметр --reuse-values](https://helm.sh/docs/helm/helm_upgrade/):
+  Для приведенной ниже команды требуется Helm версии `3.14.0` или выше.
+
+  Проверьте, что выбранная версия чарта доступна в реестре:
 
   ```bash
-  helm upgrade <имя_релиза_gwin> ./gwin-chart \
+  helm show chart oci://cr.yandex/yc-marketplace/yandex-cloud/gwin/charts/gwin-chart \
+    --version <новая_версия_gwin>
+  ```
+
+  Где `<новая_версия_gwin>` — выбранная версия Helm-чарта, например `v1.11.0`. В результате команды поле `version` содержит версию чарта, а `appVersion` — версию приложения.
+
+  Если вы ранее явно задавали имена или теги образов в параметрах `controller.image`, `crdsAutoUpgrade.image` или `nodecheck.image`, эти настройки также сохранятся. Перед обновлением сопоставьте их со значениями выбранного чарта, которые можно получить командой `helm show values oci://cr.yandex/yc-marketplace/yandex-cloud/gwin/charts/gwin-chart --version <новая_версия_gwin>`, и при необходимости переопределите параметры с помощью `--set`.
+
+  Выполните команду `helm upgrade`. [Параметр --reset-then-reuse-values](https://helm.sh/docs/helm/helm_upgrade/) использует значения по умолчанию из нового чарта и применяет поверх них пользовательские настройки установленного релиза:
+
+  ```bash
+  helm upgrade <имя_релиза_gwin> oci://cr.yandex/yc-marketplace/yandex-cloud/gwin/charts/gwin-chart \
+    --version <новая_версия_gwin> \
     --namespace <пространство_имен> \
-    --reuse-values
+    --reset-then-reuse-values \
+    --set crdsAutoUpgrade.enabled=true
   ```
 
   Где:
   * `<имя_релиза_gwin>` — имя, заданное при установке Gwin. Указано в поле `NAME` в выводе `helm list -n <пространство_имен>`.
+  * `<новая_версия_gwin>` — версия Helm-чарта, которую вы проверили командой `helm show chart`.
   * `<пространство_имен>` — пространство имен Kubernetes, в котором установлен контроллер Gwin.
+  * `--set crdsAutoUpgrade.enabled=true` — включает автоматическое обновление CRD, в том числе если оно было отключено в сохраненных параметрах релиза.
 
   Результат:
 
@@ -148,7 +132,7 @@ kubectl get all,ingress,gateway,httproute,yccertificate \
 
 ## Проверьте результат {#check-result}
 
-1. Проверьте версию Gwin. Версия указана в поле `VERSION` в выводе команды:
+1. Проверьте версию Gwin. Версия приложения указана в поле `APP VERSION`, версия Helm-чарта — в поле `CHART` в выводе команды:
 
    ```bash
    helm list --all-namespaces

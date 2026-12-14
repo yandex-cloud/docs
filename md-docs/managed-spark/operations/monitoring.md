@@ -34,14 +34,14 @@
   * В блоке **Cluster Resource Usage**:
 
     * **Total Allocated Nodes** — количество используемых хостов кластера.
-    * **Total Running Containers & Total Running Jobs** — количество запущенных заданий и контейнеров.
+    * **Total Running Containers & Total Running Jobs** — количество запущенных контейнеров и заданий.
 
       * **Spark Containers** — количество запущенных контейнеров.
       * **Spark Jobs** — количество запущенных заданий.
 
     * **Pending Containers** — количество контейнеров, ожидающих запуска.
     * **CPU Resources** — доступность процессорных ядер.
-  
+
       * **Allocated CPU** — количество используемых CPU.
       * **Allocatable CPU** — количество доступных для контейнеров CPU.
       * **Capacity CPU** — общее количество CPU в кластере. Часть CPU может быть зарезервирована под системные нужды.
@@ -72,9 +72,9 @@
 
     * **Driver Pool: Allocated Nodes** — количество хостов драйверов Apache Spark™.
     * **Driver Pool: Running Containers** — количество работающих контейнеров в пуле драйверов.
-    * **Spark Drivers: Running Containers By Nodes** — количество работающих контейнеров по хостам драйверов Apache Spark™.
+    * **Spark Drivers: Running Containers By Nodes** — количество работающих контейнеров на хостах драйверов Apache Spark™.
     * **Spark Drivers: CPU Limits By Nodes** — лимит CPU по хостам драйверов Apache Spark™.
-    * **Spark Drivers: Used CPU By Nodes** — используемые CPU по хостам драйверов Apache Spark™.
+    * **Spark Drivers: Used CPU By Nodes** — используемый CPU по хостам драйверов Apache Spark™.
     * **Driver Pool: Available CPU By Nodes** — доступные CPU по хостам драйверов Apache Spark™.
     * **Spark Drivers: Memory Limits By Nodes** — лимит памяти по хостам драйверов Apache Spark™.
     * **Spark Drivers: Used Memory By Nodes** — используемая память по хостам драйверов Apache Spark™.
@@ -84,7 +84,7 @@
 
     * **Executor Pool: Allocated Nodes** — количество хостов исполнителей Apache Spark™.
     * **Executor Pool: Running Containers** — количество работающих контейнеров в пуле исполнителей Apache Spark™.
-    * **Spark Executors: Running Containers By Node** — количество работающих контейнеров по хостам исполнителей Apache Spark™.
+    * **Spark Executors: Running Containers By Nodes** — количество работающих контейнеров по хостам исполнителей Apache Spark™.
     * **Spark Executors: CPU Limits By Nodes** — лимит CPU по хостам исполнителей Apache Spark™.
     * **Spark Executors: Used CPU By Nodes** — используемые CPU по хостам исполнителей Apache Spark™.
     * **Executor Pool: Available CPU By Nodes** — доступные CPU по хостам исполнителей Apache Spark™.
@@ -98,7 +98,7 @@
     * **Spark Application: Running Stages** — количество выполняемых этапов по заданиям.
     * **Spark Application: Active Tasks** — количество выполняемых задач по заданиям.
     * **Spark CPU Limits By Jobs** — лимит CPU по заданиям.
-    * **Spark Used CPU By Jobs** — используемые CPU по заданиям.
+    * **Spark Used CPU By Jobs** — используемый CPU по заданиям.
     * **Spark Application: Completed Stages** — количество завершенных этапов по заданиям.
     * **Spark Memory Limits By Jobs** — лимит памяти по заданиям.
     * **Spark Used Memory By Jobs** — используемая память по заданиям.

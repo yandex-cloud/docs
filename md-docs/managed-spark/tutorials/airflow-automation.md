@@ -5,12 +5,6 @@
 # Автоматизация работы с таблицами в Yandex Managed Service for Apache Spark™ с помощью Yandex Managed Service for Apache Airflow™
 
 
-{% note warning %}
-
-Руководство тестировалось на кластерах с версией Apache Airflow™ ниже 3.0.
-
-{% endnote %}
-
 С помощью кластера Yandex Managed Service for Apache Airflow™ можно автоматизировать работу с [сервисом Yandex Managed Service for Apache Spark™](../index.md), включая создание кластеров Yandex Managed Service for Apache Spark™, запуск заданий и другие операции. Для этого создайте DAG — [направленный ациклический граф задач](../../managed-airflow/concepts/index.md) (DAG). Используя DAG, кластер Apache Airflow™ автоматически выполнит все необходимые действия по работе с Yandex Managed Service for Apache Spark™.
 
 В этом руководстве показан пример использования DAG, включающего в себя:
@@ -20,6 +14,7 @@
 
 Чтобы реализовать описанный пример:
 
+1. [Перед началом работы](#before-you-begin).
 1. [Подготовьте инфраструктуру](#infra).
 1. [Подготовьте PySpark-задание](#prepare-a-job).
 1. [Подготовьте и запустите DAG-файл](#dag).
@@ -34,12 +29,22 @@
 {% endnote %}
 
 
-## Необходимые платные ресурсы {#paid-resources}
+## Перед началом работы {#before-you-begin}
+
+Зарегистрируйтесь в Yandex Cloud и создайте [платежный аккаунт](../../billing/concepts/billing-account.md):
+1. Перейдите в [консоль управления](https://console.yandex.cloud), затем войдите в Yandex Cloud или зарегистрируйтесь.
+1. На странице **[Yandex Cloud Billing](https://center.yandex.cloud/billing/accounts)** убедитесь, что у вас подключен платежный аккаунт, и он находится в [статусе](../../billing/concepts/billing-account-statuses.md) `ACTIVE` или `TRIAL_ACTIVE`. Если платежного аккаунта нет, [создайте его](../../billing/quickstart/index.md) и [привяжите](../../billing/operations/pin-cloud.md) к нему облако.
+
+Если у вас есть активный платежный аккаунт, вы можете создать или выбрать [каталог](../../resource-manager/concepts/resources-hierarchy.md#folder), в котором будет работать ваша инфраструктура, на [странице облака](https://console.yandex.cloud/cloud).
+
+[Подробнее об облаках и каталогах](../../resource-manager/concepts/resources-hierarchy.md).
+
+### Необходимые платные ресурсы {#paid-resources}
 
 * Кластер Managed Service for Apache Airflow™: вычислительные ресурсы компонентов кластера ([тарифы Managed Service for Apache Airflow™](../../managed-airflow/pricing.md)).
 * Кластер Apache Hive™ Metastore: вычислительные ресурсы компонентов кластера ([тарифы Yandex MetaData Hub](../../metadata-hub/pricing.md#metastore)).
 * Бакеты Object Storage: использование хранилища и выполнение операций с данными ([тарифы Object Storage](../../storage/pricing.md)).
-* Сервис Yandex Cloud Logging: объем записываемых данных и время их хранения ([тарифы Cloud Logging](../../logging/migration-to-monium.md)).
+* Сервис Yandex Monium: объем записываемых логов ([тарифы Monium](../../monium/pricing.md)).
 
 
 ## Подготовьте инфраструктуру {#infra}
@@ -73,8 +78,7 @@
      * [managed-spark.editor](../../iam/roles-reference.md#managed-spark-editor) — чтобы управлять кластером Yandex Managed Service for Apache Spark™ из DAG.
      * [iam.serviceAccounts.user](../../iam/roles-reference.md#iam-serviceAccounts-user) — чтобы указать сервисный аккаунт `spark-agent` при создании кластера Yandex Managed Service for Apache Spark™.
      * [vpc.user](../../iam/roles-reference.md#vpc-user) — чтобы в кластере Apache Airflow™ использовать [подсеть Yandex Virtual Private Cloud](../../vpc/concepts/network.md#subnet).
-     * [logging.editor](../../iam/roles-reference.md#logging-editor) — чтобы работать с лог-группами.
-     * [logging.reader](../../iam/roles-reference.md#logging-reader) — чтобы читать логи.
+     * [monium.logs.reader](../../iam/roles-reference.md#monium-logs-reader) — чтобы получать логи задания из Monium с помощью `get_job_log`.
      * [mdb.viewer](../../iam/roles-reference.md#mdb-viewer) — чтобы получать статусы операций.
      * [managed-metastore.viewer](../../iam/roles-reference.md#managed-metastore-viewer) — чтобы просматривать информацию о кластерах Apache Hive™ Metastore. ||
      || `metastore-agent` для кластера Apache Hive™ Metastore. |
@@ -105,41 +109,45 @@
 
      * Для входящего трафика от клиентов:
 
-        * Диапазон портов — `30000-32767`.
-        * Протокол — `Любой` (`Any`).
-        * Источник — `CIDR`.
-        * CIDR блоки — `0.0.0.0/0`.
+        * **Направление трафика** — `Входящий`.
+        * **Диапазон портов** — `30000-32767`.
+        * **Протокол** — `Любой`.
+        * **Источник** — `Диапазон адресов`.
+        * **IPv4 CIDR** — `0.0.0.0/0`.
 
      * Для входящего трафика от балансировщика:
 
-        * Диапазон портов — `10256`.
-        * Протокол — `Любой` (`Any`).
-        * Источник — `Проверки состояния балансировщика`.
+        * **Направление трафика** — `Входящий`.
+        * **Диапазон портов** — `10256`.
+        * **Протокол** — `Любой`.
+        * **Источник** — `Проверки состояния балансировщика`.
 
   1. Для кластера Apache Airflow™ создайте группу безопасности `airflow-sg` в сети `datalake-network`. Добавьте в группу следующее правило:
 
-     * Для исходящего HTTPS-трафика:
+       * Для исходящего HTTPS-трафика:
 
-        * Диапазон портов — `443`.
-        * Протокол — `TCP`.
-        * Назначение — `CIDR`.
-        * CIDR блоки — `0.0.0.0/0`.
+          * **Направление трафика** — `Исходящий`.
+          * **Диапазон портов** — `443`.
+          * **Протокол** — `TCP`.
+          * **Назначение** — `Диапазон адресов`.
+          * **IPv4 CIDR** — `0.0.0.0/0`.
 
   1. Для кластера Yandex Managed Service for Apache Spark™ создайте группу безопасности `spark-sg` в сети `datalake-network`. Добавьте в группу следующее правило:
 
      * Для исходящего трафика, чтобы разрешить подключение кластера Yandex Managed Service for Apache Spark™ к Apache Hive™ Metastore:
 
-        * Диапазон портов — `9083`.
-        * Протокол — `Любой` (`Any`).
-        * Назначение — `CIDR`.
-        * CIDR блоки — `0.0.0.0/0`.
+        * **Направление трафика** — `Исходящий`.
+        * **Диапазон портов** — `9083`.
+        * **Протокол** — `Любой`.
+        * **Назначение** — `Диапазон адресов`.
+        * **IPv4 CIDR** — `0.0.0.0/0`.
 
   1. [Создайте кластер Apache Hive™ Metastore](../../metadata-hub/operations/metastore/cluster-create.md) с параметрами:
 
      * **Сервисный аккаунт** — `metastore-agent`.
-     * **Версия** — `3.1`.
+     * **Версия** — `Metastore 3.1`.
      * **Сеть** — `datalake-network`.
-     * **Подсеть** — `datalake-network-ru-central1-a`.
+     * **Подсеть в зоне ru-central1-a** — `datalake-network-ru-central1-a`.
      * **Группы безопасности** — `metastore-sg`.
 
      {% note info %}
@@ -167,8 +175,7 @@
      * [managed-spark.editor](../../iam/roles-reference.md#managed-spark-editor) — чтобы управлять кластером Yandex Managed Service for Apache Spark™ из DAG.
      * [iam.serviceAccounts.user](../../iam/roles-reference.md#iam-serviceAccounts-user) — чтобы указать сервисный аккаунт `spark-agent` при создании кластера Yandex Managed Service for Apache Spark™.
      * [vpc.user](../../iam/roles-reference.md#vpc-user) — чтобы в кластере Apache Airflow™ использовать [подсеть Yandex Virtual Private Cloud](../../vpc/concepts/network.md#subnet).
-     * [logging.editor](../../iam/roles-reference.md#logging-editor) — чтобы работать с лог-группами.
-     * [logging.reader](../../iam/roles-reference.md#logging-reader) — чтобы читать логи.
+     * [monium.logs.reader](../../iam/roles-reference.md#monium-logs-reader) — чтобы получать логи задания из Monium с помощью `get_job_log`.
      * [mdb.viewer](../../iam/roles-reference.md#mdb-viewer) — чтобы получать статусы операций.
      * [managed-metastore.viewer](../../iam/roles-reference.md#managed-metastore-viewer) — чтобы просматривать информацию о кластерах Apache Hive™ Metastore.
      * [managed-metastore.integrationProvider](../../iam/roles-reference.md#managed-metastore-integrationProvider) — чтобы кластер Apache Hive™ Metastore мог [взаимодействовать с другими ресурсами](../../metadata-hub/concepts/metastore-impersonation.md).
@@ -428,6 +435,7 @@ DAG будет состоять из нескольких вершин, кото
              service_account_id=SERVICE_ACCOUNT_ID,
              subnet_ids=SUBNET_IDS,
              security_group_ids=SECURITY_GROUP_IDS,
+             logging_enabled=True,
              driver_pool_resource_preset="c2-m8",
              driver_pool_size=1,
              executor_pool_resource_preset="c4-m16",
@@ -451,7 +459,7 @@ DAG будет состоять из нескольких вершин, кото
 
      Где:
 
-     * `YANDEX_CONN_ID` — идентификатор подключения.
+     * `YANDEX_CONN_ID` — идентификатор [подключения](../../managed-airflow/concepts/impersonation.md#yc-airflow-provider-integration) Apache Airflow™ к Yandex Cloud. По умолчанию `yandexcloud_default`. Чтобы узнать идентификатор подключения, перейдите в раздел **Admin** → **Connections** веб-интерфейса Apache Airflow™.
      * `FOLDER_ID` — идентификатор каталога, в котором будет создан кластер Yandex Managed Service for Apache Spark™.
      * `SERVICE_ACCOUNT_ID` — идентификатор сервисного аккаунта, который будет использоваться для создания кластера Yandex Managed Service for Apache Spark™.
      * `SUBNET_IDS` — идентификатор подсети.
@@ -477,7 +485,7 @@ DAG будет состоять из нескольких вершин, кото
 
      Загрузка DAG-файла из бакета может занять несколько минут.
 
-  1. Чтобы запустить DAG, в строке с его именем нажмите кнопку ![image](../../_assets/managed-airflow/trigger-dag.png =18x).
+  1. Чтобы запустить DAG, в строке с его именем нажмите кнопку ![image](../../_assets/managed-airflow/trigger-dag.svg), затем — ![trigger-dag](../../_assets/managed-airflow/trigger-dag.svg) **Trigger**.
 
 * Упрощенная настройка
 
@@ -567,6 +575,7 @@ DAG будет состоять из нескольких вершин, кото
              service_account_id=SERVICE_ACCOUNT_ID,
              subnet_ids=SUBNET_IDS,
              security_group_ids=SECURITY_GROUP_IDS,
+             logging_enabled=True,
              driver_pool_resource_preset="c2-m8",
              driver_pool_size=1,
              executor_pool_resource_preset="c4-m16",
@@ -590,7 +599,7 @@ DAG будет состоять из нескольких вершин, кото
 
      Где:
 
-     * `YANDEX_CONN_ID` — идентификатор подключения.
+     * `YANDEX_CONN_ID` — идентификатор [подключения](../../managed-airflow/concepts/impersonation.md#yc-airflow-provider-integration) Apache Airflow™ к Yandex Cloud. По умолчанию `yandexcloud_default`. Чтобы узнать идентификатор подключения, перейдите в раздел **Admin** → **Connections** веб-интерфейса Apache Airflow™.
      * `FOLDER_ID` — идентификатор каталога, в котором будет создан кластер Yandex Managed Service for Apache Spark™.
      * `SERVICE_ACCOUNT_ID` — идентификатор сервисного аккаунта, который будет использоваться для создания кластера Yandex Managed Service for Apache Spark™.
      * `SUBNET_IDS` — идентификатор подсети.
@@ -616,9 +625,15 @@ DAG будет состоять из нескольких вершин, кото
 
      Загрузка DAG-файла из бакета может занять несколько минут.
 
-  1. Чтобы запустить DAG, в строке с его именем нажмите кнопку ![image](../../_assets/managed-airflow/trigger-dag.png =18x).
+  1. Чтобы запустить DAG, в строке с его именем нажмите кнопку ![image](../../_assets/managed-airflow/trigger-dag.svg).
 
 {% endlist %}
+
+{% note info %}
+
+Параметр `logging_enabled=True` включает доставку логов кластера в Monium. Задача `run_spark_job` получает логи задания из Monium с помощью метода `get_job_log`. Для этого сервисному аккаунту, от имени которого выполняется DAG, нужна роль `monium.logs.reader` на каталог `FOLDER_ID`. Разрешение на чтение заданий входит в назначенную роль `managed-spark.editor`.
+
+{% endnote %}
 
 ## Проверьте результат {#check-out}
 
@@ -637,6 +652,8 @@ DAG будет состоять из нескольких вершин, кото
   1. Убедитесь, что в бакете `<бакет_для_заданий_и_данных>` появилась БД `database_1`. Теперь данные из созданной БД хранятся в бакете Object Storage, а метаинформация о ней — в кластере Apache Hive™ Metastore.
 
 {% endlist %}
+
+Логи задания также можно [просмотреть в Monium](../../monium/logs/logs-explorer.md#logs-search). Выберите проект `folder__<идентификатор_каталога>`, где `<идентификатор_каталога>` — значение `FOLDER_ID`, кластер `default`, сервис `__managed-spark__` и период выполнения задания. Для поиска логов конкретного кластера используйте метку `meta.resource_id`, для задания — `meta.job_id`.
 
 ## Удалите созданные ресурсы {#clear-out}
 

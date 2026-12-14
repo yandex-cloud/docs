@@ -245,7 +245,9 @@ Required. ||
 **Type:** array of objects.
 
 **Items:** **Required fields:** `hooks`. Additional fields are prohibited. ||
-|| [run.complete](#webhooks-on-event-hooks) | CI run completed - emitted when a CI run completes (terminal status).
+|| [run.complete](#webhooks-on-event-hooks) | CI run completed - emitted when a CI run completes (terminal status)
+
+**CI execution_ref:** Default branch.
 
 **Type:** array of objects.
 
@@ -390,7 +392,9 @@ Required. ||
 **Type:** array of objects.
 
 **Items:** **Required fields:** `hooks`. Additional fields are prohibited. ||
-|| [workflow.complete](#webhooks-on-event-hooks) | CI workflow completed - emitted when a single CI workflow completes (terminal status).
+|| [workflow.complete](#webhooks-on-event-hooks) | CI workflow completed - emitted when a single CI workflow completes (terminal status)
+
+**CI execution_ref:** Default branch.
 
 **Type:** array of objects.
 

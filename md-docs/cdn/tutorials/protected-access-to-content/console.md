@@ -447,7 +447,9 @@
 
 ## Добавьте TLS-сертификат в Yandex Certificate Manager {#issue-certificate}
 
-1. Добавьте в сервис Certificate Manager [сертификат](../../../certificate-manager/concepts/managed-certificate.md) от Let's Encrypt® для ваших доменов, которые будут использоваться веб-сервером и CDN-ресурсом.
+В примере используется один TLS-сертификат Let's Encrypt для двух доменных имен — веб-сервера и CDN-ресурса. Если вы выберете [НУЦ Минцифры](../../../certificate-manager/concepts/managed-certificate.md#providers), для каждого имени потребуется отдельный сертификат.
+
+1. Добавьте сертификат для обоих доменных имен в Certificate Manager.
 
     {% list tabs group=instructions %}
 
@@ -455,8 +457,9 @@
 
       1. В [консоли управления](https://console.yandex.cloud) выберите каталог, в котором вы будете создавать ресурсы.
       1. [Перейдите](https://console.yandex.cloud/link/certificate-manager) в сервис **Certificate Manager**.
-      1. Нажмите **Добавить сертификат** и выберите **Сертификат от Let's Encrypt**.
-      1. В открывшемся окне в поле **Имя** укажите `mymanagedcert`.
+      1. Нажмите **Добавить сертификат** и выберите **Управляемый сертификат**.
+      1. Введите имя сертификата `mymanagedcert`.
+      1. В поле **Провайдер** выберите **Let's Encrypt**.
       1. В поле **Домены** укажите имя вашего домена, например `example.com`.
 
           В этом же поле укажите с новой строки имя поддомена, который будет использоваться для CDN-ресурса, например `cdn.example.com`.
@@ -655,7 +658,7 @@
 
     {% note info %}
 
-    Чтобы DNS-проверка прав на домен по записи `CNAME` прошла успешно, для поддомена `_acme-challenge` проверяемого доменного имени не должно быть других [ресурсных записей](../../../dns/concepts/resource-record.md), кроме `CNAME`. Например, для имени `_acme-challenge.example.com.` должна существовать только CNAME-запись и не должно быть TXT-записи.
+    Проверка через `CNAME` доступна только для Let's Encrypt. Для проверочного имени, например `_acme-challenge.example.com.`, нельзя добавлять другие [ресурсные записи](../../../dns/concepts/resource-record.md), включая `TXT`.
 
     {% endnote %}
 

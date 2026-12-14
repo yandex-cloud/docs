@@ -54,6 +54,7 @@ alternate:
 * {{ speechkit-full-name }}: [распознавание]({{ link-docs-ai }}speechkit/release-notes-stt) и [синтез]({{ link-docs-ai }}speechkit/release-notes-tts)
 * [{{ speechsense-full-name }}]({{ link-docs-ai }}speechsense/release-notes/)
 * [{{ vision-full-name }}]({{ link-docs-ai }}vision/release-notes)
+* [{{ alice-ai-pro-full-name.i }}]({{ link-docs-ai }}alice-ai-pro/release-notes)
 
 ## Безопасность {#security}
 
@@ -69,10 +70,8 @@ alternate:
 
 * [{{ src-full-name }}]({{ link-src-docs }}/sourcecraft/release-notes)
 * [{{ ca-full-name }}]({{ link-src-docs }}/code-assistant/release-notes)
-* [{{ cloud-logging-full-name }}](../logging/migration-to-monium.md)
 * [{{ mgl-full-name }}](../managed-gitlab/release-notes.md)
 * [{{ managed-k8s-full-name }}](../managed-kubernetes/release-notes.md)
-* [{{ monium-full-name }}](../monium/release-notes.md)
 * [{{ monium-full-name }}](../monium/release-notes.md)
 
 ## Бессерверные вычисления {#serverless}

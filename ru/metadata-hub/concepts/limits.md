@@ -22,13 +22,6 @@ alternate:
 
 {% include [metastore-quotas](../../_includes/metadata-hub/metastore-quotas.md) %}
 
-## Квоты {{ schema-registry-name }} {#schema-registry-quota}
-
-
-{% include [preview-pp](../../_includes/preview-pp.md) %}
-
-{% include [schema-registry-quotas](../../_includes/metadata-hub/schema-registry-quotas.md) %}
-
 ## Квоты {{ data-catalog-name }} {#data-catalog-quota}
 
 

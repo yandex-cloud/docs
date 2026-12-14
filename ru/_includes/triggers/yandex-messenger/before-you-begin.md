@@ -1,0 +1,1 @@
+* Бот Телемоста и OAuth-токен. Если у вас нет бота, создайте его на странице [Боты](https://admin.yandex.ru/bot-platform) в Яндекс 360 и скопируйте выданный OAuth-токен. Подробнее о том, как создать бота, читайте в [документации Телемоста](https://yandex.ru/support/yandex-360/business/admin/ru/telemost/bot-platform#bot-create).

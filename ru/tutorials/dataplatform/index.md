@@ -64,7 +64,6 @@ alternate:
 * [{#T}](sync-mysql.md)
 * [{#T}](outbound-replication.md)
 * [{#T}](mpg-replication-overview.md)
-* [{#T}](schema-registry-cdc-debezium-kafka.md)
 
 {% endcut %}
 

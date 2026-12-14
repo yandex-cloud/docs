@@ -50,10 +50,11 @@
 ### Искусственный интеллект {#ml-ai}
 
 * [VibeCraft](https://sourcecraft.dev/portal/docs/ru/vibecraft/qa)
-* [Yandex AI Studio](https://aistudio.yandex.ru/docs/ru/ai-studio/qa/index)
+* [Алиса AI Про для бизнеса](https://aistudio.yandex.ru/docs/ru/alice-ai-pro/qa/troubleshooting)
 * [Yandex DataSphere](../datasphere/qa/index.md)
 * [Yandex Search API](https://aistudio.yandex.ru/docs/ru/search-api/reference/error-codes)
 * [Yandex SpeechSense](https://aistudio.yandex.ru/docs/ru/speechsense/qa/)
+* [Yandex AI Studio](https://aistudio.yandex.ru/docs/ru/ai-studio/qa/index)
 
 ### Безопасность {#security}
 
@@ -68,12 +69,10 @@
 
 * [Sourcecraft](https://sourcecraft.dev/portal/docs/ru/sourcecraft/qa/common)
 * [Sourcecraft Code Assistant](https://sourcecraft.dev/portal/docs/ru/code-assistant/qa)
-* [Yandex Cloud Logging](../logging/migration-to-monium.md)
 * [Yandex Container Registry](../container-registry/qa/index.md)
 * [Yandex Managed Service for GitLab](../managed-gitlab/qa/index.md)
 * [Yandex Managed Service for Kubernetes®](../managed-kubernetes/qa/all.md)
 * [Yandex Monium](../monium/qa/all.md)
-* [Yandex Monium](../monium/qa/general.md)
 
 
 ### Бессерверные вычисления {#serverless}

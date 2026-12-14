@@ -6,7 +6,7 @@
     * **{{ ui-key.yc-data-transfer.data-transfer.console.form.common.console.form.common.Serializer.serializer_yandex_schema_registry_debezium.title }}**:
 
       * Выберите схему сообщения (формат данных).
-      * Выберите из списка [пространство имен](../../metadata-hub/operations/list-name-space.md) реестра схем {{ schema-registry-full-name }}.
+      * Выберите из списка пространство имен реестра схем {{ schema-registry-full-name }}.
 
     * **{{ ui-key.yc-data-transfer.data-transfer.console.form.common.console.form.common.Serializer.serializer_on_premise_debezium.title }}**:
 
@@ -21,7 +21,7 @@
 
     * При необходимости задайте [**{{ ui-key.yc-data-transfer.data-transfer.console.form.common.console.form.common.Serializer.Debezium.parameters.title }}**](../../data-transfer/concepts/serializer.md#debezium) в формате `Параметр`-`Значение`.
 
-Если вы хотите использовать JSON-схемы в {{ schema-registry-full-name }}, сохраняя [совместимость схем при добавлении и удалении опциональных полей](../../metadata-hub/concepts/schema-registry-content-model.md#optional-parameters-compatibility-solution), укажите следующие настройки:
+Если вы хотите использовать JSON-схемы в {{ schema-registry-full-name }}, сохраняя совместимость схем при добавлении и удалении опциональных полей, укажите следующие настройки:
 
 **{{ ui-key.yc-data-transfer.data-transfer.console.form.common.console.form.common.Serializer.serializer.title }}** — **{{ ui-key.yc-data-transfer.data-transfer.console.form.common.console.form.common.Serializer.serializer_debezium.title }}** — **{{ ui-key.yc-data-transfer.data-transfer.console.form.common.console.form.common.Serializer.serializer_on_premise_debezium.title }}**
 
@@ -30,7 +30,7 @@
 
       {% note warning %}
 
-      В пространстве имен должна быть [выставлена](../../metadata-hub/operations/update-name-space.md) **Политика проверок совместимости для JSON** — `optional friendly`.
+      В пространстве имен должна быть выставлена **Политика проверок совместимости для JSON** — `optional friendly`.
 
       {% endnote %}
 

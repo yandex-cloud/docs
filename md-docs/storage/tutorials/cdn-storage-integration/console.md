@@ -123,11 +123,11 @@
 
 ## Добавьте сертификат в Certificate Manager {#add-certificate}
 
-Поддерживаются сертификаты из [Yandex Certificate Manager](../../../certificate-manager/index.md). Вы можете [выпустить новый сертификат Let's Encrypt®](../../../certificate-manager/operations/managed/cert-create.md) или [загрузить собственный](../../../certificate-manager/operations/import/cert-create.md).
+Поддерживаются сертификаты из [Yandex Certificate Manager](../../../certificate-manager/index.md). [Запросите сертификат](../../../certificate-manager/operations/managed/cert-create.md) у Let's Encrypt или [НУЦ Минцифры](../../../certificate-manager/concepts/managed-certificate.md#providers). Если у вас уже есть сертификат, [загрузите его в сервис](../../../certificate-manager/operations/import/cert-create.md).
 
 Сертификат должен находиться в том же [каталоге](../../../resource-manager/concepts/resources-hierarchy.md#folder), в котором расположен ваш CDN-ресурс.
 
-В настоящем руководстве рассматривается сценарий, при котором для CDN-ресурса создается новый сертификат от Let's Encrypt®.
+Для доступа к CDN-ресурсу по HTTPS получите TLS-сертификат для его домена. В примере используется сертификат Let's Encrypt. Вы также можете выбрать [НУЦ Минцифры](../../../certificate-manager/concepts/managed-certificate.md#providers) и подтвердить права на домен с помощью `TXT`-записи.
 
 1. Добавьте в сервис Certificate Manager [сертификат](../../../certificate-manager/concepts/managed-certificate.md) от Let's Encrypt® для вашего домена:
 
@@ -137,8 +137,9 @@
 
       1. В [консоли управления](https://console.yandex.cloud) выберите каталог `example-folder`.
       1. [Перейдите](https://console.yandex.cloud/link/certificate-manager) в сервис **Certificate Manager**.
-      1. Нажмите **Добавить сертификат** и выберите **Сертификат от Let's Encrypt**.
-      1. В открывшемся окне в поле **Имя** укажите `mymanagedcert`.
+      1. Нажмите **Добавить сертификат** и выберите **Управляемый сертификат**.
+      1. Введите имя сертификата `mymanagedcert`.
+      1. В поле **Провайдер** выберите **Let's Encrypt**.
       1. В поле **Домены** укажите имя вашего домена, например `example.com`.
       1. Выберите [тип проверки прав на домен](../../../certificate-manager/concepts/challenges.md) `DNS`.
       1. Нажмите **Создать**.
@@ -308,7 +309,7 @@
 
     {% note info %}
 
-    Чтобы DNS-проверка прав на домен по записи `CNAME` прошла успешно, для поддомена `_acme-challenge` проверяемого доменного имени не должно быть других [ресурсных записей](../../../dns/concepts/resource-record.md), кроме `CNAME`. Например, для имени `_acme-challenge.example.com.` должна существовать только CNAME-запись и не должно быть TXT-записи.
+    Проверка через `CNAME` доступна только для Let's Encrypt. Для проверочного имени, например `_acme-challenge.example.com.`, нельзя добавлять другие [ресурсные записи](../../../dns/concepts/resource-record.md), включая `TXT`.
 
     {% endnote %}
 

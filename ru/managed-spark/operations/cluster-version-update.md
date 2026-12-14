@@ -28,7 +28,7 @@ alternate:
     1. В [консоли управления]({{ link-console-main }}) выберите каталог.
     1. [Перейдите]({{ link-console-main }}/link/managed-spark) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-spark }}**.
     1. Выберите кластер и нажмите на панели сверху ![image](../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.mdb.clusters.button_action-edit }}**. Откроется страница редактирования кластера.
-      
+
     Список доступных версий можно посмотреть в поле **{{ ui-key.yacloud.mdb.forms.base_field_version }}**.
 
 {% endlist %}
@@ -47,11 +47,11 @@ alternate:
 * Если в поле **{{ ui-key.yacloud.spark.ClusterForm.DependenciesSection.title_dependencies-type_wJq6n }}** выбрано значение **{{ ui-key.yacloud.spark.ClusterForm.DependenciesSection.title_software-configuration-type-packages_wJq6n }}**, [измените версию в настройках кластера](#update-with-packages).
 
   {% note warning %}
-  
+
   Данный способ устарел и скоро будет недоступен. Рекомендуется использовать окружения для работы с различными версиями {{ SPRK }}.
-  
+
   {% endnote %}
-  
+
 * Если в поле **{{ ui-key.yacloud.spark.ClusterForm.DependenciesSection.title_dependencies-type_wJq6n }}** выбрано значение **{{ ui-key.yacloud.spark.ClusterForm.DependenciesSection.title_software-configuration-type-environment_wJq6n }}**, выберите базовое окружение (версия {{ SPRK }} и Python) или [подключите к кластеру пользовательское окружение с нужной версией](#update-with-environment). Версия {{ SPRK }} фиксирована внутри окружения и отдельно в настройках кластера не задается.
 
 ### Кластер использует пакеты, добавленные вручную {#update-with-packages}
@@ -64,7 +64,7 @@ alternate:
     1. [Перейдите]({{ link-console-main }}/link/managed-spark) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-spark }}**.
     1. Выберите кластер и нажмите на панели сверху ![image](../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.mdb.clusters.button_action-edit }}**.
     1. В блоке **{{ ui-key.yacloud.mdb.forms.section_additional }}** перейдите к полю **{{ ui-key.yacloud.spark.ClusterForm.DependenciesSection.title_dependencies-type_wJq6n }}** → **{{ ui-key.yacloud.spark.ClusterForm.DependenciesSection.title_software-configuration-type-packages_wJq6n }}** выберите версию {{ SPRK }}.
-    1. Нажмите **{{ ui-key.yacloud.mdb.forms.button_edit }}**.
+    1. Нажмите **{{ ui-key.yacloud.common.save }}**.
 
 - CLI {#cli}
 
@@ -87,16 +87,16 @@ alternate:
           --spark-version <версия_Apache_Spark>
         ```
 
-        Имя и идентификатор кластера можно получить со [списком кластеров](cluster-list.md#list-clusters) в каталоге.   
+        Имя и идентификатор кластера можно получить со [списком кластеров](cluster-list.md#list-clusters) в каталоге.
 
 - {{ TF }} {#tf}
 
     1. Откройте актуальный конфигурационный файл {{ SPRK }} с планом инфраструктуры.
 
         Инструкция по созданию файла описана в разделе [Создание кластера](cluster-create.md).
-        
+
     1. Измените в описании кластера значение параметра `spark_version`:
-      
+
         ```hcl
         resource "yandex_spark_cluster" "<имя_кластера>" {
           ...
@@ -144,7 +144,7 @@ alternate:
         Где:
 
         * `cluster_id` — идентификатор кластера.
-            
+
             Идентификатор кластера можно получить со [списком кластеров](cluster-list.md#list-clusters) в каталоге.
 
         * `update_mask` — перечень изменяемых параметров в виде массива строк `paths[]`.
@@ -193,7 +193,7 @@ alternate:
 
 ### Кластер использует окружение {#update-with-environment}
 
-Кластер может использовать базовое или пользовательское окружение. 
+Кластер может использовать базовое или пользовательское окружение.
 
 Базовое окружение содержит только версию {{ SPRK }} и версию Python. Его можно выбрать во время [создания](cluster-create.md) или [изменения кластера](cluster-update.md#change-additional-settings).
 
@@ -212,7 +212,7 @@ alternate:
     1. [Перейдите]({{ link-console-main }}/link/managed-spark) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-spark }}**.
     1. Выберите кластер и нажмите на панели сверху **{{ ui-key.yacloud.mdb.clusters.button_action-edit }}**.
     1. В блоке **{{ ui-key.yacloud.mdb.forms.section_additional }}** в поле **{{ ui-key.yacloud.spark.ClusterForm.DependenciesSection.title_dependencies-type_wJq6n }}** → **{{ ui-key.yacloud.spark.ClusterForm.DependenciesSection.title_software-configuration-type-environment_wJq6n }}** выберите подготовленное окружение.
-    1. Нажмите **{{ ui-key.yacloud.mdb.forms.button_edit }}**.
+    1. Нажмите **{{ ui-key.yacloud.common.save }}**.
 
 - gRPC API {#grpc-api}
 

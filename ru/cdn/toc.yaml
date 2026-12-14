@@ -45,6 +45,8 @@ items:
             href: operations/resources/enable-segmentation.md
           - name: Включить или отключить экранирование источников
             href: operations/resources/enable-shielding.md
+          - name: Оптимизировать изображения
+            href: operations/resources/optimize-images.md
           - name: Настроить перенаправление запросов
             href: operations/resources/setup-http-rewrite.md
           - name: Настроить следование перенаправлениям запросов
@@ -146,6 +148,8 @@ items:
             href: concepts/cors.md
           - name: Сжатие контента
             href: concepts/compression.md
+          - name: Оптимизация изображений
+            href: concepts/image-optimization.md
       - name: Обмен данными между CDN и источниками
         items:
           - name: Обзор

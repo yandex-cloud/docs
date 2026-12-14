@@ -11,6 +11,7 @@ An OauthClient resource.
 - `folder_id` (String). ID of the folder oauth client belongs to.
 - `id` (String). ID of the OAuthClient resource to return.
  To get the oauth client ID, use a [OAuthClientService.List] request.
+- `initiate_login_uri` (*Read-Only*) (String). URI where third-party initiated login requests are sent to the oauth client.
 - `name` (*Read-Only*) (String). Name for the oauth client.
 - `oauth_client_id` (String). ID of the OAuthClient resource to return.
  To get the oauth client ID, use a [OAuthClientService.List] request.

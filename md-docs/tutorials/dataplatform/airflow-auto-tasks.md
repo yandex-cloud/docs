@@ -9,17 +9,11 @@
 {% endnote %}
 
 
-{% note warning %}
-
-Руководство тестировалось на кластерах с версией Apache Airflow™ ниже 3.0.
-
-{% endnote %}
-
 Managed Service for Apache Airflow™ — это популярный инструмент для автоматизации операций с данными. Yandex Query поддерживает интеграцию с Managed Service for Apache Airflow™ с помощью pip-пакета [`apache-airflow-providers-yandex`](https://pypi.org/project/apache-airflow-providers-yandex/).
 
 Чтобы создать инфраструктуру для автоматизации задач Yandex Query c помощью Managed Service for Apache Airflow™, выполните следующие шаги:
 
-1. [Подготовьте облако к работе](#before-you-begin).
+1. [Перед началом работы](#before-you-begin).
 1. [Создайте сервисный аккаунт](#create-service-account).
 1. [Создайте облачную сеть и подсети](#create-network).
 1. [Подготовьте бакет в Yandex Object Storage](#bucket).
@@ -30,7 +24,7 @@ Managed Service for Apache Airflow™ — это популярный инстр
 
 Если созданные ресурсы вам больше не нужны, [удалите их](#clear-out).
 
-## Подготовьте облако к работе {#before-you-begin}
+## Перед началом работы {#before-you-begin}
 
 Зарегистрируйтесь в Yandex Cloud и создайте [платежный аккаунт](../../billing/concepts/billing-account.md):
 1. Перейдите в [консоль управления](https://console.yandex.cloud), затем войдите в Yandex Cloud или зарегистрируйтесь.
@@ -245,7 +239,7 @@ Managed Service for Apache Airflow™ — это популярный инстр
   1. Нажмите кнопку **Создать шлюз** и в открывшемся окне:
       1. В поле **Имя** укажите имя `yq-nat`.
       1. В поле **Тип** выберите `NAT-шлюз`.
-      1. Нажмите кнопку **Сохранить**.
+      1. Нажмите кнопку **Создать**.
 
 - Yandex Cloud CLI {#cli}
 
@@ -437,7 +431,7 @@ Managed Service for Apache Airflow™ — это популярный инстр
 
     from airflow.models.dag import DAG
     from airflow.providers.yandex.operators.yq import YQExecuteQueryOperator
-    from airflow.operators.python_operator import PythonOperator
+    from airflow.operators.python import PythonOperator
 
     with DAG(
         dag_id="yq_hello_world_operator",
@@ -454,7 +448,7 @@ Managed Service for Apache Airflow™ — это популярный инстр
             print(ti.xcom_pull(task_ids="yq_operator"))
 
         output_operator = PythonOperator(
-            task_id="output_operator", provide_context=True, python_callable=print_context
+            task_id="output_operator", python_callable=print_context
         )
 
         yq_operator >> output_operator
@@ -465,7 +459,7 @@ Managed Service for Apache Airflow™ — это популярный инстр
 
     {% endcut %}
 
-1. Загрузите DAG в кластер Managed Service for Apache Airflow™. Для этого создайте в бакете `airflow-bucket` папку `files/dags` и загрузите в нее файл `yq_dag.py`.
+1. Загрузите DAG в кластер Managed Service for Apache Airflow™. Для этого создайте в бакете `airflow-bucket` папку `dags` и загрузите в нее файл `yq_dag.py`.
 1. [Откройте веб-интерфейс Apache Airflow™](../../managed-airflow/operations/af-interfaces.md#web-gui).
 1. Убедитесь, что в разделе **DAGs** появился новый DAG `yq_hello_world_operator`.
 
@@ -475,15 +469,29 @@ Managed Service for Apache Airflow™ — это популярный инстр
 
     {% endnote %}
 
-1. Чтобы запустить DAG, в строке с его именем сначала нажмите кнопку ![image](../../_assets/managed-airflow/trigger-dag.png =18x), затем — **Trigger DAG**.
+1. Чтобы запустить DAG, в строке с его именем сначала нажмите кнопку ![trigger-dag](../../_assets/managed-airflow/trigger-dag.svg), затем — ![trigger-dag](../../_assets/managed-airflow/trigger-dag.svg) **Trigger**.
 
 ## Проверьте результат {#check-out}
 
-1. В разделе **DAGs** откройте граф `yq_hello_world_operator`.
-1. Перейдите в раздел **Grid**.
-1. Выберите задание **yq_operator**.
-1. Перейдите в раздел **XCom**.
-1. Убедитесь, что в строке `return_value` есть элемент `'rows': [['Hello, world!']]`. Это значит, что запрос выполнен успешно.
+{% list tabs group=instructions %}
+
+- Версия Apache Airflow™ ниже 3.0 {#version-2}
+
+  1. В разделе **DAGs** откройте граф `yq_hello_world_operator`.
+  1. Перейдите в раздел **Grid**.
+  1. Выберите задание **yq_operator**.
+  1. Перейдите в раздел **XCom**.
+  1. Убедитесь, что в строке `return_value` есть элемент `'rows': [['Hello, world!']]`. Это значит, что запрос выполнен успешно.
+
+- Версия Apache Airflow™ 3.0 и выше {#version-3}
+
+  1. В разделе **DAGs** откройте граф `yq_hello_world_operator`.
+  1. В центральной панели во вкладке **Overview** под графиком **Last Dag Run** нажмите на дату и время конкретного запуска.
+  1. Слева, под названием DAG, нажмите на имя нужной задачи `yq_operator`.
+  1. Откройте вкладку **XCom**.
+  1. Убедитесь, что в строке `return_value` есть элемент `'rows': [['Hello, world!']]`. Это значит, что запрос выполнен успешно.
+
+{% endlist %}
 
 ## Удалите созданные ресурсы {#clear-out}
 

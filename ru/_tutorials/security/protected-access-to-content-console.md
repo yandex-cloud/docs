@@ -409,7 +409,9 @@
 
 ## Добавьте TLS-сертификат в {{ certificate-manager-full-name }} {#issue-certificate}
 
-1. Добавьте в сервис {{ certificate-manager-name }} [сертификат](../../certificate-manager/concepts/managed-certificate.md) от Let's Encrypt® для ваших доменов, которые будут использоваться веб-сервером и CDN-ресурсом.
+В примере используется один TLS-сертификат Let's Encrypt для двух доменных имен — веб-сервера и CDN-ресурса. Если вы выберете [НУЦ Минцифры](../../certificate-manager/concepts/managed-certificate.md#providers), для каждого имени потребуется отдельный сертификат.
+
+1. Добавьте сертификат для обоих доменных имен в {{ certificate-manager-name }}.
 
     {% list tabs group=instructions %}
 
@@ -417,8 +419,9 @@
 
       1. В [консоли управления]({{ link-console-main }}) выберите каталог, в котором вы будете создавать ресурсы.
       1. [Перейдите]({{ link-console-main }}/link/certificate-manager) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_certificate-manager }}**.
-      1. Нажмите **{{ ui-key.yacloud.certificate-manager.button_empty-action }}** и выберите **{{ ui-key.yacloud.certificate-manager.action_request }}**.
-      1. В открывшемся окне в поле **{{ ui-key.yacloud.certificate-manager.metadata.field_name }}** укажите `mymanagedcert`.
+      1. Нажмите **{{ ui-key.yacloud.certificate-manager.button_empty-action }}** и выберите **Управляемый сертификат**.
+      1. Введите имя сертификата `mymanagedcert`.
+      1. В поле **Провайдер** выберите **Let's Encrypt**.
       1. В поле **{{ ui-key.yacloud.certificate-manager.request.field_domains }}** укажите имя вашего домена, например `example.com`.
 
           В этом же поле укажите с новой строки имя поддомена, который будет использоваться для CDN-ресурса, например `cdn.example.com`.

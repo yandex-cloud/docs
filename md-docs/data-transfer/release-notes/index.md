@@ -192,7 +192,7 @@ index: 1
 
 ### Январь {#jan26}
 
- В настройках источников данных [Apache Kafka®](../operations/endpoint/source/kafka.md) и [Data Streams](../operations/endpoint/source/data-streams.md) теперь можно указывать параметры подключения к [Schema Registry](../../metadata-hub/concepts/schema-registry.md).
+ В настройках источников данных [Apache Kafka®](../operations/endpoint/source/kafka.md) и [Data Streams](../operations/endpoint/source/data-streams.md) теперь можно указывать параметры подключения к Schema Registry.
 
 {% cut "2025 год" %}{#2025}
 

@@ -857,6 +857,7 @@
 #### Полезные ссылки {#see-also}
 
 * [Изменить OIDC-приложение в Yandex Identity Hub](oidc-update.md)
+* [Настроить SCIM-подключение](scim-create.md)
 * [Деактивировать и удалить OIDC-приложение в Yandex Identity Hub](oidc-deactivate-remove.md)
 * [Добавить пользователя](../add-account.md)
 * [OIDC-приложения](../../concepts/applications/oidc.md)

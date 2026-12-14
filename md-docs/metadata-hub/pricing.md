@@ -42,7 +42,7 @@ blocks:
 :::
 
 
-Использование Connection Manager, Schema Registry и Data Catalog не тарифицируется. За потребление других ресурсов Yandex Cloud, которые вы используете в процессе работы с этими сервисами (например, сервисов управляемых баз данных или [Yandex Lockbox](../lockbox/pricing.md)), взимается плата в соответствии с их [тарифами](https://yandex.cloud/ru/prices#calculator).
+Использование Connection Manager и Data Catalog не тарифицируется. За потребление других ресурсов Yandex Cloud, которые вы используете в процессе работы с этими сервисами (например, сервисов управляемых баз данных или [Yandex Lockbox](../lockbox/pricing.md)), взимается плата в соответствии с их [тарифами](https://yandex.cloud/ru/prices#calculator).
 
 
 Все цены в рублях и тенге указаны с НДС, все цены в долларах — без НДС.

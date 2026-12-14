@@ -15,7 +15,7 @@ alternate:
 
 {% include [trigger-before-you-begin](../../../_includes/api-gateway/trigger-before-you-begin.md) %}
 
-{% include [yandex-forms-trigger-create](../../../_includes/triggers/yandex-forms/before-you-begin.md) %}
+{% include [yandex-forms-trigger-before-you-begin](../../../_includes/triggers/yandex-forms/before-you-begin.md) %}
 
 ## Создать триггер {#trigger-create}
 
@@ -57,8 +57,6 @@ alternate:
 
     {% include [api-gw-cli](../../../_includes/triggers/api-gw-cli.md) %}
 
-    {% include [filter-transformer](../../../_includes/triggers/filter-transformer.md) %}
-
     Результат:
 
     ```text
@@ -70,7 +68,6 @@ alternate:
       yandex_forms:
         survey_id: gt4an5cap44d********
         cloud_organization_id: jk6sn9hap39x********
-        oauth_token: ********
     action:
       - gateway_websocket_broadcast:
           gateway_id: d5d8222hluom*******
@@ -79,7 +76,7 @@ alternate:
         filter:
           jq: (.data // {}) | length > 0
         transformer:
-          jq: {answer_id: .id, form_id: .survey.id, answers: (.data | map_values(.value))}
+          jq: '{answer_id: .id, form_id: .survey.id, answers: (.data | map_values(.value))}'
     status: ACTIVE
     ```
 
@@ -127,8 +124,6 @@ alternate:
         {% include [yandex-forms-trigger-tf-source-params](../../../_includes/triggers/yandex-forms/tf-source.md) %}
 
         {% include [api-gw-tf](../../../_includes/triggers/api-gw-tf.md) %}
-
-        {% include [filter-transformer](../../../_includes/triggers/filter-transformer.md) %}
     
         Подробнее о параметрах ресурса `yandex_serverless_triggers` в [документации провайдера]({{ tf-provider-resources-link }}/serverless_triggers).
 

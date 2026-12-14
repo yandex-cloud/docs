@@ -426,6 +426,7 @@ alternate:
 #### Полезные ссылки {#see-also}
 
 * [{#T}](./saml-create.md)
+* [{#T}](./scim-create.md)
 * [{#T}](./saml-deactivate-remove.md)
 * [{#T}](../add-account.md)
 * [{#T}](../../concepts/applications/saml.md)

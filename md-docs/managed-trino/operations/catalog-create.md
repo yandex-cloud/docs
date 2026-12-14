@@ -1146,7 +1146,7 @@ ALTER ROLE <имя_пользователя_Greenplum®> CREATEEXTTABLE (type='w
         
         1. В [консоли управления](https://console.yandex.cloud) выберите каталог.
         1. [Перейдите](https://console.yandex.cloud/link/metadata-hub) в сервис **Yandex MetaData Hub**.
-        1. Перейдите на вкладку **Connection manager**.
+        1. На вкладке **Управляйте метаданными** выберите **Connection manager**.
 
     * **База данных** — имя БД в кластере Greenplum®.
     * **Дополнительные настройки** — в формате `ключ:значение`. Список доступных настроек представлен в разделе [Коннектор Greenplum®](../concepts/greenplum-connector.md#settings).
@@ -1173,7 +1173,7 @@ ALTER ROLE <имя_пользователя_Greenplum®> CREATEEXTTABLE (type='w
         
         1. В [консоли управления](https://console.yandex.cloud) выберите каталог.
         1. [Перейдите](https://console.yandex.cloud/link/metadata-hub) в сервис **Yandex MetaData Hub**.
-        1. Перейдите на вкладку **Connection manager**.
+        1. На вкладке **Управляйте метаданными** выберите **Connection manager**.
 
     * `--connection-manager-database` — имя БД в кластере Greenplum®.
     * `--connection-manager-connection-properties` — список настроек клиента Greenplum® в формате `ключ=значение`.
@@ -1249,7 +1249,7 @@ ALTER ROLE <имя_пользователя_Greenplum®> CREATEEXTTABLE (type='w
             
             1. В [консоли управления](https://console.yandex.cloud) выберите каталог.
             1. [Перейдите](https://console.yandex.cloud/link/metadata-hub) в сервис **Yandex MetaData Hub**.
-            1. Перейдите на вкладку **Connection manager**.
+            1. На вкладке **Управляйте метаданными** выберите **Connection manager**.
 
         * `database` — имя БД в кластере Greenplum®.
         * `connection_properties` — список настроек клиента Greenplum® в формате `"ключ" = "значение"`.
@@ -1336,7 +1336,7 @@ ALTER ROLE <имя_пользователя_Greenplum®> CREATEEXTTABLE (type='w
             
             1. В [консоли управления](https://console.yandex.cloud) выберите каталог.
             1. [Перейдите](https://console.yandex.cloud/link/metadata-hub) в сервис **Yandex MetaData Hub**.
-            1. Перейдите на вкладку **Connection manager**.
+            1. На вкладке **Управляйте метаданными** выберите **Connection manager**.
 
         * `database` — имя БД в кластере Greenplum®.
         * `connectionProperties` — список настроек клиента Greenplum® в формате `"ключ": "значение"`.
@@ -1429,7 +1429,7 @@ ALTER ROLE <имя_пользователя_Greenplum®> CREATEEXTTABLE (type='w
             
             1. В [консоли управления](https://console.yandex.cloud) выберите каталог.
             1. [Перейдите](https://console.yandex.cloud/link/metadata-hub) в сервис **Yandex MetaData Hub**.
-            1. Перейдите на вкладку **Connection manager**.
+            1. На вкладке **Управляйте метаданными** выберите **Connection manager**.
 
         * `database` — имя БД в кластере Greenplum®.
         * `connection_properties` — список настроек клиента Greenplum® в формате `"ключ": "значение"`.

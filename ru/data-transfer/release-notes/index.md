@@ -200,7 +200,7 @@ index: 1
 
 ### Январь {#jan26}
 
- В настройках источников данных [{{ KF }}](../operations/endpoint/source/kafka.md) и [{{ yds-name }}](../operations/endpoint/source/data-streams.md) теперь можно указывать параметры подключения к [{{ schema-registry-name }}](../../metadata-hub/concepts/schema-registry.md).
+ В настройках источников данных [{{ KF }}](../operations/endpoint/source/kafka.md) и [{{ yds-name }}](../operations/endpoint/source/data-streams.md) теперь можно указывать параметры подключения к {{ schema-registry-name }}.
 
 {% cut "2025 год" %}{#2025}
 

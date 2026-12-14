@@ -5,12 +5,6 @@
 # Запуск простого PySpark-задания в Yandex Managed Service for Apache Spark™ с помощью Yandex Managed Service for Apache Airflow™
 
 
-{% note warning %}
-
-Руководство тестировалось на кластерах с версией Apache Airflow™ ниже 3.0.
-
-{% endnote %}
-
 С помощью кластера Yandex Managed Service for Apache Airflow™ можно автоматизировать работу с [сервисом Yandex Managed Service for Apache Spark™](../../managed-spark/index.md), включая создание кластеров Yandex Managed Service for Apache Spark™, запуск заданий и другие операции. Для этого создайте DAG — [направленный ациклический граф задач](../concepts/index.md) (DAG). Используя DAG, кластер Apache Airflow™ автоматически выполнит все необходимые действия по работе с Yandex Managed Service for Apache Spark™.
 
 Такой подход позволяет:
@@ -25,6 +19,7 @@
 
 Чтобы реализовать описанный пример:
 
+1. [Перед началом работы](#before-you-begin).
 1. [Подготовьте инфраструктуру](#infra).
 1. [Подготовьте PySpark-задание](#prepare-a-job).
 1. [Подготовьте и запустите DAG-файл](#dag).
@@ -39,11 +34,21 @@
 {% endnote %}
 
 
-## Необходимые платные ресурсы {#paid-resources}
+## Перед началом работы {#before-you-begin}
+
+Зарегистрируйтесь в Yandex Cloud и создайте [платежный аккаунт](../../billing/concepts/billing-account.md):
+1. Перейдите в [консоль управления](https://console.yandex.cloud), затем войдите в Yandex Cloud или зарегистрируйтесь.
+1. На странице **[Yandex Cloud Billing](https://center.yandex.cloud/billing/accounts)** убедитесь, что у вас подключен платежный аккаунт, и он находится в [статусе](../../billing/concepts/billing-account-statuses.md) `ACTIVE` или `TRIAL_ACTIVE`. Если платежного аккаунта нет, [создайте его](../../billing/quickstart/index.md) и [привяжите](../../billing/operations/pin-cloud.md) к нему облако.
+
+Если у вас есть активный платежный аккаунт, вы можете создать или выбрать [каталог](../../resource-manager/concepts/resources-hierarchy.md#folder), в котором будет работать ваша инфраструктура, на [странице облака](https://console.yandex.cloud/cloud).
+
+[Подробнее об облаках и каталогах](../../resource-manager/concepts/resources-hierarchy.md).
+
+### Необходимые платные ресурсы {#paid-resources}
 
 * Кластер Managed Service for Apache Airflow™: вычислительные ресурсы компонентов кластера ([тарифы Managed Service for Apache Airflow™](../pricing.md)).
 * Бакет Object Storage: использование хранилища и выполнение операций с данными ([тарифы Object Storage](../../storage/pricing.md)).
-* Сервис Yandex Cloud Logging: объем записываемых данных и время их хранения ([тарифы Cloud Logging](../../logging/migration-to-monium.md)).
+* Сервис Yandex Monium: объем записываемых логов ([тарифы Monium](../../monium/pricing.md)).
 * Кластер Yandex Managed Service for Apache Spark™: вычислительные ресурсы компонентов кластера ([тарифы Yandex Managed Service for Apache Spark™](../../managed-spark/pricing.md)).
 
 
@@ -65,8 +70,7 @@
    * [managed-spark.editor](../../iam/roles-reference.md#managed-spark-editor) — чтобы управлять кластером Yandex Managed Service for Apache Spark™ из DAG.
    * [iam.serviceAccounts.user](../../iam/roles-reference.md#iam-serviceAccounts-user) — чтобы выбрать сервисный аккаунт `integration-agent` при создании кластера Yandex Managed Service for Apache Spark™.
    * [vpc.user](../../iam/roles-reference.md#vpc-user) — чтобы использовать в кластере Apache Airflow™ [подсеть Yandex Virtual Private Cloud](../../vpc/concepts/network.md#subnet).
-   * [logging.editor](../../iam/roles-reference.md#logging-editor) — чтобы работать с лог-группами.
-   * [logging.reader](../../iam/roles-reference.md#logging-reader) — чтобы читать логи.
+   * [monium.logs.reader](../../iam/roles-reference.md#monium-logs-reader) — чтобы получать логи задания из Monium с помощью `get_job_log`.
    * [mdb.viewer](../../iam/roles-reference.md#mdb-viewer) — чтобы получать статусы операций.
 
 1. [Создайте бакет](../../storage/operations/buckets/create.md).
@@ -202,6 +206,7 @@ DAG будет состоять из нескольких вершин, кото
            service_account_id=SERVICE_ACCOUNT_ID,
            subnet_ids=SUBNET_IDS,
            security_group_ids=SECURITY_GROUP_IDS,
+           logging_enabled=True,
            driver_pool_resource_preset="c2-m8",
            driver_pool_size=1,
            executor_pool_resource_preset="c4-m16",
@@ -235,20 +240,41 @@ DAG будет состоять из нескольких вершин, кото
 
    {% endcut %}
 
+   {% note info %}
+
+   Параметр `logging_enabled=True` включает доставку логов кластера в Monium. Задача `run_spark_job` получает логи задания из Monium с помощью метода `get_job_log`. Для этого сервисному аккаунту, от имени которого выполняется DAG, нужна роль `monium.logs.reader` на каталог `FOLDER_ID`. Разрешение на чтение заданий входит в назначенную роль `managed-spark.editor`.
+
+   {% endnote %}
+
 1. Загрузите DAG в кластер Apache Airflow™: создайте в бакете папку `dags` и загрузите в нее файл `dag.py`.
 1. Откройте [веб-интерфейс Apache Airflow™](../operations/af-interfaces.md#web-gui).
 1. Убедитесь, что в разделе **DAGs** появился новый DAG `example_spark`.
 
    Загрузка DAG-файла из бакета может занять несколько минут.
 
-1. Запустите DAG, для этого в строке с его именем нажмите кнопку ![image](../../_assets/managed-airflow/trigger-dag.png =18x).
+1. Запустите DAG, для этого в строке с его именем нажмите кнопку ![image](../../_assets/managed-airflow/trigger-dag.svg), затем — ![trigger-dag](../../_assets/managed-airflow/trigger-dag.svg) **Trigger**.
 
 ## Проверьте результат {#check-out}
 
 1. В [веб-интерфейсе Apache Airflow™](../operations/af-interfaces.md#web-gui) нажмите на название DAG `example_spark` и отслеживайте выполнение задач.
 1. Дождитесь, когда все три задачи в DAG перейдут в статус **Success**.
-1. Перейдите на вкладку `Graph`.
-1. В открывшемся графе нажмите на задачу `run_spark_job` и перейдите на вкладку `Logs`.
+1. Откройте логи задачи `run_spark_job`:
+
+   {% list tabs group=instructions %}
+
+   - Версия Apache Airflow™ ниже 3.0 {#version-2}
+
+     1. Перейдите на вкладку `Graph`.
+     1. В открывшемся графе нажмите на задачу `run_spark_job` и перейдите на вкладку `Logs`.
+
+   - Версия Apache Airflow™ 3.0 и выше {#version-3}
+
+     1. Перейдите на вкладку **Tasks**.
+     1. Нажмите на задачу `run_spark_job` и выберите нужный запуск задачи.
+     1. Перейдите на вкладку **Logs**.
+
+   {% endlist %}
+
 1. Проверьте, что [PySpark-задание](#prepare-a-job) выполнило корректный вывод в лог. Для этого найдите в логе строки:
 
    ```
@@ -272,6 +298,8 @@ DAG будет состоять из нескольких вершин, кото
 В [консоли управления](https://console.yandex.cloud) вы можете следить за созданием кластера Yandex Managed Service for Apache Spark™, выполнением задания PySpark и удалением кластера.
 
 {% endnote %}
+
+Логи задания также можно [просмотреть в Monium](../../monium/logs/logs-explorer.md#logs-search). Выберите проект `folder__<идентификатор_каталога>`, где `<идентификатор_каталога>` — значение `FOLDER_ID`, кластер `default`, сервис `__managed-spark__` и период выполнения задания. Для поиска логов конкретного кластера используйте метку `meta.resource_id`, для задания — `meta.job_id`.
 
 ## Удалите созданные ресурсы {#clear-out}
 

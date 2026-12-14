@@ -240,6 +240,14 @@ The maximum string length in characters is 100. ||
           "enabled": "bool",
           "code": "int64",
           "content": "string"
+        },
+        "image_resizer": {
+          "enabled": "google.protobuf.BoolValue",
+          "secrets": {
+            "values": [
+              "string"
+            ]
+          }
         }
       },
       "secondary_hostnames": [
@@ -457,6 +465,9 @@ Configuration for referrer-based access control. ||
 || static_response | **[StaticResponseOption](#yandex.cloud.cdn.v1.ResourceOptions.StaticResponseOption)**
 
 Configuration for serving a static HTTP response instead of fetching from origin. ||
+|| image_resizer | **[ImageResizerOption](#yandex.cloud.cdn.v1.ResourceOptions.ImageResizerOption)**
+
+Image processing settings for the resource. Enabling image processing requires origin shielding. ||
 |#
 
 ## BoolOption {#yandex.cloud.cdn.v1.ResourceOptions.BoolOption}
@@ -828,6 +839,27 @@ HTTP status code. ||
 A string containing the response content.
 For 3xx - Location header
 For other codes - body ||
+|#
+
+## ImageResizerOption {#yandex.cloud.cdn.v1.ResourceOptions.ImageResizerOption}
+
+#|
+||Field | Description ||
+|| enabled | **[google.protobuf.BoolValue](https://developers.google.com/protocol-buffers/docs/reference/csharp/class/google/protobuf/well-known-types/bool-value)**
+
+Enables image processing. Setting this to false keeps the signing keys. ||
+|| secrets | **[ImageResizerSecrets](#yandex.cloud.cdn.v1.ImageResizerSecrets)**
+
+Replaces the signing keys. Omit to keep them or supply an empty list to clear them. ||
+|#
+
+## ImageResizerSecrets {#yandex.cloud.cdn.v1.ImageResizerSecrets}
+
+#|
+||Field | Description ||
+|| values[] | **string**
+
+Up to four signing keys of at most 256 bytes each. ||
 |#
 
 ## SSLCertificate {#yandex.cloud.cdn.v1.SSLCertificate}

@@ -7438,40 +7438,43 @@
 
 Подробнее в [Управление доступом в Resource Manager](../resource-manager/security/index.md).
 
+## Yandex Search API {#search-api-roles}
 
-## Yandex Schema Registry {#schema-registry-roles}
+#### search-api.executor {#search-api-executor}
 
-#### schema-registry.auditor {#schema-registry-auditor}
+Роль `search-api.executor` использовалась для работы с устаревшим Yandex Search API v1 и позволяет выполнять поисковые запросы с помощью актуальной версии Yandex Search API.
 
-Роль `schema-registry.auditor` позволяет просматривать информацию о [пространствах имен](../metadata-hub/concepts/schema-registry.md#namespace).
+Роль `search-api.executor` устарела и больше не используется.
 
-#### schema-registry.viewer {#schema-registry-viewer}
+#### search-api.webSearch.user {#search-api-webSearch-user}
 
-Роль `schema-registry.viewer` позволяет просматривать информацию о [схемах](../metadata-hub/concepts/schema-registry.md#schema) и [пространствах имен](../metadata-hub/concepts/schema-registry.md#namespace), а также сравнивать версии схем.
+Роль `search-api.webSearch.user` позволяет выполнять [поисковые запросы](https://aistudio.yandex.ru/docs/ru/search-api/quickstart/) с помощью Yandex Search API, а также просматривать информацию об [облаке](../resource-manager/concepts/resources-hierarchy.md#cloud), [каталоге](../resource-manager/concepts/resources-hierarchy.md#folder) и [квотах](https://aistudio.yandex.ru/docs/ru/search-api/concepts/limits#search-api-quotas) Yandex Search API.
 
-Включает разрешения, предоставляемые ролью `schema-registry.auditor`.
+#### search-api.auditor {#search-api-auditor}
 
-#### schema-registry.editor {#schema-registry-editor}
+Роль `search-api.auditor` использовалась для работы с устаревшим Yandex Search API v1.
 
-Роль `schema-registry.editor` позволяет управлять схемами и пространствами имен.
+Роль `search-api.auditor` устарела и больше не используется.
 
-Пользователи с этой ролью могут:
-* просматривать информацию о [схемах](../metadata-hub/concepts/schema-registry.md#schema), создавать, изменять и удалять схемы, а также сравнивать версии схем;
-* просматривать информацию о [пространствах имен](../metadata-hub/concepts/schema-registry.md#namespace), а также создавать, изменять и удалять их.
+#### search-api.viewer {#search-api-viewer}
 
-Включает разрешения, предоставляемые ролью `schema-registry.viewer`.
+Роль `search-api.viewer` использовалась для работы с устаревшим Yandex Search API v1.
 
-#### schema-registry.admin {#schema-registry-admin}
+Роль `search-api.viewer` устарела и больше не используется.
 
-Роль `schema-registry.admin` позволяет управлять сервисом Schema Registry, а также схемами и пространствами имен.
+#### search-api.editor {#search-api-editor}
 
-Пользователи с этой ролью могут:
-* просматривать информацию о [схемах](../metadata-hub/concepts/schema-registry.md#schema), создавать, изменять и удалять схемы, а также сравнивать версии схем;
-* просматривать информацию о [пространствах имен](../metadata-hub/concepts/schema-registry.md#namespace), а также создавать, изменять и удалять их.
+Роль `search-api.editor` использовалась для работы с устаревшим Yandex Search API v1 и позволяет выполнять поисковые запросы с помощью актуальной версии Yandex Search API.
 
-Включает разрешения, предоставляемые ролью `schema-registry.editor`.
+Роль `search-api.editor` устарела и больше не используется.
 
-Подробнее в [Сервисные роли для управления схемами данных с помощью Schema Registry](../metadata-hub/security/schema-registry-roles.md).
+#### search-api.admin {#search-api-admin}
+
+Роль `search-api.admin` использовалась для работы с устаревшим Yandex Search API v1 и позволяет выполнять поисковые запросы с помощью актуальной версии Yandex Search API.
+
+Роль `search-api.admin` устарела и больше не используется.
+
+Подробнее в [Управление доступом в Yandex Search API](https://aistudio.yandex.ru/docs/ru/search-api/security/index).
 
 
 ## Yandex Security Deck {#security-deck-roles}

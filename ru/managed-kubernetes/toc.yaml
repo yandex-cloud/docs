@@ -117,6 +117,8 @@ items:
         items:
           - name: Динамическая подготовка тома
             href: operations/volumes/dynamic-create-pv.md
+          - name: Совместный доступ к тому на основе файлового хранилища
+            href: operations/volumes/filesystem-pv.md
           - name: Статическая подготовка тома
             href: operations/volumes/static-create-pv.md
           - name: Управление классами хранилищ

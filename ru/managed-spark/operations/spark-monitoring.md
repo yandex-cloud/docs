@@ -46,7 +46,8 @@ alternate:
 1. В [консоли управления]({{ link-console-main }}) выберите каталог.
 1. [Перейдите]({{ link-console-main }}/link/managed-spark) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-spark }}**.
 1. Нажмите на имя нужного кластера.
-1. В блоке **{{ ui-key.yacloud.mdb.cluster.overview.section_additional }}** выберите **Spark History Server** и перейдите по ссылке. Откроется окно интерфейса **Spark History Server**.
+1. В блоке **{{ ui-key.yacloud.mdb.cluster.overview.section_additional }}** выберите **Spark History Server** и перейдите по ссылке. Откроется список приложений.
+1. Найдите нужное приложение и перейдите по ссылке в столбце **App ID**.
 1. В верхнем меню перейдите в раздел **Stages**.
 
    В интерфейсе представлена таблица **Completed Stages** со списком всех стадий задания. Для каждой стадии указаны:
@@ -71,7 +72,8 @@ alternate:
 1. В [консоли управления]({{ link-console-main }}) выберите каталог.
 1. [Перейдите]({{ link-console-main }}/link/managed-spark) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-spark }}**.
 1. Нажмите на имя нужного кластера.
-1. В блоке **{{ ui-key.yacloud.mdb.cluster.overview.section_additional }}** выберите **Spark History Server** и перейдите по ссылке. Откроется окно интерфейса **Spark History Server**.
+1. В блоке **{{ ui-key.yacloud.mdb.cluster.overview.section_additional }}** выберите **Spark History Server** и перейдите по ссылке. Откроется список приложений.
+1. Найдите нужное приложение и перейдите по ссылке в столбце **App ID**.
 1. В верхнем меню перейдите в раздел **Executors**.
 
    В интерфейсе представлены две таблицы:
@@ -98,7 +100,8 @@ alternate:
 1. В [консоли управления]({{ link-console-main }}) выберите каталог.
 1. [Перейдите]({{ link-console-main }}/link/managed-spark) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-spark }}**.
 1. Нажмите на имя нужного кластера.
-1. В блоке **{{ ui-key.yacloud.mdb.cluster.overview.section_additional }}** выберите **Spark History Server** и перейдите по ссылке. Откроется окно интерфейса **Spark History Server**.
+1. В блоке **{{ ui-key.yacloud.mdb.cluster.overview.section_additional }}** выберите **Spark History Server** и перейдите по ссылке. Откроется список приложений.
+1. Найдите нужное приложение и перейдите по ссылке в столбце **App ID**.
 1. В верхнем меню перейдите в раздел **Storage**.
 
 В интерфейсе представлен список кешируемых таблиц ([RDDs](https://spark.apache.org/docs/latest/rdd-programming-guide.html#resilient-distributed-datasets-rdds)). Для каждой таблицы приведена информация об используемой оперативной памяти и занимаемом дисковом пространстве, а также прогресс кеширования.
@@ -110,7 +113,8 @@ alternate:
 1. В [консоли управления]({{ link-console-main }}) выберите каталог.
 1. [Перейдите]({{ link-console-main }}/link/managed-spark) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-spark }}**.
 1. Нажмите на имя нужного кластера.
-1. В блоке **{{ ui-key.yacloud.mdb.cluster.overview.section_additional }}** выберите **Spark History Server** и перейдите по ссылке. Откроется окно интерфейса **Spark History Server**.
+1. В блоке **{{ ui-key.yacloud.mdb.cluster.overview.section_additional }}** выберите **Spark History Server** и перейдите по ссылке. Откроется список приложений.
+1. Найдите нужное приложение и перейдите по ссылке в столбце **App ID**.
 1. В верхнем меню перейдите в раздел **SQL/DataFrame**.
 
 В таблице представлен список выполненных SQL-запросов с информацией о времени запуска и продолжительности их выполнения.

@@ -50,6 +50,7 @@
 * Yandex SpeechKit: [распознавание](https://aistudio.yandex.ru/docs/ru/speechkit/release-notes-stt) и [синтез](https://aistudio.yandex.ru/docs/ru/speechkit/release-notes-tts)
 * [Yandex SpeechSense](https://aistudio.yandex.ru/docs/ru/speechsense/release-notes/)
 * [Yandex Vision OCR](https://aistudio.yandex.ru/docs/ru/vision/release-notes)
+* [Алиса AI Про для бизнеса](https://aistudio.yandex.ru/docs/ru/alice-ai-pro/release-notes)
 
 ## Безопасность {#security}
 
@@ -65,10 +66,8 @@
 
 * [Sourcecraft](https://sourcecraft.dev/portal/docs/ru/sourcecraft/release-notes)
 * [Sourcecraft Code Assistant](https://sourcecraft.dev/portal/docs/ru/code-assistant/release-notes)
-* [Yandex Cloud Logging](../logging/migration-to-monium.md)
 * [Yandex Managed Service for GitLab](../managed-gitlab/release-notes.md)
 * [Yandex Managed Service for Kubernetes](../managed-kubernetes/release-notes.md)
-* [Yandex Monium](../monium/release-notes.md)
 * [Yandex Monium](../monium/release-notes.md)
 
 ## Бессерверные вычисления {#serverless}

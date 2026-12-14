@@ -45,8 +45,8 @@
 1. [Создайте бакет {{ objstorage-name }}](../../storage/operations/buckets/create.md) с произвольными настройками.
 1. {% include [aiflow-sa-bucket-acl](../../_includes/managed-airflow/aiflow-sa-bucket-acl.md) %}
 1. [Создайте кластер {{ maf-name }}](../../managed-airflow/operations/cluster-create.md#create-cluster) с параметрами:
-   * **Сервисный аккаунт** — `airflow-sa`;
-   * **Имя бакета** — имя созданного бакета;
+   * **{{ ui-key.yacloud.mdb.forms.base_field_service-account }}** — `airflow-sa`;
+   * **{{ ui-key.yacloud.airflow.field_connector-bucket-name }}** — имя созданного бакета;
    * **{{ ui-key.yacloud.airflow.field_lockbox }}** — убедитесь, что эта опция включена.
 
    В блоке **{{ ui-key.yacloud.airflow.section_airflow-configuration }}** задайте дополнительные свойства {{ AF }} для настройки SMTP-сервера:
@@ -74,7 +74,7 @@
 
    {% endcut %}
 
-   Подробнее о параметрах для настройки SMTP-сервера читайте в [документации {{ AF }}](https://airflow.apache.org/docs/apache-airflow/2.2.4/configurations-ref.html#smtp).
+   Подробнее о параметрах для настройки SMTP-сервера читайте в [документации {{ AF }}](https://airflow.apache.org/docs/apache-airflow/stable/configurations-ref.html#smtp).
 
 1. [Настройте NAT-шлюз](../../vpc/operations/create-nat-gateway.md) для подсетей кластера {{ maf-name }}.
 
@@ -100,25 +100,27 @@
 1. Создайте локально файл с именем `test_smtp_notification.py` и скопируйте в него скрипт:
 
    ```python
-   from airflow.decorators import dag, task
+   from datetime import datetime
+
+   from airflow import DAG
+   from airflow.operators.python import PythonOperator
 
    default_args = {
-    "email": ["<адрес_почты_получателя>"],
-    "email_on_failure": True,
-    "email_on_retry": True
+       "email": ["<адрес_почты_получателя>"],
+       "email_on_failure": True,
+       "email_on_retry": True
    }
 
+   def failing_task():
+       raise RuntimeError("some test error")
 
-   @dag(schedule=None, default_args=default_args)
-   def test_smtp_notification():
-       @task
-       def failing_task():
-           raise RuntimeError("some test error")
-
-       failing_task()
-
-
-   test_smtp_notification()
+   with DAG(
+       dag_id="test_smtp_notification",
+       schedule=None,
+       start_date=datetime(2025, 1, 1),
+       default_args=default_args
+   ) as dag:
+       PythonOperator(task_id="failing_task", python_callable=failing_task)
    ```
 
 1. Загрузите DAG-файл `test_smtp_notification.py` в созданный ранее бакет. В результате одноименный граф появится в веб-интерфейсе {{ AF }} автоматически.
@@ -128,7 +130,7 @@
 
    Загрузка DAG-файла из бакета может занять несколько минут.
 
-1. Чтобы запустить граф, в строке с его именем нажмите кнопку ![image](../../_assets/managed-airflow/trigger-dag.png =18x).
+1. Чтобы запустить граф, в строке с его именем нажмите кнопку ![image](../../_assets/managed-airflow/trigger-dag.svg).
 1. Дождитесь, когда задача завершится ошибкой. При этом на указанный адрес электронной почты отправится уведомление.
 
     {% note warning %}
@@ -139,21 +141,27 @@
 
 ## Проверьте результат {#check-result}
 
-Чтобы проверить результат в веб-интерфейсе {{ AF }} версии `2.11`:
+Чтобы проверить результат в веб-интерфейсе {{ AF }}:
 
-1. В разделе **DAGs** откройте граф `test_smtp_notification`.
-1. Выберите задачу `failing_task`.
-1. На диаграмме **Task Instance Duration** выберите нужный запуск задачи.
-1. Перейдите на вкладку **Logs**.
-1. Убедитесь, что в логах присутствует строка `Sent an alert email to ['<адрес_почты_получателя>']`.
+{% list tabs group=instructions %}
 
-Чтобы проверить результат в веб-интерфейсе {{ AF }} версии `3.1`:
+- Версия {{ AF }} ниже 3.0 {#version-2}
 
-1. В разделе **DAGs** откройте граф `test_smtp_notification`.
-1. Перейдите на вкладку **Tasks** и выберите задачу `failing_task`.
-1. Перейдите на вкладку **Task Instances** и выберите нужный запуск задачи.
-1. Перейдите на вкладку **Logs**.
-1. Убедитесь, что в логах присутствует строка `Sent an alert email to ['<адрес_почты_получателя>']`.
+  1. В разделе **DAGs** откройте граф `test_smtp_notification`.
+  1. Выберите задачу `failing_task`.
+  1. На диаграмме **Task Instance Duration** выберите нужный запуск задачи.
+  1. Перейдите на вкладку **Logs**.
+  1. Убедитесь, что в логах присутствует строка `Sent an alert email to ['<адрес_почты_получателя>']`.
+
+- Версия {{ AF }} 3.0 и выше {#version-3}
+
+  1. В разделе **Dags** откройте граф `test_smtp_notification`.
+  1. Перейдите в раздел **Tasks** и выберите задачу `failing_task`.
+  1. Перейдите в раздел **Task Instances** и выберите нужный запуск задачи.
+  1. Перейдите в раздел **Logs**.
+  1. Убедитесь, что в логах присутствует строка `Sent an alert email to ['<адрес_почты_получателя>']`.
+
+{% endlist %}
 
 ## Удалите созданные ресурсы {#clear-out}
 

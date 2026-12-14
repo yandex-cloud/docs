@@ -8,7 +8,7 @@ alternate:
 
 # yandex_sws_security_profile_waf_profile_attachment (Resource)
 
-Tracks a WAF rule attachment in a Smart Web Security profile and removes the rule before the WAF profile is deleted. The WAF rule itself must be configured in `yandex_sws_security_profile`.
+Deprecated, do not use.
 
 ## Example usage
 

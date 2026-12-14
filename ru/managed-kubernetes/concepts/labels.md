@@ -62,7 +62,7 @@ _Метка_ — это пара «ключ — значение», котору
 
 ### Автоматические метки ресурсов {#cloud-labels-infra}
 
-{{ managed-k8s-name }} добавляет облачные метки, которые связывают инфраструктурные ресурсы с объектами {{ k8s }}. Для группы узлов создаются группа ВМ и входящие в нее виртуальные машины. При динамическом выделении постоянного тома (`PersistentVolume`) драйвером {{ managed-k8s-name }} создается диск {{ compute-name }}, а для ресурса `Service` типа `LoadBalancer` — сетевой балансировщик {{ network-load-balancer-name }}.
+{{ managed-k8s-name }} добавляет облачные метки, которые связывают инфраструктурные ресурсы с объектами {{ k8s }}. Для группы узлов создаются группа ВМ и входящие в нее виртуальные машины. При динамическом выделении постоянного тома (`PersistentVolume`) драйвером {{ managed-k8s-name }} создается диск или файловое хранилище {{ compute-name }} в зависимости от класса хранилищ, а для ресурса `Service` типа `LoadBalancer` — сетевой балансировщик {{ network-load-balancer-name }}.
 
 #|
 || **Ресурс** | **Автоматические метки** ||
@@ -76,7 +76,14 @@ _Метка_ — это пара «ключ — значение», котору
 
 * `managed-kubernetes-cluster-id` — идентификатор кластера.
 * `managed-kubernetes-volume-name` — имя `PersistentVolume`.
+* `managed-kubernetes-pvc-name` — имя `PersistentVolumeClaim`.
+* `managed-kubernetes-pvc-namespace` — пространство имен `PersistentVolumeClaim`.
 
+||
+|| Файловое хранилище, созданное для `PersistentVolume` |
+
+* `managed-kubernetes-cluster-id` — идентификатор кластера.
+* `managed-kubernetes-volume-name` — имя `PersistentVolume`.
 
 ||
 || Сетевой балансировщик {{ network-load-balancer-name }}, созданный для `Service` |

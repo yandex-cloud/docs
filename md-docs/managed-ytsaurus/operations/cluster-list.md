@@ -196,7 +196,6 @@
 
     1. В [консоли управления](https://console.yandex.cloud) откройте каталог, в котором находится кластер.
     1. [Перейдите](https://console.yandex.cloud/link/managed-ytsaurus) в сервис **Managed Service for YTsaurus**.
-    1. На панели слева выберите ![image](../../_assets/console-icons/cubes-3.svg) **Кластеры**.
     1. Выберите нужный кластер.
     1. Перейдите на вкладку **Операции**.
 

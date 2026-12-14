@@ -1084,6 +1084,7 @@
 #### Полезные ссылки {#see-also}
 
 * [Создать SAML-приложение в Yandex Identity Hub](saml-create.md)
+* [Настроить SCIM-подключение](scim-create.md)
 * [Деактивировать и удалить SAML-приложение в Yandex Identity Hub](saml-deactivate-remove.md)
 * [Добавить пользователя](../add-account.md)
 * [SAML-приложения](../../concepts/applications/saml.md)

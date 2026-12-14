@@ -46,7 +46,6 @@ alternate:
 | Azure Media Services | [{{ video-full-name }}](../../video/) |
 | Azure Machine Learning, Azure Databricks, ONNX Runtime | [{{ ml-platform-full-name }}](../../datasphere/) |
 | Azure Monitor | [{{ monium-full-name }}](../../monium/) |
-| Azure Monitor Logs | [{{ cloud-logging-full-name }}](../../logging/migration-to-monium.md) |
 | Azure Monitor (Activity Log) | [{{ at-full-name }}](../../audit-trails/) |
 | Azure Monitor (частично) | [{{ monium-full-name }}](../../monium/) |
 | Azure Notification Hubs | [{{ cns-full-name }}](../../notifications/) |

@@ -1471,10 +1471,6 @@ items:
           - name: Миграция кластера {{ PG }}
             href: dataplatform/managed-postgresql.md
           - name: >-
-              Создание реестра схем для поставки данных в формате Debezium CDC
-              из {{ KF }}
-            href: dataplatform/schema-registry-cdc-debezium-kafka.md
-          - name: >-
               Выполнение аналитических запросов в {{ mpg-name }} с обработкой в
               {{ mch-name }}
             href: dataplatform/mpg-pg-clickhouse-extension.md

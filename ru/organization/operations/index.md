@@ -112,6 +112,13 @@ alternate:
 * [{#T}](./applications/linked-get.md)
 * [{#T}](./applications/linked-deactivate-remove.md)
 
+## Управление SCIM-подключением и синхронизацией {#manage-scim}
+
+* [{#T}](./applications/scim-create.md)
+* [{#T}](./applications/scim-configure.md)
+* [{#T}](./applications/scim-activate-deactivate.md)
+* [{#T}](./applications/scim-delete.md)
+
 ## Авторизация и аутентификация {#auths}
 
 * [{#T}](./add-ssh.md)

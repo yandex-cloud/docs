@@ -102,14 +102,12 @@ blocks:
       - type: basic-card
         title: Schema Registry
         text: >-
-          Централизованное хранилище для управления и проверки схем данных.
-          Сервис находится на стадии Preview.
+          Сервис прекратил свою работу. Для запроса данных о реестрах схем
+          обратитесь в техническую поддержку.
         urlTitle: Реестр схем данных
-        url: ./concepts/schema-registry
+        url: ./concepts/schema-registry-sunset
         size: s
-        gravityIcon:
-          name: LayoutCells
-          color: text-color
+        icon: _assets/icons/layout-cells.svg
       - type: basic-card
         title: Data Catalog
         text: >-

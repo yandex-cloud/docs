@@ -6,7 +6,7 @@
 
 ![cdn-migration-tutorial](../../_assets/cdn/cdn-migration-tutorial.svg)
 
-Для бесшовного перехода вы создадите в {{ cdn-full-name }} новый [CDN-ресурс](../../cdn/concepts/resource.md), использующий тот же [источник](../../cdn/concepts/origins.md), который использует сторонний CDN-ресурс. Для нового CDN-ресурса вы создадите новый поддомен, а для домена второго уровня и всех его поддоменов третьего уровня выпустите новый [TLS-сертификат](../../certificate-manager/concepts/managed-certificate.md) в {{ certificate-manager-full-name }}.
+Для бесшовного перехода вы создадите в {{ cdn-full-name }} новый [CDN-ресурс](../../cdn/concepts/resource.md), использующий тот же [источник](../../cdn/concepts/origins.md), который использует сторонний CDN-ресурс. Для нового CDN-ресурса вы создадите новый поддомен, а для домена второго уровня и всех его поддоменов третьего уровня выпустите один [TLS-сертификат](../../certificate-manager/concepts/managed-certificate.md) в {{ certificate-manager-full-name }}.
 
 Убедившись в работоспособности нового CDN-ресурса, на вашем динамическом сайте вы перенастроите ссылки на статический контент, перенаправив их на новый CDN-ресурс. Затем вы удалите сторонний CDN-ресурс, добавив использовавшееся им доменное имя как дополнительное в CDN-ресурс {{ cdn-full-name }}.
 
@@ -37,7 +37,7 @@
 
 ## Добавьте TLS-сертификат в {{ certificate-manager-full-name }} {#issue-certificate}
 
-Чтобы обеспечить шифрование данных при обращении к новому CDN-ресурсу, добавьте в сервис {{ certificate-manager-full-name }} новый [TLS-сертификат](../../certificate-manager/concepts/managed-certificate.md) от Let's Encrypt® для домена вашего сайта и всех его поддоменов (wildcard-сертификат):
+Для доступа к CDN-ресурсу по HTTPS в примере используется сертификат Let's Encrypt для двух имен: `example.com` и `*.example.com`. Первое имя соответствует домену сайта, а маска охватывает его поддомены, в том числе `cdn.example.com` и `cdn-new.example.com`. [НУЦ Минцифры](../../certificate-manager/concepts/managed-certificate.md#providers) выпускает сертификаты только для одного доменного имени без маски.
 
 1. Создайте новый TLS-сертификат:
 
@@ -47,9 +47,10 @@
 
       1. В [консоли управления]({{ link-console-main }}) выберите [каталог](../../resource-manager/concepts/resources-hierarchy.md#folder), в который будет добавлен сертификат.
       1. [Перейдите]({{ link-console-main }}/link/certificate-manager) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_certificate-manager }}**.
-      1. Нажмите кнопку **{{ ui-key.yacloud.certificate-manager.button_empty-action }}** и выберите **{{ ui-key.yacloud.certificate-manager.action_request }}**.
-      1. В открывшемся окне в поле **{{ ui-key.yacloud.certificate-manager.metadata.field_name }}** введите имя сертификата. Например: `my-cdn-certificate`.
-      1. В поле **{{ ui-key.yacloud.certificate-manager.request.field_domains }}** задайте маску для вашего домена и его поддоменов. Например: `*.example.com`, где `example.com` — доменное имя вашего сайта.
+      1. Нажмите **{{ ui-key.yacloud.certificate-manager.button_empty-action }}** и выберите **Управляемый сертификат**.
+      1. Введите имя сертификата `my-cdn-certificate`.
+      1. В поле **Провайдер** выберите **Let's Encrypt**.
+      1. В поле **{{ ui-key.yacloud.certificate-manager.request.field_domains }}** введите доменное имя сайта и маску для его поддоменов, каждое значение с новой строки. Например, на первой строке укажите `example.com`, на второй — `*.example.com`.
       1. В поле **{{ ui-key.yacloud.certificate-manager.request.field_challenge-type }}** выберите `{{ ui-key.yacloud.certificate-manager.request.challenge-type_label_dns }}`.
       1. Нажмите кнопку **{{ ui-key.yacloud.certificate-manager.request.button_request }}**.
 
@@ -65,17 +66,20 @@
           yc certificate-manager certificate request --help
           ```
 
-      1. Запросите новый wildcard-сертификат:
+      1. Запросите сертификат для домена сайта и его поддоменов:
 
           ```bash
           yc certificate-manager certificate request \
             --name my-cdn-certificate \
-            --domains "*.<доменное_имя_вашего_сайта>"
+            --domains "<доменное_имя_вашего_сайта>,*.<доменное_имя_вашего_сайта>" \
+            --challenge dns
           ```
 
           Где:
-          * `--name` — имя сертификата. Например: `my-cdn-certificate`.
-          * `--domains` — маска для вашего домена и его поддоменов. Например: `*.example.com`, где `example.com` — доменное имя вашего сайта. Для wildcard-сертификата проверка прав будет выполнена через DNS.
+
+          * `--name` — имя сертификата. Необязательный параметр.
+          * `--domains` — список доменных имен через запятую, например `"example.com,*.example.com"`. Обязательный параметр.
+          * `--challenge` — тип проверки прав на домены. Необязательный параметр. Для сертификата с маской используйте `dns`.
 
           Результат:
 
@@ -86,6 +90,7 @@
           name: my-cdn-certificate
           type: MANAGED
           domains:
+            - example.com
             - '*.example.com'
           status: VALIDATING
           updated_at: "2025-02-09T20:41:05.916923798Z"
@@ -96,7 +101,7 @@
           Подробнее о команде `yc certificate-manager certificate request` читайте в [справочнике CLI](../../cli/cli-ref/certificate-manager/cli-ref/certificate/request.md).
 
     {% endlist %}
-1. Пройдите процедуру подтверждения прав на домен:
+1. Получите данные для проверки прав на оба доменных имени:
 
     {% list tabs group=instructions %}
 
@@ -115,27 +120,22 @@
 
       {% include [default-catalogue](../../_includes/default-catalogue.md) %}
 
-      1. Получите значения CNAME-записи, необходимые для прохождения процедуры проверки прав на домен. Для этого выполните команду, указав сохраненный ранее идентификатор сертификата:
+      1. Получите данные CNAME-записей для обоих имен. Для этого выполните команду, указав сохраненный ранее идентификатор сертификата:
 
           ```bash
           yc certificate-manager certificate get <идентификатор_сертификата> \
             --full \
             --format=json | \
-            jq -r ".challenges[].dns_challenge"
+            jq '.challenges[].dns_challenge | select(.type == "CNAME")'
           ```
 
-          Результат:
+          Пример записи в выводе:
 
           ```json
           {
             "name": "_acme-challenge.example.com.",
             "type": "CNAME",
             "value": "fpqba7lpgmp7********.cm.yandexcloud.net."
-          }
-          {
-            "name": "_acme-challenge.example.com.",
-            "type": "TXT",
-            "value": "oRnpmIJau5SWFDYqKwwUJMn-61HHdulvqk7********"
           }
           ```
 
@@ -144,7 +144,7 @@
           Подробнее о команде `yc certificate-manager certificate get` читайте в [справочнике CLI](../../cli/cli-ref/certificate-manager/cli-ref/certificate/get.md).
 
     {% endlist %}
-1. Используя сохраненные на предыдущем шаге значения, создайте в публичной доменной зоне доменного имени вашего сайта CNAME-запись для подтверждения ваших прав на домен:
+1. Создайте проверочную CNAME-запись в публичной DNS-зоне сайта. Для `example.com` и `*.example.com` проверочное имя совпадает — `_acme-challenge.example.com.`. Если сервис показывает для обоих имен одну и ту же CNAME-запись, добавьте ее один раз.
 
     Если домен вашего сайта делегирован {{ dns-full-name }}, для создания CNAME-записи воспользуйтесь [инструкцией](../../dns/operations/resource-record-create.md). В остальных случаях воспользуйтесь документацией вашего DNS-провайдера или обратитесь в его службу технической поддержки.
 
@@ -154,7 +154,7 @@
 
     {% endnote %}
 
-Дождитесь успешного прохождения проверки прав на домен, в результате которого созданный wildcard-сертификат будет выпущен и перейдет в статус `Issued`.
+Дождитесь, пока сервис подтвердит права на оба имени и сертификат перейдет в статус `Issued`.
 
 Проверить статус сертификата можно на странице сертификата в [консоли управления]({{ link-console-main }}) либо с помощью команды CLI `yc certificate-manager certificate get <идентификатор_сертификата>`.
 

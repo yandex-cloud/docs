@@ -50,7 +50,7 @@ blocks:
 :::
 
 
-Использование {{ connection-manager-name }}, {{ schema-registry-name }} и {{ data-catalog-name }} не тарифицируется. За потребление других ресурсов {{ yandex-cloud }}, которые вы используете в процессе работы с этими сервисами (например, сервисов управляемых баз данных или [{{ lockbox-name }}](../lockbox/pricing.md)), взимается плата в соответствии с их [тарифами]({{ link-cloud-calculator }}).
+Использование {{ connection-manager-name }} и {{ data-catalog-name }} не тарифицируется. За потребление других ресурсов {{ yandex-cloud }}, которые вы используете в процессе работы с этими сервисами (например, сервисов управляемых баз данных или [{{ lockbox-name }}](../lockbox/pricing.md)), взимается плата в соответствии с их [тарифами]({{ link-cloud-calculator }}).
 
 
 {% include [vat](../_includes/vat.md) %}

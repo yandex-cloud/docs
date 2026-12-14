@@ -81,9 +81,9 @@ alternate:
 
 ### Подготовьте хранилища для RWX-томов {#rwx}
 
+Если тома в исходном кластере используют режим доступа `ReadWriteMany` (RWX), используйте в {{ yandex-cloud }} тома на основе файловых хранилищ.
 
-Если тома в исходном кластере используют режим доступа `ReadWriteMany` (RWX), вы можете:
-
+Также можно использовать дополнительные варианты:
 
 * Развернуть NFS-сервер на [виртуальной машине](../../../compute/operations/vm-create/create-linux-vm.md).
 * Использовать [{{ objstorage-name }} через CSI-драйвер](../../operations/volumes/s3-csi-integration.md). Перед выбором {{ objstorage-name }} проверьте, что [ограничения файловой системы](https://github.com/yandex-cloud/k8s-csi-s3#mounter) подходят приложению.

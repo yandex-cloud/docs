@@ -19,6 +19,7 @@
 * [Включение сжатия файлов](resources/enable-compression.md)
 * [Включение сегментации файлов](resources/enable-segmentation.md)
 * [Включить или отключить экранирование источников](resources/enable-shielding.md)
+* [Оптимизировать изображения в Yandex Cloud CDN](resources/optimize-images.md)
 * [Настройка перенаправления запросов](resources/setup-http-rewrite.md)
 * [Настройка следования перенаправлениям запросов](resources/setup-follow-redirects.md)
 * [Настройка скрытия заголовков от источника](resources/hiding-headers.md)

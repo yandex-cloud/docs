@@ -182,6 +182,16 @@
 
  - [Деактивировать и удалить приложение](operations/applications/linked-deactivate-remove.md)
 
+#### Синхронизация по протоколу SCIM
+
+ - [Настроить подключение](operations/applications/scim-create.md)
+
+ - [Настроить синхронизацию](operations/applications/scim-configure.md)
+
+ - [Активировать, приостановить и деактивировать синхронизацию](operations/applications/scim-activate-deactivate.md)
+
+ - [Удалить подключение](operations/applications/scim-delete.md)
+
 ### Аутентификация
 
  - [Добавить SSH-ключ](operations/add-ssh.md)
@@ -421,6 +431,8 @@
  - [OIDC-приложения](concepts/applications/oidc.md)
 
  - [Приложения-ссылки](concepts/applications/linked.md)
+
+ - [Синхронизация пользователей и групп по протоколу SCIM](concepts/applications/scim.md)
 
 ### Безопасность учетных записей пользователей
 

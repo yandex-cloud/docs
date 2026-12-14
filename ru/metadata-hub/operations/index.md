@@ -37,24 +37,6 @@ alternate:
 * [{#T}](metastore/cluster-delete.md)
 
 
-## {{ schema-registry-name }} {{ preview-stage }} {#instructions-schema-registry}
-
-* Пространство имен:
-  * [{#T}](create-name-space.md)
-  * [{#T}](list-name-space.md)
-  * [{#T}](update-name-space.md)
-  * [{#T}](connect-to-namespace.md)
-  * [{#T}](delete-name-space.md)
-* Схемы:
-  * [{#T}](upload-schema-to-subject.md)
-  * [{#T}](add-schema.md)
-  * [{#T}](view-schema.md)
-  * [{#T}](compare-schemas.md)
-  * [{#T}](delete-schema.md)
-* Субъекты:
-  * [{#T}](create-subject.md)
-  * [{#T}](update-subject.md)
-  * [{#T}](delete-subject.md)
 
 
 ## {{ data-catalog-name }} {{ preview-stage }} {#instructions-data-catalog}
