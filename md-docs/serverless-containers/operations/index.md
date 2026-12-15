@@ -70,7 +70,7 @@
 * [Создать триггер для бюджетов](budget-trigger-create.md)
 * [Создать триггер для Data Streams](data-streams-trigger-create.md)
 * [Создать триггер для почты](mail-trigger-create.md)
-* [Создать триггер для Яндекс Мессенджера](yandex-messenger-trigger-create.md)
+* [Создать триггер для Телемоста](yandex-messenger-trigger-create.md)
 * [Создать триггер для Яндекс Формы](yandex-forms-trigger-create.md)
 * [Создать триггер для Telegram](telegram-trigger-create.md)
 

@@ -6,8 +6,12 @@ href: index.yaml
 items:
   - name: Что нового
     href: release-notes.md
-  - name: Установка
+  - name: Установка через BareMetal Extend
+    href: tutorials/install-with-baremetal-extend.md
+  - name: Самостоятельная установка
     href: quickstart.md
+  - name: Установка в существующий Kubernetes
+    href: kubernetes/index.md
   - name: Практические руководства
     expanded: true
     items:
@@ -25,6 +29,8 @@ items:
         href: tutorials/expose-app-domain.md
       - name: Проверка подписи собственных образов
         href: tutorials/verify-own-image-signatures.md
+      - name: Аутентификация через OpenID Connect
+        href: tutorials/connect-oidc-federation.md
   - name: Пошаговые инструкции
     expanded: true
     items:
@@ -38,6 +44,12 @@ items:
             href: operations/iam/create-group.md
           - name: Подключить SAML-федерацию
             href: operations/iam/connect-saml-federation.md
+          - name: Настроить SCIM
+            href: operations/iam/configure-scim.md
+          - name: Заменить токен SCIM-подключения
+            href: operations/iam/rotate-scim-token.md
+          - name: Отключить встроенных пользователей
+            href: operations/iam/disable-local-users.md
           - name: Назначить права доступа
             href: operations/iam/assign-role.md
           - name: Создать резервную копию YDB
@@ -72,6 +84,20 @@ items:
                 href: operations/postgresql/recover-copy.md
               - name: Удалить кластер
                 href: operations/postgresql/delete-cluster.md
+          - name: Managed OpenSearch
+            items:
+              - name: Создать кластер
+                href: operations/opensearch/create-cluster.md
+              - name: Изменить настройки кластера
+                href: operations/opensearch/edit-cluster.md
+              - name: Подключиться к кластеру
+                href: operations/opensearch/connect.md
+              - name: Управлять резервными копиями
+                href: operations/opensearch/backups.md
+              - name: Восстановить кластер
+                href: operations/opensearch/recover-copy.md
+              - name: Удалить кластер
+                href: operations/opensearch/delete-cluster.md
           - name: Managed Service for ClickHouse®
             items:
               - name: Создать кластер {{ CH }}
@@ -222,13 +248,13 @@ items:
             href: operations/monitoring/alerts-create-contact-point.md
           - name: Создать правило алертинга
             href: operations/monitoring/alerts-create-rule.md
-      - name: DataLens
+      - name: '{{ datalens-platform-name }}'
         items:
           - name: Загрузить образы
             href: operations/datalens/install-images.md
-          - name: Включить DataLens
+          - name: Включить {{ datalens-platform-name }}
             href: operations/datalens/configure.md
-          - name: Отключить DataLens
+          - name: Отключить {{ datalens-platform-name }}
             href: operations/datalens/disable.md
       - name: Политики
         items:
@@ -270,13 +296,21 @@ items:
             href: operations/secrets-store/inject-secrets-configmap.md
           - name: Диагностика Secrets Store
             href: operations/secrets-store/troubleshooting.md
-      - name: AI Studio
+      - name: AI Studio generic 3.0
+        items:
+          - name: Загрузить образы
+            href: operations/ai-studio-3/install-images.md
+          - name: Включить AI Studio
+            href: operations/ai-studio-3/configure.md
+          - name: Отключить AI Studio
+            href: operations/ai-studio-3/disable.md
+      - name: Model Gallery и Agent Atelier (устарело)
         items:
           - name: Загрузить образы
             href: operations/ai-studio/install-images.md
-          - name: Включить AI Studio
+          - name: Включить модули
             href: operations/ai-studio/configure.md
-          - name: Отключить AI Studio
+          - name: Отключить модули
             href: operations/ai-studio/disable.md
       - name: Дисковая подсистема
         items:
@@ -297,6 +331,8 @@ items:
         href: concepts/projects.md
       - name: Ресурсная модель
         href: concepts/resource-model.md
+      - name: Синхронизация пользователей и групп по SCIM
+        href: concepts/scim.md
       - name: Масштабирование кластера
         href: concepts/cluster-scaling.md
       - name: Лицензирование
@@ -317,6 +353,8 @@ items:
             href: concepts/components/kafka.md
           - name: Managed Service for PostgreSQL
             href: concepts/components/postgresql.md
+          - name: Managed OpenSearch
+            href: concepts/components/opensearch.md
           - name: '{{ maf-name }}'
             href: concepts/components/airflow.md
           - name: Managed Service for ClickHouse®
@@ -327,7 +365,7 @@ items:
             href: concepts/components/trino.md
           - name: '{{ yt-name }}'
             href: concepts/components/ytsaurus.md
-          - name: '{{ datalens-name }}'
+          - name: '{{ datalens-platform-name }}'
             href: concepts/components/datalens.md
           - name: Monitoring
             href: concepts/components/monitoring.md
@@ -343,7 +381,9 @@ items:
             href: concepts/components/secrets-store.md
           - name: SpeechSense
             href: concepts/components/speechsense.md
-          - name: AI Studio
+          - name: AI Studio generic 3.0
+            href: concepts/components/ai-studio-3.md
+          - name: Model Gallery и Agent Atelier (устарело)
             href: concepts/components/ai-studio.md
       - name: Мониторинг кластера
         items:

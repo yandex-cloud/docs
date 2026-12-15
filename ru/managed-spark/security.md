@@ -52,6 +52,12 @@ alternate:
 
 {% include [managed-spark.user](../_roles/managed-spark/user.md) %}
 
+
+#### managed-spark.operator {#managed-spark-operator}
+
+{% include [managed-spark.operator](../_roles/managed-spark/operator.md) %}
+
+
 #### managed-spark.editor {#managed-spark-editor}
 
 {% include [managed-spark.editor](../_roles/managed-spark/editor.md) %}

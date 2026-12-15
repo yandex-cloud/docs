@@ -37,7 +37,7 @@ SAML-федерация позволяет пользователям входи
         name: my-federation
       spec:
         description: "SAML Federation for corporate users"
-        cookieMaxAge: "43200s"  # 12 часов
+        cookieMaxAge: "43200s"  # 12 hours
         issuer: "https://idp.example.com/realms/my-realm"
         ssoBinding: POST
         ssoUrl: "https://idp.example.com/realms/my-realm/protocol/saml"
@@ -98,7 +98,7 @@ SAML-федерация позволяет пользователям входи
       metadata:
         name: my-federation
       spec:
-        # ... остальные настройки ...
+        # ... other settings ...
         groupMapping:
           enabled: true
           mapping:
@@ -131,16 +131,24 @@ SAML-федерация позволяет пользователям входи
 
 После создания федерации в Stackland настройте ваш провайдер идентификации:
 
-1. Получите URL для приема SAML-ответов (ACS URL):
+1. Дождитесь готовности федерации и получите полный адрес для приема SAML-ответов (ACS URL). Этот же адрес служит идентификатором поставщика услуг (SP Entity ID):
 
     ```bash
-    kubectl get samlfederation my-federation -o jsonpath='{.status.federation.acsDomain}'
+    kubectl wait samlfederation/my-federation --for=condition=Ready --timeout=5m
+    kubectl get samlfederation my-federation --allow-missing-template-keys=false \
+      -o jsonpath='https://{.status.federation.acsDomain}/federations/{.status.federation.id}{"\n"}'
     ```
 
-1. В настройках вашего IdP:
-   * Укажите полученный ACS URL.
-   * Настройте отправку атрибута `preferred_username` в SAML-ответе.
-   * Если используете маппинг групп, настройте отправку информации о группах пользователя.
+1. В настройках IdP укажите полученный адрес в полях ACS URL и SP Entity ID / Audience. В Keycloak полю SP Entity ID соответствует **Client ID**. Поле `acsDomain` содержит только домен, без схемы и пути; использовать его отдельно нельзя.
+1. Передавайте логин пользователя в `NameID`: из него {{ iam-name }} заполняет `preferred_username`. При `caseInsensitiveNameIds: true` логин приводится к нижнему регистру. Отдельный SAML-атрибут `preferred_username` {{ iam-name }} игнорирует.
+1. При необходимости передавайте отображаемое имя и электронную почту:
+
+    | Атрибут профиля | Поддерживаемые SAML-атрибуты |
+    | --- | --- |
+    | Имя | `name`, `displayName`, `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name` |
+    | Электронная почта | `email`, `emailAddress`, `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress` |
+
+1. Для сопоставления групп передавайте группы в одном из атрибутов: `member`, `http://schemas.xmlsoap.org/claims/group` или `http://schemas.microsoft.com/ws/2008/06/identity/claims/groups`. Регистр имени атрибута не учитывается. У `SAMLFederation` нет настраиваемого поля `groupsClaim`.
 
 ## Проверить работу федерации {#test-federation}
 
@@ -160,5 +168,8 @@ SAML-федерация позволяет пользователям входи
 
 ## Что дальше {#what-is-next}
 
+
 * [Создайте группы пользователей](create-group.md)
 * [Назначьте права доступа](assign-role.md)
+* [Отключите встроенных пользователей](disable-local-users.md)
+

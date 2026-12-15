@@ -8,6 +8,22 @@ alternate:
     title: Markdown version
 ---
 
+## 0.266.0 (December 15, 2026)
+
+##### FEATURES:
+* organizationmanager: add `yandex_organizationmanager_idp_application_linked_application` data source
+* organizationmanager: add `yandex_organizationmanager_idp_application_linked_application` resource
+
+##### ENHANCEMENTS:
+* organizationmanager: add `service_provider.sign_on_url` to `yandex_organizationmanager_idp_application_saml_application` data source
+* organizationmanager: add `display_name` to `yandex_organizationmanager_idp_application_saml_application` data source
+* organizationmanager: add `service_provider.sign_on_url` to `yandex_organizationmanager_idp_application_saml_application` resource
+* organizationmanager: add `visible_in_my_apps` to `yandex_organizationmanager_idp_application_saml_application` data source
+* organizationmanager: add `visible_in_my_apps` to `yandex_organizationmanager_idp_application_saml_application` resource
+* organizationmanager: add `display_name` to `yandex_organizationmanager_idp_application_saml_application` resource
+
+
+
 ## 0.265.0 (December 14, 2026)
 
 ##### ENHANCEMENTS:

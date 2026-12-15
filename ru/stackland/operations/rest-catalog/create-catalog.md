@@ -8,7 +8,7 @@ alternate:
 
 Создайте каталог [{{ rest-catalog-name }}](../../concepts/components/rest-catalog.md) в [пространстве имен проекта](../projects/manage-namespaces.md). В кластере должны быть включены компоненты {{ rest-catalog-name }} и [{{ objstorage-name }}](../../concepts/components/storage.md).
 
-Бакет для данных каталога и ключ доступа к нему создаются автоматически. Предварительно создавать их не требуется.
+Бакет для данных каталога создается автоматически.
 
 ## Через CLI {#cli}
 
@@ -30,7 +30,7 @@ alternate:
     kubectl get stacklandrestcatalog analytics -n <пространство_имен>
     ```
 
-    Дождитесь состояния `ready` в столбце `Phase`.
+    Дождитесь состояния `Ready` в столбце `Phase`.
 
 ## Через консоль управления {#console}
 

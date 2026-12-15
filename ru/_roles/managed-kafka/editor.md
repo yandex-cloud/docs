@@ -10,6 +10,6 @@
 * просматривать информацию о [квотах](../../managed-kafka/concepts/limits.md#mkf-quotas) сервиса {{ mkf-name }};
 * просматривать информацию об операциях с ресурсами сервиса {{ mkf-name }}.
 
-Включает разрешения, предоставляемые ролями `managed-kafka.viewer`, `managed-kafka.user`, `managed-kafka.interfaceUser` и `managed-kafka.maintenanceTask.editor`.
+Включает разрешения, предоставляемые ролями `managed-kafka.viewer`, `managed-kafka.user`, `managed-kafka.interfaceUser` и `managed-kafka.operator`.
 
 Для создания кластеров {{ KF }} дополнительно необходима роль `vpc.user`.

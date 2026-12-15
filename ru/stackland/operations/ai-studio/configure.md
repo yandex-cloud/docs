@@ -4,7 +4,13 @@ alternate:
     type: text/markdown
     title: Markdown version
 ---
-# Включить {{ ai-studio-name }}
+# Включить {{ model-gallery-name }} и {{ agent-atelier-name }}
+
+{% note warning "Устарело" %}
+
+Эта страница относится к прежним модулям {{ model-gallery-name }} и {{ agent-atelier-name }}. Чтобы [включить {{ ai-studio-name }} generic 3.0](../ai-studio-3/configure.md), воспользуйтесь отдельной инструкцией. Для перехода с прежних модулей требуется [переустановка](../ai-studio-3/configure.md#reinstall).
+
+{% endnote %}
 
 Для работы [{{ ai-studio-name }}](../../concepts/components/ai-studio.md) включите компоненты {{ objstorage-name }}, {{ model-gallery-name }} и {{ agent-atelier-name }}.
 

@@ -1,0 +1,38 @@
+---
+subcategory: Identity Hub
+alternate:
+  - href: ru/terraform/resources/organizationmanager_idp_application_linked_application.md
+    type: text/markdown
+    title: Markdown version
+---
+
+# yandex_organizationmanager_idp_application_linked_application (Resource)
+
+A Linked application resource.
+
+
+## Arguments & Attributes Reference
+
+- `application_id` (String). ID of the Linked application to return.
+ To get the Linked application ID, make a [ApplicationService.List] request.
+- `created_at` (*Read-Only*) (String). Creation timestamp.
+- `description` (String). Description of the application. 0-256 characters long.
+- `display_name` (String). Convenient name of the application.
+- `id` (String). ID of the Linked application to return.
+ To get the Linked application ID, make a [ApplicationService.List] request.
+- `labels` (Map Of String). Resource labels as `` key:value `` pairs.
+- `link` (**Required**)(String). Target URL opened when the user clicks the application.
+- `name` (**Required**)(String). Name of the application.
+ The name is unique within the organization. 1-63 characters long.
+- `organization_id` (**Required**)(String). ID of the organization that the application belongs to.
+- `status` (*Read-Only*) (String). Current status of the application.
+- `timeouts` [Block]. 
+  - `create` (String). A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+  - `delete` (String). A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+  - `read` (String). A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+  - `update` (String). A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+- `updated_at` (*Read-Only*) (String). Modification timestamp.
+- `visible_in_my_apps` (Bool). Whether the application is visible to assigned users in the My Applications portal.
+ Default value: false.
+
+

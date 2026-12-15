@@ -137,7 +137,7 @@ items:
             href: operations/data-streams-trigger-create.md
           - name: Создать триггер для почты
             href: operations/mail-trigger-create.md
-          - name: Создать триггер для Яндекс Мессенджера
+          - name: Создать триггер для Телемоста
             href: operations/yandex-messenger-trigger-create.md
           - name: Создать триггер для {{ forms-full-name }}
             href: operations/yandex-forms-trigger-create.md
@@ -191,7 +191,7 @@ items:
             href: concepts/trigger/data-streams-trigger.md
           - name: Триггер для почты
             href: concepts/trigger/mail-trigger.md
-          - name: Триггер для Яндекс Мессенджера
+          - name: Триггер для Телемоста
             href: concepts/trigger/yandex-messenger-trigger.md
           - name: Триггер для {{ forms-full-name }}
             href: concepts/trigger/yandex-forms-trigger.md

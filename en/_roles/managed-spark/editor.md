@@ -9,6 +9,6 @@ Users with this role can:
 * View info on [jobs](../../managed-spark/operations/index.md#jobs), as well as create, run, and cancel them.
 * View info on [quotas](../../managed-spark/concepts/limits.md#quotas) for {{ msp-name }}.
 
-This role includes the `managed-spark.user` and `managed-spark.maintenanceTask.editor` permissions.
+This role includes the `managed-spark.user` and `managed-spark.operator` permissions.
 
 To create {{ SPRK }} clusters, you also need the `vpc.user` role.

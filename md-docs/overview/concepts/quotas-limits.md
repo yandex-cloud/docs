@@ -177,7 +177,7 @@
 || Количество запросов в секунду, асинхронный режим (получение статуса операции) | 50 ||
 || Количество запросов в секунду, асинхронный режим (получение ответа) | 50 ||
 || [Подписки](https://aistudio.yandex.ru/docs/ru/ai-studio/manage/concepts/subscription) {#subscription-quotas} | > ||
-|| Количество подписок в облаке | 10 ||
+|| Количество подписок в облаке | 50 ||
 |#
 
 Для моделей генерации текста действуют отдельные квоты на количество входных токенов, включая кешированные токены. Квоты распространяются на все каталоги облака.
@@ -2433,7 +2433,8 @@ gt4.1 ^1^ | 0
 `smart-web-security.loadBalancers.count` | 1 ||
 || Суммарное количество [доменов](../../smartwebsecurity/concepts/domain-protect.md#domain) в облаке 
 `smart-web-security.loadBalancerDomains.count` | 20 ||
-|| Количество [доменов](../../smartwebsecurity/concepts/domain-protect.md#domain) для одного [прокси-сервера](../../smartwebsecurity/concepts/domain-protect.md#proxy) | 20 ||
+|| Количество [доменов](../../smartwebsecurity/concepts/domain-protect.md#domain) для одного [прокси-сервера](../../smartwebsecurity/concepts/domain-protect.md#proxy)
+`smart-web-security.loadBalancerDomainsPerBalancer.count` | 20 ||
 || Суммарное количество [шаблонов ответа](../../smartwebsecurity/concepts/response-templates.md) в облаке
 `smart-web-security.customPages.count` | 20 ||
 |#
@@ -2475,9 +2476,9 @@ gt4.1 ^1^ | 0
 
 ### Квоты {#quotas}
 
-Квоты Sourcecraft устанавливаются в зависимости от используемой подписки. Подробнее в разделе [Правила тарификации для Sourcecraft](https://sourcecraft.dev/portal/docs/ru/sourcecraft/pricing#tariff-differences).
+Квоты организации на хранилища и CI рассчитываются с учетом платных подписок Sourcecraft и [подписок Yandex AI Studio](https://aistudio.yandex.ru/docs/ru/ai-studio/manage/concepts/subscription). Подробнее в разделе [Правила тарификации для Sourcecraft](https://sourcecraft.dev/portal/docs/ru/sourcecraft/pricing#tariff-differences).
 
-На платной подписке можно самостоятельно [увеличить квоту нейрокредитов](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/increase-neurocredit-quota), а также [квоты на время работы CI-процессов и объем хранилищ приватных репозиториев](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/increase-resource-quotas). Фактическое потребление сверх объема, включенного в подписку, [оплачивается отдельно](https://sourcecraft.dev/portal/docs/ru/sourcecraft/pricing#payg).
+На платной подписке Sourcecraft можно самостоятельно [увеличить квоту нейрокредитов](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/increase-neurocredit-quota), а также [квоты на время работы CI-процессов и объем хранилищ приватных репозиториев](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/increase-resource-quotas). Фактическое потребление сверх объема, включенного в подписку, [оплачивается отдельно](https://sourcecraft.dev/portal/docs/ru/sourcecraft/pricing#payg).
 
 Чтобы увеличить квоты публичных репозиториев образовательных и опенсорс-проектов, обратитесь в [техническую поддержку](https://center.yandex.cloud/support?createTicket=true).
 

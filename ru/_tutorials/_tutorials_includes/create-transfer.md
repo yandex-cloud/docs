@@ -25,7 +25,7 @@
      1. В списке **{{ ui-key.yacloud.data-transfer.forms.label-database_type }}** выберите `Object Storage`.
      1. Введите имя созданного ранее [бакета](../../storage/concepts/bucket.md).
      1. Выберите созданный ранее сервисный аккаунт `logs-sa`.
-     1. В поле **Выходной формат** выберите `JSON`.
+     1. В поле **Формат данных** выберите `JSON`.
      1. Нажмите кнопку **{{ ui-key.yacloud.common.create }}**.
   1. Создайте трансфер:
      1. На панели слева выберите ![image](../../_assets/console-icons/arrow-right-arrow-left.svg) **{{ ui-key.yacloud.data-transfer.label_connectors }}**.

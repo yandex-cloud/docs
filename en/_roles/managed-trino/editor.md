@@ -9,6 +9,6 @@ Users with this role can:
 * Send requests to the {{ TR }} API.
 * View info on [quotas](../../managed-trino/concepts/limits.md#quotas) for {{ mtr-name }}.
 
-This role includes the `managed-trino.user` and `managed-trino.maintenanceTask.editor` permissions.
+This role includes the `managed-trino.user` and `managed-trino.operator` permissions.
 
 To create {{ TR }} clusters, you also need the `vpc.user` role.

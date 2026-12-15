@@ -1186,9 +1186,6 @@ items:
                 items:
                   - name: Overview
                     href: cli-ref/baremetal/cli-ref/v2/configuration/index.md
-                  - name: list-server-products
-                    href: >-
-                      cli-ref/baremetal/cli-ref/v2/configuration/list-server-products.md
                   - name: resolve-configuration-default-storage
                     href: >-
                       cli-ref/baremetal/cli-ref/v2/configuration/resolve-configuration-default-storage.md
@@ -1641,6 +1638,30 @@ items:
                       cli-ref/billing/cli-ref/v1/metadata/get-service-instance.md
                   - name: get-usage
                     href: cli-ref/billing/cli-ref/v1/metadata/get-usage.md
+              - name: periodic-report
+                items:
+                  - name: Overview
+                    href: cli-ref/billing/cli-ref/v1/periodic-report/index.md
+                  - name: create
+                    href: cli-ref/billing/cli-ref/v1/periodic-report/create.md
+                  - name: delete
+                    href: cli-ref/billing/cli-ref/v1/periodic-report/delete.md
+                  - name: force-reexport
+                    href: >-
+                      cli-ref/billing/cli-ref/v1/periodic-report/force-reexport.md
+                  - name: list
+                    href: cli-ref/billing/cli-ref/v1/periodic-report/list.md
+                  - name: resume
+                    href: cli-ref/billing/cli-ref/v1/periodic-report/resume.md
+              - name: single-report
+                items:
+                  - name: Overview
+                    href: cli-ref/billing/cli-ref/v1/single-report/index.md
+                  - name: export
+                    href: cli-ref/billing/cli-ref/v1/single-report/export.md
+                  - name: get-detailed-pdf
+                    href: >-
+                      cli-ref/billing/cli-ref/v1/single-report/get-detailed-pdf.md
           - name: consumption-core
             items:
               - name: Overview
@@ -1683,6 +1704,28 @@ items:
                 href: cli-ref/billing/cli-ref/metadata/get-service-instance.md
               - name: get-usage
                 href: cli-ref/billing/cli-ref/metadata/get-usage.md
+          - name: periodic-report
+            items:
+              - name: Overview
+                href: cli-ref/billing/cli-ref/periodic-report/index.md
+              - name: create
+                href: cli-ref/billing/cli-ref/periodic-report/create.md
+              - name: delete
+                href: cli-ref/billing/cli-ref/periodic-report/delete.md
+              - name: force-reexport
+                href: cli-ref/billing/cli-ref/periodic-report/force-reexport.md
+              - name: list
+                href: cli-ref/billing/cli-ref/periodic-report/list.md
+              - name: resume
+                href: cli-ref/billing/cli-ref/periodic-report/resume.md
+          - name: single-report
+            items:
+              - name: Overview
+                href: cli-ref/billing/cli-ref/single-report/index.md
+              - name: export
+                href: cli-ref/billing/cli-ref/single-report/export.md
+              - name: get-detailed-pdf
+                href: cli-ref/billing/cli-ref/single-report/get-detailed-pdf.md
       - name: cdn
         items:
           - name: Overview
@@ -3373,6 +3416,9 @@ items:
                 items:
                   - name: Overview
                     href: cli-ref/compute/cli-ref/v0/reserved-instance-pool/index.md
+                  - name: add-access-binding
+                    href: >-
+                      cli-ref/compute/cli-ref/v0/reserved-instance-pool/add-access-binding.md
                   - name: create
                     href: >-
                       cli-ref/compute/cli-ref/v0/reserved-instance-pool/create.md
@@ -3383,12 +3429,21 @@ items:
                     href: cli-ref/compute/cli-ref/v0/reserved-instance-pool/get.md
                   - name: list
                     href: cli-ref/compute/cli-ref/v0/reserved-instance-pool/list.md
+                  - name: list-access-bindings
+                    href: >-
+                      cli-ref/compute/cli-ref/v0/reserved-instance-pool/list-access-bindings.md
                   - name: list-instances
                     href: >-
                       cli-ref/compute/cli-ref/v0/reserved-instance-pool/list-instances.md
                   - name: list-operations
                     href: >-
                       cli-ref/compute/cli-ref/v0/reserved-instance-pool/list-operations.md
+                  - name: remove-access-binding
+                    href: >-
+                      cli-ref/compute/cli-ref/v0/reserved-instance-pool/remove-access-binding.md
+                  - name: set-access-bindings
+                    href: >-
+                      cli-ref/compute/cli-ref/v0/reserved-instance-pool/set-access-bindings.md
                   - name: update
                     href: >-
                       cli-ref/compute/cli-ref/v0/reserved-instance-pool/update.md
@@ -3872,6 +3927,9 @@ items:
             items:
               - name: Overview
                 href: cli-ref/compute/cli-ref/reserved-instance-pool/index.md
+              - name: add-access-binding
+                href: >-
+                  cli-ref/compute/cli-ref/reserved-instance-pool/add-access-binding.md
               - name: create
                 href: cli-ref/compute/cli-ref/reserved-instance-pool/create.md
               - name: delete
@@ -3880,12 +3938,21 @@ items:
                 href: cli-ref/compute/cli-ref/reserved-instance-pool/get.md
               - name: list
                 href: cli-ref/compute/cli-ref/reserved-instance-pool/list.md
+              - name: list-access-bindings
+                href: >-
+                  cli-ref/compute/cli-ref/reserved-instance-pool/list-access-bindings.md
               - name: list-instances
                 href: >-
                   cli-ref/compute/cli-ref/reserved-instance-pool/list-instances.md
               - name: list-operations
                 href: >-
                   cli-ref/compute/cli-ref/reserved-instance-pool/list-operations.md
+              - name: remove-access-binding
+                href: >-
+                  cli-ref/compute/cli-ref/reserved-instance-pool/remove-access-binding.md
+              - name: set-access-bindings
+                href: >-
+                  cli-ref/compute/cli-ref/reserved-instance-pool/set-access-bindings.md
               - name: update
                 href: cli-ref/compute/cli-ref/reserved-instance-pool/update.md
           - name: snapshot

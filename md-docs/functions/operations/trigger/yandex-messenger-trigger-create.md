@@ -1,8 +1,8 @@
-[Документация Yandex Cloud](../../../index.md) > [Yandex Cloud Functions](../../index.md) > [Пошаговые инструкции](../index.md) > Создание триггера > Создать триггер для Яндекс Мессенджера
+[Документация Yandex Cloud](../../../index.md) > [Yandex Cloud Functions](../../index.md) > [Пошаговые инструкции](../index.md) > Создание триггера > Создать триггер для Телемоста
 
-# Создать триггер для Яндекс Мессенджера, который вызывает функцию Cloud Functions
+# Создать триггер для Телемоста, который вызывает функцию Cloud Functions
 
-Создайте [триггер для Яндекс Мессенджера](../../concepts/trigger/yandex-messenger-trigger.md), который будет вызывать [функцию](../../concepts/function.md) Cloud Functions, когда бот получает новое обновление.
+Создайте [триггер для Телемоста](../../concepts/trigger/yandex-messenger-trigger.md), который будет вызывать [функцию](../../concepts/function.md) Cloud Functions, когда бот получает новое обновление.
 
 ## Перед началом работы {#before-you-begin}
 
@@ -42,9 +42,9 @@
     1. В блоке **Базовые параметры**:
 
         * (Опционально) Введите имя и описание триггера.
-        * В поле **Тип** выберите `Яндекс Мессенджер`.
+        * В поле **Тип** выберите `Телемост`.
 
-    1. В блоке **Настройки Яндекс Мессенджера**:
+    1. В блоке **Настройки Телемоста**:
 
         1. Укажите OAuth-токен бота, полученный при создании бота.
         1. (Опционально) Выберите опцию **Перезаписать вебхук**, если для бота задан вебхук с другим URL, иначе при создании триггера возникнет ошибка. Если вебхук уже указывает на этот триггер, он не изменится вне зависимости от того, выбрана ли опция.
@@ -79,7 +79,7 @@
   
   Если вы обращаетесь к ресурсу по имени, поиск будет выполнен в каталоге по умолчанию. Если вы обращаетесь к ресурсу по идентификатору, поиск будет выполнен глобально — во всех каталогах с учетом прав доступа.
 
-  Чтобы создать триггер для Яндекс Мессенджера, который вызывает функцию, выполните команду:
+  Чтобы создать триггер для Телемоста, который вызывает функцию, выполните команду:
 
     ```bash
     yc serverless trigger v2 create yandex-messenger <имя_триггера> \
@@ -147,7 +147,7 @@
 
 - API {#api}
 
-  Чтобы создать триггер для Яндекс Мессенджера, который вызывает функцию, воспользуйтесь методом REST API [create](../../triggers/api-ref/v2/Trigger/create.md) для ресурса [Trigger](../../triggers/api-ref/v2/Trigger/index.md) или вызовом gRPC API [TriggerService/Create](../../triggers/api-ref/v2/grpc/Trigger/create.md).
+  Чтобы создать триггер для Телемоста, который вызывает функцию, воспользуйтесь методом REST API [create](../../triggers/api-ref/v2/Trigger/create.md) для ресурса [Trigger](../../triggers/api-ref/v2/Trigger/index.md) или вызовом gRPC API [TriggerService/Create](../../triggers/api-ref/v2/grpc/Trigger/create.md).
 
 {% endlist %}
 
@@ -157,5 +157,5 @@
 
 ## Полезные ссылки {#see-also}
 
-* [Создать триггер для Яндекс Мессенджера, который отправляет сообщения в WebSocket-соединения](../../../api-gateway/operations/trigger/yandex-messenger-trigger-create.md)
-* [Создать триггер для Яндекс Мессенджера, который вызывает контейнер Serverless Containers](../../../serverless-containers/operations/yandex-messenger-trigger-create.md)
+* [Создать триггер для Телемоста, который отправляет сообщения в WebSocket-соединения](../../../api-gateway/operations/trigger/yandex-messenger-trigger-create.md)
+* [Создать триггер для Телемоста, который вызывает контейнер Serverless Containers](../../../serverless-containers/operations/yandex-messenger-trigger-create.md)

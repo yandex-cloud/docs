@@ -364,6 +364,7 @@ CLI поддерживает автодополнение команд в ком
 {% endnote %}
 
 
+
 {% list tabs group=authentication %}
 
 - Аккаунт на Яндексе {#yandex-account}

@@ -23,6 +23,9 @@ organization name. ||
 || `--role` | `string`
 
 Binding role ID. ||
+|| `--cel-expression` | `string`
+
+CEL expression that must evaluate to true for the binding to apply. An empty expression does not restrict the binding. ||
 || `--service-account-id` | `string`
 
 Service account, whose access will be updated. ||

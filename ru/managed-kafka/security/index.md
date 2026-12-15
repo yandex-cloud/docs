@@ -51,6 +51,12 @@ alternate:
 
 {% include [managed-kafka.user](../../_roles/managed-kafka/user.md) %}
 
+
+#### managed-kafka.operator {#managed-kafka-operator}
+
+{% include [managed-kafka.operator](../../_roles/managed-kafka/operator.md) %}
+
+
 #### managed-kafka.editor {#managed-kafka-editor}
 
 {% include [managed-kafka.editor](../../_roles/managed-kafka/editor.md) %}

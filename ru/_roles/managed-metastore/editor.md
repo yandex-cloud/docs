@@ -10,6 +10,6 @@
 * просматривать информацию о квотах сервисов управляемых баз данных {{ yandex-cloud }};
 * просматривать информацию об [облаке](../../resource-manager/concepts/resources-hierarchy.md#cloud) и [каталоге](../../resource-manager/concepts/resources-hierarchy.md#folder).
 
-Включает разрешения, предоставляемые ролями `managed-metastore.viewer` и `managed-metastore.maintenanceTask.editor`.
+Включает разрешения, предоставляемые ролями `managed-metastore.viewer` и `managed-metastore.operator`.
 
 Для создания кластеров дополнительно необходима [роль](../../vpc/security/index.md#vpc-user) `vpc.user`.

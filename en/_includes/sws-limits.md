@@ -54,7 +54,8 @@
 `smart-web-security.loadBalancers.count` | 1 ||
 || Total number of [domains](../smartwebsecurity/concepts/domain-protect.md#domain) per cloud 
 `smart-web-security.loadBalancerDomains.count` | 20 ||
-|| Number of [domains](../smartwebsecurity/concepts/domain-protect.md#domain) per [proxy server](../smartwebsecurity/concepts/domain-protect.md#proxy) | 20 ||
+|| Number of [domains](../smartwebsecurity/concepts/domain-protect.md#domain) per [proxy server](../smartwebsecurity/concepts/domain-protect.md#proxy)
+`smart-web-security.loadBalancerDomainsPerBalancer.count` | 20 ||
 || Total number of [response templates](../smartwebsecurity/concepts/response-templates.md) per cloud
 `smart-web-security.customPages.count` | 20 ||
 |#

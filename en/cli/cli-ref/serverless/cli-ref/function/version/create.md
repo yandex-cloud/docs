@@ -189,6 +189,8 @@ Possible property names:
 
 - `aws-v1-http-endpoint`: Enables access to AWS flavored metadata (IMDSv1). Values: enabled, disabled
 
+- `aws-v2-http-endpoint`: Enables access to AWS flavored metadata (IMDSv2). Values: enabled, disabled
+
 - `gce-http-endpoint`: Enables access to GCE flavored metadata. Values: enabled, disabled ||
 |#
 

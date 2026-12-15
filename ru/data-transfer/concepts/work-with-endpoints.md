@@ -61,6 +61,8 @@ db.<имя_коллекции>.createIndex(<свойства_индекса>)
 
 Если в источнике трансфера _из {{ PG }} в {{ PG }}_ задан непустой **{{ ui-key.yc-data-transfer.data-transfer.console.form.migration.console.form.migration.PostgresMigrationTablesFilter.include_tables.title }}**, пользовательские типы данных, присутствующие в этих таблицах, не переносятся. В этом случае перенесите пользовательские типы данных вручную.
 
+При добавлении столбцов в таблицы источника во время репликации {{ data-transfer-name }} создает соответствующие столбцы в приемнике, но не переносит некоторые атрибуты и связанные с ними ограничения, такие как `DEFAULT`, `UNIQUE`, `CHECK`, `REFERENCES`, `GENERATED ... AS IDENTITY`, `GENERATED ALWAYS AS (...) STORED`, `COLLATE`, `CONSTRAINT`, `DEFERRABLE / NOT DEFERRABLE`, `INITIALLY IMMEDIATE`, `STORAGE`, `COMPRESSION` и `WITH OPTIONS`.
+
 При переносе [партиционированных таблиц](https://www.postgresql.org/docs/current/ddl-partitioning.html) необходимо учитывать следующее:
 
 * **Для таблиц, партиционированных декларативным методом**:

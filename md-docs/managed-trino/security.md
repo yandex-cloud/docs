@@ -54,7 +54,8 @@ flowchart BT
     managed-trino.maintenanceTask.viewer --> managed-trino.maintenanceTask.editor["`managed-trino.
     maintenanceTask.editor`"]
     managed-trino.maintenanceTask.viewer --> managed-trino.viewer
-    managed-trino.maintenanceTask.editor --> managed-trino.editor
+    managed-trino.maintenanceTask.editor --> managed-trino.operator
+    managed-trino.operator --> managed-trino.editor
     managed-trino.integrationProvider["`managed-trino.
     integrationProvider`"]
 ```
@@ -89,6 +90,26 @@ flowchart BT
 
 Включает разрешения, предоставляемые ролью `managed-trino.viewer`.
 
+
+#### managed-trino.operator {#managed-trino-operator}
+
+Роль `managed-trino.operator` позволяет запускать и останавливать кластеры Trino, а также просматривать и изменять задания на их техническое обслуживание.
+
+Пользователи с этой ролью могут:
+
+* просматривать информацию о [кластерах Trino](concepts/index.md) и назначенных [правах доступа](../iam/concepts/access-control/index.md) к ним;
+* запускать и останавливать кластеры Trino;
+* просматривать информацию о заданиях на [техническое обслуживание](concepts/maintenance.md) кластеров Trino и изменять такие задания;
+* просматривать информацию о [квотах](concepts/limits.md#quotas) сервиса Managed Service for Trino;
+* просматривать информацию об окружениях и шлюзах Trino, если эти ресурсы входят в область действия роли.
+
+Включает разрешения, предоставляемые ролью `managed-trino.maintenanceTask.editor`.
+
+Роль не предоставляет разрешений на создание, изменение и удаление кластеров, изменение прав доступа к ним, выполнение запросов к API Trino и использование веб-интерфейса Trino.
+
+Роль можно назначить на отдельный кластер, каталог, облако или организацию. При назначении роли на кластер разрешения действуют в пределах этого кластера.
+
+
 #### managed-trino.editor {#managed-trino-editor}
 
 Роль `managed-trino.editor` позволяет управлять кластерами Trino.
@@ -101,7 +122,7 @@ flowchart BT
 * отправлять запросы к API Trino;
 * просматривать информацию о [квотах](concepts/limits.md#quotas) сервиса Managed Service for Trino.
 
-Включает разрешения, предоставляемые ролями `managed-trino.user` и `managed-trino.maintenanceTask.editor`.
+Включает разрешения, предоставляемые ролями `managed-trino.user` и `managed-trino.operator`.
 
 Для создания кластеров Trino дополнительно необходима роль `vpc.user`.
 

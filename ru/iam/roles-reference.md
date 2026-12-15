@@ -126,6 +126,12 @@ alternate:
 
 {% include [managed-metastore.viewer](../_roles/managed-metastore/viewer.md) %}
 
+
+#### managed-metastore.operator {#managed-metastore-operator}
+
+{% include [managed-metastore.operator](../_roles/managed-metastore/operator.md) %}
+
+
 #### {{ roles.metastore.editor }} {#managed-metastore-editor}
 
 {% include [managed-metastore.editor](../_roles/managed-metastore/editor.md) %}
@@ -1870,6 +1876,12 @@ alternate:
 
 {% include [managed-airflow.user](../_roles/managed-airflow/user.md) %}
 
+
+#### managed-airflow.operator {#managed-airflow-operator}
+
+{% include [managed-airflow.operator](../_roles/managed-airflow/operator.md) %}
+
+
 #### managed-airflow.editor {#managed-airflow-editor}
 
 {% include [managed-airflow.editor](../_roles/managed-airflow/editor.md) %}
@@ -1908,6 +1920,12 @@ alternate:
 
 {% include [managed-kafka.user](../_roles/managed-kafka/user.md) %}
 
+
+#### managed-kafka.operator {#managed-kafka-operator}
+
+{% include [managed-kafka.operator](../_roles/managed-kafka/operator.md) %}
+
+
 #### managed-kafka.editor {#managed-kafka-editor}
 
 {% include [managed-kafka.editor](../_roles/managed-kafka/editor.md) %}
@@ -1944,6 +1962,12 @@ alternate:
 #### managed-spark.user {#managed-spark-user}
 
 {% include [managed-spark.user](../_roles/managed-spark/user.md) %}
+
+
+#### managed-spark.operator {#managed-spark-operator}
+
+{% include [managed-spark.operator](../_roles/managed-spark/operator.md) %}
+
 
 #### managed-spark.editor {#managed-spark-editor}
 
@@ -2353,6 +2377,12 @@ alternate:
 #### managed-trino.user {#managed-trino-user}
 
 {% include [managed-trino.user](../_roles/managed-trino/user.md) %}
+
+
+#### managed-trino.operator {#managed-trino-operator}
+
+{% include [managed-trino.operator](../_roles/managed-trino/operator.md) %}
+
 
 #### managed-trino.editor {#managed-trino-editor}
 

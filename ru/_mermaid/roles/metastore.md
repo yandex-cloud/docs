@@ -15,7 +15,8 @@ flowchart BT
     managed-metastore.viewer --> managed-metastore.editor
     managed-metastore.editor --> managed-metastore.admin
     managed-metastore.maintenanceTask.editor["`managed-metastore.
-    maintenanceTask.editor`"] --> managed-metastore.editor
+    maintenanceTask.editor`"] --> managed-metastore.operator
+    managed-metastore.operator --> managed-metastore.editor
     managed-metastore.integrationProvider["`managed-metastore.
     integrationProvider`"]
 ```

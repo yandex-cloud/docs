@@ -420,6 +420,8 @@ Yandex Cloud предоставляет провайдер, набор моду�
 
  - [organizationmanager_group](data-sources/organizationmanager_group.md)
 
+ - [organizationmanager_idp_application_linked_application](data-sources/organizationmanager_idp_application_linked_application.md)
+
  - [organizationmanager_idp_application_oauth_application](data-sources/organizationmanager_idp_application_oauth_application.md)
 
  - [organizationmanager_idp_application_saml_application](data-sources/organizationmanager_idp_application_saml_application.md)
@@ -455,6 +457,8 @@ Yandex Cloud предоставляет провайдер, набор моду�
  - [organizationmanager_group_mapping_item](resources/organizationmanager_group_mapping_item.md)
 
  - [organizationmanager_group_membership](resources/organizationmanager_group_membership.md)
+
+ - [organizationmanager_idp_application_linked_application](resources/organizationmanager_idp_application_linked_application.md)
 
  - [organizationmanager_idp_application_oauth_application](resources/organizationmanager_idp_application_oauth_application.md)
 

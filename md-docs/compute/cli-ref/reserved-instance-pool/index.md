@@ -20,6 +20,8 @@ Aliases:
 
 #### Command Tree
 
+- [yc compute reserved-instance-pool add-access-binding](add-access-binding.md) — Add access binding for the specified reserved-instance-pool
+
 - [yc compute reserved-instance-pool create](create.md) — Create a reserved instance pool
 
 - [yc compute reserved-instance-pool delete](delete.md) — Delete the specified reserved instance pool
@@ -28,9 +30,15 @@ Aliases:
 
 - [yc compute reserved-instance-pool list](list.md) — List reserved instance pools
 
+- [yc compute reserved-instance-pool list-access-bindings](list-access-bindings.md) — List access bindings for the specified reserved-instance-pool
+
 - [yc compute reserved-instance-pool list-instances](list-instances.md) — List instances of the specified reserved instance pool
 
 - [yc compute reserved-instance-pool list-operations](list-operations.md) — List operations of the specified reserved instance pool
+
+- [yc compute reserved-instance-pool remove-access-binding](remove-access-binding.md) — Remove access binding for the specified reserved-instance-pool
+
+- [yc compute reserved-instance-pool set-access-bindings](set-access-bindings.md) — Set access bindings for the specified reserved-instance-pool and delete all existing access bindings if there were any
 
 - [yc compute reserved-instance-pool update](update.md) — Update the specified reserved instance pool
 

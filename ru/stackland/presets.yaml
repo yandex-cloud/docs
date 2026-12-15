@@ -27,8 +27,11 @@ default:
   container-registry-full-name: Yandex Container Registry
   container-registry-name: Container Registry
   container-registry-short-name: Container Registry
+  datacatalog-name: DataCatalog
   datalens-full-name: Yandex DataLens
   datalens-name: DataLens
+  datalens-platform-full-name: Yandex DataLens Platform
+  datalens-platform-name: DataLens Platform
   datalens-short-name: DataLens
   dns-full-name: Yandex Cloud DNS
   dns-name: Cloud DNS
@@ -93,7 +96,7 @@ default:
   TF: Terraform
   TF-full: HashiCorp Terraform
   TR: Trino
-  version: 26.3.4
+  version: 26.4.0
   VLK: Valkey™
   ya-360: Яндекс 360 для бизнеса
   yandex-cloud: Yandex Cloud

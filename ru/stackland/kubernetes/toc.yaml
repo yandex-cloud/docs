@@ -1,0 +1,36 @@
+title: Установка Stackland в существующий Kubernetes
+href: index.md
+items:
+  - name: Подготовить кластер и окружение
+    href: requirements.md
+  - name: Подготовить лицензию
+    href: licensing.md
+  - name: Установить Stackland в режиме namespaced
+    href: install.md
+  - name: Установить Stackland в режиме cluster
+    href: install-cluster.md
+  - name: Настроить доступ к Kubernetes через IAM
+    href: kubernetes-access.md
+  - name: Включить дополнительные компоненты
+    href: components.md
+  - name: Подключить SAML-федерацию
+    href: saml-federation.md
+  - name: Подключить OIDC-федерацию
+    href: oidc-federation.md
+  - name: Синхронизация пользователей и групп по SCIM
+    href: scim.md
+  - name: Установить и настроить SCIM
+    href: configure-scim.md
+  - name: Заменить токен SCIM-подключения
+    href: rotate-scim-token.md
+  - name: Создать пользователя
+    href: create-user.md
+  - name: Создать группу пользователей
+    href: create-group.md
+  - name: Назначить права доступа
+    href: assign-role.md
+  - name: Отключить встроенных пользователей
+    href: local-users.md
+  - name: Устранение неполадок
+    href: troubleshooting.md
+path: ru/stackland/kubernetes/toc.yaml

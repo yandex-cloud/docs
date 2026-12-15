@@ -22,7 +22,7 @@ _Триггер_ — условие, при выполнении которог�
 * [триггер для бюджетов](budget-trigger.md);
 * [триггер для Data Streams](data-streams-trigger.md);
 * [триггер для почты](mail-trigger.md);
-* [триггер для Яндекс Мессенджера](yandex-messenger-trigger.md);
+* [триггер для Телемоста](yandex-messenger-trigger.md);
 * [триггер для Яндекс Формы](yandex-forms-trigger.md);
 * [триггер для Telegram](telegram-trigger.md).
 

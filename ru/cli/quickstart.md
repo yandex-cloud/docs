@@ -50,6 +50,7 @@ CLI удобно использовать для автоматизации пр
 {% endnote %}
 
 
+
 {% list tabs group=authentication %}
 
 - Аккаунт на Яндексе {#yandex-account}

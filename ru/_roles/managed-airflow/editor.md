@@ -9,6 +9,6 @@
 * [отправлять запросы](../../managed-airflow/operations/af-interfaces.md#rest-api) к API {{ AF }};
 * просматривать информацию о [квотах](../../managed-airflow/concepts/limits.md#quotas) сервиса {{ maf-name }}.
 
-Включает разрешения, предоставляемые ролями `managed-airflow.user` и `managed-airflow.maintenanceTask.editor`.
+Включает разрешения, предоставляемые ролями `managed-airflow.user` и `managed-airflow.operator`.
 
 Для создания кластеров {{ AF }} дополнительно необходима роль `vpc.user`.

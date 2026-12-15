@@ -14,7 +14,8 @@ flowchart BT
     managed-kafka.maintenanceTask.viewer --> managed-kafka.viewer
     managed-kafka.maintenanceTask.viewer --> managed-kafka.maintenanceTask.editor["`managed-kafka.
     maintenanceTask.editor`"]
-    managed-kafka.maintenanceTask.editor --> managed-kafka.editor
+    managed-kafka.maintenanceTask.editor --> managed-kafka.operator
+    managed-kafka.operator --> managed-kafka.editor
     managed-kafka.editor --> managed-kafka.admin
     managed-kafka.auditor --> managed-kafka.maintenanceTask.viewer["`managed-kafka.
     maintenanceTask.viewer`"]

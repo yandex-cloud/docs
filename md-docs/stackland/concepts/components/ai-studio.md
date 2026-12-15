@@ -1,6 +1,12 @@
-[Документация Yandex Cloud](../../../index.md) > [Yandex Cloud Stackland](../../index.md) > Концепции > [Компоненты](overview.md) > AI Studio
+[Документация Yandex Cloud](../../../index.md) > [Yandex Cloud Stackland](../../index.md) > Концепции > [Компоненты](overview.md) > Model Gallery и Agent Atelier (устарело)
 
-# AI Studio
+# Model Gallery и Agent Atelier
+
+{% note warning "Устарело" %}
+
+Эта страница относится к прежним модулям Model Gallery и Agent Atelier. Для новых установок используйте [AI Studio generic 3.0](ai-studio-3.md). Для перехода с прежних модулей требуется [переустановка](../../operations/ai-studio-3/configure.md#reinstall).
+
+{% endnote %}
 
 Yandex AI Studio — платформа для работы с генеративными моделями и создания AI-агентов в составе Stackland. Позволяет выполнять запросы к языковым моделям, получать эмбеддинги, создавать ассистентов и подключать к ним инструменты.
 
@@ -290,6 +296,6 @@ spec:
 
 ## См. также {#see-also}
 
-* [Загрузить образы AI Studio](../../operations/ai-studio/install-images.md)
-* [Включить AI Studio](../../operations/ai-studio/configure.md)
-* [Отключить AI Studio](../../operations/ai-studio/disable.md)
+* [Загрузить образы Model Gallery и Agent Atelier](../../operations/ai-studio/install-images.md)
+* [Включить Model Gallery и Agent Atelier](../../operations/ai-studio/configure.md)
+* [Отключить Model Gallery и Agent Atelier](../../operations/ai-studio/disable.md)

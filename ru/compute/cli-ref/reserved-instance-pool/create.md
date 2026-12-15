@@ -51,6 +51,12 @@ GPU cluster to create the instances of the reserved instance pool in. ||
 || `--gpu-cluster-name` | `string`
 
 GPU cluster to create the instances of the reserved instance pool in. ||
+|| `--placement-group-id` | `string`
+
+Placement group to create the reserved instance pool in. ||
+|| `--placement-group-partition` | `int`
+
+Specifies placement group partition for the reserved instance pool. ||
 || `--network-settings` | `PROPERTY=VALUE[,PROPERTY=VALUE...]`
 
 Network settings for instances of the reserved instance pool.

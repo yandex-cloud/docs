@@ -77,7 +77,7 @@ alternate:
 * [Создать триггер для бюджетов](./budget-trigger-create.md)
 * [Создать триггер для {{ yds-name }}](./data-streams-trigger-create.md)
 * [Создать триггер для почты](./mail-trigger-create.md)
-* [Создать триггер для Яндекс Мессенджера](./yandex-messenger-trigger-create.md)
+* [Создать триггер для Телемоста](./yandex-messenger-trigger-create.md)
 * [Создать триггер для {{ forms-full-name }}](./yandex-forms-trigger-create.md)
 * [Создать триггер для Telegram](./telegram-trigger-create.md)
 

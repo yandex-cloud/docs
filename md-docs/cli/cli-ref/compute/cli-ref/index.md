@@ -362,6 +362,8 @@ Syntax:
 
 - [yc compute reserved-instance-pool](reserved-instance-pool/index.md) — Manage reserved instance pools
 
+  - [yc compute reserved-instance-pool add-access-binding](reserved-instance-pool/add-access-binding.md) — Add access binding for the specified reserved-instance-pool
+
   - [yc compute reserved-instance-pool create](reserved-instance-pool/create.md) — Create a reserved instance pool
 
   - [yc compute reserved-instance-pool delete](reserved-instance-pool/delete.md) — Delete the specified reserved instance pool
@@ -370,9 +372,15 @@ Syntax:
 
   - [yc compute reserved-instance-pool list](reserved-instance-pool/list.md) — List reserved instance pools
 
+  - [yc compute reserved-instance-pool list-access-bindings](reserved-instance-pool/list-access-bindings.md) — List access bindings for the specified reserved-instance-pool
+
   - [yc compute reserved-instance-pool list-instances](reserved-instance-pool/list-instances.md) — List instances of the specified reserved instance pool
 
   - [yc compute reserved-instance-pool list-operations](reserved-instance-pool/list-operations.md) — List operations of the specified reserved instance pool
+
+  - [yc compute reserved-instance-pool remove-access-binding](reserved-instance-pool/remove-access-binding.md) — Remove access binding for the specified reserved-instance-pool
+
+  - [yc compute reserved-instance-pool set-access-bindings](reserved-instance-pool/set-access-bindings.md) — Set access bindings for the specified reserved-instance-pool and delete all existing access bindings if there were any
 
   - [yc compute reserved-instance-pool update](reserved-instance-pool/update.md) — Update the specified reserved instance pool
 

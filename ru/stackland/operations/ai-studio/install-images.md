@@ -4,7 +4,13 @@ alternate:
     type: text/markdown
     title: Markdown version
 ---
-# Загрузить образы {{ ai-studio-name }}
+# Загрузить образы {{ model-gallery-name }} и {{ agent-atelier-name }}
+
+{% note warning "Устарело" %}
+
+Эта страница относится к прежним модулям {{ model-gallery-name }} и {{ agent-atelier-name }}. Чтобы [загрузить образы {{ ai-studio-name }} generic 3.0](../ai-studio-3/install-images.md), воспользуйтесь отдельной инструкцией. Для перехода с прежних модулей требуется [переустановка](../ai-studio-3/configure.md#reinstall).
+
+{% endnote %}
 
 Образы компонентов {{ model-gallery-name }} и {{ agent-atelier-name }} поставляются в отдельных наборах `model-gallery` и `agent-atelier` и не входят в пакет `full`.
 

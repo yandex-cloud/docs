@@ -7,6 +7,9 @@
 * [Создать пользователя](iam/create-user.md)
 * [Создать группу пользователей](iam/create-group.md)
 * [Подключить SAML-федерацию](iam/connect-saml-federation.md)
+* [Настроить SCIM](iam/configure-scim.md)
+* [Заменить токен SCIM-подключения](iam/rotate-scim-token.md)
+* [Отключить встроенных пользователей](iam/disable-local-users.md)
 * [Назначить права доступа](iam/assign-role.md)
 * [Создать резервную копию YDB](iam/ydb-backup.md)
 * [Восстановить YDB из резервной копии](iam/ydb-restore.md)
@@ -26,6 +29,15 @@ Managed Service for PostgreSQL:
 * [Создать резервную копию](postgresql/new-copy.md)
 * [Восстановить кластер](postgresql/recover-copy.md)
 * [Удалить кластер](postgresql/delete-cluster.md)
+
+Managed OpenSearch:
+
+* [Создать кластер](opensearch/create-cluster.md)
+* [Изменить настройки кластера](opensearch/edit-cluster.md)
+* [Подключиться к кластеру](opensearch/connect.md)
+* [Управлять резервными копиями](opensearch/backups.md)
+* [Восстановить кластер](opensearch/recover-copy.md)
+* [Удалить кластер](opensearch/delete-cluster.md)
 
 Managed Service for ClickHouse®:
 
@@ -112,11 +124,11 @@ Managed Service for Apache Airflow™:
 * [Создать канал уведомлений](monitoring/alerts-create-contact-point.md)
 * [Создать правило алертинга](monitoring/alerts-create-rule.md)
 
-## DataLens {#datalens}
+## DataLens Platform {#datalens}
 
 * [Установить образы](datalens/install-images.md)
-* [Включить DataLens](datalens/configure.md)
-* [Отключить DataLens](datalens/disable.md)
+* [Включить DataLens Platform](datalens/configure.md)
+* [Отключить DataLens Platform](datalens/disable.md)
 
 ## Политики {#policies}
 
@@ -131,11 +143,17 @@ Managed Service for Apache Airflow™:
 * [Настроить и активировать](speechsense/configure.md)
 * [Отключить](speechsense/disable.md)
 
-## AI Studio {#ai-studio}
+## AI Studio generic 3.0 {#ai-studio}
+
+* [Загрузить образы](ai-studio-3/install-images.md)
+* [Включить AI Studio](ai-studio-3/configure.md)
+* [Отключить AI Studio](ai-studio-3/disable.md)
+
+## Model Gallery и Agent Atelier (устарело) {#legacy-ai-studio}
 
 * [Загрузить образы](ai-studio/install-images.md)
-* [Включить AI Studio](ai-studio/configure.md)
-* [Отключить AI Studio](ai-studio/disable.md)
+* [Включить модули](ai-studio/configure.md)
+* [Отключить модули](ai-studio/disable.md)
 
 ## Проекты {#projects}
 

@@ -39,6 +39,7 @@ output "my_saml_app.status" {
     - `value` (*Read-Only*) (String). Value of the NameID.
 - `created_at` (*Read-Only*) (String). Creation timestamp.
 - `description` (*Read-Only*) (String). Description of the SAML application.
+- `display_name` (*Read-Only*) (String). Convenient name of the application.
 - `group_claims_settings` [Block]. Group claims settings for the SAML application.
   - `group_attribute_name` (*Read-Only*) (String). Name of the SAML attribute that contains group information.
   - `group_attribute_value` (*Read-Only*) (String). Source of the group value provided to the application.
@@ -60,6 +61,7 @@ output "my_saml_app.status" {
     - `index` (*Read-Only*) (Number). Optional index for the assertion consumer service.
     - `url` (*Read-Only*) (String). The URL where SAML responses are sent.
   - `entity_id` (*Read-Only*) (String). Service provider entity ID.
+  - `sign_on_url` (*Read-Only*) (String). SP-initiated sign-on URL.
   - `slo_urls` [Block]. Single Logout Service URLs.
     - `protocol_binding` (*Read-Only*) (String). Protocol binding supported by the logout endpoint.
     - `response_url` (*Read-Only*) (String). Optional separate URL for logout responses.
@@ -71,3 +73,5 @@ output "my_saml_app.status" {
   - `read` (String). A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
   - `update` (String). A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
 - `updated_at` (*Read-Only*) (String). Modification timestamp.
+- `visible_in_my_apps` (*Read-Only*) (Bool). Whether the application is visible to assigned users in the My Applications portal.
+ Default value: false.

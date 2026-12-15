@@ -78,6 +78,7 @@ resource "yandex_organizationmanager_idp_application_saml_application" "example_
     - `value` (String). Value of the NameID.
 - `created_at` (*Read-Only*) (String). Creation timestamp.
 - `description` (String). Description of the SAML application.
+- `display_name` (String). Convenient name of the application.
 - `group_claims_settings` [Block]. Group claims settings for the SAML application.
   - `group_attribute_name` (String). Name of the SAML attribute that contains group information.
   - `group_attribute_value` (String). Source of the group value provided to the application.
@@ -99,6 +100,7 @@ resource "yandex_organizationmanager_idp_application_saml_application" "example_
     - `index` (Number). Optional index for the assertion consumer service.
     - `url` (**Required**)(String). The URL where SAML responses are sent.
   - `entity_id` (**Required**)(String). Service provider entity ID.
+  - `sign_on_url` (String). SP-initiated sign-on URL.
   - `slo_urls` [Block]. Single Logout Service URLs.
     - `protocol_binding` (**Required**)(String). Protocol binding supported by the logout endpoint.
     - `response_url` (String). Optional separate URL for logout responses.
@@ -110,5 +112,7 @@ resource "yandex_organizationmanager_idp_application_saml_application" "example_
   - `read` (String). A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
   - `update` (String). A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
 - `updated_at` (*Read-Only*) (String). Modification timestamp.
+- `visible_in_my_apps` (Bool). Whether the application is visible to assigned users in the My Applications portal.
+ Default value: false.
 
 

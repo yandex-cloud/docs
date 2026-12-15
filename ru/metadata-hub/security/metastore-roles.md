@@ -26,6 +26,12 @@ alternate:
 
 {% include [managed-metastore.viewer](../../_roles/managed-metastore/viewer.md) %}
 
+
+## managed-metastore.operator {#managed-metastore-operator}
+
+{% include [managed-metastore.operator](../../_roles/managed-metastore/operator.md) %}
+
+
 ## {{ roles.metastore.editor }} {#managed-metastore-editor}
 
 {% include [managed-metastore.editor](../../_roles/managed-metastore/editor.md) %}

@@ -9,6 +9,6 @@
 * просматривать информацию о [заданиях](../../managed-spark/operations/index.md#jobs), а также создавать, запускать и отменять их;
 * просматривать информацию о [квотах](../../managed-spark/concepts/limits.md#quotas) сервиса {{ msp-name }}.
 
-Включает разрешения, предоставляемые ролями `managed-spark.user` и `managed-spark.maintenanceTask.editor`.
+Включает разрешения, предоставляемые ролями `managed-spark.user` и `managed-spark.operator`.
 
 Для создания кластеров {{ SPRK }} дополнительно необходима роль `vpc.user`.

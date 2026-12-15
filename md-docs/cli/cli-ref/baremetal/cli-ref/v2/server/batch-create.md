@@ -161,7 +161,7 @@ Ram size.
 >>>> - device-id (string)\
 Selects one device instead of CPU, RAM, disks, NIC, PSU and GPU components.
 >>>> - server-product-id (string)\
-ID of the product selected for the server order. To get available product IDs, use [ConfigurationService.ListServerProducts]. Leave empty to order a general-purpose server.
+ID of the product selected for the server order. Use the key of a configuration label of type 'server_product'. Leave empty to order a general-purpose server.
 >>> - stock-configuration-id (string)\
 ID of the stock configuration.
 

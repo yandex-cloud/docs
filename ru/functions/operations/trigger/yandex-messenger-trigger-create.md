@@ -4,9 +4,9 @@ alternate:
     type: text/markdown
     title: Markdown version
 ---
-# Создать триггер для Яндекс Мессенджера, который вызывает функцию {{ sf-name }}
+# Создать триггер для Телемоста, который вызывает функцию {{ sf-name }}
 
-Создайте [триггер для Яндекс Мессенджера](../../concepts/trigger/yandex-messenger-trigger.md), который будет вызывать [функцию](../../concepts/function.md) {{ sf-name }}, когда бот получает новое обновление.
+Создайте [триггер для Телемоста](../../concepts/trigger/yandex-messenger-trigger.md), который будет вызывать [функцию](../../concepts/function.md) {{ sf-name }}, когда бот получает новое обновление.
 
 ## Перед началом работы {#before-you-begin}
 
@@ -33,9 +33,9 @@ alternate:
     1. В блоке **{{ ui-key.yacloud.serverless-functions.triggers.form.section_base }}**:
 
         * (Опционально) Введите имя и описание триггера.
-        * В поле **{{ ui-key.yacloud.serverless-functions.triggers.form.field_type }}** выберите `Яндекс Мессенджер`.
+        * В поле **{{ ui-key.yacloud.serverless-functions.triggers.form.field_type }}** выберите `Телемост`.
 
-    1. В блоке **Настройки Яндекс Мессенджера**:
+    1. В блоке **Настройки Телемоста**:
 
         1. Укажите OAuth-токен бота, полученный при создании бота.
         1. (Опционально) Выберите опцию **Перезаписать вебхук**, если для бота задан вебхук с другим URL, иначе при создании триггера возникнет ошибка. Если вебхук уже указывает на этот триггер, он не изменится вне зависимости от того, выбрана ли опция.
@@ -66,7 +66,7 @@ alternate:
 
   {% include [default-catalogue](../../../_includes/default-catalogue.md) %}
 
-  Чтобы создать триггер для Яндекс Мессенджера, который вызывает функцию, выполните команду:
+  Чтобы создать триггер для Телемоста, который вызывает функцию, выполните команду:
 
     ```bash
     yc serverless trigger v2 create yandex-messenger <имя_триггера> \
@@ -119,7 +119,7 @@ alternate:
 
 - API {#api}
 
-  Чтобы создать триггер для Яндекс Мессенджера, который вызывает функцию, воспользуйтесь методом REST API [create](../../triggers/api-ref/v2/Trigger/create.md) для ресурса [Trigger](../../triggers/api-ref/v2/Trigger/index.md) или вызовом gRPC API [TriggerService/Create](../../triggers/api-ref/v2/grpc/Trigger/create.md).
+  Чтобы создать триггер для Телемоста, который вызывает функцию, воспользуйтесь методом REST API [create](../../triggers/api-ref/v2/Trigger/create.md) для ресурса [Trigger](../../triggers/api-ref/v2/Trigger/index.md) или вызовом gRPC API [TriggerService/Create](../../triggers/api-ref/v2/grpc/Trigger/create.md).
 
 {% endlist %}
 

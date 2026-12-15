@@ -1010,8 +1010,6 @@
 
  - [Overview](cli-ref/baremetal/cli-ref/v2/configuration/index.md)
 
- - [list-server-products](cli-ref/baremetal/cli-ref/v2/configuration/list-server-products.md)
-
  - [resolve-configuration-default-storage](cli-ref/baremetal/cli-ref/v2/configuration/resolve-configuration-default-storage.md)
 
  - [resolve-configurations-default-storages](cli-ref/baremetal/cli-ref/v2/configuration/resolve-configurations-default-storages.md)
@@ -1424,6 +1422,28 @@
 
  - [get-usage](cli-ref/billing/cli-ref/v1/metadata/get-usage.md)
 
+##### periodic-report
+
+ - [Overview](cli-ref/billing/cli-ref/v1/periodic-report/index.md)
+
+ - [create](cli-ref/billing/cli-ref/v1/periodic-report/create.md)
+
+ - [delete](cli-ref/billing/cli-ref/v1/periodic-report/delete.md)
+
+ - [force-reexport](cli-ref/billing/cli-ref/v1/periodic-report/force-reexport.md)
+
+ - [list](cli-ref/billing/cli-ref/v1/periodic-report/list.md)
+
+ - [resume](cli-ref/billing/cli-ref/v1/periodic-report/resume.md)
+
+##### single-report
+
+ - [Overview](cli-ref/billing/cli-ref/v1/single-report/index.md)
+
+ - [export](cli-ref/billing/cli-ref/v1/single-report/export.md)
+
+ - [get-detailed-pdf](cli-ref/billing/cli-ref/v1/single-report/get-detailed-pdf.md)
+
 #### consumption-core
 
  - [Overview](cli-ref/billing/cli-ref/consumption-core/index.md)
@@ -1457,6 +1477,28 @@
  - [get-service-instance](cli-ref/billing/cli-ref/metadata/get-service-instance.md)
 
  - [get-usage](cli-ref/billing/cli-ref/metadata/get-usage.md)
+
+#### periodic-report
+
+ - [Overview](cli-ref/billing/cli-ref/periodic-report/index.md)
+
+ - [create](cli-ref/billing/cli-ref/periodic-report/create.md)
+
+ - [delete](cli-ref/billing/cli-ref/periodic-report/delete.md)
+
+ - [force-reexport](cli-ref/billing/cli-ref/periodic-report/force-reexport.md)
+
+ - [list](cli-ref/billing/cli-ref/periodic-report/list.md)
+
+ - [resume](cli-ref/billing/cli-ref/periodic-report/resume.md)
+
+#### single-report
+
+ - [Overview](cli-ref/billing/cli-ref/single-report/index.md)
+
+ - [export](cli-ref/billing/cli-ref/single-report/export.md)
+
+ - [get-detailed-pdf](cli-ref/billing/cli-ref/single-report/get-detailed-pdf.md)
 
 ### cdn
 
@@ -2918,6 +2960,8 @@
 
  - [Overview](cli-ref/compute/cli-ref/v0/reserved-instance-pool/index.md)
 
+ - [add-access-binding](cli-ref/compute/cli-ref/v0/reserved-instance-pool/add-access-binding.md)
+
  - [create](cli-ref/compute/cli-ref/v0/reserved-instance-pool/create.md)
 
  - [delete](cli-ref/compute/cli-ref/v0/reserved-instance-pool/delete.md)
@@ -2926,9 +2970,15 @@
 
  - [list](cli-ref/compute/cli-ref/v0/reserved-instance-pool/list.md)
 
+ - [list-access-bindings](cli-ref/compute/cli-ref/v0/reserved-instance-pool/list-access-bindings.md)
+
  - [list-instances](cli-ref/compute/cli-ref/v0/reserved-instance-pool/list-instances.md)
 
  - [list-operations](cli-ref/compute/cli-ref/v0/reserved-instance-pool/list-operations.md)
+
+ - [remove-access-binding](cli-ref/compute/cli-ref/v0/reserved-instance-pool/remove-access-binding.md)
+
+ - [set-access-bindings](cli-ref/compute/cli-ref/v0/reserved-instance-pool/set-access-bindings.md)
 
  - [update](cli-ref/compute/cli-ref/v0/reserved-instance-pool/update.md)
 
@@ -3392,6 +3442,8 @@
 
  - [Overview](cli-ref/compute/cli-ref/reserved-instance-pool/index.md)
 
+ - [add-access-binding](cli-ref/compute/cli-ref/reserved-instance-pool/add-access-binding.md)
+
  - [create](cli-ref/compute/cli-ref/reserved-instance-pool/create.md)
 
  - [delete](cli-ref/compute/cli-ref/reserved-instance-pool/delete.md)
@@ -3400,9 +3452,15 @@
 
  - [list](cli-ref/compute/cli-ref/reserved-instance-pool/list.md)
 
+ - [list-access-bindings](cli-ref/compute/cli-ref/reserved-instance-pool/list-access-bindings.md)
+
  - [list-instances](cli-ref/compute/cli-ref/reserved-instance-pool/list-instances.md)
 
  - [list-operations](cli-ref/compute/cli-ref/reserved-instance-pool/list-operations.md)
+
+ - [remove-access-binding](cli-ref/compute/cli-ref/reserved-instance-pool/remove-access-binding.md)
+
+ - [set-access-bindings](cli-ref/compute/cli-ref/reserved-instance-pool/set-access-bindings.md)
 
  - [update](cli-ref/compute/cli-ref/reserved-instance-pool/update.md)
 

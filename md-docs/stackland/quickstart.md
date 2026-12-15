@@ -1,6 +1,12 @@
-[Документация Yandex Cloud](../index.md) > [Yandex Cloud Stackland](index.md) > Установка
+[Документация Yandex Cloud](../index.md) > [Yandex Cloud Stackland](index.md) > Самостоятельная установка
 
 # Руководство по установке
+
+{% note tip %}
+
+Для развертывания на Yandex BareMetal рекомендуем [BareMetal Extend](tutorials/install-with-baremetal-extend.md): решение автоматизирует подготовку серверов и установку Stackland. Ниже приведено руководство по самостоятельной установке для других сценариев.
+
+{% endnote %}
 
 На этой странице описан общий процесс развертывания кластера Yandex Cloud Stackland на заранее подготовленной инфраструктуре. Его можно использовать для разных окружений, например для серверов Yandex BareMetal или виртуальных машин в Compute Cloud.
 
@@ -235,13 +241,13 @@ spec:
 Скачайте инструмент `sladm` и установочный образ:
 
 ```bash
-wget https://storage.yandexcloud.net/stackland-public/stackland/26.3.4/sladm-26.3.4-linux-amd64.zip
-unzip sladm-26.3.4-linux-amd64.zip
+wget https://storage.yandexcloud.net/stackland-public/stackland/26.4.0/sladm-26.4.0-linux-amd64.zip
+unzip sladm-26.4.0-linux-amd64.zip
 chmod +x sladm
 
-wget https://storage.yandexcloud.net/stackland-public/stackland/26.3.4/images/stackland-amd64-26.3.4.iso
-wget https://storage.yandexcloud.net/stackland-public/stackland/26.3.4/images/stackland-amd64-26.3.4.iso.sha256
-sha256sum -c stackland-amd64-26.3.4.iso.sha256
+wget https://storage.yandexcloud.net/stackland-public/stackland/26.4.0/images/stackland-amd64-26.4.0.iso
+wget https://storage.yandexcloud.net/stackland-public/stackland/26.4.0/images/stackland-amd64-26.4.0.iso.sha256
+sha256sum -c stackland-amd64-26.4.0.iso.sha256
 ```
 
 ### Подготовка секретов {#prepare-secrets}
@@ -457,7 +463,7 @@ sladm validate --config config/
    * `--config` — путь к папке с конфигурационными файлами Stackland;
    * `--image-bundle` — тип пакета образов. Используйте `full` для полного набора всех необходимых образов.
 
-   Команда создаст папку `stackland-26.3.4-full-oci` с образами контейнеров в формате OCI. Папка занимает 20-25 ГБ.
+   Команда создаст папку `stackland-26.4.0-full-oci` с образами контейнеров в формате OCI. Папка занимает 20-25 ГБ.
 
    {% note info %}
 
@@ -467,9 +473,9 @@ sladm validate --config config/
 
 2. Подготовьте список файлов для переноса:
 
-   * `stackland-26.3.4-full-oci/` — папка с образами контейнеров;
+   * `stackland-26.4.0-full-oci/` — папка с образами контейнеров;
    * `config/` — папка с конфигурационными файлами;
-   * `stackland-26.3.4-amd64.iso` — установочный ISO-образ;
+   * `stackland-26.4.0-amd64.iso` — установочный ISO-образ;
    * `sladm` — инструмент установки.
 
 #### Перенос артефактов на изолированную машину {#offline-transfer}
@@ -493,7 +499,7 @@ sladm validate --config config/
 ```bash
 sladm install \
   --config config/ \
-  --image-bundle-folder stackland-26.3.4-full-oci \
+  --image-bundle-folder stackland-26.4.0-full-oci \
   --image-bundle full
 ```
 
@@ -550,7 +556,7 @@ sladm install \
 * `https://prometheus.sys.$cluster.$baseDomain` — метрики кластера в Prometheus.
 * `https://alertmanager.sys.$cluster.$baseDomain` — алерты кластера в Alertmanager.
 
-Убедившись, что консоль доступна, создайте пользователя, от имени которого вы будете производить последующую настройку, и загрузите его `kubeconfig`.
+Убедившись, что консоль доступна, настройте федеративного пользователя либо создайте встроенного пользователя, если встроенный вход разрешен. Назначьте ему права для последующей настройки и загрузите его `kubeconfig`. Сохраните также kubeconfig администратора установки: он нужен для [аварийного доступа](access-management.md#emergency-access), если вход через IAM или IdP станет недоступен.
 
 Если вы настроили Object Storage по [примеру выше](#component-configuration), проверьте примененную конфигурацию с помощью `kubeconfig` администратора кластера:
 

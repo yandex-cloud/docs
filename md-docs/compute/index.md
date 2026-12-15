@@ -1142,6 +1142,8 @@
 
  - [Overview](cli-ref/v0/reserved-instance-pool/index.md)
 
+ - [add-access-binding](cli-ref/v0/reserved-instance-pool/add-access-binding.md)
+
  - [create](cli-ref/v0/reserved-instance-pool/create.md)
 
  - [delete](cli-ref/v0/reserved-instance-pool/delete.md)
@@ -1150,9 +1152,15 @@
 
  - [list](cli-ref/v0/reserved-instance-pool/list.md)
 
+ - [list-access-bindings](cli-ref/v0/reserved-instance-pool/list-access-bindings.md)
+
  - [list-instances](cli-ref/v0/reserved-instance-pool/list-instances.md)
 
  - [list-operations](cli-ref/v0/reserved-instance-pool/list-operations.md)
+
+ - [remove-access-binding](cli-ref/v0/reserved-instance-pool/remove-access-binding.md)
+
+ - [set-access-bindings](cli-ref/v0/reserved-instance-pool/set-access-bindings.md)
 
  - [update](cli-ref/v0/reserved-instance-pool/update.md)
 
@@ -1616,6 +1624,8 @@
 
  - [Overview](cli-ref/reserved-instance-pool/index.md)
 
+ - [add-access-binding](cli-ref/reserved-instance-pool/add-access-binding.md)
+
  - [create](cli-ref/reserved-instance-pool/create.md)
 
  - [delete](cli-ref/reserved-instance-pool/delete.md)
@@ -1624,9 +1634,15 @@
 
  - [list](cli-ref/reserved-instance-pool/list.md)
 
+ - [list-access-bindings](cli-ref/reserved-instance-pool/list-access-bindings.md)
+
  - [list-instances](cli-ref/reserved-instance-pool/list-instances.md)
 
  - [list-operations](cli-ref/reserved-instance-pool/list-operations.md)
+
+ - [remove-access-binding](cli-ref/reserved-instance-pool/remove-access-binding.md)
+
+ - [set-access-bindings](cli-ref/reserved-instance-pool/set-access-bindings.md)
 
  - [update](cli-ref/reserved-instance-pool/update.md)
 

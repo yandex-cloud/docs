@@ -14,7 +14,8 @@ flowchart BT
     managed-spark.maintenanceTask.viewer --> managed-spark.maintenanceTask.editor["`managed-spark.
     maintenanceTask.editor`"]
     managed-spark.maintenanceTask.viewer --> managed-spark.viewer
-    managed-spark.maintenanceTask.editor --> managed-spark.editor
+    managed-spark.maintenanceTask.editor --> managed-spark.operator
+    managed-spark.operator --> managed-spark.editor
     managed-spark.integrationProvider["`managed-spark.
     integrationProvider`"]
 ```

@@ -41,7 +41,7 @@ config:
 ---
 flowchart BT
     managed-airflow.auditor --> managed-airflow.viewer
-    managed-airflow.viewer --> managed-airflow.user 
+    managed-airflow.viewer --> managed-airflow.user
     managed-airflow.user --> managed-airflow.editor
     managed-airflow.editor --> managed-airflow.admin
     managed-airflow.auditor --> managed-airflow.maintenanceTask.viewer["`managed-airflow.
@@ -49,7 +49,8 @@ flowchart BT
     managed-airflow.maintenanceTask.viewer --> managed-airflow.viewer
     managed-airflow.maintenanceTask.viewer --> managed-airflow.maintenanceTask.editor["`managed-airflow.
     maintenanceTask.editor`"]
-    managed-airflow.maintenanceTask.editor --> managed-airflow.editor
+    managed-airflow.maintenanceTask.editor --> managed-airflow.operator
+    managed-airflow.operator --> managed-airflow.editor
     managed-airflow.integrationProvider["`managed-airflow.
     integrationProvider`"]
 ```
@@ -81,6 +82,25 @@ flowchart BT
 
 Включает разрешения, предоставляемые ролью `managed-airflow.viewer`.
 
+
+#### managed-airflow.operator {#managed-airflow-operator}
+
+Роль `managed-airflow.operator` позволяет запускать и останавливать кластеры Apache Airflow™, а также просматривать и изменять задания на их техническое обслуживание.
+
+Пользователи с этой ролью могут:
+
+* просматривать информацию о [кластерах Apache Airflow™](../concepts/index.md#cluster) и назначенных [правах доступа](../../iam/concepts/access-control/index.md) к ним;
+* запускать и останавливать кластеры Apache Airflow™;
+* просматривать информацию о заданиях на [техническое обслуживание](../concepts/maintenance.md) кластеров Apache Airflow™ и изменять такие задания;
+* просматривать информацию о [квотах](../concepts/limits.md#quotas) сервиса Managed Service for Apache Airflow™.
+
+Включает разрешения, предоставляемые ролью `managed-airflow.maintenanceTask.editor`.
+
+Роль не предоставляет разрешений на создание, изменение и удаление кластеров, изменение прав доступа к ним, а также на использование веб-интерфейса и API Apache Airflow™.
+
+Роль можно назначить на отдельный кластер, каталог, облако или организацию. При назначении роли на кластер разрешения действуют в пределах этого кластера.
+
+
 #### managed-airflow.editor {#managed-airflow-editor}
 
 Роль `managed-airflow.editor` позволяет управлять кластерами Apache Airflow™.
@@ -93,7 +113,7 @@ flowchart BT
 * [отправлять запросы](../operations/af-interfaces.md#rest-api) к API Apache Airflow™;
 * просматривать информацию о [квотах](../concepts/limits.md#quotas) сервиса Managed Service for Apache Airflow™.
 
-Включает разрешения, предоставляемые ролями `managed-airflow.user` и `managed-airflow.maintenanceTask.editor`.
+Включает разрешения, предоставляемые ролями `managed-airflow.user` и `managed-airflow.operator`.
 
 Для создания кластеров Apache Airflow™ дополнительно необходима роль `vpc.user`.
 

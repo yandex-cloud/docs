@@ -10,6 +10,6 @@ Users with this role can:
 * View info on the quotas for {{ yandex-cloud }} managed DB services.
 * View info on the relevant [cloud](../../resource-manager/concepts/resources-hierarchy.md#cloud) and [folder](../../resource-manager/concepts/resources-hierarchy.md#folder).
 
-This role includes the `managed-metastore.viewer` and `managed-metastore.maintenanceTask.editor` permissions.
+This role includes the `managed-metastore.viewer` and `managed-metastore.operator` permissions.
 
 To create clusters, you also need the `vpc.user` [role](../../vpc/security/index.md#vpc-user).

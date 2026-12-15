@@ -14,7 +14,8 @@ flowchart BT
     managed-trino.maintenanceTask.viewer --> managed-trino.maintenanceTask.editor["`managed-trino.
     maintenanceTask.editor`"]
     managed-trino.maintenanceTask.viewer --> managed-trino.viewer
-    managed-trino.maintenanceTask.editor --> managed-trino.editor
+    managed-trino.maintenanceTask.editor --> managed-trino.operator
+    managed-trino.operator --> managed-trino.editor
     managed-trino.integrationProvider["`managed-trino.
     integrationProvider`"]
 ```

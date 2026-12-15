@@ -8,6 +8,7 @@
 С предлагаемой инструкцией вы научитесь автоматически реплицировать логи с виртуальной машины в бакет Object Storage с помощью обработчика логов [Fluent Bit](https://fluentbit.io).
 
 Решение, которое описано ниже, работает по следующей схеме:
+
 1. На рабочей ВМ запущен Fluent Bit как [systemd](https://ru.wikipedia.org/wiki/Systemd)-модуль.
 1. Fluent Bit собирает логи в соответствии с настройками конфигурации и отправляет их в [поток](../../data-streams/concepts/glossary.md#stream-concepts) Data Streams по протоколу [Amazon Kinesis Data Streams](https://aws.amazon.com/ru/kinesis/data-streams/).
 1. В рабочем каталоге настроен [трансфер](../concepts/index.md#transfer) Data Transfer, который забирает данные из потока и сохраняет в [бакет](../../storage/concepts/bucket.md) Object Storage.
@@ -59,6 +60,7 @@
     ```bash
     aws configure
     ```
+
 1. Последовательно введите:
 
     * `AWS Access Key ID [None]:` — [идентификатор ключа](../../iam/concepts/authorization/access-key.md) сервисного аккаунта.
@@ -125,7 +127,7 @@
      1. В списке **Тип базы данных** выберите `Object Storage`.
      1. Введите имя созданного ранее [бакета](../../storage/concepts/bucket.md).
      1. Выберите созданный ранее сервисный аккаунт `logs-sa`.
-     1. В поле **Выходной формат** выберите `JSON`.
+     1. В поле **Формат данных** выберите `JSON`.
      1. Нажмите кнопку **Создать**.
   1. Создайте трансфер:
      1. На панели слева выберите ![image](../../_assets/console-icons/arrow-right-arrow-left.svg) **Трансферы**.

@@ -11,6 +11,9 @@ alternate:
 * [Создать пользователя](iam/create-user.md)
 * [Создать группу пользователей](iam/create-group.md)
 * [Подключить SAML-федерацию](iam/connect-saml-federation.md)
+* [Настроить SCIM](iam/configure-scim.md)
+* [Заменить токен SCIM-подключения](iam/rotate-scim-token.md)
+* [Отключить встроенных пользователей](iam/disable-local-users.md)
 * [Назначить права доступа](iam/assign-role.md)
 * [Создать резервную копию YDB](iam/ydb-backup.md)
 * [Восстановить YDB из резервной копии](iam/ydb-restore.md)
@@ -30,6 +33,15 @@ alternate:
 * [Создать резервную копию](postgresql/new-copy.md)
 * [Восстановить кластер](postgresql/recover-copy.md)
 * [Удалить кластер](postgresql/delete-cluster.md)
+
+Managed OpenSearch:
+
+* [Создать кластер](opensearch/create-cluster.md)
+* [Изменить настройки кластера](opensearch/edit-cluster.md)
+* [Подключиться к кластеру](opensearch/connect.md)
+* [Управлять резервными копиями](opensearch/backups.md)
+* [Восстановить кластер](opensearch/recover-copy.md)
+* [Удалить кластер](opensearch/delete-cluster.md)
 
 {{ mch-name }}:
 
@@ -116,11 +128,11 @@ alternate:
 * [Создать канал уведомлений](monitoring/alerts-create-contact-point.md)
 * [Создать правило алертинга](monitoring/alerts-create-rule.md)
 
-## {{ datalens-name }} {#datalens}
+## {{ datalens-platform-name }} {#datalens}
 
 * [Установить образы](datalens/install-images.md)
-* [Включить {{ datalens-name }}](datalens/configure.md)
-* [Отключить {{ datalens-name }}](datalens/disable.md)
+* [Включить {{ datalens-platform-name }}](datalens/configure.md)
+* [Отключить {{ datalens-platform-name }}](datalens/disable.md)
 
 ## Политики {#policies}
 
@@ -135,11 +147,17 @@ alternate:
 * [Настроить и активировать](speechsense/configure.md)
 * [Отключить](speechsense/disable.md)
 
-## {{ ai-studio-name }} {#ai-studio}
+## {{ ai-studio-name }} generic 3.0 {#ai-studio}
+
+* [Загрузить образы](ai-studio-3/install-images.md)
+* [Включить {{ ai-studio-name }}](ai-studio-3/configure.md)
+* [Отключить {{ ai-studio-name }}](ai-studio-3/disable.md)
+
+## {{ model-gallery-name }} и {{ agent-atelier-name }} (устарело) {#legacy-ai-studio}
 
 * [Загрузить образы](ai-studio/install-images.md)
-* [Включить {{ ai-studio-name }}](ai-studio/configure.md)
-* [Отключить {{ ai-studio-name }}](ai-studio/disable.md)
+* [Включить модули](ai-studio/configure.md)
+* [Отключить модули](ai-studio/disable.md)
 
 ## Проекты {#projects}
 

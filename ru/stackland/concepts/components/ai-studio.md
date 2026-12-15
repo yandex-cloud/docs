@@ -4,7 +4,13 @@ alternate:
     type: text/markdown
     title: Markdown version
 ---
-# {{ ai-studio-name }}
+# {{ model-gallery-name }} и {{ agent-atelier-name }}
+
+{% note warning "Устарело" %}
+
+Эта страница относится к прежним модулям {{ model-gallery-name }} и {{ agent-atelier-name }}. Для новых установок используйте [{{ ai-studio-name }} generic 3.0](ai-studio-3.md). Для перехода с прежних модулей требуется [переустановка](../../operations/ai-studio-3/configure.md#reinstall).
+
+{% endnote %}
 
 {{ ai-studio-full-name }} — платформа для работы с генеративными моделями и создания AI-агентов в составе {{ stackland-name }}. Позволяет выполнять запросы к языковым моделям, получать эмбеддинги, создавать ассистентов и подключать к ним инструменты.
 

@@ -17,11 +17,20 @@ description:
   - >-
     Платформа позволит быстро развернуть в закрытом контуре {{
     foundation-models-name }} для разработки AI-приложений и агентов, а также {{
-    speechsense-name }} для речевой аналитики и BI-систему {{ datalens-name }}.
+    speechsense-name }} для речевой аналитики и {{ datalens-platform-name }} для
+    бизнес-аналитики и работы с каталогом метаданных.
 links:
-  - title: Начало работы
+  - title: Установка в существующий Kubernetes
+    description: Подготовьте кластер вашей организации и установите платформу из Helm-чарта
+    href: kubernetes/
+  - title: Установка через BareMetal Extend
+    description: >-
+      Разверните кластер {{ stackland-name }} на выделенных серверах по
+      рекомендуемому сценарию
+    href: tutorials/install-with-baremetal-extend.md
+  - title: Самостоятельная установка
     description: Сконфигурируйте и разверните кластер {{ stackland-name }}
-    href: quickstart
+    href: quickstart.md
   - title: Сборник рецептов администратора
     description: >-
       Установите {{ stackland-name }}, настройте доступ и безопасность и
@@ -32,10 +41,10 @@ links:
     href: operations/
   - title: Управление доступом
     description: Узнайте, как управлять доступом к кластеру {{ stackland-name }}
-    href: access-management
+    href: access-management.md
   - title: Правила тарификации
     description: Цены и правила расчета стоимости услуг сервиса
-    href: pricing
+    href: pricing.md
 meta:
   alternate:
     - href: ru/stackland/index.yaml

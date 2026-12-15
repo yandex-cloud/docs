@@ -4,7 +4,7 @@
 
 Создайте каталог [Iceberg REST Catalog](../../concepts/components/rest-catalog.md) в [пространстве имен проекта](../projects/manage-namespaces.md). В кластере должны быть включены компоненты Iceberg REST Catalog и [Object Storage](../../concepts/components/storage.md).
 
-Бакет для данных каталога и ключ доступа к нему создаются автоматически. Предварительно создавать их не требуется.
+Бакет для данных каталога создается автоматически.
 
 ## Через CLI {#cli}
 
@@ -36,7 +36,7 @@
     kubectl get stacklandrestcatalog analytics -n <пространство_имен>
     ```
 
-    Дождитесь состояния `ready` в столбце `Phase`.
+    Дождитесь состояния `Ready` в столбце `Phase`.
 
 ## Через консоль управления {#console}
 

@@ -1,8 +1,8 @@
 ### Квоты {#quotas}
 
-Квоты {{ src-full-name }} устанавливаются в зависимости от используемой подписки. Подробнее в разделе [Правила тарификации для {{ src-full-name }}]({{ link-src-docs }}/sourcecraft/pricing#tariff-differences).
+Квоты организации на хранилища и CI рассчитываются с учетом платных подписок {{ src-name }} и [подписок {{ ai-studio-full-name }}]({{ link-docs-ai }}ai-studio/manage/concepts/subscription). Подробнее в разделе [Правила тарификации для {{ src-full-name }}]({{ link-src-docs }}/sourcecraft/pricing#tariff-differences).
 
-На платной подписке можно самостоятельно [увеличить квоту нейрокредитов]({{ link-src-docs }}/sourcecraft/operations/increase-neurocredit-quota), а также [квоты на время работы CI-процессов и объем хранилищ приватных репозиториев]({{ link-src-docs }}/sourcecraft/operations/increase-resource-quotas). Фактическое потребление сверх объема, включенного в подписку, [оплачивается отдельно]({{ link-src-docs }}/sourcecraft/pricing#payg).
+На платной подписке {{ src-name }} можно самостоятельно [увеличить квоту нейрокредитов]({{ link-src-docs }}/sourcecraft/operations/increase-neurocredit-quota), а также [квоты на время работы CI-процессов и объем хранилищ приватных репозиториев]({{ link-src-docs }}/sourcecraft/operations/increase-resource-quotas). Фактическое потребление сверх объема, включенного в подписку, [оплачивается отдельно]({{ link-src-docs }}/sourcecraft/pricing#payg).
 
 Чтобы увеличить квоты публичных репозиториев образовательных и опенсорс-проектов, обратитесь в [техническую поддержку]({{ link-console-support }}?createTicket=true).
 

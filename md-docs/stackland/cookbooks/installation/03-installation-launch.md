@@ -138,7 +138,7 @@ sladm validate --config config/
 sladm install --config config/
 ```
 
-По умолчанию для процесса установки Stackland установлен тайм-аут в один час. При необходимости его можно переопределить с помощью флага `--installation-timeout`.
+По умолчанию для процесса установки Stackland установлен тайм-аут в один час. При необходимости его можно переопределить с помощью флага `--installation-timeout`. Например: `sladm install --config config/ --installation-timeout 2h`. Значение выбирайте по размеру кластера и ожидаемой длительности установки. При последующем обновлении через `TargetInstallationState` действует [отдельная настройка бюджета времени](../../operations/cluster/upgrade-cluster.md#installation-timeout).
 
 ## Этапы установки {#installation-stages}
 

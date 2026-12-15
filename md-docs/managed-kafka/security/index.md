@@ -52,7 +52,8 @@ flowchart BT
     managed-kafka.maintenanceTask.viewer --> managed-kafka.viewer
     managed-kafka.maintenanceTask.viewer --> managed-kafka.maintenanceTask.editor["`managed-kafka.
     maintenanceTask.editor`"]
-    managed-kafka.maintenanceTask.editor --> managed-kafka.editor
+    managed-kafka.maintenanceTask.editor --> managed-kafka.operator
+    managed-kafka.operator --> managed-kafka.editor
     managed-kafka.editor --> managed-kafka.admin
     managed-kafka.auditor --> managed-kafka.maintenanceTask.viewer["`managed-kafka.
     maintenanceTask.viewer`"]
@@ -89,6 +90,26 @@ flowchart BT
 
 Роль `managed-kafka.user` позволяет использовать [кластеры Apache Kafka®](../concepts/index.md).
 
+
+#### managed-kafka.operator {#managed-kafka-operator}
+
+Роль `managed-kafka.operator` позволяет запускать и останавливать кластеры Apache Kafka®, а также просматривать и изменять задания на их техническое обслуживание.
+
+Пользователи с этой ролью могут:
+
+* просматривать информацию о [кластерах Apache Kafka®](../concepts/index.md) и назначенных [правах доступа](../../iam/concepts/access-control/index.md) к ним;
+* запускать и останавливать кластеры Apache Kafka®;
+* просматривать информацию о заданиях на [техническое обслуживание](../concepts/maintenance.md) кластеров Apache Kafka® и изменять такие задания;
+* просматривать информацию о [квотах](../concepts/limits.md#mkf-quotas) сервиса Managed Service for Apache Kafka®;
+* просматривать информацию об операциях с ресурсами сервиса Managed Service for Apache Kafka®.
+
+Включает разрешения, предоставляемые ролью `managed-kafka.maintenanceTask.editor`.
+
+Роль не предоставляет разрешений на создание, изменение и удаление кластеров, изменение прав доступа к ним, просмотр пользователей, коннекторов и логов кластеров, а также на использование Kafka UI. Не включает разрешения ролей `managed-kafka.user` и `managed-kafka.interfaceUser`.
+
+Роль можно назначить на отдельный кластер, каталог, облако или организацию. При назначении роли на кластер разрешения действуют в пределах этого кластера.
+
+
 #### managed-kafka.editor {#managed-kafka-editor}
 
 Роль `managed-kafka.editor` позволяет управлять кластерами Apache Kafka®.
@@ -102,7 +123,7 @@ flowchart BT
 * просматривать информацию о [квотах](../concepts/limits.md#mkf-quotas) сервиса Managed Service for Apache Kafka®;
 * просматривать информацию об операциях с ресурсами сервиса Managed Service for Apache Kafka®.
 
-Включает разрешения, предоставляемые ролями `managed-kafka.viewer`, `managed-kafka.user`, `managed-kafka.interfaceUser` и `managed-kafka.maintenanceTask.editor`.
+Включает разрешения, предоставляемые ролями `managed-kafka.viewer`, `managed-kafka.user`, `managed-kafka.interfaceUser` и `managed-kafka.operator`.
 
 Для создания кластеров Apache Kafka® дополнительно необходима роль `vpc.user`.
 

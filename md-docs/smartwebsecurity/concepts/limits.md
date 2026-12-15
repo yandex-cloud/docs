@@ -72,7 +72,8 @@
 `smart-web-security.loadBalancers.count` | 1 ||
 || Суммарное количество [доменов](domain-protect.md#domain) в облаке 
 `smart-web-security.loadBalancerDomains.count` | 20 ||
-|| Количество [доменов](domain-protect.md#domain) для одного [прокси-сервера](domain-protect.md#proxy) | 20 ||
+|| Количество [доменов](domain-protect.md#domain) для одного [прокси-сервера](domain-protect.md#proxy)
+`smart-web-security.loadBalancerDomainsPerBalancer.count` | 20 ||
 || Суммарное количество [шаблонов ответа](response-templates.md) в облаке
 `smart-web-security.customPages.count` | 20 ||
 |#

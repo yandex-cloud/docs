@@ -52,6 +52,12 @@ alternate:
 
 {% include [managed-trino.user](../_roles/managed-trino/user.md) %}
 
+
+#### managed-trino.operator {#managed-trino-operator}
+
+{% include [managed-trino.operator](../_roles/managed-trino/operator.md) %}
+
+
 #### managed-trino.editor {#managed-trino-editor}
 
 {% include [managed-trino.editor](../_roles/managed-trino/editor.md) %}

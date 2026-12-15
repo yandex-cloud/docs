@@ -49,6 +49,12 @@ alternate:
 
 {% include [managed-airflow.user](../../_roles/managed-airflow/user.md) %}
 
+
+#### managed-airflow.operator {#managed-airflow-operator}
+
+{% include [managed-airflow.operator](../../_roles/managed-airflow/operator.md) %}
+
+
 #### managed-airflow.editor {#managed-airflow-editor}
 
 {% include [managed-airflow.editor](../../_roles/managed-airflow/editor.md) %}

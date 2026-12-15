@@ -1,6 +1,12 @@
-[Документация Yandex Cloud](../../../index.md) > [Yandex Cloud Stackland](../../index.md) > [Пошаговые инструкции](../index.md) > AI Studio > Включить AI Studio
+[Документация Yandex Cloud](../../../index.md) > [Yandex Cloud Stackland](../../index.md) > [Пошаговые инструкции](../index.md) > Model Gallery и Agent Atelier (устарело) > Включить модули
 
-# Включить AI Studio
+# Включить Model Gallery и Agent Atelier
+
+{% note warning "Устарело" %}
+
+Эта страница относится к прежним модулям Model Gallery и Agent Atelier. Чтобы [включить AI Studio generic 3.0](../ai-studio-3/configure.md), воспользуйтесь отдельной инструкцией. Для перехода с прежних модулей требуется [переустановка](../ai-studio-3/configure.md#reinstall).
+
+{% endnote %}
 
 Для работы [AI Studio](../../concepts/components/ai-studio.md) включите компоненты Object Storage, Model Gallery и Agent Atelier.
 
@@ -82,5 +88,5 @@ kubectl edit agentatelierconfig main
 
 ## Что дальше {#whats-next}
 
-* [Отключить AI Studio](disable.md)
+* [Отключить Model Gallery и Agent Atelier](disable.md)
 * [AI Studio](../../concepts/components/ai-studio.md)

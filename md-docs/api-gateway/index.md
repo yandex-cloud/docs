@@ -72,7 +72,7 @@ Yandex API Gateway — сервис для управления API-шлюзам
 
  - [Создать триггер для почты](operations/trigger/mail-trigger-create.md)
 
- - [Создать триггер для Яндекс Мессенджера](operations/trigger/yandex-messenger-trigger-create.md)
+ - [Создать триггер для Телемоста](operations/trigger/yandex-messenger-trigger-create.md)
 
  - [Создать триггер для Яндекс Формы](operations/trigger/yandex-forms-trigger-create.md)
 
@@ -258,7 +258,7 @@ Yandex API Gateway — сервис для управления API-шлюзам
 
  - [Триггер для почты](concepts/trigger/mail-trigger.md)
 
- - [Триггер для Яндекс Мессенджера](concepts/trigger/yandex-messenger-trigger.md)
+ - [Триггер для Телемоста](concepts/trigger/yandex-messenger-trigger.md)
 
  - [Триггер для Яндекс Формы](concepts/trigger/yandex-forms-trigger.md)
 

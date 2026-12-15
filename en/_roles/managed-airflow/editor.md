@@ -9,6 +9,6 @@ Users with this role can:
 * [Send requests](../../managed-airflow/operations/af-interfaces.md#rest-api) to the {{ AF }} API.
 * View info on [quotas](../../managed-airflow/concepts/limits.md#quotas) for {{ maf-name }}.
 
-This role includes the `managed-airflow.user` and `managed-airflow.maintenanceTask.editor` permissions.
+This role includes the `managed-airflow.user` and `managed-airflow.operator` permissions.
 
 To create {{ AF }} clusters, you also need the `vpc.user` role.

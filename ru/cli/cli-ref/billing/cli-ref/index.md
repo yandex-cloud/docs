@@ -53,6 +53,24 @@ Syntax:
 
   - [yc billing metadata get-usage](metadata/get-usage.md) — GetUsage returns usage metadata including available clouds, services, SKUs, label keys, and date ranges
 
+- [yc billing periodic-report](periodic-report/index.md) — Schedules recurring usage reports in Object Storage.
+
+  - [yc billing periodic-report create](periodic-report/create.md) — Creates a periodic usage report and optionally exports a historical period.
+
+  - [yc billing periodic-report delete](periodic-report/delete.md) — Deletes a periodic report and stops its scheduled exports.
+
+  - [yc billing periodic-report force-reexport](periodic-report/force-reexport.md) — Schedules a new export for the given dates on an active periodic report.
+
+  - [yc billing periodic-report list](periodic-report/list.md) — Lists periodic usage reports for the billing account.
+
+  - [yc billing periodic-report resume](periodic-report/resume.md) — Resumes a failed periodic report after its failure has been resolved.
+
+- [yc billing single-report](single-report/index.md) — Creates downloadable, one-time usage reports.
+
+  - [yc billing single-report export](single-report/export.md) — Generates a report for the requested period, using the selected format, aggregation and filters.
+
+  - [yc billing single-report get-detailed-pdf](single-report/get-detailed-pdf.md) — Generates a detailed usage report in PDF format for a billing account and date range.
+
 #### Global Flags
 
 #|

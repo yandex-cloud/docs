@@ -1,6 +1,12 @@
-[Документация Yandex Cloud](../../../index.md) > [Yandex Cloud Stackland](../../index.md) > [Пошаговые инструкции](../index.md) > AI Studio > Загрузить образы
+[Документация Yandex Cloud](../../../index.md) > [Yandex Cloud Stackland](../../index.md) > [Пошаговые инструкции](../index.md) > Model Gallery и Agent Atelier (устарело) > Загрузить образы
 
-# Загрузить образы AI Studio
+# Загрузить образы Model Gallery и Agent Atelier
+
+{% note warning "Устарело" %}
+
+Эта страница относится к прежним модулям Model Gallery и Agent Atelier. Чтобы [загрузить образы AI Studio generic 3.0](../ai-studio-3/install-images.md), воспользуйтесь отдельной инструкцией. Для перехода с прежних модулей требуется [переустановка](../ai-studio-3/configure.md#reinstall).
+
+{% endnote %}
 
 Образы компонентов Model Gallery и Agent Atelier поставляются в отдельных наборах `model-gallery` и `agent-atelier` и не входят в пакет `full`.
 
@@ -56,4 +62,4 @@ sladm push \
 
 ## Что дальше {#whats-next}
 
-* [Включить AI Studio](configure.md)
+* [Включить Model Gallery и Agent Atelier](configure.md)

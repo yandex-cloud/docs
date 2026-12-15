@@ -1822,7 +1822,8 @@ ZIP-архив через S3 бакет | 128 МБ
 `smart-web-security.loadBalancers.count` | 1 ||
 || Суммарное количество [доменов](../smartwebsecurity/concepts/domain-protect.md#domain) в облаке 
 `smart-web-security.loadBalancerDomains.count` | 20 ||
-|| Количество [доменов](../smartwebsecurity/concepts/domain-protect.md#domain) для одного [прокси-сервера](../smartwebsecurity/concepts/domain-protect.md#proxy) | 20 ||
+|| Количество [доменов](../smartwebsecurity/concepts/domain-protect.md#domain) для одного [прокси-сервера](../smartwebsecurity/concepts/domain-protect.md#proxy)
+`smart-web-security.loadBalancerDomainsPerBalancer.count` | 20 ||
 || Суммарное количество [шаблонов ответа](../smartwebsecurity/concepts/response-templates.md) в облаке
 `smart-web-security.customPages.count` | 20 ||
 |#

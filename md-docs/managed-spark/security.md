@@ -54,7 +54,8 @@ flowchart BT
     managed-spark.maintenanceTask.viewer --> managed-spark.maintenanceTask.editor["`managed-spark.
     maintenanceTask.editor`"]
     managed-spark.maintenanceTask.viewer --> managed-spark.viewer
-    managed-spark.maintenanceTask.editor --> managed-spark.editor
+    managed-spark.maintenanceTask.editor --> managed-spark.operator
+    managed-spark.operator --> managed-spark.editor
     managed-spark.integrationProvider["`managed-spark.
     integrationProvider`"]
 ```
@@ -90,6 +91,26 @@ flowchart BT
 
 Включает разрешения, предоставляемые ролью `managed-spark.viewer`.
 
+
+#### managed-spark.operator {#managed-spark-operator}
+
+Роль `managed-spark.operator` позволяет запускать и останавливать кластеры Apache Spark™, а также просматривать и изменять задания на их техническое обслуживание.
+
+Пользователи с этой ролью могут:
+
+* просматривать информацию о [кластерах Apache Spark™](concepts/index.md) и назначенных [правах доступа](../iam/concepts/access-control/index.md) к ним;
+* запускать и останавливать кластеры Apache Spark™;
+* просматривать информацию о заданиях на [техническое обслуживание](concepts/maintenance.md) кластеров Apache Spark™ и изменять такие задания;
+* просматривать информацию о [квотах](concepts/limits.md#quotas) сервиса Managed Service for Apache Spark™;
+* просматривать информацию об [окружениях](operations/environment-create.md), если эти ресурсы входят в область действия роли.
+
+Включает разрешения, предоставляемые ролью `managed-spark.maintenanceTask.editor`.
+
+Роль не предоставляет разрешений на создание, изменение и удаление кластеров, изменение прав доступа к ним, просмотр, создание и отмену заданий Apache Spark™, а также на использование веб-интерфейса Apache Spark™.
+
+Роль можно назначить на отдельный кластер, каталог, облако или организацию. При назначении роли на кластер разрешения действуют в пределах этого кластера.
+
+
 #### managed-spark.editor {#managed-spark-editor}
 
 Роль `managed-spark.editor` позволяет управлять кластерами Apache Spark™ и заданиями.
@@ -102,7 +123,7 @@ flowchart BT
 * просматривать информацию о [заданиях](operations/index.md#jobs), а также создавать, запускать и отменять их;
 * просматривать информацию о [квотах](concepts/limits.md#quotas) сервиса Managed Service for Apache Spark™.
 
-Включает разрешения, предоставляемые ролями `managed-spark.user` и `managed-spark.maintenanceTask.editor`.
+Включает разрешения, предоставляемые ролями `managed-spark.user` и `managed-spark.operator`.
 
 Для создания кластеров Apache Spark™ дополнительно необходима роль `vpc.user`.
 

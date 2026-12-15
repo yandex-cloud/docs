@@ -9,6 +9,6 @@
 * отправлять запросы к API {{ TR }};
 * просматривать информацию о [квотах](../../managed-trino/concepts/limits.md#quotas) сервиса {{ mtr-name }}.
 
-Включает разрешения, предоставляемые ролями `managed-trino.user` и `managed-trino.maintenanceTask.editor`.
+Включает разрешения, предоставляемые ролями `managed-trino.user` и `managed-trino.operator`.
 
 Для создания кластеров {{ TR }} дополнительно необходима роль `vpc.user`.

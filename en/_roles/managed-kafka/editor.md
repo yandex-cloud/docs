@@ -10,6 +10,6 @@ Users with this role can:
 * View info on [quotas](../../managed-kafka/concepts/limits.md#mkf-quotas) for {{ mkf-name }}.
 * View info on resource operations for {{ mkf-name }}.
 
-This role includes the `managed-kafka.viewer`, `managed-kafka.user`, `managed-kafka.interfaceUser`, and `managed-kafka.maintenanceTask.editor` permissions.
+This role includes the `managed-kafka.viewer`, `managed-kafka.user`, `managed-kafka.interfaceUser`, and `managed-kafka.operator` permissions.
 
 To create {{ KF }} clusters, you also need the `vpc.user` role.

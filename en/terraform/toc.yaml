@@ -596,6 +596,10 @@ items:
                   - name: organizationmanager_group
                     href: data-sources/organizationmanager_group.md
                     title: ''
+                  - name: organizationmanager_idp_application_linked_application
+                    href: >-
+                      data-sources/organizationmanager_idp_application_linked_application.md
+                    title: ''
                   - name: organizationmanager_idp_application_oauth_application
                     href: >-
                       data-sources/organizationmanager_idp_application_oauth_application.md
@@ -656,6 +660,10 @@ items:
                     title: ''
                   - name: organizationmanager_group_membership
                     href: resources/organizationmanager_group_membership.md
+                    title: ''
+                  - name: organizationmanager_idp_application_linked_application
+                    href: >-
+                      resources/organizationmanager_idp_application_linked_application.md
                     title: ''
                   - name: organizationmanager_idp_application_oauth_application
                     href: >-

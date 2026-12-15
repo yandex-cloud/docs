@@ -590,6 +590,25 @@
 
 Включает разрешения, предоставляемые ролями `managed-metastore.auditor` и `managed-metastore.maintenanceTask.viewer`.
 
+
+#### managed-metastore.operator {#managed-metastore-operator}
+
+Роль `managed-metastore.operator` позволяет запускать и останавливать кластеры Apache Hive™ Metastore, а также просматривать и изменять задания на их техническое обслуживание.
+
+Пользователи с этой ролью могут:
+
+* просматривать информацию о [кластерах Apache Hive™ Metastore](../metadata-hub/concepts/metastore.md) и назначенных [правах доступа](concepts/access-control/index.md) к ним;
+* запускать и останавливать кластеры Apache Hive™ Metastore;
+* просматривать информацию о заданиях на техническое обслуживание кластеров Apache Hive™ Metastore и изменять такие задания;
+* просматривать информацию о квотах Apache Hive™ Metastore и сервисов управляемых баз данных Yandex Cloud.
+
+Включает разрешения, предоставляемые ролью `managed-metastore.maintenanceTask.editor`.
+
+Роль не предоставляет разрешений на создание, изменение и удаление кластеров, изменение прав доступа к ним, просмотр логов кластеров, импорт и экспорт данных.
+
+Роль можно назначить на отдельный кластер, каталог, облако или организацию. При назначении роли на кластер разрешения действуют в пределах этого кластера.
+
+
 #### managed-metastore.editor {#managed-metastore-editor}
 
 Роль `managed-metastore.editor` позволяет управлять кластерами Apache Hive™ Metastore, а также просматривать логи их работы и информацию о квотах сервисов управляемых баз данных Yandex Cloud.
@@ -603,7 +622,7 @@
 * просматривать информацию о квотах сервисов управляемых баз данных Yandex Cloud;
 * просматривать информацию об [облаке](../resource-manager/concepts/resources-hierarchy.md#cloud) и [каталоге](../resource-manager/concepts/resources-hierarchy.md#folder).
 
-Включает разрешения, предоставляемые ролями `managed-metastore.viewer` и `managed-metastore.maintenanceTask.editor`.
+Включает разрешения, предоставляемые ролями `managed-metastore.viewer` и `managed-metastore.operator`.
 
 Для создания кластеров дополнительно необходима [роль](../vpc/security/index.md#vpc-user) `vpc.user`.
 
@@ -5266,6 +5285,25 @@
 
 Включает разрешения, предоставляемые ролью `managed-airflow.viewer`.
 
+
+#### managed-airflow.operator {#managed-airflow-operator}
+
+Роль `managed-airflow.operator` позволяет запускать и останавливать кластеры Apache Airflow™, а также просматривать и изменять задания на их техническое обслуживание.
+
+Пользователи с этой ролью могут:
+
+* просматривать информацию о [кластерах Apache Airflow™](../managed-airflow/concepts/index.md#cluster) и назначенных [правах доступа](concepts/access-control/index.md) к ним;
+* запускать и останавливать кластеры Apache Airflow™;
+* просматривать информацию о заданиях на [техническое обслуживание](../managed-airflow/concepts/maintenance.md) кластеров Apache Airflow™ и изменять такие задания;
+* просматривать информацию о [квотах](../managed-airflow/concepts/limits.md#quotas) сервиса Managed Service for Apache Airflow™.
+
+Включает разрешения, предоставляемые ролью `managed-airflow.maintenanceTask.editor`.
+
+Роль не предоставляет разрешений на создание, изменение и удаление кластеров, изменение прав доступа к ним, а также на использование веб-интерфейса и API Apache Airflow™.
+
+Роль можно назначить на отдельный кластер, каталог, облако или организацию. При назначении роли на кластер разрешения действуют в пределах этого кластера.
+
+
 #### managed-airflow.editor {#managed-airflow-editor}
 
 Роль `managed-airflow.editor` позволяет управлять кластерами Apache Airflow™.
@@ -5278,7 +5316,7 @@
 * [отправлять запросы](../managed-airflow/operations/af-interfaces.md#rest-api) к API Apache Airflow™;
 * просматривать информацию о [квотах](../managed-airflow/concepts/limits.md#quotas) сервиса Managed Service for Apache Airflow™.
 
-Включает разрешения, предоставляемые ролями `managed-airflow.user` и `managed-airflow.maintenanceTask.editor`.
+Включает разрешения, предоставляемые ролями `managed-airflow.user` и `managed-airflow.operator`.
 
 Для создания кластеров Apache Airflow™ дополнительно необходима роль `vpc.user`.
 
@@ -5364,6 +5402,26 @@
 
 Роль `managed-kafka.user` позволяет использовать [кластеры Apache Kafka®](../managed-kafka/concepts/index.md).
 
+
+#### managed-kafka.operator {#managed-kafka-operator}
+
+Роль `managed-kafka.operator` позволяет запускать и останавливать кластеры Apache Kafka®, а также просматривать и изменять задания на их техническое обслуживание.
+
+Пользователи с этой ролью могут:
+
+* просматривать информацию о [кластерах Apache Kafka®](../managed-kafka/concepts/index.md) и назначенных [правах доступа](concepts/access-control/index.md) к ним;
+* запускать и останавливать кластеры Apache Kafka®;
+* просматривать информацию о заданиях на [техническое обслуживание](../managed-kafka/concepts/maintenance.md) кластеров Apache Kafka® и изменять такие задания;
+* просматривать информацию о [квотах](../managed-kafka/concepts/limits.md#mkf-quotas) сервиса Managed Service for Apache Kafka®;
+* просматривать информацию об операциях с ресурсами сервиса Managed Service for Apache Kafka®.
+
+Включает разрешения, предоставляемые ролью `managed-kafka.maintenanceTask.editor`.
+
+Роль не предоставляет разрешений на создание, изменение и удаление кластеров, изменение прав доступа к ним, просмотр пользователей, коннекторов и логов кластеров, а также на использование Kafka UI. Не включает разрешения ролей `managed-kafka.user` и `managed-kafka.interfaceUser`.
+
+Роль можно назначить на отдельный кластер, каталог, облако или организацию. При назначении роли на кластер разрешения действуют в пределах этого кластера.
+
+
 #### managed-kafka.editor {#managed-kafka-editor}
 
 Роль `managed-kafka.editor` позволяет управлять кластерами Apache Kafka®.
@@ -5377,7 +5435,7 @@
 * просматривать информацию о [квотах](../managed-kafka/concepts/limits.md#mkf-quotas) сервиса Managed Service for Apache Kafka®;
 * просматривать информацию об операциях с ресурсами сервиса Managed Service for Apache Kafka®.
 
-Включает разрешения, предоставляемые ролями `managed-kafka.viewer`, `managed-kafka.user`, `managed-kafka.interfaceUser` и `managed-kafka.maintenanceTask.editor`.
+Включает разрешения, предоставляемые ролями `managed-kafka.viewer`, `managed-kafka.user`, `managed-kafka.interfaceUser` и `managed-kafka.operator`.
 
 Для создания кластеров Apache Kafka® дополнительно необходима роль `vpc.user`.
 
@@ -5448,6 +5506,26 @@
 
 Включает разрешения, предоставляемые ролью `managed-spark.viewer`.
 
+
+#### managed-spark.operator {#managed-spark-operator}
+
+Роль `managed-spark.operator` позволяет запускать и останавливать кластеры Apache Spark™, а также просматривать и изменять задания на их техническое обслуживание.
+
+Пользователи с этой ролью могут:
+
+* просматривать информацию о [кластерах Apache Spark™](../managed-spark/concepts/index.md) и назначенных [правах доступа](concepts/access-control/index.md) к ним;
+* запускать и останавливать кластеры Apache Spark™;
+* просматривать информацию о заданиях на [техническое обслуживание](../managed-spark/concepts/maintenance.md) кластеров Apache Spark™ и изменять такие задания;
+* просматривать информацию о [квотах](../managed-spark/concepts/limits.md#quotas) сервиса Managed Service for Apache Spark™;
+* просматривать информацию об [окружениях](../managed-spark/operations/environment-create.md), если эти ресурсы входят в область действия роли.
+
+Включает разрешения, предоставляемые ролью `managed-spark.maintenanceTask.editor`.
+
+Роль не предоставляет разрешений на создание, изменение и удаление кластеров, изменение прав доступа к ним, просмотр, создание и отмену заданий Apache Spark™, а также на использование веб-интерфейса Apache Spark™.
+
+Роль можно назначить на отдельный кластер, каталог, облако или организацию. При назначении роли на кластер разрешения действуют в пределах этого кластера.
+
+
 #### managed-spark.editor {#managed-spark-editor}
 
 Роль `managed-spark.editor` позволяет управлять кластерами Apache Spark™ и заданиями.
@@ -5460,7 +5538,7 @@
 * просматривать информацию о [заданиях](../managed-spark/operations/index.md#jobs), а также создавать, запускать и отменять их;
 * просматривать информацию о [квотах](../managed-spark/concepts/limits.md#quotas) сервиса Managed Service for Apache Spark™.
 
-Включает разрешения, предоставляемые ролями `managed-spark.user` и `managed-spark.maintenanceTask.editor`.
+Включает разрешения, предоставляемые ролями `managed-spark.user` и `managed-spark.operator`.
 
 Для создания кластеров Apache Spark™ дополнительно необходима роль `vpc.user`.
 
@@ -6498,6 +6576,26 @@
 
 Включает разрешения, предоставляемые ролью `managed-trino.viewer`.
 
+
+#### managed-trino.operator {#managed-trino-operator}
+
+Роль `managed-trino.operator` позволяет запускать и останавливать кластеры Trino, а также просматривать и изменять задания на их техническое обслуживание.
+
+Пользователи с этой ролью могут:
+
+* просматривать информацию о [кластерах Trino](../managed-trino/concepts/index.md) и назначенных [правах доступа](concepts/access-control/index.md) к ним;
+* запускать и останавливать кластеры Trino;
+* просматривать информацию о заданиях на [техническое обслуживание](../managed-trino/concepts/maintenance.md) кластеров Trino и изменять такие задания;
+* просматривать информацию о [квотах](../managed-trino/concepts/limits.md#quotas) сервиса Managed Service for Trino;
+* просматривать информацию об окружениях и шлюзах Trino, если эти ресурсы входят в область действия роли.
+
+Включает разрешения, предоставляемые ролью `managed-trino.maintenanceTask.editor`.
+
+Роль не предоставляет разрешений на создание, изменение и удаление кластеров, изменение прав доступа к ним, выполнение запросов к API Trino и использование веб-интерфейса Trino.
+
+Роль можно назначить на отдельный кластер, каталог, облако или организацию. При назначении роли на кластер разрешения действуют в пределах этого кластера.
+
+
 #### managed-trino.editor {#managed-trino-editor}
 
 Роль `managed-trino.editor` позволяет управлять кластерами Trino.
@@ -6510,7 +6608,7 @@
 * отправлять запросы к API Trino;
 * просматривать информацию о [квотах](../managed-trino/concepts/limits.md#quotas) сервиса Managed Service for Trino.
 
-Включает разрешения, предоставляемые ролями `managed-trino.user` и `managed-trino.maintenanceTask.editor`.
+Включает разрешения, предоставляемые ролями `managed-trino.user` и `managed-trino.operator`.
 
 Для создания кластеров Trino дополнительно необходима роль `vpc.user`.
 

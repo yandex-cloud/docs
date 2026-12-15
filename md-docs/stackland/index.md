@@ -8,13 +8,17 @@ Stackland базируется на Kubernetes®, что позволяет ра
 
 В платформу интегрированы объектное хранилище, Managed Service for PostgreSQL, Managed Service for ClickHouse®, Managed Service for Apache Kafka®, а также готовый инструментарий для обеспечения приложений доступом к графическим ускорителям и высокопроизводительным сетям для задач распределенного инференса. Запланирована интеграция баз данных с поддержкой векторного поиска для RAG-сценариев.
 
-Платформа позволит быстро развернуть в закрытом контуре AI Studio для разработки AI-приложений и агентов, а также SpeechSense для речевой аналитики и BI-систему DataLens.
+Платформа позволит быстро развернуть в закрытом контуре AI Studio для разработки AI-приложений и агентов, а также SpeechSense для речевой аналитики и DataLens Platform для бизнес-аналитики и работы с каталогом метаданных.
 
 # Yandex Cloud Stackland
 
  - [Что нового](release-notes.md)
 
- - [Установка](quickstart.md)
+ - [Установка через BareMetal Extend](tutorials/install-with-baremetal-extend.md)
+
+ - [Самостоятельная установка](quickstart.md)
+
+ - [Установка в существующий Kubernetes](kubernetes/index.md)
 
 ## Практические руководства
 
@@ -30,6 +34,8 @@ Stackland базируется на Kubernetes®, что позволяет ра
 
  - [Проверка подписи собственных образов](tutorials/verify-own-image-signatures.md)
 
+ - [Аутентификация через OpenID Connect](tutorials/connect-oidc-federation.md)
+
 ## Пошаговые инструкции
 
  - [Все инструкции](operations/index.md)
@@ -41,6 +47,12 @@ Stackland базируется на Kubernetes®, что позволяет ра
  - [Создать группу пользователей](operations/iam/create-group.md)
 
  - [Подключить SAML-федерацию](operations/iam/connect-saml-federation.md)
+
+ - [Настроить SCIM](operations/iam/configure-scim.md)
+
+ - [Заменить токен SCIM-подключения](operations/iam/rotate-scim-token.md)
+
+ - [Отключить встроенных пользователей](operations/iam/disable-local-users.md)
 
  - [Назначить права доступа](operations/iam/assign-role.md)
 
@@ -75,6 +87,20 @@ Stackland базируется на Kubernetes®, что позволяет ра
  - [Восстановить кластер](operations/postgresql/recover-copy.md)
 
  - [Удалить кластер](operations/postgresql/delete-cluster.md)
+
+#### Managed OpenSearch
+
+ - [Создать кластер](operations/opensearch/create-cluster.md)
+
+ - [Изменить настройки кластера](operations/opensearch/edit-cluster.md)
+
+ - [Подключиться к кластеру](operations/opensearch/connect.md)
+
+ - [Управлять резервными копиями](operations/opensearch/backups.md)
+
+ - [Восстановить кластер](operations/opensearch/recover-copy.md)
+
+ - [Удалить кластер](operations/opensearch/delete-cluster.md)
 
 #### Managed Service for ClickHouse®
 
@@ -226,13 +252,13 @@ Stackland базируется на Kubernetes®, что позволяет ра
 
  - [Создать правило алертинга](operations/monitoring/alerts-create-rule.md)
 
-### DataLens
+### DataLens Platform
 
  - [Загрузить образы](operations/datalens/install-images.md)
 
- - [Включить DataLens](operations/datalens/configure.md)
+ - [Включить DataLens Platform](operations/datalens/configure.md)
 
- - [Отключить DataLens](operations/datalens/disable.md)
+ - [Отключить DataLens Platform](operations/datalens/disable.md)
 
 ### Политики
 
@@ -274,13 +300,21 @@ Stackland базируется на Kubernetes®, что позволяет ра
 
  - [Диагностика Secrets Store](operations/secrets-store/troubleshooting.md)
 
-### AI Studio
+### AI Studio generic 3.0
+
+ - [Загрузить образы](operations/ai-studio-3/install-images.md)
+
+ - [Включить AI Studio](operations/ai-studio-3/configure.md)
+
+ - [Отключить AI Studio](operations/ai-studio-3/disable.md)
+
+### Model Gallery и Agent Atelier (устарело)
 
  - [Загрузить образы](operations/ai-studio/install-images.md)
 
- - [Включить AI Studio](operations/ai-studio/configure.md)
+ - [Включить модули](operations/ai-studio/configure.md)
 
- - [Отключить AI Studio](operations/ai-studio/disable.md)
+ - [Отключить модули](operations/ai-studio/disable.md)
 
 ### Дисковая подсистема
 
@@ -299,6 +333,8 @@ Stackland базируется на Kubernetes®, что позволяет ра
  - [Проекты](concepts/projects.md)
 
  - [Ресурсная модель](concepts/resource-model.md)
+
+ - [Синхронизация пользователей и групп по SCIM](concepts/scim.md)
 
  - [Масштабирование кластера](concepts/cluster-scaling.md)
 
@@ -320,6 +356,8 @@ Stackland базируется на Kubernetes®, что позволяет ра
 
  - [Managed Service for PostgreSQL](concepts/components/postgresql.md)
 
+ - [Managed OpenSearch](concepts/components/opensearch.md)
+
  - [Managed Service for Apache Airflow™](concepts/components/airflow.md)
 
  - [Managed Service for ClickHouse®](concepts/components/clickhouse.md)
@@ -330,7 +368,7 @@ Stackland базируется на Kubernetes®, что позволяет ра
 
  - [YTsaurus](concepts/components/ytsaurus.md)
 
- - [DataLens](concepts/components/datalens.md)
+ - [DataLens Platform](concepts/components/datalens.md)
 
  - [Monitoring](concepts/components/monitoring.md)
 
@@ -346,7 +384,9 @@ Stackland базируется на Kubernetes®, что позволяет ра
 
  - [SpeechSense](concepts/components/speechsense.md)
 
- - [AI Studio](concepts/components/ai-studio.md)
+ - [AI Studio generic 3.0](concepts/components/ai-studio-3.md)
+
+ - [Model Gallery и Agent Atelier (устарело)](concepts/components/ai-studio.md)
 
 ### Мониторинг кластера
 

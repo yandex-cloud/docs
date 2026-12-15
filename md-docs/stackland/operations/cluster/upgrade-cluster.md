@@ -18,6 +18,28 @@
     * **Кластер с доступом в интернет** — доступные версии загружаются автоматически из реестра контейнеров Stackland.
     * **Изолированный кластер** — доступные версии определяются образами, загруженными в локальный реестр.
 
+Если в кластере установлены Model Gallery или Agent Atelier и вы планируете переход на AI Studio generic 3.0, заранее сохраните данные и запланируйте [переустановку](../ai-studio-3/configure.md#reinstall). Обновление кластера не переносит данные и настройки старых модулей в новый компонент.
+
+## Выбрать таймаут обновления {#installation-timeout}
+
+Поле `TargetInstallationState.spec.installationTimeout` задает бюджет времени установки или обновления, запускаемого через этот ресурс. Используйте формат длительности, например `2h` или `2h30m`.
+
+Если поле не задано, component-manager начиная с версии 26.3.1 рассчитывает бюджет как **30 минут на каждый целевой узел** из `StacklandHostConfig`. Например, для трех узлов это `1h30m`. Для уже существующего ресурса проверьте, не сохранено ли в нем явное значение: оно имеет приоритет над расчетом.
+
+Бюджет передается `sladm` через `--installation-timeout`. Для всей Job, включая последовательное обновление узлов, ожидание готовности и повторные попытки подов, задается `spec.activeDeadlineSeconds`: бюджет плюс **10 минут** на завершение работы установщика. Это общий лимит Job, а не отдельный лимит на каждый узел или каждую попытку. При бюджете `2h` значение `activeDeadlineSeconds` равно `7800`.
+
+Для больших кластеров, медленной загрузки образов или длительных перезагрузок увеличьте бюджет с учетом ожидаемой длительности этапов. Значение `2h` в примерах не гарантирует завершение любого обновления.
+
+Перед созданием новой Job измените значение в существующем ресурсе:
+
+```bash
+kubectl patch targetinstallationstate main --type=merge -p '{"spec":{"installationTimeout":"2h"}}'
+```
+
+Если создаете ресурс впервые, укажите поле в манифесте вместе с `targetVersion`, как в примерах ниже. Изменение поля не меняет лимит уже созданной Job и само по себе не перезапускает неудачную попытку той же версии. Порядок повторного запуска приведен в разделе [Диагностика таймаута обновления](../troubleshooting.md#upgrade-timeout).
+
+При обновлении с более ранней версии Job создает установленный component-manager: расчет по числу узлов и дополнительное время могут отличаться. Проверьте фактический `activeDeadlineSeconds` Job. При первоначальной установке командой `sladm install` таймаут задается флагом `--installation-timeout`, без ресурса `TargetInstallationState`.
+
 ## Настроить Cilium для gVisor и Kata {#cilium-socket-lb}
 
 Начиная с версии 26.3.2, sladm по умолчанию включает `hostNamespaceOnly` при установке, обновлении или масштабировании кластера, если в итоговых `features` хотя бы одного узла есть `gvisor` или `kata` с учётом наследования. Если поле не задано или равно `null`, действует автоматический выбор; явные `true` и `false` имеют приоритет. Без gVisor и Kata настройка по умолчанию выключена.
@@ -233,7 +255,7 @@ spec:
 {% list tabs group=instructions %}
 
 - Консоль управления {#console}
-  
+
   Если кластер не имеет доступа в интернет, необходимо предварительно загрузить образы новой версии в локальный реестр через [CLI](#push-images).
 
   1. В левом меню выберите **Настройки**.
@@ -253,141 +275,141 @@ spec:
 
   Инструкции CLI зависят от того, имеет ли кластер доступ в интернет.
 
-    ### Кластер с доступом в интернет {#online-cluster}
+  ### Кластер с доступом в интернет {#online-cluster}
 
-    Если кластер имеет доступ в интернет, образы новой версии загружаются автоматически из реестра контейнеров Stackland.
+  Если кластер имеет доступ в интернет, образы новой версии загружаются автоматически из реестра контейнеров Stackland.
 
-    #### Подготовка к обновлению {#prepare-online}
+  #### Подготовка к обновлению {#prepare-online}
 
-    Дождитесь появления нового релиза в ресурсе `AvailableReleases`. Проверить доступные релизы можно командой:
+  Дождитесь появления нового релиза в ресурсе `AvailableReleases`. Проверить доступные релизы можно командой:
 
-    ```bash
-    kubectl get availablereleases main -o yaml
-    ```
+  ```bash
+  kubectl get availablereleases main -o yaml
+  ```
 
-    Пример вывода:
+  Пример вывода:
 
-    ```yaml
-    apiVersion: stackland.yandex.cloud/v1alpha1
-    kind: AvailableReleases
-    metadata:
-      name: main
-    status:
-      releases:
-        - version: "26.1.0"
-          ready: true
-        - version: "26.1.1"
-          ready: true
-    ```
+  ```yaml
+  apiVersion: stackland.yandex.cloud/v1alpha1
+  kind: AvailableReleases
+  metadata:
+    name: main
+  status:
+    releases:
+      - version: "26.1.0"
+        ready: true
+      - version: "26.1.1"
+        ready: true
+  ```
 
-    Когда нужная версия появится в списке со статусом `ready: true`, можно запускать обновление.
+  Когда нужная версия появится в списке со статусом `ready: true`, можно запускать обновление.
 
-    #### Запустить обновление {#start-upgrade-online}
+  #### Запустить обновление {#start-upgrade-online}
 
-    1. Создайте файл манифеста. Например, с помощью команды `touch upgrade.yaml`.
-    1. Откройте файл и вставьте конфигурацию:
+  1. Создайте файл манифеста. Например, с помощью команды `touch upgrade.yaml`.
+  1. Откройте файл и вставьте конфигурацию:
 
-        ```yaml
-        apiVersion: stackland.yandex.cloud/v1alpha1
-        kind: TargetInstallationState
-        metadata:
-          name: main
-        spec:
-          targetVersion: "<версия>"
-          installationTimeout: "2h"
-        ```
+      ```yaml
+      apiVersion: stackland.yandex.cloud/v1alpha1
+      kind: TargetInstallationState
+      metadata:
+        name: main
+      spec:
+        targetVersion: "<версия>"
+        installationTimeout: "2h"
+      ```
 
-        Где:
-        * `targetVersion` — целевая версия для обновления. Укажите значение из `availablereleases[main].status.releases[<желаемый_релиз>].version`.
-        * `installationTimeout` — максимальное время выполнения обновления.
+      Где:
+      * `targetVersion` — целевая версия для обновления. Укажите значение из `availablereleases[main].status.releases[<желаемый_релиз>].version`.
+      * `installationTimeout` — бюджет времени обновления; выберите его по [размеру кластера и длительности операций](#installation-timeout).
 
-    1. Примените манифест:
+  1. Примените манифест:
 
-        ```bash
-        kubectl apply -f upgrade.yaml
-        ```
+      ```bash
+      kubectl apply -f upgrade.yaml
+      ```
 
   ### Изолированный кластер {#airgapped-cluster}
 
-    Если кластер не имеет доступа в интернет, необходимо предварительно загрузить образы новой версии в локальный реестр.
+  Если кластер не имеет доступа в интернет, необходимо предварительно загрузить образы новой версии в локальный реестр.
 
-    #### Скачать утилиту SLADM {#download-sladm}
+  #### Скачать утилиту SLADM {#download-sladm}
 
-    На машине с доступом в интернет скачайте свежую версию утилиты `sladm`, как при первоначальной установке.
+  На машине с доступом в интернет скачайте свежую версию утилиты `sladm`, как при первоначальной установке.
 
-    #### Загрузить образы на машине с интернетом {#download-images}
+  #### Загрузить образы на машине с интернетом {#download-images}
 
-    На машине с доступом в интернет выполните команду:
+  На машине с доступом в интернет выполните команду:
 
-    ```bash
-    sladm pull --image-bundle full
-    ```
+  ```bash
+  sladm pull --image-bundle full
+  ```
 
-    Где:
-    * `--image-bundle` — тип пакета образов (`full` для полного набора).
+  Где:
+  * `--image-bundle` — тип пакета образов (`full` для полного набора).
 
-    {% note info %}
+  {% note info %}
 
-    Для обновления образов отдельно лицензируемых компонентов, таких как SpeechSense, дополнительно выполните загрузку с `--image-bundle speechsense`. Подробнее см. в разделе [Загрузить образы SpeechSense](../speechsense/install-images.md).
+  Для обновления образов отдельно лицензируемых компонентов, таких как SpeechSense, дополнительно выполните загрузку с `--image-bundle speechsense`. Подробнее см. в разделе [Загрузить образы SpeechSense](../speechsense/install-images.md).
 
-    {% endnote %}
+  {% endnote %}
 
-    #### Перенести артефакты во внутренний контур {#transfer-artifacts}
+  #### Перенести артефакты во внутренний контур {#transfer-artifacts}
 
-    Перенесите на машину с доступом к локальному реестру кластера:
+  Перенесите на машину с доступом к локальному реестру кластера:
 
-    * бинарный файл `sladm`;
-    * файл `release.yaml`;
-    * папку `<имя_релиза>-oci`.
+  * бинарный файл `sladm`;
+  * файл `release.yaml`;
+  * папку `<имя_релиза>-oci`.
 
-    #### Загрузить образы в локальный реестр {#push-images}
+  #### Загрузить образы в локальный реестр {#push-images}
 
-    На машине с доступом к кластеру выполните команду:
+  На машине с доступом к кластеру выполните команду:
 
-    ```bash
-    sladm push --local-registry --kubeconfig=<путь_к_kubeconfig> --image-bundle-folder <имя_папки>-oci
-    ```
+  ```bash
+  sladm push --local-registry --kubeconfig=<путь_к_kubeconfig> --image-bundle-folder <имя_папки>-oci
+  ```
 
-    Где:
+  Где:
 
-    * `--local-registry` — указывает на использование локального реестра кластера;
-    * `--kubeconfig` — путь к файлу kubeconfig для доступа к кластеру;
-    * `--image-bundle-folder` — путь к папке с образами.
+  * `--local-registry` — указывает на использование локального реестра кластера;
+  * `--kubeconfig` — путь к файлу kubeconfig для доступа к кластеру;
+  * `--image-bundle-folder` — путь к папке с образами.
 
-    #### Дождаться появления релиза {#wait-for-release}
+  #### Дождаться появления релиза {#wait-for-release}
 
-    После загрузки образов дождитесь появления нового релиза в ресурсе `AvailableReleases`:
+  После загрузки образов дождитесь появления нового релиза в ресурсе `AvailableReleases`:
 
-    ```bash
-    kubectl get availablereleases main -o yaml
-    ```
+  ```bash
+  kubectl get availablereleases main -o yaml
+  ```
 
-    Когда нужная версия появится в списке со статусом `ready: true`, можно запускать обновление.
+  Когда нужная версия появится в списке со статусом `ready: true`, можно запускать обновление.
 
-    #### Запустить обновление {#start-upgrade-offline}
+  #### Запустить обновление {#start-upgrade-offline}
 
-    1. Создайте файл манифеста. Например, с помощью команды `touch upgrade.yaml`.
-    1. Откройте файл и вставьте конфигурацию:
+  1. Создайте файл манифеста. Например, с помощью команды `touch upgrade.yaml`.
+  1. Откройте файл и вставьте конфигурацию:
 
-        ```yaml
-        apiVersion: stackland.yandex.cloud/v1alpha1
-        kind: TargetInstallationState
-        metadata:
-          name: main
-        spec:
-          targetVersion: "<версия>"
-          installationTimeout: "2h"
-        ```
+      ```yaml
+      apiVersion: stackland.yandex.cloud/v1alpha1
+      kind: TargetInstallationState
+      metadata:
+        name: main
+      spec:
+        targetVersion: "<версия>"
+        installationTimeout: "2h"
+      ```
 
-        Где:
-        * `targetVersion` — целевая версия для обновления. Укажите значение из `availablereleases[main].status.releases[<желаемый_релиз>].version`.
-        * `installationTimeout` — максимальное время выполнения обновления.
+      Где:
+      * `targetVersion` — целевая версия для обновления. Укажите значение из `availablereleases[main].status.releases[<желаемый_релиз>].version`.
+      * `installationTimeout` — бюджет времени обновления; выберите его по [размеру кластера и длительности операций](#installation-timeout).
 
-    1. Примените манифест:
+  1. Примените манифест:
 
-        ```bash
-        kubectl apply -f upgrade.yaml
-        ```
+      ```bash
+      kubectl apply -f upgrade.yaml
+      ```
 
 {% endlist %}
 

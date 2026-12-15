@@ -42,6 +42,7 @@ alternate:
 {% endnote %}
 
 
+
 {% list tabs group=authentication %}
 
 - Аккаунт на Яндексе {#yandex-account}
@@ -72,6 +73,7 @@ alternate:
    ```text
    Profile 'test' created and activated
    ```
+
 
 1. Добавьте необходимые параметры профиля, например, каталог:
 

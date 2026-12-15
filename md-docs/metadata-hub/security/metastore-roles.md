@@ -21,7 +21,8 @@ flowchart BT
     managed-metastore.viewer --> managed-metastore.editor
     managed-metastore.editor --> managed-metastore.admin
     managed-metastore.maintenanceTask.editor["`managed-metastore.
-    maintenanceTask.editor`"] --> managed-metastore.editor
+    maintenanceTask.editor`"] --> managed-metastore.operator
+    managed-metastore.operator --> managed-metastore.editor
     managed-metastore.integrationProvider["`managed-metastore.
     integrationProvider`"]
 ```
@@ -54,6 +55,25 @@ flowchart BT
 
 Включает разрешения, предоставляемые ролями `managed-metastore.auditor` и `managed-metastore.maintenanceTask.viewer`.
 
+
+## managed-metastore.operator {#managed-metastore-operator}
+
+Роль `managed-metastore.operator` позволяет запускать и останавливать кластеры Apache Hive™ Metastore, а также просматривать и изменять задания на их техническое обслуживание.
+
+Пользователи с этой ролью могут:
+
+* просматривать информацию о [кластерах Apache Hive™ Metastore](../concepts/metastore.md) и назначенных [правах доступа](../../iam/concepts/access-control/index.md) к ним;
+* запускать и останавливать кластеры Apache Hive™ Metastore;
+* просматривать информацию о заданиях на техническое обслуживание кластеров Apache Hive™ Metastore и изменять такие задания;
+* просматривать информацию о квотах Apache Hive™ Metastore и сервисов управляемых баз данных Yandex Cloud.
+
+Включает разрешения, предоставляемые ролью `managed-metastore.maintenanceTask.editor`.
+
+Роль не предоставляет разрешений на создание, изменение и удаление кластеров, изменение прав доступа к ним, просмотр логов кластеров, импорт и экспорт данных.
+
+Роль можно назначить на отдельный кластер, каталог, облако или организацию. При назначении роли на кластер разрешения действуют в пределах этого кластера.
+
+
 ## managed-metastore.editor {#managed-metastore-editor}
 
 Роль `managed-metastore.editor` позволяет управлять кластерами Apache Hive™ Metastore, а также просматривать логи их работы и информацию о квотах сервисов управляемых баз данных Yandex Cloud.
@@ -67,7 +87,7 @@ flowchart BT
 * просматривать информацию о квотах сервисов управляемых баз данных Yandex Cloud;
 * просматривать информацию об [облаке](../../resource-manager/concepts/resources-hierarchy.md#cloud) и [каталоге](../../resource-manager/concepts/resources-hierarchy.md#folder).
 
-Включает разрешения, предоставляемые ролями `managed-metastore.viewer` и `managed-metastore.maintenanceTask.editor`.
+Включает разрешения, предоставляемые ролями `managed-metastore.viewer` и `managed-metastore.operator`.
 
 Для создания кластеров дополнительно необходима [роль](../../vpc/security/index.md#vpc-user) `vpc.user`.
 
