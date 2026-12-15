@@ -56,7 +56,7 @@
           "type": "string",
           "count": "string"
         },
-        "maxCount": "string",
+        "maxCount": "string"
       }
     ],
     "beforeBackup": bool
@@ -99,7 +99,7 @@
             "type": "string",
             "count": "string"
           }
-        },
+        }
       }
     ],
     "enabled": bool,
