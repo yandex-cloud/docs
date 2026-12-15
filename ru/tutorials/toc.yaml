@@ -387,6 +387,10 @@ items:
               Резервное копирование кластера {{ managed-k8s-name }} в {{
               objstorage-name }}
             href: archive/kubernetes-backup.md
+          - name: >-
+              Защита резервных копий от удаления и перезаписи с помощью
+              блокировок версий объектов
+            href: archive/storage-backup-object-lock.md
       - name: Однонодовый файловый сервер
         items:
           - name: Обзор
