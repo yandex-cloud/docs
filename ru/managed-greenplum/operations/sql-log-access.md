@@ -178,7 +178,7 @@ LIMIT 10;
 ## Полезные ссылки {#see-also}
 
 - [{#T}](cluster-logs.md)
-- [{#T}](mgp-to-cloud-logging.md)
+- [{#T}](mgp-to-monium-logs.md)
 
 {% include [greenplum-trademark](../../_includes/mdb/mgp/trademark.md) %}
 

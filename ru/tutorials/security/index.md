@@ -36,7 +36,7 @@ alternate:
 * [{#T}](maxpatrol/index.md)
 * [{#T}](export-logs-to-splunk.md)
 * [{#T}](export-logs-to-arcsight.md)
-* [{#T}](mgp-to-cloud-logging.md)
+* [{#T}](mgp-to-monium-logs.md)
 * [{#T}](info-for-federal-ip-whitelist.md)
 * [{#T}](ephemeral-key-storage.md)
 * [{#T}](traces-for-litellm-proxy.md)

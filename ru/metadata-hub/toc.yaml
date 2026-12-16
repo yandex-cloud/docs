@@ -171,6 +171,8 @@ items:
         items:
           - name: Кластеры {{ metastore-name }}
             href: concepts/metastore.md
+          - name: Высокая доступность кластера {{ metastore-name }}
+            href: concepts/metastore-ha-cluster.md
           - name: Имперсонация в {{ metastore-name }}
             href: concepts/metastore-impersonation.md
           - name: Техническое обслуживание

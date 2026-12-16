@@ -15,6 +15,3 @@ links:
   - title: Legal
     description: Solutions for legal
     href: legal/
-  - title: '{{ network-load-balancer-name }}'
-    description: Solutions for {{ network-load-balancer-name }}
-    href: network-load-balancer/

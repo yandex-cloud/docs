@@ -1,6 +1,6 @@
 ---
 title: Обзор сервиса {{ baremetal-full-name }}
-description: Узнайте об аренде физических серверов, настройке сети и управлении ресурсами {{ baremetal-name }}.
+description: Узнайте о биллинговых подгруппах серверов {{ baremetal-name }}, скидках за срок аренды, настройке сети и управлении ресурсами.
 alternate:
   - href: ru/baremetal/concepts/index.md
     type: text/markdown
@@ -30,6 +30,10 @@ alternate:
   [Подробнее о конфигурации по запросу](server-individual-configurations.md)
 
 [Серверы](servers.md) можно арендовать на срок от одного дня до года. При заказе сервера можно выбрать [образ {{ marketplace-short-name }}](images.md#marketplace-images) для автоматической установки ОС или приложения. Если нужна самостоятельная установка, арендуйте сервер без ОС, [создайте загрузочный образ](../operations/image-upload.md) из собственного ISO-файла и [запустите с него сервер](../operations/servers/reinstall-os-from-own-image.md). При заказе также можно настроить публичную и приватную IP-адресацию, SSH-доступ, политики резервного копирования сервера через сервис [{{ backup-full-name }}](../../backup/index.yaml).
+
+{% include [product-groups](../../_includes/baremetal/product-groups.md) %}
+
+Цены всех трех подгрупп приведены в [правилах тарификации](../pricing.md).
 
 ### BareMetal Extend {#baremetal-extend}
 

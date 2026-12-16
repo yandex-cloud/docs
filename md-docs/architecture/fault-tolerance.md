@@ -144,6 +144,7 @@ Application Load Balancer использует в качестве ресурс�
 
 * [Managed Service for Apache Kafka®](https://yandex.ru/legal/cloud_sla_kfk/).
 * [Yandex MPP Analytics for PostgreSQL](https://yandex.ru/legal/cloud_sla_greenplum/).
+* [Apache Hive™ Metastore](https://yandex.ru/legal/cloud_sla_metadatahub/).
 
 {% note warning %}
 

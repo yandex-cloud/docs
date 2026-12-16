@@ -2,6 +2,8 @@
 
 # Разграничение зон контроля пользователей AI Studio и Yandex Cloud
 
+# Разграничение зон контроля пользователей AI Studio и Yandex Cloud
+
 При работе с сервисом AI Studio необходимо учитывать, что контролирует [сервис AI Studio](#cloud-responsibilities), а что — [клиент Yandex Cloud](#customer-responsibilities). Понимание этих зон контроля помогает эффективно использовать облачные ресурсы и обеспечивать безопасность при работе с ML-моделями, агентами и ИИ-инструментами.
 
 ## Зона контроля Yandex Cloud {#cloud-responsibilities}

@@ -9,11 +9,14 @@ alternate:
 
 # Добавить домен
 
-Для добавления домена вам потребуется:
+Если у вас еще нет прокси-сервера, [создайте его](proxy-create.md) и дождитесь статуса `Active`.
 
-* Адрес домена, на котором работает веб-приложение. У вас должен быть доступ к кабинету управления доменом, чтобы изменить А-запись.
-* (для HTTPS) Действительный приватный ключ и TLS-сертификат для этого домена в [PEM](https://en.wikipedia.org/wiki/Privacy-Enhanced_Mail)-encoded формате. Поддерживаются сертификаты с ключами RSA-2048 и RSA-4096.
-* (Опционально) Действительный приватный ключ и TLS-сертификат для защиты соединения между прокси-сервером и сервером, на котором находится ваше веб-приложение.
+Для добавления домена вам понадобятся следующие данные и права доступа.
+
+* Доменное имя веб-приложения, например `example.com`, и доступ к управлению DNS-записями домена.
+* IP-адрес и порт каждого целевого ресурса — сервера, на котором работает веб-приложение.
+* Для HTTPS-соединения между пользователями и прокси-сервером — TLS-сертификат для домена. Если сертификата еще нет, запросите управляемый сертификат при добавлении домена. Для загрузки пользовательского сертификата подготовьте сертификат и приватный ключ в формате PEM. Поддерживаются сертификаты с ключами RSA-2048 и RSA-4096.
+* Для HTTPS-соединения между прокси-сервером и целевым ресурсом — доверенный корневой сертификат в формате PEM. С его помощью прокси-сервер проверяет цепочку сертификатов целевого ресурса.
 
 {% list tabs group=instructions %}
 
@@ -30,53 +33,75 @@ alternate:
   1. (Опционально) Введите описание домена.
   1. Нажмите **{{ ui-key.yacloud.common.continue }}**.
 
-  1. Укажите протокол соединения вашего веб-приложения с пользователями и дополнительные параметры:
+  1. Настройте соединение с пользователями в блоке **{{ ui-key.yacloud.smart-web-security.DomainForm.userConnection_pZ2Fo }}**.
 
-        * `{{ ui-key.yacloud.smart-web-security.DomainForm.ConnectionSection.httpsAndHttp_bpVzd }}` — зашифрованное соединение HTTPS и поддержка HTTP для редких сценариев. Например, для переходного периода или поддержки старого оборудования.
+      1. Выберите вариант в поле **{{ ui-key.yacloud.smart-web-security.DomainForm.protocol_pZ2Fo }}**.
 
-            * (Опционально) Включите опцию **{{ ui-key.yacloud.smart-web-security.DomainForm.ConnectionSection.redirectHttpToHttps_kuxH2 }}**, чтобы запросы, полученные по HTTP, отправлялись по HTTPS.
-            * (Опционально) Разверните блок **{{ ui-key.yacloud.smart-web-security.DomainForm.ConnectionSection.connectionSettings_7Q85M }}** и измените номера используемых портов и версию HTTPS.
+          * `{{ ui-key.yacloud.smart-web-security.DomainForm.ConnectionSection.httpsAndHttp_bpVzd }}` — подключение по HTTPS и HTTP. Этот вариант подходит, например, для перехода с HTTP на HTTPS. По умолчанию прокси-сервер перенаправляет HTTP-запросы на HTTPS. Чтобы принимать запросы по HTTP без перенаправления, снимите флажок **{{ ui-key.yacloud.smart-web-security.DomainForm.ConnectionSection.redirectHttpToHttps_kuxH2 }}**.
+          * `{{ ui-key.yacloud.smart-web-security.DomainForm.ConnectionSection.https_qWPJb }}` — зашифрованное соединение HTTPS.
+          * `{{ ui-key.yacloud.smart-web-security.DomainForm.ConnectionSection.http_4Dbmc }}` — незашифрованное соединение. Рекомендуем использовать этот вариант только в тестовых целях. Прокси-сервер принимает запросы HTTP/1.1 и отклоняет запросы HTTP/1.0 и HTTP/2.
 
-                По умолчанию используется версия HTTP/2, HTTP-порт `80` и HTTPS-порт `443`.
+      1. (Опционально) Разверните блок **{{ ui-key.yacloud.smart-web-security.DomainForm.ConnectionSection.connectionSettings_7Q85M }}** и измените параметры соединения.
 
-      * `{{ ui-key.yacloud.smart-web-security.DomainForm.ConnectionSection.https_qWPJb }}` — зашифрованное соединение HTTPS.
+          * **{{ ui-key.yacloud.smart-web-security.DomainForm.ConnectionSection.httpPort_awmHv }}** — порт для HTTP, по умолчанию `80`. Поле доступно для вариантов `{{ ui-key.yacloud.smart-web-security.DomainForm.ConnectionSection.httpsAndHttp_bpVzd }}` и `{{ ui-key.yacloud.smart-web-security.DomainForm.ConnectionSection.http_4Dbmc }}`.
+          * **{{ ui-key.yacloud.smart-web-security.DomainForm.ConnectionSection.httpsPort_1CDMV }}** — порт для HTTPS, по умолчанию `443`. Поле доступно для вариантов `{{ ui-key.yacloud.smart-web-security.DomainForm.ConnectionSection.httpsAndHttp_bpVzd }}` и `{{ ui-key.yacloud.smart-web-security.DomainForm.ConnectionSection.https_qWPJb }}`.
+          * **{{ ui-key.yacloud.smart-web-security.DomainForm.ConnectionSection.httpsVersion_1CDMV }}** — версия HTTP для входящих HTTPS-соединений. Поле доступно для вариантов `{{ ui-key.yacloud.smart-web-security.DomainForm.ConnectionSection.httpsAndHttp_bpVzd }}` и `{{ ui-key.yacloud.smart-web-security.DomainForm.ConnectionSection.https_qWPJb }}`.
 
-          * (Опционально) Разверните блок **{{ ui-key.yacloud.smart-web-security.DomainForm.ConnectionSection.connectionSettings_7Q85M }}** и измените номер используемого порта и версию HTTPS.
+          Выберите версию HTTPS с учетом того, какие запросы отправляют клиенты.
 
-              По умолчанию используется версия HTTP/2 и HTTPS-порт `443`.
+          #|
+          || **{{ ui-key.yacloud.smart-web-security.DomainForm.ConnectionSection.httpsVersion_1CDMV }}** | **По HTTPS** | **По HTTP без TLS** в режиме `{{ ui-key.yacloud.smart-web-security.DomainForm.ConnectionSection.httpsAndHttp_bpVzd }}` ||
+          || `HTTP/1.1` (по умолчанию) | Принимает HTTP/1.0 и HTTP/1.1, отклоняет HTTP/2. | Принимает только HTTP/1.1. ||
+          || `HTTP/2` | Принимает HTTP/1.1 и HTTP/2, отклоняет HTTP/1.0. | Принимает только HTTP/1.1. ||
+          |#
 
-      * `{{ ui-key.yacloud.smart-web-security.DomainForm.ConnectionSection.http_4Dbmc }}` — незашифрованное соединение. Рекомендуем использовать только в тестовых целях. Для этого варианта не нужен сертификат, но трафик между пользователем и вашим приложением будет передаваться в открытом виде.
+          {% note warning %}
 
-          * (Опционально) Разверните блок **{{ ui-key.yacloud.smart-web-security.DomainForm.ConnectionSection.connectionSettings_7Q85M }}** и измените номер используемого порта.
+          Для поддержки HTTP/1.0 используйте HTTPS и выберите `HTTP/1.1` в поле **{{ ui-key.yacloud.smart-web-security.DomainForm.ConnectionSection.httpsVersion_1CDMV }}**. При подключении по HTTP без TLS прокси-сервер отклоняет запросы HTTP/1.0 независимо от выбранной версии.
 
-              По умолчанию используется HTTP-порт `80`.
+          {% endnote %}
 
-  1. При использовании HTTPS выберите выпущенный на указанный домен сертификат из [{{ certificate-manager-name }}](../../certificate-manager/index.yaml) или нажмите **{{ ui-key.yacloud.common.create }}** и выберите:
+          {% note info %}
 
-      * `{{ ui-key.yacloud.certificate-manager.CertificateField.userCertificate_bChXn }}` — если у вашего веб-приложения уже есть TLS-сертификат.
+          Версию протокола между прокси-сервером и целевым ресурсом выберите отдельно в блоке **{{ ui-key.yacloud.smart-web-security.DomainForm.TargetResourcesSection.connectTargetResources_1mGNK }}** на шаге **{{ ui-key.yacloud.smart-web-security.DomainForm.TargetResourcesSection.targetResources_hqBQm }}**.
 
-          1. Введите произвольное имя сертификата и описание.
-          1. (Опционально) Включите защиту от удаления, чтобы запретить удаление сертификата.
-          1. Скопируйте или загрузите сертификат, цепочку промежуточных сертификатов и приватный ключ в формате PEM.
-          1. Нажмите **{{ ui-key.yacloud.certificate-manager.CertificateImportDialog.createCertificate_x7Ww3 }}**.
+          {% endnote %}
 
-      * `{{ ui-key.yacloud.certificate-manager.CertificateField.letsEncryptCertificate_5ack4 }}` — если у вашего веб-приложения нет TLS-сертификата.
+  1. Если вы выбрали `{{ ui-key.yacloud.smart-web-security.DomainForm.ConnectionSection.https_qWPJb }}` или `{{ ui-key.yacloud.smart-web-security.DomainForm.ConnectionSection.httpsAndHttp_bpVzd }}`, в блоке **{{ ui-key.yacloud.smart-web-security.DomainForm.ConnectionSection.certificateSectionTitle_eZzMT }}** выберите сертификат домена.
 
-          1. Введите произвольное имя сертификата и описание.
-          1. (Опционально) Включите защиту от удаления, чтобы запретить удаление сертификата.
-          1. Нажмите **{{ ui-key.yacloud.certificate-manager.RequstCertificateDialog.createCertificate_b5eZg }}**. В интерфейсе появится инструкция по созданию необходимой для [подтверждения прав на домен](../../certificate-manager/concepts/challenges.md#dns) ресурсной [CNAME-записи](../../dns/concepts/resource-record.md#cname) в [публичной зоне DNS](../../dns/concepts/dns-zone.md#public-zones) вашего домена.
+      Если сертификата нет в [{{ certificate-manager-name }}](../../certificate-manager/index.yaml), загрузите свой сертификат или запросите выпуск управляемого сертификата.
 
-              {% note info %}
+      {% cut "Загрузить свой TLS-сертификат" %}
 
-              Вы можете [создать](../../dns/operations/resource-record-create.md) нужную запись вручную либо, если ваш домен делегирован {{ dns-full-name }}, воспользоваться [инструкцией](../../certificate-manager/concepts/challenges.md#cname) для автоматического создания ресурсной записи.
+      1. Нажмите **{{ ui-key.yacloud.common.create }}** и выберите **{{ ui-key.yacloud.certificate-manager.CertificateField.userCertificate_bChXn }}**.
+      1. Введите имя сертификата.
+      1. (Опционально) Измените описание сертификата.
+      1. Снимите или установите флажок **{{ ui-key.yacloud.common.deletion-protection }}**.
+      1. (Опционально) Добавьте метки.
+      1. Добавьте сертификат, цепочку промежуточных сертификатов при наличии и приватный ключ. Вставьте данные в формате PEM или загрузите файлы.
+      1. Нажмите **{{ ui-key.yacloud.certificate-manager.CertificateImportDialog.createCertificate_x7Ww3 }}**.
+      1. Выберите загруженный сертификат в форме добавления домена.
 
-              {% endnote %}
+      {% endcut %}
 
-              Дождитесь подтверждения прав на домен. Обычно проверка занимает несколько минут.
+      {% cut "Запросить управляемый сертификат" %}
 
-          1. Чтобы посмотреть статус проверки, нажмите **{{ ui-key.yacloud.certificate-manager.overview.button_validation_show-logs }}**.
+      1. Нажмите **{{ ui-key.yacloud.common.create }}** и выберите **Управляемый сертификат**.
+      1. Введите имя сертификата.
+      1. (Опционально) Измените описание сертификата.
+      1. Снимите или установите флажок **{{ ui-key.yacloud.common.deletion-protection }}**.
+      1. (Опционально) Добавьте метки.
+      1. Если в форме есть поле **Провайдер**, выберите **Let's Encrypt** или **НУЦ Минцифры**.
+      1. (Опционально) Для Let's Encrypt установите флажок **Wildcard-сертификат**, чтобы включить в сертификат поддомены. Для НУЦ Минцифры поддерживаются сертификаты для одного домена без маски на поддомены.
+      1. Нажмите **{{ ui-key.yacloud.certificate-manager.RequstCertificateDialog.createCertificate_b5eZg }}**.
+      1. [Подтвердите права на домен](../../certificate-manager/operations/managed/cert-validate.md). Пока идет проверка, у сертификата статус `Validating`. Тип записи для публичной DNS-зоны домена зависит от провайдера.
 
-              После того как статус проверки прав изменится на `Valid`, сертификат будет выпущен и перейдет в статус `Issued`. Пока сертификат не будет выпущен, вы не сможете продолжить добавление домена.
+          * Для Let's Encrypt добавьте [CNAME-запись](../../certificate-manager/concepts/challenges.md#cname) с именем и значением из блока **{{ ui-key.yacloud.certificate-manager.CertificateChallengeCard.alertDomainValidationTitle_tssmq }}**. Чтобы посмотреть ход проверки, нажмите **{{ ui-key.yacloud.certificate-manager.overview.button_validation_show-logs }}** в этом блоке.
+          * Для НУЦ Минцифры откройте страницу сертификата в {{ certificate-manager-name }} и добавьте TXT-запись с именем и значением из данных проверки.
+
+      1. Дождитесь статуса `Issued`. При необходимости обновите список сертификатов в форме добавления домена и выберите выпущенный сертификат.
+
+      {% endcut %}
 
   1. Нажмите **{{ ui-key.yacloud.common.continue }}**.
   1. В блоке **{{ ui-key.yacloud.smart-web-security.DomainForm.TargetResourcesSection.targetResources_hqBQm }}** задайте настройки целевых ресурсов:
@@ -87,15 +112,19 @@ alternate:
       1. (Опционально) Разверните блок **{{ ui-key.yacloud.smart-web-security.DomainForm.TargetResourcesSection.connectTargetResources_1mGNK }}**, чтобы задать дополнительные настройки подключения:
 
           * В поле **{{ ui-key.yacloud.smart-web-security.DomainForm.TargetResourcesSection.protocol_q33c8 }}** выберите протокол подключения: `HTTPS` или `HTTP`.
-          * (Опционально) Если вы выбрали протокол `HTTPS` и используете несколько доменных имен и сертификатов, в поле **{{ ui-key.yacloud.smart-web-security.DomainForm.TargetResourcesSection.sni_mHMUX }}** добавьте [SNI](https://ru.wikipedia.org/wiki/Server_Name_Indication)-обработчик для маршрутизации трафика на основе имени домена.
-          * Если вы выбрали протокол `HTTPS`, загрузите файл TLS-сертификата.
-          * Выберите версию протокола — `HTTP/2` или `HTTP/1.1`.
+          * (Опционально) Если вы выбрали `HTTPS`, в поле **{{ ui-key.yacloud.smart-web-security.DomainForm.TargetResourcesSection.sni_mHMUX }}** укажите доменное имя целевого ресурса, например `origin.example.com`. По имени в расширении [SNI](https://ru.wikipedia.org/wiki/Server_Name_Indication) сервер выбирает TLS-сертификат для нужного домена.
+          * Если вы выбрали `HTTPS`, в поле **{{ ui-key.yacloud.smart-web-security.DomainForm.TargetResourcesSection.rootCertificate_n2T65 }}** добавьте доверенный корневой сертификат в формате PEM.
+          * В поле **{{ ui-key.yacloud.smart-web-security.DomainForm.TargetResourcesSection.httpVersion_dssVc }}** выберите `HTTP/2` или `HTTP/1.1`.
 
   1. Нажмите **{{ ui-key.yacloud.smart-web-security.CreateDomain.createDomain_b2Ykj }}**.
 
 {% endlist %}
 
-После добавления домена [создайте профиль безопасности](profile-create.md) и [подключите](host-connect.md) его к домену.
+После добавления домена настройте защиту и направьте трафик через прокси-сервер.
+
+1. [Подключите к домену](host-connect.md#domain) профиль безопасности. Если у вас еще нет профиля, [создайте его](profile-create.md).
+1. [Настройте инфраструктуру](setup-infrastructure.md). В публичной DNS-зоне домена укажите в A-записи публичный IPv4-адрес прокси-сервера. Ограничьте доступ к веб-приложению, чтобы запросы не поступали в обход прокси-сервера.
+1. [Проверьте доступность целевых ресурсов](validate-availability.md). Убедитесь, что у каждого ресурса статус **{{ ui-key.yacloud.smart-web-security.DomainTargetStateStatus.statusHealthy_5F2ks }}**.
 
 #### Полезные ссылки {#see-also}
 

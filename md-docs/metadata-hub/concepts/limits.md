@@ -20,8 +20,16 @@
 #|
 || Вид ограничения | Значение ||
 || Количество кластеров в облаке
-`managed-metastore.clusters.count` | 5 ||
+`managed-metastore.clusters.count` | 10 ||
+|| Суммарное количество vCPU для всех кластеров в облаке
+`managed-metastore.cpu.count` | 30 ||
+|| Суммарный объем RAM для всех кластеров в облаке
+`managed-metastore.memory.size` | 60 ГБ ||
 |#
+
+
+Для [высокодоступного кластера](metastore.md#high-availability) Apache Hive™ Metastore лимиты vCPU и RAM учитывают ресурсы всех реплик кластера.
+
 
 ## Квоты Data Catalog {#data-catalog-quota}
 

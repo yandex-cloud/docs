@@ -11,17 +11,34 @@ alternate:
 
 ## Текущая версия {#latest-release}
 
+### Версия 0.52.0 (14.12.26) {#version0.52.0}
+
+#### Изменения в {{ ad-sync-agent }} {#changes-version0.52.0}
+
+* Устранена ошибочная активация аккаунтов с истёкшим сроком доступа при синхронизации LDAP и Active Directory, в том числе `krbPrincipalExpiration` в FreeIPA.
+
+{% cut "Контрольные суммы" %}
+
+| Платформа   | Контрольная сумма (sha-256) |
+|-------------|-----------------------------|
+| `linux/amd64` | `37fccb0b1ac8314be90fc6784f0934e6a561800fc16809f8582f3c84126d84a0` |
+| `linux/arm64` | `5e3072cc428ad26cff2db20153783ba6b94a588a777bdb5f97272b4d8801946c` |
+| `darwin/amd64` | `ff4e992a874c6c5722a3c2537fe83bfc965c02d3908241920d829a5f4ffb4aad` |
+| `darwin/arm64` | `b3a672f5c9b0380ca975182acf26dcfca84d978b95b9daa03b63a83448752f47` |
+| `windows/amd64` | `96b487680444d8cf85f3d317574c987e4862db5a485f8f6c26417e9b4aa50956` |
+| `windows/arm64` | `4a6bac9d67bf9d0d6462c812b5b5b21174ef20abbe4f36d667e346984bc75a07` |
+
+{% endcut %}
+
 ### Версия 0.51.0 (02.12.26) {#version0.51.0}
 
-#### Изменения в {{ ad-sync-agent }}
-
+#### Изменения в {{ ad-sync-agent }} {#changes-version0.51.0}
 
 * Добавлена синхронизация срока действия полей `principal` в FreeIPA (`krbPrincipalExpiration`) и `expires_at` в {{ org-full-name }}.
 
 * Добавлено чтение фильтров пользователей и групп по атрибутам из Session API.
 
 * Добавлена синхронизация `mS-DS-ConsistencyGuid` из Active Directory в атрибуты `Department`, `EmployeeId`, `JobTitle` и `CompanyName` в формате Base64.
-
 
 * При полной LDAP-синхронизации больше не создается и не обновляется неиспользуемый файл `main_sync_replication_token.json`.
 

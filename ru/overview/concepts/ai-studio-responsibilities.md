@@ -7,4 +7,6 @@ alternate:
     title: Markdown version
 ---
 
+# Разграничение зон контроля пользователей {{ ai-studio-name }} и {{ yandex-cloud }}
+
 {% include notitle [Разграничение зон контроля](../../_includes/ai-studio/ai-studio-responsibilities.md) %}

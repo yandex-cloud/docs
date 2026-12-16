@@ -15,7 +15,7 @@
 
 {% note info %}
 
-Командный центр Yandex MPP Analytics for PostgreSQL позволяет проводить только базовый операционный анализ сессий и запросов. Если ваша задача требует углубленного стратегического исследования и расширенных инструментов анализа, используйте [экспорт логов в Yandex Cloud Logging](mgp-to-cloud-logging.md). Сервис Cloud Logging позволяет [визуализировать логи в Grafana](../../logging/migration-to-monium.md).
+Командный центр Yandex MPP Analytics for PostgreSQL позволяет проводить только базовый операционный анализ сессий и запросов. Если ваша задача требует углубленного стратегического исследования и расширенных инструментов анализа, используйте [экспорт логов в Yandex Cloud Logging](mgp-to-monium-logs.md). Сервис Cloud Logging позволяет [визуализировать логи в Grafana](../../logging/migration-to-monium.md).
 
 {% endnote %}
 

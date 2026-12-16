@@ -22,6 +22,10 @@ alternate:
 
 {% include [metastore-quotas](../../_includes/metadata-hub/metastore-quotas.md) %}
 
+
+Для [высокодоступного кластера](metastore.md#high-availability) {{ metastore-name }} лимиты vCPU и RAM учитывают ресурсы всех реплик кластера.
+
+
 ## Квоты {{ data-catalog-name }} {#data-catalog-quota}
 
 

@@ -25,6 +25,13 @@
 ## Запустите перенос данных {#start-transfer}
 
 1. [Подготовьте кластер-источник](../../../data-transfer/operations/prepare.md#source-my).
+
+   {% note info %}
+         
+   {% include [MySQL secondary indexes](../../../_includes/data-transfer/notes/mysql-secondary-indexes.md) %}
+  
+   {% endnote %} 
+
 1. Подготовьте инфраструктуру и запустите перенос данных:
 
     {% list tabs group=instructions %}

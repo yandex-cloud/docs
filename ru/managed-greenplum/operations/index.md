@@ -73,7 +73,7 @@ alternate:
 * [Просмотр логов кластера](cluster-logs.md)
 * [Просмотр операций кластера](cluster-operations.md)
 * [Мониторинг состояния кластера и хостов](monitoring.md)
-* [Передача логов кластера в {{ cloud-logging-full-name }}](mgp-to-cloud-logging.md)
+* [Передача логов кластера в {{ cloud-logging-full-name }}](mgp-to-monium-logs.md)
 * [Чтение логов кластера {{ mgp-full-name }} через SQL](sql-log-access.md)
 
 ## Вспомогательные утилиты {#tools}

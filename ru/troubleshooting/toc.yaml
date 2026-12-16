@@ -115,30 +115,6 @@ items:
         href: billing/how-to/unpin-card.md
       - name: Как сменить владельца аккаунта для юридических лиц
         href: billing/how-to/changing-account-owner-for-legal-entities.md
-  - name: '{{ network-load-balancer-name }}'
-    items:
-      - name: Все решения для {{ network-load-balancer-name }}
-        href: network-load-balancer/index.md
-      - name: Решения для известных проблем {{ network-load-balancer-name }}
-        href: network-load-balancer/known-issues/index.md
-        hidden: true
-      - name: Примеры конфигураций и сценариев {{ network-load-balancer-name }}
-        href: network-load-balancer/how-to/index.md
-        hidden: true
-      - name: >-
-          Устранение проблем с доступом к подам {{ managed-k8s-name }} через {{
-          network-load-balancer-name }}
-        href: network-load-balancer/known-issues/cannot-access-mk8s-pods.md
-      - name: >-
-          Устранение ошибки `Permission denied to create UDP listener in folder`
-          при создании {{ network-load-balancer-name }}
-        href: >-
-          network-load-balancer/known-issues/permission-denied-to-create-udp-listener-in-folder.md
-      - name: >-
-          Устранение ошибки `One of the targets already a part of the another
-          target group`
-        href: >-
-          network-load-balancer/known-issues/one-of-the-targets-already-a-part-of-the-another-target-group.md
   - name: Legal
     items:
       - name: Все решения для Legal

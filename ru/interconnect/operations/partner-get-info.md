@@ -11,27 +11,27 @@ alternate:
 
 
 
-Подключение услуги {{ interconnect-full-name }} через партнера пока не доступно.
-
 {% note info %}
 
 Для выполнения операции необходима роль [cic.viewer](../security/index.md#cic-viewer).
 
 {% endnote %}
 
-Доступную [емкость](../concepts/capacity.md) партнерского транкового подключения уточните в [технической поддержке]({{ link-console-support }}).
-
 {% list tabs group=instructions %}
 
 - Консоль управления {#console}
 
-  1. В [консоли управления]({{ link-console-main }}) на панели сверху нажмите ![layout-side-content-left](../../_assets/console-icons/layout-side-content-left.svg) или ![chevron-down](../../_assets/console-icons/chevron-down.svg) и выберите нужный [каталог](../../resource-manager/concepts/resources-hierarchy.md#folder).
-  1. [Перейдите]({{ link-console-main }}/link/interconnect) в сервис **{{ ui-key.yacloud.ui.constants.label_interconnect_aUMcv }}**.
-  1. На панели слева выберите ![pipeline](../../_assets/console-icons/pipeline.svg) **{{ ui-key.yacloud.interconnect.trunk-connection.trunk-connections_kBGNL }}** и в открывшемся окне нажмите кнопку **{{ ui-key.yacloud.interconnect.trunk-connection.TrunkConnectionListScreen.create-trunk-connection_oUuYo }}**.
+  1. Откройте форму заявки на транковое подключение.
+
+     {% include [open-trunk-ticket-form](../../_includes/interconnect/open-trunk-ticket-form.md) %}
+
   1. В поле **{{ ui-key.yacloud.interconnect.trunk-connection.connection-type_23Twp }}** выберите `{{ ui-key.yacloud.interconnect.trunk-connection.connection-type-partner_tsPPf }}`.
 
-      В результате откроется список партнеров {{ interconnect-full-name }}, доступных для подключения, и информация о поддерживаемых ими скоростях соединения.
-  1. Нажмите **{{ ui-key.yacloud.common.cancel }}**, чтобы не создавать транковое подключение.
+     В блоке **{{ ui-key.yacloud.interconnect.trunk-connection.TrunkConnectionFormBase.components.PartnerRow.partner-section-title_kv4uf }}** появятся карточки партнеров. В каждой карточке указаны [точки присутствия](../concepts/pops.md) и максимальная [емкость подключения](../concepts/capacity.md).
+
+     Если вы выберете точку присутствия и емкость подключения, список партнеров обновится автоматически.
+
+  1. Чтобы закрыть форму без отправки заявки, нажмите **{{ ui-key.yacloud.common.cancel }}**.
 
 - CLI {#cli}
 

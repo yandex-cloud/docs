@@ -2,6 +2,7 @@
 
 # Создание сайта на базе Joomla с базой данных PostgreSQL с помощью Консоли управления
 
+
 Чтобы создать инфраструктуру для [сайта на базе Joomla с базой данных PostgreSQL](index.md) c помощью консоли управления Yandex Cloud:
 
 1. [Подготовьте облако к работе](#before-you-begin).
@@ -518,4 +519,4 @@ ns1.yandexcloud.net.
 
 #### Полезные ссылки {#see-also}
 
-* [Создание сайта на базе Joomla с базой данных PostgreSQL с помощью Terraform](terraform.md).
+[Создание сайта на базе Joomla с базой данных PostgreSQL с помощью Terraform](terraform.md)

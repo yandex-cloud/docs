@@ -155,6 +155,7 @@ alternate:
 
 * [{{ mkf-name }}]({{ link-sla-kafka }}).
 * [{{ mgp-name }}]({{ link-sla-greenplum }}).
+* [{{ metastore-full-name }}]({{ link-sla-metadatahub }}).
 
 {% note warning %}
 

@@ -98,20 +98,6 @@
 
  - [Как сменить владельца аккаунта для юридических лиц](billing/how-to/changing-account-owner-for-legal-entities.md)
 
-## Network Load Balancer
-
- - [Все решения для Network Load Balancer](network-load-balancer/index.md)
-
- - [Решения для известных проблем Network Load Balancer](network-load-balancer/known-issues/index.md)
-
- - [Примеры конфигураций и сценариев Network Load Balancer](network-load-balancer/how-to/index.md)
-
- - [Устранение проблем с доступом к подам Managed Service for Kubernetes через Network Load Balancer](network-load-balancer/known-issues/cannot-access-mk8s-pods.md)
-
- - [Устранение ошибки `Permission denied to create UDP listener in folder` при создании Network Load Balancer](network-load-balancer/known-issues/permission-denied-to-create-udp-listener-in-folder.md)
-
- - [Устранение ошибки `One of the targets already a part of the another target group`](network-load-balancer/known-issues/one-of-the-targets-already-a-part-of-the-another-target-group.md)
-
 ## Legal
 
  - [Все решения для Legal](legal/index.md)

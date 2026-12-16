@@ -158,6 +158,8 @@
 
  - [Кластеры Apache Hive™ Metastore](concepts/metastore.md)
 
+ - [Высокая доступность кластера Apache Hive™ Metastore](concepts/metastore-ha-cluster.md)
+
  - [Имперсонация в Apache Hive™ Metastore](concepts/metastore-impersonation.md)
 
  - [Техническое обслуживание](concepts/metastore-maintenance.md)

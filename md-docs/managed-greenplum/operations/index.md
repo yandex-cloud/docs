@@ -66,7 +66,7 @@
 * [Просмотр логов кластера](cluster-logs.md)
 * [Просмотр операций кластера](cluster-operations.md)
 * [Мониторинг состояния кластера и хостов](monitoring.md)
-* [Передача логов кластера в Yandex Cloud Logging](mgp-to-cloud-logging.md)
+* [Передача логов кластера в Yandex Cloud Logging](mgp-to-monium-logs.md)
 * [Чтение логов кластера Yandex MPP Analytics for PostgreSQL через SQL](sql-log-access.md)
 
 ## Вспомогательные утилиты {#tools}

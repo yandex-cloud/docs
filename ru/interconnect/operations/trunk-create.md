@@ -1,6 +1,6 @@
 ---
-title: Как создать транковое подключение в {{ interconnect-name }}
-description: Следуя этой инструкции, вы сможете создать транковое подключение в {{ interconnect-name }}.
+title: Как создать транковое подключение в {{ interconnect-full-name }}
+description: Узнайте, как подать заявку на транковое подключение в {{ interconnect-name }}, согласовать ее с технической поддержкой и завершить подключение.
 alternate:
   - href: ru/interconnect/operations/trunk-create.md
     type: text/markdown
@@ -9,49 +9,49 @@ alternate:
 
 # Создать транковое подключение
 
-## Создать прямое транковое подключение {#direct}
+Чтобы создать [транковое подключение](../concepts/trunk.md), подайте заявку в {{ interconnect-name }}. Сервис автоматически создаст обращение в техническую поддержку. Обсуждать параметры подключения с поддержкой можно прямо в заявке.
 
+Для подачи заявки нужна роль [cic.editor](../security/index.md#cic-editor) на каталог, в котором вы хотите создать подключение. В одном каталоге на рассмотрении может быть только одна заявка.
+
+
+Вы можете подключить оборудование [напрямую через один порт](#direct), [через партнера](#partner) или [напрямую через несколько портов с агрегацией каналов (LAG)](#lag). Для отказоустойчивости рекомендуем организовать подключения в двух разных [точках присутствия](../concepts/pops.md).
+
+
+
+## Создать прямое транковое подключение {#direct}
 ### Перед началом работы {#direct-before-you-begin}
 
-Перед созданием транкового подключения:
+1. Выберите [точку присутствия](../concepts/pops.md) и [емкость подключения](../concepts/capacity.md).
+1. Если в выбранной точке присутствия нет вашего оборудования, договоритесь с [оператором связи](../concepts/trunk.md#sp-link) о подключении до этой точки.
+1. Выберите [тип оптического трансивера](../concepts/transceivers.md). На вашем оборудовании или оборудовании оператора связи должен быть установлен совместимый трансивер.
 
-1. Выберите [точку присутствия](../concepts/pops.md). Для обеспечения отказоустойчивости рекомендуется организовать подключения в двух точках присутствия.
-1. Выберите [емкость подключения](../concepts/capacity.md).
-1. Выберите [тип оптического трансивера](../concepts/transceivers.md). На вашем оборудовании должен быть установлен совместимый трансивер.
-1. Если ваше оборудование отсутствует в выбранной точке присутствия, договоритесь с оператором связи об организации подключения до этой точки.
+
+### Подайте заявку {#direct-create}
 
 {% list tabs group=instructions %}
 
 - Консоль управления {#console}
 
-  1. В [консоли управления]({{ link-console-main }}) выберите каталог, в котором нужно создать подключение.
-  1. [Перейдите]({{ link-console-main }}/link/interconnect) в сервис **{{ interconnect-name }}**.
-  1. На панели слева выберите ![pipeline](../../_assets/console-icons/pipeline.svg) **{{ ui-key.yacloud.interconnect.trunk-connection.trunk-connections_kBGNL }}**.
-  1. Нажмите кнопку **{{ ui-key.yacloud.interconnect.trunk-connection.TrunkConnectionListScreen.create-support-request_dF6Pd }}**.
+  1. Откройте форму заявки на транковое подключение.
 
-      Если в каталоге уже есть транковые подключения, нажмите ссылку **обратитесь** в информационном блоке над списком подключений.
+     {% include [open-trunk-ticket-form](../../_includes/interconnect/open-trunk-ticket-form.md) %}
 
-      Откроется форма **{{ ui-key.support-center.ticket.create.title_create-ticket-page }}**. В ней автоматически выбраны сервис **{{ interconnect-name }}** и тема **{{ ui-key.yacloud.interconnect.trunk-connection.TrunkConnectionListScreen.support-form-topic_8nwBe }}**.
+  1. Задайте общие параметры подключения.
 
-  1. В тексте обращения попросите зарезервировать порт на оборудовании {{ yandex-cloud }} и создать прямое транковое подключение. Укажите:
+     {% include [trunk-ticket-parameters](../../_includes/interconnect/trunk-ticket-parameters.md) %}
 
-      * Название вашей компании, например `ООО "Мое дело"`.
-      * [Идентификатор каталога](../../resource-manager/operations/folder/get-id.md), в котором нужно создать подключение.
-      * [Код точки присутствия](../concepts/pops.md).
-      * [Тип трансивера](../concepts/transceivers.md) для подключения кроссировки.
-      * [Емкость подключения](../concepts/capacity.md).
-
-  1. Нажмите кнопку **{{ ui-key.support-center.ticket.create.action_create-ticket }}**.
-
-  После создания транкового подключения поддержка сообщит вам его идентификатор и сведения о выделенном порте.
+  1. В поле **{{ ui-key.yacloud.interconnect.trunk-connection.connection-type_23Twp }}** выберите `{{ ui-key.yacloud.interconnect.trunk-connection.connection-type-single-port-direct_1QHVe }}`. Оставьте опцию **{{ ui-key.yacloud.interconnect.trunk-connection.connection-type-lag_nkLCb }}** выключенной.
+  1. В поле **{{ ui-key.yacloud.interconnect.trunk-connection.transceiver-type_2WtM8 }}** выберите тип трансивера, совместимый с вашим оборудованием или оборудованием оператора связи.
+  1. Нажмите кнопку **Создать заявку**.
 
 {% endlist %}
 
+[Проверьте статус заявки](#ticket-status) и дождитесь ее одобрения. Поддержка сообщит вам идентификатор транкового подключения и сведения о выделенном порте.
+
+
 ### Организуйте физическое подключение {#direct-physical-connection}
 
-После создания транкового подключения:
-
-1. [Получите информацию](trunk-get-info.md) о созданном подключении и сохраните идентификатор подключения, точку присутствия и сведения о выделенном порте.
+1. [Получите информацию](trunk-get-info.md) о подключении. Сохраните его идентификатор, точку присутствия и сведения о выделенных портах.
 
 
 1. Создайте [обращение в поддержку]({{ link-console-support }}) и укажите идентификатор транкового подключения. Запросите [шаблон согласительного письма](../concepts/pops.md#letter) для выбранной точки присутствия и недостающие сведения о размещении оборудования.
@@ -60,64 +60,55 @@ alternate:
 
 {% note info %}
 
-Если подключение выполняется [через оператора связи](../concepts/trunk.md#sp-link) (у клиента нет собственного оборудования на точке присутствия), то при оформлении согласующего письма и организации кроссировки следует учитывать:
-1. Согласующее письмо для точки присутствия оформляется от имени юридического лица оператора связи, а не клиента.
-1. При оформлении согласительного письма, в части "Сторона А" указывается информация об оборудовании оператора связи к которому будет организовываться кроссировка.
-1. Оператор связи взаимодействует с точкой присутствия по всем вопросам организации кроссировки между своим оборудованием и оборудованием {{ yandex-cloud }}. 
+Если вы подключаетесь [через оператора связи](../concepts/trunk.md#sp-link), оформите согласительное письмо от имени юридического лица оператора. В разделе «Сторона А» укажите сведения об оборудовании оператора, к которому нужно подключить кроссировку. Организацию кроссировки с техническим персоналом точки присутствия согласует оператор.
 
 {% endnote %}
 
 
 
-Подключать кроссировку к оборудованию {{ yandex-cloud }} должен технический персонал точки присутствия. Отслеживайте состояние физического подключения с помощью [мониторинга](../concepts/monitoring.md#trunk-mon). Создавать приватные и публичные соединения можно после перехода физического порта в рабочее состояние.
+Подключать кроссировку к оборудованию {{ yandex-cloud }} должен технический персонал точки присутствия. Отслеживайте состояние физического подключения с помощью [мониторинга](../concepts/monitoring.md#trunk-mon).
+
 
 #### Что дальше {#direct-next}
 
-В созданном транковом подключении вы можете:
-
-* [создать приватное соединение](priv-con-create.md);
-* [создать публичное соединение](pub-con-create.md).
+Когда физический порт перейдет в рабочее состояние, [создайте приватное](priv-con-create.md) или [публичное соединение](pub-con-create.md).
 
 
 
 ## Создать транковое подключение через партнера {#partner}
-
 ### Перед началом работы {#partner-before-you-begin}
 
-1. Выберите партнера из [списка](../concepts/partners.md#list).
-1. Уточните доступную [емкость](../concepts/capacity.md) партнерского транкового подключения в [технической поддержке]({{ link-console-support }}).
-1. Убедитесь, что партнер может организовать подключение в нужной [точке присутствия](../concepts/pops.md). Для обеспечения отказоустойчивости рекомендуется организовать подключения в двух точках присутствия.
+1. Выберите [точку присутствия](../concepts/pops.md) и [емкость подключения](../concepts/capacity.md).
+1. [Найдите партнера](partner-get-info.md), который поддерживает нужную емкость в выбранной точке присутствия. Согласуйте с ним условия подключения.
+
+
+### Подайте заявку {#partner-create}
 
 {% list tabs group=instructions %}
 
 - Консоль управления {#console}
 
-  1. В [консоли управления]({{ link-console-main }}) выберите каталог, в котором нужно создать подключение.
-  1. [Перейдите]({{ link-console-main }}/link/interconnect) в сервис **{{ interconnect-name }}**.
-  1. На панели слева выберите ![pipeline](../../_assets/console-icons/pipeline.svg) **{{ ui-key.yacloud.interconnect.trunk-connection.trunk-connections_kBGNL }}**.
-  1. Нажмите кнопку **{{ ui-key.yacloud.interconnect.trunk-connection.TrunkConnectionListScreen.create-support-request_dF6Pd }}**.
+  1. Откройте форму заявки на транковое подключение.
 
-      Если в каталоге уже есть транковые подключения, нажмите ссылку **обратитесь** в информационном блоке над списком подключений.
+     {% include [open-trunk-ticket-form](../../_includes/interconnect/open-trunk-ticket-form.md) %}
 
-      Откроется форма **{{ ui-key.support-center.ticket.create.title_create-ticket-page }}**. В ней автоматически выбраны сервис **{{ interconnect-name }}** и тема **{{ ui-key.yacloud.interconnect.trunk-connection.TrunkConnectionListScreen.support-form-topic_8nwBe }}**.
+  1. Задайте общие параметры подключения.
 
-  1. В тексте обращения попросите создать транковое подключение через партнера. Укажите:
+     {% include [trunk-ticket-parameters](../../_includes/interconnect/trunk-ticket-parameters.md) %}
 
-      * Название вашей компании.
-      * [Идентификатор каталога](../../resource-manager/operations/folder/get-id.md), в котором нужно создать подключение.
-      * Имя партнера из [списка партнеров](../concepts/partners.md#list).
-      * Код точки присутствия из [списка партнеров](../concepts/partners.md#list).
-      * [Емкость подключения](../concepts/capacity.md).
+  1. В поле **{{ ui-key.yacloud.interconnect.trunk-connection.connection-type_23Twp }}** выберите `{{ ui-key.yacloud.interconnect.trunk-connection.connection-type-partner_tsPPf }}`.
+  1. В блоке **{{ ui-key.yacloud.interconnect.trunk-connection.TrunkConnectionFormBase.components.PartnerRow.partner-section-title_kv4uf }}** выберите карточку партнера. В карточке указаны точки присутствия и максимальная емкость подключения.
 
-  1. Нажмите кнопку **{{ ui-key.support-center.ticket.create.action_create-ticket }}**.
+     При изменении точки присутствия или емкости подключения список доступных партнеров обновляется автоматически.
 
-  После создания транкового подключения поддержка сообщит вам его идентификатор и сервисный ключ, а также передаст партнеру параметры подключения.
+  1. Нажмите кнопку **Создать заявку**.
 
 {% endlist %}
 
-### Активируйте подключение у партнера {#partner-activate}
+[Проверьте статус заявки](#ticket-status) и дождитесь ее одобрения. Поддержка сообщит вам идентификатор транкового подключения и сервисный ключ, а также передаст партнеру параметры подключения.
 
-После того как поддержка уведомит партнера о созданном транковом подключении:
+
+### Активируйте подключение у партнера {#partner-activate}
 
 1. [Получите информацию](trunk-get-info.md) о подключении и сохраните сервисный ключ `service_key`.
 1. Обратитесь к партнеру и согласуйте активацию подключения на его стороне. Передайте партнеру сервисный ключ.
@@ -125,50 +116,63 @@ alternate:
 
 Метрики транковых подключений через партнера не предоставляются. Метрики созданных в них приватных и публичных соединений доступны в [{{ monium-full-name }}](../concepts/monitoring.md#private-metrics).
 
+
 #### Что дальше {#partner-next}
 
-В созданном транковом подключении вы можете:
+После активации подключения [создайте приватное](priv-con-create.md) или [публичное соединение](pub-con-create.md).
 
-* [создать приватное соединение](priv-con-create.md);
-* [создать публичное соединение](pub-con-create.md).
 
 
 
 ## Создать агрегированное (LAG) прямое транковое подключение {#lag}
+### Перед началом работы {#lag-before-you-begin}
+
+1. Выберите [точку присутствия](../concepts/pops.md) и [емкость подключения](../concepts/capacity.md).
+1. Определите, сколько физических портов нужно объединить в [агрегированный канал (LAG)](../concepts/trunk.md#lag).
+1. Выберите [тип оптического трансивера](../concepts/transceivers.md). Для всех портов LAG используйте трансиверы одного типа.
+
+
+### Подайте заявку {#lag-create}
 
 {% list tabs group=instructions %}
 
 - Консоль управления {#console}
 
-  ### Перед началом работы {#lag-before-you-begin}
+  1. Откройте форму заявки на транковое подключение.
 
-  1. Выберите [точку присутствия](../concepts/pops.md).
-  1. Выберите [емкость подключения](../concepts/capacity.md).
-  1. Выберите [тип оптического трансивера](../concepts/transceivers.md) для каждого порта LAG.
-  1. Определите количество физических портов в агрегированном подключении.
+     {% include [open-trunk-ticket-form](../../_includes/interconnect/open-trunk-ticket-form.md) %}
 
-  ### Создайте подключение {#lag-create}
+  1. Задайте общие параметры подключения.
 
-  1. В [консоли управления]({{ link-console-main }}) выберите каталог, в котором нужно создать подключение.
-  1. [Перейдите]({{ link-console-main }}/link/interconnect) в сервис **{{ interconnect-name }}**.
-  1. На панели слева выберите ![pipeline](../../_assets/console-icons/pipeline.svg) **{{ ui-key.yacloud.interconnect.trunk-connection.trunk-connections_kBGNL }}**.
-  1. Нажмите кнопку **{{ ui-key.yacloud.interconnect.trunk-connection.TrunkConnectionListScreen.create-support-request_dF6Pd }}**.
+     {% include [trunk-ticket-parameters](../../_includes/interconnect/trunk-ticket-parameters.md) %}
 
-      Если в каталоге уже есть транковые подключения, нажмите ссылку **обратитесь** в информационном блоке над списком подключений.
-
-      Откроется форма **{{ ui-key.support-center.ticket.create.title_create-ticket-page }}**. В ней автоматически выбраны сервис **{{ interconnect-name }}** и тема **{{ ui-key.yacloud.interconnect.trunk-connection.TrunkConnectionListScreen.support-form-topic_8nwBe }}**.
-
-  1. В тексте обращения попросите зарезервировать порты на оборудовании {{ yandex-cloud }} и создать агрегированное (LAG) прямое транковое подключение. Укажите:
-
-      * Название вашей компании.
-      * [Идентификатор каталога](../../resource-manager/operations/folder/get-id.md), в котором нужно создать подключение.
-      * [Код точки присутствия](../concepts/pops.md).
-      * Количество физических портов в агрегированном подключении.
-      * [Тип трансивера](../concepts/transceivers.md) для каждого порта LAG.
-      * [Емкость подключения](../concepts/capacity.md).
-
-  1. Нажмите кнопку **{{ ui-key.support-center.ticket.create.action_create-ticket }}**.
-
-  После создания транкового подключения поддержка сообщит вам его идентификатор, идентификатор LAG и список выделенных портов.
+  1. В поле **{{ ui-key.yacloud.interconnect.trunk-connection.connection-type_23Twp }}** выберите `{{ ui-key.yacloud.interconnect.trunk-connection.connection-type-single-port-direct_1QHVe }}`.
+  1. Включите опцию **{{ ui-key.yacloud.interconnect.trunk-connection.connection-type-lag_nkLCb }}**.
+  1. В поле **{{ ui-key.yacloud.interconnect.trunk-connection.DirectConnectionFields.ports-count_d9Zds }}** укажите количество физических портов в LAG.
+  1. В поле **{{ ui-key.yacloud.interconnect.trunk-connection.transceiver-type_2WtM8 }}** выберите тип трансивера для всех портов LAG.
+  1. Нажмите кнопку **Создать заявку**.
 
 {% endlist %}
+
+[Проверьте статус заявки](#ticket-status) и дождитесь ее одобрения. Поддержка сообщит вам идентификаторы транкового подключения и LAG, а также список выделенных портов.
+
+[Организуйте физическое подключение](#direct-physical-connection) для каждого порта. Для каждой кроссировки оформите отдельное [согласительное письмо](../concepts/pops.md#letter).
+
+
+
+## Проверить статус заявки {#ticket-status}
+
+{% list tabs group=instructions %}
+
+- Консоль управления {#console}
+
+  1. В [консоли управления]({{ link-console-main }}) выберите каталог, в котором вы подали заявку.
+  1. Выберите сервис **{{ ui-key.yacloud.ui.constants.label_interconnect_aUMcv }}**.
+  1. На панели слева выберите ![pipeline](../../_assets/console-icons/pipeline.svg) **{{ ui-key.yacloud.interconnect.trunk-connection.trunk-connections_kBGNL }}**.
+  1. Перейдите на вкладку **Заявки** и откройте нужную заявку.
+
+     Пока поддержка рассматривает заявку, вы можете отправлять сообщения и прикладывать файлы. Если поддержка отклонит заявку, причину можно узнать из переписки.
+
+{% endlist %}
+
+В одобренной заявке перейдите к [созданному транковому подключению](trunk-get-info.md). Для прямого подключения [организуйте кроссировку](#direct-physical-connection) для каждого выделенного порта. Для подключения через партнера [согласуйте с ним активацию](#partner-activate).

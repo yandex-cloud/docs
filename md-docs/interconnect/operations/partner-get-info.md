@@ -4,27 +4,30 @@
 
 
 
-Подключение услуги Yandex Cloud Interconnect через партнера пока не доступно.
-
 {% note info %}
 
 Для выполнения операции необходима роль [cic.viewer](../security/index.md#cic-viewer).
 
 {% endnote %}
 
-Доступную [емкость](../concepts/capacity.md) партнерского транкового подключения уточните в [технической поддержке](https://center.yandex.cloud/support).
-
 {% list tabs group=instructions %}
 
 - Консоль управления {#console}
 
-  1. В [консоли управления](https://console.yandex.cloud) на панели сверху нажмите ![layout-side-content-left](../../_assets/console-icons/layout-side-content-left.svg) или ![chevron-down](../../_assets/console-icons/chevron-down.svg) и выберите нужный [каталог](../../resource-manager/concepts/resources-hierarchy.md#folder).
-  1. [Перейдите](https://console.yandex.cloud/link/interconnect) в сервис **Cloud Interconnect**.
-  1. На панели слева выберите ![pipeline](../../_assets/console-icons/pipeline.svg) **Транковые подключения** и в открывшемся окне нажмите кнопку **Создать транковое подключение**.
+  1. Откройте форму заявки на транковое подключение.
+
+     1. В [консоли управления](https://console.yandex.cloud) выберите нужный [каталог](../../resource-manager/concepts/resources-hierarchy.md#folder).
+     1. Выберите сервис **Cloud Interconnect**.
+     1. На панели слева выберите ![pipeline](../../_assets/console-icons/pipeline.svg) **Транковые подключения**.
+     1. Нажмите кнопку **Заказать транковое подключение**.
+
   1. В поле **Тип подключения** выберите `Через партнёра`.
 
-      В результате откроется список партнеров Yandex Cloud Interconnect, доступных для подключения, и информация о поддерживаемых ими скоростях соединения.
-  1. Нажмите **Отменить**, чтобы не создавать транковое подключение.
+     В блоке **Партнёр** появятся карточки партнеров. В каждой карточке указаны [точки присутствия](../concepts/pops.md) и максимальная [емкость подключения](../concepts/capacity.md).
+
+     Если вы выберете точку присутствия и емкость подключения, список партнеров обновится автоматически.
+
+  1. Чтобы закрыть форму без отправки заявки, нажмите **Отменить**.
 
 - CLI {#cli}
 

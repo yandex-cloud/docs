@@ -12,6 +12,8 @@
 
  - [Обучающие материалы](training.md)
 
+ - [Разграничение зон контроля](concepts/datalens-responsibilities.md)
+
 ## Воркбуки и коллекции
 
  - [Обзор](workbooks-collections/index.md)

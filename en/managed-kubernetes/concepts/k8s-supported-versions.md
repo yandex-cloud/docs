@@ -23,6 +23,7 @@ The table below lists the supported {{ k8s }} versions for various {{ managed-k8
 || {{ k8s-version.4.name }} | {{ k8s-version.4.rapid }} | {{ k8s-version.4.regular }} | {{ k8s-version.4.stable }} | {{ k8s-version.4.deprecated }} ||
 || {{ k8s-version.5.name }} | {{ k8s-version.5.rapid }} | {{ k8s-version.5.regular }} | {{ k8s-version.5.stable }} | {{ k8s-version.5.deprecated }} ||
 || {{ k8s-version.6.name }} | {{ k8s-version.6.rapid }} | {{ k8s-version.6.regular }} | {{ k8s-version.6.stable }} | {{ k8s-version.6.deprecated }} ||
+|| {{ k8s-version.7.name }} | {{ k8s-version.7.rapid }} | {{ k8s-version.7.regular }} | {{ k8s-version.7.stable }} | {{ k8s-version.7.deprecated }} ||
 |#
 
 {% note info %}

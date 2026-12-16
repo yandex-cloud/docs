@@ -92,14 +92,11 @@ alternate:
 
         
         * **{{ ui-key.yacloud.mdb.forms.base_field_service-account }}** — выберите существующий сервисный аккаунт для доступа к сервисам {{ yandex-cloud }} или создайте новый.
-        * **{{ ui-key.yacloud.logging.field_logging }}** — опция включает логирование операций в кластере. За хранение логов взимается плата в соответствии с тарифами {{ cloud-logging-full-name }}. Для записи логов [назначьте](../../iam/operations/sa/assign-role-for-sa.md) выбранному сервисному аккаунту роль `logging.writer`.
+        * **{{ ui-key.yacloud.logging.field_logging }}** — опция включает логирование операций в кластере. Стоимость передачи логов приведена в [правилах тарификации {{ monium-name }}](../../monium/pricing.md). Для записи логов [назначьте](../../iam/operations/sa/assign-role-for-sa.md) выбранному сервисному аккаунту роль `monium.logs.writer` на каталог для передачи логов. При настройке логирования {{ mgp-name }} проверяет наличие этой роли на выбранный каталог.
 
           Если вы включили опцию, настройте параметры логирования:
 
-          * Укажите место записи логов:
-
-             * **{{ ui-key.yacloud.common.folder }}** — логи будут записываться в лог-группу по умолчанию выбранного каталога.
-             * **{{ ui-key.yacloud.logging.label_group }}** — логи будут записываться в новую или выбранную из списка [лог-группу](../../logging/migration-to-monium.md).
+          * Выберите **{{ ui-key.yacloud.mdb.forms.base_field_folder }}**, в проект которого будут передаваться логи. Сервисному аккаунту кластера должна быть выдана роль `monium.logs.writer` на этот каталог.
 
           * Выберите, какие логи записывать:
 
@@ -300,7 +297,7 @@ alternate:
 
 
     
-    1. Чтобы включить [передачу логов в сервис {{ cloud-logging-full-name }}](mgp-to-cloud-logging.md), укажите параметры при создании кластера:
+    1. Чтобы включить [передачу логов в сервис {{ monium-logs-name }}](mgp-to-monium-logs.md), укажите параметры при создании кластера:
 
         ```bash
         {{ yc-mdb-gp }} cluster create <имя_кластера> \
@@ -316,14 +313,11 @@ alternate:
         Где:
 
         * `--service-account` — идентификатор сервисного аккаунта.
-        * `--log-enabled` — включает механизм передачи логов. Обязателен для работы других флагов, отвечающих за передачу конкретных логов, например, `--log-greenplum-enabled`.
+        * `--log-enabled` — включает механизм передачи логов. Обязателен для работы других параметров, отвечающих за передачу конкретных логов, например `--log-greenplum-enabled`.
         * `--log-command-center-enabled` — передача логов [командного центра](../concepts/command-center.md).
         * `--log-greenplum-enabled` — передача логов СУБД.
         * `--log-pooler-enabled` — передача логов [менеджера подключений](../concepts/pooling.md).
-        * `--log-folder-id` — идентификатор каталога, лог-группу которого нужно использовать.
-        * `--log-group-id` — идентификатор лог-группы, в которую будут записываться логи.
-
-            Укажите только одну из настроек: `--log-folder-id` либо `--log-group-id`.
+        * `--log-folder-id` — идентификатор каталога, в проект которого передаются логи в {{ monium-logs-name }}. Сервисному аккаунту кластера должна быть выдана роль `monium.logs.writer` на этот каталог.
 
 
 - {{ TF }} {#tf}
@@ -462,7 +456,7 @@ alternate:
 
       {% include [Dedicated hosts note](../../_includes/mdb/mgp/note-dedicated-hosts.md) %}
 
-  1. Чтобы включить [передачу логов в сервис {{ cloud-logging-full-name }}](mgp-to-cloud-logging.md), укажите параметры:
+  1. Чтобы включить [передачу логов в сервис {{ monium-logs-name }}](mgp-to-monium-logs.md), укажите параметры:
 
       ```hcl
       resource "yandex_mdb_greenplum_cluster" "<имя_кластера_в_{{ TF }}>" {
@@ -487,10 +481,7 @@ alternate:
           * `command_center_enabled` — передача логов [командного центра](../concepts/command-center.md): `true` или `false`.
           * `greenplum_enabled` — передача логов СУБД: `true` или `false`.
           * `pooler_enabled` — передача логов [менеджера подключений](../concepts/pooling.md): `true` или `false`.
-          * `folder_id` — идентификатор каталога, лог-группу которого нужно использовать.
-          * `log_group_id` — идентификатор лог-группы, в которую будут записываться логи.
-
-              Укажите только одну из настроек: `folder_id` либо `log_group_id`.
+          * `folder_id` — идентификатор каталога, в проект которого передаются логи в {{ monium-logs-name }}. Сервисному аккаунту кластера должна быть выдана роль `monium.logs.writer` на этот каталог.
 
   1. Чтобы настроить время [технического обслуживания](../concepts/maintenance.md#maintenance-window) (в т. ч. для выключенных кластеров), добавьте к описанию кластера блок `maintenance_window`:
 
@@ -673,16 +664,13 @@ alternate:
             {% include [Dedicated hosts note](../../_includes/mdb/mgp/note-dedicated-hosts.md) %}
 
         * `serviceAccountId` — идентификатор сервисного аккаунта.
-        * `logging` — настройки [передачи логов в сервис {{ cloud-logging-full-name }}](mgp-to-cloud-logging.md):
+        * `logging` — настройки [передачи логов в сервис {{ monium-logs-name }}](mgp-to-monium-logs.md):
 
             * `enabled` — управляет механизмом передачи логов: `true` или `false`. Для работы параметров, отвечающих за передачу конкретных логов, передайте значение `true`.
             * `commandCenterEnabled` — передача логов [командного центра](../concepts/command-center.md): `true` или `false`.
             * `greenplumEnabled` — передача логов СУБД: `true` или `false`.
             * `poolerEnabled` — передача логов [менеджера подключений](../concepts/pooling.md): `true` или `false`.
-            * `folderId` — идентификатор каталога, лог-группу которого нужно использовать.
-            * `logGroupId` — идентификатор лог-группы, в которую будут записываться логи.
-
-                Укажите только одну из настроек: `folderId` либо `logGroupId`.
+            * `folderId` — идентификатор каталога, в проект которого передаются логи в {{ monium-logs-name }}. Сервисному аккаунту кластера должна быть выдана роль `monium.logs.writer` на этот каталог.
 
 
         * `maintenanceWindow` — настройки [окна технического обслуживания](../concepts/maintenance.md#maintenance-window). Передайте один из параметров:
@@ -865,16 +853,13 @@ alternate:
             {% include [Dedicated hosts note](../../_includes/mdb/mgp/note-dedicated-hosts.md) %}
 
         * `service_account_id` — идентификатор сервисного аккаунта.
-        * `logging` — настройки [передачи логов в сервис {{ cloud-logging-full-name }}](mgp-to-cloud-logging.md):
+        * `logging` — настройки [передачи логов в сервис {{ monium-logs-name }}](mgp-to-monium-logs.md):
 
             * `enabled` — управляет механизмом передачи логов: `true` или `false`. Для работы параметров, отвечающих за передачу конкретных логов, передайте значение `true`.
             * `command_center_enabled` — передача логов [командного центра](../concepts/command-center.md): `true` или `false`.
             * `greenplum_enabled` — передача логов СУБД: `true` или `false`.
             * `pooler_enabled` — передача логов [менеджера подключений](../concepts/pooling.md): `true` или `false`.
-            * `folder_id` — идентификатор каталога, лог-группу которого нужно использовать.
-            * `log_group_id` — идентификатор лог-группы, в которую будут записываться логи.
-
-                Укажите только одну из настроек: `folder_id` либо `log_group_id`.
+            * `folder_id` — идентификатор каталога, в проект которого передаются логи в {{ monium-logs-name }}. Сервисному аккаунту кластера должна быть выдана роль `monium.logs.writer` на этот каталог.
 
 
         * `maintenance_window` — настройки [окна технического обслуживания](../concepts/maintenance.md#maintenance-window). Передайте один из параметров:

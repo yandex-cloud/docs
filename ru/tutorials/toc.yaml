@@ -335,8 +335,8 @@ items:
       - name: Загрузка аудитных логов в {{ mos-name }}
         hidden: true
         href: security/trails-logs-opensearch.md
-      - name: Передача логов кластера {{ mgp-name }} в {{ cloud-logging-full-name }}
-        href: security/mgp-to-cloud-logging.md
+      - name: Передача логов кластера {{ mgp-name }} в {{ monium-logs-name }}
+        href: security/mgp-to-monium-logs.md
       - name: >-
           Получение сведений для запроса на включение ресурса в белый список
           Минцифры
@@ -464,7 +464,7 @@ items:
       - name: Развертывание {{ GLR }} на виртуальной машине {{ compute-name }}
         href: dev/install-gitlab-runner.md
       - name: >-
-          Развертывание воркера {{ src-full-name }} на виртуальной машине {{
+          Развертывание процессора {{ src-full-name }} на виртуальной машине {{
           compute-name }}
         href: dev/self-hosted-worker-sourcecraft.md
       - name: Миграция нагрузочного тестирования на k6

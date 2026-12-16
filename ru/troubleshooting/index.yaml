@@ -19,6 +19,3 @@ links:
   - title: Legal
     description: Решения для Legal
     href: legal/
-  - title: '{{ network-load-balancer-name }}'
-    description: Решения для {{ network-load-balancer-name }}
-    href: network-load-balancer/

@@ -1,17 +1,17 @@
-[Документация Yandex Cloud](../../index.md) > [Практические руководства](../index.md) > [Разработка и тестирование](index.md) > Развертывание воркера Sourcecraft на виртуальной машине Compute Cloud
+[Документация Yandex Cloud](../../index.md) > [Практические руководства](../index.md) > [Разработка и тестирование](index.md) > Развертывание процессора Sourcecraft на виртуальной машине Compute Cloud
 
-# Развертывание пользовательского (self-hosted) воркера Sourcecraft на виртуальной машине Yandex Compute Cloud
+# Развертывание пользовательского (self-hosted) процессора Sourcecraft на виртуальной машине Yandex Compute Cloud
 
-[Пользовательские (self-hosted) воркеры](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/workers#self-hosted-workers) — личные серверы пользователей, как виртуальные, так и физические, на которых выполняются [CI/CD-процессы](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/ci-cd) Sourcecraft. В этом случае для процессов будет доступно окружение пользовательского сервера.
+[Пользовательские (self-hosted) процессоры](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/workers#self-hosted-workers) — личные серверы пользователей, как виртуальные, так и физические, на которых выполняются [CI/CD-процессы](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/ci-cd) Sourcecraft. В этом случае для процессов будет доступно окружение пользовательского сервера.
 
-На пользовательские воркеры не действуют ограничения на [объем вычислительных ресурсов](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/workers#cloud-worker-resources), а также не расходуется [квота на суммарное время работы CI/CD-процессов](https://sourcecraft.dev/portal/docs/ru/sourcecraft/pricing#tariff-differences).
+На пользовательские процессоры не действуют ограничения на [объем вычислительных ресурсов](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/workers#cloud-worker-resources), а также не расходуется [квота на суммарное время работы CI/CD-процессов](https://sourcecraft.dev/portal/docs/ru/sourcecraft/pricing#tariff-differences).
 
-При наличии компьютера с подходящей конфигурацией, можно самостоятельно на нем [настроить пользовательский воркер для Sourcecraft](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/self-hosted-worker). В ином случае можно создать виртуальную машину в Compute Cloud и установить пользовательский воркер на ней. Более того, можно автоматизировать не только процессы создания ВМ, установки, настройки и запуска пользовательского воркера, но и процесс удаления ВМ после выполнения [рабочего процесса](https://sourcecraft.dev/portal/docs/ru/sourcecraft/ci-cd-ref/workflows) CI/CD. Таким образом, можно оптимально использовать ресурсы Compute Cloud.
+При наличии компьютера с подходящей конфигурацией, можно самостоятельно на нем [настроить пользовательский процессор для Sourcecraft](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/self-hosted-worker). В ином случае можно создать виртуальную машину в Compute Cloud и установить пользовательский процессор на ней. Более того, можно автоматизировать не только процессы создания ВМ, установки, настройки и запуска пользовательского процессора, но и процесс удаления ВМ после выполнения [рабочего процесса](https://sourcecraft.dev/portal/docs/ru/sourcecraft/ci-cd-ref/workflows) CI/CD. Таким образом, можно оптимально использовать ресурсы Compute Cloud.
 
 В руководстве рассматривается пример, как реализовать такую автоматизацию с помощью CI/CD-процессов Sourcecraft с использованием [сервисного подключения](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/service-connections).
 
-Варианты использования пользовательского воркера:
-* В том же репозитории, из которого воркер был создан. Для такого случая предусмотрено автоматическое удаление ВМ после выполнения рабочего процесса.
+Варианты использования пользовательского процессора:
+* В том же репозитории, из которого процессор был создан. Для такого случая предусмотрено автоматическое удаление ВМ после выполнения рабочего процесса.
 
   {% cut "Пример рабочего процесса test-task-and-delete-vm-async" %}
 
@@ -27,9 +27,9 @@
 
   Задание `test-task` выполняет полезную работу, например компиляцию проекта.
 
-  Задание `delete` запускается только после выполнения `test-task` (параметр `needs: [test-task]`) и удаляет в асинхронном режиме ВМ, на которой запускался пользовательский воркер.
+  Задание `delete` запускается только после выполнения `test-task` (параметр `needs: [test-task]`) и удаляет в асинхронном режиме ВМ, на которой запускался пользовательский процессор.
 
-  Перед запуском рабочего процесса `test-task-and-delete-vm-async` нужно запустить рабочий процесс `create-vm`, в котором будет создан пользовательский воркер.
+  Перед запуском рабочего процесса `test-task-and-delete-vm-async` нужно запустить рабочий процесс `create-vm`, в котором будет создан пользовательский процессор.
 
   {% note info %}
 
@@ -39,16 +39,16 @@
 
   {% endcut %}
 
-* В любом другом репозитории [организации](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/#org). Удалять ВМ с пользовательским воркером в таком случае нужно [вручную](#clear-out).
+* В любом другом репозитории [организации](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/#org). Удалять ВМ с пользовательским процессором в таком случае нужно [вручную](#clear-out).
 
-Чтобы развернуть пользовательский воркер Sourcecraft на ВМ Compute Cloud:
+Чтобы развернуть пользовательский процессор Sourcecraft на ВМ Compute Cloud:
 1. [Подготовьтесь к работе](#prepare).
 1. [Разверните инфраструктуру](#infra).
 1. [Создайте репозиторий с конфигурацией CI/CD](#clone-repo).
 1. [Создайте секреты](#secrets).
 1. [Настройте сервисное подключение](#service-connection).
 1. [Настройте CI/CD-процесс](#configure-ci-cd).
-1. [Проверьте работу воркера](#check-worker).
+1. [Проверьте работу процессора](#check-worker).
 
 Если созданные ресурсы вам больше не нужны, [удалите их](#clear-out).
 
@@ -65,13 +65,13 @@
 
 ### Необходимые платные ресурсы {#paid-resources}
 
-В стоимость поддержки инфраструктуры пользовательского воркера входят:
+В стоимость поддержки инфраструктуры пользовательского процессора входят:
 * плата за диск и запущенную ВМ ([тарифы Yandex Compute Cloud](../../compute/pricing.md));
 * плата за использование внешнего IP-адреса ([тарифы Yandex Virtual Private Cloud](../../vpc/pricing.md)).
 
 ## Разверните инфраструктуру {#infra}
 
-1. Если у вас еще нет сетевой инфраструктуры в каталоге Yandex Cloud, в котором вы хотите разместить ВМ с пользовательским воркером, создайте облачную [сеть](../../vpc/operations/network-create.md), например `default`, и [подсеть](../../vpc/operations/subnet-create.md), например `default-ru-central1-d`.
+1. Если у вас еще нет сетевой инфраструктуры в каталоге Yandex Cloud, в котором вы хотите разместить ВМ с пользовательским процессором, создайте облачную [сеть](../../vpc/operations/network-create.md), например `default`, и [подсеть](../../vpc/operations/subnet-create.md), например `default-ru-central1-d`.
 
     {% note info %}
 
@@ -108,7 +108,7 @@
     | `0.0.0.0/0` ||
     |#
 
-1. В каталоге Yandex Cloud, в котором вы хотите разместить ВМ с пользовательским воркером, [создайте](../../iam/operations/sa/create.md) сервисный аккаунт с [ролью](../../compute/security/index.md#compute-editor) `compute.editor` на каталог.
+1. В каталоге Yandex Cloud, в котором вы хотите разместить ВМ с пользовательским процессором, [создайте](../../iam/operations/sa/create.md) сервисный аккаунт с [ролью](../../compute/security/index.md#compute-editor) `compute.editor` на каталог.
 
     От имени этого сервисного аккаунта будут создаваться ВМ в Compute Cloud, и осуществляться [сервисное подключение](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/service-connections) Sourcecraft.
 
@@ -122,7 +122,7 @@
 
 {% endnote %}
 
-1. [Создайте](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/repo-create#create-empty) новый пустой репозиторий в [организации](../../organization/concepts/organization.md), чьи облако и каталог будут использоваться для ВМ пользовательского воркера.
+1. [Создайте](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/repo-create#create-empty) новый пустой репозиторий в [организации](../../organization/concepts/organization.md), чьи облако и каталог будут использоваться для ВМ пользовательского процессора.
 
     На открывшейся странице скопируйте ссылку для доступа к новому репозиторию вида: `https://git@git.sourcecraft.dev/<слаг_организации>/<слаг_нового_репозитория>.git`.
 
@@ -132,7 +132,7 @@
 
     {% endnote %}
 
-1. [Клонируйте](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/repo-clone) репозиторий [self-hosted-worker](https://sourcecraft.dev/examples/self-hosted-worker) с примером развертывания пользовательского воркера:
+1. [Клонируйте](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/repo-clone) репозиторий [self-hosted-worker](https://sourcecraft.dev/examples/self-hosted-worker) с примером развертывания пользовательского процессора:
 
     ```bash
     git clone https://git@git.sourcecraft.dev/examples/self-hosted-worker.git
@@ -168,17 +168,17 @@
 
 ## Создайте секреты {#secrets}
 
-1. [Получите](https://sourcecraft.dev/portal/docs/ru/sourcecraft/security/pat#create) персональный токен (PAT) с [ролью](https://sourcecraft.dev/portal/docs/ru/sourcecraft/security/#src-repositories-admin) `Администратор репозитория` с доступом к репозиторию, в котором вы хотите использовать пользовательский воркер для CI/CD.
+1. [Получите](https://sourcecraft.dev/portal/docs/ru/sourcecraft/security/pat#create) персональный токен (PAT) с [ролью](https://sourcecraft.dev/portal/docs/ru/sourcecraft/security/#src-repositories-admin) `Администратор репозитория` с доступом к репозиторию, в котором вы хотите использовать пользовательский процессор для CI/CD.
 
     {% note tip %}
 
-    Если вы хотите использовать воркер не только для репозитория, из которого он был создан, укажите для персонального токена соответствующие права.
+    Если вы хотите использовать процессор не только для репозитория, из которого он был создан, укажите для персонального токена соответствующие права.
 
     {% endnote %}
 
-    С помощью этого токена воркер аутентифицируется в Sourcecraft.
+    С помощью этого токена процессор аутентифицируется в Sourcecraft.
 
-1. [Сгенерируйте SSH-ключи](../../compute/operations/vm-connect/ssh.md#creating-ssh-keys) для доступа на ВМ с воркером.
+1. [Сгенерируйте SSH-ключи](../../compute/operations/vm-connect/ssh.md#creating-ssh-keys) для доступа на ВМ с процессором.
 1. [Создайте](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/secrets#create-secret) следующие секреты Sourcecraft:
     * с названием `PAT` и значением токена;
     * с названием `SSH_PUB` и публичным SSH-ключом.
@@ -197,20 +197,20 @@
 
 ## Настройте CI/CD-процесс {#configure-ci-cd}
 
-Настройте CI/CD-процесс для развертывания пользовательского воркера.
+Настройте CI/CD-процесс для развертывания пользовательского процессора.
 
 ### Сконфигурируйте базовые параметры CI/CD {#base-config}
 
 CI/CD-процесс [настраивается](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/ci-cd) в файле `.sourcecraft/ci.yaml`.
 
 Представленная [конфигурация CI/CD](https://sourcecraft.dev/portal/docs/ru/sourcecraft/ci-cd-ref/) состоит из следующих [рабочих процессов](https://sourcecraft.dev/portal/docs/ru/sourcecraft/ci-cd-ref/workflows):
-* `create-vm` — создает ВМ с пользовательским воркером.
-* `delete-vm` — удаляет ВМ с пользовательским воркером.
-* `test-task-and-delete-vm-async` — выполняет тестовую задачу на пользовательском воркере и удаляет ВМ в асинхронном режиме.
+* `create-vm` — создает ВМ с пользовательским процессором.
+* `delete-vm` — удаляет ВМ с пользовательским процессором.
+* `test-task-and-delete-vm-async` — выполняет тестовую задачу на пользовательском процессоре и удаляет ВМ в асинхронном режиме.
 
 {% note info %}
 
-Рабочие процессы `create-vm` и `delete-vm` выполняются на стандартных [облачных воркерах Sourcecraft](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/workers#cloud-workers). Процесс `test-task-and-delete-vm-async` выполняется на пользовательском воркере.
+Рабочие процессы `create-vm` и `delete-vm` выполняются на стандартных [облачных процессорах Sourcecraft](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/workers#cloud-workers). Процесс `test-task-and-delete-vm-async` выполняется на пользовательском процессоре.
 
 {% endnote %}
 
@@ -218,7 +218,7 @@ CI/CD-процесс [настраивается](https://sourcecraft.dev/portal
 
 ### Задайте параметры ВМ {#vm-config}
 
-Конфигурация ВМ для пользовательского воркера задается в блоке переменных `env` в файле `.sourcecraft/ci.yaml`:
+Конфигурация ВМ для пользовательского процессора задается в блоке переменных `env` в файле `.sourcecraft/ci.yaml`:
 * `COMPUTE_INSTANCE_NAME` — название и имя хоста ВМ, например `self-hosted-worker`.
 * `VPC_SUBNET_NAME` — название подсети, созданной ранее, в которой будет размещена ВМ, например `default-ru-central1-d`.
 * `CREATE_BOOT_DISK` — [образ диска](../../compute/concepts/image.md), из которого будет создана ВМ, например `image-folder-id=standard-images,image-family=ubuntu-2204-lts` (Ubuntu 22.04 LTS). Чтобы получить список публичных образов, воспользуйтесь [инструкцией](../../compute/operations/images-with-pre-installed-software/get-list.md).
@@ -227,7 +227,7 @@ CI/CD-процесс [настраивается](https://sourcecraft.dev/portal
 * `CORES` — количество ядер vCPU, например `8`.
 * `CORE_FRACTION` — [гарантированная доля](../../compute/concepts/performance-levels.md) vCPU, например `100`.
 * `PREEMPTIBLE` — указание, использовать ли [прерываемую ВМ](../../compute/concepts/preemptible-vm.md), например `false`.
-* `SSH_PUB` — [созданный ранее](#secrets) секрет с публичной частью SSH-ключа в формате `${{ secrets.<название_секрета> }}`. Задается на случай, если понадобится подключиться к ВМ с пользовательским воркером.
+* `SSH_PUB` — [созданный ранее](#secrets) секрет с публичной частью SSH-ключа в формате `${{ secrets.<название_секрета> }}`. Задается на случай, если понадобится подключиться к ВМ с пользовательским процессором.
 
 Создание пользователя ВМ с логином `builder` происходит в файле с метаданными `metadata.yaml`:
 
@@ -242,9 +242,9 @@ users:
 
 Откорректируйте конфигурацию ВМ под свои задачи или воспользуйтесь существующей.
 
-### Составьте скрипт установки пользовательского воркера и другого ПО на ВМ {#script}
+### Составьте скрипт установки пользовательского процессора и другого ПО на ВМ {#script}
 
-Для установки исполняемого файла пользовательского воркера и другого программного обеспечения, например [Docker](https://www.docker.com/), используется файл с метаданными `metadata.yaml`:
+Для установки исполняемого файла пользовательского процессора и другого программного обеспечения, например [Docker](https://www.docker.com/), используется файл с метаданными `metadata.yaml`:
 
 ```yaml
   - path: "/usr/local/etc/startup.sh"
@@ -275,13 +275,13 @@ users:
       usermod -aG docker builder
 ```
 
-При развертывании ВМ, в ней создается и выполняется bash-скрипт `/usr/local/etc/startup.sh`, который устанавливает исполняемый файл пользовательского воркера и Docker.
+При развертывании ВМ в ней создается и выполняется bash-скрипт `/usr/local/etc/startup.sh`, который устанавливает исполняемый файл пользовательского процессора и Docker.
 
 Откорректируйте скрипт установки под свои задачи или воспользуйтесь существующим.
 
-### Сконфигурируйте пользовательский воркер {#worker-config}
+### Сконфигурируйте пользовательский процессор {#worker-config}
 
-[Конфигурационный файл воркера](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/self-hosted-worker#config-file) `config.yaml` также настраивается в файле с метаданными `metadata.yaml`:
+[Конфигурационный файл процессора](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/self-hosted-worker#config-file) `config.yaml` также настраивается в файле с метаданными `metadata.yaml`:
 
 ```yaml
 write_files:
@@ -302,9 +302,9 @@ write_files:
         pat: ${PAT}
 ```
 
-## Проверьте работу воркера {#check-worker}
+## Проверьте работу процессора {#check-worker}
 
-### Создайте ВМ с пользовательским воркером {#create-vm}
+### Создайте ВМ с пользовательским процессором {#create-vm}
 
 [Запустите вручную](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/run-workflow-manually) рабочий процесс `create-vm`.
 
@@ -314,20 +314,20 @@ write_files:
 
 1. [Запустите вручную](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/run-workflow-manually) рабочий процесс `test-task-and-delete-vm-async`.
 1. В задании `test-task` проверьте логи кубиков `test-worker` и `test-docker`:
-    * В логах кубика `test-worker` должны отобразиться результаты выполнения команд `uname -a` и `free -h`, запущенных непосредственно на воркере.
+    * В логах кубика `test-worker` должны отобразиться результаты выполнения команд `uname -a` и `free -h`, запущенных непосредственно на процессоре.
     * В логах кубика `test-docker` должна отобразиться версия утилиты Yandex Cloud CLI, которая будет запущена в Docker-контейнере.
 
 После выполнения задания `test-task` запустится задание `delete` (`delete-vm-async`), в котором будет предпринята попытка удалить ВМ в асинхронном режиме. Результат удаления можно увидеть в [консоли управления](https://console.yandex.cloud) Yandex Cloud по ссылке из лога кубика `delete-vm`.
 
 ## Как удалить созданные ресурсы {#clear-out}
 
-Чтобы перестать платить за созданные ресурсы, [запустите вручную](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/run-workflow-manually) рабочий процесс `delete-vm` или [удалите](../../compute/operations/vm-control/vm-delete.md) ВМ с пользовательским воркером в интерфейсе Yandex Cloud.
+Чтобы перестать платить за созданные ресурсы, [запустите вручную](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/run-workflow-manually) рабочий процесс `delete-vm` или [удалите](../../compute/operations/vm-control/vm-delete.md) ВМ с пользовательским процессором в интерфейсе Yandex Cloud.
 
 При необходимости удалите [сеть](../../vpc/operations/network-delete.md) и [подсеть](../../vpc/operations/subnet-delete.md).
 
 ## Полезные ссылки {#see-also}
 
-* [Настроить пользовательский воркер для Sourcecraft](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/self-hosted-worker)
+* [Настроить пользовательский процессор для Sourcecraft](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/self-hosted-worker)
 * [Создать виртуальную машину с пользовательским скриптом конфигурации](../../compute/operations/vm-create/create-with-cloud-init-scripts.md)
 * [Получить список публичных образов](../../compute/operations/images-with-pre-installed-software/get-list.md)
 * [Платформы](../../compute/concepts/vm-platforms.md)

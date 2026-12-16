@@ -12,11 +12,15 @@
 
 - Консоль управления {#console}
 
-  1. В [консоли управления](https://console.yandex.cloud) на панели сверху нажмите ![layout-side-content-left](../../_assets/console-icons/layout-side-content-left.svg) или ![chevron-down](../../_assets/console-icons/chevron-down.svg) и выберите нужный [каталог](../../resource-manager/concepts/resources-hierarchy.md#folder).
-  1. [Перейдите](https://console.yandex.cloud/link/interconnect) в сервис **Cloud Interconnect**.
-  1. На панели слева выберите ![pipeline](../../_assets/console-icons/pipeline.svg) **Транковые подключения** и в открывшемся окне нажмите кнопку **Создать транковое подключение**.
-  1. Раскройте список доступных точек присутствия в поле **Точка присутствия**.
-  1. Нажмите **Отменить**, чтобы не создавать транковое подключение.
+  1. Откройте форму заявки на транковое подключение.
+
+     1. В [консоли управления](https://console.yandex.cloud) выберите нужный [каталог](../../resource-manager/concepts/resources-hierarchy.md#folder).
+     1. Выберите сервис **Cloud Interconnect**.
+     1. На панели слева выберите ![pipeline](../../_assets/console-icons/pipeline.svg) **Транковые подключения**.
+     1. Нажмите кнопку **Заказать транковое подключение**.
+
+  1. В поле **Точка присутствия** раскройте список доступных точек присутствия.
+  1. Чтобы закрыть форму без отправки заявки, нажмите **Отменить**.
 
 - CLI {#cli}
 

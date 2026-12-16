@@ -29,7 +29,7 @@
 * [Загрузка аудитных логов в MaxPatrol SIEM](maxpatrol/index.md)
 * [Загрузка аудитных логов в SIEM Splunk](export-logs-to-splunk.md)
 * [Загрузка аудитных логов в SIEM ArcSight](export-logs-to-arcsight.md)
-* [Передача логов кластера Yandex MPP Analytics for PostgreSQL в Yandex Cloud Logging](mgp-to-cloud-logging.md)
+* [Передача логов кластера Yandex MPP Analytics for PostgreSQL в Monium Logs](mgp-to-monium-logs.md)
 * [Получение сведений, необходимых для включения ресурса в белый список Минцифры](info-for-federal-ip-whitelist.md)
 * [Загрузка объектов в бакет Yandex Object Storage с помощью эфемерного ключа доступа](ephemeral-key-storage.md)
 * [Интеграция LiteLLM Proxy с Yandex AI Studio и Monium Traces](traces-for-litellm-proxy.md)

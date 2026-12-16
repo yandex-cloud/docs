@@ -32,6 +32,7 @@ alternate:
 * [Задания Spark](jobs-spark.md)
 * [Задания PySpark](jobs-pyspark.md)
 * [Задания SparkConnect](jobs-sparkconnect.md)
+* [Использование OpenLineage](openlineage.md)
 
 ## Логи и мониторинг {#monitoring-and-logs}
 

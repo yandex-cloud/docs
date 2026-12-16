@@ -11,6 +11,8 @@ items:
         href: concepts/limits.md
       - name: Обучающие материалы
         href: training.md
+      - name: Разграничение зон контроля
+        href: concepts/datalens-responsibilities.md
   - name: Воркбуки и коллекции
     items:
       - name: Обзор

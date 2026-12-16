@@ -15,6 +15,11 @@ alternate:
 
 1. Для привязки [сервисного аккаунта](../../../iam/concepts/users/service-accounts.md) к кластеру {{ metastore-name }} [убедитесь](../../../iam/operations/roles/get-assigned-roles.md), что вашему аккаунту в {{ yandex-cloud }} назначена роль [iam.serviceAccounts.user](../../../iam/security/index.md#iam-serviceAccounts-user) или выше.
 1. [Настройте NAT-шлюз](../../../vpc/operations/create-nat-gateway.md) в подсети, к которой будет подключен кластер. Это необходимо, чтобы кластер мог взаимодействовать с сервисами {{ yandex-cloud }}.
+
+    
+    Если вы хотите создать [высокодоступный кластер](../../concepts/metastore-ha-cluster.md), заранее подготовьте подсети в двух и более [зонах доступности](../../../overview/concepts/geo-scope.md) и настройте NAT-шлюз в каждой из них.
+
+
 1. [Настройте группу безопасности](configure-security-group.md).
 1. [Создайте сервисный аккаунт](../../../iam/operations/sa/create.md).
 1. [Назначьте сервисному аккаунту](../../../iam/operations/sa/assign-role-for-sa.md) роль `{{ roles.metastore.integrationProvider }}`. Она позволяет кластеру от имени сервисного аккаунта [взаимодействовать с сервисами](../../concepts/metastore-impersonation.md) {{ yandex-cloud }}, например с {{ cloud-logging-full-name }} и {{ monium-full-name }}.
@@ -50,7 +55,12 @@ alternate:
         * **{{ ui-key.yacloud.metastore.label_warehouse-bucket }}** — имя бакета {{ objstorage-name }}, который будет использоваться в качестве хранилища данных {{ metastore-name }} (warehouse).
         * **{{ ui-key.yacloud.metastore.label_warehouse-path }}** — путь внутри бакета, который будет использоваться как префикс для данных {{ metastore-name }}. Опциональный параметр.
 
-    1. В блоке **{{ ui-key.yacloud.mdb.forms.section_network-settings }}** выберите сеть и подсеть, в которых будет размещен кластер {{ metastore-name }}. Укажите заранее настроенную группу безопасности.
+    1. В блоке **{{ ui-key.yacloud.mdb.forms.section_network-settings }}** выберите сеть и одну или несколько подсетей, в которых будет размещен кластер {{ metastore-name }}. Укажите заранее настроенную группу безопасности.
+
+        
+        Чтобы создать [высокодоступный кластер](../../concepts/metastore-ha-cluster.md), выберите несколько подсетей из разных зон доступности. В форме отобразится подсказка: «{{ ui-key.yacloud.metastore.alert_multi-subnet-zones }}».
+
+
     1. В блоке **{{ ui-key.yacloud.metastore.label_resource-preset }}** выберите [конфигурацию кластера](../../concepts/metastore.md#presets).
     1. (Опционально) Задайте настройки логирования:
 
@@ -119,7 +129,7 @@ alternate:
 
       {% include [CLI cluster parameters description, part 1](../../../_includes/metadata-hub/metastore-cluster-parameters-cli-part-1.md) %}
 
-      * `--subnet-ids` — список идентификаторов подсетей.
+      * `--subnet-ids` — список идентификаторов подсетей. Чтобы создать [высокодоступный кластер](../../concepts/metastore-ha-cluster.md), укажите подсети из двух и более зон доступности.
 
       {% include [CLI cluster parameters description, part 2](../../../_includes/metadata-hub/metastore-cluster-parameters-cli-part-2.md) %}
 
@@ -189,6 +199,61 @@ alternate:
 
         * `name` — имя кластера.
         * `subnet_ids` — список идентификаторов подсетей.
+
+           
+           Чтобы создать [высокодоступный кластер](../../concepts/metastore-ha-cluster.md), передайте идентификаторы подсетей из двух и более зон доступности.
+
+           {% cut "Пример конфигурационного файла для высокодоступного кластера в трех зонах доступности:" %}
+
+           ```hcl
+           resource "yandex_metastore_cluster" "<имя_кластера>" {
+             name               = "<имя_кластера>"
+             subnet_ids         = [
+               yandex_vpc_subnet.<имя_подсети_a>.id,
+               yandex_vpc_subnet.<имя_подсети_b>.id,
+               yandex_vpc_subnet.<имя_подсети_d>.id,
+             ]
+             security_group_ids = [<список_идентификаторов_групп_безопасности>]
+             service_account_id = "<идентификатор_сервисного_аккаунта>"
+             version            = "<версия>"
+
+             cluster_config = {
+               resource_preset_id = "<класс_вычислительных_ресурсов>"
+               warehouse_config = {
+                 s3 = {
+                   bucket = "<имя_бакета>"
+                 }
+               }
+             }
+           }
+
+           resource "yandex_vpc_network" "<имя_сети>" { name = "<имя_сети>" }
+
+           resource "yandex_vpc_subnet" "<имя_подсети_a>" {
+             name           = "<имя_подсети_a>"
+             zone           = "{{ region-id }}-a"
+             network_id     = yandex_vpc_network.<имя_сети>.id
+             v4_cidr_blocks = ["<диапазон_a>"]
+           }
+
+           resource "yandex_vpc_subnet" "<имя_подсети_b>" {
+             name           = "<имя_подсети_b>"
+             zone           = "{{ region-id }}-b"
+             network_id     = yandex_vpc_network.<имя_сети>.id
+             v4_cidr_blocks = ["<диапазон_b>"]
+           }
+
+           resource "yandex_vpc_subnet" "<имя_подсети_d>" {
+             name           = "<имя_подсети_d>"
+             zone           = "{{ region-id }}-d"
+             network_id     = yandex_vpc_network.<имя_сети>.id
+             v4_cidr_blocks = ["<диапазон_d>"]
+           }
+           ```
+
+           {% endcut %}
+
+
         * `security_group_ids` — список идентификаторов [групп безопасности](../../../metadata-hub/operations/metastore/configure-security-group.md).
         * `service_account_id` — идентификатор [сервисного аккаунта](../../../iam/concepts/users/service-accounts.md).
         * `deletion_protection` — позволяет включить защиту кластера от непреднамеренного удаления. Возможные значения: `true` или `false`.
@@ -274,7 +339,7 @@ alternate:
         {% include [REST cluster parameters description](../../../_includes/metadata-hub/metastore-cluster-parameters-rest.md) %}
 
         * `network` — сетевые настройки:
-          * `subnetIds` — список идентификаторов подсетей.
+          * `subnetIds` — список идентификаторов подсетей. Чтобы создать [высокодоступный кластер](../../concepts/metastore-ha-cluster.md), укажите подсети из двух и более зон доступности. В ответе метода [Cluster.Get](../../api-ref/Cluster/get.md) такой кластер имеет поле `isHa: true`.
           * `securityGroupIds` — список идентификаторов [групп безопасности](../../../vpc/concepts/security-groups.md).
 
         * {% include [metastore-maintenance-window-rest](../../../_includes/metadata-hub/metastore-maintenance-window-rest.md) %}
@@ -346,7 +411,7 @@ alternate:
         {% include [gRPC cluster parameters description](../../../_includes/metadata-hub/metastore-cluster-parameters-grpc.md) %}
 
         * `network` — сетевые настройки:
-            * `subnet_ids` — список идентификаторов подсетей.
+            * `subnet_ids` — список идентификаторов подсетей. Чтобы создать [высокодоступный кластер](../../concepts/metastore-ha-cluster.md), укажите подсети из двух и более зон доступности. В ответе вызова [ClusterService.Get](../../api-ref/grpc/Cluster/get.md) такой кластер имеет поле `is_ha: true`.
             * `security_group_ids` — список идентификаторов [групп безопасности](../../../vpc/concepts/security-groups.md).
 
         * {% include [metastore-maintenance-window-grpc](../../../_includes/metadata-hub/metastore-maintenance-window-grpc.md) %}

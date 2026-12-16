@@ -36,6 +36,8 @@
 
  - [Разграничение зон контроля в AI Studio](concepts/ai-studio-responsibilities.md)
 
+ - [Разграничение зон контроля в DataLens](concepts/datalens-responsibilities.md)
+
  - [Разграничение зон контроля в Yandex Data Processing](concepts/data-processing-responsibilities.md)
 
  - [Разграничение зон контроля в MDB](concepts/mdb-responsibilities.md)

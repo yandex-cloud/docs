@@ -55,7 +55,7 @@ alternate:
       1. В блоках **{{ ui-key.yacloud.baremetal.title_section-server-config }}** и **{{ ui-key.yacloud.baremetal.title_section-lease-conditions }}** убедитесь, что параметры выбранной конфигурации сервера соответствуют вашим потребностям.
 
           Если выбранные параметры вам не подходят, нажмите значок ![arrow-left](../../../_assets/console-icons/arrow-left.svg) в блоке **{{ ui-key.yacloud.baremetal.title_section-server-config }}**, чтобы вернуться к настройке конфигурации.
-      1. В поле **{{ ui-key.yacloud.baremetal.field_server-lease-duration }}** выберите [период](../../../baremetal/concepts/servers.md#server-lease), на который вы хотите арендовать сервер: `1 месяц` или `1 год`.
+      1. В поле **{{ ui-key.yacloud.baremetal.field_server-lease-duration }}** выберите [период](../../../baremetal/concepts/servers.md#server-lease), на который вы хотите арендовать сервер.
       
           {% include [server-lease-step6-period](../../../_includes/baremetal/instruction-steps/server-lease-step6-period.md) %}
       1. {% include [server-lease-step7-bm](../../../_includes/baremetal/instruction-steps/server-lease-step7-bm.md) %}

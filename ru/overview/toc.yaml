@@ -39,6 +39,8 @@ items:
         items:
           - name: Разграничение зон контроля в {{ ai-studio-name }}
             href: concepts/ai-studio-responsibilities.md
+          - name: Разграничение зон контроля в {{ datalens-name }}
+            href: concepts/datalens-responsibilities.md
           - name: Разграничение зон контроля в {{ dataproc-name }}
             href: concepts/data-processing-responsibilities.md
           - name: Разграничение зон контроля в MDB

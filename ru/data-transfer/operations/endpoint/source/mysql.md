@@ -194,6 +194,12 @@ alternate:
         {% endnote %}
 
     * **{{ ui-key.yc-data-transfer.data-transfer.console.form.mysql.console.form.mysql.MysqlSource.object_transfer_settings.title }}** — позволяет выбрать элементы схемы БД, которые будут перенесены в процессе активации или деактивации трансфера.
+   
+         {% note info %}
+         
+         {% include [MySQL secondary indexes](../../../../_includes/data-transfer/notes/mysql-secondary-indexes.md) %}
+  
+         {% endnote %} 
 
     * **{{ ui-key.yc-data-transfer.data-transfer.console.form.mysql.console.form.mysql.MysqlSource.advanced_settings.title }}**:
 
@@ -363,6 +369,7 @@ TIMESTAMP | timestamp ||
 * [Не удается получить позицию в бинарном логе](#binlog-position)
 * [Ошибка удаления таблицы при политике очистки Drop](#drop-table-error)
 * [Сдвиг времени в типе данных DATETIME при трансфере в {{ CH }}](#timeshift)
+* [Как ускорить первичную загрузку в трансфере из {{ MY }} в {{ MY }}](#secondary-indexes)
 
 Смотрите полный список рекомендаций в разделе [Решение проблем](../../../troubleshooting/index.md).
 
@@ -381,6 +388,8 @@ TIMESTAMP | timestamp ||
 {% include [drop-table-error](../../../../_includes/data-transfer/troubles/drop-table-error.md) %}
 
 {% include [timezone-shift](../../../../_includes/data-transfer/troubles/mysql/timezone-shift.md) %}
+
+{% include [MySQL secondary indexes](../../../../_includes/data-transfer/troubles/mysql/secondary-indexes.md) %}
 
 {% include [greenplum-trademark](../../../../_includes/mdb/mgp/trademark.md) %}
 

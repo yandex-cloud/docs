@@ -85,6 +85,8 @@ blocks:
 
 Все цены указаны за 1 месяц.
 
+{% include [product-groups](../_includes/baremetal/product-groups.md) %}
+
 ### Стоимость готовых конфигураций серверов {#standard}
 
 {% include [pricing-diff-regions](../_includes/pricing-diff-regions.md) %}

@@ -351,6 +351,7 @@ default:
   link-sla: https://yandex.ru/legal/cloud_sla/
   link-sla-greenplum: https://yandex.ru/legal/cloud_sla_greenplum/
   link-sla-kafka: https://yandex.ru/legal/cloud_sla_kfk/
+  link-sla-metadatahub: https://yandex.ru/legal/cloud_sla_metadatahub/
   link-speechsense-main: https://speechsense.yandex.cloud/
   link-src-docs: https://sourcecraft.dev/portal/docs/ru
   link-src-main: https://sourcecraft.dev
@@ -5325,8 +5326,9 @@ default:
       certificate-manager:
         action_import: Пользовательский сертификат
         button_empty-action: Добавить сертификат
+        CertificateChallengeCard:
+          alertDomainValidationTitle_tssmq: Требуется подтверждение прав на домен
         CertificateField:
-          letsEncryptCertificate_5ack4: Сертификат Let's Encrypt
           userCertificate_bChXn: Пользовательский сертификат
         CertificateImportDialog:
           createCertificate_x7Ww3: Создать сертификат
@@ -6363,6 +6365,7 @@ default:
         switch_my: Мои
       dataproc:
         jobs:
+          button_add-value: Добавить значение
           button_create: Создать задание
           field_args: Аргументы
           field_continue-on-failure: Продолжать при ошибке
@@ -6380,6 +6383,7 @@ default:
           field_query-file-uri: Файл с запросами
           field_script-variables: Переменные скрипта
           field_spark-job-type: Spark
+          label_advanced-settings: Продвинутые настройки
           label_job-logs: Логи выполнения задания
         switch_operations: Операции
       dns:
@@ -6832,14 +6836,20 @@ default:
         public-connection:
           public-connections_7xYcV: Публичные соединения
         trunk-connection:
+          connection-capacity_tkrnE: Ёмкость подключения
           connection-type_23Twp: Тип подключения
+          connection-type-lag_nkLCb: LAG
           connection-type-partner_tsPPf: Через партнёра
+          connection-type-single-port-direct_1QHVe: Прямое
+          DirectConnectionFields:
+            ports-count_d9Zds: Количество портов
           point-of-presence_265QN: Точка присутствия
+          transceiver-type_2WtM8: Тип трансивера
           trunk-connections_kBGNL: Транковые подключения
-          TrunkConnectionListScreen:
-            create-support-request_dF6Pd: Создать обращение в поддержку
-            create-trunk-connection_oUuYo: Создать транковое подключение
-            support-form-topic_8nwBe: '[CIC] Создание транкового подключения'
+          TrunkConnectionFormBase:
+            components:
+              PartnerRow:
+                partner-section-title_kv4uf: Партнёр
         vlan-id_2wghK: VLAN ID
       k8s:
         access:
@@ -7722,6 +7732,9 @@ default:
       metastore:
         action_export: Экспорт
         action_import: Импорт
+        alert_multi-subnet-zones: >-
+          Если выбрано n (>1) подсетей, кластер будет развернут в n зонах для
+          обеспечения высокой доступности.
         dialog:
           import-export:
             action_export: Экспортировать
@@ -8256,17 +8269,25 @@ default:
             targetResources_cNZPL: Целевые ресурсы
         DomainForm:
           ConnectionSection:
+            certificateSectionTitle_eZzMT: SSL/TLS-сертификат
             connectionSettings_7Q85M: Настройки соединения
             http_4Dbmc: HTTP
+            httpPort_awmHv: HTTP-порт
             https_qWPJb: HTTPS
             httpsAndHttp_bpVzd: HTTPS и HTTP
+            httpsPort_1CDMV: HTTPS-порт
+            httpsVersion_1CDMV: Версия HTTPS
             redirectHttpToHttps_kuxH2: Перенаправлять HTTP на HTTPS
+          protocol_pZ2Fo: Протокол
           TargetResourcesSection:
             addResource_qyJWd: Добавить ресурс
             connectTargetResources_1mGNK: Подключение к целевым ресурсам
+            httpVersion_dssVc: Версия HTTP
             protocol_q33c8: Протокол
+            rootCertificate_n2T65: Корневой сертификат
             sni_mHMUX: SNI
             targetResources_hqBQm: Целевые ресурсы
+          userConnection_pZ2Fo: Соединение с пользователями
         DomainTargetStateStatus:
           statusHealthy_5F2ks: Доступен
         form:

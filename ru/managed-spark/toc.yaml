@@ -43,6 +43,8 @@ items:
             href: operations/jobs-pyspark.md
           - name: Задания SparkConnect
             href: operations/jobs-sparkconnect.md
+          - name: Использование OpenLineage
+            href: operations/openlineage.md
       - name: Логи и мониторинг
         items:
           - name: Мониторинг состояния кластера

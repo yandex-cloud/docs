@@ -113,11 +113,13 @@ alternate:
 
        {% note warning %}
 
+       
        В {{ objstorage-full-name }} необходимо задать настройки [CORS](../../storage/operations/buckets/cors.md) для бакета с изображением:
 
        {% include [datalens-cors-settings-note](../../_includes/datalens/datalens-cors-settings-note.md) %}
 
-       {% endnote %}  
+
+       {% endnote %}
 
 
      * (опционально) Укажите альтернативный текст, который будет отображаться, если не удастся загрузить изображение.
@@ -154,10 +156,12 @@ alternate:
 
        {% note warning %}
 
-              
+       
+       
        Если вставляете в виджет изображение, размещенное в хранилище {{ objstorage-full-name }}, задайте настройки [CORS](../../storage/operations/buckets/cors.md) для бакета с изображением:
 
        {% include [datalens-cors-settings-note](../../_includes/datalens/datalens-cors-settings-note.md) %}
+
 
 
        {% endnote %}

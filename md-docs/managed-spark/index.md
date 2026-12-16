@@ -44,6 +44,8 @@
 
  - [Задания SparkConnect](operations/jobs-sparkconnect.md)
 
+ - [Использование OpenLineage](operations/openlineage.md)
+
 ### Логи и мониторинг
 
  - [Мониторинг состояния кластера](operations/monitoring.md)

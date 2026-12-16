@@ -56,7 +56,7 @@ alternate:
 
 ## Июль 2025 {#jul-2025}
 
-Добавлена возможность [передачи логов кластера в сервис {{ cloud-logging-full-name }}](operations/mgp-to-cloud-logging.md).
+Добавлена возможность [передачи логов кластера в сервис {{ cloud-logging-full-name }}](operations/mgp-to-monium-logs.md).
 
 
 ## Май 2025 {#may-2025}

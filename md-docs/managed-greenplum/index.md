@@ -138,7 +138,7 @@ Greenplum<sup>®</sup> — аналитическая колоночная ма�
 
  - [Мониторинг состояния кластера и хостов](operations/monitoring.md)
 
- - [Передача логов кластера в Yandex Cloud Logging](operations/mgp-to-cloud-logging.md)
+ - [Передача логов кластера в Monium Logs](operations/mgp-to-monium-logs.md)
 
  - [Чтение логов через SQL](operations/sql-log-access.md)
 

@@ -174,7 +174,7 @@
       В шаблоне содержатся:
       * файл [.sourcecraft/ci.yaml]({{ link-src-main }}/sourcecraft/yc-ci-cd-serverless/browse/.sourcecraft/ci.yaml) с предустановленной конфигурацией CI/CD-процесса, который запускается при создании коммита и выполняет следующее:
         * Получает IAM-токен {{ yandex-cloud }} с помощью сервисного подключения с именем `default-service-connection`.
-        * Устанавливает в окружение [воркера]({{ link-src-docs }}/sourcecraft/concepts/ci-cd#workers) утилиту [Docker Buildx](https://github.com/docker/buildx) с помощью GitHub Action [Docker Setup Buildx](https://github.com/marketplace/actions/docker-setup-buildx).
+        * Устанавливает в окружение [процессора]({{ link-src-docs }}/sourcecraft/concepts/ci-cd#workers) утилиту [Docker Buildx](https://github.com/docker/buildx) с помощью GitHub Action [Docker Setup Buildx](https://github.com/marketplace/actions/docker-setup-buildx).
         * Аутентифицируется в {{ container-registry-name }} с помощью GitHub Action [Docker Login](https://github.com/marketplace/actions/docker-login) и IAM-токена {{ yandex-cloud }}.
         * Собирает Docker-образ из `Dockerfile`, размещенного в корне репозитория, и отправляет образ в {{ container-registry-name }} с помощью GitHub Action [Build and push Docker images](https://github.com/marketplace/actions/build-and-push-docker-images).
         * Разворачивает контейнер в {{ serverless-containers-name }} из собранного Docker-образа.

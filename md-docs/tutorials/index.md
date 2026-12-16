@@ -310,7 +310,7 @@
 
  - [Загрузка аудитных логов в Managed Service for OpenSearch](security/trails-logs-opensearch.md)
 
- - [Передача логов кластера Yandex MPP Analytics for PostgreSQL в Yandex Cloud Logging](security/mgp-to-cloud-logging.md)
+ - [Передача логов кластера Yandex MPP Analytics for PostgreSQL в Monium Logs](security/mgp-to-monium-logs.md)
 
  - [Получение сведений для запроса на включение ресурса в белый список Минцифры](security/info-for-federal-ip-whitelist.md)
 
@@ -410,7 +410,7 @@
 
  - [Развертывание GitLab Runner на виртуальной машине Compute Cloud](dev/install-gitlab-runner.md)
 
- - [Развертывание воркера Sourcecraft на виртуальной машине Compute Cloud](dev/self-hosted-worker-sourcecraft.md)
+ - [Развертывание процессора Sourcecraft на виртуальной машине Compute Cloud](dev/self-hosted-worker-sourcecraft.md)
 
  - [Миграция нагрузочного тестирования на k6](testing/loadtesting-migration-to-k6.md)
 

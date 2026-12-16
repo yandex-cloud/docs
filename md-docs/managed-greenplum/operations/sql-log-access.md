@@ -163,7 +163,7 @@ LIMIT 10;
 ## Полезные ссылки {#see-also}
 
 - [Просмотр логов кластера Yandex MPP Analytics for PostgreSQL](cluster-logs.md)
-- [Передача логов кластера Yandex MPP Analytics for PostgreSQL в Yandex Cloud Logging](mgp-to-cloud-logging.md)
+- [Передача логов кластера Yandex MPP Analytics for PostgreSQL в Monium Logs](mgp-to-monium-logs.md)
 
 _Greenplum® и Greenplum Database® являются зарегистрированными товарными знаками или товарными знаками Broadcom Inc в США и/или других странах._
 

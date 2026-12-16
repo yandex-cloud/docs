@@ -1,5 +1,5 @@
 default:
-  cdn-pop-count: 82
+  cdn-pop-count: 91
   cdn-pops:
     '0':
       cities:
@@ -10,26 +10,28 @@ default:
         '4': Khabarovsk
         '5': Krasnodar
         '6': Krasnoyarsk
-        '7': Moscow
-        '8': Nizhny Novgorod
-        '9': Novosibirsk
-        '10': Orenburg
-        '11': Petrozavodsk
-        '12': Rostov-on-Don
-        '13': Saint Petersburg
-        '14': Samara
-        '15': Simferopol
-        '16': Sochi
-        '17': Stavropol
-        '18': Tambov
-        '19': Tyumen
-        '20': Ufa
-        '21': Vladikavkaz
-        '22': Vladivostok
-        '23': Volgograd
-        '24': Voronezh
-        '25': Yaroslavl
-        '26': Yekaterinburg
+        '7': Mineralnye Vody
+        '8': Moscow
+        '9': Nizhny Novgorod
+        '10': Novosibirsk
+        '11': Orenburg
+        '12': Petrozavodsk
+        '13': Rostov-on-Don
+        '14': Saint Petersburg
+        '15': Samara
+        '16': Saratov
+        '17': Simferopol
+        '18': Sochi
+        '19': Stavropol
+        '20': Tambov
+        '21': Tyumen
+        '22': Ufa
+        '23': Vladikavkaz
+        '24': Vladivostok
+        '25': Volgograd
+        '26': Voronezh
+        '27': Yaroslavl
+        '28': Yekaterinburg
       country: Russia
     '1':
       cities:
@@ -42,9 +44,10 @@ default:
     '3':
       cities:
         '0': Aktobe
-        '1': Astana
-        '2': Karaganda
-        '3': Shymkent
+        '1': Almaty
+        '2': Astana
+        '3': Karaganda
+        '4': Shymkent
       country: Kazakhstan
     '4':
       cities:
