@@ -398,6 +398,10 @@ items:
             href: tutorials/yq-federative-queries.md
           - name: Визуализация данных {{ yq-full-name }}
             href: tutorials/data-from-yandex-query-visualization.md
+          - name: >-
+              Создание Data Lakehouse на {{ objstorage-full-name }} и {{
+              mtr-full-name }} с маскированием ПДн
+            href: tutorials/object-storage-trino-iceberg-lakehouse.md
       - name: Машинное обучение и искусственный интеллект
         items:
           - name: >-
