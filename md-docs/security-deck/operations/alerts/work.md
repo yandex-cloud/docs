@@ -15,7 +15,7 @@
 - Интерфейс Security Deck {#cloud-sd}
 
   1. Перейдите в сервис [Yandex Security Deck](https://center.yandex.cloud/security/).
-  1. На панели слева выберите ![alerts](../../../_assets/security-deck/alerts.svg) **Алерты**.
+  1. На панели слева выберите ![alerts](../../../_assets/security-deck/alerts.svg) **Алерты** → ![alt](../../../_assets/console-icons/list-check.svg) **Очередь алертов**.
   1. В верхней части окна выберите [окружение](../../concepts/workspace.md).
   1. Нажмите на строку таблицы с именем [алерта](../../concepts/alerts.md).
   1. В открывшемся окне в левом верхнем углу выберите статус.
@@ -34,7 +34,7 @@
 - Интерфейс Security Deck {#cloud-sd}
 
   1. Перейдите в сервис [Yandex Security Deck](https://center.yandex.cloud/security/).
-  1. На панели слева выберите ![alerts](../../../_assets/security-deck/alerts.svg) **Алерты**.
+  1. На панели слева выберите ![alerts](../../../_assets/security-deck/alerts.svg) **Алерты** → ![alt](../../../_assets/console-icons/list-check.svg) **Очередь алертов**.
   1. В верхней части окна выберите [окружение](../../concepts/workspace.md).
   1. Выберите один или несколько алертов с помощью опций слева от названий алертов.
   1. На панели внизу выберите действие.
@@ -49,7 +49,7 @@
 - Интерфейс Security Deck {#cloud-sd}
 
   1. Перейдите в сервис [Yandex Security Deck](https://center.yandex.cloud/security/).
-  1. На панели слева выберите ![alerts](../../../_assets/security-deck/alerts.svg) **Алерты**.
+  1. На панели слева выберите ![alerts](../../../_assets/security-deck/alerts.svg) **Алерты** → ![alt](../../../_assets/console-icons/list-check.svg) **Очередь алертов**.
   1. В верхней части окна выберите [окружение](../../concepts/workspace.md).
   1. Нажмите на строку таблицы с именем алерта.
   1. В открывшемся окне перейдите на вкладку **Комментарии**.
@@ -65,9 +65,9 @@
 - Интерфейс Security Deck {#cloud-sd}
 
   1. Перейдите в сервис [Yandex Security Deck](https://center.yandex.cloud/security/).
-  1. На панели слева выберите ![alerts](../../../_assets/security-deck/alerts.svg) **Алерты**.
+  1. На панели слева выберите ![alerts](../../../_assets/security-deck/alerts.svg) **Алерты** → ![alt](../../../_assets/console-icons/list-check.svg) **Очередь алертов**.
   1. В верхней части окна выберите [окружение](../../concepts/workspace.md).
-  1. Выберите алерт.
+  1. Нажмите на строку таблицы с именем алерта.
   1. В открывшемся окне:
 
       * Чтобы создать исключение для всех ресурсов алерта, нажмите кнопку ![slasheye](../../../_assets/console-icons/eye-slash.svg) **Создать исключение**.

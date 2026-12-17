@@ -1,17 +1,15 @@
 title: Security in Yandex Cloud
 description:
   - >-
-    This section offers recommendations on how to build a secure Yandex Cloud
-    infrastructure, practical guidelines, and security bulletins.
+    This section offers recommendations and practical guidelines for building a
+    secure infrastructure in Yandex Cloud.
 meta:
   title: Security in Yandex Cloud
   description: >-
-    This section offers recommendations on how to build a secure Yandex Cloud
-    infrastructure, practical guidelines, and security bulletins.
+    This section offers recommendations and practical guidelines for building a
+    secure infrastructure in Yandex Cloud.
   keywords:
     - keyword: security in {{ yandex-cloud }}
-    - keyword: '{{ yandex-cloud }} security bulletins'
-    - keyword: security bulletins
     - keyword: how to build a secure infrastructure
     - keyword: '{{ yandex-cloud }} protection'
     - keyword: yandex cloud security

@@ -16,7 +16,7 @@
 - Интерфейс Security Deck {#cloud-sd}
 
   1. Перейдите в сервис [Yandex Security Deck](https://center.yandex.cloud/security/).
-  1. На панели слева выберите **Контроль облачной конфигурации**.
+  1. На панели слева выберите ![alt](../../../_assets/console-icons/shield.svg) **Security Deck** → **Контроль облачной конфигурации**.
   1. На вкладке **История проверок** отобразится список со всеми запущенными и выполненными проверками. По каждой проверке доступны следующие данные:
 
      * Дата и время проверки.
@@ -50,7 +50,7 @@
 - Интерфейс Security Deck {#cloud-sd}
 
   1. Перейдите в сервис [Yandex Security Deck](https://center.yandex.cloud/security/).
-  1. На панели слева выберите **Контроль облачной конфигурации**.
+  1. На панели слева выберите ![alt](../../../_assets/console-icons/shield.svg) **Security Deck** → **Контроль облачной конфигурации**.
   1. На вкладке **История проверок** справа от проверки нажмите ![image](../../../_assets/console-icons/ellipsis.svg) и выберите ![image](../../../_assets/console-icons/arrow-shape-down-to-line.svg) **Скачать отчёт**.
 
   Результаты последней проверки также можно получить, нажав на кнопку ![image](../../../_assets/console-icons/chevron-down.svg) **Ещё** → ![image](../../../_assets/console-icons/file-arrow-down.svg) **Скачать отчёт**.

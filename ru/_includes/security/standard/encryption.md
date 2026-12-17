@@ -207,7 +207,7 @@ API сервисов {{ yandex-cloud }} поддерживают наборы а
 
 Например, использование gRPC-интерфейсов {{ yandex-cloud }} гарантирует работу по TLS 1.2 и выше, так как протокол HTTP/2, на основе которого работает gRPC, устанавливает TLS 1.2 в качестве минимальной поддерживаемой версии протокола TLS.
 
-Поддержка устаревших протоколов TLS в сервисах {{ yandex-cloud }} [будет постепенно прекращена](../../../security/security-bulletins/index.md).
+Поддержка устаревших протоколов TLS в сервисах {{ yandex-cloud }} [будет постепенно прекращена]({{ cloud-link-site }}/security/security-bulletins#discontinue-support-for-deprecated-tls).
 
 {% endnote %}
 

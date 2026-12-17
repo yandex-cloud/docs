@@ -1,9 +1,12 @@
 ---
+title: Создать триггер для Телемоста, который отправляет сообщения в WebSocket-соединения {{ api-gw-full-name }}
+description: Узнайте, как создать триггер для Телемоста, который отправляет сообщения в WebSocket-соединения {{ api-gw-name }}.
 alternate:
   - href: ru/api-gateway/operations/trigger/yandex-messenger-trigger-create.md
     type: text/markdown
     title: Markdown version
 ---
+
 # Создать триггер для Телемоста, который отправляет сообщения в WebSocket-соединения
 
 Создайте [триггер для Телемоста](../../concepts/trigger/yandex-messenger-trigger.md), который будет отправлять сообщения в [WebSocket-соединения](../../concepts/extensions/websocket.md) {{ api-gw-full-name }}, когда бот получает новое обновление.
@@ -62,6 +65,7 @@ alternate:
 
     ```bash
     yc serverless trigger v2 create yandex-messenger <имя_триггера> \
+      --description <описание_триггера> \
       --oauth-token <токен_бота> \
       --force \
       --action '{
@@ -92,6 +96,7 @@ alternate:
     folder_id: b1gc1t4cb638********
     created_at: "2026-12-10T15:03:47.853798347Z"
     name: ya-test
+    description: Сообщения бота Телемоста
     source:
       yandex_messenger:
         bot_id: 6c22****-b6**-95**-67**-c329********
@@ -119,7 +124,8 @@ alternate:
 
 {% include [check-result](../../../_includes/api-gateway/check-result.md) %}
 
-## Полезные ссылки {#see-also}
+
+#### Полезные ссылки {#see-also}
 
 * [{#T}](../../../functions/operations/trigger/yandex-messenger-trigger-create.md)
 * [{#T}](../../../serverless-containers/operations/yandex-messenger-trigger-create.md)

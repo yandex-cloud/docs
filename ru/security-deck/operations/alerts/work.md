@@ -18,7 +18,7 @@ alternate:
 - Интерфейс {{ sd-name }} {#cloud-sd}
 
   1. Перейдите в сервис [{{ sd-full-name }}]({{ link-sd-main }}).
-  1. На панели слева выберите ![alerts](../../../_assets/security-deck/alerts.svg) **{{ ui-key.yacloud_org.security-center.label_alerts }}**.
+  1. На панели слева выберите ![alerts](../../../_assets/security-deck/alerts.svg) **{{ ui-key.yacloud_org.security-center.label_alerts }}** → ![alt](../../../_assets/console-icons/list-check.svg) **Очередь алертов**.
   1. В верхней части окна выберите [окружение](../../concepts/workspace.md).
   1. Нажмите на строку таблицы с именем [алерта](../../concepts/alerts.md).
   1. В открывшемся окне в левом верхнем углу выберите статус.
@@ -37,7 +37,7 @@ alternate:
 - Интерфейс {{ sd-name }} {#cloud-sd}
 
   1. Перейдите в сервис [{{ sd-full-name }}]({{ link-sd-main }}).
-  1. На панели слева выберите ![alerts](../../../_assets/security-deck/alerts.svg) **{{ ui-key.yacloud_org.security-center.label_alerts }}**.
+  1. На панели слева выберите ![alerts](../../../_assets/security-deck/alerts.svg) **{{ ui-key.yacloud_org.security-center.label_alerts }}** → ![alt](../../../_assets/console-icons/list-check.svg) **Очередь алертов**.
   1. В верхней части окна выберите [окружение](../../concepts/workspace.md).
   1. Выберите один или несколько алертов с помощью опций слева от названий алертов.
   1. На панели внизу выберите действие.
@@ -52,7 +52,7 @@ alternate:
 - Интерфейс {{ sd-name }} {#cloud-sd}
 
   1. Перейдите в сервис [{{ sd-full-name }}]({{ link-sd-main }}).
-  1. На панели слева выберите ![alerts](../../../_assets/security-deck/alerts.svg) **{{ ui-key.yacloud_org.security-center.label_alerts }}**.
+  1. На панели слева выберите ![alerts](../../../_assets/security-deck/alerts.svg) **{{ ui-key.yacloud_org.security-center.label_alerts }}** → ![alt](../../../_assets/console-icons/list-check.svg) **Очередь алертов**.
   1. В верхней части окна выберите [окружение](../../concepts/workspace.md).
   1. Нажмите на строку таблицы с именем алерта.
   1. В открывшемся окне перейдите на вкладку **{{ ui-key.yacloud_org.security-center.alerts.title_alert_comments }}**.
@@ -68,9 +68,9 @@ alternate:
 - Интерфейс {{ sd-name }} {#cloud-sd}
 
   1. Перейдите в сервис [{{ sd-full-name }}]({{ link-sd-main }}).
-  1. На панели слева выберите ![alerts](../../../_assets/security-deck/alerts.svg) **{{ ui-key.yacloud_org.security-center.label_alerts }}**.
+  1. На панели слева выберите ![alerts](../../../_assets/security-deck/alerts.svg) **{{ ui-key.yacloud_org.security-center.label_alerts }}** → ![alt](../../../_assets/console-icons/list-check.svg) **Очередь алертов**.
   1. В верхней части окна выберите [окружение](../../concepts/workspace.md).
-  1. Выберите алерт.
+  1. Нажмите на строку таблицы с именем алерта.
   1. В открывшемся окне:
 
       * Чтобы создать исключение для всех ресурсов алерта, нажмите кнопку ![slasheye](../../../_assets/console-icons/eye-slash.svg) **{{ ui-key.yacloud_org.security.alerts-base.action_create-exception_kyUtB }}**.

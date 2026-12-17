@@ -42,6 +42,11 @@ alternate:
   * Всегда темная — тема оформления будет всегда темная вне зависимости от настроек вашего браузера.
 * Увеличить размер терминала во всю ширину окна браузера, нажав кнопку ![icon](../../_assets/console-icons/chevrons-expand-up-right.svg). Чтобы вернуть обратно в компактный вид нажмите кнопку ![icon](../../_assets/console-icons/chevrons-collapse-up-right.svg).
 
+
+  
+  <iframe width="640" height="360" src="https://runtime.strm.yandex.ru/player/video/vplv7byoo4tnyq3hyiqe?autoplay=0&mute=0" allow="autoplay; fullscreen; accelerometer; gyroscope; picture-in-picture; encrypted-media" frameborder="0" scrolling="no"></iframe>
+
+
 ## Управлять средой разработки {#operations}
 
 С помощью меню ![icon](../../_assets/console-icons/ellipsis.svg) вы можете:

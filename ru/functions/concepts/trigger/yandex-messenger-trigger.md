@@ -1,14 +1,17 @@
 ---
+title: Триггер для Телемоста, который вызывает функцию {{ sf-full-name }}
+description: Узнайте, как работает триггер для Телемоста, который вызывает функцию {{ sf-name }}.
 alternate:
   - href: ru/functions/concepts/trigger/yandex-messenger-trigger.md
     type: text/markdown
     title: Markdown version
 ---
+
 # Триггер для Телемоста, который вызывает функцию
 
 [Триггер](../trigger/) для Телемоста вызывает функцию {{ sf-name }}, когда бот мессенджера получает новое обновление: сообщение, реакцию, вход пользователя в чат и другие события.
 
-Для создания триггера необходим OAuth-токен Telegram-бота. Триггеру для Телемоста необходим [сервисный аккаунт](../../../iam/concepts/users/service-accounts.md)  для вызова функции.
+Для создания триггера необходим OAuth-токен бота Телемоста. Триггеру для Телемоста необходим [сервисный аккаунт](../../../iam/concepts/users/service-accounts.md) для вызова функции.
 
 О том, как создать триггер для Телемоста, читайте в инструкции [{#T}](../../operations/trigger/yandex-messenger-trigger-create.md).
 
@@ -19,9 +22,10 @@ alternate:
 
 ## Формат сообщения от триггера для Телемоста {#format}
 
-После того как триггер сработает, он отправит в функцию объект в [формате Телемоста](https://yandex.ru/dev/messenger/doc/ru/api-requests/update-polling#responses).
+Если шаблон преобразования не задан, триггер отправляет в функцию объект в [формате Телемоста](https://yandex.ru/dev/messenger/doc/ru/api-requests/update-polling#responses).
 
-## См. также {#see-also}
+
+#### Полезные ссылки {#see-also}
 
 * [{#T}](../../../serverless-containers/concepts/trigger/yandex-messenger-trigger.md)
 * [{#T}](../../../api-gateway/concepts/trigger/yandex-messenger-trigger.md)

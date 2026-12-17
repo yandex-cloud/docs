@@ -11,5 +11,5 @@ alternate:
 
 В этом разделе описаны операции с правилами корреляции в {{ yandex-siem-full-name }}.
 
-* [{#T}](manage-rules.md).
-* [{#T}](rules-list.md).
+* [{#T}](manage-rules.md)
+* [{#T}](rules-list.md)

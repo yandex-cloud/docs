@@ -30,7 +30,8 @@
 - Интерфейс v1.0 {#cloud-sd-v1}
 
   1. Перейдите в сервис [Yandex Security Deck](https://center.yandex.cloud/security/).
-  1. На странице модуля **Контроль данных** выберите `Интерфейс: v1.0` и перейдите на вкладку **История сканирований**.
+  1. На панели слева выберите ![alt](../../../_assets/console-icons/shield.svg) **Security Deck** → ![Database-Magnifier](../../../_assets/console-icons/database-magnifier.svg) **Контроль данных**.
+  1. Рядом с названием модуля **Контроль данных** выберите `Интерфейс: v1.0` и перейдите на вкладку **История сканирований**.
   1. Выберите сканирование.
   1. На вкладке **Результаты** отобразятся чувствительные данные, если они были найдены при сканировании. Информация о каждом найденном объекте представлена в следующих столбцах:
 
@@ -59,7 +60,8 @@
 - Интерфейс v1.0 {#cloud-sd-v1}
 
   1. Перейдите в сервис [Yandex Security Deck](https://center.yandex.cloud/security/).
-  1. На странице модуля **Контроль данных** выберите `Интерфейс: v1.0` и перейдите на вкладку **История сканирований**.
+  1. На панели слева выберите ![alt](../../../_assets/console-icons/shield.svg) **Security Deck** → ![Database-Magnifier](../../../_assets/console-icons/database-magnifier.svg) **Контроль данных**.
+  1. Рядом с названием модуля **Контроль данных** выберите `Интерфейс: v1.0` и перейдите на вкладку **История сканирований**.
   1. Справа от сканирования нажмите ![image](../../../_assets/console-icons/ellipsis.svg) и выберите ![image](../../../_assets/console-icons/arrow-shape-down-to-line.svg) **Скачать результаты**.
 
      Вы также можете перейти на страницу сканирования, нажать **Ещё** ![image](../../../_assets/console-icons/chevron-down.svg) и выбрать ![image](../../../_assets/console-icons/arrow-shape-down-to-line.svg) **Скачать результаты**.
@@ -78,7 +80,8 @@
 - Интерфейс v1.0 {#cloud-sd-v1}
 
   1. Перейдите в сервис [Yandex Security Deck](https://center.yandex.cloud/security/).
-  1. На странице модуля **Контроль данных** выберите `Интерфейс: v1.0` и перейдите на вкладку **История сканирований**.
+  1. На панели слева выберите ![alt](../../../_assets/console-icons/shield.svg) **Security Deck** → ![Database-Magnifier](../../../_assets/console-icons/database-magnifier.svg) **Контроль данных**.
+  1. Рядом с названием модуля **Контроль данных** выберите `Интерфейс: v1.0` и перейдите на вкладку **История сканирований**.
   1. Справа от сканирования нажмите ![image](../../../_assets/console-icons/ellipsis.svg) и выберите ![image](../../../_assets/console-icons/folder-arrow-up-in.svg) **Экспортировать результаты**.
 
      Вы также можете перейти на страницу сканирования, нажать **Ещё** ![image](../../../_assets/console-icons/chevron-down.svg) и выбрать ![image](../../../_assets/console-icons/folder-arrow-up-in.svg) **Экспортировать результаты**.
@@ -106,7 +109,8 @@
 - Интерфейс v1.0 {#cloud-sd-v1}
 
   1. Перейдите в сервис [Yandex Security Deck](https://center.yandex.cloud/security/).
-  1. На странице модуля **Контроль данных** выберите `Интерфейс: v1.0` и перейдите на вкладку **История сканирований**.
+  1. На панели слева выберите ![alt](../../../_assets/console-icons/shield.svg) **Security Deck** → ![Database-Magnifier](../../../_assets/console-icons/database-magnifier.svg) **Контроль данных**.
+  1. Рядом с названием модуля **Контроль данных** выберите `Интерфейс: v1.0` и перейдите на вкладку **История сканирований**.
   1. Выберите сканирование и перейдите на вкладку **Сообщения и ошибки**.
 
      Информацию об ошибках сканирования также можно получить, выбрав ![alerts](../../../_assets/security-deck/alerts.svg) **Алерты** на панели слева.
@@ -124,7 +128,8 @@
 - Интерфейс v1.0 {#cloud-sd-v1}
 
   1. Перейдите в сервис [Yandex Security Deck](https://center.yandex.cloud/security/).
-  1. На странице модуля **Контроль данных** выберите `Интерфейс: v1.0` и перейдите на вкладку **История сканирований**.
+  1. На панели слева выберите ![alt](../../../_assets/console-icons/shield.svg) **Security Deck** → ![Database-Magnifier](../../../_assets/console-icons/database-magnifier.svg) **Контроль данных**.
+  1. Рядом с названием модуля **Контроль данных** выберите `Интерфейс: v1.0` и перейдите на вкладку **История сканирований**.
   1. Справа от сканирования нажмите ![image](../../../_assets/console-icons/ellipsis.svg) и выберите ![image](../../../_assets/console-icons/trash-bin.svg) **Удалить**.
 
      Вы также можете перейти на страницу сканирования, нажать **Ещё** ![image](../../../_assets/console-icons/chevron-down.svg) и выбрать ![image](../../../_assets/console-icons/trash-bin.svg) **Удалить**.

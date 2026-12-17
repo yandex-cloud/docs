@@ -23,6 +23,35 @@ alternate:
 
 {% list tabs group=instructions %}
 
+- CLI {#cli}
+
+  {% include [cli-install](../../_includes/cli-install.md) %}
+
+  {% include [default-catalogue](../../_includes/default-catalogue.md) %}
+
+  1. Посмотрите описание команды CLI:
+
+     ```bash
+     {{ yc-mdb-rd }} maintenance list --help
+     ```
+
+  1. Получите список обслуживаний:
+
+     ```bash
+     {{ yc-mdb-rd }} maintenance list \
+       --cloud-id <идентификатор_облака> \
+       --filter '<выражение_фильтрации>' \
+       --order-by '<поле_сортировки> <направление_сортировки>'
+     ```
+
+     Где:
+
+     * `--cloud-id` — идентификатор облака {{ yandex-cloud }}.
+
+     {% include [list-maintenance-cli](../../_includes/mdb/api/list-maintenance-cli.md) %}
+
+     Для фильтрации обслуживаний кластеров по типу ресурса укажите `--filter 'resource_type="managed-redis.cluster"'`.
+
 - REST API {#api}
 
     1. [Получите IAM-токен для аутентификации в API](../api-ref/authentication.md) и поместите токен в переменную среды окружения:
@@ -70,6 +99,35 @@ alternate:
 ### Получить список обслуживаний в каталоге {#list-maintenance-folder}
 
 {% list tabs group=instructions %}
+
+- CLI {#cli}
+
+  {% include [cli-install](../../_includes/cli-install.md) %}
+
+  {% include [default-catalogue](../../_includes/default-catalogue.md) %}
+
+  1. Посмотрите описание команды CLI:
+
+     ```bash
+     {{ yc-mdb-rd }} maintenance list --help
+     ```
+
+  1. Получите список обслуживаний:
+
+     ```bash
+     {{ yc-mdb-rd }} maintenance list \
+       --folder-id <идентификатор_каталога> \
+       --filter '<выражение_фильтрации>' \
+       --order-by '<поле_сортировки> <направление_сортировки>'
+     ```
+
+     Где:
+
+     * `--folder-id` — идентификатор каталога, который можно запросить со [списком каталогов в облаке](../../resource-manager/operations/folder/get-id.md).
+
+     {% include [list-maintenance-cli](../../_includes/mdb/api/list-maintenance-cli.md) %}
+
+     Для фильтрации обслуживаний кластеров по типу ресурса укажите `--filter 'resource_type="managed-redis.cluster"'`.
 
 - REST API {#api}
 
@@ -136,6 +194,35 @@ alternate:
 
   Чтобы получить информацию о [влиянии обслуживания на доступность кластера](../concepts/maintenance.md#impact-on-cluster), нажмите на идентификатор нужного обслуживания. В блоке **{{ ui-key.yacloud.mdb.maintenance.title_task-details }}** отображается информация о влиянии обслуживания на пользователей.
 
+- CLI {#cli}
+
+  {% include [cli-install](../../_includes/cli-install.md) %}
+
+  {% include [default-catalogue](../../_includes/default-catalogue.md) %}
+
+  1. Посмотрите описание команды CLI:
+
+     ```bash
+     {{ yc-mdb-rd }} maintenance list --help
+     ```
+
+  1. Получите список обслуживаний:
+
+     ```bash
+     {{ yc-mdb-rd }} maintenance list \
+       --resource-id <идентификатор_кластера> \
+       --filter '<выражение_фильтрации>' \
+       --order-by '<поле_сортировки> <направление_сортировки>'
+     ```
+
+     Где:
+
+     * `--resource-id` — идентификатор кластера, который можно получить со [списком кластеров](cluster-list.md#list-clusters).
+
+     {% include [list-maintenance-cli](../../_includes/mdb/api/list-maintenance-cli.md) %}
+
+     Для фильтрации обслуживаний кластеров по типу ресурса укажите `--filter 'resource_type="managed-redis.cluster"'`.
+
 - REST API {#api}
 
     1. [Получите IAM-токен для аутентификации в API](../api-ref/authentication.md) и поместите токен в переменную среды окружения:
@@ -187,6 +274,26 @@ alternate:
 ## Получить информацию об обслуживании {#get-maintenance}
 
 {% list tabs group=instructions %}
+
+- CLI {#cli}
+
+  {% include [cli-install](../../_includes/cli-install.md) %}
+
+  {% include [default-catalogue](../../_includes/default-catalogue.md) %}
+
+  1. Посмотрите описание команды CLI:
+
+     ```bash
+     {{ yc-mdb-rd }} maintenance get --help
+     ```
+
+  1. Получите информацию об обслуживании:
+
+     ```bash
+     {{ yc-mdb-rd }} maintenance get <идентификатор_обслуживания>
+     ```
+
+     Идентификатор обслуживания можно получить со [списком обслуживаний](#list-maintenances).
 
 - REST API {#api}
 
@@ -291,6 +398,28 @@ alternate:
        Например: `2006-01-02T15:04:05Z`, `15:04:05`, `2h` или `3h30m ago`. При выборе типа переноса `next-available-window` параметр `--delayed-until` указывать не нужно.
 
   Имя кластера можно [получить со списком кластеров в каталоге](cluster-list.md#list-clusters).
+
+  Чтобы перенести обслуживание по его идентификатору:
+
+  1. Посмотрите описание команды CLI:
+
+     ```bash
+     {{ yc-mdb-rd }} maintenance reschedule --help
+     ```
+
+  1. Выполните команду:
+
+     ```bash
+     {{ yc-mdb-rd }} maintenance reschedule <идентификатор_обслуживания> \
+       --reschedule-type <тип_переноса> \
+       --scheduled-at <временная_метка>
+     ```
+
+     Где:
+
+     * `<идентификатор_обслуживания>` — идентификатор, который можно получить со [списком обслуживаний](#list-maintenances).
+     * `--reschedule-type` — тип переноса: `next-available-window` для переноса на ближайшее окно или `specific-time` для переноса на определенные дату и время.
+     * `--scheduled-at` — временная метка для типа переноса `specific-time`, например `{{ sample-rfc3339-timestamp }}` в формате [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt). Для `next-available-window` этот параметр указывать не нужно.
 
 - REST API {#api}
 
@@ -481,6 +610,23 @@ alternate:
         ```
 
   Имя кластера можно [получить со списком кластеров в каталоге](cluster-list.md#list-clusters).
+
+  Чтобы провести обслуживание немедленно по его идентификатору:
+
+  1. Посмотрите описание команды CLI:
+
+     ```bash
+     {{ yc-mdb-rd }} maintenance reschedule --help
+     ```
+
+  1. Выполните команду:
+
+     ```bash
+     {{ yc-mdb-rd }} maintenance reschedule <идентификатор_обслуживания> \
+       --reschedule-type immediate
+     ```
+
+     Идентификатор обслуживания можно получить со [списком обслуживаний](#list-maintenances).
 
 - REST API {#api}
 

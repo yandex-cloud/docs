@@ -493,7 +493,7 @@
 
 Вкладка позволяет конфигурировать [интерактивные действия](#run-activities) для элементов дашборда, например, отправлять HTTP-запрос по клику на строку таблицы.
 
-Доступно для типов визуализаций: [Селектор](widgets/controls.md), [Таблица](widgets/table.md) и [График (Gravity UI Charts)](widgets/gravity-ui.md).
+Доступно для типов визуализаций: [Селектор](widgets/controls.md), [Таблица](widgets/table.md), [График (Gravity UI Charts)](widgets/gravity-ui.md) и [Advanced-чарт](widgets/advanced.md).
 
 {% list tabs %}
 
@@ -553,8 +553,8 @@
 
   Где:
   
-  * `params` — объект с параметрами из элементов управления дашборда.
-  * `apiConnectionId` — ID подключения, описанного на вкладке [Meta](#meta) и полученного с помощью метода [Editor.getId(arg)](methods.md#get-id). В качестве источников данных доступны запросы к датасетам, стандартным подключениям и подключениям [API Connector](../../operations/connection/create-api-connector.md). 
+  * `params` — параметры, переданные при запуске Activities. Для Advanced-чарта это объект `params` из вызова [Editor.runActivity({params})](methods.md#runactivity).
+  * `apiConnectionId` — ID подключения, описанного на вкладке [Meta](#meta) и полученного с помощью метода [Editor.getId(arg)](methods.md#get-id). В качестве источников данных доступны запросы к датасетам, стандартным подключениям и подключениям [API Connector](../../operations/connection/create-api-connector.md).
   * `mySourceKeyName` — имя-алиас источника данных, описанного на вкладке **Meta**.
   * `path` — путь к API после хоста.
   * `method` — метод запроса.
@@ -768,11 +768,12 @@
 
 * Для селекторов: на вкладке **Controls** для кнопки укажите действие `runActivity` по событию `onClick`.
 * Для чартов **График (Gravity UI Charts)** и **Таблица**: настройте действие `runActivity` на вкладке **Config**.
+* Для **Advanced-чартов**: на вкладке [Prepare](#prepare) задайте обработчик события с помощью `Editor.wrapFn` и вызовите в нем метод [Editor.runActivity(args)](methods.md#runactivity). Данные для вызова Activities передайте в поле `params`.
 
 ### Ограничения {#activities-restrictions}
 
 * На вкладке **Activities** доступен ограниченный набор источников данных для отправки запросов: запросы к датасетам, стандартным подключениям и подключениям API Connector.
-* Функциональность на текущий момент доступна для следующих типов чартов: [Селектор](widgets/controls.md), [Таблица](widgets/table.md) и [График (Gravity UI Charts)](widgets/gravity-ui.md).
+* Функциональность на текущий момент доступна для следующих типов чартов: [Селектор](widgets/controls.md), [Таблица](widgets/table.md), [График (Gravity UI Charts)](widgets/gravity-ui.md) и [Advanced-чарт](widgets/advanced.md).
 
 
 #### Полезные ссылки {#see-also-activities}

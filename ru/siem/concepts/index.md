@@ -17,7 +17,7 @@ alternate:
 
 {% note info %}
 
-Сервис {{ yandex-siem-full-name }} доступен в [{{ cloud-center }}]({{ cloud-center-link }}) на вкладке **Security** после одобрения заявки на доступ. Чтобы подключить организацию и подготовить инфраструктуру, следуйте инструкции [«Подключение к {{ yandex-siem-full-name }}»](../quickstart/client-quickstart.md).
+Сервис {{ yandex-siem-full-name }} доступен в [{{ cloud-center }}]({{ cloud-center-link }}) на вкладке **{{ security-name }}** после одобрения заявки на доступ. Чтобы подключить организацию и подготовить инфраструктуру, следуйте инструкции [«Подключение к {{ yandex-siem-full-name }}»](../quickstart/client-quickstart.md).
 
 {% endnote %}
 

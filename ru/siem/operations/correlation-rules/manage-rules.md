@@ -25,7 +25,7 @@ alternate:
 
 - Интерфейс {{ cloud-center }} {#cloud-center}
 
-  1. Перейдите в сервис [{{ sd-name }}]({{ link-sd-main }}).
+  1. Войдте в [{{ cloud-center }}]({{ cloud-center-link }}) и перейдите на вкладку [{{ security-name }}]({{ link-sd-main }}).
   1. На панели слева выберите **{{ yandex-siem-full-name }}**.
   1. Перейдите в раздел **{{ ui-key.yacloud_org.security.siem.SiemPageLayout.correlationRules }}**.
   1. Нажмите **{{ ui-key.yacloud_org.security.siem.CorrelationRulesPage.create-correlation-rule }}**.
@@ -45,7 +45,7 @@ alternate:
 
 - Интерфейс {{ cloud-center }} {#cloud-center}
 
-  1. Перейдите в сервис [{{ sd-name }}]({{ link-sd-main }}).
+  1. Войдте в [{{ cloud-center }}]({{ cloud-center-link }}) и перейдите на вкладку [{{ security-name }}]({{ link-sd-main }}).
   1. На панели слева выберите **{{ yandex-siem-full-name }}**.
   1. Перейдите в раздел **{{ ui-key.yacloud_org.security.siem.SiemPageLayout.correlationRules }}**.
   1. В строке нужного правила нажмите значок ![image](../../../_assets/console-icons/ellipsis.svg) и выберите **{{ ui-key.yacloud_org.security.controls.ExceptionDrawer.header_action_edit }}**.
@@ -62,7 +62,7 @@ alternate:
 
 - Интерфейс {{ cloud-center }} {#cloud-center}
 
-  1. Перейдите в сервис [{{ sd-name }}]({{ link-sd-main }}).
+  1. Войдте в [{{ cloud-center }}]({{ cloud-center-link }}) и перейдите на вкладку [{{ security-name }}]({{ link-sd-main }}).
   1. На панели слева выберите **{{ yandex-siem-full-name }}**.
   1. Перейдите в раздел **{{ ui-key.yacloud_org.security.siem.SiemPageLayout.correlationRules }}**.
   1. В строке нужного правила нажмите значок ![image](../../../_assets/console-icons/ellipsis.svg) и выберите **{{ ui-key.yacloud_org.security.siem.action_switch-off_kYx8w }}**.
@@ -79,7 +79,7 @@ alternate:
 
 - Интерфейс {{ cloud-center }} {#cloud-center}
 
-  1. Перейдите в сервис [{{ sd-name }}]({{ link-sd-main }}).
+  1. Войдте в [{{ cloud-center }}]({{ cloud-center-link }}) и перейдите на вкладку [{{ security-name }}]({{ link-sd-main }}).
   1. На панели слева выберите **{{ yandex-siem-full-name }}**.
   1. Перейдите в раздел **{{ ui-key.yacloud_org.security.siem.SiemPageLayout.correlationRules }}**.
   1. В строке нужного правила нажмите значок ![image](../../../_assets/console-icons/ellipsis.svg) и выберите **{{ ui-key.yacloud_org.security.siem.action_reset-changes_eXJka }}**.
@@ -98,7 +98,7 @@ alternate:
 
 - Интерфейс {{ cloud-center }} {#cloud-center}
 
-  1. Перейдите в сервис [{{ sd-name }}]({{ link-sd-main }}).
+  1. Войдте в [{{ cloud-center }}]({{ cloud-center-link }}) и перейдите на вкладку [{{ security-name }}]({{ link-sd-main }}).
   1. На панели слева выберите **{{ yandex-siem-full-name }}**.
   1. Перейдите в раздел **{{ ui-key.yacloud_org.security.siem.SiemPageLayout.correlationRules }}**.
   1. В строке нужного правила нажмите значок ![image](../../../_assets/console-icons/ellipsis.svg) и выберите **{{ ui-key.yacloud_org.security.controls.ExceptionDrawer.header_action_delete }}**.

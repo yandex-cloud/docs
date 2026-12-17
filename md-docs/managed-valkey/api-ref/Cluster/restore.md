@@ -156,7 +156,8 @@ POST https://mdb.api.cloud.yandex.net/managed-redis/v1/clusters:restore
       "listMaxListpackSize": "string",
       "setMaxListpackEntries": "string",
       "setMaxListpackValue": "string",
-      "zsetMaxListpackValue": "string"
+      "zsetMaxListpackValue": "string",
+      "preferForkless": "boolean"
     },
     "diskSizeAutoscaling": {
       "plannedUsageThreshold": "string",
@@ -997,6 +998,10 @@ Acceptable values are 0 to 2048, inclusive. ||
 Controls max value size in zset before conversion from memory-efficient listpack to CPU-efficient hash table and skiplist.
 
 Acceptable values are 0 to 2048, inclusive. ||
+|| preferForkless | **boolean**
+
+Prefer forkless RDB saves and full replication syncs when eligible (Valkey 9.2+).
+Disabled by default. Enabling reserves four additional bytes per key. Changing this setting requires a restart. ||
 |#
 
 ## ClientOutputBufferLimit {#yandex.cloud.mdb.redis.v1.config.RedisConfig.ClientOutputBufferLimit}

@@ -22,7 +22,7 @@
 - Интерфейс Security Deck {#cloud-sd}
 
   1. Перейдите в сервис [Yandex Security Deck](https://center.yandex.cloud/security/).
-  1. На панели слева выберите ![database-magnifier](../../../_assets/console-icons/database-magnifier.svg) **Контроль данных**.
+  1. На панели слева выберите ![alt](../../../_assets/console-icons/shield.svg) **Security Deck** → ![Database-Magnifier](../../../_assets/console-icons/database-magnifier.svg) **Контроль данных**.
   1. Если открылось окно настройки Security Deck, значит, каталог хранения данных модуля DSPM не настроен. В блоке **Выберите каталог по умолчанию** выберите каталог, в котором по умолчанию будут сохраняться данные модуля, и внизу страницы нажмите **Сохранить**.
   1. Если открылся интерфейс модуля **Контроль данных**, значит, каталог хранения данных модуля уже настроен, и вы можете продолжить работу.
 
@@ -44,7 +44,7 @@
 
 - Интерфейс v2.0 {#cloud-sd-v2}
 
-  1. На панели слева выберите ![Database-Magnifier](../../../_assets/console-icons/database-magnifier.svg) **Контроль данных**.
+  1. На панели слева выберите ![alt](../../../_assets/console-icons/shield.svg) **Security Deck** → ![Database-Magnifier](../../../_assets/console-icons/database-magnifier.svg) **Контроль данных**.
   1. На странице модуля **Контроль данных** выберите `Интерфейс: v2.0` и перейдите на вкладку **Анализ данных**.
 
       На странице представлена информация о количестве и суммарном объеме файлов, найденных в ресурсах окружения, которые могут потенциально содержать чувствительные данные:
@@ -114,7 +114,7 @@
 
 - Интерфейс v2.0 {#cloud-sd-v2}
 
-  1. На панели слева выберите ![Database-Magnifier](../../../_assets/console-icons/database-magnifier.svg) **Контроль данных**.
+  1. На панели слева выберите ![alt](../../../_assets/console-icons/shield.svg) **Security Deck** → ![Database-Magnifier](../../../_assets/console-icons/database-magnifier.svg) **Контроль данных**.
   1. На странице модуля **Контроль данных** выберите `Интерфейс: v2.0` и перейдите на вкладку **Анализ данных**.
   1. Нажмите кнопку ![arrow-down-to-line](../../../_assets/console-icons/arrow-down-to-line.svg) **Экспорт** ![chevron-down](../../../_assets/console-icons/chevron-down.svg) и выберите:
 

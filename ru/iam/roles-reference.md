@@ -1485,6 +1485,10 @@ alternate:
 
 {% include [iam.serviceAccounts.user](../_roles/iam/serviceAccounts/user.md) %}
 
+#### iam.serviceAccounts.operator {#iam-serviceAccounts-operator}
+
+{% include [iam.serviceAccounts.operator](../_roles/iam/serviceAccounts/operator.md) %}
+
 #### iam.serviceAccounts.admin {#iam-serviceAccounts-admin}
 
 {% include [iam.serviceAccounts.admin](../_roles/iam/serviceAccounts/admin.md) %}

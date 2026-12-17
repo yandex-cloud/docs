@@ -16,6 +16,3 @@ links:
   - title: '{{ billing-name }}'
     description: Решения для {{ billing-name }}
     href: billing/
-  - title: Legal
-    description: Решения для Legal
-    href: legal/

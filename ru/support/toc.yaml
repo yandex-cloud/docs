@@ -5,6 +5,8 @@ items:
     href: overview.md
   - name: Поддержка в Cloud Center
     href: cloud-center.md
+  - name: Жизненный цикл обращений
+    href: ticket-lifecycle.md
   - name: Оповещения от {{ yandex-cloud }}
     href: notify.md
   - name: Чат в Telegram

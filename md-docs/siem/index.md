@@ -48,9 +48,13 @@
 
  - [Работа со списком исключений](operations/exceptions/exceptions-list.md)
 
+ - [Мониторинг](operations/monitoring.md)
+
 ## Концепции
 
  - [О сервисе Yandex SIEM](concepts/index.md)
+
+ - [Мониторинг](concepts/monitoring.md)
 
  - [Расследования](concepts/investigations.md)
 

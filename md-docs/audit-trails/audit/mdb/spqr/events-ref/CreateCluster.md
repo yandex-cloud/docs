@@ -254,8 +254,57 @@
       },
       "isHa": "boolean"
     },
-    "description": "string",
-    "labels": "object"
+    "hosts": [
+      {
+        "name": "string",
+        "clusterId": "string",
+        "zoneId": "string",
+        "resources": {
+          "resourcePresetId": "string",
+          "diskSize": "string",
+          "diskTypeId": "string"
+        },
+        "role": "string",
+        "services": [
+          {
+            "type": "string",
+            "health": "string"
+          }
+        ],
+        "subnetId": "string",
+        "assignPublicIp": "boolean",
+        "type": "string",
+        "internalIpv4": [
+          "string"
+        ]
+      }
+    ],
+    "databases": [
+      {
+        "name": "string",
+        "clusterId": "string",
+        "deletionProtection": "boolean"
+      }
+    ],
+    "users": [
+      {
+        "name": "string",
+        "clusterId": "string",
+        "permissions": [
+          {
+            "databaseName": "string"
+          }
+        ],
+        "settings": {
+          "connectionLimit": "string",
+          "connectionRetries": "string"
+        },
+        "grants": [
+          "string"
+        ],
+        "deletionProtection": "boolean"
+      }
+    ]
   },
   "requestParameters": "object",
   "response": "object"
@@ -291,7 +340,7 @@ In some languages, built-in datetime utilities do not support nanosecond precisi
 || error | **[Status](#google.rpc.Status)**
 
 The error result of the operation in case of failure or cancellation. ||
-|| details | **[ClusterEventDetails](#yandex.cloud.audit.mdb.spqr.ClusterEventDetails)** ||
+|| details | **[ClusterCreateEventDetails](#yandex.cloud.audit.mdb.spqr.ClusterCreateEventDetails)** ||
 || requestParameters | **object** ||
 || response | **object** ||
 |#
@@ -422,15 +471,16 @@ An error message. ||
 A list of messages that carry the error details. ||
 |#
 
-## ClusterEventDetails {#yandex.cloud.audit.mdb.spqr.ClusterEventDetails}
+## ClusterCreateEventDetails {#yandex.cloud.audit.mdb.spqr.ClusterCreateEventDetails}
 
 #|
 ||Field | Description ||
 || clusterId | **string** ||
 || clusterName | **string** ||
 || cluster | **[Cluster](#yandex.cloud.mdb.spqr.v1.Cluster)** ||
-|| description | **string** ||
-|| labels | **object** (map<**string**, **string**>) ||
+|| hosts[] | **[HostDetails](#yandex.cloud.audit.mdb.spqr.HostDetails)** ||
+|| databases[] | **[Database](#yandex.cloud.mdb.spqr.v1.Database)** ||
+|| users[] | **[User](#yandex.cloud.mdb.spqr.v1.User)** ||
 |#
 
 ## Cluster {#yandex.cloud.mdb.spqr.v1.Cluster}
@@ -738,4 +788,90 @@ The number of elements must be greater than 0. ||
 || startTime | **[TimeOfDay](#google.type.TimeOfDay)** ||
 || duration | **string** (duration) ||
 || allowTemporaryUnavailability | **boolean** ||
+|#
+
+## HostDetails {#yandex.cloud.audit.mdb.spqr.HostDetails}
+
+#|
+||Field | Description ||
+|| name | **string** ||
+|| clusterId | **string** ||
+|| zoneId | **string** ||
+|| resources | **[Resources](#yandex.cloud.mdb.spqr.v1.Resources)** ||
+|| role | **enum** (Role)
+
+- `ROLE_UNKNOWN`
+- `PRIMARY`
+- `SECONDARY`
+- `MASTER`
+- `REPLICA` ||
+|| services[] | **[Service](#yandex.cloud.mdb.spqr.v1.Service)** ||
+|| subnetId | **string** ||
+|| assignPublicIp | **boolean** ||
+|| type | **enum** (Type)
+
+- `ROUTER`
+- `COORDINATOR`
+- `INFRA`
+- `POSTGRESQL`
+- `EXTERNAL_POSTGRESQL`
+- `MDB_POSTGRESQL` ||
+|| internalIpv4[] | **string** ||
+|#
+
+## Service {#yandex.cloud.mdb.spqr.v1.Service}
+
+#|
+||Field | Description ||
+|| type | **enum** (Type)
+
+- `ROUTER`
+- `COORDINATOR`
+- `INFRA`
+- `POSTGRESQL`
+- `EXTERNAL_POSTGRESQL`
+- `MDB_POSTGRESQL` ||
+|| health | **enum** (Health)
+
+- `HEALTH_UNKNOWN`
+- `ALIVE`
+- `DEAD` ||
+|#
+
+## Database {#yandex.cloud.mdb.spqr.v1.Database}
+
+#|
+||Field | Description ||
+|| name | **string** ||
+|| clusterId | **string** ||
+|| deletionProtection | **boolean** ||
+|#
+
+## User {#yandex.cloud.mdb.spqr.v1.User}
+
+#|
+||Field | Description ||
+|| name | **string** ||
+|| clusterId | **string** ||
+|| permissions[] | **[Permission](#yandex.cloud.mdb.spqr.v1.Permission)** ||
+|| settings | **[UserSettings](#yandex.cloud.mdb.spqr.v1.UserSettings)** ||
+|| grants[] | **string**
+
+The maximum string length in characters for each value is 63. Each value must match the regular expression ` [a-zA-Z0-9_-]* `. ||
+|| deletionProtection | **boolean** ||
+|#
+
+## Permission {#yandex.cloud.mdb.spqr.v1.Permission}
+
+#|
+||Field | Description ||
+|| databaseName | **string** ||
+|#
+
+## UserSettings {#yandex.cloud.mdb.spqr.v1.UserSettings}
+
+#|
+||Field | Description ||
+|| connectionLimit | **string** (int64) ||
+|| connectionRetries | **string** (int64) ||
 |#

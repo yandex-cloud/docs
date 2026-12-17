@@ -8,7 +8,7 @@ The `alb.editor` role enables managing {{ alb-name }} resources and internal net
 * View the list of [virtual hosts](../../application-load-balancer/concepts/http-router.md#virtual-host) and info on them, as well as modify them.
 * View the list of [backend groups](../../application-load-balancer/concepts/backend-group.md) and the info on them, as well as create, modify, delete, and use such groups.
 * View the list of L7 balancer target groups and [network balancers](../../network-load-balancer/concepts/target-resources.md) and the info on them, as well as create, modify, delete, and use target groups.
-* View the list of [network load balancers](../../network-load-balancer/concepts/index.md) and the info on them, as well as create internal network load balances (including those with UDP listeners), modify, delete, start, and stop them.
+* View the list of [network load balancers](../../network-load-balancer/concepts/index.md) and the info on them, as well as create internal network load balancers (including those with UDP listeners), modify, delete, start, and stop them.
 * View the list of [cloud networks](../../vpc/concepts/network.md#network) and info on them, as well as use them.
 * View the list of [subnets](../../vpc/concepts/network.md#subnet) and info on them, as well as use them.
 * View the list of [cloud resource addresses](../../vpc/concepts/address.md) and info on them, as well as use such addresses.
@@ -25,4 +25,4 @@ The `alb.editor` role enables managing {{ alb-name }} resources and internal net
 
 This role includes the `load-balancer.privateAdmin` and `vpc.user` permissions.
 
-To connect a public IP address to a new or existing L7 balancer, you also need the [vpc.publicAdmin](../../vpc/security/index.md#vpc-public-admin) `role` assigned for the network where the balancer resides.
+To connect a public IP address to a new or existing L7 balancer, you also need the `vpc.publicAdmin` [role](../../vpc/security/index.md#vpc-public-admin) assigned for the network where the balancer resides.

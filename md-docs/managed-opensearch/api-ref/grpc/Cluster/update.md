@@ -181,7 +181,7 @@ Maintenance windows. ||
 OpenSearch version. ||
 || admin_password | **string**
 
-Required field. OpenSearch admin password.
+OpenSearch admin password.
 
 The string length in characters must be 10-72. ||
 || opensearch_spec | **[OpenSearchClusterUpdateSpec](#yandex.cloud.mdb.opensearch.v1.OpenSearchClusterUpdateSpec)**

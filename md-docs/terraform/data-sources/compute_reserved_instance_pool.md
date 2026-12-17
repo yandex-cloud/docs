@@ -69,7 +69,11 @@ filename: yandex/cloud/compute/v1/reserved_instance_pool.proto
  This field is required.
 - `size` (*Read-Only*) (Number). Desired size of the pool (number of slots for instances in this pool).
 - `slot_stats` [Block]. Statuses of the pool slots
-  - `available` (*Read-Only*) (Number). Number of slots available for instances (but not currently used)
+  - `available` (*Read-Only*) (Number). Number of slots available for instances (but not currently used).
+ When allow_oversubscription is false, slots reserved for non-running instances are counted as occupied and excluded from available slots.
+ When allow_oversubscription is true, non-running instances do not affect the number of available slots.
+  - `occupied` (*Read-Only*) (Number). Number of slots reserved for non-running instances of the pool.
+ Used only when allow_oversubscription is false; otherwise, this value is zero.
   - `pending` (*Read-Only*) (Number). Number of slots requested for async update, but still waiting for resources and not yet available for usage
   - `total` (*Read-Only*) (Number). Equals to pool size (and equals to the sum of the following fields)
   - `unavailable` (*Read-Only*) (Number). Number of slots unavailable for some reason (for example because of underlying host failure)

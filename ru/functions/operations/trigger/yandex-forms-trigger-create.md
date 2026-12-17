@@ -1,6 +1,6 @@
 ---
 title: Создать триггер для {{ forms-full-name }}, который вызывает функцию {{ sf-full-name }}
-description: Следуя данной инструкции, вы сможете создать триггер для {{ forms-full-name }}, который вызывает функцию {{ sf-name }}.
+description: Узнайте, как создать триггер для {{ forms-full-name }}, который вызывает функцию {{ sf-name }}.
 alternate:
   - href: ru/functions/operations/trigger/yandex-forms-trigger-create.md
     type: text/markdown
@@ -33,6 +33,7 @@ alternate:
 
     ```bash
     yc serverless trigger v2 create yandex-forms <имя_триггера> \
+      --description <описание_триггера> \
       --survey-id <идентификатор_формы> \
       --cloud-organization-id <идентификатор_организации_Yandex_Cloud> \
       --oauth-token <OAuth-токен> \
@@ -64,6 +65,7 @@ alternate:
     folder_id: b1gc1t4cb638********
     created_at: "2026-12-09T13:49:06.696016888Z"
     name: test
+    description: Ответы на форму
     source:
       yandex_forms:
         survey_id: gt4an5cap44d********
@@ -92,7 +94,8 @@ alternate:
 
         ```hcl
         resource "yandex_serverless_triggers" "my_trigger" {
-          name = "<имя_триггера>"
+          name        = "<имя_триггера>"
+          description = "<описание_триггера>"
           source = {
             yandex_forms = {
               survey_id             = "<идентификатор_формы>"
@@ -133,7 +136,7 @@ alternate:
         {% include [terraform-check-result](../../../_tutorials/_tutorials_includes/terraform-check-result.md) %}
 
         ```bash
-        yc serverless trigger list
+        yc serverless trigger v2 list
         ```
 
 - API {#api}
@@ -145,6 +148,7 @@ alternate:
 ## Проверить результат {#check-result}
 
 {% include [check-result](../../../_includes/functions/check-result.md) %}
+
 
 #### Полезные ссылки {#see-also}
 

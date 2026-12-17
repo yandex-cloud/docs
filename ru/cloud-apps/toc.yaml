@@ -28,4 +28,6 @@ items:
     href: security/index.md
   - name: Аудитные логи {{ at-name }}
     href: at-ref.md
+  - name: Правила тарификации
+    href: pricing.md
 path: ru/cloud-apps/toc.yaml

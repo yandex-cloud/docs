@@ -47,10 +47,14 @@ items:
             href: operations/exceptions/manage-exceptions.md
           - name: Работа со списком исключений
             href: operations/exceptions/exceptions-list.md
+      - name: Мониторинг
+        href: operations/monitoring.md
   - name: Концепции
     items:
       - name: О сервисе {{ yandex-siem-full-name }}
         href: concepts/index.md
+      - name: Мониторинг
+        href: concepts/monitoring.md
       - name: Расследования
         href: concepts/investigations.md
       - name: Запросы

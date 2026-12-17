@@ -24,10 +24,9 @@ alternate:
 - Интерфейс {{ sd-name }} {#cloud-sd}
 
   1. Перейдите в сервис [{{ sd-full-name }}]({{ link-sd-main }}).
-  1. На панели слева выберите ![vector-circle](../../../_assets/console-icons/vector-circle.svg) **{{ ui-key.yacloud_org.app.security.label_workspace_12Kax }}**.
-  1. Если у вас еще нет окружений, нажмите кнопку **{{ ui-key.yacloud_org.security.workspaces.WorkspacesPlaceholder.createWorkspace_8yAnK }}**.
+  1. В блоке **Окружения Security Deck** нажмите кнопку **{{ ui-key.yacloud_org.security.workspaces.WorkspacesPlaceholder.createWorkspace_8yAnK }}**.
 
-      Если у вас уже есть окружение и вы хотите создать еще одно окружение в дополнение к уже имеющемуся, в верхней части окна нажмите кнопку **{{ ui-key.yacloud_org.common.more }}** ![chevron-down](../../../_assets/console-icons/chevron-down.svg) и нажмите **{{ ui-key.yacloud_org.security.workspaces.WorkspacesPlaceholder.createWorkspace_8yAnK }}**.
+      Если у вас уже есть окружение и вы хотите создать дополнительное, нажмите кнопку **{{ ui-key.yacloud_org.common.more }}** и выберите **{{ ui-key.yacloud_org.security.workspaces.WorkspacesPlaceholder.createWorkspace_8yAnK }}**.
   1. {% include [workspace-create-step1](../../../_includes/security-deck/workspace-create-step1.md) %}
   1. {% include [workspace-create-step2](../../../_includes/security-deck/workspace-create-step2.md) %}
   1. {% include [workspace-create-step3](../../../_includes/security-deck/workspace-create-step3.md) %}

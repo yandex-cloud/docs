@@ -10,7 +10,7 @@ On the {{ yandex-cloud }} partner portal, users with this role can:
 * View info on the partner balance, discounts, and [rebate](../../../partner/terms.md#rebate) withdrawals.
 * Create spending agreements for partner rebates and withdraw such rebates.
 * [View](../../../partner/operations/get-client-stat.md) details on partner consumption, including consumption in partner subaccounts.
-* View the list of [partner discounts](../../../partner/portal.md#premium).
+* View the list of [partner bonuses](../../../partner/terms.md#partner-award).
 * View the [partner tools](../../../partner/program/var-tools.md) page.
 
 This role includes the `billing.accounts.partnerEditor` and `billing.accounts.piiPartnerEditor` permissions.

@@ -8,10 +8,10 @@ Users with this role can:
 * View info on {{ mgp-name }} cluster [hosts](../../managed-greenplum/concepts/instance-types.md), as well as create, modify, and delete them.
 * View info on {{ mgp-name }} cluster [backups](../../managed-greenplum/concepts/backup.md), create and delete such backups, as well as restore clusters from backups.
 * View {{ mgp-name }} cluster logs.
-* View info on the results of {{ mgp-name }} cluster performance diagnostics.
+* View [Command Center](../../managed-greenplum/operations/command-center.md) data, cancel queries and sessions, and move queries between resource groups.
 * View info on [quotas](../../managed-greenplum/concepts/limits.md#quotas) for {{ mgp-full-name }}.
 * View info on resource operations for {{ mgp-full-name }}.
 
-This role includes the `managed-greenplum.viewer`, `managed-greenplum.user`, `managed-greenplum.restorer`, and `managed-greenplum.maintenanceTask.editor` permissions.
+This role includes the `managed-greenplum.viewer`, `managed-greenplum.user`, `managed-greenplum.restorer`, and `managed-greenplum.operator` permissions.
 
 To create {{ mgp-name }} clusters within {{ mgp-full-name }}, you also need the `vpc.user` role.

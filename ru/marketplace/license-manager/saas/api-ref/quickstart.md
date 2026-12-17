@@ -40,12 +40,26 @@ alternate:
     1. [Создайте](../../../../iam/operations/sa/create.md) сервисный аккаунт, от имени которого будете аутентифицироваться в {{ license-manager }} SaaS API.
     1. [Получите](../../../../iam/concepts/authorization/iam-token.md) IAM-токен для сервисного аккаунта.
 
-1. В [кабинете партнера]({{ link-cloud-partners }}) {{ marketplace-short-name }}:
+1. Если вы [проверяете интеграцию на тестовом продукте](#test-product), пропустите этот шаг. Для собственного продукта в [кабинете партнера]({{ link-cloud-partners }}) {{ marketplace-short-name }}:
     1. Создайте [продукт](../../../operations/create-product.md) и [тариф](../../../operations/create-tariff.md) с типом [Subscription](../../../concepts/subscription.md).
     1. [Назначьте](../../../security/partners.md#assign-role) сервисному аккаунту роли `license-manager.saasSubscriptionSupervisor` и `marketplace.productInstances.saasSupervisor` на [профиль партнера](../../../concepts/publisher.md) или на отдельный [продукт](../../../concepts/product.md).
 
 Чтобы воспользоваться примерами, установите утилиты [cURL](https://curl.haxx.se) и [gRPCurl](https://github.com/fullstorydev/grpcurl) (при использовании [gRPC API](../api-ref/grpc/index.md)).
 
+
+## Проверьте интеграцию на тестовом продукте {#test-product}
+
+До создания собственного продукта и тарифа вы можете проверить интеграцию с {{ license-manager }} SaaS API на примере продукта [Test SaaS Subscriptions](https://yandex.cloud/ru/marketplace/products/yc/test-saas-subscriptions) с идентификатором `f2e07nh5fl3h274t3pvc`.
+
+1. Обратитесь в [техническую поддержку]({{ link-console-support }}) и попросите назначить сервисному аккаунту роль `license-manager.saasSubscriptionSupervisor` на тестовый продукт. Укажите в обращении идентификатор сервисного аккаунта.
+1. Приобретите одну из подписок на тестовый продукт:
+    * [Дневную](https://console.cloud.yandex.ru/marketplace/license/f2escqhszzjnm5yiu3yr) — идентификатор шаблона подписки `f2escqhszzjnm5yiu3yr`.
+    * [Недельную](https://console.cloud.yandex.ru/marketplace/license/f2eott6pwyjek237rzac) — идентификатор шаблона подписки `f2eott6pwyjek237rzac`.
+1. В списке подписок нажмите **Привязать к сервису** в строке с приобретенной подпиской.
+1. Скопируйте JWT-токен из параметра `token` в URL открывшейся страницы. Токен действует 15 минут. Если срок его действия истек, нажмите **Привязать к сервису** еще раз, чтобы получить новый токен.
+1. Чтобы [привязать подписку к ресурсу](#integrate), передайте JWT-токен в запросе к методу `Claim`. Используйте этот токен только для привязки.
+
+Затем вы можете [получить информацию о привязке](#get-lock) и [отследить продление подписки](#track-subscription-renewal).
 
 ## Настройте интеграцию с API {#integrate}
 

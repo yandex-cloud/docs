@@ -287,9 +287,7 @@ For details, see [ClickHouse documentation](https://clickhouse.com/docs/en/query
 
 Description of the fields available for database queries.
 
-For details, see [ClickHouse documentation](https://clickhouse.com/docs/en/query_language/dicts/external_dicts_dict_structure/#attributes).
-
-The number of elements must be greater than 0. ||
+For details, see [ClickHouse documentation](https://clickhouse.com/docs/en/query_language/dicts/external_dicts_dict_structure/#attributes). ||
 |#
 
 ## Id {#yandex.cloud.mdb.clickhouse.v1.config.ClickhouseConfig.ExternalDictionary.Structure.Id}

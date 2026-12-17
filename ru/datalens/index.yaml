@@ -30,13 +30,13 @@ blocks:
       bottom: l
     background:
       image:
-        desktop: ../_assets/datalens/index/images/2.jpg
-        mobile: ../_assets/datalens/index/images/2.jpg
+        desktop: ../_assets/datalens/index/images/3.png
+        mobile: ../_assets/datalens/index/images/3.png
   - type: card-layout-block
     background:
       light:
         style:
-          backgroundColor: '#ADC5FA'
+          backgroundColor: '#E8ECF2'
     colSizes:
       all: 12
       sm: 6
@@ -69,7 +69,7 @@ blocks:
     background:
       light:
         style:
-          backgroundColor: '#ADC5FA'
+          backgroundColor: '#E8ECF2'
     colSizes:
       all: 12
       sm: 6
@@ -158,7 +158,7 @@ blocks:
     background:
       light:
         style:
-          backgroundColor: '#ADC5FA'
+          backgroundColor: '#E8ECF2'
     title: "Визуализация\_данных\_в\_DataLens"
     centered: true
     children:
@@ -200,9 +200,9 @@ blocks:
         backgroundColor: '#A5CAF3'
       - type: basic-card
         title: HTML-страницы
-        text: Готовые HTML-страниц в DataLens
+        text: Готовые HTML-страницы в DataLens
         gravityIcon:
-          name: Layers3Diagonal
+          name: FileCode
           color: text-color
         urlTitle: Галерея в DataLens
         url: ./concepts/gallery

@@ -2,7 +2,7 @@
 
 # Блокировка и разблокировка сервисного аккаунта
 
-Чтобы [заблокировать](#suspend) или [разблокировать](#reactivate) сервисный аккаунт, у вас должна быть роль `editor` на сервисный аккаунт. Также подойдет [роль](../../security/index.md#iam-serviceAccounts-admin) `iam.serviceAccounts.admin` или выше на [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder), которому принадлежит аккаунт.
+Чтобы [заблокировать](#suspend) или [разблокировать](#reactivate) сервисный аккаунт, достаточно [роли](../../security/index.md#iam-serviceAccounts-operator) `iam.serviceAccounts.operator` на этот аккаунт. Также подойдет роль `editor` на сервисный аккаунт или [роль](../../security/index.md#iam-serviceAccounts-admin) `iam.serviceAccounts.admin` на [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder), которому принадлежит аккаунт.
 
 ## Заблокировать сервисный аккаунт {#suspend}
 

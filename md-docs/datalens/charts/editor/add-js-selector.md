@@ -12,7 +12,7 @@
 1. В верхней части страницы нажмите **Редактировать**.
 1. На панели в нижней части страницы выберите виджет **Селектор (JS)**.
 
-   ![image](../../../_assets/datalens/editor/widget-select-js.png)
+   ![image](../../../_assets/datalens/operations/widget-select-js.png =535x47)
 
 1. Укажите параметры селектора:
 

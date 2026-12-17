@@ -15,9 +15,10 @@
 
 ## Формат сообщения от триггера для Телемоста {#format}
 
-После того как триггер сработает, он отправит в WebSocket-соединения объект в [формате Телемоста](https://yandex.ru/dev/messenger/doc/ru/api-requests/update-polling#responses).
+Если шаблон преобразования не задан, триггер отправляет в WebSocket-соединения объект в [формате Телемоста](https://yandex.ru/dev/messenger/doc/ru/api-requests/update-polling#responses).
 
-## См. также {#see-also}
+
+#### Полезные ссылки {#see-also}
 
 * [Триггер для Телемоста, который вызывает контейнер Serverless Containers](../../../serverless-containers/concepts/trigger/yandex-messenger-trigger.md)
 * [Триггер для Телемоста, который вызывает функцию](../../../functions/concepts/trigger/yandex-messenger-trigger.md)

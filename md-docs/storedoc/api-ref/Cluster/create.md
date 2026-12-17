@@ -1424,7 +1424,8 @@ POST https://mdb.api.cloud.yandex.net/managed-mongodb/v1/clusters
             "warmMinConnectionsInShardingTaskExecutorPoolOnStartupWaitMs": "string",
             "shardingTaskExecutorPoolMaxSizeForConfigServers": "string",
             "shardingTaskExecutorPoolMinSizeForConfigServers": "string",
-            "redactClientLogData": "boolean"
+            "redactClientLogData": "boolean",
+            "heartbeatFrequencyMs": "string"
           },
           "auditLog": {
             "filter": "string"
@@ -1487,7 +1488,8 @@ POST https://mdb.api.cloud.yandex.net/managed-mongodb/v1/clusters
             "warmMinConnectionsInShardingTaskExecutorPoolOnStartupWaitMs": "string",
             "shardingTaskExecutorPoolMaxSizeForConfigServers": "string",
             "shardingTaskExecutorPoolMinSizeForConfigServers": "string",
-            "redactClientLogData": "boolean"
+            "redactClientLogData": "boolean",
+            "heartbeatFrequencyMs": "string"
           },
           "auditLog": {
             "filter": "string"
@@ -1716,6 +1718,7 @@ User security groups ||
 Deletion Protection inhibits deletion of the cluster ||
 || maintenanceWindow | **[MaintenanceWindow](#yandex.cloud.mdb.mongodb.v1.MaintenanceWindow)**
 
+Deprecated. Use maintenance_windows instead.
 Maintenance window settings for the cluster. ||
 || diskEncryptionKeyId | **string**
 
@@ -5911,6 +5914,12 @@ Enables redacting any message accompanying a given log event before logging.
 This prevents the mongod or mongos from writing potentially sensitive data
 stored on the database to the diagnostic log.
 https://mongo-db.ru/reference/configuration-options/index.html#mongodb-setting-security.redactClientLogData ||
+|| heartbeatFrequencyMs | **string** (int64)
+
+The interval in milliseconds at which mongos monitors replica set members.
+The default is 10000. Changing this setting requires a restart.
+
+Acceptable values are 500 to 10000, inclusive. ||
 |#
 
 ## AuditLog {#yandex.cloud.mdb.mongodb.v1.config.MongosConfig.AuditLog}

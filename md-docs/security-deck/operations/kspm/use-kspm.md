@@ -9,7 +9,7 @@
 - Интерфейс Security Deck {#cloud-sd}
 
   1. Перейдите в сервис [Yandex Security Deck](https://center.yandex.cloud/security/).
-  1. На панели слева выберите ![image](../../../_assets/security-deck/kspm.svg) **Контроль Kubernetes®**.
+  1. На панели слева выберите ![alt](../../../_assets/console-icons/shield.svg) **Security Deck** → ![image](../../../_assets/security-deck/kspm.svg) **Контроль Kubernetes®**.
   1. В верхней части окна выберите [окружение](../../concepts/workspace.md).
   1. На вкладке **Кластеры** убедитесь, что все кластеры подключены к KSPM и находятся в активном статусе контроля.
   1. Изучите вкладку **Дашборд**. На ней размещены следующие блоки:

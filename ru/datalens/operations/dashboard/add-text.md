@@ -19,7 +19,7 @@ alternate:
 1. В верхней части страницы нажмите кнопку **Редактировать**.
 1. На панели в нижней части страницы зажмите ![image](../../../_assets/console-icons/text-align-left.svg) **Текст** и перетащите его в нужную область.
 
-   ![image](../../../_assets/datalens/operations/widget-select.png =500x118)
+   ![image](../../../_assets/datalens/operations/widget-select-text.png =535x47)
 
 1. Настройте виджет:
 

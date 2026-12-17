@@ -15,8 +15,8 @@ alternate:
 
 Минимальные необходимые роли:
 
-* для установки блокировки — `storage.uploader`;
-* для изменения существующей блокировки — `storage.admin`.
+* для установки или продления блокировки — `storage.uploader`;
+* для сокращения срока или изменения типа управляемой блокировки — `storage.admin`.
 
 Временную строгую блокировку (compliance-mode retention) можно только продлить. Сократить ее или заменить на управляемую блокировку (governance-mode retention) нельзя.
 
@@ -33,8 +33,8 @@ alternate:
   1. В списке объектов в строке с нужным объектом нажмите значок ![ellipsis](../../../_assets/console-icons/ellipsis.svg) и выберите ![lock](../../../_assets/console-icons/lock.svg) **{{ ui-key.yacloud.storage.bucket.button_object-lock }}**.
   1. В открывшемся окне включите опцию **{{ ui-key.yacloud.storage.field_temp-object-lock-enabled }}**.
   1. Выберите **{{ ui-key.yacloud.storage.form.BucketObjectLockFormContent.field_mode_61kxf }}**:
-     * **{{ ui-key.yacloud.storage.file.value_object-lock-mode-governance }}** — пользователь с ролью `storage.admin` может обойти блокировку, изменить ее срок или снять ее.
-     * **{{ ui-key.yacloud.storage.file.value_object-lock-mode-compliance }}** — пользователь с ролью `storage.admin` может только продлить блокировку. Обойти, сократить или снять блокировку до ее окончания нельзя.
+     * **{{ ui-key.yacloud.storage.file.value_object-lock-mode-governance }}** — пользователь с ролью `storage.uploader` может продлить блокировку, а пользователь с ролью `storage.admin` — обойти ее, сократить срок или снять блокировку.
+     * **{{ ui-key.yacloud.storage.file.value_object-lock-mode-compliance }}** — пользователь с ролью `storage.uploader` может продлить блокировку. Обойти, сократить или снять блокировку до ее окончания нельзя.
   1. Установите **{{ ui-key.yacloud.storage.form.BucketObjectLockFormContent.field_retention-period_jJYhy }}** в днях или годах. Отсчитывается от момента, когда версия объекта загружена в бакет.
   1. Нажмите **{{ ui-key.yacloud.common.save }}**.
 

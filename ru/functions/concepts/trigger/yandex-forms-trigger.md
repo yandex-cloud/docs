@@ -1,9 +1,12 @@
 ---
+title: Триггер для {{ forms-full-name }}, который вызывает функцию {{ sf-full-name }}
+description: Узнайте, как работает триггер для {{ forms-full-name }}, который вызывает функцию {{ sf-name }}.
 alternate:
   - href: ru/functions/concepts/trigger/yandex-forms-trigger.md
     type: text/markdown
     title: Markdown version
 ---
+
 # Триггер для {{ forms-full-name }}, который вызывает функцию {{ sf-name }}
 
 Триггер вызывает функцию {{ sf-name }} при получении ответа из {{ forms-full-name }}.
@@ -19,9 +22,10 @@ alternate:
 
 ## Формат сообщения от триггера для {{ forms-full-name }} {#format}
 
-После того как триггер сработает, он отправит в функцию следующее сообщение:
+Если шаблон преобразования не задан, триггер отправляет в функцию следующее сообщение:
 
 {% include [yandex-forms-trigger-format](../../../_includes/triggers/yandex-forms/format.md) %}
+
 
 #### Полезные ссылки {#see-also}
 

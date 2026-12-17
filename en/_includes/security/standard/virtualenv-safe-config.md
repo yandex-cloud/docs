@@ -1441,7 +1441,7 @@ Customers hosting their own software in {{ yandex-cloud }} can perform external 
 
 Customers must perform security updates themselves within their [scope of responsibility](../../../security/respons.md). Various automated tools are available for centralized automated OS and software updates.
 
-{{ yandex-cloud }} publishes [security bulletins](../../../security/security-bulletins/index.md) to notify customers of newly discovered vulnerabilities and security updates.
+{{ yandex-cloud }} publishes [security bulletins]({{ cloud-link-site }}/security/security-bulletins) to notify customers of newly discovered vulnerabilities and security updates.
 
 | Requirement ID | Severity |
 | --- | --- |

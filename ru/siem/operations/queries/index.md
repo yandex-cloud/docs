@@ -11,7 +11,7 @@ alternate:
 
 {% include [connect-to-siem](../../../_includes/yandex-siem/connect-to-siem.md) %}
 
-* [{#T}](manage-queries.md).
-* [{#T}](work-with-templates.md).
-* [{#T}](work-with-schema-datasets.md).
-* [{#T}](query-history.md).
+* [{#T}](manage-queries.md)
+* [{#T}](work-with-templates.md)
+* [{#T}](work-with-schema-datasets.md)
+* [{#T}](query-history.md)

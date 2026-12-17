@@ -16,7 +16,7 @@ alternate:
 - Интерфейс {{ sd-name }} {#cloud-sd}
 
   1. Перейдите в сервис [{{ sd-full-name }}]({{ link-sd-main }}).
-  1. На панели слева выберите **{{ ui-key.yacloud_org.ui.label_cspm_amGv8 }}**.
+  1. На панели слева выберите ![alt](../../../_assets/console-icons/shield.svg) **{{ ui-key.yacloud_org.security-center.overview.title_security-deck }}** → **{{ ui-key.yacloud_org.ui.label_cspm_amGv8 }}**.
   1. В верхней части окна выберите [окружение](../../concepts/workspace.md).
   1. Изучите вкладку **{{ ui-key.yacloud_org.security.cspm.PageHeader.page_tab_title_overview_hvqrW }}**. На ней размещены следующие блоки:
      * **{{ ui-key.yacloud_org.security.cspm.TopAlertsWidget.card_heading_alerts_8fZB8 }}** — содержит наиболее часто встречающиеся алерты.

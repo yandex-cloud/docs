@@ -22,7 +22,8 @@ _Триггер_ — условие, при выполнении которог�
 * [триггер для почты](mail-trigger.md);
 * [триггер для Телемоста](yandex-messenger-trigger.md);
 * [триггер для Яндекс Формы](yandex-forms-trigger.md);
-* [триггер для Telegram](telegram-trigger.md).
+* [триггер для Telegram](telegram-trigger.md);
+* [триггер для мессенджера MAX](max-trigger.md).
 
 У каждого типа триггера есть индивидуальные условия срабатывания. Например, у триггера для Object Storage это может быть [создание](../../../storage/operations/objects/upload.md) или [изменение](../../../storage/operations/objects/edit-acl.md) объекта. Некоторые условия задаются в настройках объекта сервиса, например у триггера для бюджетов это пороги для уведомлений в настройках [бюджета](../../../billing/concepts/budget.md).
 

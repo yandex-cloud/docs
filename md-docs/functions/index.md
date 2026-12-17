@@ -172,6 +172,8 @@
 
  - [Создать триггер для Telegram](operations/trigger/telegram-trigger-create.md)
 
+ - [Создать триггер для мессенджера MAX](operations/trigger/max-trigger-create.md)
+
 ### Управление триггером
 
  - [Изменить триггер](operations/trigger/trigger-update.md)
@@ -243,6 +245,8 @@
  - [Триггер для Яндекс Формы](concepts/trigger/yandex-forms-trigger.md)
 
  - [Триггер для Telegram](concepts/trigger/telegram-trigger.md)
+
+ - [Триггер для мессенджера MAX](concepts/trigger/max-trigger.md)
 
  - [Dead Letter Queue](concepts/dlq.md)
 

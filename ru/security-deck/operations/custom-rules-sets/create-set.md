@@ -18,7 +18,7 @@ alternate:
 - Интерфейс {{ sd-name }} {#cloud-sd}
 
   1. Перейдите в сервис [{{ sd-full-name }}]({{ link-sd-main }}).
-  1. На панели слева выберите ![seal-check](../../../_assets/console-icons/seal-check.svg) **{{ ui-key.yacloud_org.security-center.label_comp }}**.
+  1. На панели слева выберите ![alt](../../../_assets/console-icons/shield.svg) **{{ ui-key.yacloud_org.security-center.overview.title_security-deck }}** → ![seal-check](../../../_assets/console-icons/seal-check.svg) **{{ ui-key.yacloud_org.security-center.label_comp }}**.
   1. В верхней части окна выберите окружение.
   1. На открывшейся странице нажмите ![plus](../../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud_org.security.comp.CompSetsPage.create_set_button }}**.
   1. Укажите имя и (опционально) описание набора.

@@ -1,9 +1,12 @@
 ---
+title: Триггер для Телемоста, который вызывает контейнер {{ serverless-containers-full-name }}
+description: Узнайте, как работает триггер для Телемоста, который вызывает контейнер {{ serverless-containers-name }}.
 alternate:
   - href: ru/serverless-containers/concepts/trigger/yandex-messenger-trigger.md
     type: text/markdown
     title: Markdown version
 ---
+
 # Триггер для Телемоста, который вызывает контейнер {{ serverless-containers-name }}
 
 [Триггер](../trigger/) для Телемоста вызывает [контейнер](../container.md) {{ serverless-containers-name }}, когда бот мессенджера получает новое обновление: сообщение, реакцию, вход пользователя в чат и другие события.
@@ -19,9 +22,10 @@ alternate:
 
 ## Формат сообщения от триггера для Телемоста {#format}
 
-После того как триггер сработает, он отправит в контейнер объект в [формате Телемоста](https://yandex.ru/dev/messenger/doc/ru/api-requests/update-polling#responses).
+Если шаблон преобразования не задан, триггер отправляет в контейнер объект в [формате Телемоста](https://yandex.ru/dev/messenger/doc/ru/api-requests/update-polling#responses).
 
-## См. также {#see-also}
+
+#### Полезные ссылки {#see-also}
 
 * [{#T}](../../../functions/concepts/trigger/yandex-messenger-trigger.md)
 * [{#T}](../../../api-gateway/concepts/trigger/yandex-messenger-trigger.md)

@@ -20,7 +20,7 @@
 - Интерфейс Security Deck {#cloud-sd}
 
   1. Перейдите в сервис [Yandex Security Deck](https://center.yandex.cloud/security/).
-  1. На панели слева выберите ![database-magnifier](../../../_assets/console-icons/database-magnifier.svg) **Контроль данных**.
+  1. На панели слева выберите ![alt](../../../_assets/console-icons/shield.svg) **Security Deck** → ![Database-Magnifier](../../../_assets/console-icons/database-magnifier.svg) **Контроль данных**.
   1. Если открылось окно настройки Security Deck, значит, каталог хранения данных модуля DSPM не настроен. В блоке **Выберите каталог по умолчанию** выберите каталог, в котором по умолчанию будут сохраняться данные модуля, и внизу страницы нажмите **Сохранить**.
   1. Если открылся интерфейс модуля **Контроль данных**, значит, каталог хранения данных модуля уже настроен, и вы можете продолжить работу.
 
@@ -47,7 +47,7 @@
   Чтобы создать непрерывное сканирование изменений, создайте область сканирования:
   
   1. Перейдите в сервис [Yandex Security Deck](https://center.yandex.cloud/security/).
-  1. На панели слева выберите ![Database-Magnifier](../../../_assets/console-icons/database-magnifier.svg) **Контроль данных**.
+  1. На панели слева выберите ![alt](../../../_assets/console-icons/shield.svg) **Security Deck** → ![Database-Magnifier](../../../_assets/console-icons/database-magnifier.svg) **Контроль данных**.
   1. На странице модуля **Контроль данных** выберите `Интерфейс: v2.0` и перейдите на вкладку **Области сканирования**.
   1. Нажмите **Новое сканирование** или **Новая область сканирования**, если у вас уже есть запущенное сканирование. Откроется окно создания области сканирования.
   1. Выберите нужные бакеты, каталоги или облака и нажмите **Добавить к сканированию**. 
@@ -90,7 +90,7 @@
   Чтобы создать регулярное сканирование для Object Storage или Яндекс 360:
 
   1. Перейдите в сервис [Yandex Security Deck](https://center.yandex.cloud/security/).
-  1. На панели слева выберите ![Database-Magnifier](../../../_assets/console-icons/database-magnifier.svg) **Контроль данных**.
+  1. На панели слева выберите ![alt](../../../_assets/console-icons/shield.svg) **Security Deck** → ![Database-Magnifier](../../../_assets/console-icons/database-magnifier.svg) **Контроль данных**.
   1. На странице модуля **Контроль данных** выберите `Интерфейс: v1.0` и перейдите на вкладку **Регулярные сканирования**.
   1. В правом верхнем углу экрана нажмите **Новое сканирование**.
   1. В блоке **Источники данных** выберите нужный источник данных: бакет [Object Storage](../../../storage/index.md) или диск [Яндекс 360](https://yandex.ru/support/yandex-360/business/admin/ru/).

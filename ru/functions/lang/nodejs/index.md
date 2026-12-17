@@ -20,7 +20,7 @@ alternate:
 | nodejs14 | 14.19.0 | 1.3.3 | Ubuntu 18.04 | Нет | Нет |
 | nodejs16 | 16.14.1 | отсутствует | Ubuntu 18.04 | Да | Нет |
 | nodejs18 | 18.16.1 | отсутствует | Ubuntu 22.04 LTS | Да | Нет |
-| nodejs22 | 22.15.0 | отсутствует | Ubuntu 22.04 LTS | Да | Да  |
+| nodejs22 | 22.23.4 | отсутствует | Ubuntu 22.04 LTS | Да | Да  |
 
 {% include [note-preload-runtime](../../../_includes/functions/note-preload-runtime.md) %}
 

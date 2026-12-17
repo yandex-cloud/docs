@@ -16,9 +16,7 @@ alternate:
 - Интерфейс {{ sd-name }} {#cloud-sd}
 
   1. Перейдите в сервис [{{ sd-full-name }}]({{ link-sd-main }}).
-  1. На панели слева выберите ![vector-circle](../../../_assets/console-icons/vector-circle.svg) **{{ ui-key.yacloud_org.app.security.label_workspace_12Kax }}**.
-  1. В верхней части окна выберите нужное окружение.
-  1. Перейдите на вкладку **{{ ui-key.yacloud_org.security.workspaces.WorkspacePageLayout.acl_tab }}**.
+  1. В блоке **Окружения Security Deck** выберите окружение и перейдите на вкладку **{{ ui-key.yacloud_org.security.workspaces.WorkspacePageLayout.acl_tab }}**.
   1. Чтобы назначить новому пользователю права доступа к окружению, нажмите кнопку ![person-plus](../../../_assets/console-icons/person-plus.svg) **{{ ui-key.yacloud_org.security.workspaces.WorkspaceParticipantsForm.action_add-user }}** и в открывшемся окне:
 
       {% include [workspace-create-step4-adding-user-substep](../../../_includes/security-deck/workspace-create-step4-adding-user-substep.md) %}

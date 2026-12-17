@@ -1639,7 +1639,7 @@
 * просматривать информацию о подключенных [провайдерах](../backup/concepts/index.md#providers) резервного копирования;
 * просматривать информацию о назначенных [правах доступа](concepts/access-control/index.md) к политикам резервного копирования;
 * просматривать информацию о [политиках резервного копирования](../backup/concepts/policy.md) и привязанных к ним [ресурсах](../backup/concepts/index.md#protected-resources);
-просматривать информацию о [подключенных](../backup/concepts/vm-connection/index.md) к Cloud Backup ресурсах;
+* просматривать информацию о [подключенных](../backup/concepts/vm-connection/index.md) к Cloud Backup ресурсах;
 * просматривать информацию о [резервных копиях](../backup/concepts/backup.md);
 * просматривать информацию о [квотах](../backup/concepts/limits.md#backup-quotas) сервиса Cloud Backup;
 * просматривать информацию об [облаке](../resource-manager/concepts/resources-hierarchy.md#cloud);
@@ -3937,8 +3937,7 @@
 * просматривать информацию о назначенных правах доступа к ресурсам сервиса Cloud Logging;
 * просматривать информацию о выгрузках логов;
 * просматривать в консоли управления информацию об объеме потребления ресурсов и [квот](../compute/concepts/limits.md#compute-quotas) Compute Cloud, о [лимитах дисков](../compute/concepts/limits.md#compute-limits-disks);
-* просматривать информацию о квотах сервисов [Cloud DNS](../dns/concepts/limits.md#cloud-dns-quotas), 
-[Virtual Private Cloud](../vpc/concepts/limits.md#vpc-quotas) и [Monium](../monium/concepts/limits.md#default-quotas);
+* просматривать информацию о квотах сервисов [Cloud DNS](../dns/concepts/limits.md#cloud-dns-quotas), [Virtual Private Cloud](../vpc/concepts/limits.md#vpc-quotas) и [Monium](../monium/concepts/limits.md#default-quotas);
 * просматривать списки операций с ресурсами сервиса Compute Cloud и информацию об операциях, а также отменять выполнение этих операций;
 * просматривать информацию об операциях с ресурсами сервиса Virtual Private Cloud;
 * просматривать список [зон доступности](../overview/concepts/geo-scope.md), информацию о них и о назначенных правах доступа к ним;
@@ -4247,6 +4246,14 @@
 Роль `iam.serviceAccounts.user` позволяет пользователю просматривать список сервисных аккаунтов и информацию о них, а также выполнять операции от имени сервисного аккаунта.
 
 Например, если при создании группы виртуальных машин пользователь укажет [сервисный аккаунт](concepts/users/accounts.md#sa), сервис IAM проверяет, что у этого пользователя есть права на использование этого сервисного аккаунта.
+
+#### iam.serviceAccounts.operator {#iam-serviceAccounts-operator}
+
+Роль `iam.serviceAccounts.operator` позволяет просматривать список сервисных аккаунтов и информацию о них, а также блокировать и разблокировать сервисные аккаунты.
+
+Пользователи с этой ролью могут:
+* просматривать список [сервисных аккаунтов](concepts/users/accounts.md#sa) и информацию о них;
+* [блокировать и разблокировать](operations/sa/suspend-reactivate.md) сервисные аккаунты.
 
 #### iam.serviceAccounts.admin {#iam-serviceAccounts-admin}
 
@@ -5785,11 +5792,11 @@
 * просматривать информацию о [хостах](../managed-greenplum/concepts/instance-types.md) кластеров Yandex MPP Analytics for PostgreSQL, а также создавать, изменять и удалять их;
 * просматривать информацию о [резервных копиях](../managed-greenplum/concepts/backup.md) кластеров Yandex MPP Analytics for PostgreSQL, создавать и удалять резервные копии кластеров, а также восстанавливать кластеры из резервных копий;
 * просматривать логи работы кластеров Yandex MPP Analytics for PostgreSQL;
-* просматривать информацию о результатах диагностики производительности кластеров Yandex MPP Analytics for PostgreSQL;
+* просматривать данные [командного центра](../managed-greenplum/operations/command-center.md), прерывать запросы и сессии и переносить запросы между ресурсными группами;
 * просматривать информацию о [квотах](../managed-greenplum/concepts/limits.md#quotas) сервиса Yandex MPP Analytics for PostgreSQL;
 * просматривать информацию об операциях с ресурсами сервиса Yandex MPP Analytics for PostgreSQL.
 
-Включает разрешения, предоставляемые ролями `managed-greenplum.viewer`, `managed-greenplum.user`, `managed-greenplum.restorer` и `managed-greenplum.maintenanceTask.editor`.
+Включает разрешения, предоставляемые ролями `managed-greenplum.viewer`, `managed-greenplum.user`, `managed-greenplum.restorer` и `managed-greenplum.operator`.
 
 Для создания кластеров Yandex MPP Analytics for PostgreSQL в сервисе Yandex MPP Analytics for PostgreSQL дополнительно необходима роль `vpc.user`.
 

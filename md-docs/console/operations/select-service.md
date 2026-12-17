@@ -19,7 +19,10 @@
   1. В строке **Поиск по сервисам** введите название сервиса.
   1. Выберите нужный сервис.
 
-  ![image](../../_assets/console/select-service-panel.png)
+
+   
+   <iframe width="640" height="360" src="https://runtime.strm.yandex.ru/player/video/vplvxfbl3hraemj2bjep?autoplay=0&mute=0" allow="autoplay; fullscreen; accelerometer; gyroscope; picture-in-picture; encrypted-media" frameborder="0" scrolling="no"></iframe>
+
 
 ### Перейти в сервис с дашборда {#select-service-dashboard}
 

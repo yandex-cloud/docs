@@ -1,9 +1,12 @@
 ---
+title: Триггер для {{ forms-full-name }}, который вызывает контейнер {{ serverless-containers-full-name }}
+description: Узнайте, как работает триггер для {{ forms-full-name }}, который вызывает контейнер {{ serverless-containers-name }}.
 alternate:
   - href: ru/serverless-containers/concepts/trigger/yandex-forms-trigger.md
     type: text/markdown
     title: Markdown version
 ---
+
 # Триггер для {{ forms-full-name }}, который вызывает контейнер {{ serverless-containers-name }}
 
 Триггер вызывает контейнер {{ serverless-containers-name }} при получении ответа из {{ forms-full-name }}.
@@ -19,9 +22,10 @@ alternate:
 
 ## Формат сообщения от триггера для {{ forms-full-name }} {#format}
 
-После того как триггер сработает, он отправит в контейнер следующее сообщение:
+Если шаблон преобразования не задан, триггер отправляет в контейнер следующее сообщение:
 
 {% include [yandex-forms-trigger-format](../../../_includes/triggers/yandex-forms/format.md) %}
+
 
 #### Полезные ссылки {#see-also}
 

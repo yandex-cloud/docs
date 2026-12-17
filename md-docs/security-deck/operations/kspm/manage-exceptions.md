@@ -13,7 +13,7 @@
 - Интерфейс Security Deck {#cloud-sd}
 
   1. Перейдите в сервис [Yandex Security Deck](https://center.yandex.cloud/security/).
-  1. На панели слева выберите ![file-text](../../../_assets/console-icons/file-text.svg) **Правила и исключения**.
+  1. На панели слева выберите ![alt](../../../_assets/console-icons/shield.svg) **Security Deck** → ![file-text](../../../_assets/console-icons/file-text.svg) **Правила и исключения**.
   1. В верхней части окна выберите [окружение](../../concepts/workspace.md), для которого хотите посмотреть информацию об исключениях из правил контроля.
   1. На открывшейся странице **Правила контроля безопасности** перейдите на вкладку **Исключения**.
 
@@ -36,7 +36,7 @@
 - Интерфейс Security Deck {#cloud-sd}
 
   1. Перейдите в сервис [Yandex Security Deck](https://center.yandex.cloud/security/).
-  1. На панели слева выберите ![file-text](../../../_assets/console-icons/file-text.svg) **Правила и исключения**.
+  1. На панели слева выберите ![alt](../../../_assets/console-icons/shield.svg) **Security Deck** → ![file-text](../../../_assets/console-icons/file-text.svg) **Правила и исключения**.
   1. В верхней части окна выберите [окружение](../../concepts/workspace.md), в котором вы хотите создать исключение из правил контроля.
   1. На открывшейся странице **Правила контроля безопасности** перейдите на вкладку **Исключения**.
   1. В правом верхнем углу экрана нажмите кнопку **Создать исключение** ![chevron-down](../../../_assets/console-icons/chevron-down.svg) и выберите `Контроль Kubernetes®`. На открывшейся странице:
@@ -112,7 +112,7 @@
 - Интерфейс Security Deck {#cloud-sd}
 
   1. Перейдите в сервис [Yandex Security Deck](https://center.yandex.cloud/security/).
-  1. На панели слева выберите ![file-text](../../../_assets/console-icons/file-text.svg) **Правила и исключения**.
+  1. На панели слева выберите ![alt](../../../_assets/console-icons/shield.svg) **Security Deck** → ![file-text](../../../_assets/console-icons/file-text.svg) **Правила и исключения**.
   1. В верхней части окна выберите [окружение](../../concepts/workspace.md), в котором вы хотите удалить исключение из правил контроля.
   1. На открывшейся странице **Правила контроля безопасности** перейдите на вкладку **Исключения**.
   1. В блоке **Контроль Kubernetes®** в строке с исключением, которое вы хотите удалить, нажмите значок ![ellipsis](../../../_assets/console-icons/ellipsis.svg) и выберите ![trash-bin](../../../_assets/console-icons/trash-bin.svg) **Удалить**.

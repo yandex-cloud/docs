@@ -12,6 +12,3 @@ links:
   - title: '{{ billing-name }}'
     description: Solutions for {{ billing-name }}
     href: billing/
-  - title: Legal
-    description: Solutions for legal
-    href: legal/

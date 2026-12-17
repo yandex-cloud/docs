@@ -844,6 +844,8 @@
 
  - [Открытие чарта как таблицы](operations/chart/open-as-table.md)
 
+ - [Обновление чарта](operations/chart/update-chart.md)
+
  - [Сохранение чарта как изображения](operations/chart/save-as-image.md)
 
  - [Версионирование](concepts/chart/versioning.md)
@@ -892,6 +894,8 @@
 
  - [Добавление заголовка на дашборд](operations/dashboard/add-title.md)
 
+ - [Добавление изображения на дашборд](operations/dashboard/add-image.md)
+
  - [Добавление селектора JS на дашборд](charts/editor/add-js-selector.md)
 
  - [Добавление виджета с инсайтом на дашборд](operations/dashboard/add-ai.md)
@@ -911,6 +915,8 @@
  - [Добавление параметров на дашборд](operations/dashboard/add-parameters.md)
 
  - [Автообновление дашборда](operations/dashboard/auto-update.md)
+
+ - [Обновление чартов на дашборде](operations/dashboard/update-dashboard-charts.md)
 
  - [Запрет Нейроаналитика на дашборде](operations/dashboard/dashboard-neuroanalyst-off.md)
 

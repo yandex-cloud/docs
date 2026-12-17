@@ -11,6 +11,77 @@ alternate:
 
 ## Текущая версия {#latest-release}
 
+### Версия 1.54.0 (17.12.26) {#v-1-54-0}
+
+#### {{ container-registry-name }} {#v-1-54-0-container-registry-name}
+
+Исправлена ошибка при выполнении команды `yc container registry configure-docker`, если переменная окружения `HOME` пуста или не задана.
+
+#### {{ cr-name }} {#v-1-54-0-cr-name}
+
+Добавлен параметр `--limit` в команду `yc cloudrouter v2 routing-instance list-peerings` для ограничения количества пирингов в выдаче.
+
+#### {{ iam-name }} {#v-1-54-0-iam-name}
+
+Добавлен параметр `--initiate-login-uri` для настройки адреса входа в OAuth-клиент по инициативе третьей стороны в командах:
+  
+  * `yc iam oauth-client create`;
+  * `yc iam oauth-client update`.
+
+#### {{ iot-name }} {#v-1-54-0-iot-name}
+
+Удалена группа команд `yc iot` в связи с отключением публичного API IoT Core и выведением сервиса из эксплуатации.
+
+#### {{ mkf-name }} {#v-1-54-0-mkf-name}
+
+Восстановлены команды управления техническим обслуживанием в коротком пути и в дереве `v0`:
+  
+  * `yc managed-kafka maintenance get`;
+  * `yc managed-kafka maintenance list`;
+  * `yc managed-kafka maintenance reschedule`.
+
+#### {{ mmg-name }} {#v-1-54-0-mmg-name}
+
+Восстановлены команды управления техническим обслуживанием в коротком пути и в дереве `v0`:
+  
+  * `yc managed-mongodb maintenance get`;
+  * `yc managed-mongodb maintenance list`;
+  * `yc managed-mongodb maintenance reschedule`.
+
+#### {{ org-full-name }} {#v-1-54-0-org-name}
+
+* Добавлены команды для просмотра и снятия блокировки входа после неудачных попыток ввода пароля:
+  
+  * `yc organization-manager idp user get-block`;
+  * `yc organization-manager idp user remove-block`.
+    
+* Добавлены параметры `--visible-in-my-apps`, `--display-name` и `--target-link-uri` для настройки OAuth-приложения на портале «Мои приложения» в командах:
+  
+  * `yc organization-manager idp application oauth application create`;
+  * `yc organization-manager idp application oauth application update`.
+
+#### {{ sws-name }} {#v-1-54-0-sws-name}
+
+Добавлена группа команд `yc smartwebsecurity solid-waf` для управления профилями Solid WAF:
+  
+  * `yc smartwebsecurity solid-waf solid-waf-profile get`;
+  * `yc smartwebsecurity solid-waf solid-waf-profile list`;
+  * `yc smartwebsecurity solid-waf solid-waf-profile create`;
+  * `yc smartwebsecurity solid-waf solid-waf-profile update`;
+  * `yc smartwebsecurity solid-waf solid-waf-profile delete`;
+  * `yc smartwebsecurity solid-waf solid-waf-profile list-operation`.
+
+#### Изменения в системных командах CLI {#v-1-54-0-yc}
+
+* Скрипт `install.sh` теперь сохраняет установленную версию `yc`, если загруженный файл пуст или команда `yc version` завершается с ошибкой.
+* Исправлена обработка слишком больших чисел в составных параметрах. Если значение выходит за пределы `int32` или размер в байтах превышает максимум `int64`, команда сообщает об ошибке.
+* Уточнены сообщения об ошибках записи скриптов автодополнения для Bash и Zsh и скриптов `yc auto-prompt shell-init`.
+* В справке по `--subject` для команд управления правами добавлен пример с типом `federatedUser` для указания федеративного пользователя.
+* После установки `yc` скрипт запускает `components post-update` для любой оболочки, включая fish, даже если настройка профиля отключена.
+* Если каталог логов недоступен, `yc` удаляет временный лог после завершения команды. Файлы, путь к которым показан при ошибке, сохраняются для диагностики.
+
+## Предыдущие релизы {#previous-release}
+
 ### Версия 1.53.0 (14.12.26) {#v-1-52-0}
 
 #### {{ baremetal-name }} {#v-1-53-0-baremetal-name}
@@ -54,8 +125,6 @@ alternate:
 #### {{ sf-name }} {#v-1-53-0-sf-name}
 
 * Добавлена опция `aws-v2-http-endpoint` параметра `--metadata-options` в команду `yc serverless function version create` для настройки IMDSv2 при создании версии функции.
-
-## Предыдущие релизы {#previous-release}
 
 ### Версия 1.52.0 (10.12.26) {#v-1-52-0}
 

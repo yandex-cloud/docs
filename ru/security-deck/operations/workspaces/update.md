@@ -24,21 +24,13 @@ alternate:
 - Интерфейс {{ sd-name }} {#cloud-sd}
 
   1. Перейдите в сервис [{{ sd-full-name }}]({{ link-sd-main }}).
-  1. На панели слева выберите ![sliders](../../../_assets/console-icons/sliders.svg) **{{ ui-key.yacloud_org.security-center.label_settings }}** и перейдите на вкладку **{{ ui-key.yacloud_org.security.settings.SettingsPageLayout.workspacesLabel_kZyU1 }}**.
-  1. В открывшемся списке нажмите на нужное окружение, чтобы изменить его настройки.
-
-      {% note tip %}
-
-      Чтобы быстрее найти нужное окружение, воспользуйтесь фильтром.
-
-      {% endnote %}
-
-  1. (Опционально) Перейдите на вкладку **{{ ui-key.yacloud_org.security.workspaces.WorkspaceEditPageLayout.tabGeneralParams_xc2v2 }}** и измените базовые параметры окружения:
+  1. В блоке **Окружения Security Deck** справа от имени окружения нажмите ![ellipsis](../../../_assets/console-icons/ellipsis.svg) и выберите ![alt text](../../../_assets/console-icons/wrench.svg) **{{ ui-key.yacloud_org.security.workspaces.WorkspaceOverviewPage.empty_view_action_kcXZL }}**.
+  1. Перейдите на вкладку **{{ ui-key.yacloud_org.security.workspaces.WorkspaceEditPageLayout.tabGeneralParams_xc2v2 }}** и измените базовые параметры окружения:
 
       1. В блоке **{{ ui-key.yacloud_org.security.workspaces.WorkspaceGeneralParamsForm.workspace_title_365xt }}** измените имя и описание окружения.
       1. {% include [workspace-create-step1-substep1](../../../_includes/security-deck/workspace-create-step1-substep1.md) %}
       1. Нажмите кнопку **{{ ui-key.yacloud.common.save }}**, чтобы сохранить внесенные изменения.
-  1. (Опционально) Перейдите на вкладку **{{ ui-key.yacloud_org.security.workspaces.WorkspaceEditPageLayout.tabResources_vJuSN }}**, чтобы изменить список ресурсов, контролируемых окружением:
+  1. Перейдите на вкладку **{{ ui-key.yacloud_org.security.workspaces.WorkspaceEditPageLayout.tabResources_vJuSN }}**, чтобы изменить список ресурсов, контролируемых окружением:
 
       1. Измените список ресурсов. Вы можете сделать это с текущими настройками [коннектора](../../concepts/workspace.md#connectors), изменив настройки коннектора или заменив коннектор на другой:
 
@@ -71,14 +63,14 @@ alternate:
           {% endlist %}
 
       1. Нажмите кнопку **{{ ui-key.yacloud.common.save }}**, чтобы сохранить внесенные изменения.
-  1. (Опционально) Перейдите на вкладку **{{ ui-key.yacloud_org.security.workspaces.WorkspaceEditPageLayout.tabStandards_wSeaW }}**, чтобы изменить список модулей {{ sd-name }}, которые используются в окружении, и стандартов, на соответствие которым проверяются контролируемые окружением ресурсы:
+  1. Перейдите на вкладку **{{ ui-key.yacloud_org.security.workspaces.WorkspaceEditPageLayout.tabStandards_wSeaW }}**, чтобы изменить список модулей {{ sd-name }}, которые используются в окружении, и стандартов, на соответствие которым проверяются контролируемые окружением ресурсы:
 
-      1. (Опционально) Активируйте модули {{ sd-name }}, необходимые вам в окружении.
-      1. (Опционально) Разверните модули **{{ ui-key.yacloud_org.security.workspaces.module-cspm_gozhj }}** и **{{ ui-key.yacloud_org.security.workspaces.module-kspm_n9o93 }}** (если этот модуль активирован) и выберите [отраслевые стандарты и нормативные акты](../../concepts/standard-compliance/index.md#security-rule-sets), на соответствие которым будут проверяться ресурсы окружения.
+      1. Активируйте модули {{ sd-name }}, необходимые вам в окружении.
+      1. Разверните модули **{{ ui-key.yacloud_org.security.workspaces.module-cspm_gozhj }}** и **{{ ui-key.yacloud_org.security.workspaces.module-kspm_n9o93 }}** (если этот модуль активирован) и выберите [отраслевые стандарты и нормативные акты](../../concepts/standard-compliance/index.md#security-rule-sets), на соответствие которым будут проверяться ресурсы окружения.
 
           Вы можете выбрать одновременно несколько стандартов. При этом в блоке **{{ ui-key.yacloud_org.security.workspaces.title_security-requirements_8r7hd }}** будут отображаться выбранные стандарты и нормативные акты, на соответствие которым будут проверяться ресурсы в окружении.
       1. Нажмите кнопку **{{ ui-key.yacloud.common.save }}**, чтобы сохранить внесенные изменения.
-  1. (Опционально) Перейдите на вкладку **Контроль Kubernetes®**, чтобы изменить настройки контроля безопасности использования кластеров {{ k8s }}.
+  1. Перейдите на вкладку **Контроль Kubernetes®**, чтобы изменить настройки контроля безопасности использования кластеров {{ k8s }}.
 
 {% endlist %}
 
@@ -120,14 +112,8 @@ alternate:
 - Интерфейс {{ sd-name }} {#cloud-sd}
 
   1. Перейдите в сервис [{{ sd-full-name }}]({{ link-sd-main }}).
-  1. На панели слева выберите ![sliders](../../../_assets/console-icons/sliders.svg) **{{ ui-key.yacloud_org.security-center.label_settings }}** и перейдите на вкладку **{{ ui-key.yacloud_org.security.settings.SettingsPageLayout.alertSinkLabel_gvxBa }}**.
-
-      {% note tip %}
-
-      Чтобы быстрее найти нужный приемник алертов, воспользуйтесь фильтром.
-
-      {% endnote %}
-  1. В открывшемся списке в строке с нужным коннектором нажмите значок ![ellipsis](../../../_assets/console-icons/ellipsis.svg) и выберите ![pencil](../../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud_org.actions.edit }}**.
+  1. На панели слева выберите ![alerts](../../../_assets/security-deck/alerts.svg) **{{ ui-key.yacloud_org.security-center.label_alerts }}** → ![alt](../../../_assets/console-icons/gear-branches.svg) **Приёмники**.
+  1. В строке с нужным приемником нажмите значок ![ellipsis](../../../_assets/console-icons/ellipsis.svg) и выберите ![pencil](../../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud_org.actions.edit }}**.
   1. В открывшемся окне измените настройки приемника алертов и нажмите кнопку **{{ ui-key.yacloud.common.save }}**.
 
 {% endlist %}

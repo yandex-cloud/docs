@@ -110,12 +110,12 @@ To move an {{ KF }} host to a different availability zone in a {{ mkf-name }} cl
               --request PATCH \
               --header "Authorization: Bearer $IAM_TOKEN" \
               --header "Content-Type: application/json" \
-              -url 'https://{{ api-host-mdb }}/managed-kafka/v1/clusters/<cluster_ID>' \
+              --url 'https://{{ api-host-mdb }}/managed-kafka/v1/clusters/<cluster_ID>' \
               --data '{
                         "updateMask": "configSpec.zoneId,subnetIds",
                         "subnetIds": [
                           "<subnet>"
-                        ]
+                        ],
                         "configSpec": {
                           "zoneId": [
                             "<availability_zone>"
@@ -132,7 +132,7 @@ To move an {{ KF }} host to a different availability zone in a {{ mkf-name }} cl
               * `subnetIds`: To change the list of subnets.
               * `configSpec.zoneId`: To change the availability zone.
           * `subnetIds`: Array of strings. Each string is a subnet ID. If there is only one subnet in the new availability zone, you do not need to specify `subnetIds`.
-          * `zoneId`: New availability zone for the cluster.
+          * `zoneId`: Target availability zone for the broker.
 
           You can request the cluster ID with the [list of clusters in the folder](./cluster-list.md#list-clusters).
 
@@ -186,7 +186,7 @@ To move an {{ KF }} host to a different availability zone in a {{ mkf-name }} cl
                * `subnet_ids`: To change the list of subnets.
                * `config_spec.zone_id`: To change the availability zone.
             * `subnet_ids`: Array of strings. Each string is a subnet ID. If there is only one subnet in the new availability zone, you do not need to specify `subnet_ids`.
-            * `zone_id`: New availability zone for the cluster.
+            * `zone_id`: Target availability zone for the broker.
 
             You can request the cluster ID with the [list of clusters in the folder](./cluster-list.md#list-clusters).
 
@@ -344,7 +344,7 @@ To move {{ KF }} hosts to a different availability zone in an {{ KF }} 3.5 clust
          --subnet-ids <subnet_IDs>
       ```
 
-      In `--zone-ids`, list the availability zones separated by commas. Their total number must not decrease.
+      In `--zone-ids`, list the availability zones where brokers will reside after the migration, separated by commas. The number of zones must not decrease.
 
       {% note warning %}
 
@@ -352,7 +352,9 @@ To move {{ KF }} hosts to a different availability zone in an {{ KF }} 3.5 clust
 
       {% endnote %}
 
-      In `--subnet-ids`, list the subnets for the `{{ region-id }}-a`, `{{ region-id }}-b`, and `{{ region-id }}-d` availability zones, separated by commas. You must specify subnets for these zones even if the {{ KF }} hosts are deployed in fewer zones. You need all three availability zones for {{ ZK }} hosts.
+      If the target availability zone has no cluster hosts yet and contains multiple subnets, specify `--subnet-ids`. List the ID of the selected subnet in the target zone and the IDs of the existing subnets in zones where {{ KF }} or {{ ZK }} hosts will remain after the migration, separated by commas.
+
+      If the target zone already contains cluster hosts or has only one available subnet, you can omit `--subnet-ids`.
 
    - {{ TF }} {#tf}
 
@@ -360,7 +362,7 @@ To move {{ KF }} hosts to a different availability zone in an {{ KF }} 3.5 clust
 
          For information on how to create this file, see [{#T}](cluster-create.md).
 
-      1. In the {{ mkf-name }} cluster description, change the list of availability zones under `zones`:
+      1. In the {{ mkf-name }} cluster description, change the list of broker availability zones under `zones`:
 
          ```hcl
          resource "yandex_mdb_kafka_cluster" "<cluster_name>" {
@@ -386,7 +388,7 @@ To move {{ KF }} hosts to a different availability zone in an {{ KF }} 3.5 clust
          * You are migrating {{ KF }} hosts to an availability zone where {{ ZK }} hosts were not previously placed.
          * The target availability zone has more than one subnet.
 
-         If the cluster hosts are placed in the `{{ region-id }}-a` and `{{ region-id }}-b` availability zones, and you change the availability zones to `{{ region-id }}-a`, `{{ region-id }}-b`, and `{{ region-id }}-d`, specify a subnet only if the `{{ region-id }}-d` zone has multiple subnets. Otherwise, you do not need to specify it.
+         For example, suppose the brokers are in `{{ region-id }}-a`, `{{ region-id }}-f`, and `{{ region-id }}-d`. To migrate the brokers from `{{ region-id }}-d` to `{{ region-id }}-e`, set `zones` to `{{ region-id }}-a`, `{{ region-id }}-f`, and `{{ region-id }}-e`. If the target zone has no cluster hosts yet and contains multiple subnets, include the selected subnet in `subnet_ids`.
 
          ```hcl
          resource "yandex_mdb_kafka_cluster" "<cluster_name>" {
@@ -419,7 +421,7 @@ To move {{ KF }} hosts to a different availability zone in an {{ KF }} 3.5 clust
               --request PATCH \
               --header "Authorization: Bearer $IAM_TOKEN" \
               --header "Content-Type: application/json" \
-              -url 'https://{{ api-host-mdb }}/managed-kafka/v1/clusters/<cluster_ID>' \
+              --url 'https://{{ api-host-mdb }}/managed-kafka/v1/clusters/<cluster_ID>' \
               --data '{
                         "updateMask": "configSpec.zoneId,subnetIds",
                         "subnetIds": [
@@ -439,14 +441,14 @@ To move {{ KF }} hosts to a different availability zone in an {{ KF }} 3.5 clust
 
             Specify the relevant parameters:
             * `subnetIds`: To change the list of subnets.
-            * `configSpec.zoneId`: To change the list of availability zones.
+            * `configSpec.zoneId`: To change the list of broker availability zones.
           * `subnetIds`: Array of strings. Each string is a subnet ID. Change the list of subnets if these two conditions are met:
 
             * You are migrating {{ KF }} hosts to an availability zone where {{ ZK }} hosts were not previously placed.
             * The target availability zone has more than one subnet.
 
-            If the cluster hosts are placed in the `{{ region-id }}-a`, `{{ region-id }}-b`, and `{{ region-id }}-c` availability zones, and you change the availability zones to `{{ region-id }}-a`, `{{ region-id }}-b`, and `{{ region-id }}-d`, specify a subnet only if the `{{ region-id }}-d` zone has multiple subnets. Otherwise, you do not need to specify it.
-          * `zoneId`: New availability zones for the cluster. Their total number must not decrease.
+            If the brokers are in `{{ region-id }}-a`, `{{ region-id }}-f`, and `{{ region-id }}-d` and you change their zones to `{{ region-id }}-a`, `{{ region-id }}-f`, and `{{ region-id }}-e`, specify a subnet only if `{{ region-id }}-e` contains multiple subnets.
+          * `zoneId`: Final list of broker availability zones. The number of zones must not decrease.
 
           You can request the cluster ID with the [list of clusters in the folder](./cluster-list.md#list-clusters).
 
@@ -492,14 +494,14 @@ To move {{ KF }} hosts to a different availability zone in an {{ KF }} 3.5 clust
 
               Specify the relevant parameters:
               * `subnet_ids`: To change the list of subnets.
-              * `config_spec.zone_id`: To change the list of availability zones.
+              * `config_spec.zone_id`: To change the list of broker availability zones.
            * `subnet_ids`: Array of strings. Each string is a subnet ID. Change the list of subnets if these two conditions are met:
 
              * You are migrating {{ KF }} hosts to an availability zone where {{ ZK }} hosts were not previously placed.
              * The target availability zone has more than one subnet.
 
-             If the cluster hosts are placed in the `{{ region-id }}-a`, `{{ region-id }}-b`, and `{{ region-id }}-c` availability zones, and you change the availability zones to `{{ region-id }}-a`, `{{ region-id }}-b`, and `{{ region-id }}-d`, specify a subnet only if the `{{ region-id }}-d` zone has multiple subnets. Otherwise, you do not need to specify it.
-           * `zone_id`: New availability zones for the cluster. Their total number must not decrease.
+             If the brokers are in `{{ region-id }}-a`, `{{ region-id }}-f`, and `{{ region-id }}-d` and you change their zones to `{{ region-id }}-a`, `{{ region-id }}-f`, and `{{ region-id }}-e`, specify a subnet only if `{{ region-id }}-e` contains multiple subnets.
+           * `zone_id`: Final list of broker availability zones. The number of zones must not decrease.
 
            You can request the cluster ID with the [list of clusters in the folder](./cluster-list.md#list-clusters).
 
@@ -577,7 +579,7 @@ To move {{ KF }} hosts to a different availability zone in an {{ KF }} cluster v
               --request PATCH \
               --header "Authorization: Bearer $IAM_TOKEN" \
               --header "Content-Type: application/json" \
-              -url 'https://{{ api-host-mdb }}/managed-kafka/v1/clusters/<cluster_ID>' \
+              --url 'https://{{ api-host-mdb }}/managed-kafka/v1/clusters/<cluster_ID>' \
               --data '{
                         "updateMask": "configSpec.zoneId,subnetIds",
                         "subnetIds": [
@@ -597,8 +599,8 @@ To move {{ KF }} hosts to a different availability zone in an {{ KF }} cluster v
 
              In this case, specify `subnetIds` and `configSpec.zoneId`.
 
-          * `subnetIds`: Array of strings. Each string is a subnet ID. Specify only the subnet in the target availability zone.
-          * `zoneId`: New availability zones for the cluster. Specify only the target availability zone.
+          * `subnetIds`: An array containing the ID of one subnet in the target availability zone.
+          * `zoneId`: List of broker availability zones. Specify only the target zone.
 
           You can request the cluster ID with the [list of clusters in the folder](./cluster-list.md#list-clusters).
 
@@ -642,10 +644,10 @@ To move {{ KF }} hosts to a different availability zone in an {{ KF }} cluster v
 
            * `update_mask`: List of settings to update as an array of strings (`paths[]`).
 
-              In this case, the array consists of the `subnetIds` and `configSpec.zoneId` strings.
+              In this case, include `subnet_ids` and `config_spec.zone_id` in the array.
 
-           * `subnetIds`: Array of strings. Each string is a subnet ID. Specify only the subnet in the target availability zone.
-           * `zoneId`: New availability zones for the cluster. Specify only the target availability zone.
+           * `subnet_ids`: An array containing the ID of one subnet in the target availability zone.
+           * `zone_id`: List of broker availability zones. Specify only the target zone.
 
            You can request the cluster ID with the [list of clusters in the folder](./cluster-list.md#list-clusters).
 
@@ -668,9 +670,9 @@ The examples below provide insight into situations where you need to specify a s
 Let’s assume your cluster comprises the following hosts:
 
 * {{ KF }} host 1 in the `{{ region-id }}-a` availability zone
-* {{ KF }} host 2 in the `{{ region-id }}-c` availability zone
+* {{ KF }} host 2 in the `{{ region-id }}-f` availability zone
 * {{ ZK }} host 1 in the `{{ region-id }}-a` availability zone
-* {{ ZK }} host 2 in the `{{ region-id }}-b` availability zone
+* {{ ZK }} host 2 in the `{{ region-id }}-f` availability zone
 * {{ ZK }} host 3 in the `{{ region-id }}-d` availability zone
 
 You need to migrate {{ KF }} hosts to the `{{ region-id }}-a` and `{{ region-id }}-d` availability zones.
@@ -682,30 +684,30 @@ You need to migrate {{ KF }} hosts to the `{{ region-id }}-a` and `{{ region-id 
 Let’s assume your cluster comprises the following hosts:
 
 * {{ KF }} host 1 in the `{{ region-id }}-a` availability zone
-* {{ KF }} host 2 in the `{{ region-id }}-b` availability zone
-* {{ KF }} host 3 in the `{{ region-id }}-c` availability zone
+* {{ KF }} host 2 in the `{{ region-id }}-f` availability zone
+* {{ KF }} host 3 in the `{{ region-id }}-d` availability zone
 * {{ ZK }} host 1 in the `{{ region-id }}-a` availability zone
-* {{ ZK }} host 2 in the `{{ region-id }}-b` availability zone
-* {{ ZK }} host 3 in the `{{ region-id }}-c` availability zone
+* {{ ZK }} host 2 in the `{{ region-id }}-f` availability zone
+* {{ ZK }} host 3 in the `{{ region-id }}-d` availability zone
 
-You need to migrate {{ KF }} hosts to the `{{ region-id }}-a`, `{{ region-id }}-b`, and `{{ region-id }}-d` availability zones.
+You need to migrate {{ KF }} hosts to the `{{ region-id }}-a`, `{{ region-id }}-f`, and `{{ region-id }}-e` availability zones.
 
-No hosts initially reside in the `{{ region-id }}-d` zone. But there is only one subnet in it, so you need not specify a subnet when performing the migration.
+No hosts initially reside in the `{{ region-id }}-e` zone. But there is only one subnet in it, so you need not specify a subnet when performing the migration.
 
 #### The target availability zone contains no hosts and has multiple subnets {#several-subnets}
 
 Let’s assume your cluster comprises the following hosts:
 
 * {{ KF }} host 1 in the `{{ region-id }}-a` availability zone
-* {{ KF }} host 2 in the `{{ region-id }}-b` availability zone
-* {{ KF }} host 3 in the `{{ region-id }}-c` availability zone
+* {{ KF }} host 2 in the `{{ region-id }}-f` availability zone
+* {{ KF }} host 3 in the `{{ region-id }}-d` availability zone
 * {{ ZK }} host 1 in the `{{ region-id }}-a` availability zone
-* {{ ZK }} host 2 in the `{{ region-id }}-b` availability zone
-* {{ ZK }} host 3 in the `{{ region-id }}-c` availability zone
+* {{ ZK }} host 2 in the `{{ region-id }}-f` availability zone
+* {{ ZK }} host 3 in the `{{ region-id }}-d` availability zone
 
-You need to migrate {{ KF }} hosts to the `{{ region-id }}-a`, `{{ region-id }}-b`, and `{{ region-id }}-d` availability zones.
+You need to migrate {{ KF }} hosts to the `{{ region-id }}-a`, `{{ region-id }}-f`, and `{{ region-id }}-e` availability zones.
 
-No hosts initially reside in the `{{ region-id }}-d` zone. However, there are multiple subnets, so you need to specify a subnet to perform the migration.
+No hosts initially reside in the `{{ region-id }}-e` zone. However, there are multiple subnets, so you need to specify a subnet to perform the migration.
 
 {% include [migration-in-data-transfer](../../_includes/data-transfer/migration-in-data-transfer.md) %}
 

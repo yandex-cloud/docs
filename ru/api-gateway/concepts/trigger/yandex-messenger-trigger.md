@@ -1,9 +1,12 @@
 ---
+title: Триггер для Телемоста, который отправляет сообщения в WebSocket-соединения {{ api-gw-full-name }}
+description: Узнайте, как работает триггер для Телемоста, который отправляет сообщения в WebSocket-соединения {{ api-gw-name }}.
 alternate:
   - href: ru/api-gateway/concepts/trigger/yandex-messenger-trigger.md
     type: text/markdown
     title: Markdown version
 ---
+
 # Триггер для Телемоста, который отправляет сообщения в WebSocket-соединения
 
 [Триггер](../trigger/) для Телемоста отправляет сообщения в [WebSocket-соединения](../extensions/websocket.md), когда бот мессенджера получает новое обновление: сообщение, реакцию, вход пользователя в чат и другие события.
@@ -19,9 +22,10 @@ alternate:
 
 ## Формат сообщения от триггера для Телемоста {#format}
 
-После того как триггер сработает, он отправит в WebSocket-соединения объект в [формате Телемоста](https://yandex.ru/dev/messenger/doc/ru/api-requests/update-polling#responses).
+Если шаблон преобразования не задан, триггер отправляет в WebSocket-соединения объект в [формате Телемоста](https://yandex.ru/dev/messenger/doc/ru/api-requests/update-polling#responses).
 
-## См. также {#see-also}
+
+#### Полезные ссылки {#see-also}
 
 * [{#T}](../../../serverless-containers/concepts/trigger/yandex-messenger-trigger.md)
 * [{#T}](../../../functions/concepts/trigger/yandex-messenger-trigger.md)

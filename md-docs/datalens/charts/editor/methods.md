@@ -19,6 +19,7 @@
 * [Editor.resolveInterval(arg)](#resolve-interval)
 * [Editor.resolveOperation(args)](#resolve-oper)
 * [Editor.resolveRelative(arg)](#resolve-relative)
+* [Editor.runActivity(args)](#runactivity)
 * [Editor.setChartsInsights(args)](#set-insights)
 * [Editor.setRawData(data)](#set-raw-data)
 * [Editor.updateActionParams()](#update-action-params)
@@ -1583,6 +1584,44 @@ const params = Editor.getParams();
 //   incorrect: ['_relative_d1']
 // }
 ```
+
+
+## Editor.runActivity(args) {#runactivity}
+
+Запускает выполнение кода, описанного на вкладке [Activities](tabs.md#activities) текущего чарта.
+
+#### Поддерживаемые виды чартов {#runactivity-charts}
+
+Только [Advanced-чарт](widgets/advanced.md).
+
+#### Аргументы {#runactivity-args}
+
+`args` — объект с необязательным полем `params`:
+
+```json
+{
+  "params": {
+    "action": "save",
+    "id": "42"
+  }
+}
+```
+
+`params` — JSON-объект с данными для вызова Activities. Передается в функции `sources({params})` и `handleResponse({data, params})` на вкладке Activities. Автоматически с параметрами чарта не объединяется и их значения не изменяет.
+
+#### Возвращаемый результат {#runactivity-result}
+
+Нет.
+
+Activities выполняются асинхронно. Действия в интерфейсе определяются результатом функции `handleResponse` на вкладке Activities.
+
+#### Ограничения {#runactivity-restrictions}
+
+* Метод доступен только в клиентской песочнице Advanced-чарта, внутри функций, обернутых в `Editor.wrapFn`.
+* Метод недоступен при выполнении серверного кода вкладок, в том числе при вызове на верхнем уровне вкладки Prepare.
+* Для таблиц, графиков Gravity UI Charts и селекторов этот метод недоступен. В них Activities запускаются через конфигурацию событий.
+* Пока выполняется предыдущий вызов Activities этого чарта, повторные запуски игнорируются.
+
 
 ## Editor.setChartsInsights(args) {#set-insights}
 

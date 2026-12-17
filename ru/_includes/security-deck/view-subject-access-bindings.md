@@ -5,7 +5,8 @@
 
   1. [Войдите в аккаунт]({{ link-passport-login }}) пользователя организации с [ролью](../../organization/security/index.md#organization-manager-viewer) `organization-manager.viewer` или выше на эту организацию.
   1. Перейдите в сервис [{{ sd-full-name }}]({{ link-sd-main }}).
-  1. На панели слева выберите ![person-gear](../../_assets/console-icons/person-gear.svg) **{{ ui-key.yacloud_org.ui.label_access-analyzer_4bfVo }}** и в верхней части экрана выберите нужное [окружение](../../security-deck/concepts/workspace.md).
+  1. На панели слева выберите ![alt](../../_assets/console-icons/shield.svg) **{{ ui-key.yacloud_org.security-center.overview.title_security-deck }}** →  ![person-gear](../../_assets/console-icons/person-gear.svg) **{{ ui-key.yacloud_org.ui.label_access-analyzer_4bfVo }}**
+  1. В верхней части экрана выберите нужное [окружение](../../security-deck/concepts/workspace.md).
   1. Перейдите на вкладку **{{ ui-key.yacloud_org.security.access-analyzer.AccessAnalyzerPageLayout.diagnostics_w1waz }}**.
   1. Нажмите кнопку ![person-plus](../../_assets/console-icons/person-plus.svg) **{{ ui-key.yacloud_org.page.acl-diagnostics.action_select-subject }}** и в открывшемся окне:
   

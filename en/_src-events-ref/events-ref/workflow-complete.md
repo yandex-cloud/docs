@@ -514,6 +514,29 @@ A temporary download URL, will be valid for a short period of time after acquisi
 || **Field** | **Description** ||
 || `id` | _string (CI/CD entities don't have public IDs at this stage; they will be added later)_ ||
 || `slug` | _string (Run counter serves as a slug)_ ||
+|| `event_type` | _string (EventType)_
+Describes how a CI/CD run was initiated. Values are trigger categories and do not
+identify a concrete EventBus event.
+
+ - push: Triggered by a repository ref update.
+ - pr_update: Triggered by a pull request event.
+ - manual: Started explicitly by a user or API client.
+ - restart: Restarts a workflow from an existing run.
+ - schedule: Started by a configured schedule.
+ - repository_event: Started after a supported repository EventBus event matched the CI configuration.
+The concrete EventBus type, for example, `issue_comment.create`, is not represented
+by this enum.
+
+Enum: `"push"` `"pr_update"` `"manual"` `"restart"` `"schedule"` `"repository_event"` ||
+|| [pull](#run-pull) | _object (PullRequestEmbedded)_ ||
+|#
+
+### run.pull {#run-pull}
+
+#|
+|| **Field** | **Description** ||
+|| `id` | _string_ ||
+|| `slug` | _string_ ||
 |#
 
 {% cut "Request samples" %}
@@ -1097,6 +1120,35 @@ A temporary download URL, will be valid for a short period of time after acquisi
           "slug": {
             "type": "string",
             "title": "Run counter serves as a slug"
+          },
+          "event_type": {
+            "$ref": "#/components/schemas/EventType"
+          },
+          "pull": {
+            "$ref": "#/components/schemas/PullRequestEmbedded"
+          }
+        }
+      },
+      "EventType": {
+        "type": "string",
+        "enum": [
+          "push",
+          "pr_update",
+          "manual",
+          "restart",
+          "schedule",
+          "repository_event"
+        ],
+        "description": "Describes how a CI/CD run was initiated. Values are trigger categories and do not\nidentify a concrete EventBus event.\n\n - push: Triggered by a repository ref update.\n - pr_update: Triggered by a pull request event.\n - manual: Started explicitly by a user or API client.\n - restart: Restarts a workflow from an existing run.\n - schedule: Started by a configured schedule.\n - repository_event: Started after a supported repository EventBus event matched the CI configuration.\nThe concrete EventBus type, for example, `issue_comment.create`, is not represented\nby this enum."
+      },
+      "PullRequestEmbedded": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
           }
         }
       }

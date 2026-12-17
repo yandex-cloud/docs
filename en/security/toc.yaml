@@ -476,8 +476,6 @@ items:
         href: operations/search-secrets.md
   - name: User support policy during vulnerability scanning
     href: compliance/pentest.md
-  - name: Security bulletins
-    href: security-bulletins/index.md
   - name: Public IP address ranges
     href: ip-list.md
 path: en/security/toc.yaml

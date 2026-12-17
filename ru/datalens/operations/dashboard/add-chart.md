@@ -19,7 +19,7 @@ alternate:
 1. В верхней части страницы нажмите кнопку **Редактировать**.
 1. На панели в нижней части страницы зажмите ![image](../../../_assets/console-icons/chart-column.svg) **Чарт** и перетащите его в нужную область.
 
-   ![image](../../../_assets/datalens/operations/widget-select.png =500x118)
+   ![image](../../../_assets/datalens/operations/widget-select-chart.png =535x47)
 
 1. Укажите настройки виджета. Обратите внимание на следующие поля:
 

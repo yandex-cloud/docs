@@ -77,6 +77,7 @@
 
     ```bash
     yc serverless trigger v2 create yandex-messenger <имя_триггера> \
+      --description <описание_триггера> \
       --oauth-token <токен_бота> \
       --force \
       --action '{
@@ -96,6 +97,7 @@
 
     Где:
 
+    * `--description` — описание триггера. Необязательный параметр.
     * `--bot-token` — OAuth-токен бота, полученный при создании бота.
     * `--force` — принудительно перезаписать вебхук. Необязательный параметр. Укажите его, если для бота задан вебхук с другим URL, иначе при создании триггера возникнет ошибка.
 
@@ -122,6 +124,7 @@
     folder_id: b1gc1t4cb638********
     created_at: "2026-12-10T15:03:47.853798347Z"
     name: ya-test
+    description: Сообщения бота Телемоста
     source:
       yandex_messenger:
         bot_id: 6c22****-b6**-95**-67**-c329********
@@ -149,7 +152,8 @@
 
 Проверьте, что триггер работает корректно. Для этого посмотрите [логи API-шлюза](../api-gw-logs.md), в них отображается информация об обращениях к нему.
 
-## Полезные ссылки {#see-also}
+
+#### Полезные ссылки {#see-also}
 
 * [Создать триггер для Телемоста, который вызывает функцию Cloud Functions](../../../functions/operations/trigger/yandex-messenger-trigger-create.md)
 * [Создать триггер для Телемоста, который вызывает контейнер Serverless Containers](../../../serverless-containers/operations/yandex-messenger-trigger-create.md)

@@ -24,6 +24,8 @@ items:
             href: operations/workspaces/manage-access.md
           - name: Деактивировать и активировать окружение
             href: operations/workspaces/deactivate-activate.md
+          - name: Управлять коннекторами окружения
+            href: operations/workspaces/work-with-connectors.md
           - name: Удалить окружение
             href: operations/workspaces/delete.md
       - name: Алерты

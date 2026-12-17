@@ -16,10 +16,10 @@ alternate:
 - Интерфейс {{ sd-name }} {#cloud-sd}
 
   1. Перейдите в сервис [{{ sd-full-name }}]({{ link-sd-main }}).
-  1. На панели слева выберите ![alerts](../../../_assets/security-deck/alerts.svg) **{{ ui-key.yacloud_org.security-center.label_alerts }}**.
+  1. На панели слева выберите ![alerts](../../../_assets/security-deck/alerts.svg) **{{ ui-key.yacloud_org.security-center.label_alerts }}** → ![alt](../../../_assets/console-icons/list-check.svg) **Очередь алертов**.
   1. В верхней части окна выберите [окружение](../../concepts/workspace.md).
   1. Отметьте ![image](../../../_assets/console-icons/check.svg) алерты, которые необходимо скачать. Чтобы выбрать весь список алертов, поставьте метку в левом верхнем углу списка.
-  1. Нажмите кнопку ![image](../../../_assets/console-icons/arrow-down-to-square.svg) **Экспортировать**.
+  1. На панели снизу нажмите значок ![alt](../../../_assets/console-icons/ellipsis.svg) и выберите **Экспортировать**.
   1. В открывшемся окне:
 
      1. Выберите состав файла:

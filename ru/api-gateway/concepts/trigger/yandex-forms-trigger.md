@@ -1,9 +1,12 @@
 ---
+title: Триггер для {{ forms-full-name }}, который отправляет сообщения в WebSocket-соединения {{ api-gw-full-name }}
+description: Узнайте, как работает триггер для {{ forms-full-name }}, который отправляет сообщения в WebSocket-соединения {{ api-gw-name }}.
 alternate:
   - href: ru/api-gateway/concepts/trigger/yandex-forms-trigger.md
     type: text/markdown
     title: Markdown version
 ---
+
 # Триггер для {{ forms-full-name }}, который отправляет сообщения в WebSocket-соединения
 
 Триггер отправляет сообщение в WebSocket-соединения {{ api-gw-full-name }} при получении ответа из {{ forms-full-name }}.
@@ -19,9 +22,10 @@ alternate:
 
 ## Формат сообщения от триггера для {{ forms-full-name }} {#format}
 
-После того как триггер сработает, он отправит в WebSocket-соединения следующее сообщение:
+Если шаблон преобразования не задан, триггер отправляет в WebSocket-соединения следующее сообщение:
 
 {% include [yandex-forms-trigger-format](../../../_includes/triggers/yandex-forms/format.md) %}
+
 
 #### Полезные ссылки {#see-also}
 

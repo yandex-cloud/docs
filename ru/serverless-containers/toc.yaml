@@ -143,6 +143,8 @@ items:
             href: operations/yandex-forms-trigger-create.md
           - name: Создать триггер для Telegram
             href: operations/telegram-trigger-create.md
+          - name: Создать триггер для мессенджера MAX
+            href: operations/max-trigger-create.md
       - name: Управление триггером
         items:
           - name: Изменить триггер
@@ -197,6 +199,8 @@ items:
             href: concepts/trigger/yandex-forms-trigger.md
           - name: Триггер для Telegram
             href: concepts/trigger/telegram-trigger.md
+          - name: Триггер для мессенджера MAX
+            href: concepts/trigger/max-trigger.md
       - name: Dead Letter Queue
         href: concepts/dlq.md
       - name: Логи контейнера

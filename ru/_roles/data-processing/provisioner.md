@@ -52,8 +52,7 @@
 * просматривать информацию о назначенных правах доступа к ресурсам сервиса {{ cloud-logging-name }};
 * просматривать информацию о выгрузках логов;
 * просматривать в консоли управления информацию об объеме потребления ресурсов и [квот](../../compute/concepts/limits.md#compute-quotas) {{ compute-name }}, о [лимитах дисков](../../compute/concepts/limits.md#compute-limits-disks);
-* просматривать информацию о квотах сервисов [{{ dns-name }}](../../dns/concepts/limits.md#cloud-dns-quotas), 
-[{{ vpc-name }}](../../vpc/concepts/limits.md#vpc-quotas) и [{{ monium-name }}](../../monium/concepts/limits.md#default-quotas);
+* просматривать информацию о квотах сервисов [{{ dns-name }}](../../dns/concepts/limits.md#cloud-dns-quotas), [{{ vpc-name }}](../../vpc/concepts/limits.md#vpc-quotas) и [{{ monium-name }}](../../monium/concepts/limits.md#default-quotas);
 * просматривать списки операций с ресурсами сервиса {{ compute-name }} и информацию об операциях, а также отменять выполнение этих операций;
 * просматривать информацию об операциях с ресурсами сервиса {{ vpc-name }};
 * просматривать список [зон доступности](../../overview/concepts/geo-scope.md), информацию о них и о назначенных правах доступа к ним;

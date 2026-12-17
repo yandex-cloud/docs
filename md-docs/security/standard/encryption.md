@@ -213,7 +213,7 @@ Yandex Cloud предоставляет функции шифрования в �
 
 Например, использование gRPC-интерфейсов Yandex Cloud гарантирует работу по TLS 1.2 и выше, так как протокол HTTP/2, на основе которого работает gRPC, устанавливает TLS 1.2 в качестве минимальной поддерживаемой версии протокола TLS.
 
-Поддержка устаревших протоколов TLS в сервисах Yandex Cloud [будет постепенно прекращена](../security-bulletins/index.md).
+Поддержка устаревших протоколов TLS в сервисах Yandex Cloud [будет постепенно прекращена](https://yandex.cloud/ru/security/security-bulletins#discontinue-support-for-deprecated-tls).
 
 {% endnote %}
 

@@ -36,7 +36,7 @@ alternate:
 - Консоль управления {#console}
 
   1. Если вы еще не зарегистрированы в {{ yandex-cloud }}, перейдите в [консоль управления]({{ link-console-main }}) и следуйте инструкциям.
-  1. В [сервисе {{ billing-name }}]({{ link-console-billing }}) убедитесь, что у вас подключен [платежный аккаунт](../../billing/concepts/billing-account.md), и он находится в [статусе](../../billing/concepts/billing-account-statuses.md) `ACTIVE` или `TRIAL_ACTIVE`. Если платежного аккаунта нет, [создайте его](../../billing/quickstart/index.md#create_billing_account).
+  1. В [сервисе {{ billing-name }}]({{ link-console-billing }}) убедитесь, что у вас подключен [платежный аккаунт](../../billing/concepts/billing-account.md), и он находится в [статусе](../../billing/concepts/billing-account-statuses.md) `ACTIVE` или `TRIAL_ACTIVE`. Если платежного аккаунта нет, [создайте его](../../billing/quickstart/index.md).
   1. Для размещения ресурсов {{ yandex-siem-full-name }} и другой инфраструктуры [создайте отдельный каталог](../../resource-manager/operations/folder/create.md). В заявке на подключение можно указать только один каталог.
   1. Убедитесь, что у вас есть необходимые [права](../security/index.md) `editor` или `admin` в целевом каталоге, где будет развернута инфраструктура для {{ yandex-siem-full-name }}.
 

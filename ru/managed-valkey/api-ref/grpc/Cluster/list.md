@@ -375,7 +375,8 @@ The maximum string length in characters is 1000. ||
             "list_max_listpack_size": "google.protobuf.Int64Value",
             "set_max_listpack_entries": "google.protobuf.Int64Value",
             "set_max_listpack_value": "google.protobuf.Int64Value",
-            "zset_max_listpack_value": "google.protobuf.Int64Value"
+            "zset_max_listpack_value": "google.protobuf.Int64Value",
+            "prefer_forkless": "google.protobuf.BoolValue"
           },
           "user_config": {
             "maxmemory_policy": "MaxmemoryPolicy",
@@ -417,7 +418,8 @@ The maximum string length in characters is 1000. ||
             "list_max_listpack_size": "google.protobuf.Int64Value",
             "set_max_listpack_entries": "google.protobuf.Int64Value",
             "set_max_listpack_value": "google.protobuf.Int64Value",
-            "zset_max_listpack_value": "google.protobuf.Int64Value"
+            "zset_max_listpack_value": "google.protobuf.Int64Value",
+            "prefer_forkless": "google.protobuf.BoolValue"
           },
           "default_config": {
             "maxmemory_policy": "MaxmemoryPolicy",
@@ -459,7 +461,8 @@ The maximum string length in characters is 1000. ||
             "list_max_listpack_size": "google.protobuf.Int64Value",
             "set_max_listpack_entries": "google.protobuf.Int64Value",
             "set_max_listpack_value": "google.protobuf.Int64Value",
-            "zset_max_listpack_value": "google.protobuf.Int64Value"
+            "zset_max_listpack_value": "google.protobuf.Int64Value",
+            "prefer_forkless": "google.protobuf.BoolValue"
           }
         },
         "disk_size_autoscaling": {
@@ -1381,6 +1384,10 @@ Acceptable values are 0 to 2048, inclusive. ||
 Controls max value size in zset before conversion from memory-efficient listpack to CPU-efficient hash table and skiplist.
 
 Acceptable values are 0 to 2048, inclusive. ||
+|| prefer_forkless | **[google.protobuf.BoolValue](https://developers.google.com/protocol-buffers/docs/reference/csharp/class/google/protobuf/well-known-types/bool-value)**
+
+Prefer forkless RDB saves and full replication syncs when eligible (Valkey 9.2+).
+Disabled by default. Enabling reserves four additional bytes per key. Changing this setting requires a restart. ||
 |#
 
 ## ClientOutputBufferLimit {#yandex.cloud.mdb.redis.v1.config.RedisConfig.ClientOutputBufferLimit}

@@ -25,7 +25,7 @@ alternate:
 
 - Интерфейс {{ cloud-center }} {#cloud-center}
 
-  1. Перейдите в сервис [{{ sd-name }}]({{ link-sd-main }}).
+  1. Войдте в [{{ cloud-center }}]({{ cloud-center-link }}) и перейдите на вкладку [{{ security-name }}]({{ link-sd-main }}).
   1. На панели слева выберите **{{ yandex-siem-full-name }}**.
   1. Перейдите в раздел **{{ ui-key.yacloud_org.security.siem.SiemPageLayout.exceptions }}**.
 
@@ -41,7 +41,7 @@ alternate:
 
 - Интерфейс {{ cloud-center }} {#cloud-center}
 
-  1. Перейдите в сервис [{{ sd-name }}]({{ link-sd-main }}).
+  1. Войдте в [{{ cloud-center }}]({{ cloud-center-link }}) и перейдите на вкладку [{{ security-name }}]({{ link-sd-main }}).
   1. На панели слева выберите **{{ yandex-siem-full-name }}**.
   1. Перейдите в раздел **{{ ui-key.yacloud_org.security.siem.SiemPageLayout.exceptions }}**.
   1. Выберите исключение.
@@ -59,7 +59,7 @@ alternate:
 
 - Интерфейс {{ cloud-center }} {#cloud-center}
 
-  1. Перейдите в сервис [{{ sd-name }}]({{ link-sd-main }}).
+  1. Войдте в [{{ cloud-center }}]({{ cloud-center-link }}) и перейдите на вкладку [{{ security-name }}]({{ link-sd-main }}).
   1. На панели слева выберите **{{ yandex-siem-full-name }}**.
   1. Перейдите в раздел **{{ ui-key.yacloud_org.security.siem.SiemPageLayout.exceptions }}**.
   1. Используйте фильтры над списком:
@@ -78,7 +78,7 @@ alternate:
 
 - Интерфейс {{ cloud-center }} {#cloud-center}
 
-  1. Перейдите в сервис [{{ sd-name }}]({{ link-sd-main }}).
+  1. Войдте в [{{ cloud-center }}]({{ cloud-center-link }}) и перейдите на вкладку [{{ security-name }}]({{ link-sd-main }}).
   1. На панели слева выберите **{{ yandex-siem-full-name }}**.
   1. Перейдите в раздел **{{ ui-key.yacloud_org.security.siem.SiemPageLayout.exceptions }}**.
   1. В строке нужного исключения нажмите значок ![image](../../../_assets/console-icons/ellipsis.svg) и выберите **{{ ui-key.yacloud_org.security.siem.action_mark-for-deployment_sUf3V }}**.
@@ -95,7 +95,7 @@ alternate:
 
 - Интерфейс {{ cloud-center }} {#cloud-center}
 
-  1. Перейдите в сервис [{{ sd-name }}]({{ link-sd-main }}).
+  1. Войдте в [{{ cloud-center }}]({{ cloud-center-link }}) и перейдите на вкладку [{{ security-name }}]({{ link-sd-main }}).
   1. На панели слева выберите **{{ yandex-siem-full-name }}**.
   1. Перейдите в раздел **{{ ui-key.yacloud_org.security.siem.SiemPageLayout.exceptions }}**.
   1. В строке нужного исключения нажмите значок ![image](../../../_assets/console-icons/ellipsis.svg) и выберите **{{ ui-key.yacloud_org.security.siem.action_not-deploy_sPzwj }}**.

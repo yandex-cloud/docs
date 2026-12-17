@@ -133,7 +133,7 @@ Publication date: 08/04/24.
     * Renumbered item **3.21 Access permissions, secrets and environment variable management, and connection to the DBMS are configured for functions** (formerly `3.19`), clarified the recommendation on storing secrets and sensitive data in {{ lockbox-full-name }} and accessing DB cluster hosts from a function.
     * In **3.28 ACL configured by IP addresses for {{ container-registry-full-name }}**, added commands for checks via the CLI in PowerShell.
     * Renumbered item **3.34 {{ managed-k8s-full-name }} security recommendations are used** (formerly `3.31`) and updated the link to the recommendations in **{{ k8s }} security requirements**.
-    * Renumbered item **3.38 Established security update process** (formerly `3.35`) and added a link to [security bulletins](../../../security/security-bulletins/index.md).
+    * Renumbered item **3.38 Established security update process** (formerly `3.35`) and added a link to [security bulletins]({{ cloud-link-site }}/security/security-bulletins).
     * In **Encryption at rest**, added the check of encrypted VM disks via the CLI and the guide for replacing unencrypted disks with encrypted ones, added a link to the [key rotation](../../../kms/operations/key.md#rotate) concept in the corporate information security policy.
     * In **4.3 {{ alb-full-name }} uses HTTPS**:
         * Fixed the link to [Listener setup description](../../../application-load-balancer/concepts/application-load-balancer.md#listener) in the {{ alb-full-name }} tutorials.

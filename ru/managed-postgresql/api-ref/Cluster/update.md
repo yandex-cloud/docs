@@ -241,15 +241,19 @@ apiPlayground:
             description: |-
               **enum** (SynchronousCommit)
               Sets the current transaction's synchronization level.
-              - `SYNCHRONOUS_COMMIT_ON`: Success is reported to the client if the data is in WAL (Write-Ahead Log), and WAL is written to the storage of both the master and its synchronous standby server. Default value.
-              - `SYNCHRONOUS_COMMIT_OFF`: Success is reported to the client even if the data is not in WAL.
-              There is no synchronous write operation, data may be loss in case of storage subsystem failure.
+              - `SYNCHRONOUS_COMMIT_ON`: Waits for WAL to be flushed to durable storage locally.
+              If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+              to flush WAL to durable storage. Default value.
+              - `SYNCHRONOUS_COMMIT_OFF`: Reports success without waiting for WAL to be flushed to durable storage.
+              Recent acknowledged transactions may be lost if PostgreSQL or the operating system crashes.
               - `SYNCHRONOUS_COMMIT_LOCAL`: Success is reported to the client if the data is in WAL, and WAL is written to the storage of the master server.
               The transaction may be lost due to storage subsystem failure on the master server.
-              - `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Success is reported to the client if the data is in WAL, WAL is written to the storage of the master server, and the server's synchronous standby indicates that it has received WAL and written it out to its operating system.
-              The transaction may be lost due to simultaneous storage subsystem failure on the master and operating system's failure on the synchronous standby.
-              - `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Success is reported to the client if the data is in WAL (Write-Ahead Log), WAL is written to the storage of the master server, and its synchronous standby indicates that it has received WAL and applied it.
-              The transaction may be lost due to irrecoverably failure of both the master and its synchronous standby.
+              - `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Waits for WAL to be flushed to durable storage locally.
+              If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+              to write WAL to their file systems.
+              - `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Waits for WAL to be flushed to durable storage locally.
+              If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+              to flush WAL to durable storage and apply it.
             type: string
             enum:
               - SYNCHRONOUS_COMMIT_UNSPECIFIED
@@ -485,7 +489,8 @@ apiPlayground:
             description: |-
               **enum** (LogStatement)
               Sets the type of statements logged.
-              - `LOG_STATEMENT_NONE`: The filter is disabled, no SQL statements are logged.
+              - `LOG_STATEMENT_NONE`: Disables statement logging through log_statement.
+              Other logging settings may still log SQL statements.
               - `LOG_STATEMENT_DDL`: System logs DDL statements, e.g., CREATE, ALTER, DROP etc.
               - `LOG_STATEMENT_MOD`: System logs ddl-statements along with data modification commands, e.g., INSERT, UPDATE, etc.
               - `LOG_STATEMENT_ALL`: System logs all SQL statements.
@@ -517,11 +522,15 @@ apiPlayground:
               **enum** (TransactionIsolation)
               Sets the transaction isolation level of each new transaction.
               - `TRANSACTION_ISOLATION_READ_UNCOMMITTED`: This level behaves like `TRANSACTION_ISOLATION_READ_COMMITTED` in PostgreSQL.
-              - `TRANSACTION_ISOLATION_READ_COMMITTED`: On this level query sees only data committed before the query began.
-              - `TRANSACTION_ISOLATION_REPEATABLE_READ`: On this level all subsequent queries in a transaction will see the same rows, that were read by the first `SELECT` or `INSERT` query in this transaction, unchanged (these rows are locked during the first query).
-              - `TRANSACTION_ISOLATION_SERIALIZABLE`: This level provides the strictest transaction isolation.
-              All queries in the current transaction see only the rows that were fixed prior to execution of the first `SELECT` or `INSERT` query in this transaction.
-              If read and write operations in a concurrent set of serializable transactions overlap and this may cause an inconsistency that is not possible during the serial transaction execution, then one of the transaction will be rolled back, triggering a serialization failure.
+              - `TRANSACTION_ISOLATION_READ_COMMITTED`: An ordinary SELECT sees changes committed by other transactions before the query began
+              and changes made earlier in its own transaction.
+              - `TRANSACTION_ISOLATION_REPEATABLE_READ`: Uses a snapshot taken at the start of the first non-transaction-control statement.
+              Subsequent queries see the same snapshot and changes made earlier in their own transaction.
+              Ordinary SELECT queries do not lock the rows they read.
+              - `TRANSACTION_ISOLATION_SERIALIZABLE`: Uses a snapshot taken at the start of the first non-transaction-control statement
+              and sees changes made earlier in its own transaction.
+              Successful concurrent transactions have the same effect as if they ran one at a time.
+              Applications must be prepared to retry transactions after serialization failures.
             type: string
             enum:
               - TRANSACTION_ISOLATION_UNSPECIFIED
@@ -552,7 +561,7 @@ apiPlayground:
             description: |-
               **enum** (ByteaOutput)
               Sets the output format for bytea.
-              - `BYTEA_OUTPUT_HEX`: Each byte is represented by two hexadecimal characters, e.g., 'SELECT '\xDEADBEEF';'.
+              - `BYTEA_OUTPUT_HEX`: Outputs each byte as two hexadecimal digits, prefixed with \x, for example \xdeadbeef.
               - `BYTEA_OUTPUT_ESCAPED`: Standard PostgreSQL format with ASCII characters only.
             type: string
             enum:
@@ -619,9 +628,9 @@ apiPlayground:
               **enum** (BackslashQuote)
               Sets whether \"\\'\" is allowed in string literals.
               - `BACKSLASH_QUOTE`: Legacy invalid value. Do not use.
-              - `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as \'.
-              - `BACKSLASH_QUOTE_OFF`: Quotation mark can only be represented using the standard SQL syntax ''.
-              - `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as \' is only permitted for client encodings where \ is not used for multibyte characters.
+              - `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as `\'`.
+              - `BACKSLASH_QUOTE_OFF`: Rejects a single quote escaped with a backslash (`\'`).
+              - `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as `\'` is only permitted for client encodings where `\` is not used for multibyte characters.
             type: string
             enum:
               - BACKSLASH_QUOTE_UNSPECIFIED
@@ -695,7 +704,7 @@ apiPlayground:
             description: |-
               **string** (int64)
               Sets the maximum number of simultaneously running autovacuum worker processes.
-              Acceptable values are 1 to 32, inclusive.
+              Acceptable values are 1 to 128, inclusive.
             type: string
             format: int64
           autovacuumVacuumCostDelay:
@@ -1163,9 +1172,10 @@ apiPlayground:
               **enum** (PasswordEncryption)
               A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are
               `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_MD5 ``.
-              - `PASSWORD_ENCRYPTION_MD5`: The method md5 uses a custom less secure challenge-response mechanism. It prevents password sniffing and avoids storing passwords on the server in plain text but provides no protection if an attacker manages to steal the password hash from the server. Also, the MD5 hash algorithm is nowadays no longer considered secure against determined attacks.
-              - `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: The method scram-sha-256 performs SCRAM-SHA-256 authentication, as described in RFC 7677. It is a challenge-response scheme that prevents password sniffing on untrusted connections and supports storing passwords on the server in a cryptographically hashed form that is thought to be secure.
-              This is the most secure of the currently provided methods, but it is not supported by older client libraries.
+              - `PASSWORD_ENCRYPTION_MD5`: Stores password verifiers using the legacy MD5 format.
+              Changing this setting does not alter existing password verifiers.
+              - `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: Stores password verifiers using SCRAM-SHA-256.
+              Changing this setting does not alter existing password verifiers.
             type: string
             enum:
               - PASSWORD_ENCRYPTION_UNSPECIFIED
@@ -1310,15 +1320,19 @@ apiPlayground:
             description: |-
               **enum** (SynchronousCommit)
               Sets the current transaction's synchronization level.
-              - `SYNCHRONOUS_COMMIT_ON`: Success is reported to the client if the data is in WAL (Write-Ahead Log), and WAL is written to the storage of both the master and its synchronous standby server. Default value.
-              - `SYNCHRONOUS_COMMIT_OFF`: Success is reported to the client even if the data is not in WAL.
-              There is no synchronous write operation, data may be loss in case of storage subsystem failure.
+              - `SYNCHRONOUS_COMMIT_ON`: Waits for WAL to be flushed to durable storage locally.
+              If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+              to flush WAL to durable storage. Default value.
+              - `SYNCHRONOUS_COMMIT_OFF`: Reports success without waiting for WAL to be flushed to durable storage.
+              Recent acknowledged transactions may be lost if PostgreSQL or the operating system crashes.
               - `SYNCHRONOUS_COMMIT_LOCAL`: Success is reported to the client if the data is in WAL, and WAL is written to the storage of the master server.
               The transaction may be lost due to storage subsystem failure on the master server.
-              - `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Success is reported to the client if the data is in WAL, WAL is written to the storage of the master server, and the server's synchronous standby indicates that it has received WAL and written it out to its operating system.
-              The transaction may be lost due to simultaneous storage subsystem failure on the master and operating system's failure on the synchronous standby.
-              - `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Success is reported to the client if the data is in WAL (Write-Ahead Log), WAL is written to the storage of the master server, and its synchronous standby indicates that it has received WAL and applied it.
-              The transaction may be lost due to irrecoverably failure of both the master and its synchronous standby.
+              - `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Waits for WAL to be flushed to durable storage locally.
+              If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+              to write WAL to their file systems.
+              - `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Waits for WAL to be flushed to durable storage locally.
+              If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+              to flush WAL to durable storage and apply it.
             type: string
             enum:
               - SYNCHRONOUS_COMMIT_UNSPECIFIED
@@ -1554,7 +1568,8 @@ apiPlayground:
             description: |-
               **enum** (LogStatement)
               Sets the type of statements logged.
-              - `LOG_STATEMENT_NONE`: The filter is disabled, no SQL statements are logged.
+              - `LOG_STATEMENT_NONE`: Disables statement logging through log_statement.
+              Other logging settings may still log SQL statements.
               - `LOG_STATEMENT_DDL`: System logs DDL statements, e.g., CREATE, ALTER, DROP etc.
               - `LOG_STATEMENT_MOD`: System logs ddl-statements along with data modification commands, e.g., INSERT, UPDATE, etc.
               - `LOG_STATEMENT_ALL`: System logs all SQL statements.
@@ -1586,11 +1601,15 @@ apiPlayground:
               **enum** (TransactionIsolation)
               Sets the transaction isolation level of each new transaction.
               - `TRANSACTION_ISOLATION_READ_UNCOMMITTED`: This level behaves like `TRANSACTION_ISOLATION_READ_COMMITTED` in PostgreSQL.
-              - `TRANSACTION_ISOLATION_READ_COMMITTED`: On this level query sees only data committed before the query began.
-              - `TRANSACTION_ISOLATION_REPEATABLE_READ`: On this level all subsequent queries in a transaction will see the same rows, that were read by the first `SELECT` or `INSERT` query in this transaction, unchanged (these rows are locked during the first query).
-              - `TRANSACTION_ISOLATION_SERIALIZABLE`: This level provides the strictest transaction isolation.
-              All queries in the current transaction see only the rows that were fixed prior to execution of the first `SELECT` or `INSERT` query in this transaction.
-              If read and write operations in a concurrent set of serializable transactions overlap and this may cause an inconsistency that is not possible during the serial transaction execution, then one of the transaction will be rolled back, triggering a serialization failure.
+              - `TRANSACTION_ISOLATION_READ_COMMITTED`: An ordinary SELECT sees changes committed by other transactions before the query began
+              and changes made earlier in its own transaction.
+              - `TRANSACTION_ISOLATION_REPEATABLE_READ`: Uses a snapshot taken at the start of the first non-transaction-control statement.
+              Subsequent queries see the same snapshot and changes made earlier in their own transaction.
+              Ordinary SELECT queries do not lock the rows they read.
+              - `TRANSACTION_ISOLATION_SERIALIZABLE`: Uses a snapshot taken at the start of the first non-transaction-control statement
+              and sees changes made earlier in its own transaction.
+              Successful concurrent transactions have the same effect as if they ran one at a time.
+              Applications must be prepared to retry transactions after serialization failures.
             type: string
             enum:
               - TRANSACTION_ISOLATION_UNSPECIFIED
@@ -1621,7 +1640,7 @@ apiPlayground:
             description: |-
               **enum** (ByteaOutput)
               Sets the output format for bytea.
-              - `BYTEA_OUTPUT_HEX`: Each byte is represented by two hexadecimal characters, e.g., 'SELECT '\xDEADBEEF';'.
+              - `BYTEA_OUTPUT_HEX`: Outputs each byte as two hexadecimal digits, prefixed with \x, for example \xdeadbeef.
               - `BYTEA_OUTPUT_ESCAPED`: Standard PostgreSQL format with ASCII characters only.
             type: string
             enum:
@@ -1688,9 +1707,9 @@ apiPlayground:
               **enum** (BackslashQuote)
               Sets whether \"\\'\" is allowed in string literals.
               - `BACKSLASH_QUOTE`: Legacy invalid value. Do not use.
-              - `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as \'.
-              - `BACKSLASH_QUOTE_OFF`: Quotation mark can only be represented using the standard SQL syntax ''.
-              - `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as \' is only permitted for client encodings where \ is not used for multibyte characters.
+              - `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as `\'`.
+              - `BACKSLASH_QUOTE_OFF`: Rejects a single quote escaped with a backslash (`\'`).
+              - `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as `\'` is only permitted for client encodings where `\` is not used for multibyte characters.
             type: string
             enum:
               - BACKSLASH_QUOTE_UNSPECIFIED
@@ -1764,7 +1783,7 @@ apiPlayground:
             description: |-
               **string** (int64)
               Sets the maximum number of simultaneously running autovacuum worker processes.
-              Acceptable values are 1 to 32, inclusive.
+              Acceptable values are 1 to 128, inclusive.
             type: string
             format: int64
           autovacuumVacuumCostDelay:
@@ -2253,9 +2272,10 @@ apiPlayground:
               **enum** (PasswordEncryption)
               A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are
               `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_MD5 ``.
-              - `PASSWORD_ENCRYPTION_MD5`: The method md5 uses a custom less secure challenge-response mechanism. It prevents password sniffing and avoids storing passwords on the server in plain text but provides no protection if an attacker manages to steal the password hash from the server. Also, the MD5 hash algorithm is nowadays no longer considered secure against determined attacks.
-              - `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: The method scram-sha-256 performs SCRAM-SHA-256 authentication, as described in RFC 7677. It is a challenge-response scheme that prevents password sniffing on untrusted connections and supports storing passwords on the server in a cryptographically hashed form that is thought to be secure.
-              This is the most secure of the currently provided methods, but it is not supported by older client libraries.
+              - `PASSWORD_ENCRYPTION_MD5`: Stores password verifiers using the legacy MD5 format.
+              Changing this setting does not alter existing password verifiers.
+              - `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: Stores password verifiers using SCRAM-SHA-256.
+              Changing this setting does not alter existing password verifiers.
             type: string
             enum:
               - PASSWORD_ENCRYPTION_UNSPECIFIED
@@ -2400,15 +2420,19 @@ apiPlayground:
             description: |-
               **enum** (SynchronousCommit)
               Sets the current transaction's synchronization level.
-              - `SYNCHRONOUS_COMMIT_ON`: Success is reported to the client if the data is in WAL (Write-Ahead Log), and WAL is written to the storage of both the master and its synchronous standby server. Default value.
-              - `SYNCHRONOUS_COMMIT_OFF`: Success is reported to the client even if the data is not in WAL.
-              There is no synchronous write operation, data may be loss in case of storage subsystem failure.
+              - `SYNCHRONOUS_COMMIT_ON`: Waits for WAL to be flushed to durable storage locally.
+              If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+              to flush WAL to durable storage. Default value.
+              - `SYNCHRONOUS_COMMIT_OFF`: Reports success without waiting for WAL to be flushed to durable storage.
+              Recent acknowledged transactions may be lost if PostgreSQL or the operating system crashes.
               - `SYNCHRONOUS_COMMIT_LOCAL`: Success is reported to the client if the data is in WAL, and WAL is written to the storage of the master server.
               The transaction may be lost due to storage subsystem failure on the master server.
-              - `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Success is reported to the client if the data is in WAL, WAL is written to the storage of the master server, and the server's synchronous standby indicates that it has received WAL and written it out to its operating system.
-              The transaction may be lost due to simultaneous storage subsystem failure on the master and operating system's failure on the synchronous standby.
-              - `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Success is reported to the client if the data is in WAL (Write-Ahead Log), WAL is written to the storage of the master server, and its synchronous standby indicates that it has received WAL and applied it.
-              The transaction may be lost due to irrecoverably failure of both the master and its synchronous standby.
+              - `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Waits for WAL to be flushed to durable storage locally.
+              If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+              to write WAL to their file systems.
+              - `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Waits for WAL to be flushed to durable storage locally.
+              If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+              to flush WAL to durable storage and apply it.
             type: string
             enum:
               - SYNCHRONOUS_COMMIT_UNSPECIFIED
@@ -2644,7 +2668,8 @@ apiPlayground:
             description: |-
               **enum** (LogStatement)
               Sets the type of statements logged.
-              - `LOG_STATEMENT_NONE`: The filter is disabled, no SQL statements are logged.
+              - `LOG_STATEMENT_NONE`: Disables statement logging through log_statement.
+              Other logging settings may still log SQL statements.
               - `LOG_STATEMENT_DDL`: System logs DDL statements, e.g., CREATE, ALTER, DROP etc.
               - `LOG_STATEMENT_MOD`: System logs ddl-statements along with data modification commands, e.g., INSERT, UPDATE, etc.
               - `LOG_STATEMENT_ALL`: System logs all SQL statements.
@@ -2676,11 +2701,15 @@ apiPlayground:
               **enum** (TransactionIsolation)
               Sets the transaction isolation level of each new transaction.
               - `TRANSACTION_ISOLATION_READ_UNCOMMITTED`: This level behaves like `TRANSACTION_ISOLATION_READ_COMMITTED` in PostgreSQL.
-              - `TRANSACTION_ISOLATION_READ_COMMITTED`: On this level query sees only data committed before the query began.
-              - `TRANSACTION_ISOLATION_REPEATABLE_READ`: On this level all subsequent queries in a transaction will see the same rows, that were read by the first `SELECT` or `INSERT` query in this transaction, unchanged (these rows are locked during the first query).
-              - `TRANSACTION_ISOLATION_SERIALIZABLE`: This level provides the strictest transaction isolation.
-              All queries in the current transaction see only the rows that were fixed prior to execution of the first `SELECT` or `INSERT` query in this transaction.
-              If read and write operations in a concurrent set of serializable transactions overlap and this may cause an inconsistency that is not possible during the serial transaction execution, then one of the transaction will be rolled back, triggering a serialization failure.
+              - `TRANSACTION_ISOLATION_READ_COMMITTED`: An ordinary SELECT sees changes committed by other transactions before the query began
+              and changes made earlier in its own transaction.
+              - `TRANSACTION_ISOLATION_REPEATABLE_READ`: Uses a snapshot taken at the start of the first non-transaction-control statement.
+              Subsequent queries see the same snapshot and changes made earlier in their own transaction.
+              Ordinary SELECT queries do not lock the rows they read.
+              - `TRANSACTION_ISOLATION_SERIALIZABLE`: Uses a snapshot taken at the start of the first non-transaction-control statement
+              and sees changes made earlier in its own transaction.
+              Successful concurrent transactions have the same effect as if they ran one at a time.
+              Applications must be prepared to retry transactions after serialization failures.
             type: string
             enum:
               - TRANSACTION_ISOLATION_UNSPECIFIED
@@ -2711,7 +2740,7 @@ apiPlayground:
             description: |-
               **enum** (ByteaOutput)
               Sets the output format for bytea.
-              - `BYTEA_OUTPUT_HEX`: Each byte is represented by two hexadecimal characters, e.g., 'SELECT '\xDEADBEEF';'.
+              - `BYTEA_OUTPUT_HEX`: Outputs each byte as two hexadecimal digits, prefixed with \x, for example \xdeadbeef.
               - `BYTEA_OUTPUT_ESCAPED`: Standard PostgreSQL format with ASCII characters only.
             type: string
             enum:
@@ -2778,9 +2807,9 @@ apiPlayground:
               **enum** (BackslashQuote)
               Sets whether \"\\'\" is allowed in string literals.
               - `BACKSLASH_QUOTE`: Legacy invalid value. Do not use.
-              - `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as \'.
-              - `BACKSLASH_QUOTE_OFF`: Quotation mark can only be represented using the standard SQL syntax ''.
-              - `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as \' is only permitted for client encodings where \ is not used for multibyte characters.
+              - `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as `\'`.
+              - `BACKSLASH_QUOTE_OFF`: Rejects a single quote escaped with a backslash (`\'`).
+              - `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as `\'` is only permitted for client encodings where `\` is not used for multibyte characters.
             type: string
             enum:
               - BACKSLASH_QUOTE_UNSPECIFIED
@@ -2854,7 +2883,7 @@ apiPlayground:
             description: |-
               **string** (int64)
               Sets the maximum number of simultaneously running autovacuum worker processes.
-              Acceptable values are 1 to 32, inclusive.
+              Acceptable values are 1 to 128, inclusive.
             type: string
             format: int64
           autovacuumVacuumCostDelay:
@@ -3419,9 +3448,10 @@ apiPlayground:
               **enum** (PasswordEncryption)
               A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are
               `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_MD5 ``.
-              - `PASSWORD_ENCRYPTION_MD5`: The method md5 uses a custom less secure challenge-response mechanism. It prevents password sniffing and avoids storing passwords on the server in plain text but provides no protection if an attacker manages to steal the password hash from the server. Also, the MD5 hash algorithm is nowadays no longer considered secure against determined attacks.
-              - `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: The method scram-sha-256 performs SCRAM-SHA-256 authentication, as described in RFC 7677. It is a challenge-response scheme that prevents password sniffing on untrusted connections and supports storing passwords on the server in a cryptographically hashed form that is thought to be secure.
-              This is the most secure of the currently provided methods, but it is not supported by older client libraries.
+              - `PASSWORD_ENCRYPTION_MD5`: Stores password verifiers using the legacy MD5 format.
+              Changing this setting does not alter existing password verifiers.
+              - `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: Stores password verifiers using SCRAM-SHA-256.
+              Changing this setting does not alter existing password verifiers.
             type: string
             enum:
               - PASSWORD_ENCRYPTION_UNSPECIFIED
@@ -3566,15 +3596,19 @@ apiPlayground:
             description: |-
               **enum** (SynchronousCommit)
               Sets the current transaction's synchronization level.
-              - `SYNCHRONOUS_COMMIT_ON`: Success is reported to the client if the data is in WAL (Write-Ahead Log), and WAL is written to the storage of both the master and its synchronous standby server. Default value.
-              - `SYNCHRONOUS_COMMIT_OFF`: Success is reported to the client even if the data is not in WAL.
-              There is no synchronous write operation, data may be loss in case of storage subsystem failure.
+              - `SYNCHRONOUS_COMMIT_ON`: Waits for WAL to be flushed to durable storage locally.
+              If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+              to flush WAL to durable storage. Default value.
+              - `SYNCHRONOUS_COMMIT_OFF`: Reports success without waiting for WAL to be flushed to durable storage.
+              Recent acknowledged transactions may be lost if PostgreSQL or the operating system crashes.
               - `SYNCHRONOUS_COMMIT_LOCAL`: Success is reported to the client if the data is in WAL, and WAL is written to the storage of the master server.
               The transaction may be lost due to storage subsystem failure on the master server.
-              - `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Success is reported to the client if the data is in WAL, WAL is written to the storage of the master server, and the server's synchronous standby indicates that it has received WAL and written it out to its operating system.
-              The transaction may be lost due to simultaneous storage subsystem failure on the master and operating system's failure on the synchronous standby.
-              - `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Success is reported to the client if the data is in WAL (Write-Ahead Log), WAL is written to the storage of the master server, and its synchronous standby indicates that it has received WAL and applied it.
-              The transaction may be lost due to irrecoverably failure of both the master and its synchronous standby.
+              - `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Waits for WAL to be flushed to durable storage locally.
+              If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+              to write WAL to their file systems.
+              - `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Waits for WAL to be flushed to durable storage locally.
+              If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+              to flush WAL to durable storage and apply it.
             type: string
             enum:
               - SYNCHRONOUS_COMMIT_UNSPECIFIED
@@ -3810,7 +3844,8 @@ apiPlayground:
             description: |-
               **enum** (LogStatement)
               Sets the type of statements logged.
-              - `LOG_STATEMENT_NONE`: The filter is disabled, no SQL statements are logged.
+              - `LOG_STATEMENT_NONE`: Disables statement logging through log_statement.
+              Other logging settings may still log SQL statements.
               - `LOG_STATEMENT_DDL`: System logs DDL statements, e.g., CREATE, ALTER, DROP etc.
               - `LOG_STATEMENT_MOD`: System logs ddl-statements along with data modification commands, e.g., INSERT, UPDATE, etc.
               - `LOG_STATEMENT_ALL`: System logs all SQL statements.
@@ -3842,11 +3877,15 @@ apiPlayground:
               **enum** (TransactionIsolation)
               Sets the transaction isolation level of each new transaction.
               - `TRANSACTION_ISOLATION_READ_UNCOMMITTED`: This level behaves like `TRANSACTION_ISOLATION_READ_COMMITTED` in PostgreSQL.
-              - `TRANSACTION_ISOLATION_READ_COMMITTED`: On this level query sees only data committed before the query began.
-              - `TRANSACTION_ISOLATION_REPEATABLE_READ`: On this level all subsequent queries in a transaction will see the same rows, that were read by the first `SELECT` or `INSERT` query in this transaction, unchanged (these rows are locked during the first query).
-              - `TRANSACTION_ISOLATION_SERIALIZABLE`: This level provides the strictest transaction isolation.
-              All queries in the current transaction see only the rows that were fixed prior to execution of the first `SELECT` or `INSERT` query in this transaction.
-              If read and write operations in a concurrent set of serializable transactions overlap and this may cause an inconsistency that is not possible during the serial transaction execution, then one of the transaction will be rolled back, triggering a serialization failure.
+              - `TRANSACTION_ISOLATION_READ_COMMITTED`: An ordinary SELECT sees changes committed by other transactions before the query began
+              and changes made earlier in its own transaction.
+              - `TRANSACTION_ISOLATION_REPEATABLE_READ`: Uses a snapshot taken at the start of the first non-transaction-control statement.
+              Subsequent queries see the same snapshot and changes made earlier in their own transaction.
+              Ordinary SELECT queries do not lock the rows they read.
+              - `TRANSACTION_ISOLATION_SERIALIZABLE`: Uses a snapshot taken at the start of the first non-transaction-control statement
+              and sees changes made earlier in its own transaction.
+              Successful concurrent transactions have the same effect as if they ran one at a time.
+              Applications must be prepared to retry transactions after serialization failures.
             type: string
             enum:
               - TRANSACTION_ISOLATION_UNSPECIFIED
@@ -3877,7 +3916,7 @@ apiPlayground:
             description: |-
               **enum** (ByteaOutput)
               Sets the output format for bytea.
-              - `BYTEA_OUTPUT_HEX`: Each byte is represented by two hexadecimal characters, e.g., 'SELECT '\xDEADBEEF';'.
+              - `BYTEA_OUTPUT_HEX`: Outputs each byte as two hexadecimal digits, prefixed with \x, for example \xdeadbeef.
               - `BYTEA_OUTPUT_ESCAPED`: Standard PostgreSQL format with ASCII characters only.
             type: string
             enum:
@@ -3944,9 +3983,9 @@ apiPlayground:
               **enum** (BackslashQuote)
               Sets whether \"\\'\" is allowed in string literals.
               - `BACKSLASH_QUOTE`: Legacy invalid value. Do not use.
-              - `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as \'.
-              - `BACKSLASH_QUOTE_OFF`: Quotation mark can only be represented using the standard SQL syntax ''.
-              - `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as \' is only permitted for client encodings where \ is not used for multibyte characters.
+              - `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as `\'`.
+              - `BACKSLASH_QUOTE_OFF`: Rejects a single quote escaped with a backslash (`\'`).
+              - `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as `\'` is only permitted for client encodings where `\` is not used for multibyte characters.
             type: string
             enum:
               - BACKSLASH_QUOTE_UNSPECIFIED
@@ -4020,7 +4059,7 @@ apiPlayground:
             description: |-
               **string** (int64)
               Sets the maximum number of simultaneously running autovacuum worker processes.
-              Acceptable values are 1 to 32, inclusive.
+              Acceptable values are 1 to 128, inclusive.
             type: string
             format: int64
           autovacuumVacuumCostDelay:
@@ -4588,9 +4627,10 @@ apiPlayground:
               **enum** (PasswordEncryption)
               A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are
               `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_MD5 ``.
-              - `PASSWORD_ENCRYPTION_MD5`: The method md5 uses a custom less secure challenge-response mechanism. It prevents password sniffing and avoids storing passwords on the server in plain text but provides no protection if an attacker manages to steal the password hash from the server. Also, the MD5 hash algorithm is nowadays no longer considered secure against determined attacks.
-              - `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: The method scram-sha-256 performs SCRAM-SHA-256 authentication, as described in RFC 7677. It is a challenge-response scheme that prevents password sniffing on untrusted connections and supports storing passwords on the server in a cryptographically hashed form that is thought to be secure.
-              This is the most secure of the currently provided methods, but it is not supported by older client libraries.
+              - `PASSWORD_ENCRYPTION_MD5`: Stores password verifiers using the legacy MD5 format.
+              Changing this setting does not alter existing password verifiers.
+              - `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: Stores password verifiers using SCRAM-SHA-256.
+              Changing this setting does not alter existing password verifiers.
             type: string
             enum:
               - PASSWORD_ENCRYPTION_UNSPECIFIED
@@ -4735,15 +4775,19 @@ apiPlayground:
             description: |-
               **enum** (SynchronousCommit)
               Sets the current transaction's synchronization level.
-              - `SYNCHRONOUS_COMMIT_ON`: Success is reported to the client if the data is in WAL (Write-Ahead Log), and WAL is written to the storage of both the master and its synchronous standby server. Default value.
-              - `SYNCHRONOUS_COMMIT_OFF`: Success is reported to the client even if the data is not in WAL.
-              There is no synchronous write operation, data may be loss in case of storage subsystem failure.
+              - `SYNCHRONOUS_COMMIT_ON`: Waits for WAL to be flushed to durable storage locally.
+              If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+              to flush WAL to durable storage. Default value.
+              - `SYNCHRONOUS_COMMIT_OFF`: Reports success without waiting for WAL to be flushed to durable storage.
+              Recent acknowledged transactions may be lost if PostgreSQL or the operating system crashes.
               - `SYNCHRONOUS_COMMIT_LOCAL`: Success is reported to the client if the data is in WAL, and WAL is written to the storage of the master server.
               The transaction may be lost due to storage subsystem failure on the master server.
-              - `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Success is reported to the client if the data is in WAL, WAL is written to the storage of the master server, and the server's synchronous standby indicates that it has received WAL and written it out to its operating system.
-              The transaction may be lost due to simultaneous storage subsystem failure on the master and operating system's failure on the synchronous standby.
-              - `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Success is reported to the client if the data is in WAL (Write-Ahead Log), WAL is written to the storage of the master server, and its synchronous standby indicates that it has received WAL and applied it.
-              The transaction may be lost due to irrecoverably failure of both the master and its synchronous standby.
+              - `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Waits for WAL to be flushed to durable storage locally.
+              If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+              to write WAL to their file systems.
+              - `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Waits for WAL to be flushed to durable storage locally.
+              If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+              to flush WAL to durable storage and apply it.
             type: string
             enum:
               - SYNCHRONOUS_COMMIT_UNSPECIFIED
@@ -4979,7 +5023,8 @@ apiPlayground:
             description: |-
               **enum** (LogStatement)
               Sets the type of statements logged.
-              - `LOG_STATEMENT_NONE`: The filter is disabled, no SQL statements are logged.
+              - `LOG_STATEMENT_NONE`: Disables statement logging through log_statement.
+              Other logging settings may still log SQL statements.
               - `LOG_STATEMENT_DDL`: System logs DDL statements, e.g., CREATE, ALTER, DROP etc.
               - `LOG_STATEMENT_MOD`: System logs ddl-statements along with data modification commands, e.g., INSERT, UPDATE, etc.
               - `LOG_STATEMENT_ALL`: System logs all SQL statements.
@@ -5011,11 +5056,15 @@ apiPlayground:
               **enum** (TransactionIsolation)
               Sets the transaction isolation level of each new transaction.
               - `TRANSACTION_ISOLATION_READ_UNCOMMITTED`: This level behaves like `TRANSACTION_ISOLATION_READ_COMMITTED` in PostgreSQL.
-              - `TRANSACTION_ISOLATION_READ_COMMITTED`: On this level query sees only data committed before the query began.
-              - `TRANSACTION_ISOLATION_REPEATABLE_READ`: On this level all subsequent queries in a transaction will see the same rows, that were read by the first `SELECT` or `INSERT` query in this transaction, unchanged (these rows are locked during the first query).
-              - `TRANSACTION_ISOLATION_SERIALIZABLE`: This level provides the strictest transaction isolation.
-              All queries in the current transaction see only the rows that were fixed prior to execution of the first `SELECT` or `INSERT` query in this transaction.
-              If read and write operations in a concurrent set of serializable transactions overlap and this may cause an inconsistency that is not possible during the serial transaction execution, then one of the transaction will be rolled back, triggering a serialization failure.
+              - `TRANSACTION_ISOLATION_READ_COMMITTED`: An ordinary SELECT sees changes committed by other transactions before the query began
+              and changes made earlier in its own transaction.
+              - `TRANSACTION_ISOLATION_REPEATABLE_READ`: Uses a snapshot taken at the start of the first non-transaction-control statement.
+              Subsequent queries see the same snapshot and changes made earlier in their own transaction.
+              Ordinary SELECT queries do not lock the rows they read.
+              - `TRANSACTION_ISOLATION_SERIALIZABLE`: Uses a snapshot taken at the start of the first non-transaction-control statement
+              and sees changes made earlier in its own transaction.
+              Successful concurrent transactions have the same effect as if they ran one at a time.
+              Applications must be prepared to retry transactions after serialization failures.
             type: string
             enum:
               - TRANSACTION_ISOLATION_UNSPECIFIED
@@ -5046,7 +5095,7 @@ apiPlayground:
             description: |-
               **enum** (ByteaOutput)
               Sets the output format for bytea.
-              - `BYTEA_OUTPUT_HEX`: Each byte is represented by two hexadecimal characters, e.g., 'SELECT '\xDEADBEEF';'.
+              - `BYTEA_OUTPUT_HEX`: Outputs each byte as two hexadecimal digits, prefixed with \x, for example \xdeadbeef.
               - `BYTEA_OUTPUT_ESCAPED`: Standard PostgreSQL format with ASCII characters only.
             type: string
             enum:
@@ -5113,9 +5162,9 @@ apiPlayground:
               **enum** (BackslashQuote)
               Sets whether \"\\'\" is allowed in string literals.
               - `BACKSLASH_QUOTE`: Legacy invalid value. Do not use.
-              - `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as \'.
-              - `BACKSLASH_QUOTE_OFF`: Quotation mark can only be represented using the standard SQL syntax ''.
-              - `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as \' is only permitted for client encodings where \ is not used for multibyte characters.
+              - `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as `\'`.
+              - `BACKSLASH_QUOTE_OFF`: Rejects a single quote escaped with a backslash (`\'`).
+              - `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as `\'` is only permitted for client encodings where `\` is not used for multibyte characters.
             type: string
             enum:
               - BACKSLASH_QUOTE_UNSPECIFIED
@@ -5184,7 +5233,7 @@ apiPlayground:
             description: |-
               **string** (int64)
               Sets the maximum number of simultaneously running autovacuum worker processes.
-              Acceptable values are 1 to 32, inclusive.
+              Acceptable values are 1 to 128, inclusive.
             type: string
             format: int64
           autovacuumVacuumCostDelay:
@@ -5636,12 +5685,14 @@ apiPlayground:
             description: |-
               **string** (int64)
               Age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+              Acceptable values are 0 to 2100000000, inclusive.
             type: string
             format: int64
           vacuumMultixactFailsafeAge:
             description: |-
               **string** (int64)
               Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+              Acceptable values are 0 to 2100000000, inclusive.
             type: string
             format: int64
           pgQualstatsEnabled:
@@ -5781,9 +5832,10 @@ apiPlayground:
               **enum** (PasswordEncryption)
               A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are
               `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_MD5 ``.
-              - `PASSWORD_ENCRYPTION_MD5`: The method md5 uses a custom less secure challenge-response mechanism. It prevents password sniffing and avoids storing passwords on the server in plain text but provides no protection if an attacker manages to steal the password hash from the server. Also, the MD5 hash algorithm is nowadays no longer considered secure against determined attacks.
-              - `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: The method scram-sha-256 performs SCRAM-SHA-256 authentication, as described in RFC 7677. It is a challenge-response scheme that prevents password sniffing on untrusted connections and supports storing passwords on the server in a cryptographically hashed form that is thought to be secure.
-              This is the most secure of the currently provided methods, but it is not supported by older client libraries.
+              - `PASSWORD_ENCRYPTION_MD5`: Stores password verifiers using the legacy MD5 format.
+              Changing this setting does not alter existing password verifiers.
+              - `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: Stores password verifiers using SCRAM-SHA-256.
+              Changing this setting does not alter existing password verifiers.
             type: string
             enum:
               - PASSWORD_ENCRYPTION_UNSPECIFIED
@@ -5974,15 +6026,19 @@ apiPlayground:
             description: |-
               **enum** (SynchronousCommit)
               Sets the current transaction's synchronization level.
-              - `SYNCHRONOUS_COMMIT_ON`: Success is reported to the client if the data is in WAL (Write-Ahead Log), and WAL is written to the storage of both the master and its synchronous standby server. Default value.
-              - `SYNCHRONOUS_COMMIT_OFF`: Success is reported to the client even if the data is not in WAL.
-              There is no synchronous write operation, data may be loss in case of storage subsystem failure.
+              - `SYNCHRONOUS_COMMIT_ON`: Waits for WAL to be flushed to durable storage locally.
+              If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+              to flush WAL to durable storage. Default value.
+              - `SYNCHRONOUS_COMMIT_OFF`: Reports success without waiting for WAL to be flushed to durable storage.
+              Recent acknowledged transactions may be lost if PostgreSQL or the operating system crashes.
               - `SYNCHRONOUS_COMMIT_LOCAL`: Success is reported to the client if the data is in WAL, and WAL is written to the storage of the master server.
               The transaction may be lost due to storage subsystem failure on the master server.
-              - `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Success is reported to the client if the data is in WAL, WAL is written to the storage of the master server, and the server's synchronous standby indicates that it has received WAL and written it out to its operating system.
-              The transaction may be lost due to simultaneous storage subsystem failure on the master and operating system's failure on the synchronous standby.
-              - `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Success is reported to the client if the data is in WAL (Write-Ahead Log), WAL is written to the storage of the master server, and its synchronous standby indicates that it has received WAL and applied it.
-              The transaction may be lost due to irrecoverably failure of both the master and its synchronous standby.
+              - `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Waits for WAL to be flushed to durable storage locally.
+              If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+              to write WAL to their file systems.
+              - `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Waits for WAL to be flushed to durable storage locally.
+              If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+              to flush WAL to durable storage and apply it.
             type: string
             enum:
               - SYNCHRONOUS_COMMIT_UNSPECIFIED
@@ -6218,7 +6274,8 @@ apiPlayground:
             description: |-
               **enum** (LogStatement)
               Sets the type of statements logged.
-              - `LOG_STATEMENT_NONE`: The filter is disabled, no SQL statements are logged.
+              - `LOG_STATEMENT_NONE`: Disables statement logging through log_statement.
+              Other logging settings may still log SQL statements.
               - `LOG_STATEMENT_DDL`: System logs DDL statements, e.g., CREATE, ALTER, DROP etc.
               - `LOG_STATEMENT_MOD`: System logs ddl-statements along with data modification commands, e.g., INSERT, UPDATE, etc.
               - `LOG_STATEMENT_ALL`: System logs all SQL statements.
@@ -6250,11 +6307,15 @@ apiPlayground:
               **enum** (TransactionIsolation)
               Sets the transaction isolation level of each new transaction.
               - `TRANSACTION_ISOLATION_READ_UNCOMMITTED`: This level behaves like `TRANSACTION_ISOLATION_READ_COMMITTED` in PostgreSQL.
-              - `TRANSACTION_ISOLATION_READ_COMMITTED`: On this level query sees only data committed before the query began.
-              - `TRANSACTION_ISOLATION_REPEATABLE_READ`: On this level all subsequent queries in a transaction will see the same rows, that were read by the first `SELECT` or `INSERT` query in this transaction, unchanged (these rows are locked during the first query).
-              - `TRANSACTION_ISOLATION_SERIALIZABLE`: This level provides the strictest transaction isolation.
-              All queries in the current transaction see only the rows that were fixed prior to execution of the first `SELECT` or `INSERT` query in this transaction.
-              If read and write operations in a concurrent set of serializable transactions overlap and this may cause an inconsistency that is not possible during the serial transaction execution, then one of the transaction will be rolled back, triggering a serialization failure.
+              - `TRANSACTION_ISOLATION_READ_COMMITTED`: An ordinary SELECT sees changes committed by other transactions before the query began
+              and changes made earlier in its own transaction.
+              - `TRANSACTION_ISOLATION_REPEATABLE_READ`: Uses a snapshot taken at the start of the first non-transaction-control statement.
+              Subsequent queries see the same snapshot and changes made earlier in their own transaction.
+              Ordinary SELECT queries do not lock the rows they read.
+              - `TRANSACTION_ISOLATION_SERIALIZABLE`: Uses a snapshot taken at the start of the first non-transaction-control statement
+              and sees changes made earlier in its own transaction.
+              Successful concurrent transactions have the same effect as if they ran one at a time.
+              Applications must be prepared to retry transactions after serialization failures.
             type: string
             enum:
               - TRANSACTION_ISOLATION_UNSPECIFIED
@@ -6285,7 +6346,7 @@ apiPlayground:
             description: |-
               **enum** (ByteaOutput)
               Sets the output format for bytea.
-              - `BYTEA_OUTPUT_HEX`: Each byte is represented by two hexadecimal characters, e.g., 'SELECT '\xDEADBEEF';'.
+              - `BYTEA_OUTPUT_HEX`: Outputs each byte as two hexadecimal digits, prefixed with \x, for example \xdeadbeef.
               - `BYTEA_OUTPUT_ESCAPED`: Standard PostgreSQL format with ASCII characters only.
             type: string
             enum:
@@ -6352,9 +6413,9 @@ apiPlayground:
               **enum** (BackslashQuote)
               Sets whether \"\\'\" is allowed in string literals.
               - `BACKSLASH_QUOTE`: Legacy invalid value. Do not use.
-              - `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as \'.
-              - `BACKSLASH_QUOTE_OFF`: Quotation mark can only be represented using the standard SQL syntax ''.
-              - `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as \' is only permitted for client encodings where \ is not used for multibyte characters.
+              - `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as `\'`.
+              - `BACKSLASH_QUOTE_OFF`: Rejects a single quote escaped with a backslash (`\'`).
+              - `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as `\'` is only permitted for client encodings where `\` is not used for multibyte characters.
             type: string
             enum:
               - BACKSLASH_QUOTE_UNSPECIFIED
@@ -6423,7 +6484,7 @@ apiPlayground:
             description: |-
               **string** (int64)
               Sets the maximum number of simultaneously running autovacuum worker processes.
-              Acceptable values are 1 to 32, inclusive.
+              Acceptable values are 1 to 128, inclusive.
             type: string
             format: int64
           autovacuumVacuumCostDelay:
@@ -6880,12 +6941,14 @@ apiPlayground:
             description: |-
               **string** (int64)
               Age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+              Acceptable values are 0 to 2100000000, inclusive.
             type: string
             format: int64
           vacuumMultixactFailsafeAge:
             description: |-
               **string** (int64)
               Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+              Acceptable values are 0 to 2100000000, inclusive.
             type: string
             format: int64
           pgQualstatsEnabled:
@@ -7023,9 +7086,10 @@ apiPlayground:
               **enum** (PasswordEncryption)
               A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are
               `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_MD5 ``.
-              - `PASSWORD_ENCRYPTION_MD5`: The method md5 uses a custom less secure challenge-response mechanism. It prevents password sniffing and avoids storing passwords on the server in plain text but provides no protection if an attacker manages to steal the password hash from the server. Also, the MD5 hash algorithm is nowadays no longer considered secure against determined attacks.
-              - `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: The method scram-sha-256 performs SCRAM-SHA-256 authentication, as described in RFC 7677. It is a challenge-response scheme that prevents password sniffing on untrusted connections and supports storing passwords on the server in a cryptographically hashed form that is thought to be secure.
-              This is the most secure of the currently provided methods, but it is not supported by older client libraries.
+              - `PASSWORD_ENCRYPTION_MD5`: Stores password verifiers using the legacy MD5 format.
+              Changing this setting does not alter existing password verifiers.
+              - `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: Stores password verifiers using SCRAM-SHA-256.
+              Changing this setting does not alter existing password verifiers.
             type: string
             enum:
               - PASSWORD_ENCRYPTION_UNSPECIFIED
@@ -7216,15 +7280,19 @@ apiPlayground:
             description: |-
               **enum** (SynchronousCommit)
               Sets the current transaction's synchronization level.
-              - `SYNCHRONOUS_COMMIT_ON`: Success is reported to the client if the data is in WAL (Write-Ahead Log), and WAL is written to the storage of both the master and its synchronous standby server. Default value.
-              - `SYNCHRONOUS_COMMIT_OFF`: Success is reported to the client even if the data is not in WAL.
-              There is no synchronous write operation, data may be loss in case of storage subsystem failure.
+              - `SYNCHRONOUS_COMMIT_ON`: Waits for WAL to be flushed to durable storage locally.
+              If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+              to flush WAL to durable storage. Default value.
+              - `SYNCHRONOUS_COMMIT_OFF`: Reports success without waiting for WAL to be flushed to durable storage.
+              Recent acknowledged transactions may be lost if PostgreSQL or the operating system crashes.
               - `SYNCHRONOUS_COMMIT_LOCAL`: Success is reported to the client if the data is in WAL, and WAL is written to the storage of the master server.
               The transaction may be lost due to storage subsystem failure on the master server.
-              - `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Success is reported to the client if the data is in WAL, WAL is written to the storage of the master server, and the server's synchronous standby indicates that it has received WAL and written it out to its operating system.
-              The transaction may be lost due to simultaneous storage subsystem failure on the master and operating system's failure on the synchronous standby.
-              - `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Success is reported to the client if the data is in WAL (Write-Ahead Log), WAL is written to the storage of the master server, and its synchronous standby indicates that it has received WAL and applied it.
-              The transaction may be lost due to irrecoverably failure of both the master and its synchronous standby.
+              - `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Waits for WAL to be flushed to durable storage locally.
+              If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+              to write WAL to their file systems.
+              - `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Waits for WAL to be flushed to durable storage locally.
+              If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+              to flush WAL to durable storage and apply it.
             type: string
             enum:
               - SYNCHRONOUS_COMMIT_UNSPECIFIED
@@ -7460,7 +7528,8 @@ apiPlayground:
             description: |-
               **enum** (LogStatement)
               Sets the type of statements logged.
-              - `LOG_STATEMENT_NONE`: The filter is disabled, no SQL statements are logged.
+              - `LOG_STATEMENT_NONE`: Disables statement logging through log_statement.
+              Other logging settings may still log SQL statements.
               - `LOG_STATEMENT_DDL`: System logs DDL statements, e.g., CREATE, ALTER, DROP etc.
               - `LOG_STATEMENT_MOD`: System logs ddl-statements along with data modification commands, e.g., INSERT, UPDATE, etc.
               - `LOG_STATEMENT_ALL`: System logs all SQL statements.
@@ -7492,11 +7561,15 @@ apiPlayground:
               **enum** (TransactionIsolation)
               Sets the transaction isolation level of each new transaction.
               - `TRANSACTION_ISOLATION_READ_UNCOMMITTED`: This level behaves like `TRANSACTION_ISOLATION_READ_COMMITTED` in PostgreSQL.
-              - `TRANSACTION_ISOLATION_READ_COMMITTED`: On this level query sees only data committed before the query began.
-              - `TRANSACTION_ISOLATION_REPEATABLE_READ`: On this level all subsequent queries in a transaction will see the same rows, that were read by the first `SELECT` or `INSERT` query in this transaction, unchanged (these rows are locked during the first query).
-              - `TRANSACTION_ISOLATION_SERIALIZABLE`: This level provides the strictest transaction isolation.
-              All queries in the current transaction see only the rows that were fixed prior to execution of the first `SELECT` or `INSERT` query in this transaction.
-              If read and write operations in a concurrent set of serializable transactions overlap and this may cause an inconsistency that is not possible during the serial transaction execution, then one of the transaction will be rolled back, triggering a serialization failure.
+              - `TRANSACTION_ISOLATION_READ_COMMITTED`: An ordinary SELECT sees changes committed by other transactions before the query began
+              and changes made earlier in its own transaction.
+              - `TRANSACTION_ISOLATION_REPEATABLE_READ`: Uses a snapshot taken at the start of the first non-transaction-control statement.
+              Subsequent queries see the same snapshot and changes made earlier in their own transaction.
+              Ordinary SELECT queries do not lock the rows they read.
+              - `TRANSACTION_ISOLATION_SERIALIZABLE`: Uses a snapshot taken at the start of the first non-transaction-control statement
+              and sees changes made earlier in its own transaction.
+              Successful concurrent transactions have the same effect as if they ran one at a time.
+              Applications must be prepared to retry transactions after serialization failures.
             type: string
             enum:
               - TRANSACTION_ISOLATION_UNSPECIFIED
@@ -7527,7 +7600,7 @@ apiPlayground:
             description: |-
               **enum** (ByteaOutput)
               Sets the output format for bytea.
-              - `BYTEA_OUTPUT_HEX`: Each byte is represented by two hexadecimal characters, e.g., 'SELECT '\xDEADBEEF';'.
+              - `BYTEA_OUTPUT_HEX`: Outputs each byte as two hexadecimal digits, prefixed with \x, for example \xdeadbeef.
               - `BYTEA_OUTPUT_ESCAPED`: Standard PostgreSQL format with ASCII characters only.
             type: string
             enum:
@@ -7594,9 +7667,9 @@ apiPlayground:
               **enum** (BackslashQuote)
               Sets whether \"\\'\" is allowed in string literals.
               - `BACKSLASH_QUOTE`: Legacy invalid value. Do not use.
-              - `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as \'.
-              - `BACKSLASH_QUOTE_OFF`: Quotation mark can only be represented using the standard SQL syntax ''.
-              - `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as \' is only permitted for client encodings where \ is not used for multibyte characters.
+              - `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as `\'`.
+              - `BACKSLASH_QUOTE_OFF`: Rejects a single quote escaped with a backslash (`\'`).
+              - `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as `\'` is only permitted for client encodings where `\` is not used for multibyte characters.
             type: string
             enum:
               - BACKSLASH_QUOTE_UNSPECIFIED
@@ -7665,7 +7738,7 @@ apiPlayground:
             description: |-
               **string** (int64)
               Sets the maximum number of simultaneously running autovacuum worker processes.
-              Acceptable values are 1 to 32, inclusive.
+              Acceptable values are 1 to 128, inclusive.
             type: string
             format: int64
           autovacuumVacuumCostDelay:
@@ -8117,12 +8190,14 @@ apiPlayground:
             description: |-
               **string** (int64)
               Age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+              Acceptable values are 0 to 2100000000, inclusive.
             type: string
             format: int64
           vacuumMultixactFailsafeAge:
             description: |-
               **string** (int64)
               Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+              Acceptable values are 0 to 2100000000, inclusive.
             type: string
             format: int64
           pgQualstatsEnabled:
@@ -8270,9 +8345,10 @@ apiPlayground:
               **enum** (PasswordEncryption)
               A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are
               `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_MD5 ``.
-              - `PASSWORD_ENCRYPTION_MD5`: The method md5 uses a custom less secure challenge-response mechanism. It prevents password sniffing and avoids storing passwords on the server in plain text but provides no protection if an attacker manages to steal the password hash from the server. Also, the MD5 hash algorithm is nowadays no longer considered secure against determined attacks.
-              - `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: The method scram-sha-256 performs SCRAM-SHA-256 authentication, as described in RFC 7677. It is a challenge-response scheme that prevents password sniffing on untrusted connections and supports storing passwords on the server in a cryptographically hashed form that is thought to be secure.
-              This is the most secure of the currently provided methods, but it is not supported by older client libraries.
+              - `PASSWORD_ENCRYPTION_MD5`: Stores password verifiers using the legacy MD5 format.
+              Changing this setting does not alter existing password verifiers.
+              - `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: Stores password verifiers using SCRAM-SHA-256.
+              Changing this setting does not alter existing password verifiers.
             type: string
             enum:
               - PASSWORD_ENCRYPTION_UNSPECIFIED
@@ -8469,15 +8545,19 @@ apiPlayground:
             description: |-
               **enum** (SynchronousCommit)
               Sets the current transaction's synchronization level.
-              - `SYNCHRONOUS_COMMIT_ON`: Success is reported to the client if the data is in WAL (Write-Ahead Log), and WAL is written to the storage of both the master and its synchronous standby server. Default value.
-              - `SYNCHRONOUS_COMMIT_OFF`: Success is reported to the client even if the data is not in WAL.
-              There is no synchronous write operation, data may be loss in case of storage subsystem failure.
+              - `SYNCHRONOUS_COMMIT_ON`: Waits for WAL to be flushed to durable storage locally.
+              If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+              to flush WAL to durable storage. Default value.
+              - `SYNCHRONOUS_COMMIT_OFF`: Reports success without waiting for WAL to be flushed to durable storage.
+              Recent acknowledged transactions may be lost if PostgreSQL or the operating system crashes.
               - `SYNCHRONOUS_COMMIT_LOCAL`: Success is reported to the client if the data is in WAL, and WAL is written to the storage of the master server.
               The transaction may be lost due to storage subsystem failure on the master server.
-              - `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Success is reported to the client if the data is in WAL, WAL is written to the storage of the master server, and the server's synchronous standby indicates that it has received WAL and written it out to its operating system.
-              The transaction may be lost due to simultaneous storage subsystem failure on the master and operating system's failure on the synchronous standby.
-              - `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Success is reported to the client if the data is in WAL (Write-Ahead Log), WAL is written to the storage of the master server, and its synchronous standby indicates that it has received WAL and applied it.
-              The transaction may be lost due to irrecoverably failure of both the master and its synchronous standby.
+              - `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Waits for WAL to be flushed to durable storage locally.
+              If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+              to write WAL to their file systems.
+              - `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Waits for WAL to be flushed to durable storage locally.
+              If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+              to flush WAL to durable storage and apply it.
             type: string
             enum:
               - SYNCHRONOUS_COMMIT_UNSPECIFIED
@@ -8713,7 +8793,8 @@ apiPlayground:
             description: |-
               **enum** (LogStatement)
               Sets the type of statements logged.
-              - `LOG_STATEMENT_NONE`: The filter is disabled, no SQL statements are logged.
+              - `LOG_STATEMENT_NONE`: Disables statement logging through log_statement.
+              Other logging settings may still log SQL statements.
               - `LOG_STATEMENT_DDL`: System logs DDL statements, e.g., CREATE, ALTER, DROP etc.
               - `LOG_STATEMENT_MOD`: System logs ddl-statements along with data modification commands, e.g., INSERT, UPDATE, etc.
               - `LOG_STATEMENT_ALL`: System logs all SQL statements.
@@ -8745,11 +8826,15 @@ apiPlayground:
               **enum** (TransactionIsolation)
               Sets the transaction isolation level of each new transaction.
               - `TRANSACTION_ISOLATION_READ_UNCOMMITTED`: This level behaves like `TRANSACTION_ISOLATION_READ_COMMITTED` in PostgreSQL.
-              - `TRANSACTION_ISOLATION_READ_COMMITTED`: On this level query sees only data committed before the query began.
-              - `TRANSACTION_ISOLATION_REPEATABLE_READ`: On this level all subsequent queries in a transaction will see the same rows, that were read by the first `SELECT` or `INSERT` query in this transaction, unchanged (these rows are locked during the first query).
-              - `TRANSACTION_ISOLATION_SERIALIZABLE`: This level provides the strictest transaction isolation.
-              All queries in the current transaction see only the rows that were fixed prior to execution of the first `SELECT` or `INSERT` query in this transaction.
-              If read and write operations in a concurrent set of serializable transactions overlap and this may cause an inconsistency that is not possible during the serial transaction execution, then one of the transaction will be rolled back, triggering a serialization failure.
+              - `TRANSACTION_ISOLATION_READ_COMMITTED`: An ordinary SELECT sees changes committed by other transactions before the query began
+              and changes made earlier in its own transaction.
+              - `TRANSACTION_ISOLATION_REPEATABLE_READ`: Uses a snapshot taken at the start of the first non-transaction-control statement.
+              Subsequent queries see the same snapshot and changes made earlier in their own transaction.
+              Ordinary SELECT queries do not lock the rows they read.
+              - `TRANSACTION_ISOLATION_SERIALIZABLE`: Uses a snapshot taken at the start of the first non-transaction-control statement
+              and sees changes made earlier in its own transaction.
+              Successful concurrent transactions have the same effect as if they ran one at a time.
+              Applications must be prepared to retry transactions after serialization failures.
             type: string
             enum:
               - TRANSACTION_ISOLATION_UNSPECIFIED
@@ -8780,7 +8865,7 @@ apiPlayground:
             description: |-
               **enum** (ByteaOutput)
               Sets the output format for bytea.
-              - `BYTEA_OUTPUT_HEX`: Each byte is represented by two hexadecimal characters, e.g., 'SELECT '\xDEADBEEF';'.
+              - `BYTEA_OUTPUT_HEX`: Outputs each byte as two hexadecimal digits, prefixed with \x, for example \xdeadbeef.
               - `BYTEA_OUTPUT_ESCAPED`: Standard PostgreSQL format with ASCII characters only.
             type: string
             enum:
@@ -8847,9 +8932,9 @@ apiPlayground:
               **enum** (BackslashQuote)
               Sets whether \"\\'\" is allowed in string literals.
               - `BACKSLASH_QUOTE`: Legacy invalid value. Do not use.
-              - `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as \'.
-              - `BACKSLASH_QUOTE_OFF`: Quotation mark can only be represented using the standard SQL syntax ''.
-              - `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as \' is only permitted for client encodings where \ is not used for multibyte characters.
+              - `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as `\'`.
+              - `BACKSLASH_QUOTE_OFF`: Rejects a single quote escaped with a backslash (`\'`).
+              - `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as `\'` is only permitted for client encodings where `\` is not used for multibyte characters.
             type: string
             enum:
               - BACKSLASH_QUOTE_UNSPECIFIED
@@ -8918,7 +9003,7 @@ apiPlayground:
             description: |-
               **string** (int64)
               Sets the maximum number of simultaneously running autovacuum worker processes.
-              Acceptable values are 1 to 32, inclusive.
+              Acceptable values are 1 to 128, inclusive.
             type: string
             format: int64
           autovacuumVacuumCostDelay:
@@ -9375,12 +9460,14 @@ apiPlayground:
             description: |-
               **string** (int64)
               Age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+              Acceptable values are 0 to 2100000000, inclusive.
             type: string
             format: int64
           vacuumMultixactFailsafeAge:
             description: |-
               **string** (int64)
               Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+              Acceptable values are 0 to 2100000000, inclusive.
             type: string
             format: int64
           pgQualstatsEnabled:
@@ -9533,9 +9620,10 @@ apiPlayground:
               **enum** (PasswordEncryption)
               A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are
               `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_MD5 ``.
-              - `PASSWORD_ENCRYPTION_MD5`: The method md5 uses a custom less secure challenge-response mechanism. It prevents password sniffing and avoids storing passwords on the server in plain text but provides no protection if an attacker manages to steal the password hash from the server. Also, the MD5 hash algorithm is nowadays no longer considered secure against determined attacks.
-              - `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: The method scram-sha-256 performs SCRAM-SHA-256 authentication, as described in RFC 7677. It is a challenge-response scheme that prevents password sniffing on untrusted connections and supports storing passwords on the server in a cryptographically hashed form that is thought to be secure.
-              This is the most secure of the currently provided methods, but it is not supported by older client libraries.
+              - `PASSWORD_ENCRYPTION_MD5`: Stores password verifiers using the legacy MD5 format.
+              Changing this setting does not alter existing password verifiers.
+              - `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: Stores password verifiers using SCRAM-SHA-256.
+              Changing this setting does not alter existing password verifiers.
             type: string
             enum:
               - PASSWORD_ENCRYPTION_UNSPECIFIED
@@ -9732,15 +9820,19 @@ apiPlayground:
             description: |-
               **enum** (SynchronousCommit)
               Sets the current transaction's synchronization level.
-              - `SYNCHRONOUS_COMMIT_ON`: Success is reported to the client if the data is in WAL (Write-Ahead Log), and WAL is written to the storage of both the master and its synchronous standby server. Default value.
-              - `SYNCHRONOUS_COMMIT_OFF`: Success is reported to the client even if the data is not in WAL.
-              There is no synchronous write operation, data may be loss in case of storage subsystem failure.
+              - `SYNCHRONOUS_COMMIT_ON`: Waits for WAL to be flushed to durable storage locally.
+              If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+              to flush WAL to durable storage. Default value.
+              - `SYNCHRONOUS_COMMIT_OFF`: Reports success without waiting for WAL to be flushed to durable storage.
+              Recent acknowledged transactions may be lost if PostgreSQL or the operating system crashes.
               - `SYNCHRONOUS_COMMIT_LOCAL`: Success is reported to the client if the data is in WAL, and WAL is written to the storage of the master server.
               The transaction may be lost due to storage subsystem failure on the master server.
-              - `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Success is reported to the client if the data is in WAL, WAL is written to the storage of the master server, and the server's synchronous standby indicates that it has received WAL and written it out to its operating system.
-              The transaction may be lost due to simultaneous storage subsystem failure on the master and operating system's failure on the synchronous standby.
-              - `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Success is reported to the client if the data is in WAL (Write-Ahead Log), WAL is written to the storage of the master server, and its synchronous standby indicates that it has received WAL and applied it.
-              The transaction may be lost due to irrecoverably failure of both the master and its synchronous standby.
+              - `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Waits for WAL to be flushed to durable storage locally.
+              If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+              to write WAL to their file systems.
+              - `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Waits for WAL to be flushed to durable storage locally.
+              If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+              to flush WAL to durable storage and apply it.
             type: string
             enum:
               - SYNCHRONOUS_COMMIT_UNSPECIFIED
@@ -9976,7 +10068,8 @@ apiPlayground:
             description: |-
               **enum** (LogStatement)
               Sets the type of statements logged.
-              - `LOG_STATEMENT_NONE`: The filter is disabled, no SQL statements are logged.
+              - `LOG_STATEMENT_NONE`: Disables statement logging through log_statement.
+              Other logging settings may still log SQL statements.
               - `LOG_STATEMENT_DDL`: System logs DDL statements, e.g., CREATE, ALTER, DROP etc.
               - `LOG_STATEMENT_MOD`: System logs ddl-statements along with data modification commands, e.g., INSERT, UPDATE, etc.
               - `LOG_STATEMENT_ALL`: System logs all SQL statements.
@@ -10008,11 +10101,15 @@ apiPlayground:
               **enum** (TransactionIsolation)
               Sets the transaction isolation level of each new transaction.
               - `TRANSACTION_ISOLATION_READ_UNCOMMITTED`: This level behaves like `TRANSACTION_ISOLATION_READ_COMMITTED` in PostgreSQL.
-              - `TRANSACTION_ISOLATION_READ_COMMITTED`: On this level query sees only data committed before the query began.
-              - `TRANSACTION_ISOLATION_REPEATABLE_READ`: On this level all subsequent queries in a transaction will see the same rows, that were read by the first `SELECT` or `INSERT` query in this transaction, unchanged (these rows are locked during the first query).
-              - `TRANSACTION_ISOLATION_SERIALIZABLE`: This level provides the strictest transaction isolation.
-              All queries in the current transaction see only the rows that were fixed prior to execution of the first `SELECT` or `INSERT` query in this transaction.
-              If read and write operations in a concurrent set of serializable transactions overlap and this may cause an inconsistency that is not possible during the serial transaction execution, then one of the transaction will be rolled back, triggering a serialization failure.
+              - `TRANSACTION_ISOLATION_READ_COMMITTED`: An ordinary SELECT sees changes committed by other transactions before the query began
+              and changes made earlier in its own transaction.
+              - `TRANSACTION_ISOLATION_REPEATABLE_READ`: Uses a snapshot taken at the start of the first non-transaction-control statement.
+              Subsequent queries see the same snapshot and changes made earlier in their own transaction.
+              Ordinary SELECT queries do not lock the rows they read.
+              - `TRANSACTION_ISOLATION_SERIALIZABLE`: Uses a snapshot taken at the start of the first non-transaction-control statement
+              and sees changes made earlier in its own transaction.
+              Successful concurrent transactions have the same effect as if they ran one at a time.
+              Applications must be prepared to retry transactions after serialization failures.
             type: string
             enum:
               - TRANSACTION_ISOLATION_UNSPECIFIED
@@ -10043,7 +10140,7 @@ apiPlayground:
             description: |-
               **enum** (ByteaOutput)
               Sets the output format for bytea.
-              - `BYTEA_OUTPUT_HEX`: Each byte is represented by two hexadecimal characters, e.g., 'SELECT '\xDEADBEEF';'.
+              - `BYTEA_OUTPUT_HEX`: Outputs each byte as two hexadecimal digits, prefixed with \x, for example \xdeadbeef.
               - `BYTEA_OUTPUT_ESCAPED`: Standard PostgreSQL format with ASCII characters only.
             type: string
             enum:
@@ -10110,9 +10207,9 @@ apiPlayground:
               **enum** (BackslashQuote)
               Sets whether \"\\'\" is allowed in string literals.
               - `BACKSLASH_QUOTE`: Legacy invalid value. Do not use.
-              - `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as \'.
-              - `BACKSLASH_QUOTE_OFF`: Quotation mark can only be represented using the standard SQL syntax ''.
-              - `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as \' is only permitted for client encodings where \ is not used for multibyte characters.
+              - `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as `\'`.
+              - `BACKSLASH_QUOTE_OFF`: Rejects a single quote escaped with a backslash (`\'`).
+              - `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as `\'` is only permitted for client encodings where `\` is not used for multibyte characters.
             type: string
             enum:
               - BACKSLASH_QUOTE_UNSPECIFIED
@@ -10181,7 +10278,7 @@ apiPlayground:
             description: |-
               **string** (int64)
               Sets the maximum number of simultaneously running autovacuum worker processes.
-              Acceptable values are 1 to 32, inclusive.
+              Acceptable values are 1 to 128, inclusive.
             type: string
             format: int64
           autovacuumVacuumCostDelay:
@@ -10633,12 +10730,14 @@ apiPlayground:
             description: |-
               **string** (int64)
               Age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+              Acceptable values are 0 to 2100000000, inclusive.
             type: string
             format: int64
           vacuumMultixactFailsafeAge:
             description: |-
               **string** (int64)
               Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+              Acceptable values are 0 to 2100000000, inclusive.
             type: string
             format: int64
           pgQualstatsEnabled:
@@ -10786,9 +10885,10 @@ apiPlayground:
               **enum** (PasswordEncryption)
               A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are
               `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_MD5 ``.
-              - `PASSWORD_ENCRYPTION_MD5`: The method md5 uses a custom less secure challenge-response mechanism. It prevents password sniffing and avoids storing passwords on the server in plain text but provides no protection if an attacker manages to steal the password hash from the server. Also, the MD5 hash algorithm is nowadays no longer considered secure against determined attacks.
-              - `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: The method scram-sha-256 performs SCRAM-SHA-256 authentication, as described in RFC 7677. It is a challenge-response scheme that prevents password sniffing on untrusted connections and supports storing passwords on the server in a cryptographically hashed form that is thought to be secure.
-              This is the most secure of the currently provided methods, but it is not supported by older client libraries.
+              - `PASSWORD_ENCRYPTION_MD5`: Stores password verifiers using the legacy MD5 format.
+              Changing this setting does not alter existing password verifiers.
+              - `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: Stores password verifiers using SCRAM-SHA-256.
+              Changing this setting does not alter existing password verifiers.
             type: string
             enum:
               - PASSWORD_ENCRYPTION_UNSPECIFIED
@@ -10985,15 +11085,19 @@ apiPlayground:
             description: |-
               **enum** (SynchronousCommit)
               Sets the current transaction's synchronization level.
-              - `SYNCHRONOUS_COMMIT_ON`: Success is reported to the client if the data is in WAL (Write-Ahead Log), and WAL is written to the storage of both the master and its synchronous standby server. Default value.
-              - `SYNCHRONOUS_COMMIT_OFF`: Success is reported to the client even if the data is not in WAL.
-              There is no synchronous write operation, data may be loss in case of storage subsystem failure.
+              - `SYNCHRONOUS_COMMIT_ON`: Waits for WAL to be flushed to durable storage locally.
+              If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+              to flush WAL to durable storage. Default value.
+              - `SYNCHRONOUS_COMMIT_OFF`: Reports success without waiting for WAL to be flushed to durable storage.
+              Recent acknowledged transactions may be lost if PostgreSQL or the operating system crashes.
               - `SYNCHRONOUS_COMMIT_LOCAL`: Success is reported to the client if the data is in WAL, and WAL is written to the storage of the master server.
               The transaction may be lost due to storage subsystem failure on the master server.
-              - `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Success is reported to the client if the data is in WAL, WAL is written to the storage of the master server, and the server's synchronous standby indicates that it has received WAL and written it out to its operating system.
-              The transaction may be lost due to simultaneous storage subsystem failure on the master and operating system's failure on the synchronous standby.
-              - `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Success is reported to the client if the data is in WAL (Write-Ahead Log), WAL is written to the storage of the master server, and its synchronous standby indicates that it has received WAL and applied it.
-              The transaction may be lost due to irrecoverably failure of both the master and its synchronous standby.
+              - `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Waits for WAL to be flushed to durable storage locally.
+              If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+              to write WAL to their file systems.
+              - `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Waits for WAL to be flushed to durable storage locally.
+              If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+              to flush WAL to durable storage and apply it.
             type: string
             enum:
               - SYNCHRONOUS_COMMIT_UNSPECIFIED
@@ -11229,7 +11333,8 @@ apiPlayground:
             description: |-
               **enum** (LogStatement)
               Sets the type of statements logged.
-              - `LOG_STATEMENT_NONE`: The filter is disabled, no SQL statements are logged.
+              - `LOG_STATEMENT_NONE`: Disables statement logging through log_statement.
+              Other logging settings may still log SQL statements.
               - `LOG_STATEMENT_DDL`: System logs DDL statements, e.g., CREATE, ALTER, DROP etc.
               - `LOG_STATEMENT_MOD`: System logs ddl-statements along with data modification commands, e.g., INSERT, UPDATE, etc.
               - `LOG_STATEMENT_ALL`: System logs all SQL statements.
@@ -11261,11 +11366,15 @@ apiPlayground:
               **enum** (TransactionIsolation)
               Sets the transaction isolation level of each new transaction.
               - `TRANSACTION_ISOLATION_READ_UNCOMMITTED`: This level behaves like `TRANSACTION_ISOLATION_READ_COMMITTED` in PostgreSQL.
-              - `TRANSACTION_ISOLATION_READ_COMMITTED`: On this level query sees only data committed before the query began.
-              - `TRANSACTION_ISOLATION_REPEATABLE_READ`: On this level all subsequent queries in a transaction will see the same rows, that were read by the first `SELECT` or `INSERT` query in this transaction, unchanged (these rows are locked during the first query).
-              - `TRANSACTION_ISOLATION_SERIALIZABLE`: This level provides the strictest transaction isolation.
-              All queries in the current transaction see only the rows that were fixed prior to execution of the first `SELECT` or `INSERT` query in this transaction.
-              If read and write operations in a concurrent set of serializable transactions overlap and this may cause an inconsistency that is not possible during the serial transaction execution, then one of the transaction will be rolled back, triggering a serialization failure.
+              - `TRANSACTION_ISOLATION_READ_COMMITTED`: An ordinary SELECT sees changes committed by other transactions before the query began
+              and changes made earlier in its own transaction.
+              - `TRANSACTION_ISOLATION_REPEATABLE_READ`: Uses a snapshot taken at the start of the first non-transaction-control statement.
+              Subsequent queries see the same snapshot and changes made earlier in their own transaction.
+              Ordinary SELECT queries do not lock the rows they read.
+              - `TRANSACTION_ISOLATION_SERIALIZABLE`: Uses a snapshot taken at the start of the first non-transaction-control statement
+              and sees changes made earlier in its own transaction.
+              Successful concurrent transactions have the same effect as if they ran one at a time.
+              Applications must be prepared to retry transactions after serialization failures.
             type: string
             enum:
               - TRANSACTION_ISOLATION_UNSPECIFIED
@@ -11296,7 +11405,7 @@ apiPlayground:
             description: |-
               **enum** (ByteaOutput)
               Sets the output format for bytea.
-              - `BYTEA_OUTPUT_HEX`: Each byte is represented by two hexadecimal characters, e.g., 'SELECT '\xDEADBEEF';'.
+              - `BYTEA_OUTPUT_HEX`: Outputs each byte as two hexadecimal digits, prefixed with \x, for example \xdeadbeef.
               - `BYTEA_OUTPUT_ESCAPED`: Standard PostgreSQL format with ASCII characters only.
             type: string
             enum:
@@ -11363,9 +11472,9 @@ apiPlayground:
               **enum** (BackslashQuote)
               Sets whether \"\\'\" is allowed in string literals.
               - `BACKSLASH_QUOTE`: Legacy invalid value. Do not use.
-              - `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as \'.
-              - `BACKSLASH_QUOTE_OFF`: Quotation mark can only be represented using the standard SQL syntax ''.
-              - `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as \' is only permitted for client encodings where \ is not used for multibyte characters.
+              - `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as `\'`.
+              - `BACKSLASH_QUOTE_OFF`: Rejects a single quote escaped with a backslash (`\'`).
+              - `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as `\'` is only permitted for client encodings where `\` is not used for multibyte characters.
             type: string
             enum:
               - BACKSLASH_QUOTE_UNSPECIFIED
@@ -11434,7 +11543,7 @@ apiPlayground:
             description: |-
               **string** (int64)
               Sets the maximum number of simultaneously running autovacuum worker processes.
-              Acceptable values are 1 to 32, inclusive.
+              Acceptable values are 1 to 128, inclusive.
             type: string
             format: int64
           autovacuumVacuumCostDelay:
@@ -11891,12 +12000,14 @@ apiPlayground:
             description: |-
               **string** (int64)
               Age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+              Acceptable values are 0 to 2100000000, inclusive.
             type: string
             format: int64
           vacuumMultixactFailsafeAge:
             description: |-
               **string** (int64)
               Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+              Acceptable values are 0 to 2100000000, inclusive.
             type: string
             format: int64
           pgQualstatsEnabled:
@@ -12049,9 +12160,10 @@ apiPlayground:
               **enum** (PasswordEncryption)
               A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are
               `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_MD5 ``.
-              - `PASSWORD_ENCRYPTION_MD5`: The method md5 uses a custom less secure challenge-response mechanism. It prevents password sniffing and avoids storing passwords on the server in plain text but provides no protection if an attacker manages to steal the password hash from the server. Also, the MD5 hash algorithm is nowadays no longer considered secure against determined attacks.
-              - `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: The method scram-sha-256 performs SCRAM-SHA-256 authentication, as described in RFC 7677. It is a challenge-response scheme that prevents password sniffing on untrusted connections and supports storing passwords on the server in a cryptographically hashed form that is thought to be secure.
-              This is the most secure of the currently provided methods, but it is not supported by older client libraries.
+              - `PASSWORD_ENCRYPTION_MD5`: Stores password verifiers using the legacy MD5 format.
+              Changing this setting does not alter existing password verifiers.
+              - `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: Stores password verifiers using SCRAM-SHA-256.
+              Changing this setting does not alter existing password verifiers.
             type: string
             enum:
               - PASSWORD_ENCRYPTION_UNSPECIFIED
@@ -12241,15 +12353,19 @@ apiPlayground:
             description: |-
               **enum** (SynchronousCommit)
               Sets the current transaction's synchronization level.
-              - `SYNCHRONOUS_COMMIT_ON`: Success is reported to the client if the data is in WAL (Write-Ahead Log), and WAL is written to the storage of both the master and its synchronous standby server. Default value.
-              - `SYNCHRONOUS_COMMIT_OFF`: Success is reported to the client even if the data is not in WAL.
-              There is no synchronous write operation, data may be loss in case of storage subsystem failure.
+              - `SYNCHRONOUS_COMMIT_ON`: Waits for WAL to be flushed to durable storage locally.
+              If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+              to flush WAL to durable storage. Default value.
+              - `SYNCHRONOUS_COMMIT_OFF`: Reports success without waiting for WAL to be flushed to durable storage.
+              Recent acknowledged transactions may be lost if PostgreSQL or the operating system crashes.
               - `SYNCHRONOUS_COMMIT_LOCAL`: Success is reported to the client if the data is in WAL, and WAL is written to the storage of the master server.
               The transaction may be lost due to storage subsystem failure on the master server.
-              - `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Success is reported to the client if the data is in WAL, WAL is written to the storage of the master server, and the server's synchronous standby indicates that it has received WAL and written it out to its operating system.
-              The transaction may be lost due to simultaneous storage subsystem failure on the master and operating system's failure on the synchronous standby.
-              - `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Success is reported to the client if the data is in WAL (Write-Ahead Log), WAL is written to the storage of the master server, and its synchronous standby indicates that it has received WAL and applied it.
-              The transaction may be lost due to irrecoverably failure of both the master and its synchronous standby.
+              - `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Waits for WAL to be flushed to durable storage locally.
+              If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+              to write WAL to their file systems.
+              - `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Waits for WAL to be flushed to durable storage locally.
+              If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+              to flush WAL to durable storage and apply it.
             type: string
             enum:
               - SYNCHRONOUS_COMMIT_UNSPECIFIED
@@ -12485,7 +12601,8 @@ apiPlayground:
             description: |-
               **enum** (LogStatement)
               Sets the type of statements logged.
-              - `LOG_STATEMENT_NONE`: The filter is disabled, no SQL statements are logged.
+              - `LOG_STATEMENT_NONE`: Disables statement logging through log_statement.
+              Other logging settings may still log SQL statements.
               - `LOG_STATEMENT_DDL`: System logs DDL statements, e.g., CREATE, ALTER, DROP etc.
               - `LOG_STATEMENT_MOD`: System logs ddl-statements along with data modification commands, e.g., INSERT, UPDATE, etc.
               - `LOG_STATEMENT_ALL`: System logs all SQL statements.
@@ -12517,11 +12634,15 @@ apiPlayground:
               **enum** (TransactionIsolation)
               Sets the transaction isolation level of each new transaction.
               - `TRANSACTION_ISOLATION_READ_UNCOMMITTED`: This level behaves like `TRANSACTION_ISOLATION_READ_COMMITTED` in PostgreSQL.
-              - `TRANSACTION_ISOLATION_READ_COMMITTED`: On this level query sees only data committed before the query began.
-              - `TRANSACTION_ISOLATION_REPEATABLE_READ`: On this level all subsequent queries in a transaction will see the same rows, that were read by the first `SELECT` or `INSERT` query in this transaction, unchanged (these rows are locked during the first query).
-              - `TRANSACTION_ISOLATION_SERIALIZABLE`: This level provides the strictest transaction isolation.
-              All queries in the current transaction see only the rows that were fixed prior to execution of the first `SELECT` or `INSERT` query in this transaction.
-              If read and write operations in a concurrent set of serializable transactions overlap and this may cause an inconsistency that is not possible during the serial transaction execution, then one of the transaction will be rolled back, triggering a serialization failure.
+              - `TRANSACTION_ISOLATION_READ_COMMITTED`: An ordinary SELECT sees changes committed by other transactions before the query began
+              and changes made earlier in its own transaction.
+              - `TRANSACTION_ISOLATION_REPEATABLE_READ`: Uses a snapshot taken at the start of the first non-transaction-control statement.
+              Subsequent queries see the same snapshot and changes made earlier in their own transaction.
+              Ordinary SELECT queries do not lock the rows they read.
+              - `TRANSACTION_ISOLATION_SERIALIZABLE`: Uses a snapshot taken at the start of the first non-transaction-control statement
+              and sees changes made earlier in its own transaction.
+              Successful concurrent transactions have the same effect as if they ran one at a time.
+              Applications must be prepared to retry transactions after serialization failures.
             type: string
             enum:
               - TRANSACTION_ISOLATION_UNSPECIFIED
@@ -12553,7 +12674,7 @@ apiPlayground:
             description: |-
               **enum** (ByteaOutput)
               Sets the output format for bytea.
-              - `BYTEA_OUTPUT_HEX`: Each byte is represented by two hexadecimal characters, e.g., 'SELECT '\xDEADBEEF';'.
+              - `BYTEA_OUTPUT_HEX`: Outputs each byte as two hexadecimal digits, prefixed with \x, for example \xdeadbeef.
               - `BYTEA_OUTPUT_ESCAPED`: Standard PostgreSQL format with ASCII characters only.
             type: string
             enum:
@@ -12620,9 +12741,9 @@ apiPlayground:
               **enum** (BackslashQuote)
               Sets whether \"\\'\" is allowed in string literals.
               - `BACKSLASH_QUOTE`: Legacy invalid value. Do not use.
-              - `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as \'.
-              - `BACKSLASH_QUOTE_OFF`: Quotation mark can only be represented using the standard SQL syntax ''.
-              - `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as \' is only permitted for client encodings where \ is not used for multibyte characters.
+              - `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as `\'`.
+              - `BACKSLASH_QUOTE_OFF`: Rejects a single quote escaped with a backslash (`\'`).
+              - `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as `\'` is only permitted for client encodings where `\` is not used for multibyte characters.
             type: string
             enum:
               - BACKSLASH_QUOTE_UNSPECIFIED
@@ -12691,7 +12812,7 @@ apiPlayground:
             description: |-
               **string** (int64)
               Sets the maximum number of simultaneously running autovacuum worker processes.
-              Acceptable values are 1 to 32, inclusive.
+              Acceptable values are 1 to 128, inclusive.
             type: string
             format: int64
           autovacuumVacuumCostDelay:
@@ -13143,12 +13264,14 @@ apiPlayground:
             description: |-
               **string** (int64)
               Age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+              Acceptable values are 0 to 2100000000, inclusive.
             type: string
             format: int64
           vacuumMultixactFailsafeAge:
             description: |-
               **string** (int64)
               Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+              Acceptable values are 0 to 2100000000, inclusive.
             type: string
             format: int64
           pgQualstatsEnabled:
@@ -13295,9 +13418,10 @@ apiPlayground:
               **enum** (PasswordEncryption)
               A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are
               `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``.
-              - `PASSWORD_ENCRYPTION_MD5`: The method md5 uses a custom less secure challenge-response mechanism. It prevents password sniffing and avoids storing passwords on the server in plain text but provides no protection if an attacker manages to steal the password hash from the server. Also, the MD5 hash algorithm is nowadays no longer considered secure against determined attacks.
-              - `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: The method scram-sha-256 performs SCRAM-SHA-256 authentication, as described in RFC 7677. It is a challenge-response scheme that prevents password sniffing on untrusted connections and supports storing passwords on the server in a cryptographically hashed form that is thought to be secure.
-              This is the most secure of the currently provided methods, but it is not supported by older client libraries.
+              - `PASSWORD_ENCRYPTION_MD5`: Stores password verifiers using the legacy MD5 format.
+              Changing this setting does not alter existing password verifiers.
+              - `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: Stores password verifiers using SCRAM-SHA-256.
+              Changing this setting does not alter existing password verifiers.
             type: string
             enum:
               - PASSWORD_ENCRYPTION_UNSPECIFIED
@@ -13513,15 +13637,19 @@ apiPlayground:
             description: |-
               **enum** (SynchronousCommit)
               Sets the current transaction's synchronization level.
-              - `SYNCHRONOUS_COMMIT_ON`: Success is reported to the client if the data is in WAL (Write-Ahead Log), and WAL is written to the storage of both the master and its synchronous standby server. Default value.
-              - `SYNCHRONOUS_COMMIT_OFF`: Success is reported to the client even if the data is not in WAL.
-              There is no synchronous write operation, data may be loss in case of storage subsystem failure.
+              - `SYNCHRONOUS_COMMIT_ON`: Waits for WAL to be flushed to durable storage locally.
+              If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+              to flush WAL to durable storage. Default value.
+              - `SYNCHRONOUS_COMMIT_OFF`: Reports success without waiting for WAL to be flushed to durable storage.
+              Recent acknowledged transactions may be lost if PostgreSQL or the operating system crashes.
               - `SYNCHRONOUS_COMMIT_LOCAL`: Success is reported to the client if the data is in WAL, and WAL is written to the storage of the master server.
               The transaction may be lost due to storage subsystem failure on the master server.
-              - `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Success is reported to the client if the data is in WAL, WAL is written to the storage of the master server, and the server's synchronous standby indicates that it has received WAL and written it out to its operating system.
-              The transaction may be lost due to simultaneous storage subsystem failure on the master and operating system's failure on the synchronous standby.
-              - `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Success is reported to the client if the data is in WAL (Write-Ahead Log), WAL is written to the storage of the master server, and its synchronous standby indicates that it has received WAL and applied it.
-              The transaction may be lost due to irrecoverably failure of both the master and its synchronous standby.
+              - `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Waits for WAL to be flushed to durable storage locally.
+              If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+              to write WAL to their file systems.
+              - `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Waits for WAL to be flushed to durable storage locally.
+              If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+              to flush WAL to durable storage and apply it.
             type: string
             enum:
               - SYNCHRONOUS_COMMIT_UNSPECIFIED
@@ -13757,7 +13885,8 @@ apiPlayground:
             description: |-
               **enum** (LogStatement)
               Sets the type of statements logged.
-              - `LOG_STATEMENT_NONE`: The filter is disabled, no SQL statements are logged.
+              - `LOG_STATEMENT_NONE`: Disables statement logging through log_statement.
+              Other logging settings may still log SQL statements.
               - `LOG_STATEMENT_DDL`: System logs DDL statements, e.g., CREATE, ALTER, DROP etc.
               - `LOG_STATEMENT_MOD`: System logs ddl-statements along with data modification commands, e.g., INSERT, UPDATE, etc.
               - `LOG_STATEMENT_ALL`: System logs all SQL statements.
@@ -13789,11 +13918,15 @@ apiPlayground:
               **enum** (TransactionIsolation)
               Sets the transaction isolation level of each new transaction.
               - `TRANSACTION_ISOLATION_READ_UNCOMMITTED`: This level behaves like `TRANSACTION_ISOLATION_READ_COMMITTED` in PostgreSQL.
-              - `TRANSACTION_ISOLATION_READ_COMMITTED`: On this level query sees only data committed before the query began.
-              - `TRANSACTION_ISOLATION_REPEATABLE_READ`: On this level all subsequent queries in a transaction will see the same rows, that were read by the first `SELECT` or `INSERT` query in this transaction, unchanged (these rows are locked during the first query).
-              - `TRANSACTION_ISOLATION_SERIALIZABLE`: This level provides the strictest transaction isolation.
-              All queries in the current transaction see only the rows that were fixed prior to execution of the first `SELECT` or `INSERT` query in this transaction.
-              If read and write operations in a concurrent set of serializable transactions overlap and this may cause an inconsistency that is not possible during the serial transaction execution, then one of the transaction will be rolled back, triggering a serialization failure.
+              - `TRANSACTION_ISOLATION_READ_COMMITTED`: An ordinary SELECT sees changes committed by other transactions before the query began
+              and changes made earlier in its own transaction.
+              - `TRANSACTION_ISOLATION_REPEATABLE_READ`: Uses a snapshot taken at the start of the first non-transaction-control statement.
+              Subsequent queries see the same snapshot and changes made earlier in their own transaction.
+              Ordinary SELECT queries do not lock the rows they read.
+              - `TRANSACTION_ISOLATION_SERIALIZABLE`: Uses a snapshot taken at the start of the first non-transaction-control statement
+              and sees changes made earlier in its own transaction.
+              Successful concurrent transactions have the same effect as if they ran one at a time.
+              Applications must be prepared to retry transactions after serialization failures.
             type: string
             enum:
               - TRANSACTION_ISOLATION_UNSPECIFIED
@@ -13825,7 +13958,7 @@ apiPlayground:
             description: |-
               **enum** (ByteaOutput)
               Sets the output format for bytea.
-              - `BYTEA_OUTPUT_HEX`: Each byte is represented by two hexadecimal characters, e.g., 'SELECT '\xDEADBEEF';'.
+              - `BYTEA_OUTPUT_HEX`: Outputs each byte as two hexadecimal digits, prefixed with \x, for example \xdeadbeef.
               - `BYTEA_OUTPUT_ESCAPED`: Standard PostgreSQL format with ASCII characters only.
             type: string
             enum:
@@ -13892,9 +14025,9 @@ apiPlayground:
               **enum** (BackslashQuote)
               Sets whether \"\\'\" is allowed in string literals.
               - `BACKSLASH_QUOTE`: Legacy invalid value. Do not use.
-              - `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as \'.
-              - `BACKSLASH_QUOTE_OFF`: Quotation mark can only be represented using the standard SQL syntax ''.
-              - `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as \' is only permitted for client encodings where \ is not used for multibyte characters.
+              - `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as `\'`.
+              - `BACKSLASH_QUOTE_OFF`: Rejects a single quote escaped with a backslash (`\'`).
+              - `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as `\'` is only permitted for client encodings where `\` is not used for multibyte characters.
             type: string
             enum:
               - BACKSLASH_QUOTE_UNSPECIFIED
@@ -13963,7 +14096,7 @@ apiPlayground:
             description: |-
               **string** (int64)
               Sets the maximum number of simultaneously running autovacuum worker processes.
-              Acceptable values are 1 to 32, inclusive.
+              Acceptable values are 1 to 128, inclusive.
             type: string
             format: int64
           autovacuumVacuumCostDelay:
@@ -14420,12 +14553,14 @@ apiPlayground:
             description: |-
               **string** (int64)
               Age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+              Acceptable values are 0 to 2100000000, inclusive.
             type: string
             format: int64
           vacuumMultixactFailsafeAge:
             description: |-
               **string** (int64)
               Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+              Acceptable values are 0 to 2100000000, inclusive.
             type: string
             format: int64
           pgQualstatsEnabled:
@@ -14577,9 +14712,10 @@ apiPlayground:
               **enum** (PasswordEncryption)
               A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are
               `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``.
-              - `PASSWORD_ENCRYPTION_MD5`: The method md5 uses a custom less secure challenge-response mechanism. It prevents password sniffing and avoids storing passwords on the server in plain text but provides no protection if an attacker manages to steal the password hash from the server. Also, the MD5 hash algorithm is nowadays no longer considered secure against determined attacks.
-              - `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: The method scram-sha-256 performs SCRAM-SHA-256 authentication, as described in RFC 7677. It is a challenge-response scheme that prevents password sniffing on untrusted connections and supports storing passwords on the server in a cryptographically hashed form that is thought to be secure.
-              This is the most secure of the currently provided methods, but it is not supported by older client libraries.
+              - `PASSWORD_ENCRYPTION_MD5`: Stores password verifiers using the legacy MD5 format.
+              Changing this setting does not alter existing password verifiers.
+              - `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: Stores password verifiers using SCRAM-SHA-256.
+              Changing this setting does not alter existing password verifiers.
             type: string
             enum:
               - PASSWORD_ENCRYPTION_UNSPECIFIED
@@ -14795,15 +14931,19 @@ apiPlayground:
             description: |-
               **enum** (SynchronousCommit)
               Sets the current transaction's synchronization level.
-              - `SYNCHRONOUS_COMMIT_ON`: Success is reported to the client if the data is in WAL (Write-Ahead Log), and WAL is written to the storage of both the master and its synchronous standby server. Default value.
-              - `SYNCHRONOUS_COMMIT_OFF`: Success is reported to the client even if the data is not in WAL.
-              There is no synchronous write operation, data may be loss in case of storage subsystem failure.
+              - `SYNCHRONOUS_COMMIT_ON`: Waits for WAL to be flushed to durable storage locally.
+              If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+              to flush WAL to durable storage. Default value.
+              - `SYNCHRONOUS_COMMIT_OFF`: Reports success without waiting for WAL to be flushed to durable storage.
+              Recent acknowledged transactions may be lost if PostgreSQL or the operating system crashes.
               - `SYNCHRONOUS_COMMIT_LOCAL`: Success is reported to the client if the data is in WAL, and WAL is written to the storage of the master server.
               The transaction may be lost due to storage subsystem failure on the master server.
-              - `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Success is reported to the client if the data is in WAL, WAL is written to the storage of the master server, and the server's synchronous standby indicates that it has received WAL and written it out to its operating system.
-              The transaction may be lost due to simultaneous storage subsystem failure on the master and operating system's failure on the synchronous standby.
-              - `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Success is reported to the client if the data is in WAL (Write-Ahead Log), WAL is written to the storage of the master server, and its synchronous standby indicates that it has received WAL and applied it.
-              The transaction may be lost due to irrecoverably failure of both the master and its synchronous standby.
+              - `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Waits for WAL to be flushed to durable storage locally.
+              If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+              to write WAL to their file systems.
+              - `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Waits for WAL to be flushed to durable storage locally.
+              If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+              to flush WAL to durable storage and apply it.
             type: string
             enum:
               - SYNCHRONOUS_COMMIT_UNSPECIFIED
@@ -15039,7 +15179,8 @@ apiPlayground:
             description: |-
               **enum** (LogStatement)
               Sets the type of statements logged.
-              - `LOG_STATEMENT_NONE`: The filter is disabled, no SQL statements are logged.
+              - `LOG_STATEMENT_NONE`: Disables statement logging through log_statement.
+              Other logging settings may still log SQL statements.
               - `LOG_STATEMENT_DDL`: System logs DDL statements, e.g., CREATE, ALTER, DROP etc.
               - `LOG_STATEMENT_MOD`: System logs ddl-statements along with data modification commands, e.g., INSERT, UPDATE, etc.
               - `LOG_STATEMENT_ALL`: System logs all SQL statements.
@@ -15071,11 +15212,15 @@ apiPlayground:
               **enum** (TransactionIsolation)
               Sets the transaction isolation level of each new transaction.
               - `TRANSACTION_ISOLATION_READ_UNCOMMITTED`: This level behaves like `TRANSACTION_ISOLATION_READ_COMMITTED` in PostgreSQL.
-              - `TRANSACTION_ISOLATION_READ_COMMITTED`: On this level query sees only data committed before the query began.
-              - `TRANSACTION_ISOLATION_REPEATABLE_READ`: On this level all subsequent queries in a transaction will see the same rows, that were read by the first `SELECT` or `INSERT` query in this transaction, unchanged (these rows are locked during the first query).
-              - `TRANSACTION_ISOLATION_SERIALIZABLE`: This level provides the strictest transaction isolation.
-              All queries in the current transaction see only the rows that were fixed prior to execution of the first `SELECT` or `INSERT` query in this transaction.
-              If read and write operations in a concurrent set of serializable transactions overlap and this may cause an inconsistency that is not possible during the serial transaction execution, then one of the transaction will be rolled back, triggering a serialization failure.
+              - `TRANSACTION_ISOLATION_READ_COMMITTED`: An ordinary SELECT sees changes committed by other transactions before the query began
+              and changes made earlier in its own transaction.
+              - `TRANSACTION_ISOLATION_REPEATABLE_READ`: Uses a snapshot taken at the start of the first non-transaction-control statement.
+              Subsequent queries see the same snapshot and changes made earlier in their own transaction.
+              Ordinary SELECT queries do not lock the rows they read.
+              - `TRANSACTION_ISOLATION_SERIALIZABLE`: Uses a snapshot taken at the start of the first non-transaction-control statement
+              and sees changes made earlier in its own transaction.
+              Successful concurrent transactions have the same effect as if they ran one at a time.
+              Applications must be prepared to retry transactions after serialization failures.
             type: string
             enum:
               - TRANSACTION_ISOLATION_UNSPECIFIED
@@ -15107,7 +15252,7 @@ apiPlayground:
             description: |-
               **enum** (ByteaOutput)
               Sets the output format for bytea.
-              - `BYTEA_OUTPUT_HEX`: Each byte is represented by two hexadecimal characters, e.g., 'SELECT '\xDEADBEEF';'.
+              - `BYTEA_OUTPUT_HEX`: Outputs each byte as two hexadecimal digits, prefixed with \x, for example \xdeadbeef.
               - `BYTEA_OUTPUT_ESCAPED`: Standard PostgreSQL format with ASCII characters only.
             type: string
             enum:
@@ -15174,9 +15319,9 @@ apiPlayground:
               **enum** (BackslashQuote)
               Sets whether \"\\'\" is allowed in string literals.
               - `BACKSLASH_QUOTE`: Legacy invalid value. Do not use.
-              - `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as \'.
-              - `BACKSLASH_QUOTE_OFF`: Quotation mark can only be represented using the standard SQL syntax ''.
-              - `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as \' is only permitted for client encodings where \ is not used for multibyte characters.
+              - `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as `\'`.
+              - `BACKSLASH_QUOTE_OFF`: Rejects a single quote escaped with a backslash (`\'`).
+              - `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as `\'` is only permitted for client encodings where `\` is not used for multibyte characters.
             type: string
             enum:
               - BACKSLASH_QUOTE_UNSPECIFIED
@@ -15245,7 +15390,7 @@ apiPlayground:
             description: |-
               **string** (int64)
               Sets the maximum number of simultaneously running autovacuum worker processes.
-              Acceptable values are 1 to 32, inclusive.
+              Acceptable values are 1 to 128, inclusive.
             type: string
             format: int64
           autovacuumVacuumCostDelay:
@@ -15697,12 +15842,14 @@ apiPlayground:
             description: |-
               **string** (int64)
               Age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+              Acceptable values are 0 to 2100000000, inclusive.
             type: string
             format: int64
           vacuumMultixactFailsafeAge:
             description: |-
               **string** (int64)
               Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+              Acceptable values are 0 to 2100000000, inclusive.
             type: string
             format: int64
           pgQualstatsEnabled:
@@ -15849,9 +15996,10 @@ apiPlayground:
               **enum** (PasswordEncryption)
               A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are
               `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``.
-              - `PASSWORD_ENCRYPTION_MD5`: The method md5 uses a custom less secure challenge-response mechanism. It prevents password sniffing and avoids storing passwords on the server in plain text but provides no protection if an attacker manages to steal the password hash from the server. Also, the MD5 hash algorithm is nowadays no longer considered secure against determined attacks.
-              - `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: The method scram-sha-256 performs SCRAM-SHA-256 authentication, as described in RFC 7677. It is a challenge-response scheme that prevents password sniffing on untrusted connections and supports storing passwords on the server in a cryptographically hashed form that is thought to be secure.
-              This is the most secure of the currently provided methods, but it is not supported by older client libraries.
+              - `PASSWORD_ENCRYPTION_MD5`: Stores password verifiers using the legacy MD5 format.
+              Changing this setting does not alter existing password verifiers.
+              - `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: Stores password verifiers using SCRAM-SHA-256.
+              Changing this setting does not alter existing password verifiers.
             type: string
             enum:
               - PASSWORD_ENCRYPTION_UNSPECIFIED
@@ -16079,15 +16227,19 @@ apiPlayground:
             description: |-
               **enum** (SynchronousCommit)
               Sets the current transaction's synchronization level.
-              - `SYNCHRONOUS_COMMIT_ON`: Success is reported to the client if the data is in WAL (Write-Ahead Log), and WAL is written to the storage of both the master and its synchronous standby server. Default value.
-              - `SYNCHRONOUS_COMMIT_OFF`: Success is reported to the client even if the data is not in WAL.
-              There is no synchronous write operation, data may be loss in case of storage subsystem failure.
+              - `SYNCHRONOUS_COMMIT_ON`: Waits for WAL to be flushed to durable storage locally.
+              If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+              to flush WAL to durable storage. Default value.
+              - `SYNCHRONOUS_COMMIT_OFF`: Reports success without waiting for WAL to be flushed to durable storage.
+              Recent acknowledged transactions may be lost if PostgreSQL or the operating system crashes.
               - `SYNCHRONOUS_COMMIT_LOCAL`: Success is reported to the client if the data is in WAL, and WAL is written to the storage of the master server.
               The transaction may be lost due to storage subsystem failure on the master server.
-              - `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Success is reported to the client if the data is in WAL, WAL is written to the storage of the master server, and the server's synchronous standby indicates that it has received WAL and written it out to its operating system.
-              The transaction may be lost due to simultaneous storage subsystem failure on the master and operating system's failure on the synchronous standby.
-              - `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Success is reported to the client if the data is in WAL (Write-Ahead Log), WAL is written to the storage of the master server, and its synchronous standby indicates that it has received WAL and applied it.
-              The transaction may be lost due to irrecoverably failure of both the master and its synchronous standby.
+              - `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Waits for WAL to be flushed to durable storage locally.
+              If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+              to write WAL to their file systems.
+              - `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Waits for WAL to be flushed to durable storage locally.
+              If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+              to flush WAL to durable storage and apply it.
             type: string
             enum:
               - SYNCHRONOUS_COMMIT_UNSPECIFIED
@@ -16323,7 +16475,8 @@ apiPlayground:
             description: |-
               **enum** (LogStatement)
               Sets the type of statements logged.
-              - `LOG_STATEMENT_NONE`: The filter is disabled, no SQL statements are logged.
+              - `LOG_STATEMENT_NONE`: Disables statement logging through log_statement.
+              Other logging settings may still log SQL statements.
               - `LOG_STATEMENT_DDL`: System logs DDL statements, e.g., CREATE, ALTER, DROP etc.
               - `LOG_STATEMENT_MOD`: System logs ddl-statements along with data modification commands, e.g., INSERT, UPDATE, etc.
               - `LOG_STATEMENT_ALL`: System logs all SQL statements.
@@ -16355,11 +16508,15 @@ apiPlayground:
               **enum** (TransactionIsolation)
               Sets the transaction isolation level of each new transaction.
               - `TRANSACTION_ISOLATION_READ_UNCOMMITTED`: This level behaves like `TRANSACTION_ISOLATION_READ_COMMITTED` in PostgreSQL.
-              - `TRANSACTION_ISOLATION_READ_COMMITTED`: On this level query sees only data committed before the query began.
-              - `TRANSACTION_ISOLATION_REPEATABLE_READ`: On this level all subsequent queries in a transaction will see the same rows, that were read by the first `SELECT` or `INSERT` query in this transaction, unchanged (these rows are locked during the first query).
-              - `TRANSACTION_ISOLATION_SERIALIZABLE`: This level provides the strictest transaction isolation.
-              All queries in the current transaction see only the rows that were fixed prior to execution of the first `SELECT` or `INSERT` query in this transaction.
-              If read and write operations in a concurrent set of serializable transactions overlap and this may cause an inconsistency that is not possible during the serial transaction execution, then one of the transaction will be rolled back, triggering a serialization failure.
+              - `TRANSACTION_ISOLATION_READ_COMMITTED`: An ordinary SELECT sees changes committed by other transactions before the query began
+              and changes made earlier in its own transaction.
+              - `TRANSACTION_ISOLATION_REPEATABLE_READ`: Uses a snapshot taken at the start of the first non-transaction-control statement.
+              Subsequent queries see the same snapshot and changes made earlier in their own transaction.
+              Ordinary SELECT queries do not lock the rows they read.
+              - `TRANSACTION_ISOLATION_SERIALIZABLE`: Uses a snapshot taken at the start of the first non-transaction-control statement
+              and sees changes made earlier in its own transaction.
+              Successful concurrent transactions have the same effect as if they ran one at a time.
+              Applications must be prepared to retry transactions after serialization failures.
             type: string
             enum:
               - TRANSACTION_ISOLATION_UNSPECIFIED
@@ -16391,7 +16548,7 @@ apiPlayground:
             description: |-
               **enum** (ByteaOutput)
               Sets the output format for bytea.
-              - `BYTEA_OUTPUT_HEX`: Each byte is represented by two hexadecimal characters, e.g., 'SELECT '\xDEADBEEF';'.
+              - `BYTEA_OUTPUT_HEX`: Outputs each byte as two hexadecimal digits, prefixed with \x, for example \xdeadbeef.
               - `BYTEA_OUTPUT_ESCAPED`: Standard PostgreSQL format with ASCII characters only.
             type: string
             enum:
@@ -16458,9 +16615,9 @@ apiPlayground:
               **enum** (BackslashQuote)
               Sets whether \"\\'\" is allowed in string literals.
               - `BACKSLASH_QUOTE`: Legacy invalid value. Do not use.
-              - `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as \'.
-              - `BACKSLASH_QUOTE_OFF`: Quotation mark can only be represented using the standard SQL syntax ''.
-              - `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as \' is only permitted for client encodings where \ is not used for multibyte characters.
+              - `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as `\'`.
+              - `BACKSLASH_QUOTE_OFF`: Rejects a single quote escaped with a backslash (`\'`).
+              - `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as `\'` is only permitted for client encodings where `\` is not used for multibyte characters.
             type: string
             enum:
               - BACKSLASH_QUOTE_UNSPECIFIED
@@ -16529,7 +16686,7 @@ apiPlayground:
             description: |-
               **string** (int64)
               Sets the maximum number of simultaneously running autovacuum worker processes.
-              Acceptable values are 1 to 32, inclusive.
+              Acceptable values are 1 to 128, inclusive.
             type: string
             format: int64
           autovacuumVacuumCostDelay:
@@ -16986,12 +17143,14 @@ apiPlayground:
             description: |-
               **string** (int64)
               Age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+              Acceptable values are 0 to 2100000000, inclusive.
             type: string
             format: int64
           vacuumMultixactFailsafeAge:
             description: |-
               **string** (int64)
               Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+              Acceptable values are 0 to 2100000000, inclusive.
             type: string
             format: int64
           pgQualstatsEnabled:
@@ -17143,9 +17302,10 @@ apiPlayground:
               **enum** (PasswordEncryption)
               A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are
               `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``.
-              - `PASSWORD_ENCRYPTION_MD5`: The method md5 uses a custom less secure challenge-response mechanism. It prevents password sniffing and avoids storing passwords on the server in plain text but provides no protection if an attacker manages to steal the password hash from the server. Also, the MD5 hash algorithm is nowadays no longer considered secure against determined attacks.
-              - `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: The method scram-sha-256 performs SCRAM-SHA-256 authentication, as described in RFC 7677. It is a challenge-response scheme that prevents password sniffing on untrusted connections and supports storing passwords on the server in a cryptographically hashed form that is thought to be secure.
-              This is the most secure of the currently provided methods, but it is not supported by older client libraries.
+              - `PASSWORD_ENCRYPTION_MD5`: Stores password verifiers using the legacy MD5 format.
+              Changing this setting does not alter existing password verifiers.
+              - `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: Stores password verifiers using SCRAM-SHA-256.
+              Changing this setting does not alter existing password verifiers.
             type: string
             enum:
               - PASSWORD_ENCRYPTION_UNSPECIFIED
@@ -17373,15 +17533,19 @@ apiPlayground:
             description: |-
               **enum** (SynchronousCommit)
               Sets the current transaction's synchronization level.
-              - `SYNCHRONOUS_COMMIT_ON`: Success is reported to the client if the data is in WAL (Write-Ahead Log), and WAL is written to the storage of both the master and its synchronous standby server. Default value.
-              - `SYNCHRONOUS_COMMIT_OFF`: Success is reported to the client even if the data is not in WAL.
-              There is no synchronous write operation, data may be loss in case of storage subsystem failure.
+              - `SYNCHRONOUS_COMMIT_ON`: Waits for WAL to be flushed to durable storage locally.
+              If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+              to flush WAL to durable storage. Default value.
+              - `SYNCHRONOUS_COMMIT_OFF`: Reports success without waiting for WAL to be flushed to durable storage.
+              Recent acknowledged transactions may be lost if PostgreSQL or the operating system crashes.
               - `SYNCHRONOUS_COMMIT_LOCAL`: Success is reported to the client if the data is in WAL, and WAL is written to the storage of the master server.
               The transaction may be lost due to storage subsystem failure on the master server.
-              - `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Success is reported to the client if the data is in WAL, WAL is written to the storage of the master server, and the server's synchronous standby indicates that it has received WAL and written it out to its operating system.
-              The transaction may be lost due to simultaneous storage subsystem failure on the master and operating system's failure on the synchronous standby.
-              - `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Success is reported to the client if the data is in WAL (Write-Ahead Log), WAL is written to the storage of the master server, and its synchronous standby indicates that it has received WAL and applied it.
-              The transaction may be lost due to irrecoverably failure of both the master and its synchronous standby.
+              - `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Waits for WAL to be flushed to durable storage locally.
+              If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+              to write WAL to their file systems.
+              - `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Waits for WAL to be flushed to durable storage locally.
+              If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+              to flush WAL to durable storage and apply it.
             type: string
             enum:
               - SYNCHRONOUS_COMMIT_UNSPECIFIED
@@ -17617,7 +17781,8 @@ apiPlayground:
             description: |-
               **enum** (LogStatement)
               Sets the type of statements logged.
-              - `LOG_STATEMENT_NONE`: The filter is disabled, no SQL statements are logged.
+              - `LOG_STATEMENT_NONE`: Disables statement logging through log_statement.
+              Other logging settings may still log SQL statements.
               - `LOG_STATEMENT_DDL`: System logs DDL statements, e.g., CREATE, ALTER, DROP etc.
               - `LOG_STATEMENT_MOD`: System logs ddl-statements along with data modification commands, e.g., INSERT, UPDATE, etc.
               - `LOG_STATEMENT_ALL`: System logs all SQL statements.
@@ -17649,11 +17814,15 @@ apiPlayground:
               **enum** (TransactionIsolation)
               Sets the transaction isolation level of each new transaction.
               - `TRANSACTION_ISOLATION_READ_UNCOMMITTED`: This level behaves like `TRANSACTION_ISOLATION_READ_COMMITTED` in PostgreSQL.
-              - `TRANSACTION_ISOLATION_READ_COMMITTED`: On this level query sees only data committed before the query began.
-              - `TRANSACTION_ISOLATION_REPEATABLE_READ`: On this level all subsequent queries in a transaction will see the same rows, that were read by the first `SELECT` or `INSERT` query in this transaction, unchanged (these rows are locked during the first query).
-              - `TRANSACTION_ISOLATION_SERIALIZABLE`: This level provides the strictest transaction isolation.
-              All queries in the current transaction see only the rows that were fixed prior to execution of the first `SELECT` or `INSERT` query in this transaction.
-              If read and write operations in a concurrent set of serializable transactions overlap and this may cause an inconsistency that is not possible during the serial transaction execution, then one of the transaction will be rolled back, triggering a serialization failure.
+              - `TRANSACTION_ISOLATION_READ_COMMITTED`: An ordinary SELECT sees changes committed by other transactions before the query began
+              and changes made earlier in its own transaction.
+              - `TRANSACTION_ISOLATION_REPEATABLE_READ`: Uses a snapshot taken at the start of the first non-transaction-control statement.
+              Subsequent queries see the same snapshot and changes made earlier in their own transaction.
+              Ordinary SELECT queries do not lock the rows they read.
+              - `TRANSACTION_ISOLATION_SERIALIZABLE`: Uses a snapshot taken at the start of the first non-transaction-control statement
+              and sees changes made earlier in its own transaction.
+              Successful concurrent transactions have the same effect as if they ran one at a time.
+              Applications must be prepared to retry transactions after serialization failures.
             type: string
             enum:
               - TRANSACTION_ISOLATION_UNSPECIFIED
@@ -17685,7 +17854,7 @@ apiPlayground:
             description: |-
               **enum** (ByteaOutput)
               Sets the output format for bytea.
-              - `BYTEA_OUTPUT_HEX`: Each byte is represented by two hexadecimal characters, e.g., 'SELECT '\xDEADBEEF';'.
+              - `BYTEA_OUTPUT_HEX`: Outputs each byte as two hexadecimal digits, prefixed with \x, for example \xdeadbeef.
               - `BYTEA_OUTPUT_ESCAPED`: Standard PostgreSQL format with ASCII characters only.
             type: string
             enum:
@@ -17752,9 +17921,9 @@ apiPlayground:
               **enum** (BackslashQuote)
               Sets whether \"\\'\" is allowed in string literals.
               - `BACKSLASH_QUOTE`: Legacy invalid value. Do not use.
-              - `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as \'.
-              - `BACKSLASH_QUOTE_OFF`: Quotation mark can only be represented using the standard SQL syntax ''.
-              - `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as \' is only permitted for client encodings where \ is not used for multibyte characters.
+              - `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as `\'`.
+              - `BACKSLASH_QUOTE_OFF`: Rejects a single quote escaped with a backslash (`\'`).
+              - `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as `\'` is only permitted for client encodings where `\` is not used for multibyte characters.
             type: string
             enum:
               - BACKSLASH_QUOTE_UNSPECIFIED
@@ -17813,7 +17982,7 @@ apiPlayground:
             description: |-
               **string** (int64)
               Sets the maximum number of simultaneously running autovacuum worker processes.
-              Acceptable values are 1 to 32, inclusive.
+              Acceptable values are 1 to 128, inclusive.
             type: string
             format: int64
           autovacuumVacuumCostDelay:
@@ -18265,12 +18434,14 @@ apiPlayground:
             description: |-
               **string** (int64)
               Age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+              Acceptable values are 0 to 2100000000, inclusive.
             type: string
             format: int64
           vacuumMultixactFailsafeAge:
             description: |-
               **string** (int64)
               Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+              Acceptable values are 0 to 2100000000, inclusive.
             type: string
             format: int64
           pgQualstatsEnabled:
@@ -18417,9 +18588,10 @@ apiPlayground:
               **enum** (PasswordEncryption)
               A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are
               `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``.
-              - `PASSWORD_ENCRYPTION_MD5`: The method md5 uses a custom less secure challenge-response mechanism. It prevents password sniffing and avoids storing passwords on the server in plain text but provides no protection if an attacker manages to steal the password hash from the server. Also, the MD5 hash algorithm is nowadays no longer considered secure against determined attacks.
-              - `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: The method scram-sha-256 performs SCRAM-SHA-256 authentication, as described in RFC 7677. It is a challenge-response scheme that prevents password sniffing on untrusted connections and supports storing passwords on the server in a cryptographically hashed form that is thought to be secure.
-              This is the most secure of the currently provided methods, but it is not supported by older client libraries.
+              - `PASSWORD_ENCRYPTION_MD5`: Stores password verifiers using the legacy MD5 format.
+              Changing this setting does not alter existing password verifiers.
+              - `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: Stores password verifiers using SCRAM-SHA-256.
+              Changing this setting does not alter existing password verifiers.
             type: string
             enum:
               - PASSWORD_ENCRYPTION_UNSPECIFIED
@@ -18676,15 +18848,19 @@ apiPlayground:
             description: |-
               **enum** (SynchronousCommit)
               Sets the current transaction's synchronization level.
-              - `SYNCHRONOUS_COMMIT_ON`: Success is reported to the client if the data is in WAL (Write-Ahead Log), and WAL is written to the storage of both the master and its synchronous standby server. Default value.
-              - `SYNCHRONOUS_COMMIT_OFF`: Success is reported to the client even if the data is not in WAL.
-              There is no synchronous write operation, data may be loss in case of storage subsystem failure.
+              - `SYNCHRONOUS_COMMIT_ON`: Waits for WAL to be flushed to durable storage locally.
+              If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+              to flush WAL to durable storage. Default value.
+              - `SYNCHRONOUS_COMMIT_OFF`: Reports success without waiting for WAL to be flushed to durable storage.
+              Recent acknowledged transactions may be lost if PostgreSQL or the operating system crashes.
               - `SYNCHRONOUS_COMMIT_LOCAL`: Success is reported to the client if the data is in WAL, and WAL is written to the storage of the master server.
               The transaction may be lost due to storage subsystem failure on the master server.
-              - `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Success is reported to the client if the data is in WAL, WAL is written to the storage of the master server, and the server's synchronous standby indicates that it has received WAL and written it out to its operating system.
-              The transaction may be lost due to simultaneous storage subsystem failure on the master and operating system's failure on the synchronous standby.
-              - `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Success is reported to the client if the data is in WAL (Write-Ahead Log), WAL is written to the storage of the master server, and its synchronous standby indicates that it has received WAL and applied it.
-              The transaction may be lost due to irrecoverably failure of both the master and its synchronous standby.
+              - `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Waits for WAL to be flushed to durable storage locally.
+              If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+              to write WAL to their file systems.
+              - `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Waits for WAL to be flushed to durable storage locally.
+              If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+              to flush WAL to durable storage and apply it.
             type: string
             enum:
               - SYNCHRONOUS_COMMIT_UNSPECIFIED
@@ -18920,7 +19096,8 @@ apiPlayground:
             description: |-
               **enum** (LogStatement)
               Sets the type of statements logged.
-              - `LOG_STATEMENT_NONE`: The filter is disabled, no SQL statements are logged.
+              - `LOG_STATEMENT_NONE`: Disables statement logging through log_statement.
+              Other logging settings may still log SQL statements.
               - `LOG_STATEMENT_DDL`: System logs DDL statements, e.g., CREATE, ALTER, DROP etc.
               - `LOG_STATEMENT_MOD`: System logs ddl-statements along with data modification commands, e.g., INSERT, UPDATE, etc.
               - `LOG_STATEMENT_ALL`: System logs all SQL statements.
@@ -18952,11 +19129,15 @@ apiPlayground:
               **enum** (TransactionIsolation)
               Sets the transaction isolation level of each new transaction.
               - `TRANSACTION_ISOLATION_READ_UNCOMMITTED`: This level behaves like `TRANSACTION_ISOLATION_READ_COMMITTED` in PostgreSQL.
-              - `TRANSACTION_ISOLATION_READ_COMMITTED`: On this level query sees only data committed before the query began.
-              - `TRANSACTION_ISOLATION_REPEATABLE_READ`: On this level all subsequent queries in a transaction will see the same rows, that were read by the first `SELECT` or `INSERT` query in this transaction, unchanged (these rows are locked during the first query).
-              - `TRANSACTION_ISOLATION_SERIALIZABLE`: This level provides the strictest transaction isolation.
-              All queries in the current transaction see only the rows that were fixed prior to execution of the first `SELECT` or `INSERT` query in this transaction.
-              If read and write operations in a concurrent set of serializable transactions overlap and this may cause an inconsistency that is not possible during the serial transaction execution, then one of the transaction will be rolled back, triggering a serialization failure.
+              - `TRANSACTION_ISOLATION_READ_COMMITTED`: An ordinary SELECT sees changes committed by other transactions before the query began
+              and changes made earlier in its own transaction.
+              - `TRANSACTION_ISOLATION_REPEATABLE_READ`: Uses a snapshot taken at the start of the first non-transaction-control statement.
+              Subsequent queries see the same snapshot and changes made earlier in their own transaction.
+              Ordinary SELECT queries do not lock the rows they read.
+              - `TRANSACTION_ISOLATION_SERIALIZABLE`: Uses a snapshot taken at the start of the first non-transaction-control statement
+              and sees changes made earlier in its own transaction.
+              Successful concurrent transactions have the same effect as if they ran one at a time.
+              Applications must be prepared to retry transactions after serialization failures.
             type: string
             enum:
               - TRANSACTION_ISOLATION_UNSPECIFIED
@@ -18988,7 +19169,7 @@ apiPlayground:
             description: |-
               **enum** (ByteaOutput)
               Sets the output format for bytea.
-              - `BYTEA_OUTPUT_HEX`: Each byte is represented by two hexadecimal characters, e.g., 'SELECT '\xDEADBEEF';'.
+              - `BYTEA_OUTPUT_HEX`: Outputs each byte as two hexadecimal digits, prefixed with \x, for example \xdeadbeef.
               - `BYTEA_OUTPUT_ESCAPED`: Standard PostgreSQL format with ASCII characters only.
             type: string
             enum:
@@ -19055,9 +19236,9 @@ apiPlayground:
               **enum** (BackslashQuote)
               Sets whether \"\\'\" is allowed in string literals.
               - `BACKSLASH_QUOTE`: Legacy invalid value. Do not use.
-              - `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as \'.
-              - `BACKSLASH_QUOTE_OFF`: Quotation mark can only be represented using the standard SQL syntax ''.
-              - `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as \' is only permitted for client encodings where \ is not used for multibyte characters.
+              - `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as `\'`.
+              - `BACKSLASH_QUOTE_OFF`: Rejects a single quote escaped with a backslash (`\'`).
+              - `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as `\'` is only permitted for client encodings where `\` is not used for multibyte characters.
             type: string
             enum:
               - BACKSLASH_QUOTE_UNSPECIFIED
@@ -19116,7 +19297,7 @@ apiPlayground:
             description: |-
               **string** (int64)
               Sets the maximum number of simultaneously running autovacuum worker processes.
-              Acceptable values are 1 to 32, inclusive.
+              Acceptable values are 1 to 128, inclusive.
             type: string
             format: int64
           autovacuumVacuumCostDelay:
@@ -19573,12 +19754,14 @@ apiPlayground:
             description: |-
               **string** (int64)
               Age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+              Acceptable values are 0 to 2100000000, inclusive.
             type: string
             format: int64
           vacuumMultixactFailsafeAge:
             description: |-
               **string** (int64)
               Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+              Acceptable values are 0 to 2100000000, inclusive.
             type: string
             format: int64
           pgQualstatsEnabled:
@@ -19730,9 +19913,10 @@ apiPlayground:
               **enum** (PasswordEncryption)
               A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are
               `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``.
-              - `PASSWORD_ENCRYPTION_MD5`: The method md5 uses a custom less secure challenge-response mechanism. It prevents password sniffing and avoids storing passwords on the server in plain text but provides no protection if an attacker manages to steal the password hash from the server. Also, the MD5 hash algorithm is nowadays no longer considered secure against determined attacks.
-              - `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: The method scram-sha-256 performs SCRAM-SHA-256 authentication, as described in RFC 7677. It is a challenge-response scheme that prevents password sniffing on untrusted connections and supports storing passwords on the server in a cryptographically hashed form that is thought to be secure.
-              This is the most secure of the currently provided methods, but it is not supported by older client libraries.
+              - `PASSWORD_ENCRYPTION_MD5`: Stores password verifiers using the legacy MD5 format.
+              Changing this setting does not alter existing password verifiers.
+              - `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: Stores password verifiers using SCRAM-SHA-256.
+              Changing this setting does not alter existing password verifiers.
             type: string
             enum:
               - PASSWORD_ENCRYPTION_UNSPECIFIED
@@ -20034,6 +20218,89 @@ apiPlayground:
               ID of the folder where connection secrets are created.
               Optional. Defaults to the cluster's folder if not specified.
             type: string
+      RoundRobinBalancingPolicy:
+        type: object
+        properties: {}
+      LeastconnBalancingPolicy:
+        type: object
+        properties: {}
+      LocalizedRoundRobinBalancingPolicy:
+        type: object
+        properties: {}
+      PortConfig:
+        type: object
+        properties:
+          port:
+            description: |-
+              **string** (int64)
+              Output only. Port number assigned by the service.
+            type: string
+            format: int64
+          portType:
+            description: |-
+              **enum** (PortType)
+              Port type.
+              - `MASTER`: Routes connections to the master host.
+              - `ALL_REPLICAS`: Routes connections to replicas, falls back to the master when no replica is available.
+              - `CASCADE_REPLICAS`: Routes connections to cascade replicas only.
+              - `ALL_REPLICAS_LAG`: Routes connections like ALL_REPLICAS, on a separate port intended for use with max_lag.
+            type: string
+            enum:
+              - PORT_TYPE_UNSPECIFIED
+              - MASTER
+              - ALL_REPLICAS
+              - CASCADE_REPLICAS
+              - ALL_REPLICAS_LAG
+          maxLag:
+            description: |-
+              **string** (int64)
+              Maximum allowed replication lag, in seconds (not applicable to master ports).
+              A value of 0 disables the replication lag check.
+            type: string
+            format: int64
+          roundRobinBalancingPolicy:
+            description: |-
+              **object**
+              Round-robin load balancing policy.
+              Includes only one of the fields `roundRobinBalancingPolicy`, `leastconnBalancingPolicy`, `localizedRoundRobinBalancingPolicy`.
+              Load balancing policy configuration.
+            $ref: '#/definitions/RoundRobinBalancingPolicy'
+          leastconnBalancingPolicy:
+            description: |-
+              **object**
+              Least connections load balancing policy.
+              Includes only one of the fields `roundRobinBalancingPolicy`, `leastconnBalancingPolicy`, `localizedRoundRobinBalancingPolicy`.
+              Load balancing policy configuration.
+            $ref: '#/definitions/LeastconnBalancingPolicy'
+          localizedRoundRobinBalancingPolicy:
+            description: |-
+              **object**
+              Localized round-robin load balancing policy.
+              Includes only one of the fields `roundRobinBalancingPolicy`, `leastconnBalancingPolicy`, `localizedRoundRobinBalancingPolicy`.
+              Load balancing policy configuration.
+            $ref: '#/definitions/LocalizedRoundRobinBalancingPolicy'
+        oneOf:
+          - required:
+              - roundRobinBalancingPolicy
+          - required:
+              - leastconnBalancingPolicy
+          - required:
+              - localizedRoundRobinBalancingPolicy
+      BalancerConfig:
+        type: object
+        properties:
+          enabled:
+            description: |-
+              **boolean**
+              Enable or disable the load balancer
+            type: boolean
+          portConfig:
+            description: |-
+              **[PortConfig](#yandex.cloud.mdb.postgresql.v1.PortConfig)**
+              Port configuration
+            type: array
+            items:
+              $ref: '#/definitions/PortConfig'
       ManagedRepack:
         type: object
         properties:
@@ -20205,6 +20472,11 @@ apiPlayground:
               **[ClusterConnectionManager](#yandex.cloud.mdb.v1.ClusterConnectionManager)**
               Cluster-wide Connection Manager integration configuration
             $ref: '#/definitions/ClusterConnectionManager'
+          balancerConfig:
+            description: |-
+              **[BalancerConfig](#yandex.cloud.mdb.postgresql.v1.BalancerConfig)**
+              Configuration of PostgreSQL load balancer.
+            $ref: '#/definitions/BalancerConfig'
           managedRepack:
             description: |-
               **[ManagedRepack](#yandex.cloud.mdb.postgresql.v1.ManagedRepack)**
@@ -20214,8 +20486,8 @@ apiPlayground:
             description: |-
               **enum** (ClientTLSMode)
               TLS mode for client connections to Odyssey.
-              - `CLIENT_TLS_MODE_ALLOW`: Default TLS rules: connections to hosts with public access require TLS,
-              other client connections are accepted with or without TLS.
+              - `CLIENT_TLS_MODE_ALLOW`: Connections to hosts with public access require TLS.
+              Other client connections are accepted with or without TLS.
               - `CLIENT_TLS_MODE_REQUIRE`: Require TLS for client connections.
             type: string
             enum:
@@ -23148,6 +23420,21 @@ The maximum string length in characters is 50. ||
       "connectionsFolderId": "string",
       "secretsFolderId": "string"
     },
+    "balancerConfig": {
+      "enabled": "boolean",
+      "portConfig": [
+        {
+          "port": "string",
+          "portType": "string",
+          "maxLag": "string",
+          // Includes only one of the fields `roundRobinBalancingPolicy`, `leastconnBalancingPolicy`, `localizedRoundRobinBalancingPolicy`
+          "roundRobinBalancingPolicy": "object",
+          "leastconnBalancingPolicy": "object",
+          "localizedRoundRobinBalancingPolicy": "object"
+          // end of the list of possible fields
+        }
+      ]
+    },
     "managedRepack": {
       "enabled": "boolean"
     },
@@ -23394,6 +23681,9 @@ Disk size autoscaling ||
 || connectionManager | **[ClusterConnectionManager](#yandex.cloud.mdb.v1.ClusterConnectionManager)**
 
 Cluster-wide Connection Manager integration configuration ||
+|| balancerConfig | **[BalancerConfig](#yandex.cloud.mdb.postgresql.v1.BalancerConfig)**
+
+Configuration of PostgreSQL load balancer. ||
 || managedRepack | **[ManagedRepack](#yandex.cloud.mdb.postgresql.v1.ManagedRepack)**
 
 Configuration of managed pg_repack. ||
@@ -23401,8 +23691,8 @@ Configuration of managed pg_repack. ||
 
 TLS mode for client connections to Odyssey.
 
-- `CLIENT_TLS_MODE_ALLOW`: Default TLS rules: connections to hosts with public access require TLS,
-other client connections are accepted with or without TLS.
+- `CLIENT_TLS_MODE_ALLOW`: Connections to hosts with public access require TLS.
+Other client connections are accepted with or without TLS.
 - `CLIENT_TLS_MODE_REQUIRE`: Require TLS for client connections. ||
 |#
 
@@ -23492,15 +23782,19 @@ Sets the level of information written to the WAL.
 
 Sets the current transaction's synchronization level.
 
-- `SYNCHRONOUS_COMMIT_ON`: Success is reported to the client if the data is in WAL (Write-Ahead Log), and WAL is written to the storage of both the master and its synchronous standby server. Default value.
-- `SYNCHRONOUS_COMMIT_OFF`: Success is reported to the client even if the data is not in WAL.
-There is no synchronous write operation, data may be loss in case of storage subsystem failure.
+- `SYNCHRONOUS_COMMIT_ON`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage. Default value.
+- `SYNCHRONOUS_COMMIT_OFF`: Reports success without waiting for WAL to be flushed to durable storage.
+Recent acknowledged transactions may be lost if PostgreSQL or the operating system crashes.
 - `SYNCHRONOUS_COMMIT_LOCAL`: Success is reported to the client if the data is in WAL, and WAL is written to the storage of the master server.
 The transaction may be lost due to storage subsystem failure on the master server.
-- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Success is reported to the client if the data is in WAL, WAL is written to the storage of the master server, and the server's synchronous standby indicates that it has received WAL and written it out to its operating system.
-The transaction may be lost due to simultaneous storage subsystem failure on the master and operating system's failure on the synchronous standby.
-- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Success is reported to the client if the data is in WAL (Write-Ahead Log), WAL is written to the storage of the master server, and its synchronous standby indicates that it has received WAL and applied it.
-The transaction may be lost due to irrecoverably failure of both the master and its synchronous standby. ||
+- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to write WAL to their file systems.
+- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage and apply it. ||
 || checkpointTimeout | **string** (int64)
 
 Sets the maximum time between automatic WAL checkpoints. In milliseconds.
@@ -23630,7 +23924,8 @@ Logs long lock waits. ||
 
 Sets the type of statements logged.
 
-- `LOG_STATEMENT_NONE`: The filter is disabled, no SQL statements are logged.
+- `LOG_STATEMENT_NONE`: Disables statement logging through log_statement.
+Other logging settings may still log SQL statements.
 - `LOG_STATEMENT_DDL`: System logs DDL statements, e.g., CREATE, ALTER, DROP etc.
 - `LOG_STATEMENT_MOD`: System logs ddl-statements along with data modification commands, e.g., INSERT, UPDATE, etc.
 - `LOG_STATEMENT_ALL`: System logs all SQL statements. ||
@@ -23648,11 +23943,15 @@ Enable row security. ||
 Sets the transaction isolation level of each new transaction.
 
 - `TRANSACTION_ISOLATION_READ_UNCOMMITTED`: This level behaves like `TRANSACTION_ISOLATION_READ_COMMITTED` in PostgreSQL.
-- `TRANSACTION_ISOLATION_READ_COMMITTED`: On this level query sees only data committed before the query began.
-- `TRANSACTION_ISOLATION_REPEATABLE_READ`: On this level all subsequent queries in a transaction will see the same rows, that were read by the first `SELECT` or `INSERT` query in this transaction, unchanged (these rows are locked during the first query).
-- `TRANSACTION_ISOLATION_SERIALIZABLE`: This level provides the strictest transaction isolation.
-All queries in the current transaction see only the rows that were fixed prior to execution of the first `SELECT` or `INSERT` query in this transaction.
-If read and write operations in a concurrent set of serializable transactions overlap and this may cause an inconsistency that is not possible during the serial transaction execution, then one of the transaction will be rolled back, triggering a serialization failure. ||
+- `TRANSACTION_ISOLATION_READ_COMMITTED`: An ordinary SELECT sees changes committed by other transactions before the query began
+and changes made earlier in its own transaction.
+- `TRANSACTION_ISOLATION_REPEATABLE_READ`: Uses a snapshot taken at the start of the first non-transaction-control statement.
+Subsequent queries see the same snapshot and changes made earlier in their own transaction.
+Ordinary SELECT queries do not lock the rows they read.
+- `TRANSACTION_ISOLATION_SERIALIZABLE`: Uses a snapshot taken at the start of the first non-transaction-control statement
+and sees changes made earlier in its own transaction.
+Successful concurrent transactions have the same effect as if they ran one at a time.
+Applications must be prepared to retry transactions after serialization failures. ||
 || statementTimeout | **string** (int64)
 
 Sets the maximum allowed duration of any statement. In milliseconds. ||
@@ -23668,7 +23967,7 @@ Acceptable values are 0 to 2147483647, inclusive. ||
 
 Sets the output format for bytea.
 
-- `BYTEA_OUTPUT_HEX`: Each byte is represented by two hexadecimal characters, e.g., 'SELECT '\xDEADBEEF';'.
+- `BYTEA_OUTPUT_HEX`: Outputs each byte as two hexadecimal digits, prefixed with \x, for example \xdeadbeef.
 - `BYTEA_OUTPUT_ESCAPED`: Standard PostgreSQL format with ASCII characters only. ||
 || xmlbinary | **enum** (XmlBinary)
 
@@ -23707,9 +24006,9 @@ value means a null value; otherwise it is taken literally. ||
 Sets whether \"\\'\" is allowed in string literals.
 
 - `BACKSLASH_QUOTE`: Legacy invalid value. Do not use.
-- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as \'.
-- `BACKSLASH_QUOTE_OFF`: Quotation mark can only be represented using the standard SQL syntax ''.
-- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as \' is only permitted for client encodings where \ is not used for multibyte characters. ||
+- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as `\'`.
+- `BACKSLASH_QUOTE_OFF`: Rejects a single quote escaped with a backslash (`\'`).
+- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as `\'` is only permitted for client encodings where `\` is not used for multibyte characters. ||
 || defaultWithOids | **boolean**
 
 WITH OIDS is no longer supported; this can only be false. ||
@@ -23754,7 +24053,7 @@ The minimum value is 0. ||
 
 Sets the maximum number of simultaneously running autovacuum worker processes.
 
-Acceptable values are 1 to 32, inclusive. ||
+Acceptable values are 1 to 128, inclusive. ||
 || autovacuumVacuumCostDelay | **string** (int64)
 
 Vacuum cost delay in milliseconds, for autovacuum. ||
@@ -24041,9 +24340,10 @@ Zero prints all actions. -1 turns autovacuum logging off. In milliseconds. The d
 A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are
 `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_MD5 ``.
 
-- `PASSWORD_ENCRYPTION_MD5`: The method md5 uses a custom less secure challenge-response mechanism. It prevents password sniffing and avoids storing passwords on the server in plain text but provides no protection if an attacker manages to steal the password hash from the server. Also, the MD5 hash algorithm is nowadays no longer considered secure against determined attacks.
-- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: The method scram-sha-256 performs SCRAM-SHA-256 authentication, as described in RFC 7677. It is a challenge-response scheme that prevents password sniffing on untrusted connections and supports storing passwords on the server in a cryptographically hashed form that is thought to be secure.
-This is the most secure of the currently provided methods, but it is not supported by older client libraries. ||
+- `PASSWORD_ENCRYPTION_MD5`: Stores password verifiers using the legacy MD5 format.
+Changing this setting does not alter existing password verifiers.
+- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: Stores password verifiers using SCRAM-SHA-256.
+Changing this setting does not alter existing password verifiers. ||
 |#
 
 ## PostgresqlConfig12 {#yandex.cloud.mdb.postgresql.v1.config.PostgresqlConfig12}
@@ -24132,15 +24432,19 @@ Sets the level of information written to the WAL.
 
 Sets the current transaction's synchronization level.
 
-- `SYNCHRONOUS_COMMIT_ON`: Success is reported to the client if the data is in WAL (Write-Ahead Log), and WAL is written to the storage of both the master and its synchronous standby server. Default value.
-- `SYNCHRONOUS_COMMIT_OFF`: Success is reported to the client even if the data is not in WAL.
-There is no synchronous write operation, data may be loss in case of storage subsystem failure.
+- `SYNCHRONOUS_COMMIT_ON`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage. Default value.
+- `SYNCHRONOUS_COMMIT_OFF`: Reports success without waiting for WAL to be flushed to durable storage.
+Recent acknowledged transactions may be lost if PostgreSQL or the operating system crashes.
 - `SYNCHRONOUS_COMMIT_LOCAL`: Success is reported to the client if the data is in WAL, and WAL is written to the storage of the master server.
 The transaction may be lost due to storage subsystem failure on the master server.
-- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Success is reported to the client if the data is in WAL, WAL is written to the storage of the master server, and the server's synchronous standby indicates that it has received WAL and written it out to its operating system.
-The transaction may be lost due to simultaneous storage subsystem failure on the master and operating system's failure on the synchronous standby.
-- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Success is reported to the client if the data is in WAL (Write-Ahead Log), WAL is written to the storage of the master server, and its synchronous standby indicates that it has received WAL and applied it.
-The transaction may be lost due to irrecoverably failure of both the master and its synchronous standby. ||
+- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to write WAL to their file systems.
+- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage and apply it. ||
 || checkpointTimeout | **string** (int64)
 
 Sets the maximum time between automatic WAL checkpoints. In milliseconds.
@@ -24270,7 +24574,8 @@ Logs long lock waits. ||
 
 Sets the type of statements logged.
 
-- `LOG_STATEMENT_NONE`: The filter is disabled, no SQL statements are logged.
+- `LOG_STATEMENT_NONE`: Disables statement logging through log_statement.
+Other logging settings may still log SQL statements.
 - `LOG_STATEMENT_DDL`: System logs DDL statements, e.g., CREATE, ALTER, DROP etc.
 - `LOG_STATEMENT_MOD`: System logs ddl-statements along with data modification commands, e.g., INSERT, UPDATE, etc.
 - `LOG_STATEMENT_ALL`: System logs all SQL statements. ||
@@ -24288,11 +24593,15 @@ Enable row security. ||
 Sets the transaction isolation level of each new transaction.
 
 - `TRANSACTION_ISOLATION_READ_UNCOMMITTED`: This level behaves like `TRANSACTION_ISOLATION_READ_COMMITTED` in PostgreSQL.
-- `TRANSACTION_ISOLATION_READ_COMMITTED`: On this level query sees only data committed before the query began.
-- `TRANSACTION_ISOLATION_REPEATABLE_READ`: On this level all subsequent queries in a transaction will see the same rows, that were read by the first `SELECT` or `INSERT` query in this transaction, unchanged (these rows are locked during the first query).
-- `TRANSACTION_ISOLATION_SERIALIZABLE`: This level provides the strictest transaction isolation.
-All queries in the current transaction see only the rows that were fixed prior to execution of the first `SELECT` or `INSERT` query in this transaction.
-If read and write operations in a concurrent set of serializable transactions overlap and this may cause an inconsistency that is not possible during the serial transaction execution, then one of the transaction will be rolled back, triggering a serialization failure. ||
+- `TRANSACTION_ISOLATION_READ_COMMITTED`: An ordinary SELECT sees changes committed by other transactions before the query began
+and changes made earlier in its own transaction.
+- `TRANSACTION_ISOLATION_REPEATABLE_READ`: Uses a snapshot taken at the start of the first non-transaction-control statement.
+Subsequent queries see the same snapshot and changes made earlier in their own transaction.
+Ordinary SELECT queries do not lock the rows they read.
+- `TRANSACTION_ISOLATION_SERIALIZABLE`: Uses a snapshot taken at the start of the first non-transaction-control statement
+and sees changes made earlier in its own transaction.
+Successful concurrent transactions have the same effect as if they ran one at a time.
+Applications must be prepared to retry transactions after serialization failures. ||
 || statementTimeout | **string** (int64)
 
 Sets the maximum allowed duration of any statement. In milliseconds. ||
@@ -24308,7 +24617,7 @@ Acceptable values are 0 to 2147483647, inclusive. ||
 
 Sets the output format for bytea.
 
-- `BYTEA_OUTPUT_HEX`: Each byte is represented by two hexadecimal characters, e.g., 'SELECT '\xDEADBEEF';'.
+- `BYTEA_OUTPUT_HEX`: Outputs each byte as two hexadecimal digits, prefixed with \x, for example \xdeadbeef.
 - `BYTEA_OUTPUT_ESCAPED`: Standard PostgreSQL format with ASCII characters only. ||
 || xmlbinary | **enum** (XmlBinary)
 
@@ -24347,9 +24656,9 @@ value means a null value; otherwise it is taken literally. ||
 Sets whether \"\\'\" is allowed in string literals.
 
 - `BACKSLASH_QUOTE`: Legacy invalid value. Do not use.
-- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as \'.
-- `BACKSLASH_QUOTE_OFF`: Quotation mark can only be represented using the standard SQL syntax ''.
-- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as \' is only permitted for client encodings where \ is not used for multibyte characters. ||
+- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as `\'`.
+- `BACKSLASH_QUOTE_OFF`: Rejects a single quote escaped with a backslash (`\'`).
+- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as `\'` is only permitted for client encodings where `\` is not used for multibyte characters. ||
 || defaultWithOids | **boolean**
 
 WITH OIDS is no longer supported; this can only be false. ||
@@ -24394,7 +24703,7 @@ The minimum value is 0. ||
 
 Sets the maximum number of simultaneously running autovacuum worker processes.
 
-Acceptable values are 1 to 32, inclusive. ||
+Acceptable values are 1 to 128, inclusive. ||
 || autovacuumVacuumCostDelay | **string** (int64)
 
 Vacuum cost delay in milliseconds, for autovacuum. ||
@@ -24693,9 +25002,10 @@ Zero prints all actions. -1 turns autovacuum logging off. In milliseconds. The d
 A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are
 `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_MD5 ``.
 
-- `PASSWORD_ENCRYPTION_MD5`: The method md5 uses a custom less secure challenge-response mechanism. It prevents password sniffing and avoids storing passwords on the server in plain text but provides no protection if an attacker manages to steal the password hash from the server. Also, the MD5 hash algorithm is nowadays no longer considered secure against determined attacks.
-- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: The method scram-sha-256 performs SCRAM-SHA-256 authentication, as described in RFC 7677. It is a challenge-response scheme that prevents password sniffing on untrusted connections and supports storing passwords on the server in a cryptographically hashed form that is thought to be secure.
-This is the most secure of the currently provided methods, but it is not supported by older client libraries. ||
+- `PASSWORD_ENCRYPTION_MD5`: Stores password verifiers using the legacy MD5 format.
+Changing this setting does not alter existing password verifiers.
+- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: Stores password verifiers using SCRAM-SHA-256.
+Changing this setting does not alter existing password verifiers. ||
 |#
 
 ## PostgresqlConfig13 {#yandex.cloud.mdb.postgresql.v1.config.PostgresqlConfig13}
@@ -24784,15 +25094,19 @@ Sets the level of information written to the WAL.
 
 Sets the current transaction's synchronization level.
 
-- `SYNCHRONOUS_COMMIT_ON`: Success is reported to the client if the data is in WAL (Write-Ahead Log), and WAL is written to the storage of both the master and its synchronous standby server. Default value.
-- `SYNCHRONOUS_COMMIT_OFF`: Success is reported to the client even if the data is not in WAL.
-There is no synchronous write operation, data may be loss in case of storage subsystem failure.
+- `SYNCHRONOUS_COMMIT_ON`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage. Default value.
+- `SYNCHRONOUS_COMMIT_OFF`: Reports success without waiting for WAL to be flushed to durable storage.
+Recent acknowledged transactions may be lost if PostgreSQL or the operating system crashes.
 - `SYNCHRONOUS_COMMIT_LOCAL`: Success is reported to the client if the data is in WAL, and WAL is written to the storage of the master server.
 The transaction may be lost due to storage subsystem failure on the master server.
-- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Success is reported to the client if the data is in WAL, WAL is written to the storage of the master server, and the server's synchronous standby indicates that it has received WAL and written it out to its operating system.
-The transaction may be lost due to simultaneous storage subsystem failure on the master and operating system's failure on the synchronous standby.
-- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Success is reported to the client if the data is in WAL (Write-Ahead Log), WAL is written to the storage of the master server, and its synchronous standby indicates that it has received WAL and applied it.
-The transaction may be lost due to irrecoverably failure of both the master and its synchronous standby. ||
+- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to write WAL to their file systems.
+- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage and apply it. ||
 || checkpointTimeout | **string** (int64)
 
 Sets the maximum time between automatic WAL checkpoints. In milliseconds.
@@ -24922,7 +25236,8 @@ Logs long lock waits. ||
 
 Sets the type of statements logged.
 
-- `LOG_STATEMENT_NONE`: The filter is disabled, no SQL statements are logged.
+- `LOG_STATEMENT_NONE`: Disables statement logging through log_statement.
+Other logging settings may still log SQL statements.
 - `LOG_STATEMENT_DDL`: System logs DDL statements, e.g., CREATE, ALTER, DROP etc.
 - `LOG_STATEMENT_MOD`: System logs ddl-statements along with data modification commands, e.g., INSERT, UPDATE, etc.
 - `LOG_STATEMENT_ALL`: System logs all SQL statements. ||
@@ -24940,11 +25255,15 @@ Enable row security. ||
 Sets the transaction isolation level of each new transaction.
 
 - `TRANSACTION_ISOLATION_READ_UNCOMMITTED`: This level behaves like `TRANSACTION_ISOLATION_READ_COMMITTED` in PostgreSQL.
-- `TRANSACTION_ISOLATION_READ_COMMITTED`: On this level query sees only data committed before the query began.
-- `TRANSACTION_ISOLATION_REPEATABLE_READ`: On this level all subsequent queries in a transaction will see the same rows, that were read by the first `SELECT` or `INSERT` query in this transaction, unchanged (these rows are locked during the first query).
-- `TRANSACTION_ISOLATION_SERIALIZABLE`: This level provides the strictest transaction isolation.
-All queries in the current transaction see only the rows that were fixed prior to execution of the first `SELECT` or `INSERT` query in this transaction.
-If read and write operations in a concurrent set of serializable transactions overlap and this may cause an inconsistency that is not possible during the serial transaction execution, then one of the transaction will be rolled back, triggering a serialization failure. ||
+- `TRANSACTION_ISOLATION_READ_COMMITTED`: An ordinary SELECT sees changes committed by other transactions before the query began
+and changes made earlier in its own transaction.
+- `TRANSACTION_ISOLATION_REPEATABLE_READ`: Uses a snapshot taken at the start of the first non-transaction-control statement.
+Subsequent queries see the same snapshot and changes made earlier in their own transaction.
+Ordinary SELECT queries do not lock the rows they read.
+- `TRANSACTION_ISOLATION_SERIALIZABLE`: Uses a snapshot taken at the start of the first non-transaction-control statement
+and sees changes made earlier in its own transaction.
+Successful concurrent transactions have the same effect as if they ran one at a time.
+Applications must be prepared to retry transactions after serialization failures. ||
 || statementTimeout | **string** (int64)
 
 Sets the maximum allowed duration of any statement. In milliseconds. ||
@@ -24960,7 +25279,7 @@ Acceptable values are 0 to 2147483647, inclusive. ||
 
 Sets the output format for bytea.
 
-- `BYTEA_OUTPUT_HEX`: Each byte is represented by two hexadecimal characters, e.g., 'SELECT '\xDEADBEEF';'.
+- `BYTEA_OUTPUT_HEX`: Outputs each byte as two hexadecimal digits, prefixed with \x, for example \xdeadbeef.
 - `BYTEA_OUTPUT_ESCAPED`: Standard PostgreSQL format with ASCII characters only. ||
 || xmlbinary | **enum** (XmlBinary)
 
@@ -24999,9 +25318,9 @@ value means a null value; otherwise it is taken literally. ||
 Sets whether \"\\'\" is allowed in string literals.
 
 - `BACKSLASH_QUOTE`: Legacy invalid value. Do not use.
-- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as \'.
-- `BACKSLASH_QUOTE_OFF`: Quotation mark can only be represented using the standard SQL syntax ''.
-- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as \' is only permitted for client encodings where \ is not used for multibyte characters. ||
+- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as `\'`.
+- `BACKSLASH_QUOTE_OFF`: Rejects a single quote escaped with a backslash (`\'`).
+- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as `\'` is only permitted for client encodings where `\` is not used for multibyte characters. ||
 || defaultWithOids | **boolean**
 
 WITH OIDS is no longer supported; this can only be false. ||
@@ -25046,7 +25365,7 @@ The minimum value is 0. ||
 
 Sets the maximum number of simultaneously running autovacuum worker processes.
 
-Acceptable values are 1 to 32, inclusive. ||
+Acceptable values are 1 to 128, inclusive. ||
 || autovacuumVacuumCostDelay | **string** (int64)
 
 Vacuum cost delay in milliseconds, for autovacuum. ||
@@ -25388,9 +25707,10 @@ Zero prints all actions. -1 turns autovacuum logging off. In milliseconds. The d
 A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are
 `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_MD5 ``.
 
-- `PASSWORD_ENCRYPTION_MD5`: The method md5 uses a custom less secure challenge-response mechanism. It prevents password sniffing and avoids storing passwords on the server in plain text but provides no protection if an attacker manages to steal the password hash from the server. Also, the MD5 hash algorithm is nowadays no longer considered secure against determined attacks.
-- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: The method scram-sha-256 performs SCRAM-SHA-256 authentication, as described in RFC 7677. It is a challenge-response scheme that prevents password sniffing on untrusted connections and supports storing passwords on the server in a cryptographically hashed form that is thought to be secure.
-This is the most secure of the currently provided methods, but it is not supported by older client libraries. ||
+- `PASSWORD_ENCRYPTION_MD5`: Stores password verifiers using the legacy MD5 format.
+Changing this setting does not alter existing password verifiers.
+- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: Stores password verifiers using SCRAM-SHA-256.
+Changing this setting does not alter existing password verifiers. ||
 |#
 
 ## PostgresqlConfig13_1C {#yandex.cloud.mdb.postgresql.v1.config.PostgresqlConfig13_1C}
@@ -25479,15 +25799,19 @@ Sets the level of information written to the WAL.
 
 Sets the current transaction's synchronization level.
 
-- `SYNCHRONOUS_COMMIT_ON`: Success is reported to the client if the data is in WAL (Write-Ahead Log), and WAL is written to the storage of both the master and its synchronous standby server. Default value.
-- `SYNCHRONOUS_COMMIT_OFF`: Success is reported to the client even if the data is not in WAL.
-There is no synchronous write operation, data may be loss in case of storage subsystem failure.
+- `SYNCHRONOUS_COMMIT_ON`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage. Default value.
+- `SYNCHRONOUS_COMMIT_OFF`: Reports success without waiting for WAL to be flushed to durable storage.
+Recent acknowledged transactions may be lost if PostgreSQL or the operating system crashes.
 - `SYNCHRONOUS_COMMIT_LOCAL`: Success is reported to the client if the data is in WAL, and WAL is written to the storage of the master server.
 The transaction may be lost due to storage subsystem failure on the master server.
-- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Success is reported to the client if the data is in WAL, WAL is written to the storage of the master server, and the server's synchronous standby indicates that it has received WAL and written it out to its operating system.
-The transaction may be lost due to simultaneous storage subsystem failure on the master and operating system's failure on the synchronous standby.
-- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Success is reported to the client if the data is in WAL (Write-Ahead Log), WAL is written to the storage of the master server, and its synchronous standby indicates that it has received WAL and applied it.
-The transaction may be lost due to irrecoverably failure of both the master and its synchronous standby. ||
+- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to write WAL to their file systems.
+- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage and apply it. ||
 || checkpointTimeout | **string** (int64)
 
 Sets the maximum time between automatic WAL checkpoints. In milliseconds.
@@ -25617,7 +25941,8 @@ Logs long lock waits. ||
 
 Sets the type of statements logged.
 
-- `LOG_STATEMENT_NONE`: The filter is disabled, no SQL statements are logged.
+- `LOG_STATEMENT_NONE`: Disables statement logging through log_statement.
+Other logging settings may still log SQL statements.
 - `LOG_STATEMENT_DDL`: System logs DDL statements, e.g., CREATE, ALTER, DROP etc.
 - `LOG_STATEMENT_MOD`: System logs ddl-statements along with data modification commands, e.g., INSERT, UPDATE, etc.
 - `LOG_STATEMENT_ALL`: System logs all SQL statements. ||
@@ -25635,11 +25960,15 @@ Enable row security. ||
 Sets the transaction isolation level of each new transaction.
 
 - `TRANSACTION_ISOLATION_READ_UNCOMMITTED`: This level behaves like `TRANSACTION_ISOLATION_READ_COMMITTED` in PostgreSQL.
-- `TRANSACTION_ISOLATION_READ_COMMITTED`: On this level query sees only data committed before the query began.
-- `TRANSACTION_ISOLATION_REPEATABLE_READ`: On this level all subsequent queries in a transaction will see the same rows, that were read by the first `SELECT` or `INSERT` query in this transaction, unchanged (these rows are locked during the first query).
-- `TRANSACTION_ISOLATION_SERIALIZABLE`: This level provides the strictest transaction isolation.
-All queries in the current transaction see only the rows that were fixed prior to execution of the first `SELECT` or `INSERT` query in this transaction.
-If read and write operations in a concurrent set of serializable transactions overlap and this may cause an inconsistency that is not possible during the serial transaction execution, then one of the transaction will be rolled back, triggering a serialization failure. ||
+- `TRANSACTION_ISOLATION_READ_COMMITTED`: An ordinary SELECT sees changes committed by other transactions before the query began
+and changes made earlier in its own transaction.
+- `TRANSACTION_ISOLATION_REPEATABLE_READ`: Uses a snapshot taken at the start of the first non-transaction-control statement.
+Subsequent queries see the same snapshot and changes made earlier in their own transaction.
+Ordinary SELECT queries do not lock the rows they read.
+- `TRANSACTION_ISOLATION_SERIALIZABLE`: Uses a snapshot taken at the start of the first non-transaction-control statement
+and sees changes made earlier in its own transaction.
+Successful concurrent transactions have the same effect as if they ran one at a time.
+Applications must be prepared to retry transactions after serialization failures. ||
 || statementTimeout | **string** (int64)
 
 Sets the maximum allowed duration of any statement. In milliseconds. ||
@@ -25655,7 +25984,7 @@ Acceptable values are 0 to 2147483647, inclusive. ||
 
 Sets the output format for bytea.
 
-- `BYTEA_OUTPUT_HEX`: Each byte is represented by two hexadecimal characters, e.g., 'SELECT '\xDEADBEEF';'.
+- `BYTEA_OUTPUT_HEX`: Outputs each byte as two hexadecimal digits, prefixed with \x, for example \xdeadbeef.
 - `BYTEA_OUTPUT_ESCAPED`: Standard PostgreSQL format with ASCII characters only. ||
 || xmlbinary | **enum** (XmlBinary)
 
@@ -25694,9 +26023,9 @@ value means a null value; otherwise it is taken literally. ||
 Sets whether \"\\'\" is allowed in string literals.
 
 - `BACKSLASH_QUOTE`: Legacy invalid value. Do not use.
-- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as \'.
-- `BACKSLASH_QUOTE_OFF`: Quotation mark can only be represented using the standard SQL syntax ''.
-- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as \' is only permitted for client encodings where \ is not used for multibyte characters. ||
+- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as `\'`.
+- `BACKSLASH_QUOTE_OFF`: Rejects a single quote escaped with a backslash (`\'`).
+- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as `\'` is only permitted for client encodings where `\` is not used for multibyte characters. ||
 || defaultWithOids | **boolean**
 
 WITH OIDS is no longer supported; this can only be false. ||
@@ -25741,7 +26070,7 @@ The minimum value is 0. ||
 
 Sets the maximum number of simultaneously running autovacuum worker processes.
 
-Acceptable values are 1 to 32, inclusive. ||
+Acceptable values are 1 to 128, inclusive. ||
 || autovacuumVacuumCostDelay | **string** (int64)
 
 Vacuum cost delay in milliseconds, for autovacuum. ||
@@ -26084,9 +26413,10 @@ Zero prints all actions. -1 turns autovacuum logging off. In milliseconds. The d
 A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are
 `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_MD5 ``.
 
-- `PASSWORD_ENCRYPTION_MD5`: The method md5 uses a custom less secure challenge-response mechanism. It prevents password sniffing and avoids storing passwords on the server in plain text but provides no protection if an attacker manages to steal the password hash from the server. Also, the MD5 hash algorithm is nowadays no longer considered secure against determined attacks.
-- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: The method scram-sha-256 performs SCRAM-SHA-256 authentication, as described in RFC 7677. It is a challenge-response scheme that prevents password sniffing on untrusted connections and supports storing passwords on the server in a cryptographically hashed form that is thought to be secure.
-This is the most secure of the currently provided methods, but it is not supported by older client libraries. ||
+- `PASSWORD_ENCRYPTION_MD5`: Stores password verifiers using the legacy MD5 format.
+Changing this setting does not alter existing password verifiers.
+- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: Stores password verifiers using SCRAM-SHA-256.
+Changing this setting does not alter existing password verifiers. ||
 |#
 
 ## PostgresqlConfig14 {#yandex.cloud.mdb.postgresql.v1.config.PostgresqlConfig14}
@@ -26175,15 +26505,19 @@ Sets the level of information written to the WAL.
 
 Sets the current transaction's synchronization level.
 
-- `SYNCHRONOUS_COMMIT_ON`: Success is reported to the client if the data is in WAL (Write-Ahead Log), and WAL is written to the storage of both the master and its synchronous standby server. Default value.
-- `SYNCHRONOUS_COMMIT_OFF`: Success is reported to the client even if the data is not in WAL.
-There is no synchronous write operation, data may be loss in case of storage subsystem failure.
+- `SYNCHRONOUS_COMMIT_ON`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage. Default value.
+- `SYNCHRONOUS_COMMIT_OFF`: Reports success without waiting for WAL to be flushed to durable storage.
+Recent acknowledged transactions may be lost if PostgreSQL or the operating system crashes.
 - `SYNCHRONOUS_COMMIT_LOCAL`: Success is reported to the client if the data is in WAL, and WAL is written to the storage of the master server.
 The transaction may be lost due to storage subsystem failure on the master server.
-- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Success is reported to the client if the data is in WAL, WAL is written to the storage of the master server, and the server's synchronous standby indicates that it has received WAL and written it out to its operating system.
-The transaction may be lost due to simultaneous storage subsystem failure on the master and operating system's failure on the synchronous standby.
-- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Success is reported to the client if the data is in WAL (Write-Ahead Log), WAL is written to the storage of the master server, and its synchronous standby indicates that it has received WAL and applied it.
-The transaction may be lost due to irrecoverably failure of both the master and its synchronous standby. ||
+- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to write WAL to their file systems.
+- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage and apply it. ||
 || checkpointTimeout | **string** (int64)
 
 Sets the maximum time between automatic WAL checkpoints. In milliseconds.
@@ -26247,6 +26581,7 @@ Sets the message levels that are sent to the client.
 - `LOG_LEVEL_DEBUG3`: Provides more detailed diagnostic information than DEBUG2.
 - `LOG_LEVEL_DEBUG2`: Provides more detailed diagnostic information than DEBUG1.
 - `LOG_LEVEL_DEBUG1`: Provides diagnostic information for developers.
+- `LOG_LEVEL_INFO`: Reports information implicitly requested by the user.
 - `LOG_LEVEL_LOG`: Reports information of interest to database administrators.
 - `LOG_LEVEL_NOTICE`: Reports information that may be helpful to users.
 - `LOG_LEVEL_WARNING`: Reports a warning about a likely problem.
@@ -26262,6 +26597,7 @@ Sets the message levels that are logged.
 - `LOG_LEVEL_DEBUG3`: Provides more detailed diagnostic information than DEBUG2.
 - `LOG_LEVEL_DEBUG2`: Provides more detailed diagnostic information than DEBUG1.
 - `LOG_LEVEL_DEBUG1`: Provides diagnostic information for developers.
+- `LOG_LEVEL_INFO`: Reports information implicitly requested by the user.
 - `LOG_LEVEL_LOG`: Reports information of interest to database administrators.
 - `LOG_LEVEL_NOTICE`: Reports information that may be helpful to users.
 - `LOG_LEVEL_WARNING`: Reports a warning about a likely problem.
@@ -26277,6 +26613,7 @@ Causes all statements generating error at or above this level to be logged.
 - `LOG_LEVEL_DEBUG3`: Provides more detailed diagnostic information than DEBUG2.
 - `LOG_LEVEL_DEBUG2`: Provides more detailed diagnostic information than DEBUG1.
 - `LOG_LEVEL_DEBUG1`: Provides diagnostic information for developers.
+- `LOG_LEVEL_INFO`: Reports information implicitly requested by the user.
 - `LOG_LEVEL_LOG`: Reports information of interest to database administrators.
 - `LOG_LEVEL_NOTICE`: Reports information that may be helpful to users.
 - `LOG_LEVEL_WARNING`: Reports a warning about a likely problem.
@@ -26313,7 +26650,8 @@ Logs long lock waits. ||
 
 Sets the type of statements logged.
 
-- `LOG_STATEMENT_NONE`: The filter is disabled, no SQL statements are logged.
+- `LOG_STATEMENT_NONE`: Disables statement logging through log_statement.
+Other logging settings may still log SQL statements.
 - `LOG_STATEMENT_DDL`: System logs DDL statements, e.g., CREATE, ALTER, DROP etc.
 - `LOG_STATEMENT_MOD`: System logs ddl-statements along with data modification commands, e.g., INSERT, UPDATE, etc.
 - `LOG_STATEMENT_ALL`: System logs all SQL statements. ||
@@ -26331,11 +26669,15 @@ Enable row security. ||
 Sets the transaction isolation level of each new transaction.
 
 - `TRANSACTION_ISOLATION_READ_UNCOMMITTED`: This level behaves like `TRANSACTION_ISOLATION_READ_COMMITTED` in PostgreSQL.
-- `TRANSACTION_ISOLATION_READ_COMMITTED`: On this level query sees only data committed before the query began.
-- `TRANSACTION_ISOLATION_REPEATABLE_READ`: On this level all subsequent queries in a transaction will see the same rows, that were read by the first `SELECT` or `INSERT` query in this transaction, unchanged (these rows are locked during the first query).
-- `TRANSACTION_ISOLATION_SERIALIZABLE`: This level provides the strictest transaction isolation.
-All queries in the current transaction see only the rows that were fixed prior to execution of the first `SELECT` or `INSERT` query in this transaction.
-If read and write operations in a concurrent set of serializable transactions overlap and this may cause an inconsistency that is not possible during the serial transaction execution, then one of the transaction will be rolled back, triggering a serialization failure. ||
+- `TRANSACTION_ISOLATION_READ_COMMITTED`: An ordinary SELECT sees changes committed by other transactions before the query began
+and changes made earlier in its own transaction.
+- `TRANSACTION_ISOLATION_REPEATABLE_READ`: Uses a snapshot taken at the start of the first non-transaction-control statement.
+Subsequent queries see the same snapshot and changes made earlier in their own transaction.
+Ordinary SELECT queries do not lock the rows they read.
+- `TRANSACTION_ISOLATION_SERIALIZABLE`: Uses a snapshot taken at the start of the first non-transaction-control statement
+and sees changes made earlier in its own transaction.
+Successful concurrent transactions have the same effect as if they ran one at a time.
+Applications must be prepared to retry transactions after serialization failures. ||
 || statementTimeout | **string** (int64)
 
 Sets the maximum allowed duration of any statement. In milliseconds. ||
@@ -26351,7 +26693,7 @@ Acceptable values are 0 to 2147483647, inclusive. ||
 
 Sets the output format for bytea.
 
-- `BYTEA_OUTPUT_HEX`: Each byte is represented by two hexadecimal characters, e.g., 'SELECT '\xDEADBEEF';'.
+- `BYTEA_OUTPUT_HEX`: Outputs each byte as two hexadecimal digits, prefixed with \x, for example \xdeadbeef.
 - `BYTEA_OUTPUT_ESCAPED`: Standard PostgreSQL format with ASCII characters only. ||
 || xmlbinary | **enum** (XmlBinary)
 
@@ -26390,9 +26732,9 @@ value means a null value; otherwise it is taken literally. ||
 Sets whether \"\\'\" is allowed in string literals.
 
 - `BACKSLASH_QUOTE`: Legacy invalid value. Do not use.
-- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as \'.
-- `BACKSLASH_QUOTE_OFF`: Quotation mark can only be represented using the standard SQL syntax ''.
-- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as \' is only permitted for client encodings where \ is not used for multibyte characters. ||
+- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as `\'`.
+- `BACKSLASH_QUOTE_OFF`: Rejects a single quote escaped with a backslash (`\'`).
+- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as `\'` is only permitted for client encodings where `\` is not used for multibyte characters. ||
 || defaultWithOids | **boolean**
 
 WITH OIDS is no longer supported; this can only be false. ||
@@ -26434,7 +26776,7 @@ The minimum value is 0. ||
 
 Sets the maximum number of simultaneously running autovacuum worker processes.
 
-Acceptable values are 1 to 32, inclusive. ||
+Acceptable values are 1 to 128, inclusive. ||
 || autovacuumVacuumCostDelay | **string** (int64)
 
 Vacuum cost delay in milliseconds, for autovacuum. ||
@@ -26639,6 +26981,7 @@ Sets the log level for pg_hint_plan debug messages.
 - `LOG_LEVEL_DEBUG3`: Provides more detailed diagnostic information than DEBUG2.
 - `LOG_LEVEL_DEBUG2`: Provides more detailed diagnostic information than DEBUG1.
 - `LOG_LEVEL_DEBUG1`: Provides diagnostic information for developers.
+- `LOG_LEVEL_INFO`: Reports information implicitly requested by the user.
 - `LOG_LEVEL_LOG`: Reports information of interest to database administrators.
 - `LOG_LEVEL_NOTICE`: Reports information that may be helpful to users.
 - `LOG_LEVEL_WARNING`: Reports a warning about a likely problem.
@@ -26705,10 +27048,14 @@ Enables the planner's use of memoization. ||
 Logs standby recovery conflict waits. ||
 || vacuumFailsafeAge | **string** (int64)
 
-Age at which VACUUM should trigger failsafe to avoid a wraparound outage. ||
+Age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || vacuumMultixactFailsafeAge | **string** (int64)
 
-Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage. ||
+Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || pgQualstatsEnabled | **boolean**
 
 Controls whether pg_qualstats collects execution statistics for query predicates,
@@ -26795,9 +27142,10 @@ Zero prints all actions. -1 turns autovacuum logging off. In milliseconds. The d
 A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are
 `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_MD5 ``.
 
-- `PASSWORD_ENCRYPTION_MD5`: The method md5 uses a custom less secure challenge-response mechanism. It prevents password sniffing and avoids storing passwords on the server in plain text but provides no protection if an attacker manages to steal the password hash from the server. Also, the MD5 hash algorithm is nowadays no longer considered secure against determined attacks.
-- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: The method scram-sha-256 performs SCRAM-SHA-256 authentication, as described in RFC 7677. It is a challenge-response scheme that prevents password sniffing on untrusted connections and supports storing passwords on the server in a cryptographically hashed form that is thought to be secure.
-This is the most secure of the currently provided methods, but it is not supported by older client libraries. ||
+- `PASSWORD_ENCRYPTION_MD5`: Stores password verifiers using the legacy MD5 format.
+Changing this setting does not alter existing password verifiers.
+- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: Stores password verifiers using SCRAM-SHA-256.
+Changing this setting does not alter existing password verifiers. ||
 || autoExplainLogFormat | **enum** (AutoExplainLogFormat)
 
 Selects the `` EXPLAIN `` output format to be used. The allowed values are `` AUTO_EXPLAIN_LOG_FORMAT_TEXT ``,
@@ -26917,15 +27265,19 @@ Sets the level of information written to the WAL.
 
 Sets the current transaction's synchronization level.
 
-- `SYNCHRONOUS_COMMIT_ON`: Success is reported to the client if the data is in WAL (Write-Ahead Log), and WAL is written to the storage of both the master and its synchronous standby server. Default value.
-- `SYNCHRONOUS_COMMIT_OFF`: Success is reported to the client even if the data is not in WAL.
-There is no synchronous write operation, data may be loss in case of storage subsystem failure.
+- `SYNCHRONOUS_COMMIT_ON`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage. Default value.
+- `SYNCHRONOUS_COMMIT_OFF`: Reports success without waiting for WAL to be flushed to durable storage.
+Recent acknowledged transactions may be lost if PostgreSQL or the operating system crashes.
 - `SYNCHRONOUS_COMMIT_LOCAL`: Success is reported to the client if the data is in WAL, and WAL is written to the storage of the master server.
 The transaction may be lost due to storage subsystem failure on the master server.
-- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Success is reported to the client if the data is in WAL, WAL is written to the storage of the master server, and the server's synchronous standby indicates that it has received WAL and written it out to its operating system.
-The transaction may be lost due to simultaneous storage subsystem failure on the master and operating system's failure on the synchronous standby.
-- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Success is reported to the client if the data is in WAL (Write-Ahead Log), WAL is written to the storage of the master server, and its synchronous standby indicates that it has received WAL and applied it.
-The transaction may be lost due to irrecoverably failure of both the master and its synchronous standby. ||
+- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to write WAL to their file systems.
+- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage and apply it. ||
 || checkpointTimeout | **string** (int64)
 
 Sets the maximum time between automatic WAL checkpoints. In milliseconds.
@@ -26989,6 +27341,7 @@ Sets the message levels that are sent to the client.
 - `LOG_LEVEL_DEBUG3`: Provides more detailed diagnostic information than DEBUG2.
 - `LOG_LEVEL_DEBUG2`: Provides more detailed diagnostic information than DEBUG1.
 - `LOG_LEVEL_DEBUG1`: Provides diagnostic information for developers.
+- `LOG_LEVEL_INFO`: Reports information implicitly requested by the user.
 - `LOG_LEVEL_LOG`: Reports information of interest to database administrators.
 - `LOG_LEVEL_NOTICE`: Reports information that may be helpful to users.
 - `LOG_LEVEL_WARNING`: Reports a warning about a likely problem.
@@ -27004,6 +27357,7 @@ Sets the message levels that are logged.
 - `LOG_LEVEL_DEBUG3`: Provides more detailed diagnostic information than DEBUG2.
 - `LOG_LEVEL_DEBUG2`: Provides more detailed diagnostic information than DEBUG1.
 - `LOG_LEVEL_DEBUG1`: Provides diagnostic information for developers.
+- `LOG_LEVEL_INFO`: Reports information implicitly requested by the user.
 - `LOG_LEVEL_LOG`: Reports information of interest to database administrators.
 - `LOG_LEVEL_NOTICE`: Reports information that may be helpful to users.
 - `LOG_LEVEL_WARNING`: Reports a warning about a likely problem.
@@ -27019,6 +27373,7 @@ Causes all statements generating error at or above this level to be logged.
 - `LOG_LEVEL_DEBUG3`: Provides more detailed diagnostic information than DEBUG2.
 - `LOG_LEVEL_DEBUG2`: Provides more detailed diagnostic information than DEBUG1.
 - `LOG_LEVEL_DEBUG1`: Provides diagnostic information for developers.
+- `LOG_LEVEL_INFO`: Reports information implicitly requested by the user.
 - `LOG_LEVEL_LOG`: Reports information of interest to database administrators.
 - `LOG_LEVEL_NOTICE`: Reports information that may be helpful to users.
 - `LOG_LEVEL_WARNING`: Reports a warning about a likely problem.
@@ -27055,7 +27410,8 @@ Logs long lock waits. ||
 
 Sets the type of statements logged.
 
-- `LOG_STATEMENT_NONE`: The filter is disabled, no SQL statements are logged.
+- `LOG_STATEMENT_NONE`: Disables statement logging through log_statement.
+Other logging settings may still log SQL statements.
 - `LOG_STATEMENT_DDL`: System logs DDL statements, e.g., CREATE, ALTER, DROP etc.
 - `LOG_STATEMENT_MOD`: System logs ddl-statements along with data modification commands, e.g., INSERT, UPDATE, etc.
 - `LOG_STATEMENT_ALL`: System logs all SQL statements. ||
@@ -27073,11 +27429,15 @@ Enable row security. ||
 Sets the transaction isolation level of each new transaction.
 
 - `TRANSACTION_ISOLATION_READ_UNCOMMITTED`: This level behaves like `TRANSACTION_ISOLATION_READ_COMMITTED` in PostgreSQL.
-- `TRANSACTION_ISOLATION_READ_COMMITTED`: On this level query sees only data committed before the query began.
-- `TRANSACTION_ISOLATION_REPEATABLE_READ`: On this level all subsequent queries in a transaction will see the same rows, that were read by the first `SELECT` or `INSERT` query in this transaction, unchanged (these rows are locked during the first query).
-- `TRANSACTION_ISOLATION_SERIALIZABLE`: This level provides the strictest transaction isolation.
-All queries in the current transaction see only the rows that were fixed prior to execution of the first `SELECT` or `INSERT` query in this transaction.
-If read and write operations in a concurrent set of serializable transactions overlap and this may cause an inconsistency that is not possible during the serial transaction execution, then one of the transaction will be rolled back, triggering a serialization failure. ||
+- `TRANSACTION_ISOLATION_READ_COMMITTED`: An ordinary SELECT sees changes committed by other transactions before the query began
+and changes made earlier in its own transaction.
+- `TRANSACTION_ISOLATION_REPEATABLE_READ`: Uses a snapshot taken at the start of the first non-transaction-control statement.
+Subsequent queries see the same snapshot and changes made earlier in their own transaction.
+Ordinary SELECT queries do not lock the rows they read.
+- `TRANSACTION_ISOLATION_SERIALIZABLE`: Uses a snapshot taken at the start of the first non-transaction-control statement
+and sees changes made earlier in its own transaction.
+Successful concurrent transactions have the same effect as if they ran one at a time.
+Applications must be prepared to retry transactions after serialization failures. ||
 || statementTimeout | **string** (int64)
 
 Sets the maximum allowed duration of any statement. In milliseconds. ||
@@ -27093,7 +27453,7 @@ Acceptable values are 0 to 2147483647, inclusive. ||
 
 Sets the output format for bytea.
 
-- `BYTEA_OUTPUT_HEX`: Each byte is represented by two hexadecimal characters, e.g., 'SELECT '\xDEADBEEF';'.
+- `BYTEA_OUTPUT_HEX`: Outputs each byte as two hexadecimal digits, prefixed with \x, for example \xdeadbeef.
 - `BYTEA_OUTPUT_ESCAPED`: Standard PostgreSQL format with ASCII characters only. ||
 || xmlbinary | **enum** (XmlBinary)
 
@@ -27132,9 +27492,9 @@ value means a null value; otherwise it is taken literally. ||
 Sets whether \"\\'\" is allowed in string literals.
 
 - `BACKSLASH_QUOTE`: Legacy invalid value. Do not use.
-- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as \'.
-- `BACKSLASH_QUOTE_OFF`: Quotation mark can only be represented using the standard SQL syntax ''.
-- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as \' is only permitted for client encodings where \ is not used for multibyte characters. ||
+- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as `\'`.
+- `BACKSLASH_QUOTE_OFF`: Rejects a single quote escaped with a backslash (`\'`).
+- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as `\'` is only permitted for client encodings where `\` is not used for multibyte characters. ||
 || defaultWithOids | **boolean**
 
 WITH OIDS is no longer supported; this can only be false. ||
@@ -27176,7 +27536,7 @@ The minimum value is 0. ||
 
 Sets the maximum number of simultaneously running autovacuum worker processes.
 
-Acceptable values are 1 to 32, inclusive. ||
+Acceptable values are 1 to 128, inclusive. ||
 || autovacuumVacuumCostDelay | **string** (int64)
 
 Vacuum cost delay in milliseconds, for autovacuum. ||
@@ -27384,6 +27744,7 @@ Sets the log level for pg_hint_plan debug messages.
 - `LOG_LEVEL_DEBUG3`: Provides more detailed diagnostic information than DEBUG2.
 - `LOG_LEVEL_DEBUG2`: Provides more detailed diagnostic information than DEBUG1.
 - `LOG_LEVEL_DEBUG1`: Provides diagnostic information for developers.
+- `LOG_LEVEL_INFO`: Reports information implicitly requested by the user.
 - `LOG_LEVEL_LOG`: Reports information of interest to database administrators.
 - `LOG_LEVEL_NOTICE`: Reports information that may be helpful to users.
 - `LOG_LEVEL_WARNING`: Reports a warning about a likely problem.
@@ -27450,10 +27811,14 @@ Enables the planner's use of memoization. ||
 Logs standby recovery conflict waits. ||
 || vacuumFailsafeAge | **string** (int64)
 
-Age at which VACUUM should trigger failsafe to avoid a wraparound outage. ||
+Age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || vacuumMultixactFailsafeAge | **string** (int64)
 
-Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage. ||
+Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || pgQualstatsEnabled | **boolean**
 
 Controls whether pg_qualstats collects execution statistics for query predicates,
@@ -27538,9 +27903,10 @@ Zero prints all actions. -1 turns autovacuum logging off. In milliseconds. The d
 A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are
 `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_MD5 ``.
 
-- `PASSWORD_ENCRYPTION_MD5`: The method md5 uses a custom less secure challenge-response mechanism. It prevents password sniffing and avoids storing passwords on the server in plain text but provides no protection if an attacker manages to steal the password hash from the server. Also, the MD5 hash algorithm is nowadays no longer considered secure against determined attacks.
-- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: The method scram-sha-256 performs SCRAM-SHA-256 authentication, as described in RFC 7677. It is a challenge-response scheme that prevents password sniffing on untrusted connections and supports storing passwords on the server in a cryptographically hashed form that is thought to be secure.
-This is the most secure of the currently provided methods, but it is not supported by older client libraries. ||
+- `PASSWORD_ENCRYPTION_MD5`: Stores password verifiers using the legacy MD5 format.
+Changing this setting does not alter existing password verifiers.
+- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: Stores password verifiers using SCRAM-SHA-256.
+Changing this setting does not alter existing password verifiers. ||
 || autoExplainLogFormat | **enum** (AutoExplainLogFormat)
 
 Selects the `` EXPLAIN `` output format to be used. The allowed values are `` AUTO_EXPLAIN_LOG_FORMAT_TEXT ``,
@@ -27660,15 +28026,19 @@ Sets the level of information written to the WAL.
 
 Sets the current transaction's synchronization level.
 
-- `SYNCHRONOUS_COMMIT_ON`: Success is reported to the client if the data is in WAL (Write-Ahead Log), and WAL is written to the storage of both the master and its synchronous standby server. Default value.
-- `SYNCHRONOUS_COMMIT_OFF`: Success is reported to the client even if the data is not in WAL.
-There is no synchronous write operation, data may be loss in case of storage subsystem failure.
+- `SYNCHRONOUS_COMMIT_ON`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage. Default value.
+- `SYNCHRONOUS_COMMIT_OFF`: Reports success without waiting for WAL to be flushed to durable storage.
+Recent acknowledged transactions may be lost if PostgreSQL or the operating system crashes.
 - `SYNCHRONOUS_COMMIT_LOCAL`: Success is reported to the client if the data is in WAL, and WAL is written to the storage of the master server.
 The transaction may be lost due to storage subsystem failure on the master server.
-- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Success is reported to the client if the data is in WAL, WAL is written to the storage of the master server, and the server's synchronous standby indicates that it has received WAL and written it out to its operating system.
-The transaction may be lost due to simultaneous storage subsystem failure on the master and operating system's failure on the synchronous standby.
-- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Success is reported to the client if the data is in WAL (Write-Ahead Log), WAL is written to the storage of the master server, and its synchronous standby indicates that it has received WAL and applied it.
-The transaction may be lost due to irrecoverably failure of both the master and its synchronous standby. ||
+- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to write WAL to their file systems.
+- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage and apply it. ||
 || checkpointTimeout | **string** (int64)
 
 Sets the maximum time between automatic WAL checkpoints. In milliseconds.
@@ -27699,8 +28069,8 @@ column-specific target set via ALTER TABLE SET STATISTICS. ||
 
 Enables the planner to use constraints to optimize queries.
 
-- `CONSTRAINT_EXCLUSION_ON`: Use constraints for all tables.
-- `CONSTRAINT_EXCLUSION_OFF`: Do not use constraints.
+- `CONSTRAINT_EXCLUSION_ON`: Enable planner's use of constraints for all tables.
+- `CONSTRAINT_EXCLUSION_OFF`: Disable planner's use of constraints for all tables
 - `CONSTRAINT_EXCLUSION_PARTITION`: Only use constraints for child tables and UNION ALL clauses. ||
 || cursorTupleFraction | **number** (double)
 
@@ -27732,6 +28102,7 @@ Sets the message levels that are sent to the client.
 - `LOG_LEVEL_DEBUG3`: Provides more detailed diagnostic information than DEBUG2.
 - `LOG_LEVEL_DEBUG2`: Provides more detailed diagnostic information than DEBUG1.
 - `LOG_LEVEL_DEBUG1`: Provides diagnostic information for developers.
+- `LOG_LEVEL_INFO`: Reports information implicitly requested by the user.
 - `LOG_LEVEL_LOG`: Reports information of interest to database administrators.
 - `LOG_LEVEL_NOTICE`: Reports information that may be helpful to users.
 - `LOG_LEVEL_WARNING`: Reports a warning about a likely problem.
@@ -27747,6 +28118,7 @@ Sets the message levels that are logged.
 - `LOG_LEVEL_DEBUG3`: Provides more detailed diagnostic information than DEBUG2.
 - `LOG_LEVEL_DEBUG2`: Provides more detailed diagnostic information than DEBUG1.
 - `LOG_LEVEL_DEBUG1`: Provides diagnostic information for developers.
+- `LOG_LEVEL_INFO`: Reports information implicitly requested by the user.
 - `LOG_LEVEL_LOG`: Reports information of interest to database administrators.
 - `LOG_LEVEL_NOTICE`: Reports information that may be helpful to users.
 - `LOG_LEVEL_WARNING`: Reports a warning about a likely problem.
@@ -27762,6 +28134,7 @@ Causes all statements generating error at or above this level to be logged.
 - `LOG_LEVEL_DEBUG3`: Provides more detailed diagnostic information than DEBUG2.
 - `LOG_LEVEL_DEBUG2`: Provides more detailed diagnostic information than DEBUG1.
 - `LOG_LEVEL_DEBUG1`: Provides diagnostic information for developers.
+- `LOG_LEVEL_INFO`: Reports information implicitly requested by the user.
 - `LOG_LEVEL_LOG`: Reports information of interest to database administrators.
 - `LOG_LEVEL_NOTICE`: Reports information that may be helpful to users.
 - `LOG_LEVEL_WARNING`: Reports a warning about a likely problem.
@@ -27798,7 +28171,8 @@ Logs long lock waits. ||
 
 Sets the type of statements logged.
 
-- `LOG_STATEMENT_NONE`: The filter is disabled, no SQL statements are logged.
+- `LOG_STATEMENT_NONE`: Disables statement logging through log_statement.
+Other logging settings may still log SQL statements.
 - `LOG_STATEMENT_DDL`: System logs DDL statements, e.g., CREATE, ALTER, DROP etc.
 - `LOG_STATEMENT_MOD`: System logs ddl-statements along with data modification commands, e.g., INSERT, UPDATE, etc.
 - `LOG_STATEMENT_ALL`: System logs all SQL statements. ||
@@ -27816,11 +28190,15 @@ Enable row security. ||
 Sets the transaction isolation level of each new transaction.
 
 - `TRANSACTION_ISOLATION_READ_UNCOMMITTED`: This level behaves like `TRANSACTION_ISOLATION_READ_COMMITTED` in PostgreSQL.
-- `TRANSACTION_ISOLATION_READ_COMMITTED`: On this level query sees only data committed before the query began. Default value.
-- `TRANSACTION_ISOLATION_REPEATABLE_READ`: On this level all subsequent queries in a transaction will see the same rows, that were read by the first `SELECT` or `INSERT` query in this transaction, unchanged (these rows are locked during the first query).
-- `TRANSACTION_ISOLATION_SERIALIZABLE`: This level provides the strictest transaction isolation.
-All queries in the current transaction see only the rows that were fixed prior to execution of the first `SELECT` or `INSERT` query in this transaction.
-If read and write operations in a concurrent set of serializable transactions overlap and this may cause an inconsistency that is not possible during the serial transaction execution, then one of the transaction will be rolled back, triggering a serialization failure. ||
+- `TRANSACTION_ISOLATION_READ_COMMITTED`: An ordinary SELECT sees changes committed by other transactions before the query began
+and changes made earlier in its own transaction.
+- `TRANSACTION_ISOLATION_REPEATABLE_READ`: Uses a snapshot taken at the start of the first non-transaction-control statement.
+Subsequent queries see the same snapshot and changes made earlier in their own transaction.
+Ordinary SELECT queries do not lock the rows they read.
+- `TRANSACTION_ISOLATION_SERIALIZABLE`: Uses a snapshot taken at the start of the first non-transaction-control statement
+and sees changes made earlier in its own transaction.
+Successful concurrent transactions have the same effect as if they ran one at a time.
+Applications must be prepared to retry transactions after serialization failures. ||
 || statementTimeout | **string** (int64)
 
 Sets the maximum allowed duration of any statement. In milliseconds. ||
@@ -27836,7 +28214,7 @@ Acceptable values are 0 to 2147483647, inclusive. ||
 
 Sets the output format for bytea.
 
-- `BYTEA_OUTPUT_HEX`: Each byte is represented by two hexadecimal characters, e.g., 'SELECT '\xDEADBEEF';'.
+- `BYTEA_OUTPUT_HEX`: Outputs each byte as two hexadecimal digits, prefixed with \x, for example \xdeadbeef.
 - `BYTEA_OUTPUT_ESCAPED`: Standard PostgreSQL format with ASCII characters only. ||
 || xmlbinary | **enum** (XmlBinary)
 
@@ -27875,9 +28253,9 @@ value means a null value; otherwise it is taken literally. ||
 Sets whether \"\\'\" is allowed in string literals.
 
 - `BACKSLASH_QUOTE`: Legacy invalid value. Do not use.
-- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as \'.
-- `BACKSLASH_QUOTE_OFF`: Quotation mark can only be represented using the standard SQL syntax ''.
-- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as \' is only permitted for client encodings where \ is not used for multibyte characters. ||
+- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as `\'`.
+- `BACKSLASH_QUOTE_OFF`: Rejects a single quote escaped with a backslash (`\'`).
+- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as `\'` is only permitted for client encodings where `\` is not used for multibyte characters. ||
 || defaultWithOids | **boolean**
 
 WITH OIDS is no longer supported; this can only be false. ||
@@ -27919,7 +28297,7 @@ The minimum value is 0. ||
 
 Sets the maximum number of simultaneously running autovacuum worker processes.
 
-Acceptable values are 1 to 32, inclusive. ||
+Acceptable values are 1 to 128, inclusive. ||
 || autovacuumVacuumCostDelay | **string** (int64)
 
 Vacuum cost delay in milliseconds, for autovacuum. ||
@@ -28060,7 +28438,7 @@ Lists shared libraries to preload into server.
 - `SHARED_PRELOAD_LIBRARIES_PG_QUALSTATS`: Required for the [pg_qualstats](https://github.com/powa-team/pg_qualstats) extension.
 - `SHARED_PRELOAD_LIBRARIES_PG_CRON`: Required for the [pg_cron](https://github.com/citusdata/pg_cron) extension.
 - `SHARED_PRELOAD_LIBRARIES_PGLOGICAL`: Required for the [pglogical](https://github.com/2ndQuadrant/pglogical) extension.
-- `SHARED_PRELOAD_LIBRARIES_PG_PREWARM`: Required for the [pg_prewarm](https://www.postgresql.org/docs/current/pgprewarm.html#PGPREWARM) extension.
+- `SHARED_PRELOAD_LIBRARIES_PG_PREWARM`: Shared library of extension [pg_prewarm](https://www.postgresql.org/docs/current/pgprewarm.html#PGPREWARM), which ensures loading of extension on server start
 - `SHARED_PRELOAD_LIBRARIES_PGAUDIT`: Required for the [pgaudit](https://www.pgaudit.org/) extension.
 - `SHARED_PRELOAD_LIBRARIES_ANON`: Required for the [postgresql_anonymizer](https://postgresql-anonymizer.readthedocs.io/en/stable/) extension.
 - `SHARED_PRELOAD_LIBRARIES_SPQRGUARD`: Required for the [spqrguard](https://github.com/pg-sharding/spqrguard) extension. ||
@@ -28125,6 +28503,7 @@ Sets the log level for pg_hint_plan debug messages.
 - `LOG_LEVEL_DEBUG3`: Provides more detailed diagnostic information than DEBUG2.
 - `LOG_LEVEL_DEBUG2`: Provides more detailed diagnostic information than DEBUG1.
 - `LOG_LEVEL_DEBUG1`: Provides diagnostic information for developers.
+- `LOG_LEVEL_INFO`: Reports information implicitly requested by the user.
 - `LOG_LEVEL_LOG`: Reports information of interest to database administrators.
 - `LOG_LEVEL_NOTICE`: Reports information that may be helpful to users.
 - `LOG_LEVEL_WARNING`: Reports a warning about a likely problem.
@@ -28191,10 +28570,14 @@ Enables the planner's use of memoization. ||
 Logs standby recovery conflict waits. ||
 || vacuumFailsafeAge | **string** (int64)
 
-Age at which VACUUM should trigger failsafe to avoid a wraparound outage. ||
+Age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || vacuumMultixactFailsafeAge | **string** (int64)
 
-Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage. ||
+Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || pgQualstatsEnabled | **boolean**
 
 Controls whether pg_qualstats collects execution statistics for query predicates,
@@ -28287,9 +28670,10 @@ Zero prints all actions. -1 turns autovacuum logging off. In milliseconds. The d
 A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are
 `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_MD5 ``.
 
-- `PASSWORD_ENCRYPTION_MD5`: The method md5 uses a custom less secure challenge-response mechanism. It prevents password sniffing and avoids storing passwords on the server in plain text but provides no protection if an attacker manages to steal the password hash from the server. Also, the MD5 hash algorithm is nowadays no longer considered secure against determined attacks.
-- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: The method scram-sha-256 performs SCRAM-SHA-256 authentication, as described in RFC 7677. It is a challenge-response scheme that prevents password sniffing on untrusted connections and supports storing passwords on the server in a cryptographically hashed form that is thought to be secure.
-This is the most secure of the currently provided methods, but it is not supported by older client libraries. ||
+- `PASSWORD_ENCRYPTION_MD5`: Stores password verifiers using the legacy MD5 format.
+Changing this setting does not alter existing password verifiers.
+- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: Stores password verifiers using SCRAM-SHA-256.
+Changing this setting does not alter existing password verifiers. ||
 || autoExplainLogFormat | **enum** (AutoExplainLogFormat)
 
 Selects the `` EXPLAIN `` output format to be used. The allowed values are `` AUTO_EXPLAIN_LOG_FORMAT_TEXT ``,
@@ -28413,15 +28797,19 @@ Sets the level of information written to the WAL.
 
 Sets the current transaction's synchronization level.
 
-- `SYNCHRONOUS_COMMIT_ON`: Success is reported to the client if the data is in WAL (Write-Ahead Log), and WAL is written to the storage of both the master and its synchronous standby server. Default value.
-- `SYNCHRONOUS_COMMIT_OFF`: Success is reported to the client even if the data is not in WAL.
-There is no synchronous write operation, data may be loss in case of storage subsystem failure.
+- `SYNCHRONOUS_COMMIT_ON`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage. Default value.
+- `SYNCHRONOUS_COMMIT_OFF`: Reports success without waiting for WAL to be flushed to durable storage.
+Recent acknowledged transactions may be lost if PostgreSQL or the operating system crashes.
 - `SYNCHRONOUS_COMMIT_LOCAL`: Success is reported to the client if the data is in WAL, and WAL is written to the storage of the master server.
 The transaction may be lost due to storage subsystem failure on the master server.
-- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Success is reported to the client if the data is in WAL, WAL is written to the storage of the master server, and the server's synchronous standby indicates that it has received WAL and written it out to its operating system.
-The transaction may be lost due to simultaneous storage subsystem failure on the master and operating system's failure on the synchronous standby.
-- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Success is reported to the client if the data is in WAL (Write-Ahead Log), WAL is written to the storage of the master server, and its synchronous standby indicates that it has received WAL and applied it.
-The transaction may be lost due to irrecoverably failure of both the master and its synchronous standby. ||
+- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to write WAL to their file systems.
+- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage and apply it. ||
 || checkpointTimeout | **string** (int64)
 
 Sets the maximum time between automatic WAL checkpoints. In milliseconds.
@@ -28485,6 +28873,7 @@ Sets the message levels that are sent to the client.
 - `LOG_LEVEL_DEBUG3`: Provides more detailed diagnostic information than DEBUG2.
 - `LOG_LEVEL_DEBUG2`: Provides more detailed diagnostic information than DEBUG1.
 - `LOG_LEVEL_DEBUG1`: Provides diagnostic information for developers.
+- `LOG_LEVEL_INFO`: Reports information implicitly requested by the user.
 - `LOG_LEVEL_LOG`: Reports information of interest to database administrators.
 - `LOG_LEVEL_NOTICE`: Reports information that may be helpful to users.
 - `LOG_LEVEL_WARNING`: Reports a warning about a likely problem.
@@ -28500,6 +28889,7 @@ Sets the message levels that are logged.
 - `LOG_LEVEL_DEBUG3`: Provides more detailed diagnostic information than DEBUG2.
 - `LOG_LEVEL_DEBUG2`: Provides more detailed diagnostic information than DEBUG1.
 - `LOG_LEVEL_DEBUG1`: Provides diagnostic information for developers.
+- `LOG_LEVEL_INFO`: Reports information implicitly requested by the user.
 - `LOG_LEVEL_LOG`: Reports information of interest to database administrators.
 - `LOG_LEVEL_NOTICE`: Reports information that may be helpful to users.
 - `LOG_LEVEL_WARNING`: Reports a warning about a likely problem.
@@ -28515,6 +28905,7 @@ Causes all statements generating error at or above this level to be logged.
 - `LOG_LEVEL_DEBUG3`: Provides more detailed diagnostic information than DEBUG2.
 - `LOG_LEVEL_DEBUG2`: Provides more detailed diagnostic information than DEBUG1.
 - `LOG_LEVEL_DEBUG1`: Provides diagnostic information for developers.
+- `LOG_LEVEL_INFO`: Reports information implicitly requested by the user.
 - `LOG_LEVEL_LOG`: Reports information of interest to database administrators.
 - `LOG_LEVEL_NOTICE`: Reports information that may be helpful to users.
 - `LOG_LEVEL_WARNING`: Reports a warning about a likely problem.
@@ -28551,7 +28942,8 @@ Logs long lock waits. ||
 
 Sets the type of statements logged.
 
-- `LOG_STATEMENT_NONE`: The filter is disabled, no SQL statements are logged.
+- `LOG_STATEMENT_NONE`: Disables statement logging through log_statement.
+Other logging settings may still log SQL statements.
 - `LOG_STATEMENT_DDL`: System logs DDL statements, e.g., CREATE, ALTER, DROP etc.
 - `LOG_STATEMENT_MOD`: System logs ddl-statements along with data modification commands, e.g., INSERT, UPDATE, etc.
 - `LOG_STATEMENT_ALL`: System logs all SQL statements. ||
@@ -28569,11 +28961,15 @@ Enable row security. ||
 Sets the transaction isolation level of each new transaction.
 
 - `TRANSACTION_ISOLATION_READ_UNCOMMITTED`: This level behaves like `TRANSACTION_ISOLATION_READ_COMMITTED` in PostgreSQL.
-- `TRANSACTION_ISOLATION_READ_COMMITTED`: On this level query sees only data committed before the query began.
-- `TRANSACTION_ISOLATION_REPEATABLE_READ`: On this level all subsequent queries in a transaction will see the same rows, that were read by the first `SELECT` or `INSERT` query in this transaction, unchanged (these rows are locked during the first query).
-- `TRANSACTION_ISOLATION_SERIALIZABLE`: This level provides the strictest transaction isolation.
-All queries in the current transaction see only the rows that were fixed prior to execution of the first `SELECT` or `INSERT` query in this transaction.
-If read and write operations in a concurrent set of serializable transactions overlap and this may cause an inconsistency that is not possible during the serial transaction execution, then one of the transaction will be rolled back, triggering a serialization failure. ||
+- `TRANSACTION_ISOLATION_READ_COMMITTED`: An ordinary SELECT sees changes committed by other transactions before the query began
+and changes made earlier in its own transaction.
+- `TRANSACTION_ISOLATION_REPEATABLE_READ`: Uses a snapshot taken at the start of the first non-transaction-control statement.
+Subsequent queries see the same snapshot and changes made earlier in their own transaction.
+Ordinary SELECT queries do not lock the rows they read.
+- `TRANSACTION_ISOLATION_SERIALIZABLE`: Uses a snapshot taken at the start of the first non-transaction-control statement
+and sees changes made earlier in its own transaction.
+Successful concurrent transactions have the same effect as if they ran one at a time.
+Applications must be prepared to retry transactions after serialization failures. ||
 || statementTimeout | **string** (int64)
 
 Sets the maximum allowed duration of any statement. In milliseconds. ||
@@ -28589,7 +28985,7 @@ Acceptable values are 0 to 2147483647, inclusive. ||
 
 Sets the output format for bytea.
 
-- `BYTEA_OUTPUT_HEX`: Each byte is represented by two hexadecimal characters, e.g., 'SELECT '\xDEADBEEF';'.
+- `BYTEA_OUTPUT_HEX`: Outputs each byte as two hexadecimal digits, prefixed with \x, for example \xdeadbeef.
 - `BYTEA_OUTPUT_ESCAPED`: Standard PostgreSQL format with ASCII characters only. ||
 || xmlbinary | **enum** (XmlBinary)
 
@@ -28628,9 +29024,9 @@ value means a null value; otherwise it is taken literally. ||
 Sets whether \"\\'\" is allowed in string literals.
 
 - `BACKSLASH_QUOTE`: Legacy invalid value. Do not use.
-- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as \'.
-- `BACKSLASH_QUOTE_OFF`: Quotation mark can only be represented using the standard SQL syntax ''.
-- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as \' is only permitted for client encodings where \ is not used for multibyte characters. ||
+- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as `\'`.
+- `BACKSLASH_QUOTE_OFF`: Rejects a single quote escaped with a backslash (`\'`).
+- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as `\'` is only permitted for client encodings where `\` is not used for multibyte characters. ||
 || defaultWithOids | **boolean**
 
 WITH OIDS is no longer supported; this can only be false. ||
@@ -28672,7 +29068,7 @@ The minimum value is 0. ||
 
 Sets the maximum number of simultaneously running autovacuum worker processes.
 
-Acceptable values are 1 to 32, inclusive. ||
+Acceptable values are 1 to 128, inclusive. ||
 || autovacuumVacuumCostDelay | **string** (int64)
 
 Vacuum cost delay in milliseconds, for autovacuum. ||
@@ -28881,6 +29277,7 @@ Sets the log level for pg_hint_plan debug messages.
 - `LOG_LEVEL_DEBUG3`: Provides more detailed diagnostic information than DEBUG2.
 - `LOG_LEVEL_DEBUG2`: Provides more detailed diagnostic information than DEBUG1.
 - `LOG_LEVEL_DEBUG1`: Provides diagnostic information for developers.
+- `LOG_LEVEL_INFO`: Reports information implicitly requested by the user.
 - `LOG_LEVEL_LOG`: Reports information of interest to database administrators.
 - `LOG_LEVEL_NOTICE`: Reports information that may be helpful to users.
 - `LOG_LEVEL_WARNING`: Reports a warning about a likely problem.
@@ -28947,10 +29344,14 @@ Enables the planner's use of memoization. ||
 Logs standby recovery conflict waits. ||
 || vacuumFailsafeAge | **string** (int64)
 
-Age at which VACUUM should trigger failsafe to avoid a wraparound outage. ||
+Age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || vacuumMultixactFailsafeAge | **string** (int64)
 
-Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage. ||
+Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || pgQualstatsEnabled | **boolean**
 
 Controls whether pg_qualstats collects execution statistics for query predicates,
@@ -29046,9 +29447,10 @@ Zero prints all actions. -1 turns autovacuum logging off. In milliseconds. The d
 A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are
 `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_MD5 ``.
 
-- `PASSWORD_ENCRYPTION_MD5`: The method md5 uses a custom less secure challenge-response mechanism. It prevents password sniffing and avoids storing passwords on the server in plain text but provides no protection if an attacker manages to steal the password hash from the server. Also, the MD5 hash algorithm is nowadays no longer considered secure against determined attacks.
-- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: The method scram-sha-256 performs SCRAM-SHA-256 authentication, as described in RFC 7677. It is a challenge-response scheme that prevents password sniffing on untrusted connections and supports storing passwords on the server in a cryptographically hashed form that is thought to be secure.
-This is the most secure of the currently provided methods, but it is not supported by older client libraries. ||
+- `PASSWORD_ENCRYPTION_MD5`: Stores password verifiers using the legacy MD5 format.
+Changing this setting does not alter existing password verifiers.
+- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: Stores password verifiers using SCRAM-SHA-256.
+Changing this setting does not alter existing password verifiers. ||
 || autoExplainLogFormat | **enum** (AutoExplainLogFormat)
 
 Selects the `` EXPLAIN `` output format to be used. The allowed values are `` AUTO_EXPLAIN_LOG_FORMAT_TEXT ``,
@@ -29172,15 +29574,19 @@ Sets the level of information written to the WAL.
 
 Sets the current transaction's synchronization level.
 
-- `SYNCHRONOUS_COMMIT_ON`: Success is reported to the client if the data is in WAL (Write-Ahead Log), and WAL is written to the storage of both the master and its synchronous standby server. Default value.
-- `SYNCHRONOUS_COMMIT_OFF`: Success is reported to the client even if the data is not in WAL.
-There is no synchronous write operation, data may be loss in case of storage subsystem failure.
+- `SYNCHRONOUS_COMMIT_ON`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage. Default value.
+- `SYNCHRONOUS_COMMIT_OFF`: Reports success without waiting for WAL to be flushed to durable storage.
+Recent acknowledged transactions may be lost if PostgreSQL or the operating system crashes.
 - `SYNCHRONOUS_COMMIT_LOCAL`: Success is reported to the client if the data is in WAL, and WAL is written to the storage of the master server.
 The transaction may be lost due to storage subsystem failure on the master server.
-- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Success is reported to the client if the data is in WAL, WAL is written to the storage of the master server, and the server's synchronous standby indicates that it has received WAL and written it out to its operating system.
-The transaction may be lost due to simultaneous storage subsystem failure on the master and operating system's failure on the synchronous standby.
-- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Success is reported to the client if the data is in WAL (Write-Ahead Log), WAL is written to the storage of the master server, and its synchronous standby indicates that it has received WAL and applied it.
-The transaction may be lost due to irrecoverably failure of both the master and its synchronous standby. ||
+- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to write WAL to their file systems.
+- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage and apply it. ||
 || checkpointTimeout | **string** (int64)
 
 Sets the maximum time between automatic WAL checkpoints. In milliseconds.
@@ -29313,7 +29719,8 @@ Logs long lock waits. ||
 
 Sets the type of statements logged.
 
-- `LOG_STATEMENT_NONE`: The filter is disabled, no SQL statements are logged.
+- `LOG_STATEMENT_NONE`: Disables statement logging through log_statement.
+Other logging settings may still log SQL statements.
 - `LOG_STATEMENT_DDL`: System logs DDL statements, e.g., CREATE, ALTER, DROP etc.
 - `LOG_STATEMENT_MOD`: System logs ddl-statements along with data modification commands, e.g., INSERT, UPDATE, etc.
 - `LOG_STATEMENT_ALL`: System logs all SQL statements. ||
@@ -29331,11 +29738,15 @@ Enable row security. ||
 Sets the transaction isolation level of each new transaction.
 
 - `TRANSACTION_ISOLATION_READ_UNCOMMITTED`: This level behaves like `TRANSACTION_ISOLATION_READ_COMMITTED` in PostgreSQL.
-- `TRANSACTION_ISOLATION_READ_COMMITTED`: On this level query sees only data committed before the query began.
-- `TRANSACTION_ISOLATION_REPEATABLE_READ`: On this level all subsequent queries in a transaction will see the same rows, that were read by the first `SELECT` or `INSERT` query in this transaction, unchanged (these rows are locked during the first query).
-- `TRANSACTION_ISOLATION_SERIALIZABLE`: This level provides the strictest transaction isolation.
-All queries in the current transaction see only the rows that were fixed prior to execution of the first `SELECT` or `INSERT` query in this transaction.
-If read and write operations in a concurrent set of serializable transactions overlap and this may cause an inconsistency that is not possible during the serial transaction execution, then one of the transaction will be rolled back, triggering a serialization failure. ||
+- `TRANSACTION_ISOLATION_READ_COMMITTED`: An ordinary SELECT sees changes committed by other transactions before the query began
+and changes made earlier in its own transaction.
+- `TRANSACTION_ISOLATION_REPEATABLE_READ`: Uses a snapshot taken at the start of the first non-transaction-control statement.
+Subsequent queries see the same snapshot and changes made earlier in their own transaction.
+Ordinary SELECT queries do not lock the rows they read.
+- `TRANSACTION_ISOLATION_SERIALIZABLE`: Uses a snapshot taken at the start of the first non-transaction-control statement
+and sees changes made earlier in its own transaction.
+Successful concurrent transactions have the same effect as if they ran one at a time.
+Applications must be prepared to retry transactions after serialization failures. ||
 || statementTimeout | **string** (int64)
 
 Sets the maximum allowed duration of any statement. In milliseconds. ||
@@ -29351,7 +29762,7 @@ Acceptable values are 0 to 2147483647, inclusive. ||
 
 Sets the output format for bytea.
 
-- `BYTEA_OUTPUT_HEX`: Each byte is represented by two hexadecimal characters, e.g., 'SELECT '\xDEADBEEF';'.
+- `BYTEA_OUTPUT_HEX`: Outputs each byte as two hexadecimal digits, prefixed with \x, for example \xdeadbeef.
 - `BYTEA_OUTPUT_ESCAPED`: Standard PostgreSQL format with ASCII characters only. ||
 || xmlbinary | **enum** (XmlBinary)
 
@@ -29390,9 +29801,9 @@ value means a null value; otherwise it is taken literally. ||
 Sets whether \"\\'\" is allowed in string literals.
 
 - `BACKSLASH_QUOTE`: Legacy invalid value. Do not use.
-- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as \'.
-- `BACKSLASH_QUOTE_OFF`: Quotation mark can only be represented using the standard SQL syntax ''.
-- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as \' is only permitted for client encodings where \ is not used for multibyte characters. ||
+- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as `\'`.
+- `BACKSLASH_QUOTE_OFF`: Rejects a single quote escaped with a backslash (`\'`).
+- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as `\'` is only permitted for client encodings where `\` is not used for multibyte characters. ||
 || defaultWithOids | **boolean**
 
 WITH OIDS is no longer supported; this can only be false. ||
@@ -29434,7 +29845,7 @@ The minimum value is 0. ||
 
 Sets the maximum number of simultaneously running autovacuum worker processes.
 
-Acceptable values are 1 to 32, inclusive. ||
+Acceptable values are 1 to 128, inclusive. ||
 || autovacuumVacuumCostDelay | **string** (int64)
 
 Vacuum cost delay in milliseconds, for autovacuum. ||
@@ -29708,10 +30119,14 @@ Enables the planner's use of memoization. ||
 Logs standby recovery conflict waits. ||
 || vacuumFailsafeAge | **string** (int64)
 
-Age at which VACUUM should trigger failsafe to avoid a wraparound outage. ||
+Age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || vacuumMultixactFailsafeAge | **string** (int64)
 
-Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage. ||
+Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || pgQualstatsEnabled | **boolean**
 
 Controls whether pg_qualstats collects execution statistics for query predicates,
@@ -29804,9 +30219,10 @@ Zero prints all actions. -1 turns autovacuum logging off. In milliseconds. The d
 A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are
 `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_MD5 ``.
 
-- `PASSWORD_ENCRYPTION_MD5`: The method md5 uses a custom less secure challenge-response mechanism. It prevents password sniffing and avoids storing passwords on the server in plain text but provides no protection if an attacker manages to steal the password hash from the server. Also, the MD5 hash algorithm is nowadays no longer considered secure against determined attacks.
-- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: The method scram-sha-256 performs SCRAM-SHA-256 authentication, as described in RFC 7677. It is a challenge-response scheme that prevents password sniffing on untrusted connections and supports storing passwords on the server in a cryptographically hashed form that is thought to be secure.
-This is the most secure of the currently provided methods, but it is not supported by older client libraries. ||
+- `PASSWORD_ENCRYPTION_MD5`: Stores password verifiers using the legacy MD5 format.
+Changing this setting does not alter existing password verifiers.
+- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: Stores password verifiers using SCRAM-SHA-256.
+Changing this setting does not alter existing password verifiers. ||
 || autoExplainLogFormat | **enum** (AutoExplainLogFormat)
 
 Selects the `` EXPLAIN `` output format to be used. The allowed values are `` AUTO_EXPLAIN_LOG_FORMAT_TEXT ``,
@@ -29930,15 +30346,19 @@ Sets the level of information written to the WAL.
 
 Sets the current transaction's synchronization level.
 
-- `SYNCHRONOUS_COMMIT_ON`: Success is reported to the client if the data is in WAL (Write-Ahead Log), and WAL is written to the storage of both the master and its synchronous standby server. Default value.
-- `SYNCHRONOUS_COMMIT_OFF`: Success is reported to the client even if the data is not in WAL.
-There is no synchronous write operation, data may be loss in case of storage subsystem failure.
+- `SYNCHRONOUS_COMMIT_ON`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage. Default value.
+- `SYNCHRONOUS_COMMIT_OFF`: Reports success without waiting for WAL to be flushed to durable storage.
+Recent acknowledged transactions may be lost if PostgreSQL or the operating system crashes.
 - `SYNCHRONOUS_COMMIT_LOCAL`: Success is reported to the client if the data is in WAL, and WAL is written to the storage of the master server.
 The transaction may be lost due to storage subsystem failure on the master server.
-- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Success is reported to the client if the data is in WAL, WAL is written to the storage of the master server, and the server's synchronous standby indicates that it has received WAL and written it out to its operating system.
-The transaction may be lost due to simultaneous storage subsystem failure on the master and operating system's failure on the synchronous standby.
-- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Success is reported to the client if the data is in WAL (Write-Ahead Log), WAL is written to the storage of the master server, and its synchronous standby indicates that it has received WAL and applied it.
-The transaction may be lost due to irrecoverably failure of both the master and its synchronous standby. ||
+- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to write WAL to their file systems.
+- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage and apply it. ||
 || checkpointTimeout | **string** (int64)
 
 Sets the maximum time between automatic WAL checkpoints. In milliseconds.
@@ -30071,7 +30491,8 @@ Logs long lock waits. ||
 
 Sets the type of statements logged.
 
-- `LOG_STATEMENT_NONE`: The filter is disabled, no SQL statements are logged.
+- `LOG_STATEMENT_NONE`: Disables statement logging through log_statement.
+Other logging settings may still log SQL statements.
 - `LOG_STATEMENT_DDL`: System logs DDL statements, e.g., CREATE, ALTER, DROP etc.
 - `LOG_STATEMENT_MOD`: System logs ddl-statements along with data modification commands, e.g., INSERT, UPDATE, etc.
 - `LOG_STATEMENT_ALL`: System logs all SQL statements. ||
@@ -30089,11 +30510,15 @@ Enable row security. ||
 Sets the transaction isolation level of each new transaction.
 
 - `TRANSACTION_ISOLATION_READ_UNCOMMITTED`: This level behaves like `TRANSACTION_ISOLATION_READ_COMMITTED` in PostgreSQL.
-- `TRANSACTION_ISOLATION_READ_COMMITTED`: On this level query sees only data committed before the query began.
-- `TRANSACTION_ISOLATION_REPEATABLE_READ`: On this level all subsequent queries in a transaction will see the same rows, that were read by the first `SELECT` or `INSERT` query in this transaction, unchanged (these rows are locked during the first query).
-- `TRANSACTION_ISOLATION_SERIALIZABLE`: This level provides the strictest transaction isolation.
-All queries in the current transaction see only the rows that were fixed prior to execution of the first `SELECT` or `INSERT` query in this transaction.
-If read and write operations in a concurrent set of serializable transactions overlap and this may cause an inconsistency that is not possible during the serial transaction execution, then one of the transaction will be rolled back, triggering a serialization failure. ||
+- `TRANSACTION_ISOLATION_READ_COMMITTED`: An ordinary SELECT sees changes committed by other transactions before the query began
+and changes made earlier in its own transaction.
+- `TRANSACTION_ISOLATION_REPEATABLE_READ`: Uses a snapshot taken at the start of the first non-transaction-control statement.
+Subsequent queries see the same snapshot and changes made earlier in their own transaction.
+Ordinary SELECT queries do not lock the rows they read.
+- `TRANSACTION_ISOLATION_SERIALIZABLE`: Uses a snapshot taken at the start of the first non-transaction-control statement
+and sees changes made earlier in its own transaction.
+Successful concurrent transactions have the same effect as if they ran one at a time.
+Applications must be prepared to retry transactions after serialization failures. ||
 || statementTimeout | **string** (int64)
 
 Sets the maximum allowed duration of any statement. In milliseconds. ||
@@ -30109,7 +30534,7 @@ Acceptable values are 0 to 2147483647, inclusive. ||
 
 Sets the output format for bytea.
 
-- `BYTEA_OUTPUT_HEX`: Each byte is represented by two hexadecimal characters, e.g., 'SELECT '\xDEADBEEF';'.
+- `BYTEA_OUTPUT_HEX`: Outputs each byte as two hexadecimal digits, prefixed with \x, for example \xdeadbeef.
 - `BYTEA_OUTPUT_ESCAPED`: Standard PostgreSQL format with ASCII characters only. ||
 || xmlbinary | **enum** (XmlBinary)
 
@@ -30148,9 +30573,9 @@ value means a null value; otherwise it is taken literally. ||
 Sets whether \"\\'\" is allowed in string literals.
 
 - `BACKSLASH_QUOTE`: Legacy invalid value. Do not use.
-- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as \'.
-- `BACKSLASH_QUOTE_OFF`: Quotation mark can only be represented using the standard SQL syntax ''.
-- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as \' is only permitted for client encodings where \ is not used for multibyte characters. ||
+- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as `\'`.
+- `BACKSLASH_QUOTE_OFF`: Rejects a single quote escaped with a backslash (`\'`).
+- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as `\'` is only permitted for client encodings where `\` is not used for multibyte characters. ||
 || defaultWithOids | **boolean**
 
 WITH OIDS is no longer supported; this can only be false. ||
@@ -30192,7 +30617,7 @@ The minimum value is 0. ||
 
 Sets the maximum number of simultaneously running autovacuum worker processes.
 
-Acceptable values are 1 to 32, inclusive. ||
+Acceptable values are 1 to 128, inclusive. ||
 || autovacuumVacuumCostDelay | **string** (int64)
 
 Vacuum cost delay in milliseconds, for autovacuum. ||
@@ -30469,10 +30894,14 @@ Enables the planner's use of memoization. ||
 Logs standby recovery conflict waits. ||
 || vacuumFailsafeAge | **string** (int64)
 
-Age at which VACUUM should trigger failsafe to avoid a wraparound outage. ||
+Age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || vacuumMultixactFailsafeAge | **string** (int64)
 
-Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage. ||
+Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || pgQualstatsEnabled | **boolean**
 
 Controls whether pg_qualstats collects execution statistics for query predicates,
@@ -30568,9 +30997,10 @@ Zero prints all actions. -1 turns autovacuum logging off. In milliseconds. The d
 A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are
 `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_MD5 ``.
 
-- `PASSWORD_ENCRYPTION_MD5`: The method md5 uses a custom less secure challenge-response mechanism. It prevents password sniffing and avoids storing passwords on the server in plain text but provides no protection if an attacker manages to steal the password hash from the server. Also, the MD5 hash algorithm is nowadays no longer considered secure against determined attacks.
-- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: The method scram-sha-256 performs SCRAM-SHA-256 authentication, as described in RFC 7677. It is a challenge-response scheme that prevents password sniffing on untrusted connections and supports storing passwords on the server in a cryptographically hashed form that is thought to be secure.
-This is the most secure of the currently provided methods, but it is not supported by older client libraries. ||
+- `PASSWORD_ENCRYPTION_MD5`: Stores password verifiers using the legacy MD5 format.
+Changing this setting does not alter existing password verifiers.
+- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: Stores password verifiers using SCRAM-SHA-256.
+Changing this setting does not alter existing password verifiers. ||
 || autoExplainLogFormat | **enum** (AutoExplainLogFormat)
 
 Selects the `` EXPLAIN `` output format to be used. The allowed values are `` AUTO_EXPLAIN_LOG_FORMAT_TEXT ``,
@@ -30690,15 +31120,19 @@ Sets the level of information written to the WAL.
 
 Sets the current transaction's synchronization level.
 
-- `SYNCHRONOUS_COMMIT_ON`: Success is reported to the client if the data is in WAL (Write-Ahead Log), and WAL is written to the storage of both the master and its synchronous standby server. Default value.
-- `SYNCHRONOUS_COMMIT_OFF`: Success is reported to the client even if the data is not in WAL.
-There is no synchronous write operation, data may be loss in case of storage subsystem failure.
+- `SYNCHRONOUS_COMMIT_ON`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage. Default value.
+- `SYNCHRONOUS_COMMIT_OFF`: Reports success without waiting for WAL to be flushed to durable storage.
+Recent acknowledged transactions may be lost if PostgreSQL or the operating system crashes.
 - `SYNCHRONOUS_COMMIT_LOCAL`: Success is reported to the client if the data is in WAL, and WAL is written to the storage of the master server.
 The transaction may be lost due to storage subsystem failure on the master server.
-- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Success is reported to the client if the data is in WAL, WAL is written to the storage of the master server, and the server's synchronous standby indicates that it has received WAL and written it out to its operating system.
-The transaction may be lost due to simultaneous storage subsystem failure on the master and operating system's failure on the synchronous standby.
-- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Success is reported to the client if the data is in WAL (Write-Ahead Log), WAL is written to the storage of the master server, and its synchronous standby indicates that it has received WAL and applied it.
-The transaction may be lost due to irrecoverably failure of both the master and its synchronous standby. ||
+- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to write WAL to their file systems.
+- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage and apply it. ||
 || checkpointTimeout | **string** (int64)
 
 Sets the maximum time between automatic WAL checkpoints. In milliseconds.
@@ -30831,7 +31265,8 @@ Logs long lock waits. ||
 
 Sets the type of statements logged.
 
-- `LOG_STATEMENT_NONE`: The filter is disabled, no SQL statements are logged.
+- `LOG_STATEMENT_NONE`: Disables statement logging through log_statement.
+Other logging settings may still log SQL statements.
 - `LOG_STATEMENT_DDL`: System logs DDL statements, e.g., CREATE, ALTER, DROP etc.
 - `LOG_STATEMENT_MOD`: System logs ddl-statements along with data modification commands, e.g., INSERT, UPDATE, etc.
 - `LOG_STATEMENT_ALL`: System logs all SQL statements. ||
@@ -30849,11 +31284,15 @@ Enable row security. ||
 Sets the transaction isolation level of each new transaction.
 
 - `TRANSACTION_ISOLATION_READ_UNCOMMITTED`: This level behaves like `TRANSACTION_ISOLATION_READ_COMMITTED` in PostgreSQL.
-- `TRANSACTION_ISOLATION_READ_COMMITTED`: On this level query sees only data committed before the query began.
-- `TRANSACTION_ISOLATION_REPEATABLE_READ`: On this level all subsequent queries in a transaction will see the same rows, that were read by the first `SELECT` or `INSERT` query in this transaction, unchanged (these rows are locked during the first query).
-- `TRANSACTION_ISOLATION_SERIALIZABLE`: This level provides the strictest transaction isolation.
-All queries in the current transaction see only the rows that were fixed prior to execution of the first `SELECT` or `INSERT` query in this transaction.
-If read and write operations in a concurrent set of serializable transactions overlap and this may cause an inconsistency that is not possible during the serial transaction execution, then one of the transaction will be rolled back, triggering a serialization failure. ||
+- `TRANSACTION_ISOLATION_READ_COMMITTED`: An ordinary SELECT sees changes committed by other transactions before the query began
+and changes made earlier in its own transaction.
+- `TRANSACTION_ISOLATION_REPEATABLE_READ`: Uses a snapshot taken at the start of the first non-transaction-control statement.
+Subsequent queries see the same snapshot and changes made earlier in their own transaction.
+Ordinary SELECT queries do not lock the rows they read.
+- `TRANSACTION_ISOLATION_SERIALIZABLE`: Uses a snapshot taken at the start of the first non-transaction-control statement
+and sees changes made earlier in its own transaction.
+Successful concurrent transactions have the same effect as if they ran one at a time.
+Applications must be prepared to retry transactions after serialization failures. ||
 || statementTimeout | **string** (int64)
 
 Sets the maximum allowed duration of any statement. In milliseconds. ||
@@ -30871,7 +31310,7 @@ Acceptable values are 0 to 2147483647, inclusive. ||
 
 Sets the output format for bytea.
 
-- `BYTEA_OUTPUT_HEX`: Each byte is represented by two hexadecimal characters, e.g., 'SELECT '\xDEADBEEF';'.
+- `BYTEA_OUTPUT_HEX`: Outputs each byte as two hexadecimal digits, prefixed with \x, for example \xdeadbeef.
 - `BYTEA_OUTPUT_ESCAPED`: Standard PostgreSQL format with ASCII characters only. ||
 || xmlbinary | **enum** (XmlBinary)
 
@@ -30910,9 +31349,9 @@ value means a null value; otherwise it is taken literally. ||
 Sets whether \"\\'\" is allowed in string literals.
 
 - `BACKSLASH_QUOTE`: Legacy invalid value. Do not use.
-- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as \'.
-- `BACKSLASH_QUOTE_OFF`: Quotation mark can only be represented using the standard SQL syntax ''.
-- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as \' is only permitted for client encodings where \ is not used for multibyte characters. ||
+- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as `\'`.
+- `BACKSLASH_QUOTE_OFF`: Rejects a single quote escaped with a backslash (`\'`).
+- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as `\'` is only permitted for client encodings where `\` is not used for multibyte characters. ||
 || defaultWithOids | **boolean**
 
 WITH OIDS is no longer supported; this can only be false. ||
@@ -30954,7 +31393,7 @@ The minimum value is 0. ||
 
 Sets the maximum number of simultaneously running autovacuum worker processes.
 
-Acceptable values are 1 to 32, inclusive. ||
+Acceptable values are 1 to 128, inclusive. ||
 || autovacuumVacuumCostDelay | **string** (int64)
 
 Vacuum cost delay in milliseconds, for autovacuum. ||
@@ -31228,10 +31667,14 @@ Enables the planner's use of memoization. ||
 Logs standby recovery conflict waits. ||
 || vacuumFailsafeAge | **string** (int64)
 
-Age at which VACUUM should trigger failsafe to avoid a wraparound outage. ||
+Age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || vacuumMultixactFailsafeAge | **string** (int64)
 
-Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage. ||
+Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || pgQualstatsEnabled | **boolean**
 
 Controls whether pg_qualstats collects execution statistics for query predicates,
@@ -31322,9 +31765,10 @@ Zero prints all actions. -1 turns autovacuum logging off. In milliseconds. The d
 A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are
 `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``.
 
-- `PASSWORD_ENCRYPTION_MD5`: The method md5 uses a custom less secure challenge-response mechanism. It prevents password sniffing and avoids storing passwords on the server in plain text but provides no protection if an attacker manages to steal the password hash from the server. Also, the MD5 hash algorithm is nowadays no longer considered secure against determined attacks.
-- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: The method scram-sha-256 performs SCRAM-SHA-256 authentication, as described in RFC 7677. It is a challenge-response scheme that prevents password sniffing on untrusted connections and supports storing passwords on the server in a cryptographically hashed form that is thought to be secure.
-This is the most secure of the currently provided methods, but it is not supported by older client libraries. ||
+- `PASSWORD_ENCRYPTION_MD5`: Stores password verifiers using the legacy MD5 format.
+Changing this setting does not alter existing password verifiers.
+- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: Stores password verifiers using SCRAM-SHA-256.
+Changing this setting does not alter existing password verifiers. ||
 || autoExplainLogFormat | **enum** (AutoExplainLogFormat)
 
 Selects the `` EXPLAIN `` output format to be used. The allowed values are `` AUTO_EXPLAIN_LOG_FORMAT_TEXT ``,
@@ -31462,15 +31906,19 @@ Sets the level of information written to the WAL.
 
 Sets the current transaction's synchronization level.
 
-- `SYNCHRONOUS_COMMIT_ON`: Success is reported to the client if the data is in WAL (Write-Ahead Log), and WAL is written to the storage of both the master and its synchronous standby server. Default value.
-- `SYNCHRONOUS_COMMIT_OFF`: Success is reported to the client even if the data is not in WAL.
-There is no synchronous write operation, data may be loss in case of storage subsystem failure.
+- `SYNCHRONOUS_COMMIT_ON`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage. Default value.
+- `SYNCHRONOUS_COMMIT_OFF`: Reports success without waiting for WAL to be flushed to durable storage.
+Recent acknowledged transactions may be lost if PostgreSQL or the operating system crashes.
 - `SYNCHRONOUS_COMMIT_LOCAL`: Success is reported to the client if the data is in WAL, and WAL is written to the storage of the master server.
 The transaction may be lost due to storage subsystem failure on the master server.
-- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Success is reported to the client if the data is in WAL, WAL is written to the storage of the master server, and the server's synchronous standby indicates that it has received WAL and written it out to its operating system.
-The transaction may be lost due to simultaneous storage subsystem failure on the master and operating system's failure on the synchronous standby.
-- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Success is reported to the client if the data is in WAL (Write-Ahead Log), WAL is written to the storage of the master server, and its synchronous standby indicates that it has received WAL and applied it.
-The transaction may be lost due to irrecoverably failure of both the master and its synchronous standby. ||
+- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to write WAL to their file systems.
+- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage and apply it. ||
 || checkpointTimeout | **string** (int64)
 
 Sets the maximum time between automatic WAL checkpoints. In milliseconds.
@@ -31603,7 +32051,8 @@ Logs long lock waits. ||
 
 Sets the type of statements logged.
 
-- `LOG_STATEMENT_NONE`: The filter is disabled, no SQL statements are logged.
+- `LOG_STATEMENT_NONE`: Disables statement logging through log_statement.
+Other logging settings may still log SQL statements.
 - `LOG_STATEMENT_DDL`: System logs DDL statements, e.g., CREATE, ALTER, DROP etc.
 - `LOG_STATEMENT_MOD`: System logs ddl-statements along with data modification commands, e.g., INSERT, UPDATE, etc.
 - `LOG_STATEMENT_ALL`: System logs all SQL statements. ||
@@ -31621,11 +32070,15 @@ Enable row security. ||
 Sets the transaction isolation level of each new transaction.
 
 - `TRANSACTION_ISOLATION_READ_UNCOMMITTED`: This level behaves like `TRANSACTION_ISOLATION_READ_COMMITTED` in PostgreSQL.
-- `TRANSACTION_ISOLATION_READ_COMMITTED`: On this level query sees only data committed before the query began.
-- `TRANSACTION_ISOLATION_REPEATABLE_READ`: On this level all subsequent queries in a transaction will see the same rows, that were read by the first `SELECT` or `INSERT` query in this transaction, unchanged (these rows are locked during the first query).
-- `TRANSACTION_ISOLATION_SERIALIZABLE`: This level provides the strictest transaction isolation.
-All queries in the current transaction see only the rows that were fixed prior to execution of the first `SELECT` or `INSERT` query in this transaction.
-If read and write operations in a concurrent set of serializable transactions overlap and this may cause an inconsistency that is not possible during the serial transaction execution, then one of the transaction will be rolled back, triggering a serialization failure. ||
+- `TRANSACTION_ISOLATION_READ_COMMITTED`: An ordinary SELECT sees changes committed by other transactions before the query began
+and changes made earlier in its own transaction.
+- `TRANSACTION_ISOLATION_REPEATABLE_READ`: Uses a snapshot taken at the start of the first non-transaction-control statement.
+Subsequent queries see the same snapshot and changes made earlier in their own transaction.
+Ordinary SELECT queries do not lock the rows they read.
+- `TRANSACTION_ISOLATION_SERIALIZABLE`: Uses a snapshot taken at the start of the first non-transaction-control statement
+and sees changes made earlier in its own transaction.
+Successful concurrent transactions have the same effect as if they ran one at a time.
+Applications must be prepared to retry transactions after serialization failures. ||
 || statementTimeout | **string** (int64)
 
 Sets the maximum allowed duration of any statement. In milliseconds. ||
@@ -31643,7 +32096,7 @@ Acceptable values are 0 to 2147483647, inclusive. ||
 
 Sets the output format for bytea.
 
-- `BYTEA_OUTPUT_HEX`: Each byte is represented by two hexadecimal characters, e.g., 'SELECT '\xDEADBEEF';'.
+- `BYTEA_OUTPUT_HEX`: Outputs each byte as two hexadecimal digits, prefixed with \x, for example \xdeadbeef.
 - `BYTEA_OUTPUT_ESCAPED`: Standard PostgreSQL format with ASCII characters only. ||
 || xmlbinary | **enum** (XmlBinary)
 
@@ -31682,9 +32135,9 @@ value means a null value; otherwise it is taken literally. ||
 Sets whether \"\\'\" is allowed in string literals.
 
 - `BACKSLASH_QUOTE`: Legacy invalid value. Do not use.
-- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as \'.
-- `BACKSLASH_QUOTE_OFF`: Quotation mark can only be represented using the standard SQL syntax ''.
-- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as \' is only permitted for client encodings where \ is not used for multibyte characters. ||
+- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as `\'`.
+- `BACKSLASH_QUOTE_OFF`: Rejects a single quote escaped with a backslash (`\'`).
+- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as `\'` is only permitted for client encodings where `\` is not used for multibyte characters. ||
 || defaultWithOids | **boolean**
 
 WITH OIDS is no longer supported; this can only be false. ||
@@ -31726,7 +32179,7 @@ The minimum value is 0. ||
 
 Sets the maximum number of simultaneously running autovacuum worker processes.
 
-Acceptable values are 1 to 32, inclusive. ||
+Acceptable values are 1 to 128, inclusive. ||
 || autovacuumVacuumCostDelay | **string** (int64)
 
 Vacuum cost delay in milliseconds, for autovacuum. ||
@@ -32003,10 +32456,14 @@ Enables the planner's use of memoization. ||
 Logs standby recovery conflict waits. ||
 || vacuumFailsafeAge | **string** (int64)
 
-Age at which VACUUM should trigger failsafe to avoid a wraparound outage. ||
+Age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || vacuumMultixactFailsafeAge | **string** (int64)
 
-Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage. ||
+Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || pgQualstatsEnabled | **boolean**
 
 Controls whether pg_qualstats collects execution statistics for query predicates,
@@ -32100,9 +32557,10 @@ Zero prints all actions. -1 turns autovacuum logging off. In milliseconds. The d
 A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are
 `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``.
 
-- `PASSWORD_ENCRYPTION_MD5`: The method md5 uses a custom less secure challenge-response mechanism. It prevents password sniffing and avoids storing passwords on the server in plain text but provides no protection if an attacker manages to steal the password hash from the server. Also, the MD5 hash algorithm is nowadays no longer considered secure against determined attacks.
-- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: The method scram-sha-256 performs SCRAM-SHA-256 authentication, as described in RFC 7677. It is a challenge-response scheme that prevents password sniffing on untrusted connections and supports storing passwords on the server in a cryptographically hashed form that is thought to be secure.
-This is the most secure of the currently provided methods, but it is not supported by older client libraries. ||
+- `PASSWORD_ENCRYPTION_MD5`: Stores password verifiers using the legacy MD5 format.
+Changing this setting does not alter existing password verifiers.
+- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: Stores password verifiers using SCRAM-SHA-256.
+Changing this setting does not alter existing password verifiers. ||
 || autoExplainLogFormat | **enum** (AutoExplainLogFormat)
 
 Selects the `` EXPLAIN `` output format to be used. The allowed values are `` AUTO_EXPLAIN_LOG_FORMAT_TEXT ``,
@@ -32240,15 +32698,19 @@ Sets the level of information written to the WAL.
 
 Sets the current transaction's synchronization level.
 
-- `SYNCHRONOUS_COMMIT_ON`: Success is reported to the client if the data is in WAL (Write-Ahead Log), and WAL is written to the storage of both the master and its synchronous standby server. Default value.
-- `SYNCHRONOUS_COMMIT_OFF`: Success is reported to the client even if the data is not in WAL.
-There is no synchronous write operation, data may be loss in case of storage subsystem failure.
+- `SYNCHRONOUS_COMMIT_ON`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage. Default value.
+- `SYNCHRONOUS_COMMIT_OFF`: Reports success without waiting for WAL to be flushed to durable storage.
+Recent acknowledged transactions may be lost if PostgreSQL or the operating system crashes.
 - `SYNCHRONOUS_COMMIT_LOCAL`: Success is reported to the client if the data is in WAL, and WAL is written to the storage of the master server.
 The transaction may be lost due to storage subsystem failure on the master server.
-- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Success is reported to the client if the data is in WAL, WAL is written to the storage of the master server, and the server's synchronous standby indicates that it has received WAL and written it out to its operating system.
-The transaction may be lost due to simultaneous storage subsystem failure on the master and operating system's failure on the synchronous standby.
-- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Success is reported to the client if the data is in WAL (Write-Ahead Log), WAL is written to the storage of the master server, and its synchronous standby indicates that it has received WAL and applied it.
-The transaction may be lost due to irrecoverably failure of both the master and its synchronous standby. ||
+- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to write WAL to their file systems.
+- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage and apply it. ||
 || checkpointTimeout | **string** (int64)
 
 Sets the maximum time between automatic WAL checkpoints. In milliseconds.
@@ -32381,7 +32843,8 @@ Logs long lock waits. ||
 
 Sets the type of statements logged.
 
-- `LOG_STATEMENT_NONE`: The filter is disabled, no SQL statements are logged.
+- `LOG_STATEMENT_NONE`: Disables statement logging through log_statement.
+Other logging settings may still log SQL statements.
 - `LOG_STATEMENT_DDL`: System logs DDL statements, e.g., CREATE, ALTER, DROP etc.
 - `LOG_STATEMENT_MOD`: System logs ddl-statements along with data modification commands, e.g., INSERT, UPDATE, etc.
 - `LOG_STATEMENT_ALL`: System logs all SQL statements. ||
@@ -32399,11 +32862,15 @@ Enable row security. ||
 Sets the transaction isolation level of each new transaction.
 
 - `TRANSACTION_ISOLATION_READ_UNCOMMITTED`: This level behaves like `TRANSACTION_ISOLATION_READ_COMMITTED` in PostgreSQL.
-- `TRANSACTION_ISOLATION_READ_COMMITTED`: On this level query sees only data committed before the query began.
-- `TRANSACTION_ISOLATION_REPEATABLE_READ`: On this level all subsequent queries in a transaction will see the same rows, that were read by the first `SELECT` or `INSERT` query in this transaction, unchanged (these rows are locked during the first query).
-- `TRANSACTION_ISOLATION_SERIALIZABLE`: This level provides the strictest transaction isolation.
-All queries in the current transaction see only the rows that were fixed prior to execution of the first `SELECT` or `INSERT` query in this transaction.
-If read and write operations in a concurrent set of serializable transactions overlap and this may cause an inconsistency that is not possible during the serial transaction execution, then one of the transaction will be rolled back, triggering a serialization failure. ||
+- `TRANSACTION_ISOLATION_READ_COMMITTED`: An ordinary SELECT sees changes committed by other transactions before the query began
+and changes made earlier in its own transaction.
+- `TRANSACTION_ISOLATION_REPEATABLE_READ`: Uses a snapshot taken at the start of the first non-transaction-control statement.
+Subsequent queries see the same snapshot and changes made earlier in their own transaction.
+Ordinary SELECT queries do not lock the rows they read.
+- `TRANSACTION_ISOLATION_SERIALIZABLE`: Uses a snapshot taken at the start of the first non-transaction-control statement
+and sees changes made earlier in its own transaction.
+Successful concurrent transactions have the same effect as if they ran one at a time.
+Applications must be prepared to retry transactions after serialization failures. ||
 || statementTimeout | **string** (int64)
 
 Sets the maximum allowed duration of any statement. In milliseconds. ||
@@ -32421,7 +32888,7 @@ Acceptable values are 0 to 2147483647, inclusive. ||
 
 Sets the output format for bytea.
 
-- `BYTEA_OUTPUT_HEX`: Each byte is represented by two hexadecimal characters, e.g., 'SELECT '\xDEADBEEF';'.
+- `BYTEA_OUTPUT_HEX`: Outputs each byte as two hexadecimal digits, prefixed with \x, for example \xdeadbeef.
 - `BYTEA_OUTPUT_ESCAPED`: Standard PostgreSQL format with ASCII characters only. ||
 || xmlbinary | **enum** (XmlBinary)
 
@@ -32460,9 +32927,9 @@ value means a null value; otherwise it is taken literally. ||
 Sets whether \"\\'\" is allowed in string literals.
 
 - `BACKSLASH_QUOTE`: Legacy invalid value. Do not use.
-- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as \'.
-- `BACKSLASH_QUOTE_OFF`: Quotation mark can only be represented using the standard SQL syntax ''.
-- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as \' is only permitted for client encodings where \ is not used for multibyte characters. ||
+- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as `\'`.
+- `BACKSLASH_QUOTE_OFF`: Rejects a single quote escaped with a backslash (`\'`).
+- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as `\'` is only permitted for client encodings where `\` is not used for multibyte characters. ||
 || defaultWithOids | **boolean**
 
 WITH OIDS is no longer supported; this can only be false. ||
@@ -32504,7 +32971,7 @@ The minimum value is 0. ||
 
 Sets the maximum number of simultaneously running autovacuum worker processes.
 
-Acceptable values are 1 to 32, inclusive. ||
+Acceptable values are 1 to 128, inclusive. ||
 || autovacuumVacuumCostDelay | **string** (int64)
 
 Vacuum cost delay in milliseconds, for autovacuum. ||
@@ -32778,10 +33245,14 @@ Enables the planner's use of memoization. ||
 Logs standby recovery conflict waits. ||
 || vacuumFailsafeAge | **string** (int64)
 
-Age at which VACUUM should trigger failsafe to avoid a wraparound outage. ||
+Age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || vacuumMultixactFailsafeAge | **string** (int64)
 
-Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage. ||
+Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || pgQualstatsEnabled | **boolean**
 
 Controls whether pg_qualstats collects execution statistics for query predicates,
@@ -32872,9 +33343,10 @@ Zero prints all actions. -1 turns autovacuum logging off. In milliseconds. The d
 A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are
 `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``.
 
-- `PASSWORD_ENCRYPTION_MD5`: The method md5 uses a custom less secure challenge-response mechanism. It prevents password sniffing and avoids storing passwords on the server in plain text but provides no protection if an attacker manages to steal the password hash from the server. Also, the MD5 hash algorithm is nowadays no longer considered secure against determined attacks.
-- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: The method scram-sha-256 performs SCRAM-SHA-256 authentication, as described in RFC 7677. It is a challenge-response scheme that prevents password sniffing on untrusted connections and supports storing passwords on the server in a cryptographically hashed form that is thought to be secure.
-This is the most secure of the currently provided methods, but it is not supported by older client libraries. ||
+- `PASSWORD_ENCRYPTION_MD5`: Stores password verifiers using the legacy MD5 format.
+Changing this setting does not alter existing password verifiers.
+- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: Stores password verifiers using SCRAM-SHA-256.
+Changing this setting does not alter existing password verifiers. ||
 || autoExplainLogFormat | **enum** (AutoExplainLogFormat)
 
 Selects the `` EXPLAIN `` output format to be used. The allowed values are `` AUTO_EXPLAIN_LOG_FORMAT_TEXT ``,
@@ -33020,15 +33492,19 @@ Sets the level of information written to the WAL.
 
 Sets the current transaction's synchronization level.
 
-- `SYNCHRONOUS_COMMIT_ON`: Success is reported to the client if the data is in WAL (Write-Ahead Log), and WAL is written to the storage of both the master and its synchronous standby server. Default value.
-- `SYNCHRONOUS_COMMIT_OFF`: Success is reported to the client even if the data is not in WAL.
-There is no synchronous write operation, data may be loss in case of storage subsystem failure.
+- `SYNCHRONOUS_COMMIT_ON`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage. Default value.
+- `SYNCHRONOUS_COMMIT_OFF`: Reports success without waiting for WAL to be flushed to durable storage.
+Recent acknowledged transactions may be lost if PostgreSQL or the operating system crashes.
 - `SYNCHRONOUS_COMMIT_LOCAL`: Success is reported to the client if the data is in WAL, and WAL is written to the storage of the master server.
 The transaction may be lost due to storage subsystem failure on the master server.
-- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Success is reported to the client if the data is in WAL, WAL is written to the storage of the master server, and the server's synchronous standby indicates that it has received WAL and written it out to its operating system.
-The transaction may be lost due to simultaneous storage subsystem failure on the master and operating system's failure on the synchronous standby.
-- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Success is reported to the client if the data is in WAL (Write-Ahead Log), WAL is written to the storage of the master server, and its synchronous standby indicates that it has received WAL and applied it.
-The transaction may be lost due to irrecoverably failure of both the master and its synchronous standby. ||
+- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to write WAL to their file systems.
+- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage and apply it. ||
 || checkpointTimeout | **string** (int64)
 
 Sets the maximum time between automatic WAL checkpoints. In milliseconds.
@@ -33161,7 +33637,8 @@ Logs long lock waits. ||
 
 Sets the type of statements logged.
 
-- `LOG_STATEMENT_NONE`: The filter is disabled, no SQL statements are logged.
+- `LOG_STATEMENT_NONE`: Disables statement logging through log_statement.
+Other logging settings may still log SQL statements.
 - `LOG_STATEMENT_DDL`: System logs DDL statements, e.g., CREATE, ALTER, DROP etc.
 - `LOG_STATEMENT_MOD`: System logs ddl-statements along with data modification commands, e.g., INSERT, UPDATE, etc.
 - `LOG_STATEMENT_ALL`: System logs all SQL statements. ||
@@ -33179,11 +33656,15 @@ Enable row security. ||
 Sets the transaction isolation level of each new transaction.
 
 - `TRANSACTION_ISOLATION_READ_UNCOMMITTED`: This level behaves like `TRANSACTION_ISOLATION_READ_COMMITTED` in PostgreSQL.
-- `TRANSACTION_ISOLATION_READ_COMMITTED`: On this level query sees only data committed before the query began.
-- `TRANSACTION_ISOLATION_REPEATABLE_READ`: On this level all subsequent queries in a transaction will see the same rows, that were read by the first `SELECT` or `INSERT` query in this transaction, unchanged (these rows are locked during the first query).
-- `TRANSACTION_ISOLATION_SERIALIZABLE`: This level provides the strictest transaction isolation.
-All queries in the current transaction see only the rows that were fixed prior to execution of the first `SELECT` or `INSERT` query in this transaction.
-If read and write operations in a concurrent set of serializable transactions overlap and this may cause an inconsistency that is not possible during the serial transaction execution, then one of the transaction will be rolled back, triggering a serialization failure. ||
+- `TRANSACTION_ISOLATION_READ_COMMITTED`: An ordinary SELECT sees changes committed by other transactions before the query began
+and changes made earlier in its own transaction.
+- `TRANSACTION_ISOLATION_REPEATABLE_READ`: Uses a snapshot taken at the start of the first non-transaction-control statement.
+Subsequent queries see the same snapshot and changes made earlier in their own transaction.
+Ordinary SELECT queries do not lock the rows they read.
+- `TRANSACTION_ISOLATION_SERIALIZABLE`: Uses a snapshot taken at the start of the first non-transaction-control statement
+and sees changes made earlier in its own transaction.
+Successful concurrent transactions have the same effect as if they ran one at a time.
+Applications must be prepared to retry transactions after serialization failures. ||
 || statementTimeout | **string** (int64)
 
 Sets the maximum allowed duration of any statement. In milliseconds. ||
@@ -33201,7 +33682,7 @@ Acceptable values are 0 to 2147483647, inclusive. ||
 
 Sets the output format for bytea.
 
-- `BYTEA_OUTPUT_HEX`: Each byte is represented by two hexadecimal characters, e.g., 'SELECT '\xDEADBEEF';'.
+- `BYTEA_OUTPUT_HEX`: Outputs each byte as two hexadecimal digits, prefixed with \x, for example \xdeadbeef.
 - `BYTEA_OUTPUT_ESCAPED`: Standard PostgreSQL format with ASCII characters only. ||
 || xmlbinary | **enum** (XmlBinary)
 
@@ -33240,9 +33721,9 @@ value means a null value; otherwise it is taken literally. ||
 Sets whether \"\\'\" is allowed in string literals.
 
 - `BACKSLASH_QUOTE`: Legacy invalid value. Do not use.
-- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as \'.
-- `BACKSLASH_QUOTE_OFF`: Quotation mark can only be represented using the standard SQL syntax ''.
-- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as \' is only permitted for client encodings where \ is not used for multibyte characters. ||
+- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as `\'`.
+- `BACKSLASH_QUOTE_OFF`: Rejects a single quote escaped with a backslash (`\'`).
+- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as `\'` is only permitted for client encodings where `\` is not used for multibyte characters. ||
 || defaultWithOids | **boolean**
 
 WITH OIDS is no longer supported; this can only be false. ||
@@ -33284,7 +33765,7 @@ The minimum value is 0. ||
 
 Sets the maximum number of simultaneously running autovacuum worker processes.
 
-Acceptable values are 1 to 32, inclusive. ||
+Acceptable values are 1 to 128, inclusive. ||
 || autovacuumVacuumCostDelay | **string** (int64)
 
 Vacuum cost delay in milliseconds, for autovacuum. ||
@@ -33561,10 +34042,14 @@ Enables the planner's use of memoization. ||
 Logs standby recovery conflict waits. ||
 || vacuumFailsafeAge | **string** (int64)
 
-Age at which VACUUM should trigger failsafe to avoid a wraparound outage. ||
+Age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || vacuumMultixactFailsafeAge | **string** (int64)
 
-Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage. ||
+Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || pgQualstatsEnabled | **boolean**
 
 Controls whether pg_qualstats collects execution statistics for query predicates,
@@ -33658,9 +34143,10 @@ Zero prints all actions. -1 turns autovacuum logging off. In milliseconds. The d
 A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are
 `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``.
 
-- `PASSWORD_ENCRYPTION_MD5`: The method md5 uses a custom less secure challenge-response mechanism. It prevents password sniffing and avoids storing passwords on the server in plain text but provides no protection if an attacker manages to steal the password hash from the server. Also, the MD5 hash algorithm is nowadays no longer considered secure against determined attacks.
-- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: The method scram-sha-256 performs SCRAM-SHA-256 authentication, as described in RFC 7677. It is a challenge-response scheme that prevents password sniffing on untrusted connections and supports storing passwords on the server in a cryptographically hashed form that is thought to be secure.
-This is the most secure of the currently provided methods, but it is not supported by older client libraries. ||
+- `PASSWORD_ENCRYPTION_MD5`: Stores password verifiers using the legacy MD5 format.
+Changing this setting does not alter existing password verifiers.
+- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: Stores password verifiers using SCRAM-SHA-256.
+Changing this setting does not alter existing password verifiers. ||
 || autoExplainLogFormat | **enum** (AutoExplainLogFormat)
 
 Selects the `` EXPLAIN `` output format to be used. The allowed values are `` AUTO_EXPLAIN_LOG_FORMAT_TEXT ``,
@@ -33806,15 +34292,19 @@ Sets the level of information written to the WAL.
 
 Sets the current transaction's synchronization level.
 
-- `SYNCHRONOUS_COMMIT_ON`: Success is reported to the client if the data is in WAL (Write-Ahead Log), and WAL is written to the storage of both the master and its synchronous standby server. Default value.
-- `SYNCHRONOUS_COMMIT_OFF`: Success is reported to the client even if the data is not in WAL.
-There is no synchronous write operation, data may be loss in case of storage subsystem failure.
+- `SYNCHRONOUS_COMMIT_ON`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage. Default value.
+- `SYNCHRONOUS_COMMIT_OFF`: Reports success without waiting for WAL to be flushed to durable storage.
+Recent acknowledged transactions may be lost if PostgreSQL or the operating system crashes.
 - `SYNCHRONOUS_COMMIT_LOCAL`: Success is reported to the client if the data is in WAL, and WAL is written to the storage of the master server.
 The transaction may be lost due to storage subsystem failure on the master server.
-- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Success is reported to the client if the data is in WAL, WAL is written to the storage of the master server, and the server's synchronous standby indicates that it has received WAL and written it out to its operating system.
-The transaction may be lost due to simultaneous storage subsystem failure on the master and operating system's failure on the synchronous standby.
-- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Success is reported to the client if the data is in WAL (Write-Ahead Log), WAL is written to the storage of the master server, and its synchronous standby indicates that it has received WAL and applied it.
-The transaction may be lost due to irrecoverably failure of both the master and its synchronous standby. ||
+- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to write WAL to their file systems.
+- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage and apply it. ||
 || checkpointTimeout | **string** (int64)
 
 Sets the maximum time between automatic WAL checkpoints. In milliseconds.
@@ -33947,7 +34437,8 @@ Logs long lock waits. ||
 
 Sets the type of statements logged.
 
-- `LOG_STATEMENT_NONE`: The filter is disabled, no SQL statements are logged.
+- `LOG_STATEMENT_NONE`: Disables statement logging through log_statement.
+Other logging settings may still log SQL statements.
 - `LOG_STATEMENT_DDL`: System logs DDL statements, e.g., CREATE, ALTER, DROP etc.
 - `LOG_STATEMENT_MOD`: System logs ddl-statements along with data modification commands, e.g., INSERT, UPDATE, etc.
 - `LOG_STATEMENT_ALL`: System logs all SQL statements. ||
@@ -33965,11 +34456,15 @@ Enable row security. ||
 Sets the transaction isolation level of each new transaction.
 
 - `TRANSACTION_ISOLATION_READ_UNCOMMITTED`: This level behaves like `TRANSACTION_ISOLATION_READ_COMMITTED` in PostgreSQL.
-- `TRANSACTION_ISOLATION_READ_COMMITTED`: On this level query sees only data committed before the query began.
-- `TRANSACTION_ISOLATION_REPEATABLE_READ`: On this level all subsequent queries in a transaction will see the same rows, that were read by the first `SELECT` or `INSERT` query in this transaction, unchanged (these rows are locked during the first query).
-- `TRANSACTION_ISOLATION_SERIALIZABLE`: This level provides the strictest transaction isolation.
-All queries in the current transaction see only the rows that were fixed prior to execution of the first `SELECT` or `INSERT` query in this transaction.
-If read and write operations in a concurrent set of serializable transactions overlap and this may cause an inconsistency that is not possible during the serial transaction execution, then one of the transaction will be rolled back, triggering a serialization failure. ||
+- `TRANSACTION_ISOLATION_READ_COMMITTED`: An ordinary SELECT sees changes committed by other transactions before the query began
+and changes made earlier in its own transaction.
+- `TRANSACTION_ISOLATION_REPEATABLE_READ`: Uses a snapshot taken at the start of the first non-transaction-control statement.
+Subsequent queries see the same snapshot and changes made earlier in their own transaction.
+Ordinary SELECT queries do not lock the rows they read.
+- `TRANSACTION_ISOLATION_SERIALIZABLE`: Uses a snapshot taken at the start of the first non-transaction-control statement
+and sees changes made earlier in its own transaction.
+Successful concurrent transactions have the same effect as if they ran one at a time.
+Applications must be prepared to retry transactions after serialization failures. ||
 || statementTimeout | **string** (int64)
 
 Sets the maximum allowed duration of any statement. In milliseconds. ||
@@ -33987,7 +34482,7 @@ Acceptable values are 0 to 2147483647, inclusive. ||
 
 Sets the output format for bytea.
 
-- `BYTEA_OUTPUT_HEX`: Each byte is represented by two hexadecimal characters, e.g., 'SELECT '\xDEADBEEF';'.
+- `BYTEA_OUTPUT_HEX`: Outputs each byte as two hexadecimal digits, prefixed with \x, for example \xdeadbeef.
 - `BYTEA_OUTPUT_ESCAPED`: Standard PostgreSQL format with ASCII characters only. ||
 || xmlbinary | **enum** (XmlBinary)
 
@@ -34026,9 +34521,9 @@ value means a null value; otherwise it is taken literally. ||
 Sets whether \"\\'\" is allowed in string literals.
 
 - `BACKSLASH_QUOTE`: Legacy invalid value. Do not use.
-- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as \'.
-- `BACKSLASH_QUOTE_OFF`: Quotation mark can only be represented using the standard SQL syntax ''.
-- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as \' is only permitted for client encodings where \ is not used for multibyte characters. ||
+- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as `\'`.
+- `BACKSLASH_QUOTE_OFF`: Rejects a single quote escaped with a backslash (`\'`).
+- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as `\'` is only permitted for client encodings where `\` is not used for multibyte characters. ||
 || defaultWithOids | **boolean**
 
 WITH OIDS is no longer supported; this can only be false. ||
@@ -34064,7 +34559,7 @@ The minimum value is 0. ||
 
 Sets the maximum number of simultaneously running autovacuum worker processes.
 
-Acceptable values are 1 to 32, inclusive. ||
+Acceptable values are 1 to 128, inclusive. ||
 || autovacuumVacuumCostDelay | **string** (int64)
 
 Vacuum cost delay in milliseconds, for autovacuum. ||
@@ -34338,10 +34833,14 @@ Enables the planner's use of memoization. ||
 Logs standby recovery conflict waits. ||
 || vacuumFailsafeAge | **string** (int64)
 
-Age at which VACUUM should trigger failsafe to avoid a wraparound outage. ||
+Age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || vacuumMultixactFailsafeAge | **string** (int64)
 
-Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage. ||
+Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || pgQualstatsEnabled | **boolean**
 
 Controls whether pg_qualstats collects execution statistics for query predicates,
@@ -34432,9 +34931,10 @@ Zero prints all actions. -1 turns autovacuum logging off. In milliseconds. The d
 A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are
 `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``.
 
-- `PASSWORD_ENCRYPTION_MD5`: The method md5 uses a custom less secure challenge-response mechanism. It prevents password sniffing and avoids storing passwords on the server in plain text but provides no protection if an attacker manages to steal the password hash from the server. Also, the MD5 hash algorithm is nowadays no longer considered secure against determined attacks.
-- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: The method scram-sha-256 performs SCRAM-SHA-256 authentication, as described in RFC 7677. It is a challenge-response scheme that prevents password sniffing on untrusted connections and supports storing passwords on the server in a cryptographically hashed form that is thought to be secure.
-This is the most secure of the currently provided methods, but it is not supported by older client libraries. ||
+- `PASSWORD_ENCRYPTION_MD5`: Stores password verifiers using the legacy MD5 format.
+Changing this setting does not alter existing password verifiers.
+- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: Stores password verifiers using SCRAM-SHA-256.
+Changing this setting does not alter existing password verifiers. ||
 || autoExplainLogFormat | **enum** (AutoExplainLogFormat)
 
 Selects the `` EXPLAIN `` output format to be used. The allowed values are `` AUTO_EXPLAIN_LOG_FORMAT_TEXT ``,
@@ -34601,15 +35101,19 @@ Sets the level of information written to the WAL.
 
 Sets the current transaction's synchronization level.
 
-- `SYNCHRONOUS_COMMIT_ON`: Success is reported to the client if the data is in WAL (Write-Ahead Log), and WAL is written to the storage of both the master and its synchronous standby server. Default value.
-- `SYNCHRONOUS_COMMIT_OFF`: Success is reported to the client even if the data is not in WAL.
-There is no synchronous write operation, data may be loss in case of storage subsystem failure.
+- `SYNCHRONOUS_COMMIT_ON`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage. Default value.
+- `SYNCHRONOUS_COMMIT_OFF`: Reports success without waiting for WAL to be flushed to durable storage.
+Recent acknowledged transactions may be lost if PostgreSQL or the operating system crashes.
 - `SYNCHRONOUS_COMMIT_LOCAL`: Success is reported to the client if the data is in WAL, and WAL is written to the storage of the master server.
 The transaction may be lost due to storage subsystem failure on the master server.
-- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Success is reported to the client if the data is in WAL, WAL is written to the storage of the master server, and the server's synchronous standby indicates that it has received WAL and written it out to its operating system.
-The transaction may be lost due to simultaneous storage subsystem failure on the master and operating system's failure on the synchronous standby.
-- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Success is reported to the client if the data is in WAL (Write-Ahead Log), WAL is written to the storage of the master server, and its synchronous standby indicates that it has received WAL and applied it.
-The transaction may be lost due to irrecoverably failure of both the master and its synchronous standby. ||
+- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to write WAL to their file systems.
+- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage and apply it. ||
 || checkpointTimeout | **string** (int64)
 
 Sets the maximum time between automatic WAL checkpoints. In milliseconds.
@@ -34742,7 +35246,8 @@ Logs long lock waits. ||
 
 Sets the type of statements logged.
 
-- `LOG_STATEMENT_NONE`: The filter is disabled, no SQL statements are logged.
+- `LOG_STATEMENT_NONE`: Disables statement logging through log_statement.
+Other logging settings may still log SQL statements.
 - `LOG_STATEMENT_DDL`: System logs DDL statements, e.g., CREATE, ALTER, DROP etc.
 - `LOG_STATEMENT_MOD`: System logs ddl-statements along with data modification commands, e.g., INSERT, UPDATE, etc.
 - `LOG_STATEMENT_ALL`: System logs all SQL statements. ||
@@ -34760,11 +35265,15 @@ Enable row security. ||
 Sets the transaction isolation level of each new transaction.
 
 - `TRANSACTION_ISOLATION_READ_UNCOMMITTED`: This level behaves like `TRANSACTION_ISOLATION_READ_COMMITTED` in PostgreSQL.
-- `TRANSACTION_ISOLATION_READ_COMMITTED`: On this level query sees only data committed before the query began.
-- `TRANSACTION_ISOLATION_REPEATABLE_READ`: On this level all subsequent queries in a transaction will see the same rows, that were read by the first `SELECT` or `INSERT` query in this transaction, unchanged (these rows are locked during the first query).
-- `TRANSACTION_ISOLATION_SERIALIZABLE`: This level provides the strictest transaction isolation.
-All queries in the current transaction see only the rows that were fixed prior to execution of the first `SELECT` or `INSERT` query in this transaction.
-If read and write operations in a concurrent set of serializable transactions overlap and this may cause an inconsistency that is not possible during the serial transaction execution, then one of the transaction will be rolled back, triggering a serialization failure. ||
+- `TRANSACTION_ISOLATION_READ_COMMITTED`: An ordinary SELECT sees changes committed by other transactions before the query began
+and changes made earlier in its own transaction.
+- `TRANSACTION_ISOLATION_REPEATABLE_READ`: Uses a snapshot taken at the start of the first non-transaction-control statement.
+Subsequent queries see the same snapshot and changes made earlier in their own transaction.
+Ordinary SELECT queries do not lock the rows they read.
+- `TRANSACTION_ISOLATION_SERIALIZABLE`: Uses a snapshot taken at the start of the first non-transaction-control statement
+and sees changes made earlier in its own transaction.
+Successful concurrent transactions have the same effect as if they ran one at a time.
+Applications must be prepared to retry transactions after serialization failures. ||
 || statementTimeout | **string** (int64)
 
 Sets the maximum allowed duration of any statement. In milliseconds. ||
@@ -34782,7 +35291,7 @@ Acceptable values are 0 to 2147483647, inclusive. ||
 
 Sets the output format for bytea.
 
-- `BYTEA_OUTPUT_HEX`: Each byte is represented by two hexadecimal characters, e.g., 'SELECT '\xDEADBEEF';'.
+- `BYTEA_OUTPUT_HEX`: Outputs each byte as two hexadecimal digits, prefixed with \x, for example \xdeadbeef.
 - `BYTEA_OUTPUT_ESCAPED`: Standard PostgreSQL format with ASCII characters only. ||
 || xmlbinary | **enum** (XmlBinary)
 
@@ -34821,9 +35330,9 @@ value means a null value; otherwise it is taken literally. ||
 Sets whether \"\\'\" is allowed in string literals.
 
 - `BACKSLASH_QUOTE`: Legacy invalid value. Do not use.
-- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as \'.
-- `BACKSLASH_QUOTE_OFF`: Quotation mark can only be represented using the standard SQL syntax ''.
-- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as \' is only permitted for client encodings where \ is not used for multibyte characters. ||
+- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as `\'`.
+- `BACKSLASH_QUOTE_OFF`: Rejects a single quote escaped with a backslash (`\'`).
+- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as `\'` is only permitted for client encodings where `\` is not used for multibyte characters. ||
 || defaultWithOids | **boolean**
 
 WITH OIDS is no longer supported; this can only be false. ||
@@ -34859,7 +35368,7 @@ The minimum value is 0. ||
 
 Sets the maximum number of simultaneously running autovacuum worker processes.
 
-Acceptable values are 1 to 32, inclusive. ||
+Acceptable values are 1 to 128, inclusive. ||
 || autovacuumVacuumCostDelay | **string** (int64)
 
 Vacuum cost delay in milliseconds, for autovacuum. ||
@@ -35136,10 +35645,14 @@ Enables the planner's use of memoization. ||
 Logs standby recovery conflict waits. ||
 || vacuumFailsafeAge | **string** (int64)
 
-Age at which VACUUM should trigger failsafe to avoid a wraparound outage. ||
+Age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || vacuumMultixactFailsafeAge | **string** (int64)
 
-Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage. ||
+Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || pgQualstatsEnabled | **boolean**
 
 Controls whether pg_qualstats collects execution statistics for query predicates,
@@ -35233,9 +35746,10 @@ Zero prints all actions. -1 turns autovacuum logging off. In milliseconds. The d
 A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are
 `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``.
 
-- `PASSWORD_ENCRYPTION_MD5`: The method md5 uses a custom less secure challenge-response mechanism. It prevents password sniffing and avoids storing passwords on the server in plain text but provides no protection if an attacker manages to steal the password hash from the server. Also, the MD5 hash algorithm is nowadays no longer considered secure against determined attacks.
-- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: The method scram-sha-256 performs SCRAM-SHA-256 authentication, as described in RFC 7677. It is a challenge-response scheme that prevents password sniffing on untrusted connections and supports storing passwords on the server in a cryptographically hashed form that is thought to be secure.
-This is the most secure of the currently provided methods, but it is not supported by older client libraries. ||
+- `PASSWORD_ENCRYPTION_MD5`: Stores password verifiers using the legacy MD5 format.
+Changing this setting does not alter existing password verifiers.
+- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: Stores password verifiers using SCRAM-SHA-256.
+Changing this setting does not alter existing password verifiers. ||
 || autoExplainLogFormat | **enum** (AutoExplainLogFormat)
 
 Selects the `` EXPLAIN `` output format to be used. The allowed values are `` AUTO_EXPLAIN_LOG_FORMAT_TEXT ``,
@@ -35465,6 +35979,64 @@ Optional. Defaults to the cluster's folder if not specified. ||
 A Connection Manager setting for connections created by MDB integration.
 ID of the folder where connection secrets are created.
 Optional. Defaults to the cluster's folder if not specified. ||
+|#
+
+## BalancerConfig {#yandex.cloud.mdb.postgresql.v1.BalancerConfig}
+
+Configuration of PostgreSQL load balancer
+
+#|
+||Field | Description ||
+|| enabled | **boolean**
+
+Enable or disable the load balancer ||
+|| portConfig[] | **[PortConfig](#yandex.cloud.mdb.postgresql.v1.PortConfig)**
+
+Port configuration ||
+|#
+
+## PortConfig {#yandex.cloud.mdb.postgresql.v1.PortConfig}
+
+Port configuration
+
+#|
+||Field | Description ||
+|| port | **string** (int64)
+
+Output only. Port number assigned by the service. ||
+|| portType | **enum** (PortType)
+
+Port type.
+
+- `MASTER`: Routes connections to the master host.
+- `ALL_REPLICAS`: Routes connections to replicas, falls back to the master when no replica is available.
+- `CASCADE_REPLICAS`: Routes connections to cascade replicas only.
+- `ALL_REPLICAS_LAG`: Routes connections like ALL_REPLICAS, on a separate port intended for use with max_lag. ||
+|| maxLag | **string** (int64)
+
+Maximum allowed replication lag, in seconds (not applicable to master ports).
+A value of 0 disables the replication lag check. ||
+|| roundRobinBalancingPolicy | **object**
+
+Round-robin load balancing policy.
+
+Includes only one of the fields `roundRobinBalancingPolicy`, `leastconnBalancingPolicy`, `localizedRoundRobinBalancingPolicy`.
+
+Load balancing policy configuration. ||
+|| leastconnBalancingPolicy | **object**
+
+Least connections load balancing policy.
+
+Includes only one of the fields `roundRobinBalancingPolicy`, `leastconnBalancingPolicy`, `localizedRoundRobinBalancingPolicy`.
+
+Load balancing policy configuration. ||
+|| localizedRoundRobinBalancingPolicy | **object**
+
+Localized round-robin load balancing policy.
+
+Includes only one of the fields `roundRobinBalancingPolicy`, `leastconnBalancingPolicy`, `localizedRoundRobinBalancingPolicy`.
+
+Load balancing policy configuration. ||
 |#
 
 ## ManagedRepack {#yandex.cloud.mdb.postgresql.v1.ManagedRepack}
@@ -43762,6 +44334,21 @@ Allows maintenance operations that may cause temporary write unavailability. ||
         "connectionsFolderId": "string",
         "secretsFolderId": "string"
       },
+      "balancerConfig": {
+        "enabled": "boolean",
+        "portConfig": [
+          {
+            "port": "string",
+            "portType": "string",
+            "maxLag": "string",
+            // Includes only one of the fields `roundRobinBalancingPolicy`, `leastconnBalancingPolicy`, `localizedRoundRobinBalancingPolicy`
+            "roundRobinBalancingPolicy": "object",
+            "leastconnBalancingPolicy": "object",
+            "localizedRoundRobinBalancingPolicy": "object"
+            // end of the list of possible fields
+          }
+        ]
+      },
       "managedRepack": {
         "enabled": "boolean"
       },
@@ -44219,6 +44806,9 @@ Full version ||
 || connectionManager | **[ClusterConnectionManager](#yandex.cloud.mdb.v1.ClusterConnectionManager2)**
 
 Cluster-wide Connection Manager integration configuration ||
+|| balancerConfig | **[BalancerConfig](#yandex.cloud.mdb.postgresql.v1.BalancerConfig2)**
+
+Configuration of PostgreSQL load balancer. ||
 || managedRepack | **[ManagedRepack](#yandex.cloud.mdb.postgresql.v1.ManagedRepack2)**
 
 Configuration of managed pg_repack. ||
@@ -44226,8 +44816,8 @@ Configuration of managed pg_repack. ||
 
 TLS mode for client connections to Odyssey.
 
-- `CLIENT_TLS_MODE_ALLOW`: Default TLS rules: connections to hosts with public access require TLS,
-other client connections are accepted with or without TLS.
+- `CLIENT_TLS_MODE_ALLOW`: Connections to hosts with public access require TLS.
+Other client connections are accepted with or without TLS.
 - `CLIENT_TLS_MODE_REQUIRE`: Require TLS for client connections. ||
 |#
 
@@ -44333,15 +44923,19 @@ Sets the level of information written to the WAL.
 
 Sets the current transaction's synchronization level.
 
-- `SYNCHRONOUS_COMMIT_ON`: Success is reported to the client if the data is in WAL (Write-Ahead Log), and WAL is written to the storage of both the master and its synchronous standby server. Default value.
-- `SYNCHRONOUS_COMMIT_OFF`: Success is reported to the client even if the data is not in WAL.
-There is no synchronous write operation, data may be loss in case of storage subsystem failure.
+- `SYNCHRONOUS_COMMIT_ON`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage. Default value.
+- `SYNCHRONOUS_COMMIT_OFF`: Reports success without waiting for WAL to be flushed to durable storage.
+Recent acknowledged transactions may be lost if PostgreSQL or the operating system crashes.
 - `SYNCHRONOUS_COMMIT_LOCAL`: Success is reported to the client if the data is in WAL, and WAL is written to the storage of the master server.
 The transaction may be lost due to storage subsystem failure on the master server.
-- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Success is reported to the client if the data is in WAL, WAL is written to the storage of the master server, and the server's synchronous standby indicates that it has received WAL and written it out to its operating system.
-The transaction may be lost due to simultaneous storage subsystem failure on the master and operating system's failure on the synchronous standby.
-- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Success is reported to the client if the data is in WAL (Write-Ahead Log), WAL is written to the storage of the master server, and its synchronous standby indicates that it has received WAL and applied it.
-The transaction may be lost due to irrecoverably failure of both the master and its synchronous standby. ||
+- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to write WAL to their file systems.
+- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage and apply it. ||
 || checkpointTimeout | **string** (int64)
 
 Sets the maximum time between automatic WAL checkpoints. In milliseconds.
@@ -44471,7 +45065,8 @@ Logs long lock waits. ||
 
 Sets the type of statements logged.
 
-- `LOG_STATEMENT_NONE`: The filter is disabled, no SQL statements are logged.
+- `LOG_STATEMENT_NONE`: Disables statement logging through log_statement.
+Other logging settings may still log SQL statements.
 - `LOG_STATEMENT_DDL`: System logs DDL statements, e.g., CREATE, ALTER, DROP etc.
 - `LOG_STATEMENT_MOD`: System logs ddl-statements along with data modification commands, e.g., INSERT, UPDATE, etc.
 - `LOG_STATEMENT_ALL`: System logs all SQL statements. ||
@@ -44489,11 +45084,15 @@ Enable row security. ||
 Sets the transaction isolation level of each new transaction.
 
 - `TRANSACTION_ISOLATION_READ_UNCOMMITTED`: This level behaves like `TRANSACTION_ISOLATION_READ_COMMITTED` in PostgreSQL.
-- `TRANSACTION_ISOLATION_READ_COMMITTED`: On this level query sees only data committed before the query began.
-- `TRANSACTION_ISOLATION_REPEATABLE_READ`: On this level all subsequent queries in a transaction will see the same rows, that were read by the first `SELECT` or `INSERT` query in this transaction, unchanged (these rows are locked during the first query).
-- `TRANSACTION_ISOLATION_SERIALIZABLE`: This level provides the strictest transaction isolation.
-All queries in the current transaction see only the rows that were fixed prior to execution of the first `SELECT` or `INSERT` query in this transaction.
-If read and write operations in a concurrent set of serializable transactions overlap and this may cause an inconsistency that is not possible during the serial transaction execution, then one of the transaction will be rolled back, triggering a serialization failure. ||
+- `TRANSACTION_ISOLATION_READ_COMMITTED`: An ordinary SELECT sees changes committed by other transactions before the query began
+and changes made earlier in its own transaction.
+- `TRANSACTION_ISOLATION_REPEATABLE_READ`: Uses a snapshot taken at the start of the first non-transaction-control statement.
+Subsequent queries see the same snapshot and changes made earlier in their own transaction.
+Ordinary SELECT queries do not lock the rows they read.
+- `TRANSACTION_ISOLATION_SERIALIZABLE`: Uses a snapshot taken at the start of the first non-transaction-control statement
+and sees changes made earlier in its own transaction.
+Successful concurrent transactions have the same effect as if they ran one at a time.
+Applications must be prepared to retry transactions after serialization failures. ||
 || statementTimeout | **string** (int64)
 
 Sets the maximum allowed duration of any statement. In milliseconds. ||
@@ -44509,7 +45108,7 @@ Acceptable values are 0 to 2147483647, inclusive. ||
 
 Sets the output format for bytea.
 
-- `BYTEA_OUTPUT_HEX`: Each byte is represented by two hexadecimal characters, e.g., 'SELECT '\xDEADBEEF';'.
+- `BYTEA_OUTPUT_HEX`: Outputs each byte as two hexadecimal digits, prefixed with \x, for example \xdeadbeef.
 - `BYTEA_OUTPUT_ESCAPED`: Standard PostgreSQL format with ASCII characters only. ||
 || xmlbinary | **enum** (XmlBinary)
 
@@ -44548,9 +45147,9 @@ value means a null value; otherwise it is taken literally. ||
 Sets whether \"\\'\" is allowed in string literals.
 
 - `BACKSLASH_QUOTE`: Legacy invalid value. Do not use.
-- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as \'.
-- `BACKSLASH_QUOTE_OFF`: Quotation mark can only be represented using the standard SQL syntax ''.
-- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as \' is only permitted for client encodings where \ is not used for multibyte characters. ||
+- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as `\'`.
+- `BACKSLASH_QUOTE_OFF`: Rejects a single quote escaped with a backslash (`\'`).
+- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as `\'` is only permitted for client encodings where `\` is not used for multibyte characters. ||
 || defaultWithOids | **boolean**
 
 WITH OIDS is no longer supported; this can only be false. ||
@@ -44595,7 +45194,7 @@ The minimum value is 0. ||
 
 Sets the maximum number of simultaneously running autovacuum worker processes.
 
-Acceptable values are 1 to 32, inclusive. ||
+Acceptable values are 1 to 128, inclusive. ||
 || autovacuumVacuumCostDelay | **string** (int64)
 
 Vacuum cost delay in milliseconds, for autovacuum. ||
@@ -44882,9 +45481,10 @@ Zero prints all actions. -1 turns autovacuum logging off. In milliseconds. The d
 A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are
 `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_MD5 ``.
 
-- `PASSWORD_ENCRYPTION_MD5`: The method md5 uses a custom less secure challenge-response mechanism. It prevents password sniffing and avoids storing passwords on the server in plain text but provides no protection if an attacker manages to steal the password hash from the server. Also, the MD5 hash algorithm is nowadays no longer considered secure against determined attacks.
-- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: The method scram-sha-256 performs SCRAM-SHA-256 authentication, as described in RFC 7677. It is a challenge-response scheme that prevents password sniffing on untrusted connections and supports storing passwords on the server in a cryptographically hashed form that is thought to be secure.
-This is the most secure of the currently provided methods, but it is not supported by older client libraries. ||
+- `PASSWORD_ENCRYPTION_MD5`: Stores password verifiers using the legacy MD5 format.
+Changing this setting does not alter existing password verifiers.
+- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: Stores password verifiers using SCRAM-SHA-256.
+Changing this setting does not alter existing password verifiers. ||
 |#
 
 ## PostgresqlConfigSet12 {#yandex.cloud.mdb.postgresql.v1.config.PostgresqlConfigSet12}
@@ -44989,15 +45589,19 @@ Sets the level of information written to the WAL.
 
 Sets the current transaction's synchronization level.
 
-- `SYNCHRONOUS_COMMIT_ON`: Success is reported to the client if the data is in WAL (Write-Ahead Log), and WAL is written to the storage of both the master and its synchronous standby server. Default value.
-- `SYNCHRONOUS_COMMIT_OFF`: Success is reported to the client even if the data is not in WAL.
-There is no synchronous write operation, data may be loss in case of storage subsystem failure.
+- `SYNCHRONOUS_COMMIT_ON`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage. Default value.
+- `SYNCHRONOUS_COMMIT_OFF`: Reports success without waiting for WAL to be flushed to durable storage.
+Recent acknowledged transactions may be lost if PostgreSQL or the operating system crashes.
 - `SYNCHRONOUS_COMMIT_LOCAL`: Success is reported to the client if the data is in WAL, and WAL is written to the storage of the master server.
 The transaction may be lost due to storage subsystem failure on the master server.
-- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Success is reported to the client if the data is in WAL, WAL is written to the storage of the master server, and the server's synchronous standby indicates that it has received WAL and written it out to its operating system.
-The transaction may be lost due to simultaneous storage subsystem failure on the master and operating system's failure on the synchronous standby.
-- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Success is reported to the client if the data is in WAL (Write-Ahead Log), WAL is written to the storage of the master server, and its synchronous standby indicates that it has received WAL and applied it.
-The transaction may be lost due to irrecoverably failure of both the master and its synchronous standby. ||
+- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to write WAL to their file systems.
+- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage and apply it. ||
 || checkpointTimeout | **string** (int64)
 
 Sets the maximum time between automatic WAL checkpoints. In milliseconds.
@@ -45127,7 +45731,8 @@ Logs long lock waits. ||
 
 Sets the type of statements logged.
 
-- `LOG_STATEMENT_NONE`: The filter is disabled, no SQL statements are logged.
+- `LOG_STATEMENT_NONE`: Disables statement logging through log_statement.
+Other logging settings may still log SQL statements.
 - `LOG_STATEMENT_DDL`: System logs DDL statements, e.g., CREATE, ALTER, DROP etc.
 - `LOG_STATEMENT_MOD`: System logs ddl-statements along with data modification commands, e.g., INSERT, UPDATE, etc.
 - `LOG_STATEMENT_ALL`: System logs all SQL statements. ||
@@ -45145,11 +45750,15 @@ Enable row security. ||
 Sets the transaction isolation level of each new transaction.
 
 - `TRANSACTION_ISOLATION_READ_UNCOMMITTED`: This level behaves like `TRANSACTION_ISOLATION_READ_COMMITTED` in PostgreSQL.
-- `TRANSACTION_ISOLATION_READ_COMMITTED`: On this level query sees only data committed before the query began.
-- `TRANSACTION_ISOLATION_REPEATABLE_READ`: On this level all subsequent queries in a transaction will see the same rows, that were read by the first `SELECT` or `INSERT` query in this transaction, unchanged (these rows are locked during the first query).
-- `TRANSACTION_ISOLATION_SERIALIZABLE`: This level provides the strictest transaction isolation.
-All queries in the current transaction see only the rows that were fixed prior to execution of the first `SELECT` or `INSERT` query in this transaction.
-If read and write operations in a concurrent set of serializable transactions overlap and this may cause an inconsistency that is not possible during the serial transaction execution, then one of the transaction will be rolled back, triggering a serialization failure. ||
+- `TRANSACTION_ISOLATION_READ_COMMITTED`: An ordinary SELECT sees changes committed by other transactions before the query began
+and changes made earlier in its own transaction.
+- `TRANSACTION_ISOLATION_REPEATABLE_READ`: Uses a snapshot taken at the start of the first non-transaction-control statement.
+Subsequent queries see the same snapshot and changes made earlier in their own transaction.
+Ordinary SELECT queries do not lock the rows they read.
+- `TRANSACTION_ISOLATION_SERIALIZABLE`: Uses a snapshot taken at the start of the first non-transaction-control statement
+and sees changes made earlier in its own transaction.
+Successful concurrent transactions have the same effect as if they ran one at a time.
+Applications must be prepared to retry transactions after serialization failures. ||
 || statementTimeout | **string** (int64)
 
 Sets the maximum allowed duration of any statement. In milliseconds. ||
@@ -45165,7 +45774,7 @@ Acceptable values are 0 to 2147483647, inclusive. ||
 
 Sets the output format for bytea.
 
-- `BYTEA_OUTPUT_HEX`: Each byte is represented by two hexadecimal characters, e.g., 'SELECT '\xDEADBEEF';'.
+- `BYTEA_OUTPUT_HEX`: Outputs each byte as two hexadecimal digits, prefixed with \x, for example \xdeadbeef.
 - `BYTEA_OUTPUT_ESCAPED`: Standard PostgreSQL format with ASCII characters only. ||
 || xmlbinary | **enum** (XmlBinary)
 
@@ -45204,9 +45813,9 @@ value means a null value; otherwise it is taken literally. ||
 Sets whether \"\\'\" is allowed in string literals.
 
 - `BACKSLASH_QUOTE`: Legacy invalid value. Do not use.
-- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as \'.
-- `BACKSLASH_QUOTE_OFF`: Quotation mark can only be represented using the standard SQL syntax ''.
-- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as \' is only permitted for client encodings where \ is not used for multibyte characters. ||
+- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as `\'`.
+- `BACKSLASH_QUOTE_OFF`: Rejects a single quote escaped with a backslash (`\'`).
+- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as `\'` is only permitted for client encodings where `\` is not used for multibyte characters. ||
 || defaultWithOids | **boolean**
 
 WITH OIDS is no longer supported; this can only be false. ||
@@ -45251,7 +45860,7 @@ The minimum value is 0. ||
 
 Sets the maximum number of simultaneously running autovacuum worker processes.
 
-Acceptable values are 1 to 32, inclusive. ||
+Acceptable values are 1 to 128, inclusive. ||
 || autovacuumVacuumCostDelay | **string** (int64)
 
 Vacuum cost delay in milliseconds, for autovacuum. ||
@@ -45550,9 +46159,10 @@ Zero prints all actions. -1 turns autovacuum logging off. In milliseconds. The d
 A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are
 `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_MD5 ``.
 
-- `PASSWORD_ENCRYPTION_MD5`: The method md5 uses a custom less secure challenge-response mechanism. It prevents password sniffing and avoids storing passwords on the server in plain text but provides no protection if an attacker manages to steal the password hash from the server. Also, the MD5 hash algorithm is nowadays no longer considered secure against determined attacks.
-- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: The method scram-sha-256 performs SCRAM-SHA-256 authentication, as described in RFC 7677. It is a challenge-response scheme that prevents password sniffing on untrusted connections and supports storing passwords on the server in a cryptographically hashed form that is thought to be secure.
-This is the most secure of the currently provided methods, but it is not supported by older client libraries. ||
+- `PASSWORD_ENCRYPTION_MD5`: Stores password verifiers using the legacy MD5 format.
+Changing this setting does not alter existing password verifiers.
+- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: Stores password verifiers using SCRAM-SHA-256.
+Changing this setting does not alter existing password verifiers. ||
 |#
 
 ## PostgresqlConfigSet13 {#yandex.cloud.mdb.postgresql.v1.config.PostgresqlConfigSet13}
@@ -45657,15 +46267,19 @@ Sets the level of information written to the WAL.
 
 Sets the current transaction's synchronization level.
 
-- `SYNCHRONOUS_COMMIT_ON`: Success is reported to the client if the data is in WAL (Write-Ahead Log), and WAL is written to the storage of both the master and its synchronous standby server. Default value.
-- `SYNCHRONOUS_COMMIT_OFF`: Success is reported to the client even if the data is not in WAL.
-There is no synchronous write operation, data may be loss in case of storage subsystem failure.
+- `SYNCHRONOUS_COMMIT_ON`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage. Default value.
+- `SYNCHRONOUS_COMMIT_OFF`: Reports success without waiting for WAL to be flushed to durable storage.
+Recent acknowledged transactions may be lost if PostgreSQL or the operating system crashes.
 - `SYNCHRONOUS_COMMIT_LOCAL`: Success is reported to the client if the data is in WAL, and WAL is written to the storage of the master server.
 The transaction may be lost due to storage subsystem failure on the master server.
-- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Success is reported to the client if the data is in WAL, WAL is written to the storage of the master server, and the server's synchronous standby indicates that it has received WAL and written it out to its operating system.
-The transaction may be lost due to simultaneous storage subsystem failure on the master and operating system's failure on the synchronous standby.
-- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Success is reported to the client if the data is in WAL (Write-Ahead Log), WAL is written to the storage of the master server, and its synchronous standby indicates that it has received WAL and applied it.
-The transaction may be lost due to irrecoverably failure of both the master and its synchronous standby. ||
+- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to write WAL to their file systems.
+- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage and apply it. ||
 || checkpointTimeout | **string** (int64)
 
 Sets the maximum time between automatic WAL checkpoints. In milliseconds.
@@ -45795,7 +46409,8 @@ Logs long lock waits. ||
 
 Sets the type of statements logged.
 
-- `LOG_STATEMENT_NONE`: The filter is disabled, no SQL statements are logged.
+- `LOG_STATEMENT_NONE`: Disables statement logging through log_statement.
+Other logging settings may still log SQL statements.
 - `LOG_STATEMENT_DDL`: System logs DDL statements, e.g., CREATE, ALTER, DROP etc.
 - `LOG_STATEMENT_MOD`: System logs ddl-statements along with data modification commands, e.g., INSERT, UPDATE, etc.
 - `LOG_STATEMENT_ALL`: System logs all SQL statements. ||
@@ -45813,11 +46428,15 @@ Enable row security. ||
 Sets the transaction isolation level of each new transaction.
 
 - `TRANSACTION_ISOLATION_READ_UNCOMMITTED`: This level behaves like `TRANSACTION_ISOLATION_READ_COMMITTED` in PostgreSQL.
-- `TRANSACTION_ISOLATION_READ_COMMITTED`: On this level query sees only data committed before the query began.
-- `TRANSACTION_ISOLATION_REPEATABLE_READ`: On this level all subsequent queries in a transaction will see the same rows, that were read by the first `SELECT` or `INSERT` query in this transaction, unchanged (these rows are locked during the first query).
-- `TRANSACTION_ISOLATION_SERIALIZABLE`: This level provides the strictest transaction isolation.
-All queries in the current transaction see only the rows that were fixed prior to execution of the first `SELECT` or `INSERT` query in this transaction.
-If read and write operations in a concurrent set of serializable transactions overlap and this may cause an inconsistency that is not possible during the serial transaction execution, then one of the transaction will be rolled back, triggering a serialization failure. ||
+- `TRANSACTION_ISOLATION_READ_COMMITTED`: An ordinary SELECT sees changes committed by other transactions before the query began
+and changes made earlier in its own transaction.
+- `TRANSACTION_ISOLATION_REPEATABLE_READ`: Uses a snapshot taken at the start of the first non-transaction-control statement.
+Subsequent queries see the same snapshot and changes made earlier in their own transaction.
+Ordinary SELECT queries do not lock the rows they read.
+- `TRANSACTION_ISOLATION_SERIALIZABLE`: Uses a snapshot taken at the start of the first non-transaction-control statement
+and sees changes made earlier in its own transaction.
+Successful concurrent transactions have the same effect as if they ran one at a time.
+Applications must be prepared to retry transactions after serialization failures. ||
 || statementTimeout | **string** (int64)
 
 Sets the maximum allowed duration of any statement. In milliseconds. ||
@@ -45833,7 +46452,7 @@ Acceptable values are 0 to 2147483647, inclusive. ||
 
 Sets the output format for bytea.
 
-- `BYTEA_OUTPUT_HEX`: Each byte is represented by two hexadecimal characters, e.g., 'SELECT '\xDEADBEEF';'.
+- `BYTEA_OUTPUT_HEX`: Outputs each byte as two hexadecimal digits, prefixed with \x, for example \xdeadbeef.
 - `BYTEA_OUTPUT_ESCAPED`: Standard PostgreSQL format with ASCII characters only. ||
 || xmlbinary | **enum** (XmlBinary)
 
@@ -45872,9 +46491,9 @@ value means a null value; otherwise it is taken literally. ||
 Sets whether \"\\'\" is allowed in string literals.
 
 - `BACKSLASH_QUOTE`: Legacy invalid value. Do not use.
-- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as \'.
-- `BACKSLASH_QUOTE_OFF`: Quotation mark can only be represented using the standard SQL syntax ''.
-- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as \' is only permitted for client encodings where \ is not used for multibyte characters. ||
+- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as `\'`.
+- `BACKSLASH_QUOTE_OFF`: Rejects a single quote escaped with a backslash (`\'`).
+- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as `\'` is only permitted for client encodings where `\` is not used for multibyte characters. ||
 || defaultWithOids | **boolean**
 
 WITH OIDS is no longer supported; this can only be false. ||
@@ -45919,7 +46538,7 @@ The minimum value is 0. ||
 
 Sets the maximum number of simultaneously running autovacuum worker processes.
 
-Acceptable values are 1 to 32, inclusive. ||
+Acceptable values are 1 to 128, inclusive. ||
 || autovacuumVacuumCostDelay | **string** (int64)
 
 Vacuum cost delay in milliseconds, for autovacuum. ||
@@ -46261,9 +46880,10 @@ Zero prints all actions. -1 turns autovacuum logging off. In milliseconds. The d
 A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are
 `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_MD5 ``.
 
-- `PASSWORD_ENCRYPTION_MD5`: The method md5 uses a custom less secure challenge-response mechanism. It prevents password sniffing and avoids storing passwords on the server in plain text but provides no protection if an attacker manages to steal the password hash from the server. Also, the MD5 hash algorithm is nowadays no longer considered secure against determined attacks.
-- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: The method scram-sha-256 performs SCRAM-SHA-256 authentication, as described in RFC 7677. It is a challenge-response scheme that prevents password sniffing on untrusted connections and supports storing passwords on the server in a cryptographically hashed form that is thought to be secure.
-This is the most secure of the currently provided methods, but it is not supported by older client libraries. ||
+- `PASSWORD_ENCRYPTION_MD5`: Stores password verifiers using the legacy MD5 format.
+Changing this setting does not alter existing password verifiers.
+- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: Stores password verifiers using SCRAM-SHA-256.
+Changing this setting does not alter existing password verifiers. ||
 |#
 
 ## PostgresqlConfigSet13_1C {#yandex.cloud.mdb.postgresql.v1.config.PostgresqlConfigSet13_1C}
@@ -46368,15 +46988,19 @@ Sets the level of information written to the WAL.
 
 Sets the current transaction's synchronization level.
 
-- `SYNCHRONOUS_COMMIT_ON`: Success is reported to the client if the data is in WAL (Write-Ahead Log), and WAL is written to the storage of both the master and its synchronous standby server. Default value.
-- `SYNCHRONOUS_COMMIT_OFF`: Success is reported to the client even if the data is not in WAL.
-There is no synchronous write operation, data may be loss in case of storage subsystem failure.
+- `SYNCHRONOUS_COMMIT_ON`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage. Default value.
+- `SYNCHRONOUS_COMMIT_OFF`: Reports success without waiting for WAL to be flushed to durable storage.
+Recent acknowledged transactions may be lost if PostgreSQL or the operating system crashes.
 - `SYNCHRONOUS_COMMIT_LOCAL`: Success is reported to the client if the data is in WAL, and WAL is written to the storage of the master server.
 The transaction may be lost due to storage subsystem failure on the master server.
-- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Success is reported to the client if the data is in WAL, WAL is written to the storage of the master server, and the server's synchronous standby indicates that it has received WAL and written it out to its operating system.
-The transaction may be lost due to simultaneous storage subsystem failure on the master and operating system's failure on the synchronous standby.
-- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Success is reported to the client if the data is in WAL (Write-Ahead Log), WAL is written to the storage of the master server, and its synchronous standby indicates that it has received WAL and applied it.
-The transaction may be lost due to irrecoverably failure of both the master and its synchronous standby. ||
+- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to write WAL to their file systems.
+- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage and apply it. ||
 || checkpointTimeout | **string** (int64)
 
 Sets the maximum time between automatic WAL checkpoints. In milliseconds.
@@ -46506,7 +47130,8 @@ Logs long lock waits. ||
 
 Sets the type of statements logged.
 
-- `LOG_STATEMENT_NONE`: The filter is disabled, no SQL statements are logged.
+- `LOG_STATEMENT_NONE`: Disables statement logging through log_statement.
+Other logging settings may still log SQL statements.
 - `LOG_STATEMENT_DDL`: System logs DDL statements, e.g., CREATE, ALTER, DROP etc.
 - `LOG_STATEMENT_MOD`: System logs ddl-statements along with data modification commands, e.g., INSERT, UPDATE, etc.
 - `LOG_STATEMENT_ALL`: System logs all SQL statements. ||
@@ -46524,11 +47149,15 @@ Enable row security. ||
 Sets the transaction isolation level of each new transaction.
 
 - `TRANSACTION_ISOLATION_READ_UNCOMMITTED`: This level behaves like `TRANSACTION_ISOLATION_READ_COMMITTED` in PostgreSQL.
-- `TRANSACTION_ISOLATION_READ_COMMITTED`: On this level query sees only data committed before the query began.
-- `TRANSACTION_ISOLATION_REPEATABLE_READ`: On this level all subsequent queries in a transaction will see the same rows, that were read by the first `SELECT` or `INSERT` query in this transaction, unchanged (these rows are locked during the first query).
-- `TRANSACTION_ISOLATION_SERIALIZABLE`: This level provides the strictest transaction isolation.
-All queries in the current transaction see only the rows that were fixed prior to execution of the first `SELECT` or `INSERT` query in this transaction.
-If read and write operations in a concurrent set of serializable transactions overlap and this may cause an inconsistency that is not possible during the serial transaction execution, then one of the transaction will be rolled back, triggering a serialization failure. ||
+- `TRANSACTION_ISOLATION_READ_COMMITTED`: An ordinary SELECT sees changes committed by other transactions before the query began
+and changes made earlier in its own transaction.
+- `TRANSACTION_ISOLATION_REPEATABLE_READ`: Uses a snapshot taken at the start of the first non-transaction-control statement.
+Subsequent queries see the same snapshot and changes made earlier in their own transaction.
+Ordinary SELECT queries do not lock the rows they read.
+- `TRANSACTION_ISOLATION_SERIALIZABLE`: Uses a snapshot taken at the start of the first non-transaction-control statement
+and sees changes made earlier in its own transaction.
+Successful concurrent transactions have the same effect as if they ran one at a time.
+Applications must be prepared to retry transactions after serialization failures. ||
 || statementTimeout | **string** (int64)
 
 Sets the maximum allowed duration of any statement. In milliseconds. ||
@@ -46544,7 +47173,7 @@ Acceptable values are 0 to 2147483647, inclusive. ||
 
 Sets the output format for bytea.
 
-- `BYTEA_OUTPUT_HEX`: Each byte is represented by two hexadecimal characters, e.g., 'SELECT '\xDEADBEEF';'.
+- `BYTEA_OUTPUT_HEX`: Outputs each byte as two hexadecimal digits, prefixed with \x, for example \xdeadbeef.
 - `BYTEA_OUTPUT_ESCAPED`: Standard PostgreSQL format with ASCII characters only. ||
 || xmlbinary | **enum** (XmlBinary)
 
@@ -46583,9 +47212,9 @@ value means a null value; otherwise it is taken literally. ||
 Sets whether \"\\'\" is allowed in string literals.
 
 - `BACKSLASH_QUOTE`: Legacy invalid value. Do not use.
-- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as \'.
-- `BACKSLASH_QUOTE_OFF`: Quotation mark can only be represented using the standard SQL syntax ''.
-- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as \' is only permitted for client encodings where \ is not used for multibyte characters. ||
+- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as `\'`.
+- `BACKSLASH_QUOTE_OFF`: Rejects a single quote escaped with a backslash (`\'`).
+- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as `\'` is only permitted for client encodings where `\` is not used for multibyte characters. ||
 || defaultWithOids | **boolean**
 
 WITH OIDS is no longer supported; this can only be false. ||
@@ -46630,7 +47259,7 @@ The minimum value is 0. ||
 
 Sets the maximum number of simultaneously running autovacuum worker processes.
 
-Acceptable values are 1 to 32, inclusive. ||
+Acceptable values are 1 to 128, inclusive. ||
 || autovacuumVacuumCostDelay | **string** (int64)
 
 Vacuum cost delay in milliseconds, for autovacuum. ||
@@ -46973,9 +47602,10 @@ Zero prints all actions. -1 turns autovacuum logging off. In milliseconds. The d
 A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are
 `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_MD5 ``.
 
-- `PASSWORD_ENCRYPTION_MD5`: The method md5 uses a custom less secure challenge-response mechanism. It prevents password sniffing and avoids storing passwords on the server in plain text but provides no protection if an attacker manages to steal the password hash from the server. Also, the MD5 hash algorithm is nowadays no longer considered secure against determined attacks.
-- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: The method scram-sha-256 performs SCRAM-SHA-256 authentication, as described in RFC 7677. It is a challenge-response scheme that prevents password sniffing on untrusted connections and supports storing passwords on the server in a cryptographically hashed form that is thought to be secure.
-This is the most secure of the currently provided methods, but it is not supported by older client libraries. ||
+- `PASSWORD_ENCRYPTION_MD5`: Stores password verifiers using the legacy MD5 format.
+Changing this setting does not alter existing password verifiers.
+- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: Stores password verifiers using SCRAM-SHA-256.
+Changing this setting does not alter existing password verifiers. ||
 |#
 
 ## PostgresqlConfigSet14 {#yandex.cloud.mdb.postgresql.v1.config.PostgresqlConfigSet14}
@@ -47080,15 +47710,19 @@ Sets the level of information written to the WAL.
 
 Sets the current transaction's synchronization level.
 
-- `SYNCHRONOUS_COMMIT_ON`: Success is reported to the client if the data is in WAL (Write-Ahead Log), and WAL is written to the storage of both the master and its synchronous standby server. Default value.
-- `SYNCHRONOUS_COMMIT_OFF`: Success is reported to the client even if the data is not in WAL.
-There is no synchronous write operation, data may be loss in case of storage subsystem failure.
+- `SYNCHRONOUS_COMMIT_ON`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage. Default value.
+- `SYNCHRONOUS_COMMIT_OFF`: Reports success without waiting for WAL to be flushed to durable storage.
+Recent acknowledged transactions may be lost if PostgreSQL or the operating system crashes.
 - `SYNCHRONOUS_COMMIT_LOCAL`: Success is reported to the client if the data is in WAL, and WAL is written to the storage of the master server.
 The transaction may be lost due to storage subsystem failure on the master server.
-- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Success is reported to the client if the data is in WAL, WAL is written to the storage of the master server, and the server's synchronous standby indicates that it has received WAL and written it out to its operating system.
-The transaction may be lost due to simultaneous storage subsystem failure on the master and operating system's failure on the synchronous standby.
-- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Success is reported to the client if the data is in WAL (Write-Ahead Log), WAL is written to the storage of the master server, and its synchronous standby indicates that it has received WAL and applied it.
-The transaction may be lost due to irrecoverably failure of both the master and its synchronous standby. ||
+- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to write WAL to their file systems.
+- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage and apply it. ||
 || checkpointTimeout | **string** (int64)
 
 Sets the maximum time between automatic WAL checkpoints. In milliseconds.
@@ -47152,6 +47786,7 @@ Sets the message levels that are sent to the client.
 - `LOG_LEVEL_DEBUG3`: Provides more detailed diagnostic information than DEBUG2.
 - `LOG_LEVEL_DEBUG2`: Provides more detailed diagnostic information than DEBUG1.
 - `LOG_LEVEL_DEBUG1`: Provides diagnostic information for developers.
+- `LOG_LEVEL_INFO`: Reports information implicitly requested by the user.
 - `LOG_LEVEL_LOG`: Reports information of interest to database administrators.
 - `LOG_LEVEL_NOTICE`: Reports information that may be helpful to users.
 - `LOG_LEVEL_WARNING`: Reports a warning about a likely problem.
@@ -47167,6 +47802,7 @@ Sets the message levels that are logged.
 - `LOG_LEVEL_DEBUG3`: Provides more detailed diagnostic information than DEBUG2.
 - `LOG_LEVEL_DEBUG2`: Provides more detailed diagnostic information than DEBUG1.
 - `LOG_LEVEL_DEBUG1`: Provides diagnostic information for developers.
+- `LOG_LEVEL_INFO`: Reports information implicitly requested by the user.
 - `LOG_LEVEL_LOG`: Reports information of interest to database administrators.
 - `LOG_LEVEL_NOTICE`: Reports information that may be helpful to users.
 - `LOG_LEVEL_WARNING`: Reports a warning about a likely problem.
@@ -47182,6 +47818,7 @@ Causes all statements generating error at or above this level to be logged.
 - `LOG_LEVEL_DEBUG3`: Provides more detailed diagnostic information than DEBUG2.
 - `LOG_LEVEL_DEBUG2`: Provides more detailed diagnostic information than DEBUG1.
 - `LOG_LEVEL_DEBUG1`: Provides diagnostic information for developers.
+- `LOG_LEVEL_INFO`: Reports information implicitly requested by the user.
 - `LOG_LEVEL_LOG`: Reports information of interest to database administrators.
 - `LOG_LEVEL_NOTICE`: Reports information that may be helpful to users.
 - `LOG_LEVEL_WARNING`: Reports a warning about a likely problem.
@@ -47218,7 +47855,8 @@ Logs long lock waits. ||
 
 Sets the type of statements logged.
 
-- `LOG_STATEMENT_NONE`: The filter is disabled, no SQL statements are logged.
+- `LOG_STATEMENT_NONE`: Disables statement logging through log_statement.
+Other logging settings may still log SQL statements.
 - `LOG_STATEMENT_DDL`: System logs DDL statements, e.g., CREATE, ALTER, DROP etc.
 - `LOG_STATEMENT_MOD`: System logs ddl-statements along with data modification commands, e.g., INSERT, UPDATE, etc.
 - `LOG_STATEMENT_ALL`: System logs all SQL statements. ||
@@ -47236,11 +47874,15 @@ Enable row security. ||
 Sets the transaction isolation level of each new transaction.
 
 - `TRANSACTION_ISOLATION_READ_UNCOMMITTED`: This level behaves like `TRANSACTION_ISOLATION_READ_COMMITTED` in PostgreSQL.
-- `TRANSACTION_ISOLATION_READ_COMMITTED`: On this level query sees only data committed before the query began.
-- `TRANSACTION_ISOLATION_REPEATABLE_READ`: On this level all subsequent queries in a transaction will see the same rows, that were read by the first `SELECT` or `INSERT` query in this transaction, unchanged (these rows are locked during the first query).
-- `TRANSACTION_ISOLATION_SERIALIZABLE`: This level provides the strictest transaction isolation.
-All queries in the current transaction see only the rows that were fixed prior to execution of the first `SELECT` or `INSERT` query in this transaction.
-If read and write operations in a concurrent set of serializable transactions overlap and this may cause an inconsistency that is not possible during the serial transaction execution, then one of the transaction will be rolled back, triggering a serialization failure. ||
+- `TRANSACTION_ISOLATION_READ_COMMITTED`: An ordinary SELECT sees changes committed by other transactions before the query began
+and changes made earlier in its own transaction.
+- `TRANSACTION_ISOLATION_REPEATABLE_READ`: Uses a snapshot taken at the start of the first non-transaction-control statement.
+Subsequent queries see the same snapshot and changes made earlier in their own transaction.
+Ordinary SELECT queries do not lock the rows they read.
+- `TRANSACTION_ISOLATION_SERIALIZABLE`: Uses a snapshot taken at the start of the first non-transaction-control statement
+and sees changes made earlier in its own transaction.
+Successful concurrent transactions have the same effect as if they ran one at a time.
+Applications must be prepared to retry transactions after serialization failures. ||
 || statementTimeout | **string** (int64)
 
 Sets the maximum allowed duration of any statement. In milliseconds. ||
@@ -47256,7 +47898,7 @@ Acceptable values are 0 to 2147483647, inclusive. ||
 
 Sets the output format for bytea.
 
-- `BYTEA_OUTPUT_HEX`: Each byte is represented by two hexadecimal characters, e.g., 'SELECT '\xDEADBEEF';'.
+- `BYTEA_OUTPUT_HEX`: Outputs each byte as two hexadecimal digits, prefixed with \x, for example \xdeadbeef.
 - `BYTEA_OUTPUT_ESCAPED`: Standard PostgreSQL format with ASCII characters only. ||
 || xmlbinary | **enum** (XmlBinary)
 
@@ -47295,9 +47937,9 @@ value means a null value; otherwise it is taken literally. ||
 Sets whether \"\\'\" is allowed in string literals.
 
 - `BACKSLASH_QUOTE`: Legacy invalid value. Do not use.
-- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as \'.
-- `BACKSLASH_QUOTE_OFF`: Quotation mark can only be represented using the standard SQL syntax ''.
-- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as \' is only permitted for client encodings where \ is not used for multibyte characters. ||
+- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as `\'`.
+- `BACKSLASH_QUOTE_OFF`: Rejects a single quote escaped with a backslash (`\'`).
+- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as `\'` is only permitted for client encodings where `\` is not used for multibyte characters. ||
 || defaultWithOids | **boolean**
 
 WITH OIDS is no longer supported; this can only be false. ||
@@ -47339,7 +47981,7 @@ The minimum value is 0. ||
 
 Sets the maximum number of simultaneously running autovacuum worker processes.
 
-Acceptable values are 1 to 32, inclusive. ||
+Acceptable values are 1 to 128, inclusive. ||
 || autovacuumVacuumCostDelay | **string** (int64)
 
 Vacuum cost delay in milliseconds, for autovacuum. ||
@@ -47544,6 +48186,7 @@ Sets the log level for pg_hint_plan debug messages.
 - `LOG_LEVEL_DEBUG3`: Provides more detailed diagnostic information than DEBUG2.
 - `LOG_LEVEL_DEBUG2`: Provides more detailed diagnostic information than DEBUG1.
 - `LOG_LEVEL_DEBUG1`: Provides diagnostic information for developers.
+- `LOG_LEVEL_INFO`: Reports information implicitly requested by the user.
 - `LOG_LEVEL_LOG`: Reports information of interest to database administrators.
 - `LOG_LEVEL_NOTICE`: Reports information that may be helpful to users.
 - `LOG_LEVEL_WARNING`: Reports a warning about a likely problem.
@@ -47610,10 +48253,14 @@ Enables the planner's use of memoization. ||
 Logs standby recovery conflict waits. ||
 || vacuumFailsafeAge | **string** (int64)
 
-Age at which VACUUM should trigger failsafe to avoid a wraparound outage. ||
+Age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || vacuumMultixactFailsafeAge | **string** (int64)
 
-Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage. ||
+Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || pgQualstatsEnabled | **boolean**
 
 Controls whether pg_qualstats collects execution statistics for query predicates,
@@ -47700,9 +48347,10 @@ Zero prints all actions. -1 turns autovacuum logging off. In milliseconds. The d
 A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are
 `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_MD5 ``.
 
-- `PASSWORD_ENCRYPTION_MD5`: The method md5 uses a custom less secure challenge-response mechanism. It prevents password sniffing and avoids storing passwords on the server in plain text but provides no protection if an attacker manages to steal the password hash from the server. Also, the MD5 hash algorithm is nowadays no longer considered secure against determined attacks.
-- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: The method scram-sha-256 performs SCRAM-SHA-256 authentication, as described in RFC 7677. It is a challenge-response scheme that prevents password sniffing on untrusted connections and supports storing passwords on the server in a cryptographically hashed form that is thought to be secure.
-This is the most secure of the currently provided methods, but it is not supported by older client libraries. ||
+- `PASSWORD_ENCRYPTION_MD5`: Stores password verifiers using the legacy MD5 format.
+Changing this setting does not alter existing password verifiers.
+- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: Stores password verifiers using SCRAM-SHA-256.
+Changing this setting does not alter existing password verifiers. ||
 || autoExplainLogFormat | **enum** (AutoExplainLogFormat)
 
 Selects the `` EXPLAIN `` output format to be used. The allowed values are `` AUTO_EXPLAIN_LOG_FORMAT_TEXT ``,
@@ -47838,15 +48486,19 @@ Sets the level of information written to the WAL.
 
 Sets the current transaction's synchronization level.
 
-- `SYNCHRONOUS_COMMIT_ON`: Success is reported to the client if the data is in WAL (Write-Ahead Log), and WAL is written to the storage of both the master and its synchronous standby server. Default value.
-- `SYNCHRONOUS_COMMIT_OFF`: Success is reported to the client even if the data is not in WAL.
-There is no synchronous write operation, data may be loss in case of storage subsystem failure.
+- `SYNCHRONOUS_COMMIT_ON`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage. Default value.
+- `SYNCHRONOUS_COMMIT_OFF`: Reports success without waiting for WAL to be flushed to durable storage.
+Recent acknowledged transactions may be lost if PostgreSQL or the operating system crashes.
 - `SYNCHRONOUS_COMMIT_LOCAL`: Success is reported to the client if the data is in WAL, and WAL is written to the storage of the master server.
 The transaction may be lost due to storage subsystem failure on the master server.
-- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Success is reported to the client if the data is in WAL, WAL is written to the storage of the master server, and the server's synchronous standby indicates that it has received WAL and written it out to its operating system.
-The transaction may be lost due to simultaneous storage subsystem failure on the master and operating system's failure on the synchronous standby.
-- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Success is reported to the client if the data is in WAL (Write-Ahead Log), WAL is written to the storage of the master server, and its synchronous standby indicates that it has received WAL and applied it.
-The transaction may be lost due to irrecoverably failure of both the master and its synchronous standby. ||
+- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to write WAL to their file systems.
+- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage and apply it. ||
 || checkpointTimeout | **string** (int64)
 
 Sets the maximum time between automatic WAL checkpoints. In milliseconds.
@@ -47910,6 +48562,7 @@ Sets the message levels that are sent to the client.
 - `LOG_LEVEL_DEBUG3`: Provides more detailed diagnostic information than DEBUG2.
 - `LOG_LEVEL_DEBUG2`: Provides more detailed diagnostic information than DEBUG1.
 - `LOG_LEVEL_DEBUG1`: Provides diagnostic information for developers.
+- `LOG_LEVEL_INFO`: Reports information implicitly requested by the user.
 - `LOG_LEVEL_LOG`: Reports information of interest to database administrators.
 - `LOG_LEVEL_NOTICE`: Reports information that may be helpful to users.
 - `LOG_LEVEL_WARNING`: Reports a warning about a likely problem.
@@ -47925,6 +48578,7 @@ Sets the message levels that are logged.
 - `LOG_LEVEL_DEBUG3`: Provides more detailed diagnostic information than DEBUG2.
 - `LOG_LEVEL_DEBUG2`: Provides more detailed diagnostic information than DEBUG1.
 - `LOG_LEVEL_DEBUG1`: Provides diagnostic information for developers.
+- `LOG_LEVEL_INFO`: Reports information implicitly requested by the user.
 - `LOG_LEVEL_LOG`: Reports information of interest to database administrators.
 - `LOG_LEVEL_NOTICE`: Reports information that may be helpful to users.
 - `LOG_LEVEL_WARNING`: Reports a warning about a likely problem.
@@ -47940,6 +48594,7 @@ Causes all statements generating error at or above this level to be logged.
 - `LOG_LEVEL_DEBUG3`: Provides more detailed diagnostic information than DEBUG2.
 - `LOG_LEVEL_DEBUG2`: Provides more detailed diagnostic information than DEBUG1.
 - `LOG_LEVEL_DEBUG1`: Provides diagnostic information for developers.
+- `LOG_LEVEL_INFO`: Reports information implicitly requested by the user.
 - `LOG_LEVEL_LOG`: Reports information of interest to database administrators.
 - `LOG_LEVEL_NOTICE`: Reports information that may be helpful to users.
 - `LOG_LEVEL_WARNING`: Reports a warning about a likely problem.
@@ -47976,7 +48631,8 @@ Logs long lock waits. ||
 
 Sets the type of statements logged.
 
-- `LOG_STATEMENT_NONE`: The filter is disabled, no SQL statements are logged.
+- `LOG_STATEMENT_NONE`: Disables statement logging through log_statement.
+Other logging settings may still log SQL statements.
 - `LOG_STATEMENT_DDL`: System logs DDL statements, e.g., CREATE, ALTER, DROP etc.
 - `LOG_STATEMENT_MOD`: System logs ddl-statements along with data modification commands, e.g., INSERT, UPDATE, etc.
 - `LOG_STATEMENT_ALL`: System logs all SQL statements. ||
@@ -47994,11 +48650,15 @@ Enable row security. ||
 Sets the transaction isolation level of each new transaction.
 
 - `TRANSACTION_ISOLATION_READ_UNCOMMITTED`: This level behaves like `TRANSACTION_ISOLATION_READ_COMMITTED` in PostgreSQL.
-- `TRANSACTION_ISOLATION_READ_COMMITTED`: On this level query sees only data committed before the query began.
-- `TRANSACTION_ISOLATION_REPEATABLE_READ`: On this level all subsequent queries in a transaction will see the same rows, that were read by the first `SELECT` or `INSERT` query in this transaction, unchanged (these rows are locked during the first query).
-- `TRANSACTION_ISOLATION_SERIALIZABLE`: This level provides the strictest transaction isolation.
-All queries in the current transaction see only the rows that were fixed prior to execution of the first `SELECT` or `INSERT` query in this transaction.
-If read and write operations in a concurrent set of serializable transactions overlap and this may cause an inconsistency that is not possible during the serial transaction execution, then one of the transaction will be rolled back, triggering a serialization failure. ||
+- `TRANSACTION_ISOLATION_READ_COMMITTED`: An ordinary SELECT sees changes committed by other transactions before the query began
+and changes made earlier in its own transaction.
+- `TRANSACTION_ISOLATION_REPEATABLE_READ`: Uses a snapshot taken at the start of the first non-transaction-control statement.
+Subsequent queries see the same snapshot and changes made earlier in their own transaction.
+Ordinary SELECT queries do not lock the rows they read.
+- `TRANSACTION_ISOLATION_SERIALIZABLE`: Uses a snapshot taken at the start of the first non-transaction-control statement
+and sees changes made earlier in its own transaction.
+Successful concurrent transactions have the same effect as if they ran one at a time.
+Applications must be prepared to retry transactions after serialization failures. ||
 || statementTimeout | **string** (int64)
 
 Sets the maximum allowed duration of any statement. In milliseconds. ||
@@ -48014,7 +48674,7 @@ Acceptable values are 0 to 2147483647, inclusive. ||
 
 Sets the output format for bytea.
 
-- `BYTEA_OUTPUT_HEX`: Each byte is represented by two hexadecimal characters, e.g., 'SELECT '\xDEADBEEF';'.
+- `BYTEA_OUTPUT_HEX`: Outputs each byte as two hexadecimal digits, prefixed with \x, for example \xdeadbeef.
 - `BYTEA_OUTPUT_ESCAPED`: Standard PostgreSQL format with ASCII characters only. ||
 || xmlbinary | **enum** (XmlBinary)
 
@@ -48053,9 +48713,9 @@ value means a null value; otherwise it is taken literally. ||
 Sets whether \"\\'\" is allowed in string literals.
 
 - `BACKSLASH_QUOTE`: Legacy invalid value. Do not use.
-- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as \'.
-- `BACKSLASH_QUOTE_OFF`: Quotation mark can only be represented using the standard SQL syntax ''.
-- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as \' is only permitted for client encodings where \ is not used for multibyte characters. ||
+- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as `\'`.
+- `BACKSLASH_QUOTE_OFF`: Rejects a single quote escaped with a backslash (`\'`).
+- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as `\'` is only permitted for client encodings where `\` is not used for multibyte characters. ||
 || defaultWithOids | **boolean**
 
 WITH OIDS is no longer supported; this can only be false. ||
@@ -48097,7 +48757,7 @@ The minimum value is 0. ||
 
 Sets the maximum number of simultaneously running autovacuum worker processes.
 
-Acceptable values are 1 to 32, inclusive. ||
+Acceptable values are 1 to 128, inclusive. ||
 || autovacuumVacuumCostDelay | **string** (int64)
 
 Vacuum cost delay in milliseconds, for autovacuum. ||
@@ -48305,6 +48965,7 @@ Sets the log level for pg_hint_plan debug messages.
 - `LOG_LEVEL_DEBUG3`: Provides more detailed diagnostic information than DEBUG2.
 - `LOG_LEVEL_DEBUG2`: Provides more detailed diagnostic information than DEBUG1.
 - `LOG_LEVEL_DEBUG1`: Provides diagnostic information for developers.
+- `LOG_LEVEL_INFO`: Reports information implicitly requested by the user.
 - `LOG_LEVEL_LOG`: Reports information of interest to database administrators.
 - `LOG_LEVEL_NOTICE`: Reports information that may be helpful to users.
 - `LOG_LEVEL_WARNING`: Reports a warning about a likely problem.
@@ -48371,10 +49032,14 @@ Enables the planner's use of memoization. ||
 Logs standby recovery conflict waits. ||
 || vacuumFailsafeAge | **string** (int64)
 
-Age at which VACUUM should trigger failsafe to avoid a wraparound outage. ||
+Age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || vacuumMultixactFailsafeAge | **string** (int64)
 
-Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage. ||
+Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || pgQualstatsEnabled | **boolean**
 
 Controls whether pg_qualstats collects execution statistics for query predicates,
@@ -48459,9 +49124,10 @@ Zero prints all actions. -1 turns autovacuum logging off. In milliseconds. The d
 A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are
 `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_MD5 ``.
 
-- `PASSWORD_ENCRYPTION_MD5`: The method md5 uses a custom less secure challenge-response mechanism. It prevents password sniffing and avoids storing passwords on the server in plain text but provides no protection if an attacker manages to steal the password hash from the server. Also, the MD5 hash algorithm is nowadays no longer considered secure against determined attacks.
-- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: The method scram-sha-256 performs SCRAM-SHA-256 authentication, as described in RFC 7677. It is a challenge-response scheme that prevents password sniffing on untrusted connections and supports storing passwords on the server in a cryptographically hashed form that is thought to be secure.
-This is the most secure of the currently provided methods, but it is not supported by older client libraries. ||
+- `PASSWORD_ENCRYPTION_MD5`: Stores password verifiers using the legacy MD5 format.
+Changing this setting does not alter existing password verifiers.
+- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: Stores password verifiers using SCRAM-SHA-256.
+Changing this setting does not alter existing password verifiers. ||
 || autoExplainLogFormat | **enum** (AutoExplainLogFormat)
 
 Selects the `` EXPLAIN `` output format to be used. The allowed values are `` AUTO_EXPLAIN_LOG_FORMAT_TEXT ``,
@@ -48597,15 +49263,19 @@ Sets the level of information written to the WAL.
 
 Sets the current transaction's synchronization level.
 
-- `SYNCHRONOUS_COMMIT_ON`: Success is reported to the client if the data is in WAL (Write-Ahead Log), and WAL is written to the storage of both the master and its synchronous standby server. Default value.
-- `SYNCHRONOUS_COMMIT_OFF`: Success is reported to the client even if the data is not in WAL.
-There is no synchronous write operation, data may be loss in case of storage subsystem failure.
+- `SYNCHRONOUS_COMMIT_ON`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage. Default value.
+- `SYNCHRONOUS_COMMIT_OFF`: Reports success without waiting for WAL to be flushed to durable storage.
+Recent acknowledged transactions may be lost if PostgreSQL or the operating system crashes.
 - `SYNCHRONOUS_COMMIT_LOCAL`: Success is reported to the client if the data is in WAL, and WAL is written to the storage of the master server.
 The transaction may be lost due to storage subsystem failure on the master server.
-- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Success is reported to the client if the data is in WAL, WAL is written to the storage of the master server, and the server's synchronous standby indicates that it has received WAL and written it out to its operating system.
-The transaction may be lost due to simultaneous storage subsystem failure on the master and operating system's failure on the synchronous standby.
-- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Success is reported to the client if the data is in WAL (Write-Ahead Log), WAL is written to the storage of the master server, and its synchronous standby indicates that it has received WAL and applied it.
-The transaction may be lost due to irrecoverably failure of both the master and its synchronous standby. ||
+- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to write WAL to their file systems.
+- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage and apply it. ||
 || checkpointTimeout | **string** (int64)
 
 Sets the maximum time between automatic WAL checkpoints. In milliseconds.
@@ -48636,8 +49306,8 @@ column-specific target set via ALTER TABLE SET STATISTICS. ||
 
 Enables the planner to use constraints to optimize queries.
 
-- `CONSTRAINT_EXCLUSION_ON`: Use constraints for all tables.
-- `CONSTRAINT_EXCLUSION_OFF`: Do not use constraints.
+- `CONSTRAINT_EXCLUSION_ON`: Enable planner's use of constraints for all tables.
+- `CONSTRAINT_EXCLUSION_OFF`: Disable planner's use of constraints for all tables
 - `CONSTRAINT_EXCLUSION_PARTITION`: Only use constraints for child tables and UNION ALL clauses. ||
 || cursorTupleFraction | **number** (double)
 
@@ -48669,6 +49339,7 @@ Sets the message levels that are sent to the client.
 - `LOG_LEVEL_DEBUG3`: Provides more detailed diagnostic information than DEBUG2.
 - `LOG_LEVEL_DEBUG2`: Provides more detailed diagnostic information than DEBUG1.
 - `LOG_LEVEL_DEBUG1`: Provides diagnostic information for developers.
+- `LOG_LEVEL_INFO`: Reports information implicitly requested by the user.
 - `LOG_LEVEL_LOG`: Reports information of interest to database administrators.
 - `LOG_LEVEL_NOTICE`: Reports information that may be helpful to users.
 - `LOG_LEVEL_WARNING`: Reports a warning about a likely problem.
@@ -48684,6 +49355,7 @@ Sets the message levels that are logged.
 - `LOG_LEVEL_DEBUG3`: Provides more detailed diagnostic information than DEBUG2.
 - `LOG_LEVEL_DEBUG2`: Provides more detailed diagnostic information than DEBUG1.
 - `LOG_LEVEL_DEBUG1`: Provides diagnostic information for developers.
+- `LOG_LEVEL_INFO`: Reports information implicitly requested by the user.
 - `LOG_LEVEL_LOG`: Reports information of interest to database administrators.
 - `LOG_LEVEL_NOTICE`: Reports information that may be helpful to users.
 - `LOG_LEVEL_WARNING`: Reports a warning about a likely problem.
@@ -48699,6 +49371,7 @@ Causes all statements generating error at or above this level to be logged.
 - `LOG_LEVEL_DEBUG3`: Provides more detailed diagnostic information than DEBUG2.
 - `LOG_LEVEL_DEBUG2`: Provides more detailed diagnostic information than DEBUG1.
 - `LOG_LEVEL_DEBUG1`: Provides diagnostic information for developers.
+- `LOG_LEVEL_INFO`: Reports information implicitly requested by the user.
 - `LOG_LEVEL_LOG`: Reports information of interest to database administrators.
 - `LOG_LEVEL_NOTICE`: Reports information that may be helpful to users.
 - `LOG_LEVEL_WARNING`: Reports a warning about a likely problem.
@@ -48735,7 +49408,8 @@ Logs long lock waits. ||
 
 Sets the type of statements logged.
 
-- `LOG_STATEMENT_NONE`: The filter is disabled, no SQL statements are logged.
+- `LOG_STATEMENT_NONE`: Disables statement logging through log_statement.
+Other logging settings may still log SQL statements.
 - `LOG_STATEMENT_DDL`: System logs DDL statements, e.g., CREATE, ALTER, DROP etc.
 - `LOG_STATEMENT_MOD`: System logs ddl-statements along with data modification commands, e.g., INSERT, UPDATE, etc.
 - `LOG_STATEMENT_ALL`: System logs all SQL statements. ||
@@ -48753,11 +49427,15 @@ Enable row security. ||
 Sets the transaction isolation level of each new transaction.
 
 - `TRANSACTION_ISOLATION_READ_UNCOMMITTED`: This level behaves like `TRANSACTION_ISOLATION_READ_COMMITTED` in PostgreSQL.
-- `TRANSACTION_ISOLATION_READ_COMMITTED`: On this level query sees only data committed before the query began. Default value.
-- `TRANSACTION_ISOLATION_REPEATABLE_READ`: On this level all subsequent queries in a transaction will see the same rows, that were read by the first `SELECT` or `INSERT` query in this transaction, unchanged (these rows are locked during the first query).
-- `TRANSACTION_ISOLATION_SERIALIZABLE`: This level provides the strictest transaction isolation.
-All queries in the current transaction see only the rows that were fixed prior to execution of the first `SELECT` or `INSERT` query in this transaction.
-If read and write operations in a concurrent set of serializable transactions overlap and this may cause an inconsistency that is not possible during the serial transaction execution, then one of the transaction will be rolled back, triggering a serialization failure. ||
+- `TRANSACTION_ISOLATION_READ_COMMITTED`: An ordinary SELECT sees changes committed by other transactions before the query began
+and changes made earlier in its own transaction.
+- `TRANSACTION_ISOLATION_REPEATABLE_READ`: Uses a snapshot taken at the start of the first non-transaction-control statement.
+Subsequent queries see the same snapshot and changes made earlier in their own transaction.
+Ordinary SELECT queries do not lock the rows they read.
+- `TRANSACTION_ISOLATION_SERIALIZABLE`: Uses a snapshot taken at the start of the first non-transaction-control statement
+and sees changes made earlier in its own transaction.
+Successful concurrent transactions have the same effect as if they ran one at a time.
+Applications must be prepared to retry transactions after serialization failures. ||
 || statementTimeout | **string** (int64)
 
 Sets the maximum allowed duration of any statement. In milliseconds. ||
@@ -48773,7 +49451,7 @@ Acceptable values are 0 to 2147483647, inclusive. ||
 
 Sets the output format for bytea.
 
-- `BYTEA_OUTPUT_HEX`: Each byte is represented by two hexadecimal characters, e.g., 'SELECT '\xDEADBEEF';'.
+- `BYTEA_OUTPUT_HEX`: Outputs each byte as two hexadecimal digits, prefixed with \x, for example \xdeadbeef.
 - `BYTEA_OUTPUT_ESCAPED`: Standard PostgreSQL format with ASCII characters only. ||
 || xmlbinary | **enum** (XmlBinary)
 
@@ -48812,9 +49490,9 @@ value means a null value; otherwise it is taken literally. ||
 Sets whether \"\\'\" is allowed in string literals.
 
 - `BACKSLASH_QUOTE`: Legacy invalid value. Do not use.
-- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as \'.
-- `BACKSLASH_QUOTE_OFF`: Quotation mark can only be represented using the standard SQL syntax ''.
-- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as \' is only permitted for client encodings where \ is not used for multibyte characters. ||
+- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as `\'`.
+- `BACKSLASH_QUOTE_OFF`: Rejects a single quote escaped with a backslash (`\'`).
+- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as `\'` is only permitted for client encodings where `\` is not used for multibyte characters. ||
 || defaultWithOids | **boolean**
 
 WITH OIDS is no longer supported; this can only be false. ||
@@ -48856,7 +49534,7 @@ The minimum value is 0. ||
 
 Sets the maximum number of simultaneously running autovacuum worker processes.
 
-Acceptable values are 1 to 32, inclusive. ||
+Acceptable values are 1 to 128, inclusive. ||
 || autovacuumVacuumCostDelay | **string** (int64)
 
 Vacuum cost delay in milliseconds, for autovacuum. ||
@@ -48997,7 +49675,7 @@ Lists shared libraries to preload into server.
 - `SHARED_PRELOAD_LIBRARIES_PG_QUALSTATS`: Required for the [pg_qualstats](https://github.com/powa-team/pg_qualstats) extension.
 - `SHARED_PRELOAD_LIBRARIES_PG_CRON`: Required for the [pg_cron](https://github.com/citusdata/pg_cron) extension.
 - `SHARED_PRELOAD_LIBRARIES_PGLOGICAL`: Required for the [pglogical](https://github.com/2ndQuadrant/pglogical) extension.
-- `SHARED_PRELOAD_LIBRARIES_PG_PREWARM`: Required for the [pg_prewarm](https://www.postgresql.org/docs/current/pgprewarm.html#PGPREWARM) extension.
+- `SHARED_PRELOAD_LIBRARIES_PG_PREWARM`: Shared library of extension [pg_prewarm](https://www.postgresql.org/docs/current/pgprewarm.html#PGPREWARM), which ensures loading of extension on server start
 - `SHARED_PRELOAD_LIBRARIES_PGAUDIT`: Required for the [pgaudit](https://www.pgaudit.org/) extension.
 - `SHARED_PRELOAD_LIBRARIES_ANON`: Required for the [postgresql_anonymizer](https://postgresql-anonymizer.readthedocs.io/en/stable/) extension.
 - `SHARED_PRELOAD_LIBRARIES_SPQRGUARD`: Required for the [spqrguard](https://github.com/pg-sharding/spqrguard) extension. ||
@@ -49062,6 +49740,7 @@ Sets the log level for pg_hint_plan debug messages.
 - `LOG_LEVEL_DEBUG3`: Provides more detailed diagnostic information than DEBUG2.
 - `LOG_LEVEL_DEBUG2`: Provides more detailed diagnostic information than DEBUG1.
 - `LOG_LEVEL_DEBUG1`: Provides diagnostic information for developers.
+- `LOG_LEVEL_INFO`: Reports information implicitly requested by the user.
 - `LOG_LEVEL_LOG`: Reports information of interest to database administrators.
 - `LOG_LEVEL_NOTICE`: Reports information that may be helpful to users.
 - `LOG_LEVEL_WARNING`: Reports a warning about a likely problem.
@@ -49128,10 +49807,14 @@ Enables the planner's use of memoization. ||
 Logs standby recovery conflict waits. ||
 || vacuumFailsafeAge | **string** (int64)
 
-Age at which VACUUM should trigger failsafe to avoid a wraparound outage. ||
+Age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || vacuumMultixactFailsafeAge | **string** (int64)
 
-Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage. ||
+Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || pgQualstatsEnabled | **boolean**
 
 Controls whether pg_qualstats collects execution statistics for query predicates,
@@ -49224,9 +49907,10 @@ Zero prints all actions. -1 turns autovacuum logging off. In milliseconds. The d
 A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are
 `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_MD5 ``.
 
-- `PASSWORD_ENCRYPTION_MD5`: The method md5 uses a custom less secure challenge-response mechanism. It prevents password sniffing and avoids storing passwords on the server in plain text but provides no protection if an attacker manages to steal the password hash from the server. Also, the MD5 hash algorithm is nowadays no longer considered secure against determined attacks.
-- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: The method scram-sha-256 performs SCRAM-SHA-256 authentication, as described in RFC 7677. It is a challenge-response scheme that prevents password sniffing on untrusted connections and supports storing passwords on the server in a cryptographically hashed form that is thought to be secure.
-This is the most secure of the currently provided methods, but it is not supported by older client libraries. ||
+- `PASSWORD_ENCRYPTION_MD5`: Stores password verifiers using the legacy MD5 format.
+Changing this setting does not alter existing password verifiers.
+- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: Stores password verifiers using SCRAM-SHA-256.
+Changing this setting does not alter existing password verifiers. ||
 || autoExplainLogFormat | **enum** (AutoExplainLogFormat)
 
 Selects the `` EXPLAIN `` output format to be used. The allowed values are `` AUTO_EXPLAIN_LOG_FORMAT_TEXT ``,
@@ -49366,15 +50050,19 @@ Sets the level of information written to the WAL.
 
 Sets the current transaction's synchronization level.
 
-- `SYNCHRONOUS_COMMIT_ON`: Success is reported to the client if the data is in WAL (Write-Ahead Log), and WAL is written to the storage of both the master and its synchronous standby server. Default value.
-- `SYNCHRONOUS_COMMIT_OFF`: Success is reported to the client even if the data is not in WAL.
-There is no synchronous write operation, data may be loss in case of storage subsystem failure.
+- `SYNCHRONOUS_COMMIT_ON`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage. Default value.
+- `SYNCHRONOUS_COMMIT_OFF`: Reports success without waiting for WAL to be flushed to durable storage.
+Recent acknowledged transactions may be lost if PostgreSQL or the operating system crashes.
 - `SYNCHRONOUS_COMMIT_LOCAL`: Success is reported to the client if the data is in WAL, and WAL is written to the storage of the master server.
 The transaction may be lost due to storage subsystem failure on the master server.
-- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Success is reported to the client if the data is in WAL, WAL is written to the storage of the master server, and the server's synchronous standby indicates that it has received WAL and written it out to its operating system.
-The transaction may be lost due to simultaneous storage subsystem failure on the master and operating system's failure on the synchronous standby.
-- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Success is reported to the client if the data is in WAL (Write-Ahead Log), WAL is written to the storage of the master server, and its synchronous standby indicates that it has received WAL and applied it.
-The transaction may be lost due to irrecoverably failure of both the master and its synchronous standby. ||
+- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to write WAL to their file systems.
+- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage and apply it. ||
 || checkpointTimeout | **string** (int64)
 
 Sets the maximum time between automatic WAL checkpoints. In milliseconds.
@@ -49438,6 +50126,7 @@ Sets the message levels that are sent to the client.
 - `LOG_LEVEL_DEBUG3`: Provides more detailed diagnostic information than DEBUG2.
 - `LOG_LEVEL_DEBUG2`: Provides more detailed diagnostic information than DEBUG1.
 - `LOG_LEVEL_DEBUG1`: Provides diagnostic information for developers.
+- `LOG_LEVEL_INFO`: Reports information implicitly requested by the user.
 - `LOG_LEVEL_LOG`: Reports information of interest to database administrators.
 - `LOG_LEVEL_NOTICE`: Reports information that may be helpful to users.
 - `LOG_LEVEL_WARNING`: Reports a warning about a likely problem.
@@ -49453,6 +50142,7 @@ Sets the message levels that are logged.
 - `LOG_LEVEL_DEBUG3`: Provides more detailed diagnostic information than DEBUG2.
 - `LOG_LEVEL_DEBUG2`: Provides more detailed diagnostic information than DEBUG1.
 - `LOG_LEVEL_DEBUG1`: Provides diagnostic information for developers.
+- `LOG_LEVEL_INFO`: Reports information implicitly requested by the user.
 - `LOG_LEVEL_LOG`: Reports information of interest to database administrators.
 - `LOG_LEVEL_NOTICE`: Reports information that may be helpful to users.
 - `LOG_LEVEL_WARNING`: Reports a warning about a likely problem.
@@ -49468,6 +50158,7 @@ Causes all statements generating error at or above this level to be logged.
 - `LOG_LEVEL_DEBUG3`: Provides more detailed diagnostic information than DEBUG2.
 - `LOG_LEVEL_DEBUG2`: Provides more detailed diagnostic information than DEBUG1.
 - `LOG_LEVEL_DEBUG1`: Provides diagnostic information for developers.
+- `LOG_LEVEL_INFO`: Reports information implicitly requested by the user.
 - `LOG_LEVEL_LOG`: Reports information of interest to database administrators.
 - `LOG_LEVEL_NOTICE`: Reports information that may be helpful to users.
 - `LOG_LEVEL_WARNING`: Reports a warning about a likely problem.
@@ -49504,7 +50195,8 @@ Logs long lock waits. ||
 
 Sets the type of statements logged.
 
-- `LOG_STATEMENT_NONE`: The filter is disabled, no SQL statements are logged.
+- `LOG_STATEMENT_NONE`: Disables statement logging through log_statement.
+Other logging settings may still log SQL statements.
 - `LOG_STATEMENT_DDL`: System logs DDL statements, e.g., CREATE, ALTER, DROP etc.
 - `LOG_STATEMENT_MOD`: System logs ddl-statements along with data modification commands, e.g., INSERT, UPDATE, etc.
 - `LOG_STATEMENT_ALL`: System logs all SQL statements. ||
@@ -49522,11 +50214,15 @@ Enable row security. ||
 Sets the transaction isolation level of each new transaction.
 
 - `TRANSACTION_ISOLATION_READ_UNCOMMITTED`: This level behaves like `TRANSACTION_ISOLATION_READ_COMMITTED` in PostgreSQL.
-- `TRANSACTION_ISOLATION_READ_COMMITTED`: On this level query sees only data committed before the query began.
-- `TRANSACTION_ISOLATION_REPEATABLE_READ`: On this level all subsequent queries in a transaction will see the same rows, that were read by the first `SELECT` or `INSERT` query in this transaction, unchanged (these rows are locked during the first query).
-- `TRANSACTION_ISOLATION_SERIALIZABLE`: This level provides the strictest transaction isolation.
-All queries in the current transaction see only the rows that were fixed prior to execution of the first `SELECT` or `INSERT` query in this transaction.
-If read and write operations in a concurrent set of serializable transactions overlap and this may cause an inconsistency that is not possible during the serial transaction execution, then one of the transaction will be rolled back, triggering a serialization failure. ||
+- `TRANSACTION_ISOLATION_READ_COMMITTED`: An ordinary SELECT sees changes committed by other transactions before the query began
+and changes made earlier in its own transaction.
+- `TRANSACTION_ISOLATION_REPEATABLE_READ`: Uses a snapshot taken at the start of the first non-transaction-control statement.
+Subsequent queries see the same snapshot and changes made earlier in their own transaction.
+Ordinary SELECT queries do not lock the rows they read.
+- `TRANSACTION_ISOLATION_SERIALIZABLE`: Uses a snapshot taken at the start of the first non-transaction-control statement
+and sees changes made earlier in its own transaction.
+Successful concurrent transactions have the same effect as if they ran one at a time.
+Applications must be prepared to retry transactions after serialization failures. ||
 || statementTimeout | **string** (int64)
 
 Sets the maximum allowed duration of any statement. In milliseconds. ||
@@ -49542,7 +50238,7 @@ Acceptable values are 0 to 2147483647, inclusive. ||
 
 Sets the output format for bytea.
 
-- `BYTEA_OUTPUT_HEX`: Each byte is represented by two hexadecimal characters, e.g., 'SELECT '\xDEADBEEF';'.
+- `BYTEA_OUTPUT_HEX`: Outputs each byte as two hexadecimal digits, prefixed with \x, for example \xdeadbeef.
 - `BYTEA_OUTPUT_ESCAPED`: Standard PostgreSQL format with ASCII characters only. ||
 || xmlbinary | **enum** (XmlBinary)
 
@@ -49581,9 +50277,9 @@ value means a null value; otherwise it is taken literally. ||
 Sets whether \"\\'\" is allowed in string literals.
 
 - `BACKSLASH_QUOTE`: Legacy invalid value. Do not use.
-- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as \'.
-- `BACKSLASH_QUOTE_OFF`: Quotation mark can only be represented using the standard SQL syntax ''.
-- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as \' is only permitted for client encodings where \ is not used for multibyte characters. ||
+- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as `\'`.
+- `BACKSLASH_QUOTE_OFF`: Rejects a single quote escaped with a backslash (`\'`).
+- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as `\'` is only permitted for client encodings where `\` is not used for multibyte characters. ||
 || defaultWithOids | **boolean**
 
 WITH OIDS is no longer supported; this can only be false. ||
@@ -49625,7 +50321,7 @@ The minimum value is 0. ||
 
 Sets the maximum number of simultaneously running autovacuum worker processes.
 
-Acceptable values are 1 to 32, inclusive. ||
+Acceptable values are 1 to 128, inclusive. ||
 || autovacuumVacuumCostDelay | **string** (int64)
 
 Vacuum cost delay in milliseconds, for autovacuum. ||
@@ -49834,6 +50530,7 @@ Sets the log level for pg_hint_plan debug messages.
 - `LOG_LEVEL_DEBUG3`: Provides more detailed diagnostic information than DEBUG2.
 - `LOG_LEVEL_DEBUG2`: Provides more detailed diagnostic information than DEBUG1.
 - `LOG_LEVEL_DEBUG1`: Provides diagnostic information for developers.
+- `LOG_LEVEL_INFO`: Reports information implicitly requested by the user.
 - `LOG_LEVEL_LOG`: Reports information of interest to database administrators.
 - `LOG_LEVEL_NOTICE`: Reports information that may be helpful to users.
 - `LOG_LEVEL_WARNING`: Reports a warning about a likely problem.
@@ -49900,10 +50597,14 @@ Enables the planner's use of memoization. ||
 Logs standby recovery conflict waits. ||
 || vacuumFailsafeAge | **string** (int64)
 
-Age at which VACUUM should trigger failsafe to avoid a wraparound outage. ||
+Age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || vacuumMultixactFailsafeAge | **string** (int64)
 
-Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage. ||
+Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || pgQualstatsEnabled | **boolean**
 
 Controls whether pg_qualstats collects execution statistics for query predicates,
@@ -49999,9 +50700,10 @@ Zero prints all actions. -1 turns autovacuum logging off. In milliseconds. The d
 A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are
 `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_MD5 ``.
 
-- `PASSWORD_ENCRYPTION_MD5`: The method md5 uses a custom less secure challenge-response mechanism. It prevents password sniffing and avoids storing passwords on the server in plain text but provides no protection if an attacker manages to steal the password hash from the server. Also, the MD5 hash algorithm is nowadays no longer considered secure against determined attacks.
-- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: The method scram-sha-256 performs SCRAM-SHA-256 authentication, as described in RFC 7677. It is a challenge-response scheme that prevents password sniffing on untrusted connections and supports storing passwords on the server in a cryptographically hashed form that is thought to be secure.
-This is the most secure of the currently provided methods, but it is not supported by older client libraries. ||
+- `PASSWORD_ENCRYPTION_MD5`: Stores password verifiers using the legacy MD5 format.
+Changing this setting does not alter existing password verifiers.
+- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: Stores password verifiers using SCRAM-SHA-256.
+Changing this setting does not alter existing password verifiers. ||
 || autoExplainLogFormat | **enum** (AutoExplainLogFormat)
 
 Selects the `` EXPLAIN `` output format to be used. The allowed values are `` AUTO_EXPLAIN_LOG_FORMAT_TEXT ``,
@@ -50141,15 +50843,19 @@ Sets the level of information written to the WAL.
 
 Sets the current transaction's synchronization level.
 
-- `SYNCHRONOUS_COMMIT_ON`: Success is reported to the client if the data is in WAL (Write-Ahead Log), and WAL is written to the storage of both the master and its synchronous standby server. Default value.
-- `SYNCHRONOUS_COMMIT_OFF`: Success is reported to the client even if the data is not in WAL.
-There is no synchronous write operation, data may be loss in case of storage subsystem failure.
+- `SYNCHRONOUS_COMMIT_ON`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage. Default value.
+- `SYNCHRONOUS_COMMIT_OFF`: Reports success without waiting for WAL to be flushed to durable storage.
+Recent acknowledged transactions may be lost if PostgreSQL or the operating system crashes.
 - `SYNCHRONOUS_COMMIT_LOCAL`: Success is reported to the client if the data is in WAL, and WAL is written to the storage of the master server.
 The transaction may be lost due to storage subsystem failure on the master server.
-- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Success is reported to the client if the data is in WAL, WAL is written to the storage of the master server, and the server's synchronous standby indicates that it has received WAL and written it out to its operating system.
-The transaction may be lost due to simultaneous storage subsystem failure on the master and operating system's failure on the synchronous standby.
-- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Success is reported to the client if the data is in WAL (Write-Ahead Log), WAL is written to the storage of the master server, and its synchronous standby indicates that it has received WAL and applied it.
-The transaction may be lost due to irrecoverably failure of both the master and its synchronous standby. ||
+- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to write WAL to their file systems.
+- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage and apply it. ||
 || checkpointTimeout | **string** (int64)
 
 Sets the maximum time between automatic WAL checkpoints. In milliseconds.
@@ -50282,7 +50988,8 @@ Logs long lock waits. ||
 
 Sets the type of statements logged.
 
-- `LOG_STATEMENT_NONE`: The filter is disabled, no SQL statements are logged.
+- `LOG_STATEMENT_NONE`: Disables statement logging through log_statement.
+Other logging settings may still log SQL statements.
 - `LOG_STATEMENT_DDL`: System logs DDL statements, e.g., CREATE, ALTER, DROP etc.
 - `LOG_STATEMENT_MOD`: System logs ddl-statements along with data modification commands, e.g., INSERT, UPDATE, etc.
 - `LOG_STATEMENT_ALL`: System logs all SQL statements. ||
@@ -50300,11 +51007,15 @@ Enable row security. ||
 Sets the transaction isolation level of each new transaction.
 
 - `TRANSACTION_ISOLATION_READ_UNCOMMITTED`: This level behaves like `TRANSACTION_ISOLATION_READ_COMMITTED` in PostgreSQL.
-- `TRANSACTION_ISOLATION_READ_COMMITTED`: On this level query sees only data committed before the query began.
-- `TRANSACTION_ISOLATION_REPEATABLE_READ`: On this level all subsequent queries in a transaction will see the same rows, that were read by the first `SELECT` or `INSERT` query in this transaction, unchanged (these rows are locked during the first query).
-- `TRANSACTION_ISOLATION_SERIALIZABLE`: This level provides the strictest transaction isolation.
-All queries in the current transaction see only the rows that were fixed prior to execution of the first `SELECT` or `INSERT` query in this transaction.
-If read and write operations in a concurrent set of serializable transactions overlap and this may cause an inconsistency that is not possible during the serial transaction execution, then one of the transaction will be rolled back, triggering a serialization failure. ||
+- `TRANSACTION_ISOLATION_READ_COMMITTED`: An ordinary SELECT sees changes committed by other transactions before the query began
+and changes made earlier in its own transaction.
+- `TRANSACTION_ISOLATION_REPEATABLE_READ`: Uses a snapshot taken at the start of the first non-transaction-control statement.
+Subsequent queries see the same snapshot and changes made earlier in their own transaction.
+Ordinary SELECT queries do not lock the rows they read.
+- `TRANSACTION_ISOLATION_SERIALIZABLE`: Uses a snapshot taken at the start of the first non-transaction-control statement
+and sees changes made earlier in its own transaction.
+Successful concurrent transactions have the same effect as if they ran one at a time.
+Applications must be prepared to retry transactions after serialization failures. ||
 || statementTimeout | **string** (int64)
 
 Sets the maximum allowed duration of any statement. In milliseconds. ||
@@ -50320,7 +51031,7 @@ Acceptable values are 0 to 2147483647, inclusive. ||
 
 Sets the output format for bytea.
 
-- `BYTEA_OUTPUT_HEX`: Each byte is represented by two hexadecimal characters, e.g., 'SELECT '\xDEADBEEF';'.
+- `BYTEA_OUTPUT_HEX`: Outputs each byte as two hexadecimal digits, prefixed with \x, for example \xdeadbeef.
 - `BYTEA_OUTPUT_ESCAPED`: Standard PostgreSQL format with ASCII characters only. ||
 || xmlbinary | **enum** (XmlBinary)
 
@@ -50359,9 +51070,9 @@ value means a null value; otherwise it is taken literally. ||
 Sets whether \"\\'\" is allowed in string literals.
 
 - `BACKSLASH_QUOTE`: Legacy invalid value. Do not use.
-- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as \'.
-- `BACKSLASH_QUOTE_OFF`: Quotation mark can only be represented using the standard SQL syntax ''.
-- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as \' is only permitted for client encodings where \ is not used for multibyte characters. ||
+- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as `\'`.
+- `BACKSLASH_QUOTE_OFF`: Rejects a single quote escaped with a backslash (`\'`).
+- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as `\'` is only permitted for client encodings where `\` is not used for multibyte characters. ||
 || defaultWithOids | **boolean**
 
 WITH OIDS is no longer supported; this can only be false. ||
@@ -50403,7 +51114,7 @@ The minimum value is 0. ||
 
 Sets the maximum number of simultaneously running autovacuum worker processes.
 
-Acceptable values are 1 to 32, inclusive. ||
+Acceptable values are 1 to 128, inclusive. ||
 || autovacuumVacuumCostDelay | **string** (int64)
 
 Vacuum cost delay in milliseconds, for autovacuum. ||
@@ -50677,10 +51388,14 @@ Enables the planner's use of memoization. ||
 Logs standby recovery conflict waits. ||
 || vacuumFailsafeAge | **string** (int64)
 
-Age at which VACUUM should trigger failsafe to avoid a wraparound outage. ||
+Age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || vacuumMultixactFailsafeAge | **string** (int64)
 
-Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage. ||
+Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || pgQualstatsEnabled | **boolean**
 
 Controls whether pg_qualstats collects execution statistics for query predicates,
@@ -50773,9 +51488,10 @@ Zero prints all actions. -1 turns autovacuum logging off. In milliseconds. The d
 A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are
 `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_MD5 ``.
 
-- `PASSWORD_ENCRYPTION_MD5`: The method md5 uses a custom less secure challenge-response mechanism. It prevents password sniffing and avoids storing passwords on the server in plain text but provides no protection if an attacker manages to steal the password hash from the server. Also, the MD5 hash algorithm is nowadays no longer considered secure against determined attacks.
-- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: The method scram-sha-256 performs SCRAM-SHA-256 authentication, as described in RFC 7677. It is a challenge-response scheme that prevents password sniffing on untrusted connections and supports storing passwords on the server in a cryptographically hashed form that is thought to be secure.
-This is the most secure of the currently provided methods, but it is not supported by older client libraries. ||
+- `PASSWORD_ENCRYPTION_MD5`: Stores password verifiers using the legacy MD5 format.
+Changing this setting does not alter existing password verifiers.
+- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: Stores password verifiers using SCRAM-SHA-256.
+Changing this setting does not alter existing password verifiers. ||
 || autoExplainLogFormat | **enum** (AutoExplainLogFormat)
 
 Selects the `` EXPLAIN `` output format to be used. The allowed values are `` AUTO_EXPLAIN_LOG_FORMAT_TEXT ``,
@@ -50915,15 +51631,19 @@ Sets the level of information written to the WAL.
 
 Sets the current transaction's synchronization level.
 
-- `SYNCHRONOUS_COMMIT_ON`: Success is reported to the client if the data is in WAL (Write-Ahead Log), and WAL is written to the storage of both the master and its synchronous standby server. Default value.
-- `SYNCHRONOUS_COMMIT_OFF`: Success is reported to the client even if the data is not in WAL.
-There is no synchronous write operation, data may be loss in case of storage subsystem failure.
+- `SYNCHRONOUS_COMMIT_ON`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage. Default value.
+- `SYNCHRONOUS_COMMIT_OFF`: Reports success without waiting for WAL to be flushed to durable storage.
+Recent acknowledged transactions may be lost if PostgreSQL or the operating system crashes.
 - `SYNCHRONOUS_COMMIT_LOCAL`: Success is reported to the client if the data is in WAL, and WAL is written to the storage of the master server.
 The transaction may be lost due to storage subsystem failure on the master server.
-- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Success is reported to the client if the data is in WAL, WAL is written to the storage of the master server, and the server's synchronous standby indicates that it has received WAL and written it out to its operating system.
-The transaction may be lost due to simultaneous storage subsystem failure on the master and operating system's failure on the synchronous standby.
-- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Success is reported to the client if the data is in WAL (Write-Ahead Log), WAL is written to the storage of the master server, and its synchronous standby indicates that it has received WAL and applied it.
-The transaction may be lost due to irrecoverably failure of both the master and its synchronous standby. ||
+- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to write WAL to their file systems.
+- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage and apply it. ||
 || checkpointTimeout | **string** (int64)
 
 Sets the maximum time between automatic WAL checkpoints. In milliseconds.
@@ -51056,7 +51776,8 @@ Logs long lock waits. ||
 
 Sets the type of statements logged.
 
-- `LOG_STATEMENT_NONE`: The filter is disabled, no SQL statements are logged.
+- `LOG_STATEMENT_NONE`: Disables statement logging through log_statement.
+Other logging settings may still log SQL statements.
 - `LOG_STATEMENT_DDL`: System logs DDL statements, e.g., CREATE, ALTER, DROP etc.
 - `LOG_STATEMENT_MOD`: System logs ddl-statements along with data modification commands, e.g., INSERT, UPDATE, etc.
 - `LOG_STATEMENT_ALL`: System logs all SQL statements. ||
@@ -51074,11 +51795,15 @@ Enable row security. ||
 Sets the transaction isolation level of each new transaction.
 
 - `TRANSACTION_ISOLATION_READ_UNCOMMITTED`: This level behaves like `TRANSACTION_ISOLATION_READ_COMMITTED` in PostgreSQL.
-- `TRANSACTION_ISOLATION_READ_COMMITTED`: On this level query sees only data committed before the query began.
-- `TRANSACTION_ISOLATION_REPEATABLE_READ`: On this level all subsequent queries in a transaction will see the same rows, that were read by the first `SELECT` or `INSERT` query in this transaction, unchanged (these rows are locked during the first query).
-- `TRANSACTION_ISOLATION_SERIALIZABLE`: This level provides the strictest transaction isolation.
-All queries in the current transaction see only the rows that were fixed prior to execution of the first `SELECT` or `INSERT` query in this transaction.
-If read and write operations in a concurrent set of serializable transactions overlap and this may cause an inconsistency that is not possible during the serial transaction execution, then one of the transaction will be rolled back, triggering a serialization failure. ||
+- `TRANSACTION_ISOLATION_READ_COMMITTED`: An ordinary SELECT sees changes committed by other transactions before the query began
+and changes made earlier in its own transaction.
+- `TRANSACTION_ISOLATION_REPEATABLE_READ`: Uses a snapshot taken at the start of the first non-transaction-control statement.
+Subsequent queries see the same snapshot and changes made earlier in their own transaction.
+Ordinary SELECT queries do not lock the rows they read.
+- `TRANSACTION_ISOLATION_SERIALIZABLE`: Uses a snapshot taken at the start of the first non-transaction-control statement
+and sees changes made earlier in its own transaction.
+Successful concurrent transactions have the same effect as if they ran one at a time.
+Applications must be prepared to retry transactions after serialization failures. ||
 || statementTimeout | **string** (int64)
 
 Sets the maximum allowed duration of any statement. In milliseconds. ||
@@ -51094,7 +51819,7 @@ Acceptable values are 0 to 2147483647, inclusive. ||
 
 Sets the output format for bytea.
 
-- `BYTEA_OUTPUT_HEX`: Each byte is represented by two hexadecimal characters, e.g., 'SELECT '\xDEADBEEF';'.
+- `BYTEA_OUTPUT_HEX`: Outputs each byte as two hexadecimal digits, prefixed with \x, for example \xdeadbeef.
 - `BYTEA_OUTPUT_ESCAPED`: Standard PostgreSQL format with ASCII characters only. ||
 || xmlbinary | **enum** (XmlBinary)
 
@@ -51133,9 +51858,9 @@ value means a null value; otherwise it is taken literally. ||
 Sets whether \"\\'\" is allowed in string literals.
 
 - `BACKSLASH_QUOTE`: Legacy invalid value. Do not use.
-- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as \'.
-- `BACKSLASH_QUOTE_OFF`: Quotation mark can only be represented using the standard SQL syntax ''.
-- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as \' is only permitted for client encodings where \ is not used for multibyte characters. ||
+- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as `\'`.
+- `BACKSLASH_QUOTE_OFF`: Rejects a single quote escaped with a backslash (`\'`).
+- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as `\'` is only permitted for client encodings where `\` is not used for multibyte characters. ||
 || defaultWithOids | **boolean**
 
 WITH OIDS is no longer supported; this can only be false. ||
@@ -51177,7 +51902,7 @@ The minimum value is 0. ||
 
 Sets the maximum number of simultaneously running autovacuum worker processes.
 
-Acceptable values are 1 to 32, inclusive. ||
+Acceptable values are 1 to 128, inclusive. ||
 || autovacuumVacuumCostDelay | **string** (int64)
 
 Vacuum cost delay in milliseconds, for autovacuum. ||
@@ -51454,10 +52179,14 @@ Enables the planner's use of memoization. ||
 Logs standby recovery conflict waits. ||
 || vacuumFailsafeAge | **string** (int64)
 
-Age at which VACUUM should trigger failsafe to avoid a wraparound outage. ||
+Age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || vacuumMultixactFailsafeAge | **string** (int64)
 
-Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage. ||
+Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || pgQualstatsEnabled | **boolean**
 
 Controls whether pg_qualstats collects execution statistics for query predicates,
@@ -51553,9 +52282,10 @@ Zero prints all actions. -1 turns autovacuum logging off. In milliseconds. The d
 A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are
 `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_MD5 ``.
 
-- `PASSWORD_ENCRYPTION_MD5`: The method md5 uses a custom less secure challenge-response mechanism. It prevents password sniffing and avoids storing passwords on the server in plain text but provides no protection if an attacker manages to steal the password hash from the server. Also, the MD5 hash algorithm is nowadays no longer considered secure against determined attacks.
-- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: The method scram-sha-256 performs SCRAM-SHA-256 authentication, as described in RFC 7677. It is a challenge-response scheme that prevents password sniffing on untrusted connections and supports storing passwords on the server in a cryptographically hashed form that is thought to be secure.
-This is the most secure of the currently provided methods, but it is not supported by older client libraries. ||
+- `PASSWORD_ENCRYPTION_MD5`: Stores password verifiers using the legacy MD5 format.
+Changing this setting does not alter existing password verifiers.
+- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: Stores password verifiers using SCRAM-SHA-256.
+Changing this setting does not alter existing password verifiers. ||
 || autoExplainLogFormat | **enum** (AutoExplainLogFormat)
 
 Selects the `` EXPLAIN `` output format to be used. The allowed values are `` AUTO_EXPLAIN_LOG_FORMAT_TEXT ``,
@@ -51691,15 +52421,19 @@ Sets the level of information written to the WAL.
 
 Sets the current transaction's synchronization level.
 
-- `SYNCHRONOUS_COMMIT_ON`: Success is reported to the client if the data is in WAL (Write-Ahead Log), and WAL is written to the storage of both the master and its synchronous standby server. Default value.
-- `SYNCHRONOUS_COMMIT_OFF`: Success is reported to the client even if the data is not in WAL.
-There is no synchronous write operation, data may be loss in case of storage subsystem failure.
+- `SYNCHRONOUS_COMMIT_ON`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage. Default value.
+- `SYNCHRONOUS_COMMIT_OFF`: Reports success without waiting for WAL to be flushed to durable storage.
+Recent acknowledged transactions may be lost if PostgreSQL or the operating system crashes.
 - `SYNCHRONOUS_COMMIT_LOCAL`: Success is reported to the client if the data is in WAL, and WAL is written to the storage of the master server.
 The transaction may be lost due to storage subsystem failure on the master server.
-- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Success is reported to the client if the data is in WAL, WAL is written to the storage of the master server, and the server's synchronous standby indicates that it has received WAL and written it out to its operating system.
-The transaction may be lost due to simultaneous storage subsystem failure on the master and operating system's failure on the synchronous standby.
-- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Success is reported to the client if the data is in WAL (Write-Ahead Log), WAL is written to the storage of the master server, and its synchronous standby indicates that it has received WAL and applied it.
-The transaction may be lost due to irrecoverably failure of both the master and its synchronous standby. ||
+- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to write WAL to their file systems.
+- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage and apply it. ||
 || checkpointTimeout | **string** (int64)
 
 Sets the maximum time between automatic WAL checkpoints. In milliseconds.
@@ -51832,7 +52566,8 @@ Logs long lock waits. ||
 
 Sets the type of statements logged.
 
-- `LOG_STATEMENT_NONE`: The filter is disabled, no SQL statements are logged.
+- `LOG_STATEMENT_NONE`: Disables statement logging through log_statement.
+Other logging settings may still log SQL statements.
 - `LOG_STATEMENT_DDL`: System logs DDL statements, e.g., CREATE, ALTER, DROP etc.
 - `LOG_STATEMENT_MOD`: System logs ddl-statements along with data modification commands, e.g., INSERT, UPDATE, etc.
 - `LOG_STATEMENT_ALL`: System logs all SQL statements. ||
@@ -51850,11 +52585,15 @@ Enable row security. ||
 Sets the transaction isolation level of each new transaction.
 
 - `TRANSACTION_ISOLATION_READ_UNCOMMITTED`: This level behaves like `TRANSACTION_ISOLATION_READ_COMMITTED` in PostgreSQL.
-- `TRANSACTION_ISOLATION_READ_COMMITTED`: On this level query sees only data committed before the query began.
-- `TRANSACTION_ISOLATION_REPEATABLE_READ`: On this level all subsequent queries in a transaction will see the same rows, that were read by the first `SELECT` or `INSERT` query in this transaction, unchanged (these rows are locked during the first query).
-- `TRANSACTION_ISOLATION_SERIALIZABLE`: This level provides the strictest transaction isolation.
-All queries in the current transaction see only the rows that were fixed prior to execution of the first `SELECT` or `INSERT` query in this transaction.
-If read and write operations in a concurrent set of serializable transactions overlap and this may cause an inconsistency that is not possible during the serial transaction execution, then one of the transaction will be rolled back, triggering a serialization failure. ||
+- `TRANSACTION_ISOLATION_READ_COMMITTED`: An ordinary SELECT sees changes committed by other transactions before the query began
+and changes made earlier in its own transaction.
+- `TRANSACTION_ISOLATION_REPEATABLE_READ`: Uses a snapshot taken at the start of the first non-transaction-control statement.
+Subsequent queries see the same snapshot and changes made earlier in their own transaction.
+Ordinary SELECT queries do not lock the rows they read.
+- `TRANSACTION_ISOLATION_SERIALIZABLE`: Uses a snapshot taken at the start of the first non-transaction-control statement
+and sees changes made earlier in its own transaction.
+Successful concurrent transactions have the same effect as if they ran one at a time.
+Applications must be prepared to retry transactions after serialization failures. ||
 || statementTimeout | **string** (int64)
 
 Sets the maximum allowed duration of any statement. In milliseconds. ||
@@ -51872,7 +52611,7 @@ Acceptable values are 0 to 2147483647, inclusive. ||
 
 Sets the output format for bytea.
 
-- `BYTEA_OUTPUT_HEX`: Each byte is represented by two hexadecimal characters, e.g., 'SELECT '\xDEADBEEF';'.
+- `BYTEA_OUTPUT_HEX`: Outputs each byte as two hexadecimal digits, prefixed with \x, for example \xdeadbeef.
 - `BYTEA_OUTPUT_ESCAPED`: Standard PostgreSQL format with ASCII characters only. ||
 || xmlbinary | **enum** (XmlBinary)
 
@@ -51911,9 +52650,9 @@ value means a null value; otherwise it is taken literally. ||
 Sets whether \"\\'\" is allowed in string literals.
 
 - `BACKSLASH_QUOTE`: Legacy invalid value. Do not use.
-- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as \'.
-- `BACKSLASH_QUOTE_OFF`: Quotation mark can only be represented using the standard SQL syntax ''.
-- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as \' is only permitted for client encodings where \ is not used for multibyte characters. ||
+- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as `\'`.
+- `BACKSLASH_QUOTE_OFF`: Rejects a single quote escaped with a backslash (`\'`).
+- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as `\'` is only permitted for client encodings where `\` is not used for multibyte characters. ||
 || defaultWithOids | **boolean**
 
 WITH OIDS is no longer supported; this can only be false. ||
@@ -51955,7 +52694,7 @@ The minimum value is 0. ||
 
 Sets the maximum number of simultaneously running autovacuum worker processes.
 
-Acceptable values are 1 to 32, inclusive. ||
+Acceptable values are 1 to 128, inclusive. ||
 || autovacuumVacuumCostDelay | **string** (int64)
 
 Vacuum cost delay in milliseconds, for autovacuum. ||
@@ -52229,10 +52968,14 @@ Enables the planner's use of memoization. ||
 Logs standby recovery conflict waits. ||
 || vacuumFailsafeAge | **string** (int64)
 
-Age at which VACUUM should trigger failsafe to avoid a wraparound outage. ||
+Age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || vacuumMultixactFailsafeAge | **string** (int64)
 
-Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage. ||
+Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || pgQualstatsEnabled | **boolean**
 
 Controls whether pg_qualstats collects execution statistics for query predicates,
@@ -52323,9 +53066,10 @@ Zero prints all actions. -1 turns autovacuum logging off. In milliseconds. The d
 A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are
 `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``.
 
-- `PASSWORD_ENCRYPTION_MD5`: The method md5 uses a custom less secure challenge-response mechanism. It prevents password sniffing and avoids storing passwords on the server in plain text but provides no protection if an attacker manages to steal the password hash from the server. Also, the MD5 hash algorithm is nowadays no longer considered secure against determined attacks.
-- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: The method scram-sha-256 performs SCRAM-SHA-256 authentication, as described in RFC 7677. It is a challenge-response scheme that prevents password sniffing on untrusted connections and supports storing passwords on the server in a cryptographically hashed form that is thought to be secure.
-This is the most secure of the currently provided methods, but it is not supported by older client libraries. ||
+- `PASSWORD_ENCRYPTION_MD5`: Stores password verifiers using the legacy MD5 format.
+Changing this setting does not alter existing password verifiers.
+- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: Stores password verifiers using SCRAM-SHA-256.
+Changing this setting does not alter existing password verifiers. ||
 || autoExplainLogFormat | **enum** (AutoExplainLogFormat)
 
 Selects the `` EXPLAIN `` output format to be used. The allowed values are `` AUTO_EXPLAIN_LOG_FORMAT_TEXT ``,
@@ -52391,10 +53135,10 @@ Effective settings for a PostgreSQL 17 1C cluster (a combination of settings def
 in `userConfig` and `defaultConfig`). ||
 || userConfig | **[PostgresqlConfig17_1C](#yandex.cloud.mdb.postgresql.v1.config.PostgresqlConfig17_1C2)**
 
-User-defined settings for a PostgreSQL 17 cluster. ||
+User-defined settings for a PostgreSQL 17 1C cluster. ||
 || defaultConfig | **[PostgresqlConfig17_1C](#yandex.cloud.mdb.postgresql.v1.config.PostgresqlConfig17_1C2)**
 
-Default configuration for a PostgreSQL 17 cluster. ||
+Default configuration for a PostgreSQL 17 1C cluster. ||
 |#
 
 ## PostgresqlConfig17_1C {#yandex.cloud.mdb.postgresql.v1.config.PostgresqlConfig17_1C2}
@@ -52479,15 +53223,19 @@ Sets the level of information written to the WAL.
 
 Sets the current transaction's synchronization level.
 
-- `SYNCHRONOUS_COMMIT_ON`: Success is reported to the client if the data is in WAL (Write-Ahead Log), and WAL is written to the storage of both the master and its synchronous standby server. Default value.
-- `SYNCHRONOUS_COMMIT_OFF`: Success is reported to the client even if the data is not in WAL.
-There is no synchronous write operation, data may be loss in case of storage subsystem failure.
+- `SYNCHRONOUS_COMMIT_ON`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage. Default value.
+- `SYNCHRONOUS_COMMIT_OFF`: Reports success without waiting for WAL to be flushed to durable storage.
+Recent acknowledged transactions may be lost if PostgreSQL or the operating system crashes.
 - `SYNCHRONOUS_COMMIT_LOCAL`: Success is reported to the client if the data is in WAL, and WAL is written to the storage of the master server.
 The transaction may be lost due to storage subsystem failure on the master server.
-- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Success is reported to the client if the data is in WAL, WAL is written to the storage of the master server, and the server's synchronous standby indicates that it has received WAL and written it out to its operating system.
-The transaction may be lost due to simultaneous storage subsystem failure on the master and operating system's failure on the synchronous standby.
-- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Success is reported to the client if the data is in WAL (Write-Ahead Log), WAL is written to the storage of the master server, and its synchronous standby indicates that it has received WAL and applied it.
-The transaction may be lost due to irrecoverably failure of both the master and its synchronous standby. ||
+- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to write WAL to their file systems.
+- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage and apply it. ||
 || checkpointTimeout | **string** (int64)
 
 Sets the maximum time between automatic WAL checkpoints. In milliseconds.
@@ -52620,7 +53368,8 @@ Logs long lock waits. ||
 
 Sets the type of statements logged.
 
-- `LOG_STATEMENT_NONE`: The filter is disabled, no SQL statements are logged.
+- `LOG_STATEMENT_NONE`: Disables statement logging through log_statement.
+Other logging settings may still log SQL statements.
 - `LOG_STATEMENT_DDL`: System logs DDL statements, e.g., CREATE, ALTER, DROP etc.
 - `LOG_STATEMENT_MOD`: System logs ddl-statements along with data modification commands, e.g., INSERT, UPDATE, etc.
 - `LOG_STATEMENT_ALL`: System logs all SQL statements. ||
@@ -52638,11 +53387,15 @@ Enable row security. ||
 Sets the transaction isolation level of each new transaction.
 
 - `TRANSACTION_ISOLATION_READ_UNCOMMITTED`: This level behaves like `TRANSACTION_ISOLATION_READ_COMMITTED` in PostgreSQL.
-- `TRANSACTION_ISOLATION_READ_COMMITTED`: On this level query sees only data committed before the query began.
-- `TRANSACTION_ISOLATION_REPEATABLE_READ`: On this level all subsequent queries in a transaction will see the same rows, that were read by the first `SELECT` or `INSERT` query in this transaction, unchanged (these rows are locked during the first query).
-- `TRANSACTION_ISOLATION_SERIALIZABLE`: This level provides the strictest transaction isolation.
-All queries in the current transaction see only the rows that were fixed prior to execution of the first `SELECT` or `INSERT` query in this transaction.
-If read and write operations in a concurrent set of serializable transactions overlap and this may cause an inconsistency that is not possible during the serial transaction execution, then one of the transaction will be rolled back, triggering a serialization failure. ||
+- `TRANSACTION_ISOLATION_READ_COMMITTED`: An ordinary SELECT sees changes committed by other transactions before the query began
+and changes made earlier in its own transaction.
+- `TRANSACTION_ISOLATION_REPEATABLE_READ`: Uses a snapshot taken at the start of the first non-transaction-control statement.
+Subsequent queries see the same snapshot and changes made earlier in their own transaction.
+Ordinary SELECT queries do not lock the rows they read.
+- `TRANSACTION_ISOLATION_SERIALIZABLE`: Uses a snapshot taken at the start of the first non-transaction-control statement
+and sees changes made earlier in its own transaction.
+Successful concurrent transactions have the same effect as if they ran one at a time.
+Applications must be prepared to retry transactions after serialization failures. ||
 || statementTimeout | **string** (int64)
 
 Sets the maximum allowed duration of any statement. In milliseconds. ||
@@ -52660,7 +53413,7 @@ Acceptable values are 0 to 2147483647, inclusive. ||
 
 Sets the output format for bytea.
 
-- `BYTEA_OUTPUT_HEX`: Each byte is represented by two hexadecimal characters, e.g., 'SELECT '\xDEADBEEF';'.
+- `BYTEA_OUTPUT_HEX`: Outputs each byte as two hexadecimal digits, prefixed with \x, for example \xdeadbeef.
 - `BYTEA_OUTPUT_ESCAPED`: Standard PostgreSQL format with ASCII characters only. ||
 || xmlbinary | **enum** (XmlBinary)
 
@@ -52699,9 +53452,9 @@ value means a null value; otherwise it is taken literally. ||
 Sets whether \"\\'\" is allowed in string literals.
 
 - `BACKSLASH_QUOTE`: Legacy invalid value. Do not use.
-- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as \'.
-- `BACKSLASH_QUOTE_OFF`: Quotation mark can only be represented using the standard SQL syntax ''.
-- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as \' is only permitted for client encodings where \ is not used for multibyte characters. ||
+- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as `\'`.
+- `BACKSLASH_QUOTE_OFF`: Rejects a single quote escaped with a backslash (`\'`).
+- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as `\'` is only permitted for client encodings where `\` is not used for multibyte characters. ||
 || defaultWithOids | **boolean**
 
 WITH OIDS is no longer supported; this can only be false. ||
@@ -52743,7 +53496,7 @@ The minimum value is 0. ||
 
 Sets the maximum number of simultaneously running autovacuum worker processes.
 
-Acceptable values are 1 to 32, inclusive. ||
+Acceptable values are 1 to 128, inclusive. ||
 || autovacuumVacuumCostDelay | **string** (int64)
 
 Vacuum cost delay in milliseconds, for autovacuum. ||
@@ -53020,10 +53773,14 @@ Enables the planner's use of memoization. ||
 Logs standby recovery conflict waits. ||
 || vacuumFailsafeAge | **string** (int64)
 
-Age at which VACUUM should trigger failsafe to avoid a wraparound outage. ||
+Age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || vacuumMultixactFailsafeAge | **string** (int64)
 
-Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage. ||
+Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || pgQualstatsEnabled | **boolean**
 
 Controls whether pg_qualstats collects execution statistics for query predicates,
@@ -53117,9 +53874,10 @@ Zero prints all actions. -1 turns autovacuum logging off. In milliseconds. The d
 A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are
 `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``.
 
-- `PASSWORD_ENCRYPTION_MD5`: The method md5 uses a custom less secure challenge-response mechanism. It prevents password sniffing and avoids storing passwords on the server in plain text but provides no protection if an attacker manages to steal the password hash from the server. Also, the MD5 hash algorithm is nowadays no longer considered secure against determined attacks.
-- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: The method scram-sha-256 performs SCRAM-SHA-256 authentication, as described in RFC 7677. It is a challenge-response scheme that prevents password sniffing on untrusted connections and supports storing passwords on the server in a cryptographically hashed form that is thought to be secure.
-This is the most secure of the currently provided methods, but it is not supported by older client libraries. ||
+- `PASSWORD_ENCRYPTION_MD5`: Stores password verifiers using the legacy MD5 format.
+Changing this setting does not alter existing password verifiers.
+- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: Stores password verifiers using SCRAM-SHA-256.
+Changing this setting does not alter existing password verifiers. ||
 || autoExplainLogFormat | **enum** (AutoExplainLogFormat)
 
 Selects the `` EXPLAIN `` output format to be used. The allowed values are `` AUTO_EXPLAIN_LOG_FORMAT_TEXT ``,
@@ -53273,15 +54031,19 @@ Sets the level of information written to the WAL.
 
 Sets the current transaction's synchronization level.
 
-- `SYNCHRONOUS_COMMIT_ON`: Success is reported to the client if the data is in WAL (Write-Ahead Log), and WAL is written to the storage of both the master and its synchronous standby server. Default value.
-- `SYNCHRONOUS_COMMIT_OFF`: Success is reported to the client even if the data is not in WAL.
-There is no synchronous write operation, data may be loss in case of storage subsystem failure.
+- `SYNCHRONOUS_COMMIT_ON`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage. Default value.
+- `SYNCHRONOUS_COMMIT_OFF`: Reports success without waiting for WAL to be flushed to durable storage.
+Recent acknowledged transactions may be lost if PostgreSQL or the operating system crashes.
 - `SYNCHRONOUS_COMMIT_LOCAL`: Success is reported to the client if the data is in WAL, and WAL is written to the storage of the master server.
 The transaction may be lost due to storage subsystem failure on the master server.
-- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Success is reported to the client if the data is in WAL, WAL is written to the storage of the master server, and the server's synchronous standby indicates that it has received WAL and written it out to its operating system.
-The transaction may be lost due to simultaneous storage subsystem failure on the master and operating system's failure on the synchronous standby.
-- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Success is reported to the client if the data is in WAL (Write-Ahead Log), WAL is written to the storage of the master server, and its synchronous standby indicates that it has received WAL and applied it.
-The transaction may be lost due to irrecoverably failure of both the master and its synchronous standby. ||
+- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to write WAL to their file systems.
+- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage and apply it. ||
 || checkpointTimeout | **string** (int64)
 
 Sets the maximum time between automatic WAL checkpoints. In milliseconds.
@@ -53414,7 +54176,8 @@ Logs long lock waits. ||
 
 Sets the type of statements logged.
 
-- `LOG_STATEMENT_NONE`: The filter is disabled, no SQL statements are logged.
+- `LOG_STATEMENT_NONE`: Disables statement logging through log_statement.
+Other logging settings may still log SQL statements.
 - `LOG_STATEMENT_DDL`: System logs DDL statements, e.g., CREATE, ALTER, DROP etc.
 - `LOG_STATEMENT_MOD`: System logs ddl-statements along with data modification commands, e.g., INSERT, UPDATE, etc.
 - `LOG_STATEMENT_ALL`: System logs all SQL statements. ||
@@ -53432,11 +54195,15 @@ Enable row security. ||
 Sets the transaction isolation level of each new transaction.
 
 - `TRANSACTION_ISOLATION_READ_UNCOMMITTED`: This level behaves like `TRANSACTION_ISOLATION_READ_COMMITTED` in PostgreSQL.
-- `TRANSACTION_ISOLATION_READ_COMMITTED`: On this level query sees only data committed before the query began.
-- `TRANSACTION_ISOLATION_REPEATABLE_READ`: On this level all subsequent queries in a transaction will see the same rows, that were read by the first `SELECT` or `INSERT` query in this transaction, unchanged (these rows are locked during the first query).
-- `TRANSACTION_ISOLATION_SERIALIZABLE`: This level provides the strictest transaction isolation.
-All queries in the current transaction see only the rows that were fixed prior to execution of the first `SELECT` or `INSERT` query in this transaction.
-If read and write operations in a concurrent set of serializable transactions overlap and this may cause an inconsistency that is not possible during the serial transaction execution, then one of the transaction will be rolled back, triggering a serialization failure. ||
+- `TRANSACTION_ISOLATION_READ_COMMITTED`: An ordinary SELECT sees changes committed by other transactions before the query began
+and changes made earlier in its own transaction.
+- `TRANSACTION_ISOLATION_REPEATABLE_READ`: Uses a snapshot taken at the start of the first non-transaction-control statement.
+Subsequent queries see the same snapshot and changes made earlier in their own transaction.
+Ordinary SELECT queries do not lock the rows they read.
+- `TRANSACTION_ISOLATION_SERIALIZABLE`: Uses a snapshot taken at the start of the first non-transaction-control statement
+and sees changes made earlier in its own transaction.
+Successful concurrent transactions have the same effect as if they ran one at a time.
+Applications must be prepared to retry transactions after serialization failures. ||
 || statementTimeout | **string** (int64)
 
 Sets the maximum allowed duration of any statement. In milliseconds. ||
@@ -53454,7 +54221,7 @@ Acceptable values are 0 to 2147483647, inclusive. ||
 
 Sets the output format for bytea.
 
-- `BYTEA_OUTPUT_HEX`: Each byte is represented by two hexadecimal characters, e.g., 'SELECT '\xDEADBEEF';'.
+- `BYTEA_OUTPUT_HEX`: Outputs each byte as two hexadecimal digits, prefixed with \x, for example \xdeadbeef.
 - `BYTEA_OUTPUT_ESCAPED`: Standard PostgreSQL format with ASCII characters only. ||
 || xmlbinary | **enum** (XmlBinary)
 
@@ -53493,9 +54260,9 @@ value means a null value; otherwise it is taken literally. ||
 Sets whether \"\\'\" is allowed in string literals.
 
 - `BACKSLASH_QUOTE`: Legacy invalid value. Do not use.
-- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as \'.
-- `BACKSLASH_QUOTE_OFF`: Quotation mark can only be represented using the standard SQL syntax ''.
-- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as \' is only permitted for client encodings where \ is not used for multibyte characters. ||
+- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as `\'`.
+- `BACKSLASH_QUOTE_OFF`: Rejects a single quote escaped with a backslash (`\'`).
+- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as `\'` is only permitted for client encodings where `\` is not used for multibyte characters. ||
 || defaultWithOids | **boolean**
 
 WITH OIDS is no longer supported; this can only be false. ||
@@ -53537,7 +54304,7 @@ The minimum value is 0. ||
 
 Sets the maximum number of simultaneously running autovacuum worker processes.
 
-Acceptable values are 1 to 32, inclusive. ||
+Acceptable values are 1 to 128, inclusive. ||
 || autovacuumVacuumCostDelay | **string** (int64)
 
 Vacuum cost delay in milliseconds, for autovacuum. ||
@@ -53811,10 +54578,14 @@ Enables the planner's use of memoization. ||
 Logs standby recovery conflict waits. ||
 || vacuumFailsafeAge | **string** (int64)
 
-Age at which VACUUM should trigger failsafe to avoid a wraparound outage. ||
+Age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || vacuumMultixactFailsafeAge | **string** (int64)
 
-Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage. ||
+Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || pgQualstatsEnabled | **boolean**
 
 Controls whether pg_qualstats collects execution statistics for query predicates,
@@ -53905,9 +54676,10 @@ Zero prints all actions. -1 turns autovacuum logging off. In milliseconds. The d
 A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are
 `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``.
 
-- `PASSWORD_ENCRYPTION_MD5`: The method md5 uses a custom less secure challenge-response mechanism. It prevents password sniffing and avoids storing passwords on the server in plain text but provides no protection if an attacker manages to steal the password hash from the server. Also, the MD5 hash algorithm is nowadays no longer considered secure against determined attacks.
-- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: The method scram-sha-256 performs SCRAM-SHA-256 authentication, as described in RFC 7677. It is a challenge-response scheme that prevents password sniffing on untrusted connections and supports storing passwords on the server in a cryptographically hashed form that is thought to be secure.
-This is the most secure of the currently provided methods, but it is not supported by older client libraries. ||
+- `PASSWORD_ENCRYPTION_MD5`: Stores password verifiers using the legacy MD5 format.
+Changing this setting does not alter existing password verifiers.
+- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: Stores password verifiers using SCRAM-SHA-256.
+Changing this setting does not alter existing password verifiers. ||
 || autoExplainLogFormat | **enum** (AutoExplainLogFormat)
 
 Selects the `` EXPLAIN `` output format to be used. The allowed values are `` AUTO_EXPLAIN_LOG_FORMAT_TEXT ``,
@@ -53981,10 +54753,10 @@ Effective settings for a PostgreSQL 18 1C cluster (a combination of settings def
 in `userConfig` and `defaultConfig`). ||
 || userConfig | **[PostgresqlConfig18_1C](#yandex.cloud.mdb.postgresql.v1.config.PostgresqlConfig18_1C2)**
 
-User-defined settings for a PostgreSQL 18 cluster. ||
+User-defined settings for a PostgreSQL 18 1C cluster. ||
 || defaultConfig | **[PostgresqlConfig18_1C](#yandex.cloud.mdb.postgresql.v1.config.PostgresqlConfig18_1C2)**
 
-Default configuration for a PostgreSQL 18 cluster. ||
+Default configuration for a PostgreSQL 18 1C cluster. ||
 |#
 
 ## PostgresqlConfig18_1C {#yandex.cloud.mdb.postgresql.v1.config.PostgresqlConfig18_1C2}
@@ -54069,15 +54841,19 @@ Sets the level of information written to the WAL.
 
 Sets the current transaction's synchronization level.
 
-- `SYNCHRONOUS_COMMIT_ON`: Success is reported to the client if the data is in WAL (Write-Ahead Log), and WAL is written to the storage of both the master and its synchronous standby server. Default value.
-- `SYNCHRONOUS_COMMIT_OFF`: Success is reported to the client even if the data is not in WAL.
-There is no synchronous write operation, data may be loss in case of storage subsystem failure.
+- `SYNCHRONOUS_COMMIT_ON`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage. Default value.
+- `SYNCHRONOUS_COMMIT_OFF`: Reports success without waiting for WAL to be flushed to durable storage.
+Recent acknowledged transactions may be lost if PostgreSQL or the operating system crashes.
 - `SYNCHRONOUS_COMMIT_LOCAL`: Success is reported to the client if the data is in WAL, and WAL is written to the storage of the master server.
 The transaction may be lost due to storage subsystem failure on the master server.
-- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Success is reported to the client if the data is in WAL, WAL is written to the storage of the master server, and the server's synchronous standby indicates that it has received WAL and written it out to its operating system.
-The transaction may be lost due to simultaneous storage subsystem failure on the master and operating system's failure on the synchronous standby.
-- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Success is reported to the client if the data is in WAL (Write-Ahead Log), WAL is written to the storage of the master server, and its synchronous standby indicates that it has received WAL and applied it.
-The transaction may be lost due to irrecoverably failure of both the master and its synchronous standby. ||
+- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to write WAL to their file systems.
+- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage and apply it. ||
 || checkpointTimeout | **string** (int64)
 
 Sets the maximum time between automatic WAL checkpoints. In milliseconds.
@@ -54210,7 +54986,8 @@ Logs long lock waits. ||
 
 Sets the type of statements logged.
 
-- `LOG_STATEMENT_NONE`: The filter is disabled, no SQL statements are logged.
+- `LOG_STATEMENT_NONE`: Disables statement logging through log_statement.
+Other logging settings may still log SQL statements.
 - `LOG_STATEMENT_DDL`: System logs DDL statements, e.g., CREATE, ALTER, DROP etc.
 - `LOG_STATEMENT_MOD`: System logs ddl-statements along with data modification commands, e.g., INSERT, UPDATE, etc.
 - `LOG_STATEMENT_ALL`: System logs all SQL statements. ||
@@ -54228,11 +55005,15 @@ Enable row security. ||
 Sets the transaction isolation level of each new transaction.
 
 - `TRANSACTION_ISOLATION_READ_UNCOMMITTED`: This level behaves like `TRANSACTION_ISOLATION_READ_COMMITTED` in PostgreSQL.
-- `TRANSACTION_ISOLATION_READ_COMMITTED`: On this level query sees only data committed before the query began.
-- `TRANSACTION_ISOLATION_REPEATABLE_READ`: On this level all subsequent queries in a transaction will see the same rows, that were read by the first `SELECT` or `INSERT` query in this transaction, unchanged (these rows are locked during the first query).
-- `TRANSACTION_ISOLATION_SERIALIZABLE`: This level provides the strictest transaction isolation.
-All queries in the current transaction see only the rows that were fixed prior to execution of the first `SELECT` or `INSERT` query in this transaction.
-If read and write operations in a concurrent set of serializable transactions overlap and this may cause an inconsistency that is not possible during the serial transaction execution, then one of the transaction will be rolled back, triggering a serialization failure. ||
+- `TRANSACTION_ISOLATION_READ_COMMITTED`: An ordinary SELECT sees changes committed by other transactions before the query began
+and changes made earlier in its own transaction.
+- `TRANSACTION_ISOLATION_REPEATABLE_READ`: Uses a snapshot taken at the start of the first non-transaction-control statement.
+Subsequent queries see the same snapshot and changes made earlier in their own transaction.
+Ordinary SELECT queries do not lock the rows they read.
+- `TRANSACTION_ISOLATION_SERIALIZABLE`: Uses a snapshot taken at the start of the first non-transaction-control statement
+and sees changes made earlier in its own transaction.
+Successful concurrent transactions have the same effect as if they ran one at a time.
+Applications must be prepared to retry transactions after serialization failures. ||
 || statementTimeout | **string** (int64)
 
 Sets the maximum allowed duration of any statement. In milliseconds. ||
@@ -54250,7 +55031,7 @@ Acceptable values are 0 to 2147483647, inclusive. ||
 
 Sets the output format for bytea.
 
-- `BYTEA_OUTPUT_HEX`: Each byte is represented by two hexadecimal characters, e.g., 'SELECT '\xDEADBEEF';'.
+- `BYTEA_OUTPUT_HEX`: Outputs each byte as two hexadecimal digits, prefixed with \x, for example \xdeadbeef.
 - `BYTEA_OUTPUT_ESCAPED`: Standard PostgreSQL format with ASCII characters only. ||
 || xmlbinary | **enum** (XmlBinary)
 
@@ -54289,9 +55070,9 @@ value means a null value; otherwise it is taken literally. ||
 Sets whether \"\\'\" is allowed in string literals.
 
 - `BACKSLASH_QUOTE`: Legacy invalid value. Do not use.
-- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as \'.
-- `BACKSLASH_QUOTE_OFF`: Quotation mark can only be represented using the standard SQL syntax ''.
-- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as \' is only permitted for client encodings where \ is not used for multibyte characters. ||
+- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as `\'`.
+- `BACKSLASH_QUOTE_OFF`: Rejects a single quote escaped with a backslash (`\'`).
+- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as `\'` is only permitted for client encodings where `\` is not used for multibyte characters. ||
 || defaultWithOids | **boolean**
 
 WITH OIDS is no longer supported; this can only be false. ||
@@ -54333,7 +55114,7 @@ The minimum value is 0. ||
 
 Sets the maximum number of simultaneously running autovacuum worker processes.
 
-Acceptable values are 1 to 32, inclusive. ||
+Acceptable values are 1 to 128, inclusive. ||
 || autovacuumVacuumCostDelay | **string** (int64)
 
 Vacuum cost delay in milliseconds, for autovacuum. ||
@@ -54610,10 +55391,14 @@ Enables the planner's use of memoization. ||
 Logs standby recovery conflict waits. ||
 || vacuumFailsafeAge | **string** (int64)
 
-Age at which VACUUM should trigger failsafe to avoid a wraparound outage. ||
+Age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || vacuumMultixactFailsafeAge | **string** (int64)
 
-Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage. ||
+Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || pgQualstatsEnabled | **boolean**
 
 Controls whether pg_qualstats collects execution statistics for query predicates,
@@ -54707,9 +55492,10 @@ Zero prints all actions. -1 turns autovacuum logging off. In milliseconds. The d
 A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are
 `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``.
 
-- `PASSWORD_ENCRYPTION_MD5`: The method md5 uses a custom less secure challenge-response mechanism. It prevents password sniffing and avoids storing passwords on the server in plain text but provides no protection if an attacker manages to steal the password hash from the server. Also, the MD5 hash algorithm is nowadays no longer considered secure against determined attacks.
-- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: The method scram-sha-256 performs SCRAM-SHA-256 authentication, as described in RFC 7677. It is a challenge-response scheme that prevents password sniffing on untrusted connections and supports storing passwords on the server in a cryptographically hashed form that is thought to be secure.
-This is the most secure of the currently provided methods, but it is not supported by older client libraries. ||
+- `PASSWORD_ENCRYPTION_MD5`: Stores password verifiers using the legacy MD5 format.
+Changing this setting does not alter existing password verifiers.
+- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: Stores password verifiers using SCRAM-SHA-256.
+Changing this setting does not alter existing password verifiers. ||
 || autoExplainLogFormat | **enum** (AutoExplainLogFormat)
 
 Selects the `` EXPLAIN `` output format to be used. The allowed values are `` AUTO_EXPLAIN_LOG_FORMAT_TEXT ``,
@@ -54871,15 +55657,19 @@ Sets the level of information written to the WAL.
 
 Sets the current transaction's synchronization level.
 
-- `SYNCHRONOUS_COMMIT_ON`: Success is reported to the client if the data is in WAL (Write-Ahead Log), and WAL is written to the storage of both the master and its synchronous standby server. Default value.
-- `SYNCHRONOUS_COMMIT_OFF`: Success is reported to the client even if the data is not in WAL.
-There is no synchronous write operation, data may be loss in case of storage subsystem failure.
+- `SYNCHRONOUS_COMMIT_ON`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage. Default value.
+- `SYNCHRONOUS_COMMIT_OFF`: Reports success without waiting for WAL to be flushed to durable storage.
+Recent acknowledged transactions may be lost if PostgreSQL or the operating system crashes.
 - `SYNCHRONOUS_COMMIT_LOCAL`: Success is reported to the client if the data is in WAL, and WAL is written to the storage of the master server.
 The transaction may be lost due to storage subsystem failure on the master server.
-- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Success is reported to the client if the data is in WAL, WAL is written to the storage of the master server, and the server's synchronous standby indicates that it has received WAL and written it out to its operating system.
-The transaction may be lost due to simultaneous storage subsystem failure on the master and operating system's failure on the synchronous standby.
-- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Success is reported to the client if the data is in WAL (Write-Ahead Log), WAL is written to the storage of the master server, and its synchronous standby indicates that it has received WAL and applied it.
-The transaction may be lost due to irrecoverably failure of both the master and its synchronous standby. ||
+- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to write WAL to their file systems.
+- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage and apply it. ||
 || checkpointTimeout | **string** (int64)
 
 Sets the maximum time between automatic WAL checkpoints. In milliseconds.
@@ -55012,7 +55802,8 @@ Logs long lock waits. ||
 
 Sets the type of statements logged.
 
-- `LOG_STATEMENT_NONE`: The filter is disabled, no SQL statements are logged.
+- `LOG_STATEMENT_NONE`: Disables statement logging through log_statement.
+Other logging settings may still log SQL statements.
 - `LOG_STATEMENT_DDL`: System logs DDL statements, e.g., CREATE, ALTER, DROP etc.
 - `LOG_STATEMENT_MOD`: System logs ddl-statements along with data modification commands, e.g., INSERT, UPDATE, etc.
 - `LOG_STATEMENT_ALL`: System logs all SQL statements. ||
@@ -55030,11 +55821,15 @@ Enable row security. ||
 Sets the transaction isolation level of each new transaction.
 
 - `TRANSACTION_ISOLATION_READ_UNCOMMITTED`: This level behaves like `TRANSACTION_ISOLATION_READ_COMMITTED` in PostgreSQL.
-- `TRANSACTION_ISOLATION_READ_COMMITTED`: On this level query sees only data committed before the query began.
-- `TRANSACTION_ISOLATION_REPEATABLE_READ`: On this level all subsequent queries in a transaction will see the same rows, that were read by the first `SELECT` or `INSERT` query in this transaction, unchanged (these rows are locked during the first query).
-- `TRANSACTION_ISOLATION_SERIALIZABLE`: This level provides the strictest transaction isolation.
-All queries in the current transaction see only the rows that were fixed prior to execution of the first `SELECT` or `INSERT` query in this transaction.
-If read and write operations in a concurrent set of serializable transactions overlap and this may cause an inconsistency that is not possible during the serial transaction execution, then one of the transaction will be rolled back, triggering a serialization failure. ||
+- `TRANSACTION_ISOLATION_READ_COMMITTED`: An ordinary SELECT sees changes committed by other transactions before the query began
+and changes made earlier in its own transaction.
+- `TRANSACTION_ISOLATION_REPEATABLE_READ`: Uses a snapshot taken at the start of the first non-transaction-control statement.
+Subsequent queries see the same snapshot and changes made earlier in their own transaction.
+Ordinary SELECT queries do not lock the rows they read.
+- `TRANSACTION_ISOLATION_SERIALIZABLE`: Uses a snapshot taken at the start of the first non-transaction-control statement
+and sees changes made earlier in its own transaction.
+Successful concurrent transactions have the same effect as if they ran one at a time.
+Applications must be prepared to retry transactions after serialization failures. ||
 || statementTimeout | **string** (int64)
 
 Sets the maximum allowed duration of any statement. In milliseconds. ||
@@ -55052,7 +55847,7 @@ Acceptable values are 0 to 2147483647, inclusive. ||
 
 Sets the output format for bytea.
 
-- `BYTEA_OUTPUT_HEX`: Each byte is represented by two hexadecimal characters, e.g., 'SELECT '\xDEADBEEF';'.
+- `BYTEA_OUTPUT_HEX`: Outputs each byte as two hexadecimal digits, prefixed with \x, for example \xdeadbeef.
 - `BYTEA_OUTPUT_ESCAPED`: Standard PostgreSQL format with ASCII characters only. ||
 || xmlbinary | **enum** (XmlBinary)
 
@@ -55091,9 +55886,9 @@ value means a null value; otherwise it is taken literally. ||
 Sets whether \"\\'\" is allowed in string literals.
 
 - `BACKSLASH_QUOTE`: Legacy invalid value. Do not use.
-- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as \'.
-- `BACKSLASH_QUOTE_OFF`: Quotation mark can only be represented using the standard SQL syntax ''.
-- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as \' is only permitted for client encodings where \ is not used for multibyte characters. ||
+- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as `\'`.
+- `BACKSLASH_QUOTE_OFF`: Rejects a single quote escaped with a backslash (`\'`).
+- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as `\'` is only permitted for client encodings where `\` is not used for multibyte characters. ||
 || defaultWithOids | **boolean**
 
 WITH OIDS is no longer supported; this can only be false. ||
@@ -55129,7 +55924,7 @@ The minimum value is 0. ||
 
 Sets the maximum number of simultaneously running autovacuum worker processes.
 
-Acceptable values are 1 to 32, inclusive. ||
+Acceptable values are 1 to 128, inclusive. ||
 || autovacuumVacuumCostDelay | **string** (int64)
 
 Vacuum cost delay in milliseconds, for autovacuum. ||
@@ -55403,10 +56198,14 @@ Enables the planner's use of memoization. ||
 Logs standby recovery conflict waits. ||
 || vacuumFailsafeAge | **string** (int64)
 
-Age at which VACUUM should trigger failsafe to avoid a wraparound outage. ||
+Age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || vacuumMultixactFailsafeAge | **string** (int64)
 
-Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage. ||
+Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || pgQualstatsEnabled | **boolean**
 
 Controls whether pg_qualstats collects execution statistics for query predicates,
@@ -55497,9 +56296,10 @@ Zero prints all actions. -1 turns autovacuum logging off. In milliseconds. The d
 A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are
 `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``.
 
-- `PASSWORD_ENCRYPTION_MD5`: The method md5 uses a custom less secure challenge-response mechanism. It prevents password sniffing and avoids storing passwords on the server in plain text but provides no protection if an attacker manages to steal the password hash from the server. Also, the MD5 hash algorithm is nowadays no longer considered secure against determined attacks.
-- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: The method scram-sha-256 performs SCRAM-SHA-256 authentication, as described in RFC 7677. It is a challenge-response scheme that prevents password sniffing on untrusted connections and supports storing passwords on the server in a cryptographically hashed form that is thought to be secure.
-This is the most secure of the currently provided methods, but it is not supported by older client libraries. ||
+- `PASSWORD_ENCRYPTION_MD5`: Stores password verifiers using the legacy MD5 format.
+Changing this setting does not alter existing password verifiers.
+- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: Stores password verifiers using SCRAM-SHA-256.
+Changing this setting does not alter existing password verifiers. ||
 || autoExplainLogFormat | **enum** (AutoExplainLogFormat)
 
 Selects the `` EXPLAIN `` output format to be used. The allowed values are `` AUTO_EXPLAIN_LOG_FORMAT_TEXT ``,
@@ -55682,15 +56482,19 @@ Sets the level of information written to the WAL.
 
 Sets the current transaction's synchronization level.
 
-- `SYNCHRONOUS_COMMIT_ON`: Success is reported to the client if the data is in WAL (Write-Ahead Log), and WAL is written to the storage of both the master and its synchronous standby server. Default value.
-- `SYNCHRONOUS_COMMIT_OFF`: Success is reported to the client even if the data is not in WAL.
-There is no synchronous write operation, data may be loss in case of storage subsystem failure.
+- `SYNCHRONOUS_COMMIT_ON`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage. Default value.
+- `SYNCHRONOUS_COMMIT_OFF`: Reports success without waiting for WAL to be flushed to durable storage.
+Recent acknowledged transactions may be lost if PostgreSQL or the operating system crashes.
 - `SYNCHRONOUS_COMMIT_LOCAL`: Success is reported to the client if the data is in WAL, and WAL is written to the storage of the master server.
 The transaction may be lost due to storage subsystem failure on the master server.
-- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Success is reported to the client if the data is in WAL, WAL is written to the storage of the master server, and the server's synchronous standby indicates that it has received WAL and written it out to its operating system.
-The transaction may be lost due to simultaneous storage subsystem failure on the master and operating system's failure on the synchronous standby.
-- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Success is reported to the client if the data is in WAL (Write-Ahead Log), WAL is written to the storage of the master server, and its synchronous standby indicates that it has received WAL and applied it.
-The transaction may be lost due to irrecoverably failure of both the master and its synchronous standby. ||
+- `SYNCHRONOUS_COMMIT_REMOTE_WRITE`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to write WAL to their file systems.
+- `SYNCHRONOUS_COMMIT_REMOTE_APPLY`: Waits for WAL to be flushed to durable storage locally.
+If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+to flush WAL to durable storage and apply it. ||
 || checkpointTimeout | **string** (int64)
 
 Sets the maximum time between automatic WAL checkpoints. In milliseconds.
@@ -55823,7 +56627,8 @@ Logs long lock waits. ||
 
 Sets the type of statements logged.
 
-- `LOG_STATEMENT_NONE`: The filter is disabled, no SQL statements are logged.
+- `LOG_STATEMENT_NONE`: Disables statement logging through log_statement.
+Other logging settings may still log SQL statements.
 - `LOG_STATEMENT_DDL`: System logs DDL statements, e.g., CREATE, ALTER, DROP etc.
 - `LOG_STATEMENT_MOD`: System logs ddl-statements along with data modification commands, e.g., INSERT, UPDATE, etc.
 - `LOG_STATEMENT_ALL`: System logs all SQL statements. ||
@@ -55841,11 +56646,15 @@ Enable row security. ||
 Sets the transaction isolation level of each new transaction.
 
 - `TRANSACTION_ISOLATION_READ_UNCOMMITTED`: This level behaves like `TRANSACTION_ISOLATION_READ_COMMITTED` in PostgreSQL.
-- `TRANSACTION_ISOLATION_READ_COMMITTED`: On this level query sees only data committed before the query began.
-- `TRANSACTION_ISOLATION_REPEATABLE_READ`: On this level all subsequent queries in a transaction will see the same rows, that were read by the first `SELECT` or `INSERT` query in this transaction, unchanged (these rows are locked during the first query).
-- `TRANSACTION_ISOLATION_SERIALIZABLE`: This level provides the strictest transaction isolation.
-All queries in the current transaction see only the rows that were fixed prior to execution of the first `SELECT` or `INSERT` query in this transaction.
-If read and write operations in a concurrent set of serializable transactions overlap and this may cause an inconsistency that is not possible during the serial transaction execution, then one of the transaction will be rolled back, triggering a serialization failure. ||
+- `TRANSACTION_ISOLATION_READ_COMMITTED`: An ordinary SELECT sees changes committed by other transactions before the query began
+and changes made earlier in its own transaction.
+- `TRANSACTION_ISOLATION_REPEATABLE_READ`: Uses a snapshot taken at the start of the first non-transaction-control statement.
+Subsequent queries see the same snapshot and changes made earlier in their own transaction.
+Ordinary SELECT queries do not lock the rows they read.
+- `TRANSACTION_ISOLATION_SERIALIZABLE`: Uses a snapshot taken at the start of the first non-transaction-control statement
+and sees changes made earlier in its own transaction.
+Successful concurrent transactions have the same effect as if they ran one at a time.
+Applications must be prepared to retry transactions after serialization failures. ||
 || statementTimeout | **string** (int64)
 
 Sets the maximum allowed duration of any statement. In milliseconds. ||
@@ -55863,7 +56672,7 @@ Acceptable values are 0 to 2147483647, inclusive. ||
 
 Sets the output format for bytea.
 
-- `BYTEA_OUTPUT_HEX`: Each byte is represented by two hexadecimal characters, e.g., 'SELECT '\xDEADBEEF';'.
+- `BYTEA_OUTPUT_HEX`: Outputs each byte as two hexadecimal digits, prefixed with \x, for example \xdeadbeef.
 - `BYTEA_OUTPUT_ESCAPED`: Standard PostgreSQL format with ASCII characters only. ||
 || xmlbinary | **enum** (XmlBinary)
 
@@ -55902,9 +56711,9 @@ value means a null value; otherwise it is taken literally. ||
 Sets whether \"\\'\" is allowed in string literals.
 
 - `BACKSLASH_QUOTE`: Legacy invalid value. Do not use.
-- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as \'.
-- `BACKSLASH_QUOTE_OFF`: Quotation mark can only be represented using the standard SQL syntax ''.
-- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as \' is only permitted for client encodings where \ is not used for multibyte characters. ||
+- `BACKSLASH_QUOTE_ON`: Quotation mark can be represented as `\'`.
+- `BACKSLASH_QUOTE_OFF`: Rejects a single quote escaped with a backslash (`\'`).
+- `BACKSLASH_QUOTE_SAFE_ENCODING`: Representing a quotation mark as `\'` is only permitted for client encodings where `\` is not used for multibyte characters. ||
 || defaultWithOids | **boolean**
 
 WITH OIDS is no longer supported; this can only be false. ||
@@ -55940,7 +56749,7 @@ The minimum value is 0. ||
 
 Sets the maximum number of simultaneously running autovacuum worker processes.
 
-Acceptable values are 1 to 32, inclusive. ||
+Acceptable values are 1 to 128, inclusive. ||
 || autovacuumVacuumCostDelay | **string** (int64)
 
 Vacuum cost delay in milliseconds, for autovacuum. ||
@@ -56217,10 +57026,14 @@ Enables the planner's use of memoization. ||
 Logs standby recovery conflict waits. ||
 || vacuumFailsafeAge | **string** (int64)
 
-Age at which VACUUM should trigger failsafe to avoid a wraparound outage. ||
+Age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || vacuumMultixactFailsafeAge | **string** (int64)
 
-Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage. ||
+Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage.
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || pgQualstatsEnabled | **boolean**
 
 Controls whether pg_qualstats collects execution statistics for query predicates,
@@ -56314,9 +57127,10 @@ Zero prints all actions. -1 turns autovacuum logging off. In milliseconds. The d
 A default value for `` user_password_encryption `` user-level setting, if it not specified for new users. Possible values are
 `` PASSWORD_ENCRYPTION_MD5 `` or `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``. The default is `` PASSWORD_ENCRYPTION_SCRAM_SHA_256 ``.
 
-- `PASSWORD_ENCRYPTION_MD5`: The method md5 uses a custom less secure challenge-response mechanism. It prevents password sniffing and avoids storing passwords on the server in plain text but provides no protection if an attacker manages to steal the password hash from the server. Also, the MD5 hash algorithm is nowadays no longer considered secure against determined attacks.
-- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: The method scram-sha-256 performs SCRAM-SHA-256 authentication, as described in RFC 7677. It is a challenge-response scheme that prevents password sniffing on untrusted connections and supports storing passwords on the server in a cryptographically hashed form that is thought to be secure.
-This is the most secure of the currently provided methods, but it is not supported by older client libraries. ||
+- `PASSWORD_ENCRYPTION_MD5`: Stores password verifiers using the legacy MD5 format.
+Changing this setting does not alter existing password verifiers.
+- `PASSWORD_ENCRYPTION_SCRAM_SHA_256`: Stores password verifiers using SCRAM-SHA-256.
+Changing this setting does not alter existing password verifiers. ||
 || autoExplainLogFormat | **enum** (AutoExplainLogFormat)
 
 Selects the `` EXPLAIN `` output format to be used. The allowed values are `` AUTO_EXPLAIN_LOG_FORMAT_TEXT ``,
@@ -56546,6 +57360,64 @@ Optional. Defaults to the cluster's folder if not specified. ||
 A Connection Manager setting for connections created by MDB integration.
 ID of the folder where connection secrets are created.
 Optional. Defaults to the cluster's folder if not specified. ||
+|#
+
+## BalancerConfig {#yandex.cloud.mdb.postgresql.v1.BalancerConfig2}
+
+Configuration of PostgreSQL load balancer
+
+#|
+||Field | Description ||
+|| enabled | **boolean**
+
+Enable or disable the load balancer ||
+|| portConfig[] | **[PortConfig](#yandex.cloud.mdb.postgresql.v1.PortConfig2)**
+
+Port configuration ||
+|#
+
+## PortConfig {#yandex.cloud.mdb.postgresql.v1.PortConfig2}
+
+Port configuration
+
+#|
+||Field | Description ||
+|| port | **string** (int64)
+
+Output only. Port number assigned by the service. ||
+|| portType | **enum** (PortType)
+
+Port type.
+
+- `MASTER`: Routes connections to the master host.
+- `ALL_REPLICAS`: Routes connections to replicas, falls back to the master when no replica is available.
+- `CASCADE_REPLICAS`: Routes connections to cascade replicas only.
+- `ALL_REPLICAS_LAG`: Routes connections like ALL_REPLICAS, on a separate port intended for use with max_lag. ||
+|| maxLag | **string** (int64)
+
+Maximum allowed replication lag, in seconds (not applicable to master ports).
+A value of 0 disables the replication lag check. ||
+|| roundRobinBalancingPolicy | **object**
+
+Round-robin load balancing policy.
+
+Includes only one of the fields `roundRobinBalancingPolicy`, `leastconnBalancingPolicy`, `localizedRoundRobinBalancingPolicy`.
+
+Load balancing policy configuration. ||
+|| leastconnBalancingPolicy | **object**
+
+Least connections load balancing policy.
+
+Includes only one of the fields `roundRobinBalancingPolicy`, `leastconnBalancingPolicy`, `localizedRoundRobinBalancingPolicy`.
+
+Load balancing policy configuration. ||
+|| localizedRoundRobinBalancingPolicy | **object**
+
+Localized round-robin load balancing policy.
+
+Includes only one of the fields `roundRobinBalancingPolicy`, `leastconnBalancingPolicy`, `localizedRoundRobinBalancingPolicy`.
+
+Load balancing policy configuration. ||
 |#
 
 ## ManagedRepack {#yandex.cloud.mdb.postgresql.v1.ManagedRepack2}

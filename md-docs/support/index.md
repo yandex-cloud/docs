@@ -14,6 +14,8 @@
 
  - [Поддержка в Cloud Center](cloud-center.md)
 
+ - [Жизненный цикл обращений](ticket-lifecycle.md)
+
  - [Оповещения от Yandex Cloud](notify.md)
 
  - [Чат в Telegram](tg-chat.md)

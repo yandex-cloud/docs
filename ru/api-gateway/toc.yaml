@@ -73,6 +73,8 @@ items:
             href: operations/trigger/yandex-forms-trigger-create.md
           - name: Создать триггер для Telegram
             href: operations/trigger/telegram-trigger-create.md
+          - name: Создать триггер для мессенджера MAX
+            href: operations/trigger/max-trigger-create.md
       - name: Управление триггером
         items:
           - name: Изменить триггер
@@ -269,6 +271,8 @@ items:
             href: concepts/trigger/yandex-forms-trigger.md
           - name: Триггер для Telegram
             href: concepts/trigger/telegram-trigger.md
+          - name: Триггер для мессенджера MAX
+            href: concepts/trigger/max-trigger.md
       - name: Квоты и лимиты
         href: concepts/limits.md
   - name: Управление доступом

@@ -34,7 +34,8 @@
 
   1. Войдите в сервис [Yandex Security Deck](https://center.yandex.cloud/security/).
   1. Убедитесь, что модуль Access Analyzer включен в вашем [окружении](../../concepts/workspace.md).
-  1. На панели слева выберите ![person-gear](../../../_assets/console-icons/person-gear.svg) **Access Analyzer** и в верхней части экрана выберите нужное окружение.
+  1. На панели слева выберите ![alt](../../../_assets/console-icons/shield.svg) **Security Deck** → ![person-gear](../../../_assets/console-icons/person-gear.svg) **Access Analyzer**.
+  1. В верхней части экрана выберите нужное окружение.
   1. Перейдите на вкладку **Рекомендации**.
 
 {% endlist %}

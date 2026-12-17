@@ -19,7 +19,7 @@ alternate:
 1. В верхней части страницы нажмите кнопку **Редактировать**.
 1. На панели в нижней части страницы зажмите ![image](../../../_assets/console-icons/sparkles-fill.svg) **Инсайт** и перетащите его в нужную область.
 
-   ![image](../../../_assets/datalens/operations/widget-select-ai.png =687x90)
+   ![image](../../../_assets/datalens/operations/widget-select-ai.png =535x47)
 
 1. Укажите основные настройки виджета:
 

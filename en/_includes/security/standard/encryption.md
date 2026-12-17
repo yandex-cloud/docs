@@ -204,7 +204,7 @@ When working with (or connecting to) {{ yandex-cloud }} APIs, make sure to use T
 
 For example, by using the gRPC interfaces of {{ yandex-cloud }}, you can enforce TLS 1.2 or higher. That's because gRPC is based on HTTP/2 where TLS 1.2 is the minimum supported TLS version.
 
-Support for legacy TLS protocols in {{ yandex-cloud }} services will [gradually be discontinued](../../../security/security-bulletins/index.md).
+Support for legacy TLS protocols in {{ yandex-cloud }} services will [gradually be discontinued]({{ cloud-link-site }}/security/security-bulletins#discontinue-support-for-deprecated-tls).
 
 {% endnote %}
 

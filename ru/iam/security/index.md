@@ -73,6 +73,10 @@ alternate:
 
 {% include [iam.serviceAccounts.user](../../_roles/iam/serviceAccounts/user.md) %}
 
+#### iam.serviceAccounts.operator {#iam-serviceAccounts-operator}
+
+{% include [iam.serviceAccounts.operator](../../_roles/iam/serviceAccounts/operator.md) %}
+
 #### iam.serviceAccounts.admin {#iam-serviceAccounts-admin}
 
 {% include [iam.serviceAccounts.admin](../../_roles/iam/serviceAccounts/admin.md) %}
@@ -176,7 +180,8 @@ alternate:
 Просмотр информации о любом ресурсе | `get`, `list` | `viewer` на этот ресурс
 **Управление ресурсами** | |
 [Создание](../operations/sa/create.md) сервисных аккаунтов в каталоге | `create` | `iam.serviceAccounts.admin` на каталог
-[Изменение](../operations/sa/update.md), [удаление](../operations/sa/delete.md), [блокировка и разблокировка](../operations/sa/suspend-reactivate.md) сервисных аккаунтов | `update`, `delete`, `suspend`, `reactivate` | `editor` на сервисный аккаунт или `iam.serviceAccounts.admin` на каталог
+[Изменение](../operations/sa/update.md) и [удаление](../operations/sa/delete.md) сервисных аккаунтов | `update`, `delete` | `editor` на сервисный аккаунт или `iam.serviceAccounts.admin` на каталог
+[Блокировка и разблокировка](../operations/sa/suspend-reactivate.md) сервисных аккаунтов | `suspend`, `reactivate` | `iam.serviceAccounts.operator` на сервисный аккаунт
 Создание и удаление ключей для сервисного аккаунта | `create`, `delete` | `iam.serviceAccounts.accessKeyAdmin`, `iam.serviceAccounts.apiKeyAdmin`, `iam.serviceAccounts.authorizedKeyAdmin`, `iam.serviceAccounts.keyAdmin`<br/> на сервисный аккаунт
 **Управление доступом к ресурсам** | |
 [Сделать нового пользователя владельцем облака](../operations/roles/grant.md) | `setAccessBindings`, `updateAccessBindings` | `resource-manager.clouds.owner` на это облако

@@ -107,7 +107,6 @@ alternate:
           "diskTypeId": "string"
         },
         "role": "string",
-        "health": "string",
         "services": [
           {
             "type": "string",
@@ -117,25 +116,9 @@ alternate:
         "subnetId": "string",
         "assignPublicIp": "boolean",
         "type": "string",
-        "walleLink": "string",
-        "stateReason": "string",
-        "system": {
-          "cpu": {
-            "timestamp": "string",
-            "used": "string"
-          },
-          "memory": {
-            "timestamp": "string",
-            "used": "string",
-            "total": "string"
-          },
-          "disk": {
-            "timestamp": "string",
-            "used": "string",
-            "total": "string"
-          }
-        },
-        "shardName": "string"
+        "internalIpv4": [
+          "string"
+        ]
       }
     ],
     "clusterName": "string",
@@ -315,13 +298,13 @@ A list of messages that carry the error details. ||
 || hostNames[] | **string**
 
 The number of elements must be greater than 0. ||
-|| hosts[] | **[Host](#yandex.cloud.mdb.spqr.v1.Host)** ||
+|| hosts[] | **[HostDetails](#yandex.cloud.audit.mdb.spqr.HostDetails)** ||
 || clusterName | **string** ||
 || description | **string** ||
 || labels | **object** (map<**string**, **string**>) ||
 |#
 
-## Host {#yandex.cloud.mdb.spqr.v1.Host}
+## HostDetails {#yandex.cloud.audit.mdb.spqr.HostDetails}
 
 #|
 ||Field | Description ||
@@ -336,12 +319,6 @@ The number of elements must be greater than 0. ||
 - `SECONDARY`
 - `MASTER`
 - `REPLICA` ||
-|| health | **enum** (Health)
-
-- `HEALTH_UNKNOWN`
-- `ALIVE`
-- `DEAD`
-- `DEGRADED` ||
 || services[] | **[Service](#yandex.cloud.mdb.spqr.v1.Service)** ||
 || subnetId | **string** ||
 || assignPublicIp | **boolean** ||
@@ -353,10 +330,7 @@ The number of elements must be greater than 0. ||
 - `POSTGRESQL`
 - `EXTERNAL_POSTGRESQL`
 - `MDB_POSTGRESQL` ||
-|| walleLink | **string** ||
-|| stateReason | **string** ||
-|| system | **[SystemMetrics](#yandex.cloud.mdb.spqr.v1.Host.SystemMetrics)** ||
-|| shardName | **string** ||
+|| internalIpv4[] | **string** ||
 |#
 
 ## Resources {#yandex.cloud.mdb.spqr.v1.Resources}
@@ -385,39 +359,4 @@ The number of elements must be greater than 0. ||
 - `HEALTH_UNKNOWN`
 - `ALIVE`
 - `DEAD` ||
-|#
-
-## SystemMetrics {#yandex.cloud.mdb.spqr.v1.Host.SystemMetrics}
-
-#|
-||Field | Description ||
-|| cpu | **[CPUMetric](#yandex.cloud.mdb.spqr.v1.Host.CPUMetric)** ||
-|| memory | **[MemoryMetric](#yandex.cloud.mdb.spqr.v1.Host.MemoryMetric)** ||
-|| disk | **[DiskMetric](#yandex.cloud.mdb.spqr.v1.Host.DiskMetric)** ||
-|#
-
-## CPUMetric {#yandex.cloud.mdb.spqr.v1.Host.CPUMetric}
-
-#|
-||Field | Description ||
-|| timestamp | **string** (int64) ||
-|| used | **string** ||
-|#
-
-## MemoryMetric {#yandex.cloud.mdb.spqr.v1.Host.MemoryMetric}
-
-#|
-||Field | Description ||
-|| timestamp | **string** (int64) ||
-|| used | **string** (int64) ||
-|| total | **string** (int64) ||
-|#
-
-## DiskMetric {#yandex.cloud.mdb.spqr.v1.Host.DiskMetric}
-
-#|
-||Field | Description ||
-|| timestamp | **string** (int64) ||
-|| used | **string** (int64) ||
-|| total | **string** (int64) ||
 |#

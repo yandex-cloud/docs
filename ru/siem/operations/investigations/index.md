@@ -11,5 +11,5 @@ alternate:
 
 {% include [connect-to-siem](../../../_includes/yandex-siem/connect-to-siem.md) %}
 
-* [{#T}](manage-investigations.md).
-* [{#T}](investigations-list.md).
+* [{#T}](manage-investigations.md)
+* [{#T}](investigations-list.md)

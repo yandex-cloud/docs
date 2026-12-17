@@ -718,7 +718,7 @@
 
   1. Создайте виртуальный хост `canary-vh-staging`:
 
-     * **Имя** — `canary-vh-production`.
+     * **Имя** — `canary-vh-staging`.
      * **Authority** — `cdn-staging.yandexcloud.example`.
      * **Имя** маршрута — `canary-route-staging`.
      * **Группа бэкендов** — `canary-bg-staging`.
@@ -1294,7 +1294,7 @@
       ```hcl
       ...
       options {
-        redirect_https_to_http = true
+        redirect_http_to_https = true
       ...
       ```
 
@@ -1499,7 +1499,7 @@
 
 Проверьте, что доменному имени `cdn.yandexcloud.example` соответствует версия 1, а `cdn-staging.yandexcloud.example` — версия 2:
 
-1. Откройте в браузере адрес `https://cdn.yandexcloud.example/index.html`. Вы должны увидеть страницу с указанием на версию 1.
+1. Откройте в браузере адрес `https://cdn.yandexcloud.example/index.html`. Вы увидите страницу версии 1.
 1. Удалите из кеша CDN-ресурса файл `index.html`:
 
    {% list tabs group=instructions %}
@@ -1566,7 +1566,7 @@
 
    {% endlist %}
 
-1. Откройте в браузере адрес `https://cdn-staging.yandexcloud.example/index.html`. Вы должны увидеть страницу с указанием на версию 2.
+1. Откройте в браузере адрес `https://cdn-staging.yandexcloud.example/index.html`. Вы увидите страницу версии 2.
 
 ### Канареечное развертывание версии 2 {#canary-v2}
 
@@ -1587,7 +1587,7 @@
    - API {#api}
 
      1. Получите идентификатор созданного CDN-ресурса с помощью вызова gRPC API [ResourceService/List](../api-ref/grpc/Resource/list.md) или метода REST API [list](../api-ref/Resource/list.md).
-     1. Отключите кеширование с помощью вызова gRPC API [ResourceService/Update](../api-ref/grpc/Resource/update.md) или метода REST API [list](../api-ref/Resource/update.md). 
+     1. Отключите кеширование с помощью вызова gRPC API [ResourceService/Update](../api-ref/grpc/Resource/update.md) или метода REST API [update](../api-ref/Resource/update.md).
 
    {% endlist %}
 
@@ -1732,7 +1732,7 @@
 
    {% endlist %}
 
-1. Несколько раз откройте в браузере адрес `https://cdn.yandexcloud.example/index.html`. Примерно в 20% случаев вы должны увидеть страницу с указанием на версию 2, в остальных случаях — на версию 1.
+1. Несколько раз откройте в браузере адрес `https://cdn.yandexcloud.example/index.html`. Примерно в 20% случаев вы увидите страницу версии 2, в остальных — версии 1.
 1. Аналогично шагам 1–2 настройте и проверьте следующие распределения трафика между бэкендами:
 
    1. В группе бэкендов `canary-bg-production` — по 50% трафика на оба бэкенда.
@@ -1756,7 +1756,7 @@
    - API {#api}
 
      1. Получите идентификатор созданного CDN-ресурса с помощью вызова gRPC API [ResourceService/List](../api-ref/grpc/Resource/list.md) или метода REST API [list](../api-ref/Resource/list.md).
-     1. Включите кеширование с помощью вызова gRPC API [ResourceService/Update](../api-ref/grpc/Resource/update.md) или метода REST API [list](../api-ref/Resource/update.md).
+     1. Включите кеширование с помощью вызова gRPC API [ResourceService/Update](../api-ref/grpc/Resource/update.md) или метода REST API [update](../api-ref/Resource/update.md).
 
    {% endlist %}
 
@@ -1779,7 +1779,7 @@
    - API {#api}
 
      1. Получите идентификатор созданного CDN-ресурса с помощью вызова gRPC API [ResourceService/List](../api-ref/grpc/Resource/list.md) или метода REST API [list](../api-ref/Resource/list.md).
-     1. Отключите кеширование с помощью вызова gRPC API [ResourceService/Update](../api-ref/grpc/Resource/update.md) или метода REST API [list](../api-ref/Resource/update.md). 
+     1. Отключите кеширование с помощью вызова gRPC API [ResourceService/Update](../api-ref/grpc/Resource/update.md) или метода REST API [update](../api-ref/Resource/update.md).
 
    {% endlist %}
 
@@ -1922,7 +1922,7 @@
 
    {% endlist %}
 
-1. Несколько раз откройте в браузере адрес `https://cdn.yandexcloud.example/index.html`. Во всех случаях вы должны увидеть страницу с указанием на версию 1.
+1. Несколько раз откройте в браузере адрес `https://cdn.yandexcloud.example/index.html`. Во всех случаях вы увидите страницу версии 1.
 1. Аналогично шагам 1–2 переключите весь трафик доменного имени `cdn-staging.yandexcloud.example` на бэкенд `canary-backend-green` с версией 2 и проверьте переключение в браузере.
 1. Снова включите кеширование:
 
@@ -1941,7 +1941,7 @@
    - API {#api}
 
      1. Получите идентификатор созданного CDN-ресурса с помощью вызова gRPC API [ResourceService/List](../api-ref/grpc/Resource/list.md) или метода REST API [list](../api-ref/Resource/list.md).
-     1. Включите кеширование с помощью вызова gRPC API [ResourceService/Update](../api-ref/grpc/Resource/update.md) или метода REST API [list](../api-ref/Resource/update.md).
+     1. Включите кеширование с помощью вызова gRPC API [ResourceService/Update](../api-ref/grpc/Resource/update.md) или метода REST API [update](../api-ref/Resource/update.md).
 
    {% endlist %}
 

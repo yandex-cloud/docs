@@ -116,6 +116,21 @@ The maximum string length in characters is 253. ||
         "connections_folder_id": "string",
         "secrets_folder_id": "string"
       },
+      "balancer_config": {
+        "enabled": "google.protobuf.BoolValue",
+        "port_config": [
+          {
+            "port": "google.protobuf.Int64Value",
+            "port_type": "PortType",
+            "max_lag": "google.protobuf.Int64Value",
+            // Includes only one of the fields `round_robin_balancing_policy`, `leastconn_balancing_policy`, `localized_round_robin_balancing_policy`
+            "round_robin_balancing_policy": "RoundRobinBalancingPolicy",
+            "leastconn_balancing_policy": "LeastconnBalancingPolicy",
+            "localized_round_robin_balancing_policy": "LocalizedRoundRobinBalancingPolicy"
+            // end of the list of possible fields
+          }
+        ]
+      },
       "managed_repack": {
         "enabled": "google.protobuf.BoolValue"
       },
@@ -487,6 +502,9 @@ Full version ||
 || connection_manager | **[ClusterConnectionManager](#yandex.cloud.mdb.v1.ClusterConnectionManager)**
 
 Cluster-wide Connection Manager integration configuration ||
+|| balancer_config | **[BalancerConfig](#yandex.cloud.mdb.postgresql.v1.BalancerConfig)**
+
+Configuration of PostgreSQL load balancer. ||
 || managed_repack | **[ManagedRepack](#yandex.cloud.mdb.postgresql.v1.ManagedRepack)**
 
 Configuration of managed pg_repack. ||
@@ -494,8 +512,8 @@ Configuration of managed pg_repack. ||
 
 TLS mode for client connections to Odyssey.
 
-- `CLIENT_TLS_MODE_ALLOW`: Default TLS rules: connections to hosts with public access require TLS,
-other client connections are accepted with or without TLS.
+- `CLIENT_TLS_MODE_ALLOW`: Connections to hosts with public access require TLS.
+Other client connections are accepted with or without TLS.
 - `CLIENT_TLS_MODE_REQUIRE`: Require TLS for client connections. ||
 |#
 
@@ -620,6 +638,85 @@ Optional. Defaults to the cluster's folder if not specified. ||
 A Connection Manager setting for connections created by MDB integration.
 ID of the folder where connection secrets are created.
 Optional. Defaults to the cluster's folder if not specified. ||
+|#
+
+## BalancerConfig {#yandex.cloud.mdb.postgresql.v1.BalancerConfig}
+
+Configuration of PostgreSQL load balancer
+
+#|
+||Field | Description ||
+|| enabled | **[google.protobuf.BoolValue](https://developers.google.com/protocol-buffers/docs/reference/csharp/class/google/protobuf/well-known-types/bool-value)**
+
+Enable or disable the load balancer ||
+|| port_config[] | **[PortConfig](#yandex.cloud.mdb.postgresql.v1.PortConfig)**
+
+Port configuration ||
+|#
+
+## PortConfig {#yandex.cloud.mdb.postgresql.v1.PortConfig}
+
+Port configuration
+
+#|
+||Field | Description ||
+|| port | **[google.protobuf.Int64Value](https://developers.google.com/protocol-buffers/docs/reference/csharp/class/google/protobuf/well-known-types/int64-value)**
+
+Output only. Port number assigned by the service. ||
+|| port_type | enum **PortType**
+
+Port type.
+
+- `MASTER`: Routes connections to the master host.
+- `ALL_REPLICAS`: Routes connections to replicas, falls back to the master when no replica is available.
+- `CASCADE_REPLICAS`: Routes connections to cascade replicas only.
+- `ALL_REPLICAS_LAG`: Routes connections like ALL_REPLICAS, on a separate port intended for use with max_lag. ||
+|| max_lag | **[google.protobuf.Int64Value](https://developers.google.com/protocol-buffers/docs/reference/csharp/class/google/protobuf/well-known-types/int64-value)**
+
+Maximum allowed replication lag, in seconds (not applicable to master ports).
+A value of 0 disables the replication lag check. ||
+|| round_robin_balancing_policy | **[RoundRobinBalancingPolicy](#yandex.cloud.mdb.postgresql.v1.RoundRobinBalancingPolicy)**
+
+Round-robin load balancing policy.
+
+Includes only one of the fields `round_robin_balancing_policy`, `leastconn_balancing_policy`, `localized_round_robin_balancing_policy`.
+
+Load balancing policy configuration. ||
+|| leastconn_balancing_policy | **[LeastconnBalancingPolicy](#yandex.cloud.mdb.postgresql.v1.LeastconnBalancingPolicy)**
+
+Least connections load balancing policy.
+
+Includes only one of the fields `round_robin_balancing_policy`, `leastconn_balancing_policy`, `localized_round_robin_balancing_policy`.
+
+Load balancing policy configuration. ||
+|| localized_round_robin_balancing_policy | **[LocalizedRoundRobinBalancingPolicy](#yandex.cloud.mdb.postgresql.v1.LocalizedRoundRobinBalancingPolicy)**
+
+Localized round-robin load balancing policy.
+
+Includes only one of the fields `round_robin_balancing_policy`, `leastconn_balancing_policy`, `localized_round_robin_balancing_policy`.
+
+Load balancing policy configuration. ||
+|#
+
+## RoundRobinBalancingPolicy {#yandex.cloud.mdb.postgresql.v1.RoundRobinBalancingPolicy}
+
+#|
+||Field | Description ||
+|| Empty | > ||
+|#
+
+## LeastconnBalancingPolicy {#yandex.cloud.mdb.postgresql.v1.LeastconnBalancingPolicy}
+
+#|
+||Field | Description ||
+|| Empty | > ||
+|#
+
+## LocalizedRoundRobinBalancingPolicy {#yandex.cloud.mdb.postgresql.v1.LocalizedRoundRobinBalancingPolicy}
+
+#|
+||Field | Description ||
+|| Empty | > ||
 |#
 
 ## ManagedRepack {#yandex.cloud.mdb.postgresql.v1.ManagedRepack}

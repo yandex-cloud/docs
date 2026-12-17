@@ -43,6 +43,7 @@
 
     ```bash
     yc serverless trigger v2 create yandex-forms <имя_триггера> \
+      --description <описание_триггера> \
       --survey-id <идентификатор_формы> \
       --cloud-organization-id <идентификатор_организации_Yandex_Cloud> \
       --oauth-token <OAuth-токен> \
@@ -63,6 +64,7 @@
 
     Где:
 
+    * `--description` — описание триггера. Необязательный параметр.
     * `--survey-id` — идентификатор формы в Яндекс Формах, при получении ответов из которой будет запускаться триггер.
     * `--cloud-organization-id` — [идентификатор организации](../../../organization/operations/organization-get-id.md) в Yandex Cloud. Используйте параметр `--organization-id`, чтобы вместо него указать идентификатор организации Яндекс 360 для бизнеса.
     * `--oauth-token` — OAuth-токен пользователя с правами на изменение настроек интеграций формы.
@@ -90,6 +92,7 @@
     folder_id: b1gc1t4cb638********
     created_at: "2026-12-09T13:49:06.696016888Z"
     name: test
+    description: Ответы на форму
     source:
       yandex_forms:
         survey_id: gt4an5cap44d********
@@ -125,7 +128,8 @@
 
         ```hcl
         resource "yandex_serverless_triggers" "my_trigger" {
-          name = "<имя_триггера>"
+          name        = "<имя_триггера>"
+          description = "<описание_триггера>"
           source = {
             yandex_forms = {
               survey_id             = "<идентификатор_формы>"
@@ -168,7 +172,7 @@
             * `cloud_organization_id` — [идентификатор организации](../../../organization/operations/organization-get-id.md) в Yandex Cloud. Используйте параметр `organization_id`, чтобы вместо него указать идентификатор организации Яндекс 360 для бизнеса.
             * `oauth_token` — OAuth-токен пользователя с правами на изменение настроек интеграций формы.
 
-        * `action` — параметры приемника. Блок можно указать несколько раз, чтобы триггер вызывал несколько ресурсов, в том числе разных типов. Максимальное количество ресурсов ограничено [лимитами](../../concepts/limits.md#functions-limits).
+        * `action` — параметры приемника. В блоке можно указать несколько приемников, чтобы триггер вызывал несколько ресурсов, в том числе разных типов. Максимальное количество приемников ограничено [лимитами](../../concepts/limits.md#functions-limits).
         
             * `invoke_function` — параметры функции:
         
@@ -219,7 +223,7 @@
         Terraform создаст все требуемые ресурсы. Проверить появление ресурсов можно в [консоли управления](https://console.yandex.cloud) или с помощью команды [CLI](../../../cli/quickstart.md):
 
         ```bash
-        yc serverless trigger list
+        yc serverless trigger v2 list
         ```
 
 - API {#api}
@@ -231,6 +235,7 @@
 ## Проверить результат {#check-result}
 
 Проверьте, что триггер работает корректно. Для этого посмотрите [логи функции](../function/function-logs.md), в них отображается информация о вызовах.
+
 
 #### Полезные ссылки {#see-also}
 

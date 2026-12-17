@@ -115,20 +115,4 @@ items:
         href: billing/how-to/unpin-card.md
       - name: Как сменить владельца аккаунта для юридических лиц
         href: billing/how-to/changing-account-owner-for-legal-entities.md
-  - name: Legal
-    items:
-      - name: Все решения для Legal
-        href: legal/index.md
-      - name: Решения для известных проблем Legal
-        href: legal/known-issues/index.md
-        hidden: true
-      - name: Примеры конфигураций и сценариев Legal
-        href: legal/how-to/index.md
-        hidden: true
-      - name: >-
-          Нужно ли заключать отдельный договор по № 152-ФЗ для размещения
-          персональных данных
-        href: legal/how-to/fl-152.md
-      - name: Как стать поставщиком услуг для Яндекса
-        href: legal/how-to/becoming-a-service-supplier.md
 path: ru/troubleshooting/toc.yaml

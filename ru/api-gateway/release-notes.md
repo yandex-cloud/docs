@@ -9,6 +9,30 @@ alternate:
 
 # История изменений в {{ api-gw-full-name }}
 
+## Ноябрь 2026 {#november-2026}
+
+### Обновления {#updates-november-2026}
+
+* Настроена отправка [логов API-шлюзов](operations/api-gw-logs.md) в {{ monium-name }}.
+
+### Исправления и улучшения {#fixes-improvements-november-2026}
+
+* Ускорена проверка спецификации OpenAPI 3 при инициализации API-шлюза.
+
+## Октябрь 2026 {#october-2026}
+
+### Исправления и улучшения {#fixes-improvements-october-2026}
+
+* Исправлена обработка запросов, тело которых содержит данные в кодировке, отличной от UTF-8.
+* Исправлена ошибка, из-за которой в консоли управления не удавалось создать [триггер для {{ container-registry-name }}](concepts/trigger/cr-trigger.md).
+
+## Сентябрь 2026 {#september-2026}
+
+### Исправления и улучшения {#fixes-improvements-september-2026}
+
+* Исправлена ошибка, из-за которой запросы с неверными данными авторизации могли блокировать доставку сообщений [триггеру для Telegram](concepts/trigger/telegram-trigger.md).
+* Исправлено заполнение поля `request_parameters.rule` в [аудитных логах](at-ref.md) {{ at-name }} для триггеров.
+
 ## Апрель 2026 {#april-2026}
 
 ### Исправления и улучшения {#fixes-improvements}

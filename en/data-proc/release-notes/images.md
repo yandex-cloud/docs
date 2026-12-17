@@ -12,7 +12,7 @@ For a complete list of available and deprecated {{ dataproc-name }} images, see 
 
 ### 2.2.11 (beta) {#2-2-11}
 
-* Fixed the [CVE-2026-64564 (SCTPhantom)](../../security/security-bulletins/index.md#CVE-2026-64564) and [CVE-2026-31431 (Copy Fail)](../../security/security-bulletins/index.md#CVE-2026-31431) vulnerabilities.
+* Fixed the [CVE-2026-64564 (SCTPhantom)]({{ cloud-link-site }}/security/security-bulletins#CVE-2026-64564) and [CVE-2026-31431 (Copy Fail)]({{ cloud-link-site }}/security/security-bulletins#CVE-2026-31431) vulnerabilities.
 
 ### 2.2.10 (beta) {#2-2-10}
 
@@ -68,7 +68,7 @@ For a complete list of available and deprecated {{ dataproc-name }} images, see 
 
 ### 2.1.23 {#2-1-23}
 
-* Fixed the [CVE-2026-64564 (SCTPhantom)](../../security/security-bulletins/index.md#CVE-2026-64564) and [CVE-2026-31431 (Copy Fail)](../../security/security-bulletins/index.md#CVE-2026-31431) vulnerabilities.
+* Fixed the [CVE-2026-64564 (SCTPhantom)]({{ cloud-link-site }}/security/security-bulletins#CVE-2026-64564) and [CVE-2026-31431 (Copy Fail)]({{ cloud-link-site }}/security/security-bulletins#CVE-2026-31431) vulnerabilities.
 
 ### 2.1.22 {#2-1-22}
 

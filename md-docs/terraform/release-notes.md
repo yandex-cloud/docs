@@ -1,5 +1,16 @@
 [Документация Yandex Cloud](../index.md) > [Terraform в Yandex Cloud](index.md) > Справочник Terraform > История изменений (англ.)
 
+## 0.267.0 (December 17, 2026)
+
+##### BUG FIXES:
+* kubernetes_marketplace_helm_release: Remove sensitive Helm values from debug logs.
+
+##### ENHANCEMENTS:
+* compute: add `slot_stats.occupied` to `yandex_compute_reserved_instance_pool` data source
+* compute: add `slot_stats.occupied` to `yandex_compute_reserved_instance_pool` resource
+
+
+
 ## 0.266.0 (December 15, 2026)
 
 ##### FEATURES:

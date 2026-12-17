@@ -113,19 +113,4 @@ items:
         href: billing/how-to/unpin-card.md
       - name: How to change the owner for a business account
         href: billing/how-to/changing-account-owner-for-legal-entities.md
-  - name: Legal
-    items:
-      - name: All solutions for legal
-        href: legal/index.md
-      - name: Solutions for known legal issues
-        href: legal/known-issues/index.md
-        hidden: true
-      - name: Sample legal configurations and use cases
-        href: legal/how-to/index.md
-        hidden: true
-      - name: >-
-          Whether you need to conclude a separate agreement to place personal
-          data to comply with the requirements of the Russian Federal Law No.
-          152-FZ on Personal Data
-        href: legal/how-to/fl-152.md
 path: en/troubleshooting/toc.yaml

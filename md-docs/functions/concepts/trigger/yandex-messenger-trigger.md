@@ -4,7 +4,7 @@
 
 [Триггер](index.md) для Телемоста вызывает функцию Cloud Functions, когда бот мессенджера получает новое обновление: сообщение, реакцию, вход пользователя в чат и другие события.
 
-Для создания триггера необходим OAuth-токен Telegram-бота. Триггеру для Телемоста необходим [сервисный аккаунт](../../../iam/concepts/users/service-accounts.md)  для вызова функции.
+Для создания триггера необходим OAuth-токен бота Телемоста. Триггеру для Телемоста необходим [сервисный аккаунт](../../../iam/concepts/users/service-accounts.md) для вызова функции.
 
 О том, как создать триггер для Телемоста, читайте в инструкции [Создать триггер для Телемоста, который вызывает функцию Cloud Functions](../../operations/trigger/yandex-messenger-trigger-create.md).
 
@@ -15,9 +15,10 @@
 
 ## Формат сообщения от триггера для Телемоста {#format}
 
-После того как триггер сработает, он отправит в функцию объект в [формате Телемоста](https://yandex.ru/dev/messenger/doc/ru/api-requests/update-polling#responses).
+Если шаблон преобразования не задан, триггер отправляет в функцию объект в [формате Телемоста](https://yandex.ru/dev/messenger/doc/ru/api-requests/update-polling#responses).
 
-## См. также {#see-also}
+
+#### Полезные ссылки {#see-also}
 
 * [Триггер для Телемоста, который вызывает контейнер Serverless Containers](../../../serverless-containers/concepts/trigger/yandex-messenger-trigger.md)
 * [Триггер для Телемоста, который отправляет сообщения в WebSocket-соединения](../../../api-gateway/concepts/trigger/yandex-messenger-trigger.md)

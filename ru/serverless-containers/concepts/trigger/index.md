@@ -25,7 +25,8 @@ _Триггер_ — условие, при выполнении которог�
 * [триггер для почты](mail-trigger.md);
 * [триггер для Телемоста](yandex-messenger-trigger.md);
 * [триггер для {{ forms-full-name }}](yandex-forms-trigger.md);
-* [триггер для Telegram](telegram-trigger.md).
+* [триггер для Telegram](telegram-trigger.md);
+* [триггер для мессенджера MAX](max-trigger.md).
 
 {% include [trigger-intro-note](../../../_includes/functions/trigger-intro-note.md) %}
 

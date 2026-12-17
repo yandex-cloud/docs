@@ -12,7 +12,7 @@
 
 ## Перед началом работы {#before-you-begin}
 
-Раздел Yandex SIEM появится в интерфейсе Cloud Center как модуль Security Deck после одобрения заявки на доступ.
+Раздел Yandex SIEM появится в интерфейсе Cloud Center на вкладке **Security** после одобрения заявки на доступ.
 
 Для работы с сервисом вам потребуется [роль](../../../iam/roles-reference.md#ycdr-admin) `ycem.editor`.
 
@@ -24,7 +24,7 @@
 
 - Интерфейс Cloud Center {#cloud-center}
 
-  1. Перейдите в сервис [Security Deck](https://center.yandex.cloud/security/).
+  1. Войдте в [Cloud Center](https://center.yandex.cloud) и перейдите на вкладку [Security](https://center.yandex.cloud/security/).
   1. На панели слева выберите **Yandex SIEM**.
   1. Перейдите на вкладку **Расследования**.
 

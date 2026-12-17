@@ -24,6 +24,8 @@
 
  - [Деактивировать и активировать окружение](operations/workspaces/deactivate-activate.md)
 
+ - [Управлять коннекторами окружения](operations/workspaces/work-with-connectors.md)
+
  - [Удалить окружение](operations/workspaces/delete.md)
 
 ### Алерты

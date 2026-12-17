@@ -9,9 +9,10 @@ alternate:
 
 # Окружения {{ sd-full-name }}
 
-* [{#T}](create.md).
-* [{#T}](view-dashboard.md).
-* [{#T}](update.md).
-* [{#T}](manage-access.md).
-* [{#T}](deactivate-activate.md).
-* [{#T}](delete.md).
+* [{#T}](create.md)
+* [{#T}](view-dashboard.md)
+* [{#T}](update.md)
+* [{#T}](manage-access.md)
+* [{#T}](deactivate-activate.md)
+* [{#T}](work-with-connectors.md)
+* [{#T}](delete.md)

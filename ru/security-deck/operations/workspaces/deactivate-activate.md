@@ -20,9 +20,7 @@ alternate:
 - Интерфейс {{ sd-name }} {#cloud-sd}
 
   1. Перейдите в сервис [{{ sd-full-name }}]({{ link-sd-main }}).
-  1. На панели слева выберите ![vector-circle](../../../_assets/console-icons/vector-circle.svg) **{{ ui-key.yacloud_org.app.security.label_workspace_12Kax }}**.
-  1. В верхней части окна выберите нужное [окружение](../../concepts/workspace.md).
-  1. Справа от имени окружения нажмите ![ellipsis](../../../_assets/console-icons/ellipsis.svg) и выберите ![alt text](../../../_assets/console-icons/ban.svg) **{{ ui-key.yacloud_org.security.workspaces.WorkspaceActionsMenu.stop_wvkkb }}**.
+  1. В блоке **Окружения Security Deck** справа от имени окружения нажмите ![ellipsis](../../../_assets/console-icons/ellipsis.svg) и выберите ![alt text](../../../_assets/console-icons/ban.svg) **{{ ui-key.yacloud_org.security.workspaces.WorkspaceActionsMenu.stop_wvkkb }}**.
   1. В открывшемся окне подтвердите деактивацию.
 
 {% endlist %}
@@ -34,9 +32,7 @@ alternate:
 - Интерфейс {{ sd-name }} {#cloud-sd}
 
   1. Перейдите в сервис [{{ sd-full-name }}]({{ link-sd-main }}).
-  1. На панели слева выберите ![vector-circle](../../../_assets/console-icons/vector-circle.svg) **{{ ui-key.yacloud_org.app.security.label_workspace_12Kax }}**.
-  1. В верхней части окна выберите нужное окружение.
-  1. Нажмите кнопку **{{ ui-key.yacloud_org.security.workspaces.WorkspaceInactiveAlert.activate_Y5mCr }}**.
+  1. В блоке **Окружения Security Deck** справа от имени окружения нажмите ![ellipsis](../../../_assets/console-icons/ellipsis.svg) и выберите ![alt](../../../_assets/console-icons/arrows-rotate-right.svg) **{{ ui-key.yacloud_org.security.workspaces.WorkspaceInactiveAlert.activate_Y5mCr }}**.
   1. В открывшемся окне подтвердите активацию.
 
 {% endlist %}

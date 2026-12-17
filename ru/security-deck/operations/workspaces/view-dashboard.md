@@ -18,8 +18,7 @@ alternate:
 - Интерфейс {{ sd-name }} {#cloud-sd}
 
   1. Перейдите в сервис [{{ sd-full-name }}]({{ link-sd-main }}).
-  1. На панели слева выберите ![vector-circle](../../../_assets/console-icons/vector-circle.svg) **{{ ui-key.yacloud_org.app.security.label_workspace_12Kax }}**.
-  1. В верхней части окна выберите нужное [окружение](../../concepts/workspace.md).
+  1. В блоке **Окружения Security Deck** выберите окружение.
   1. Перейдите на вкладку **{{ ui-key.yacloud_org.security.workspaces.WorkspacePageLayout.overview_tab }}**.
 
       На открывшемся дашборде будет отображена основная информация о результатах проверок безопасности в выбранном окружении. В зависимости от настроенных в окружении модулей {{ sd-name }} дашборд содержит карточки с общими сведениями:
@@ -37,8 +36,7 @@ alternate:
 - Интерфейс {{ sd-name }} {#cloud-sd}
 
   1. Перейдите в сервис [{{ sd-full-name }}]({{ link-sd-main }}).
-  1. На панели слева выберите ![vector-circle](../../../_assets/console-icons/vector-circle.svg) **{{ ui-key.yacloud_org.app.security.label_workspace_12Kax }}**.
-  1. В верхней части окна выберите нужное окружение.
+  1. В блоке **Окружения Security Deck** выберите окружение.
   1. Перейдите на вкладку **{{ ui-key.yacloud_org.security.workspaces.WorkspacePageLayout.operations_tab }}**.
 
       На открывшейся странице отобразится список с операциями, выполненными и выполняемыми с выбранным окружением. Список операций содержит следующую информацию об операциях:

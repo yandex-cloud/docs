@@ -19,7 +19,7 @@ alternate:
 
 ## Создайте расследование {#create-investigation}
 
-1. Перейдите в сервис [{{ sd-name }}]({{ link-sd-main }}).
+1. Войдте в [{{ cloud-center }}]({{ cloud-center-link }}) и перейдите на вкладку [{{ security-name }}]({{ link-sd-main }}).
 1. На панели слева выберите **{{ yandex-siem-full-name }}**.
 1. Перейдите на вкладку **{{ ui-key.yacloud_org.security.ycdr.YcdrPageLayout.investigations_wYxSe }}**.
 1. Нажмите **{{ ui-key.yacloud_org.security.siem.InvestigationsPage.create-investigation_iCPUP }}**.

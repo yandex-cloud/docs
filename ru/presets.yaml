@@ -1062,6 +1062,7 @@ default:
       admin: managed-greenplum.admin
       auditor: managed-greenplum.auditor
       editor: managed-greenplum.editor
+      operator: managed-greenplum.operator
       viewer: managed-greenplum.viewer
     mkf:
       admin: managed-kafka.admin
@@ -1246,6 +1247,7 @@ default:
   search-api-request-ch: 400 символов
   search-api-request-w: 40 слов
   security-group: enp6saqnq4ie********
+  security-name: Security
   security-standard-ai-current-version: 1.0.0
   security-standard-current-version: 1.4.4
   serial-ssh-host: serialssh.cloud.yandex.net
@@ -3119,6 +3121,13 @@ default:
         search:
           actions:
             execute: Выполнить запрос
+      logs-errors:
+        labels:
+          title: Метки
+        row-details:
+          go-to-logs: Перейти в логи
+        table:
+          count: Количество
       logs-metrics:
         form:
           block:
@@ -4062,8 +4071,11 @@ default:
         label_comp: Соответствие требованиям
         label_dspm: Контроль данных
         label_settings: Параметры Security Deck
+        label_siem: SIEM
         onboarding:
           label_select-default-folder: Выберите каталог по умолчанию
+        overview:
+          title_security-deck: Security Deck
         settings:
           general:
             section_default-storage_label: Хранилище по умолчанию
@@ -4311,6 +4323,7 @@ default:
           SiemPageLayout:
             correlationRules: Правила корреляции
             exceptions: Исключения
+            monitoring_g8HSZ: Мониторинг
           tab_history: История
           template_type_global_qSrVE: Общие
           template_type_local_77J2t: Инстанс
@@ -4370,6 +4383,7 @@ default:
           DownloadCspmScanResultsDialog:
             action_download-file_gJ3Vh: Скачать файл
           module_dspm_xxxxx: Контроль данных (DSPM)
+          module_td_xxxxx: Обнаружение угроз (TD)
           module-cspm_gozhj: Контроль конфигурации (CSPM)
           module-kspm_n9o93: Контроль Kubernetes (KSPM)
           namespace-checkbox_85krx: Пространства имен
@@ -4415,6 +4429,8 @@ default:
             standartsTitle_cxvJ8: Модули контроля
           WorkspaceOnboardingPageLayout:
             pageTitle_ehdBw: Создание и настройка окружения
+          WorkspaceOverviewPage:
+            empty_view_action_kcXZL: Настроить окружение
           WorkspacePageLayout:
             acl_tab: Права доступа
             edit_action: Параметры окружения

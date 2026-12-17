@@ -8,7 +8,7 @@
 
 ### 2.2.11 (бета) {#2-2-11}
 
-* Устранены уязвимости [CVE-2026-64564 (SCTPhantom)](../../security/security-bulletins/index.md#CVE-2026-64564) и [CVE-2026-31431 (Copy Fail)](../../security/security-bulletins/index.md#CVE-2026-31431).
+* Устранены уязвимости [CVE-2026-64564 (SCTPhantom)](https://yandex.cloud/ru/security/security-bulletins#CVE-2026-64564) и [CVE-2026-31431 (Copy Fail)](https://yandex.cloud/ru/security/security-bulletins#CVE-2026-31431).
 
 ### 2.2.10 (бета) {#2-2-10}
 
@@ -69,7 +69,7 @@
 
 ### 2.1.23 {#2-1-23}
 
-* Устранены уязвимости [CVE-2026-64564 (SCTPhantom)](../../security/security-bulletins/index.md#CVE-2026-64564) и [CVE-2026-31431 (Copy Fail)](../../security/security-bulletins/index.md#CVE-2026-31431).
+* Устранены уязвимости [CVE-2026-64564 (SCTPhantom)](https://yandex.cloud/ru/security/security-bulletins#CVE-2026-64564) и [CVE-2026-31431 (Copy Fail)](https://yandex.cloud/ru/security/security-bulletins#CVE-2026-31431).
 
 ### 2.1.22 {#2-1-22}
 

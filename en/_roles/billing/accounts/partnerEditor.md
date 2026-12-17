@@ -7,7 +7,7 @@ On the {{ yandex-cloud }} partner portal, users with this role can:
 * View the list of accounts and info on them (except for personal data), as well as edit such info.
 * View the list of contacts and info on them (except for personal data), as well as edit such contacts.
 * View the list of [partner deals](../../../partner/terms.md#deal-reg) and info on them (except for personal data), as well as edit such info.
-* View the list of [partner discounts](../../../partner/portal.md#premium).
+* View the list of [partner bonuses](../../../partner/terms.md#partner-award).
 * View the [partner tools](../../../partner/program/var-tools.md) page.
 
 This role includes the `billing.accounts.partnerViewer` permissions.

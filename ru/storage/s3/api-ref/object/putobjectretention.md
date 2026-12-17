@@ -10,7 +10,7 @@ alternate:
 
 Чтобы на версии объектов можно было устанавливать блокировки, в бакете должен быть включен механизм блокировок. Включить его можно с помощью метода [putObjectLockConfiguration](../bucket/putobjectlockconfiguration.md).
 
-Изменить установленную блокировку может только пользователь с [ролью `storage.admin`](../../../security/index.md). При изменении [управляемой блокировки](../../../concepts/object-lock.md#types) нужно использовать заголовок, подтверждающий обход блокировки (смотрите [ниже](#request-headers)). Строгую блокировку можно только продлить. Проверить блокировку можно с помощью метода [getObjectRetention](getobjectretention.md).
+Установить или продлить блокировку может пользователь с [ролью `storage.uploader`](../../../security/index.md#storage-uploader). Для сокращения срока, изменения типа или снятия [управляемой блокировки](../../../concepts/object-lock.md#types) нужна [роль `storage.admin`](../../../security/index.md#storage-admin) и заголовок, подтверждающий обход блокировки (смотрите [ниже](#request-headers)). Строгую блокировку можно только продлить. Проверить блокировку можно с помощью метода [getObjectRetention](getobjectretention.md).
 
 {% include [s3-api-intro-include](../../../../_includes/storage/s3-api-intro-include.md) %}
 
@@ -38,7 +38,7 @@ PUT /{bucket}/{key}?retention&versionId={versionId} HTTP/2
 
 Используйте в запросе необходимые [общие заголовки](../common-request-headers.md).
 
-Также, если на версию объекта установлена [временная управляемая блокировка](../../../concepts/object-lock.md#types) (governance-mode retention), обязательно используйте заголовок, описанный ниже, чтобы обойти блокировку и подтвердить ее изменение.
+Чтобы сократить срок, изменить тип или снять [временную управляемую блокировку](../../../concepts/object-lock.md#types) (governance-mode retention), используйте заголовок, описанный ниже. Для продления блокировки обход не требуется.
 
 Заголовок | Описание
 --- | ---

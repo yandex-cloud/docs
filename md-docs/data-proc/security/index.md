@@ -148,8 +148,7 @@ flowchart BT
 * просматривать информацию о назначенных правах доступа к ресурсам сервиса Cloud Logging;
 * просматривать информацию о выгрузках логов;
 * просматривать в консоли управления информацию об объеме потребления ресурсов и [квот](../../compute/concepts/limits.md#compute-quotas) Compute Cloud, о [лимитах дисков](../../compute/concepts/limits.md#compute-limits-disks);
-* просматривать информацию о квотах сервисов [Cloud DNS](../../dns/concepts/limits.md#cloud-dns-quotas), 
-[Virtual Private Cloud](../../vpc/concepts/limits.md#vpc-quotas) и [Monium](../../monium/concepts/limits.md#default-quotas);
+* просматривать информацию о квотах сервисов [Cloud DNS](../../dns/concepts/limits.md#cloud-dns-quotas), [Virtual Private Cloud](../../vpc/concepts/limits.md#vpc-quotas) и [Monium](../../monium/concepts/limits.md#default-quotas);
 * просматривать списки операций с ресурсами сервиса Compute Cloud и информацию об операциях, а также отменять выполнение этих операций;
 * просматривать информацию об операциях с ресурсами сервиса Virtual Private Cloud;
 * просматривать список [зон доступности](../../overview/concepts/geo-scope.md), информацию о них и о назначенных правах доступа к ним;

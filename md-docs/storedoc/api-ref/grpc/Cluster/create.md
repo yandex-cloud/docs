@@ -1417,7 +1417,8 @@ Creates a StoreDoc cluster in the specified folder.
             "warm_min_connections_in_sharding_task_executor_pool_on_startup_wait_ms": "google.protobuf.Int64Value",
             "sharding_task_executor_pool_max_size_for_config_servers": "google.protobuf.Int64Value",
             "sharding_task_executor_pool_min_size_for_config_servers": "google.protobuf.Int64Value",
-            "redact_client_log_data": "google.protobuf.BoolValue"
+            "redact_client_log_data": "google.protobuf.BoolValue",
+            "heartbeat_frequency_ms": "google.protobuf.Int64Value"
           },
           "audit_log": {
             "filter": "string"
@@ -1480,7 +1481,8 @@ Creates a StoreDoc cluster in the specified folder.
             "warm_min_connections_in_sharding_task_executor_pool_on_startup_wait_ms": "google.protobuf.Int64Value",
             "sharding_task_executor_pool_max_size_for_config_servers": "google.protobuf.Int64Value",
             "sharding_task_executor_pool_min_size_for_config_servers": "google.protobuf.Int64Value",
-            "redact_client_log_data": "google.protobuf.BoolValue"
+            "redact_client_log_data": "google.protobuf.BoolValue",
+            "heartbeat_frequency_ms": "google.protobuf.Int64Value"
           },
           "audit_log": {
             "filter": "string"
@@ -1704,6 +1706,7 @@ User security groups ||
 Deletion Protection inhibits deletion of the cluster ||
 || maintenance_window | **[MaintenanceWindow](#yandex.cloud.mdb.mongodb.v1.MaintenanceWindow)**
 
+Deprecated. Use maintenance_windows instead.
 Maintenance window settings for the cluster. ||
 || disk_encryption_key_id | **[google.protobuf.StringValue](https://developers.google.com/protocol-buffers/docs/reference/csharp/class/google/protobuf/well-known-types/string-value)**
 
@@ -5875,6 +5878,12 @@ Enables redacting any message accompanying a given log event before logging.
 This prevents the mongod or mongos from writing potentially sensitive data
 stored on the database to the diagnostic log.
 https://mongo-db.ru/reference/configuration-options/index.html#mongodb-setting-security.redactClientLogData ||
+|| heartbeat_frequency_ms | **[google.protobuf.Int64Value](https://developers.google.com/protocol-buffers/docs/reference/csharp/class/google/protobuf/well-known-types/int64-value)**
+
+The interval in milliseconds at which mongos monitors replica set members.
+The default is 10000. Changing this setting requires a restart.
+
+Acceptable values are 500 to 10000, inclusive. ||
 |#
 
 ## AuditLog {#yandex.cloud.mdb.mongodb.v1.config.MongosConfig.AuditLog}

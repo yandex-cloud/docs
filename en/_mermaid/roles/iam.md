@@ -26,6 +26,10 @@ flowchart BT
     iam.serviceAccounts.user["`iam.serviceAccounts.
     user`"]
     iam.serviceAccounts.user ---> iam.admin
+    iam.serviceAccounts.operator["`iam.serviceAccounts.
+    operator`"]
+    iam.serviceAccounts.operator --> iam.serviceAccounts.admin
+    iam.serviceAccounts.operator --> iam.editor
     iam.editor ---> iam.admin
     iam.serviceAccounts.tokenCreator["`iam.serviceAccounts.
     tokenCreator`"]

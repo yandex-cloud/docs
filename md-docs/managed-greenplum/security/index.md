@@ -119,6 +119,21 @@ flowchart BT
 
 Роль `managed-greenplum.user` позволяет использовать [кластеры Yandex MPP Analytics for PostgreSQL](../concepts/index.md).
 
+#### managed-greenplum.operator {#managed-greenplum-operator}
+
+Роль `managed-greenplum.operator` позволяет запускать и останавливать кластеры Yandex MPP Analytics for PostgreSQL, управлять заданиями на техническое обслуживание, а также запросами и сессиями в командном центре.
+
+Пользователи с этой ролью могут:
+
+* просматривать информацию о [кластерах Yandex MPP Analytics for PostgreSQL](../concepts/index.md), запускать и останавливать кластеры;
+* просматривать информацию о назначенных [правах доступа](../../iam/concepts/access-control/index.md) к кластерам;
+* просматривать информацию о заданиях на [техническое обслуживание](../concepts/maintenance.md) кластеров и изменять такие задания;
+* просматривать информацию о [хостах](../concepts/instance-types.md) и [резервных копиях](../concepts/backup.md) кластеров;
+* просматривать данные [командного центра](../operations/command-center.md), прерывать запросы и сессии, в том числе несколько сессий одновременно, и переносить запросы между [ресурсными группами](../concepts/resource-groups.md);
+* просматривать информацию о [квотах](../concepts/limits.md#quotas) и операциях с ресурсами сервиса Yandex MPP Analytics for PostgreSQL.
+
+Включает разрешения, предоставляемые ролью `managed-greenplum.maintenanceTask.editor`.
+
 #### managed-greenplum.editor {#managed-greenplum-editor}
 
 Роль `managed-greenplum.editor` позволяет управлять кластерами Yandex MPP Analytics for PostgreSQL в сервисе Yandex MPP Analytics for PostgreSQL.
@@ -130,11 +145,11 @@ flowchart BT
 * просматривать информацию о [хостах](../concepts/instance-types.md) кластеров Yandex MPP Analytics for PostgreSQL, а также создавать, изменять и удалять их;
 * просматривать информацию о [резервных копиях](../concepts/backup.md) кластеров Yandex MPP Analytics for PostgreSQL, создавать и удалять резервные копии кластеров, а также восстанавливать кластеры из резервных копий;
 * просматривать логи работы кластеров Yandex MPP Analytics for PostgreSQL;
-* просматривать информацию о результатах диагностики производительности кластеров Yandex MPP Analytics for PostgreSQL;
+* просматривать данные [командного центра](../operations/command-center.md), прерывать запросы и сессии и переносить запросы между ресурсными группами;
 * просматривать информацию о [квотах](../concepts/limits.md#quotas) сервиса Yandex MPP Analytics for PostgreSQL;
 * просматривать информацию об операциях с ресурсами сервиса Yandex MPP Analytics for PostgreSQL.
 
-Включает разрешения, предоставляемые ролями `managed-greenplum.viewer`, `managed-greenplum.user`, `managed-greenplum.restorer` и `managed-greenplum.maintenanceTask.editor`.
+Включает разрешения, предоставляемые ролями `managed-greenplum.viewer`, `managed-greenplum.user`, `managed-greenplum.restorer` и `managed-greenplum.operator`.
 
 Для создания кластеров Yandex MPP Analytics for PostgreSQL в сервисе Yandex MPP Analytics for PostgreSQL дополнительно необходима роль `vpc.user`.
 
@@ -299,13 +314,15 @@ flowchart BT
 
 ## Какие роли необходимы {#required-roles}
 
-Чтобы пользоваться сервисом, необходима роль [managed-greenplum.editor или выше](../../iam/concepts/access-control/roles.md) на каталог, в котором создается кластер. Роль `managed-greenplum.viewer` позволит только просматривать список кластеров.
+Для управления кластерами необходима роль [managed-greenplum.editor или выше](../../iam/concepts/access-control/roles.md) на каталог, в котором создается кластер. Для просмотра информации о кластерах достаточно роли `managed-greenplum.viewer`.
 
 Чтобы создать кластер Yandex MPP Analytics for PostgreSQL, нужна роль [vpc.user](../../vpc/security/index.md#vpc-user) и роль `managed-greenplum.editor` или выше.
 
 Чтобы просматривать кластеры управляемых баз данных (MDB) на дашборде в [консоли управления](https://console.yandex.cloud), нужна роль [mdb.viewer](../../iam/roles-reference.md#mdb-viewer).
 
 Вы всегда можете назначить роль, которая дает более широкие разрешения. Например, назначить `managed-greenplum.admin` вместо `managed-greenplum.editor`.
+
+Для просмотра данных командного центра достаточно роли `managed-greenplum.viewer`, а для управления запросами и сессиями — `managed-greenplum.operator`, `managed-greenplum.editor` или `managed-greenplum.admin`. Подробнее — в разделе [Работа с командным центром](../operations/command-center.md#required-roles).
 
 ## Что дальше {#whats-next}
 

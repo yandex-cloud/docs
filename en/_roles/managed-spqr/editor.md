@@ -1,7 +1,7 @@
 The `managed-spqr.editor` role enables managing {{ SPQR }} clusters.
 
 Users with this role can:
-* View info on {{ SPQR }} [clusters](../../iam/concepts/access-control/index.md) and [access permissions](../../iam/concepts/access-control/index.md) granted for them.
+* View info on {{ SPQR }} [clusters](../../managed-spqr/concepts/index.md) and [access permissions](../../iam/concepts/access-control/index.md) granted for them.
 * Create, modify, delete, run, and stop {{ SPQR }} clusters.
 * View info on maintenance tasks for {{ SPQR }} clusters and modify such tasks.
 * View info on {{ SPQR }} cluster [hosts](../../managed-spqr/concepts/instance-types.md), as well as create, modify, and delete them.

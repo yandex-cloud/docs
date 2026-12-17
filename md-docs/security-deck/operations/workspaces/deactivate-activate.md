@@ -16,9 +16,7 @@
 - Интерфейс Security Deck {#cloud-sd}
 
   1. Перейдите в сервис [Yandex Security Deck](https://center.yandex.cloud/security/).
-  1. На панели слева выберите ![vector-circle](../../../_assets/console-icons/vector-circle.svg) **Окружение**.
-  1. В верхней части окна выберите нужное [окружение](../../concepts/workspace.md).
-  1. Справа от имени окружения нажмите ![ellipsis](../../../_assets/console-icons/ellipsis.svg) и выберите ![alt text](../../../_assets/console-icons/ban.svg) **Деактивировать**.
+  1. В блоке **Окружения Security Deck** справа от имени окружения нажмите ![ellipsis](../../../_assets/console-icons/ellipsis.svg) и выберите ![alt text](../../../_assets/console-icons/ban.svg) **Деактивировать**.
   1. В открывшемся окне подтвердите деактивацию.
 
 {% endlist %}
@@ -30,9 +28,7 @@
 - Интерфейс Security Deck {#cloud-sd}
 
   1. Перейдите в сервис [Yandex Security Deck](https://center.yandex.cloud/security/).
-  1. На панели слева выберите ![vector-circle](../../../_assets/console-icons/vector-circle.svg) **Окружение**.
-  1. В верхней части окна выберите нужное окружение.
-  1. Нажмите кнопку **Активировать**.
+  1. В блоке **Окружения Security Deck** справа от имени окружения нажмите ![ellipsis](../../../_assets/console-icons/ellipsis.svg) и выберите ![alt](../../../_assets/console-icons/arrows-rotate-right.svg) **Активировать**.
   1. В открывшемся окне подтвердите активацию.
 
 {% endlist %}

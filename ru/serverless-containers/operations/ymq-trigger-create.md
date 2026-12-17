@@ -172,7 +172,7 @@ alternate:
 
          {% include [tf-triggers-batch-settings](../../_includes/tf-triggers-batch-settings.md) %}
 
-     * `action` — параметры приемника. Блок можно указать несколько раз, чтобы триггер вызывал несколько ресурсов, в том числе разных типов. Максимальное количество ресурсов ограничено [лимитами](../concepts/limits.md#serverless-containers-limits).
+     * `action` — параметры приемника. В блоке можно указать несколько приемников, чтобы триггер вызывал несколько ресурсов, в том числе разных типов. Максимальное количество приемников ограничено [лимитами](../concepts/limits.md#serverless-containers-limits).
 
          * `invoke_container` — параметры контейнера:
 

@@ -72,7 +72,7 @@ flowchart BT
 * просматривать информацию о подключенных [провайдерах](../concepts/index.md#providers) резервного копирования;
 * просматривать информацию о назначенных [правах доступа](../../iam/concepts/access-control/index.md) к политикам резервного копирования;
 * просматривать информацию о [политиках резервного копирования](../concepts/policy.md) и привязанных к ним [ресурсах](../concepts/index.md#protected-resources);
-просматривать информацию о [подключенных](../concepts/vm-connection/index.md) к Cloud Backup ресурсах;
+* просматривать информацию о [подключенных](../concepts/vm-connection/index.md) к Cloud Backup ресурсах;
 * просматривать информацию о [резервных копиях](../concepts/backup.md);
 * просматривать информацию о [квотах](../concepts/limits.md#backup-quotas) сервиса Cloud Backup;
 * просматривать информацию об [облаке](../../resource-manager/concepts/resources-hierarchy.md#cloud);

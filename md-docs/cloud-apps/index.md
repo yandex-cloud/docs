@@ -29,3 +29,5 @@ Yandex Cloud Apps — сервис, который позволяет в оди�
  - [Управление доступом](security/index.md)
 
  - [Аудитные логи Audit Trails](at-ref.md)
+
+ - [Правила тарификации](pricing.md)

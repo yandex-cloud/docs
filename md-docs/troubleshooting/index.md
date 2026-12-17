@@ -97,15 +97,3 @@
  - [Как отвязать банковскую карту от платежного аккаунта](billing/how-to/unpin-card.md)
 
  - [Как сменить владельца аккаунта для юридических лиц](billing/how-to/changing-account-owner-for-legal-entities.md)
-
-## Legal
-
- - [Все решения для Legal](legal/index.md)
-
- - [Решения для известных проблем Legal](legal/known-issues/index.md)
-
- - [Примеры конфигураций и сценариев Legal](legal/how-to/index.md)
-
- - [Нужно ли заключать отдельный договор по № 152-ФЗ для размещения персональных данных](legal/how-to/fl-152.md)
-
- - [Как стать поставщиком услуг для Яндекса](legal/how-to/becoming-a-service-supplier.md)

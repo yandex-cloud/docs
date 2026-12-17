@@ -29,7 +29,7 @@ The `security-deck.admin` role enables managing subscriptions to events of acces
 * View info on {{ managed-k8s-name }} [clusters](../../managed-kubernetes/concepts/index.md#kubernetes-cluster) connected to {{ kspm-name }}, as well as on {{ kspm-name }} users and operations.
 * View info on [alert sinks](../../security-deck/concepts/workspace.md#alert-sinks), as well as create, use, modify, and delete them.
 * View info on access permissions granted for alert sinks and modify such permissions.
-* View info on [alerts](../../security-deck/concepts/workspace.md#connectors), as well as create, modify, and delete them.
+* View info on [alerts](../../security-deck/concepts/alerts.md), as well as create, modify, and delete them.
 * View info on access permissions granted for alerts and modify such permissions.
 * View additional info on alerts and their sources, the list of affected resources, and tips on resolving issues.
 * View the list of comments to alerts, as well as create, modify, and delete such comments.

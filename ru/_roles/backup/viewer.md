@@ -5,7 +5,7 @@
 * просматривать информацию о подключенных [провайдерах](../../backup/concepts/index.md#providers) резервного копирования;
 * просматривать информацию о назначенных [правах доступа](../../iam/concepts/access-control/index.md) к политикам резервного копирования;
 * просматривать информацию о [политиках резервного копирования](../../backup/concepts/policy.md) и привязанных к ним [ресурсах](../../backup/concepts/index.md#protected-resources);
-просматривать информацию о [подключенных](../../backup/concepts/vm-connection/index.md) к {{ backup-name }} ресурсах;
+* просматривать информацию о [подключенных](../../backup/concepts/vm-connection/index.md) к {{ backup-name }} ресурсах;
 * просматривать информацию о [резервных копиях](../../backup/concepts/backup.md);
 * просматривать информацию о [квотах](../../backup/concepts/limits.md#backup-quotas) сервиса {{ backup-name }};
 * просматривать информацию об [облаке](../../resource-manager/concepts/resources-hierarchy.md#cloud);

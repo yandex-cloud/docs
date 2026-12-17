@@ -404,7 +404,7 @@ apiPlayground:
           adminPassword:
             description: |-
               **string**
-              Required field. OpenSearch admin password.
+              OpenSearch admin password.
               The string length in characters must be 10-72.
             type: string
           opensearchSpec:
@@ -437,8 +437,6 @@ apiPlayground:
               **[CloudStorage](#yandex.cloud.mdb.opensearch.v1.CloudStorage)**
               Cloud storage configuration.
             $ref: '#/definitions/CloudStorage'
-        required:
-          - adminPassword
       AnytimeMaintenanceWindow:
         type: object
         properties: {}
@@ -803,7 +801,7 @@ Maintenance windows. ||
 OpenSearch version. ||
 || adminPassword | **string**
 
-Required field. OpenSearch admin password.
+OpenSearch admin password.
 
 The string length in characters must be 10-72. ||
 || opensearchSpec | **[OpenSearchClusterUpdateSpec](#yandex.cloud.mdb.opensearch.v1.OpenSearchClusterUpdateSpec)**

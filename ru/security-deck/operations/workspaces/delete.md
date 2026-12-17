@@ -16,15 +16,7 @@ alternate:
 - Интерфейс {{ sd-name }} {#cloud-sd}
 
   1. Перейдите в сервис [{{ sd-full-name }}]({{ link-sd-main }}).
-  1. На панели слева выберите ![sliders](../../../_assets/console-icons/sliders.svg) **{{ ui-key.yacloud_org.security-center.label_settings }}** и перейдите на вкладку **{{ ui-key.yacloud_org.security.settings.SettingsPageLayout.workspacesLabel_kZyU1 }}**.
-
-      {% note tip %}
-
-      Чтобы быстрее найти нужное окружение, воспользуйтесь фильтром.
-
-      {% endnote %}
-
-  1. В строке с нужным окружением нажмите значок ![ellipsis](../../../_assets/console-icons/ellipsis.svg) и выберите ![trash-bin](../../../_assets/console-icons/trash-bin.svg) **{{ ui-key.yacloud_org.security.workspaces.WorkspaceResourcesForm.actionDelete }}**.
+  1. В блоке **Окружения Security Deck** в строке с нужным окружением нажмите значок ![ellipsis](../../../_assets/console-icons/ellipsis.svg) и выберите ![trash-bin](../../../_assets/console-icons/trash-bin.svg) **{{ ui-key.yacloud_org.security.workspaces.WorkspaceResourcesForm.actionDelete }}**.
   1. В открывшемся окне подтвердите удаление. Для этого в текстовом поле введите имя удаляемого окружения и нажмите кнопку **{{ ui-key.yacloud.common.delete }}**.
 
 {% endlist %}

@@ -8231,6 +8231,21 @@
           "connectionsFolderId": "string",
           "secretsFolderId": "string"
         },
+        "balancerConfig": {
+          "enabled": "boolean",
+          "portConfig": [
+            {
+              "port": "string",
+              "portType": "string",
+              "maxLag": "string",
+              // Includes only one of the fields `roundRobinBalancingPolicy`, `leastconnBalancingPolicy`, `localizedRoundRobinBalancingPolicy`
+              "roundRobinBalancingPolicy": "object",
+              "leastconnBalancingPolicy": "object",
+              "localizedRoundRobinBalancingPolicy": "object"
+              // end of the list of possible fields
+            }
+          ]
+        },
         "managedRepack": {
           "enabled": "boolean"
         },
@@ -8598,6 +8613,7 @@ Acceptable values are 7 to 60, inclusive. ||
 || diskSizeAutoscaling | **[DiskSizeAutoscaling](#yandex.cloud.mdb.postgresql.v1.DiskSizeAutoscaling)** ||
 || fullVersion | **string** ||
 || connectionManager | **[ClusterConnectionManager](#yandex.cloud.mdb.v1.ClusterConnectionManager)** ||
+|| balancerConfig | **[BalancerConfig](#yandex.cloud.mdb.postgresql.v1.BalancerConfig)** ||
 || managedRepack | **[ManagedRepack](#yandex.cloud.mdb.postgresql.v1.ManagedRepack)** ||
 || clientTlsMode | **enum** (ClientTLSMode)
 
@@ -8796,7 +8812,7 @@ The minimum value is 0. ||
 The minimum value is 0. ||
 || autovacuumMaxWorkers | **string** (int64)
 
-Acceptable values are 1 to 32, inclusive. ||
+Acceptable values are 1 to 128, inclusive. ||
 || autovacuumVacuumCostDelay | **string** (int64) ||
 || autovacuumVacuumCostLimit | **string** (int64) ||
 || autovacuumNaptime | **string** (int64)
@@ -9113,7 +9129,7 @@ The minimum value is 0. ||
 The minimum value is 0. ||
 || autovacuumMaxWorkers | **string** (int64)
 
-Acceptable values are 1 to 32, inclusive. ||
+Acceptable values are 1 to 128, inclusive. ||
 || autovacuumVacuumCostDelay | **string** (int64) ||
 || autovacuumVacuumCostLimit | **string** (int64) ||
 || autovacuumNaptime | **string** (int64)
@@ -9436,7 +9452,7 @@ The minimum value is 0. ||
 The minimum value is 0. ||
 || autovacuumMaxWorkers | **string** (int64)
 
-Acceptable values are 1 to 32, inclusive. ||
+Acceptable values are 1 to 128, inclusive. ||
 || autovacuumVacuumCostDelay | **string** (int64) ||
 || autovacuumVacuumCostLimit | **string** (int64) ||
 || autovacuumNaptime | **string** (int64)
@@ -9775,7 +9791,7 @@ The minimum value is 0. ||
 The minimum value is 0. ||
 || autovacuumMaxWorkers | **string** (int64)
 
-Acceptable values are 1 to 32, inclusive. ||
+Acceptable values are 1 to 128, inclusive. ||
 || autovacuumVacuumCostDelay | **string** (int64) ||
 || autovacuumVacuumCostLimit | **string** (int64) ||
 || autovacuumNaptime | **string** (int64)
@@ -10008,6 +10024,7 @@ Acceptable values are 1 to 2147483647, inclusive. ||
 - `LOG_LEVEL_DEBUG3`
 - `LOG_LEVEL_DEBUG2`
 - `LOG_LEVEL_DEBUG1`
+- `LOG_LEVEL_INFO`
 - `LOG_LEVEL_LOG`
 - `LOG_LEVEL_NOTICE`
 - `LOG_LEVEL_WARNING`
@@ -10021,6 +10038,7 @@ Acceptable values are 1 to 2147483647, inclusive. ||
 - `LOG_LEVEL_DEBUG3`
 - `LOG_LEVEL_DEBUG2`
 - `LOG_LEVEL_DEBUG1`
+- `LOG_LEVEL_INFO`
 - `LOG_LEVEL_LOG`
 - `LOG_LEVEL_NOTICE`
 - `LOG_LEVEL_WARNING`
@@ -10034,6 +10052,7 @@ Acceptable values are 1 to 2147483647, inclusive. ||
 - `LOG_LEVEL_DEBUG3`
 - `LOG_LEVEL_DEBUG2`
 - `LOG_LEVEL_DEBUG1`
+- `LOG_LEVEL_INFO`
 - `LOG_LEVEL_LOG`
 - `LOG_LEVEL_NOTICE`
 - `LOG_LEVEL_WARNING`
@@ -10112,7 +10131,7 @@ The minimum value is 0. ||
 The minimum value is 0. ||
 || autovacuumMaxWorkers | **string** (int64)
 
-Acceptable values are 1 to 32, inclusive. ||
+Acceptable values are 1 to 128, inclusive. ||
 || autovacuumVacuumCostDelay | **string** (int64) ||
 || autovacuumVacuumCostLimit | **string** (int64) ||
 || autovacuumNaptime | **string** (int64)
@@ -10204,6 +10223,7 @@ Acceptable values are 1048576 to 549755813888, inclusive. ||
 - `LOG_LEVEL_DEBUG3`
 - `LOG_LEVEL_DEBUG2`
 - `LOG_LEVEL_DEBUG1`
+- `LOG_LEVEL_INFO`
 - `LOG_LEVEL_LOG`
 - `LOG_LEVEL_NOTICE`
 - `LOG_LEVEL_WARNING`
@@ -10231,8 +10251,12 @@ Acceptable values are 0 to 1000, inclusive. ||
 || enableGathermerge | **boolean** ||
 || enableMemoize | **boolean** ||
 || logRecoveryConflictWaits | **boolean** ||
-|| vacuumFailsafeAge | **string** (int64) ||
-|| vacuumMultixactFailsafeAge | **string** (int64) ||
+|| vacuumFailsafeAge | **string** (int64)
+
+Acceptable values are 0 to 2100000000, inclusive. ||
+|| vacuumMultixactFailsafeAge | **string** (int64)
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || pgQualstatsEnabled | **boolean** ||
 || pgQualstatsTrackConstants | **boolean** ||
 || pgQualstatsMax | **string** (int64) ||
@@ -10371,6 +10395,7 @@ Acceptable values are 1 to 2147483647, inclusive. ||
 - `LOG_LEVEL_DEBUG3`
 - `LOG_LEVEL_DEBUG2`
 - `LOG_LEVEL_DEBUG1`
+- `LOG_LEVEL_INFO`
 - `LOG_LEVEL_LOG`
 - `LOG_LEVEL_NOTICE`
 - `LOG_LEVEL_WARNING`
@@ -10384,6 +10409,7 @@ Acceptable values are 1 to 2147483647, inclusive. ||
 - `LOG_LEVEL_DEBUG3`
 - `LOG_LEVEL_DEBUG2`
 - `LOG_LEVEL_DEBUG1`
+- `LOG_LEVEL_INFO`
 - `LOG_LEVEL_LOG`
 - `LOG_LEVEL_NOTICE`
 - `LOG_LEVEL_WARNING`
@@ -10397,6 +10423,7 @@ Acceptable values are 1 to 2147483647, inclusive. ||
 - `LOG_LEVEL_DEBUG3`
 - `LOG_LEVEL_DEBUG2`
 - `LOG_LEVEL_DEBUG1`
+- `LOG_LEVEL_INFO`
 - `LOG_LEVEL_LOG`
 - `LOG_LEVEL_NOTICE`
 - `LOG_LEVEL_WARNING`
@@ -10475,7 +10502,7 @@ The minimum value is 0. ||
 The minimum value is 0. ||
 || autovacuumMaxWorkers | **string** (int64)
 
-Acceptable values are 1 to 32, inclusive. ||
+Acceptable values are 1 to 128, inclusive. ||
 || autovacuumVacuumCostDelay | **string** (int64) ||
 || autovacuumVacuumCostLimit | **string** (int64) ||
 || autovacuumNaptime | **string** (int64)
@@ -10568,6 +10595,7 @@ Acceptable values are 1048576 to 549755813888, inclusive. ||
 - `LOG_LEVEL_DEBUG3`
 - `LOG_LEVEL_DEBUG2`
 - `LOG_LEVEL_DEBUG1`
+- `LOG_LEVEL_INFO`
 - `LOG_LEVEL_LOG`
 - `LOG_LEVEL_NOTICE`
 - `LOG_LEVEL_WARNING`
@@ -10595,8 +10623,12 @@ Acceptable values are 0 to 1000, inclusive. ||
 || enableGathermerge | **boolean** ||
 || enableMemoize | **boolean** ||
 || logRecoveryConflictWaits | **boolean** ||
-|| vacuumFailsafeAge | **string** (int64) ||
-|| vacuumMultixactFailsafeAge | **string** (int64) ||
+|| vacuumFailsafeAge | **string** (int64)
+
+Acceptable values are 0 to 2100000000, inclusive. ||
+|| vacuumMultixactFailsafeAge | **string** (int64)
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || pgQualstatsEnabled | **boolean** ||
 || pgQualstatsTrackConstants | **boolean** ||
 || pgQualstatsMax | **string** (int64) ||
@@ -10733,6 +10765,7 @@ Acceptable values are 1 to 2147483647, inclusive. ||
 - `LOG_LEVEL_DEBUG3`
 - `LOG_LEVEL_DEBUG2`
 - `LOG_LEVEL_DEBUG1`
+- `LOG_LEVEL_INFO`
 - `LOG_LEVEL_LOG`
 - `LOG_LEVEL_NOTICE`
 - `LOG_LEVEL_WARNING`
@@ -10746,6 +10779,7 @@ Acceptable values are 1 to 2147483647, inclusive. ||
 - `LOG_LEVEL_DEBUG3`
 - `LOG_LEVEL_DEBUG2`
 - `LOG_LEVEL_DEBUG1`
+- `LOG_LEVEL_INFO`
 - `LOG_LEVEL_LOG`
 - `LOG_LEVEL_NOTICE`
 - `LOG_LEVEL_WARNING`
@@ -10759,6 +10793,7 @@ Acceptable values are 1 to 2147483647, inclusive. ||
 - `LOG_LEVEL_DEBUG3`
 - `LOG_LEVEL_DEBUG2`
 - `LOG_LEVEL_DEBUG1`
+- `LOG_LEVEL_INFO`
 - `LOG_LEVEL_LOG`
 - `LOG_LEVEL_NOTICE`
 - `LOG_LEVEL_WARNING`
@@ -10837,7 +10872,7 @@ The minimum value is 0. ||
 The minimum value is 0. ||
 || autovacuumMaxWorkers | **string** (int64)
 
-Acceptable values are 1 to 32, inclusive. ||
+Acceptable values are 1 to 128, inclusive. ||
 || autovacuumVacuumCostDelay | **string** (int64) ||
 || autovacuumVacuumCostLimit | **string** (int64) ||
 || autovacuumNaptime | **string** (int64)
@@ -10930,6 +10965,7 @@ Acceptable values are 1048576 to 549755813888, inclusive. ||
 - `LOG_LEVEL_DEBUG3`
 - `LOG_LEVEL_DEBUG2`
 - `LOG_LEVEL_DEBUG1`
+- `LOG_LEVEL_INFO`
 - `LOG_LEVEL_LOG`
 - `LOG_LEVEL_NOTICE`
 - `LOG_LEVEL_WARNING`
@@ -10957,8 +10993,12 @@ Acceptable values are 0 to 1000, inclusive. ||
 || enableGathermerge | **boolean** ||
 || enableMemoize | **boolean** ||
 || logRecoveryConflictWaits | **boolean** ||
-|| vacuumFailsafeAge | **string** (int64) ||
-|| vacuumMultixactFailsafeAge | **string** (int64) ||
+|| vacuumFailsafeAge | **string** (int64)
+
+Acceptable values are 0 to 2100000000, inclusive. ||
+|| vacuumMultixactFailsafeAge | **string** (int64)
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || pgQualstatsEnabled | **boolean** ||
 || pgQualstatsTrackConstants | **boolean** ||
 || pgQualstatsMax | **string** (int64) ||
@@ -11099,6 +11139,7 @@ Acceptable values are 1 to 2147483647, inclusive. ||
 - `LOG_LEVEL_DEBUG3`
 - `LOG_LEVEL_DEBUG2`
 - `LOG_LEVEL_DEBUG1`
+- `LOG_LEVEL_INFO`
 - `LOG_LEVEL_LOG`
 - `LOG_LEVEL_NOTICE`
 - `LOG_LEVEL_WARNING`
@@ -11112,6 +11153,7 @@ Acceptable values are 1 to 2147483647, inclusive. ||
 - `LOG_LEVEL_DEBUG3`
 - `LOG_LEVEL_DEBUG2`
 - `LOG_LEVEL_DEBUG1`
+- `LOG_LEVEL_INFO`
 - `LOG_LEVEL_LOG`
 - `LOG_LEVEL_NOTICE`
 - `LOG_LEVEL_WARNING`
@@ -11125,6 +11167,7 @@ Acceptable values are 1 to 2147483647, inclusive. ||
 - `LOG_LEVEL_DEBUG3`
 - `LOG_LEVEL_DEBUG2`
 - `LOG_LEVEL_DEBUG1`
+- `LOG_LEVEL_INFO`
 - `LOG_LEVEL_LOG`
 - `LOG_LEVEL_NOTICE`
 - `LOG_LEVEL_WARNING`
@@ -11203,7 +11246,7 @@ The minimum value is 0. ||
 The minimum value is 0. ||
 || autovacuumMaxWorkers | **string** (int64)
 
-Acceptable values are 1 to 32, inclusive. ||
+Acceptable values are 1 to 128, inclusive. ||
 || autovacuumVacuumCostDelay | **string** (int64) ||
 || autovacuumVacuumCostLimit | **string** (int64) ||
 || autovacuumNaptime | **string** (int64)
@@ -11297,6 +11340,7 @@ Acceptable values are 1048576 to 549755813888, inclusive. ||
 - `LOG_LEVEL_DEBUG3`
 - `LOG_LEVEL_DEBUG2`
 - `LOG_LEVEL_DEBUG1`
+- `LOG_LEVEL_INFO`
 - `LOG_LEVEL_LOG`
 - `LOG_LEVEL_NOTICE`
 - `LOG_LEVEL_WARNING`
@@ -11324,8 +11368,12 @@ Acceptable values are 0 to 1000, inclusive. ||
 || enableGathermerge | **boolean** ||
 || enableMemoize | **boolean** ||
 || logRecoveryConflictWaits | **boolean** ||
-|| vacuumFailsafeAge | **string** (int64) ||
-|| vacuumMultixactFailsafeAge | **string** (int64) ||
+|| vacuumFailsafeAge | **string** (int64)
+
+Acceptable values are 0 to 2100000000, inclusive. ||
+|| vacuumMultixactFailsafeAge | **string** (int64)
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || pgQualstatsEnabled | **boolean** ||
 || pgQualstatsTrackConstants | **boolean** ||
 || pgQualstatsMax | **string** (int64) ||
@@ -11574,7 +11622,7 @@ The minimum value is 0. ||
 The minimum value is 0. ||
 || autovacuumMaxWorkers | **string** (int64)
 
-Acceptable values are 1 to 32, inclusive. ||
+Acceptable values are 1 to 128, inclusive. ||
 || autovacuumVacuumCostDelay | **string** (int64) ||
 || autovacuumVacuumCostLimit | **string** (int64) ||
 || autovacuumNaptime | **string** (int64)
@@ -11696,8 +11744,12 @@ Acceptable values are 0 to 1000, inclusive. ||
 || enableGathermerge | **boolean** ||
 || enableMemoize | **boolean** ||
 || logRecoveryConflictWaits | **boolean** ||
-|| vacuumFailsafeAge | **string** (int64) ||
-|| vacuumMultixactFailsafeAge | **string** (int64) ||
+|| vacuumFailsafeAge | **string** (int64)
+
+Acceptable values are 0 to 2100000000, inclusive. ||
+|| vacuumMultixactFailsafeAge | **string** (int64)
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || pgQualstatsEnabled | **boolean** ||
 || pgQualstatsTrackConstants | **boolean** ||
 || pgQualstatsMax | **string** (int64) ||
@@ -11945,7 +11997,7 @@ The minimum value is 0. ||
 The minimum value is 0. ||
 || autovacuumMaxWorkers | **string** (int64)
 
-Acceptable values are 1 to 32, inclusive. ||
+Acceptable values are 1 to 128, inclusive. ||
 || autovacuumVacuumCostDelay | **string** (int64) ||
 || autovacuumVacuumCostLimit | **string** (int64) ||
 || autovacuumNaptime | **string** (int64)
@@ -12068,8 +12120,12 @@ Acceptable values are 0 to 1000, inclusive. ||
 || enableGathermerge | **boolean** ||
 || enableMemoize | **boolean** ||
 || logRecoveryConflictWaits | **boolean** ||
-|| vacuumFailsafeAge | **string** (int64) ||
-|| vacuumMultixactFailsafeAge | **string** (int64) ||
+|| vacuumFailsafeAge | **string** (int64)
+
+Acceptable values are 0 to 2100000000, inclusive. ||
+|| vacuumMultixactFailsafeAge | **string** (int64)
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || pgQualstatsEnabled | **boolean** ||
 || pgQualstatsTrackConstants | **boolean** ||
 || pgQualstatsMax | **string** (int64) ||
@@ -12319,7 +12375,7 @@ The minimum value is 0. ||
 The minimum value is 0. ||
 || autovacuumMaxWorkers | **string** (int64)
 
-Acceptable values are 1 to 32, inclusive. ||
+Acceptable values are 1 to 128, inclusive. ||
 || autovacuumVacuumCostDelay | **string** (int64) ||
 || autovacuumVacuumCostLimit | **string** (int64) ||
 || autovacuumNaptime | **string** (int64)
@@ -12441,8 +12497,12 @@ Acceptable values are 0 to 1000, inclusive. ||
 || enableGathermerge | **boolean** ||
 || enableMemoize | **boolean** ||
 || logRecoveryConflictWaits | **boolean** ||
-|| vacuumFailsafeAge | **string** (int64) ||
-|| vacuumMultixactFailsafeAge | **string** (int64) ||
+|| vacuumFailsafeAge | **string** (int64)
+
+Acceptable values are 0 to 2100000000, inclusive. ||
+|| vacuumMultixactFailsafeAge | **string** (int64)
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || pgQualstatsEnabled | **boolean** ||
 || pgQualstatsTrackConstants | **boolean** ||
 || pgQualstatsMax | **string** (int64) ||
@@ -12699,7 +12759,7 @@ The minimum value is 0. ||
 The minimum value is 0. ||
 || autovacuumMaxWorkers | **string** (int64)
 
-Acceptable values are 1 to 32, inclusive. ||
+Acceptable values are 1 to 128, inclusive. ||
 || autovacuumVacuumCostDelay | **string** (int64) ||
 || autovacuumVacuumCostLimit | **string** (int64) ||
 || autovacuumNaptime | **string** (int64)
@@ -12822,8 +12882,12 @@ Acceptable values are 0 to 1000, inclusive. ||
 || enableGathermerge | **boolean** ||
 || enableMemoize | **boolean** ||
 || logRecoveryConflictWaits | **boolean** ||
-|| vacuumFailsafeAge | **string** (int64) ||
-|| vacuumMultixactFailsafeAge | **string** (int64) ||
+|| vacuumFailsafeAge | **string** (int64)
+
+Acceptable values are 0 to 2100000000, inclusive. ||
+|| vacuumMultixactFailsafeAge | **string** (int64)
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || pgQualstatsEnabled | **boolean** ||
 || pgQualstatsTrackConstants | **boolean** ||
 || pgQualstatsMax | **string** (int64) ||
@@ -13081,7 +13145,7 @@ The minimum value is 0. ||
 The minimum value is 0. ||
 || autovacuumMaxWorkers | **string** (int64)
 
-Acceptable values are 1 to 32, inclusive. ||
+Acceptable values are 1 to 128, inclusive. ||
 || autovacuumVacuumCostDelay | **string** (int64) ||
 || autovacuumVacuumCostLimit | **string** (int64) ||
 || autovacuumNaptime | **string** (int64)
@@ -13203,8 +13267,12 @@ Acceptable values are 0 to 1000, inclusive. ||
 || enableGathermerge | **boolean** ||
 || enableMemoize | **boolean** ||
 || logRecoveryConflictWaits | **boolean** ||
-|| vacuumFailsafeAge | **string** (int64) ||
-|| vacuumMultixactFailsafeAge | **string** (int64) ||
+|| vacuumFailsafeAge | **string** (int64)
+
+Acceptable values are 0 to 2100000000, inclusive. ||
+|| vacuumMultixactFailsafeAge | **string** (int64)
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || pgQualstatsEnabled | **boolean** ||
 || pgQualstatsTrackConstants | **boolean** ||
 || pgQualstatsMax | **string** (int64) ||
@@ -13465,7 +13533,7 @@ The minimum value is 0. ||
 The minimum value is 0. ||
 || autovacuumMaxWorkers | **string** (int64)
 
-Acceptable values are 1 to 32, inclusive. ||
+Acceptable values are 1 to 128, inclusive. ||
 || autovacuumVacuumCostDelay | **string** (int64) ||
 || autovacuumVacuumCostLimit | **string** (int64) ||
 || autovacuumNaptime | **string** (int64)
@@ -13588,8 +13656,12 @@ Acceptable values are 0 to 1000, inclusive. ||
 || enableGathermerge | **boolean** ||
 || enableMemoize | **boolean** ||
 || logRecoveryConflictWaits | **boolean** ||
-|| vacuumFailsafeAge | **string** (int64) ||
-|| vacuumMultixactFailsafeAge | **string** (int64) ||
+|| vacuumFailsafeAge | **string** (int64)
+
+Acceptable values are 0 to 2100000000, inclusive. ||
+|| vacuumMultixactFailsafeAge | **string** (int64)
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || pgQualstatsEnabled | **boolean** ||
 || pgQualstatsTrackConstants | **boolean** ||
 || pgQualstatsMax | **string** (int64) ||
@@ -13849,7 +13921,7 @@ The minimum value is 0. ||
 The minimum value is 0. ||
 || autovacuumMaxWorkers | **string** (int64)
 
-Acceptable values are 1 to 32, inclusive. ||
+Acceptable values are 1 to 128, inclusive. ||
 || autovacuumVacuumCostDelay | **string** (int64) ||
 || autovacuumVacuumCostLimit | **string** (int64) ||
 || autovacuumNaptime | **string** (int64)
@@ -13971,8 +14043,12 @@ Acceptable values are 0 to 1000, inclusive. ||
 || enableGathermerge | **boolean** ||
 || enableMemoize | **boolean** ||
 || logRecoveryConflictWaits | **boolean** ||
-|| vacuumFailsafeAge | **string** (int64) ||
-|| vacuumMultixactFailsafeAge | **string** (int64) ||
+|| vacuumFailsafeAge | **string** (int64)
+
+Acceptable values are 0 to 2100000000, inclusive. ||
+|| vacuumMultixactFailsafeAge | **string** (int64)
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || pgQualstatsEnabled | **boolean** ||
 || pgQualstatsTrackConstants | **boolean** ||
 || pgQualstatsMax | **string** (int64) ||
@@ -14239,7 +14315,7 @@ The minimum value is 0. ||
 The minimum value is 0. ||
 || autovacuumMaxWorkers | **string** (int64)
 
-Acceptable values are 1 to 32, inclusive. ||
+Acceptable values are 1 to 128, inclusive. ||
 || autovacuumVacuumCostDelay | **string** (int64) ||
 || autovacuumVacuumCostLimit | **string** (int64) ||
 || autovacuumNaptime | **string** (int64)
@@ -14362,8 +14438,12 @@ Acceptable values are 0 to 1000, inclusive. ||
 || enableGathermerge | **boolean** ||
 || enableMemoize | **boolean** ||
 || logRecoveryConflictWaits | **boolean** ||
-|| vacuumFailsafeAge | **string** (int64) ||
-|| vacuumMultixactFailsafeAge | **string** (int64) ||
+|| vacuumFailsafeAge | **string** (int64)
+
+Acceptable values are 0 to 2100000000, inclusive. ||
+|| vacuumMultixactFailsafeAge | **string** (int64)
+
+Acceptable values are 0 to 2100000000, inclusive. ||
 || pgQualstatsEnabled | **boolean** ||
 || pgQualstatsTrackConstants | **boolean** ||
 || pgQualstatsMax | **string** (int64) ||
@@ -14515,6 +14595,37 @@ Acceptable values are 0 to 100, inclusive. ||
 || enabled | **boolean** ||
 || connectionsFolderId | **string** ||
 || secretsFolderId | **string** ||
+|#
+
+## BalancerConfig {#yandex.cloud.mdb.postgresql.v1.BalancerConfig}
+
+#|
+||Field | Description ||
+|| enabled | **boolean** ||
+|| portConfig[] | **[PortConfig](#yandex.cloud.mdb.postgresql.v1.PortConfig)** ||
+|#
+
+## PortConfig {#yandex.cloud.mdb.postgresql.v1.PortConfig}
+
+#|
+||Field | Description ||
+|| port | **string** (int64) ||
+|| portType | **enum** (PortType)
+
+- `MASTER`
+- `ALL_REPLICAS`
+- `CASCADE_REPLICAS`
+- `ALL_REPLICAS_LAG` ||
+|| maxLag | **string** (int64) ||
+|| roundRobinBalancingPolicy | **object**
+
+Includes only one of the fields `roundRobinBalancingPolicy`, `leastconnBalancingPolicy`, `localizedRoundRobinBalancingPolicy`. ||
+|| leastconnBalancingPolicy | **object**
+
+Includes only one of the fields `roundRobinBalancingPolicy`, `leastconnBalancingPolicy`, `localizedRoundRobinBalancingPolicy`. ||
+|| localizedRoundRobinBalancingPolicy | **object**
+
+Includes only one of the fields `roundRobinBalancingPolicy`, `leastconnBalancingPolicy`, `localizedRoundRobinBalancingPolicy`. ||
 |#
 
 ## ManagedRepack {#yandex.cloud.mdb.postgresql.v1.ManagedRepack}

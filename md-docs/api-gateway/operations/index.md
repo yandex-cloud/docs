@@ -39,6 +39,7 @@
 * [Создать триггер для Телемоста](trigger/yandex-messenger-trigger-create.md)
 * [Создать триггер для Яндекс Формы](trigger/yandex-forms-trigger-create.md)
 * [Создать триггер для Telegram](trigger/telegram-trigger-create.md)
+* [Создать триггер для мессенджера MAX](trigger/max-trigger-create.md)
 
 ## Управление триггером {#trigger-manage}
 

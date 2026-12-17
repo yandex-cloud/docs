@@ -17,7 +17,8 @@
 
   1. [Войдите в аккаунт](https://passport.yandex.ru/auth) пользователя организации с [ролью](../security/index.md#organization-manager-viewer) `organization-manager.viewer` или выше на эту организацию.
   1. Перейдите в сервис [Yandex Security Deck](https://center.yandex.cloud/security/).
-  1. На панели слева выберите ![person-gear](../../_assets/console-icons/person-gear.svg) **Access Analyzer** и в верхней части экрана выберите нужное [окружение](../../security-deck/concepts/workspace.md).
+  1. На панели слева выберите ![alt](../../_assets/console-icons/shield.svg) **Security Deck** →  ![person-gear](../../_assets/console-icons/person-gear.svg) **Access Analyzer**
+  1. В верхней части экрана выберите нужное [окружение](../../security-deck/concepts/workspace.md).
   1. Перейдите на вкладку **Диагностика доступов**.
   1. Нажмите кнопку ![person-plus](../../_assets/console-icons/person-plus.svg) **Выбрать субъект** и в открывшемся окне:
   

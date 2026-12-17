@@ -95,6 +95,10 @@ flowchart BT
     iam.serviceAccounts.user["`iam.serviceAccounts.
     user`"]
     iam.serviceAccounts.user ---> iam.admin
+    iam.serviceAccounts.operator["`iam.serviceAccounts.
+    operator`"]
+    iam.serviceAccounts.operator --> iam.serviceAccounts.admin
+    iam.serviceAccounts.operator --> iam.editor
     iam.editor ---> iam.admin
     iam.serviceAccounts.tokenCreator["`iam.serviceAccounts.
     tokenCreator`"]
@@ -137,6 +141,14 @@ flowchart BT
 Роль `iam.serviceAccounts.user` позволяет пользователю просматривать список сервисных аккаунтов и информацию о них, а также выполнять операции от имени сервисного аккаунта.
 
 Например, если при создании группы виртуальных машин пользователь укажет [сервисный аккаунт](../concepts/users/accounts.md#sa), сервис IAM проверяет, что у этого пользователя есть права на использование этого сервисного аккаунта.
+
+#### iam.serviceAccounts.operator {#iam-serviceAccounts-operator}
+
+Роль `iam.serviceAccounts.operator` позволяет просматривать список сервисных аккаунтов и информацию о них, а также блокировать и разблокировать сервисные аккаунты.
+
+Пользователи с этой ролью могут:
+* просматривать список [сервисных аккаунтов](../concepts/users/accounts.md#sa) и информацию о них;
+* [блокировать и разблокировать](../operations/sa/suspend-reactivate.md) сервисные аккаунты.
 
 #### iam.serviceAccounts.admin {#iam-serviceAccounts-admin}
 
@@ -375,7 +387,8 @@ flowchart BT
 Просмотр информации о любом ресурсе | `get`, `list` | `viewer` на этот ресурс
 **Управление ресурсами** | |
 [Создание](../operations/sa/create.md) сервисных аккаунтов в каталоге | `create` | `iam.serviceAccounts.admin` на каталог
-[Изменение](../operations/sa/update.md), [удаление](../operations/sa/delete.md), [блокировка и разблокировка](../operations/sa/suspend-reactivate.md) сервисных аккаунтов | `update`, `delete`, `suspend`, `reactivate` | `editor` на сервисный аккаунт или `iam.serviceAccounts.admin` на каталог
+[Изменение](../operations/sa/update.md) и [удаление](../operations/sa/delete.md) сервисных аккаунтов | `update`, `delete` | `editor` на сервисный аккаунт или `iam.serviceAccounts.admin` на каталог
+[Блокировка и разблокировка](../operations/sa/suspend-reactivate.md) сервисных аккаунтов | `suspend`, `reactivate` | `iam.serviceAccounts.operator` на сервисный аккаунт
 Создание и удаление ключей для сервисного аккаунта | `create`, `delete` | `iam.serviceAccounts.accessKeyAdmin`, `iam.serviceAccounts.apiKeyAdmin`, `iam.serviceAccounts.authorizedKeyAdmin`, `iam.serviceAccounts.keyAdmin`<br/> на сервисный аккаунт
 **Управление доступом к ресурсам** | |
 [Сделать нового пользователя владельцем облака](../operations/roles/grant.md) | `setAccessBindings`, `updateAccessBindings` | `resource-manager.clouds.owner` на это облако

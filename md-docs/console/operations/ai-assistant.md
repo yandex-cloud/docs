@@ -194,6 +194,11 @@ Yandex Cloud не использует ваши запросы и данные �
 
 {% endlist %}
 
+
+   
+   <iframe width="640" height="360" src="https://runtime.strm.yandex.ru/player/video/vplvwbma2dqudxcnwakx?autoplay=0&mute=0" allow="autoplay; fullscreen; accelerometer; gyroscope; picture-in-picture; encrypted-media" frameborder="0" scrolling="no"></iframe>
+
+
 ## Управлять контекстом {#context}
 
 В начале нового чата по умолчанию включается контекст текущей страницы.

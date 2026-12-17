@@ -19,8 +19,8 @@ blocks:
       bottom: l
     background:
       image:
-        desktop: ../../_assets/datalens/index/images/2.jpg
-        mobile: ../../_assets/datalens/index/images/2.jpg
+        desktop: ../../_assets/datalens/index/images/3.png
+        mobile: ../../_assets/datalens/index/images/3.png
   - type: content-layout-block
     textWidth: l
     textContent:
@@ -43,7 +43,7 @@ blocks:
     background:
       light:
         style:
-          backgroundColor: '#ADC5FA'
+          backgroundColor: '#E8ECF2'
     colSizes:
       all: 12
       sm: 6
@@ -79,7 +79,7 @@ blocks:
     background:
       light:
         style:
-          backgroundColor: '#ADC5FA'
+          backgroundColor: '#E8ECF2'
     colSizes:
       all: 12
       sm: 6

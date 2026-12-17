@@ -78,7 +78,7 @@ alternate:
    ```
    #cloud-config
    bootcmd:
-      - [sh, -xc, "sudo echo '<имя_пользователя>:<новый_пароль>':| chpasswd"]
+      - [sh, -xc, "sudo echo '<имя_пользователя>:<новый_пароль>' | chpasswd"]
    ```
    
 1. [Перезапустите ВМ](../../operations/vm-control/vm-stop-and-start.md#restart).

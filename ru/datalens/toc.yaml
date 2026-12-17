@@ -852,6 +852,8 @@ items:
         href: operations/chart/add-description.md
       - name: Открытие чарта как таблицы
         href: operations/chart/open-as-table.md
+      - name: Обновление чарта
+        href: operations/chart/update-chart.md
       - name: Сохранение чарта как изображения
         href: operations/chart/save-as-image.md
       - name: Версионирование
@@ -900,6 +902,8 @@ items:
                 href: operations/dashboard/add-text.md
               - name: Добавление заголовка на дашборд
                 href: operations/dashboard/add-title.md
+              - name: Добавление изображения на дашборд
+                href: operations/dashboard/add-image.md
               - name: Добавление селектора JS на дашборд
                 href: charts/editor/add-js-selector.md
               - name: Добавление виджета с инсайтом на дашборд
@@ -920,6 +924,8 @@ items:
                 href: operations/dashboard/add-parameters.md
               - name: Автообновление дашборда
                 href: operations/dashboard/auto-update.md
+              - name: Обновление чартов на дашборде
+                href: operations/dashboard/update-dashboard-charts.md
               - name: Запрет Нейроаналитика на дашборде
                 href: operations/dashboard/dashboard-neuroanalyst-off.md
           - name: Настройки связей

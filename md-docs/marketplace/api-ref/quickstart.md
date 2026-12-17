@@ -4,12 +4,77 @@
 
 В этом разделе вы научитесь отправлять [метрики потребления](../concepts/api-usage.md) вашего [продукта](../concepts/product.md) в Marketplace Metering API.
 
+Выберите, где проверить отправку метрик:
 
-## Перед началом работы {#before-begin}
+* Локально — запустите [тестовый сервер](#test-server). Он имитирует работу Metering API. Сервисный аккаунт и IAM-токен для примера не нужны.
+* В Marketplace — [подготовьтесь к отправке метрик](#before-begin). Если вы еще не создали собственный продукт и тариф, используйте [тестовый продукт](#test-product).
 
-Чтобы начать работать c Marketplace Metering API:
 
-1. Получите идентификаторы вашего продукта (`productId`) и SKU (`skuId`). Идентификаторы указаны на странице продукта в [кабинете партнера Marketplace](https://partners.yandex.cloud/).
+## Проверьте отправку метрик на тестовом сервере {#test-server}
+
+Метрики остаются на вашем компьютере, плата за потребление не списывается. В [репозитории на GitHub](https://github.com/yandex-cloud-examples/yc-marketplace-api-usage-examples/tree/main/metering) доступны исходный код сервера и примеры клиентов на [Go](https://github.com/yandex-cloud-examples/yc-marketplace-api-usage-examples/blob/main/metering/demo/go/main.go) и [Python](https://github.com/yandex-cloud-examples/yc-marketplace-api-usage-examples/blob/main/metering/demo/python/main.py).
+
+Для примера понадобятся Bash, Git, Go версии 1.22.5 или выше, OpenSSL, [gRPCurl](https://github.com/fullstorydev/grpcurl) и `uuidgen`.
+
+1. Склонируйте репозиторий:
+
+    ```bash
+    git clone https://github.com/yandex-cloud-examples/yc-marketplace-api-usage-examples.git
+    ```
+
+1. Перейдите в директорию сервера:
+
+    ```bash
+    cd yc-marketplace-api-usage-examples/metering/fake
+    ```
+
+1. Создайте новые тестовые сертификаты. Скрипт заменит сертификаты и ключи в директории `x509` локальной копии репозитория.
+
+    ```bash
+    (cd x509 && bash ssl.sh)
+    ```
+
+1. Запустите сервер в изолированной среде. Он принимает подключения на порте `8080` на всех сетевых интерфейсах. Для запуска задайте локальные идентификаторы продукта `product` и SKU `sku`:
+
+    ```bash
+    BINDINGS='[{"sku_id":"sku","product_id":"product"}]' go run .
+    ```
+
+1. В другом окне терминала перейдите в ту же директорию `metering/fake` и отправьте проверочный запрос:
+
+    ```bash
+    grpcurl \
+      -cacert ./x509/ca.crt \
+      -authority api.yc.local \
+      -d @ \
+      127.0.0.1:8080 yandex.cloud.marketplace.metering.v1.ImageProductUsageService/Write <<EOF
+    {
+      "product_id": "product",
+      "validate_only": true,
+      "usage_records": [
+        {
+          "uuid": "$(uuidgen)",
+          "sku_id": "sku",
+          "quantity": 1,
+          "timestamp": "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+        }
+      ]
+    }
+    EOF
+    ```
+
+    Параметр `-cacert` задает путь к сертификату тестового центра сертификации, а `-authority` — имя сервера для проверки сертификата.
+
+    Если проверка прошла успешно, в массиве `accepted` вы увидите `uuid` записи. Чтобы проверить обработку ошибок, замените `quantity` на `0` и повторите запрос. Сервер вернет запись в массиве `rejected` с причиной `INVALID_QUANTITY`.
+
+1. Чтобы остановить сервер, нажмите **Ctrl** + **C** в первом окне терминала.
+
+
+## Подготовьтесь к отправке метрик в Metering API {#before-begin}
+
+Чтобы начать работать с Marketplace Metering API:
+
+1. Если вы используете [тестовый продукт](#test-product), пропустите этот шаг. Для собственного продукта получите идентификаторы продукта (`productId`) и SKU (`skuId`) на странице продукта в [кабинете партнера Marketplace](https://partners.yandex.cloud/).
 1. [Назначьте](../../iam/operations/sa/assign-role-for-sa.md#binding-role-organization) сервисному аккаунту, от имени которого вы будете аутентифицироваться в Marketplace Metering API и отправлять метрики, роль `marketplace.meteringAgent` на ваш [каталог](../../resource-manager/concepts/resources-hierarchy.md#folder). Подробнее в разделе [Управление доступом](../security/index.md).
 1. [Получите](../../iam/concepts/authorization/iam-token.md) IAM-токен для того же сервисного аккаунта.
 
@@ -18,6 +83,16 @@
 * [cURL](https://curl.haxx.se)
 * [gRPCurl](https://github.com/fullstorydev/grpcurl) (при использовании [gRPC API](../metering/api-ref/ImageProductUsage/index.md))
 * [uuidgen](https://uuidgen.org/)
+
+
+### Получите доступ к тестовому продукту {#test-product}
+
+До создания собственного продукта и тарифа вы можете проверить отправку метрик в Metering API на примере продукта [Test SaaS Subscriptions](https://yandex.cloud/ru/marketplace/products/yc/test-saas-subscriptions).
+
+1. Обратитесь в [техническую поддержку](https://center.yandex.cloud/support) и запросите доступ к тестовому продукту для отправки метрик. Укажите в обращении идентификатор сервисного аккаунта, от имени которого будете отправлять метрики.
+1. Когда получите доступ, [проверьте отправку метрик](#dry-run). В проверочном запросе укажите:
+    * `product_id` — `f2e07nh5fl3h274t3pvc`;
+    * `sku_id` — `dn272e8979uvek5cnuhk`.
 
 
 ## Проверьте возможность отправки метрик {#dry-run}

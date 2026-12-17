@@ -542,7 +542,6 @@ apiPlayground:
               **[Attribute](#yandex.cloud.mdb.clickhouse.v1.config.ClickhouseConfig.ExternalDictionary.Structure.Attribute)**
               Description of the fields available for database queries.
               For details, see [ClickHouse documentation](https://clickhouse.com/docs/en/query_language/dicts/external_dicts_dict_structure/#attributes).
-              The number of elements must be greater than 0.
             type: array
             items:
               $ref: '#/definitions/Attribute'
@@ -554,52 +553,15 @@ apiPlayground:
               **enum** (Type)
               Required field. Layout type.
               For details, see [ClickHouse documentation](https://clickhouse.com/docs/sql-reference/dictionaries#ways-to-store-dictionaries-in-memory).
-              - `FLAT`: The dictionary is completely stored in memory in the form of flat arrays.
-              Applicable only for dictionaries with numeric keys of the UInt64 type.
-              - `HASHED`: The dictionary is completely stored in memory in the form of a hash table.
-              Applicable only for dictionaries with numeric keys of the UInt64 type.
-              - `COMPLEX_KEY_HASHED`: The dictionary is completely stored in memory in the form of a hash table.
-              Applicable for dictionaries with composite keys of arbitrary type.
-              - `RANGE_HASHED`: The dictionary is stored in memory in the form of a hash table with an ordered array of ranges and their corresponding values.
-              Applicable only for dictionaries with numeric keys of the UInt64 type.
-              - `CACHE`: The dictionary is stored in a cache that has a fixed number of cells. These cells contain frequently used elements.
-              Applicable only for dictionaries with numeric keys of the UInt64 type.
-              - `COMPLEX_KEY_CACHE`: The dictionary is stored in a cache that has a fixed number of cells. These cells contain frequently used elements.
-              Applicable for dictionaries with composite keys of arbitrary type.
-              - `SPARSE_HASHED`: The dictionary is completely stored in memory in the form of a hash table.
-              It's similar to HASHED layout type but uses less memory in favor of more CPU usage.
-              Applicable only for dictionaries with numeric keys of the UInt64 type.
-              - `COMPLEX_KEY_SPARSE_HASHED`: The dictionary is completely stored in memory in the form of a hash table.
-              It's similar to COMPLEX_KEY_HASHED layout type but uses less memory in favor of more CPU usage.
-              Applicable for dictionaries with composite keys of arbitrary type.
-              - `COMPLEX_KEY_RANGE_HASHED`: The dictionary is stored in memory in the form of a hash table with an ordered array of ranges and their corresponding values.
-              Applicable for dictionaries with composite keys of arbitrary type.
-              - `DIRECT`: The dictionary is not stored in memory and directly goes to the source during the processing of a request.
-              Applicable only for dictionaries with numeric keys of the UInt64 type.
-              - `COMPLEX_KEY_DIRECT`: The dictionary is not stored in memory and directly goes to the source during the processing of a request.
-              Applicable for dictionaries with composite keys of arbitrary type.
-              - `IP_TRIE`: The specialized layout type for mapping network prefixes (IP addresses) to metadata such as ASN.
-              - `SSD_CACHE`: Similar to cache, but stores data on SSD and index in RAM.
-              Applicable only for dictionaries with numeric keys of the UInt64 type.
-              - `COMPLEX_KEY_SSD_CACHE`: Similar to complex_key_cache, but stores data on SSD and index in RAM.
-              Applicable for dictionaries with composite keys of arbitrary type.
+              - `CLICKHOUSE`: ClickHouse host.
+              - `ZOOKEEPER`: ZooKeeper host.
+              - `KEEPER`: ClickHouse Keeper host.
             type: string
             enum:
               - TYPE_UNSPECIFIED
-              - FLAT
-              - HASHED
-              - COMPLEX_KEY_HASHED
-              - RANGE_HASHED
-              - CACHE
-              - COMPLEX_KEY_CACHE
-              - SPARSE_HASHED
-              - COMPLEX_KEY_SPARSE_HASHED
-              - COMPLEX_KEY_RANGE_HASHED
-              - DIRECT
-              - COMPLEX_KEY_DIRECT
-              - IP_TRIE
-              - SSD_CACHE
-              - COMPLEX_KEY_SSD_CACHE
+              - CLICKHOUSE
+              - ZOOKEEPER
+              - KEEPER
           sizeInCells:
             description: |-
               **string** (int64)
@@ -4051,7 +4013,7 @@ apiPlayground:
             description: |-
               **enum** (JoinAlgorithm)
               Specifies which JOIN algorithm to use.
-              Default value: **JOIN_ALGORITHM_DIRECT,JOIN_ALGORITHM_PARALLEL_HASH,JOIN_ALGORITHM_HASH** for versions 24.12 and higher, **JOIN_ALGORITHM_DIRECT,JOIN_ALGORITHM_AUTO** for versions 24.11 and lower.
+              Default value: **JOIN_ALGORITHM_DIRECT,JOIN_ALGORITHM_HASH** for versions 26.11 and higher, **JOIN_ALGORITHM_DIRECT,JOIN_ALGORITHM_PARALLEL_HASH,JOIN_ALGORITHM_HASH** for versions from 24.12 to 26.10, **JOIN_ALGORITHM_DIRECT,JOIN_ALGORITHM_AUTO** for versions 24.11 and lower.
               For details, see [ClickHouse documentation](https://clickhouse.com/docs/operations/settings/settings#join_algorithm).
               - `JOIN_ALGORITHM_HASH`: Use a hash join algorithm.
               - `JOIN_ALGORITHM_PARALLEL_HASH`: Build several hash tables concurrently to speed up the build phase, at the cost of higher memory usage.
@@ -6002,9 +5964,7 @@ For details, see [ClickHouse documentation](https://clickhouse.com/docs/en/query
 
 Description of the fields available for database queries.
 
-For details, see [ClickHouse documentation](https://clickhouse.com/docs/en/query_language/dicts/external_dicts_dict_structure/#attributes).
-
-The number of elements must be greater than 0. ||
+For details, see [ClickHouse documentation](https://clickhouse.com/docs/en/query_language/dicts/external_dicts_dict_structure/#attributes). ||
 |#
 
 ## Id {#yandex.cloud.mdb.clickhouse.v1.config.ClickhouseConfig.ExternalDictionary.Structure.Id}

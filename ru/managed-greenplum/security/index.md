@@ -68,6 +68,10 @@ alternate:
 
 {% include [managed-greenplum.user](../../_roles/managed-greenplum/user.md) %}
 
+#### managed-greenplum.operator {#managed-greenplum-operator}
+
+{% include [managed-greenplum.operator](../../_roles/managed-greenplum/operator.md) %}
+
 #### managed-greenplum.editor {#managed-greenplum-editor}
 
 {% include [managed-greenplum.editor](../../_roles/managed-greenplum/editor.md) %}
@@ -123,13 +127,15 @@ alternate:
 
 ## Какие роли необходимы {#required-roles}
 
-Чтобы пользоваться сервисом, необходима роль [{{ roles.mgp.editor }} или выше](../../iam/concepts/access-control/roles.md) на каталог, в котором создается кластер. Роль `{{ roles.mgp.viewer }}` позволит только просматривать список кластеров.
+Для управления кластерами необходима роль [{{ roles.mgp.editor }} или выше](../../iam/concepts/access-control/roles.md) на каталог, в котором создается кластер. Для просмотра информации о кластерах достаточно роли `{{ roles.mgp.viewer }}`.
 
 Чтобы создать кластер {{ mgp-name }}, нужна роль [{{ roles-vpc-user }}](../../vpc/security/index.md#vpc-user) и роль `{{ roles.mgp.editor }}` или выше.
 
 {% include [roles-mdb-viewer](../../_includes/mdb/roles-mdb-viewer-access-control.md) %}
 
 Вы всегда можете назначить роль, которая дает более широкие разрешения. Например, назначить `{{ roles.mgp.admin }}` вместо `{{ roles.mgp.editor }}`.
+
+Для просмотра данных командного центра достаточно роли `{{ roles.mgp.viewer }}`, а для управления запросами и сессиями — `{{ roles.mgp.operator }}`, `{{ roles.mgp.editor }}` или `{{ roles.mgp.admin }}`. Подробнее — в разделе [Работа с командным центром](../operations/command-center.md#required-roles).
 
 ## Что дальше {#whats-next}
 
