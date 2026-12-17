@@ -35,7 +35,7 @@ alternate:
 
 * Тип и настройки расписания:
 
-    * `{{ ui-key.yacloud.backup.policy-form.value_schedule-type-fixed }}` — периодичность создания копий в часах, днях, неделях или месяцах. Время указывается в часовом поясе [UTC±00:00](https://{{ lang }}.wikipedia.org/wiki/UTC±00:00).
+    * `{{ ui-key.yacloud.backup.policy-form.value_schedule-type-fixed }}` — периодичность создания копий в часах, днях, неделях или месяцах. Время запуска соответствует локальному времени, установленному на защищаемом ресурсе; в API и CLI значение `next_backup_time` хранится и отображается в часовом поясе [UTC±00:00](https://{{ lang }}.wikipedia.org/wiki/UTC±00:00).
     * `{{ ui-key.yacloud.backup.policy-form.value_schedule-type-interval }}` — интервал в часах или днях между завершением предыдущего копирования и началом нового.
 
 * Настройки [хранения резервных копий](#retention).
