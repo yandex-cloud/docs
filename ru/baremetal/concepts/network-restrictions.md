@@ -59,7 +59,7 @@ MSS в приватной сети | 8870
 
 Пакет потребления трафика можно выбрать при [аренде сервера](../operations/servers/server-lease.md) или при [изменении его конфигурации](../operations/servers/server-update.md).
 
-[Тарификация увеличения потребления объема данных](../../baremetal/pricing#bandwidth-package).
+[Тарификация увеличения потребления объема данных](../../baremetal/pricing.md#bandwidth-package).
 
 ### Полоса пропускания между Baremetal и VPC {#bandwidth-bm-vpc}
 

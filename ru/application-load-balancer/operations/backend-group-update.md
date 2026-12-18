@@ -87,7 +87,7 @@ alternate:
        
        * `--header-affinity` (по HTTP-заголовку). В параметре `name` укажите имя заголовка запроса, который будет использоваться для привязки.
 
-       Может быть указан только один из режимов. Если группа бэкендов [типа Stream](../concepts/backend-group#group-types), режим привязки может быть только `--connection-affinity`.
+       Может быть указан только один из режимов. Если группа бэкендов [типа Stream](../concepts/backend-group.md#group-types), режим привязки может быть только `--connection-affinity`.
 
        {% include [session-affinity-prereqs](../../_includes/application-load-balancer/session-affinity-prereqs.md) %}
 

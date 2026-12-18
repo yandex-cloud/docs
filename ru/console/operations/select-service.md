@@ -82,7 +82,7 @@ alternate:
 
         Выберите `{{ ui-key.yacloud.components.Terraform.TerraformDialog.button_code-terraform }}` и скопируйте команду для создания ресурса.
 
-        Для получения информации о ресурсе провайдера [{{ TF }}](../../tutorials/infrastructure-management/terraform-quickstart) нажмите `{{ ui-key.yacloud.components.Terraform.TerraformDialog.button_documentation }}`.
+        Для получения информации о ресурсе провайдера [{{ TF }}](../../tutorials/infrastructure-management/terraform-quickstart.md) нажмите `{{ ui-key.yacloud.components.Terraform.TerraformDialog.button_documentation }}`.
 
    - {{ yandex-cloud }} CLI {#cli}
 

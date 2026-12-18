@@ -45,7 +45,7 @@ Page token. To get the next page of results, set `pageToken` to the
 
 A filter expression that filters functions listed in the response.
 The expression must specify:
-1. The field name. Currently filtering can only be applied to the [ApiGateway.name](index) field.
+1. The field name. Currently filtering can only be applied to the [ApiGateway.name](index.md) field.
 2. An `=` operator.
 3. The value in double quotes (`"`). Must be 3-63 characters long and match the regular expression `[a-z]([-a-z0-9]{0,61}[a-z0-9])?`.
 Example of a filter: `name=my-apigw`. ||

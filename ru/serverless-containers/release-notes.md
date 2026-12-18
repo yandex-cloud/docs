@@ -112,7 +112,7 @@ alternate:
 
 ### Исправления и улучшения {#fixes-improvements}
 
-* Удалено требование для [пользовательской сети](concepts/networking#user-network) иметь подсеть в зоне доступности `ru-central1-c` в связи с [выводом этой зоны из эксплуатации](../overview/concepts/region.md).
+* Удалено требование для [пользовательской сети](concepts/networking.md#user-network) иметь подсеть в зоне доступности `ru-central1-c` в связи с [выводом этой зоны из эксплуатации](../overview/concepts/region.md).
 
 ## Март 2024 {#march-2024}
 

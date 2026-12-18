@@ -16,7 +16,7 @@ alternate:
 * [Получите информацию о пользователе](users-get.md).
 * [Измените данные пользователя](user-pools/edit-user.md).
 * [Сбросьте пароль локального пользователя](user-pools/reset-user-password.md).
-* [Посмотрите группы, в которые входит пользователь](get-users-groups).
+* [Посмотрите группы, в которые входит пользователь](get-users-groups.md).
 * [Деактивируйте пользователя](user-pools/deactivate-user.md).
 * [Активируйте пользователя](user-pools/activate-user.md).
 * [Назначьте пользователю права доступа](add-role.md).

@@ -204,7 +204,7 @@ alternate:
      * `service=nginx`;
      * `name=nginx_up`.
      
-     Для запроса можно использовать [текстовый режим](../concepts/visualization/query-string#query-text). Для этого нажмите кнопку ![image](../../_assets/console-icons/code.svg) и введите запрос текстом:
+     Для запроса можно использовать [текстовый режим](../concepts/visualization/query-string.md#query-text). Для этого нажмите кнопку ![image](../../_assets/console-icons/code.svg) и введите запрос текстом:
 
      ```text
      `project=folder__<идентификатор_каталога>; cluster=default; service=nginx; name=nginx_up`.
