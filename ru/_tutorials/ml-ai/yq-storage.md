@@ -287,4 +287,4 @@
 Чтобы перестать платить за созданные ресурсы:
 
 * [удалите бакет](../../storage/operations/buckets/delete.md);
-* [удалите проект](../../datasphere/operations/projects/delete).
+* [удалите проект](../../datasphere/operations/projects/delete.md).

@@ -94,14 +94,14 @@
 
     {% endcut %}
 
-1. [Создайте задание Hive](../../../data-proc/operations/jobs-hive#create) с параметрами:
+1. [Создайте задание Hive](../../../data-proc/operations/jobs-hive.md#create) с параметрами:
 
     * **{{ ui-key.yacloud.dataproc.jobs.field_driver }}**: `Файл`
     * **{{ ui-key.yacloud.dataproc.jobs.field_query-file-uri }}**: `s3a://<имя_бакета_для_исходных_данных>/cities.sql`
 
 1. Подождите, пока [статус задания](../../../data-proc/operations/jobs-hive.md#get-info) изменится на `Done`.
 
-1. [Откройте логи задания](../../../data-proc/operations/jobs-hive#get-logs) и просмотрите результаты обработки:
+1. [Откройте логи задания](../../../data-proc/operations/jobs-hive.md#get-logs) и просмотрите результаты обработки:
 
     {% cut "Логи" %}
 
