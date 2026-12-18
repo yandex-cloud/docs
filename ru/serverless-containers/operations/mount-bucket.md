@@ -21,7 +21,7 @@ alternate:
   1. [Перейдите]({{ link-console-main }}/link/serverless-containers) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_serverless-containers }}**.
   1. Выберите контейнер.
   1. Перейдите на вкладку **{{ ui-key.yacloud.serverless-containers.label_editor }}**.
-  1. В блоке **{{ ui-key.yacloud.serverless-containers.section_parameters }}** выберите или создайте новый [сервисный аккаунт](../../iam/concepts/users/service-accounts) с ролью:
+  1. В блоке **{{ ui-key.yacloud.serverless-containers.section_parameters }}** выберите или создайте новый [сервисный аккаунт](../../iam/concepts/users/service-accounts.md) с ролью:
       
       * [`storage.viewer`](../../storage/security/index.md#storage-viewer), чтобы только читать данные из смонтированного [бакета](../../storage/concepts/bucket.md).
       * [`storage.uploader`](../../storage/security/index.md#storage-uploader), чтобы читать данные из смонтированного бакета и записывать их в него.

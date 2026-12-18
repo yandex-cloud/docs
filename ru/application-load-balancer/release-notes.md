@@ -103,7 +103,7 @@ alternate:
   
 * Добавлена опция сохранять соединение, даже если проверка состояния не пройдена. Опция доступна только для [Stream-проверок](concepts/backend-group.md#health-checks).
 
-* Добавлена возможность настроить таймаут простоя (idle timeout) для [обработчиков](concepts/application-load-balancer#listener) типа Stream и SNI.
+* Добавлена возможность настроить таймаут простоя (idle timeout) для [обработчиков](concepts/application-load-balancer.md#listener) типа Stream и SNI.
   
 * Добавлено описание поля [x_forwarded_for](logs-ref.md), которое поставляется в логах балансировщика.
 

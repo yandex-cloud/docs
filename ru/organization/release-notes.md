@@ -123,7 +123,7 @@ alternate:
 
 * Реализована концепция управления [пулами пользователей](./concepts/user-pools.md) в организации. {{ tag-con }} {{ tag-cli }}
 * В CLI и API добавлены группы команд для управления [пулами пользователей](../cli/cli-ref/organization-manager/cli-ref/idp/userpool/) и [локальными пользователями](../cli/cli-ref/organization-manager/cli-ref/idp/user/). {{ tag-cli }} {{ tag-api }}
-* Реализована возможность [активировать пользователей](./operations/user-pools/activate-user), которые ранее были деактивированы, с помощью [CLI](../cli/cli-ref/organization-manager/cli-ref/idp/user/reactivate.md) и [API](idp/api-ref/User/reactivate.md). {{ tag-con }} {{ tag-cli }} {{ tag-api }}
+* Реализована возможность [активировать пользователей](./operations/user-pools/activate-user.md), которые ранее были деактивированы, с помощью [CLI](../cli/cli-ref/organization-manager/cli-ref/idp/user/reactivate.md) и [API](idp/api-ref/User/reactivate.md). {{ tag-con }} {{ tag-cli }} {{ tag-api }}
 
 
 ## II квартал 2025 {#q2-2025}
@@ -157,8 +157,8 @@ alternate:
 
 * Добавлено поле **ACS URL** для {{ org-full-name }}. {{ tag-con }}
 * Добавлена поддержка параметра `labels` для работы с метками при создании федераций в {{ TF }}. {{ tag-tf }}
-* Добавлена поддержка [{{ oslogin }}](../organization/concepts/os-login) для [CentOS Stream 9](/marketplace/products/yc/centos-stream-9).
-* Добавлена валидация числового идентификатора пользователя (UID) для [{{ oslogin }}](../organization/concepts/os-login).
+* Добавлена поддержка [{{ oslogin }}](../organization/concepts/os-login.md) для [CentOS Stream 9](/marketplace/products/yc/centos-stream-9).
+* Добавлена валидация числового идентификатора пользователя (UID) для [{{ oslogin }}](../organization/concepts/os-login.md).
 
 
 ## I квартал 2024 {#q1-2024}

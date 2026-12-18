@@ -49,7 +49,7 @@ alternate:
 ### Подготовьте {{ yandex-cloud }} CLI {#prepare-cli}
 
 1. [Установите](../../cli/operations/install-cli.md) {{ yandex-cloud }} CLI.
-1. [Аутентифицируйтесь](../../cli/operations/authentication/service-account) в {{ yandex-cloud }} CLI от имени сервисного аккаунта.
+1. [Аутентифицируйтесь](../../cli/operations/authentication/service-account.md) в {{ yandex-cloud }} CLI от имени сервисного аккаунта.
 
     С помощью {{ yandex-cloud }} CLI будут получены данные для аутентификации в {{ yandex-cloud }}:
     * для Node.js, Go, Python, Java — [IAM-токен](../../iam/concepts/authorization/iam-token.md).

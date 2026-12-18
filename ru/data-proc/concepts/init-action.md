@@ -35,7 +35,7 @@ URI скрипта может быть задан в схемах `https://`, `h
 * `CLUSTER_ID` — идентификатор кластера.
 * `S3_BUCKET` — имя привязанного бакета {{ objstorage-full-name }}.
 * `ROLE` — роль хоста (`masternode`, `computenode` или `datanode`).
-* `CLUSTER_SERVICES` — [список компонентов](../concepts/environment).
+* `CLUSTER_SERVICES` — [список компонентов](../concepts/environment.md).
 * `MAX_WORKER_COUNT` — максимальное количество хостов подкластеров для хранения и обработки данных.
 * `MIN_WORKER_COUNT` — минимальное количество хостов подкластеров для хранения и обработки данных.
 

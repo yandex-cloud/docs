@@ -433,7 +433,7 @@ GitOps - подход к управлению инфраструктурой ч�
 {% endlist %}
 
 **Инструкции и решения по выполнению**:
-* Не выдавайте пользователям [ролей](../../managed-clickhouse/security), позволяющих настроить публичный доступ к хостам кластера. Роли, которые дают возможность настроить публичный доступ к хостам: `admin`, `editor`, `vpc.admin`, `vpc.publicAdmin`.
+* Не выдавайте пользователям [ролей](../../managed-clickhouse/security.md), позволяющих настроить публичный доступ к хостам кластера. Роли, которые дают возможность настроить публичный доступ к хостам: `admin`, `editor`, `vpc.admin`, `vpc.publicAdmin`.
 * В случае наличия публичного доступа у хостов в кластере [выключите](../../managed-clickhouse/operations/hosts.md#update)  для них опцию публичного доступа.
 
 ### {{ sf-name }} и {{ serverless-containers-name }} {#cloudfunctionsiserverlesscontainers}
