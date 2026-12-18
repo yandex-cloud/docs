@@ -76,7 +76,7 @@ flowchart LR
 
 Агент использует два сервисных аккаунта с разными ролями. Первый аккаунт работает от имени функции и обращается к {{ ydb-name }} и {{ yagpt-name }}, а второй аккаунт вызывает функцию из локального интерфейса.
 
-### Создайте базу данных и сервисный аккаунт функции {#create-ydb}
+### Создайте базу данных {#create-ydb}
 
 {% list tabs group=instructions %}
 
@@ -84,10 +84,21 @@ flowchart LR
 
   1. В [консоли управления]({{ link-console-main }}) выберите каталог, в котором будете создавать ресурсы.
   1. [Перейдите]({{ link-console-main }}/link/ydb) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_ydb }}**.
-  1. Нажмите кнопку **{{ ui-key.yacloud.ydb.databases.button_create }}** и выберите тип **{{ ui-key.yacloud.ydb.forms.label_serverless-type_pB7Wx }}**.
-  1. Задайте имя базы данных и нажмите кнопку **{{ ui-key.yacloud.ydb.forms.button_create-database }}**.
+  1. Нажмите кнопку **{{ ui-key.yacloud.ydb.databases.button_create }}**.
+  1. Укажите имя БД. выберите тип **{{ ui-key.yacloud.ydb.forms.label_serverless-type_pB7Wx }}**.
+  1. Нажмите кнопку **{{ ui-key.yacloud.ydb.forms.button_create-database }}**.
   1. Дождитесь запуска базы данных. В процессе создания база имеет статус `Provisioning`, а когда готова к использованию — статус меняется на `Running`.
   1. Сохраните значения полей **{{ ui-key.yacloud.ydb.overview.label_endpoint }}** и **{{ ui-key.yacloud.ydb.overview.label_path }}**. Из эндпоинта возьмите хост и порт для переменных окружения `YDB_HOST` и `YDB_PORT`. Значение поля пути задает переменную `YDB_DATABASE`.
+
+{% endlist %}
+
+### Создайте сервисный аккаунт функции {#create-sa}
+
+{% list tabs group=instructions %}
+
+- Консоль управления {#console}
+
+  1. В [консоли управления]({{ link-console-main }}) выберите каталог, в котором находится база данных.
   1. [Перейдите]({{ link-console-main }}/link/iam) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_iam }}**.
   1. На панели слева выберите ![FaceRobot](../../_assets/console-icons/face-robot.svg) **{{ ui-key.yacloud.iam.label_service-accounts }}**.
   1. Нажмите кнопку **{{ ui-key.yacloud.iam.folder.service-accounts.button_add }}** и создайте сервисный аккаунт с ролями `ydb.editor` и `ai.languageModels.user`. Роль `ydb.editor` дает доступ к {{ ydb-name }}, роль `ai.languageModels.user` разрешает вызывать {{ yagpt-name }} и модели эмбеддингов.
@@ -347,7 +358,7 @@ MEMORY_FACT_INSTRUCTIONS=Сохраняй каждый факт на языке 
 
 ## Как удалить созданные ресурсы {#clear-out}
 
-Если созданные ресурсы больше не нужны, удалите их:
+Чтобы перестать платить за созданные ресурсы:
 
 1. [Удалите функцию]({{ link-docs }}/functions/operations/function/function-delete).
 1. [Удалите базу данных]({{ link-docs }}/ydb/operations/manage-databases#delete-db) {{ ydb-name }}.

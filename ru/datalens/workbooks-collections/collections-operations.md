@@ -27,9 +27,6 @@ alternate:
 1. Перейдите на [главную страницу]({{ link-datalens-main }}) {{ datalens-short-name }}.
 1. На панели слева выберите ![collections](../../_assets/console-icons/rectangles-4.svg) **Коллекции и воркбуки**.
 
-   
-   {% include [datalens-workbooks-enable](../../_includes/datalens/datalens-workbooks-enable.md) %}
-
 
 1. В правом верхнем углу нажмите **Создать** → **Создать коллекцию**.
 1. Укажите название коллекции.
@@ -37,7 +34,7 @@ alternate:
 
 
 
-<iframe width="560" height="315" src="https://runtime.strm.yandex.ru/player/video/vplv242x7j2gugxkp4fo?autoplay=0&mute=0" allow="autoplay; fullscreen; accelerometer; gyroscope; picture-in-picture; encrypted-media" frameborder="0" scrolling="no"></iframe>
+<iframe width="560" height="315" src="https://runtime.strm.yandex.ru/player/video/vplvhzpwtf5wkvhiakbt?autoplay=0&mute=0" allow="autoplay; fullscreen; accelerometer; gyroscope; picture-in-picture; encrypted-media" frameborder="0" scrolling="no"></iframe>
 
 
 

@@ -161,5 +161,3 @@
  - [Консоль управления](console/index.md)
 
  - [Облачная терминология](glossary/index.md)
-
- - [Готовые решения для известных сценариев](troubleshooting/index.md)

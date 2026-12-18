@@ -44,7 +44,7 @@ Update access for users of the organization with the specified ID. ||
 Update access for users of the federation with the specified ID. ||
 || `--subject` | `string`
 
-Subject whose access will be updated; in TYPE:ID format, e.g. userAccount:&lt;ID&gt;, serviceAccount:&lt;ID&gt;, system:&lt;ID&gt;. ||
+Subject in TYPE:ID format, e.g. userAccount:&lt;ID&gt;, federatedUser:&lt;ID&gt;, serviceAccount:&lt;ID&gt;, system:&lt;ID&gt;. ||
 || `--id` | `string`
 
 ID of the artifact. ||

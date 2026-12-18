@@ -27,8 +27,6 @@ A WAF profile supports the following rule sets: ML WAF (Yandex Malicious Score),
 
 For the full list and description of the rules included in each rule set, see the section dedicated to [configuring a rule set](../operations/configure-set-rules.md) in the [management console]({{ link-console-main }}/link/smartwebsecurity).
 
-{% include [ruleset-preview](../../_includes/smartwebsecurity/ruleset-preview.md) %}
-
 ### ML WAF (Yandex Malicious Score) {#yandex-ml-ruleset}
 
 This rule set was developed by Yandex using machine learning (ML) algorithms. ML WAF detects and blocks attacks that evade the signature-based method. The rules automatically adjust to new attack tactics. By default, only the `Malicious attacks` rule group is enabled. To extend ML WAF coverage to other attack groups, enable them separately.

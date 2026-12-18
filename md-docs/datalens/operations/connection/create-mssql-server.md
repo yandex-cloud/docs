@@ -41,6 +41,13 @@ Yandex Cloud не отвечает за настройки удаленного 
 Чтобы создать подключение к SQL Server:
 
 
+
+<iframe width="560" height="315" src="https://runtime.strm.yandex.ru/player/video/vplvclo7m25x6u4lvivv?autoplay=0&mute=0" allow="autoplay; fullscreen; accelerometer; gyroscope; picture-in-picture; encrypted-media" frameborder="0" scrolling="no"></iframe>
+
+
+
+
+
 1. Перейдите на [страницу создания нового подключения](https://datalens.ru/connections/new).
 1. В разделе **Базы данных** выберите подключение **MS SQL Server**.
 1. Укажите параметры подключения:

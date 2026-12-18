@@ -9,6 +9,12 @@ alternate:
 
 # Создание тарифа
 
+{% note tip %}
+
+Указывайте название издателя в названии тарифа любого типа и в названии каждого шаблона подписки. В детализации расходов пользователь видит название тарифа или шаблона подписки. Не используйте кириллицу в названиях на английском языке, иначе система выдаст ошибку.
+
+{% endnote %}
+
 1. Авторизуйтесь в [кабинете партнера {{ marketplace-short-name }}]({{ link-cloud-partners }}).
 1. Перейдите в продукт, для которого вы хотите добавить новый [тариф](../concepts/tariff.md).
 1. На вкладке **{{ ui-key.yacloud_portal.marketplace_v2.product.tab_tariffs }}** нажмите кнопку **{{ ui-key.yacloud_portal.marketplace_v2.tariff.tariff-table_action_create }}**. Если вы не видите кнопку **{{ ui-key.yacloud_portal.marketplace_v2.tariff.tariff-table_action_create }}**, значит, ваша заявка на продукт еще не одобрена. Подробности и сроки вы можете уточнить в разделе **{{ ui-key.yacloud_portal.marketplace_v2.common.menu_ticket }}**.

@@ -25,7 +25,7 @@ Syntax:
 || `--id` | `string`
 
 ID of the routing instance whose peerings should be returned. ||
-|| `--page-size` | `int`
+|| `--limit` | `int`
 
 The maximum number of results per page to return. ||
 || `--page-token` | `string`

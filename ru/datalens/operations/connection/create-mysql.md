@@ -30,6 +30,10 @@ alternate:
 
    - Выбрать в организации {#organization}
 
+     
+     <iframe width="560" height="315" src="https://runtime.strm.yandex.ru/player/video/vplvrd7pymjk62mp6tx5?autoplay=0&mute=0" allow="autoplay; fullscreen; accelerometer; gyroscope; picture-in-picture; encrypted-media" frameborder="0" scrolling="no"></iframe>
+
+
      {% include [datalens-db-select](../../../_includes/datalens/datalens-db-select.md) %}
 
      * **Облако и каталог**. Выберите каталог, в котором находится кластер.

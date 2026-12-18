@@ -23,6 +23,13 @@ A name of the OAuth application. ||
 || `--description` | `string`
 
 Specifies a textual description of the OAuth application. ||
+|| `--display-name` | `string`
+
+Convenient name of the application. ||
+|| `--visible-in-my-apps` | Whether the application is visible to assigned users in the My Applications portal. ||
+|| `--target-link-uri` | `string`
+
+Optional URL used by SP to redirect the user to after successful authentication. ||
 || `--labels` | `key=value[,key=value...]`
 
 A list of label KEY=VALUE pairs to add. For example, to add two labels named 'foo' and 'bar', both with the value 'baz', use '--labels foo=baz,bar=baz'. ||

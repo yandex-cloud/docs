@@ -58,6 +58,8 @@
 
  - [Настроить параметры сервиса метаданных](operations/function/metadata-options.md)
 
+ - [Получить временные AWS-учетные данные сервисного аккаунта по IMDSv2](operations/function/metadata-imdsv2.md)
+
 ### Управление правами доступа к функции
 
  - [Сделать функцию публичной](operations/function/function-public.md)
@@ -174,6 +176,8 @@
 
  - [Создать триггер для мессенджера MAX](operations/trigger/max-trigger-create.md)
 
+ - [Создать триггер для сообщества ВКонтакте](operations/trigger/vk-trigger-create.md)
+
 ### Управление триггером
 
  - [Изменить триггер](operations/trigger/trigger-update.md)
@@ -247,6 +251,8 @@
  - [Триггер для Telegram](concepts/trigger/telegram-trigger.md)
 
  - [Триггер для мессенджера MAX](concepts/trigger/max-trigger.md)
+
+ - [Триггер для сообщества ВКонтакте](concepts/trigger/vk-trigger.md)
 
  - [Dead Letter Queue](concepts/dlq.md)
 

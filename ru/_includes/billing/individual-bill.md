@@ -8,7 +8,7 @@
 
 {% note info %}
 
-Скачать чеки можно в сервисе Яндекс Баланс. Подробнее в инструкции [Как получать чеки при совершении платежа с банковской карты](../../troubleshooting/billing/how-to/getting-invoices-when-paying-by-card).
+Скачать чеки можно в сервисе Яндекс Баланс. Подробнее в инструкции [Как получать чеки при совершении платежа с банковской карты](https://yandex.ru/support/balance/ru/operations/bill-info#checks).
 
 {% endnote %}
 

@@ -80,6 +80,8 @@ Yandex API Gateway — сервис для управления API-шлюзам
 
  - [Создать триггер для мессенджера MAX](operations/trigger/max-trigger-create.md)
 
+ - [Создать триггер для сообщества ВКонтакте](operations/trigger/vk-trigger-create.md)
+
 ### Управление триггером
 
  - [Изменить триггер](operations/trigger/trigger-update.md)
@@ -267,6 +269,8 @@ Yandex API Gateway — сервис для управления API-шлюзам
  - [Триггер для Telegram](concepts/trigger/telegram-trigger.md)
 
  - [Триггер для мессенджера MAX](concepts/trigger/max-trigger.md)
+
+ - [Триггер для сообщества ВКонтакте](concepts/trigger/vk-trigger.md)
 
  - [Квоты и лимиты](concepts/limits.md)
 

@@ -814,12 +814,16 @@ items:
                     href: cli-ref/v0/idp/user/generate-password.md
                   - name: get
                     href: cli-ref/v0/idp/user/get.md
+                  - name: get-block
+                    href: cli-ref/v0/idp/user/get-block.md
                   - name: get-password-metadata
                     href: cli-ref/v0/idp/user/get-password-metadata.md
                   - name: list
                     href: cli-ref/v0/idp/user/list.md
                   - name: reactivate
                     href: cli-ref/v0/idp/user/reactivate.md
+                  - name: remove-block
+                    href: cli-ref/v0/idp/user/remove-block.md
                   - name: reset-password
                     href: cli-ref/v0/idp/user/reset-password.md
                   - name: resolve-external-ids
@@ -1273,12 +1277,16 @@ items:
                 href: cli-ref/idp/user/generate-password.md
               - name: get
                 href: cli-ref/idp/user/get.md
+              - name: get-block
+                href: cli-ref/idp/user/get-block.md
               - name: get-password-metadata
                 href: cli-ref/idp/user/get-password-metadata.md
               - name: list
                 href: cli-ref/idp/user/list.md
               - name: reactivate
                 href: cli-ref/idp/user/reactivate.md
+              - name: remove-block
+                href: cli-ref/idp/user/remove-block.md
               - name: reset-password
                 href: cli-ref/idp/user/reset-password.md
               - name: resolve-external-ids

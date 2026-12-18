@@ -10,6 +10,14 @@ alternate:
 
 Для привязки подписки необходима роль [{{ roles-license-manager-user }}](../../security/index.md#license-manager-user) на каталог.
 
+{% note warning %}
+
+При первой привязке подписки [взимается плата](../../concepts/users/subscription.md#billing) за первый период, если срок автоматической оплаты еще не наступил. После привязки [отменить покупку](cancel-purchase.md) нельзя, даже если вы отвяжете подписку.
+
+Дата окончания подписки не зависит от даты привязки.
+
+{% endnote %}
+
 {% list tabs group=service %}
 
 - {{ compute-name }} {#compute}

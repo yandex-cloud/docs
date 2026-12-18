@@ -2,6 +2,10 @@
 
 - CLI {#cli}
 
+   {% include [cli-install](../cli-install.md) %}
+
+   {% include [default-catalogue](../default-catalogue.md) %}
+
    1. Создайте подсеть:
       
       ```bash

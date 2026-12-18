@@ -2143,7 +2143,6 @@ default:
             label_title: Create a billing account
             payment-type_label_card: Bank card
             payment-type_label_invoice: Bank transfer
-            section_persons: Payers
           dashboard-grants:
             action_show-all: Show all
             button_activate-grant: Activate promo code
@@ -2180,7 +2179,6 @@ default:
             filter_label_label-key: 'Label key:'
             filter_label-services: 'Services:'
             label_from: From
-            label_title: Usage details
             label_title-usage-short: Consumption for
             label_to: To
             label_top-total: Due and payable

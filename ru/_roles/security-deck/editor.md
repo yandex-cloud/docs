@@ -30,6 +30,7 @@
 * создавать, использовать, изменять и удалять приемники алертов;
 * просматривать информацию об [алертах](../../security-deck/concepts/alerts.md) и назначенных правах доступа к ним;
 * просматривать дополнительную информацию об алертах и их источниках, а также перечень затронутых ресурсов и рекомендации по устранению проблем;
+* просматривать полный список плейбуков, а также включать и выключать плейбуки в {{ sd-full-name }};
 * создавать, изменять и удалять алерты;
 * просматривать список комментариев к алертам, а также создавать, изменять и удалять комментарии;
 * просматривать информацию о заданиях [сканирования](../../security-deck/concepts/vulnerability-management.md#scanning) модуля {{ vuln-man-name }}, а также редактировать такие задания;
@@ -39,6 +40,6 @@
 
 {% endcut %}
 
-Включает разрешения, предоставляемые ролями `access-transparency.editor`, `dspm.editor`, `cspm.editor`, `kspm.editor`, `security-deck.alertSinks.editor`, `vulnerability-manager.editor` и `threat-detector.editor`.
+Включает разрешения, предоставляемые ролями `access-transparency.editor`, `dspm.editor`, `cspm.editor`, `kspm.editor`, `security-deck.alertSinks.editor`, `vulnerability-manager.editor`, `threat-detector.editor` и `soar.editor`.
 
 Для экспорта результатов сканирований на наличие чувствительной информации в модуле {{ dspm-name }} дополнительно необходимы роли `storage.uploader` на бакет, в котором будут сохранены результаты, и `kms.keys.encrypter` на ключ шифрования, если бакет зашифрован.

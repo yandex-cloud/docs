@@ -127,6 +127,18 @@ DNS zone id (optional, if not set, private zone used)
 DNS record ttl, values in 0-86400 (optional) The value must be between 0 and 86400.
 >>>> - ptr (boolean)\
 When set to true, also create PTR DNS record (optional)
+>>> - delegated-prefix-specs ([]structure)\
+IP prefixes to delegate to the instance through this address.
+>>>> - cidr-spec (oneof)\
+Oneof cidr-spec field
+>>>>> - ipam-cidr-id (string)\
+ID of an existing IPAM CIDR to delegate. The length must be less than or equal to 50.
+>>>>> - prefix-len-spec (structure)\
+Allocate and delegate a prefix of the specified length from an IPAM CIDR.
+>>>>>> - source-ipam-cidr-id (string)\
+ID of the IPAM CIDR to allocate the prefix from. The length must be less than or equal to 50. This field is required.
+>>>>>> - prefix-length (integer)\
+Length of the prefix to allocate, in bits. The value must be between 0 and 128.
 >> - primary-v6-address-spec (structure)\
 Primary IPv6 address that will be assigned to the instance for this network interface. IPv6 not available yet.
 >>> - address (string)\
@@ -156,6 +168,18 @@ DNS zone id (optional, if not set, private zone used)
 DNS record ttl, values in 0-86400 (optional) The value must be between 0 and 86400.
 >>>> - ptr (boolean)\
 When set to true, also create PTR DNS record (optional)
+>>> - delegated-prefix-specs ([]structure)\
+IP prefixes to delegate to the instance through this address.
+>>>> - cidr-spec (oneof)\
+Oneof cidr-spec field
+>>>>> - ipam-cidr-id (string)\
+ID of an existing IPAM CIDR to delegate. The length must be less than or equal to 50.
+>>>>> - prefix-len-spec (structure)\
+Allocate and delegate a prefix of the specified length from an IPAM CIDR.
+>>>>>> - source-ipam-cidr-id (string)\
+ID of the IPAM CIDR to allocate the prefix from. The length must be less than or equal to 50. This field is required.
+>>>>>> - prefix-length (integer)\
+Length of the prefix to allocate, in bits. The value must be between 0 and 128.
 >> - security-group-ids ([]string)\
 ID's of security groups attached to the interface
 > - service-account-id (string)\
@@ -194,6 +218,14 @@ ID of the documentation on which the agent will be created. Default value: "stan
       index = string,
       primary-v4-address-spec = {
         address = string,
+        delegated-prefix-specs = [
+          {
+            cidr-spec = ipam-cidr-id=string | prefix-len-spec={
+              prefix-length = integer,
+              source-ipam-cidr-id = string
+            }
+          }, ...
+        ],
         dns-record-specs = [
           {
             dns-zone-id = string,
@@ -217,6 +249,14 @@ ID of the documentation on which the agent will be created. Default value: "stan
       },
       primary-v6-address-spec = {
         address = string,
+        delegated-prefix-specs = [
+          {
+            cidr-spec = ipam-cidr-id=string | prefix-len-spec={
+              prefix-length = integer,
+              source-ipam-cidr-id = string
+            }
+          }, ...
+        ],
         dns-record-specs = [
           {
             dns-zone-id = string,
@@ -295,6 +335,17 @@ ID of the documentation on which the agent will be created. Default value: "stan
       "index": "string",
       "primary-v4-address-spec": {
         "address": "string",
+        "delegated-prefix-specs": [
+          {
+            "cidr-spec": {
+              "ipam-cidr-id": "string",
+              "prefix-len-spec": {
+                "prefix-length": "integer",
+                "source-ipam-cidr-id": "string"
+              }
+            }
+          }, ...
+        ],
         "dns-record-specs": [
           {
             "dns-zone-id": "string",
@@ -318,6 +369,17 @@ ID of the documentation on which the agent will be created. Default value: "stan
       },
       "primary-v6-address-spec": {
         "address": "string",
+        "delegated-prefix-specs": [
+          {
+            "cidr-spec": {
+              "ipam-cidr-id": "string",
+              "prefix-len-spec": {
+                "prefix-length": "integer",
+                "source-ipam-cidr-id": "string"
+              }
+            }
+          }, ...
+        ],
         "dns-record-specs": [
           {
             "dns-zone-id": "string",

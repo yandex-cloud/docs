@@ -332,6 +332,8 @@ items:
                 href: operations/users/unlock-subscription.md
               - name: Перемещение подписки
                 href: operations/users/move-subscription.md
+              - name: Отмена покупки подписки
+                href: operations/users/cancel-purchase.md
               - name: Отключение автопродления
                 href: operations/users/cancel-subscription.md
           - name: Запрос доступа к продукту

@@ -1,9 +1,12 @@
 ---
+title: Алгоритмы решения проблем в {{ objstorage-onprem-name }}
+description: Диагностика состояния компонентов и устранение ошибок в {{ objstorage-onprem-name }}.
 alternate:
   - href: ru/storage-onprem/v-26-3/troubleshooting/problem-solving-algorithms.md
     type: text/markdown
     title: Markdown version
 ---
+
 # Алгоритмы решения проблем
 
 В этом разделе описаны алгоритмы диагностики и устранения типичных проблем, возникающих при работе с системой.
@@ -39,47 +42,11 @@ kubectl get pods -n <пространство_имен> -o wide
 
 ## Мониторинг Control plane {#control-plane}
 
-1. Получите список подов Control plane:
+За конфигурацию компонентов хранилища отвечает [yc-storage-operator](../concepts/architecture/solution-scheme.md#installation-and-update), а за размещение данных и восстановление избыточности — [Gosper](../concepts/architecture/storage-layer.md#gosper).
 
-    ```bash
-    kubectl get pods -n mastermind-migrator
-    ```
-
-    Результат:
-
-    ```text
-    NAME                           READY   STATUS      RESTARTS   AGE
-    mastermind-migrate-job-*****   0/1     Completed   0          17d
-    migrator-59468d6***-*****      1/1     Running     0          2d7h
-    ```
-
-1. Проверьте состояние нужного пода:
-
-    ```bash
-    kubectl exec -it <имя_пода> -n mastermind-migrator  --monrun
-    ```
-
-    Результат:
-
-    ```text
-    long_jobs 2;Jobs older than 7 days: ['mega_couples_build_job: 1-78ca795d9e3646e2b5d32f1c********']
-    future_backends 0;OK
-    mastermind-lock-old-jobs 0;Cleaning finished. Locks were served: total 0, bad 0, deleted 0, failed 0
-    mastermind-locks-lost 0;Cleaning finished. Locks were served: total 112, bad 0, deleted 0, failed 0
-    mm-namespace-space 0;all:OK
-    dc_space 0;OK
-    couple_broken 0;OK
-    couple_bad 0;OK
-    couple_lrc_state_bad 0;OK
-    bad_groups 0;OK
-    couples_diff 1; Created file
-    groupset_unavailable_check 0;OK
-    bad_data_unavailable 0;OK
-    couple_lost 0;OK
-    ns-settings-correct 0; Testing
-    mandatory_dcs 0;OK
-    backend_config_diff 0;OK
-    ```
+1. [Проверьте состояние подов и нод](#k8s-status).
+1. Проверьте [журналы компонентов](../monitoring/index.md#component-logs) в Grafana.
+1. Если причину ошибки не удалось определить, [обратитесь в техническую поддержку](../quickstart.md#support) и передайте архив с отладочной информацией.
 
 
 ## Диагностика и решение проблем {#errors}

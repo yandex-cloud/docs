@@ -9,6 +9,8 @@ alternate:
 
 # Скачать видео
 
+Чтобы оценить, сколько места потребуется на диске, посмотрите [размер исходного файла](../../concepts/videos.md#source-file-size) в списке видео канала или на странице видео.
+
 {% list tabs group=instructions %}
 
 - Интерфейс {{ video-name }} {#console}

@@ -38,13 +38,6 @@
 1. Перейдите на [главную страницу](https://datalens.ru) DataLens.
 1. На панели слева выберите ![collections](../../_assets/console-icons/rectangles-4.svg) **Коллекции и воркбуки**.
 
-   
-   {% note info %}
-   
-   Если вы не видите на панели слева ![collections](../../_assets/console-icons/rectangles-4.svg) **Коллекции и воркбуки**, попросите пользователя с ролью `datalens.admin` включить воркбуки и коллекции в вашей организации.
-   
-   {% endnote %}
-
 
 1. В правом верхнем углу нажмите **Создать** → **Создать воркбук**.
 1. Укажите название воркбука.
@@ -52,7 +45,7 @@
 1. (опционально) Нажмите кнопку **Выбрать файл** для [импорта](export-and-import.md#import-workbook) воркбука.
 1. Нажмите кнопку **Создать**.
 
-<iframe width="650" height="366" src="https://runtime.strm.yandex.ru/player/video/vplvjkoqfpihhax3cw34?autoplay=0&mute=0" allow="autoplay; fullscreen; accelerometer; gyroscope; picture-in-picture; encrypted-media" frameborder="0" scrolling="no"></iframe>
+<iframe width="560" height="315" src="https://runtime.strm.yandex.ru/player/video/vplv52hvwz6bubn7mvll?autoplay=0&mute=0" allow="autoplay; fullscreen; accelerometer; gyroscope; picture-in-picture; encrypted-media" frameborder="0" scrolling="no"></iframe>
 
 ## Редактировать воркбук {#edit-workbook}
 

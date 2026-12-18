@@ -377,6 +377,42 @@ items:
             href: cli-ref/security-profile/list.md
           - name: update
             href: cli-ref/security-profile/update.md
+      - name: solid-waf
+        items:
+          - name: Overview
+            href: cli-ref/solid-waf/index.md
+          - name: solid-waf-profile
+            items:
+              - name: Overview
+                href: cli-ref/solid-waf/solid-waf-profile/index.md
+              - name: create
+                href: cli-ref/solid-waf/solid-waf-profile/create.md
+              - name: delete
+                href: cli-ref/solid-waf/solid-waf-profile/delete.md
+              - name: get
+                href: cli-ref/solid-waf/solid-waf-profile/get.md
+              - name: list
+                href: cli-ref/solid-waf/solid-waf-profile/list.md
+              - name: list-operations
+                href: cli-ref/solid-waf/solid-waf-profile/list-operations.md
+              - name: update
+                href: cli-ref/solid-waf/solid-waf-profile/update.md
+          - name: solid-waf-web-app
+            items:
+              - name: Overview
+                href: cli-ref/solid-waf/solid-waf-web-app/index.md
+              - name: create-web-app
+                href: cli-ref/solid-waf/solid-waf-web-app/create-web-app.md
+              - name: delete-web-app
+                href: cli-ref/solid-waf/solid-waf-web-app/delete-web-app.md
+              - name: get-web-app
+                href: cli-ref/solid-waf/solid-waf-web-app/get-web-app.md
+              - name: list-web-app-operations
+                href: cli-ref/solid-waf/solid-waf-web-app/list-web-app-operations.md
+              - name: list-web-apps
+                href: cli-ref/solid-waf/solid-waf-web-app/list-web-apps.md
+              - name: update-web-app
+                href: cli-ref/solid-waf/solid-waf-web-app/update-web-app.md
       - name: waf
         items:
           - name: Overview

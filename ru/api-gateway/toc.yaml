@@ -75,6 +75,8 @@ items:
             href: operations/trigger/telegram-trigger-create.md
           - name: Создать триггер для мессенджера MAX
             href: operations/trigger/max-trigger-create.md
+          - name: Создать триггер для сообщества ВКонтакте
+            href: operations/trigger/vk-trigger-create.md
       - name: Управление триггером
         items:
           - name: Изменить триггер
@@ -273,6 +275,8 @@ items:
             href: concepts/trigger/telegram-trigger.md
           - name: Триггер для мессенджера MAX
             href: concepts/trigger/max-trigger.md
+          - name: Триггер для сообщества ВКонтакте
+            href: concepts/trigger/vk-trigger.md
       - name: Квоты и лимиты
         href: concepts/limits.md
   - name: Управление доступом

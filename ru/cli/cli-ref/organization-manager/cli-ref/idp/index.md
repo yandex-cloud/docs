@@ -59,11 +59,15 @@ Aliases:
 
   - [yc organization-manager idp user get](user/get.md) — Show information about the specified user
 
+  - [yc organization-manager idp user get-block](user/get-block.md) — Show the user's current sign-in block caused by failed password attempts
+
   - [yc organization-manager idp user get-password-metadata](user/get-password-metadata.md) — Get metadata about the authenticated user's password
 
   - [yc organization-manager idp user list](user/list.md) — List users in the specified user pool
 
   - [yc organization-manager idp user reactivate](user/reactivate.md) — Reactivate a previously suspended user
+
+  - [yc organization-manager idp user remove-block](user/remove-block.md) — Remove sign-in blocks caused by failed password attempts and reset the attempt count
 
   - [yc organization-manager idp user reset-password](user/reset-password.md) — Reset the password for the specified user
 

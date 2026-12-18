@@ -244,8 +244,3 @@ links:
   - title: Облачная терминология
     description: Словарь разработчика
     href: glossary/
-  - title: Готовые решения для известных сценариев
-    description: >-
-      Известные решения и советы для оптимального использования сервисов Yandex
-      Cloud
-    href: troubleshooting/

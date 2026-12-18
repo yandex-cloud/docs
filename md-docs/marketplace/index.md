@@ -330,6 +330,8 @@ Yandex Cloud Marketplace — это магазин готовых инструм
 
  - [Перемещение подписки](operations/users/move-subscription.md)
 
+ - [Отмена покупки подписки](operations/users/cancel-purchase.md)
+
  - [Отключение автопродления](operations/users/cancel-subscription.md)
 
  - [Запрос доступа к продукту](operations/users/access-requests.md)

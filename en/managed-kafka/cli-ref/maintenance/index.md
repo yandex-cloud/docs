@@ -15,9 +15,15 @@ Manage maintenances.
 
 Syntax:
 
-`yc managed-kafka maintenance <group>`
+`yc managed-kafka maintenance <group|command>`
 
 #### Command Tree
+
+- [yc managed-kafka maintenance get](get.md) — Show the specified maintenance.
+
+- [yc managed-kafka maintenance list](list.md) — List maintenances.
+
+- [yc managed-kafka maintenance reschedule](reschedule.md) — Reschedule the specified maintenance.
 
 - [yc managed-kafka maintenance change-freeze](change-freeze/index.md) — Manage change freezes.
 

@@ -358,6 +358,42 @@ Yandex Smart Web Security позволяет защитить вашу инфр�
 
  - [update](cli-ref/security-profile/update.md)
 
+### solid-waf
+
+ - [Overview](cli-ref/solid-waf/index.md)
+
+#### solid-waf-profile
+
+ - [Overview](cli-ref/solid-waf/solid-waf-profile/index.md)
+
+ - [create](cli-ref/solid-waf/solid-waf-profile/create.md)
+
+ - [delete](cli-ref/solid-waf/solid-waf-profile/delete.md)
+
+ - [get](cli-ref/solid-waf/solid-waf-profile/get.md)
+
+ - [list](cli-ref/solid-waf/solid-waf-profile/list.md)
+
+ - [list-operations](cli-ref/solid-waf/solid-waf-profile/list-operations.md)
+
+ - [update](cli-ref/solid-waf/solid-waf-profile/update.md)
+
+#### solid-waf-web-app
+
+ - [Overview](cli-ref/solid-waf/solid-waf-web-app/index.md)
+
+ - [create-web-app](cli-ref/solid-waf/solid-waf-web-app/create-web-app.md)
+
+ - [delete-web-app](cli-ref/solid-waf/solid-waf-web-app/delete-web-app.md)
+
+ - [get-web-app](cli-ref/solid-waf/solid-waf-web-app/get-web-app.md)
+
+ - [list-web-app-operations](cli-ref/solid-waf/solid-waf-web-app/list-web-app-operations.md)
+
+ - [list-web-apps](cli-ref/solid-waf/solid-waf-web-app/list-web-apps.md)
+
+ - [update-web-app](cli-ref/solid-waf/solid-waf-web-app/update-web-app.md)
+
 ### waf
 
  - [Overview](cli-ref/waf/index.md)

@@ -19,11 +19,12 @@
 * просматривать информацию о [приемниках алертов](../../security-deck/concepts/workspace.md#alert-sinks) и назначенных правах доступа к ним;
 * просматривать информацию об [алертах](../../security-deck/concepts/alerts.md) и назначенных правах доступа к ним;
 * просматривать дополнительную информацию об алертах и их источниках, а также перечень затронутых ресурсов и рекомендации по устранению проблем;
+* просматривать полный список плейбуков в {{ sd-full-name }};
 * просматривать информацию о заданиях сканирования [модуля {{ vuln-man-short-name }}](../../security-deck/concepts/vulnerability-management.md) и результаты сканирования в рамках этих заданий;
 * просматривать информацию о правилах контроля безопасности [модуля {{ td-name }}](../../security-deck/concepts/threat-detector.md) и назначенных правах доступа к нему.
 
 {% endcut %}
 
-Включает разрешения, предоставляемые ролями `access-transparency.viewer`, `dspm.viewer`, `cspm.viewer`, `kspm.viewer`, `security-deck.alertSinks.viewer`, `vulnerability-manager.viewer` и `threat-detector.viewer`.
+Включает разрешения, предоставляемые ролями `access-transparency.viewer`, `dspm.viewer`, `cspm.viewer`, `kspm.viewer`, `security-deck.alertSinks.viewer`, `vulnerability-manager.viewer`, `threat-detector.viewer` и `soar.viewer`.
 
 Для экспорта результатов сканирований на наличие чувствительной информации в модуле {{ dspm-name }} дополнительно необходимы роли `storage.uploader` на бакет, в котором будут сохранены результаты, и `kms.keys.encrypter` на ключ шифрования, если бакет зашифрован.

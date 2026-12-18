@@ -91,7 +91,11 @@ Syntax:
 
 - [yc managed-kafka v0 maintenance](maintenance/index.md) — Manage maintenances.
 
+  - [yc managed-kafka v0 maintenance get](maintenance/get.md) — Show the specified maintenance.
 
+  - [yc managed-kafka v0 maintenance list](maintenance/list.md) — List maintenances.
+
+  - [yc managed-kafka v0 maintenance reschedule](maintenance/reschedule.md) — Reschedule the specified maintenance.
 
 - [yc managed-kafka v0 topic](topic/index.md) — Manage Kafka topics.
 

@@ -5522,303 +5522,6 @@ items:
                           cli-ref/iam/cli-ref/workload-identity/oidc/federation/update.md
       - name: init
         href: cli-ref/init.md
-      - name: iot
-        items:
-          - name: Overview
-            href: cli-ref/iot/cli-ref/index.md
-          - name: v0
-            items:
-              - name: Overview
-                href: cli-ref/iot/cli-ref/v0/index.md
-              - name: broker
-                items:
-                  - name: Overview
-                    href: cli-ref/iot/cli-ref/v0/broker/index.md
-                  - name: add-labels
-                    href: cli-ref/iot/cli-ref/v0/broker/add-labels.md
-                  - name: certificate
-                    items:
-                      - name: Overview
-                        href: cli-ref/iot/cli-ref/v0/broker/certificate/index.md
-                      - name: add
-                        href: cli-ref/iot/cli-ref/v0/broker/certificate/add.md
-                      - name: delete
-                        href: cli-ref/iot/cli-ref/v0/broker/certificate/delete.md
-                      - name: list
-                        href: cli-ref/iot/cli-ref/v0/broker/certificate/list.md
-                  - name: create
-                    href: cli-ref/iot/cli-ref/v0/broker/create.md
-                  - name: delete
-                    href: cli-ref/iot/cli-ref/v0/broker/delete.md
-                  - name: get
-                    href: cli-ref/iot/cli-ref/v0/broker/get.md
-                  - name: list
-                    href: cli-ref/iot/cli-ref/v0/broker/list.md
-                  - name: logs
-                    href: cli-ref/iot/cli-ref/v0/broker/logs.md
-                  - name: password
-                    items:
-                      - name: Overview
-                        href: cli-ref/iot/cli-ref/v0/broker/password/index.md
-                      - name: add
-                        href: cli-ref/iot/cli-ref/v0/broker/password/add.md
-                      - name: delete
-                        href: cli-ref/iot/cli-ref/v0/broker/password/delete.md
-                      - name: list
-                        href: cli-ref/iot/cli-ref/v0/broker/password/list.md
-                  - name: remove-labels
-                    href: cli-ref/iot/cli-ref/v0/broker/remove-labels.md
-                  - name: update
-                    href: cli-ref/iot/cli-ref/v0/broker/update.md
-              - name: device
-                items:
-                  - name: Overview
-                    href: cli-ref/iot/cli-ref/v0/device/index.md
-                  - name: add-topic-aliases
-                    href: cli-ref/iot/cli-ref/v0/device/add-topic-aliases.md
-                  - name: certificate
-                    items:
-                      - name: Overview
-                        href: cli-ref/iot/cli-ref/v0/device/certificate/index.md
-                      - name: add
-                        href: cli-ref/iot/cli-ref/v0/device/certificate/add.md
-                      - name: delete
-                        href: cli-ref/iot/cli-ref/v0/device/certificate/delete.md
-                      - name: list
-                        href: cli-ref/iot/cli-ref/v0/device/certificate/list.md
-                  - name: create
-                    href: cli-ref/iot/cli-ref/v0/device/create.md
-                  - name: delete
-                    href: cli-ref/iot/cli-ref/v0/device/delete.md
-                  - name: get
-                    href: cli-ref/iot/cli-ref/v0/device/get.md
-                  - name: list
-                    href: cli-ref/iot/cli-ref/v0/device/list.md
-                  - name: logs
-                    href: cli-ref/iot/cli-ref/v0/device/logs.md
-                  - name: password
-                    items:
-                      - name: Overview
-                        href: cli-ref/iot/cli-ref/v0/device/password/index.md
-                      - name: add
-                        href: cli-ref/iot/cli-ref/v0/device/password/add.md
-                      - name: delete
-                        href: cli-ref/iot/cli-ref/v0/device/password/delete.md
-                      - name: list
-                        href: cli-ref/iot/cli-ref/v0/device/password/list.md
-                  - name: remove-topic-aliases
-                    href: cli-ref/iot/cli-ref/v0/device/remove-topic-aliases.md
-                  - name: update
-                    href: cli-ref/iot/cli-ref/v0/device/update.md
-              - name: mqtt
-                items:
-                  - name: Overview
-                    href: cli-ref/iot/cli-ref/v0/mqtt/index.md
-                  - name: publish
-                    href: cli-ref/iot/cli-ref/v0/mqtt/publish.md
-                  - name: subscribe
-                    href: cli-ref/iot/cli-ref/v0/mqtt/subscribe.md
-              - name: registry
-                items:
-                  - name: Overview
-                    href: cli-ref/iot/cli-ref/v0/registry/index.md
-                  - name: add-labels
-                    href: cli-ref/iot/cli-ref/v0/registry/add-labels.md
-                  - name: certificate
-                    items:
-                      - name: Overview
-                        href: cli-ref/iot/cli-ref/v0/registry/certificate/index.md
-                      - name: add
-                        href: cli-ref/iot/cli-ref/v0/registry/certificate/add.md
-                      - name: delete
-                        href: cli-ref/iot/cli-ref/v0/registry/certificate/delete.md
-                      - name: list
-                        href: cli-ref/iot/cli-ref/v0/registry/certificate/list.md
-                  - name: create
-                    href: cli-ref/iot/cli-ref/v0/registry/create.md
-                  - name: delete
-                    href: cli-ref/iot/cli-ref/v0/registry/delete.md
-                  - name: disable
-                    href: cli-ref/iot/cli-ref/v0/registry/disable.md
-                  - name: enable
-                    href: cli-ref/iot/cli-ref/v0/registry/enable.md
-                  - name: get
-                    href: cli-ref/iot/cli-ref/v0/registry/get.md
-                  - name: list
-                    href: cli-ref/iot/cli-ref/v0/registry/list.md
-                  - name: list-device-topic-aliases
-                    href: >-
-                      cli-ref/iot/cli-ref/v0/registry/list-device-topic-aliases.md
-                  - name: logs
-                    href: cli-ref/iot/cli-ref/v0/registry/logs.md
-                  - name: password
-                    items:
-                      - name: Overview
-                        href: cli-ref/iot/cli-ref/v0/registry/password/index.md
-                      - name: add
-                        href: cli-ref/iot/cli-ref/v0/registry/password/add.md
-                      - name: delete
-                        href: cli-ref/iot/cli-ref/v0/registry/password/delete.md
-                      - name: list
-                        href: cli-ref/iot/cli-ref/v0/registry/password/list.md
-                  - name: remove-labels
-                    href: cli-ref/iot/cli-ref/v0/registry/remove-labels.md
-                  - name: update
-                    href: cli-ref/iot/cli-ref/v0/registry/update.md
-                  - name: yds-export
-                    items:
-                      - name: Overview
-                        href: cli-ref/iot/cli-ref/v0/registry/yds-export/index.md
-                      - name: add
-                        href: cli-ref/iot/cli-ref/v0/registry/yds-export/add.md
-                      - name: delete
-                        href: cli-ref/iot/cli-ref/v0/registry/yds-export/delete.md
-                      - name: list
-                        href: cli-ref/iot/cli-ref/v0/registry/yds-export/list.md
-          - name: broker
-            items:
-              - name: Overview
-                href: cli-ref/iot/cli-ref/broker/index.md
-              - name: add-labels
-                href: cli-ref/iot/cli-ref/broker/add-labels.md
-              - name: certificate
-                items:
-                  - name: Overview
-                    href: cli-ref/iot/cli-ref/broker/certificate/index.md
-                  - name: add
-                    href: cli-ref/iot/cli-ref/broker/certificate/add.md
-                  - name: delete
-                    href: cli-ref/iot/cli-ref/broker/certificate/delete.md
-                  - name: list
-                    href: cli-ref/iot/cli-ref/broker/certificate/list.md
-              - name: create
-                href: cli-ref/iot/cli-ref/broker/create.md
-              - name: delete
-                href: cli-ref/iot/cli-ref/broker/delete.md
-              - name: get
-                href: cli-ref/iot/cli-ref/broker/get.md
-              - name: list
-                href: cli-ref/iot/cli-ref/broker/list.md
-              - name: logs
-                href: cli-ref/iot/cli-ref/broker/logs.md
-              - name: password
-                items:
-                  - name: Overview
-                    href: cli-ref/iot/cli-ref/broker/password/index.md
-                  - name: add
-                    href: cli-ref/iot/cli-ref/broker/password/add.md
-                  - name: delete
-                    href: cli-ref/iot/cli-ref/broker/password/delete.md
-                  - name: list
-                    href: cli-ref/iot/cli-ref/broker/password/list.md
-              - name: remove-labels
-                href: cli-ref/iot/cli-ref/broker/remove-labels.md
-              - name: update
-                href: cli-ref/iot/cli-ref/broker/update.md
-          - name: device
-            items:
-              - name: Overview
-                href: cli-ref/iot/cli-ref/device/index.md
-              - name: add-topic-aliases
-                href: cli-ref/iot/cli-ref/device/add-topic-aliases.md
-              - name: certificate
-                items:
-                  - name: Overview
-                    href: cli-ref/iot/cli-ref/device/certificate/index.md
-                  - name: add
-                    href: cli-ref/iot/cli-ref/device/certificate/add.md
-                  - name: delete
-                    href: cli-ref/iot/cli-ref/device/certificate/delete.md
-                  - name: list
-                    href: cli-ref/iot/cli-ref/device/certificate/list.md
-              - name: create
-                href: cli-ref/iot/cli-ref/device/create.md
-              - name: delete
-                href: cli-ref/iot/cli-ref/device/delete.md
-              - name: get
-                href: cli-ref/iot/cli-ref/device/get.md
-              - name: list
-                href: cli-ref/iot/cli-ref/device/list.md
-              - name: logs
-                href: cli-ref/iot/cli-ref/device/logs.md
-              - name: password
-                items:
-                  - name: Overview
-                    href: cli-ref/iot/cli-ref/device/password/index.md
-                  - name: add
-                    href: cli-ref/iot/cli-ref/device/password/add.md
-                  - name: delete
-                    href: cli-ref/iot/cli-ref/device/password/delete.md
-                  - name: list
-                    href: cli-ref/iot/cli-ref/device/password/list.md
-              - name: remove-topic-aliases
-                href: cli-ref/iot/cli-ref/device/remove-topic-aliases.md
-              - name: update
-                href: cli-ref/iot/cli-ref/device/update.md
-          - name: mqtt
-            items:
-              - name: Overview
-                href: cli-ref/iot/cli-ref/mqtt/index.md
-              - name: publish
-                href: cli-ref/iot/cli-ref/mqtt/publish.md
-              - name: subscribe
-                href: cli-ref/iot/cli-ref/mqtt/subscribe.md
-          - name: registry
-            items:
-              - name: Overview
-                href: cli-ref/iot/cli-ref/registry/index.md
-              - name: add-labels
-                href: cli-ref/iot/cli-ref/registry/add-labels.md
-              - name: certificate
-                items:
-                  - name: Overview
-                    href: cli-ref/iot/cli-ref/registry/certificate/index.md
-                  - name: add
-                    href: cli-ref/iot/cli-ref/registry/certificate/add.md
-                  - name: delete
-                    href: cli-ref/iot/cli-ref/registry/certificate/delete.md
-                  - name: list
-                    href: cli-ref/iot/cli-ref/registry/certificate/list.md
-              - name: create
-                href: cli-ref/iot/cli-ref/registry/create.md
-              - name: delete
-                href: cli-ref/iot/cli-ref/registry/delete.md
-              - name: disable
-                href: cli-ref/iot/cli-ref/registry/disable.md
-              - name: enable
-                href: cli-ref/iot/cli-ref/registry/enable.md
-              - name: get
-                href: cli-ref/iot/cli-ref/registry/get.md
-              - name: list
-                href: cli-ref/iot/cli-ref/registry/list.md
-              - name: list-device-topic-aliases
-                href: cli-ref/iot/cli-ref/registry/list-device-topic-aliases.md
-              - name: logs
-                href: cli-ref/iot/cli-ref/registry/logs.md
-              - name: password
-                items:
-                  - name: Overview
-                    href: cli-ref/iot/cli-ref/registry/password/index.md
-                  - name: add
-                    href: cli-ref/iot/cli-ref/registry/password/add.md
-                  - name: delete
-                    href: cli-ref/iot/cli-ref/registry/password/delete.md
-                  - name: list
-                    href: cli-ref/iot/cli-ref/registry/password/list.md
-              - name: remove-labels
-                href: cli-ref/iot/cli-ref/registry/remove-labels.md
-              - name: update
-                href: cli-ref/iot/cli-ref/registry/update.md
-              - name: yds-export
-                items:
-                  - name: Overview
-                    href: cli-ref/iot/cli-ref/registry/yds-export/index.md
-                  - name: add
-                    href: cli-ref/iot/cli-ref/registry/yds-export/add.md
-                  - name: delete
-                    href: cli-ref/iot/cli-ref/registry/yds-export/delete.md
-                  - name: list
-                    href: cli-ref/iot/cli-ref/registry/yds-export/list.md
       - name: kms
         items:
           - name: Overview
@@ -7933,6 +7636,12 @@ items:
                       - name: terminate
                         href: >-
                           cli-ref/managed-kafka/cli-ref/v0/maintenance/change-freeze/terminate.md
+                  - name: get
+                    href: cli-ref/managed-kafka/cli-ref/v0/maintenance/get.md
+                  - name: list
+                    href: cli-ref/managed-kafka/cli-ref/v0/maintenance/list.md
+                  - name: reschedule
+                    href: cli-ref/managed-kafka/cli-ref/v0/maintenance/reschedule.md
               - name: topic
                 items:
                   - name: Overview
@@ -8075,6 +7784,12 @@ items:
                   - name: terminate
                     href: >-
                       cli-ref/managed-kafka/cli-ref/maintenance/change-freeze/terminate.md
+              - name: get
+                href: cli-ref/managed-kafka/cli-ref/maintenance/get.md
+              - name: list
+                href: cli-ref/managed-kafka/cli-ref/maintenance/list.md
+              - name: reschedule
+                href: cli-ref/managed-kafka/cli-ref/maintenance/reschedule.md
           - name: topic
             items:
               - name: Overview
@@ -8644,6 +8359,13 @@ items:
                       - name: terminate
                         href: >-
                           cli-ref/managed-mongodb/cli-ref/v0/maintenance/change-freeze/terminate.md
+                  - name: get
+                    href: cli-ref/managed-mongodb/cli-ref/v0/maintenance/get.md
+                  - name: list
+                    href: cli-ref/managed-mongodb/cli-ref/v0/maintenance/list.md
+                  - name: reschedule
+                    href: >-
+                      cli-ref/managed-mongodb/cli-ref/v0/maintenance/reschedule.md
               - name: resource-preset
                 items:
                   - name: Overview
@@ -8826,6 +8548,12 @@ items:
                   - name: terminate
                     href: >-
                       cli-ref/managed-mongodb/cli-ref/maintenance/change-freeze/terminate.md
+              - name: get
+                href: cli-ref/managed-mongodb/cli-ref/maintenance/get.md
+              - name: list
+                href: cli-ref/managed-mongodb/cli-ref/maintenance/list.md
+              - name: reschedule
+                href: cli-ref/managed-mongodb/cli-ref/maintenance/reschedule.md
           - name: resource-preset
             items:
               - name: Overview
@@ -11646,6 +11374,9 @@ items:
                       - name: get
                         href: >-
                           cli-ref/organization-manager/cli-ref/v0/idp/user/get.md
+                      - name: get-block
+                        href: >-
+                          cli-ref/organization-manager/cli-ref/v0/idp/user/get-block.md
                       - name: get-password-metadata
                         href: >-
                           cli-ref/organization-manager/cli-ref/v0/idp/user/get-password-metadata.md
@@ -11655,6 +11386,9 @@ items:
                       - name: reactivate
                         href: >-
                           cli-ref/organization-manager/cli-ref/v0/idp/user/reactivate.md
+                      - name: remove-block
+                        href: >-
+                          cli-ref/organization-manager/cli-ref/v0/idp/user/remove-block.md
                       - name: reset-password
                         href: >-
                           cli-ref/organization-manager/cli-ref/v0/idp/user/reset-password.md
@@ -12247,6 +11981,8 @@ items:
                       cli-ref/organization-manager/cli-ref/idp/user/generate-password.md
                   - name: get
                     href: cli-ref/organization-manager/cli-ref/idp/user/get.md
+                  - name: get-block
+                    href: cli-ref/organization-manager/cli-ref/idp/user/get-block.md
                   - name: get-password-metadata
                     href: >-
                       cli-ref/organization-manager/cli-ref/idp/user/get-password-metadata.md
@@ -12255,6 +11991,9 @@ items:
                   - name: reactivate
                     href: >-
                       cli-ref/organization-manager/cli-ref/idp/user/reactivate.md
+                  - name: remove-block
+                    href: >-
+                      cli-ref/organization-manager/cli-ref/idp/user/remove-block.md
                   - name: reset-password
                     href: >-
                       cli-ref/organization-manager/cli-ref/idp/user/reset-password.md
@@ -14240,6 +13979,56 @@ items:
                 href: cli-ref/smartwebsecurity/cli-ref/security-profile/list.md
               - name: update
                 href: cli-ref/smartwebsecurity/cli-ref/security-profile/update.md
+          - name: solid-waf
+            items:
+              - name: Overview
+                href: cli-ref/smartwebsecurity/cli-ref/solid-waf/index.md
+              - name: solid-waf-profile
+                items:
+                  - name: Overview
+                    href: >-
+                      cli-ref/smartwebsecurity/cli-ref/solid-waf/solid-waf-profile/index.md
+                  - name: create
+                    href: >-
+                      cli-ref/smartwebsecurity/cli-ref/solid-waf/solid-waf-profile/create.md
+                  - name: delete
+                    href: >-
+                      cli-ref/smartwebsecurity/cli-ref/solid-waf/solid-waf-profile/delete.md
+                  - name: get
+                    href: >-
+                      cli-ref/smartwebsecurity/cli-ref/solid-waf/solid-waf-profile/get.md
+                  - name: list
+                    href: >-
+                      cli-ref/smartwebsecurity/cli-ref/solid-waf/solid-waf-profile/list.md
+                  - name: list-operations
+                    href: >-
+                      cli-ref/smartwebsecurity/cli-ref/solid-waf/solid-waf-profile/list-operations.md
+                  - name: update
+                    href: >-
+                      cli-ref/smartwebsecurity/cli-ref/solid-waf/solid-waf-profile/update.md
+              - name: solid-waf-web-app
+                items:
+                  - name: Overview
+                    href: >-
+                      cli-ref/smartwebsecurity/cli-ref/solid-waf/solid-waf-web-app/index.md
+                  - name: create-web-app
+                    href: >-
+                      cli-ref/smartwebsecurity/cli-ref/solid-waf/solid-waf-web-app/create-web-app.md
+                  - name: delete-web-app
+                    href: >-
+                      cli-ref/smartwebsecurity/cli-ref/solid-waf/solid-waf-web-app/delete-web-app.md
+                  - name: get-web-app
+                    href: >-
+                      cli-ref/smartwebsecurity/cli-ref/solid-waf/solid-waf-web-app/get-web-app.md
+                  - name: list-web-app-operations
+                    href: >-
+                      cli-ref/smartwebsecurity/cli-ref/solid-waf/solid-waf-web-app/list-web-app-operations.md
+                  - name: list-web-apps
+                    href: >-
+                      cli-ref/smartwebsecurity/cli-ref/solid-waf/solid-waf-web-app/list-web-apps.md
+                  - name: update-web-app
+                    href: >-
+                      cli-ref/smartwebsecurity/cli-ref/solid-waf/solid-waf-web-app/update-web-app.md
           - name: waf
             items:
               - name: Overview

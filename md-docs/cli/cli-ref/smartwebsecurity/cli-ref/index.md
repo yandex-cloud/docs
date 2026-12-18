@@ -50,6 +50,10 @@ Aliases:
 
   - [yc smartwebsecurity security-profile update](security-profile/update.md) — Updates the specified security profile.
 
+- [yc smartwebsecurity solid-waf](solid-waf/index.md) — 
+
+
+
 - [yc smartwebsecurity waf](waf/index.md) — Manage WAF profiles and rule set descriptors
 
 

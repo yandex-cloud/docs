@@ -26,6 +26,10 @@ A new name of the SAML application. ||
 || `--description` | `string`
 
 Specifies a textual description of the SAML application. ||
+|| `--display-name` | `string`
+
+Convenient name of the application. ||
+|| `--visible-in-my-apps` | Whether the application is visible to assigned users in the My Applications portal. ||
 || `--labels` | `key=value[,key=value...]`
 
 A list of label KEY=VALUE pairs to add. For example, to add two labels named 'foo' and 'bar', both with the value 'baz', use '--labels foo=baz,bar=baz'. ||
@@ -41,6 +45,9 @@ Name of the SAML attribute that contains group information. ||
 || `--entity-id` | `string`
 
 Service provider entity ID. ||
+|| `--sign-on-url` | `string`
+
+SP-initiated sign-on URL. ||
 || `--acs-url` | `[]string`
 
 Assertion Consumer Service URL. Can be specified multiple times. ||

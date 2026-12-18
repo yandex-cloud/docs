@@ -2632,7 +2632,6 @@ default:
             label_title: Создание платежного аккаунта
             payment-type_label_card: Банковская карта
             payment-type_label_invoice: Банковский перевод
-            section_persons: Плательщики
           dashboard-grants:
             action_show-all: Показать все
             button_activate-grant: Активировать промокод
@@ -2671,7 +2670,6 @@ default:
             filter_label_label-key: 'Ключ метки:'
             filter_label-services: 'Сервисы:'
             label_from: От
-            label_title: Детализация
             label_title-usage-short: Потребление за
             label_to: До
             label_top-total: К оплате
@@ -4733,6 +4731,8 @@ default:
         label_episode-type-live: Прямой эфир
         label_player-template: Шаблон плеера
         label_rewind-buffer: Буфер перемотки (сек.)
+        label_severity-error: Ошибка
+        label_severity-info: Информация
         label_start-broadcast: Опубликовать трансляцию
         label_stream-episode-end: Конец эпизода
         label_stream-episode-start: Начало эпизода
@@ -4769,6 +4769,7 @@ default:
         status_ready: Ready
         status_unpublished: Unpublished
         status_wait-uploading: Uploading
+        title_common-section: Общее
         title_past-code: Код вставки
         title_public-access-section: Доступ
         title_videos: Видео
@@ -6267,8 +6268,6 @@ default:
           ResourcesSection:
             create-resources_rGA1t: Создать ресурс
             title_7kYbU: Ресурсы
-          ServicesSection:
-            title_ur39b: Все сервисы
         FoldersSelector:
           FolderInfoDialog:
             folder-id_6KQJv: Идентификатор каталога
@@ -8088,6 +8087,7 @@ default:
             label_with-template: Добавить файлы с примерами кода
             option_queues-mq: Message Queue
             option_queues-unset: Не задано
+            section_metadata-options: Параметры сервиса метаданных
             title_ephemeral-storage: Смонтированный эфемерный диск
             title_mount-files: Смонтированные бакеты
             value_method-editor: Редактор кода

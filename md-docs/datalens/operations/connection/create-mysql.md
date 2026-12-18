@@ -51,6 +51,10 @@ Yandex Cloud не отвечает за настройки удаленного 
 
    - Выбрать в организации {#organization}
 
+     
+     <iframe width="560" height="315" src="https://runtime.strm.yandex.ru/player/video/vplvrd7pymjk62mp6tx5?autoplay=0&mute=0" allow="autoplay; fullscreen; accelerometer; gyroscope; picture-in-picture; encrypted-media" frameborder="0" scrolling="no"></iframe>
+
+
      Выберите управляемую БД в текущей организации Yandex Cloud и укажите для нее параметры, чтобы подключиться по внутренней сети:
 
      * **Облако и каталог**. Выберите каталог, в котором находится кластер.

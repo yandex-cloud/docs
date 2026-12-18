@@ -10,6 +10,8 @@ alternate:
 
 {% include [metadata-options](../../../_includes/functions/metadata-options.md) %}
 
+Подробнее о получении сессионного токена и временных AWS-учетных данных по IMDSv2 в инструкции [{#T}](metadata-imdsv2.md).
+
 {% list tabs group=instructions %}
 
 - Консоль управления {#console}
@@ -19,7 +21,7 @@ alternate:
   1. Выберите функцию.
   1. Перейдите на вкладку **{{ ui-key.yacloud.serverless-functions.item.switch_editor }}**.
   1. Разверните блок **{{ ui-key.yacloud.serverless-functions.item.editor.label_title-additional-parameters }}**.
-  1. В блоке **Параметры сервиса метаданных** настройте параметры сервиса метаданных функции — `{{ ui-key.yacloud.serverless-functions.item.editor.label_gce_http_endpoint }}` и `{{ ui-key.yacloud.serverless-functions.item.editor.label_aws_v1_http_endpoint }}`.
+  1. В блоке **{{ ui-key.yacloud.serverless-functions.item.editor.section_metadata-options }}** настройте параметры сервиса метаданных функции — `{{ ui-key.yacloud.serverless-functions.item.editor.label_gce_http_endpoint }}`, `{{ ui-key.yacloud.serverless-functions.item.editor.label_aws_v1_http_endpoint }}` и `Доступ к метаданным с использованием формата AWS (IMDSv2)`.
   1. Нажмите кнопку **{{ ui-key.yacloud.serverless-functions.item.editor.button_deploy-version }}**.
 
 - CLI {#cli}
@@ -32,7 +34,7 @@ alternate:
     --runtime <среда_выполнения> \
     --entrypoint <точка_входа> \
     --source-version-id <идентификатор_версии> \
-    --metadata-options <опция>=<enable_или_disabled>
+    --metadata-options <опция>=<enabled_или_disabled>
   ```
 
   Где:
@@ -41,7 +43,7 @@ alternate:
   * `--runtime` — среда выполнения.
   * `--entrypoint` — точка входа, указывается в формате `<имя_файла_с_функцией>.<имя_обработчика>`.
   * `--source-version-id` — идентификатор версии функции, код которой вы хотите скопировать. Чтобы узнать идентификатор, [получите список версий функции](version-list.md).
-  * `--metadata-options` — настройки параметров сервиса метаданных, например `aws-v1-http-endpoint=disabled`.
+  * `--metadata-options` — настройки параметров сервиса метаданных, перечисляются через запятую. Доступные опции: `gce-http-endpoint`, `aws-v1-http-endpoint`, `aws-v2-http-endpoint`.
 
 - {{ TF }} {#tf}
 
@@ -51,8 +53,7 @@ alternate:
 
     Чтобы настроить параметры сервиса метаданных функции:
 
-    1. Откройте файл конфигурации Terraform и добавьте к описанию функции блок `metadata_options`:
-      
+    1. Откройте файл конфигурации [{{ TF }}] и добавьте к описанию функции блок `metadata_options`:
         ```hcl
         resource "yandex_function" "metadata_function" {
           name               = "<имя_функции>"
@@ -69,6 +70,7 @@ alternate:
           metadata_options {
             metadata_options.0.gce_http_endpoint = "0_или_1_или_2"
             metadata_options.0.aws_v1_http_endpoint = "0_или_1_или_2"
+            metadata_options.0.aws_v2_http_endpoint = "0_или_1_или_2"
           }
         }
         ```
@@ -76,7 +78,7 @@ alternate:
         Где:
 
         * `metadata_options` — настройки параметров сервиса метаданных, например `metadata_options.0.gce_http_endpoint = "1"`. Укажите:
-            * `0` — если хотите оставить значение по умолчанию.
+            * `0` — чтобы оставить значение по умолчанию.
             * `1` — чтобы включить параметр.
             * `2` — чтобы выключить параметр.
 

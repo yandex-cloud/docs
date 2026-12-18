@@ -20,6 +20,9 @@ The name of the oauth-client. ||
 || `--redirect-uris` | `[]string`
 
 A list of URIs where a user of the oauth-client can be redirected to. ||
+|| `--initiate-login-uri` | `string`
+
+URI where third-party initiated login requests are sent to the oauth client. ||
 || `--post-logout-redirect-uris` | `[]string`
 
 A list of URIs where users can be redirected after signing out of the OAuth client. ||

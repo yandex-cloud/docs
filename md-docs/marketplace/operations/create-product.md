@@ -3,8 +3,13 @@
 # Создание продукта в кабинете партнера Marketplace
 
 Вы можете добавить в Marketplace разные типы продуктов:
-  * продукты для Yandex Compute Cloud — загрузите образ на базе ОС [Linux](../concepts/compute-product.md#create);
-  * продукты для Yandex Managed Service for Kubernetes — загрузите helm chart и все входящие в него docker-образы в [реестр](../../container-registry/concepts/registry.md) Yandex Cloud. Подробнее в [Создание продукта для Managed Service for Kubernetes](../concepts/kubernetes-product.md).
+
+* Yandex Compute Cloud — загрузите [образ на базе Linux](../concepts/compute-product.md#create).
+* Yandex Managed Service for Kubernetes — загрузите Helm-чарт и все входящие в него Docker-образы в [реестр](../../container-registry/concepts/registry.md) Yandex Cloud. Подробнее в [Создание продукта для Managed Service for Kubernetes](../concepts/kubernetes-product.md).
+* Yandex Container Solution (COS) — подготовьте [спецификацию Docker Compose](../../cos/concepts/coi-specifications.md#compose-spec) в формате YAML и определите требования к конфигурации виртуальной машины.
+* Yandex BareMetal — создайте [образ на базе Linux](../concepts/baremetal-product.md#create) в формате `tar.gz` или `tar.bz2` и загрузите его в Yandex Cloud.
+* SaaS (Software as a Service) — подготовьте ссылку на страницу вашего сервиса, на которую пользователи будут переходить из Marketplace. Подробнее о [настройке интеграции с License Manager SaaS API](../license-manager/saas/api-ref/quickstart.md).
+
 
 ## Создать заявку на утверждение продукта {#create-prod}
 

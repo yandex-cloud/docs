@@ -1,5 +1,12 @@
 [Документация Yandex Cloud](../index.md) > [Terraform в Yandex Cloud](index.md) > Справочник Terraform > История изменений (англ.)
 
+## 0.268.0 (December 18, 2026)
+
+##### BUG FIXES:
+* postgresql: prevent yandex_mdb_postgresql_cluster from requesting failover to the previous master when host_master_name is omitted.
+
+
+
 ## 0.267.0 (December 17, 2026)
 
 ##### BUG FIXES:

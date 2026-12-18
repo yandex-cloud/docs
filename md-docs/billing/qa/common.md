@@ -17,7 +17,7 @@
 #### Где я могу найти реквизиты Yandex Cloud? {#requisites}
 
 
-Банковские реквизиты вы можете найти в документе [Учетная карточка ООО «Яндекс.Облако»](https://storage.yandexcloud.net/doc-files/Yandex.Cloud_requisites.pdf), а также в разделе [Правовые документы](https://yandex.ru/legal/cloud_oferta/?lang=ru) (пункт **19. Реквизиты Яндекса**).
+Банковские реквизиты вы можете найти в документе [Учетная карточка ООО «Яндекс.Облако»](https://storage.yandexcloud.net/doc-files/Yandex.Cloud_requisites.pdf), а также в разделе [Правовые документы](https://yandex.ru/legal/cloud_oferta/?lang=ru) (пункт **20. Реквизиты Яндекса**).
 
 
 

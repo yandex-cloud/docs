@@ -44,6 +44,17 @@ cp group_vars/example/main.yaml group_vars/my-onprem/main.yaml
 
 Заполните `group_vars/my-onprem/main.yaml`. Ниже показаны основные параметры: остальные настройки сохраните из шаблона `group_vars/example/main.yaml`. Общие настройки из `group_vars/all.yaml` оставьте без изменений.
 
+Укажите в `stand_os` профиль операционной системы серверов стенда.
+
+#|
+|| **Операционная система** | **Значение `stand_os`** ||
+|| Ubuntu 22.04 | `ubuntu_22.04_amd64` ||
+|| Astra Linux 1.8 | `astra_1.8_amd64` ||
+|| РЕД ОС 8.0, сертифицированная редакция | `redos_8_certified_amd64` ||
+|#
+
+Для РЕД ОС также укажите в `k8s_package_version` точную версию пакетов Kubernetes из вашего установочного комплекта или репозитория.
+
 Пример `main.yaml` с комментариями:
 
 ```yaml
@@ -52,6 +63,9 @@ ansible_user: root
 
 # Установка из архива с локальным OCI Registry
 stand_type: external
+
+# Операционная система серверов стенда
+stand_os: ubuntu_22.04_amd64
 
 # Всегда onprem
 # Не меняйте это значение

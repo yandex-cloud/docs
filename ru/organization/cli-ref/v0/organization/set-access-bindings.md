@@ -54,7 +54,7 @@ Possible property names:
 
 - `federation-users`: Update access for users of federation with specified ID
 
-- `subject`: Subject whose access will be updated; in TYPE:ID format, e.g. userAccount:&lt;ID&gt;, serviceAccount:&lt;ID&gt;, system:&lt;ID&gt;. ||
+- `subject`: Subject in TYPE:ID format, e.g. userAccount:&lt;ID&gt;, federatedUser:&lt;ID&gt;, serviceAccount:&lt;ID&gt;, system:&lt;ID&gt;. ||
 || `-y`, `--yes` | Automatic yes to prompts. ||
 |#
 

@@ -4900,302 +4900,6 @@
 
  - [init](cli-ref/init.md)
 
-### iot
-
- - [Overview](cli-ref/iot/cli-ref/index.md)
-
-#### v0
-
- - [Overview](cli-ref/iot/cli-ref/v0/index.md)
-
-##### broker
-
- - [Overview](cli-ref/iot/cli-ref/v0/broker/index.md)
-
- - [add-labels](cli-ref/iot/cli-ref/v0/broker/add-labels.md)
-
-###### certificate
-
- - [Overview](cli-ref/iot/cli-ref/v0/broker/certificate/index.md)
-
- - [add](cli-ref/iot/cli-ref/v0/broker/certificate/add.md)
-
- - [delete](cli-ref/iot/cli-ref/v0/broker/certificate/delete.md)
-
- - [list](cli-ref/iot/cli-ref/v0/broker/certificate/list.md)
-
- - [create](cli-ref/iot/cli-ref/v0/broker/create.md)
-
- - [delete](cli-ref/iot/cli-ref/v0/broker/delete.md)
-
- - [get](cli-ref/iot/cli-ref/v0/broker/get.md)
-
- - [list](cli-ref/iot/cli-ref/v0/broker/list.md)
-
- - [logs](cli-ref/iot/cli-ref/v0/broker/logs.md)
-
-###### password
-
- - [Overview](cli-ref/iot/cli-ref/v0/broker/password/index.md)
-
- - [add](cli-ref/iot/cli-ref/v0/broker/password/add.md)
-
- - [delete](cli-ref/iot/cli-ref/v0/broker/password/delete.md)
-
- - [list](cli-ref/iot/cli-ref/v0/broker/password/list.md)
-
- - [remove-labels](cli-ref/iot/cli-ref/v0/broker/remove-labels.md)
-
- - [update](cli-ref/iot/cli-ref/v0/broker/update.md)
-
-##### device
-
- - [Overview](cli-ref/iot/cli-ref/v0/device/index.md)
-
- - [add-topic-aliases](cli-ref/iot/cli-ref/v0/device/add-topic-aliases.md)
-
-###### certificate
-
- - [Overview](cli-ref/iot/cli-ref/v0/device/certificate/index.md)
-
- - [add](cli-ref/iot/cli-ref/v0/device/certificate/add.md)
-
- - [delete](cli-ref/iot/cli-ref/v0/device/certificate/delete.md)
-
- - [list](cli-ref/iot/cli-ref/v0/device/certificate/list.md)
-
- - [create](cli-ref/iot/cli-ref/v0/device/create.md)
-
- - [delete](cli-ref/iot/cli-ref/v0/device/delete.md)
-
- - [get](cli-ref/iot/cli-ref/v0/device/get.md)
-
- - [list](cli-ref/iot/cli-ref/v0/device/list.md)
-
- - [logs](cli-ref/iot/cli-ref/v0/device/logs.md)
-
-###### password
-
- - [Overview](cli-ref/iot/cli-ref/v0/device/password/index.md)
-
- - [add](cli-ref/iot/cli-ref/v0/device/password/add.md)
-
- - [delete](cli-ref/iot/cli-ref/v0/device/password/delete.md)
-
- - [list](cli-ref/iot/cli-ref/v0/device/password/list.md)
-
- - [remove-topic-aliases](cli-ref/iot/cli-ref/v0/device/remove-topic-aliases.md)
-
- - [update](cli-ref/iot/cli-ref/v0/device/update.md)
-
-##### mqtt
-
- - [Overview](cli-ref/iot/cli-ref/v0/mqtt/index.md)
-
- - [publish](cli-ref/iot/cli-ref/v0/mqtt/publish.md)
-
- - [subscribe](cli-ref/iot/cli-ref/v0/mqtt/subscribe.md)
-
-##### registry
-
- - [Overview](cli-ref/iot/cli-ref/v0/registry/index.md)
-
- - [add-labels](cli-ref/iot/cli-ref/v0/registry/add-labels.md)
-
-###### certificate
-
- - [Overview](cli-ref/iot/cli-ref/v0/registry/certificate/index.md)
-
- - [add](cli-ref/iot/cli-ref/v0/registry/certificate/add.md)
-
- - [delete](cli-ref/iot/cli-ref/v0/registry/certificate/delete.md)
-
- - [list](cli-ref/iot/cli-ref/v0/registry/certificate/list.md)
-
- - [create](cli-ref/iot/cli-ref/v0/registry/create.md)
-
- - [delete](cli-ref/iot/cli-ref/v0/registry/delete.md)
-
- - [disable](cli-ref/iot/cli-ref/v0/registry/disable.md)
-
- - [enable](cli-ref/iot/cli-ref/v0/registry/enable.md)
-
- - [get](cli-ref/iot/cli-ref/v0/registry/get.md)
-
- - [list](cli-ref/iot/cli-ref/v0/registry/list.md)
-
- - [list-device-topic-aliases](cli-ref/iot/cli-ref/v0/registry/list-device-topic-aliases.md)
-
- - [logs](cli-ref/iot/cli-ref/v0/registry/logs.md)
-
-###### password
-
- - [Overview](cli-ref/iot/cli-ref/v0/registry/password/index.md)
-
- - [add](cli-ref/iot/cli-ref/v0/registry/password/add.md)
-
- - [delete](cli-ref/iot/cli-ref/v0/registry/password/delete.md)
-
- - [list](cli-ref/iot/cli-ref/v0/registry/password/list.md)
-
- - [remove-labels](cli-ref/iot/cli-ref/v0/registry/remove-labels.md)
-
- - [update](cli-ref/iot/cli-ref/v0/registry/update.md)
-
-###### yds-export
-
- - [Overview](cli-ref/iot/cli-ref/v0/registry/yds-export/index.md)
-
- - [add](cli-ref/iot/cli-ref/v0/registry/yds-export/add.md)
-
- - [delete](cli-ref/iot/cli-ref/v0/registry/yds-export/delete.md)
-
- - [list](cli-ref/iot/cli-ref/v0/registry/yds-export/list.md)
-
-#### broker
-
- - [Overview](cli-ref/iot/cli-ref/broker/index.md)
-
- - [add-labels](cli-ref/iot/cli-ref/broker/add-labels.md)
-
-##### certificate
-
- - [Overview](cli-ref/iot/cli-ref/broker/certificate/index.md)
-
- - [add](cli-ref/iot/cli-ref/broker/certificate/add.md)
-
- - [delete](cli-ref/iot/cli-ref/broker/certificate/delete.md)
-
- - [list](cli-ref/iot/cli-ref/broker/certificate/list.md)
-
- - [create](cli-ref/iot/cli-ref/broker/create.md)
-
- - [delete](cli-ref/iot/cli-ref/broker/delete.md)
-
- - [get](cli-ref/iot/cli-ref/broker/get.md)
-
- - [list](cli-ref/iot/cli-ref/broker/list.md)
-
- - [logs](cli-ref/iot/cli-ref/broker/logs.md)
-
-##### password
-
- - [Overview](cli-ref/iot/cli-ref/broker/password/index.md)
-
- - [add](cli-ref/iot/cli-ref/broker/password/add.md)
-
- - [delete](cli-ref/iot/cli-ref/broker/password/delete.md)
-
- - [list](cli-ref/iot/cli-ref/broker/password/list.md)
-
- - [remove-labels](cli-ref/iot/cli-ref/broker/remove-labels.md)
-
- - [update](cli-ref/iot/cli-ref/broker/update.md)
-
-#### device
-
- - [Overview](cli-ref/iot/cli-ref/device/index.md)
-
- - [add-topic-aliases](cli-ref/iot/cli-ref/device/add-topic-aliases.md)
-
-##### certificate
-
- - [Overview](cli-ref/iot/cli-ref/device/certificate/index.md)
-
- - [add](cli-ref/iot/cli-ref/device/certificate/add.md)
-
- - [delete](cli-ref/iot/cli-ref/device/certificate/delete.md)
-
- - [list](cli-ref/iot/cli-ref/device/certificate/list.md)
-
- - [create](cli-ref/iot/cli-ref/device/create.md)
-
- - [delete](cli-ref/iot/cli-ref/device/delete.md)
-
- - [get](cli-ref/iot/cli-ref/device/get.md)
-
- - [list](cli-ref/iot/cli-ref/device/list.md)
-
- - [logs](cli-ref/iot/cli-ref/device/logs.md)
-
-##### password
-
- - [Overview](cli-ref/iot/cli-ref/device/password/index.md)
-
- - [add](cli-ref/iot/cli-ref/device/password/add.md)
-
- - [delete](cli-ref/iot/cli-ref/device/password/delete.md)
-
- - [list](cli-ref/iot/cli-ref/device/password/list.md)
-
- - [remove-topic-aliases](cli-ref/iot/cli-ref/device/remove-topic-aliases.md)
-
- - [update](cli-ref/iot/cli-ref/device/update.md)
-
-#### mqtt
-
- - [Overview](cli-ref/iot/cli-ref/mqtt/index.md)
-
- - [publish](cli-ref/iot/cli-ref/mqtt/publish.md)
-
- - [subscribe](cli-ref/iot/cli-ref/mqtt/subscribe.md)
-
-#### registry
-
- - [Overview](cli-ref/iot/cli-ref/registry/index.md)
-
- - [add-labels](cli-ref/iot/cli-ref/registry/add-labels.md)
-
-##### certificate
-
- - [Overview](cli-ref/iot/cli-ref/registry/certificate/index.md)
-
- - [add](cli-ref/iot/cli-ref/registry/certificate/add.md)
-
- - [delete](cli-ref/iot/cli-ref/registry/certificate/delete.md)
-
- - [list](cli-ref/iot/cli-ref/registry/certificate/list.md)
-
- - [create](cli-ref/iot/cli-ref/registry/create.md)
-
- - [delete](cli-ref/iot/cli-ref/registry/delete.md)
-
- - [disable](cli-ref/iot/cli-ref/registry/disable.md)
-
- - [enable](cli-ref/iot/cli-ref/registry/enable.md)
-
- - [get](cli-ref/iot/cli-ref/registry/get.md)
-
- - [list](cli-ref/iot/cli-ref/registry/list.md)
-
- - [list-device-topic-aliases](cli-ref/iot/cli-ref/registry/list-device-topic-aliases.md)
-
- - [logs](cli-ref/iot/cli-ref/registry/logs.md)
-
-##### password
-
- - [Overview](cli-ref/iot/cli-ref/registry/password/index.md)
-
- - [add](cli-ref/iot/cli-ref/registry/password/add.md)
-
- - [delete](cli-ref/iot/cli-ref/registry/password/delete.md)
-
- - [list](cli-ref/iot/cli-ref/registry/password/list.md)
-
- - [remove-labels](cli-ref/iot/cli-ref/registry/remove-labels.md)
-
- - [update](cli-ref/iot/cli-ref/registry/update.md)
-
-##### yds-export
-
- - [Overview](cli-ref/iot/cli-ref/registry/yds-export/index.md)
-
- - [add](cli-ref/iot/cli-ref/registry/yds-export/add.md)
-
- - [delete](cli-ref/iot/cli-ref/registry/yds-export/delete.md)
-
- - [list](cli-ref/iot/cli-ref/registry/yds-export/list.md)
-
 ### kms
 
  - [Overview](cli-ref/kms/cli-ref/index.md)
@@ -7052,6 +6756,12 @@
 
  - [terminate](cli-ref/managed-kafka/cli-ref/v0/maintenance/change-freeze/terminate.md)
 
+ - [get](cli-ref/managed-kafka/cli-ref/v0/maintenance/get.md)
+
+ - [list](cli-ref/managed-kafka/cli-ref/v0/maintenance/list.md)
+
+ - [reschedule](cli-ref/managed-kafka/cli-ref/v0/maintenance/reschedule.md)
+
 ##### topic
 
  - [Overview](cli-ref/managed-kafka/cli-ref/v0/topic/index.md)
@@ -7183,6 +6893,12 @@
  - [list](cli-ref/managed-kafka/cli-ref/maintenance/change-freeze/list.md)
 
  - [terminate](cli-ref/managed-kafka/cli-ref/maintenance/change-freeze/terminate.md)
+
+ - [get](cli-ref/managed-kafka/cli-ref/maintenance/get.md)
+
+ - [list](cli-ref/managed-kafka/cli-ref/maintenance/list.md)
+
+ - [reschedule](cli-ref/managed-kafka/cli-ref/maintenance/reschedule.md)
 
 #### topic
 
@@ -7668,6 +7384,12 @@
 
  - [terminate](cli-ref/managed-mongodb/cli-ref/v0/maintenance/change-freeze/terminate.md)
 
+ - [get](cli-ref/managed-mongodb/cli-ref/v0/maintenance/get.md)
+
+ - [list](cli-ref/managed-mongodb/cli-ref/v0/maintenance/list.md)
+
+ - [reschedule](cli-ref/managed-mongodb/cli-ref/v0/maintenance/reschedule.md)
+
 ##### resource-preset
 
  - [Overview](cli-ref/managed-mongodb/cli-ref/v0/resource-preset/index.md)
@@ -7833,6 +7555,12 @@
  - [list](cli-ref/managed-mongodb/cli-ref/maintenance/change-freeze/list.md)
 
  - [terminate](cli-ref/managed-mongodb/cli-ref/maintenance/change-freeze/terminate.md)
+
+ - [get](cli-ref/managed-mongodb/cli-ref/maintenance/get.md)
+
+ - [list](cli-ref/managed-mongodb/cli-ref/maintenance/list.md)
+
+ - [reschedule](cli-ref/managed-mongodb/cli-ref/maintenance/reschedule.md)
 
 #### resource-preset
 
@@ -10220,11 +9948,15 @@
 
  - [get](cli-ref/organization-manager/cli-ref/v0/idp/user/get.md)
 
+ - [get-block](cli-ref/organization-manager/cli-ref/v0/idp/user/get-block.md)
+
  - [get-password-metadata](cli-ref/organization-manager/cli-ref/v0/idp/user/get-password-metadata.md)
 
  - [list](cli-ref/organization-manager/cli-ref/v0/idp/user/list.md)
 
  - [reactivate](cli-ref/organization-manager/cli-ref/v0/idp/user/reactivate.md)
+
+ - [remove-block](cli-ref/organization-manager/cli-ref/v0/idp/user/remove-block.md)
 
  - [reset-password](cli-ref/organization-manager/cli-ref/v0/idp/user/reset-password.md)
 
@@ -10652,11 +10384,15 @@
 
  - [get](cli-ref/organization-manager/cli-ref/idp/user/get.md)
 
+ - [get-block](cli-ref/organization-manager/cli-ref/idp/user/get-block.md)
+
  - [get-password-metadata](cli-ref/organization-manager/cli-ref/idp/user/get-password-metadata.md)
 
  - [list](cli-ref/organization-manager/cli-ref/idp/user/list.md)
 
  - [reactivate](cli-ref/organization-manager/cli-ref/idp/user/reactivate.md)
+
+ - [remove-block](cli-ref/organization-manager/cli-ref/idp/user/remove-block.md)
 
  - [reset-password](cli-ref/organization-manager/cli-ref/idp/user/reset-password.md)
 
@@ -12307,6 +12043,42 @@
  - [list](cli-ref/smartwebsecurity/cli-ref/security-profile/list.md)
 
  - [update](cli-ref/smartwebsecurity/cli-ref/security-profile/update.md)
+
+#### solid-waf
+
+ - [Overview](cli-ref/smartwebsecurity/cli-ref/solid-waf/index.md)
+
+##### solid-waf-profile
+
+ - [Overview](cli-ref/smartwebsecurity/cli-ref/solid-waf/solid-waf-profile/index.md)
+
+ - [create](cli-ref/smartwebsecurity/cli-ref/solid-waf/solid-waf-profile/create.md)
+
+ - [delete](cli-ref/smartwebsecurity/cli-ref/solid-waf/solid-waf-profile/delete.md)
+
+ - [get](cli-ref/smartwebsecurity/cli-ref/solid-waf/solid-waf-profile/get.md)
+
+ - [list](cli-ref/smartwebsecurity/cli-ref/solid-waf/solid-waf-profile/list.md)
+
+ - [list-operations](cli-ref/smartwebsecurity/cli-ref/solid-waf/solid-waf-profile/list-operations.md)
+
+ - [update](cli-ref/smartwebsecurity/cli-ref/solid-waf/solid-waf-profile/update.md)
+
+##### solid-waf-web-app
+
+ - [Overview](cli-ref/smartwebsecurity/cli-ref/solid-waf/solid-waf-web-app/index.md)
+
+ - [create-web-app](cli-ref/smartwebsecurity/cli-ref/solid-waf/solid-waf-web-app/create-web-app.md)
+
+ - [delete-web-app](cli-ref/smartwebsecurity/cli-ref/solid-waf/solid-waf-web-app/delete-web-app.md)
+
+ - [get-web-app](cli-ref/smartwebsecurity/cli-ref/solid-waf/solid-waf-web-app/get-web-app.md)
+
+ - [list-web-app-operations](cli-ref/smartwebsecurity/cli-ref/solid-waf/solid-waf-web-app/list-web-app-operations.md)
+
+ - [list-web-apps](cli-ref/smartwebsecurity/cli-ref/solid-waf/solid-waf-web-app/list-web-apps.md)
+
+ - [update-web-app](cli-ref/smartwebsecurity/cli-ref/solid-waf/solid-waf-web-app/update-web-app.md)
 
 #### waf
 

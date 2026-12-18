@@ -33,6 +33,10 @@ items:
             href: operations/revision-info.md
           - name: Настроить параметры сервиса метаданных
             href: operations/metadata-options.md
+          - name: >-
+              Получить временные AWS-учетные данные сервисного аккаунта по
+              IMDSv2
+            href: operations/metadata-imdsv2.md
       - name: Управление правами доступа к контейнеру
         items:
           - name: Сделать контейнер публичным
@@ -145,6 +149,8 @@ items:
             href: operations/telegram-trigger-create.md
           - name: Создать триггер для мессенджера MAX
             href: operations/max-trigger-create.md
+          - name: Создать триггер для сообщества ВКонтакте
+            href: operations/vk-trigger-create.md
       - name: Управление триггером
         items:
           - name: Изменить триггер
@@ -201,6 +207,8 @@ items:
             href: concepts/trigger/telegram-trigger.md
           - name: Триггер для мессенджера MAX
             href: concepts/trigger/max-trigger.md
+          - name: Триггер для сообщества ВКонтакте
+            href: concepts/trigger/vk-trigger.md
       - name: Dead Letter Queue
         href: concepts/dlq.md
       - name: Логи контейнера

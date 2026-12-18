@@ -54,8 +54,6 @@ Syntax:
 
 - [yc init](init.md) — CLI initialization
 
-- [yc iot](iot/cli-ref/index.md) — Manage IoT Core resources
-
 - [yc kms](kms/cli-ref/index.md) — Manage Key Management Service resources (compatible command tree)
 
 - [yc load-balancer](load-balancer/cli-ref/index.md) — Manage Yandex Load Balancer resources

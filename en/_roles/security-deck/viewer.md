@@ -19,11 +19,12 @@ The `security-deck.viewer` role enables viewing info on events of access to orga
 * View info on [alert sinks](../../security-deck/concepts/workspace.md#alert-sinks) and access permissions granted for them.
 * View info on [alerts](../../security-deck/concepts/alerts.md) and access permissions granted for them.
 * View additional info on alerts and their sources, the list of affected resources, and tips on resolving issues.
+* View the entire list of playbooks in {{ sd-full-name }}.
 * View info on [{{ vuln-man-short-name }}](../../security-deck/concepts/vulnerability-management.md) scan jobs and their results.
 * View info on [{{ td-name }}](../../security-deck/concepts/threat-detector.md) security management rules and access permissions granted for {{ td-name }}.
 
 {% endcut %}
 
-This role includes the `access-transparency.viewer`, `dspm.viewer`, `cspm.viewer`, `kspm.viewer`, `security-deck.alertSinks.viewer`, `vulnerability-manager.viewer`, and `threat-detector.viewer` permissions.
+This role includes the `access-transparency.viewer`, `dspm.viewer`, `cspm.viewer`, `kspm.viewer`, `security-deck.alertSinks.viewer`, `vulnerability-manager.viewer`, `threat-detector.viewer`, and `soar.viewer` permissions.
 
 To export sensitive data scan results in {{ dspm-name }}, you also need the `storage.uploader` role for the bucket to save the results in and the `kms.keys.encrypter` role for the encryption key if the bucket is encrypted.

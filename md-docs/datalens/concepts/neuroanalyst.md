@@ -72,7 +72,7 @@
   После этого AI-помощник будет недоступен для этого дашборда, а добавленные виджеты с инсайтами перестанут работать.
   
   
-  <iframe width="560" height="315" src="https://runtime.strm.yandex.ru/player/video/vplvkodebnkmnejc6qm5?autoplay=0&mute=0" allow="autoplay; fullscreen; accelerometer; gyroscope; picture-in-picture; encrypted-media" frameborder="0" scrolling="no"></iframe>
+  <iframe width="560" height="315" src="https://runtime.strm.yandex.ru/player/video/vplvd4raxdwjnl5dvy6r?autoplay=0&mute=0" allow="autoplay; fullscreen; accelerometer; gyroscope; picture-in-picture; encrypted-media" frameborder="0" scrolling="no"></iframe>
 
 - Отчет
 

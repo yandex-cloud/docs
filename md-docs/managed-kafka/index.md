@@ -280,6 +280,12 @@
 
  - [terminate](cli-ref/v0/maintenance/change-freeze/terminate.md)
 
+ - [get](cli-ref/v0/maintenance/get.md)
+
+ - [list](cli-ref/v0/maintenance/list.md)
+
+ - [reschedule](cli-ref/v0/maintenance/reschedule.md)
+
 #### topic
 
  - [Overview](cli-ref/v0/topic/index.md)
@@ -411,6 +417,12 @@
  - [list](cli-ref/maintenance/change-freeze/list.md)
 
  - [terminate](cli-ref/maintenance/change-freeze/terminate.md)
+
+ - [get](cli-ref/maintenance/get.md)
+
+ - [list](cli-ref/maintenance/list.md)
+
+ - [reschedule](cli-ref/maintenance/reschedule.md)
 
 ### topic
 

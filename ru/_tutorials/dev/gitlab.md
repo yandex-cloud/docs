@@ -28,6 +28,7 @@
 ## Создайте виртуальную машину с {{ GL }} {#create-vm}
 
 1. На странице [каталога](../../resource-manager/concepts/resources-hierarchy.md#folder) в [консоли управления]({{ link-console-main }}) нажмите кнопку **{{ ui-key.yacloud.iam.folder.dashboard.button_add }}** и выберите `{{ ui-key.yacloud.iam.folder.dashboard.value_compute }}`.
+1. В блоке **{{ ui-key.yacloud.compute.instances.create.section_base }}** задайте имя ВМ: `gitlab`.
 1. В блоке **{{ ui-key.yacloud.compute.instances.create.section_image }}** в поле **{{ ui-key.yacloud.compute.instances.create.placeholder_search_marketplace-product }}** введите `Gitlab` и выберите публичный образ [{{ GL }}](/marketplace/products/yc/gitlab).
 1. В блоке **{{ ui-key.yacloud.k8s.node-groups.create.section_allocation-policy }}** выберите [зону доступности](../../overview/concepts/geo-scope.md), в которой будет создана ВМ. Если вы не знаете, какая зона доступности вам нужна, оставьте выбранную по умолчанию.
 1. В блоке **{{ ui-key.yacloud.compute.instances.create.section_storages }}** выберите [тип диска](../../compute/concepts/disk.md#disks-types) `{{ ui-key.yacloud.compute.value_disk-type-network-ssd_4Mmub }}` и задайте размер `20 {{ ui-key.yacloud.common.units.label_gigabyte }}`.
@@ -48,7 +49,6 @@
     * В поле **{{ ui-key.yacloud.compute.instances.create.field_user }}** введите имя пользователя. Не используйте имя `root` или другие имена, зарезервированные ОС. Для выполнения операций, требующих прав суперпользователя, используйте команду `sudo`.
     * {% include [access-ssh-key](../../_includes/compute/create/access-ssh-key.md) %}
 
-1. В блоке **{{ ui-key.yacloud.compute.instances.create.section_base }}** задайте имя ВМ: `gitlab`.
 1. Нажмите кнопку **{{ ui-key.yacloud.compute.instances.create.button_create }}**.
 
 Подождите примерно пять минут, пока не будет создана ВМ и на ней не запустятся все сервисы. После полного запуска всех сервисов, {{ GL }} станет доступен через веб-интерфейс в браузере.
@@ -162,13 +162,12 @@
 
 1. Зарегистрируйте раннер в {{ GL }}:
    1. Запустите интерактивную регистрацию командой `gitlab-runner register`.
-   1. Введите адрес вашего {{ GL }}-сервера. При запросе:
+   1. Введите адрес вашего {{ GL }}-сервера. Введите `http://<публичный_IP-адрес_вашей_ВМ>` при запросе:
 
       ```text
       Please enter the gitlab-ci coordinator URL (e.g. https://gitlab.com)
       ```
 
-      введите `http://<публичный_IP-адрес_вашей_ВМ>`.
    1. Введите регистрационный токен для раннера. Чтобы его найти, нужно перейти в {{ GL }} на страницу проекта, затем в панели слева выбрать **Settings** и открыть вкладку **CI/CD**. После этого нажмите кнопку **Expand** в блоке **Runners**. В разделе **Set up a specific Runner manually** скопируйте токен из третьего пункта и введите его в ответ на запрос:
 
       ```text
@@ -178,21 +177,18 @@
 
       ![Получение токена](../../_assets/tutorials/gitlab/gitlab4.png)
 
-   1. На запрос:
+   1. Введите описание раннера `My runner` на запрос:
 
       ```text
       Please enter the gitlab-ci description for this runner
       ```
 
-      введите описание раннера: `My runner`.
    1. В поле ввода тегов не указывайте ничего, нажмите **Enter**. Иначе по умолчанию раннер не будет выполнять работу без указания соответствующих тегов для проекта.
-   1. Укажите среду выполнения. В нашем случае, на запрос:
+   1. Укажите среду выполнения. В нашем случае, введите `shell` на запрос:
 
       ```text
       Please enter the executor: ssh, docker+machine, docker-ssh+machine, kubernetes, docker, parallels, virtualbox, docker-ssh, shell:
       ```
-
-      введите: `shell`.
 
 На этом установка и настройка раннера выполнены. Если все сделано правильно, то на странице, где вы копировали регистрационный токен, должен появиться раздел **Runners activated for this project**, в котором будет отображаться зарегистрированный раннер.
 

@@ -32,6 +32,7 @@ The `security-deck.admin` role enables managing subscriptions to events of acces
 * View info on [alerts](../../security-deck/concepts/alerts.md), as well as create, modify, and delete them.
 * View info on access permissions granted for alerts and modify such permissions.
 * View additional info on alerts and their sources, the list of affected resources, and tips on resolving issues.
+* View the entire list of playbooks, as well as enable and disable playbooks in {{ sd-full-name }}.
 * View the list of comments to alerts, as well as create, modify, and delete such comments.
 * View info on {{ vuln-man-name }} [scan](../../security-deck/concepts/vulnerability-management.md#scanning) jobs and modify such jobs.
 * Run [{{ vuln-man-name }}](../../security-deck/concepts/vulnerability-management.md) scan jobs and view their results.

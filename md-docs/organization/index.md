@@ -764,11 +764,15 @@
 
  - [get](cli-ref/v0/idp/user/get.md)
 
+ - [get-block](cli-ref/v0/idp/user/get-block.md)
+
  - [get-password-metadata](cli-ref/v0/idp/user/get-password-metadata.md)
 
  - [list](cli-ref/v0/idp/user/list.md)
 
  - [reactivate](cli-ref/v0/idp/user/reactivate.md)
+
+ - [remove-block](cli-ref/v0/idp/user/remove-block.md)
 
  - [reset-password](cli-ref/v0/idp/user/reset-password.md)
 
@@ -1196,11 +1200,15 @@
 
  - [get](cli-ref/idp/user/get.md)
 
+ - [get-block](cli-ref/idp/user/get-block.md)
+
  - [get-password-metadata](cli-ref/idp/user/get-password-metadata.md)
 
  - [list](cli-ref/idp/user/list.md)
 
  - [reactivate](cli-ref/idp/user/reactivate.md)
+
+ - [remove-block](cli-ref/idp/user/remove-block.md)
 
  - [reset-password](cli-ref/idp/user/reset-password.md)
 

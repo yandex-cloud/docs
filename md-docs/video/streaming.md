@@ -104,7 +104,7 @@
 
     {% endnote %}
 
-Подробнее о трансляциях в разделе [Трансляции](concepts/streams.md#streams).
+Подробнее о трансляциях в разделе [Прием видеосигнала](concepts/streams.md#streams).
 
 ## Настройте OBS Studio {#configure-obs}
 

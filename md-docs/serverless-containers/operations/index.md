@@ -74,6 +74,7 @@
 * [Создать триггер для Яндекс Формы](yandex-forms-trigger-create.md)
 * [Создать триггер для Telegram](telegram-trigger-create.md)
 * [Создать триггер для мессенджера MAX](max-trigger-create.md)
+* [Создать триггер для сообщества ВКонтакте](vk-trigger-create.md)
 
 ## Управление триггером {#manage-trigger}
 

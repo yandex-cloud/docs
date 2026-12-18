@@ -30,6 +30,7 @@ The `security-deck.editor` role enables managing subscriptions to events of acce
 * Create, use, modify, and delete alert sinks.
 * View info on [alerts](../../security-deck/concepts/alerts.md) and access permissions granted for them.
 * View additional info on alerts and their sources, the list of affected resources, and tips on resolving issues.
+* View the entire list of playbooks, as well as enable and disable playbooks in {{ sd-full-name }}.
 * Create, modify, and delete alerts.
 * View the list of comments to alerts, as well as create, modify, and delete such comments.
 * View info on {{ vuln-man-name }} [scan](../../security-deck/concepts/vulnerability-management.md#scanning) jobs and modify such jobs.
@@ -39,6 +40,6 @@ The `security-deck.editor` role enables managing subscriptions to events of acce
 
 {% endcut %}
 
-This role includes the `access-transparency.editor`, `dspm.editor`, `cspm.editor`, `kspm.editor`, `security-deck.alertSinks.editor`, `vulnerability-manager.editor`, and `threat-detector.editor` permissions.
+This role includes the `access-transparency.editor`, `dspm.editor`, `cspm.editor`, `kspm.editor`, `security-deck.alertSinks.editor`, `vulnerability-manager.editor`, `threat-detector.editor`, and `soar.editor` permissions.
 
 To export sensitive data scan results in {{ dspm-name }}, you also need the `storage.uploader` role for the bucket to save the results in and the `kms.keys.encrypter` role for the encryption key if the bucket is encrypted.

@@ -7,4 +7,4 @@
 
 {% endnote %}
 
-При необходимости создайте новый приемник алертов. Для этого нажмите кнопку **{{ ui-key.yacloud_org.security-center.alerts.sink.action_create }}**, в открывшемся окне введите имя приемника и нажмите **{{ ui-key.yacloud_org.common.create }}**.
+При необходимости создайте новый приемник алертов. Для этого нажмите кнопку **{{ ui-key.yacloud_org.security-center.alerts.sink.action_create }}**. В открывшемся окне укажите имя и параметры приемника и нажмите **{{ ui-key.yacloud_org.common.create }}**.
