@@ -72,9 +72,9 @@ _Блокировка версии объекта_ (object lock) в [верси�
 
 ## Как настроить блокировки {#instructions}
 
-1. [Включите версионирование бакета](../operations/buckets/versioning).
+1. [Включите версионирование бакета](../operations/buckets/versioning.md).
 1. [Включите возможность блокировок](../operations/buckets/configure-object-lock.md#enable) в бакете.
-1. [Заблокируйте существующую версию объекта](../operations/objects/edit-object-lock) или [загрузите версию объекта с блокировкой](../operations/objects/upload.md#w-object-lock).
+1. [Заблокируйте существующую версию объекта](../operations/objects/edit-object-lock.md) или [загрузите версию объекта с блокировкой](../operations/objects/upload.md#w-object-lock).
 
 Смотрите также:
 * [{#T}](../operations/buckets/configure-object-lock.md).

@@ -171,7 +171,7 @@ alternate:
 
           Делегирование домена и обновление ресурсных записей могут занять некоторое время.
 
-          Вы также можете [создать зону DNS](../../../../dns/operations/zone-create-public.md) и [ресурсную запись](../../../../dns/operations/resource-record-create) средствами {{ dns-name }}.
+          Вы также можете [создать зону DNS](../../../../dns/operations/zone-create-public.md) и [ресурсную запись](../../../../dns/operations/resource-record-create.md) средствами {{ dns-name }}.
           
           {% cut "Пример параметров зоны DNS и ресурсной записи" %}
 
