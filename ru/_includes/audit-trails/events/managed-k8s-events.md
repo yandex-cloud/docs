@@ -17,5 +17,5 @@
 `StopCluster` | Остановка кластера
 `UpdateCluster` | Изменение кластера
 `UpdateClusterAccessBindings` | Изменение прав доступа к кластеру
-`UpdateClusterCertificate` | Изменение [сертификата кластера](../../../managed-kubernetes/concepts/release-channels-and-updates#certificates)
+`UpdateClusterCertificate` | Изменение [сертификата кластера](../../../managed-kubernetes/concepts/release-channels-and-updates.md#certificates)
 `UpdateNodeGroup` | Изменение группы узлов

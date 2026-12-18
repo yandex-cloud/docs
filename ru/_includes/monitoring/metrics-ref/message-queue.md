@@ -22,7 +22,7 @@
 | `queue.messages.empty_receive_attempts_count_per_second`<br>`DGAUGE`, попытки/с | Количество зафиксированных попыток получения пустого сообщения в секунду. |
 | `queue.messages.inflight_count`<br>`DGAUGE`, штуки | Количество сообщений, которые приняты получателями, но не удалены из очереди (у которых не истек [таймаут видимости](../../../message-queue/concepts/visibility-timeout.md)). |
 | `queue.messages.oldest_age_milliseconds`<br>`DGAUGE`, миллисекунды | Время хранения наиболее раннего сообщения в очереди.<br>Название метрики устарело, а его составная часть `milliseconds` не отражает текущих единиц измерения. Сейчас метрика исчисляется в `s` (seconds) – секунды. |
-| `queue.messages.purged_count_per_second`<br>`DGAUGE`, сообщения/с | Частота удаления сообщений с помощью метода очистки очереди [PurgeQueue](../../../message-queue/api-ref/queue/PurgeQueue). |
+| `queue.messages.purged_count_per_second`<br>`DGAUGE`, сообщения/с | Частота удаления сообщений с помощью метода очистки очереди [PurgeQueue](../../../message-queue/api-ref/queue/PurgeQueue.md). |
 | `queue.messages.receive_attempts_count_rate`<br>`DGAUGE`, штуки | Количество попыток получения сообщений из очереди. |
 | `queue.messages.received_bytes_per_second`<br>`DGAUGE`, байты/с | Общий размер сообщений, принятых из очереди в секунду. |
 | `queue.messages.received_count_per_second`<br>`DGAUGE`, сообщения/с | Количество сообщений, принятых из очереди в секунду. |

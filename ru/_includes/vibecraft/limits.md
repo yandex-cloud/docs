@@ -3,12 +3,12 @@
 {{ vc-name }} основывается на компонентах {{ src-name }} и {{ yandex-cloud }}, в которых установлены определенные ограничения:
 * [Квоты в {{ ca-full-name }}]({{ link-src-docs }}/code-assistant/concepts/limits)
 * [Квоты и лимиты в {{ src-full-name }}]({{ link-src-docs }}/sourcecraft/concepts/limits)
-* [Квоты и лимиты {{ container-registry-full-name }}](../../container-registry/concepts/limits)
-* [Квоты и лимиты {{ serverless-containers-full-name }}](../../serverless-containers/concepts/limits)
-* [Квоты и лимиты {{ lockbox-full-name }}](../../lockbox/concepts/limits)
-* [Квоты и лимиты {{ ydb-full-name }}](../../ydb/concepts/limits)
-* [Квоты и лимиты {{ api-gw-full-name }}](../../api-gateway/concepts/limits)
-* [Квоты и лимиты {{ dns-full-name }}](../../dns/concepts/limits)
+* [Квоты и лимиты {{ container-registry-full-name }}](../../container-registry/concepts/limits.md)
+* [Квоты и лимиты {{ serverless-containers-full-name }}](../../serverless-containers/concepts/limits.md)
+* [Квоты и лимиты {{ lockbox-full-name }}](../../lockbox/concepts/limits.md)
+* [Квоты и лимиты {{ ydb-full-name }}](../../ydb/concepts/limits.md)
+* [Квоты и лимиты {{ api-gw-full-name }}](../../api-gateway/concepts/limits.md)
+* [Квоты и лимиты {{ dns-full-name }}](../../dns/concepts/limits.md)
 
 #### Лимиты {#vc-limits}
 
@@ -29,6 +29,6 @@
 * [Сформируйте запрос на увеличение]({{ link-console-quotas }}).
 * Обратитесь в [техническую поддержку]({{ link-console-support }}) и расскажите, какие потребляемые квоты нужно увеличить и на сколько.
 
-Управлять квотами {{ yandex-cloud }} позволяет сервис [{{ quota-manager-full-name }}](../../quota-manager/quickstart).
+Управлять квотами {{ yandex-cloud }} позволяет сервис [{{ quota-manager-full-name }}](../../quota-manager/quickstart.md).
 
 {% endnote %}

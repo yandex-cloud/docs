@@ -48,4 +48,4 @@
 * `platform_id` — идентификатор [платформы](../../../compute/concepts/vm-platforms.md).
 * `subnet_id` — идентификатор [подсети](../../../vpc/concepts/network.md#subnet).
 * `metadata` — [метаданные ВМ](../../../compute/concepts/vm-metadata.md).
-* `labels` — [метка](../../../resource-manager/concepts/labels) ВМ.
+* `labels` — [метка](../../../resource-manager/concepts/labels.md) ВМ.

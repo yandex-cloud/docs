@@ -16,7 +16,7 @@
 
 Дата публикации 08.09.2026.
 
-* Для требований, где есть [проверка в CSPM](../../../security-deck/concepts/standard-compliance/yc-cloud-security-standard), добавлена сноска.
+* Для требований, где есть [проверка в CSPM](../../../security-deck/concepts/standard-compliance/yc-cloud-security-standard.md), добавлена сноска.
 
 * **Добавлены пункты:**
 
