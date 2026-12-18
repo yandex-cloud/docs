@@ -205,6 +205,10 @@ items:
               Резервное копирование в {{ objstorage-name }} с помощью Veritas
               Backup Exec
             href: tutorials/object-storage-veritas.md
+      - name: Машинное обучение
+        items:
+          - name: Хранение ML-артефактов с помощью lifecycle-политик
+            href: tutorials/ml-artifacts-lifecycle.md
       - name: Сбор и анализ логов
         items:
           - name: Получение статистики запросов к объекту с использованием S3 Select
