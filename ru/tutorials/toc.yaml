@@ -595,6 +595,10 @@ items:
             href: infrastructure/gpu-cluster-deepseek.md
           - name: SLO-мониторинг веб-сервиса
             href: infrastructure-management/slo-blackbox-exporter.md
+          - name: >-
+              Миграция с {{ prometheus-name }} в {{ monium-name }}
+              с маршрутизацией алертов через {{ cns-name }}
+            href: infrastructure-management/prometheus-to-monium-cns-migration.md
       - name: Сеть
         items:
           - name: Настройка синхронизации часов с помощью NTP

@@ -115,6 +115,10 @@ items:
             href: tutorials/mpg-performance-problems.md
           - name: Сбор метрик кластера «1С:Предприятие» на базе Linux
             href: tutorials/collect-metrics-1c-cluster.md
+          - name: >-
+              Миграция с {{ prometheus-name }} в {{ monium-name }}
+              и маршрутизация алертов через {{ cns-name }}
+            href: tutorials/prometheus-to-monium-cns-migration.md
       - name: Справочник метрик
         items:
           - name: Все справочники метрик
