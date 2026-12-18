@@ -86,9 +86,9 @@
 
         {% endcut %}
 
-    1. [Загрузите](../../../storage/operations/objects/upload) файл `word_count.py` в бакет для исходных данных.
+    1. [Загрузите](../../../storage/operations/objects/upload.md) файл `word_count.py` в бакет для исходных данных.
 
-1. [Создайте задание PySpark](../../../data-proc/operations/jobs-pyspark#create) с параметрами:
+1. [Создайте задание PySpark](../../../data-proc/operations/jobs-pyspark.md#create) с параметрами:
 
     * **{{ ui-key.yacloud.dataproc.jobs.field_main-python-file }}**: `s3a://<имя_бакета_для_исходных_данных>/word_count.py`
     * **{{ ui-key.yacloud.dataproc.jobs.field_args }}**:

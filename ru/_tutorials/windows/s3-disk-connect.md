@@ -94,7 +94,7 @@
 
   1. Чтобы создать сервисный аккаунт, воспользуйтесь методом [create](../../iam/api-ref/ServiceAccount/create.md) для ресурса [ServiceAccount](../../iam/api-ref/ServiceAccount/index.md).
 
-  1. [Назначьте](../../organization/operations/add-role) сервисному аккаунту роль `storage.editor`.
+  1. [Назначьте](../../organization/operations/add-role.md) сервисному аккаунту роль `storage.editor`.
   
 {% endlist %}
 
