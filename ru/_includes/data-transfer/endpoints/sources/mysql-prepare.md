@@ -11,7 +11,7 @@
         
         1. [Выдайте пользователю привилегию](../../../../managed-mysql/operations/grant.md#grant-privilege) `ALL_PRIVILEGES` для базы-источника.
         
-        1. [Выдайте пользователю административные привилегии](../../../../managed-mysql/concepts/settings-list#setting-administrative-privileges) `REPLICATION CLIENT` и `REPLICATION SLAVE`.
+        1. [Выдайте пользователю административные привилегии](../../../../managed-mysql/concepts/settings-list.md#setting-administrative-privileges) `REPLICATION CLIENT` и `REPLICATION SLAVE`.
     
     1. {% include [primary-keys-mysql](../../primary-keys-mysql.md) %}
     
