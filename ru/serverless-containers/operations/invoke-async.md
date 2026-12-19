@@ -118,7 +118,7 @@ alternate:
   Проверить изменение контейнера и его настройки можно в [консоли управления]({{ link-console-main }}) или с помощью команды [CLI](../../cli/quickstart.md):
 
   ```bash
-  yc serverless serverless-container revision get <идентификатор_ревизии_контейнера>
+  yc serverless container revision get <идентификатор_ревизии_контейнера>
   ```
 
 - API {#api}

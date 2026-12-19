@@ -408,7 +408,7 @@ To set up configuration files for {{ TF }}:
                default: 10
          responses:
            '200':
-            description: Movies
+             description: Movies
              content:
                application/json:
                  schema:
