@@ -2023,4 +2023,6 @@ items:
               Использование {{ mrd-name }} с модулем Search и моделей {{
               foundation-models-full-name }} для векторного поиска в RAG-системе
             href: dataplatform/valkey-rag-search.md
+          - name: MCP-сервер для Yandex AI Studio на Python
+            href: ml-ai/ai-studio-mcp-server.md
 path: ru/tutorials/toc.yaml
