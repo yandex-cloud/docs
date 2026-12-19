@@ -108,7 +108,7 @@ You can grant access to an [asymmetric encryption key pair](../concepts/asymmetr
        {{ TF }} will create all the required resources. You can check the new resources using this [CLI](../../cli/) command:
 
        ```bash
-       yc kms asymmetric-key list-access-bindings <key_ID>
+       yc kms asymmetric-encryption-key list-access-bindings <key_ID>
        ```
 
 - API {#api}
@@ -251,7 +251,7 @@ You can grant access to an [asymmetric encryption key pair](../concepts/asymmetr
        {{ TF }} will create all the required resources. You can check the new resources using this [CLI](../../cli/) command:
 
        ```bash
-       yc kms asymmetric-key list-access-bindings <key_ID>
+       yc kms asymmetric-encryption-key list-access-bindings <key_ID>
        ```
 
 - API {#api}

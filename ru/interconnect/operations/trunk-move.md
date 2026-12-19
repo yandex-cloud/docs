@@ -33,11 +33,11 @@ alternate:
       yc cic trunk-connection move --help
       ```
 
-  1. Переместите транковое подключение в другой каталог, указав идентификатор подключения и имя нового каталога:
+  1. Переместите транковое подключение в другой каталог, указав идентификаторы подключения и нового каталога:
 
       ```bash
       yc cic trunk-connection move cf3dcodot14p******** \
-        --destination-folder-name new-folder \
+        --destination-folder-id b1g6ci08ma55******** \
         --async
       ```
 

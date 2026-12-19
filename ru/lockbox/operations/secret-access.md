@@ -85,7 +85,7 @@ alternate:
       {{ TF }} создаст все требуемые ресурсы. Проверить появление ресурсов и их настройки можно в [консоли управления]({{ link-console-main }}) или с помощью команды [CLI](../../cli/quickstart.md):
 
       ```bash
-      yc lockbox secret list-access-binding <идентификатор_секрета>
+      yc lockbox secret list-access-bindings <идентификатор_секрета>
       ```
 
 - API {#api}
