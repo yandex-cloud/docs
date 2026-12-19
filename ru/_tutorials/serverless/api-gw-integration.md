@@ -396,7 +396,7 @@ git clone https://github.com/yandex-cloud-examples/yc-serverless-apigw-dynamodb-
                default: 10
          responses:
            '200':
-            description: Movies
+             description: Movies
              content:
                application/json:
                  schema:
