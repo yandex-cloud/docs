@@ -139,7 +139,7 @@
   1. [Перейдите](https://console.yandex.cloud/link/compute) в сервис **Compute Cloud**.
   1. На панели слева выберите ![image](../../../_assets/console-icons/server.svg) **Виртуальные машины**.
   1. Нажмите кнопку **Создать виртуальную машину**.
-  1. В блоке **Образ загрузочного диска** перейдите на вкладку **Marketplace** и выберите образ [NAT-инстанс](https://yandex.cloud/ru/marketplace/products/yc/nat-instance-ubuntu-18-04-lts).
+  1. В блоке **Образ загрузочного диска** перейдите на вкладку **Marketplace** и выберите образ [NAT-инстанс](https://yandex.cloud/ru/marketplace/products/yc/nat-instance).
   1. В блоке **Расположение** выберите [зону доступности](../../../overview/concepts/geo-scope.md), где находится подсеть `public-subnet`.
 
   1. В блоке **Сетевые настройки**:

@@ -37,8 +37,8 @@
 
 * [Создать уведомление о потреблении](../operations/budgets.md#create-notification)
 * [Создание триггеров, которые вызывают функции Cloud Functions для остановки ВМ и отправки уведомлений в Telegram](../tutorials/serverless-trigger-budget-queue-vm-tg.md)
-* [Создание триггера для бюджетов, который вызывает функцию Cloud Functions для остановки ВМ](../tutorials/serverless-trigger-budget-vm.md)
+* [Создание триггера для уведомлений о потреблении, который вызывает функцию Cloud Functions для остановки ВМ](../tutorials/serverless-trigger-budget-vm.md)
 
 ##### Полезные ссылки {#see-also}
 
-* [Настроить уведомления о потреблении](../operations/budgets.md).
+* [Настроить уведомления о потреблении](../operations/budgets.md)

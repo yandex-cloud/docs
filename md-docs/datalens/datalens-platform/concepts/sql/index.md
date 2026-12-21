@@ -1,6 +1,6 @@
-[Документация Yandex Cloud](../../../../index.md) > [Yandex DataLens](../../../index.md) > [Yandex DataLens Platform](../../index.md) > Редактор SQL > Обзор
+[Документация Yandex Cloud](../../../../index.md) > [Yandex DataLens](../../../index.md) > [Yandex DataLens Platform](../../index.md) > Редактор SQL > Возможности редактора SQL
 
-# Редактор SQL в Yandex DataLens Platform
+# Возможности редактора SQL
 
 _Редактор SQL_ — раздел для работы с базами данных, таблицами и схемами, а также выполнения запросов. Редактор работает в браузере, не требует дополнительной авторизации, подсказывает SQL-команды при вводе и подсвечивает ошибки.
 

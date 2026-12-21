@@ -30,7 +30,7 @@ alternate:
 
 Чтобы разрешить доступ к ресурсам сервиса {{ mtr-name }} (кластеры, учетные записи), назначьте пользователю нужные роли на каталог, облако или организацию, в которых содержатся эти ресурсы.
 
-В [консоли управления]({{ link-console-main }}), через [CLI](../cli) или [API](./api-ref/authentication.md) роль также можно назначить на отдельный кластер.
+В [консоли управления]({{ link-console-main }}), через [CLI](../cli/quickstart.md) или [API](./api-ref/authentication.md) роль также можно назначить на отдельный кластер.
 
 ## Какие роли действуют в сервисе {#roles-list}
 
@@ -90,7 +90,13 @@ alternate:
 
 Чтобы просматривать информацию о кластерах, назначенных правах доступа, заданиях на техническое обслуживание и квотах сервиса, достаточно роли [managed-trino.viewer](#managed-trino-viewer) на соответствующие ресурсы.
 
-Чтобы создать кластер {{ mtr-name }}, нужна роль [managed-trino.editor](#managed-trino-editor) на каталог, а также роли [{{ roles-vpc-user }}](../vpc/security/index.md#vpc-user) для работы с сетью и [iam.serviceAccounts.user](../iam/security/index.md#iam-serviceAccounts-user) для привязки сервисного аккаунта. Дополнительные роли для работы с логами приведены в [инструкции создания кластера](operations/cluster-create.md#roles).
+Чтобы [просматривать логи кластера](operations/cluster-logs.md) в {{ monium-name }}, назначьте пользователю роль [monium.logs.reader](../monium/security/index.md#monium-logs-reader) на каталог, в котором находится кластер.
+
+Чтобы создать кластер {{ mtr-name }}, нужна роль [managed-trino.editor](#managed-trino-editor) на каталог, а также роли [{{ roles-vpc-user }}](../vpc/security/index.md#vpc-user) для работы с сетью и [iam.serviceAccounts.user](../iam/security/index.md#iam-serviceAccounts-user) для привязки сервисного аккаунта.
+
+Сервисному аккаунту кластера назначьте роль [managed-trino.integrationProvider](#managed-trino-integrationProvider) на каталог {{ yandex-cloud }}, в котором находится кластер. Она позволяет кластеру отправлять метрики и логи в {{ monium-name }}. Дополнительные роли зависят от [интеграций кластера](concepts/impersonation.md).
+
+Чтобы [создавать](operations/catalog-create.md#roles), [изменять](operations/catalog-update.md) и [удалять](operations/catalog-delete.md) каталоги {{ TR }} в существующем кластере, назначьте пользователю роль [managed-trino.editor](#managed-trino-editor) на кластер или на каталог {{ yandex-cloud }}, в котором он находится.
 
 Вы всегда можете назначить роль, которая дает более широкие разрешения. Например, назначить `managed-trino.admin` вместо `managed-trino.editor`.
 

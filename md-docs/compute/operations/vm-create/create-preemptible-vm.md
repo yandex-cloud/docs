@@ -620,4 +620,4 @@
 * [Подключиться к виртуальной машине Linux по SSH](../vm-connect/ssh.md).
 * [Развертывание отказоустойчивой архитектуры с прерываемыми виртуальными машинами](../../tutorials/nodejs-cron-restart-vm.md).
 * [Высокопроизводительные вычисления (HPC) на прерываемых виртуальных машинах](../../tutorials/hpc-on-preemptible.md).
-* [Создание триггера для бюджетов, который вызывает функцию Cloud Functions для остановки ВМ](../../tutorials/serverless-trigger-budget-vm.md).
+* [Создание триггера для уведомлений о потреблении, который вызывает функцию Cloud Functions для остановки ВМ](../../tutorials/serverless-trigger-budget-vm.md).

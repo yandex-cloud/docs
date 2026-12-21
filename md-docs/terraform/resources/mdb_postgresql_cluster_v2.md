@@ -168,6 +168,7 @@ resource "yandex_vpc_subnet" "foo" {
   - `backup_window_start` [Block]. Time to start the daily backup, in the UTC timezone.
     - `hours` (Number). The hour at which backup will be started (UTC).
     - `minutes` (Number). The minute at which backup will be started.
+  - `client_tls_mode` (String). TLS mode for client connections. Accepted configuration values are CLIENT_TLS_MODE_ALLOW and CLIENT_TLS_MODE_REQUIRE. CLIENT_TLS_MODE_REQUIRE requires TLS for all connections. CLIENT_TLS_MODE_ALLOW permits connections without TLS only to hosts without public access. The API value is preserved in state. CLIENT_TLS_MODE_UNSPECIFIED means that no mode is explicitly set and the existing cluster follows the CLIENT_TLS_MODE_ALLOW rules. If omitted on creation, the API selects CLIENT_TLS_MODE_REQUIRE. Removing this setting preserves the recorded mode.
   - `connection_manager` [Block]. Connection Manager integration settings. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: `enabled = false` is rejected.
     - `connections_folder_id` (String). ID of the folder where connections for the cluster are created. Defaults to the cluster's folder if not specified.
     - `enabled` (Bool). Indicates whether Connection Manager integration is enabled. Set to `true` to enable the integration. If omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: `enabled = false` is rejected.

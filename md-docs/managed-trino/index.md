@@ -48,7 +48,7 @@
 
 ### Правила доступа к объектам
 
- - [Управление доступом](operations/access-control.md)
+ - [Настройка правил доступа](operations/access-control.md)
 
  - [Получение правил доступа](operations/access-control-get.md)
 
@@ -84,13 +84,13 @@
 
  - [Классы хостов](concepts/instance-types.md)
 
- - [Управление доступом](concepts/access-control.md)
+ - [Как действуют правила доступа](concepts/access-control.md)
 
  - [Ресурсные группы](concepts/resource-groups.md)
 
  - [Техническое обслуживание](concepts/maintenance.md)
 
- - [Коннектор Greenplum®](concepts/greenplum-connector.md)
+ - [Коннектор Greenplum®/Cloudberry](concepts/greenplum-connector.md)
 
 ## Справочник CLI (англ.)
 

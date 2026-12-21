@@ -4,7 +4,7 @@
 
 {% note info %}
 
-Раздел YCDR появится в интерфейсе Security Deck после одобрения заявки на доступ. О том, как подключить организацию к сервису, в разделе [Подключение к Yandex Cloud Detection and Response](../connect.md).
+Раздел YCDR появится в интерфейсе Cloud Center на вкладке Security после одобрения заявки на доступ. О том, как подключить организацию к сервису, в разделе [Подключение к Yandex Cloud Detection and Response](../connect.md).
 
 {% endnote %}
 
@@ -20,10 +20,10 @@
 
 {% list tabs group=instructions %}
 
-- Интерфейс Security Deck {#cloud-sd}
+- Интерфейс Cloud Center {#cloud-center}
 
-  1. Перейдите в сервис [Yandex Security Deck](https://center.yandex.cloud/security/).
-  1. На панели слева выберите **YCDR**.
+  1. Войдите в [Cloud Center](https://center.yandex.cloud) и перейдите на вкладку [Security](https://center.yandex.cloud/security/).
+  1. На панели слева выберите ![image](../../../_assets/ycdr-icon.svg) **YCDR**.
   1. Перейдите на вкладку **Расследования**.
   1. Нажмите **Новое расследование**.
   1. Введите название расследования в поле заголовка.

@@ -11,9 +11,12 @@ alternate:
 
 ## Роли для создания каталога {{ TR }} {#roles}
 
-Для создания [каталога {{ TR }}](../concepts/index.md#catalog) с типом подключения [{{ connection-manager-name }}](../../metadata-hub/concepts/connection-manager.md) вашему аккаунту в {{ yandex-cloud }} нужна дополнительная роль [{{ roles-connection-manager-user }}](../../metadata-hub/security/connection-manager-roles.md#connection-manager-user), чтобы использовать подключения из {{ connection-manager-name }}.
+Чтобы создать каталог {{ TR }} в существующем кластере, вам нужна роль [managed-trino.editor](../security.md#managed-trino-editor) на этот кластер или на каталог {{ yandex-cloud }}, в котором он находится.
 
-[Сервисному аккаунту](../../iam/concepts/users/service-accounts.md) кластера должны быть назначены роли [{{ roles-connection-manager-user }}](../../metadata-hub/security/connection-manager-roles.md#connection-manager-user) и [{{ roles-lockbox-payloadviewer }}](../../lockbox/security/index.md#lockbox-payloadViewer). Это даст кластеру нужные права для работы с подключениями из {{ connection-manager-name }}. Подробнее в разделе [Имперсонация](../concepts/impersonation.md).
+Если вы создаете [каталог {{ TR }}](../concepts/index.md#catalog) с подключением из [{{ connection-manager-name }}](../../metadata-hub/concepts/connection-manager.md), проверьте дополнительные роли.
+
+* Вашему аккаунту нужна роль [{{ roles-connection-manager-user }}](../../metadata-hub/security/connection-manager-roles.md#connection-manager-user) на подключение.
+* [Сервисному аккаунту](../../iam/concepts/users/service-accounts.md) кластера нужны роли [{{ roles-connection-manager-user }}](../../metadata-hub/security/connection-manager-roles.md#connection-manager-user) на подключение и [{{ roles-lockbox-payloadviewer }}](../../lockbox/security/index.md#lockbox-payloadViewer) на секрет этого подключения. Подробнее в разделе [Имперсонация](../concepts/impersonation.md).
 
 О назначении ролей читайте в [документации {{ iam-full-name }}](../../iam/operations/roles/grant.md).
 
@@ -54,7 +57,7 @@ alternate:
     1. Чтобы создать каталог {{ TR }}, выполните команду:
 
         ```bash
-        {{ yc-mdb-tr }} catalog create <тип_коннектора> <имя_каталога_{{ TR }}>
+        {{ yc-mdb-tr }} catalog create <тип_коннектора> <имя_каталога_trino>
         ```
 
         В команде также нужно передать настройки каталога {{ TR }}, которые зависят от типа коннектора. [Подробнее о настройках для разных типов коннекторов](#catalog-settings).
@@ -68,11 +71,11 @@ alternate:
     1. Добавьте ресурс `yandex_trino_catalog`:
 
         ```hcl
-        resource "yandex_trino_catalog" "<имя_каталога_{{ TR }}>" {
-          name        = "<имя_каталога_{{ TR }}>"
+        resource "yandex_trino_catalog" "<имя_каталога_trino>" {
+          name        = "<имя_каталога_trino>"
           cluster_id  = yandex_trino_cluster.<имя_кластера>.id
           <тип_коннектора> = {
-            <настройки_каталога_{{ TR }}>
+            <настройки_каталога_trino>
           }
         }
         ```
@@ -103,10 +106,10 @@ alternate:
             --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<идентификатор_кластера>/catalogs' \
             --data '{
                       "catalog": {
-                        "name": "<имя_каталога_{{ TR }}>",
+                        "name": "<имя_каталога_trino>",
                         "connector": {
                           "<тип_коннектора>": {
-                            <настройки_каталога_{{ TR }}>
+                            <настройки_каталога_trino>
                           }
                         }
                       }
@@ -139,10 +142,10 @@ alternate:
             -d '{
                   "cluster_id": "<идентификатор_кластера>",
                   "catalog": {
-                    "name": "<имя_каталога_{{ TR }}>",
+                    "name": "<имя_каталога_trino>",
                     "connector": {
                       "<тип_коннектора>": {
-                            <настройки_каталога_{{ TR }}>
+                            <настройки_каталога_trino>
                       }
                     }
                   }
@@ -161,7 +164,20 @@ alternate:
 
 ## Настройки каталога {{ TR }} {#catalog-settings}
 
-Настройки каталога {{ TR }} отличаются в зависимости от выбранного коннектора.
+Выберите коннектор для вашего источника данных:
+
+* [{{ CH }}](#ch)
+* [Delta Lake](#delta-lake)
+* [{{ GP }}/Cloudberry](#gp-clouberry)
+* [Hive](#hive)
+* [Hudi](#hudi)
+* [Iceberg](#iceberg)
+* [Oracle](#oracle)
+* [{{ PG }}](#pg)
+* [{{ MY }}](#mysql)
+* [MS SQL Server](#ms-sql)
+* [TPC-DS](#tpc-ds)
+* [TPC-H](#tpc-h)
 
 {% note info %}
 
@@ -182,6 +198,7 @@ alternate:
     * **Идентификатор подключения** — идентификатор подключения в {{ connection-manager-name }} для подключения к кластеру {{ CH }}.
 
         Чтобы узнать идентификатор подключения:
+
         1. В [консоли управления]({{ link-console-main }}) выберите каталог.
         1. [Перейдите]({{ link-console-main }}/link/managed-clickhouse) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
         1. Нажмите на имя нужного кластера и перейдите на вкладку **{{ ui-key.yacloud.connection-manager.label_connections }}**.
@@ -198,10 +215,10 @@ alternate:
     Пример команды:
 
     ```bash
-    {{ yc-mdb-tr }} catalog create clickhouse <имя_каталога_{{ TR }}> \
+    {{ yc-mdb-tr }} catalog create clickhouse <имя_каталога_trino> \
       --cluster-id <идентификатор_кластера> \
       --connection-manager-connection-id <идентификатор_подключения> \
-      --connection-manager-database <имя_БД> \
+      --connection-manager-database <имя_бд> \
       --connection-manager-connection-properties <список_параметров_клиента_{{ CH }}> \
       --additional-properties <список_дополнительных_настроек>
     ```
@@ -212,6 +229,7 @@ alternate:
     * `--connection-manager-connection-id` — идентификатор подключения в {{ connection-manager-name }} для подключения к кластеру {{ CH }}.
 
       Чтобы узнать идентификатор подключения:
+
         1. В [консоли управления]({{ link-console-main }}) выберите каталог.
         1. [Перейдите]({{ link-console-main }}/link/managed-clickhouse) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
         1. Нажмите на имя нужного кластера и перейдите на вкладку **{{ ui-key.yacloud.connection-manager.label_connections }}**.
@@ -228,12 +246,12 @@ alternate:
     Пример конфигурации:
 
     ```hcl
-    resource "yandex_trino_catalog" "<имя_каталога_{{ TR }}>" {
+    resource "yandex_trino_catalog" "<имя_каталога_trino>" {
       ...
       clickhouse = {
         connection_manager = {
           connection_id = "<идентификатор_подключения>"
-          database      = "<имя_БД>"
+          database      = "<имя_бд>"
           connection_properties = {
             <список_настроек_клиента_{{ CH }}>
           }
@@ -252,6 +270,7 @@ alternate:
         * `connection_id` — идентификатор подключения в {{ connection-manager-name }} для подключения к кластеру {{ CH }}.
 
             Чтобы узнать идентификатор подключения:
+
             1. В [консоли управления]({{ link-console-main }}) выберите каталог.
             1. [Перейдите]({{ link-console-main }}/link/managed-clickhouse) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
             1. Нажмите на имя нужного кластера и перейдите на вкладку **{{ ui-key.yacloud.connection-manager.label_connections }}**.
@@ -275,13 +294,13 @@ alternate:
         --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<идентификатор_кластера>/catalogs' \
         --data '{
                   "catalog": {
-                    "name": "<имя_каталога_{{ TR }}>",
+                    "name": "<имя_каталога_trino>",
                     "connector": {
                       "clickhouse": {
                         "connection": {
                           "connectionManager": {
                             "connectionId": "<идентификатор_подключения>",
-                            "database": "<имя_БД>",
+                            "database": "<имя_бд>",
                             "connectionProperties": {
                               <список_настроек_клиента_{{ CH }}>
                             }
@@ -303,6 +322,7 @@ alternate:
         * `connectionId` — идентификатор подключения в {{ connection-manager-name }} для подключения к кластеру {{ CH }}.
 
             Чтобы узнать идентификатор подключения:
+
             1. В [консоли управления]({{ link-console-main }}) выберите каталог.
             1. [Перейдите]({{ link-console-main }}/link/managed-clickhouse) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
             1. Нажмите на имя нужного кластера и перейдите на вкладку **{{ ui-key.yacloud.connection-manager.label_connections }}**.
@@ -330,13 +350,13 @@ alternate:
         -d '{
               "cluster_id": "<идентификатор_кластера>",
               "catalog": {
-                "name": "<имя_каталога_{{ TR }}>",
+                "name": "<имя_каталога_trino>",
                 "connector": {
                   "clickhouse": {
                     "connection": {
                       "connection_manager": {
                         "connection_id": "<идентификатор_подключения>",
-                        "database": "<имя_БД>",
+                        "database": "<имя_бд>",
                         "connection_properties": {
                           <список_настроек_клиента_{{ CH }}>
                         }
@@ -360,6 +380,7 @@ alternate:
         * `connection_id` — идентификатор подключения в {{ connection-manager-name }} для подключения к кластеру {{ CH }}.
 
             Чтобы узнать идентификатор подключения:
+
             1. В [консоли управления]({{ link-console-main }}) выберите каталог.
             1. [Перейдите]({{ link-console-main }}/link/managed-clickhouse) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
             1. Нажмите на имя нужного кластера и перейдите на вкладку **{{ ui-key.yacloud.connection-manager.label_connections }}**.
@@ -381,7 +402,7 @@ alternate:
 
 - Консоль управления {#console}
 
-    * **URL** — URL для подключения к БД {{ CH }} в формате `jdbc:clickhouse://<адрес_хоста>:<порт>/<имя_БД>`.
+    * **URL** — URL для подключения к БД {{ CH }} в формате `jdbc:clickhouse://<адрес_хоста>:<порт>/<имя_бд>`.
     * **Имя пользователя** — имя пользователя для подключения к БД {{ CH }}.
     * **Пароль** — пароль пользователя для подключения к БД {{ CH }}.
     * **Дополнительные настройки** — в формате `ключ: значение`. Список доступных настроек в [официальной документации]({{ tr.docs }}/connector/clickhouse.html).
@@ -391,9 +412,9 @@ alternate:
     Пример команды:
 
     ```bash
-    {{ yc-mdb-tr }} catalog create clickhouse <имя_каталога_{{ TR }}> \
+    {{ yc-mdb-tr }} catalog create clickhouse <имя_каталога_trino> \
       --cluster-id <идентификатор_кластера> \
-      --on-premise-connection-url <URL_для_подключения> \
+      --on-premise-connection-url <url_для_подключения> \
       --on-premise-user-name <имя_пользователя> \
       --on-premise-password <пароль_пользователя> \
       --additional-properties <список_дополнительных_настроек>
@@ -402,7 +423,7 @@ alternate:
     Где:
 
     * `--cluster-id` — идентификатор кластера, в котором создается каталог {{ TR }}. Идентификатор кластера можно запросить со [списком кластеров](cluster-list.md#list-clusters).
-    * `--on-premise-connection-url` — URL для подключения к БД {{ CH }} в формате `jdbc:clickhouse://<адрес_хоста>:<порт>/<имя_БД>`
+    * `--on-premise-connection-url` — URL для подключения к БД {{ CH }} в формате `jdbc:clickhouse://<адрес_хоста>:<порт>/<имя_бд>`
     * `--on-premise-user-name` — имя пользователя для подключения к БД {{ CH }}.
     * `--on-premise-password` — пароль пользователя для подключения к БД {{ CH }}.
     * `--additional-properties` — дополнительные настройки в формате `ключ=значение`. Список доступных настроек в [официальной документации]({{ tr.docs }}/connector/clickhouse.html).
@@ -412,11 +433,11 @@ alternate:
     Пример конфигурации:
 
     ```hcl
-    resource "yandex_trino_catalog" "<имя_каталога_{{ TR }}>" {
+    resource "yandex_trino_catalog" "<имя_каталога_trino>" {
       ...
       clickhouse = {
         on_premise = {
-          connection_url = "<URL_для_подключения>"
+          connection_url = "<url_для_подключения>"
           user_name      = "<имя_пользователя>"
           password       = "<пароль_пользователя>"
         }
@@ -431,7 +452,7 @@ alternate:
 
     * `on_premise` — настройки для подключения к пользовательской инсталляции:
 
-        * `connection_url` — URL для подключения к БД {{ CH }} в формате `jdbc:clickhouse://<адрес_хоста>:<порт>/<имя_БД>`.
+        * `connection_url` — URL для подключения к БД {{ CH }} в формате `jdbc:clickhouse://<адрес_хоста>:<порт>/<имя_бд>`.
         * `user_name` — имя пользователя для подключения к БД {{ CH }}.
         * `password` — пароль пользователя для подключения к БД {{ CH }}.
 
@@ -449,12 +470,12 @@ alternate:
         --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<идентификатор_кластера>/catalogs' \
         --data '{
                   "catalog": {
-                    "name": "<имя_каталога_{{ TR }}>",
+                    "name": "<имя_каталога_trino>",
                     "connector": {
                       "clickhouse": {
                         "connection": {
                           "onPremise": {
-                            "connectionUrl": "<URL_для_подключения>",
+                            "connectionUrl": "<url_для_подключения>",
                             "userName": "<имя_пользователя>",
                             "password": "<пароль_пользователя>"
                           }
@@ -472,7 +493,7 @@ alternate:
 
     * `onPremise` — настройки для подключения к пользовательской инсталляции:
 
-        * `connectionUrl` — URL для подключения к БД {{ CH }} в формате `jdbc:clickhouse://<адрес_хоста>:<порт>/<имя_БД>`.
+        * `connectionUrl` — URL для подключения к БД {{ CH }} в формате `jdbc:clickhouse://<адрес_хоста>:<порт>/<имя_бд>`.
         * `userName` — имя пользователя для подключения к БД {{ CH }}.
         * `password` — пароль пользователя для подключения к БД {{ CH }}.
 
@@ -494,12 +515,12 @@ alternate:
         -d '{
               "cluster_id": "<идентификатор_кластера>",
               "catalog": {
-                "name": "<имя_каталога_{{ TR }}>",
+                "name": "<имя_каталога_trino>",
                 "connector": {
                   "clickhouse": {
                     "connection": {
                       "on_premise": {
-                        "connection_url": "<URL_для_подключения>",
+                        "connection_url": "<url_для_подключения>",
                         "user_name": "<имя_пользователя>",
                         "password": "<пароль_пользователя>"
                       }
@@ -519,7 +540,7 @@ alternate:
 
     * `on_premise` — настройки для подключения к пользовательской инсталляции:
 
-        * `connection_url` — URL для подключения к БД {{ CH }} в формате `jdbc:clickhouse://<адрес_хоста>:<порт>/<имя_БД>`.
+        * `connection_url` — URL для подключения к БД {{ CH }} в формате `jdbc:clickhouse://<адрес_хоста>:<порт>/<имя_бд>`.
         * `user_name` — имя пользователя для подключения к БД {{ CH }}.
         * `password` — пароль пользователя для подключения к БД {{ CH }}.
 
@@ -544,9 +565,9 @@ alternate:
     Пример команды:
 
     ```bash
-    {{ yc-mdb-tr }} catalog create delta-lake <имя_каталога_{{ TR }}> \
+    {{ yc-mdb-tr }} catalog create delta-lake <имя_каталога_trino> \
       --cluster-id <идентификатор_кластера> \
-      --metastore-hive-uri <URI_для_подключения> \
+      --metastore-hive-uri <uri_для_подключения> \
       --filesystem-native-s3 \
       --filesystem-external-s3-aws-access-key <идентификатор_ключа_доступа> \
       --filesystem-external-s3-aws-secret-key <секретный_ключ> \
@@ -566,14 +587,14 @@ alternate:
     Пример конфигурации:
 
     ```hcl
-    resource "yandex_trino_catalog" "<имя_каталога_{{ TR }}>" {
+    resource "yandex_trino_catalog" "<имя_каталога_trino>" {
       ...
       delta_lake = {
         file_system = {
           s3 = {}
         }
         metastore = {
-          uri = "<URI_для_подключения>"
+          uri = "<uri_для_подключения>"
         }
         additional_properties = {
           <список_дополнительных_настроек>
@@ -600,7 +621,7 @@ alternate:
         --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<идентификатор_кластера>/catalogs' \
         --data '{
                   "catalog": {
-                    "name": "<имя_каталога_{{ TR }}>",
+                    "name": "<имя_каталога_trino>",
                     "connector": {
                       "deltaLake": {
                         "filesystem": {
@@ -608,7 +629,7 @@ alternate:
                         },
                         "metastore": {
                           "hive": {
-                            "uri": "<URI_для_подключения>"
+                            "uri": "<uri_для_подключения>"
                           }
                         },
                         "additionalProperties": {
@@ -642,7 +663,7 @@ alternate:
         -d '{
               "cluster_id": "<идентификатор_кластера>",
               "catalog": {
-                "name": "<имя_каталога_{{ TR }}>",
+                "name": "<имя_каталога_trino>",
                 "connector": {
                   "delta_lake": {
                     "filesystem": {
@@ -650,7 +671,7 @@ alternate:
                     },
                     "metastore": {
                       "hive": {
-                        "uri": "<URI_для_подключения>"
+                        "uri": "<uri_для_подключения>"
                       }
                     },
                     "additional_properties": {
@@ -681,13 +702,13 @@ alternate:
 Для использования [параллельного чтения данных](../concepts/greenplum-connector.md#parallel-reading) назначьте пользователю {{ GP }}, от имени которого будет происходить подключение, привилегии на чтение таблицы `pg_catalog.gp_segment_configuration`:
 
 ```sql
-GRANT SELECT ON pg_catalog.gp_segment_configuration TO <имя_пользователя_{{ GP }}>;
+GRANT SELECT ON pg_catalog.gp_segment_configuration TO <имя_пользователя_greenplum>;
 ```
 
 Для использования [чтения данных напрямую с сегментов](../concepts/greenplum-connector.md#gpfdist-reading) по протоколу GPFDIST назначьте пользователю {{ GP }} права на создание внешних таблиц:
 
 ```sql
-ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writable');
+ALTER ROLE <имя_пользователя_greenplum> CREATEEXTTABLE (type='writable');
 ```
 
 {% note warning %}
@@ -716,11 +737,11 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
     Пример команды:
 
     ```bash
-    {{ yc-mdb-tr }} catalog create greenplum <имя_каталога_{{ TR }}> \
-      --cluster-id <идентификатор_кластера_{{ TR }}> \
+    {{ yc-mdb-tr }} catalog create greenplum <имя_каталога_trino> \
+      --cluster-id <идентификатор_кластера_trino> \
       --connection-manager-connection-id <идентификатор_подключения> \
-      --connection-manager-database <имя_БД> \
-      --connection-manager-connection-properties <список_настроек_клиента_{{ GP }}> \
+      --connection-manager-database <имя_бд> \
+      --connection-manager-connection-properties <список_настроек_клиента_greenplum> \
       --additional-properties <список_дополнительных_настроек>
     ```
 
@@ -743,14 +764,14 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
     Пример конфигурации:
 
     ```hcl
-    resource "yandex_trino_catalog" "<имя_каталога_{{ TR }}>" {
+    resource "yandex_trino_catalog" "<имя_каталога_trino>" {
       ...
       greenplum = {
         connection_manager = {
           connection_id = "<идентификатор_подключения>"
-          database      = "<имя_БД>"
+          database      = "<имя_бд>"
           connection_properties = {
-            <список_настроек_клиента_{{ GP }}>
+            <список_настроек_клиента_greenplum>
           }
         }
         additional_properties = {
@@ -784,18 +805,18 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
         --request POST \
         --header "Authorization: Bearer $IAM_TOKEN" \
         --header "Content-Type: application/json" \
-        --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<идентификатор_кластера_{{ TR }}>/catalogs' \
+        --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<идентификатор_кластера_trino>/catalogs' \
         --data '{
                   "catalog": {
-                    "name": "<имя_каталога_{{ TR }}>",
+                    "name": "<имя_каталога_trino>",
                     "connector": {
                       "greenplum": {
                         "connection": {
                           "connectionManager": {
                             "connectionId": "<идентификатор_подключения>",
-                            "database": "<имя_БД>",
+                            "database": "<имя_бд>",
                             "connectionProperties": {
-                              <список_настроек_клиента_{{ GP }}>
+                              <список_настроек_клиента_greenplum>
                             }
                           }
                         },
@@ -837,17 +858,17 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
         -proto ~/cloudapi/yandex/cloud/trino/v1/catalog_service.proto \
         -rpc-header "Authorization: Bearer $IAM_TOKEN" \
         -d '{
-              "cluster_id": "<идентификатор_кластера_{{ TR }}>",
+              "cluster_id": "<идентификатор_кластера_trino>",
               "catalog": {
-                "name": "<имя_каталога_{{ TR }}>",
+                "name": "<имя_каталога_trino>",
                 "connector": {
                   "greenplum": {
                     "connection": {
                       "connection_manager": {
                         "connection_id": "<идентификатор_подключения>",
-                        "database": "<имя_БД>",
+                        "database": "<имя_бд>",
                         "connection_properties": {
-                          <список_настроек_клиента_{{ GP }}>
+                          <список_настроек_клиента_greenplum>
                         }
                       }
                     },
@@ -887,7 +908,7 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
 
 - Консоль управления {#console}
 
-    * **URL** — URL для подключения к БД {{ GP }} в формате `jdbc:postgresql://<адрес_хоста>:<порт>/<имя_БД>`.
+    * **URL** — URL для подключения к БД {{ GP }} в формате `jdbc:postgresql://<адрес_хоста>:<порт>/<имя_бд>`.
     * **Имя пользователя** — имя пользователя для подключения к БД {{ GP }}.
     * **Пароль** — пароль пользователя для подключения к БД {{ GP }}.
     * **Дополнительные настройки** — в формате `ключ:значение`. Список доступных настроек представлен в разделе [Коннектор {{ GP }}](../concepts/greenplum-connector.md#settings).
@@ -897,9 +918,9 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
     Пример команды:
 
     ```bash
-    {{ yc-mdb-tr }} catalog create greenplum <имя_каталога_{{ TR }}> \
-      --cluster-id <идентификатор_кластера_{{ TR }}> \
-      --on-premise-connection-url <URL_для_подключения> \
+    {{ yc-mdb-tr }} catalog create greenplum <имя_каталога_trino> \
+      --cluster-id <идентификатор_кластера_trino> \
+      --on-premise-connection-url <url_для_подключения> \
       --on-premise-user-name <имя_пользователя> \
       --on-premise-password <пароль_пользователя> \
       --additional-properties <список_дополнительных_настроек>
@@ -908,7 +929,7 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
     Где:
 
     * `--cluster-id` — идентификатор кластера, в котором создается каталог {{ TR }}. Идентификатор кластера можно запросить со [списком кластеров](cluster-list.md#list-clusters).
-    * `--on-premise-connection-url` — URL для подключения к БД {{ GP }} в формате `jdbc:postgresql://<адрес_хоста>:<порт>/<имя_БД>`.
+    * `--on-premise-connection-url` — URL для подключения к БД {{ GP }} в формате `jdbc:postgresql://<адрес_хоста>:<порт>/<имя_бд>`.
     * `--on-premise-user-name` — имя пользователя для подключения к БД {{ GP }}.
     * `--on-premise-password` — пароль пользователя для подключения к БД {{ GP }}.
     * `--additional-properties` — дополнительные настройки в формате `ключ=значение`. Список доступных настроек представлен в разделе [Коннектор {{ GP }}](../concepts/greenplum-connector.md#settings).
@@ -918,11 +939,11 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
     Пример конфигурации:
 
     ```hcl
-    resource "yandex_trino_catalog" "<имя_каталога_{{ TR }}>" {
+    resource "yandex_trino_catalog" "<имя_каталога_trino>" {
       ...
       greenplum = {
         on_premise = {
-          connection_url = "<URL_для_подключения>"
+          connection_url = "<url_для_подключения>"
           user_name      = "<имя_пользователя>"
           password       = "<пароль_пользователя>"
         }
@@ -937,7 +958,7 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
 
     * `on_premise` — настройки для подключения к пользовательской инсталляции:
 
-        * `connection_url` — URL для подключения к БД {{ GP }} в формате `jdbc:postgresql://<адрес_хоста>:<порт>/<имя_БД>`.
+        * `connection_url` — URL для подключения к БД {{ GP }} в формате `jdbc:postgresql://<адрес_хоста>:<порт>/<имя_бд>`.
         * `user_name` — имя пользователя для подключения к БД {{ GP }}.
         * `password` — пароль пользователя для подключения к БД {{ GP }}.
 
@@ -952,15 +973,15 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
         --request POST \
         --header "Authorization: Bearer $IAM_TOKEN" \
         --header "Content-Type: application/json" \
-        --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<идентификатор_кластера_{{ TR }}>/catalogs' \
+        --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<идентификатор_кластера_trino>/catalogs' \
         --data '{
                   "catalog": {
-                    "name": "<имя_каталога_{{ TR }}>",
+                    "name": "<имя_каталога_trino>",
                     "connector": {
                       "greenplum": {
                         "connection": {
                           "onPremise": {
-                            "connectionUrl": "<URL_для_подключения>",
+                            "connectionUrl": "<url_для_подключения>",
                             "userName": "<имя_пользователя>",
                             "password": "<пароль_пользователя>"
                           }
@@ -978,7 +999,7 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
 
     * `onPremise` — настройки для подключения к пользовательской инсталляции:
 
-        * `connectionUrl` — URL для подключения к БД {{ GP }} в формате `jdbc:postgresql://<адрес_хоста>:<порт>/<имя_БД>`.
+        * `connectionUrl` — URL для подключения к БД {{ GP }} в формате `jdbc:postgresql://<адрес_хоста>:<порт>/<имя_бд>`.
         * `userName` — имя пользователя для подключения к БД {{ GP }}.
         * `password` — пароль пользователя для подключения к БД {{ GP }}.
 
@@ -998,14 +1019,14 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
         -proto ~/cloudapi/yandex/cloud/trino/v1/catalog_service.proto \
         -rpc-header "Authorization: Bearer $IAM_TOKEN" \
         -d '{
-              "cluster_id": "<идентификатор_кластера_{{ TR }}>",
+              "cluster_id": "<идентификатор_кластера_trino>",
               "catalog": {
-                "name": "<имя_каталога_{{ TR }}>",
+                "name": "<имя_каталога_trino>",
                 "connector": {
                   "greenplum": {
                     "connection": {
                       "on_premise": {
-                        "connection_url": "<URL_для_подключения>",
+                        "connection_url": "<url_для_подключения>",
                         "user_name": "<имя_пользователя>",
                         "password": "<пароль_пользователя>"
                       }
@@ -1025,7 +1046,7 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
 
     * `on_premise` — настройки для подключения к пользовательской инсталляции:
 
-        * `connection_url` — URL для подключения к БД {{ GP }} в формате `jdbc:postgresql://<адрес_хоста>:<порт>/<имя_БД>`.
+        * `connection_url` — URL для подключения к БД {{ GP }} в формате `jdbc:postgresql://<адрес_хоста>:<порт>/<имя_бд>`.
         * `user_name` — имя пользователя для подключения к БД {{ GP }}.
         * `password` — пароль пользователя для подключения к БД {{ GP }}.
 
@@ -1058,9 +1079,9 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
     Пример команды:
 
     ```bash
-    {{ yc-mdb-tr }} catalog create hive <имя_каталога_{{ TR }}> \
+    {{ yc-mdb-tr }} catalog create hive <имя_каталога_trino> \
       --cluster-id <идентификатор_кластера> \
-      --metastore-hive-uri <URI_для_подключения> \
+      --metastore-hive-uri <uri_для_подключения> \
       --filesystem-native-s3 \
       --filesystem-external-s3-aws-access-key <идентификатор_ключа_доступа> \
       --filesystem-external-s3-aws-secret-key <секретный_ключ> \
@@ -1080,14 +1101,14 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
     Пример конфигурации:
 
     ```hcl
-    resource "yandex_trino_catalog" "<имя_каталога_{{ TR }}>" {
+    resource "yandex_trino_catalog" "<имя_каталога_trino>" {
       ...
       hive = {
         file_system = {
           s3 = {}
         }
         metastore = {
-          uri = "<URI_для_подключения>"
+          uri = "<uri_для_подключения>"
         }
         additional_properties = {
           <список_дополнительных_настроек>
@@ -1114,7 +1135,7 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
         --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<идентификатор_кластера>/catalogs' \
         --data '{
                   "catalog": {
-                    "name": "<имя_каталога_{{ TR }}>",
+                    "name": "<имя_каталога_trino>",
                     "connector": {
                       "hive": {
                         "filesystem": {
@@ -1122,7 +1143,7 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
                         },
                         "metastore": {
                           "hive": {
-                            "uri": "<URI_для_подключения>"
+                            "uri": "<uri_для_подключения>"
                           }
                         },
                         "additionalProperties": {
@@ -1156,7 +1177,7 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
         -d '{
               "cluster_id": "<идентификатор_кластера>",
               "catalog": {
-                "name": "<имя_каталога_{{ TR }}>",
+                "name": "<имя_каталога_trino>",
                 "connector": {
                   "hive": {
                     "filesystem": {
@@ -1164,7 +1185,7 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
                     },
                     "metastore": {
                       "hive": {
-                        "uri": "<URI_для_подключения>"
+                        "uri": "<uri_для_подключения>"
                       }
                     },
                     "additional_properties": {
@@ -1203,9 +1224,9 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
     Пример команды:
 
     ```bash
-    {{ yc-mdb-tr }} catalog create hudi <имя_каталога_{{ TR }}> \
+    {{ yc-mdb-tr }} catalog create hudi <имя_каталога_trino> \
       --cluster-id <идентификатор_кластера> \
-      --metastore-hive-uri <URI_для_подключения> \
+      --metastore-hive-uri <uri_для_подключения> \
       --filesystem-native-s3 \
       --filesystem-external-s3-aws-access-key <идентификатор_ключа_доступа> \
       --filesystem-external-s3-aws-secret-key <секретный_ключ> \
@@ -1225,14 +1246,14 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
     Пример конфигурации:
 
     ```hcl
-    resource "yandex_trino_catalog" "<имя_каталога_{{ TR }}>" {
+    resource "yandex_trino_catalog" "<имя_каталога_trino>" {
       ...
       hudi = {
         file_system = {
           s3 = {}
         }
         metastore = {
-          uri = "<URI_для_подключения>"
+          uri = "<uri_для_подключения>"
         }
         additional_properties = {
           <список_дополнительных_настроек>
@@ -1259,7 +1280,7 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
         --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<идентификатор_кластера>/catalogs' \
         --data '{
                   "catalog": {
-                    "name": "<имя_каталога_{{ TR }}>",
+                    "name": "<имя_каталога_trino>",
                     "connector": {
                       "hudi": {
                         "filesystem": {
@@ -1267,7 +1288,7 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
                         },
                         "metastore": {
                           "hive": {
-                            "uri": "<URI_для_подключения>"
+                            "uri": "<uri_для_подключения>"
                           }
                         },
                         "additionalProperties": {
@@ -1301,7 +1322,7 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
         -d '{
               "cluster_id": "<идентификатор_кластера>",
               "catalog": {
-                "name": "<имя_каталога_{{ TR }}>",
+                "name": "<имя_каталога_trino>",
                 "connector": {
                   "hudi": {
                     "filesystem": {
@@ -1309,7 +1330,7 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
                     },
                     "metastore": {
                       "hive": {
-                        "uri": "<URI_для_подключения>"
+                        "uri": "<uri_для_подключения>"
                       }
                     },
                     "additional_properties": {
@@ -1346,7 +1367,7 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
 
 - Консоль управления {#console}
 
-    * **Тип Metastore** — **Hive Metastore**.
+    * **Тип Metastore** — `Hive Metastore`.
 
     {% include [connector-settings](../../_includes/managed-trino/connector-settings.md) %}
 
@@ -1357,9 +1378,9 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
     Пример команды:
 
     ```bash
-    {{ yc-mdb-tr }} catalog create iceberg <имя_каталога_{{ TR }}> \
+    {{ yc-mdb-tr }} catalog create iceberg <имя_каталога_trino> \
       --cluster-id <идентификатор_кластера> \
-      --metastore-hive-uri <URI_для_подключения> \
+      --metastore-hive-uri <uri_для_подключения> \
       --filesystem-native-s3 \
       --additional-properties <список_дополнительных_настроек>
     ```
@@ -1375,14 +1396,14 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
     Пример конфигурации:
 
     ```hcl
-    resource "yandex_trino_catalog" "<имя_каталога_{{ TR }}>" {
+    resource "yandex_trino_catalog" "<имя_каталога_trino>" {
       ...
       iceberg = {
         file_system = {
           s3 = {}
         }
         metastore = {
-          uri = "<URI_для_подключения>"
+          uri = "<uri_для_подключения>"
         }
         additional_properties = {
           <список_дополнительных_настроек>
@@ -1409,7 +1430,7 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
         --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<идентификатор_кластера>/catalogs' \
         --data '{
                   "catalog": {
-                    "name": "<имя_каталога_{{ TR }}>",
+                    "name": "<имя_каталога_trino>",
                     "connector": {
                       "iceberg": {
                         "filesystem": {
@@ -1417,7 +1438,7 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
                         },
                         "metastore": {
                           "hive": {
-                            "uri": "<URI_для_подключения>"
+                            "uri": "<uri_для_подключения>"
                           }
                         },
                         "additionalProperties": {
@@ -1451,7 +1472,7 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
         -d '{
               "cluster_id": "<идентификатор_кластера>",
               "catalog": {
-                "name": "<имя_каталога_{{ TR }}>",
+                "name": "<имя_каталога_trino>",
                 "connector": {
                   "iceberg": {
                     "filesystem": {
@@ -1459,7 +1480,7 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
                     },
                     "metastore": {
                       "hive": {
-                        "uri": "<URI_для_подключения>"
+                        "uri": "<uri_для_подключения>"
                       }
                     },
                     "additional_properties": {
@@ -1491,8 +1512,8 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
 
 - Консоль управления {#console}
 
-    * **Тип Metastore** — **REST Metastore**.
-    * **URI** — URL для подключения к REST Catalog, например `https://<адрес_REST_Catalog>`.
+    * **Тип Metastore** — `REST Metastore`.
+    * **URI** — URL для подключения к REST Catalog, например `https://<адрес_rest_catalog>`.
     * **Файловое хранилище** — тип файлового хранилища. Доступные варианты: [{{ objstorage-full-name }}](../../storage/quickstart/overview.md) и внешнее хранилище.
 
         Для взаимодействия с {{ objstorage-name }} назначьте [роль](../../storage/security/index.md#storage-editor) `storage.editor` сервисному аккаунту кластера {{ mtr-name }}.
@@ -1511,9 +1532,9 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
     Пример команды:
 
     ```bash
-    {{ yc-mdb-tr }} catalog create iceberg <имя_каталога_{{ TR }}> \
+    {{ yc-mdb-tr }} catalog create iceberg <имя_каталога_trino> \
       --cluster-id <идентификатор_кластера> \
-      --metastore-rest-uri https://<адрес_REST_Catalog> \
+      --metastore-rest-uri https://<адрес_rest_catalog> \
       --filesystem-native-s3 \
       --additional-properties <список_дополнительных_настроек>
     ```
@@ -1544,14 +1565,14 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
     Пример конфигурации:
 
     ```hcl
-    resource "yandex_trino_catalog" "<имя_каталога_{{ TR }}>" {
+    resource "yandex_trino_catalog" "<имя_каталога_trino>" {
       ...
       iceberg = {
         file_system = {
           s3 = {}
         }
         metastore = {
-          rest_uri = "https://<адрес_REST_Catalog>"
+          rest_uri = "https://<адрес_rest_catalog>"
         }
         additional_properties = {
           <список_дополнительных_настроек>
@@ -1590,7 +1611,7 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
         --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<идентификатор_кластера>/catalogs' \
         --data '{
                   "catalog": {
-                    "name": "<имя_каталога_{{ TR }}>",
+                    "name": "<имя_каталога_trino>",
                     "connector": {
                       "iceberg": {
                         "filesystem": {
@@ -1598,7 +1619,7 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
                         },
                         "metastore": {
                           "rest": {
-                            "uri": "https://<адрес_REST_Catalog>",
+                            "uri": "https://<адрес_rest_catalog>",
                             "authorization": {
                               "none": {}
                             }
@@ -1648,7 +1669,7 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
         -d '{
               "cluster_id": "<идентификатор_кластера>",
               "catalog": {
-                "name": "<имя_каталога_{{ TR }}>",
+                "name": "<имя_каталога_trino>",
                 "connector": {
                   "iceberg": {
                     "filesystem": {
@@ -1656,7 +1677,7 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
                     },
                     "metastore": {
                       "rest": {
-                        "uri": "https://<адрес_REST_Catalog>",
+                        "uri": "https://<адрес_rest_catalog>",
                         "authorization": {
                           "none": {}
                         }
@@ -1713,9 +1734,9 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
     Пример команды:
 
     ```bash
-    {{ yc-mdb-tr }} catalog create oracle <имя_каталога_{{ TR }}> \
+    {{ yc-mdb-tr }} catalog create oracle <имя_каталога_trino> \
       --cluster-id <идентификатор_кластера> \
-      --on-premise-connection-url <URL_для_подключения> \
+      --on-premise-connection-url <url_для_подключения> \
       --on-premise-user-name <имя_пользователя> \
       --on-premise-password <пароль_пользователя> \
       --additional-properties <список_дополнительных_настроек>
@@ -1734,11 +1755,11 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
     Пример конфигурации:
 
     ```hcl
-    resource "yandex_trino_catalog" "<имя_каталога_{{ TR }}>" {
+    resource "yandex_trino_catalog" "<имя_каталога_trino>" {
       ...
       oracle = {
         on_premise = {
-          connection_url = "<URL_для_подключения>"
+          connection_url = "<url_для_подключения>"
           user_name      = "<имя_пользователя>"
           password       = "<пароль_пользователя>"
         }
@@ -1771,12 +1792,12 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
         --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<идентификатор_кластера>/catalogs' \
         --data '{
                   "catalog": {
-                    "name": "<имя_каталога_{{ TR }}>",
+                    "name": "<имя_каталога_trino>",
                     "connector": {
                       "oracle": {
                         "connection": {
                           "onPremise": {
-                            "connectionUrl": "<URL_для_подключения>",
+                            "connectionUrl": "<url_для_подключения>",
                             "userName": "<имя_пользователя>",
                             "password": "<пароль_пользователя>"
                           }
@@ -1816,12 +1837,12 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
         -d '{
               "cluster_id": "<идентификатор_кластера>",
               "catalog": {
-                "name": "<имя_каталога_{{ TR }}>",
+                "name": "<имя_каталога_trino>",
                 "connector": {
                   "oracle": {
                     "connection": {
                       "on_premise": {
-                        "connection_url": "<URL_для_подключения>",
+                        "connection_url": "<url_для_подключения>",
                         "user_name": "<имя_пользователя>",
                         "password": "<пароль_пользователя>"
                       }
@@ -1864,6 +1885,7 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
     * **Идентификатор подключения** — идентификатор подключения в {{ connection-manager-name }} для подключения к кластеру {{ PG }}.
 
         Чтобы узнать идентификатор подключения:
+
         1. В [консоли управления]({{ link-console-main }}) выберите каталог.
         1. [Перейдите]({{ link-console-main }}/link/managed-postgresql) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-postgresql }}**.
         1. Нажмите на имя нужного кластера и перейдите на вкладку **{{ ui-key.yacloud.connection-manager.label_connections }}**.
@@ -1876,10 +1898,10 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
     Пример команды:
 
     ```bash
-    {{ yc-mdb-tr }} catalog create postgresql <имя_каталога_{{ TR }}> \
+    {{ yc-mdb-tr }} catalog create postgresql <имя_каталога_trino> \
       --cluster-id <идентификатор_кластера> \
       --connection-manager-connection-id <идентификатор_подключения> \
-      --connection-manager-database <имя_БД> \
+      --connection-manager-database <имя_бд> \
       --connection-manager-connection-properties <список_параметров_клиента_{{ PG }}> \
       --additional-properties <список_дополнительных_настроек>
     ```
@@ -1890,6 +1912,7 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
     * `--connection-manager-connection-id` — идентификатор подключения в {{ connection-manager-name }} для подключения к кластеру {{ PG }}.
 
         Чтобы узнать идентификатор подключения:
+
         1. В [консоли управления]({{ link-console-main }}) выберите каталог.
         1. [Перейдите]({{ link-console-main }}/link/managed-postgresql) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-postgresql }}**.
         1. Нажмите на имя нужного кластера и перейдите на вкладку **{{ ui-key.yacloud.connection-manager.label_connections }}**.
@@ -1906,12 +1929,12 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
     Пример конфигурации:
 
     ```hcl
-    resource "yandex_trino_catalog" "<имя_каталога_{{ TR }}>" {
+    resource "yandex_trino_catalog" "<имя_каталога_trino>" {
       ...
       postgresql = {
         connection_manager = {
           connection_id = "<идентификатор_подключения>"
-          database      = "<имя_БД>"
+          database      = "<имя_бд>"
           connection_properties = {
             <список_настроек_клиента_{{ PG }}>
           }
@@ -1930,6 +1953,7 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
         * `connection_id` — идентификатор подключения в {{ connection-manager-name }} для подключения к кластеру {{ PG }}.
 
             Чтобы узнать идентификатор подключения:
+
             1. В [консоли управления]({{ link-console-main }}) выберите каталог.
             1. [Перейдите]({{ link-console-main }}/link/managed-postgresql) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-postgresql }}**.
             1. Нажмите на имя нужного кластера и перейдите на вкладку **{{ ui-key.yacloud.connection-manager.label_connections }}**.
@@ -1953,13 +1977,13 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
         --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<идентификатор_кластера>/catalogs' \
         --data '{
                   "catalog": {
-                    "name": "<имя_каталога_{{ TR }}>",
+                    "name": "<имя_каталога_trino>",
                     "connector": {
                       "postgresql": {
                         "connection": {
                           "connectionManager": {
                             "connectionId": "<идентификатор_подключения>",
-                            "database": "<имя_БД>",
+                            "database": "<имя_бд>",
                             "connectionProperties": {
                               <список_настроек_клиента_{{ PG }}>
                             }
@@ -1981,6 +2005,7 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
         * `connectionId` — идентификатор подключения в {{ connection-manager-name }} для подключения к кластеру {{ PG }}.
 
             Чтобы узнать идентификатор подключения:
+
             1. В [консоли управления]({{ link-console-main }}) выберите каталог.
             1. [Перейдите]({{ link-console-main }}/link/managed-postgresql) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-postgresql }}**.
             1. Нажмите на имя нужного кластера и перейдите на вкладку **{{ ui-key.yacloud.connection-manager.label_connections }}**.
@@ -2008,13 +2033,13 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
         -d '{
               "cluster_id": "<идентификатор_кластера>",
               "catalog": {
-                "name": "<имя_каталога_{{ TR }}>",
+                "name": "<имя_каталога_trino>",
                 "connector": {
                   "postgresql": {
                     "connection": {
                       "connection_manager": {
                         "connection_id": "<идентификатор_подключения>",
-                        "database": "<имя_БД>",
+                        "database": "<имя_бд>",
                         "connection_properties": {
                           <список_настроек_клиента_{{ PG }}>
                         }
@@ -2038,6 +2063,7 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
         * `connection_id` — идентификатор подключения в {{ connection-manager-name }} для подключения к кластеру {{ PG }}.
 
             Чтобы узнать идентификатор подключения:
+
             1. В [консоли управления]({{ link-console-main }}) выберите каталог.
             1. [Перейдите]({{ link-console-main }}/link/managed-postgresql) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-postgresql }}**.
             1. Нажмите на имя нужного кластера и перейдите на вкладку **{{ ui-key.yacloud.connection-manager.label_connections }}**.
@@ -2059,7 +2085,7 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
 
 - Консоль управления {#console}
 
-    * **URL** — URL для подключения к БД {{ PG }} в формате `jdbc:postgresql://<адрес_хоста>:<порт>/<имя_БД>`.
+    * **URL** — URL для подключения к БД {{ PG }} в формате `jdbc:postgresql://<адрес_хоста>:<порт>/<имя_бд>`.
     * **Имя пользователя** — имя пользователя для подключения к БД {{ PG }}.
     * **Пароль** — пароль пользователя для подключения к БД {{ PG }}.
     * **Дополнительные настройки** — в формате `ключ: значение`. Список доступных настроек в [официальной документации]({{ tr.docs }}/connector/postgresql.html).
@@ -2069,9 +2095,9 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
     Пример команды:
 
     ```bash
-    {{ yc-mdb-tr }} catalog create postgresql <имя_каталога_{{ TR }}> \
+    {{ yc-mdb-tr }} catalog create postgresql <имя_каталога_trino> \
       --cluster-id <идентификатор_кластера> \
-      --on-premise-connection-url <URL_для_подключения> \
+      --on-premise-connection-url <url_для_подключения> \
       --on-premise-user-name <имя_пользователя> \
       --on-premise-password <пароль_пользователя> \
       --additional-properties <список_дополнительных_настроек>
@@ -2080,7 +2106,7 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
     Где:
 
     * `--cluster-id` — идентификатор кластера, в котором создается каталог {{ TR }}. Идентификатор кластера можно запросить со [списком кластеров](cluster-list.md#list-clusters).
-    * `--on-premise-connection-url` — URL для подключения к БД {{ PG }} в формате `jdbc:postgresql://<адрес_хоста>:<порт>/<имя_БД>`.
+    * `--on-premise-connection-url` — URL для подключения к БД {{ PG }} в формате `jdbc:postgresql://<адрес_хоста>:<порт>/<имя_бд>`.
     * `--on-premise-user-name` — имя пользователя для подключения к БД {{ PG }}.
     * `--on-premise-password` — пароль пользователя для подключения к БД {{ PG }}.
     * `--additional-properties` — дополнительные настройки в формате `ключ=значение`. Список доступных настроек в [официальной документации]({{ tr.docs }}/connector/postgresql.html).
@@ -2090,11 +2116,11 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
     Пример конфигурации:
 
     ```hcl
-    resource "yandex_trino_catalog" "<имя_каталога_{{ TR }}>" {
+    resource "yandex_trino_catalog" "<имя_каталога_trino>" {
       ...
       postgresql = {
         on_premise = {
-          connection_url = "<URL_для_подключения>"
+          connection_url = "<url_для_подключения>"
           user_name      = "<имя_пользователя>"
           password       = "<пароль_пользователя>"
         }
@@ -2109,7 +2135,7 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
 
     * `on_premise` — настройки для подключения к пользовательской инсталляции:
 
-        * `connection_url` — URL для подключения к БД {{ PG }} в формате `jdbc:postgresql://<адрес_хоста>:<порт>/<имя_БД>`.
+        * `connection_url` — URL для подключения к БД {{ PG }} в формате `jdbc:postgresql://<адрес_хоста>:<порт>/<имя_бд>`.
         * `user_name` — имя пользователя для подключения к БД {{ PG }}.
         * `password` — пароль пользователя для подключения к БД {{ PG }}.
 
@@ -2127,12 +2153,12 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
         --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<идентификатор_кластера>/catalogs' \
         --data '{
                   "catalog": {
-                    "name": "<имя_каталога_{{ TR }}>",
+                    "name": "<имя_каталога_trino>",
                     "connector": {
                       "postgresql": {
                         "connection": {
                           "onPremise": {
-                            "connectionUrl": "<URL_для_подключения>",
+                            "connectionUrl": "<url_для_подключения>",
                             "userName": "<имя_пользователя>",
                             "password": "<пароль_пользователя>"
                           }
@@ -2150,7 +2176,7 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
 
     * `onPremise` — настройки для подключения к пользовательской инсталляции:
 
-        * `connectionUrl` — URL для подключения к БД {{ PG }} в формате `jdbc:postgresql://<адрес_хоста>:<порт>/<имя_БД>`.
+        * `connectionUrl` — URL для подключения к БД {{ PG }} в формате `jdbc:postgresql://<адрес_хоста>:<порт>/<имя_бд>`.
         * `userName` — имя пользователя для подключения к БД {{ PG }}.
         * `password` — пароль пользователя для подключения к БД {{ PG }}.
 
@@ -2172,12 +2198,12 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
         -d '{
               "cluster_id": "<идентификатор_кластера>",
               "catalog": {
-                "name": "<имя_каталога_{{ TR }}>",
+                "name": "<имя_каталога_trino>",
                 "connector": {
                   "postgresql": {
                     "connection": {
                       "on_premise": {
-                        "connection_url": "<URL_для_подключения>",
+                        "connection_url": "<url_для_подключения>",
                         "user_name": "<имя_пользователя>",
                         "password": "<пароль_пользователя>"
                       }
@@ -2197,7 +2223,7 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
 
     * `on_premise` — настройки для подключения к пользовательской инсталляции:
 
-        * `connection_url` — URL для подключения к БД {{ PG }} в формате `jdbc:postgresql://<адрес_хоста>:<порт>/<имя_БД>`.
+        * `connection_url` — URL для подключения к БД {{ PG }} в формате `jdbc:postgresql://<адрес_хоста>:<порт>/<имя_бд>`.
         * `user_name` — имя пользователя для подключения к БД {{ PG }}.
         * `password` — пароль пользователя для подключения к БД {{ PG }}.
 
@@ -2220,6 +2246,7 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
     * **Идентификатор подключения** — идентификатор подключения в {{ connection-manager-name }} для подключения к кластеру {{ MY }}.
 
         Чтобы узнать идентификатор подключения:
+
         1. В [консоли управления]({{ link-console-main }}) выберите каталог.
         1. [Перейдите]({{ link-console-main }}/link/managed-mysql) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-mysql }}**.
         1. Нажмите на имя нужного кластера и перейдите на вкладку **{{ ui-key.yacloud.connection-manager.label_connections }}**.
@@ -2235,7 +2262,7 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
     Пример команды:
 
     ```bash
-    {{ yc-mdb-tr }} catalog create mysql <имя_каталога_{{ TR }}> \
+    {{ yc-mdb-tr }} catalog create mysql <имя_каталога_trino> \
       --cluster-id <идентификатор_кластера> \
       --connection-manager-connection-id <идентификатор_подключения> \
       --connection-manager-connection-properties <список_настроек_подключения_{{ MY }}> \
@@ -2248,6 +2275,7 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
     * `--connection-manager-connection-id` — идентификатор подключения в {{ connection-manager-name }} для подключения к кластеру {{ MY }}.
 
         Чтобы узнать идентификатор подключения:
+
         1. В [консоли управления]({{ link-console-main }}) выберите каталог.
         1. [Перейдите]({{ link-console-main }}/link/managed-postgresql) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-postgresql }}**.
         1. Нажмите на имя нужного кластера и перейдите на вкладку **{{ ui-key.yacloud.connection-manager.label_connections }}**.
@@ -2263,7 +2291,7 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
     Пример конфигурации:
 
     ```hcl
-    resource "yandex_trino_catalog" "<имя_каталога_{{ TR }}>" {
+    resource "yandex_trino_catalog" "<имя_каталога_trino>" {
       ...
       mysql = {
         connection_manager = {
@@ -2286,6 +2314,7 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
         * `connection_id` — идентификатор подключения в {{ connection-manager-name }} для подключения к кластеру {{ MY }}.
 
             Чтобы узнать идентификатор подключения:
+
             1. В [консоли управления]({{ link-console-main }}) выберите каталог.
             1. [Перейдите]({{ link-console-main }}/link/managed-mysql) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-mysql }}**.
             1. Нажмите на имя нужного кластера и перейдите на вкладку **{{ ui-key.yacloud.connection-manager.label_connections }}**.
@@ -2308,7 +2337,7 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
         --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<идентификатор_кластера>/catalogs' \
         --data '{
                   "catalog": {
-                    "name": "<имя_каталога_{{ TR }}>",
+                    "name": "<имя_каталога_trino>",
                     "connector": {
                       "mysql": {
                         "connection": {
@@ -2335,6 +2364,7 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
         * `connectionId` — идентификатор подключения в {{ connection-manager-name }} для подключения к кластеру {{ MY }}.
 
             Чтобы узнать идентификатор подключения:
+
             1. В [консоли управления]({{ link-console-main }}) выберите каталог.
             1. [Перейдите]({{ link-console-main }}/link/managed-mysql) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-mysql }}**.
             1. Нажмите на имя нужного кластера и перейдите на вкладку **{{ ui-key.yacloud.connection-manager.label_connections }}**.
@@ -2361,7 +2391,7 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
         -d '{
               "cluster_id": "<идентификатор_кластера>",
               "catalog": {
-                "name": "<имя_каталога_{{ TR }}>",
+                "name": "<имя_каталога_trino>",
                 "connector": {
                   "mysql": {
                     "connection": {
@@ -2390,6 +2420,7 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
         * `connection_id` — идентификатор подключения в {{ connection-manager-name }} для подключения к кластеру {{ MY }}.
 
             Чтобы узнать идентификатор подключения:
+
             1. В [консоли управления]({{ link-console-main }}) выберите каталог.
             1. [Перейдите]({{ link-console-main }}/link/managed-mysql) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-mysql }}**.
             1. Нажмите на имя нужного кластера и перейдите на вкладку **{{ ui-key.yacloud.connection-manager.label_connections }}**.
@@ -2420,9 +2451,9 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
     Пример команды:
 
     ```bash
-    {{ yc-mdb-tr }} catalog create mysql <имя_каталога_{{ TR }}> \
+    {{ yc-mdb-tr }} catalog create mysql <имя_каталога_trino> \
       --cluster-id <идентификатор_кластера> \
-      --on-premise-connection-url <URL_для_подключения> \
+      --on-premise-connection-url <url_для_подключения> \
       --on-premise-user-name <имя_пользователя> \
       --on-premise-password <пароль_пользователя> \
       --additional-properties <список_дополнительных_настроек>
@@ -2441,11 +2472,11 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
     Пример конфигурации:
 
     ```hcl
-    resource "yandex_trino_catalog" "<имя_каталога_{{ TR }}>" {
+    resource "yandex_trino_catalog" "<имя_каталога_trino>" {
       ...
       mysql = {
         on_premise = {
-          connection_url = "<URL_для_подключения>"
+          connection_url = "<url_для_подключения>"
           user_name      = "<имя_пользователя>"
           password       = "<пароль_пользователя>"
         }
@@ -2478,12 +2509,12 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
         --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<идентификатор_кластера>/catalogs' \
         --data '{
                   "catalog": {
-                    "name": "<имя_каталога_{{ TR }}>",
+                    "name": "<имя_каталога_trino>",
                     "connector": {
                       "mysql": {
                         "connection": {
                           "onPremise": {
-                            "connectionUrl": "<URL_для_подключения>",
+                            "connectionUrl": "<url_для_подключения>",
                             "userName": "<имя_пользователя>",
                             "password": "<пароль_пользователя>"
                           }
@@ -2523,12 +2554,12 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
         -d '{
               "cluster_id": "<идентификатор_кластера>",
               "catalog": {
-                "name": "<имя_каталога_{{ TR }}>",
+                "name": "<имя_каталога_trino>",
                 "connector": {
                   "mysql": {
                     "connection": {
                       "on_premise": {
-                        "connection_url": "<URL_для_подключения>",
+                        "connection_url": "<url_для_подключения>",
                         "user_name": "<имя_пользователя>",
                         "password": "<пароль_пользователя>"
                       }
@@ -2565,7 +2596,7 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
 - Консоль управления {#console}
 
     * **Тип подключения** — Ручная настройка.
-    * **URL** — URL для подключения к БД Microsoft SQL Server в формате `jdbc:sqlserver://<адрес_хоста>:<порт>;databaseName=<имя_БД>`.
+    * **URL** — URL для подключения к БД Microsoft SQL Server в формате `jdbc:sqlserver://<адрес_хоста>:<порт>;databaseName=<имя_бд>`.
     * **Имя пользователя** — имя пользователя для подключения к БД Microsoft SQL Server.
     * **Пароль** — пароль пользователя для подключения к БД Microsoft SQL Server.
     * **Дополнительные настройки** — в формате `ключ: значение`. Список доступных настроек в [официальной документации]({{ tr.docs }}/connector/sqlserver.html).
@@ -2575,9 +2606,9 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
     Пример команды:
 
     ```bash
-    {{ yc-mdb-tr }} catalog create sqlserver <имя_каталога_{{ TR }}> \
+    {{ yc-mdb-tr }} catalog create sqlserver <имя_каталога_trino> \
       --cluster-id <идентификатор_кластера> \
-      --on-premise-connection-url <URL_для_подключения> \
+      --on-premise-connection-url '<url_для_подключения>' \
       --on-premise-user-name <имя_пользователя> \
       --on-premise-password <пароль_пользователя> \
       --additional-properties <список_дополнительных_настроек>
@@ -2586,7 +2617,7 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
     Где:
 
     * `--cluster-id` — идентификатор кластера, в котором создается каталог {{ TR }}. Идентификатор кластера можно запросить со [списком кластеров](cluster-list.md#list-clusters).
-    * `--on-premise-connection-url` — URL для подключения к БД Microsoft SQL Server в формате `jdbc:sqlserver://<адрес_хоста>:<порт>;databaseName=<имя_БД>`.
+    * `--on-premise-connection-url` — URL для подключения к БД Microsoft SQL Server в формате `jdbc:sqlserver://<адрес_хоста>:<порт>;databaseName=<имя_бд>`.
     * `--on-premise-user-name` — имя пользователя для подключения к БД Microsoft SQL Server.
     * `--on-premise-password` — пароль пользователя для подключения к БД Microsoft SQL Server.
     * `--additional-properties` — дополнительные настройки в формате `ключ=значение`. Список доступных настроек в [официальной документации]({{ tr.docs }}/connector/sqlserver.html).
@@ -2596,11 +2627,11 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
     Пример конфигурации:
 
     ```hcl
-    resource "yandex_trino_catalog" "<имя_каталога_{{ TR }}>" {
+    resource "yandex_trino_catalog" "<имя_каталога_trino>" {
       ...
       sqlserver = {
         on_premise = {
-          connection_url = "<URL_для_подключения>"
+          connection_url = "<url_для_подключения>"
           user_name      = "<имя_пользователя>"
           password       = "<пароль_пользователя>"
         }
@@ -2615,7 +2646,7 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
 
     * `on_premise` — настройки для подключения к пользовательской инсталляции:
 
-        * `connection_url` — URL для подключения к БД Microsoft SQL Server в формате `jdbc:sqlserver://<адрес_хоста>:<порт>;databaseName=<имя_БД>`.
+        * `connection_url` — URL для подключения к БД Microsoft SQL Server в формате `jdbc:sqlserver://<адрес_хоста>:<порт>;databaseName=<имя_бд>`.
         * `user_name` — имя пользователя для подключения к БД Microsoft SQL Server.
         * `password` — пароль пользователя для подключения к БД Microsoft SQL Server.
 
@@ -2633,12 +2664,12 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
         --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<идентификатор_кластера>/catalogs' \
         --data '{
                   "catalog": {
-                    "name": "<имя_каталога_{{ TR }}>",
+                    "name": "<имя_каталога_trino>",
                     "connector": {
                       "sqlserver": {
                         "connection": {
                           "onPremise": {
-                            "connectionUrl": "<URL_для_подключения>",
+                            "connectionUrl": "<url_для_подключения>",
                             "userName": "<имя_пользователя>",
                             "password": "<пароль_пользователя>"
                           }
@@ -2656,7 +2687,7 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
 
     * `onPremise` — настройки для подключения к пользовательской инсталляции:
 
-        * `connectionUrl` — URL для подключения к БД Microsoft SQL Server в формате `jdbc:sqlserver://<адрес_хоста>:<порт>;databaseName=<имя_БД>`.
+        * `connectionUrl` — URL для подключения к БД Microsoft SQL Server в формате `jdbc:sqlserver://<адрес_хоста>:<порт>;databaseName=<имя_бд>`.
         * `userName` — имя пользователя для подключения к БД Microsoft SQL Server.
         * `password` — пароль пользователя для подключения к БД Microsoft SQL Server.
 
@@ -2678,12 +2709,12 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
         -d '{
               "cluster_id": "<идентификатор_кластера>",
               "catalog": {
-                "name": "<имя_каталога_{{ TR }}>",
+                "name": "<имя_каталога_trino>",
                 "connector": {
                   "sqlserver": {
                     "connection": {
                       "on_premise": {
-                        "connection_url": "<URL_для_подключения>",
+                        "connection_url": "<url_для_подключения>",
                         "user_name": "<имя_пользователя>",
                         "password": "<пароль_пользователя>"
                       }
@@ -2703,7 +2734,7 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
 
     * `on_premise` — настройки для подключения к пользовательской инсталляции:
 
-        * `connection_url` — URL для подключения к БД Microsoft SQL Server в формате `jdbc:sqlserver://<адрес_хоста>:<порт>;databaseName=<имя_БД>`.
+        * `connection_url` — URL для подключения к БД Microsoft SQL Server в формате `jdbc:sqlserver://<адрес_хоста>:<порт>;databaseName=<имя_бд>`.
         * `user_name` — имя пользователя для подключения к БД Microsoft SQL Server.
         * `password` — пароль пользователя для подключения к БД Microsoft SQL Server.
 
@@ -2728,7 +2759,7 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
     Пример команды:
 
     ```bash
-    {{ yc-mdb-tr }} catalog create tpcds <имя_каталога_{{ TR }}> \
+    {{ yc-mdb-tr }} catalog create tpcds <имя_каталога_trino> \
       --cluster-id <идентификатор_кластера> \
       --additional-properties <список_дополнительных_настроек>
     ```
@@ -2743,7 +2774,7 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
     Пример конфигурации:
 
     ```hcl
-    resource "yandex_trino_catalog" "<имя_каталога_{{ TR }}>" {
+    resource "yandex_trino_catalog" "<имя_каталога_trino>" {
       ...
       tpcds = {
         additional_properties = {
@@ -2767,7 +2798,7 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
         --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<идентификатор_кластера>/catalogs' \
         --data '{
                   "catalog": {
-                    "name": "<имя_каталога_{{ TR }}>",
+                    "name": "<имя_каталога_trino>",
                     "connector": {
                       "tpcds": {
                         "additionalProperties": {
@@ -2797,7 +2828,7 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
         -d '{
               "cluster_id": "<идентификатор_кластера>",
               "catalog": {
-                "name": "<имя_каталога_{{ TR }}>",
+                "name": "<имя_каталога_trino>",
                 "connector": {
                   "tpcds": {
                     "additional_properties": {
@@ -2832,7 +2863,7 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
     Пример команды:
 
     ```bash
-    {{ yc-mdb-tr }} catalog create tpch <имя_каталога_{{ TR }}> \
+    {{ yc-mdb-tr }} catalog create tpch <имя_каталога_trino> \
       --cluster-id <идентификатор_кластера> \
       --additional-properties <список_дополнительных_настроек>
     ```
@@ -2847,7 +2878,7 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
     Пример конфигурации:
 
     ```hcl
-    resource "yandex_trino_catalog" "<имя_каталога_{{ TR }}>" {
+    resource "yandex_trino_catalog" "<имя_каталога_trino>" {
       ...
       tpch = {
         additional_properties = {
@@ -2871,7 +2902,7 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
         --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<идентификатор_кластера>/catalogs' \
         --data '{
                   "catalog": {
-                    "name": "<имя_каталога_{{ TR }}>",
+                    "name": "<имя_каталога_trino>",
                     "connector": {
                       "tpch": {
                         "additionalProperties": {
@@ -2901,7 +2932,7 @@ ALTER ROLE <имя_пользователя_{{ GP }}> CREATEEXTTABLE (type='writ
         -d '{
               "cluster_id": "<идентификатор_кластера>",
               "catalog": {
-                "name": "<имя_каталога_{{ TR }}>",
+                "name": "<имя_каталога_trino>",
                 "connector": {
                   "tpch": {
                     "additional_properties": {

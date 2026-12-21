@@ -1,19 +1,19 @@
-[Документация Yandex Cloud](../../../index.md) > [Yandex Serverless Containers](../../index.md) > [Концепции](../index.md) > [Триггер](index.md) > Триггер для бюджетов
+[Документация Yandex Cloud](../../../index.md) > [Yandex Serverless Containers](../../index.md) > [Концепции](../index.md) > [Триггер](index.md) > Триггер для уведомлений о потреблении
 
-# Триггер для бюджетов, который вызывает контейнер Serverless Containers
+# Триггер для уведомлений о потреблении, который вызывает контейнер Serverless Containers
 
-[Триггер](index.md) для [бюджетов](../../../billing/concepts/budget.md) запускает [контейнер](../container.md) Serverless Containers при превышении пороговых значений.
+[Триггер](index.md) для [уведомлений о потреблении](../../../billing/concepts/budget.md) запускает [контейнер](../container.md) Serverless Containers при превышении пороговых значений.
 
-Триггеру для бюджетов необходим [сервисный аккаунт](../../../iam/concepts/users/service-accounts.md) для вызова контейнера.
+Триггеру для уведомлений о потреблении необходим [сервисный аккаунт](../../../iam/concepts/users/service-accounts.md) для вызова контейнера.
 
-О том, как создать триггер для бюджетов, читайте в инструкции [Создать триггер для бюджетов, который вызывает контейнер Serverless Containers](../../operations/budget-trigger-create.md).
+О том, как создать триггер для уведомлений о потреблении, читайте в инструкции [Создать триггер для уведомлений о потреблении, который вызывает контейнер Serverless Containers](../../operations/budget-trigger-create.md).
 
-## Роли, необходимые для корректной работы триггера для бюджетов {#roles}
+## Роли, необходимые для корректной работы триггера для уведомлений о потреблении {#roles}
 
 * Для создания триггера вам необходимо разрешение на сервисный аккаунт, от имени которого триггер выполняет операцию. Это разрешение входит в роли [iam.serviceAccounts.user](../../../iam/roles-reference.md#iam-serviceAccounts-user), [editor](../../../iam/roles-reference.md#editor) и выше.
 * Для работы триггера сервисному аккаунту необходима роль `serverless.containers.invoker` на контейнер, который вызывает триггер.
 
-## Формат сообщения от триггера для бюджетов {#format}
+## Формат сообщения от триггера для уведомлений о потреблении {#format}
 
 После того, как триггер сработает, он отправит в контейнер следующее сообщение:
 
@@ -51,5 +51,5 @@
 
 ## Полезные ссылки {#see-also}
 
-* [Триггер для бюджетов, который вызывает функцию Cloud Functions](../../../functions/concepts/trigger/budget-trigger.md)
-* [Триггер для бюджетов, который отправляет сообщения в WebSocket-соединения](../../../api-gateway/concepts/trigger/budget-trigger.md)
+* [Триггер для уведомлений о потреблении, который вызывает функцию Cloud Functions](../../../functions/concepts/trigger/budget-trigger.md)
+* [Триггер для уведомлений о потреблении, который отправляет сообщения в WebSocket-соединения](../../../api-gateway/concepts/trigger/budget-trigger.md)

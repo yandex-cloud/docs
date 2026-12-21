@@ -24,7 +24,7 @@ alternate:
 * [Масштабирование группы ВМ по расписанию](../infrastructure-management/vm-scale-scheduled/index.md)
 * [Автоматическое масштабирование группы ВМ для обработки сообщений из очереди {{ message-queue-full-name }}](../infrastructure-management/autoscale-monitoring.md)
 * [Обновление группы ВМ под нагрузкой](../infrastructure-management/updating-under-load.md)
-* [Создание триггера для бюджетов, который вызывает функцию {{ sf-full-name }} для остановки ВМ](../infrastructure-management/serverless-trigger-budget-vm.md)
+* [Создание триггера для уведомлений о потреблении, который вызывает функцию {{ sf-full-name }} для остановки ВМ](../infrastructure-management/serverless-trigger-budget-vm.md)
 * [Развертывание отказоустойчивой архитектуры с прерываемыми ВМ](../infrastructure/nodejs-cron-restart-vm.md)
 * [Создание триггеров, которые вызывают функции {{ sf-full-name }} для остановки ВМ и отправки уведомлений в Telegram](../infrastructure-management/serverless-trigger-budget-queue-vm-tg.md)
 

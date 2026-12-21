@@ -258,7 +258,7 @@
 
   Событие | Описание
   --- | ---
-  `realtime.CloseSession` | Закрытие [сессии](https://aistudio.yandex.ru/docs/ru/ai-studio/concepts/agents/realtime#sessions) Realtime API
+  `realtime.CloseSession` | Закрытие [сессии](https://aistudio.yandex.ru/docs/ru/ai-studio/concepts/agents/realtime-sessions#connection) Realtime API
   `realtime.CreatePrompt` | Создание промпта голосового агента
   `realtime.CreateSession` | Создание сессии Realtime API
   `realtime.DeletePrompt` | Удаление промпта голосового агента

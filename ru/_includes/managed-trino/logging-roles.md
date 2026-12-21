@@ -1,8 +1,5 @@
 {% note info %}
-          
-Для управления логированием вашему аккаунту в {{ yandex-cloud }} нужны роли:
 
-* [{{ roles-logging-reader }}](../../logging/migration-to-monium.md) — чтобы просматривать логи кластера;
-* [logging.editor](../../logging/migration-to-monium.md) — чтобы управлять настройками логирования кластера.
-          
+Чтобы пользователь мог читать логи кластера в {{ monium-name }}, [назначьте](../../iam/operations/roles/grant.md) ему роль [monium.logs.reader](../../monium/security/index.md#monium-logs-reader) на каталог, в котором находится кластер.
+
 {% endnote %}

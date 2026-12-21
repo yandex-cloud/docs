@@ -29,15 +29,15 @@ During the [initial service setup](../../quickstart.md#activate-service), the pl
 
 ### Network with a subnet {#environment-network}
 
-When creating an environment manually, select a [cloud network](../../../../vpc/concepts/network.md#network) within the chosen cloud, and then select one subnet of that network. Selecting a network limits the list of available subnets.
+When creating an environment manually, select a [cloud network]({{ link-docs }}/vpc/concepts/network#network) within the chosen cloud, and then select one subnet of that network. Selecting a network limits the list of available subnets.
 
-A network provides connectivity between cloud resources. A _subnet_ is a range of internal IP addresses that are assigned to resources. A subnet is located in a specific [availability zone](../../../../overview/concepts/geo-scope.md).
+A network provides connectivity between cloud resources. A _subnet_ is a range of internal IP addresses that are assigned to resources. A subnet is located in a specific [availability zone]({{ link-docs }}/overview/concepts/geo-scope).
 
 ### Internet access via NAT {#environment-nat}
 
-When creating an environment manually, you must ensure internet access from the selected subnet via a _NAT gateway_. It allows resources to establish outbound connections without being assigned public IP addresses. Learn more about a [NAT gateway](../../../../vpc/concepts/gateways.md#nat-gateway).
+When creating an environment manually, you must ensure internet access from the selected subnet via a _NAT gateway_. It allows resources to establish outbound connections without being assigned public IP addresses. Learn more about a [NAT gateway]({{ link-docs }}/vpc/concepts/gateways#nat-gateway).
 
-You can create a NAT gateway in the same directory where the network is located. This network must have a [route table](../../../../vpc/concepts/routing.md) with the `0.0.0.0/0` route via the gateway. The table is linked with an environment subnet in order to route traffic from that subnet outside the network via a NAT gateway. See the [Configuring a NAT gateway](../../../../vpc/operations/create-nat-gateway.md) guide for details.
+You can create a NAT gateway in the same directory where the network is located. This network must have a [route table]({{ link-docs }}/vpc/concepts/routing) with the `0.0.0.0/0` route via the gateway. The table is linked with an environment subnet in order to route traffic from that subnet outside the network via a NAT gateway. See the [Configuring a NAT gateway]({{ link-docs }}/vpc/operations/create-nat-gateway) guide for details.
 
 {% note warning %}
 

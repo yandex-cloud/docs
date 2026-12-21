@@ -162,7 +162,7 @@
 
  - [Создать триггер для Container Registry](operations/trigger/cr-trigger-create.md)
 
- - [Создать триггер для бюджетов](operations/trigger/budget-trigger-create.md)
+ - [Создать триггер для уведомлений о потреблении](operations/trigger/budget-trigger-create.md)
 
  - [Создать триггер для Data Streams](operations/trigger/data-streams-trigger-create.md)
 
@@ -238,7 +238,7 @@
 
  - [Триггер для Container Registry](concepts/trigger/cr-trigger.md)
 
- - [Триггер для бюджетов](concepts/trigger/budget-trigger.md)
+ - [Триггер для уведомлений о потреблении](concepts/trigger/budget-trigger.md)
 
  - [Триггер для Data Streams](concepts/trigger/data-streams-trigger.md)
 
@@ -504,7 +504,7 @@
 
 ### Рабочие процессы и автоматизация на Serverless
 
- - [Создание триггера для бюджетов, который вызывает функцию для остановки ВМ](tutorials/serverless-trigger-budget-vm.md)
+ - [Создание триггера для уведомлений о потреблении, который вызывает функцию для остановки ВМ](tutorials/serverless-trigger-budget-vm.md)
 
  - [Автоматическое копирование объектов из одного бакета Object Storage в другой](tutorials/bucket-to-bucket.md)
 

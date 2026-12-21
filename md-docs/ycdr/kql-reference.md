@@ -4,7 +4,7 @@
 
 {% note info %}
 
-Раздел YCDR появится в интерфейсе Security Deck после одобрения заявки на доступ. О том, как подключить организацию к сервису, в разделе [Подключение к Yandex Cloud Detection and Response](operations/connect.md).
+Раздел YCDR появится в интерфейсе Cloud Center на вкладке Security после одобрения заявки на доступ. О том, как подключить организацию к сервису, в разделе [Подключение к Yandex Cloud Detection and Response](operations/connect.md).
 
 {% endnote %}
 

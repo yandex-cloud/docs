@@ -2,11 +2,12 @@
 
 # Как начать работать с Yandex Managed Service for Trino
 
-Чтобы начать работу с сервисом:
+В этом примере вы загрузите миллион строк из каталога TPC-H в PostgreSQL через Trino и проверите результат.
+
 1. [Создайте кластер Managed Service for Trino](#cluster-create).
 1. [Подключитесь к кластеру Managed Service for Trino](#connect-to-trino).
 1. [Отправьте запросы к кластеру Yandex Managed Service for PostgreSQL через Trino](#query-mpg-via-trino).
-1. [Проверьте запросы в кластере Managed Service for PostgreSQL](#check-queries-in-psql).
+1. [Проверьте количество строк в Managed Service for PostgreSQL](#check-queries-in-psql).
 
 
 ## Перед началом работы {#before-you-begin}
@@ -35,10 +36,9 @@
 
 1. [Назначьте](../iam/operations/roles/grant.md) вашему аккаунту в Yandex Cloud роли:
 
-    * [managed-trino.editor](security.md#managed-trino-editor) — чтобы создать кластер;
+    * [managed-trino.editor](security.md#managed-trino-editor) на каталог, в котором вы создадите кластер Trino;
+    * [managed-postgresql.editor](../managed-postgresql/security/index.md#managed-postgresql-editor) на каталог, в котором вы создадите кластер Managed Service for PostgreSQL;
     * [vpc.user](../vpc/security/index.md#vpc-user) — чтобы работать с [сетью](../vpc/concepts/network.md#network) кластера;
-    * [logging.reader](../logging/migration-to-monium.md) — чтобы просматривать логи кластера;
-    * [logging.editor](../logging/migration-to-monium.md) — чтобы управлять настройками логирования кластера;
     * [iam.serviceAccounts.user](../iam/security/index.md#iam-serviceAccounts-user) — чтобы привязать сервисный аккаунт к кластеру.
 
     {% note info %}
@@ -47,9 +47,11 @@
     
     {% endnote %}
 
-1. [Создайте сервисный аккаунт](../iam/operations/sa/create.md#create-sa) с ролями `managed-trino.integrationProvider` и `storage.editor`.
+1. Выберите существующий сервисный аккаунт или [создайте новый](../iam/operations/sa/create.md#create-sa). Чтобы создать сервисный аккаунт, нужна роль [iam.serviceAccounts.admin](../iam/security/index.md#iam-serviceAccounts-admin) на каталог.
 
-1. [Создайте кластер](../managed-postgresql/operations/cluster-create.md#create-cluster) Yandex Managed Service for PostgreSQL, с которым будет работать Trino.
+1. [Назначьте](../iam/operations/roles/grant.md) сервисному аккаунту роль [managed-trino.integrationProvider](security.md#managed-trino-integrationProvider) на каталог Yandex Cloud, в котором создадите кластер Managed Service for Trino. Если у вас нет прав на назначение ролей, обратитесь к администратору.
+
+1. [Создайте кластер](../managed-postgresql/operations/cluster-create.md#create-cluster) Yandex Managed Service for PostgreSQL, с которым будет работать Trino. Запишите имя БД и учетные данные пользователя PostgreSQL. У пользователя должны быть права на создание схемы и таблицы, запись и чтение данных.
 
 ## Создайте кластер Managed Service for Trino {#cluster-create}
 
@@ -61,17 +63,20 @@
     1. [Перейдите](https://console.yandex.cloud/link/managed-trino) в сервис **Managed Service for&nbsp;Trino**.
     1. Нажмите кнопку **Создать кластер**.
     1. Задайте имя кластера.
-    1. В поле **Сервисный аккаунт** выберите созданный ранее сервисный аккаунт.
+    1. В поле **Сервисный аккаунт** выберите подготовленный сервисный аккаунт.
     1. В блоке **Сетевые настройки** выберите [сеть](../vpc/operations/network-create.md), [подсеть](../vpc/operations/subnet-create.md) и [группу безопасности](../vpc/concepts/security-groups.md) для кластера.
+
+       Убедитесь, что [группа безопасности Managed Service for Trino](operations/connect.md#configuring-security-groups) разрешает исходящий трафик к Managed Service for PostgreSQL, а [группа безопасности Managed Service for PostgreSQL](../managed-postgresql/operations/connect/index.md#configuring-security-groups) — входящий трафик из выбранной подсети.
+
     1. Задайте конфигурацию [координатора](concepts/index.md#coordinator) и [воркеров](concepts/index.md#workers).
-    1. В блоке **Каталоги** добавьте по одному [каталогу Trino](operations/catalog-create.md):
+    1. В блоке **Каталоги** добавьте два [каталога Trino](operations/catalog-create.md):
 
         1. Для [созданного ранее](#before-you-begin) кластера Managed Service for PostgreSQL:
 
            * **Имя каталога** — `test`.
            * **Тип коннектора** — `PostgreSQL`.
-           * **Тип подключения** — `On-premise`.
-           * **URL** — `jdbc:postgresql://<FQDN_хоста>:6432/<имя_БД>`.
+           * **Тип подключения** — выберите [ручную настройку](operations/catalog-create.md#pg-on-premise).
+           * **URL** — `jdbc:postgresql://<fqdn_хоста>:6432/<имя_бд>`.
 
              О том, как получить FQDN хоста, читайте в [инструкции](../managed-postgresql/operations/connect/fqdn.md).
 
@@ -82,16 +87,6 @@
 
             * **Имя каталога** — `data`.
             * **Тип коннектора** — `TPC-H`.
-
-        Вы можете добавить каталоги как при создании кластера, так и после его создания.
-
-    1. (Опционально) В блоке **Дополнительные настройки** настройте логирование:
-
-        1. Включите настройку **Запись логов**.
-        1. Выберите место записи логов:
-            * **Каталог** — выберите каталог из списка.
-            * **Группа** — выберите [лог-группу](../logging/migration-to-monium.md) из списка или создайте новую.
-        1. Выберите **Минимальный уровень логирования** из списка.
 
     1. Нажмите кнопку **Создать**.
     1. Дождитесь, когда кластер будет готов к работе: его статус на панели Managed Service for Trino сменится на **Running**, а состояние — на **Alive**. Это может занять некоторое время.
@@ -104,6 +99,8 @@
 
 Чтобы подключиться к кластеру Managed Service for Trino:
 
+1. Если у вас еще нет CLI Yandex Cloud, [установите и инициализируйте его](../cli/quickstart.md#install).
+
 1. Создайте [IAM-токен](../iam/concepts/authorization/iam-token.md) и поместите его в переменную окружения `TRINO_PASSWORD`:
 
    ```bash
@@ -112,7 +109,9 @@
 
    IAM-токен, хранящийся в переменной `TRINO_PASSWORD`, служит паролем для подключения к кластеру Managed Service for Trino. Чтобы использовать его, укажите при подключении параметр `--password`.
 
-1. Подключитесь к кластеру Managed Service for Trino:
+1. Подключитесь к кластеру Managed Service for Trino.
+
+   Если вы подключаетесь к кластеру Managed Service for Trino через [сервисное подключение](concepts/network.md#private-endpoint), то в качестве адреса хоста укажите `c-<идентификатор_кластера>.trino.pe.yandexcloud.net`.
 
    ```bash
    ./trino https://c-<идентификатор_кластера>.trino.yandexcloud.net --user iam --password
@@ -122,9 +121,7 @@
 
 ## Отправьте запросы к кластеру Managed Service for PostgreSQL через Trino {#query-mpg-via-trino}
 
-1. [Подключитесь к кластеру Trino через Trino CLI](#connect-to-trino).
-
-   Все дальнейшие шаги выполняются через Trino CLI.
+Выполните запросы в [открытом сеансе Trino CLI](#connect-to-trino). В запросах `test` — каталог для подключения к PostgreSQL, а `data` — каталог с тестовыми данными TPC-H.
 
 1. Создайте в кластере Managed Service for PostgreSQL новую схему:
 
@@ -132,17 +129,17 @@
    CREATE SCHEMA IF NOT EXISTS test.tpch_postgresql;
    ```
 
-1. Создайте таблицу:
+1. Создайте таблицу. Если таблица с таким именем уже есть, выберите новое имя и используйте его в остальных запросах.
 
    ```sql
-   CREATE TABLE IF NOT EXISTS test.tpch_postgresql.customers (
+   CREATE TABLE test.tpch_postgresql.customers (
       name VARCHAR,
       phone VARCHAR,
       acctbal DOUBLE
    );
    ```
 
-1. Наполните таблицу данными из каталога с тестовыми данными:
+1. Скопируйте в таблицу `customers` миллион строк из таблицы `data.sf100000.customer`:
 
    ```sql
    INSERT INTO test.tpch_postgresql.customers
@@ -162,16 +159,16 @@
 
    Ожидаемый ответ:
 
-   ```sql
+   ```text
      count
    ---------
     1000000
    (1 row)
    ```
 
-## Проверьте запросы в кластере Managed Service for PostgreSQL {#check-queries-in-psql}
+## Проверьте количество строк в Managed Service for PostgreSQL {#check-queries-in-psql}
 
-Чтобы проверить выполнение запросов в кластере Managed Service for PostgreSQL, [подключитесь к БД в кластере](../managed-postgresql/operations/connect/index.md) и запросите количество строк в таблице `customers`:
+[Подключитесь к PostgreSQL](../managed-postgresql/operations/connect/index.md) напрямую. Выберите базу данных, которую указали в URL каталога `test`. Выполните запрос без имени каталога Trino и сравните результат с ответом в Trino CLI.
 
 ```sql
 SELECT COUNT(*) FROM tpch_postgresql.customers;
@@ -179,16 +176,16 @@ SELECT COUNT(*) FROM tpch_postgresql.customers;
 
 Ожидаемый ответ:
 
-```sql
+```text
   count
 ---------
  1000000
 (1 row)
-
 ```
 
 
-# Что дальше {#whats-next}
+## Что дальше {#whats-next}
 
 * Изучите [взаимосвязь ресурсов сервиса](concepts/index.md).
+* [Посмотрите логи кластера](operations/cluster-logs.md).
 * Ознакомьтесь с другими [способами подключения к кластеру Managed Service for Trino](operations/connect.md).

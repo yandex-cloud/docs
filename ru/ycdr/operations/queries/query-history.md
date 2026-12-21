@@ -19,7 +19,7 @@ alternate:
 
 {% list tabs group=instructions %}
 
-- Интерфейс {{ sd-name }} {#cloud-sd}
+- Интерфейс {{ cloud-center }} {#cloud-center}
 
   1. Откройте историю запросов.
   1. Выберите запуск из списка.
@@ -41,7 +41,7 @@ alternate:
 
 {% list tabs group=instructions %}
 
-- Интерфейс {{ sd-name }} {#cloud-sd}
+- Интерфейс {{ cloud-center }} {#cloud-center}
 
   1. Откройте историю запросов.
   1. Найдите нужный запуск.
@@ -57,7 +57,7 @@ alternate:
 
 {% list tabs group=instructions %}
 
-- Интерфейс {{ sd-name }} {#cloud-sd}
+- Интерфейс {{ cloud-center }} {#cloud-center}
 
   1. Откройте историю запросов.
   1. Найдите нужный запуск.
@@ -73,7 +73,7 @@ alternate:
 
 {% list tabs group=instructions %}
 
-- Интерфейс {{ sd-name }} {#cloud-sd}
+- Интерфейс {{ cloud-center }} {#cloud-center}
 
   1. Откройте историю запросов.
   1. Найдите нужный запуск.

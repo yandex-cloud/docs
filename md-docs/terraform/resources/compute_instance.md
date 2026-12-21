@@ -112,8 +112,14 @@ Local disks are not available for all users by default.
   - `index` (Number). Index of network interface, will be calculated automatically for instance create or update operations if not specified. Required for attach/detach operations.
   - `ip_address` (String). The private IP address to assign to the instance. If empty, the address will be automatically assigned from the specified subnet.
   - `ipv4` (Bool). Allocate an IPv4 address for the interface. The default value is `true`.
+  - `ipv4_delegated_prefixes` (*Read-Only*) (List Of Object). Delegated prefixes allocated to this address family.
+    - `ipam_cidr_id` . 
+    - `prefix` . 
   - `ipv6` (Bool). If `true`, allocate an IPv6 address for the interface. The address will be automatically assigned from the specified subnet.
   - `ipv6_address` (String). The private IPv6 address to assign to the instance.
+  - `ipv6_delegated_prefixes` (*Read-Only*) (List Of Object). Delegated prefixes allocated to this address family.
+    - `ipam_cidr_id` . 
+    - `prefix` . 
   - `mac_address` (*Read-Only*) (String). 
   - `nat` (Bool). Provide a public address, for instance, to access the internet over NAT.
   - `nat_ip_address` (String). Provide a public address, for instance, to access the internet over NAT. Address should be already reserved in web UI.
@@ -125,11 +131,19 @@ Local disks are not available for all users by default.
     - `fqdn` (**Required**)(String). DNS record FQDN (must have a dot at the end).
     - `ptr` (Bool). When set to `true`, also create a PTR DNS record.
     - `ttl` (Number). DNS record TTL in seconds.
+  - `ipv4_prefix_delegation` [Block]. Delegated prefix specifications for this address family.
+    - `ipam_cidr_id` (String). ID of an existing IPAM CIDR to delegate. Mutually exclusive with source_ipam_cidr_id and prefix_length.
+    - `prefix_length` (Number). Length of the prefix to allocate from source_ipam_cidr_id. Mutually exclusive with ipam_cidr_id.
+    - `source_ipam_cidr_id` (String). ID of the source IPAM CIDR from which to allocate a prefix. Mutually exclusive with ipam_cidr_id.
   - `ipv6_dns_record` [Block]. List of configurations for creating ipv6 DNS records.
     - `dns_zone_id` (String). DNS zone ID (if not set, private zone used).
     - `fqdn` (**Required**)(String). DNS record FQDN (must have a dot at the end).
     - `ptr` (Bool). When set to `true`, also create a PTR DNS record.
     - `ttl` (Number). DNS record TTL in seconds.
+  - `ipv6_prefix_delegation` [Block]. Delegated prefix specifications for this address family.
+    - `ipam_cidr_id` (String). ID of an existing IPAM CIDR to delegate. Mutually exclusive with source_ipam_cidr_id and prefix_length.
+    - `prefix_length` (Number). Length of the prefix to allocate from source_ipam_cidr_id. Mutually exclusive with ipam_cidr_id.
+    - `source_ipam_cidr_id` (String). ID of the source IPAM CIDR from which to allocate a prefix. Mutually exclusive with ipam_cidr_id.
   - `nat_dns_record` [Block]. List of configurations for creating ipv4 NAT DNS records.
     - `dns_zone_id` (String). DNS zone ID (if not set, private zone used).
     - `fqdn` (**Required**)(String). DNS record FQDN (must have a dot at the end).

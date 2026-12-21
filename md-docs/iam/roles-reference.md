@@ -3640,11 +3640,11 @@
 
 #### datalens.workbooks.limitedViewer {#datalens-workbooks-limitedViewer}
 
-Роль `datalens.workbooks.limitedViewer` назначается на [воркбук](../datalens/workbooks-collections/index.md) и позволяет просматривать вложенные в него [чарты](../datalens/concepts/chart/index.md), [дашборды](../datalens/concepts/dashboard.md) и [отчеты](../datalens/reports/index.md), а также информацию о назначенных [правах доступа](concepts/access-control/index.md) к нему. В интерфейсе DataLens эта роль называется `Ограниченный просмотр`. Рекомендуем выдавать эту роль только через интерфейс DataLens.
+Роль `datalens.workbooks.limitedViewer` назначается на [воркбук](https://datalens.ru/cloud/docs/ru/datalens/workbooks-collections/) и позволяет просматривать вложенные в него [чарты](https://datalens.ru/cloud/docs/ru/datalens/concepts/chart/), [дашборды](https://datalens.ru/cloud/docs/ru/datalens/concepts/dashboard) и [отчеты](https://datalens.ru/cloud/docs/ru/datalens/reports/), а также информацию о назначенных [правах доступа](concepts/access-control/index.md) к нему. В интерфейсе DataLens эта роль называется `Ограниченный просмотр`. Рекомендуем выдавать эту роль только через интерфейс DataLens.
 
 #### datalens.workbooks.viewer {#datalens-workbooks-viewer}
 
-Роль `datalens.workbooks.viewer` назначается на [воркбук](../datalens/workbooks-collections/index.md) и позволяет просматривать все вложенные в него [объекты](../datalens/concepts/index.md), а также информацию о назначенных [правах доступа](concepts/access-control/index.md) к нему. В интерфейсе DataLens эта роль называется `Просмотр`. Рекомендуем выдавать эту роль только через интерфейс DataLens.
+Роль `datalens.workbooks.viewer` назначается на [воркбук](https://datalens.ru/cloud/docs/ru/datalens/workbooks-collections/) и позволяет просматривать все вложенные в него [объекты](https://datalens.ru/cloud/docs/ru/datalens/concepts/), а также информацию о назначенных [правах доступа](concepts/access-control/index.md) к нему. В интерфейсе DataLens эта роль называется `Просмотр`. Рекомендуем выдавать эту роль только через интерфейс DataLens.
 
 
 Включает разрешения, предоставляемые ролью `datalens.workbooks.limitedViewer`.
@@ -3656,8 +3656,8 @@
 Пользователи с этой ролью могут:
 
 
-* редактировать [воркбук](../datalens/workbooks-collections/index.md) и создавать его копии, а также экспортировать и удалять воркбук;
-* просматривать все вложенные в воркбук [объекты](../datalens/concepts/index.md) и редактировать их;
+* редактировать [воркбук](https://datalens.ru/cloud/docs/ru/datalens/workbooks-collections/) и создавать его копии, а также экспортировать и удалять воркбук;
+* просматривать все вложенные в воркбук [объекты](https://datalens.ru/cloud/docs/ru/datalens/concepts/) и редактировать их;
 * просматривать информацию о назначенных [правах доступа](concepts/access-control/index.md) к воркбуку.
 
 
@@ -3670,11 +3670,11 @@
 Пользователи с этой ролью могут:
 
 
-* просматривать информацию о назначенных [правах доступа](concepts/access-control/index.md) к [воркбуку](../datalens/workbooks-collections/index.md) и изменять такие права доступа;
+* просматривать информацию о назначенных [правах доступа](concepts/access-control/index.md) к [воркбуку](https://datalens.ru/cloud/docs/ru/datalens/workbooks-collections/) и изменять такие права доступа;
 * редактировать, перемещать, экспортировать воркбук, создавать копии воркбука и удалять его;
-* просматривать все вложенные в воркбук [объекты](../datalens/concepts/index.md) и редактировать их;
-* [встраивать](../datalens/security/private-embedded-objects.md) вложенные в воркбук непубличные объекты на сайты и в приложения;
-* [публиковать](../datalens/concepts/datalens-public.md#how-to-publish) вложенные в воркбук объекты.
+* просматривать все вложенные в воркбук [объекты](https://datalens.ru/cloud/docs/ru/datalens/concepts/) и редактировать их;
+* [встраивать](https://datalens.ru/cloud/docs/ru/datalens/security/private-embedded-objects) вложенные в воркбук непубличные объекты на сайты и в приложения;
+* [публиковать](https://datalens.ru/cloud/docs/ru/datalens/concepts/datalens-public#how-to-publish) вложенные в воркбук объекты.
 
 
 Включает разрешения, предоставляемые ролью `datalens.workbooks.editor`.
@@ -3690,9 +3690,9 @@
 Пользователи с этой ролью могут:
 
 
-* просматривать информацию о текущей коллекции и вложенных в нее [воркбуках и коллекциях](../datalens/workbooks-collections/index.md);
+* просматривать информацию о текущей коллекции и вложенных в нее [воркбуках и коллекциях](https://datalens.ru/cloud/docs/ru/datalens/workbooks-collections/);
 * просматривать информацию о назначенных [правах доступа](concepts/access-control/index.md) к текущей коллекции, а также к вложенным в нее коллекциям и воркбукам;
-* просматривать [чарты](../datalens/concepts/chart/index.md), [дашборды](../datalens/concepts/dashboard.md) и [отчеты](../datalens/reports/index.md), вложенные в воркбуки, которые относятся к текущей и вложенным коллекциям.
+* просматривать [чарты](https://datalens.ru/cloud/docs/ru/datalens/concepts/chart/), [дашборды](https://datalens.ru/cloud/docs/ru/datalens/concepts/dashboard) и [отчеты](https://datalens.ru/cloud/docs/ru/datalens/reports/), вложенные в воркбуки, которые относятся к текущей и вложенным коллекциям.
 
 
 Включает разрешения, предоставляемые ролью `datalens.workbooks.limitedViewer`.
@@ -3703,9 +3703,9 @@
 
 Пользователи с этой ролью могут:
 
-* просматривать информацию о текущей коллекции и вложенных в нее [воркбуках и коллекциях](../datalens/workbooks-collections/index.md);
+* просматривать информацию о текущей коллекции и вложенных в нее [воркбуках и коллекциях](https://datalens.ru/cloud/docs/ru/datalens/workbooks-collections/);
 * просматривать информацию о назначенных [правах доступа](concepts/access-control/index.md) к текущей коллекции, а также к вложенным в нее коллекциям и воркбукам;
-* просматривать все [объекты](../datalens/concepts/index.md), вложенные в воркбуки, которые относятся к текущей и вложенным коллекциям.
+* просматривать все [объекты](https://datalens.ru/cloud/docs/ru/datalens/concepts/), вложенные в воркбуки, которые относятся к текущей и вложенным коллекциям.
 
 
 Включает разрешения, предоставляемые ролями `datalens.collections.limitedViewer` и `datalens.workbooks.viewer`.
@@ -3735,11 +3735,11 @@
 Пользователи с этой ролью могут:
 
 
-* просматривать информацию о текущей коллекции и вложенных в нее [коллекциях и воркбуках](../datalens/workbooks-collections/index.md);
+* просматривать информацию о текущей коллекции и вложенных в нее [коллекциях и воркбуках](https://datalens.ru/cloud/docs/ru/datalens/workbooks-collections/);
 * редактировать и удалять текущую коллекцию, а также все вложенные в нее коллекции и воркбуки;
 * создавать копии воркбуков, вложенных в текущую коллекцию, а также экспортировать такие воркбуки;
 * создавать новые коллекции и воркбуки внутри текущей и всех вложенных коллекций;
-* просматривать и редактировать все [объекты](../datalens/concepts/index.md), вложенные в воркбуки, которые относятся к текущей и вложенным коллекциям;
+* просматривать и редактировать все [объекты](https://datalens.ru/cloud/docs/ru/datalens/concepts/), вложенные в воркбуки, которые относятся к текущей и вложенным коллекциям;
 * просматривать информацию о назначенных [правах доступа](concepts/access-control/index.md) к текущей коллекции, а также к вложенным в нее коллекциям и воркбукам.
 
 
@@ -3752,40 +3752,40 @@
 Пользователи с этой ролью могут:
 
 
-* просматривать информацию о назначенных [правах доступа](concepts/access-control/index.md) к текущей коллекции, к вложенным в нее [коллекциям и воркбукам](../datalens/workbooks-collections/index.md), а также изменять такие права доступа;
+* просматривать информацию о назначенных [правах доступа](concepts/access-control/index.md) к текущей коллекции, к вложенным в нее [коллекциям и воркбукам](https://datalens.ru/cloud/docs/ru/datalens/workbooks-collections/), а также изменять такие права доступа;
 * просматривать информацию о текущей коллекции и вложенных в нее коллекциях и воркбуках;
 * редактировать текущую коллекцию и все вложенные в нее коллекции и воркбуки;
 * создавать копии воркбуков, вложенных в текущую коллекцию, а также экспортировать такие воркбуки;
 * перемещать и удалять текущую коллекцию и все вложенные в нее коллекции и воркбуки;
 * создавать новые коллекции и воркбуки внутри текущей коллекции;
-* просматривать и редактировать все [объекты](../datalens/concepts/index.md), вложенные в воркбуки, которые относятся к текущей и вложенным коллекциям;
-* [встраивать](../datalens/security/private-embedded-objects.md) на сайты и в приложения непубличные объекты, вложенные в воркбуки, которые относятся к текущей и вложенным коллекциям;
-* [публиковать](../datalens/concepts/datalens-public.md#how-to-publish) объекты, вложенные в воркбуки, которые относятся к текущей и вложенным коллекциям.
+* просматривать и редактировать все [объекты](https://datalens.ru/cloud/docs/ru/datalens/concepts/), вложенные в воркбуки, которые относятся к текущей и вложенным коллекциям;
+* [встраивать](https://datalens.ru/cloud/docs/ru/datalens/security/private-embedded-objects) на сайты и в приложения непубличные объекты, вложенные в воркбуки, которые относятся к текущей и вложенным коллекциям;
+* [публиковать](https://datalens.ru/cloud/docs/ru/datalens/concepts/datalens-public#how-to-publish) объекты, вложенные в воркбуки, которые относятся к текущей и вложенным коллекциям.
 
 
 Включает разрешения, предоставляемые ролями `datalens.collections.editor` и `datalens.workbooks.admin`.
 
 #### datalens.visitor {#datalens-visitor}
 
-Роль `datalens.visitor` предоставляет доступ к сервису DataLens. Просмотр или редактирование [воркбуков и коллекций](../datalens/workbooks-collections/index.md) возможны при наличии соответствующих [ролей](../datalens/security/roles.md#workbooks-collections-roles) для доступа к этим воркбукам и коллекциям.
+Роль `datalens.visitor` предоставляет доступ к сервису DataLens. Просмотр или редактирование [воркбуков и коллекций](https://datalens.ru/cloud/docs/ru/datalens/workbooks-collections/) возможны при наличии соответствующих [ролей](https://datalens.ru/cloud/docs/ru/datalens/security/roles#workbooks-collections-roles) для доступа к этим воркбукам и коллекциям.
 
 #### datalens.creator {#datalens-creator}
 
-Роль `datalens.creator` предоставляет доступ к сервису DataLens с правами на создание [воркбуков и коллекций](../datalens/workbooks-collections/index.md) в корне DataLens. Просмотр или редактирование воркбуков и коллекций, созданных другими пользователями, возможны только при наличии [прав доступа](../datalens/security/roles.md#workbooks-collections-roles) к этим воркбукам и коллекциям.
+Роль `datalens.creator` предоставляет доступ к сервису DataLens с правами на создание [воркбуков и коллекций](https://datalens.ru/cloud/docs/ru/datalens/workbooks-collections/) в корне DataLens. Просмотр или редактирование воркбуков и коллекций, созданных другими пользователями, возможны только при наличии [прав доступа](https://datalens.ru/cloud/docs/ru/datalens/security/roles#workbooks-collections-roles) к этим воркбукам и коллекциям.
 
 Включает разрешения, предоставляемые ролью `datalens.visitor`.
 
 #### datalens.admin {#datalens-admin}
 
-Роль `datalens.admin` предоставляет полный доступ к сервису DataLens и всем [воркбукам и коллекциям](../datalens/workbooks-collections/index.md) в нем.
+Роль `datalens.admin` предоставляет полный доступ к сервису DataLens и всем [воркбукам и коллекциям](https://datalens.ru/cloud/docs/ru/datalens/workbooks-collections/) в нем.
 
 Включает разрешения, предоставляемые ролями `datalens.creator` и `datalens.metaReader`.
 
 #### datalens.instances.user {#datalens-instances-user}
 
-Роль `datalens.instances.user` предоставляет доступ к сервису DataLens в качестве пользователя с правами на создание, чтение и изменение [объектов](../datalens/concepts/index.md) согласно правам доступа к ним, а также позволяет просматривать информацию о [каталогах](../resource-manager/concepts/resources-hierarchy.md#folder).
+Роль `datalens.instances.user` предоставляет доступ к сервису DataLens в качестве пользователя с правами на создание, чтение и изменение [объектов](https://datalens.ru/cloud/docs/ru/datalens/concepts/) согласно правам доступа к ним, а также позволяет просматривать информацию о [каталогах](../resource-manager/concepts/resources-hierarchy.md#folder).
 
-После назначения сервисной роли вы можете [назначить](../datalens/operations/permission/grant.md) пользователю права доступа к объектам и папкам в сервисе DataLens.
+После назначения сервисной роли вы можете [назначить](https://datalens.ru/cloud/docs/ru/datalens/operations/permission/grant) пользователю права доступа к объектам и папкам в сервисе DataLens.
 
 
 {% note tip %}
@@ -3796,7 +3796,7 @@
 
 #### datalens.instances.admin {#datalens-instances-admin}
 
-Роль `datalens.instances.admin` предоставляет доступ к сервису DataLens в качестве администратора экземпляра DataLens. Администратор получает полные права на все [объекты](../datalens/concepts/index.md) и папки в сервисе DataLens, доступ к настройкам DataLens, а также может просматривать информацию о [каталогах](../resource-manager/concepts/resources-hierarchy.md#folder).
+Роль `datalens.instances.admin` предоставляет доступ к сервису DataLens в качестве администратора экземпляра DataLens. Администратор получает полные права на все [объекты](https://datalens.ru/cloud/docs/ru/datalens/concepts/) и папки в сервисе DataLens, доступ к настройкам DataLens, а также может просматривать информацию о [каталогах](../resource-manager/concepts/resources-hierarchy.md#folder).
 
 
 Включает разрешения, предоставляемые ролью `datalens.instances.user`.
@@ -3809,7 +3809,7 @@
 
 #### datalens.metaReader {#datalens-metaReader}
 
-Роль `datalens.metaReader` позволяет выполнять запросы в [DataLens Public API](../datalens/operations/api-start.md) из раздела [Audit](https://api.datalens.tech/#/Audit), а также запросы для получения сущностей DataLens.
+Роль `datalens.metaReader` позволяет выполнять запросы в [DataLens Public API](https://datalens.ru/cloud/docs/ru/datalens/operations/api-start) из раздела [Audit](https://api.datalens.tech/#/Audit), а также запросы для получения сущностей DataLens.
 
 Доступно получение следующих сущностей:
 

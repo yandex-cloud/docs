@@ -68,7 +68,9 @@ alternate:
 * [{#T}](single-sign-on/saml-zabbix.md)
 * [{#T}](single-sign-on/saml-passwork.md)
 * [{#T}](single-sign-on/saml-yandex-360.md)
-* [{#T}](single-sign-on/saml-ya-browser-corporate.md)
+* Яндекс Браузер для организаций
+    * [SAML](single-sign-on/saml-ya-browser-corporate.md)
+    * [OpenID Connect](single-sign-on/oidc-ya-browser-corporate.md)
 * [{#T}](single-sign-on/oidc-nginx-oauth2-proxy.md)
 
 ## Сетевая безопасность {#network-security}

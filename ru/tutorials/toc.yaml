@@ -329,7 +329,11 @@ items:
           - name: '{{ yandex-360 }}'
             href: security/single-sign-on/saml-yandex-360.md
           - name: Яндекс Браузер для организаций
-            href: security/single-sign-on/saml-ya-browser-corporate.md
+            items:
+              - name: SAML
+                href: security/single-sign-on/saml-ya-browser-corporate.md
+              - name: OpenID Connect
+                href: security/single-sign-on/oidc-ya-browser-corporate.md
           - name: Использование OAuth2 Proxy для приложений, не поддерживающих SSO
             href: security/single-sign-on/oidc-nginx-oauth2-proxy.md
       - name: Загрузка аудитных логов в {{ mos-name }}
@@ -546,8 +550,8 @@ items:
           - name: Обновление группы ВМ под нагрузкой
             href: infrastructure-management/updating-under-load.md
           - name: >-
-              Создание триггера для бюджетов, который вызывает функцию для
-              остановки ВМ
+              Создание триггера для уведомлений о потреблении, который вызывает
+              функцию для остановки ВМ
             href: infrastructure-management/serverless-trigger-budget-vm.md
           - name: Развертывание отказоустойчивой архитектуры с прерываемыми ВМ
             href: infrastructure/nodejs-cron-restart-vm.md
@@ -1838,8 +1842,8 @@ items:
           - name: Запуск {{ GLR }} в {{ serverless-containers-name }}
             href: serverless/serverless-gitlab-runner.md
           - name: >-
-              Создание триггера для бюджетов, который вызывает функцию {{
-              sf-name }} для остановки ВМ
+              Создание триггера для уведомлений о потреблении, который вызывает
+              функцию {{ sf-name }} для остановки ВМ
             href: serverless/serverless-trigger-budget-vm.md
           - name: >-
               Автоматическое копирование объектов из одного бакета {{

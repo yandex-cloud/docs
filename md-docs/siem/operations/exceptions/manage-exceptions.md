@@ -24,8 +24,8 @@
 
 - Интерфейс Cloud Center {#cloud-center}
 
-  1. Войдте в [Cloud Center](https://center.yandex.cloud) и перейдите на вкладку [Security](https://center.yandex.cloud/security/).
-  1. На панели слева выберите **Yandex SIEM**.
+  1. Войдите в [Cloud Center](https://center.yandex.cloud) и перейдите на вкладку [Security](https://center.yandex.cloud/security/).
+  1. На панели слева выберите ![image](../../../_assets/siem-icon.svg) **SIEM**.
   1. Перейдите в раздел **Правила корреляции**.
   1. В строке нужного правила нажмите значок ![image](../../../_assets/console-icons/ellipsis.svg) и выберите **Создать исключение**.
   1. В блоке **Условия** добавьте одну или несколько пар «ключ = значение», определяющих события, которые не должны вызывать срабатывание правила.
@@ -44,8 +44,8 @@
 
 - Интерфейс Cloud Center {#cloud-center}
 
-  1. Войдте в [Cloud Center](https://center.yandex.cloud) и перейдите на вкладку [Security](https://center.yandex.cloud/security/).
-  1. На панели слева выберите **Yandex SIEM**.
+  1. Войдите в [Cloud Center](https://center.yandex.cloud) и перейдите на вкладку [Security](https://center.yandex.cloud/security/).
+  1. На панели слева выберите ![image](../../../_assets/siem-icon.svg) **SIEM**.
   1. Перейдите в раздел **Исключения**.
   1. Нажмите **Новое исключение**.
   1. В открывшемся списке выберите правило корреляции, для которого создается исключение.
@@ -63,8 +63,8 @@
 
 - Интерфейс Cloud Center {#cloud-center}
 
-  1. Войдте в [Cloud Center](https://center.yandex.cloud) и перейдите на вкладку [Security](https://center.yandex.cloud/security/).
-  1. На панели слева выберите **Yandex SIEM**.
+  1. Войдите в [Cloud Center](https://center.yandex.cloud) и перейдите на вкладку [Security](https://center.yandex.cloud/security/).
+  1. На панели слева выберите ![image](../../../_assets/siem-icon.svg) **SIEM**.
   1. Перейдите в раздел **Исключения**.
   1. В строке нужного исключения нажмите значок ![image](../../../_assets/console-icons/ellipsis.svg) и выберите **Редактировать**.
   1. Измените нужные поля.
@@ -80,8 +80,8 @@
 
 - Интерфейс Cloud Center {#cloud-center}
 
-  1. Войдте в [Cloud Center](https://center.yandex.cloud) и перейдите на вкладку [Security](https://center.yandex.cloud/security/).
-  1. На панели слева выберите **Yandex SIEM**.
+  1. Войдите в [Cloud Center](https://center.yandex.cloud) и перейдите на вкладку [Security](https://center.yandex.cloud/security/).
+  1. На панели слева выберите ![image](../../../_assets/siem-icon.svg) **SIEM**.
   1. Перейдите в раздел **Исключения**.
   1. В строке нужного исключения нажмите значок ![image](../../../_assets/console-icons/ellipsis.svg) и выберите **Выключить**.
 
@@ -97,8 +97,8 @@
 
 - Интерфейс Cloud Center {#cloud-center}
 
-  1. Войдте в [Cloud Center](https://center.yandex.cloud) и перейдите на вкладку [Security](https://center.yandex.cloud/security/).
-  1. На панели слева выберите **Yandex SIEM**.
+  1. Войдите в [Cloud Center](https://center.yandex.cloud) и перейдите на вкладку [Security](https://center.yandex.cloud/security/).
+  1. На панели слева выберите ![image](../../../_assets/siem-icon.svg) **SIEM**.
   1. Перейдите в раздел **Исключения**.
   1. В строке нужного исключения нажмите значок ![image](../../../_assets/console-icons/ellipsis.svg) и выберите **Сбросить изменения**.
 
@@ -114,8 +114,8 @@
 
 - Интерфейс Cloud Center {#cloud-center}
 
-  1. Войдте в [Cloud Center](https://center.yandex.cloud) и перейдите на вкладку [Security](https://center.yandex.cloud/security/).
-  1. На панели слева выберите **Yandex SIEM**.
+  1. Войдите в [Cloud Center](https://center.yandex.cloud) и перейдите на вкладку [Security](https://center.yandex.cloud/security/).
+  1. На панели слева выберите ![image](../../../_assets/siem-icon.svg) **SIEM**.
   1. Перейдите в раздел **Исключения**.
   1. В строке нужного исключения нажмите значок ![image](../../../_assets/console-icons/ellipsis.svg) и выберите **Удалить**.
   1. Подтвердите удаление.

@@ -6,7 +6,7 @@
 
 Вы можете подключать к виртуальным машинам диски с образами на базе OC Linux, доступные в <a href="https://yandex.cloud/ru/marketplace">Marketplace</a>. Каждый диск автоматически реплицируется внутри своей зоны доступности, что обеспечивает надежное хранение данных. Также, для удобного переноса данных с одного диска на другой, Compute Cloud поддерживает <a href="concepts/snapshot.md">снимки дисков</a>.
 
-Инфраструктура Yandex Cloud <a href="https://yandex.cloud/ru/security/standards/152-fz#security-compliance-152fz-form">защищена</a> в соответствии с Федеральным законом Российской Федерации «О персональных данных» № 152-ФЗ.
+Инфраструктура Yandex Cloud <a href="https://yandex.cloud/ru//security/standards/152-fz#security-compliance-152fz-form">защищена</a> в соответствии с Федеральным законом Российской Федерации «О персональных данных» № 152-ФЗ.
 
 Для сервиса действует <a href="https://yandex.ru/legal/cloud_sla">соглашение об уровне обслуживания</a>.  Уровень обслуживания сервиса определен в документе <a href="https://yandex.ru/legal/cloud_sla_compute">Уровень обслуживания Yandex Compute Cloud</a>.
 
@@ -504,7 +504,7 @@
 
  - [Terraform](tutorials/nat-instance/terraform.md)
 
- - [Создание триггера для бюджетов, который вызывает функцию для остановки ВМ](tutorials/serverless-trigger-budget-vm.md)
+ - [Создание триггера для уведомлений о потреблении, который вызывает функцию для остановки ВМ](tutorials/serverless-trigger-budget-vm.md)
 
  - [Создание триггеров, которые вызывают функции для остановки ВМ и отправки уведомлений в Telegram](tutorials/serverless-trigger-budget-queue-vm-tg.md)
 

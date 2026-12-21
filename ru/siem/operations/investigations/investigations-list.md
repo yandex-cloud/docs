@@ -25,8 +25,8 @@ alternate:
 
 - Интерфейс {{ cloud-center }} {#cloud-center}
 
-  1. Войдте в [{{ cloud-center }}]({{ cloud-center-link }}) и перейдите на вкладку [{{ security-name }}]({{ link-sd-main }}).
-  1. На панели слева выберите **{{ yandex-siem-full-name }}**.
+  1. Войдите в [{{ cloud-center }}]({{ cloud-center-link }}) и перейдите на вкладку [{{ security-name }}]({{ link-sd-main }}).
+  1. На панели слева выберите ![image](../../../_assets/siem-icon.svg) **{{ ui-key.yacloud_org.security-center.label_siem }}**.
   1. Перейдите на вкладку **{{ ui-key.yacloud_org.security.ycdr.YcdrPageLayout.investigations_wYxSe }}**.
 
   В списке отображаются все расследования, доступные вам в соответствии с правами доступа.

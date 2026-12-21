@@ -50,7 +50,7 @@
 
 Окружение можно использовать для создания [кластеров Trino и Apache Spark™](manage-clusters.md), [REST-каталогов](../rest-catalog/create-rest-catalog.md) и [кластеров Apache Airflow™](../airflow/manage-airflow.md#create-cluster).
 
-Чтобы эти объекты могли взаимодействовать друг с другом, создавайте их в одном облаке и в одном окружении.
+Если вы планируете подключить REST-каталог к кластеру Trino или Apache Spark™, создайте их в одном окружении. Кластер Apache Airflow™ можно создать в другом окружении. Пайплайн [запускает задания Apache Spark™](spark-jobs.md#run-airflow) через API DataLens Platform.
 
 ## Просмотр списка окружений {#list-environments}
 

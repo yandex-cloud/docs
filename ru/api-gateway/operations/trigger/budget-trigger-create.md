@@ -4,15 +4,15 @@ alternate:
     type: text/markdown
     title: Markdown version
 ---
-# Создать триггер для бюджетов, который отправляет сообщения в WebSocket-соединения
+# Создать триггер для уведомлений о потреблении, который отправляет сообщения в WebSocket-соединения
 
-Создайте [триггер для бюджетов](../../concepts/trigger/budget-trigger.md), который будет отправлять сообщения в [WebSocket-соединения](../../concepts/extensions/websocket.md) при превышении пороговых значений.
+Создайте [триггер для уведомлений о потреблении](../../concepts/trigger/budget-trigger.md), который будет отправлять сообщения в [WebSocket-соединения](../../concepts/extensions/websocket.md) при превышении пороговых значений.
 
 ## Перед началом работы {#before-you-begin}
 
 {% include [trigger-before-you-begin](../../../_includes/api-gateway/trigger-before-you-begin.md) %}
 
-* Бюджет, при превышении порога которого триггер будет запускаться. Если у вас нет бюджета, [создайте его](../../../billing/operations/budgets.md).
+* [Уведомление о потреблении](../../../billing/concepts/budget.md), при превышении порога которого триггер будет запускаться. Если у вас нет уведомления о потреблении, [создайте его](../../../billing/operations/budgets.md).
 
 ## Создать триггер {#trigger-create}
 
@@ -38,7 +38,7 @@ alternate:
 
        * В поле **{{ ui-key.yacloud.serverless-functions.triggers.form.field_type }}** выберите `{{ ui-key.yacloud.serverless-functions.triggers.form.label_billing-budget }}`.
 
-    1. В блоке **{{ ui-key.yacloud.serverless-functions.triggers.form.section_billing-budget }}** выберите платежный аккаунт и бюджет. Можно выбрать **{{ ui-key.yacloud.serverless-functions.triggers.form.label_any-budget }}**.
+    1. В блоке **{{ ui-key.yacloud.serverless-functions.triggers.form.section_billing-budget }}** выберите платежный аккаунт и уведомление о потреблении. Можно выбрать **{{ ui-key.yacloud.serverless-functions.triggers.form.label_any-budget }}**.
 
     1. В блоке **Приёмники**:
 
@@ -64,7 +64,7 @@ alternate:
     yc serverless trigger create billing-budget \
       --name <имя_триггера> \
       --billing-account-id <идентификатор_платежного_аккаунта> \
-      --budget-id <идентификатор_бюджета> \
+      --budget-id <идентификатор_уведомления_о_потреблении> \
       --gateway-id <идентификатор_API-шлюза> \
       --gateway-websocket-broadcast-path <путь> \
       --gateway-websocket-broadcast-service-account-id <идентификатор_сервисного_аккаунта>
@@ -74,7 +74,7 @@ alternate:
 
     * `--name` — имя триггера.
     * `--billing-account-id` — идентификатор платежного аккаунта.
-    * `--budget-id` — идентификатор бюджета.
+    * `--budget-id` — идентификатор уведомления о потреблении.
 
     {% include [trigger-cli-param](../../../_includes/api-gateway/trigger-cli-param.md) %}
 
@@ -98,7 +98,7 @@ alternate:
 
 - API {#api}
 
-  Чтобы создать триггер для бюджетов, воспользуйтесь методом REST API [create](../../triggers/api-ref/Trigger/create.md) для ресурса [Trigger](../../triggers/api-ref/Trigger/index.md) или вызовом gRPC API [TriggerService/Create](../../triggers/api-ref/grpc/Trigger/create.md).
+  Чтобы создать триггер для уведомлений о потреблении, воспользуйтесь методом REST API [create](../../triggers/api-ref/Trigger/create.md) для ресурса [Trigger](../../triggers/api-ref/Trigger/index.md) или вызовом gRPC API [TriggerService/Create](../../triggers/api-ref/grpc/Trigger/create.md).
 
 {% endlist %}
 
@@ -108,5 +108,5 @@ alternate:
 
 #### Полезные ссылки {#see-also}
 
-* [Триггер для бюджетов, который вызывает функцию {{ sf-name }}](../../../functions/operations/trigger/budget-trigger-create.md)
+* [Триггер для уведомлений о потреблении, который вызывает функцию {{ sf-name }}](../../../functions/operations/trigger/budget-trigger-create.md)
 * [{#T}](../../../serverless-containers/operations/budget-trigger-create.md)

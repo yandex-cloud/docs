@@ -21,13 +21,13 @@ An [environment](../../concepts/clusters/index.md#environments) defines the clou
 
 ### Cloud and network requirements {#before-you-begin}
 
-For your environment to run, you need a {{ yandex-cloud }} cloud [linked to a billing account](../../../../billing/operations/pin-cloud.md).
+For your environment to run, you need a {{ yandex-cloud }} cloud [linked to a billing account]({{ link-docs }}/billing/operations/pin-cloud).
 
 Before creating an environment, create the following in your cloud:
 
-* [Cloud network](../../../../vpc/operations/network-create.md) with at least one [subnet](../../../../vpc/operations/subnet-create.md).
-* [NAT gateway](../../../../vpc/operations/create-nat-gateway.md) in the folder with the network.
-* [Route table](../../../../vpc/operations/static-route-create.md) in the same network the the `0.0.0.0/0` route through the NAT gateway.
+* [Cloud network]({{ link-docs }}/vpc/operations/network-create) with at least one [subnet]({{ link-docs }}/vpc/operations/subnet-create).
+* [NAT gateway]({{ link-docs }}/vpc/operations/create-nat-gateway) in the folder with the network.
+* [Route table]({{ link-docs }}/vpc/operations/static-route-create) in the same network the the `0.0.0.0/0` route through the NAT gateway.
 
 {% note warning %}
 
@@ -88,5 +88,5 @@ To check parameters of the cloud used by your environment:
 
 1. Under ![image](../../../../_assets/datalens/compute.svg) **Clusters** on the **Environments** tab, open the environment you need.
 1. Under **Main settings**, find which cloud is specified in the **Cloud** field.
-1. [Make sure the cloud is linked to the billing account](../../../../billing/operations/pin-cloud.md#check-binding).
+1. [Make sure the cloud is linked to the billing account]({{ link-docs }}/billing/operations/pin-cloud#check-binding).
 1. To view quotas, go to the [quotas page in the management console]({{ link-console-quotas }}) and select this cloud.

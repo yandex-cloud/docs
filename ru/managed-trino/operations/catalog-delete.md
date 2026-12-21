@@ -29,7 +29,7 @@ alternate:
     Чтобы удалить каталог {{ TR }}, выполните команду:
 
     ```bash
-    {{ yc-mdb-tr }} catalog delete <имя_или_идентификатор_каталога_{{ TR }}> \
+    {{ yc-mdb-tr }} catalog delete <имя_или_идентификатор_каталога_trino> \
       --cluster-id <идентификатор_кластера>
     ```
 
@@ -49,7 +49,7 @@ alternate:
         curl \
             --request DELETE \
             --header "Authorization: Bearer $IAM_TOKEN" \
-            --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<идентификатор_кластера>/catalogs/<идентификатор_каталога_{{ TR }}>'
+            --url 'https://{{ api-host-trino }}/managed-trino/v1/clusters/<идентификатор_кластера>/catalogs/<идентификатор_каталога_trino>'
         ```
 
         Идентификатор кластера можно запросить со [списком кластеров в каталоге](cluster-list.md#list-clusters), идентификатор каталога — со [списком каталогов {{ TR }} в кластере](catalog-list.md).
@@ -75,7 +75,7 @@ alternate:
             -rpc-header "Authorization: Bearer $IAM_TOKEN" \
             -d '{
                     "cluster_id": "<идентификатор_кластера>",
-                    "catalog_id": "<идентификатор_каталога_{{ TR }}>"
+                    "catalog_id": "<идентификатор_каталога_trino>"
                 }' \
             {{ api-host-trino }}:{{ port-https }} \
             yandex.cloud.trino.v1.CatalogService.Delete

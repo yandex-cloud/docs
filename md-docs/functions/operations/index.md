@@ -70,7 +70,7 @@
 * [Создать триггер для Message Queue](trigger/ymq-trigger-create.md)
 * [Создать триггер для Object Storage](trigger/os-trigger-create.md)
 * [Создать триггер для Container Registry](trigger/cr-trigger-create.md)
-* [Создать триггер для бюджетов](trigger/budget-trigger-create.md)
+* [Создать триггер для уведомлений о потреблении](trigger/budget-trigger-create.md)
 * [Создать триггер для Data Streams](trigger/data-streams-trigger-create.md)
 * [Создать триггер для почты](trigger/mail-trigger-create.md)
 * [Создать триггер для Телемоста](trigger/yandex-messenger-trigger-create.md)

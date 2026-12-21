@@ -4,9 +4,12 @@
 
 ## Роли для создания каталога Trino {#roles}
 
-Для создания [каталога Trino](../concepts/index.md#catalog) с типом подключения [Connection Manager](../../metadata-hub/concepts/connection-manager.md) вашему аккаунту в Yandex Cloud нужна дополнительная роль [connection-manager.user](../../metadata-hub/security/connection-manager-roles.md#connection-manager-user), чтобы использовать подключения из Connection Manager.
+Чтобы создать каталог Trino в существующем кластере, вам нужна роль [managed-trino.editor](../security.md#managed-trino-editor) на этот кластер или на каталог Yandex Cloud, в котором он находится.
 
-[Сервисному аккаунту](../../iam/concepts/users/service-accounts.md) кластера должны быть назначены роли [connection-manager.user](../../metadata-hub/security/connection-manager-roles.md#connection-manager-user) и [lockbox.payloadViewer](../../lockbox/security/index.md#lockbox-payloadViewer). Это даст кластеру нужные права для работы с подключениями из Connection Manager. Подробнее в разделе [Имперсонация](../concepts/impersonation.md).
+Если вы создаете [каталог Trino](../concepts/index.md#catalog) с подключением из [Connection Manager](../../metadata-hub/concepts/connection-manager.md), проверьте дополнительные роли.
+
+* Вашему аккаунту нужна роль [connection-manager.user](../../metadata-hub/security/connection-manager-roles.md#connection-manager-user) на подключение.
+* [Сервисному аккаунту](../../iam/concepts/users/service-accounts.md) кластера нужны роли [connection-manager.user](../../metadata-hub/security/connection-manager-roles.md#connection-manager-user) на подключение и [lockbox.payloadViewer](../../lockbox/security/index.md#lockbox-payloadViewer) на секрет этого подключения. Подробнее в разделе [Имперсонация](../concepts/impersonation.md).
 
 О назначении ролей читайте в [документации Yandex Identity and Access Management](../../iam/operations/roles/grant.md).
 
@@ -49,7 +52,7 @@
     1. Чтобы создать каталог Trino, выполните команду:
 
         ```bash
-        yc managed-trino catalog create <тип_коннектора> <имя_каталога_Trino>
+        yc managed-trino catalog create <тип_коннектора> <имя_каталога_trino>
         ```
 
         В команде также нужно передать настройки каталога Trino, которые зависят от типа коннектора. [Подробнее о настройках для разных типов коннекторов](#catalog-settings).
@@ -63,11 +66,11 @@
     1. Добавьте ресурс `yandex_trino_catalog`:
 
         ```hcl
-        resource "yandex_trino_catalog" "<имя_каталога_Trino>" {
-          name        = "<имя_каталога_Trino>"
+        resource "yandex_trino_catalog" "<имя_каталога_trino>" {
+          name        = "<имя_каталога_trino>"
           cluster_id  = yandex_trino_cluster.<имя_кластера>.id
           <тип_коннектора> = {
-            <настройки_каталога_Trino>
+            <настройки_каталога_trino>
           }
         }
         ```
@@ -124,10 +127,10 @@
             --url 'https://trino.api.cloud.yandex.net/managed-trino/v1/clusters/<идентификатор_кластера>/catalogs' \
             --data '{
                       "catalog": {
-                        "name": "<имя_каталога_Trino>",
+                        "name": "<имя_каталога_trino>",
                         "connector": {
                           "<тип_коннектора>": {
-                            <настройки_каталога_Trino>
+                            <настройки_каталога_trino>
                           }
                         }
                       }
@@ -168,10 +171,10 @@
             -d '{
                   "cluster_id": "<идентификатор_кластера>",
                   "catalog": {
-                    "name": "<имя_каталога_Trino>",
+                    "name": "<имя_каталога_trino>",
                     "connector": {
                       "<тип_коннектора>": {
-                            <настройки_каталога_Trino>
+                            <настройки_каталога_trino>
                       }
                     }
                   }
@@ -190,7 +193,20 @@
 
 ## Настройки каталога Trino {#catalog-settings}
 
-Настройки каталога Trino отличаются в зависимости от выбранного коннектора.
+Выберите коннектор для вашего источника данных:
+
+* [ClickHouse®](#ch)
+* [Delta Lake](#delta-lake)
+* [Greenplum®/Cloudberry](#gp-clouberry)
+* [Hive](#hive)
+* [Hudi](#hudi)
+* [Iceberg](#iceberg)
+* [Oracle](#oracle)
+* [PostgreSQL](#pg)
+* [MySQL®](#mysql)
+* [MS SQL Server](#ms-sql)
+* [TPC-DS](#tpc-ds)
+* [TPC-H](#tpc-h)
 
 {% note info %}
 
@@ -215,6 +231,7 @@ Connection Manager позволяет создавать подключения 
     * **Идентификатор подключения** — идентификатор подключения в Connection Manager для подключения к кластеру ClickHouse®.
 
         Чтобы узнать идентификатор подключения:
+
         1. В [консоли управления](https://console.yandex.cloud) выберите каталог.
         1. [Перейдите](https://console.yandex.cloud/link/managed-clickhouse) в сервис **Managed Service for&nbsp;ClickHouse**.
         1. Нажмите на имя нужного кластера и перейдите на вкладку **Подключения**.
@@ -295,10 +312,10 @@ Connection Manager позволяет создавать подключения 
     Пример команды:
 
     ```bash
-    yc managed-trino catalog create clickhouse <имя_каталога_Trino> \
+    yc managed-trino catalog create clickhouse <имя_каталога_trino> \
       --cluster-id <идентификатор_кластера> \
       --connection-manager-connection-id <идентификатор_подключения> \
-      --connection-manager-database <имя_БД> \
+      --connection-manager-database <имя_бд> \
       --connection-manager-connection-properties <список_параметров_клиента_ClickHouse®> \
       --additional-properties <список_дополнительных_настроек>
     ```
@@ -309,6 +326,7 @@ Connection Manager позволяет создавать подключения 
     * `--connection-manager-connection-id` — идентификатор подключения в Connection Manager для подключения к кластеру ClickHouse®.
 
       Чтобы узнать идентификатор подключения:
+
         1. В [консоли управления](https://console.yandex.cloud) выберите каталог.
         1. [Перейдите](https://console.yandex.cloud/link/managed-clickhouse) в сервис **Managed Service for&nbsp;ClickHouse**.
         1. Нажмите на имя нужного кластера и перейдите на вкладку **Подключения**.
@@ -389,12 +407,12 @@ Connection Manager позволяет создавать подключения 
     Пример конфигурации:
 
     ```hcl
-    resource "yandex_trino_catalog" "<имя_каталога_Trino>" {
+    resource "yandex_trino_catalog" "<имя_каталога_trino>" {
       ...
       clickhouse = {
         connection_manager = {
           connection_id = "<идентификатор_подключения>"
-          database      = "<имя_БД>"
+          database      = "<имя_бд>"
           connection_properties = {
             <список_настроек_клиента_ClickHouse®>
           }
@@ -413,6 +431,7 @@ Connection Manager позволяет создавать подключения 
         * `connection_id` — идентификатор подключения в Connection Manager для подключения к кластеру ClickHouse®.
 
             Чтобы узнать идентификатор подключения:
+
             1. В [консоли управления](https://console.yandex.cloud) выберите каталог.
             1. [Перейдите](https://console.yandex.cloud/link/managed-clickhouse) в сервис **Managed Service for&nbsp;ClickHouse**.
             1. Нажмите на имя нужного кластера и перейдите на вкладку **Подключения**.
@@ -500,13 +519,13 @@ Connection Manager позволяет создавать подключения 
         --url 'https://trino.api.cloud.yandex.net/managed-trino/v1/clusters/<идентификатор_кластера>/catalogs' \
         --data '{
                   "catalog": {
-                    "name": "<имя_каталога_Trino>",
+                    "name": "<имя_каталога_trino>",
                     "connector": {
                       "clickhouse": {
                         "connection": {
                           "connectionManager": {
                             "connectionId": "<идентификатор_подключения>",
-                            "database": "<имя_БД>",
+                            "database": "<имя_бд>",
                             "connectionProperties": {
                               <список_настроек_клиента_ClickHouse®>
                             }
@@ -528,6 +547,7 @@ Connection Manager позволяет создавать подключения 
         * `connectionId` — идентификатор подключения в Connection Manager для подключения к кластеру ClickHouse®.
 
             Чтобы узнать идентификатор подключения:
+
             1. В [консоли управления](https://console.yandex.cloud) выберите каталог.
             1. [Перейдите](https://console.yandex.cloud/link/managed-clickhouse) в сервис **Managed Service for&nbsp;ClickHouse**.
             1. Нажмите на имя нужного кластера и перейдите на вкладку **Подключения**.
@@ -619,13 +639,13 @@ Connection Manager позволяет создавать подключения 
         -d '{
               "cluster_id": "<идентификатор_кластера>",
               "catalog": {
-                "name": "<имя_каталога_Trino>",
+                "name": "<имя_каталога_trino>",
                 "connector": {
                   "clickhouse": {
                     "connection": {
                       "connection_manager": {
                         "connection_id": "<идентификатор_подключения>",
-                        "database": "<имя_БД>",
+                        "database": "<имя_бд>",
                         "connection_properties": {
                           <список_настроек_клиента_ClickHouse®>
                         }
@@ -649,6 +669,7 @@ Connection Manager позволяет создавать подключения 
         * `connection_id` — идентификатор подключения в Connection Manager для подключения к кластеру ClickHouse®.
 
             Чтобы узнать идентификатор подключения:
+
             1. В [консоли управления](https://console.yandex.cloud) выберите каталог.
             1. [Перейдите](https://console.yandex.cloud/link/managed-clickhouse) в сервис **Managed Service for&nbsp;ClickHouse**.
             1. Нажмите на имя нужного кластера и перейдите на вкладку **Подключения**.
@@ -734,7 +755,7 @@ Connection Manager позволяет создавать подключения 
 
 - Консоль управления {#console}
 
-    * **URL** — URL для подключения к БД ClickHouse® в формате `jdbc:clickhouse://<адрес_хоста>:<порт>/<имя_БД>`.
+    * **URL** — URL для подключения к БД ClickHouse® в формате `jdbc:clickhouse://<адрес_хоста>:<порт>/<имя_бд>`.
     * **Имя пользователя** — имя пользователя для подключения к БД ClickHouse®.
     * **Пароль** — пароль пользователя для подключения к БД ClickHouse®.
     * **Дополнительные настройки** — в формате `ключ: значение`. Список доступных настроек в [официальной документации](https://trino.io/docs/current/connector/clickhouse.html).
@@ -744,9 +765,9 @@ Connection Manager позволяет создавать подключения 
     Пример команды:
 
     ```bash
-    yc managed-trino catalog create clickhouse <имя_каталога_Trino> \
+    yc managed-trino catalog create clickhouse <имя_каталога_trino> \
       --cluster-id <идентификатор_кластера> \
-      --on-premise-connection-url <URL_для_подключения> \
+      --on-premise-connection-url <url_для_подключения> \
       --on-premise-user-name <имя_пользователя> \
       --on-premise-password <пароль_пользователя> \
       --additional-properties <список_дополнительных_настроек>
@@ -755,7 +776,7 @@ Connection Manager позволяет создавать подключения 
     Где:
 
     * `--cluster-id` — идентификатор кластера, в котором создается каталог Trino. Идентификатор кластера можно запросить со [списком кластеров](cluster-list.md#list-clusters).
-    * `--on-premise-connection-url` — URL для подключения к БД ClickHouse® в формате `jdbc:clickhouse://<адрес_хоста>:<порт>/<имя_БД>`
+    * `--on-premise-connection-url` — URL для подключения к БД ClickHouse® в формате `jdbc:clickhouse://<адрес_хоста>:<порт>/<имя_бд>`
     * `--on-premise-user-name` — имя пользователя для подключения к БД ClickHouse®.
     * `--on-premise-password` — пароль пользователя для подключения к БД ClickHouse®.
     * `--additional-properties` — дополнительные настройки в формате `ключ=значение`. Список доступных настроек в [официальной документации](https://trino.io/docs/current/connector/clickhouse.html).
@@ -765,11 +786,11 @@ Connection Manager позволяет создавать подключения 
     Пример конфигурации:
 
     ```hcl
-    resource "yandex_trino_catalog" "<имя_каталога_Trino>" {
+    resource "yandex_trino_catalog" "<имя_каталога_trino>" {
       ...
       clickhouse = {
         on_premise = {
-          connection_url = "<URL_для_подключения>"
+          connection_url = "<url_для_подключения>"
           user_name      = "<имя_пользователя>"
           password       = "<пароль_пользователя>"
         }
@@ -784,7 +805,7 @@ Connection Manager позволяет создавать подключения 
 
     * `on_premise` — настройки для подключения к пользовательской инсталляции:
 
-        * `connection_url` — URL для подключения к БД ClickHouse® в формате `jdbc:clickhouse://<адрес_хоста>:<порт>/<имя_БД>`.
+        * `connection_url` — URL для подключения к БД ClickHouse® в формате `jdbc:clickhouse://<адрес_хоста>:<порт>/<имя_бд>`.
         * `user_name` — имя пользователя для подключения к БД ClickHouse®.
         * `password` — пароль пользователя для подключения к БД ClickHouse®.
 
@@ -802,12 +823,12 @@ Connection Manager позволяет создавать подключения 
         --url 'https://trino.api.cloud.yandex.net/managed-trino/v1/clusters/<идентификатор_кластера>/catalogs' \
         --data '{
                   "catalog": {
-                    "name": "<имя_каталога_Trino>",
+                    "name": "<имя_каталога_trino>",
                     "connector": {
                       "clickhouse": {
                         "connection": {
                           "onPremise": {
-                            "connectionUrl": "<URL_для_подключения>",
+                            "connectionUrl": "<url_для_подключения>",
                             "userName": "<имя_пользователя>",
                             "password": "<пароль_пользователя>"
                           }
@@ -825,7 +846,7 @@ Connection Manager позволяет создавать подключения 
 
     * `onPremise` — настройки для подключения к пользовательской инсталляции:
 
-        * `connectionUrl` — URL для подключения к БД ClickHouse® в формате `jdbc:clickhouse://<адрес_хоста>:<порт>/<имя_БД>`.
+        * `connectionUrl` — URL для подключения к БД ClickHouse® в формате `jdbc:clickhouse://<адрес_хоста>:<порт>/<имя_бд>`.
         * `userName` — имя пользователя для подключения к БД ClickHouse®.
         * `password` — пароль пользователя для подключения к БД ClickHouse®.
 
@@ -847,12 +868,12 @@ Connection Manager позволяет создавать подключения 
         -d '{
               "cluster_id": "<идентификатор_кластера>",
               "catalog": {
-                "name": "<имя_каталога_Trino>",
+                "name": "<имя_каталога_trino>",
                 "connector": {
                   "clickhouse": {
                     "connection": {
                       "on_premise": {
-                        "connection_url": "<URL_для_подключения>",
+                        "connection_url": "<url_для_подключения>",
                         "user_name": "<имя_пользователя>",
                         "password": "<пароль_пользователя>"
                       }
@@ -872,7 +893,7 @@ Connection Manager позволяет создавать подключения 
 
     * `on_premise` — настройки для подключения к пользовательской инсталляции:
 
-        * `connection_url` — URL для подключения к БД ClickHouse® в формате `jdbc:clickhouse://<адрес_хоста>:<порт>/<имя_БД>`.
+        * `connection_url` — URL для подключения к БД ClickHouse® в формате `jdbc:clickhouse://<адрес_хоста>:<порт>/<имя_бд>`.
         * `user_name` — имя пользователя для подключения к БД ClickHouse®.
         * `password` — пароль пользователя для подключения к БД ClickHouse®.
 
@@ -913,9 +934,9 @@ Connection Manager позволяет создавать подключения 
     Пример команды:
 
     ```bash
-    yc managed-trino catalog create delta-lake <имя_каталога_Trino> \
+    yc managed-trino catalog create delta-lake <имя_каталога_trino> \
       --cluster-id <идентификатор_кластера> \
-      --metastore-hive-uri <URI_для_подключения> \
+      --metastore-hive-uri <uri_для_подключения> \
       --filesystem-native-s3 \
       --filesystem-external-s3-aws-access-key <идентификатор_ключа_доступа> \
       --filesystem-external-s3-aws-secret-key <секретный_ключ> \
@@ -953,14 +974,14 @@ Connection Manager позволяет создавать подключения 
     Пример конфигурации:
 
     ```hcl
-    resource "yandex_trino_catalog" "<имя_каталога_Trino>" {
+    resource "yandex_trino_catalog" "<имя_каталога_trino>" {
       ...
       delta_lake = {
         file_system = {
           s3 = {}
         }
         metastore = {
-          uri = "<URI_для_подключения>"
+          uri = "<uri_для_подключения>"
         }
         additional_properties = {
           <список_дополнительных_настроек>
@@ -1002,7 +1023,7 @@ Connection Manager позволяет создавать подключения 
         --url 'https://trino.api.cloud.yandex.net/managed-trino/v1/clusters/<идентификатор_кластера>/catalogs' \
         --data '{
                   "catalog": {
-                    "name": "<имя_каталога_Trino>",
+                    "name": "<имя_каталога_trino>",
                     "connector": {
                       "deltaLake": {
                         "filesystem": {
@@ -1010,7 +1031,7 @@ Connection Manager позволяет создавать подключения 
                         },
                         "metastore": {
                           "hive": {
-                            "uri": "<URI_для_подключения>"
+                            "uri": "<uri_для_подключения>"
                           }
                         },
                         "additionalProperties": {
@@ -1059,7 +1080,7 @@ Connection Manager позволяет создавать подключения 
         -d '{
               "cluster_id": "<идентификатор_кластера>",
               "catalog": {
-                "name": "<имя_каталога_Trino>",
+                "name": "<имя_каталога_trino>",
                 "connector": {
                   "delta_lake": {
                     "filesystem": {
@@ -1067,7 +1088,7 @@ Connection Manager позволяет создавать подключения 
                     },
                     "metastore": {
                       "hive": {
-                        "uri": "<URI_для_подключения>"
+                        "uri": "<uri_для_подключения>"
                       }
                     },
                     "additional_properties": {
@@ -1117,13 +1138,13 @@ Connection Manager позволяет создавать подключения 
 Для использования [параллельного чтения данных](../concepts/greenplum-connector.md#parallel-reading) назначьте пользователю Greenplum®, от имени которого будет происходить подключение, привилегии на чтение таблицы `pg_catalog.gp_segment_configuration`:
 
 ```sql
-GRANT SELECT ON pg_catalog.gp_segment_configuration TO <имя_пользователя_Greenplum®>;
+GRANT SELECT ON pg_catalog.gp_segment_configuration TO <имя_пользователя_greenplum>;
 ```
 
 Для использования [чтения данных напрямую с сегментов](../concepts/greenplum-connector.md#gpfdist-reading) по протоколу GPFDIST назначьте пользователю Greenplum® права на создание внешних таблиц:
 
 ```sql
-ALTER ROLE <имя_пользователя_Greenplum®> CREATEEXTTABLE (type='writable');
+ALTER ROLE <имя_пользователя_greenplum> CREATEEXTTABLE (type='writable');
 ```
 
 {% note warning %}
@@ -1156,11 +1177,11 @@ ALTER ROLE <имя_пользователя_Greenplum®> CREATEEXTTABLE (type='w
     Пример команды:
 
     ```bash
-    yc managed-trino catalog create greenplum <имя_каталога_Trino> \
-      --cluster-id <идентификатор_кластера_Trino> \
+    yc managed-trino catalog create greenplum <имя_каталога_trino> \
+      --cluster-id <идентификатор_кластера_trino> \
       --connection-manager-connection-id <идентификатор_подключения> \
-      --connection-manager-database <имя_БД> \
-      --connection-manager-connection-properties <список_настроек_клиента_Greenplum®> \
+      --connection-manager-database <имя_бд> \
+      --connection-manager-connection-properties <список_настроек_клиента_greenplum> \
       --additional-properties <список_дополнительных_настроек>
     ```
 
@@ -1222,14 +1243,14 @@ ALTER ROLE <имя_пользователя_Greenplum®> CREATEEXTTABLE (type='w
     Пример конфигурации:
 
     ```hcl
-    resource "yandex_trino_catalog" "<имя_каталога_Trino>" {
+    resource "yandex_trino_catalog" "<имя_каталога_trino>" {
       ...
       greenplum = {
         connection_manager = {
           connection_id = "<идентификатор_подключения>"
-          database      = "<имя_БД>"
+          database      = "<имя_бд>"
           connection_properties = {
-            <список_настроек_клиента_Greenplum®>
+            <список_настроек_клиента_greenplum>
           }
         }
         additional_properties = {
@@ -1302,18 +1323,18 @@ ALTER ROLE <имя_пользователя_Greenplum®> CREATEEXTTABLE (type='w
         --request POST \
         --header "Authorization: Bearer $IAM_TOKEN" \
         --header "Content-Type: application/json" \
-        --url 'https://trino.api.cloud.yandex.net/managed-trino/v1/clusters/<идентификатор_кластера_Trino>/catalogs' \
+        --url 'https://trino.api.cloud.yandex.net/managed-trino/v1/clusters/<идентификатор_кластера_trino>/catalogs' \
         --data '{
                   "catalog": {
-                    "name": "<имя_каталога_Trino>",
+                    "name": "<имя_каталога_trino>",
                     "connector": {
                       "greenplum": {
                         "connection": {
                           "connectionManager": {
                             "connectionId": "<идентификатор_подключения>",
-                            "database": "<имя_БД>",
+                            "database": "<имя_бд>",
                             "connectionProperties": {
-                              <список_настроек_клиента_Greenplum®>
+                              <список_настроек_клиента_greenplum>
                             }
                           }
                         },
@@ -1394,17 +1415,17 @@ ALTER ROLE <имя_пользователя_Greenplum®> CREATEEXTTABLE (type='w
         -proto ~/cloudapi/yandex/cloud/trino/v1/catalog_service.proto \
         -rpc-header "Authorization: Bearer $IAM_TOKEN" \
         -d '{
-              "cluster_id": "<идентификатор_кластера_Trino>",
+              "cluster_id": "<идентификатор_кластера_trino>",
               "catalog": {
-                "name": "<имя_каталога_Trino>",
+                "name": "<имя_каталога_trino>",
                 "connector": {
                   "greenplum": {
                     "connection": {
                       "connection_manager": {
                         "connection_id": "<идентификатор_подключения>",
-                        "database": "<имя_БД>",
+                        "database": "<имя_бд>",
                         "connection_properties": {
-                          <список_настроек_клиента_Greenplum®>
+                          <список_настроек_клиента_greenplum>
                         }
                       }
                     },
@@ -1483,7 +1504,7 @@ ALTER ROLE <имя_пользователя_Greenplum®> CREATEEXTTABLE (type='w
 
 - Консоль управления {#console}
 
-    * **URL** — URL для подключения к БД Greenplum® в формате `jdbc:postgresql://<адрес_хоста>:<порт>/<имя_БД>`.
+    * **URL** — URL для подключения к БД Greenplum® в формате `jdbc:postgresql://<адрес_хоста>:<порт>/<имя_бд>`.
     * **Имя пользователя** — имя пользователя для подключения к БД Greenplum®.
     * **Пароль** — пароль пользователя для подключения к БД Greenplum®.
     * **Дополнительные настройки** — в формате `ключ:значение`. Список доступных настроек представлен в разделе [Коннектор Greenplum®](../concepts/greenplum-connector.md#settings).
@@ -1493,9 +1514,9 @@ ALTER ROLE <имя_пользователя_Greenplum®> CREATEEXTTABLE (type='w
     Пример команды:
 
     ```bash
-    yc managed-trino catalog create greenplum <имя_каталога_Trino> \
-      --cluster-id <идентификатор_кластера_Trino> \
-      --on-premise-connection-url <URL_для_подключения> \
+    yc managed-trino catalog create greenplum <имя_каталога_trino> \
+      --cluster-id <идентификатор_кластера_trino> \
+      --on-premise-connection-url <url_для_подключения> \
       --on-premise-user-name <имя_пользователя> \
       --on-premise-password <пароль_пользователя> \
       --additional-properties <список_дополнительных_настроек>
@@ -1504,7 +1525,7 @@ ALTER ROLE <имя_пользователя_Greenplum®> CREATEEXTTABLE (type='w
     Где:
 
     * `--cluster-id` — идентификатор кластера, в котором создается каталог Trino. Идентификатор кластера можно запросить со [списком кластеров](cluster-list.md#list-clusters).
-    * `--on-premise-connection-url` — URL для подключения к БД Greenplum® в формате `jdbc:postgresql://<адрес_хоста>:<порт>/<имя_БД>`.
+    * `--on-premise-connection-url` — URL для подключения к БД Greenplum® в формате `jdbc:postgresql://<адрес_хоста>:<порт>/<имя_бд>`.
     * `--on-premise-user-name` — имя пользователя для подключения к БД Greenplum®.
     * `--on-premise-password` — пароль пользователя для подключения к БД Greenplum®.
     * `--additional-properties` — дополнительные настройки в формате `ключ=значение`. Список доступных настроек представлен в разделе [Коннектор Greenplum®](../concepts/greenplum-connector.md#settings).
@@ -1514,11 +1535,11 @@ ALTER ROLE <имя_пользователя_Greenplum®> CREATEEXTTABLE (type='w
     Пример конфигурации:
 
     ```hcl
-    resource "yandex_trino_catalog" "<имя_каталога_Trino>" {
+    resource "yandex_trino_catalog" "<имя_каталога_trino>" {
       ...
       greenplum = {
         on_premise = {
-          connection_url = "<URL_для_подключения>"
+          connection_url = "<url_для_подключения>"
           user_name      = "<имя_пользователя>"
           password       = "<пароль_пользователя>"
         }
@@ -1533,7 +1554,7 @@ ALTER ROLE <имя_пользователя_Greenplum®> CREATEEXTTABLE (type='w
 
     * `on_premise` — настройки для подключения к пользовательской инсталляции:
 
-        * `connection_url` — URL для подключения к БД Greenplum® в формате `jdbc:postgresql://<адрес_хоста>:<порт>/<имя_БД>`.
+        * `connection_url` — URL для подключения к БД Greenplum® в формате `jdbc:postgresql://<адрес_хоста>:<порт>/<имя_бд>`.
         * `user_name` — имя пользователя для подключения к БД Greenplum®.
         * `password` — пароль пользователя для подключения к БД Greenplum®.
 
@@ -1548,15 +1569,15 @@ ALTER ROLE <имя_пользователя_Greenplum®> CREATEEXTTABLE (type='w
         --request POST \
         --header "Authorization: Bearer $IAM_TOKEN" \
         --header "Content-Type: application/json" \
-        --url 'https://trino.api.cloud.yandex.net/managed-trino/v1/clusters/<идентификатор_кластера_Trino>/catalogs' \
+        --url 'https://trino.api.cloud.yandex.net/managed-trino/v1/clusters/<идентификатор_кластера_trino>/catalogs' \
         --data '{
                   "catalog": {
-                    "name": "<имя_каталога_Trino>",
+                    "name": "<имя_каталога_trino>",
                     "connector": {
                       "greenplum": {
                         "connection": {
                           "onPremise": {
-                            "connectionUrl": "<URL_для_подключения>",
+                            "connectionUrl": "<url_для_подключения>",
                             "userName": "<имя_пользователя>",
                             "password": "<пароль_пользователя>"
                           }
@@ -1574,7 +1595,7 @@ ALTER ROLE <имя_пользователя_Greenplum®> CREATEEXTTABLE (type='w
 
     * `onPremise` — настройки для подключения к пользовательской инсталляции:
 
-        * `connectionUrl` — URL для подключения к БД Greenplum® в формате `jdbc:postgresql://<адрес_хоста>:<порт>/<имя_БД>`.
+        * `connectionUrl` — URL для подключения к БД Greenplum® в формате `jdbc:postgresql://<адрес_хоста>:<порт>/<имя_бд>`.
         * `userName` — имя пользователя для подключения к БД Greenplum®.
         * `password` — пароль пользователя для подключения к БД Greenplum®.
 
@@ -1594,14 +1615,14 @@ ALTER ROLE <имя_пользователя_Greenplum®> CREATEEXTTABLE (type='w
         -proto ~/cloudapi/yandex/cloud/trino/v1/catalog_service.proto \
         -rpc-header "Authorization: Bearer $IAM_TOKEN" \
         -d '{
-              "cluster_id": "<идентификатор_кластера_Trino>",
+              "cluster_id": "<идентификатор_кластера_trino>",
               "catalog": {
-                "name": "<имя_каталога_Trino>",
+                "name": "<имя_каталога_trino>",
                 "connector": {
                   "greenplum": {
                     "connection": {
                       "on_premise": {
-                        "connection_url": "<URL_для_подключения>",
+                        "connection_url": "<url_для_подключения>",
                         "user_name": "<имя_пользователя>",
                         "password": "<пароль_пользователя>"
                       }
@@ -1621,7 +1642,7 @@ ALTER ROLE <имя_пользователя_Greenplum®> CREATEEXTTABLE (type='w
 
     * `on_premise` — настройки для подключения к пользовательской инсталляции:
 
-        * `connection_url` — URL для подключения к БД Greenplum® в формате `jdbc:postgresql://<адрес_хоста>:<порт>/<имя_БД>`.
+        * `connection_url` — URL для подключения к БД Greenplum® в формате `jdbc:postgresql://<адрес_хоста>:<порт>/<имя_бд>`.
         * `user_name` — имя пользователя для подключения к БД Greenplum®.
         * `password` — пароль пользователя для подключения к БД Greenplum®.
 
@@ -1670,9 +1691,9 @@ ALTER ROLE <имя_пользователя_Greenplum®> CREATEEXTTABLE (type='w
     Пример команды:
 
     ```bash
-    yc managed-trino catalog create hive <имя_каталога_Trino> \
+    yc managed-trino catalog create hive <имя_каталога_trino> \
       --cluster-id <идентификатор_кластера> \
-      --metastore-hive-uri <URI_для_подключения> \
+      --metastore-hive-uri <uri_для_подключения> \
       --filesystem-native-s3 \
       --filesystem-external-s3-aws-access-key <идентификатор_ключа_доступа> \
       --filesystem-external-s3-aws-secret-key <секретный_ключ> \
@@ -1710,14 +1731,14 @@ ALTER ROLE <имя_пользователя_Greenplum®> CREATEEXTTABLE (type='w
     Пример конфигурации:
 
     ```hcl
-    resource "yandex_trino_catalog" "<имя_каталога_Trino>" {
+    resource "yandex_trino_catalog" "<имя_каталога_trino>" {
       ...
       hive = {
         file_system = {
           s3 = {}
         }
         metastore = {
-          uri = "<URI_для_подключения>"
+          uri = "<uri_для_подключения>"
         }
         additional_properties = {
           <список_дополнительных_настроек>
@@ -1759,7 +1780,7 @@ ALTER ROLE <имя_пользователя_Greenplum®> CREATEEXTTABLE (type='w
         --url 'https://trino.api.cloud.yandex.net/managed-trino/v1/clusters/<идентификатор_кластера>/catalogs' \
         --data '{
                   "catalog": {
-                    "name": "<имя_каталога_Trino>",
+                    "name": "<имя_каталога_trino>",
                     "connector": {
                       "hive": {
                         "filesystem": {
@@ -1767,7 +1788,7 @@ ALTER ROLE <имя_пользователя_Greenplum®> CREATEEXTTABLE (type='w
                         },
                         "metastore": {
                           "hive": {
-                            "uri": "<URI_для_подключения>"
+                            "uri": "<uri_для_подключения>"
                           }
                         },
                         "additionalProperties": {
@@ -1816,7 +1837,7 @@ ALTER ROLE <имя_пользователя_Greenplum®> CREATEEXTTABLE (type='w
         -d '{
               "cluster_id": "<идентификатор_кластера>",
               "catalog": {
-                "name": "<имя_каталога_Trino>",
+                "name": "<имя_каталога_trino>",
                 "connector": {
                   "hive": {
                     "filesystem": {
@@ -1824,7 +1845,7 @@ ALTER ROLE <имя_пользователя_Greenplum®> CREATEEXTTABLE (type='w
                     },
                     "metastore": {
                       "hive": {
-                        "uri": "<URI_для_подключения>"
+                        "uri": "<uri_для_подключения>"
                       }
                     },
                     "additional_properties": {
@@ -1894,9 +1915,9 @@ ALTER ROLE <имя_пользователя_Greenplum®> CREATEEXTTABLE (type='w
     Пример команды:
 
     ```bash
-    yc managed-trino catalog create hudi <имя_каталога_Trino> \
+    yc managed-trino catalog create hudi <имя_каталога_trino> \
       --cluster-id <идентификатор_кластера> \
-      --metastore-hive-uri <URI_для_подключения> \
+      --metastore-hive-uri <uri_для_подключения> \
       --filesystem-native-s3 \
       --filesystem-external-s3-aws-access-key <идентификатор_ключа_доступа> \
       --filesystem-external-s3-aws-secret-key <секретный_ключ> \
@@ -1934,14 +1955,14 @@ ALTER ROLE <имя_пользователя_Greenplum®> CREATEEXTTABLE (type='w
     Пример конфигурации:
 
     ```hcl
-    resource "yandex_trino_catalog" "<имя_каталога_Trino>" {
+    resource "yandex_trino_catalog" "<имя_каталога_trino>" {
       ...
       hudi = {
         file_system = {
           s3 = {}
         }
         metastore = {
-          uri = "<URI_для_подключения>"
+          uri = "<uri_для_подключения>"
         }
         additional_properties = {
           <список_дополнительных_настроек>
@@ -1983,7 +2004,7 @@ ALTER ROLE <имя_пользователя_Greenplum®> CREATEEXTTABLE (type='w
         --url 'https://trino.api.cloud.yandex.net/managed-trino/v1/clusters/<идентификатор_кластера>/catalogs' \
         --data '{
                   "catalog": {
-                    "name": "<имя_каталога_Trino>",
+                    "name": "<имя_каталога_trino>",
                     "connector": {
                       "hudi": {
                         "filesystem": {
@@ -1991,7 +2012,7 @@ ALTER ROLE <имя_пользователя_Greenplum®> CREATEEXTTABLE (type='w
                         },
                         "metastore": {
                           "hive": {
-                            "uri": "<URI_для_подключения>"
+                            "uri": "<uri_для_подключения>"
                           }
                         },
                         "additionalProperties": {
@@ -2040,7 +2061,7 @@ ALTER ROLE <имя_пользователя_Greenplum®> CREATEEXTTABLE (type='w
         -d '{
               "cluster_id": "<идентификатор_кластера>",
               "catalog": {
-                "name": "<имя_каталога_Trino>",
+                "name": "<имя_каталога_trino>",
                 "connector": {
                   "hudi": {
                     "filesystem": {
@@ -2048,7 +2069,7 @@ ALTER ROLE <имя_пользователя_Greenplum®> CREATEEXTTABLE (type='w
                     },
                     "metastore": {
                       "hive": {
-                        "uri": "<URI_для_подключения>"
+                        "uri": "<uri_для_подключения>"
                       }
                     },
                     "additional_properties": {
@@ -2100,7 +2121,7 @@ ALTER ROLE <имя_пользователя_Greenplum®> CREATEEXTTABLE (type='w
 
 - Консоль управления {#console}
 
-    * **Тип Metastore** — **Hive Metastore**.
+    * **Тип Metastore** — `Hive Metastore`.
 
     * **URI** — URI для подключения к кластеру Apache Hive™ Metastore в формате `thrift://<IP-адрес_кластера>:9083`.
     
@@ -2127,9 +2148,9 @@ ALTER ROLE <имя_пользователя_Greenplum®> CREATEEXTTABLE (type='w
     Пример команды:
 
     ```bash
-    yc managed-trino catalog create iceberg <имя_каталога_Trino> \
+    yc managed-trino catalog create iceberg <имя_каталога_trino> \
       --cluster-id <идентификатор_кластера> \
-      --metastore-hive-uri <URI_для_подключения> \
+      --metastore-hive-uri <uri_для_подключения> \
       --filesystem-native-s3 \
       --additional-properties <список_дополнительных_настроек>
     ```
@@ -2163,14 +2184,14 @@ ALTER ROLE <имя_пользователя_Greenplum®> CREATEEXTTABLE (type='w
     Пример конфигурации:
 
     ```hcl
-    resource "yandex_trino_catalog" "<имя_каталога_Trino>" {
+    resource "yandex_trino_catalog" "<имя_каталога_trino>" {
       ...
       iceberg = {
         file_system = {
           s3 = {}
         }
         metastore = {
-          uri = "<URI_для_подключения>"
+          uri = "<uri_для_подключения>"
         }
         additional_properties = {
           <список_дополнительных_настроек>
@@ -2212,7 +2233,7 @@ ALTER ROLE <имя_пользователя_Greenplum®> CREATEEXTTABLE (type='w
         --url 'https://trino.api.cloud.yandex.net/managed-trino/v1/clusters/<идентификатор_кластера>/catalogs' \
         --data '{
                   "catalog": {
-                    "name": "<имя_каталога_Trino>",
+                    "name": "<имя_каталога_trino>",
                     "connector": {
                       "iceberg": {
                         "filesystem": {
@@ -2220,7 +2241,7 @@ ALTER ROLE <имя_пользователя_Greenplum®> CREATEEXTTABLE (type='w
                         },
                         "metastore": {
                           "hive": {
-                            "uri": "<URI_для_подключения>"
+                            "uri": "<uri_для_подключения>"
                           }
                         },
                         "additionalProperties": {
@@ -2269,7 +2290,7 @@ ALTER ROLE <имя_пользователя_Greenplum®> CREATEEXTTABLE (type='w
         -d '{
               "cluster_id": "<идентификатор_кластера>",
               "catalog": {
-                "name": "<имя_каталога_Trino>",
+                "name": "<имя_каталога_trino>",
                 "connector": {
                   "iceberg": {
                     "filesystem": {
@@ -2277,7 +2298,7 @@ ALTER ROLE <имя_пользователя_Greenplum®> CREATEEXTTABLE (type='w
                     },
                     "metastore": {
                       "hive": {
-                        "uri": "<URI_для_подключения>"
+                        "uri": "<uri_для_подключения>"
                       }
                     },
                     "additional_properties": {
@@ -2324,8 +2345,8 @@ ALTER ROLE <имя_пользователя_Greenplum®> CREATEEXTTABLE (type='w
 
 - Консоль управления {#console}
 
-    * **Тип Metastore** — **REST Metastore**.
-    * **URI** — URL для подключения к REST Catalog, например `https://<адрес_REST_Catalog>`.
+    * **Тип Metastore** — `REST Metastore`.
+    * **URI** — URL для подключения к REST Catalog, например `https://<адрес_rest_catalog>`.
     * **Файловое хранилище** — тип файлового хранилища. Доступные варианты: [Yandex Object Storage](../../storage/quickstart/overview.md) и внешнее хранилище.
 
         Для взаимодействия с Object Storage назначьте [роль](../../storage/security/index.md#storage-editor) `storage.editor` сервисному аккаунту кластера Managed Service for Trino.
@@ -2344,9 +2365,9 @@ ALTER ROLE <имя_пользователя_Greenplum®> CREATEEXTTABLE (type='w
     Пример команды:
 
     ```bash
-    yc managed-trino catalog create iceberg <имя_каталога_Trino> \
+    yc managed-trino catalog create iceberg <имя_каталога_trino> \
       --cluster-id <идентификатор_кластера> \
-      --metastore-rest-uri https://<адрес_REST_Catalog> \
+      --metastore-rest-uri https://<адрес_rest_catalog> \
       --filesystem-native-s3 \
       --additional-properties <список_дополнительных_настроек>
     ```
@@ -2377,14 +2398,14 @@ ALTER ROLE <имя_пользователя_Greenplum®> CREATEEXTTABLE (type='w
     Пример конфигурации:
 
     ```hcl
-    resource "yandex_trino_catalog" "<имя_каталога_Trino>" {
+    resource "yandex_trino_catalog" "<имя_каталога_trino>" {
       ...
       iceberg = {
         file_system = {
           s3 = {}
         }
         metastore = {
-          rest_uri = "https://<адрес_REST_Catalog>"
+          rest_uri = "https://<адрес_rest_catalog>"
         }
         additional_properties = {
           <список_дополнительных_настроек>
@@ -2423,7 +2444,7 @@ ALTER ROLE <имя_пользователя_Greenplum®> CREATEEXTTABLE (type='w
         --url 'https://trino.api.cloud.yandex.net/managed-trino/v1/clusters/<идентификатор_кластера>/catalogs' \
         --data '{
                   "catalog": {
-                    "name": "<имя_каталога_Trino>",
+                    "name": "<имя_каталога_trino>",
                     "connector": {
                       "iceberg": {
                         "filesystem": {
@@ -2431,7 +2452,7 @@ ALTER ROLE <имя_пользователя_Greenplum®> CREATEEXTTABLE (type='w
                         },
                         "metastore": {
                           "rest": {
-                            "uri": "https://<адрес_REST_Catalog>",
+                            "uri": "https://<адрес_rest_catalog>",
                             "authorization": {
                               "none": {}
                             }
@@ -2481,7 +2502,7 @@ ALTER ROLE <имя_пользователя_Greenplum®> CREATEEXTTABLE (type='w
         -d '{
               "cluster_id": "<идентификатор_кластера>",
               "catalog": {
-                "name": "<имя_каталога_Trino>",
+                "name": "<имя_каталога_trino>",
                 "connector": {
                   "iceberg": {
                     "filesystem": {
@@ -2489,7 +2510,7 @@ ALTER ROLE <имя_пользователя_Greenplum®> CREATEEXTTABLE (type='w
                     },
                     "metastore": {
                       "rest": {
-                        "uri": "https://<адрес_REST_Catalog>",
+                        "uri": "https://<адрес_rest_catalog>",
                         "authorization": {
                           "none": {}
                         }
@@ -2546,9 +2567,9 @@ ALTER ROLE <имя_пользователя_Greenplum®> CREATEEXTTABLE (type='w
     Пример команды:
 
     ```bash
-    yc managed-trino catalog create oracle <имя_каталога_Trino> \
+    yc managed-trino catalog create oracle <имя_каталога_trino> \
       --cluster-id <идентификатор_кластера> \
-      --on-premise-connection-url <URL_для_подключения> \
+      --on-premise-connection-url <url_для_подключения> \
       --on-premise-user-name <имя_пользователя> \
       --on-premise-password <пароль_пользователя> \
       --additional-properties <список_дополнительных_настроек>
@@ -2567,11 +2588,11 @@ ALTER ROLE <имя_пользователя_Greenplum®> CREATEEXTTABLE (type='w
     Пример конфигурации:
 
     ```hcl
-    resource "yandex_trino_catalog" "<имя_каталога_Trino>" {
+    resource "yandex_trino_catalog" "<имя_каталога_trino>" {
       ...
       oracle = {
         on_premise = {
-          connection_url = "<URL_для_подключения>"
+          connection_url = "<url_для_подключения>"
           user_name      = "<имя_пользователя>"
           password       = "<пароль_пользователя>"
         }
@@ -2604,12 +2625,12 @@ ALTER ROLE <имя_пользователя_Greenplum®> CREATEEXTTABLE (type='w
         --url 'https://trino.api.cloud.yandex.net/managed-trino/v1/clusters/<идентификатор_кластера>/catalogs' \
         --data '{
                   "catalog": {
-                    "name": "<имя_каталога_Trino>",
+                    "name": "<имя_каталога_trino>",
                     "connector": {
                       "oracle": {
                         "connection": {
                           "onPremise": {
-                            "connectionUrl": "<URL_для_подключения>",
+                            "connectionUrl": "<url_для_подключения>",
                             "userName": "<имя_пользователя>",
                             "password": "<пароль_пользователя>"
                           }
@@ -2649,12 +2670,12 @@ ALTER ROLE <имя_пользователя_Greenplum®> CREATEEXTTABLE (type='w
         -d '{
               "cluster_id": "<идентификатор_кластера>",
               "catalog": {
-                "name": "<имя_каталога_Trino>",
+                "name": "<имя_каталога_trino>",
                 "connector": {
                   "oracle": {
                     "connection": {
                       "on_premise": {
-                        "connection_url": "<URL_для_подключения>",
+                        "connection_url": "<url_для_подключения>",
                         "user_name": "<имя_пользователя>",
                         "password": "<пароль_пользователя>"
                       }
@@ -2701,6 +2722,7 @@ Connection Manager позволяет создавать подключения 
     * **Идентификатор подключения** — идентификатор подключения в Connection Manager для подключения к кластеру PostgreSQL.
 
         Чтобы узнать идентификатор подключения:
+
         1. В [консоли управления](https://console.yandex.cloud) выберите каталог.
         1. [Перейдите](https://console.yandex.cloud/link/managed-postgresql) в сервис **Managed Service for&nbsp;PostgreSQL**.
         1. Нажмите на имя нужного кластера и перейдите на вкладку **Подключения**.
@@ -2713,10 +2735,10 @@ Connection Manager позволяет создавать подключения 
     Пример команды:
 
     ```bash
-    yc managed-trino catalog create postgresql <имя_каталога_Trino> \
+    yc managed-trino catalog create postgresql <имя_каталога_trino> \
       --cluster-id <идентификатор_кластера> \
       --connection-manager-connection-id <идентификатор_подключения> \
-      --connection-manager-database <имя_БД> \
+      --connection-manager-database <имя_бд> \
       --connection-manager-connection-properties <список_параметров_клиента_PostgreSQL> \
       --additional-properties <список_дополнительных_настроек>
     ```
@@ -2727,6 +2749,7 @@ Connection Manager позволяет создавать подключения 
     * `--connection-manager-connection-id` — идентификатор подключения в Connection Manager для подключения к кластеру PostgreSQL.
 
         Чтобы узнать идентификатор подключения:
+
         1. В [консоли управления](https://console.yandex.cloud) выберите каталог.
         1. [Перейдите](https://console.yandex.cloud/link/managed-postgresql) в сервис **Managed Service for&nbsp;PostgreSQL**.
         1. Нажмите на имя нужного кластера и перейдите на вкладку **Подключения**.
@@ -2778,12 +2801,12 @@ Connection Manager позволяет создавать подключения 
     Пример конфигурации:
 
     ```hcl
-    resource "yandex_trino_catalog" "<имя_каталога_Trino>" {
+    resource "yandex_trino_catalog" "<имя_каталога_trino>" {
       ...
       postgresql = {
         connection_manager = {
           connection_id = "<идентификатор_подключения>"
-          database      = "<имя_БД>"
+          database      = "<имя_бд>"
           connection_properties = {
             <список_настроек_клиента_PostgreSQL>
           }
@@ -2802,6 +2825,7 @@ Connection Manager позволяет создавать подключения 
         * `connection_id` — идентификатор подключения в Connection Manager для подключения к кластеру PostgreSQL.
 
             Чтобы узнать идентификатор подключения:
+
             1. В [консоли управления](https://console.yandex.cloud) выберите каталог.
             1. [Перейдите](https://console.yandex.cloud/link/managed-postgresql) в сервис **Managed Service for&nbsp;PostgreSQL**.
             1. Нажмите на имя нужного кластера и перейдите на вкладку **Подключения**.
@@ -2860,13 +2884,13 @@ Connection Manager позволяет создавать подключения 
         --url 'https://trino.api.cloud.yandex.net/managed-trino/v1/clusters/<идентификатор_кластера>/catalogs' \
         --data '{
                   "catalog": {
-                    "name": "<имя_каталога_Trino>",
+                    "name": "<имя_каталога_trino>",
                     "connector": {
                       "postgresql": {
                         "connection": {
                           "connectionManager": {
                             "connectionId": "<идентификатор_подключения>",
-                            "database": "<имя_БД>",
+                            "database": "<имя_бд>",
                             "connectionProperties": {
                               <список_настроек_клиента_PostgreSQL>
                             }
@@ -2888,6 +2912,7 @@ Connection Manager позволяет создавать подключения 
         * `connectionId` — идентификатор подключения в Connection Manager для подключения к кластеру PostgreSQL.
 
             Чтобы узнать идентификатор подключения:
+
             1. В [консоли управления](https://console.yandex.cloud) выберите каталог.
             1. [Перейдите](https://console.yandex.cloud/link/managed-postgresql) в сервис **Managed Service for&nbsp;PostgreSQL**.
             1. Нажмите на имя нужного кластера и перейдите на вкладку **Подключения**.
@@ -2950,13 +2975,13 @@ Connection Manager позволяет создавать подключения 
         -d '{
               "cluster_id": "<идентификатор_кластера>",
               "catalog": {
-                "name": "<имя_каталога_Trino>",
+                "name": "<имя_каталога_trino>",
                 "connector": {
                   "postgresql": {
                     "connection": {
                       "connection_manager": {
                         "connection_id": "<идентификатор_подключения>",
-                        "database": "<имя_БД>",
+                        "database": "<имя_бд>",
                         "connection_properties": {
                           <список_настроек_клиента_PostgreSQL>
                         }
@@ -2980,6 +3005,7 @@ Connection Manager позволяет создавать подключения 
         * `connection_id` — идентификатор подключения в Connection Manager для подключения к кластеру PostgreSQL.
 
             Чтобы узнать идентификатор подключения:
+
             1. В [консоли управления](https://console.yandex.cloud) выберите каталог.
             1. [Перейдите](https://console.yandex.cloud/link/managed-postgresql) в сервис **Managed Service for&nbsp;PostgreSQL**.
             1. Нажмите на имя нужного кластера и перейдите на вкладку **Подключения**.
@@ -3036,7 +3062,7 @@ Connection Manager позволяет создавать подключения 
 
 - Консоль управления {#console}
 
-    * **URL** — URL для подключения к БД PostgreSQL в формате `jdbc:postgresql://<адрес_хоста>:<порт>/<имя_БД>`.
+    * **URL** — URL для подключения к БД PostgreSQL в формате `jdbc:postgresql://<адрес_хоста>:<порт>/<имя_бд>`.
     * **Имя пользователя** — имя пользователя для подключения к БД PostgreSQL.
     * **Пароль** — пароль пользователя для подключения к БД PostgreSQL.
     * **Дополнительные настройки** — в формате `ключ: значение`. Список доступных настроек в [официальной документации](https://trino.io/docs/current/connector/postgresql.html).
@@ -3046,9 +3072,9 @@ Connection Manager позволяет создавать подключения 
     Пример команды:
 
     ```bash
-    yc managed-trino catalog create postgresql <имя_каталога_Trino> \
+    yc managed-trino catalog create postgresql <имя_каталога_trino> \
       --cluster-id <идентификатор_кластера> \
-      --on-premise-connection-url <URL_для_подключения> \
+      --on-premise-connection-url <url_для_подключения> \
       --on-premise-user-name <имя_пользователя> \
       --on-premise-password <пароль_пользователя> \
       --additional-properties <список_дополнительных_настроек>
@@ -3057,7 +3083,7 @@ Connection Manager позволяет создавать подключения 
     Где:
 
     * `--cluster-id` — идентификатор кластера, в котором создается каталог Trino. Идентификатор кластера можно запросить со [списком кластеров](cluster-list.md#list-clusters).
-    * `--on-premise-connection-url` — URL для подключения к БД PostgreSQL в формате `jdbc:postgresql://<адрес_хоста>:<порт>/<имя_БД>`.
+    * `--on-premise-connection-url` — URL для подключения к БД PostgreSQL в формате `jdbc:postgresql://<адрес_хоста>:<порт>/<имя_бд>`.
     * `--on-premise-user-name` — имя пользователя для подключения к БД PostgreSQL.
     * `--on-premise-password` — пароль пользователя для подключения к БД PostgreSQL.
     * `--additional-properties` — дополнительные настройки в формате `ключ=значение`. Список доступных настроек в [официальной документации](https://trino.io/docs/current/connector/postgresql.html).
@@ -3067,11 +3093,11 @@ Connection Manager позволяет создавать подключения 
     Пример конфигурации:
 
     ```hcl
-    resource "yandex_trino_catalog" "<имя_каталога_Trino>" {
+    resource "yandex_trino_catalog" "<имя_каталога_trino>" {
       ...
       postgresql = {
         on_premise = {
-          connection_url = "<URL_для_подключения>"
+          connection_url = "<url_для_подключения>"
           user_name      = "<имя_пользователя>"
           password       = "<пароль_пользователя>"
         }
@@ -3086,7 +3112,7 @@ Connection Manager позволяет создавать подключения 
 
     * `on_premise` — настройки для подключения к пользовательской инсталляции:
 
-        * `connection_url` — URL для подключения к БД PostgreSQL в формате `jdbc:postgresql://<адрес_хоста>:<порт>/<имя_БД>`.
+        * `connection_url` — URL для подключения к БД PostgreSQL в формате `jdbc:postgresql://<адрес_хоста>:<порт>/<имя_бд>`.
         * `user_name` — имя пользователя для подключения к БД PostgreSQL.
         * `password` — пароль пользователя для подключения к БД PostgreSQL.
 
@@ -3104,12 +3130,12 @@ Connection Manager позволяет создавать подключения 
         --url 'https://trino.api.cloud.yandex.net/managed-trino/v1/clusters/<идентификатор_кластера>/catalogs' \
         --data '{
                   "catalog": {
-                    "name": "<имя_каталога_Trino>",
+                    "name": "<имя_каталога_trino>",
                     "connector": {
                       "postgresql": {
                         "connection": {
                           "onPremise": {
-                            "connectionUrl": "<URL_для_подключения>",
+                            "connectionUrl": "<url_для_подключения>",
                             "userName": "<имя_пользователя>",
                             "password": "<пароль_пользователя>"
                           }
@@ -3127,7 +3153,7 @@ Connection Manager позволяет создавать подключения 
 
     * `onPremise` — настройки для подключения к пользовательской инсталляции:
 
-        * `connectionUrl` — URL для подключения к БД PostgreSQL в формате `jdbc:postgresql://<адрес_хоста>:<порт>/<имя_БД>`.
+        * `connectionUrl` — URL для подключения к БД PostgreSQL в формате `jdbc:postgresql://<адрес_хоста>:<порт>/<имя_бд>`.
         * `userName` — имя пользователя для подключения к БД PostgreSQL.
         * `password` — пароль пользователя для подключения к БД PostgreSQL.
 
@@ -3149,12 +3175,12 @@ Connection Manager позволяет создавать подключения 
         -d '{
               "cluster_id": "<идентификатор_кластера>",
               "catalog": {
-                "name": "<имя_каталога_Trino>",
+                "name": "<имя_каталога_trino>",
                 "connector": {
                   "postgresql": {
                     "connection": {
                       "on_premise": {
-                        "connection_url": "<URL_для_подключения>",
+                        "connection_url": "<url_для_подключения>",
                         "user_name": "<имя_пользователя>",
                         "password": "<пароль_пользователя>"
                       }
@@ -3174,7 +3200,7 @@ Connection Manager позволяет создавать подключения 
 
     * `on_premise` — настройки для подключения к пользовательской инсталляции:
 
-        * `connection_url` — URL для подключения к БД PostgreSQL в формате `jdbc:postgresql://<адрес_хоста>:<порт>/<имя_БД>`.
+        * `connection_url` — URL для подключения к БД PostgreSQL в формате `jdbc:postgresql://<адрес_хоста>:<порт>/<имя_бд>`.
         * `user_name` — имя пользователя для подключения к БД PostgreSQL.
         * `password` — пароль пользователя для подключения к БД PostgreSQL.
 
@@ -3201,6 +3227,7 @@ Connection Manager позволяет создавать подключения 
     * **Идентификатор подключения** — идентификатор подключения в Connection Manager для подключения к кластеру MySQL®.
 
         Чтобы узнать идентификатор подключения:
+
         1. В [консоли управления](https://console.yandex.cloud) выберите каталог.
         1. [Перейдите](https://console.yandex.cloud/link/managed-mysql) в сервис **Managed Service for&nbsp;MySQL**.
         1. Нажмите на имя нужного кластера и перейдите на вкладку **Подключения**.
@@ -3215,9 +3242,9 @@ Connection Manager позволяет создавать подключения 
         * `serverTimezone` — временная зона, которую использует MySQL®, например, `UTC` или `Europe/Moscow`;
         
            {% note info %}
-           
+        
            Параметр устарел, используйте `connectionTimeZone`.
-           
+        
            {% endnote %}
         
         * `autoReconnect` — использовать ли автоматическое переподключение. Значение: `true` или `false`;
@@ -3236,7 +3263,7 @@ Connection Manager позволяет создавать подключения 
     Пример команды:
 
     ```bash
-    yc managed-trino catalog create mysql <имя_каталога_Trino> \
+    yc managed-trino catalog create mysql <имя_каталога_trino> \
       --cluster-id <идентификатор_кластера> \
       --connection-manager-connection-id <идентификатор_подключения> \
       --connection-manager-connection-properties <список_настроек_подключения_MySQL®> \
@@ -3249,6 +3276,7 @@ Connection Manager позволяет создавать подключения 
     * `--connection-manager-connection-id` — идентификатор подключения в Connection Manager для подключения к кластеру MySQL®.
 
         Чтобы узнать идентификатор подключения:
+
         1. В [консоли управления](https://console.yandex.cloud) выберите каталог.
         1. [Перейдите](https://console.yandex.cloud/link/managed-postgresql) в сервис **Managed Service for&nbsp;PostgreSQL**.
         1. Нажмите на имя нужного кластера и перейдите на вкладку **Подключения**.
@@ -3263,9 +3291,9 @@ Connection Manager позволяет создавать подключения 
        * `serverTimezone` — временная зона, которую использует MySQL®, например, `UTC` или `Europe/Moscow`;
        
           {% note info %}
-          
+       
           Параметр устарел, используйте `connectionTimeZone`.
-          
+       
           {% endnote %}
        
        * `autoReconnect` — использовать ли автоматическое переподключение. Значение: `true` или `false`;
@@ -3284,7 +3312,7 @@ Connection Manager позволяет создавать подключения 
     Пример конфигурации:
 
     ```hcl
-    resource "yandex_trino_catalog" "<имя_каталога_Trino>" {
+    resource "yandex_trino_catalog" "<имя_каталога_trino>" {
       ...
       mysql = {
         connection_manager = {
@@ -3307,6 +3335,7 @@ Connection Manager позволяет создавать подключения 
         * `connection_id` — идентификатор подключения в Connection Manager для подключения к кластеру MySQL®.
 
             Чтобы узнать идентификатор подключения:
+
             1. В [консоли управления](https://console.yandex.cloud) выберите каталог.
             1. [Перейдите](https://console.yandex.cloud/link/managed-mysql) в сервис **Managed Service for&nbsp;MySQL**.
             1. Нажмите на имя нужного кластера и перейдите на вкладку **Подключения**.
@@ -3321,9 +3350,9 @@ Connection Manager позволяет создавать подключения 
            * `serverTimezone` — временная зона, которую использует MySQL®, например, `UTC` или `Europe/Moscow`;
            
               {% note info %}
-              
+           
               Параметр устарел, используйте `connectionTimeZone`.
-              
+           
               {% endnote %}
            
            * `autoReconnect` — использовать ли автоматическое переподключение. Значение: `true` или `false`;
@@ -3349,7 +3378,7 @@ Connection Manager позволяет создавать подключения 
         --url 'https://trino.api.cloud.yandex.net/managed-trino/v1/clusters/<идентификатор_кластера>/catalogs' \
         --data '{
                   "catalog": {
-                    "name": "<имя_каталога_Trino>",
+                    "name": "<имя_каталога_trino>",
                     "connector": {
                       "mysql": {
                         "connection": {
@@ -3376,6 +3405,7 @@ Connection Manager позволяет создавать подключения 
         * `connectionId` — идентификатор подключения в Connection Manager для подключения к кластеру MySQL®.
 
             Чтобы узнать идентификатор подключения:
+
             1. В [консоли управления](https://console.yandex.cloud) выберите каталог.
             1. [Перейдите](https://console.yandex.cloud/link/managed-mysql) в сервис **Managed Service for&nbsp;MySQL**.
             1. Нажмите на имя нужного кластера и перейдите на вкладку **Подключения**.
@@ -3390,9 +3420,9 @@ Connection Manager позволяет создавать подключения 
            * `serverTimezone` — временная зона, которую использует MySQL®, например, `UTC` или `Europe/Moscow`;
            
               {% note info %}
-              
+           
               Параметр устарел, используйте `connectionTimeZone`.
-              
+           
               {% endnote %}
            
            * `autoReconnect` — использовать ли автоматическое переподключение. Значение: `true` или `false`;
@@ -3422,7 +3452,7 @@ Connection Manager позволяет создавать подключения 
         -d '{
               "cluster_id": "<идентификатор_кластера>",
               "catalog": {
-                "name": "<имя_каталога_Trino>",
+                "name": "<имя_каталога_trino>",
                 "connector": {
                   "mysql": {
                     "connection": {
@@ -3451,6 +3481,7 @@ Connection Manager позволяет создавать подключения 
         * `connection_id` — идентификатор подключения в Connection Manager для подключения к кластеру MySQL®.
 
             Чтобы узнать идентификатор подключения:
+
             1. В [консоли управления](https://console.yandex.cloud) выберите каталог.
             1. [Перейдите](https://console.yandex.cloud/link/managed-mysql) в сервис **Managed Service for&nbsp;MySQL**.
             1. Нажмите на имя нужного кластера и перейдите на вкладку **Подключения**.
@@ -3465,9 +3496,9 @@ Connection Manager позволяет создавать подключения 
            * `serverTimezone` — временная зона, которую использует MySQL®, например, `UTC` или `Europe/Moscow`;
            
               {% note info %}
-              
+           
               Параметр устарел, используйте `connectionTimeZone`.
-              
+           
               {% endnote %}
            
            * `autoReconnect` — использовать ли автоматическое переподключение. Значение: `true` или `false`;
@@ -3501,9 +3532,9 @@ Connection Manager позволяет создавать подключения 
     Пример команды:
 
     ```bash
-    yc managed-trino catalog create mysql <имя_каталога_Trino> \
+    yc managed-trino catalog create mysql <имя_каталога_trino> \
       --cluster-id <идентификатор_кластера> \
-      --on-premise-connection-url <URL_для_подключения> \
+      --on-premise-connection-url <url_для_подключения> \
       --on-premise-user-name <имя_пользователя> \
       --on-premise-password <пароль_пользователя> \
       --additional-properties <список_дополнительных_настроек>
@@ -3522,11 +3553,11 @@ Connection Manager позволяет создавать подключения 
     Пример конфигурации:
 
     ```hcl
-    resource "yandex_trino_catalog" "<имя_каталога_Trino>" {
+    resource "yandex_trino_catalog" "<имя_каталога_trino>" {
       ...
       mysql = {
         on_premise = {
-          connection_url = "<URL_для_подключения>"
+          connection_url = "<url_для_подключения>"
           user_name      = "<имя_пользователя>"
           password       = "<пароль_пользователя>"
         }
@@ -3559,12 +3590,12 @@ Connection Manager позволяет создавать подключения 
         --url 'https://trino.api.cloud.yandex.net/managed-trino/v1/clusters/<идентификатор_кластера>/catalogs' \
         --data '{
                   "catalog": {
-                    "name": "<имя_каталога_Trino>",
+                    "name": "<имя_каталога_trino>",
                     "connector": {
                       "mysql": {
                         "connection": {
                           "onPremise": {
-                            "connectionUrl": "<URL_для_подключения>",
+                            "connectionUrl": "<url_для_подключения>",
                             "userName": "<имя_пользователя>",
                             "password": "<пароль_пользователя>"
                           }
@@ -3604,12 +3635,12 @@ Connection Manager позволяет создавать подключения 
         -d '{
               "cluster_id": "<идентификатор_кластера>",
               "catalog": {
-                "name": "<имя_каталога_Trino>",
+                "name": "<имя_каталога_trino>",
                 "connector": {
                   "mysql": {
                     "connection": {
                       "on_premise": {
-                        "connection_url": "<URL_для_подключения>",
+                        "connection_url": "<url_для_подключения>",
                         "user_name": "<имя_пользователя>",
                         "password": "<пароль_пользователя>"
                       }
@@ -3646,7 +3677,7 @@ Connection Manager позволяет создавать подключения 
 - Консоль управления {#console}
 
     * **Тип подключения** — Ручная настройка.
-    * **URL** — URL для подключения к БД Microsoft SQL Server в формате `jdbc:sqlserver://<адрес_хоста>:<порт>;databaseName=<имя_БД>`.
+    * **URL** — URL для подключения к БД Microsoft SQL Server в формате `jdbc:sqlserver://<адрес_хоста>:<порт>;databaseName=<имя_бд>`.
     * **Имя пользователя** — имя пользователя для подключения к БД Microsoft SQL Server.
     * **Пароль** — пароль пользователя для подключения к БД Microsoft SQL Server.
     * **Дополнительные настройки** — в формате `ключ: значение`. Список доступных настроек в [официальной документации](https://trino.io/docs/current/connector/sqlserver.html).
@@ -3656,9 +3687,9 @@ Connection Manager позволяет создавать подключения 
     Пример команды:
 
     ```bash
-    yc managed-trino catalog create sqlserver <имя_каталога_Trino> \
+    yc managed-trino catalog create sqlserver <имя_каталога_trino> \
       --cluster-id <идентификатор_кластера> \
-      --on-premise-connection-url <URL_для_подключения> \
+      --on-premise-connection-url '<url_для_подключения>' \
       --on-premise-user-name <имя_пользователя> \
       --on-premise-password <пароль_пользователя> \
       --additional-properties <список_дополнительных_настроек>
@@ -3667,7 +3698,7 @@ Connection Manager позволяет создавать подключения 
     Где:
 
     * `--cluster-id` — идентификатор кластера, в котором создается каталог Trino. Идентификатор кластера можно запросить со [списком кластеров](cluster-list.md#list-clusters).
-    * `--on-premise-connection-url` — URL для подключения к БД Microsoft SQL Server в формате `jdbc:sqlserver://<адрес_хоста>:<порт>;databaseName=<имя_БД>`.
+    * `--on-premise-connection-url` — URL для подключения к БД Microsoft SQL Server в формате `jdbc:sqlserver://<адрес_хоста>:<порт>;databaseName=<имя_бд>`.
     * `--on-premise-user-name` — имя пользователя для подключения к БД Microsoft SQL Server.
     * `--on-premise-password` — пароль пользователя для подключения к БД Microsoft SQL Server.
     * `--additional-properties` — дополнительные настройки в формате `ключ=значение`. Список доступных настроек в [официальной документации](https://trino.io/docs/current/connector/sqlserver.html).
@@ -3677,11 +3708,11 @@ Connection Manager позволяет создавать подключения 
     Пример конфигурации:
 
     ```hcl
-    resource "yandex_trino_catalog" "<имя_каталога_Trino>" {
+    resource "yandex_trino_catalog" "<имя_каталога_trino>" {
       ...
       sqlserver = {
         on_premise = {
-          connection_url = "<URL_для_подключения>"
+          connection_url = "<url_для_подключения>"
           user_name      = "<имя_пользователя>"
           password       = "<пароль_пользователя>"
         }
@@ -3696,7 +3727,7 @@ Connection Manager позволяет создавать подключения 
 
     * `on_premise` — настройки для подключения к пользовательской инсталляции:
 
-        * `connection_url` — URL для подключения к БД Microsoft SQL Server в формате `jdbc:sqlserver://<адрес_хоста>:<порт>;databaseName=<имя_БД>`.
+        * `connection_url` — URL для подключения к БД Microsoft SQL Server в формате `jdbc:sqlserver://<адрес_хоста>:<порт>;databaseName=<имя_бд>`.
         * `user_name` — имя пользователя для подключения к БД Microsoft SQL Server.
         * `password` — пароль пользователя для подключения к БД Microsoft SQL Server.
 
@@ -3714,12 +3745,12 @@ Connection Manager позволяет создавать подключения 
         --url 'https://trino.api.cloud.yandex.net/managed-trino/v1/clusters/<идентификатор_кластера>/catalogs' \
         --data '{
                   "catalog": {
-                    "name": "<имя_каталога_Trino>",
+                    "name": "<имя_каталога_trino>",
                     "connector": {
                       "sqlserver": {
                         "connection": {
                           "onPremise": {
-                            "connectionUrl": "<URL_для_подключения>",
+                            "connectionUrl": "<url_для_подключения>",
                             "userName": "<имя_пользователя>",
                             "password": "<пароль_пользователя>"
                           }
@@ -3737,7 +3768,7 @@ Connection Manager позволяет создавать подключения 
 
     * `onPremise` — настройки для подключения к пользовательской инсталляции:
 
-        * `connectionUrl` — URL для подключения к БД Microsoft SQL Server в формате `jdbc:sqlserver://<адрес_хоста>:<порт>;databaseName=<имя_БД>`.
+        * `connectionUrl` — URL для подключения к БД Microsoft SQL Server в формате `jdbc:sqlserver://<адрес_хоста>:<порт>;databaseName=<имя_бд>`.
         * `userName` — имя пользователя для подключения к БД Microsoft SQL Server.
         * `password` — пароль пользователя для подключения к БД Microsoft SQL Server.
 
@@ -3759,12 +3790,12 @@ Connection Manager позволяет создавать подключения 
         -d '{
               "cluster_id": "<идентификатор_кластера>",
               "catalog": {
-                "name": "<имя_каталога_Trino>",
+                "name": "<имя_каталога_trino>",
                 "connector": {
                   "sqlserver": {
                     "connection": {
                       "on_premise": {
-                        "connection_url": "<URL_для_подключения>",
+                        "connection_url": "<url_для_подключения>",
                         "user_name": "<имя_пользователя>",
                         "password": "<пароль_пользователя>"
                       }
@@ -3784,7 +3815,7 @@ Connection Manager позволяет создавать подключения 
 
     * `on_premise` — настройки для подключения к пользовательской инсталляции:
 
-        * `connection_url` — URL для подключения к БД Microsoft SQL Server в формате `jdbc:sqlserver://<адрес_хоста>:<порт>;databaseName=<имя_БД>`.
+        * `connection_url` — URL для подключения к БД Microsoft SQL Server в формате `jdbc:sqlserver://<адрес_хоста>:<порт>;databaseName=<имя_бд>`.
         * `user_name` — имя пользователя для подключения к БД Microsoft SQL Server.
         * `password` — пароль пользователя для подключения к БД Microsoft SQL Server.
 
@@ -3809,7 +3840,7 @@ Connection Manager позволяет создавать подключения 
     Пример команды:
 
     ```bash
-    yc managed-trino catalog create tpcds <имя_каталога_Trino> \
+    yc managed-trino catalog create tpcds <имя_каталога_trino> \
       --cluster-id <идентификатор_кластера> \
       --additional-properties <список_дополнительных_настроек>
     ```
@@ -3824,7 +3855,7 @@ Connection Manager позволяет создавать подключения 
     Пример конфигурации:
 
     ```hcl
-    resource "yandex_trino_catalog" "<имя_каталога_Trino>" {
+    resource "yandex_trino_catalog" "<имя_каталога_trino>" {
       ...
       tpcds = {
         additional_properties = {
@@ -3848,7 +3879,7 @@ Connection Manager позволяет создавать подключения 
         --url 'https://trino.api.cloud.yandex.net/managed-trino/v1/clusters/<идентификатор_кластера>/catalogs' \
         --data '{
                   "catalog": {
-                    "name": "<имя_каталога_Trino>",
+                    "name": "<имя_каталога_trino>",
                     "connector": {
                       "tpcds": {
                         "additionalProperties": {
@@ -3878,7 +3909,7 @@ Connection Manager позволяет создавать подключения 
         -d '{
               "cluster_id": "<идентификатор_кластера>",
               "catalog": {
-                "name": "<имя_каталога_Trino>",
+                "name": "<имя_каталога_trino>",
                 "connector": {
                   "tpcds": {
                     "additional_properties": {
@@ -3913,7 +3944,7 @@ Connection Manager позволяет создавать подключения 
     Пример команды:
 
     ```bash
-    yc managed-trino catalog create tpch <имя_каталога_Trino> \
+    yc managed-trino catalog create tpch <имя_каталога_trino> \
       --cluster-id <идентификатор_кластера> \
       --additional-properties <список_дополнительных_настроек>
     ```
@@ -3928,7 +3959,7 @@ Connection Manager позволяет создавать подключения 
     Пример конфигурации:
 
     ```hcl
-    resource "yandex_trino_catalog" "<имя_каталога_Trino>" {
+    resource "yandex_trino_catalog" "<имя_каталога_trino>" {
       ...
       tpch = {
         additional_properties = {
@@ -3952,7 +3983,7 @@ Connection Manager позволяет создавать подключения 
         --url 'https://trino.api.cloud.yandex.net/managed-trino/v1/clusters/<идентификатор_кластера>/catalogs' \
         --data '{
                   "catalog": {
-                    "name": "<имя_каталога_Trino>",
+                    "name": "<имя_каталога_trino>",
                     "connector": {
                       "tpch": {
                         "additionalProperties": {
@@ -3982,7 +4013,7 @@ Connection Manager позволяет создавать подключения 
         -d '{
               "cluster_id": "<идентификатор_кластера>",
               "catalog": {
-                "name": "<имя_каталога_Trino>",
+                "name": "<имя_каталога_trino>",
                 "connector": {
                   "tpch": {
                     "additional_properties": {

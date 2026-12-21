@@ -2,6 +2,8 @@
 
 Чтобы подключиться к кластеру {{ mtr-name }}:
 
+1. Если у вас еще нет CLI {{ yandex-cloud }}, [установите и инициализируйте его](../../cli/quickstart.md#install).
+
 1. Создайте [IAM-токен](../../iam/concepts/authorization/iam-token.md) и поместите его в переменную окружения `TRINO_PASSWORD`:
 
    ```bash
@@ -10,7 +12,9 @@
 
    IAM-токен, хранящийся в переменной `TRINO_PASSWORD`, служит паролем для подключения к кластеру {{ mtr-name }}. Чтобы использовать его, укажите при подключении параметр `--password`.
 
-1. Подключитесь к кластеру {{ mtr-name }}:
+1. Подключитесь к кластеру {{ mtr-name }}.
+
+   {% include [private-endpoint](private-endpoint.md) %}
 
    ```bash
    ./trino https://c-<идентификатор_кластера>.trino.yandexcloud.net --user iam --password

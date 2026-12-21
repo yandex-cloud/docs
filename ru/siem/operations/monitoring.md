@@ -25,7 +25,7 @@ alternate:
 
 - Интерфейс {{ cloud-center }} {#cloud-center}
 
-  1. Войдте в [{{ cloud-center }}]({{ cloud-center-link }}) и перейдите на вкладку [{{ security-name }}]({{ link-sd-main }}).
+  1. Войдите в [{{ cloud-center }}]({{ cloud-center-link }}) и перейдите на вкладку [{{ security-name }}]({{ link-sd-main }}).
   1. На панели слева выберите ![siem](../../_assets/siem/siem.svg) **{{ ui-key.yacloud_org.security-center.label_siem }}**.
   1. Перейдите на вкладку **{{ ui-key.yacloud_org.security.siem.SiemPageLayout.monitoring_g8HSZ }}**.
   1. Выберите период из списка или укажите произвольный диапазон дат.

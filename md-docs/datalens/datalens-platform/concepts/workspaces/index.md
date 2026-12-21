@@ -1,6 +1,6 @@
-[Документация Yandex Cloud](../../../../index.md) > [Yandex DataLens](../../../index.md) > [Yandex DataLens Platform](../../index.md) > Рабочие пространства > Обзор
+[Документация Yandex Cloud](../../../../index.md) > [Yandex DataLens](../../../index.md) > [Yandex DataLens Platform](../../index.md) > Рабочие пространства > Среда разработки и хранение файлов
 
-# Рабочие пространства в Yandex DataLens Platform
+# Среда разработки и хранение файлов
 
 _Рабочее пространство_ — среда разработки на базе VS Code, доступная в браузере. В рабочем пространстве можно писать и редактировать код на Python, Scala и Spark SQL, а также DAG-файлы Apache Airflow™.
 
@@ -32,7 +32,7 @@ _Рабочее пространство_ — среда разработки н
 
 Для интерактивного исследования данных на Python используйте ноутбуки Jupyter: расширение и ядро Python в рабочем пространстве уже установлены. Создайте ноутбук и выберите ядро **Python 3.12 (Workspace)**.
 
-Код Spark-заданий можно писать и редактировать в рабочем пространстве. Задания запускаются через [API платформы](https://api.datalens.tech). Для регулярных запусков используйте [пайплайны Apache Airflow™](../airflow/index.md).
+Код Spark-заданий можно писать и редактировать в рабочем пространстве. Задания запускаются через [API платформы](https://api.datalens.tech). Для регулярных запусков используйте [пайплайны Apache Airflow™](../airflow/index.md). Подготовка файла, примеры кода и способы запуска описаны в разделе [Работа с заданиями Apache Spark™](../../operations/clusters/spark-jobs.md).
 
 Секреты для кода храните в [Yandex Lockbox](../../../../lockbox/concepts/index.md).
 
@@ -45,5 +45,5 @@ _Рабочее пространство_ — среда разработки н
 #### Полезные ссылки {#see-also}
 
 * [Создание и управление рабочими пространствами](../../operations/workspaces/manage-workspaces.md)
-* [Кластеры и окружения в Yandex DataLens Platform](../clusters/index.md)
-* [Пайплайны в Yandex DataLens Platform](../airflow/index.md)
+* [Окружения и вычислительные ресурсы](../clusters/index.md)
+* [Устройство и выполнение пайплайнов](../airflow/index.md)

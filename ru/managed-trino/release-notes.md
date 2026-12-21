@@ -83,7 +83,7 @@ alternate:
 
 * 21 июля 2025 {{ mtr-name }} перешел на стадию [General Availability](../overview/concepts/launch-stages.md), и за его использование начала взиматься плата в соответствии с [правилами тарификации](pricing.md).
 * Добавлена возможность [получать подробную информацию об операции для кластера](operations/cluster-list.md).
-* Добавлена возможность [получать список каталогов {{ TR }} в кластере](operations/cluster-list.md).
+* Добавлена возможность [получать список каталогов {{ TR }} в кластере](operations/catalog-list.md#list-catalogs).
 
 ## Июнь 2025 {#june-2025}
 

@@ -204,8 +204,8 @@ blocks:
         gravityIcon:
           name: FileCode
           color: text-color
-        urlTitle: Галерея в DataLens
-        url: ./concepts/gallery
+        urlTitle: HTML-страницы
+        url: ./html-pages/index
         size: s
         controlPosition: content
         animated: false

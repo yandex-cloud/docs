@@ -36,9 +36,9 @@
     1. Чтобы изменить каталог, выполните команду:
 
         ```bash
-        yc managed-trino catalog update <тип_коннектора> <имя_каталога_Trino> \
+        yc managed-trino catalog update <тип_коннектора> <имя_каталога_trino> \
             --cluster-id <идентификатор_кластера> \
-            --new-name <новое_имя_каталога_Trino>
+            --new-name <новое_имя_каталога_trino>
         ```
 
         Идентификатор кластера можно получить со [списком кластеров](cluster-list.md#list-clusters), имя каталога Trino — со [списком каталогов Trino в кластере](catalog-list.md#list-catalogs).
@@ -54,10 +54,10 @@
     1. Измените настройки каталога Trino в блоке `yandex_trino_catalog`:
 
         ```hcl
-        resource "yandex_trino_catalog" "<имя_каталога_Trino>" {
+        resource "yandex_trino_catalog" "<имя_каталога_trino>" {
           ...
           <тип_коннектора> = {
-            <настройки_каталога_Trino>
+            <настройки_каталога_trino>
           }
         }
         ```
@@ -117,23 +117,36 @@
             --request PATCH \
             --header "Authorization: Bearer $IAM_TOKEN" \
             --header "Content-Type: application/json" \
-            --url 'https://trino.api.cloud.yandex.net/managed-trino/v1/clusters/<идентификатор_кластера>/catalogs/<идентификатор_каталога_Trino>' \
+            --url 'https://trino.api.cloud.yandex.net/managed-trino/v1/clusters/<идентификатор_кластера>/catalogs/<идентификатор_каталога_trino>' \
             --data '{
-                      "updateMask": "catalog.name,catalog.connector.<тип_коннектора>.<путь_к_настройке>.<настройка_1>,catalog.connector.<тип_коннектора>.<путь_к_настройке>.<настройка_2>,...,catalog.connector.<тип_коннектора>.<путь_к_настройке>.<настройка_N>",
+                      "updateMask": "catalog.name",
                       "catalog": {
-                        "name": "<новое_имя_каталога_Trino>",
-                        "connector": {
-                          "<тип_коннектора>": {
-                            <изменяемые_настройки_каталога_Trino>
-                          }
-                        }
+                        "name": "<новое_имя_каталога>"
                       }
                     }'
         ```
 
         Где `updateMask` — перечень изменяемых параметров в одну строку через запятую.
 
-        [Подробнее о настройках каталога Trino](catalog-create.md#catalog-settings) для разных типов коннекторов.
+        В этом примере меняется только имя каталога. Если указать в маске `catalog.connector`, API заменит всю [конфигурацию коннектора](catalog-create.md#catalog-settings).
+
+        Поле `additionalProperties` тоже обновляется целиком. Например, чтобы изменить `tpch.splits-per-node` и сохранить значение `tpch.column-naming`, передайте в параметре `--data` обе настройки коннектора TPC-H.
+
+        ```json
+        {
+          "updateMask": "catalog.connector.tpch.additionalProperties",
+          "catalog": {
+            "connector": {
+              "tpch": {
+                "additionalProperties": {
+                  "tpch.splits-per-node": "8",
+                  "tpch.column-naming": "STANDARD"
+                }
+              }
+            }
+          }
+        }
+        ```
 
         Идентификатор кластера можно запросить со [списком кластеров в каталоге](cluster-list.md#list-clusters), идентификатор каталога — со [списком каталогов Trino в кластере](catalog-list.md).
 
@@ -187,23 +200,12 @@
             -rpc-header "Authorization: Bearer $IAM_TOKEN" \
             -d '{
                   "cluster_id": "<идентификатор_кластера>",
-                  "catalog_id": "<идентификатор_каталога_Trino>",
+                  "catalog_id": "<идентификатор_каталога>",
                   "update_mask": {
-                    "paths": [
-                      "catalog.name",
-                      "catalog.connector.<тип_коннектора>.<путь_к_настройке>.<настройка_1>",
-                      "catalog.connector.<тип_коннектора>.<путь_к_настройке>.<настройка_2>",
-                      ...
-                      "catalog.connector.<тип_коннектора>.<путь_к_настройке>.<настройка_N>"
-                    ]
+                    "paths": ["catalog.name"]
                   },
                   "catalog": {
-                    "name": "<новое_имя_каталога_Trino>",
-                    "connector": {
-                      "<тип_коннектора>": {
-                        <изменяемые_настройки_каталога_Trino>
-                      }
-                    }
+                    "name": "<новое_имя_каталога>"
                   }
                 }' \
             trino.api.cloud.yandex.net:443 \
@@ -212,7 +214,27 @@
 
         Где `update_mask` — перечень изменяемых параметров в виде массива строк `paths[]`.
 
-        [Подробнее о настройках каталога Trino](catalog-create.md#catalog-settings) для разных типов коннекторов.
+        В этом примере меняется только имя каталога. Если указать в маске `catalog.connector`, API заменит всю [конфигурацию коннектора](catalog-create.md#catalog-settings).
+
+        Поле `additional_properties` тоже обновляется целиком. Например, чтобы изменить `tpch.splits-per-node` и сохранить значение `tpch.column-naming`, передайте в параметре `-d` обе настройки коннектора TPC-H.
+
+        ```json
+        {
+          "cluster_id": "<идентификатор_кластера>",
+          "catalog_id": "<идентификатор_каталога>",
+          "update_mask": {"paths": ["catalog.connector.tpch.additional_properties"]},
+          "catalog": {
+            "connector": {
+              "tpch": {
+                "additional_properties": {
+                  "tpch.splits-per-node": "8",
+                  "tpch.column-naming": "STANDARD"
+                }
+              }
+            }
+          }
+        }
+        ```
 
         Идентификатор кластера можно запросить со [списком кластеров в каталоге](cluster-list.md#list-clusters), идентификатор каталога — со [списком каталогов Trino в кластере](catalog-list.md).
 

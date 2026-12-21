@@ -121,7 +121,7 @@ yandex.cloud.audit.<имя_сервиса>.<имя_события>
 `mcp_hub.InvokeMcpTool` | Вызов инструмента MCP-сервера
 `mcp_hub.ListMcpTools` | Получение списка инструментов MCP-сервера
 `mcp_hub.StartMcpSession` | Запуск сессии MCP-сервера
-`realtime.CloseSession` | Закрытие [сессии](https://aistudio.yandex.ru/docs/ru/ai-studio/concepts/agents/realtime#sessions) Realtime API
+`realtime.CloseSession` | Закрытие [сессии](https://aistudio.yandex.ru/docs/ru/ai-studio/concepts/agents/realtime-sessions#connection) Realtime API
 `realtime.CreatePrompt` | Создание промпта голосового агента
 `realtime.CreateSession` | Создание сессии Realtime API
 `realtime.DeletePrompt` | Удаление промпта голосового агента

@@ -6,13 +6,14 @@ _Имперсонацией_ в Managed Service for Trino называется �
 
 По умолчанию кластер Trino не имеет прав доступа к пользовательским ресурсам. Чтобы обеспечить доступ к ним, [создайте сервисный аккаунт](../../iam/operations/sa/create.md#create-sa) с нужными ролями и привяжите его к кластеру Trino при [создании](../operations/cluster-create.md#create-cluster) или [изменении](../operations/cluster-update.md#change-sa) кластера. После этого [координатор](index.md#coordinator) и [воркеры](index.md#workers) смогут аутентифицироваться от имени сервисного аккаунта. Например, аутентификация в хранилище Object Storage для [коннекторов](index.md#connector) Hive, Iceberg и Delta Lake выполняется от имени сервисного аккаунта кластера.
 
-Благодаря имперсонации кластер Trino поддерживает интеграцию с другими сервисами Yandex Cloud. Среди них [Yandex Cloud Logging](../../logging/migration-to-monium.md), [Monium Metrics](../../monium/metrics/overview.md), [Yandex Connection Manager](../../metadata-hub/concepts/connection-manager.md) и [Yandex Object Storage](../../storage/index.md).
+Благодаря имперсонации кластер Trino поддерживает интеграцию с другими сервисами Yandex Cloud. Среди них [Monium Logs](../../monium/logs/logs-explorer.md), [Monium Metrics](../../monium/metrics/overview.md), [Yandex Connection Manager](../../metadata-hub/concepts/connection-manager.md) и [Yandex Object Storage](../../storage/concepts/index.md).
 
-Чтобы кластер мог взаимодействовать с сервисами, назначьте его сервисному аккаунту роли:
-* [managed-trino.integrationProvider](../security.md#managed-trino-integrationProvider) — она позволяет кластеру записывать логи в Cloud Logging или поставлять метрики в Monium Metrics.
-* [connection-manager.user](../../metadata-hub/security/connection-manager-roles.md#connection-manager-user) — для использования подключений из Connection Manager.
-* [lockbox.payloadViewer](../../lockbox/security/index.md#lockbox-payloadViewer) — для использования [секретов](../../metadata-hub/concepts/secret.md) из сервиса Yandex Lockbox.
-* [storage.editor](../../storage/security/index.md#storage-editor) — для взаимодействия с бакетом Object Storage.
+Назначьте сервисному аккаунту роль [managed-trino.integrationProvider](../security.md#managed-trino-integrationProvider) на каталог Yandex Cloud, в котором находится кластер. Эта роль позволяет кластеру отправлять метрики и логи в Monium. Дополнительно назначать роль [monium.logs.writer](../../monium/security/index.md#monium-logs-writer) не нужно.
+
+Дополнительные роли зависят от того, к каким ресурсам обращается кластер.
+
+* Для Connection Manager — [connection-manager.user](../../metadata-hub/security/connection-manager-roles.md#connection-manager-user) на подключение и [lockbox.payloadViewer](../../lockbox/security/index.md#lockbox-payloadViewer) на [секрет](../../metadata-hub/concepts/secret.md) этого подключения в Yandex Lockbox.
+* Для чтения и записи данных в вашем бакете Object Storage — [storage.editor](../../storage/security/index.md#storage-editor) на бакет.
 
 ## Доступные для интеграции сервисы {#services}
 
@@ -20,9 +21,9 @@ _Имперсонацией_ в Managed Service for Trino называется �
 
 Connection Manager — это сервис управления параметрами подключений к пользовательским инсталляциям баз данных с безопасным хранением паролей к ним. Если в [каталоге](index.md#catalog) кластера Managed Service for Trino указан тип подключения **Connection Manager**, сервисный аккаунт кластера получает параметры подключения (сетевые адреса, порты, зашифрованные имя и пароль пользователя) по его идентификатору в Connection Manager.
 
-### Cloud Logging {#cloud-logging-integration}
+### Monium Logs {#cloud-logging-integration}
 
-Cloud Logging — это сервис для хранения и чтения логов сервисов Yandex Cloud. Если в кластере Managed Service for Trino включено логирование, логи кластера сохраняются в [лог-группу по умолчанию](../../logging/migration-to-monium.md) выбранного каталога или в пользовательскую лог-группу Cloud Logging.
+Monium Logs — сервис для сбора, хранения и анализа логов приложений и ресурсов Yandex Cloud. В нем можно [просматривать логи кластера](../operations/cluster-logs.md) за выбранный период и находить сообщения об ошибках.
 
 Включить логирование можно при [создании](../operations/cluster-create.md) или [изменении](../operations/cluster-update.md#change-additional-settings) кластера.
 

@@ -42,11 +42,11 @@ To get started with {{ datalens-platform-short-name }}:
 
        {% note info %}
 
-       To activate a {{ datalens-platform-short-name }} instance, the user must have the `admin` or `owner` role. For more information about roles, see [{#T}](../../organization/security/index.md).
+       To activate a {{ datalens-platform-short-name }} instance, the user must have the `admin` or `owner` role. For more information about roles, see [{#T}]({{ link-docs }}/organization/security/).
 
        {% endnote %}
 
-     * If you have a cloud but no organization, click **Add new DataLens**. In the window that opens, enter a name and description for your organization and click **Create organization and DataLens**. For more information about working with organizations, see [Getting started with organizations](../../organization/quickstart.md).
+     * If you have a cloud but no organization, click **Add new DataLens**. In the window that opens, enter a name and description for your organization and click **Create organization and DataLens**. For more information about working with organizations, see [Getting started with organizations]({{ link-docs }}/organization/quickstart).
 
 {% endlist %}
 

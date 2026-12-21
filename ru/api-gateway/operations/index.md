@@ -40,7 +40,7 @@ alternate:
 * [Создать триггер для {{ message-queue-name }}](trigger/ymq-trigger-create.md)
 * [Создать триггер для {{ objstorage-name }}](trigger/os-trigger-create.md)
 * [Создать триггер для {{ container-registry-name }}](trigger/cr-trigger-create.md)
-* [Создать триггер для бюджетов](trigger/budget-trigger-create.md)
+* [Создать триггер для уведомлений о потреблении](trigger/budget-trigger-create.md)
 * [Создать триггер для {{ yds-name }}](trigger/data-streams-trigger-create.md)
 * [Создать триггер для почты](trigger/mail-trigger-create.md)
 * [Создать триггер для Телемоста](trigger/yandex-messenger-trigger-create.md)

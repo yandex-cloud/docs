@@ -2,7 +2,7 @@
 
 # Yandex DataLens Platform
 
- - [Обзор сервиса](concepts/index.md)
+ - [Устройство и возможности платформы](concepts/index.md)
 
  - [Начало работы](quickstart.md)
 
@@ -34,7 +34,7 @@
 
 ## Пайплайны
 
- - [Обзор](concepts/airflow/index.md)
+ - [Устройство и выполнение пайплайнов](concepts/airflow/index.md)
 
  - [Управление пайплайнами](operations/airflow/manage-airflow.md)
 
@@ -50,7 +50,7 @@
 
 ## Редактор SQL
 
- - [Обзор](concepts/sql/index.md)
+ - [Возможности редактора SQL](concepts/sql/index.md)
 
  - [Работа с редактором SQL](operations/sql/work-with-sql.md)
 
@@ -64,17 +64,19 @@
 
 ## Рабочие пространства
 
- - [Обзор](concepts/workspaces/index.md)
+ - [Среда разработки и хранение файлов](concepts/workspaces/index.md)
 
  - [Управление рабочими пространствами](operations/workspaces/manage-workspaces.md)
 
 ## Кластеры и окружения
 
- - [Обзор](concepts/clusters/index.md)
+ - [Окружения и вычислительные ресурсы](concepts/clusters/index.md)
 
  - [Управление окружениями](operations/clusters/manage-environment.md)
 
  - [Управление кластерами](operations/clusters/manage-clusters.md)
+
+ - [Работа с заданиями Spark](operations/clusters/spark-jobs.md)
 
 ## Управление доступом
 

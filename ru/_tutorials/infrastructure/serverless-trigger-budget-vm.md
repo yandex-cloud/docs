@@ -1,7 +1,7 @@
-# Создание триггера для бюджетов, который вызывает функцию {{ sf-name }} для остановки ВМ
+# Создание триггера для уведомлений о потреблении, который вызывает функцию {{ sf-name }} для остановки ВМ
 
 
-Создайте триггер для [бюджетов](../../billing/concepts/budget.md), который вызывает [функцию](../../functions/concepts/function.md) {{ sf-name }}. Функция будет останавливать [виртуальные машины](../../compute/concepts/vm.md#project) {{ compute-name }} при превышении пороговых значений, заданных в уведомлении о потреблении.
+Создайте триггер для [уведомлений о потреблении](../../billing/concepts/budget.md), который вызывает [функцию](../../functions/concepts/function.md) {{ sf-name }}. Функция будет останавливать [виртуальные машины](../../compute/concepts/vm.md#project) {{ compute-name }} при превышении пороговых значений, заданных в уведомлении о потреблении.
 
 Чтобы развернуть проект:
 1. [Скачайте проект](#download).
@@ -9,7 +9,7 @@
 1. [Подготовьте ZIP-архив с кодом функции](#prepare-zip).
 1. [Создайте функцию {{ sf-name }}](#create-function).
 1. [Создайте уведомление о потреблении](#create-budget).
-1. [Создайте триггер для бюджетов](#create-trigger).
+1. [Создайте триггер для уведомлений о потреблении](#create-trigger).
 1. [Создайте виртуальные машины {{ compute-name }}](#create-vm).
 1. [Проверьте, что ВМ останавливаются по триггеру](#test).
 
@@ -245,7 +245,7 @@ zip src.zip index.go go.mod
 
 {% include [create-budget-for-triggering](../_tutorials_includes/create-budget-for-triggering.md) %}
 
-## Создайте триггер для бюджетов {#create-trigger}
+## Создайте триггер для уведомлений о потреблении {#create-trigger}
 
 {% list tabs group=instructions %}
 
@@ -267,7 +267,7 @@ zip src.zip index.go go.mod
 
 - CLI {#cli}
 
-    Чтобы создать триггер для бюджетов, который вызывает функцию `function-for-budget`, выполните команду:
+    Чтобы создать триггер для уведомлений о потреблении, который вызывает функцию `function-for-budget`, выполните команду:
 
     ```bash
     yc serverless trigger create billing-budget \
@@ -306,7 +306,7 @@ zip src.zip index.go go.mod
 
 - API {#api}
 
-    Чтобы создать триггер для бюджетов, воспользуйтесь методом [create](../../functions/triggers/api-ref/Trigger/create.md) для ресурса [Trigger](../../functions/triggers/api-ref/Trigger/index.md).
+    Чтобы создать триггер для уведомлений о потреблении, воспользуйтесь методом [create](../../functions/triggers/api-ref/Trigger/create.md) для ресурса [Trigger](../../functions/triggers/api-ref/Trigger/index.md).
 
 {% endlist %}
 
@@ -337,7 +337,7 @@ zip src.zip index.go go.mod
         Где:
 
         * `--name` — имя виртуальной машины.
-        * `--labels` — метка. Триггер для бюджетов будет останавливать виртуальную машину при достижении пороговых значений, если значение метки `target-for-stop` равно `true`.
+        * `--labels` — метка. Триггер для уведомлений о потреблении будет останавливать виртуальную машину при достижении пороговых значений, если значение метки `target-for-stop` равно `true`.
         * `--zone` — [зона доступности](../../overview/concepts/geo-scope.md), которая соответствует выбранной подсети.
 
           {% include [list-zones-yc](../../_includes/list-zones-yc.md) %}
@@ -399,13 +399,13 @@ zip src.zip index.go go.mod
 
 ## Убедитесь, что ВМ останавливаются по триггеру {#test}
 
-Дождитесь, когда будут достигнуты пороговые значения, которые вы указали в уведомлении о потреблении. Убедитесь, что триггер для бюджетов запустил функцию и виртуальные машины `target-instance-1` и `target-instance-2` остановились.
+Дождитесь, когда будут достигнуты пороговые значения, которые вы указали в уведомлении о потреблении. Убедитесь, что триггер для уведомлений о потреблении запустил функцию, а виртуальные машины `target-instance-1` и `target-instance-2` остановились.
 
 ## Как удалить созданные ресурсы {#clear-out}
 
 Чтобы перестать платить за созданные ресурсы:
 
-1. [Удалите](../../functions/operations/trigger/trigger-delete.md) триггер для бюджетов.
+1. [Удалите](../../functions/operations/trigger/trigger-delete.md) триггер для уведомлений о потреблении.
 1. [Удалите](../../functions/operations/function/function-delete.md) функцию.
 1. [Удалите](../../compute/operations/vm-control/vm-delete.md) виртуальные машины.
 1. [Удалите](../../iam/operations/sa/delete.md) сервисный аккаунт.

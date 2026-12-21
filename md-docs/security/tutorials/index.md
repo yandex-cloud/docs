@@ -61,7 +61,9 @@
 * [Создать SAML-приложение в Yandex Identity Hub для интеграции с Zabbix](single-sign-on/saml-zabbix.md)
 * [Создать SAML-приложение в Yandex Identity Hub для интеграции с Пассворк](single-sign-on/saml-passwork.md)
 * [Создать SAML-приложение в Yandex Identity Hub для интеграции с Яндекс 360](single-sign-on/saml-yandex-360.md)
-* [Создать SAML-приложение в Yandex Identity Hub для интеграции с консолью управления Яндекс Браузера для организаций](single-sign-on/saml-ya-browser-corporate.md)
+* Яндекс Браузер для организаций
+    * [SAML](single-sign-on/saml-ya-browser-corporate.md)
+    * [OpenID Connect](single-sign-on/oidc-ya-browser-corporate.md)
 * [Использовать OIDC-приложение и OAuth2 Proxy для настройки единого входа в приложения, не поддерживающие SSO](single-sign-on/oidc-nginx-oauth2-proxy.md)
 
 ## Сетевая безопасность {#network-security}

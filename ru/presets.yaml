@@ -116,7 +116,7 @@ default:
   cloud-center-link: https://center.yandex.cloud
   cloud-desktop-full-name: Yandex Cloud Desktop
   cloud-desktop-name: Cloud Desktop
-  cloud-link-site: https://yandex.cloud/ru
+  cloud-link-site: https://yandex.cloud/ru/
   cloud-logging-full-name: Yandex Cloud Logging
   cloud-logging-name: Cloud Logging
   cloud-logging-short-name: Cloud Logging
@@ -325,7 +325,7 @@ default:
   link-console-settings: https://console.yandex.cloud/settings
   link-console-support: https://center.yandex.cloud/support
   link-console-yq: https://yq.yandex.cloud
-  link-datalens-docs: https://yandex.cloud/ru/docs/datalens
+  link-datalens-docs: https://datalens.ru/cloud/docs/ru/datalens
   link-datalens-main: https://datalens.ru
   link-datalens-main-promo: https://datalens.ru/promo
   link-datalens-main-skip-promo: https://datalens.ru/?skipPromo=true
@@ -1200,7 +1200,6 @@ default:
   roles-lockbox-editor: lockbox.editor
   roles-lockbox-payloadviewer: lockbox.payloadViewer
   roles-lockbox-viewer: lockbox.viewer
-  roles-logging-reader: logging.reader
   roles-logging-writer: logging.writer
   roles-mdb-admin: mdb.admin
   roles-mdb-viewer: mdb.viewer
@@ -3105,6 +3104,7 @@ default:
           button_continue: Продолжить
       header:
         action:
+          open-in-mx: Перейти в Метрики
           settings: Настройки
         description:
           field:
@@ -3737,7 +3737,11 @@ default:
             saml-title_kyofk: SAML (Security Assertion Markup Language)
             section-app-type_mbu85: Тип приложения
           AppEditPage:
+            authentication-method-client-secret-basic_vigV6: Client secret basic
+            authentication-method-client-secret-post_2finZ: Client secret post
+            field-authentication-methods_hsMDW: Authentication methods
             field-require-pkce_9rAab: Требовать PKCE
+            section-security_vCS1Q: Безопасность OAuth/OIDC
           AppPageLayout:
             action_add_attribute: Добавить атрибут
             action_add_group_attribute: Добавить атрибут группы
@@ -4070,6 +4074,7 @@ default:
         label_dspm: Контроль данных
         label_settings: Параметры Security Deck
         label_siem: SIEM
+        label_ycdr: YCDR
         onboarding:
           label_select-default-folder: Выберите каталог по умолчанию
         overview:
@@ -8755,6 +8760,9 @@ default:
         section_rbac: Настройки доступа
         section_resource-management: Управление ресурсами
         title_catalogs: Каталоги
+        TrinoDynamicField:
+          ConnectionSelect:
+            label_connection-type_hfCWo: Тип подключения
       ui:
         components:
           button_open-ai-assistant: Чат с AI

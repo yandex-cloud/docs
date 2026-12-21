@@ -1,5 +1,5 @@
 ---
-title: Редактор SQL в {{ datalens-platform-full-name }}
+title: Возможности редактора SQL в {{ datalens-platform-full-name }}
 description: Как открывать подключение в Редакторе SQL и отправлять SQL-запросы из интерфейса {{ datalens-platform-short-name }}.
 alternate:
   - href: ru/datalens/datalens-platform/concepts/sql/index.md
@@ -7,7 +7,7 @@ alternate:
     title: Markdown version
 ---
 
-# Редактор SQL в {{ datalens-platform-full-name }}
+# Возможности редактора SQL
 
 {% include [overview-intro](../../../../_includes/dlp/sql-editor/overview-intro.md) %}
 

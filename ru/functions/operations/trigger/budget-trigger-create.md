@@ -4,15 +4,15 @@ alternate:
     type: text/markdown
     title: Markdown version
 ---
-# Создать триггер для бюджетов, который вызывает функцию {{ sf-name }}
+# Создать триггер для уведомлений о потреблении, который вызывает функцию {{ sf-name }}
 
-Создайте [триггер для бюджетов](../../concepts/trigger/budget-trigger.md), который будет вызывать [функцию](../../concepts/function.md) {{ sf-name }} при превышении пороговых значений.
+Создайте [триггер для уведомлений о потреблении](../../concepts/trigger/budget-trigger.md), который будет вызывать [функцию](../../concepts/function.md) {{ sf-name }} при превышении пороговых значений.
 
 ## Перед началом работы {#before-you-begin}
 
 {% include [trigger-before-you-begin](../../../_includes/functions/trigger-before-you-begin.md) %}
 
-* Бюджет, при превышении порога которого триггер будет запускаться. Если у вас нет бюджета, [создайте его](../../../billing/operations/budgets.md).
+* [Уведомление о потреблении](../../../billing/concepts/budget.md), при превышении порога которого триггер будет запускаться. Если у вас нет уведомления о потреблении, [создайте его](../../../billing/operations/budgets.md).
 
 ## Создать триггер {#trigger-create}
 
@@ -38,7 +38,7 @@ alternate:
 
         * В поле **{{ ui-key.yacloud.serverless-functions.triggers.form.field_type }}** выберите `{{ ui-key.yacloud.serverless-functions.triggers.form.label_billing-budget }}`.
 
-    1. В блоке **{{ ui-key.yacloud.serverless-functions.triggers.form.section_billing-budget }}** выберите платежный аккаунт и бюджет. Можно выбрать **{{ ui-key.yacloud.serverless-functions.triggers.form.label_any-budget }}**.
+    1. В блоке **{{ ui-key.yacloud.serverless-functions.triggers.form.section_billing-budget }}** выберите платежный аккаунт и уведомление о потреблении. Можно выбрать **{{ ui-key.yacloud.serverless-functions.triggers.form.label_any-budget }}**.
 
     1. В блоке **Приёмники**:
 
@@ -72,7 +72,7 @@ alternate:
     yc serverless trigger create billing-budget \
       --name <имя_триггера> \
       --billing-account-id <идентификатор_платежного_аккаунта> \
-      --budget-id <идентификатор_бюджета> \
+      --budget-id <идентификатор_уведомления_о_потреблении> \
       --invoke-function-id <идентификатор_функции> \
       --invoke-function-service-account-id <идентификатор_сервисного_аккаунта> \
       --retry-attempts 1 \
@@ -85,7 +85,7 @@ alternate:
 
     * `--name` — имя триггера.
     * `--billing-account-id` — идентификатор платежного аккаунта.
-    * `--budget-id` — идентификатор бюджета.
+    * `--budget-id` — идентификатор уведомления о потреблении.
 
     {% include [trigger-cli-param](../../../_includes/functions/trigger-cli-param.md) %}
 
@@ -119,7 +119,7 @@ alternate:
 
     {% include [terraform-install](../../../_includes/terraform-install.md) %}
 
-    Чтобы создать триггер для бюджетов, который вызывает функцию:
+    Чтобы создать триггер для уведомлений о потреблении, который вызывает функцию:
 
     1. Опишите в конфигурационном файле параметры триггера:
 
@@ -129,7 +129,7 @@ alternate:
          source = {
            billing_budget = {
              billing_account_id = "<идентификатор_платежного_аккаунта>"
-             budget_id          = "<идентификатор_бюджета>"
+             budget_id          = "<идентификатор_уведомления_о_потреблении>"
            }
          }
          action = [{
@@ -157,10 +157,10 @@ alternate:
 
        * `source` — параметры источника событий:
 
-         * `billing_budget` — параметры бюджета:
+         * `billing_budget` — параметры уведомления о потреблении:
 
            * `billing_account_id` — идентификатор платежного аккаунта.
-           * `budget_id` — идентификатор бюджета. Необязательный параметр. Если параметр не указан, триггер срабатывает для любого бюджета платежного аккаунта.
+           * `budget_id` — идентификатор уведомления о потреблении. Необязательный параметр. Если параметр не указан, триггер срабатывает для любого уведомления о потреблении в платежном аккаунте.
 
        {% include [tf-triggers-action-function](../../../_includes/functions/tf-triggers-action-function.md) %}
 
@@ -178,7 +178,7 @@ alternate:
 
 - API {#api}
 
-  Чтобы создать триггер для бюджетов, воспользуйтесь методом REST API [create](../../triggers/api-ref/Trigger/create.md) для ресурса [Trigger](../../triggers/api-ref/Trigger/index.md) или вызовом gRPC API [TriggerService/Create](../../triggers/api-ref/grpc/Trigger/create.md).
+  Чтобы создать триггер для уведомлений о потреблении, воспользуйтесь методом REST API [create](../../triggers/api-ref/Trigger/create.md) для ресурса [Trigger](../../triggers/api-ref/Trigger/index.md) или вызовом gRPC API [TriggerService/Create](../../triggers/api-ref/grpc/Trigger/create.md).
 
 {% endlist %}
 

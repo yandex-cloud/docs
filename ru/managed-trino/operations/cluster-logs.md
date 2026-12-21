@@ -1,40 +1,37 @@
 ---
+title: Просмотр логов кластера в {{ mtr-full-name }}
+description: Вы можете посмотреть логи кластера {{ mtr-name }} в {{ monium-name }} за выбранный период.
 alternate:
   - href: ru/managed-trino/operations/cluster-logs.md
     type: text/markdown
     title: Markdown version
 ---
+
 # Просмотр логов кластера {{ TR }}
 
-{{ mtr-name }} позволяет [получить фрагмент логов кластера](#get-log) за выбранный период.
+## Получить логи кластера {#get-log}
 
-{% include [log-duration](../../_includes/mdb/log-duration.md) %}
+Перед просмотром убедитесь, что для кластера [настроена отправка логов](cluster-update.md#change-additional-settings) в {{ monium-name }}.
 
-## Получить лог кластера {#get-log}
+{% include [logging-roles](../../_includes/managed-trino/logging-roles.md) %}
+
+Для просмотра списка кластеров в консоли управления нужна роль [managed-trino.viewer](../security.md#managed-trino-viewer) на каталог. Если список недоступен, запросите у администратора идентификаторы каталога и кластера. С этими идентификаторами начните с шага 3.
 
 {% list tabs group=instructions %}
 
 - Консоль управления {#console}
 
-    1. В [консоли управления]({{ link-console-main }}) выберите каталог.
-    1. [Перейдите]({{ link-console-main }}/link/managed-trino) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-trino }}**.
-    1. Нажмите на имя нужного кластера и выберите вкладку **{{ ui-key.yacloud.common.logs }}**.
-    1. Укажите **Уровень** логов и период времени, за который нужно отобразить лог.
+    1. В [консоли управления]({{ link-console-main }}) выберите каталог, в котором находится кластер, и [скопируйте идентификатор каталога](../../resource-manager/operations/folder/get-id.md).
+    1. [Перейдите]({{ link-console-main }}/link/managed-trino) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-trino }}** и скопируйте идентификатор нужного кластера из [списка кластеров](cluster-list.md#list-clusters).
+    1. Перейдите в [{{ monium-name }}]({{ link-monium }}), [откройте логи](../../monium/logs/logs-explorer.md#logs-search) и выберите период.
+    1. Введите запрос, подставив идентификаторы каталога и кластера.
 
-- CLI {#cli}
-
-    При помощи YC CLI вы можете получить логи кластера {{ mtr-name }} из [лог-группы](../../logging/migration-to-monium.md) сервиса {{ cloud-logging-full-name }}.
-
-    1. {% include [cli-install](../../_includes/cli-install.md) %}
-
-    1. {% include [default-catalogue](../../_includes/default-catalogue.md) %}
-
-    1. Чтобы посмотреть записи в лог-группе, выполните команду:
-
-        ```
-        yc logging read --group-name <имя_лог-группы> --follow
+        ```text
+        {project="folder__<идентификатор_каталога>", service="__managed-trino__", resource_id="<идентификатор_кластера>"}
         ```
 
-        Вы можете посмотреть имя лог-группы на вкладке **{{ ui-key.yacloud.common.overview }}** кластера {{ mtr-name }}.
+    1. Нажмите **{{ ui-key.yacloud_monitoring.querystring.action.execute-query }}**.
 
 {% endlist %}
+
+Для логов, которые ранее отправлялись в {{ cloud-logging-name }}, используйте [инструкцию по доступу к историческим логам](../../logging/migration-to-monium.md).

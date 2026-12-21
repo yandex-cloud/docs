@@ -1,5 +1,5 @@
 ---
-title: Мониторинг состояния кластера {{ mtr-name }}
+title: Мониторинг состояния кластера {{ mtr-full-name }}
 description: Из статьи вы узнаете, как осуществлять мониторинг состояния кластера {{ mtr-name }}.
 alternate:
   - href: ru/managed-trino/operations/monitoring.md
@@ -38,7 +38,7 @@ alternate:
     * **Total cluster nodes** — количество хостов кластера.
     * **Total Available Processors** — количество доступных CPU.
     * **Cluster distributed memory (cluster memory pool)** — объем распределенной памяти кластера.
-        
+
       * **Total Distributed Bytes** — общий объем памяти (в гигабайтах).
       * **Free Distributed Bytes** — объем свободной памяти (в гигабайтах).
 
@@ -87,9 +87,9 @@ alternate:
       Метрики кластера передаются в проект {{ monium-name }} `folder__<идентификатор_каталога>`, автоматически созданный для [каталога](../../resource-manager/concepts/resources-hierarchy.md#folder), в котором расположен этот кластер.
   1. На панели слева выберите ![layout-cells-large](../../_assets/console-icons/layout-cells-large.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.dashboards.title }}** и перейдите на вкладку **{{ ui-key.yacloud_monitoring.dashboard.tab.service-dashboards }}**.
   1. Откройте дашборд **{{ mtr-name }} — Cluster Overview**. Если на дашборде доступны параметры, выберите нужный кластер.
-  1. На нужном графике нажмите ![rectangle-pulse](../../_assets/console-icons/rectangle-pulse.svg) **Перейти в Метрики**.
-  1. На панели нужного запроса справа вверху нажмите ![ellipsis](../../_assets/console-icons/ellipsis.svg) и выберите **Создать алерт по запросу** или **{{ ui-key.yacloud_monitoring.querystring.action.create-alert-from-all-queries }}**.
-  1. Укажите название алерта. В блоке **Условия срабатывания** выберите запрос для проверки, функцию агрегации и функцию сравнения. Задайте пороги **Warning** и **Alarm**, окно и задержку вычисления.
+  1. На нужном графике нажмите ![rectangle-pulse](../../_assets/console-icons/rectangle-pulse.svg) **{{ ui-key.yacloud_monitoring.header.action.open-in-mx }}**.
+  1. В правом верхнем углу панели запроса нажмите ![ellipsis](../../_assets/console-icons/ellipsis.svg) и выберите **Создать алерт по запросу** или **{{ ui-key.yacloud_monitoring.querystring.action.create-alert-from-all-queries }}**.
+  1. Укажите название алерта. В блоке **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.alert-conditions }}** выберите запрос для проверки, функцию агрегации и функцию сравнения. Задайте пороги **Warning** и **Alarm**, окно и задержку вычисления.
   1. Добавьте [канал уведомлений](../../monium/operations/alert/create-channel.md) и выберите статусы для отправки уведомлений.
   1. Нажмите **{{ ui-key.yacloud_monitoring.monitoring-alerts.action.calculate-alert }}** и проверьте график, значения запросов и статус алерта.
   1. Нажмите кнопку **{{ ui-key.yacloud_monitoring.actions.common.create }}**.

@@ -6,7 +6,7 @@
 
 ## Удалить кластер {#delete}
 
-Перед удалением кластера отключите его защиту от удаления, если она включена.
+Если для кластера включена защита от удаления, [отключите ее в дополнительных настройках](cluster-update.md#change-additional-settings).
 
 {% list tabs group=instructions %}
 
@@ -88,6 +88,6 @@
 
         Идентификатор кластера можно запросить со [списком кластеров в каталоге](cluster-list.md#list-clusters).
 
-    1. Убедитесь, что запрос был выполнен успешно, изучив [ответ сервера](../api-ref/grpc/Cluster/create.md#yandex.cloud.operation.Operation).
+    1. Убедитесь, что запрос был выполнен успешно, изучив [ответ сервера](../api-ref/grpc/Cluster/delete.md#yandex.cloud.operation.Operation).
 
 {% endlist %}

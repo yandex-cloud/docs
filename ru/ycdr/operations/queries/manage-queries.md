@@ -19,7 +19,7 @@ alternate:
 
 {% list tabs group=instructions %}
 
-- Интерфейс {{ sd-name }} {#cloud-sd}
+- Интерфейс {{ cloud-center }} {#cloud-center}
 
   1. Откройте расследование.
   1. Нажмите **{{ ui-key.yacloud_org.security.siem.InvestigationPageLayout.newQuery_mzeBV }}**.
@@ -39,7 +39,7 @@ alternate:
 
 {% list tabs group=instructions %}
 
-- Интерфейс {{ sd-name }} {#cloud-sd}
+- Интерфейс {{ cloud-center }} {#cloud-center}
 
   1. Откройте расследование с нужным запросом.
   1. Выберите вкладку с запросом.
@@ -55,7 +55,7 @@ alternate:
 
 {% list tabs group=instructions %}
 
-- Интерфейс {{ sd-name }} {#cloud-sd}
+- Интерфейс {{ cloud-center }} {#cloud-center}
 
   1. Нажмите на селектор периода рядом с кнопкой запуска.
   1. Выберите один из пресетов:
@@ -83,7 +83,7 @@ alternate:
 
 {% list tabs group=instructions %}
 
-- Интерфейс {{ sd-name }} {#cloud-sd}
+- Интерфейс {{ cloud-center }} {#cloud-center}
 
   1. Убедитесь, что запрос введен в редакторе.
   1. Выберите временной период.
@@ -101,7 +101,7 @@ alternate:
 
 {% list tabs group=instructions %}
 
-- Интерфейс {{ sd-name }} {#cloud-sd}
+- Интерфейс {{ cloud-center }} {#cloud-center}
 
   1. Во время выполнения запроса нажмите кнопку остановки.
   1. Запрос перейдет в статус **{{ ui-key.yacloud_org.security.siem.cell-result-canceled_fqtbJ }}**.
@@ -114,7 +114,7 @@ alternate:
 
 {% list tabs group=instructions %}
 
-- Интерфейс {{ sd-name }} {#cloud-sd}
+- Интерфейс {{ cloud-center }} {#cloud-center}
 
   1. Нажмите на название запроса на вкладке.
   1. Введите новое название.
@@ -128,7 +128,7 @@ alternate:
 
 {% list tabs group=instructions %}
 
-- Интерфейс {{ sd-name }} {#cloud-sd}
+- Интерфейс {{ cloud-center }} {#cloud-center}
 
   1. Нажмите правой кнопкой мыши на вкладку запроса.
   1. Выберите **{{ ui-key.yacloud_org.security.siem.action_delete_wM5k5 }}**.
@@ -148,7 +148,7 @@ alternate:
 
 {% list tabs group=instructions %}
 
-- Интерфейс {{ sd-name }} {#cloud-sd}
+- Интерфейс {{ cloud-center }} {#cloud-center}
 
   1. Откройте запрос.
   1. В меню действий выберите **{{ ui-key.yacloud_org.security.siem.cell-result-action-share_i1khy }}**.
@@ -164,7 +164,7 @@ alternate:
 
 {% list tabs group=instructions %}
 
-- Интерфейс {{ sd-name }} {#cloud-sd}
+- Интерфейс {{ cloud-center }} {#cloud-center}
 
   1. Выполните запрос.
   1. В таблице результатов нажмите на значок настройки столбцов.

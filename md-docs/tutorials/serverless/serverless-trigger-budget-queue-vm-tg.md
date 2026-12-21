@@ -7,7 +7,7 @@
 
 В этом руководстве вы создадите serverless-инфраструктуру, которая при превышении пороговых значений [уведомления о потреблении](../../billing/concepts/budget.md) будет останавливать запущенные виртуальные машины и отправлять пользователю уведомления в Telegram.
 
-[Триггер для бюджетов](../../functions/concepts/trigger/budget-trigger.md) будет вызывать [функцию](../../functions/concepts/function.md) Cloud Functions, а функция — останавливать [виртуальные машины](../../compute/concepts/vm.md#project) Compute Cloud и отправлять сообщение в [очередь](../../message-queue/concepts/queue.md) Yandex Message Queue.
+[Триггер для уведомлений о потреблении](../../functions/concepts/trigger/budget-trigger.md) будет вызывать [функцию](../../functions/concepts/function.md) Cloud Functions, а функция — останавливать [виртуальные машины](../../compute/concepts/vm.md#project) Compute Cloud и отправлять сообщение в [очередь](../../message-queue/concepts/queue.md) Yandex Message Queue.
 
 [Триггер для Message Queue](../../functions/concepts/trigger/ymq-trigger.md) будет передавать поступившие в очередь сообщения во вторую функцию Cloud Functions, которая будет отправлять уведомления в Telegram с помощью специально созданного бота.
 
@@ -16,8 +16,8 @@
 1. [Подготовьте облако к работе](#before-you-begin).
 1. [Создайте уведомление о потреблении](#create-budget).
 1. [Создайте очередь Message Queue](#create-queue).
-1. [Создайте функцию Cloud Functions, которую будет вызывать триггер для бюджетов](#create-budget-function).
-1. [Создайте триггер для бюджетов](#create-budget-trigger).
+1. [Создайте функцию Cloud Functions, которую будет вызывать триггер для уведомлений о потреблении](#create-budget-function).
+1. [Создайте триггер для уведомлений о потреблении](#create-budget-trigger).
 1. [Зарегистрируйте Telegram-бота](#register-bot).
 1. [Создайте функцию Cloud Functions, которую будет вызывать триггер для Message Queue](#create-queue-function).
 1. [Создайте триггер для Message Queue](#create-queue-trigger).
@@ -267,7 +267,7 @@ git clone https://github.com/yandex-cloud-examples/yc-telegram-bot-with-trigger-
 
   1. Перейдите в сервис [**Yandex Cloud Billing**](https://center.yandex.cloud/billing/accounts).
   1. Выберите [платежный аккаунт](../../billing/concepts/billing-account.md).
-  1. В верхней части экрана в поле **ID** скопируйте идентификатор платежного аккаунта. Он понадобится при создании [триггера](../../functions/concepts/trigger/index.md) для бюджетов.
+  1. В верхней части экрана в поле **ID** скопируйте идентификатор платежного аккаунта. Он понадобится при создании [триггера](../../functions/concepts/trigger/index.md) для уведомлений о потреблении.
   1. На панели слева выберите ![megaphone](../../_assets/console-icons/megaphone.svg) **Уведомления о потреблении** и нажмите кнопку **Создать уведомление**. В открывшемся окне:
 
       1. Задайте основные параметры уведомления:
@@ -363,7 +363,7 @@ git clone https://github.com/yandex-cloud-examples/yc-telegram-bot-with-trigger-
 
 {% endlist %}
 
-## Создайте функцию Cloud Functions, которую будет вызывать триггер для бюджетов {#create-budget-function}
+## Создайте функцию Cloud Functions, которую будет вызывать триггер для уведомлений о потреблении {#create-budget-function}
 
 1. Подготовьте ZIP-архив с кодом функции.
 
@@ -496,7 +496,7 @@ git clone https://github.com/yandex-cloud-examples/yc-telegram-bot-with-trigger-
 
     {% endlist %}
 
-## Создайте триггер для бюджетов {#create-budget-trigger}
+## Создайте триггер для уведомлений о потреблении {#create-budget-trigger}
 
 {% list tabs group=instructions %}
 
@@ -520,7 +520,7 @@ git clone https://github.com/yandex-cloud-examples/yc-telegram-bot-with-trigger-
 
 - CLI {#cli}
 
-  Чтобы создать триггер для бюджетов, который вызывает функцию `budget-trigger-handler`, выполните команду:
+  Чтобы создать триггер для уведомлений о потреблении, который вызывает функцию `budget-trigger-handler`, выполните команду:
 
   ```bash
   yc serverless trigger create billing-budget \
@@ -559,7 +559,7 @@ git clone https://github.com/yandex-cloud-examples/yc-telegram-bot-with-trigger-
 
 - API {#api}
 
-  Чтобы создать триггер для бюджетов, воспользуйтесь методом [create](../../functions/triggers/api-ref/Trigger/create.md) для ресурса [Trigger](../../functions/triggers/api-ref/Trigger/index.md) или вызовом gRPC API [TriggerService/Create](../../functions/triggers/api-ref/grpc/Trigger/create.md).
+  Чтобы создать триггер для уведомлений о потреблении, воспользуйтесь методом [create](../../functions/triggers/api-ref/Trigger/create.md) для ресурса [Trigger](../../functions/triggers/api-ref/Trigger/index.md) или вызовом gRPC API [TriggerService/Create](../../functions/triggers/api-ref/grpc/Trigger/create.md).
 
 {% endlist %}
 
@@ -942,7 +942,7 @@ git clone https://github.com/yandex-cloud-examples/yc-telegram-bot-with-trigger-
 
 ## Убедитесь, что по триггеру останавливаются ВМ и отправляются уведомления в Telegram {#test}
 
-Дождитесь, когда будут достигнуты пороговые значения, которые вы указали в уведомлении о потреблении. Убедитесь, что при достижении пороговых значений уведомления виртуальные машины `target-instance-1` и `target-instance-2` остановились, а Telegram-бот отправил вам уведомление о срабатывании триггера для бюджета:
+Дождитесь, когда будут достигнуты пороговые значения, которые вы указали в уведомлении о потреблении. Убедитесь, что при достижении пороговых значений уведомления виртуальные машины `target-instance-1` и `target-instance-2` остановились, а Telegram-бот отправил вам сообщение о срабатывании триггера для уведомлений о потреблении:
 
 ```text
 Budget trigger was triggered!

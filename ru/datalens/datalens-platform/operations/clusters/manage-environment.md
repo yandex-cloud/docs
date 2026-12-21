@@ -21,17 +21,17 @@ alternate:
 
 ### Требования к облаку и сети {#before-you-begin}
 
-Для создания окружения нужна роль [resource-manager.admin](../../../../resource-manager/security/index.md#resource-manager-admin) на облако {{ yandex-cloud }}, в котором создается окружение, или роль с более широкими разрешениями.
+Для создания окружения нужна роль [resource-manager.admin]({{ link-docs }}/resource-manager/security/#resource-manager-admin) на облако {{ yandex-cloud }}, в котором создается окружение, или роль с более широкими разрешениями.
 
-Если вы создаете новое облако для окружения, нужна роль [organization-manager.editor](../../../../organization/security/index.md#organization-manager-editor) на организацию, в которой создается облако, или роль с более широкими разрешениями.
+Если вы создаете новое облако для окружения, нужна роль [organization-manager.editor]({{ link-docs }}/organization/security/#organization-manager-editor) на организацию, в которой создается облако, или роль с более широкими разрешениями.
 
-Для работы окружения необходимо облако {{ yandex-cloud }}, [привязанное к платежному аккаунту](../../../../billing/operations/pin-cloud.md).
+Для работы окружения необходимо облако {{ yandex-cloud }}, [привязанное к платежному аккаунту]({{ link-docs }}/billing/operations/pin-cloud).
 
 Перед созданием окружения вручную подготовьте в этом облаке:
 
-* [Облачную сеть](../../../../vpc/operations/network-create.md) хотя бы с одной [подсетью](../../../../vpc/operations/subnet-create.md).
-* [NAT-шлюз](../../../../vpc/operations/create-nat-gateway.md) в каталоге, где находится сеть.
-* [Таблицу маршрутизации](../../../../vpc/operations/static-route-create.md) в той же сети с маршрутом `0.0.0.0/0` через NAT-шлюз.
+* [Облачную сеть]({{ link-docs }}/vpc/operations/network-create) хотя бы с одной [подсетью]({{ link-docs }}/vpc/operations/subnet-create).
+* [NAT-шлюз]({{ link-docs }}/vpc/operations/create-nat-gateway) в каталоге, где находится сеть.
+* [Таблицу маршрутизации]({{ link-docs }}/vpc/operations/static-route-create) в той же сети с маршрутом `0.0.0.0/0` через NAT-шлюз.
 
 {% note warning %}
 
@@ -57,7 +57,7 @@ alternate:
 
 Окружение можно использовать для создания [кластеров {{ TR }} и {{ SPRK }}](manage-clusters.md), [REST-каталогов](../rest-catalog/create-rest-catalog.md) и [кластеров {{ AF }}](../airflow/manage-airflow.md#create-cluster).
 
-Чтобы эти объекты могли взаимодействовать друг с другом, создавайте их в одном облаке и в одном окружении.
+Если вы планируете подключить REST-каталог к кластеру {{ TR }} или {{ SPRK }}, создайте их в одном окружении. Кластер {{ AF }} можно создать в другом окружении. Пайплайн [запускает задания {{ SPRK }}](spark-jobs.md#run-airflow) через API {{ datalens-platform-short-name }}.
 
 ## Просмотр списка окружений {#list-environments}
 
@@ -92,5 +92,5 @@ alternate:
 
 1. В разделе ![image](../../../../_assets/datalens/compute.svg) **Кластеры** на вкладке **Окружения** откройте нужное окружение.
 1. В блоке **Основные настройки** посмотрите, какое облако указано в поле **Облако**.
-1. [Проверьте привязку этого облака к платежному аккаунту](../../../../billing/operations/pin-cloud.md#check-binding).
+1. [Проверьте привязку этого облака к платежному аккаунту]({{ link-docs }}/billing/operations/pin-cloud#check-binding).
 1. Для просмотра квот перейдите на [страницу квот в консоли управления]({{ link-console-quotas }}) и выберите это облако.

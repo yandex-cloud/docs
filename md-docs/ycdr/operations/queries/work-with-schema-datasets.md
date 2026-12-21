@@ -4,7 +4,7 @@
 
 {% note info %}
 
-Раздел YCDR появится в интерфейсе Security Deck после одобрения заявки на доступ. О том, как подключить организацию к сервису, в разделе [Подключение к Yandex Cloud Detection and Response](../connect.md).
+Раздел YCDR появится в интерфейсе Cloud Center на вкладке Security после одобрения заявки на доступ. О том, как подключить организацию к сервису, в разделе [Подключение к Yandex Cloud Detection and Response](../connect.md).
 
 {% endnote %}
 
@@ -18,7 +18,7 @@
 
 {% list tabs group=instructions %}
 
-- Интерфейс Security Deck {#cloud-sd}
+- Интерфейс Cloud Center {#cloud-center}
 
   1. Откройте панель **Данные для запроса**.
   1. Перейдите на вкладку **Схема базы**.
@@ -36,7 +36,7 @@
 
 {% list tabs group=instructions %}
 
-- Интерфейс Security Deck {#cloud-sd}
+- Интерфейс Cloud Center {#cloud-center}
 
   1. Откройте вкладку **Схема базы**.
   1. Введите название в поле **Поиск по полям**.
@@ -50,7 +50,7 @@
 
 {% list tabs group=instructions %}
 
-- Интерфейс Security Deck {#cloud-sd}
+- Интерфейс Cloud Center {#cloud-center}
 
   1. Нажмите на нужное поле в схеме базы данных.
   1. Выберите **Вставить в запрос**.
@@ -69,7 +69,7 @@
 
 {% list tabs group=instructions %}
 
-- Интерфейс Security Deck {#cloud-sd}
+- Интерфейс Cloud Center {#cloud-center}
 
   1. Откройте панель данных.
   1. Перейдите на вкладку **Датасеты**.
@@ -90,7 +90,7 @@
 
 {% list tabs group=instructions %}
 
-- Интерфейс Security Deck {#cloud-sd}
+- Интерфейс Cloud Center {#cloud-center}
 
   1. Откройте вкладку **Датасеты**.
   1. Перейдите в раздел **Lookup-таблица**.
@@ -104,7 +104,7 @@
 
 {% list tabs group=instructions %}
 
-- Интерфейс Security Deck {#cloud-sd}
+- Интерфейс Cloud Center {#cloud-center}
 
   1. Найдите нужный датасет.
   1. Нажмите на датасет.

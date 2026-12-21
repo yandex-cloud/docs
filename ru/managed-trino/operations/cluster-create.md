@@ -1,6 +1,6 @@
 ---
 title: Создание кластера {{ TR }}
-description: Каждый кластер {{ mtr-name }} состоит из набора компонентов {{ TR }}, каждый из которых может быть представлен в нескольких экземплярах. Экземпляры могут находиться в разных зонах доступности.
+description: Как создать кластер {{ mtr-name }}, настроить координатор и выбрать способ масштабирования воркеров.
 keywords:
   - создание кластера {{ TR }}
   - кластер {{ TR }}
@@ -13,7 +13,7 @@ alternate:
 
 # Создание кластера {{ TR }}
 
-Каждый [кластер](../../glossary/cluster.md) {{ mtr-name }} состоит из набора компонентов {{ TR }}: [координатора](../concepts/index.md#coordinator) и [воркеров](../concepts/index.md#workers), которые могут быть представлены в нескольких экземплярах.
+Каждый [кластер](../../glossary/cluster.md) {{ mtr-name }} состоит из набора компонентов {{ TR }}: [координатора](../concepts/index.md#coordinator) и [воркеров](../concepts/index.md#workers). В кластере один координатор. Количество воркеров зависит от [настроек масштабирования](../concepts/index.md#workers).
 
 ## Роли для создания кластера {#roles}
 
@@ -21,13 +21,15 @@ alternate:
 
 * [managed-trino.editor](../security.md#managed-trino-editor) — чтобы создать кластер;
 * [{{ roles-vpc-user }}](../../vpc/security/index.md#vpc-user) — чтобы работать с [сетью](../../vpc/concepts/network.md#network) кластера;
-* [{{ roles-logging-reader }}](../../logging/migration-to-monium.md) — чтобы просматривать логи кластера;
-* [logging.editor](../../logging/migration-to-monium.md) — чтобы управлять настройками логирования кластера;
 * [iam.serviceAccounts.user](../../iam/security/index.md#iam-serviceAccounts-user) — чтобы привязать сервисный аккаунт к кластеру.
 
-[Сервисному аккаунту](../../iam/concepts/users/service-accounts.md) кластера должны быть назначены роли `managed-trino.integrationProvider` и `storage.editor`. Это даст кластеру нужные права для работы с пользовательскими ресурсами. Подробнее в разделе [Имперсонация](../concepts/impersonation.md).
+[Сервисному аккаунту](../../iam/concepts/users/service-accounts.md) кластера назначьте роль [managed-trino.integrationProvider](../security.md#managed-trino-integrationProvider) на каталог {{ yandex-cloud }}, в котором создаете кластер. Эта роль позволяет отправлять метрики и логи в {{ monium-name }}.
+
+Если для [Exchange Manager](../concepts/retry-policy.md#exchange-manager-storage) вы используете собственный бакет {{ objstorage-name }}, назначьте сервисному аккаунту роль [storage.editor](../../storage/security/index.md#storage-editor) на этот бакет. Для служебного бакета эта роль не нужна. Права для других интеграций перечислены в разделе [Имперсонация](../concepts/impersonation.md).
 
 О назначении ролей читайте в [документации {{ iam-full-name }}](../../iam/operations/roles/grant.md).
+
+{% include [logging-roles](../../_includes/managed-trino/logging-roles.md) %}
 
 ## Создать кластер {#create-cluster}
 
@@ -50,7 +52,7 @@ alternate:
 
         1. Выберите существующий [сервисный аккаунт](../../iam/concepts/users/service-accounts.md) или [создайте новый](../../iam/operations/sa/create.md).
 
-            Сервисному аккаунту должны быть назначены роли `managed-trino.integrationProvider` и `storage.editor`.
+            Чтобы создать новый сервисный аккаунт, нужна роль [iam.serviceAccounts.admin](../../iam/security/index.md#iam-serviceAccounts-admin) на каталог. Проверьте [роли выбранного сервисного аккаунта](#roles).
 
         1. Выберите [версию {{ TR }}](../concepts/versions.md#available-versions).
 
@@ -91,10 +93,10 @@ alternate:
 
     1. (Опционально) В блоке **{{ ui-key.yacloud.trino.title_catalogs }}** добавьте [каталоги Trino](../concepts/index.md#catalog). Вы можете сделать это как при создании кластера, так и позже. Подробнее в разделе [Создание каталога {{ TR }}](catalog-create.md).
     1. (Опционально) В блоке **{{ ui-key.yacloud.trino.ClusterView.RBACView.label_rbac-settings_o2F64 }}** задайте [правила доступа к объектам кластера](../concepts/access-control.md). Подробнее в разделе [{#T}](../operations/access-control.md).
-    1. (Опционально) В блоке **{{ ui-key.yacloud.trino.section_resource-management }}** задайте [конфигурацию ресурсных групп](../concepts/access-control.md). Подробнее в разделе [{#T}](manage-resource-groups.md).
+    1. (Опционально) В блоке **{{ ui-key.yacloud.trino.section_resource-management }}** задайте [конфигурацию ресурсных групп](../concepts/resource-groups.md). Подробнее в разделе [{#T}](manage-resource-groups.md).
     1. В блоке **{{ ui-key.yacloud.mdb.forms.section_additional }}**:
 
-        1. (Опционально) Включите защиту от удаления кластера.
+        1. (Опционально) Включите защиту от удаления кластера. Защита кластера от удаления не распространяется на данные в подключенных источниках.
         1. (Опционально) Выберите время [технического обслуживания](../concepts/maintenance.md) кластера:
 
             {% include [Maintenance window](../../_includes/mdb/console/maintenance-windows.md) %}
@@ -130,15 +132,7 @@ alternate:
 
            {% include notitle [tls-pg-ch](../../_includes/managed-trino/cluster-settings.md#tls-pg-ch) %}
 
-        1. (Опционально) Настройте логирование:
-
-            1. Включите настройку **{{ ui-key.yacloud.logging.field_logging }}**.
-            1. Выберите место записи логов:
-
-                * **{{ ui-key.yacloud.common.folder }}** — выберите каталог из списка. Логи будут записываться в лог-группу по умолчанию выбранного каталога.
-                * **{{ ui-key.yacloud.logging.label_group }}** — выберите [лог-группу](../../logging/migration-to-monium.md) из списка или создайте новую.
-
-            1. Выберите **{{ ui-key.yacloud.logging.label_minlevel }}** из списка.
+        1. (Опционально) Чтобы настроить отправку логов в {{ monium-name }}, воспользуйтесь вкладкой {{ TF }}, REST API или gRPC API.
 
     1. Нажмите кнопку **{{ ui-key.yacloud.common.create }}**.
 
@@ -164,7 +158,7 @@ alternate:
         {{ yc-mdb-tr }} cluster create --help
         ```
 
-    1. Укажите параметры кластера в команде создания (в примере приведены не все доступные параметры):
+    1. Подготовьте команду создания кластера. Если нужны дополнительные настройки, добавьте параметры из следующих примеров в эту же команду.
 
         ```bash
         {{ yc-mdb-tr }} cluster create \
@@ -202,16 +196,18 @@ alternate:
 
             * `resource-preset-id` — [класс вычислительных ресурсов](../concepts/instance-types.md) воркера.
             * `count` — фиксированное количество воркеров.
-            * `minCount` — минимальное количество воркеров для автоматического масштабирования.
-            * `maxCount` — максимальное количество воркеров для автоматического масштабирования.
+
+            Чтобы настроить автоматическое масштабирование, вместо `count` укажите минимальное (`min-count`) и максимальное (`max-count`) количество воркеров:
+
+            ```bash
+            --worker resource-preset-id=<класс_вычислительных_ресурсов>,min-count=<минимальное_количество_воркеров>,max-count=<максимальное_количество_воркеров>
+            ```
 
             {% include [host-resources-note](../../_includes/managed-trino/host-resources-note.md) %}
 
-            Укажите либо фиксированное количество воркеров (`count`), либо минимальное и максимальное количество воркеров (`minCount`, `maxCount`) для автоматического масштабирования.
-
         * {% include [Deletion protection](../../_includes/mdb/cli/deletion-protection.md) %}
 
-            Включенная защита от удаления не помешает подключиться к кластеру вручную и удалить его.
+            Защита кластера от удаления не распространяется на данные в подключенных источниках.
 
         * `--trusted-certs-from-files` — список путей к сертификатам, разделенных запятой.
 
@@ -221,36 +217,19 @@ alternate:
 
            {% include notitle [tls-pg-ch](../../_includes/managed-trino/cluster-settings.md#tls-pg-ch) %}
 
-    1. Чтобы включить отправку логов {{ TR }} в сервис [{{ cloud-logging-full-name }}](../../logging/migration-to-monium.md), задайте параметры логирования:
-
-        ```bash
-        {{ yc-mdb-tr }} cluster create <имя_кластера> \
-           ...
-           --log-enabled \
-           --log-folder-id <идентификатор_каталога> \
-           --log-min-level <уровень_логирования>
-        ```
-
-        Где:
-
-        * `--log-enabled` — включает логирование.
-        * `--log-folder-id` — идентификатор каталога. Логи будут записываться в [лог-группу](../../logging/migration-to-monium.md) по умолчанию для этого каталога.
-        * `--log-group-id` — идентификатор пользовательской лог-группы. Логи будут записываться в нее.
-
-            Вы можете указать только один из параметров: `--log-folder-id` или `--log-group-id`.
-
-        * `--log-min-level` — минимальный уровень логирования. Возможные значения: `TRACE`, `DEBUG`, `INFO` (значение по умолчанию), `WARN`, `ERROR` и `FATAL`.
-
     1. Чтобы включить политику [отказоустойчивого выполнения запросов](../concepts/retry-policy.md), задайте параметры:
 
         ```bash
-        {{ yc-mdb-tr }} cluster create <имя_кластера> \
-           ...
+        {{ yc-mdb-tr }} cluster create \
+          --name <имя_кластера> \
+          --service-account-id <идентификатор_сервисного_аккаунта> \
+          --subnet-ids <идентификатор_подсети> \
+          --coordinator resource-preset-id=<класс_хостов> \
+          --worker resource-preset-id=<класс_хостов>,count=1 \
            --retry-policy-enabled \
-           --retry-policy \
+           --retry-policy <тип_объекта_для_перезапроса> \
            --retry-policy-additional-properties <список_дополнительных_параметров_политики_перезапросов> \
            --retry-policy-exchange-manager-service-s3 \
-           --retry-policy-exchange-manager-s3-bucket <имя_пользовательского_бакета> \
            --retry-policy-exchange-manager-additional-properties <список_дополнительных_параметров_хранилища>
         ```
 
@@ -275,8 +254,12 @@ alternate:
     1. Чтобы добавить настройки выполнения запросов и выделения ресурсов для запросов, задайте параметр:
 
         ```bash
-        {{ yc-mdb-tr }} cluster create <имя_кластера> \
-           ...
+        {{ yc-mdb-tr }} cluster create \
+          --name <имя_кластера> \
+          --service-account-id <идентификатор_сервисного_аккаунта> \
+          --subnet-ids <идентификатор_подсети> \
+          --coordinator resource-preset-id=<класс_хостов> \
+          --worker resource-preset-id=<класс_хостов>,count=1 \
            --query-properties <список_настроек>
         ```
 
@@ -289,11 +272,13 @@ alternate:
     1. Чтобы настроить время [технического обслуживания](../concepts/maintenance.md) (в т. ч. для выключенных кластеров), передайте нужное значение в параметре `--maintenance-window`:
 
         ```bash
-        {{ yc-mdb-tr }} cluster create <имя_кластера> \
-           ...
-           --maintenance-window type=<тип_технического_обслуживания>,`
-                               `day=<день_недели>,`
-                               `hour=<порядковый_номер_часового_интервала> \
+        {{ yc-mdb-tr }} cluster create \
+          --name <имя_кластера> \
+          --service-account-id <идентификатор_сервисного_аккаунта> \
+          --subnet-ids <идентификатор_подсети> \
+          --coordinator resource-preset-id=<класс_хостов> \
+          --worker resource-preset-id=<класс_хостов>,count=1 \
+           --maintenance-window type=weekly,day=<день_недели>,hour=<порядковый_номер_часового_интервала>
         ```
 
         Где `type` — тип технического обслуживания:
@@ -303,12 +288,19 @@ alternate:
     1. Чтобы задать [правила доступа к объектам кластера](../concepts/access-control.md), создайте файл `access_control.yaml` с описанием правил и передайте его имя в параметре `--access-control-from-file`:
 
         ```bash
-        {{ yc-mdb-tr }} cluster create <имя_кластера> \
-           ...
+        {{ yc-mdb-tr }} cluster create \
+          --name <имя_кластера> \
+          --service-account-id <идентификатор_сервисного_аккаунта> \
+          --subnet-ids <идентификатор_подсети> \
+          --coordinator resource-preset-id=<класс_хостов> \
+          --worker resource-preset-id=<класс_хостов>,count=1 \
            --access-control-from-file access_control.yaml
         ```
 
-       Подробнее в разделе [{#T}](../operations/access-control.md).
+        Подробнее в разделе [{#T}](../operations/access-control.md).
+
+    1. Выполните подготовленную команду.
+    1. [Запросите список кластеров](cluster-list.md#list-clusters). Когда кластер будет готов к работе, в столбце `STATUS` появится значение `RUNNING`, а в столбце `HEALTH` — `ALIVE`.
 
 - {{ TF }} {#tf}
 
@@ -334,7 +326,7 @@ alternate:
 
     1. Чтобы создать в кластере [каталоги {{ TR }}](../concepts/index.md#catalog), добавьте в конфигурационный файл нужное количество ресурсов `yandex_trino_catalog`. Вы можете сделать это как при создании кластера, так и позже. Подробнее в разделе [Создание каталога {{ TR }}](catalog-create.md).
 
-    1. Чтобы включить отправку логов {{ TR }} в сервис [{{ cloud-logging-full-name }}](../../logging/migration-to-monium.md), добавьте к описанию кластера блок `logging`:
+    1. Чтобы включить отправку логов {{ TR }} в {{ monium-name }}, добавьте к описанию кластера блок `logging`:
 
         {% include [Terraform logging parameters description](../../_includes/managed-trino/terraform/logging-parameters.md) %}
 
@@ -385,7 +377,7 @@ alternate:
           "folderId": "<идентификатор_каталога>",
           "name": "<имя_кластера>",
           "description": "<описание_кластера>",
-          "labels": { <список_меток> },
+          "labels": {"<ключ>": "<значение>"},
           "trino": {
             "coordinatorConfig": {
               "resources": {
@@ -407,32 +399,28 @@ alternate:
               "policy": "<тип_объекта_для_перезапроса>",
               "exchangeManager": {
                 "storage": {
-                  "serviceS3": {},
                   "s3": {
                     "bucket": "<имя_пользовательского_бакета>"
                   }
                 },
-                "additionalProperties": {<дополнительные_параметры_хранилища>}
+                "additionalProperties": {}
               },
-              "additionalProperties": {<дополнительные_параметры_перезапросов>}
+              "additionalProperties": {}
             },
             "version": "<версия>",
             "resourceManagement": {
               "query": {
-                "properties": {
-                  <настройки_выполнения_запросов>,
-                  <настройки_выделения_ресурсов_кластера_для_запросов>
-                }
+                "properties": {}
               }
             },
             "tls": {
-              "trustedCertificates": [ <список_сертификатов> ]
+              "trustedCertificates": ["<сертификат_pem>"]
             },
-            "accessControl": { <конфигурация_правил_доступа> }
+            "accessControl": {}
           },
           "network": {
-            "subnetIds": [ <список_идентификаторов_подсетей> ],
-            "securityGroupIds": [ <список_идентификаторов_групп_безопасности> ],
+            "subnetIds": ["<идентификатор_подсети>"],
+            "securityGroupIds": ["<идентификатор_группы_безопасности>"],
             "privateAccess": {
               "enabled": "<включить_приватный_доступ_к_кластеру>"
             }
@@ -440,14 +428,14 @@ alternate:
           "deletionProtection": "<защита_от_удаления>",
           "serviceAccountId": "<идентификатор_сервисного_аккаунта>",
           "logging": {
-            "enabled": "<использование_логирования>",
-            "folderId": "<идентификатор_каталога>",
+            "monium": {},
             "minLevel": "<уровень_логирования>"
           },
           "maintenanceWindow": {
             "weeklyMaintenanceWindow": {
               "day": "<день_недели>",
               "hour": "<порядковый_номер_часового_интервала>"
+            }
           }
         }
         ```
@@ -519,29 +507,25 @@ alternate:
 
                {% include notitle [tls-pg-ch](../../_includes/managed-trino/cluster-settings.md#tls-pg-ch) %}
 
-            * `accessControl` — конфигурация [правил доступа к объектам кластера](../concepts/access-control.md). Подробнее в разделе [{#T}](../operations/access-control.md).
+            * `accessControl` — конфигурация [правил доступа к объектам кластера](../concepts/access-control.md). Чтобы задать правила при создании кластера, заполните этот объект по [инструкции](../operations/access-control.md).
 
         * `network` — сетевые настройки:
 
             * `subnetIds` — список идентификаторов подсетей.
             * `securityGroupIds` — список идентификаторов групп безопасности.
-            * `privateAccess.enabled` — приватный доступ к кластеру: `true` или `false`. Включите этот параметр, чтобы кластер был доступен только через [сервисное подключение](../../managed-trino/concepts/network.md#private-endpoint).
+            * `privateAccess.enabled` — приватный доступ к кластеру. Укажите `true` или `false` без кавычек. Выберите `true`, чтобы кластер был доступен только через [сервисное подключение](../../managed-trino/concepts/network.md#private-endpoint).
 
                {% include [unchangeable-private-access](../../_includes/managed-trino/unchangeable-private-access.md) %}
 
-        * `deletionProtection` — позволяет включить защиту кластера от непреднамеренного удаления. Возможные значения: `true` или `false`.
+        * `deletionProtection` — защита кластера от непреднамеренного удаления. Укажите `true` или `false` без кавычек.
 
-            Включенная защита от удаления не помешает подключиться к кластеру вручную и удалить его.
+            Защита кластера от удаления не распространяется на данные в подключенных источниках.
 
         * `serviceAccountId` — идентификатор сервисного аккаунта.
-        * `logging` — параметры логирования:
+        * `logging` — параметры отправки логов в {{ monium-name }}:
 
-            * `enabled` — позволяет включить логирование. Логи, сгенерированные компонентами {{ TR }}, будут отправляться в {{ cloud-logging-full-name }}. Возможные значения: `true` или `false`.
+            * `monium` — для отправки логов в кластер {{ monium-name }} по умолчанию укажите пустой объект `{}`.
             * `minLevel` — минимальный уровень логирования. Возможные значения: `TRACE`, `DEBUG`, `INFO`, `WARN`, `ERROR` и `FATAL`.
-            * `folderId` — идентификатор каталога. Логи будут записываться в [лог-группу](../../logging/migration-to-monium.md) по умолчанию для этого каталога.
-            * `logGroupId` — идентификатор пользовательской лог-группы. Логи будут записываться в нее.
-
-            Укажите один из двух параметров: `folderId` либо `logGroupId`.
 
         * `maintenanceWindow` — расписание окна [технического обслуживания](../concepts/maintenance.md) (в т. ч. для выключенных кластеров). Передайте один из двух параметров:
 
@@ -586,7 +570,7 @@ alternate:
           "folder_id": "<идентификатор_каталога>",
           "name": "<имя_кластера>",
           "description": "<описание_кластера>",
-          "labels": { <список_меток> },
+          "labels": {"<ключ>": "<значение>"},
           "trino": {
             "coordinator_config": {
               "resources": {
@@ -608,32 +592,28 @@ alternate:
               "policy": "<тип_объекта_для_перезапроса>",
               "exchange_manager": {
                 "storage": {
-                  "service_s3": "",
                   "s3": {
                     "bucket": "<имя_пользовательского_бакета>"
                   }
                 },
-                "additional_properties": {<дополнительные_параметры_хранилища>}
+                "additional_properties": {}
               },
-              "additional_properties": {<дополнительные_параметры_перезапросов>}
+              "additional_properties": {}
             },
             "version": "<версия>",
             "resource_management": {
               "query": {
-                "properties": {
-                  <настройки_выполнения_запросов>,
-                  <настройки_выделения_ресурсов_кластера_для_запросов>
-                }
+                "properties": {}
               }
             },
             "tls": {
-              "trusted_certificates": [ <список_сертификатов> ]
+              "trusted_certificates": ["<сертификат_pem>"]
             },
-            "access_control": { <конфигурация_правил_доступа> }
+            "access_control": {}
           },
           "network": {
-            "subnet_ids": [ <список_идентификаторов_подсетей> ],
-            "security_group_ids": [ <список_идентификаторов_групп_безопасности> ],
+            "subnet_ids": ["<идентификатор_подсети>"],
+            "security_group_ids": ["<идентификатор_группы_безопасности>"],
             "private_access": {
               "enabled": "<включить_приватный_доступ_к_кластеру>"
             }
@@ -641,14 +621,14 @@ alternate:
           "deletion_protection": "<защита_от_удаления>",
           "service_account_id": "<идентификатор_сервисного_аккаунта>",
           "logging": {
-            "enabled": "<использование_логирования>",
-            "folder_id": "<идентификатор_каталога>",
+            "monium": {},
             "min_level": "<уровень_логирования>"
           },
           "maintenance_window": {
             "weekly_maintenance_window": {
               "day": "<день_недели>",
               "hour": "<порядковый_номер_часового_интервала>"
+            }
           }
         }
         ```
@@ -720,29 +700,25 @@ alternate:
 
                {% include notitle [tls-pg-ch](../../_includes/managed-trino/cluster-settings.md#tls-pg-ch) %}
 
-            * `access_control` — конфигурация [правил доступа к объектам кластера](../concepts/access-control.md). Подробнее в разделе [{#T}](../operations/access-control.md).
+            * `access_control` — конфигурация [правил доступа к объектам кластера](../concepts/access-control.md). Чтобы задать правила при создании кластера, заполните этот объект по [инструкции](../operations/access-control.md).
 
         * `network` — сетевые настройки:
 
             * `subnet_ids` — список идентификаторов подсетей.
             * `security_group_ids` — список идентификаторов групп безопасности.
-            * `private_access.enabled` — приватный доступ к кластеру: `true` или `false`. Включите этот параметр, чтобы кластер был доступен только через [сервисное подключение](../../managed-trino/concepts/network.md#private-endpoint).
+            * `private_access.enabled` — приватный доступ к кластеру. Укажите `true` или `false` без кавычек. Выберите `true`, чтобы кластер был доступен только через [сервисное подключение](../../managed-trino/concepts/network.md#private-endpoint).
 
                {% include [unchangeable-private-access](../../_includes/managed-trino/unchangeable-private-access.md) %}
 
-        * `deletion_protection` — позволяет включить защиту кластера от непреднамеренного удаления. Возможные значения: `true` или `false`.
+        * `deletion_protection` — защита кластера от непреднамеренного удаления. Укажите `true` или `false` без кавычек.
 
-            Включенная защита от удаления не помешает подключиться к кластеру вручную и удалить его.
+            Защита кластера от удаления не распространяется на данные в подключенных источниках.
 
         * `service_account_id` — идентификатор сервисного аккаунта.
-        * `logging` — параметры логирования:
+        * `logging` — параметры отправки логов в {{ monium-name }}:
 
-            * `enabled` — позволяет включить логирование. Логи, сгенерированные компонентами {{ TR }}, будут отправляться в {{ cloud-logging-full-name }}. Возможные значения: `true` или `false`.
+            * `monium` — для отправки логов в кластер {{ monium-name }} по умолчанию укажите пустой объект `{}`.
             * `min_level` — минимальный уровень логирования. Возможные значения: `TRACE`, `DEBUG`, `INFO`, `WARN`, `ERROR` и `FATAL`.
-            * `folder_id` — идентификатор каталога. Логи будут записываться в [лог-группу](../../logging/migration-to-monium.md) по умолчанию для этого каталога.
-            * `log_group_id` — идентификатор пользовательской лог-группы. Логи будут записываться в нее.
-
-            Укажите один из двух параметров: `folder_id` либо `log_group_id`.
 
         * `maintenance_window` — расписание окна [технического обслуживания](../concepts/maintenance.md) (в т. ч. для выключенных кластеров). Передайте один из двух параметров:
 

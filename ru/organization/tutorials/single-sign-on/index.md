@@ -55,5 +55,7 @@ alternate:
 * [МТС Линк](./saml-mts-link.md)
 * [Пассворк](./saml-passwork.md)
 * [{{ yandex-360 }}](./saml-yandex-360.md)
-* [Яндекс Браузер для организаций](./saml-ya-browser-corporate.md)
+* Яндекс Браузер для организаций
+    * [SAML](./saml-ya-browser-corporate.md)
+    * [OpenID Connect](./oidc-ya-browser-corporate.md)
 * [Настройка единого входа в приложения, не поддерживающие SSO](./oidc-nginx-oauth2-proxy.md)

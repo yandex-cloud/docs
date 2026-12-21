@@ -68,8 +68,14 @@ output "instance_external_ip" {
   - `index` . 
   - `ip_address` . 
   - `ipv4` . 
+  - `ipv4_delegated_prefixes` . 
+    - `ipam_cidr_id` . 
+    - `prefix` . 
   - `ipv6` . 
   - `ipv6_address` . 
+  - `ipv6_delegated_prefixes` . 
+    - `ipam_cidr_id` . 
+    - `prefix` . 
   - `ipv6_dns_record` . 
     - `dns_zone_id` . 
     - `fqdn` . 

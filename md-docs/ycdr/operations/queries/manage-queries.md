@@ -4,7 +4,7 @@
 
 {% note info %}
 
-Раздел YCDR появится в интерфейсе Security Deck после одобрения заявки на доступ. О том, как подключить организацию к сервису, в разделе [Подключение к Yandex Cloud Detection and Response](../connect.md).
+Раздел YCDR появится в интерфейсе Cloud Center на вкладке Security после одобрения заявки на доступ. О том, как подключить организацию к сервису, в разделе [Подключение к Yandex Cloud Detection and Response](../connect.md).
 
 {% endnote %}
 
@@ -16,7 +16,7 @@
 
 {% list tabs group=instructions %}
 
-- Интерфейс Security Deck {#cloud-sd}
+- Интерфейс Cloud Center {#cloud-center}
 
   1. Откройте расследование.
   1. Нажмите **Новый запрос**.
@@ -36,7 +36,7 @@
 
 {% list tabs group=instructions %}
 
-- Интерфейс Security Deck {#cloud-sd}
+- Интерфейс Cloud Center {#cloud-center}
 
   1. Откройте расследование с нужным запросом.
   1. Выберите вкладку с запросом.
@@ -52,7 +52,7 @@
 
 {% list tabs group=instructions %}
 
-- Интерфейс Security Deck {#cloud-sd}
+- Интерфейс Cloud Center {#cloud-center}
 
   1. Нажмите на селектор периода рядом с кнопкой запуска.
   1. Выберите один из пресетов:
@@ -80,7 +80,7 @@
 
 {% list tabs group=instructions %}
 
-- Интерфейс Security Deck {#cloud-sd}
+- Интерфейс Cloud Center {#cloud-center}
 
   1. Убедитесь, что запрос введен в редакторе.
   1. Выберите временной период.
@@ -102,7 +102,7 @@
 
 {% list tabs group=instructions %}
 
-- Интерфейс Security Deck {#cloud-sd}
+- Интерфейс Cloud Center {#cloud-center}
 
   1. Во время выполнения запроса нажмите кнопку остановки.
   1. Запрос перейдет в статус **Остановлен**.
@@ -115,7 +115,7 @@
 
 {% list tabs group=instructions %}
 
-- Интерфейс Security Deck {#cloud-sd}
+- Интерфейс Cloud Center {#cloud-center}
 
   1. Нажмите на название запроса на вкладке.
   1. Введите новое название.
@@ -129,7 +129,7 @@
 
 {% list tabs group=instructions %}
 
-- Интерфейс Security Deck {#cloud-sd}
+- Интерфейс Cloud Center {#cloud-center}
 
   1. Нажмите правой кнопкой мыши на вкладку запроса.
   1. Выберите **Удалить**.
@@ -149,7 +149,7 @@
 
 {% list tabs group=instructions %}
 
-- Интерфейс Security Deck {#cloud-sd}
+- Интерфейс Cloud Center {#cloud-center}
 
   1. Откройте запрос.
   1. В меню действий выберите **Поделиться**.
@@ -165,7 +165,7 @@
 
 {% list tabs group=instructions %}
 
-- Интерфейс Security Deck {#cloud-sd}
+- Интерфейс Cloud Center {#cloud-center}
 
   1. Выполните запрос.
   1. В таблице результатов нажмите на значок настройки столбцов.

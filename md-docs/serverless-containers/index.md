@@ -138,7 +138,7 @@
 
  - [Создать триггер для Container Registry](operations/cr-trigger-create.md)
 
- - [Создать триггер для бюджетов](operations/budget-trigger-create.md)
+ - [Создать триггер для уведомлений о потреблении](operations/budget-trigger-create.md)
 
  - [Создать триггер для Data Streams](operations/data-streams-trigger-create.md)
 
@@ -196,7 +196,7 @@
 
  - [Триггер для Container Registry](concepts/trigger/cr-trigger.md)
 
- - [Триггер для бюджетов](concepts/trigger/budget-trigger.md)
+ - [Триггер для уведомлений о потреблении](concepts/trigger/budget-trigger.md)
 
  - [Триггер для Data Streams](concepts/trigger/data-streams-trigger.md)
 

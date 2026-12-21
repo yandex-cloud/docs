@@ -5,7 +5,7 @@
 `mcp_hub.InvokeMcpTool` | Вызов инструмента MCP-сервера
 `mcp_hub.ListMcpTools` | Получение списка инструментов MCP-сервера
 `mcp_hub.StartMcpSession` | Запуск сессии MCP-сервера
-`realtime.CloseSession` | Закрытие [сессии]({{ link-docs-ai }}ai-studio/concepts/agents/realtime#sessions) {{ realtime-api }}
+`realtime.CloseSession` | Закрытие [сессии]({{ link-docs-ai }}ai-studio/concepts/agents/realtime-sessions#connection) {{ realtime-api }}
 `realtime.CreatePrompt` | Создание промпта голосового агента
 `realtime.CreateSession` | Создание сессии {{ realtime-api }}
 `realtime.DeletePrompt` | Удаление промпта голосового агента

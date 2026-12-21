@@ -158,7 +158,7 @@ Yandex Cloud Billing позволяет получать информацию о
 
  - [Все руководства](tutorials/index.md)
 
- - [Создание триггера для бюджетов, который вызывает функцию для остановки ВМ](tutorials/serverless-trigger-budget-vm.md)
+ - [Создание триггера для уведомлений о потреблении, который вызывает функцию для остановки ВМ](tutorials/serverless-trigger-budget-vm.md)
 
  - [Создание триггеров, которые вызывают функции для остановки ВМ и отправки уведомлений в Telegram](tutorials/serverless-trigger-budget-queue-vm-tg.md)
 

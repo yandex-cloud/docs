@@ -208,9 +208,11 @@
       ```text
       pyTelegramBotAPI==4.27
       yandex-speechkit==1.5.0
+      grpcio==1.60.0
+      protobuf==4.25.3
       ```
 
-   1. Добавьте в ZIP-архив `index.zip` файлы `index.py`, `requirements.txt`, `ffmpeg` и `ffprobe`.
+   1. Добавьте в ZIP-архив `index.zip` файлы `index.py`, `requirements.txt`, `ffmpeg` и `ffprobe`. Размер ZIP-архива не должен превышать 128 МБ.
 
 1. [Создайте бакет](../../storage/operations/buckets/create.md) Object Storage и [загрузите в него](../../storage/operations/objects/upload.md) созданный ZIP-архив.
 
@@ -620,4 +622,6 @@ curl --request POST \
 Чтобы не [платить](#paid-resources) за ресурсы, которые вам больше не нужны, удалите их:
 
 * [удалите](../../api-gateway/operations/api-gw-delete.md) API-шлюз API Gateway;
-* [удалите](../../functions/operations/function/function-delete.md) функцию Cloud Functions.
+* [удалите](../../functions/operations/function/function-delete.md) функцию Cloud Functions;
+* [удалите](../../storage/operations/buckets/delete.md) бакет Object Storage;
+* [удалите](../../iam/operations/sa/delete.md) сервисный аккаунт.

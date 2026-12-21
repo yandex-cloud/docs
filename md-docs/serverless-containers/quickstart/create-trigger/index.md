@@ -18,9 +18,9 @@
 
     Создайте [триггер для Container Registry](../../concepts/trigger/cr-trigger.md), который будет вызывать контейнер при создании и удалении [Docker-образов](../../../container-registry/concepts/docker-image.md) Container Registry или их [тегов](../../../container-registry/concepts/docker-image.md#version).
 
-* Триггер для бюджетов
+* Триггер для уведомлений о потреблении
 
-    Создайте [триггер для бюджетов](../../concepts/trigger/budget-trigger.md), который будет вызывать контейнер при превышении пороговых значений.
+    Создайте [триггер для уведомлений о потреблении](../../concepts/trigger/budget-trigger.md), который будет вызывать контейнер при превышении пороговых значений.
 
 * Триггер для Data Streams
 

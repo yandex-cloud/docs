@@ -440,7 +440,7 @@ Flags:
 
 * [Передача событий Yandex Cloud Postbox в Yandex Data Streams и их анализ с помощью Yandex DataLens](../tutorials/events-from-postbox-to-yds.md)
 * [Запуск вычислений по расписанию в DataSphere](../tutorials/regular-launch-datasphere.md)
-* [Создание триггера для бюджетов, который вызывает функцию Cloud Functions для остановки ВМ](../tutorials/serverless-trigger-budget-vm.md)
+* [Создание триггера для уведомлений о потреблении, который вызывает функцию Cloud Functions для остановки ВМ](../tutorials/serverless-trigger-budget-vm.md)
 * [Конвертация видео в GIF на Python](../tutorials/video-converting-queue/index.md)
 
 ## Вызов функции с помощью расширения Yandex API Gateway {#extension}

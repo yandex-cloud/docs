@@ -304,7 +304,11 @@
 
  - [Яндекс 360](security/single-sign-on/saml-yandex-360.md)
 
- - [Яндекс Браузер для организаций](security/single-sign-on/saml-ya-browser-corporate.md)
+#### Яндекс Браузер для организаций
+
+ - [SAML](security/single-sign-on/saml-ya-browser-corporate.md)
+
+ - [OpenID Connect](security/single-sign-on/oidc-ya-browser-corporate.md)
 
  - [Использование OAuth2 Proxy для приложений, не поддерживающих SSO](security/single-sign-on/oidc-nginx-oauth2-proxy.md)
 
@@ -476,7 +480,7 @@
 
  - [Обновление группы ВМ под нагрузкой](infrastructure-management/updating-under-load.md)
 
- - [Создание триггера для бюджетов, который вызывает функцию для остановки ВМ](infrastructure-management/serverless-trigger-budget-vm.md)
+ - [Создание триггера для уведомлений о потреблении, который вызывает функцию для остановки ВМ](infrastructure-management/serverless-trigger-budget-vm.md)
 
  - [Развертывание отказоустойчивой архитектуры с прерываемыми ВМ](infrastructure/nodejs-cron-restart-vm.md)
 
@@ -1478,7 +1482,7 @@
 
  - [Запуск GitLab Runner в Serverless Containers](serverless/serverless-gitlab-runner.md)
 
- - [Создание триггера для бюджетов, который вызывает функцию Cloud Functions для остановки ВМ](serverless/serverless-trigger-budget-vm.md)
+ - [Создание триггера для уведомлений о потреблении, который вызывает функцию Cloud Functions для остановки ВМ](serverless/serverless-trigger-budget-vm.md)
 
  - [Автоматическое копирование объектов из одного бакета Object Storage в другой](serverless/bucket-to-bucket-copying.md)
 

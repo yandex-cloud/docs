@@ -1,6 +1,6 @@
-[Документация Yandex Cloud](../../index.md) > [Yandex Managed Service for Trino](../index.md) > [Концепции](index.md) > Управление доступом
+[Документация Yandex Cloud](../../index.md) > [Yandex Managed Service for Trino](../index.md) > [Концепции](index.md) > Как действуют правила доступа
 
-# Управление доступом в Managed Service for Trino
+# Как действуют правила доступа в Managed Service for Trino
 
 Managed Service for Trino предоставляет унифицированный доступ к данным из множества источников: хранилищ, баз данных и внешних сервисов. Один кластер Managed Service for Trino может обслуживать множество разных пользователей и рабочих нагрузок. Управление доступом в Managed Service for Trino позволяет:
 
@@ -35,7 +35,7 @@ Managed Service for Trino предоставляет унифицированн�
 
 При обращении пользователя к объекту проверяются все правила для объектов этого типа. Правила проверяются в порядке их объявления. Применяется первое найденное правило, которое соответствует паре пользователь-объект.
 
-Подробнее в разделе [Управление доступом в Managed Service for Trino](../operations/access-control.md).
+Подробнее в разделе [Настройка правил доступа к объектам в Managed Service for Trino](../operations/access-control.md).
 
 ## Доступ к представлениям {#views}
 

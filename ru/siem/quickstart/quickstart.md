@@ -19,8 +19,8 @@ alternate:
 
 ## Создайте расследование {#create-investigation}
 
-1. Войдте в [{{ cloud-center }}]({{ cloud-center-link }}) и перейдите на вкладку [{{ security-name }}]({{ link-sd-main }}).
-1. На панели слева выберите **{{ yandex-siem-full-name }}**.
+1. Войдите в [{{ cloud-center }}]({{ cloud-center-link }}) и перейдите на вкладку [{{ security-name }}]({{ link-sd-main }}).
+1. На панели слева выберите ![image](../../_assets/siem-icon.svg) **{{ ui-key.yacloud_org.security-center.label_siem }}**.
 1. Перейдите на вкладку **{{ ui-key.yacloud_org.security.ycdr.YcdrPageLayout.investigations_wYxSe }}**.
 1. Нажмите **{{ ui-key.yacloud_org.security.siem.InvestigationsPage.create-investigation_iCPUP }}**.
 1. Введите название расследования, например: `Анализ неудачных входов`.

@@ -518,7 +518,7 @@
 
 #### datalens.sharedEntries.limitedViewer {#datalens-sharedentries-limitedviewer}
 
-Роль `datalens.sharedEntries.limitedViewer` назначается на общий объект и позволяет просматривать [чарты](../datalens/concepts/chart/index.md) и [дашборды](../datalens/concepts/dashboard.md), которые используют его, без прямого доступа к самому общему объекту. В интерфейсе DataLens эта роль называется `Ограниченный просмотр`. Рекомендуем выдавать эту роль только через интерфейс DataLens.
+Роль `datalens.sharedEntries.limitedViewer` назначается на общий объект и позволяет просматривать [чарты](https://datalens.ru/cloud/docs/ru/datalens/concepts/chart/) и [дашборды](https://datalens.ru/cloud/docs/ru/datalens/concepts/dashboard), которые используют его, без прямого доступа к самому общему объекту. В интерфейсе DataLens эта роль называется `Ограниченный просмотр`. Рекомендуем выдавать эту роль только через интерфейс DataLens.
 
 #### datalens.sharedEntries.viewer {#datalens-sharedentries-viewer}
 
@@ -741,7 +741,7 @@
 
 #### datalens.metaReader {#datalens-metareader}
 
-Роль `datalens.metaReader` позволяет выполнять запросы в [DataLens Public API](../datalens/operations/api-start.md) из раздела [Audit](https://api.datalens.tech/#/Audit), а также запросы для получения сущностей DataLens.
+Роль `datalens.metaReader` позволяет выполнять запросы в [DataLens Public API](https://datalens.ru/cloud/docs/ru/datalens/operations/api-start) из раздела [Audit](https://api.datalens.tech/#/Audit), а также запросы для получения сущностей DataLens.
 
 Доступно получение следующих сущностей:
 

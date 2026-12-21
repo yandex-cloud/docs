@@ -29,6 +29,7 @@
 
 ## Правила доступа к объектам {#access-control}
 
+* [Настройка правил доступа](access-control.md)
 * [Получение правил доступа](access-control-get.md)
 * [Назначение правил для объектов каталогов](access-control-catalogs.md)
 * [Назначение правил для схем](access-control-schemas.md)
@@ -37,5 +38,5 @@
 * [Назначение правил для процедур](access-control-procedures.md)
 * [Назначение правил для запросов](access-control-queries.md)
 * [Назначение правил для системных свойств сессии](access-control-session-properties.md)
-* [Назначение правил для сессионных свойств каталогов](access-control-catalog-properties.md)
+* [Назначение правил для свойств сессии каталога](access-control-catalog-properties.md)
 * [Удаление правил доступа](access-control-delete.md)

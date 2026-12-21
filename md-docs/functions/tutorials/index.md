@@ -32,7 +32,7 @@
 
 ## Рабочие процессы и автоматизация на Serverless {#automation}
 
-* [Создание триггера для бюджетов, который вызывает функцию Cloud Functions для остановки ВМ](serverless-trigger-budget-vm.md)
+* [Создание триггера для уведомлений о потреблении, который вызывает функцию Cloud Functions для остановки ВМ](serverless-trigger-budget-vm.md)
 * [Автоматическое копирование объектов из одного бакета Yandex Object Storage в другой](bucket-to-bucket.md)
 * [Запуск вычислений по расписанию в DataSphere](regular-launch-datasphere.md)
 * [Регулярное распознавание аудиофайлов из Yandex Object Storage](batch-recognition-stt.md)

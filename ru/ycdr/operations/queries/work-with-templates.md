@@ -25,7 +25,7 @@ alternate:
 
 {% list tabs group=instructions %}
 
-- Интерфейс {{ sd-name }} {#cloud-sd}
+- Интерфейс {{ cloud-center }} {#cloud-center}
 
   1. Откройте расследование.
   1. Нажмите **{{ ui-key.yacloud_org.security.ycdr.query-data-panel.title_xK9v2 }}** в правой части экрана.
@@ -41,7 +41,7 @@ alternate:
 
 {% list tabs group=instructions %}
 
-- Интерфейс {{ sd-name }} {#cloud-sd}
+- Интерфейс {{ cloud-center }} {#cloud-center}
 
   1. Откройте панель шаблонов.
   1. Выберите категорию в селекторе.
@@ -55,7 +55,7 @@ alternate:
 
 {% list tabs group=instructions %}
 
-- Интерфейс {{ sd-name }} {#cloud-sd}
+- Интерфейс {{ cloud-center }} {#cloud-center}
 
   1. Откройте панель шаблонов.
   1. Введите поисковый запрос в поле поиска.
@@ -71,7 +71,7 @@ alternate:
 
 {% list tabs group=instructions %}
 
-- Интерфейс {{ sd-name }} {#cloud-sd}
+- Интерфейс {{ cloud-center }} {#cloud-center}
 
   1. Откройте панель шаблонов.
   1. Найдите нужный шаблон.
@@ -88,7 +88,7 @@ alternate:
 
 {% list tabs group=instructions %}
 
-- Интерфейс {{ sd-name }} {#cloud-sd}
+- Интерфейс {{ cloud-center }} {#cloud-center}
 
   1. Откройте панель шаблонов.
   1. Найдите нужный шаблон.
@@ -105,7 +105,7 @@ alternate:
 
 {% list tabs group=instructions %}
 
-- Интерфейс {{ sd-name }} {#cloud-sd}
+- Интерфейс {{ cloud-center }} {#cloud-center}
 
   1. Откройте запрос, который хотите сохранить.
   1. В меню действий выберите **Сохранить как шаблон**.
@@ -123,7 +123,7 @@ alternate:
 
 {% list tabs group=instructions %}
 
-- Интерфейс {{ sd-name }} {#cloud-sd}
+- Интерфейс {{ cloud-center }} {#cloud-center}
 
   1. Откройте панель шаблонов.
   1. Перейдите в категорию **{{ ui-key.yacloud_org.security.siem.my_8uT22 }}** или **{{ ui-key.yacloud_org.security.siem.template_type_local_77J2t }}**.
@@ -141,7 +141,7 @@ alternate:
 
 {% list tabs group=instructions %}
 
-- Интерфейс {{ sd-name }} {#cloud-sd}
+- Интерфейс {{ cloud-center }} {#cloud-center}
 
   1. Откройте панель шаблонов.
   1. Найдите нужный шаблон.
@@ -158,7 +158,7 @@ alternate:
 
 {% list tabs group=instructions %}
 
-- Интерфейс {{ sd-name }} {#cloud-sd}
+- Интерфейс {{ cloud-center }} {#cloud-center}
 
   1. Откройте панель шаблонов.
   1. Найдите нужный шаблон.

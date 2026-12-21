@@ -12,6 +12,7 @@ meta:
 blocks:
   - type: header-block
     title: Документация Yandex DataLens Platform
+    centered: true
     width: l
     offset: l
     indent:
@@ -59,7 +60,7 @@ blocks:
         gravityIcon:
           name: DatabaseArrowRight
           color: text-color
-        url: concepts
+        url: ./concepts/index.md
         textSize: s
         controlPosition: content
         animated: false
@@ -70,7 +71,7 @@ blocks:
           name: LayoutHeaderSideContent
           color: text-color
         centered: true
-        url: ../index
+        url: https://datalens.ru/cloud/docs/ru/
         textSize: s
         controlPosition: content
         animated: false
@@ -121,18 +122,18 @@ blocks:
           name: Rocket
           color: text-color
         urlTitle: Начало работы
-        url: quickstart
+        url: ./quickstart.md
         size: s
         controlPosition: content
         animated: false
       - type: basic-card
-        title: Обзор сервиса
+        title: Устройство и возможности платформы
         text: Как устроена платформа и как пройти путь от источника до дашборда
         gravityIcon:
           name: CircleInfo
           color: text-color
-        urlTitle: Обзор сервиса
-        url: concepts/index
+        urlTitle: Устройство и возможности платформы
+        url: ./concepts/index.md
         size: s
         controlPosition: content
         animated: false
@@ -145,7 +146,7 @@ blocks:
           name: SparklesFill
           color: text-color
         urlTitle: AI-инструменты
-        url: concepts/ai-tools/index
+        url: ./concepts/ai-tools/index.md
         size: s
         controlPosition: content
         animated: false
@@ -156,7 +157,7 @@ blocks:
           name: Database
           color: text-color
         urlTitle: REST-каталог
-        url: concepts/rest-catalog/index
+        url: ./concepts/rest-catalog/index.md
         size: s
         controlPosition: content
         animated: false
@@ -169,7 +170,7 @@ blocks:
           name: DatabaseArrowRight
           color: text-color
         urlTitle: Поставки данных
-        url: concepts/data-transfer/index
+        url: ./concepts/data-transfer/index.md
         size: s
         controlPosition: content
         animated: false
@@ -180,7 +181,7 @@ blocks:
           name: Route
           color: text-color
         urlTitle: Пайплайны
-        url: concepts/airflow/index
+        url: ./concepts/airflow/index.md
         size: s
         controlPosition: content
         animated: false
@@ -191,7 +192,7 @@ blocks:
           name: FolderMagnifier
           color: text-color
         urlTitle: Метаданные
-        url: concepts/data-catalog/index
+        url: ./concepts/data-catalog/index.md
         size: s
         controlPosition: content
         animated: false
@@ -202,7 +203,7 @@ blocks:
           name: Code
           color: text-color
         urlTitle: Редактор SQL
-        url: concepts/sql/index
+        url: ./concepts/sql/index.md
         size: s
         controlPosition: content
         animated: false
@@ -213,7 +214,7 @@ blocks:
           name: Display
           color: text-color
         urlTitle: Рабочие пространства
-        url: concepts/workspaces/index
+        url: ./concepts/workspaces/index.md
         size: s
         controlPosition: content
         animated: false
@@ -224,7 +225,7 @@ blocks:
           name: Cpu
           color: text-color
         urlTitle: Кластеры и окружения
-        url: concepts/clusters/index
+        url: ./concepts/clusters/index.md
         size: s
         controlPosition: content
         animated: false
@@ -235,7 +236,7 @@ blocks:
           name: PersonsLock
           color: text-color
         urlTitle: Управление доступом
-        url: security/index
+        url: ./security/index.md
         size: s
         controlPosition: content
         animated: false
@@ -246,7 +247,7 @@ blocks:
           name: Sliders
           color: text-color
         urlTitle: Квоты
-        url: concepts/limits
+        url: ./concepts/limits.md
         size: s
         controlPosition: content
         animated: false

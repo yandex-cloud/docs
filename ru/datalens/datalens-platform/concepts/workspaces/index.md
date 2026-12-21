@@ -1,5 +1,5 @@
 ---
-title: Рабочие пространства в {{ datalens-platform-full-name }}
+title: Среда разработки и хранение файлов в {{ datalens-platform-full-name }}
 description: Узнайте, как использовать рабочие пространства в {{ datalens-platform-short-name }} для разработки кода на Python, Scala и Spark SQL.
 alternate:
   - href: ru/datalens/datalens-platform/concepts/workspaces/index.md
@@ -7,7 +7,7 @@ alternate:
     title: Markdown version
 ---
 
-# Рабочие пространства в {{ datalens-platform-full-name }}
+# Среда разработки и хранение файлов
 
 _Рабочее пространство_ — среда разработки на базе VS Code, доступная в браузере. В рабочем пространстве можно писать и редактировать код на Python, Scala и Spark SQL, а также DAG-файлы {{ AF }}.
 
@@ -39,9 +39,9 @@ _Рабочее пространство_ — среда разработки н
 
 Для интерактивного исследования данных на Python используйте ноутбуки Jupyter: расширение и ядро Python в рабочем пространстве уже установлены. Создайте ноутбук и выберите ядро **Python 3.12 (Workspace)**.
 
-Код Spark-заданий можно писать и редактировать в рабочем пространстве. Задания запускаются через [API платформы]({{ api-host-datalens }}). Для регулярных запусков используйте [пайплайны {{ AF }}](../airflow/index.md).
+Код Spark-заданий можно писать и редактировать в рабочем пространстве. Задания запускаются через [API платформы]({{ api-host-datalens }}). Для регулярных запусков используйте [пайплайны {{ AF }}](../airflow/index.md). Подготовка файла, примеры кода и способы запуска описаны в разделе [Работа с заданиями {{ SPRK }}](../../operations/clusters/spark-jobs.md).
 
-Секреты для кода храните в [{{ lockbox-name }}](../../../../lockbox/concepts/index.md).
+Секреты для кода храните в [{{ lockbox-name }}]({{ link-docs }}/lockbox/concepts/).
 
 Если AI-агент в IDE использует модель из {{ ai-studio-name }}, запросы к модели [тарифицируются](https://aistudio.yandex.ru/ru/docs/ai-studio/pricing) в каталоге {{ yandex-cloud }}. Каталог выбирается при создании рабочего пространства в поле **Каталог облака для AI-агента**.
 

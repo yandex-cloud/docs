@@ -124,16 +124,14 @@ blocks:
           стандартами:
 
           * [Федеральный закон Российской Федерации «О персональных данных»
-          № 152-ФЗ](https://yandex.cloud/ru/docs/security/conform#law)
+          № 152-ФЗ](../security/conform.md#law)
 
 
-          * [ГОСТ
-          57580.1-2017](https://yandex.cloud/ru/docs/security/conform#gost)
+          * [ГОСТ 57580.1-2017](../security/conform.md#gost)
 
-          * [Стандарт PCI
-          DSS](https://yandex.cloud/ru/docs/security/conform#pci-dss)
+          * [Стандарт PCI DSS](../security/conform.md#pci-dss)
 
-          * [Стандарты ISO](https://yandex.cloud/ru/docs/security/conform#iso)
+          * [Стандарты ISO](../security/conform.md#iso)
         gravityIcon:
           name: FileText
           color: text-color

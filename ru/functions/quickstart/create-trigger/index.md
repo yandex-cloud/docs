@@ -25,9 +25,9 @@ alternate:
 
      Создайте [триггер для {{ container-registry-name }}](../../concepts/trigger/cr-trigger.md), который будет вызывать функцию при создании и удалении [Docker-образов](../../../container-registry/concepts/docker-image.md) {{ container-registry-name }} или их [тегов](../../../container-registry/concepts/docker-image.md#version).
 
-* Триггер для бюджетов
+* Триггер для уведомлений о потреблении
 
-    Создайте [триггер для бюджетов](../../concepts/trigger/budget-trigger.md), который будет вызывать функцию при превышении пороговых значений.
+    Создайте [триггер для уведомлений о потреблении](../../concepts/trigger/budget-trigger.md), который будет вызывать функцию при превышении пороговых значений.
 
 * Триггер для {{ yds-short-name }}
 

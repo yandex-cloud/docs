@@ -132,5 +132,7 @@ alternate:
 * [МТС Линк](./single-sign-on/saml-mts-link.md)
 * [Пассворк](./single-sign-on/saml-passwork.md)
 * [{{ yandex-360 }}](./single-sign-on/saml-yandex-360.md)
-* [Яндекс Браузер для организаций](./single-sign-on/saml-ya-browser-corporate.md)
+* Яндекс Браузер для организаций
+    * [SAML](./single-sign-on/saml-ya-browser-corporate.md)
+    * [OpenID Connect](./single-sign-on/oidc-ya-browser-corporate.md)
 * [Настройка единого входа в приложения, не поддерживающие SSO](./single-sign-on/oidc-nginx-oauth2-proxy.md)

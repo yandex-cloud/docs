@@ -6,9 +6,9 @@
 * `serverTimezone` — временная зона, которую использует {{ MY }}, например, `UTC` или `Europe/Moscow`;
 
    {% note info %}
-   
+
    Параметр устарел, используйте `connectionTimeZone`.
-   
+
    {% endnote %}
 
 * `autoReconnect` — использовать ли автоматическое переподключение. Значение: `true` или `false`;

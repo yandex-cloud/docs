@@ -42,7 +42,7 @@
 
 * [Построение пайплайна CI/CD в GitLab](ci-cd-serverless.md)
 * [Запуск GitLab Runner в Yandex Serverless Containers](serverless-gitlab-runner.md)
-* [Создание триггера для бюджетов, который вызывает функцию Cloud Functions для остановки ВМ](serverless-trigger-budget-vm.md)
+* [Создание триггера для уведомлений о потреблении, который вызывает функцию Cloud Functions для остановки ВМ](serverless-trigger-budget-vm.md)
 * [Автоматическое копирование объектов из одного бакета Yandex Object Storage в другой](bucket-to-bucket-copying.md)
 * [Запуск вычислений по расписанию в Yandex DataSphere](regular-launch.md)
 * [Регулярное распознавание аудиофайлов из Yandex Object Storage](batch-recognition-stt.md)

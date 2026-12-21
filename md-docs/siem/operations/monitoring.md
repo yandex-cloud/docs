@@ -24,7 +24,7 @@
 
 - Интерфейс Cloud Center {#cloud-center}
 
-  1. Войдте в [Cloud Center](https://center.yandex.cloud) и перейдите на вкладку [Security](https://center.yandex.cloud/security/).
+  1. Войдите в [Cloud Center](https://center.yandex.cloud) и перейдите на вкладку [Security](https://center.yandex.cloud/security/).
   1. На панели слева выберите ![siem](../../_assets/siem/siem.svg) **SIEM**.
   1. Перейдите на вкладку **Мониторинг**.
   1. Выберите период из списка или укажите произвольный диапазон дат.

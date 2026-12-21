@@ -2,41 +2,33 @@
 
 # Просмотр логов кластера Trino
 
-Managed Service for Trino позволяет [получить фрагмент логов кластера](#get-log) за выбранный период.
+## Получить логи кластера {#get-log}
+
+Перед просмотром убедитесь, что для кластера [настроена отправка логов](cluster-update.md#change-additional-settings) в Monium.
 
 {% note info %}
 
-Логи кластера хранятся 45 дней.
+Чтобы пользователь мог читать логи кластера в Monium, [назначьте](../../iam/operations/roles/grant.md) ему роль [monium.logs.reader](../../monium/security/index.md#monium-logs-reader) на каталог, в котором находится кластер.
 
 {% endnote %}
 
-## Получить лог кластера {#get-log}
+Для просмотра списка кластеров в консоли управления нужна роль [managed-trino.viewer](../security.md#managed-trino-viewer) на каталог. Если список недоступен, запросите у администратора идентификаторы каталога и кластера. С этими идентификаторами начните с шага 3.
 
 {% list tabs group=instructions %}
 
 - Консоль управления {#console}
 
-    1. В [консоли управления](https://console.yandex.cloud) выберите каталог.
-    1. [Перейдите](https://console.yandex.cloud/link/managed-trino) в сервис **Managed Service for&nbsp;Trino**.
-    1. Нажмите на имя нужного кластера и выберите вкладку **Логи**.
-    1. Укажите **Уровень** логов и период времени, за который нужно отобразить лог.
+    1. В [консоли управления](https://console.yandex.cloud) выберите каталог, в котором находится кластер, и [скопируйте идентификатор каталога](../../resource-manager/operations/folder/get-id.md).
+    1. [Перейдите](https://console.yandex.cloud/link/managed-trino) в сервис **Managed Service for&nbsp;Trino** и скопируйте идентификатор нужного кластера из [списка кластеров](cluster-list.md#list-clusters).
+    1. Перейдите в [Monium](https://monium.yandex.cloud), [откройте логи](../../monium/logs/logs-explorer.md#logs-search) и выберите период.
+    1. Введите запрос, подставив идентификаторы каталога и кластера.
 
-- CLI {#cli}
-
-    При помощи YC CLI вы можете получить логи кластера Managed Service for Trino из [лог-группы](../../logging/migration-to-monium.md) сервиса Yandex Cloud Logging.
-
-    1. Если у вас еще нет интерфейса командной строки Yandex Cloud (CLI), [установите и инициализируйте его](../../cli/quickstart.md#install).
-
-    1. По умолчанию используется каталог, указанный при [создании](../../cli/operations/profile/profile-create.md) профиля CLI. Чтобы изменить каталог по умолчанию, используйте команду `yc config set folder-id <идентификатор_каталога>`. Также для любой команды вы можете указать другой каталог с помощью параметров `--folder-name` или `--folder-id`.
-       
-       Если вы обращаетесь к ресурсу по имени, поиск будет выполнен в каталоге по умолчанию. Если вы обращаетесь к ресурсу по идентификатору, поиск будет выполнен глобально — во всех каталогах с учетом прав доступа.
-
-    1. Чтобы посмотреть записи в лог-группе, выполните команду:
-
-        ```
-        yc logging read --group-name <имя_лог-группы> --follow
+        ```text
+        {project="folder__<идентификатор_каталога>", service="__managed-trino__", resource_id="<идентификатор_кластера>"}
         ```
 
-        Вы можете посмотреть имя лог-группы на вкладке **Обзор** кластера Managed Service for Trino.
+    1. Нажмите **Выполнить запрос**.
 
 {% endlist %}
+
+Для логов, которые ранее отправлялись в Cloud Logging, используйте [инструкцию по доступу к историческим логам](../../logging/migration-to-monium.md).

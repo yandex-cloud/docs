@@ -1,5 +1,5 @@
 ---
-title: Получение правил доступа в {{ mtr-name }}
+title: Получение правил доступа в {{ mtr-full-name }}
 description: Вы можете узнать, какие правила доступа назначены для кластера {{ mtr-name }}.
 alternate:
   - href: ru/managed-trino/operations/access-control-get.md
@@ -35,10 +35,10 @@ alternate:
 
 - REST API {#api}
 
-  Чтобы узнать, какие правила доступа назначены для кластера {{ mtr-name }}, [получите детальную информацию](cluster-list.md#get-cluster) об этом кластере. Правила доступа описаны в блоке `accessControl`.
+  Чтобы узнать, какие правила доступа назначены для кластера {{ mtr-name }}, [получите детальную информацию](cluster-list.md#get-cluster) об этом кластере. Правила доступа описаны в поле `trino.accessControl`.
 
 - gRPC API {#grpc-api}
 
-  Чтобы узнать, какие правила доступа назначены для кластера {{ mtr-name }}, [получите детальную информацию](cluster-list.md#get-cluster) об этом кластере. Правила доступа описаны в блоке `access_control`.
+  Чтобы узнать, какие правила доступа назначены для кластера {{ mtr-name }}, [получите детальную информацию](cluster-list.md#get-cluster) об этом кластере. Правила доступа описаны в поле `trino.access_control`.
 
 {% endlist %}

@@ -20,7 +20,7 @@ _Триггер_ — условие, при выполнении которог�
 * [триггер для {{ message-queue-name }}](ymq-trigger.md);
 * [триггер для {{ objstorage-name }}](os-trigger.md);
 * [триггер для {{ container-registry-name }}](cr-trigger.md);
-* [триггер для бюджетов](budget-trigger.md);
+* [триггер для уведомлений о потреблении](budget-trigger.md);
 * [триггер для {{ yds-name }}](data-streams-trigger.md);
 * [триггер для почты](mail-trigger.md);
 * [триггер для Телемоста](yandex-messenger-trigger.md);

@@ -30,10 +30,10 @@
 
 - REST API {#api}
 
-  Чтобы узнать, какие правила доступа назначены для кластера Managed Service for Trino, [получите детальную информацию](cluster-list.md#get-cluster) об этом кластере. Правила доступа описаны в блоке `accessControl`.
+  Чтобы узнать, какие правила доступа назначены для кластера Managed Service for Trino, [получите детальную информацию](cluster-list.md#get-cluster) об этом кластере. Правила доступа описаны в поле `trino.accessControl`.
 
 - gRPC API {#grpc-api}
 
-  Чтобы узнать, какие правила доступа назначены для кластера Managed Service for Trino, [получите детальную информацию](cluster-list.md#get-cluster) об этом кластере. Правила доступа описаны в блоке `access_control`.
+  Чтобы узнать, какие правила доступа назначены для кластера Managed Service for Trino, [получите детальную информацию](cluster-list.md#get-cluster) об этом кластере. Правила доступа описаны в поле `trino.access_control`.
 
 {% endlist %}

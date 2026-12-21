@@ -1,8 +1,69 @@
+navigation:
+  logo:
+    url: https://datalens.ru
+    dark:
+      icon: https://storage.yandexcloud.net/doc-files/datalens/LogoTextLight.svg
+    light:
+      icon: https://storage.yandexcloud.net/doc-files/datalens/LogoTextDark.svg
+  header:
+    leftItems:
+      - type: dropdown
+        text: Платформа
+        items:
+          - type: link
+            url: https://datalens.ru/platform
+            text: Обзор платформы
+          - type: link
+            url: https://datalens.ru/neuroanalyst
+            text: Нейроаналитик
+          - type: link
+            url: https://datalens.ru/visualization
+            text: Визуализация BI
+          - type: link
+            url: https://datalens.ru/metadata
+            text: Метаданные
+          - type: link
+            url: https://datalens.ru/lakehouse
+            text: Lakehouse
+      - type: link
+        url: https://datalens.ru/pricing
+        text: Тарифы
+      - type: dropdown
+        text: Ресурсы
+        items:
+          - type: link
+            url: https://datalens.ru/blog
+            text: Блог
+          - type: link
+            url: https://datalens.ru/gallery
+            text: Галерея
+          - type: link
+            url: https://yandex.cloud/ru/recommendations
+            text: Рекомендации по восстановлению сервисов
+          - type: link
+            url: https://datalens.ru/book
+            text: Книга
+      - type: link
+        url: https://datalens.ru/cloud/docs/ru/
+        text: Документация
+      - type: link
+        url: https://datalens.ru/on-premises
+        text: On-premises
+    rightItems:
+      - type: controls
+      - type: button
+        url: https://datalens.ru/#consultation-form
+        text: Связаться с нами
+        theme: normal
+      - type: button
+        url: https://datalens.ru/home
+        text: Начать в облаке
+        theme: monochrome
 title: Yandex DataLens Platform
 href: index.yaml
-when: product == "yandex-cloud" and audience == "external"
+when: product == "yandex-cloud" and audience == "external" or product == "dlcloud"
 items:
-  - name: Обзор сервиса
+  - name: Устройство и возможности платформы
     href: concepts/index.md
   - name: Начало работы
     href: quickstart.md
@@ -34,7 +95,7 @@ items:
         href: operations/data-transfer/manage-transfer.md
   - name: Пайплайны
     items:
-      - name: Обзор
+      - name: Устройство и выполнение пайплайнов
         href: concepts/airflow/index.md
       - name: Управление пайплайнами
         href: operations/airflow/manage-airflow.md
@@ -50,7 +111,7 @@ items:
         href: operations/data-catalog/metadata-linage.md
   - name: Редактор SQL
     items:
-      - name: Обзор
+      - name: Возможности редактора SQL
         href: concepts/sql/index.md
       - name: Работа с редактором SQL
         href: operations/sql/work-with-sql.md
@@ -64,18 +125,20 @@ items:
         href: operations/sql/query-history.md
   - name: Рабочие пространства
     items:
-      - name: Обзор
+      - name: Среда разработки и хранение файлов
         href: concepts/workspaces/index.md
       - name: Управление рабочими пространствами
         href: operations/workspaces/manage-workspaces.md
   - name: Кластеры и окружения
     items:
-      - name: Обзор
+      - name: Окружения и вычислительные ресурсы
         href: concepts/clusters/index.md
       - name: Управление окружениями
         href: operations/clusters/manage-environment.md
       - name: Управление кластерами
         href: operations/clusters/manage-clusters.md
+      - name: Работа с заданиями Spark
+        href: operations/clusters/spark-jobs.md
   - name: Управление доступом
     hidden: true
     items:

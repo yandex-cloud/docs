@@ -17,7 +17,7 @@
 * [Масштабирование группы ВМ по расписанию](../infrastructure-management/vm-scale-scheduled/index.md)
 * [Автоматическое масштабирование группы ВМ для обработки сообщений из очереди Yandex Message Queue](../infrastructure-management/autoscale-monitoring.md)
 * [Обновление группы ВМ под нагрузкой](../infrastructure-management/updating-under-load.md)
-* [Создание триггера для бюджетов, который вызывает функцию Yandex Cloud Functions для остановки ВМ](../infrastructure-management/serverless-trigger-budget-vm.md)
+* [Создание триггера для уведомлений о потреблении, который вызывает функцию Yandex Cloud Functions для остановки ВМ](../infrastructure-management/serverless-trigger-budget-vm.md)
 * [Развертывание отказоустойчивой архитектуры с прерываемыми ВМ](nodejs-cron-restart-vm.md)
 * [Создание триггеров, которые вызывают функции Yandex Cloud Functions для остановки ВМ и отправки уведомлений в Telegram](../infrastructure-management/serverless-trigger-budget-queue-vm-tg.md)
 

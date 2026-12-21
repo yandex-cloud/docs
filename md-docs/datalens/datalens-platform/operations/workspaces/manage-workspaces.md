@@ -73,7 +73,7 @@ VS Code откроется в отдельной вкладке браузера
 1. В проводнике VS Code откройте файл или создайте новый.
 1. Внесите изменения в редакторе и сохраните файл.
 
-Команды выполняйте во встроенном терминале VS Code.
+Команды выполняйте во встроенном терминале VS Code. Пример подготовки файла и выполнения кода Apache Spark™ приведен в разделе [Работа с заданиями Apache Spark™](../clusters/spark-jobs.md#run-workspace).
 
 Секреты для кода храните в [Yandex Lockbox](../../../../lockbox/concepts/index.md).
 
@@ -179,6 +179,6 @@ VS Code откроется в отдельной вкладке браузера
 
 #### Полезные ссылки {#see-also}
 
-* [Рабочие пространства в Yandex DataLens Platform](../../concepts/workspaces/index.md)
+* [Среда разработки и хранение файлов](../../concepts/workspaces/index.md)
 * [Управление окружениями](../clusters/manage-environment.md)
 * [Добавление пайплайна Apache Airflow™](../airflow/manage-airflow.md#add-pipeline)

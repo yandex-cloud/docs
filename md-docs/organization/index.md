@@ -400,7 +400,11 @@
 
  - [Яндекс 360](tutorials/single-sign-on/saml-yandex-360.md)
 
- - [Яндекс Браузер для организаций](tutorials/single-sign-on/saml-ya-browser-corporate.md)
+#### Яндекс Браузер для организаций
+
+ - [SAML](tutorials/single-sign-on/saml-ya-browser-corporate.md)
+
+ - [OpenID Connect](tutorials/single-sign-on/oidc-ya-browser-corporate.md)
 
  - [Использование OAuth2 Proxy для приложений, не поддерживающих SSO](tutorials/single-sign-on/oidc-nginx-oauth2-proxy.md)
 

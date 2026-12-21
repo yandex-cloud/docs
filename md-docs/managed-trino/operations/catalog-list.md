@@ -32,7 +32,7 @@
 
     Результат:
 
-    ```bash
+    ```text
     +----------------------+---------+----------------+---------------+
     |          ID          |  NAME   | CONNECTOR TYPE |  DESCRIPTION  |
     +----------------------+---------+----------------+---------------+
@@ -122,7 +122,7 @@
     Чтобы получить информацию о каталоге Trino, выполните команду:
 
     ```bash
-    yc managed-trino catalog get <имя_или_идентификатор_каталога_Trino> \
+    yc managed-trino catalog get <имя_или_идентификатор_каталога_trino> \
         --cluster-id <идентификатор_кластера>
     ```
 
@@ -157,7 +157,7 @@
         curl \
             --request GET \
             --header "Authorization: Bearer $IAM_TOKEN" \
-            --url 'https://trino.api.cloud.yandex.net/managed-trino/v1/clusters/<идентификатор_кластера>/catalogs/<идентификатор_каталога_Trino>'
+            --url 'https://trino.api.cloud.yandex.net/managed-trino/v1/clusters/<идентификатор_кластера>/catalogs/<идентификатор_каталога_trino>'
         ```
 
         Идентификатор кластера можно запросить со [списком кластеров в каталоге](cluster-list.md#list-clusters), идентификатор каталога — со [списком каталогов Trino в кластере](catalog-list.md).
@@ -191,7 +191,7 @@
             -rpc-header "Authorization: Bearer $IAM_TOKEN" \
             -d '{
                     "cluster_id": "<идентификатор_кластера>",
-                    "catalog_id": "<идентификатор_каталога_ Trino>"
+                    "catalog_id": "<идентификатор_каталога_trino>"
                 }' \
             trino.api.cloud.yandex.net:443 \
             yandex.cloud.trino.v1.CatalogService.Get

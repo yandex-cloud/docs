@@ -40,6 +40,7 @@ output "fqdn" {
   - `backup_window_start` . 
     - `hours` . 
     - `minutes` . 
+  - `client_tls_mode` . 
   - `connection_manager` . 
     - `connections_folder_id` . 
     - `enabled` . 

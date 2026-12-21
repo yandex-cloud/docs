@@ -1,5 +1,5 @@
 ---
-title: Классы хостов {{ mtr-name }}
+title: Классы хостов {{ mtr-full-name }}
 description: Класс хостов определяет вычислительные мощности, выделяемые для каждого хоста в кластере {{ mtr-name }}.
 alternate:
   - href: ru/managed-trino/concepts/instance-types.md

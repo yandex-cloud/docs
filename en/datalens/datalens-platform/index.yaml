@@ -12,6 +12,7 @@ meta:
 blocks:
   - type: header-block
     title: Yandex DataLens Platform documentation
+    centered: true
     width: l
     offset: l
     indent:
@@ -19,8 +20,8 @@ blocks:
       bottom: l
     background:
       image:
-        desktop: ../../_assets/datalens/index/images/2.jpg
-        mobile: ../../_assets/datalens/index/images/1.jpg
+        desktop: ../../_assets/datalens/index/images/3.png
+        mobile: ../../_assets/datalens/index/images/3.png
   - type: content-layout-block
     textWidth: l
     textContent:
@@ -42,7 +43,7 @@ blocks:
     background:
       light:
         style:
-          backgroundColor: '#ADC5FA'
+          backgroundColor: '#E8ECF2'
     colSizes:
       all: 12
       sm: 6
@@ -55,15 +56,21 @@ blocks:
         title: Storing and processing data
         centered: true
         text: You are in this section of the guides
-        url: concepts
+        gravityIcon:
+          name: DatabaseArrowRight
+          color: text-color
+        url: ./concepts/index.md
         textSize: s
         controlPosition: content
         animated: false
         backgroundColor: '#FFC4AE'
       - type: basic-card
         title: BI system for business
+        gravityIcon:
+          name: LayoutHeaderSideContent
+          color: text-color
         centered: true
-        url: ../index
+        url: https://datalens.ru/cloud/docs/en/
         textSize: s
         controlPosition: content
         animated: false
@@ -72,7 +79,7 @@ blocks:
     background:
       light:
         style:
-          backgroundColor: '#ADC5FA'
+          backgroundColor: '#E8ECF2'
     colSizes:
       all: 12
       sm: 6
@@ -110,9 +117,11 @@ blocks:
       - type: basic-card
         title: Getting started
         text: Getting started with DataLens Platform
-        icon: ../../_assets/console-icons/rocket.svg
+        gravityIcon:
+          name: Rocket
+          color: text-color
         urlTitle: Getting started
-        url: quickstart
+        url: ./quickstart.md
         size: s
         controlPosition: content
         animated: false
@@ -121,9 +130,11 @@ blocks:
         text: >-
           Platform architecture and steps to get from a data source to a
           dashboard
-        icon: ../../_assets/console-icons/circle-info.svg
+        gravityIcon:
+          name: CircleInfo
+          color: text-color
         urlTitle: Overview
-        url: concepts/index
+        url: ./concepts/index.md
         size: s
         controlPosition: content
         animated: false
@@ -132,18 +143,22 @@ blocks:
         text: >-
           Analyze data and create SQL queries and visualizations using
           Neuroanalyst
-        icon: ../../_assets/console-icons/sparkles-fill.svg
+        gravityIcon:
+          name: SparklesFill
+          color: text-color
         urlTitle: AI tools
-        url: concepts/ai-tools/index
+        url: ./concepts/ai-tools/index.md
         size: s
         controlPosition: content
         animated: false
       - type: basic-card
         title: REST catalog
         text: Organize storage of Apache Iceberg™ tables and access to them
-        icon: ../../_assets/console-icons/database.svg
+        gravityIcon:
+          name: Database
+          color: text-color
         urlTitle: REST catalog
-        url: concepts/rest-catalog/index
+        url: ./concepts/rest-catalog/index.md
         size: s
         controlPosition: content
         animated: false
@@ -152,45 +167,55 @@ blocks:
         text: >-
           Upload data from sources to a REST catalog on schedule or as a
           one-time operation
-        icon: ../../_assets/console-icons/database-arrow-right.svg
+        gravityIcon:
+          name: DatabaseArrowRight
+          color: text-color
         urlTitle: Data transfers
-        url: concepts/data-transfer/index
+        url: ./concepts/data-transfer/index.md
         size: s
         controlPosition: content
         animated: false
       - type: basic-card
         title: Pipelines
         text: Automate data processing with Apache Airflow™
-        icon: ../../_assets/router.svg
+        gravityIcon:
+          name: Route
+          color: text-color
         urlTitle: Pipelines
-        url: concepts/airflow/index
+        url: ./concepts/airflow/index.md
         size: s
         controlPosition: content
         animated: false
       - type: basic-card
         title: Metadata
         text: Explore data structure and relations, add descriptions and labels
-        icon: ../../_assets/console-icons/folder-magnifier.svg
+        gravityIcon:
+          name: FolderMagnifier
+          color: text-color
         urlTitle: Metadata
-        url: concepts/data-catalog/index
+        url: ./concepts/data-catalog/index.md
         size: s
         controlPosition: content
         animated: false
       - type: basic-card
         title: SQL editor
         text: Write SQL queries and view results in a browser
-        icon: ../../_assets/console-icons/code.svg
+        gravityIcon:
+          name: Code
+          color: text-color
         urlTitle: SQL editor
-        url: concepts/sql/index
+        url: ./concepts/sql/index.md
         size: s
         controlPosition: content
         animated: false
       - type: basic-card
         title: Clusters and environments
         text: Configure environments and computing resources for data processing
-        icon: ../../_assets/datalens/compute.svg
+        gravityIcon:
+          name: Cpu
+          color: text-color
         urlTitle: Clusters and environments
-        url: concepts/clusters/index
+        url: ./concepts/clusters/index.md
         size: s
         controlPosition: content
         animated: false
@@ -199,18 +224,22 @@ blocks:
         text: >-
           Configure your team’s permissions for data and other platform’s
           objects
-        icon: ../../_assets/console-icons/persons-lock.svg
+        gravityIcon:
+          name: PersonsLock
+          color: text-color
         urlTitle: Access management
-        url: security/index
+        url: ./security/index.md
         size: s
         controlPosition: content
         animated: false
       - type: basic-card
         title: Quotas
         text: Technical and organizational limitations
-        icon: ../../_assets/console-icons/sliders.svg
+        gravityIcon:
+          name: Sliders
+          color: text-color
         urlTitle: Quotas
-        url: concepts/limits
+        url: ./concepts/limits.md
         size: s
         controlPosition: content
         animated: false

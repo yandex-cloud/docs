@@ -48,7 +48,7 @@
    * Расширили схемы источников и параметров запросов.
 
 
-1. Добавили новые методы для работы в [DataLens Platform](../datalens-platform/index.md) со следующими объектами:
+1. Добавили новые методы для работы в [DataLens Platform](https://datalens.ru/cloud/docs/ru/datalens/datalens-platform/) со следующими объектами:
 
    * [REST-каталоги](https://api.datalens.tech/#/RestCatalogs);
    * кластеры [Apache Spark™](https://api.datalens.tech/#/SparkClusters) и [Trino](https://api.datalens.tech/#/TrinoClusters);

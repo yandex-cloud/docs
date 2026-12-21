@@ -1,4 +1,4 @@
-[Документация Yandex Cloud](../../index.md) > [Yandex Managed Service for Trino](../index.md) > [Концепции](index.md) > Коннектор Greenplum®
+[Документация Yandex Cloud](../../index.md) > [Yandex Managed Service for Trino](../index.md) > [Концепции](index.md) > Коннектор Greenplum®/Cloudberry
 
 # Коннектор Greenplum®/Cloudberry
 

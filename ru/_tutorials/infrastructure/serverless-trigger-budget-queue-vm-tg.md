@@ -3,7 +3,7 @@
 
 В этом руководстве вы создадите serverless-инфраструктуру, которая при превышении пороговых значений [уведомления о потреблении](../../billing/concepts/budget.md) будет останавливать запущенные виртуальные машины и отправлять пользователю уведомления в Telegram.
 
-[Триггер для бюджетов](../../functions/concepts/trigger/budget-trigger.md) будет вызывать [функцию](../../functions/concepts/function.md) {{ sf-name }}, а функция — останавливать [виртуальные машины](../../compute/concepts/vm.md#project) {{ compute-name }} и отправлять сообщение в [очередь](../../message-queue/concepts/queue.md) {{ message-queue-full-name }}.
+[Триггер для уведомлений о потреблении](../../functions/concepts/trigger/budget-trigger.md) будет вызывать [функцию](../../functions/concepts/function.md) {{ sf-name }}, а функция — останавливать [виртуальные машины](../../compute/concepts/vm.md#project) {{ compute-name }} и отправлять сообщение в [очередь](../../message-queue/concepts/queue.md) {{ message-queue-full-name }}.
 
 [Триггер для {{ message-queue-name }}](../../functions/concepts/trigger/ymq-trigger.md) будет передавать поступившие в очередь сообщения во вторую функцию {{ sf-name }}, которая будет отправлять уведомления в Telegram с помощью специально созданного бота.
 
@@ -12,8 +12,8 @@
 1. [Подготовьте облако к работе](#before-you-begin).
 1. [Создайте уведомление о потреблении](#create-budget).
 1. [Создайте очередь {{ message-queue-name }}](#create-queue).
-1. [Создайте функцию {{ sf-name }}, которую будет вызывать триггер для бюджетов](#create-budget-function).
-1. [Создайте триггер для бюджетов](#create-budget-trigger).
+1. [Создайте функцию {{ sf-name }}, которую будет вызывать триггер для уведомлений о потреблении](#create-budget-function).
+1. [Создайте триггер для уведомлений о потреблении](#create-budget-trigger).
 1. [Зарегистрируйте Telegram-бота](#register-bot).
 1. [Создайте функцию {{ sf-name }}, которую будет вызывать триггер для {{ message-queue-name }}](#create-queue-function).
 1. [Создайте триггер для {{ message-queue-name }}](#create-queue-trigger).
@@ -319,7 +319,7 @@ git clone https://github.com/yandex-cloud-examples/yc-telegram-bot-with-trigger-
 
 {% endlist %}
 
-## Создайте функцию {{ sf-name }}, которую будет вызывать триггер для бюджетов {#create-budget-function}
+## Создайте функцию {{ sf-name }}, которую будет вызывать триггер для уведомлений о потреблении {#create-budget-function}
 
 1. Подготовьте ZIP-архив с кодом функции.
 
@@ -452,7 +452,7 @@ git clone https://github.com/yandex-cloud-examples/yc-telegram-bot-with-trigger-
 
     {% endlist %}
 
-## Создайте триггер для бюджетов {#create-budget-trigger}
+## Создайте триггер для уведомлений о потреблении {#create-budget-trigger}
 
 {% list tabs group=instructions %}
 
@@ -476,7 +476,7 @@ git clone https://github.com/yandex-cloud-examples/yc-telegram-bot-with-trigger-
 
 - CLI {#cli}
 
-  Чтобы создать триггер для бюджетов, который вызывает функцию `budget-trigger-handler`, выполните команду:
+  Чтобы создать триггер для уведомлений о потреблении, который вызывает функцию `budget-trigger-handler`, выполните команду:
 
   ```bash
   yc serverless trigger create billing-budget \
@@ -515,7 +515,7 @@ git clone https://github.com/yandex-cloud-examples/yc-telegram-bot-with-trigger-
 
 - API {#api}
 
-  Чтобы создать триггер для бюджетов, воспользуйтесь методом [create](../../functions/triggers/api-ref/Trigger/create.md) для ресурса [Trigger](../../functions/triggers/api-ref/Trigger/index.md) или вызовом gRPC API [TriggerService/Create](../../functions/triggers/api-ref/grpc/Trigger/create.md).
+  Чтобы создать триггер для уведомлений о потреблении, воспользуйтесь методом [create](../../functions/triggers/api-ref/Trigger/create.md) для ресурса [Trigger](../../functions/triggers/api-ref/Trigger/index.md) или вызовом gRPC API [TriggerService/Create](../../functions/triggers/api-ref/grpc/Trigger/create.md).
 
 {% endlist %}
 
@@ -882,7 +882,7 @@ git clone https://github.com/yandex-cloud-examples/yc-telegram-bot-with-trigger-
 
 ## Убедитесь, что по триггеру останавливаются ВМ и отправляются уведомления в Telegram {#test}
 
-Дождитесь, когда будут достигнуты пороговые значения, которые вы указали в уведомлении о потреблении. Убедитесь, что при достижении пороговых значений уведомления виртуальные машины `target-instance-1` и `target-instance-2` остановились, а Telegram-бот отправил вам уведомление о срабатывании триггера для бюджета:
+Дождитесь, когда будут достигнуты пороговые значения, которые вы указали в уведомлении о потреблении. Убедитесь, что при достижении пороговых значений уведомления виртуальные машины `target-instance-1` и `target-instance-2` остановились, а Telegram-бот отправил вам сообщение о срабатывании триггера для уведомлений о потреблении:
 
 ```text
 Budget trigger was triggered!

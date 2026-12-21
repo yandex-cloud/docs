@@ -21,7 +21,7 @@ alternate:
 
 {% list tabs group=instructions %}
 
-- Интерфейс {{ sd-name }} {#cloud-sd}
+- Интерфейс {{ cloud-center }} {#cloud-center}
 
   1. Откройте панель **{{ ui-key.yacloud_org.security.ycdr.query-data-panel.title_xK9v2 }}**.
   1. Перейдите на вкладку **{{ ui-key.yacloud_org.security.ycdr.query-data-panel.tab-schema_sChm1 }}**.
@@ -39,7 +39,7 @@ alternate:
 
 {% list tabs group=instructions %}
 
-- Интерфейс {{ sd-name }} {#cloud-sd}
+- Интерфейс {{ cloud-center }} {#cloud-center}
 
   1. Откройте вкладку **{{ ui-key.yacloud_org.security.ycdr.query-data-panel.tab-schema_sChm1 }}**.
   1. Введите название в поле **{{ ui-key.yacloud_org.security.ycdr.query-data-panel.schema-search-placeholder_sSrch }}**.
@@ -53,7 +53,7 @@ alternate:
 
 {% list tabs group=instructions %}
 
-- Интерфейс {{ sd-name }} {#cloud-sd}
+- Интерфейс {{ cloud-center }} {#cloud-center}
 
   1. Нажмите на нужное поле в схеме базы данных.
   1. Выберите **{{ ui-key.yacloud_org.security.ycdr.query-data-panel.schema-insert-action_iNs1A }}**.
@@ -72,7 +72,7 @@ alternate:
 
 {% list tabs group=instructions %}
 
-- Интерфейс {{ sd-name }} {#cloud-sd}
+- Интерфейс {{ cloud-center }} {#cloud-center}
 
   1. Откройте панель данных.
   1. Перейдите на вкладку **{{ ui-key.yacloud_org.security.ycdr.query-data-panel.tab-datasets_dSt4K }}**.
@@ -93,7 +93,7 @@ alternate:
 
 {% list tabs group=instructions %}
 
-- Интерфейс {{ sd-name }} {#cloud-sd}
+- Интерфейс {{ cloud-center }} {#cloud-center}
 
   1. Откройте вкладку **{{ ui-key.yacloud_org.security.ycdr.query-data-panel.tab-datasets_dSt4K }}**.
   1. Перейдите в раздел **{{ ui-key.yacloud_org.security.ycdr.query-data-panel.datasets-type-lookup_dTpLk }}**.
@@ -107,7 +107,7 @@ alternate:
 
 {% list tabs group=instructions %}
 
-- Интерфейс {{ sd-name }} {#cloud-sd}
+- Интерфейс {{ cloud-center }} {#cloud-center}
 
   1. Найдите нужный датасет.
   1. Нажмите на датасет.

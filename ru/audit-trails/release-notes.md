@@ -265,7 +265,7 @@ alternate:
 
   Событие | Описание
   --- | ---
-  `realtime.CloseSession` | Закрытие [сессии]({{ link-docs-ai }}ai-studio/concepts/agents/realtime#sessions) {{ realtime-api }}
+  `realtime.CloseSession` | Закрытие [сессии]({{ link-docs-ai }}ai-studio/concepts/agents/realtime-sessions#connection) {{ realtime-api }}
   `realtime.CreatePrompt` | Создание промпта голосового агента
   `realtime.CreateSession` | Создание сессии {{ realtime-api }}
   `realtime.DeletePrompt` | Удаление промпта голосового агента

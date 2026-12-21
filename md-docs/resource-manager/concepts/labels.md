@@ -107,7 +107,7 @@ _Метка_ — это пара ключ-значение в формате `<�
 
 ## Примеры использования {#examples}
 
-* [Создание триггера для бюджетов, который вызывает функцию Cloud Functions для остановки ВМ](../../tutorials/infrastructure-management/serverless-trigger-budget-vm.md)
+* [Создание триггера для уведомлений о потреблении, который вызывает функцию Cloud Functions для остановки ВМ](../../tutorials/infrastructure-management/serverless-trigger-budget-vm.md)
 
 #### Полезные ссылки {#see-also}
 

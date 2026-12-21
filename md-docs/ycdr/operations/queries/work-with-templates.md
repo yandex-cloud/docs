@@ -4,7 +4,7 @@
 
 {% note info %}
 
-Раздел YCDR появится в интерфейсе Security Deck после одобрения заявки на доступ. О том, как подключить организацию к сервису, в разделе [Подключение к Yandex Cloud Detection and Response](../connect.md).
+Раздел YCDR появится в интерфейсе Cloud Center на вкладке Security после одобрения заявки на доступ. О том, как подключить организацию к сервису, в разделе [Подключение к Yandex Cloud Detection and Response](../connect.md).
 
 {% endnote %}
 
@@ -22,7 +22,7 @@
 
 {% list tabs group=instructions %}
 
-- Интерфейс Security Deck {#cloud-sd}
+- Интерфейс Cloud Center {#cloud-center}
 
   1. Откройте расследование.
   1. Нажмите **Данные для запроса** в правой части экрана.
@@ -38,7 +38,7 @@
 
 {% list tabs group=instructions %}
 
-- Интерфейс Security Deck {#cloud-sd}
+- Интерфейс Cloud Center {#cloud-center}
 
   1. Откройте панель шаблонов.
   1. Выберите категорию в селекторе.
@@ -52,7 +52,7 @@
 
 {% list tabs group=instructions %}
 
-- Интерфейс Security Deck {#cloud-sd}
+- Интерфейс Cloud Center {#cloud-center}
 
   1. Откройте панель шаблонов.
   1. Введите поисковый запрос в поле поиска.
@@ -68,7 +68,7 @@
 
 {% list tabs group=instructions %}
 
-- Интерфейс Security Deck {#cloud-sd}
+- Интерфейс Cloud Center {#cloud-center}
 
   1. Откройте панель шаблонов.
   1. Найдите нужный шаблон.
@@ -85,7 +85,7 @@
 
 {% list tabs group=instructions %}
 
-- Интерфейс Security Deck {#cloud-sd}
+- Интерфейс Cloud Center {#cloud-center}
 
   1. Откройте панель шаблонов.
   1. Найдите нужный шаблон.
@@ -102,7 +102,7 @@
 
 {% list tabs group=instructions %}
 
-- Интерфейс Security Deck {#cloud-sd}
+- Интерфейс Cloud Center {#cloud-center}
 
   1. Откройте запрос, который хотите сохранить.
   1. В меню действий выберите **Сохранить как шаблон**.
@@ -120,7 +120,7 @@
 
 {% list tabs group=instructions %}
 
-- Интерфейс Security Deck {#cloud-sd}
+- Интерфейс Cloud Center {#cloud-center}
 
   1. Откройте панель шаблонов.
   1. Перейдите в категорию **Мои** или **Инстанс**.
@@ -138,7 +138,7 @@
 
 {% list tabs group=instructions %}
 
-- Интерфейс Security Deck {#cloud-sd}
+- Интерфейс Cloud Center {#cloud-center}
 
   1. Откройте панель шаблонов.
   1. Найдите нужный шаблон.
@@ -155,7 +155,7 @@
 
 {% list tabs group=instructions %}
 
-- Интерфейс Security Deck {#cloud-sd}
+- Интерфейс Cloud Center {#cloud-center}
 
   1. Откройте панель шаблонов.
   1. Найдите нужный шаблон.

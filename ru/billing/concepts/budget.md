@@ -45,4 +45,4 @@ alternate:
 
 ##### Полезные ссылки {#see-also}
 
-* [{#T}](../operations/budgets.md).
+* [{#T}](../operations/budgets.md)

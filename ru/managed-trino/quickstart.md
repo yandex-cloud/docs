@@ -1,6 +1,6 @@
 ---
 title: Начало работы с {{ mtr-full-name }}
-description: В этой инструкции вы научитесь создавать кластер {{ TR }} и подключаться к нему.
+description: Как создать кластер {{ mtr-name }}, подключиться к нему и выполнить запросы к PostgreSQL через {{ TR }}.
 alternate:
   - href: ru/managed-trino/quickstart.md
     type: text/markdown
@@ -9,11 +9,12 @@ alternate:
 
 # Как начать работать с {{ mtr-full-name }}
 
-Чтобы начать работу с сервисом:
+В этом примере вы загрузите миллион строк из каталога TPC-H в {{ PG }} через {{ TR }} и проверите результат.
+
 1. [Создайте кластер {{ mtr-name }}](#cluster-create).
 1. [Подключитесь к кластеру {{ mtr-name }}](#connect-to-trino).
 1. [Отправьте запросы к кластеру {{ mpg-full-name }} через {{ TR }}](#query-mpg-via-trino).
-1. [Проверьте запросы в кластере {{ mpg-name }}](#check-queries-in-psql).
+1. [Проверьте количество строк в {{ mpg-name }}](#check-queries-in-psql).
 
 
 ## Перед началом работы {#before-you-begin}
@@ -26,17 +27,18 @@ alternate:
 
 1. [Назначьте](../iam/operations/roles/grant.md) вашему аккаунту в {{ yandex-cloud }} роли:
 
-    * [managed-trino.editor](security.md#managed-trino-editor) — чтобы создать кластер;
+    * [managed-trino.editor](security.md#managed-trino-editor) на каталог, в котором вы создадите кластер {{ TR }};
+    * [{{ roles.mpg.editor }}](../managed-postgresql/security/index.md#managed-postgresql-editor) на каталог, в котором вы создадите кластер {{ mpg-name }};
     * [{{ roles-vpc-user }}](../vpc/security/index.md#vpc-user) — чтобы работать с [сетью](../vpc/concepts/network.md#network) кластера;
-    * [{{ roles-logging-reader }}](../logging/migration-to-monium.md) — чтобы просматривать логи кластера;
-    * [logging.editor](../logging/migration-to-monium.md) — чтобы управлять настройками логирования кластера;
     * [iam.serviceAccounts.user](../iam/security/index.md#iam-serviceAccounts-user) — чтобы привязать сервисный аккаунт к кластеру.
 
     {% include [note-managing-roles](../_includes/mdb/note-managing-roles.md) %}
 
-1. [Создайте сервисный аккаунт](../iam/operations/sa/create.md#create-sa) с ролями `managed-trino.integrationProvider` и `storage.editor`.
+1. Выберите существующий сервисный аккаунт или [создайте новый](../iam/operations/sa/create.md#create-sa). Чтобы создать сервисный аккаунт, нужна роль [iam.serviceAccounts.admin](../iam/security/index.md#iam-serviceAccounts-admin) на каталог.
 
-1. [Создайте кластер](../managed-postgresql/operations/cluster-create.md#create-cluster) {{ mpg-full-name }}, с которым будет работать {{ TR }}.
+1. [Назначьте](../iam/operations/roles/grant.md) сервисному аккаунту роль [managed-trino.integrationProvider](security.md#managed-trino-integrationProvider) на каталог {{ yandex-cloud }}, в котором создадите кластер {{ mtr-name }}. Если у вас нет прав на назначение ролей, обратитесь к администратору.
+
+1. [Создайте кластер](../managed-postgresql/operations/cluster-create.md#create-cluster) {{ mpg-full-name }}, с которым будет работать {{ TR }}. Запишите имя БД и учетные данные пользователя {{ PG }}. У пользователя должны быть права на создание схемы и таблицы, запись и чтение данных.
 
 ## Создайте кластер {{ mtr-name }} {#cluster-create}
 
@@ -48,17 +50,20 @@ alternate:
     1. [Перейдите]({{ link-console-main }}/link/managed-trino) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-trino }}**.
     1. Нажмите кнопку **{{ ui-key.yacloud.mdb.clusters.button_create }}**.
     1. Задайте имя кластера.
-    1. В поле **{{ ui-key.yacloud.mdb.forms.base_field_service-account }}** выберите созданный ранее сервисный аккаунт.
+    1. В поле **{{ ui-key.yacloud.mdb.forms.base_field_service-account }}** выберите подготовленный сервисный аккаунт.
     1. В блоке **{{ ui-key.yacloud.mdb.forms.section_network-settings }}** выберите [сеть](../vpc/operations/network-create.md), [подсеть](../vpc/operations/subnet-create.md) и [группу безопасности](../vpc/concepts/security-groups.md) для кластера.
+
+       Убедитесь, что [группа безопасности {{ mtr-name }}](operations/connect.md#configuring-security-groups) разрешает исходящий трафик к {{ mpg-name }}, а [группа безопасности {{ mpg-name }}](../managed-postgresql/operations/connect/index.md#configuring-security-groups) — входящий трафик из выбранной подсети.
+
     1. Задайте конфигурацию [координатора](concepts/index.md#coordinator) и [воркеров](concepts/index.md#workers).
-    1. В блоке **{{ ui-key.yacloud.trino.title_catalogs }}** добавьте по одному [каталогу Trino](operations/catalog-create.md):
+    1. В блоке **{{ ui-key.yacloud.trino.title_catalogs }}** добавьте два [каталога {{ TR }}](operations/catalog-create.md):
 
         1. Для [созданного ранее](#before-you-begin) кластера {{ mpg-name }}:
 
            * **{{ ui-key.yacloud.trino.catalogs.field_catalog-name }}** — `test`.
            * **{{ ui-key.yacloud.trino.catalogs.field_catalog-type }}** — `PostgreSQL`.
-           * **Тип подключения** — `On-premise`.
-           * **URL** — `jdbc:postgresql://<FQDN_хоста>:{{ port-mpg }}/<имя_БД>`.
+           * **{{ ui-key.yacloud.trino.TrinoDynamicField.ConnectionSelect.label_connection-type_hfCWo }}** — выберите [ручную настройку](operations/catalog-create.md#pg-on-premise).
+           * **URL** — `jdbc:postgresql://<fqdn_хоста>:{{ port-mpg }}/<имя_бд>`.
 
              {% include [host address](../_includes/mdb/mpg/fqdn-host.md) %}
 
@@ -69,16 +74,6 @@ alternate:
 
             * **{{ ui-key.yacloud.trino.catalogs.field_catalog-name }}** — `data`.
             * **{{ ui-key.yacloud.trino.catalogs.field_catalog-type }}** — `TPC-H`.
-
-        Вы можете добавить каталоги как при создании кластера, так и после его создания.
-
-    1. (Опционально) В блоке **{{ ui-key.yacloud.mdb.forms.section_additional }}** настройте логирование:
-
-        1. Включите настройку **{{ ui-key.yacloud.logging.field_logging }}**.
-        1. Выберите место записи логов:
-            * **{{ ui-key.yacloud.common.folder }}** — выберите каталог из списка.
-            * **{{ ui-key.yacloud.logging.label_group }}** — выберите [лог-группу](../logging/migration-to-monium.md) из списка или создайте новую.
-        1. Выберите **{{ ui-key.yacloud.logging.label_minlevel }}** из списка.
 
     1. Нажмите кнопку **{{ ui-key.yacloud.common.create }}**.
     1. Дождитесь, когда кластер будет готов к работе: его статус на панели {{ mtr-name }} сменится на **Running**, а состояние — на **Alive**. Это может занять некоторое время.
@@ -91,9 +86,7 @@ alternate:
 
 ## Отправьте запросы к кластеру {{ mpg-name }} через {{ TR }} {#query-mpg-via-trino}
 
-1. [Подключитесь к кластеру {{ TR }} через {{ TR }} CLI](#connect-to-trino).
-
-   Все дальнейшие шаги выполняются через {{ TR }} CLI.
+Выполните запросы в [открытом сеансе {{ TR }} CLI](#connect-to-trino). В запросах `test` — каталог для подключения к {{ PG }}, а `data` — каталог с тестовыми данными TPC-H.
 
 1. Создайте в кластере {{ mpg-name }} новую схему:
 
@@ -101,17 +94,17 @@ alternate:
    CREATE SCHEMA IF NOT EXISTS test.tpch_postgresql;
    ```
 
-1. Создайте таблицу:
+1. Создайте таблицу. Если таблица с таким именем уже есть, выберите новое имя и используйте его в остальных запросах.
 
    ```sql
-   CREATE TABLE IF NOT EXISTS test.tpch_postgresql.customers (
+   CREATE TABLE test.tpch_postgresql.customers (
       name VARCHAR,
       phone VARCHAR,
       acctbal DOUBLE
    );
    ```
 
-1. Наполните таблицу данными из каталога с тестовыми данными:
+1. Скопируйте в таблицу `customers` миллион строк из таблицы `data.sf100000.customer`:
 
    ```sql
    INSERT INTO test.tpch_postgresql.customers
@@ -131,16 +124,16 @@ alternate:
 
    Ожидаемый ответ:
 
-   ```sql
+   ```text
      count
    ---------
     1000000
    (1 row)
    ```
 
-## Проверьте запросы в кластере {{ mpg-name }} {#check-queries-in-psql}
+## Проверьте количество строк в {{ mpg-name }} {#check-queries-in-psql}
 
-Чтобы проверить выполнение запросов в кластере {{ mpg-name }}, [подключитесь к БД в кластере](../managed-postgresql/operations/connect/index.md) и запросите количество строк в таблице `customers`:
+[Подключитесь к {{ PG }}](../managed-postgresql/operations/connect/index.md) напрямую. Выберите базу данных, которую указали в URL каталога `test`. Выполните запрос без имени каталога {{ TR }} и сравните результат с ответом в {{ TR }} CLI.
 
 ```sql
 SELECT COUNT(*) FROM tpch_postgresql.customers;
@@ -148,16 +141,16 @@ SELECT COUNT(*) FROM tpch_postgresql.customers;
 
 Ожидаемый ответ:
 
-```sql
+```text
   count
 ---------
  1000000
 (1 row)
-
 ```
 
 
-# Что дальше {#whats-next}
+## Что дальше {#whats-next}
 
 * Изучите [взаимосвязь ресурсов сервиса](concepts/index.md).
+* [Посмотрите логи кластера](operations/cluster-logs.md).
 * Ознакомьтесь с другими [способами подключения к кластеру {{ mtr-name }}](operations/connect.md).

@@ -8,6 +8,16 @@ alternate:
     title: Markdown version
 ---
 
+## 0.269.0 (December 21, 2026)
+
+##### FEATURES:
+* mdb_postgresql: add client_tls_mode to yandex_mdb_postgresql_cluster and yandex_mdb_postgresql_cluster_v2 with ALLOW and REQUIRE modes.
+
+##### ENHANCEMENTS:
+* compute: support prefix delegation in `yandex_compute_instance` resource and data source
+
+
+
 ## 0.268.0 (December 18, 2026)
 
 ##### BUG FIXES:

@@ -103,7 +103,7 @@ _Уведомления о потреблении_ — это способ ко�
 
 {% note tip %}
 
-Вы можете создать триггер, который будет запускать [функцию](../../functions/concepts/function.md) Cloud Functions или [контейнер](../../serverless-containers/concepts/container.md) Serverless Containers при превышении пороговых значений. Подробнее о [триггере для бюджетов](../../functions/operations/trigger/budget-trigger-create.md).
+Вы можете создать триггер, который будет вызывать [функцию](../../functions/concepts/function.md) Cloud Functions или [контейнер](../../serverless-containers/concepts/container.md) Serverless Containers при превышении пороговых значений. Подробнее о [триггере для уведомлений о потреблении](../../functions/operations/trigger/budget-trigger-create.md).
 
 {% endnote %}
 

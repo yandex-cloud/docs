@@ -29,3 +29,5 @@ changing private access is not supported yet
 #### Я могу получить логи моей работы в сервисах? {#logs}
 
 Да, вы можете запросить информацию о работе с вашими ресурсами из логов сервисов Yandex Cloud. Для этого обратитесь в [техническую поддержку](https://center.yandex.cloud/support).
+
+Если вам нужны логи кластера Managed Service for Trino, их можно [посмотреть в Monium](../operations/cluster-logs.md). Для этого настройте отправку логов и получите роль [monium.logs.reader](../../monium/security/index.md#monium-logs-reader) на каталог, в котором находится кластер.

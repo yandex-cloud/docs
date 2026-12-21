@@ -17,6 +17,10 @@ alternate:
 
 {% note info %}
 
+Чтобы выполнять SQL-запросы и работать в веб-интерфейсе {{ TR }}, вам нужна роль [managed-trino.user](../security.md#managed-trino-user) на кластер или на каталог, в котором он находится.
+
+Чтобы выполнить команду `yc iam create-token` в примерах для IDE и приложений, [установите и инициализируйте CLI {{ yandex-cloud }}](../../cli/quickstart.md#install).
+
 Если для подключения требуется указывать порт, используйте порт `{{ port-https }}`.
 
 {% endnote %}
@@ -138,47 +142,40 @@ alternate:
    export TOKEN=$(yc iam create-token)
    ```
 
-{% list tabs group=instruction %}
+1. Создайте файл `connect.py` со следующим содержимым:
 
-- Подключение {#connecting}
+    ```python
+    import os
+    from contextlib import closing
+    from trino.dbapi import connect
+    from trino.auth import BasicAuthentication
 
-  1. Пример кода:
+    TIMEOUT = 10
+    COORDINATOR_URL = 'c-<идентификатор_кластера>.trino.yandexcloud.net'
+    IAM_TOKEN = os.environ['TOKEN']
 
-      `connect.py`
+    def get_version():
+        auth = BasicAuthentication(username='iam', password=IAM_TOKEN)
+        with closing(connect(host=COORDINATOR_URL, port={{ port-https }}, auth=auth, request_timeout=TIMEOUT)) as conn:
+            with closing(conn.cursor()) as cur:
+                cur.execute('SELECT version() as version')
+                rows = cur.fetchall()
+                print(rows[0])
 
-      ```python
-      import os
-      from contextlib import closing
-      from trino.dbapi import connect
-      from trino.auth import BasicAuthentication
+    if __name__ == "__main__":
+        get_version()
+    ```
 
-      TIMEOUT = 10
-      COORDINATOR_URL = 'c-<идентификатор_кластера>.trino.yandexcloud.net'
-      IAM_TOKEN = os.environ['TOKEN']
+   Идентификатор кластера можно запросить со [списком кластеров в каталоге](cluster-list.md#list-clusters).
 
-      def get_version():
-          auth = BasicAuthentication(username='iam', password=IAM_TOKEN)
-          with closing(connect(host=COORDINATOR_URL, port={{ port-https }}, auth=auth, request_timeout=TIMEOUT)) as conn:
-              with closing(conn.cursor()) as cur:
-                  cur.execute('SELECT version() as version')
-                  rows = cur.fetchall()
-                  print(rows[0])
+   {% include [private-endpoint](../../_includes/managed-trino/private-endpoint.md) %}
 
-      if __name__ == "__main__":
-          get_version()
-      ```
+1. Запустите скрипт:
 
-     Идентификатор кластера можно запросить со [списком кластеров в каталоге](cluster-list.md#list-clusters).
+    ```bash
+    python3 connect.py
+    ```
 
-     {% include [private-endpoint](../../_includes/managed-trino/private-endpoint.md) %}
-
-  1. Подключение:
-
-      ```bash
-      python3 connect.py
-      ```
-
-{% endlist %}
 
 ### Java {#java}
 
@@ -276,61 +273,55 @@ alternate:
    export TOKEN=$(yc iam create-token)
    ```
 
-{% list tabs group=connection %}
+1. Создайте файл `src/main/java/com/example/App.java` со следующим содержимым:
 
-- Подключение {#connecting}
+    ```java
+    package com.example;
 
-  1. Пример кода:
+    import java.sql.DriverManager;
+    import java.util.Properties;
 
-      `src/main/java/com/example/App.java`
+    public class App {
+        private static final String COORDINATOR_URL = "c-<идентификатор_кластера>.trino.yandexcloud.net";
 
-      ```java
-      package com.example;
+        public static void main(String[] args) {
+            String url = String.format("jdbc:trino://%s", COORDINATOR_URL);
+            String iamToken = System.getenv("TOKEN");
 
-      import java.sql.DriverManager;
-      import java.util.Properties;
+            Properties properties = new Properties();
+            properties.setProperty("user", "iam");
+            properties.setProperty("password", iamToken);
+            properties.setProperty("SSL", "true");
 
-      public class App {
-          private static final String COORDINATOR_URL = "c-<идентификатор_кластера>.trino.yandexcloud.net";
+            try (var connection = DriverManager.getConnection(url, properties)) {
+                var rs = connection.createStatement().executeQuery("SELECT version() as VERSION");
+                if (rs.next()) {
+                    System.out.println(rs.getString(1));
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+    }
 
-          public static void main(String[] args) {
-              String url = String.format("jdbc:trino://%s", COORDINATOR_URL);
-              String iamToken = System.getenv("TOKEN");
+    ```
 
-              Properties properties = new Properties();
-              properties.setProperty("user", "iam");
-              properties.setProperty("password", iamToken);
-              properties.setProperty("SSL", "true");
+    Идентификатор кластера можно запросить со [списком кластеров в каталоге](cluster-list.md#list-clusters).
 
-              try (var connection = DriverManager.getConnection(url, properties)) {
-                  var rs = connection.createStatement().executeQuery("SELECT version() as VERSION");
-                  if (rs.next()) {
-                      System.out.println(rs.getString(1));
-                  }
-              } catch (Exception e) {
-                  e.printStackTrace();
-              }
-          }
-      }
+    {% include [private-endpoint](../../_includes/managed-trino/private-endpoint.md) %}
 
-      ```
+1. Соберите проект и запустите приложение:
 
-      Идентификатор кластера можно запросить со [списком кластеров в каталоге](cluster-list.md#list-clusters).
+    ```bash
+    mvn clean package && \
+    java -jar target/app-0.1.0-jar-with-dependencies.jar
+    ```
 
-      {% include [private-endpoint](../../_includes/managed-trino/private-endpoint.md) %}
-
-  1. Сборка и подключение:
-
-      ```bash
-      mvn clean package && \
-      java -jar target/app-0.1.0-jar-with-dependencies.jar
-      ```
-
-{% endlist %}
 
 ### Node.js {#nodejs}
 
 Перед подключением:
+
 1. Установите зависимости:
 
     ```bash
@@ -344,36 +335,31 @@ alternate:
    export TOKEN=$(yc iam create-token)
    ```
 
-{% list tabs group=connection %}
+Создайте файл `app.mjs` со следующим содержимым:
 
-- Подключение {#connecting}
+```javascript
+"use strict";
+import {BasicAuth, Trino} from 'trino-client';
 
-    `app.mjs`
+const COORDINATOR_URL = 'https://c-<идентификатор_кластера>.trino.yandexcloud.net'
+let TOKEN = process.env.TOKEN
 
-    ```javascript
-    "use strict";
-    import {BasicAuth, Trino} from 'trino-client';
+async function get_version() {
+    const trino = Trino.create({server: COORDINATOR_URL,auth: new BasicAuth('iam', TOKEN)});
+    const query = await trino.query('SELECT version() as VERSION');
+    const queryResult = await query.next()
+    console.log(queryResult.value.data[0][0])
+}
 
-    const COORDINATOR_URL = 'https://c-<идентификатор_кластера>.trino.yandexcloud.net'
-    let TOKEN = process.env.TOKEN
+get_version();
+```
 
-    async function get_version() {
-        const trino = Trino.create({server: COORDINATOR_URL,auth: new BasicAuth('iam', TOKEN)});
-        const query = await trino.query('SELECT version() as VERSION');
-        const queryResult = await query.next()
-        console.log(queryResult.value.data[0][0])
-    }
+Идентификатор кластера можно запросить со [списком кластеров в каталоге](cluster-list.md#list-clusters).
 
-    get_version();
-    ```
+{% include [private-endpoint](../../_includes/managed-trino/private-endpoint.md) %}
 
-    Идентификатор кластера можно запросить со [списком кластеров в каталоге](cluster-list.md#list-clusters).
 
-    {% include [private-endpoint](../../_includes/managed-trino/private-endpoint.md) %}
-
-{% endlist %}
-
-Подключение:
+Запустите приложение:
 
 ```bash
 node app.mjs
