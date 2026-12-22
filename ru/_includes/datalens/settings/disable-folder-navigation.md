@@ -1,6 +1,6 @@
 После перехода к организации объектов в [воркбуках и коллекциях](../../../datalens/workbooks-collections/index.md) навигацию по папкам можно отключить. Все объекты в папках перед отключением нужно [мигрировать в воркбуки](../../../datalens/workbooks-collections/migrations.md) или удалить.
 
-Отключить папки может [администратор](../../../datalens/security/roles.md#datalens-admin) экземпляра {{ datalens-short-name }} (роль `{{ roles-datalens-admin }}`).
+Отключить папки может [администратор](../../../datalens/security/roles.md#datalens-admin) экземпляра {{ datalens-short-name }} (роль `datalens.admin`).
 
 {% note warning %}
 

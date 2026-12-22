@@ -71,31 +71,31 @@ The list below shows all the roles used for access control in {{ maf-name }}.
 
 ### Primitive roles {#primitive-roles}
 
-#### {{ roles-viewer }} {#viewer}
+#### viewer {#viewer}
 
-The `{{ roles-viewer }}` role enables you to view information about {{ maf-name }} clusters and their performance logs.
+The `viewer` role enables you to view information about {{ maf-name }} clusters and their performance logs.
 
-#### {{ roles-editor }} {#editor}
+#### editor {#editor}
 
-Users with the `{{ roles-editor }}` role can manage any resource, e.g., create clusters and create or delete their subclusters.
+Users with the `editor` role can manage any resource, e.g., create clusters and create or delete their subclusters.
 
-This role includes the `{{ roles-viewer }}` role.
+This role includes the `viewer` role.
 
-#### {{ roles-admin }} {#admin}
+#### admin {#admin}
 
-Users with the `{{ roles-admin }}` role can manage resource access permissions, e.g., allow other users to create {{ maf-name }} clusters or to view information about user permissions.
+Users with the `admin` role can manage resource access permissions, e.g., allow other users to create {{ maf-name }} clusters or to view information about user permissions.
 
-This role includes the `{{ roles-editor }}` role.
+This role includes the `editor` role.
 
 ## Required roles {#required-roles}
 
-As a user, you need the [{{ roles.maf.editor }} role or higher](../../iam/concepts/access-control/roles.md) for the folder that will contain the new cluster. The `{{ roles.maf.viewer }}` role only allows you to view the list of clusters.
+As a user, you need the [managed-airflow.editor role or higher](../../iam/concepts/access-control/roles.md) for the folder that will contain the new cluster. The `managed-airflow.viewer` role only allows you to view the list of clusters.
 
-To create a {{ maf-name }} cluster, you need the [{{ roles-vpc-user }}](../../vpc/security/index.md#vpc-user) role and the `{{ roles.maf.editor }}` role or higher.
+To create a {{ maf-name }} cluster, you need the [vpc.user](../../vpc/security/index.md#vpc-user) role and the `managed-airflow.editor` role or higher.
 
 {% include [roles-mdb-viewer](../../_includes/mdb/roles-mdb-viewer-access-control.md) %}
 
-You can always assign a role with more permissions, e.g., `{{ roles.maf.admin }}` instead of `{{ roles.maf.editor }}`.
+You can always assign a role with more permissions, e.g., `managed-airflow.admin` instead of `managed-airflow.editor`.
 
 ## What's next {#whats-next}
 

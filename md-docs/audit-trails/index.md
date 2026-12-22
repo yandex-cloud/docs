@@ -1958,7 +1958,15 @@ Yandex Audit Trails — сервис сбора и выгрузки аудитн
 
  - [DeleteUser](audit/mdb/kafka/events-ref/DeleteUser.md)
 
+ - [GetTopic](audit/mdb/kafka/events-ref/GetTopic.md)
+
+ - [GetUser](audit/mdb/kafka/events-ref/GetUser.md)
+
  - [GrantUserPermission](audit/mdb/kafka/events-ref/GrantUserPermission.md)
+
+ - [ListTopics](audit/mdb/kafka/events-ref/ListTopics.md)
+
+ - [ListUsers](audit/mdb/kafka/events-ref/ListUsers.md)
 
  - [MoveCluster](audit/mdb/kafka/events-ref/MoveCluster.md)
 
@@ -1998,6 +2006,8 @@ Yandex Audit Trails — сервис сбора и выгрузки аудитн
 
  - [CreateCluster](audit/mdb/mongodb/events-ref/CreateCluster.md)
 
+ - [CreateClusterAlias](audit/mdb/mongodb/events-ref/CreateClusterAlias.md)
+
  - [CreateDatabase](audit/mdb/mongodb/events-ref/CreateDatabase.md)
 
  - [CreateUser](audit/mdb/mongodb/events-ref/CreateUser.md)
@@ -2005,6 +2015,8 @@ Yandex Audit Trails — сервис сбора и выгрузки аудитн
  - [DeleteBackup](audit/mdb/mongodb/events-ref/DeleteBackup.md)
 
  - [DeleteCluster](audit/mdb/mongodb/events-ref/DeleteCluster.md)
+
+ - [DeleteClusterAlias](audit/mdb/mongodb/events-ref/DeleteClusterAlias.md)
 
  - [DeleteClusterHosts](audit/mdb/mongodb/events-ref/DeleteClusterHosts.md)
 
@@ -2029,6 +2041,8 @@ Yandex Audit Trails — сервис сбора и выгрузки аудитн
  - [ListUsers](audit/mdb/mongodb/events-ref/ListUsers.md)
 
  - [MoveCluster](audit/mdb/mongodb/events-ref/MoveCluster.md)
+
+ - [MoveClusterAlias](audit/mdb/mongodb/events-ref/MoveClusterAlias.md)
 
  - [RescheduleMaintenance](audit/mdb/mongodb/events-ref/RescheduleMaintenance.md)
 
@@ -2070,6 +2084,8 @@ Yandex Audit Trails — сервис сбора и выгрузки аудитн
 
  - [CreateCluster](audit/mdb/mysql/events-ref/CreateCluster.md)
 
+ - [CreateClusterAlias](audit/mdb/mysql/events-ref/CreateClusterAlias.md)
+
  - [CreateDatabase](audit/mdb/mysql/events-ref/CreateDatabase.md)
 
  - [CreateUser](audit/mdb/mysql/events-ref/CreateUser.md)
@@ -2083,6 +2099,8 @@ Yandex Audit Trails — сервис сбора и выгрузки аудитн
  - [DeleteBackup](audit/mdb/mysql/events-ref/DeleteBackup.md)
 
  - [DeleteCluster](audit/mdb/mysql/events-ref/DeleteCluster.md)
+
+ - [DeleteClusterAlias](audit/mdb/mysql/events-ref/DeleteClusterAlias.md)
 
  - [DeleteClusterHosts](audit/mdb/mysql/events-ref/DeleteClusterHosts.md)
 
@@ -2101,6 +2119,8 @@ Yandex Audit Trails — сервис сбора и выгрузки аудитн
  - [ListUsers](audit/mdb/mysql/events-ref/ListUsers.md)
 
  - [MoveCluster](audit/mdb/mysql/events-ref/MoveCluster.md)
+
+ - [MoveClusterAlias](audit/mdb/mysql/events-ref/MoveClusterAlias.md)
 
  - [RescheduleMaintenance](audit/mdb/mysql/events-ref/RescheduleMaintenance.md)
 
@@ -2192,6 +2212,8 @@ Yandex Audit Trails — сервис сбора и выгрузки аудитн
 
  - [CreateCluster](audit/mdb/postgresql/events-ref/CreateCluster.md)
 
+ - [CreateClusterAlias](audit/mdb/postgresql/events-ref/CreateClusterAlias.md)
+
  - [CreateDatabase](audit/mdb/postgresql/events-ref/CreateDatabase.md)
 
  - [CreateUser](audit/mdb/postgresql/events-ref/CreateUser.md)
@@ -2205,6 +2227,8 @@ Yandex Audit Trails — сервис сбора и выгрузки аудитн
  - [DeleteBackup](audit/mdb/postgresql/events-ref/DeleteBackup.md)
 
  - [DeleteCluster](audit/mdb/postgresql/events-ref/DeleteCluster.md)
+
+ - [DeleteClusterAlias](audit/mdb/postgresql/events-ref/DeleteClusterAlias.md)
 
  - [DeleteClusterHosts](audit/mdb/postgresql/events-ref/DeleteClusterHosts.md)
 
@@ -2223,6 +2247,8 @@ Yandex Audit Trails — сервис сбора и выгрузки аудитн
  - [ListUsers](audit/mdb/postgresql/events-ref/ListUsers.md)
 
  - [MoveCluster](audit/mdb/postgresql/events-ref/MoveCluster.md)
+
+ - [MoveClusterAlias](audit/mdb/postgresql/events-ref/MoveClusterAlias.md)
 
  - [RescheduleMaintenance](audit/mdb/postgresql/events-ref/RescheduleMaintenance.md)
 
@@ -2258,6 +2284,8 @@ Yandex Audit Trails — сервис сбора и выгрузки аудитн
 
  - [CreateCluster](audit/mdb/redis/events-ref/CreateCluster.md)
 
+ - [CreateClusterAlias](audit/mdb/redis/events-ref/CreateClusterAlias.md)
+
  - [CreateUser](audit/mdb/redis/events-ref/CreateUser.md)
 
  - [DatabaseConnectionClose](audit/mdb/redis/events-ref/DatabaseConnectionClose.md)
@@ -2270,6 +2298,8 @@ Yandex Audit Trails — сервис сбора и выгрузки аудитн
 
  - [DeleteCluster](audit/mdb/redis/events-ref/DeleteCluster.md)
 
+ - [DeleteClusterAlias](audit/mdb/redis/events-ref/DeleteClusterAlias.md)
+
  - [DeleteClusterHosts](audit/mdb/redis/events-ref/DeleteClusterHosts.md)
 
  - [DeleteClusterShard](audit/mdb/redis/events-ref/DeleteClusterShard.md)
@@ -2279,6 +2309,8 @@ Yandex Audit Trails — сервис сбора и выгрузки аудитн
  - [EnableClusterSharding](audit/mdb/redis/events-ref/EnableClusterSharding.md)
 
  - [MoveCluster](audit/mdb/redis/events-ref/MoveCluster.md)
+
+ - [MoveClusterAlias](audit/mdb/redis/events-ref/MoveClusterAlias.md)
 
  - [RebalanceCluster](audit/mdb/redis/events-ref/RebalanceCluster.md)
 
@@ -2402,6 +2434,8 @@ Yandex Audit Trails — сервис сбора и выгрузки аудитн
 
  - [ActivateAuthenticatorUsagePolicy](audit/organizationmanager/events-ref/ActivateAuthenticatorUsagePolicy.md)
 
+ - [ActivateIdpSignOnPolicy](audit/organizationmanager/events-ref/ActivateIdpSignOnPolicy.md)
+
  - [ActivateMfaEnforcement](audit/organizationmanager/events-ref/ActivateMfaEnforcement.md)
 
  - [AddFederatedUserAccounts](audit/organizationmanager/events-ref/AddFederatedUserAccounts.md)
@@ -2446,6 +2480,8 @@ Yandex Audit Trails — сервис сбора и выгрузки аудитн
 
  - [CreateGroupMapping](audit/organizationmanager/events-ref/CreateGroupMapping.md)
 
+ - [CreateIdpSignOnPolicy](audit/organizationmanager/events-ref/CreateIdpSignOnPolicy.md)
+
  - [CreateInvitations](audit/organizationmanager/events-ref/CreateInvitations.md)
 
  - [CreateMembership](audit/organizationmanager/events-ref/CreateMembership.md)
@@ -2469,6 +2505,8 @@ Yandex Audit Trails — сервис сбора и выгрузки аудитн
  - [DeactivateAuthenticationPolicyRule](audit/organizationmanager/events-ref/DeactivateAuthenticationPolicyRule.md)
 
  - [DeactivateAuthenticatorUsagePolicy](audit/organizationmanager/events-ref/DeactivateAuthenticatorUsagePolicy.md)
+
+ - [DeactivateIdpSignOnPolicy](audit/organizationmanager/events-ref/DeactivateIdpSignOnPolicy.md)
 
  - [DeactivateMfaEnforcement](audit/organizationmanager/events-ref/DeactivateMfaEnforcement.md)
 
@@ -2499,6 +2537,8 @@ Yandex Audit Trails — сервис сбора и выгрузки аудитн
  - [DeleteGroup](audit/organizationmanager/events-ref/DeleteGroup.md)
 
  - [DeleteGroupMapping](audit/organizationmanager/events-ref/DeleteGroupMapping.md)
+
+ - [DeleteIdpSignOnPolicy](audit/organizationmanager/events-ref/DeleteIdpSignOnPolicy.md)
 
  - [DeleteInvitation](audit/organizationmanager/events-ref/DeleteInvitation.md)
 
@@ -2624,6 +2664,12 @@ Yandex Audit Trails — сервис сбора и выгрузки аудитн
 
  - [UpdateGroupMembers](audit/organizationmanager/events-ref/UpdateGroupMembers.md)
 
+ - [UpdateIdpSignOnPolicy](audit/organizationmanager/events-ref/UpdateIdpSignOnPolicy.md)
+
+ - [UpdateIdpSignOnPolicyAudience](audit/organizationmanager/events-ref/UpdateIdpSignOnPolicyAudience.md)
+
+ - [UpdateIdpSignOnPolicyExcludedAudience](audit/organizationmanager/events-ref/UpdateIdpSignOnPolicyExcludedAudience.md)
+
  - [UpdateMfaEnforcement](audit/organizationmanager/events-ref/UpdateMfaEnforcement.md)
 
  - [UpdateMfaEnforcementAudience](audit/organizationmanager/events-ref/UpdateMfaEnforcementAudience.md)
@@ -2720,6 +2766,8 @@ Yandex Audit Trails — сервис сбора и выгрузки аудитн
 
  - [UploadSignatureCertificate](audit/organizationmanager/application/saml/events-ref/UploadSignatureCertificate.md)
 
+ - [ActivateIdpSignOnPolicy](audit/organizationmanager/idp/events-ref/ActivateIdpSignOnPolicy.md)
+
  - [AddUserBlock](audit/organizationmanager/idp/events-ref/AddUserBlock.md)
 
  - [AddUserpoolDomain](audit/organizationmanager/idp/events-ref/AddUserpoolDomain.md)
@@ -2736,15 +2784,21 @@ Yandex Audit Trails — сервис сбора и выгрузки аудитн
 
  - [CreateBranding](audit/organizationmanager/idp/events-ref/CreateBranding.md)
 
+ - [CreateIdpSignOnPolicy](audit/organizationmanager/idp/events-ref/CreateIdpSignOnPolicy.md)
+
  - [CreateUser](audit/organizationmanager/idp/events-ref/CreateUser.md)
 
  - [CreateUserpool](audit/organizationmanager/idp/events-ref/CreateUserpool.md)
+
+ - [DeactivateIdpSignOnPolicy](audit/organizationmanager/idp/events-ref/DeactivateIdpSignOnPolicy.md)
 
  - [DeleteAsset](audit/organizationmanager/idp/events-ref/DeleteAsset.md)
 
  - [DeleteAsset](audit/organizationmanager/idp/events-ref/DeleteAsset.md)
 
  - [DeleteBranding](audit/organizationmanager/idp/events-ref/DeleteBranding.md)
+
+ - [DeleteIdpSignOnPolicy](audit/organizationmanager/idp/events-ref/DeleteIdpSignOnPolicy.md)
 
  - [DeleteUser](audit/organizationmanager/idp/events-ref/DeleteUser.md)
 
@@ -2765,6 +2819,12 @@ Yandex Audit Trails — сервис сбора и выгрузки аудитн
  - [SuspendUser](audit/organizationmanager/idp/events-ref/SuspendUser.md)
 
  - [UpdateBranding](audit/organizationmanager/idp/events-ref/UpdateBranding.md)
+
+ - [UpdateIdpSignOnPolicy](audit/organizationmanager/idp/events-ref/UpdateIdpSignOnPolicy.md)
+
+ - [UpdateIdpSignOnPolicyAudience](audit/organizationmanager/idp/events-ref/UpdateIdpSignOnPolicyAudience.md)
+
+ - [UpdateIdpSignOnPolicyExcludedAudience](audit/organizationmanager/idp/events-ref/UpdateIdpSignOnPolicyExcludedAudience.md)
 
  - [UpdateSubscriptionLimit](audit/organizationmanager/idp/events-ref/UpdateSubscriptionLimit.md)
 
@@ -3120,10 +3180,6 @@ Yandex Audit Trails — сервис сбора и выгрузки аудитн
 
  - [ArlMatchedRequest](audit/smartwebsecurity/events-ref/ArlMatchedRequest.md)
 
- - [ChangeSecurityProfileAdaptiveProtection](audit/smartwebsecurity/events-ref/ChangeSecurityProfileAdaptiveProtection.md)
-
- - [ChangeSecurityProfileProtectionMode](audit/smartwebsecurity/events-ref/ChangeSecurityProfileProtectionMode.md)
-
  - [CreateArlProfile](audit/smartwebsecurity/events-ref/CreateArlProfile.md)
 
  - [CreateCustomPage](audit/smartwebsecurity/events-ref/CreateCustomPage.md)
@@ -3239,6 +3295,8 @@ Yandex Audit Trails — сервис сбора и выгрузки аудитн
  - [OnboardCloudRegistry](audit/sourcecraft/events-ref/OnboardCloudRegistry.md)
 
  - [OnboardOrganization](audit/sourcecraft/events-ref/OnboardOrganization.md)
+
+ - [QueueCITask](audit/sourcecraft/events-ref/QueueCITask.md)
 
  - [RedeemGiftLink](audit/sourcecraft/events-ref/RedeemGiftLink.md)
 

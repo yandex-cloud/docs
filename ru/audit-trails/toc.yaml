@@ -1971,8 +1971,16 @@ items:
             href: audit/mdb/kafka/events-ref/DeleteTopicAdminApi.md
           - name: DeleteUser
             href: audit/mdb/kafka/events-ref/DeleteUser.md
+          - name: GetTopic
+            href: audit/mdb/kafka/events-ref/GetTopic.md
+          - name: GetUser
+            href: audit/mdb/kafka/events-ref/GetUser.md
           - name: GrantUserPermission
             href: audit/mdb/kafka/events-ref/GrantUserPermission.md
+          - name: ListTopics
+            href: audit/mdb/kafka/events-ref/ListTopics.md
+          - name: ListUsers
+            href: audit/mdb/kafka/events-ref/ListUsers.md
           - name: MoveCluster
             href: audit/mdb/kafka/events-ref/MoveCluster.md
           - name: PauseConnector
@@ -2011,6 +2019,8 @@ items:
             href: audit/mdb/mongodb/events-ref/BackupCluster.md
           - name: CreateCluster
             href: audit/mdb/mongodb/events-ref/CreateCluster.md
+          - name: CreateClusterAlias
+            href: audit/mdb/mongodb/events-ref/CreateClusterAlias.md
           - name: CreateDatabase
             href: audit/mdb/mongodb/events-ref/CreateDatabase.md
           - name: CreateUser
@@ -2019,6 +2029,8 @@ items:
             href: audit/mdb/mongodb/events-ref/DeleteBackup.md
           - name: DeleteCluster
             href: audit/mdb/mongodb/events-ref/DeleteCluster.md
+          - name: DeleteClusterAlias
+            href: audit/mdb/mongodb/events-ref/DeleteClusterAlias.md
           - name: DeleteClusterHosts
             href: audit/mdb/mongodb/events-ref/DeleteClusterHosts.md
           - name: DeleteClusterShard
@@ -2043,6 +2055,8 @@ items:
             href: audit/mdb/mongodb/events-ref/ListUsers.md
           - name: MoveCluster
             href: audit/mdb/mongodb/events-ref/MoveCluster.md
+          - name: MoveClusterAlias
+            href: audit/mdb/mongodb/events-ref/MoveClusterAlias.md
           - name: RescheduleMaintenance
             href: audit/mdb/mongodb/events-ref/RescheduleMaintenance.md
           - name: ResetupHosts
@@ -2083,6 +2097,8 @@ items:
             href: audit/mdb/mysql/events-ref/BackupCluster.md
           - name: CreateCluster
             href: audit/mdb/mysql/events-ref/CreateCluster.md
+          - name: CreateClusterAlias
+            href: audit/mdb/mysql/events-ref/CreateClusterAlias.md
           - name: CreateDatabase
             href: audit/mdb/mysql/events-ref/CreateDatabase.md
           - name: CreateUser
@@ -2097,6 +2113,8 @@ items:
             href: audit/mdb/mysql/events-ref/DeleteBackup.md
           - name: DeleteCluster
             href: audit/mdb/mysql/events-ref/DeleteCluster.md
+          - name: DeleteClusterAlias
+            href: audit/mdb/mysql/events-ref/DeleteClusterAlias.md
           - name: DeleteClusterHosts
             href: audit/mdb/mysql/events-ref/DeleteClusterHosts.md
           - name: DeleteDatabase
@@ -2115,6 +2133,8 @@ items:
             href: audit/mdb/mysql/events-ref/ListUsers.md
           - name: MoveCluster
             href: audit/mdb/mysql/events-ref/MoveCluster.md
+          - name: MoveClusterAlias
+            href: audit/mdb/mysql/events-ref/MoveClusterAlias.md
           - name: RescheduleMaintenance
             href: audit/mdb/mysql/events-ref/RescheduleMaintenance.md
           - name: RestoreCluster
@@ -2206,6 +2226,8 @@ items:
             href: audit/mdb/postgresql/events-ref/BackupCluster.md
           - name: CreateCluster
             href: audit/mdb/postgresql/events-ref/CreateCluster.md
+          - name: CreateClusterAlias
+            href: audit/mdb/postgresql/events-ref/CreateClusterAlias.md
           - name: CreateDatabase
             href: audit/mdb/postgresql/events-ref/CreateDatabase.md
           - name: CreateUser
@@ -2220,6 +2242,8 @@ items:
             href: audit/mdb/postgresql/events-ref/DeleteBackup.md
           - name: DeleteCluster
             href: audit/mdb/postgresql/events-ref/DeleteCluster.md
+          - name: DeleteClusterAlias
+            href: audit/mdb/postgresql/events-ref/DeleteClusterAlias.md
           - name: DeleteClusterHosts
             href: audit/mdb/postgresql/events-ref/DeleteClusterHosts.md
           - name: DeleteDatabase
@@ -2238,6 +2262,8 @@ items:
             href: audit/mdb/postgresql/events-ref/ListUsers.md
           - name: MoveCluster
             href: audit/mdb/postgresql/events-ref/MoveCluster.md
+          - name: MoveClusterAlias
+            href: audit/mdb/postgresql/events-ref/MoveClusterAlias.md
           - name: RescheduleMaintenance
             href: audit/mdb/postgresql/events-ref/RescheduleMaintenance.md
           - name: RestoreCluster
@@ -2272,6 +2298,8 @@ items:
             href: audit/mdb/redis/events-ref/BackupCluster.md
           - name: CreateCluster
             href: audit/mdb/redis/events-ref/CreateCluster.md
+          - name: CreateClusterAlias
+            href: audit/mdb/redis/events-ref/CreateClusterAlias.md
           - name: CreateUser
             href: audit/mdb/redis/events-ref/CreateUser.md
           - name: DatabaseConnectionClose
@@ -2284,6 +2312,8 @@ items:
             href: audit/mdb/redis/events-ref/DeleteBackup.md
           - name: DeleteCluster
             href: audit/mdb/redis/events-ref/DeleteCluster.md
+          - name: DeleteClusterAlias
+            href: audit/mdb/redis/events-ref/DeleteClusterAlias.md
           - name: DeleteClusterHosts
             href: audit/mdb/redis/events-ref/DeleteClusterHosts.md
           - name: DeleteClusterShard
@@ -2294,6 +2324,8 @@ items:
             href: audit/mdb/redis/events-ref/EnableClusterSharding.md
           - name: MoveCluster
             href: audit/mdb/redis/events-ref/MoveCluster.md
+          - name: MoveClusterAlias
+            href: audit/mdb/redis/events-ref/MoveClusterAlias.md
           - name: RebalanceCluster
             href: audit/mdb/redis/events-ref/RebalanceCluster.md
           - name: RescheduleMaintenance
@@ -2418,6 +2450,8 @@ items:
           - name: ActivateAuthenticatorUsagePolicy
             href: >-
               audit/organizationmanager/events-ref/ActivateAuthenticatorUsagePolicy.md
+          - name: ActivateIdpSignOnPolicy
+            href: audit/organizationmanager/events-ref/ActivateIdpSignOnPolicy.md
           - name: ActivateMfaEnforcement
             href: audit/organizationmanager/events-ref/ActivateMfaEnforcement.md
           - name: AddFederatedUserAccounts
@@ -2465,6 +2499,8 @@ items:
             href: audit/organizationmanager/events-ref/CreateGroup.md
           - name: CreateGroupMapping
             href: audit/organizationmanager/events-ref/CreateGroupMapping.md
+          - name: CreateIdpSignOnPolicy
+            href: audit/organizationmanager/events-ref/CreateIdpSignOnPolicy.md
           - name: CreateInvitations
             href: audit/organizationmanager/events-ref/CreateInvitations.md
           - name: CreateMembership
@@ -2491,6 +2527,8 @@ items:
           - name: DeactivateAuthenticatorUsagePolicy
             href: >-
               audit/organizationmanager/events-ref/DeactivateAuthenticatorUsagePolicy.md
+          - name: DeactivateIdpSignOnPolicy
+            href: audit/organizationmanager/events-ref/DeactivateIdpSignOnPolicy.md
           - name: DeactivateMfaEnforcement
             href: audit/organizationmanager/events-ref/DeactivateMfaEnforcement.md
           - name: DeleteApplication
@@ -2524,6 +2562,8 @@ items:
             href: audit/organizationmanager/events-ref/DeleteGroup.md
           - name: DeleteGroupMapping
             href: audit/organizationmanager/events-ref/DeleteGroupMapping.md
+          - name: DeleteIdpSignOnPolicy
+            href: audit/organizationmanager/events-ref/DeleteIdpSignOnPolicy.md
           - name: DeleteInvitation
             href: audit/organizationmanager/events-ref/DeleteInvitation.md
           - name: DeleteMembership
@@ -2667,6 +2707,14 @@ items:
             href: audit/organizationmanager/events-ref/UpdateGroupMappingItems.md
           - name: UpdateGroupMembers
             href: audit/organizationmanager/events-ref/UpdateGroupMembers.md
+          - name: UpdateIdpSignOnPolicy
+            href: audit/organizationmanager/events-ref/UpdateIdpSignOnPolicy.md
+          - name: UpdateIdpSignOnPolicyAudience
+            href: >-
+              audit/organizationmanager/events-ref/UpdateIdpSignOnPolicyAudience.md
+          - name: UpdateIdpSignOnPolicyExcludedAudience
+            href: >-
+              audit/organizationmanager/events-ref/UpdateIdpSignOnPolicyExcludedAudience.md
           - name: UpdateMfaEnforcement
             href: audit/organizationmanager/events-ref/UpdateMfaEnforcement.md
           - name: UpdateMfaEnforcementAudience
@@ -2796,6 +2844,9 @@ items:
           - name: UploadSignatureCertificate
             href: >-
               audit/organizationmanager/application/saml/events-ref/UploadSignatureCertificate.md
+          - name: ActivateIdpSignOnPolicy
+            href: >-
+              audit/organizationmanager/idp/events-ref/ActivateIdpSignOnPolicy.md
           - name: AddUserBlock
             href: audit/organizationmanager/idp/events-ref/AddUserBlock.md
           - name: AddUserpoolDomain
@@ -2812,16 +2863,23 @@ items:
             href: audit/organizationmanager/idp/events-ref/CreateAsset.md
           - name: CreateBranding
             href: audit/organizationmanager/idp/events-ref/CreateBranding.md
+          - name: CreateIdpSignOnPolicy
+            href: audit/organizationmanager/idp/events-ref/CreateIdpSignOnPolicy.md
           - name: CreateUser
             href: audit/organizationmanager/idp/events-ref/CreateUser.md
           - name: CreateUserpool
             href: audit/organizationmanager/idp/events-ref/CreateUserpool.md
+          - name: DeactivateIdpSignOnPolicy
+            href: >-
+              audit/organizationmanager/idp/events-ref/DeactivateIdpSignOnPolicy.md
           - name: DeleteAsset
             href: audit/organizationmanager/idp/events-ref/DeleteAsset.md
           - name: DeleteAsset
             href: audit/organizationmanager/idp/events-ref/DeleteAsset.md
           - name: DeleteBranding
             href: audit/organizationmanager/idp/events-ref/DeleteBranding.md
+          - name: DeleteIdpSignOnPolicy
+            href: audit/organizationmanager/idp/events-ref/DeleteIdpSignOnPolicy.md
           - name: DeleteUser
             href: audit/organizationmanager/idp/events-ref/DeleteUser.md
           - name: DeleteUserpool
@@ -2843,6 +2901,14 @@ items:
             href: audit/organizationmanager/idp/events-ref/SuspendUser.md
           - name: UpdateBranding
             href: audit/organizationmanager/idp/events-ref/UpdateBranding.md
+          - name: UpdateIdpSignOnPolicy
+            href: audit/organizationmanager/idp/events-ref/UpdateIdpSignOnPolicy.md
+          - name: UpdateIdpSignOnPolicyAudience
+            href: >-
+              audit/organizationmanager/idp/events-ref/UpdateIdpSignOnPolicyAudience.md
+          - name: UpdateIdpSignOnPolicyExcludedAudience
+            href: >-
+              audit/organizationmanager/idp/events-ref/UpdateIdpSignOnPolicyExcludedAudience.md
           - name: UpdateSubscriptionLimit
             href: >-
               audit/organizationmanager/idp/events-ref/UpdateSubscriptionLimit.md
@@ -3225,12 +3291,6 @@ items:
         items:
           - name: ArlMatchedRequest
             href: audit/smartwebsecurity/events-ref/ArlMatchedRequest.md
-          - name: ChangeSecurityProfileAdaptiveProtection
-            href: >-
-              audit/smartwebsecurity/events-ref/ChangeSecurityProfileAdaptiveProtection.md
-          - name: ChangeSecurityProfileProtectionMode
-            href: >-
-              audit/smartwebsecurity/events-ref/ChangeSecurityProfileProtectionMode.md
           - name: CreateArlProfile
             href: audit/smartwebsecurity/events-ref/CreateArlProfile.md
           - name: CreateCustomPage
@@ -3347,6 +3407,8 @@ items:
             href: audit/sourcecraft/events-ref/OnboardCloudRegistry.md
           - name: OnboardOrganization
             href: audit/sourcecraft/events-ref/OnboardOrganization.md
+          - name: QueueCITask
+            href: audit/sourcecraft/events-ref/QueueCITask.md
           - name: RedeemGiftLink
             href: audit/sourcecraft/events-ref/RedeemGiftLink.md
           - name: RemovePersonalEmail

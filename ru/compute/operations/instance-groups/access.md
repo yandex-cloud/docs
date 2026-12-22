@@ -210,7 +210,7 @@ alternate:
 
          {% endcut %}
 
-     Например, чтобы отозвать роль `{{ roles-viewer }}` у пользователя с идентификатором `ajel6l0jcb9s********` на группу ВМ:
+     Например, чтобы отозвать роль `viewer` у пользователя с идентификатором `ajel6l0jcb9s********` на группу ВМ:
 
      ```bash
      {{ yc-compute-ig }} remove-access-binding test-group \

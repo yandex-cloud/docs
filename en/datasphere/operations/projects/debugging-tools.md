@@ -8,7 +8,7 @@ alternate:
 
 # Troubleshooting
 
-Errors occurring in {{ ml-platform-name }} projects may require you to reset the installed packages and computations or change your project settings. For most of these tasks, you will need the `{{ roles-datasphere-project-developer }}` [role](../../security/index.md#roles-list) or higher. To resize the project storage, you need the `{{ roles-datasphere-project-editor }}` role or higher.
+Errors occurring in {{ ml-platform-name }} projects may require you to reset the installed packages and computations or change your project settings. For most of these tasks, you will need the `datasphere.community-projects.developer` [role](../../security/index.md#roles-list) or higher. To resize the project storage, you need the `datasphere.community-projects.editor` role or higher.
 
 If you are having project access issues, try these steps:
 

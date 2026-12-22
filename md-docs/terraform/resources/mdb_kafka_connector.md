@@ -123,6 +123,54 @@ resource "yandex_mdb_kafka_connector" "iceberg_static" {
   }
 }
 
+resource "yandex_iam_service_account" "iceberg_dedicated" {
+  name = "iceberg-dedicated"
+}
+
+resource "yandex_storage_bucket" "iceberg_dedicated" {
+  bucket    = "my-dedicated-iceberg-bucket"
+  folder_id = yandex_iam_service_account.iceberg_dedicated.folder_id
+}
+
+resource "yandex_storage_bucket_iam_binding" "iceberg_dedicated" {
+  bucket  = yandex_storage_bucket.iceberg_dedicated.bucket
+  role    = "storage.editor"
+  members = ["serviceAccount:${yandex_iam_service_account.iceberg_dedicated.id}"]
+}
+
+resource "yandex_mdb_kafka_connector" "iceberg_dedicated" {
+  depends_on = [yandex_storage_bucket_iam_binding.iceberg_dedicated]
+
+  cluster_id = yandex_mdb_kafka_cluster.my_cluster.id
+  name       = "iceberg-sink-dedicated"
+  tasks_max  = 2
+
+  placement {
+    dedicated = true
+  }
+
+  connector_config_iceberg_sink {
+    topics_regex  = "events.*"
+    control_topic = "iceberg-control-dedicated"
+
+    metastore_connection {
+      catalog_uri = "thrift://metastore.example.com:9083"
+      warehouse   = "s3a://${yandex_storage_bucket.iceberg_dedicated.bucket}/warehouse"
+    }
+
+    s3_connection {
+      yandex_object_storage {
+        bucket             = yandex_storage_bucket.iceberg_dedicated.bucket
+        service_account_id = yandex_iam_service_account.iceberg_dedicated.id
+      }
+    }
+
+    static_tables {
+      tables = "db.events"
+    }
+  }
+}
+
 resource "yandex_mdb_kafka_cluster" "my_cluster" {
   name       = "foo"
   network_id = "c64vs98keiqc7f24pvkd"
@@ -169,6 +217,9 @@ resource "yandex_mdb_kafka_cluster" "my_cluster" {
       - `endpoint` (**Required**)(String). URL of s3-compatible storage.
       - `region` (String). Region of s3-compatible storage.
       - `secret_access_key` (String). Secret key of aws-compatible static key.
+    - `yandex_object_storage` [Block]. Connection to Yandex Object Storage using a service account (dedicated Iceberg Sink only).
+      - `bucket` (**Required**)(String). Name of the Object Storage bucket.
+      - `service_account_id` (**Required**)(String). ID of the service account used for access to Object Storage.
   - `static_tables` [Block]. Static table routing configuration. Cannot be changed after creation.
     - `tables` (**Required**)(String). List of tables, separated by ','.
   - `tables_config` [Block]. Optional table settings.
@@ -219,6 +270,8 @@ resource "yandex_mdb_kafka_cluster" "my_cluster" {
       - `endpoint` (**Required**)(String). URL of s3-compatible storage.
       - `region` (String). Region of s3-compatible storage. [Available region list](https://docs.aws.amazon.com/AWSJavaSDK/latest/javadoc/com/amazonaws/regions/Regions.html).
       - `secret_access_key` (String). Secret key of aws-compatible static key.
+- `placement` [Block]. Connector placement settings. Cannot be changed after creation.
+  - `dedicated` (**Required**)(Bool). Run the connector on dedicated Kafka Connect workers instead of broker hosts.
 
 ## Import
 

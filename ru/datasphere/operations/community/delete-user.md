@@ -11,7 +11,7 @@ alternate:
 
 {% note info %}
 
-Вы можете удалить пользователя, только если в сообществе у вас есть роль `{{ roles-datasphere-communities-admin }}`.
+Вы можете удалить пользователя, только если в сообществе у вас есть роль `datasphere.communities.admin`.
 
 {% endnote %}
 

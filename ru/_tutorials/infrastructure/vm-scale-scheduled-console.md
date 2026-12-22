@@ -33,7 +33,7 @@
   1. Нажмите ![image](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.iam.folder.service-account.label_add-role }}** и выберите [роли](../../iam/concepts/access-control/roles.md):
      * `compute.editor` — для управления группой ВМ.
      * `iam.serviceAccounts.user` — для привязки сервисного аккаунта к ВМ, входящим в группу.
-     * `{{ roles-functions-invoker }}` — для запуска функции {{ sf-name }}.
+     * `functions.functionInvoker` — для запуска функции {{ sf-name }}.
   1. Нажмите **{{ ui-key.yacloud.iam.folder.service-account.popup-robot_button_add }}**.
 
 - CLI {#cli}
@@ -74,12 +74,12 @@
          --folder-name example-folder
        ```
 
-     * `{{ roles-functions-invoker }}` — для запуска функции {{ sf-name }}:
+     * `functions.functionInvoker` — для запуска функции {{ sf-name }}:
 
        ```bash
        yc resource-manager folder add-access-binding example-folder \
          --service-account-name vm-scale-scheduled-sa \
-         --role {{ roles-functions-invoker }} \
+         --role functions.functionInvoker \
          --folder-name example-folder
        ```
 
@@ -91,7 +91,7 @@
   1. Назначьте сервисному аккаунту в текущем каталоге [роли](../../iam/concepts/access-control/roles.md):
      * `compute.editor` — для управления группой ВМ.
      * `iam.serviceAccounts.user` — для привязки сервисного аккаунта к ВМ, входящим в группу.
-     * `{{ roles-functions-invoker }}` — для запуска функции {{ sf-name }}.
+     * `functions.functionInvoker` — для запуска функции {{ sf-name }}.
 
      Для этого воспользуйтесь методом REST API [setAccessBindings](../../resource-manager/api-ref/Folder/setAccessBindings.md) для ресурса [Folder](../../resource-manager/api-ref/Folder/index.md) или вызовом gRPC API [FolderService/SetAccessBindings](../../resource-manager/api-ref/grpc/Folder/setAccessBindings.md).
 

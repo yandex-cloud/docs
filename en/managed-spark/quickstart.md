@@ -33,7 +33,7 @@ The cost of infrastructure support includes a fee for using a {{ objstorage-full
 1. [Assign](../iam/operations/roles/grant.md) the following roles to your {{ yandex-cloud }} account:
 
     * [managed-spark.admin](security.md#managed-spark-admin): To create a cluster.
-    * [{{ roles-vpc-user }}](../vpc/security/index.md#vpc-user): To use the cluster [network](../vpc/concepts/network.md#network).
+    * [vpc.user](../vpc/security/index.md#vpc-user): To use the cluster [network](../vpc/concepts/network.md#network).
     * [iam.serviceAccounts.user](../iam/security/index.md#iam-serviceAccounts-user): To assign a service account to a cluster.
 
     {% include [note-managing-roles](../_includes/mdb/note-managing-roles.md) %}

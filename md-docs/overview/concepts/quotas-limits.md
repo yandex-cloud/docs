@@ -2383,14 +2383,16 @@ gt4.1 ^1^ | 0
 
 #### Квоты {#quotas}
 
+При изменении квот по умолчанию индивидуальные квоты облака сохраняются.
+
 #|
-|| Вид ограничения | Значение ||
+|| Вид ограничения | Значение по умолчанию ||
 || Количество [профилей безопасности](../../smartwebsecurity/concepts/profiles.md) в [облаке](../../resource-manager/concepts/resources-hierarchy.md#cloud)
-`smart-web-security.securityProfiles.count` | 5 ||
+`smart-web-security.securityProfiles.count` | 20 ||
 || Количество [профилей ARL](../../smartwebsecurity/concepts/arl.md) в облаке
-`smart-web-security.advancedRateLimiterProfiles.count` | 5 ||
+`smart-web-security.advancedRateLimiterProfiles.count` | 15 ||
 || Количество [профилей WAF](../../smartwebsecurity/concepts/waf.md) в облаке
-`smart-web-security.wafProfiles.count` | 10 ||
+`smart-web-security.wafProfiles.count` | 20 ||
 || Количество [профилей SolidWall WAF](../../smartwebsecurity/concepts/solidwall-waf.md#resources) в облаке
 `smart-web-security.solidWafProfiles.count` | 1 ||
 || Суммарное количество [правил профилей безопасности](../../smartwebsecurity/concepts/rules.md) в облаке
@@ -2433,12 +2435,12 @@ gt4.1 ^1^ | 0
 `smart-web-security.strMatchListItems.count` | 100 ||
 || Количество элементов в списке регулярных выражений
 `smart-web-security.regExpMatchListItems.count` | 10 ||
-|| Суммарное количество [прокси-серверов](../../smartwebsecurity/concepts/domain-protect.md#proxy) в облаке 
-`smart-web-security.loadBalancers.count` | 1 ||
-|| Суммарное количество [доменов](../../smartwebsecurity/concepts/domain-protect.md#domain) в облаке 
-`smart-web-security.loadBalancerDomains.count` | 20 ||
-|| Количество [доменов](../../smartwebsecurity/concepts/domain-protect.md#domain) для одного [прокси-сервера](../../smartwebsecurity/concepts/domain-protect.md#proxy)
-`smart-web-security.loadBalancerDomainsPerBalancer.count` | 20 ||
+|| Суммарное количество [прокси-серверов](../../smartwebsecurity/concepts/domain-protect.md#proxy) в облаке
+`smart-web-security.loadBalancers.count` | 8 ||
+|| Суммарное количество [доменов](../../smartwebsecurity/concepts/domain-protect.md#domain) на всех [прокси-серверах](../../smartwebsecurity/concepts/domain-protect.md#proxy) в облаке
+`smart-web-security.loadBalancerDomains.count` | 60 ||
+|| Количество [доменов](../../smartwebsecurity/concepts/domain-protect.md#domain) на одном [прокси-сервере](../../smartwebsecurity/concepts/domain-protect.md#proxy)
+`smart-web-security.loadBalancerDomainsPerBalancer.count` | 30 ||
 || Суммарное количество [шаблонов ответа](../../smartwebsecurity/concepts/response-templates.md) в облаке
 `smart-web-security.customPages.count` | 20 ||
 |#
@@ -2454,7 +2456,7 @@ gt4.1 ^1^ | 0
 Количество условий `Host` в одном правиле | 20
 Длина строки регулярного выражения | 255 символов
 Количество запросов в секунду (RPS) суммарно на все [виртуальные хосты](../../application-load-balancer/concepts/http-router.md#virtual-host)<br/> балансировщика, подключенные к одному профилю безопасности^1^ | 20 000
-Количество доменов для одного прокси-сервера | 64
+Максимальное количество доменов на одном прокси-сервере | 50
 Количество IP-адресов целевых ресурсов для одного домена | 20
 Количество элементов в списке IP-адресов | 100 000
 Количество элементов в списке ASN | 2 000

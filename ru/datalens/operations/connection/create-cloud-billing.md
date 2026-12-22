@@ -9,7 +9,7 @@ alternate:
 
 # Создание подключения к {{ yandex-cloud }} Billing
 
-Доступ к статистике можно получить только в тех платежных аккаунтах, где у вас есть роль `{{ roles-viewer }}`, `{{ roles-editor }}` или `{{ roles-admin }}`. Подробнее в разделе [Управление доступом]({{ link-docs }}/billing/security/#primitive-roles).
+Доступ к статистике можно получить только в тех платежных аккаунтах, где у вас есть роль `viewer`, `editor` или `admin`. Подробнее в разделе [Управление доступом]({{ link-docs }}/billing/security/#primitive-roles).
 Доступ к платежному аккаунту предоставляется пользователю или сервисному аккаунту, [добавленному в список пользователей]({{ link-docs }}/billing/security/#set-member-role) выбранного аккаунта. Подробнее в [инструкции]({{ link-docs }}/billing/security/#set-role).
 
 Чтобы создать подключение к {{ yandex-cloud }} Billing:

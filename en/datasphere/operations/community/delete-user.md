@@ -11,7 +11,7 @@ alternate:
 
 {% note info %}
 
-You can only remove a user if you have the `{{ roles-datasphere-communities-admin }}` role in the community.
+You can only remove a user if you have the `datasphere.communities.admin` role in the community.
 
 {% endnote %}
 

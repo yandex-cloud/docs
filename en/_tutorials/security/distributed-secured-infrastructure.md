@@ -9,13 +9,13 @@ This tutorial explores a specific use case under [Centralized online publication
 The minimum [roles](../../iam/roles-reference.md) required for this tutorial are as follows:
 
 * For a cloud:
-    * `{{ roles-resource-manager-admin }}`: To create folders and assign roles.
+    * `resource-manager.admin`: To create folders and assign roles.
 
 * For folders:
-    * `{{ roles-vpc-admin }}`: To create {{ vpc-full-name }} resources.
+    * `vpc.admin`: To create {{ vpc-full-name }} resources.
     * `smart-web-security.editor`: To create a security profile.
     * `compute.editor`: To create VM instances.
-    * `{{ roles-alb-editor }}`: To create {{ alb-full-name }} resources.
+    * `alb.editor`: To create {{ alb-full-name }} resources.
 
 
 ## {{ yandex-cloud }} resource placement chart {#resource-allocation-scheme}
@@ -103,8 +103,8 @@ Provide your infrastructure and security administrators with access to the folde
   1. Select a user from the list or use the user search option.
   1. Click ![image](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud_components.acl.button.add-role }}** and select the [role](../../iam/roles-reference.md) from the list or use the search bar. The minimum required roles are as follows:
 
-      * `{{ roles-alb-editor }}`: To manage [{{ alb-name }}](../../application-load-balancer/) resources.
-      * `{{ roles-vpc-user }}`: To connect to and use [{{ vpc-name }}](../../vpc/) network resources.
+      * `alb.editor`: To manage [{{ alb-name }}](../../application-load-balancer/) resources.
+      * `vpc.user`: To connect to and use [{{ vpc-name }}](../../vpc/) network resources.
       * `smart-web-security.editor`: To use and manage [{{ sws-name }}](../../smartwebsecurity/) profiles.
       * `compute.editor`: To be able to create, update, and delete [{{ compute-name }}](../../compute/) instances.
 

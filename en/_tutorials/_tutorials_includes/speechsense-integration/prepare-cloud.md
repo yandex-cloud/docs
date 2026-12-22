@@ -77,7 +77,7 @@ Create a service account with the `speech-sense.data.editor` [role]({{ link-docs
   1. Navigate to the [new space](#create-space) in the {{ speechsense-name }} [interface]({{ link-speechsense-main }}).
   1. Click ![image](../../../_assets/console-icons/person-plus.svg) **{{ ui-key.yc-ui-talkanalytics.projects.add-participant_MeT49 }}** → ![image](../../../_assets/console-icons/persons.svg) **{{ ui-key.yc-ui-talkanalytics.team.add-from-organization_2PoId }}**.
   1. Copy the ID of the `speechsense` [service account you created earlier](#create-sa) and paste it to the search bar.
-  1. Select the `speechsense` service account and specify the [{{ roles-speechsense-data-editor }}]({{ link-docs-ai }}speechsense/security/#speechsense-data-editor) role. This role will allow the service account to upload data to {{ speechsense-name }}.
+  1. Select the `speechsense` service account and specify the [Data editor]({{ link-docs-ai }}speechsense/security/#speechsense-data-editor) role. This role will allow the service account to upload data to {{ speechsense-name }}.
   1. Click **{{ ui-key.yc-ui-talkanalytics.common.add_694qE }}**.
 
 {% endlist %}

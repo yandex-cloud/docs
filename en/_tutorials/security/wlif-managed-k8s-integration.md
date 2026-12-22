@@ -193,7 +193,7 @@ If you no longer need the resources you created, [delete them](#clear-out).
 
     {% endlist %}
 
-1. Assign the `{{ roles-lockbox-payloadviewer }}` [role](../../iam/concepts/access-control/roles.md) for the folder to the service account: 
+1. Assign the `lockbox.payloadViewer` [role](../../iam/concepts/access-control/roles.md) for the folder to the service account: 
 
     {% list tabs group=instructions %}
 
@@ -204,7 +204,7 @@ If you no longer need the resources you created, [delete them](#clear-out).
       1. Click **{{ ui-key.yacloud.common.resource-acl.button_configure-access }}**.
       1. In the window that opens, select **{{ ui-key.yacloud_components.acl.label.service-accounts }}**.
       1. Select the service account you created earlier.
-      1. Click ![image](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud_components.acl.button.add-role }}** and select [`{{ roles-lockbox-payloadviewer }}`](../../lockbox/security/index.md#lockbox-payloadViewer).
+      1. Click ![image](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud_components.acl.button.add-role }}** and select [`lockbox.payloadViewer`](../../lockbox/security/index.md#lockbox-payloadViewer).
       1. Click **{{ ui-key.yacloud_components.acl.AclEditDialogNew.action_apply }}**.
 
     - CLI {#cli}
@@ -213,7 +213,7 @@ If you no longer need the resources you created, [delete them](#clear-out).
 
       ```bash
       yc resource-manager folder add-access-binding <folder_ID> \
-        --role {{ roles-lockbox-payloadviewer }} \
+        --role lockbox.payloadViewer \
         --subject serviceAccount:<service_account_ID>
       ```
 
@@ -224,14 +224,14 @@ If you no longer need the resources you created, [delete them](#clear-out).
           ```hcl
           resource "yandex_resourcemanager_folder_iam_member" "lockbox" {
             folder_id   = "<folder_ID>"
-            role        = "{{ roles-lockbox-payloadviewer }}"
+            role        = "lockbox.payloadViewer"
             member      = "serviceAccount:<service_account_ID>"
           }
           ```
 
           Where:
           * `folder_id`: [Folder ID](../../resource-manager/operations/folder/get-id.md).
-          * `role`: Role being assigned, e.g., `{{ roles-lockbox-payloadviewer }}`.
+          * `role`: Role being assigned, e.g., `lockbox.payloadViewer`.
           * `member`: [ID of the service account](../../iam/operations/sa/get-id.md) you are assigning the role to. Use this format: `serviceAccount:<service_account_ID>`.
 
       1. Make sure the configuration files are correct.

@@ -304,7 +304,8 @@ A list of messages that carry the error details. ||
 - `SAST`
 - `SBOM_SPDX`
 - `SBOM_CYCLONEDX`
-- `DAST` ||
+- `DAST`
+- `AI_AUDIT` ||
 || status | **enum** (Status)
 
 - `ENABLED`

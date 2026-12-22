@@ -31,10 +31,10 @@ alternate:
 
 Для работы с командным центром [назначьте роль](../../iam/operations/roles/grant.md) на кластер или на каталог, облако или организацию, в которых находится кластер:
 
-* Для просмотра информации о сессиях и запросах, истории состояний и потребления ресурсов достаточно роли [{{ roles.mgp.viewer }}](../security/index.md#managed-greenplum-viewer).
-* Для прерывания запросов и сессий, в том числе нескольких сессий одновременно, и переноса запросов между [ресурсными группами](../concepts/resource-groups.md) нужна роль `{{ roles.mgp.operator }}`. Эти действия также доступны с ролями [{{ roles.mgp.editor }}](../security/index.md#managed-greenplum-editor) и [{{ roles.mgp.admin }}](../security/index.md#managed-greenplum-admin), которые наследуют разрешения роли `{{ roles.mgp.operator }}`.
+* Для просмотра информации о сессиях и запросах, истории состояний и потребления ресурсов достаточно роли [managed-greenplum.viewer](../security/index.md#managed-greenplum-viewer).
+* Для прерывания запросов и сессий, в том числе нескольких сессий одновременно, и переноса запросов между [ресурсными группами](../concepts/resource-groups.md) нужна роль `managed-greenplum.operator`. Эти действия также доступны с ролями [managed-greenplum.editor](../security/index.md#managed-greenplum-editor) и [managed-greenplum.admin](../security/index.md#managed-greenplum-admin), которые наследуют разрешения роли `managed-greenplum.operator`.
 
-Роль `{{ roles.mgp.operator }}` также позволяет просматривать данные командного центра. Роль `{{ roles.mgp.viewer }}` не дает права прерывать запросы и сессии или переносить запросы между ресурсными группами.
+Роль `managed-greenplum.operator` также позволяет просматривать данные командного центра. Роль `managed-greenplum.viewer` не дает права прерывать запросы и сессии или переносить запросы между ресурсными группами.
 
 
 ## Посмотреть информацию о сессиях и запросах {#list}

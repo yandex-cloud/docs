@@ -18,7 +18,7 @@
 
 Ошибка `Role 'resource-manager.clouds.owner' is only applicable to resources of type 'resource-manager.cloud'` означает, что роль назначается на ресурс другого типа, например, каталог или организацию.
 
-Роль `{{ roles-cloud-owner }}` можно назначить только на облако. В разделе прав доступа выберите облако и назначьте роль по [инструкции](../../resource-manager/operations/cloud/set-access-bindings.md#access-to-user). Назначить эту роль может [владелец облака](../../resource-manager/concepts/resources-hierarchy.md#owner).
+Роль `resource-manager.clouds.owner` можно назначить только на облако. В разделе прав доступа выберите облако и назначьте роль по [инструкции](../../resource-manager/operations/cloud/set-access-bindings.md#access-to-user). Назначить эту роль может [владелец облака](../../resource-manager/concepts/resources-hierarchy.md#owner).
 
 #### Что делать при ошибках отправки или принятия приглашения в организацию? {#organization-invitation}
 

@@ -18,7 +18,7 @@ alternate:
 * [Экспорт воркбуков](../workbooks-collections/export-and-import.md#workbooks-export-disable) — запрет на экспорт воркбуков в виде файла.
 * [Экспорт данных](../concepts/chart/data-export.md#data-export-disable) — ограничение возможности скачивать данные из чартов в виде файлов.
 
-Доступ к настройкам безопасности есть только у [администратора](../security/roles.md#datalens-admin) экземпляра {{ datalens-short-name }} (пользователь с ролью `{{ roles-datalens-admin }}`).
+Доступ к настройкам безопасности есть только у [администратора](../security/roles.md#datalens-admin) экземпляра {{ datalens-short-name }} (пользователь с ролью `datalens.admin`).
 
 Чтобы перейти к настройкам безопасности:
 

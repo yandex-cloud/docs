@@ -36,7 +36,7 @@ alternate:
 
 ## Какие роли действуют в сервисе {#roles-list}
 
-На диаграмме показано, какие роли есть в сервисе и как они наследуют разрешения друг друга. Например, в `{{ roles-editor }}` входят все разрешения `{{ roles-viewer }}`. После диаграммы дано описание каждой роли.
+На диаграмме показано, какие роли есть в сервисе и как они наследуют разрешения друг друга. Например, в `editor` входят все разрешения `viewer`. После диаграммы дано описание каждой роли.
 
 {% include [roles-managed-spqr](../_mermaid/roles/managed-spqr.md) %}
 
@@ -108,7 +108,7 @@ alternate:
 
 Чтобы пользоваться сервисом, необходима роль [managed-spqr.editor или выше](../iam/concepts/access-control/roles.md) на каталог, в котором создается кластер. Роль `managed-spqr.viewer` позволит только просматривать список кластеров.
 
-Чтобы создать кластер {{ mspqr-name }}, нужна роль [{{ roles-vpc-user }}](../vpc/security/index.md#vpc-user) и роль `managed-spqr.editor` или выше.
+Чтобы создать кластер {{ mspqr-name }}, нужна роль [vpc.user](../vpc/security/index.md#vpc-user) и роль `managed-spqr.editor` или выше.
 
 {% include [roles-mdb-viewer](../_includes/mdb/roles-mdb-viewer-access-control.md) %}
 

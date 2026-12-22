@@ -78,11 +78,11 @@ If you no longer need the resources you created, [delete them](#clear-out).
 
       For more information about the `yc resource-manager folder add-access-binding` command, see the [CLI reference](../../cli/cli-ref/resource-manager/cli-ref/folder/add-access-binding.md).
 
-  1. Similarly, assign the `{{ roles-lockbox-payloadviewer }}` [role](../../lockbox/security/index.md#lockbox-payloadViewer) for the folder to the service account:
+  1. Similarly, assign the `lockbox.payloadViewer` [role](../../lockbox/security/index.md#lockbox-payloadViewer) for the folder to the service account:
 
       ```bash
       yc resource-manager folder add-access-binding <folder_name_or_ID> \
-        --role {{ roles-lockbox-payloadviewer }} \
+        --role lockbox.payloadViewer \
         --subject serviceAccount:<service_account_ID>
       ```
 

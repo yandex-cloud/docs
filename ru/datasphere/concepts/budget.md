@@ -24,7 +24,7 @@ alternate:
 
 Для управления расходами потребуются следующие роли:
 
-* `{{ roles-datasphere-project-editor }}` — для просмотра ограничений проекта;
-* `{{ roles-datasphere-project-admin }}` — для установки ограничений проекта.
+* `datasphere.community-projects.editor` — для просмотра ограничений проекта;
+* `datasphere.community-projects.admin` — для установки ограничений проекта.
 
 Подробнее о ролях и управлении доступом в {{ ml-platform-name }} читайте в разделе [{#T}](../security/index.md).

@@ -94,7 +94,7 @@
         * `<resource>` — категория ресурса, например `cloud` — для назначения роли на все [облако](../../resource-manager/concepts/resources-hierarchy.md#cloud) или `folder` — для назначения роли на [каталог](../../resource-manager/concepts/resources-hierarchy.md#folder).
         * `<resource-name>` — имя ресурса. Вы можете указать ресурс по имени или идентификатору (имя облака или каталога).
         * `<resource-id>` — идентификатор ресурса (идентификатор облака или каталога).
-        * `<role-id>` — назначаемая роль, например `{{ roles-cloud-owner }}`.
+        * `<role-id>` — назначаемая роль, например `resource-manager.clouds.owner`.
         * `<service-account-id>` — идентификатор сервисного аккаунта, которому назначается роль.
 
         >Пример:

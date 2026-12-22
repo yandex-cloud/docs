@@ -10,13 +10,13 @@
 Минимальные [роли](../../iam/roles-reference.md), необходимые для выполнения руководства:
 
 * На облако:
-    * `{{ roles-resource-manager-admin }}` — для создания каталогов и назначения ролей.
+    * `resource-manager.admin` — для создания каталогов и назначения ролей.
 
 * На каталоги:
-    * `{{ roles-vpc-admin }}` — для создания ресурсов в {{ vpc-full-name }}.
+    * `vpc.admin` — для создания ресурсов в {{ vpc-full-name }}.
     * `smart-web-security.editor` — для создания профиля безопасности.
     * `compute.editor` — для создания виртуальных машин.
-    * `{{ roles-alb-editor }}` — для создания ресурсов в {{ alb-full-name }}
+    * `alb.editor` — для создания ресурсов в {{ alb-full-name }}
 
 
 ## Схема размещения ресурсов в {{ yandex-cloud }} {#resource-allocation-scheme}
@@ -104,8 +104,8 @@
   1. Выберите пользователя из списка или воспользуйтесь поиском по пользователям.
   1. Нажмите ![image](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud_components.acl.button.add-role }}** и выберите [роль](../../iam/roles-reference.md) из списка или воспользуйтесь поиском. Минимально необходимые роли:
 
-      * `{{ roles-alb-editor }}` — управление ресурсами сервиса [{{ alb-name }}](../../application-load-balancer/).
-      * `{{ roles-vpc-user }}` — подключение к сетевым ресурсам [{{ vpc-name }}](../../vpc/) и их использование.
+      * `alb.editor` — управление ресурсами сервиса [{{ alb-name }}](../../application-load-balancer/).
+      * `vpc.user` — подключение к сетевым ресурсам [{{ vpc-name }}](../../vpc/) и их использование.
       * `smart-web-security.editor` — использование профилей безопасности [{{ sws-name }}](../../smartwebsecurity/) и управление ими.
       * `compute.editor` — возможность создавать, обновлять и удалять ВМ [{{ compute-name }}](../../compute/).
 

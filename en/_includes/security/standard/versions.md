@@ -6,11 +6,11 @@ Publication date: 16/09/2026.
 
 * **Updated the following items**:
 
-  * Clarified the roles for managing group composition in **1.4 Only appropriate administrators can manage {{ iam-short-name }} group membership**. Specified that the `{{ roles-editor }}` role does not allow managing group membership or assigning roles. The `organization-manager.groups.memberAdmin` role is recommended for managing the composition of a specific group.
-  * In **1.5 Service roles are used instead of primitive ones: {{ roles-admin }}, {{ roles-editor }}, {{ roles-viewer }}, {{ roles-auditor }}**, service roles are recommended for viewing the configuration and metadata. Added the `{{ roles-auditor }}` role to the primitive role checks in the management console and Bash.
-  * Added a warning to **1.6 The {{ roles-auditor }} role is used to prevent access to user data**: it is safer to use `auditor`-level service roles, and when assigning the primitive `{{ roles-auditor }}` role, restricting the set of resources and factoring in permission inheritance are required.
+  * Clarified the roles for managing group composition in **1.4 Only appropriate administrators can manage {{ iam-short-name }} group membership**. Specified that the `editor` role does not allow managing group membership or assigning roles. The `organization-manager.groups.memberAdmin` role is recommended for managing the composition of a specific group.
+  * In **1.5 Service roles are used instead of primitive ones: admin, editor, viewer, auditor**, service roles are recommended for viewing the configuration and metadata. Added the `auditor` role to the primitive role checks in the management console and Bash.
+  * Added a warning to **1.6 The auditor role is used to prevent access to user data**: it is safer to use `auditor`-level service roles, and when assigning the primitive `auditor` role, restricting the set of resources and factoring in permission inheritance are required.
   * In **1.17 Privileged roles are assigned only to trusted administrators**, service roles with the minimum required permissions are recommended instead of primitive roles. Specified the `billing.accounts.editor`, `billing.accounts.admin`, and `billing.accounts.viewer` roles for working with the billing account depending on the employee's tasks; updated the check for privileged assignments.
-  * In **1.19 Contractor and third-party access control is enabled**, service roles without data access are recommended instead of the primitive `{{ roles-auditor }}` role.
+  * In **1.19 Contractor and third-party access control is enabled**, service roles without data access are recommended instead of the primitive `auditor` role.
 
 ### Changes in version 1.4.3 {#version-1-4-3}
 
@@ -118,7 +118,7 @@ Publication date: 08/04/24.
     * Changed the numbering of some items in this section due to adding new subsections and items.
     
 * **Updated the following items**:
-    * In **1.5 Service roles are used instead of primitive ones: {{ roles-admin }}, {{ roles-editor }}, {{ roles-viewer }}, {{ roles-auditor }}**, added commands for checks via the CLI in PowerShell.
+    * In **1.5 Service roles are used instead of primitive ones: admin, editor, viewer, auditor**, added commands for checks via the CLI in PowerShell.
     * In **1.10 Periodic rotation of service account keys is performed**, added commands for checks via the CLI in PowerShell.
     * In **1.14 There are no cloud keys in clear text in the VM metadata service**, added automatic scripts for checks via the CLI in Bash and PowerShell.
     * In **1.17 Privileged roles are assigned only to trusted administrators**, added commands for checks via the CLI in PowerShell.
@@ -234,9 +234,9 @@ Publication date: 25/09/23.
     * 4.16 There is a guide for cloud administrators on handling compromised secrets.
 
 * **Updated the following items:**
-    * 1.4, 1.14: Added recommendations for using the `{{ roles-auditor }}` role.
+    * 1.4, 1.14: Added recommendations for using the `auditor` role.
     * 1.9: Added recommendations for placing critical service accounts in separate folders.
-    * 1.12: Added `{{ roles-editor }}` to the list of privileged roles assigned at the organization, cloud, and folder levels.
+    * 1.12: Added `editor` to the list of privileged roles assigned at the organization, cloud, and folder levels.
     * 4.7: Added a guide on how to encrypt data in {{ mpg-full-name }} and {{ mgp-full-name }} using `pgcrypto` and {{ kms-short-name }}.
     * 4.14: Added recommendations for using {{ lockbox-full-name }} in {{ TF }} without writing the information to `.tfstate`.
 

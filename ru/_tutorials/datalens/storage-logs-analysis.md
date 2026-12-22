@@ -187,7 +187,7 @@
 ### Создайте кластер {{ CH }} {#create-ch-cluster}
 
 
-Для создания кластера {{ mch-name }} нужна роль [{{ roles-vpc-user }}]({{ link-docs }}/vpc/security/#vpc-user) и роль [{{ roles.mch.editor }} или выше](../../managed-clickhouse/security.md#roles-list). О том, как назначить роль, смотрите в [документации {{ iam-name }}]({{ link-docs }}/iam/operations/roles/grant).
+Для создания кластера {{ mch-name }} нужна роль [vpc.user]({{ link-docs }}/vpc/security/#vpc-user) и роль [managed-clickhouse.editor или выше](../../managed-clickhouse/security.md#roles-list). О том, как назначить роль, смотрите в [документации {{ iam-name }}]({{ link-docs }}/iam/operations/roles/grant).
 
 
 {% list tabs group=instructions %}

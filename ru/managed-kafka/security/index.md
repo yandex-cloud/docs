@@ -32,7 +32,7 @@ alternate:
 
 ## Какие роли действуют в сервисе {#roles-list}
 
-На диаграмме показано, какие роли есть в сервисе и как они наследуют разрешения друг друга. Например, в `{{ roles-editor }}` входят все разрешения `{{ roles-viewer }}`. После диаграммы дано описание каждой роли.
+На диаграмме показано, какие роли есть в сервисе и как они наследуют разрешения друг друга. Например, в `editor` входят все разрешения `viewer`. После диаграммы дано описание каждой роли.
 
 {% include [roles-managed-kafka](../../_mermaid/roles/managed-kafka.md) %}
 
@@ -110,13 +110,13 @@ alternate:
 
 ## Какие роли необходимы {#required-roles}
 
-Чтобы пользоваться сервисом, необходима роль [{{ roles.mkf.editor }} или выше](../../iam/concepts/access-control/roles.md) на каталог, в котором создается кластер. Роль `{{ roles.mkf.viewer }}` позволит только просматривать список кластеров.
+Чтобы пользоваться сервисом, необходима роль [managed-kafka.editor или выше](../../iam/concepts/access-control/roles.md) на каталог, в котором создается кластер. Роль `managed-kafka.viewer` позволит только просматривать список кластеров.
 
-Чтобы создать кластер {{ mkf-name }}, нужна роль [{{ roles-vpc-user }}](../../vpc/security/index.md#vpc-user) и роль `{{ roles.mkf.editor }}` или выше.
+Чтобы создать кластер {{ mkf-name }}, нужна роль [vpc.user](../../vpc/security/index.md#vpc-user) и роль `managed-kafka.editor` или выше.
 
 {% include [roles-mdb-viewer](../../_includes/mdb/roles-mdb-viewer-access-control.md) %}
 
-Вы всегда можете назначить роль, которая дает более широкие разрешения. Например, назначить `{{ roles.mkf.admin }}` вместо `{{ roles.mkf.editor }}`.
+Вы всегда можете назначить роль, которая дает более широкие разрешения. Например, назначить `managed-kafka.admin` вместо `managed-kafka.editor`.
 
 ## Что дальше {#whats-next}
 

@@ -48,7 +48,7 @@ To allow any user to invoke a function without providing an authorization header
      ```hcl
      resource "yandex_function_iam_binding" "function-iam" {
        function_id = "<function_ID>"
-       role        = "{{ roles-functions-invoker }}"
+       role        = "functions.functionInvoker"
        members = [
          "system:allUsers",
        ]
@@ -61,7 +61,7 @@ To allow any user to invoke a function without providing an authorization header
      * `role`: Role you need to assign.
      * `members`: List of users to assign the role to.
 
-        To make a function public, assign the `{{ roles-functions-invoker }}` role to all unauthorized users (the `All users` [public group](../../../iam/concepts/access-control/public-group.md)).
+        To make a function public, assign the `functions.functionInvoker` role to all unauthorized users (the `All users` [public group](../../../iam/concepts/access-control/public-group.md)).
 
      For more on the properties of the `yandex_function_iam_binding` resource, see [this provider guide]({{ tf-provider-resources-link }}/function_iam_binding).
 

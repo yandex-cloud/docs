@@ -50,4 +50,5 @@ API Connector в {{ datalens-full-name }} позволяет отправлят�
 {% include [connection-api-response](../../../_includes/datalens/connection-api-response.md) %}
 
 
+
 {% include [clickhouse-disclaimer](../../../_includes/clickhouse-disclaimer.md) %}

@@ -17,6 +17,6 @@
    created_at: "<creation_date_and_time>"
    ```
 
-1. [Create a service account]({{ link-docs }}/iam/operations/sa/create) with the `{{ roles-editor }}` role for the selected folder.
+1. [Create a service account]({{ link-docs }}/iam/operations/sa/create) with the `editor` role for the selected folder.
 1. [Create an API key]({{ link-docs }}/iam/operations/authentication/manage-api-keys#create-api-key) for the service account.
 1. Send the registry ID to the {{ speechkit-name }} team. All required containers will appear in your registry, and you will get the `docker-compose.yaml` file with the deployment settings.

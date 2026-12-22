@@ -13,7 +13,7 @@ A _seat_ is what every {{ datalens-full-name }} user needs to log in and use the
 
 {% note info %}
 
-An administrator (a user with the `{{ roles-datalens-admin }}` role) will be able to access {{ datalens-name }} settings and manage the list of seats at any time, even without a seat. However, other {{ datalens-name }} features will not be available to the administrator without a seat.
+An administrator (a user with the `datalens.admin` role) will be able to access {{ datalens-name }} settings and manage the list of seats at any time, even without a seat. However, other {{ datalens-name }} features will not be available to the administrator without a seat.
 
 {% endnote %}
 

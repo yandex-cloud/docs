@@ -15,7 +15,7 @@ alternate:
 
 To work with {{ maf-name }}, you can use the [web interface](#web-gui) or the [{{ AF }} API](#rest-api).
 
-Only users with the [{{ roles.maf.user }}](../security/index.md#managed-airflow-user) role or higher can open the web interface or send an API request. The API checks the role via the [IAM token](../../iam/concepts/authorization/iam-token.md) used for authentication.
+Only users with the [managed-airflow.user](../security/index.md#managed-airflow-user) role or higher can open the web interface or send an API request. The API checks the role via the [IAM token](../../iam/concepts/authorization/iam-token.md) used for authentication.
 
 {{ AF }} interfaces can be accessed from the internet, so the role check provides additional security. Even if the attacker has a link to the web interface and the `admin` password for authentication, they will not have the role required to access the interface.
 
@@ -29,7 +29,7 @@ You can make [{{ AF }} API](https://airflow.apache.org/docs/apache-airflow/stabl
 
 1. In the cloud network hosting the {{ maf-name }} cluster, create a [Linux-based](../../compute/quickstart/quick-create-linux.md) VM.
 1. [Set up a NAT gateway](../../vpc/operations/create-nat-gateway.md) to connect to the VM.
-1. Get an IAM token for a user account with the `{{ roles.maf.user }}` role or higher. The way you get a token depends on your account type:
+1. Get an IAM token for a user account with the `managed-airflow.user` role or higher. The way you get a token depends on your account type:
 
    * [Yandex account](../../iam/operations/iam-token/create.md)
    * [Service account](../../iam/operations/iam-token/create-for-sa.md)

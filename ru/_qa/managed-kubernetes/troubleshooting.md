@@ -11,10 +11,10 @@ Permission denied
 Ошибка возникает из-за отсутствия у [сервисного аккаунта для ресурсов](../../managed-kubernetes/security/index.md#sa-annotation) необходимых [ролей](../../iam/concepts/access-control/roles.md) в [каталоге](../../resource-manager/concepts/resources-hierarchy.md#folder), [облачная сеть](../../vpc/concepts/network.md#network) которого выбирается при создании.
 
 Чтобы создать [кластер {{ managed-k8s-name }}](../../managed-kubernetes/concepts/index.md#kubernetes-cluster) в облачной сети другого каталога, [назначьте](../../iam/operations/sa/assign-role-for-sa.md) [сервисному аккаунту](../../iam/concepts/users/service-accounts.md) для ресурсов следующие роли в этом каталоге:
-* [{{ roles-vpc-private-admin }}](../../vpc/security/index.md#vpc-private-admin)
-* [{{ roles-vpc-user }}](../../vpc/security/index.md#vpc-user)
+* [vpc.privateAdmin](../../vpc/security/index.md#vpc-private-admin)
+* [vpc.user](../../vpc/security/index.md#vpc-user)
 
-Для использования [публичного IP-адреса](../../vpc/concepts/address.md#public-addresses) дополнительно [назначьте](../../iam/operations/sa/assign-role-for-sa.md) роль [{{ roles-vpc-public-admin }}](../../vpc/security/index.md#vpc-public-admin).
+Для использования [публичного IP-адреса](../../vpc/concepts/address.md#public-addresses) дополнительно [назначьте](../../iam/operations/sa/assign-role-for-sa.md) роль [vpc.publicAdmin](../../vpc/security/index.md#vpc-public-admin).
 
 #### Пространство имен удалено, но все еще находится в статусе Terminating и не удаляется {#namespace-terminating}
 
@@ -137,7 +137,7 @@ kubectl describe svc <имя_сервиса_типа_LoadBalancer> \
 
 Если квоты исчерпаны, [запросите их увеличение]({{ link-console-quotas }}). Проверьте квоты как {{ managed-k8s-name }}, так и [{{ compute-name }}](../../compute/concepts/limits.md).
 
-Эти проверки полезны и при длительном состоянии `STARTING` после создания или запуска кластера. Также проверьте роли [сервисного аккаунта для ресурсов кластера](../../managed-kubernetes/security/index.md#sa-annotation). Ему нужна роль `{{ roles.k8s.clusters.agent }}`; для использования публичных IP-адресов — `{{ roles-vpc-public-admin }}`.
+Эти проверки полезны и при длительном состоянии `STARTING` после создания или запуска кластера. Также проверьте роли [сервисного аккаунта для ресурсов кластера](../../managed-kubernetes/security/index.md#sa-annotation). Ему нужна роль `k8s.clusters.agent`; для использования публичных IP-адресов — `vpc.publicAdmin`.
 
 Если проблема сохраняется, [создайте запрос в техническую поддержку]({{ link-console-support }}). Укажите идентификатор кластера, время возникновения ошибки и результаты диагностики.
 

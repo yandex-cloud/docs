@@ -147,7 +147,7 @@ The system will deploy your application backends on the [target group](../../app
   1. Provide the internal IP address of your target, which is either your service's internal NLB listener address or the VM address.
   1. Select the subnet hosting your service resources.
 
-     To select a subnet, you need the `{{ roles-vpc-user }}` role for the folder containing the subnet.
+     To select a subnet, you need the `vpc.user` role for the folder containing the subnet.
 
   1. Configure the other targets. To do this, click **{{ ui-key.yacloud.alb.button_add-target }}** and specify addresses and subnets.
   1. Click **{{ ui-key.yacloud.alb.button_wizard-create-tg }}**.

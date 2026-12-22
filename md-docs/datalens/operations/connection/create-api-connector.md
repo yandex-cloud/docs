@@ -47,4 +47,5 @@ API может возвращать данные в любом формате. �
 {% endnote %}
 
 
+
 _ClickHouse® является зарегистрированным товарным знаком [ClickHouse, Inc](https://clickhouse.com)._

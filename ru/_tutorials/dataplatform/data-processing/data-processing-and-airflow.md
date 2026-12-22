@@ -62,11 +62,11 @@
       || **Сервисный аккаунт** | **Его роли** ||
       || `airflow-agent` для кластера {{ AF }}. |
       * [dataproc.editor](../../../iam/roles-reference.md#dataproc-editor) — чтобы управлять кластером {{ dataproc-name }} из DAG;
-      * [{{ roles-vpc-user }}](../../../iam/roles-reference.md#vpc-user) — чтобы в кластере {{ AF }} использовать [подсеть {{ vpc-name }}](../../../vpc/concepts/network.md#subnet);
-      * [{{ roles.maf.integrationProvider }}](../../../iam/roles-reference.md#managed-airflow-integrationProvider) — чтобы кластер {{ AF }} мог [взаимодействовать с другими ресурсами](../../../managed-airflow/concepts/impersonation.md);
+      * [vpc.user](../../../iam/roles-reference.md#vpc-user) — чтобы в кластере {{ AF }} использовать [подсеть {{ vpc-name }}](../../../vpc/concepts/network.md#subnet);
+      * [managed-airflow.integrationProvider](../../../iam/roles-reference.md#managed-airflow-integrationProvider) — чтобы кластер {{ AF }} мог [взаимодействовать с другими ресурсами](../../../managed-airflow/concepts/impersonation.md);
       * [iam.serviceAccounts.user](../../../iam/roles-reference.md#iam-serviceAccounts-user) — чтобы указать сервисный аккаунт `data-processing-agent` при создании кластера {{ dataproc-name }}. ||
       || `metastore-agent` для кластера {{ metastore-name }}. |
-      * [{{ roles.metastore.integrationProvider }}](../../../iam/roles-reference.md#managed-metastore-integrationProvider) — чтобы кластер {{ metastore-name }} мог [взаимодействовать с другими ресурсами](../../../metadata-hub/concepts/metastore-impersonation.md). ||
+      * [managed-metastore.integrationProvider](../../../iam/roles-reference.md#managed-metastore-integrationProvider) — чтобы кластер {{ metastore-name }} мог [взаимодействовать с другими ресурсами](../../../metadata-hub/concepts/metastore-impersonation.md). ||
       || `data-processing-agent` для кластера {{ dataproc-name }}. |
       {% include [sa-roles](../../../_includes/data-processing/sa-roles.md) %}
       ||

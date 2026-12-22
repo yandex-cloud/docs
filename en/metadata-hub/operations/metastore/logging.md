@@ -17,7 +17,7 @@ You can set up regular collection of {{ metastore-name }} cluster performance lo
 ## Getting started {#before-you-begin}
 
 1. [Create a service account](../../../iam/operations/sa/create.md) named `metastore-logging-sa`.
-1. [Assign the `{{ roles.metastore.integrationProvider }}` role](../../../iam/operations/sa/assign-role-for-sa.md) to the service account.
+1. [Assign the `managed-metastore.integrationProvider` role](../../../iam/operations/sa/assign-role-for-sa.md) to the service account.
 1. [Set up a NAT gateway](../../../vpc/operations/create-nat-gateway.md) in the subnet the cluster will connect to. This will enable the cluster to work with {{ yandex-cloud }} services.
 1. [Configure the security group](configure-security-group.md).
 

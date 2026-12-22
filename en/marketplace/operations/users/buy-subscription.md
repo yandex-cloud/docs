@@ -9,7 +9,7 @@ alternate:
 
 # Buying a subscription
 
-To buy a subscription, you need the `{{ roles-license-manager-user }}` [role](../../security/index.md#license-manager-user) for the folder.
+To buy a subscription, you need the `license-manager.user` [role](../../security/index.md#license-manager-user) for the folder.
 
 By default, auto-renewal is enabled for all subscriptions you buy, but you can [disable](cancel-subscription.md) it at any time.
 

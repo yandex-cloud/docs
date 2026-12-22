@@ -9,9 +9,9 @@
 ## Роли, необходимые для корректной работы триггера для {{ container-registry-name }} {#roles}
 
 * Для создания триггера вам необходимы:
-    * Разрешение на сервисный аккаунт, от имени которого триггер выполняет операцию. Это разрешение входит в роли [iam.serviceAccounts.user](../../iam/security/index.md#iam-serviceAccounts-user), [{{ roles-editor }}](../../iam/roles-reference.md#editor) и выше.
-    * Роль `{{ roles-cr-puller }}` на реестр, события которого триггер обрабатывает.
-* Для работы триггера сервисному аккаунту необходима роль `{{ roles-functions-invoker }}` на каталог с функцией, которую вызывает триггер.
+    * Разрешение на сервисный аккаунт, от имени которого триггер выполняет операцию. Это разрешение входит в роли [iam.serviceAccounts.user](../../iam/security/index.md#iam-serviceAccounts-user), [editor](../../iam/roles-reference.md#editor) и выше.
+    * Роль `container-registry.images.puller` на реестр, события которого триггер обрабатывает.
+* Для работы триггера сервисному аккаунту необходима роль `functions.functionInvoker` на каталог с функцией, которую вызывает триггер.
 
 Подробнее об [управлении доступом](../../functions/security/index.md).
 

@@ -29,7 +29,7 @@ To create a cluster with no internet access, see [{#T}](../../tutorials/k8s-clus
   1. If you do not have any [subnets](../../../vpc/concepts/network.md#subnet) yet, [create them](../../../vpc/operations/subnet-create.md) in the [availability zones](../../../overview/concepts/geo-scope.md) where the new {{ managed-k8s-name }} cluster and [node group](../../concepts/index.md#node-group) will reside.
   1. Create these [service accounts](../../../iam/operations/sa/create.md):
       * Service account with the `k8s.clusters.agent` and `vpc.publicAdmin` [roles](../../security/index.md#yc-api) for the folder where you want to create a {{ managed-k8s-name }} cluster. This service account will be used to create {{ managed-k8s-name }} cluster resources.
-      * Service account with the [{{ roles-cr-puller }}](../../../container-registry/security/index.md#container-registry-images-puller) role for the folder containing the [Docker image](../../../container-registry/concepts/docker-image.md) registry in [{{ container-registry-full-name }}](../../../container-registry/concepts/index.md). Nodes will use this account to pull the required Docker images from the registry.
+      * Service account with the [container-registry.images.puller](../../../container-registry/security/index.md#container-registry-images-puller) role for the folder containing the [Docker image](../../../container-registry/concepts/docker-image.md) registry in [{{ container-registry-full-name }}](../../../container-registry/concepts/index.md). Nodes will use this account to pull the required Docker images from the registry.
 
         If you want to use a [Docker image](../../../cloud-registry/concepts/artifacts/docker.md) registry in [{{ cloud-registry-full-name }}](../../../cloud-registry/concepts/index.md), assign the [cloud-registry.artifacts.puller](../../../cloud-registry/security/index.md#cloud-registry-artifacts-puller) role to the service account.
 
@@ -178,7 +178,7 @@ To create a cluster with no internet access, see [{#T}](../../tutorials/k8s-clus
 
   1. To enable sending logs to [{{ cloud-logging-full-name }}](../../../logging/migration-to-monium.md):
 
-     1. [Assign](../../../iam/operations/sa/assign-role-for-sa.md) the [{{ roles-logging-writer }}](../../../logging/migration-to-monium.md) role to the service account for resources.
+     1. [Assign](../../../iam/operations/sa/assign-role-for-sa.md) the [logging.writer](../../../logging/migration-to-monium.md) role to the service account for resources.
      1. Provide the logging settings in the `--master-logging` parameter of the cluster create command:
 
         ```bash
@@ -329,7 +329,7 @@ To create a cluster with no internet access, see [{#T}](../../tutorials/k8s-clus
 
      To enable sending logs to [{{ cloud-logging-full-name }}](../../../logging/migration-to-monium.md):
 
-     1. [Assign](../../../iam/operations/sa/assign-role-for-sa.md) the [{{ roles-logging-writer }}](../../../logging/migration-to-monium.md) role to the service account for resources.
+     1. [Assign](../../../iam/operations/sa/assign-role-for-sa.md) the [logging.writer](../../../logging/migration-to-monium.md) role to the service account for resources.
      1. Add the `master_logging` section to the {{ managed-k8s-name }} cluster description:
 
         {% include [master-logging-tf.md](../../../_includes/managed-kubernetes/master-logging-tf.md) %}
@@ -383,7 +383,7 @@ To create a cluster with no internet access, see [{#T}](../../tutorials/k8s-clus
 
   To use a [{{ kms-full-name }} encryption key](../../concepts/encryption.md) to protect secrets, provide its ID in the `kmsProvider.keyId` parameter.
 
-  To enable sending logs to [{{ cloud-logging-full-name }}](../../../logging/migration-to-monium.md), [assign](../../../iam/operations/sa/assign-role-for-sa.md) the [{{ roles-logging-writer }}](../../../logging/migration-to-monium.md) role to the service account you use for accessing resources and provide the logging settings in the `masterSpec.masterLogging` parameter.
+  To enable sending logs to [{{ cloud-logging-full-name }}](../../../logging/migration-to-monium.md), [assign](../../../iam/operations/sa/assign-role-for-sa.md) the [logging.writer](../../../logging/migration-to-monium.md) role to the service account you use for accessing resources and provide the logging settings in the `masterSpec.masterLogging` parameter.
 
   To add a [cloud label](../../concepts/index.md#cluster-labels), provide its name and value in the `labels` parameter.
 

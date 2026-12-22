@@ -311,7 +311,7 @@ alternate:
 
          {% endcut %}
 
-     Например, чтобы отозвать роль `{{ roles-viewer }}` у пользователя с идентификатором `ajel6l0jcb9s********` на группу размещения:
+     Например, чтобы отозвать роль `viewer` у пользователя с идентификатором `ajel6l0jcb9s********` на группу размещения:
 
      ```bash
      yc compute placement-group remove-access-binding my-group \

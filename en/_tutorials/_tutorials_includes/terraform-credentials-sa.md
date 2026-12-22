@@ -92,7 +92,7 @@ You can also use {{ TF }} under your [Yandex account](../../iam/concepts/users/a
         * `<resource>`: Resource category, e.g., `cloud` to assign a role for the entire [cloud](../../resource-manager/concepts/resources-hierarchy.md#cloud), or `folder` to assign a role for a [folder](../../resource-manager/concepts/resources-hierarchy.md#folder).
         * `<resource-name>`: Resource name. You can specify a resource by its name or ID (cloud or folder name).
         * `<resource-id>`: Resource ID (cloud or folder ID).
-        * `<role-id>`: Role, e.g., `{{ roles-cloud-owner }}`.
+        * `<role-id>`: Role, e.g., `resource-manager.clouds.owner`.
         * `<service-account-id>`: ID of the service account you are assigning the role to.
 
         >Here is an example:

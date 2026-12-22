@@ -11,7 +11,7 @@ alternate:
 
 {% note info %}
 
-Вы можете удалить пользователя, только если у вас есть роль `{{ roles-datasphere-project-admin }}` в проекте или роль `{{ roles-datasphere-communities-admin }}` в сообществе проекта.
+Вы можете удалить пользователя, только если у вас есть роль `datasphere.community-projects.admin` в проекте или роль `datasphere.communities.admin` в сообществе проекта.
 
 {% endnote %}
 

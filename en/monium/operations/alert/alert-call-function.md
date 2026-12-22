@@ -38,7 +38,7 @@ To send POST requests when an alert triggers:
   1. [Navigate]({{ link-console-main }}/link/iam) to **{{ ui-key.yacloud.iam.folder.dashboard.label_iam }}**.
   1. Click **{{ ui-key.yacloud.iam.folder.service-accounts.button_add }}**.
   1. Enter a name for the service account, e.g., `sa-alert-webhook`.
-  1. Add the `{{ roles-functions-invoker }}` and `{{ roles-functions-viewer }}` roles.
+  1. Add the `functions.functionInvoker` and `functions.viewer` roles.
   1. Click **{{ ui-key.yacloud.iam.folder.service-account.popup-robot_button_add }}**.
 
 {% endlist %}

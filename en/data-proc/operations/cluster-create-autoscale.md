@@ -14,7 +14,7 @@ alternate:
 To create a {{ dataproc-name }} cluster, your {{ yandex-cloud }} account needs the following roles:
 
 * [dataproc.editor](../security/index.md#dataproc-editor): To create a cluster.
-* [{{ roles-vpc-user }}](../../vpc/security/index.md#vpc-user): To use the cluster [network](../../vpc/concepts/network.md#network).
+* [vpc.user](../../vpc/security/index.md#vpc-user): To use the cluster [network](../../vpc/concepts/network.md#network).
 * [iam.serviceAccounts.user](../../iam/security/index.md#iam-serviceAccounts-user): To assign a [service account](../../iam/concepts/users/service-accounts.md) to the cluster and use it to create resources.
 
 Make sure to assign the following roles to the {{ dataproc-name }} cluster’s service account:
@@ -31,7 +31,7 @@ To set up autoscaling in another folder's network:
 1. Grant [access to the folder](../../resource-manager/operations/folder/set-access-bindings.md#access-to-sa) and the following roles to the {{ dataproc-name }} cluster’s service account:
 
    * [resource-manager.viewer](../../resource-manager/security/index.md#resource-manager-viewer): To view cloud and folder metadata.
-   * [{{ roles-vpc-user }}](../../vpc/security/index.md#vpc-user): To use the [network](../../vpc/concepts/network.md#network).
+   * [vpc.user](../../vpc/security/index.md#vpc-user): To use the [network](../../vpc/concepts/network.md#network).
    * [dns.editor](../../dns/security/index.md#dns-editor): To manage [DNS](../../dns/concepts/index.md).
 
 ## Configure your network {#setup-network}

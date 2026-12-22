@@ -28,8 +28,8 @@ alternate:
 1. [Назначьте](../iam/operations/roles/grant.md) вашему аккаунту в {{ yandex-cloud }} роли:
 
     * [managed-trino.editor](security.md#managed-trino-editor) на каталог, в котором вы создадите кластер {{ TR }};
-    * [{{ roles.mpg.editor }}](../managed-postgresql/security/index.md#managed-postgresql-editor) на каталог, в котором вы создадите кластер {{ mpg-name }};
-    * [{{ roles-vpc-user }}](../vpc/security/index.md#vpc-user) — чтобы работать с [сетью](../vpc/concepts/network.md#network) кластера;
+    * [managed-postgresql.editor](../managed-postgresql/security/index.md#managed-postgresql-editor) на каталог, в котором вы создадите кластер {{ mpg-name }};
+    * [vpc.user](../vpc/security/index.md#vpc-user) — чтобы работать с [сетью](../vpc/concepts/network.md#network) кластера;
     * [iam.serviceAccounts.user](../iam/security/index.md#iam-serviceAccounts-user) — чтобы привязать сервисный аккаунт к кластеру.
 
     {% include [note-managing-roles](../_includes/mdb/note-managing-roles.md) %}

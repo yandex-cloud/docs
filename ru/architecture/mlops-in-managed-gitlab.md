@@ -98,7 +98,7 @@ alternate:
       * **{{ ui-key.yacloud.vpc.subnetworks.create.field_zone }}** — `{{ region-id }}-a`.
       * **{{ ui-key.yacloud.vpc.subnetworks.create.field_ip }}** — `10.16.0.0/24`.
   1. В сети `net-gitlab` [создайте группу безопасности](../vpc/operations/security-group-create.md) с именем `gitlab-sg` для работы [инстанса {{ mgl-name }}](../managed-gitlab/concepts/index.md#instance) и ВМ. Настройте правила в этой группе безопасности [по инструкции](../managed-gitlab/operations/configure-security-group.md).
-  1. [Создайте](../iam/operations/sa/create.md) сервисный аккаунт `gitlab-sa` и [назначьте](../iam/operations/sa/assign-role-for-sa.md) ему [роли](../iam/concepts/access-control/roles.md) `compute.admin`, `{{ roles-vpc-admin }}` и `iam.serviceAccounts.user`.
+  1. [Создайте](../iam/operations/sa/create.md) сервисный аккаунт `gitlab-sa` и [назначьте](../iam/operations/sa/assign-role-for-sa.md) ему [роли](../iam/concepts/access-control/roles.md) `compute.admin`, `vpc.admin` и `iam.serviceAccounts.user`.
   1. [Создайте и активируйте инстанс {{ GL }}](../managed-gitlab/operations/instance/instance-create.md) любой подходящей конфигурации. При создании инстанса укажите созданные ранее подсеть и группу безопасности.
   1. [Создайте ВМ из образа {{ dsvm-short-name }}](../compute/operations/dsvm/quickstart.md) с именем `vm-mlops` в зоне доступности `{{ region-id }}-a` и созданной ранее подсети. При создании ВМ укажите созданную ранее группу безопасности.
 

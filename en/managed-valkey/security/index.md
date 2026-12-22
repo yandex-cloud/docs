@@ -32,7 +32,7 @@ You can also assign a role for an individual cluster in the [management console]
 
 ## Roles this service has {#roles-list}
 
-The diagram below shows available service roles and their permission inheritance hierarchy. For example, `{{ roles-editor }}` inherits all `{{ roles-viewer }}` permissions. You can find role descriptions below the diagram.
+The diagram below shows available service roles and their permission inheritance hierarchy. For example, `editor` inherits all `viewer` permissions. You can find role descriptions below the diagram.
 
 {% include [roles-managed-valkey](../../_mermaid/roles/managed-valkey.md) %}
 
@@ -119,13 +119,13 @@ The diagram below shows available service roles and their permission inheritance
 
 ## Required roles {#required-roles}
 
-As a user, you need the [{{ roles.mrd.editor }} role or higher](../../iam/concepts/access-control/roles.md) for the folder that will contain the new cluster. The `{{ roles.mrd.viewer }}` role only allows you to view the list of clusters.
+As a user, you need the [managed-redis.editor role or higher](../../iam/concepts/access-control/roles.md) for the folder that will contain the new cluster. The `managed-redis.viewer` role only allows you to view the list of clusters.
 
-To create a {{ mrd-name }} cluster, you need the [{{ roles-vpc-user }}](../../vpc/security/index.md#vpc-user) role and the `{{ roles.mrd.editor }}` role or higher.
+To create a {{ mrd-name }} cluster, you need the [vpc.user](../../vpc/security/index.md#vpc-user) role and the `managed-redis.editor` role or higher.
 
 {% include [roles-mdb-viewer](../../_includes/mdb/roles-mdb-viewer-access-control.md) %}
 
-You can always assign a role with more permissions, e.g., `{{ roles.mrd.admin }}` instead of `{{ roles.mrd.editor }}`.
+You can always assign a role with more permissions, e.g., `managed-redis.admin` instead of `managed-redis.editor`.
 
 ## What's next {#whats-next}
 

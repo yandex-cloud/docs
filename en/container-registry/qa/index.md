@@ -19,13 +19,13 @@ The Docker client automatically assigns the `latest` tag if a Docker image is bu
 
 #### How do I make a registry public? {#public-registry}
 
-You can grant the {{ roles-cr-puller }} [role](../../iam/concepts/access-control/roles.md) for your [registry](../concepts/registry.md) to the [All users](../../iam/concepts/access-control/public-group.md) public group.
+You can grant the container-registry.images.puller [role](../../iam/concepts/access-control/roles.md) for your [registry](../concepts/registry.md) to the [All users](../../iam/concepts/access-control/public-group.md) public group.
 
 {% note alert %}
 
 This makes all Docker images in the registry available without [authentication](../operations/authentication.md).
 
-Do not assign the `{{ roles-cr-pusher }}`, `{{ roles-editor }}`, or `{{ roles-admin }}` roles for the registry to a public group. Otherwise, anyone who knows your registry’s ID will be able to use it.
+Do not assign the `container-registry.images.pusher`, `editor`, or `admin` roles for the registry to a public group. Otherwise, anyone who knows your registry’s ID will be able to use it.
 
 {% endnote %} 
 

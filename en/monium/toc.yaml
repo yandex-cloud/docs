@@ -149,8 +149,6 @@ items:
             href: metrics-ref/data-transfer-ref.md
           - name: '{{ dns-name }}'
             href: metrics-ref/dns-ref.md
-          - name: '{{ iam-name }}'
-            href: metrics-ref/iam-ref.md
           - name: '{{ kms-name }}'
             href: metrics-ref/kms-ref.md
           - name: '{{ lockbox-name }}'

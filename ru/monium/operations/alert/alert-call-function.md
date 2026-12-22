@@ -38,7 +38,7 @@ alternate:
   1. [Перейдите]({{ link-console-main }}/link/iam) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_iam }}**.
   1. Нажмите кнопку **{{ ui-key.yacloud.iam.folder.service-accounts.button_add }}**.
   1. Введите имя сервисного аккаунта, например `sa-alert-webhook`.
-  1. Добавьте роли `{{ roles-functions-invoker }}` и `{{ roles-functions-viewer }}`.
+  1. Добавьте роли `functions.functionInvoker` и `functions.viewer`.
   1. Нажмите кнопку **{{ ui-key.yacloud.iam.folder.service-account.popup-robot_button_add }}**.
 
 {% endlist %}

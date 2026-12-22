@@ -27,11 +27,11 @@ If you no longer need the resources you created, [delete them](#clear-out).
 
    * `ymq.reader`
    * `ymq.writer`
-   * `{{ roles-lockbox-payloadviewer }}`
+   * `lockbox.payloadViewer`
    * `storage.viewer`
    * `storage.uploader`
    * `ydb.admin`
-   * `{{ roles-functions-invoker }}`
+   * `functions.functionInvoker`
 
 1. [Create a static key](../../../iam/operations/authentication/manage-access-keys.md#create-access-key) for the service account. Save the key ID and secret key.
 1. [Create a secret](../../../lockbox/operations/secret-create.md) named `ffmpeg-sa-secret` in {{ lockbox-name }}:

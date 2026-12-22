@@ -29,7 +29,7 @@ This [service account](../../iam/concepts/users/service-accounts.md) will be use
   1. [Navigate]({{ link-console-main }}/link/iam) to **{{ ui-key.yacloud.iam.folder.dashboard.label_iam }}**.
   1. Click **{{ ui-key.yacloud.iam.folder.service-accounts.button_add }}**.
   1. Name the service account: `functions-cicd-sa`.
-  1. Click ![image](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.iam.folder.service-account.label_add-role }}** and select the `{{ roles-functions-admin }}` [role](../../functions/security/index.md#functions-admin).
+  1. Click ![image](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.iam.folder.service-account.label_add-role }}** and select the `functions.admin` [role](../../functions/security/index.md#functions-admin).
   1. Click **{{ ui-key.yacloud.iam.folder.service-account.popup-robot_button_add }}**.
 
 - CLI {#cli}
@@ -49,11 +49,11 @@ This [service account](../../iam/concepts/users/service-accounts.md) will be use
       name: functions-cicd-sa
       ```
 
-  1. Assign the `{{ roles-functions-admin }}` [role](../../functions/security/index.md#functions-admin) for the folder to the service account:
+  1. Assign the `functions.admin` [role](../../functions/security/index.md#functions-admin) for the folder to the service account:
 
       ```bash
       yc resource-manager folder add-access-binding <folder_ID> \
-        --role {{ roles-functions-admin }} \
+        --role functions.admin \
         --subject serviceAccount:<service_account_ID>
       ```
 
@@ -64,7 +64,7 @@ This [service account](../../iam/concepts/users/service-accounts.md) will be use
       effective_deltas:
         - action: ADD
           access_binding:
-            role_id: {{ roles-functions-admin }}
+            role_id: functions.admin
             subject:
               id: ajehb3tcdfa1********
               type: serviceAccount
@@ -74,7 +74,7 @@ This [service account](../../iam/concepts/users/service-accounts.md) will be use
 
   To create a service account, use the [create](../../iam/api-ref/ServiceAccount/create.md) REST API method for the [ServiceAccount](../../iam/api-ref/ServiceAccount/index.md) resource or the [ServiceAccountService/Create](../../iam/api-ref/grpc/ServiceAccount/create.md) gRPC API call.
 
-  To assign the `{{ roles-functions-admin }}` [role](../../functions/security/index.md#functions-admin) for a folder to a service account, use the [setAccessBindings](../../iam/api-ref/ServiceAccount/setAccessBindings.md) method for the [ServiceAccount](../../iam/api-ref/ServiceAccount/index.md) resource or the [ServiceAccountService/SetAccessBindings](../../iam/api-ref/grpc/ServiceAccount/setAccessBindings.md) gRPC API call.
+  To assign the `functions.admin` [role](../../functions/security/index.md#functions-admin) for a folder to a service account, use the [setAccessBindings](../../iam/api-ref/ServiceAccount/setAccessBindings.md) method for the [ServiceAccount](../../iam/api-ref/ServiceAccount/index.md) resource or the [ServiceAccountService/SetAccessBindings](../../iam/api-ref/grpc/ServiceAccount/setAccessBindings.md) gRPC API call.
 
 {% endlist %}
 

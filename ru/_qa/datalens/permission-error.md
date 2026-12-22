@@ -3,7 +3,7 @@
 
 Чтобы исправить ошибку, проверьте:
 
-* Пользователю назначена роль `{{ roles-datalens-visitor }}` в [организации](../../datalens/concepts/organizations.md) для доступа к сервису {{ datalens-short-name }} в ней.
+* Пользователю назначена роль `datalens.visitor` в [организации](../../datalens/concepts/organizations.md) для доступа к сервису {{ datalens-short-name }} в ней.
 * Пользователю выданы требуемые [права на воркбук](../../datalens/workbooks-collections/workbooks-operations.md#security), в котором расположены текущий и связанные с ним объекты.
 * Если вы пользуетесь старой навигацией по папкам, проверьте [права доступа к объекту](../../datalens/security/manage-access.md). Вы можете назначить права доступа всем вашим пользователям, используя группу **Все**.
 

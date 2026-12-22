@@ -16,7 +16,7 @@ alternate:
 
 Если нужно временно остановить работу сервисного аккаунта без удаления, [заблокируйте](suspend-reactivate.md#suspend) его. После блокировки аккаунт нельзя использовать, пока вы его не [разблокируете](suspend-reactivate.md#reactivate).
 
-Чтобы создать сервисный аккаунт, у вас должна быть [роль](../../../iam/security/#iam-serviceAccounts-admin) `{{ roles-iam-sa-admin }}` или выше на [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder).
+Чтобы создать сервисный аккаунт, у вас должна быть [роль](../../../iam/security/#iam-serviceAccounts-admin) `iam.serviceAccounts.admin` или выше на [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder).
 
 {% note info %}
 

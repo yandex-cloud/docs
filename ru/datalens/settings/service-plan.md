@@ -34,7 +34,7 @@ alternate:
 Для привязки платежного аккаунта у пользователя должны быть [роли](../security/roles.md#service-roles):
 
 * на платежный аккаунт — `billing.accounts.editor` или выше;
-* на организацию с {{ datalens-short-name }} — `{{ roles-datalens-admin }}` или роли, включающие ее полномочия, например `{{ roles-organization-owner }}`.
+* на организацию с {{ datalens-short-name }} — `datalens.admin` или роли, включающие ее полномочия, например `organization-manager.organizations.owner`.
 
 {% endnote %}
 

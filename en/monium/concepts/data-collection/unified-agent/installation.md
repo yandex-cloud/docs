@@ -34,7 +34,7 @@ Prior to installing {{ unified-agent-full-name }}, follow these steps:
    * Set up a public IPv4 address (recommended).
    * [Configure Docker to work with IPv6](https://docs.docker.com/config/daemon/ipv6) and [enable network address translation](https://medium.com/@skleeschulte/how-to-enable-ipv6-for-docker-containers-on-ubuntu-18-04-c68394a219a2) if you cannot use a public IPv4 address.
 
-1. [Create a service account](../../../../iam/operations/sa/create.md) in the folder you want to write metrics to and [assign it](../../../../iam/operations/sa/assign-role-for-sa.md) the `{{ roles-monitoring-editor }}` role.
+1. [Create a service account](../../../../iam/operations/sa/create.md) in the folder you want to write metrics to and [assign it](../../../../iam/operations/sa/assign-role-for-sa.md) the `monitoring.editor` role.
 
 1. Set up agent authorization in the {{ monium-name }} API:
    
@@ -150,7 +150,7 @@ This example shows how to install {{ unified-agent-short-name }} from a deb pack
 
 To set up {{ unified-agent-short-name }} on a virtual machine, follow these steps:
 
-1. [Create a service account](../../../../iam/operations/sa/create.md) in the folder you want to write metrics to and [assign it](../../../../iam/operations/sa/assign-role-for-sa.md) the `{{ roles-monitoring-editor }}` role.
+1. [Create a service account](../../../../iam/operations/sa/create.md) in the folder you want to write metrics to and [assign it](../../../../iam/operations/sa/assign-role-for-sa.md) the `monitoring.editor` role.
 
 1. [Create](../../../../compute/operations/vm-create/create-linux-vm.md) your VM. Under **{{ ui-key.yacloud.compute.instances.create.section_additional }}**, select the service account you created in the previous step.
 

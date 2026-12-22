@@ -17,7 +17,7 @@ alternate:
 
 {% note info %}
 
-Изменить настройки может [администратор](../security/roles.md#datalens-admin) экземпляра {{ datalens-short-name }} (роль `{{ roles-datalens-admin }}`).
+Изменить настройки может [администратор](../security/roles.md#datalens-admin) экземпляра {{ datalens-short-name }} (роль `datalens.admin`).
 
 {% endnote %}
 
@@ -34,7 +34,7 @@ alternate:
 
 Стилизация интерфейса в {{ datalens-short-name }} позволяет настроить внешний вид интерфейса вашей инсталляции сервиса: цвета, логотип и оформление отдельных элементов.
 
-Изменить настройки стилизации может [администратор](../security/roles.md#datalens-admin) экземпляра {{ datalens-short-name }} (роль `{{ roles-datalens-admin }}`).
+Изменить настройки стилизации может [администратор](../security/roles.md#datalens-admin) экземпляра {{ datalens-short-name }} (роль `datalens.admin`).
 
 Чтобы настроить внешний вид интерфейса:
 
@@ -106,7 +106,7 @@ alternate:
 В {{ datalens-full-name }} вы можете [создать](#create-palette), [изменить](#edit-palette), [удалить](#delete-palette) цветовую палитру и [настроить цветовую палитру по умолчанию](#default-palette).
 
 
-Создать, изменить и удалить палитру может [администратор](../security/roles.md#datalens-admin) экземпляра {{ datalens-short-name }} (роль `{{ roles-datalens-admin }}`).
+Создать, изменить и удалить палитру может [администратор](../security/roles.md#datalens-admin) экземпляра {{ datalens-short-name }} (роль `datalens.admin`).
 
 
 ### Создать цветовую палитру {#create-palette}

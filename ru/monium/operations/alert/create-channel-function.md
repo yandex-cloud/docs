@@ -22,7 +22,7 @@ alternate:
   1. [Перейдите]({{ link-console-main }}/link/functions) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_serverless-functions }}**.
   1. [Создайте функцию](../../../functions/operations/function/function-create.md) и [версию функции](../../../functions/operations/function/version-manage.md).
   1. Включите в настройках функции возможность [асинхронного вызова](../../../functions/operations/function/function-invoke-async.md).
-  1. [Создайте](../../../iam/operations/sa/create.md) сервисный аккаунт с ролями `{{ roles-functions-invoker }}` и `{{ roles-functions-viewer }}`. Он потребуется для вызова функции.
+  1. [Создайте](../../../iam/operations/sa/create.md) сервисный аккаунт с ролями `functions.functionInvoker` и `functions.viewer`. Он потребуется для вызова функции.
   1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![shield-exclamation](../../../_assets/console-icons/shield-exclamation.svg) **Алерты и SLO** → ![bell](../../../_assets/console-icons/bell.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.notification-methods.title }}**.
   1. В правом верхнем углу нажмите **{{ ui-key.yacloud_monitoring.actions.common.create }}** и выберите **{{ ui-key.yacloud_monitoring.notification-methods.create-button.channel }}**.
   1. Введите имя канала уведомлений.

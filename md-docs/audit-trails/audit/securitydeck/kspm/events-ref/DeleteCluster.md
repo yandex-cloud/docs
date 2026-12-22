@@ -24,7 +24,13 @@
   "eventStatus": "string",
   "details": {
     "clusterId": "string",
-    "projectId": "string"
+    "projectId": "string",
+    // Includes only one of the fields `clusterExternalId`
+    "clusterExternalId": "string",
+    // end of the list of possible fields
+    // Includes only one of the fields `clusterProvider`
+    "clusterProvider": "string"
+    // end of the list of possible fields
   }
 }
 ```
@@ -79,4 +85,10 @@ Includes only one of the fields `resourceName`. ||
 ||Field | Description ||
 || clusterId | **string** ||
 || projectId | **string** ||
+|| clusterExternalId | **string**
+
+Includes only one of the fields `clusterExternalId`. ||
+|| clusterProvider | **string**
+
+Includes only one of the fields `clusterProvider`. ||
 |#

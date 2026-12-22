@@ -17,7 +17,7 @@ To learn more about {{ metastore-name }} clusters in {{ metadata-hub-name }}, se
 1. [Set up a NAT gateway](../../../vpc/operations/create-nat-gateway.md) in the subnet the cluster will connect to. It is needed for the cluster to interact with {{ yandex-cloud }} services.
 1. [Configure the security group](configure-security-group.md).
 1. [Create a service account](../../../iam/operations/sa/create.md).
-1. [Assign the `{{ roles.metastore.integrationProvider }}` role](../../../iam/operations/sa/assign-role-for-sa.md) to the service account. This role enables the cluster [to work with {{ yandex-cloud }} services](../../concepts/metastore-impersonation.md), e.g., {{ cloud-logging-full-name }} and {{ monitoring-full-name }}, under a service account.
+1. [Assign the `managed-metastore.integrationProvider` role](../../../iam/operations/sa/assign-role-for-sa.md) to the service account. This role enables the cluster [to work with {{ yandex-cloud }} services](../../concepts/metastore-impersonation.md), e.g., {{ cloud-logging-full-name }} and {{ monitoring-full-name }}, under a service account.
    
     To use {{ objstorage-name }}, assign the additional `storage.editor` [role](../../../storage/security/index.md#storage-editor) to the cluster service account.
 

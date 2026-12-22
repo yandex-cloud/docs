@@ -43,7 +43,7 @@ The cost of implementing regular runs includes:
 
 ### Create a service account for the {{ ml-platform-name }} project {#create-sa}
 
-To access a {{ ml-platform-name }} project from a {{ sf-name }} function, you need a [service account](../../iam/concepts/users/service-accounts.md) with the `{{ roles-datasphere-project-editor }}` role.
+To access a {{ ml-platform-name }} project from a {{ sf-name }} function, you need a [service account](../../iam/concepts/users/service-accounts.md) with the `datasphere.community-projects.editor` role.
 
 {% list tabs group=instructions %}
 
@@ -53,7 +53,7 @@ To access a {{ ml-platform-name }} project from a {{ sf-name }} function, you ne
    1. [Navigate]({{ link-console-main }}/link/iam) to **{{ ui-key.yacloud.iam.folder.dashboard.label_iam }}**.
    1. Click **{{ ui-key.yacloud.iam.folder.service-accounts.button_add }}**.
    1. Name your service account, e.g., `datasphere-sa`.
-   1. Click **{{ ui-key.yacloud.iam.folder.service-account.label_add-role }}** and assign the `{{ roles-datasphere-project-editor }}` role to this service account.
+   1. Click **{{ ui-key.yacloud.iam.folder.service-account.label_add-role }}** and assign the `datasphere.community-projects.editor` role to this service account.
    1. Click **{{ ui-key.yacloud.iam.folder.service-account.popup-robot_button_add }}**.
 
 {% endlist %}

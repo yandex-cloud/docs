@@ -97,6 +97,12 @@ alternate:
     "status": "string",
     "regionId": "string",
     "networkId": "string",
+    "securityGroups": [
+      {
+        "securityGroupId": "string",
+        "securityGroupName": "string"
+      }
+    ],
     "listeners": [
       {
         "name": "string",
@@ -255,13 +261,7 @@ alternate:
         }
       ],
       "disable": "boolean"
-    },
-    "securityGroups": [
-      {
-        "securityGroupId": "string",
-        "securityGroupName": "string"
-      }
-    ]
+    }
   },
   "requestParameters": "object",
   "response": "object"
@@ -444,13 +444,21 @@ A list of messages that carry the error details. ||
 - `DELETING` ||
 || regionId | **string** ||
 || networkId | **string** ||
+|| securityGroups[] | **[SecurityGroupInfo](#yandex.cloud.audit.SecurityGroupInfo)** ||
 || listeners[] | **[Listener](#yandex.cloud.apploadbalancer.v1.Listener)** ||
 || allocationPolicy | **[AllocationPolicy](#yandex.cloud.apploadbalancer.v1.AllocationPolicy)** ||
 || logGroupId | **string** ||
 || securityGroupIds[] | **string** ||
 || autoScalePolicy | **[AutoScalePolicy](#yandex.cloud.apploadbalancer.v1.AutoScalePolicy)** ||
 || logOptions | **[LogOptions](#yandex.cloud.apploadbalancer.v1.LogOptions)** ||
-|| securityGroups[] | **[SecurityGroupInfo](#yandex.cloud.audit.SecurityGroupInfo)** ||
+|#
+
+## SecurityGroupInfo {#yandex.cloud.audit.SecurityGroupInfo}
+
+#|
+||Field | Description ||
+|| securityGroupId | **string** ||
+|| securityGroupName | **string** ||
 |#
 
 ## Listener {#yandex.cloud.apploadbalancer.v1.Listener}
@@ -698,12 +706,4 @@ Acceptable values are 100 to 599, inclusive. ||
 || discardPercent | **string** (int64)
 
 Acceptable values are 0 to 100, inclusive. ||
-|#
-
-## SecurityGroupInfo {#yandex.cloud.audit.SecurityGroupInfo}
-
-#|
-||Field | Description ||
-|| securityGroupId | **string** ||
-|| securityGroupName | **string** ||
 |#

@@ -56,14 +56,14 @@ The list below shows all the roles used for access control in {{ yq-name }}.
 
 ### Primitive roles {#primitive-roles}
 
-#### {{ roles-viewer }}
+#### viewer
 
-Users with the `{{ roles-viewer }}` role can view information about resources, e.g., query runs.
+Users with the `viewer` role can view information about resources, e.g., query runs.
 
-#### {{ roles-editor }}
+#### editor
 
-Users with the `{{ roles-editor }}` role can manage any resources, e.g., create or delete queries. The `{{ roles-editor }}` role includes all permissions of the `{{ roles-viewer }}` role.
+Users with the `editor` role can manage any resources, e.g., create or delete queries. The `editor` role includes all permissions of the `viewer` role.
 
-#### {{ roles-admin }}
+#### admin
 
-Users with the `{{ roles-admin }}` role can manage resource access permissions, e.g., grant other users permission to create queries. The `{{ roles-admin }}` role includes all permissions of the `{{ roles-editor }}` role.
+Users with the `admin` role can manage resource access permissions, e.g., grant other users permission to create queries. The `admin` role includes all permissions of the `editor` role.

@@ -37,7 +37,7 @@ Triggers call functions based on preset [quotas and limits](../../../functions/c
 When a function is called by a trigger, the following specifics apply:
 - Functions are always called by triggers with the `?integration=raw` query string parameter. For more on function calls, see [{#T}](../function-invoke.md).
 - Before the trigger delivers messages to a function, it changes their format. Each trigger type uses a message format of its own. For more details, see the relevant trigger description.
-- The service account used to invoke the function needs the `{{ roles-functions-invoker }}` role. Other roles required for the trigger to operate correctly depend on trigger type. For more details, see the relevant trigger description.
+- The service account used to invoke the function needs the `functions.functionInvoker` role. Other roles required for the trigger to operate correctly depend on trigger type. For more details, see the relevant trigger description.
 - If the trigger is suspended and then restarted by the user, it will not process any events that occurred during its idle time.
 
 {% include [trigger-filter-messages](../../../_includes/functions/trigger-filter-messages.md) %}

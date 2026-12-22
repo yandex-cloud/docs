@@ -30,7 +30,7 @@
 1. [Создайте сервисный аккаунт](../../iam/operations/sa/create.md#create-sa) `airflow-sa` с ролями:
 
    * `compute.viewer`;
-   * `{{ roles.maf.integrationProvider }}`.
+   * `managed-airflow.integrationProvider`.
 
 1. [Создайте бакет {{ objstorage-name }}](../../storage/operations/buckets/create.md) с произвольными настройками.
 

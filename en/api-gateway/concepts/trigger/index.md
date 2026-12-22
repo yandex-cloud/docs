@@ -38,7 +38,7 @@ Triggers send messages based on preset [quotas and limits](../limits.md).
 You need to consider the following points:
 * The trigger reformats messages before sending them to WebSocket connections. Each trigger type uses a message format of its own. Read more about this in the relevant trigger description.
 * If sending fails or the path specified in the trigger settings has no clients connected, the message gets lost and resending is not possible.
-* The service account you are going to use to send messages to WebSocket connections must have the `{{ roles-functions-invoker }}` role. Other roles required for the trigger to operate correctly depend on trigger type. For more details, see the relevant trigger description.
+* The service account you are going to use to send messages to WebSocket connections must have the `functions.functionInvoker` role. Other roles required for the trigger to operate correctly depend on trigger type. For more details, see the relevant trigger description.
 
 {% include [trigger-filter-messages](../../../_includes/functions/trigger-filter-messages.md) %}
 

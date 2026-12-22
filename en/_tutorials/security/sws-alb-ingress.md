@@ -56,8 +56,8 @@ If you no longer need the resources you created, [delete them](#clear-out).
         1. Create a service account for the cluster and node group to use.
 
             Assign the following [roles](../../managed-kubernetes/security/index.md#sa-annotation) to the account for the folder to create the cluster in:
-            * [{{ roles.k8s.clusters.agent }}](../../managed-kubernetes/security/index.md#k8s-clusters-agent)
-            * [{{ roles-vpc-public-admin }}](../../vpc/security/index.md#vpc-public-admin)
+            * [k8s.clusters.agent](../../managed-kubernetes/security/index.md#k8s-clusters-agent)
+            * [vpc.publicAdmin](../../vpc/security/index.md#vpc-public-admin)
 
         1. {% include [configure-sg-manual](../../_includes/managed-kubernetes/security-groups/configure-sg-manual-lvl3.md) %}
 

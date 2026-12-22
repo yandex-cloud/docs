@@ -14,7 +14,7 @@ In {{ datalens-full-name }}, you can [create](#create-palette), [edit](#edit-pal
 
 {% note info %}
 
-A palette can be created, edited, or deleted by the {{ datalens-short-name }} instance [administrator](../../security/roles.md#datalens-admin) (the `{{ roles-datalens-admin }}` role).
+A palette can be created, edited, or deleted by the {{ datalens-short-name }} instance [administrator](../../security/roles.md#datalens-admin) (the `datalens.admin` role).
 
 {% endnote %}
 

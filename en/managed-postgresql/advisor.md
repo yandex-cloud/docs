@@ -11,7 +11,7 @@ alternate:
 
 {% include [advisor-description](../_advisor/concept/advisor-description.md) %}
 
-Managing recommendations in {{ mpg-name }} requires the [{{ roles.mpg.editor }} role or higher](../managed-postgresql/security/index.md).
+Managing recommendations in {{ mpg-name }} requires the [managed-postgresql.editor role or higher](../managed-postgresql/security/index.md).
 
 ## Available {{ mpg-name }} inspections {#mpg-recommendations}
 

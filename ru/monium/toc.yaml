@@ -65,14 +65,6 @@ items:
             href: concepts/data-collection/unified-agent/errors.md
           - name: Удаление
             href: concepts/data-collection/unified-agent/delete.md
-      - name: Настройка
-        items:
-          - name: Проект
-            href: collector/project.md
-          - name: Шард
-            href: collector/shard.md
-          - name: Часовой пояс
-            href: operations/set-time-zone.md
   - name: Метрики
     items:
       - name: Начало работы с метриками приложений
@@ -157,8 +149,6 @@ items:
             href: metrics-ref/data-transfer-ref.md
           - name: '{{ dns-name }}'
             href: metrics-ref/dns-ref.md
-          - name: '{{ iam-name }}'
-            href: metrics-ref/iam-ref.md
           - name: '{{ kms-name }}'
             href: metrics-ref/kms-ref.md
           - name: '{{ lockbox-name }}'
@@ -444,6 +434,14 @@ items:
         href: concepts/common-ttl.md
       - name: Квоты и лимиты
         href: concepts/limits.md
+  - name: Настройки
+    items:
+      - name: Создание и настройка проекта
+        href: collector/project.md
+      - name: Создание и настройка шарда
+        href: collector/shard.md
+      - name: Часовой пояс пользователя
+        href: operations/set-time-zone.md
   - name: Управление доступом
     items:
       - name: Обзор

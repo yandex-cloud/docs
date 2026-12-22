@@ -20,7 +20,7 @@
 ### Подготовьте окружение {#configure-env}
 
 * [Создайте](../../vpc/operations/network-create.md) облачную сеть с именем `nlb-network` и [подсети](../../vpc/operations/subnet-create.md).
-* [Создайте](../../iam/operations/sa/create.md) сервисный аккаунт с именем `nlb-sa` и [назначьте](../../iam/operations/sa/assign-role-for-sa.md) ему роль `{{ roles-editor }}`.
+* [Создайте](../../iam/operations/sa/create.md) сервисный аккаунт с именем `nlb-sa` и [назначьте](../../iam/operations/sa/assign-role-for-sa.md) ему роль `editor`.
 * [Создайте](../../compute/operations/vm-connect/ssh.md#creating-ssh-keys) пару ключей SSH.
 
 

@@ -43,7 +43,7 @@ git clone https://github.com/yandex-cloud-examples/yc-serverless-trigger-budget
     1. [Navigate]({{ link-console-main }}/link/iam) to **{{ ui-key.yacloud.iam.folder.dashboard.label_iam }}**.
     1. Click **{{ ui-key.yacloud.iam.folder.service-accounts.button_add }}**.
     1. Enter a name for the service account: `service-account-for-budget`.
-    1. Click **{{ ui-key.yacloud.iam.folder.service-account.label_add-role }}** and assign the `compute.admin`, `iam.serviceAccounts.user`, and `{{ roles-functions-invoker }}` roles to the service account.
+    1. Click **{{ ui-key.yacloud.iam.folder.service-account.label_add-role }}** and assign the `compute.admin`, `iam.serviceAccounts.user`, and `functions.functionInvoker` roles to the service account.
     1. Click **{{ ui-key.yacloud.iam.folder.service-account.popup-robot_button_add }}**.
 
 - CLI {#cli}
@@ -102,7 +102,7 @@ git clone https://github.com/yandex-cloud-examples/yc-serverless-trigger-budget
 
         Save the `service-account-for-budget` service account ID.
 
-    1. Assign the `compute.admin`, `iam.serviceAccounts.user`, and `{{ roles-functions-invoker }}` roles to the service account:
+    1. Assign the `compute.admin`, `iam.serviceAccounts.user`, and `functions.functionInvoker` roles to the service account:
 
         ```bash
         yc resource-manager folder add-access-binding <folder_ID> \
@@ -114,7 +114,7 @@ git clone https://github.com/yandex-cloud-examples/yc-serverless-trigger-budget
            --subject serviceAccount:<service_account_ID>
 
         yc resource-manager folder add-access-binding <folder_ID> \
-           --role {{ roles-functions-invoker }} \
+           --role functions.functionInvoker \
            --subject serviceAccount:<service_account_ID>
         ```
 
@@ -127,7 +127,7 @@ git clone https://github.com/yandex-cloud-examples/yc-serverless-trigger-budget
 
     To create a service account, use the [create](../../iam/api-ref/ServiceAccount/create.md) method for the [ServiceAccount](../../iam/api-ref/ServiceAccount/index.md) resource.
 
-    To assign the service account the `compute.admin`, `iam.serviceAccounts.user`, and `{{ roles-functions-invoker }}` roles for the folder, use the [setAccessBindings](../../iam/api-ref/ServiceAccount/setAccessBindings.md) method for the [ServiceAccount](../../iam/api-ref/ServiceAccount/index.md) resource.
+    To assign the service account the `compute.admin`, `iam.serviceAccounts.user`, and `functions.functionInvoker` roles for the folder, use the [setAccessBindings](../../iam/api-ref/ServiceAccount/setAccessBindings.md) method for the [ServiceAccount](../../iam/api-ref/ServiceAccount/index.md) resource.
 
 {% endlist %}
 

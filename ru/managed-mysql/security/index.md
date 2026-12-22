@@ -32,7 +32,7 @@ alternate:
 
 ## Какие роли действуют в сервисе {#roles-list}
 
-На диаграмме показано, какие роли есть в сервисе и как они наследуют разрешения друг друга. Например, в `{{ roles-editor }}` входят все разрешения `{{ roles-viewer }}`. После диаграммы дано описание каждой роли.
+На диаграмме показано, какие роли есть в сервисе и как они наследуют разрешения друг друга. Например, в `editor` входят все разрешения `viewer`. После диаграммы дано описание каждой роли.
 
 {% include [roles-managed-mysql](../../_mermaid/roles/managed-mysql.md) %}
 
@@ -119,13 +119,13 @@ alternate:
 
 ## Какие роли необходимы {#required-roles}
 
-Чтобы пользоваться сервисом, необходима роль [{{ roles.mmy.editor }} или выше](../../iam/concepts/access-control/roles.md) на каталог, в котором создается кластер. Роль `{{ roles.mmy.viewer }}` позволит только просматривать список кластеров.
+Чтобы пользоваться сервисом, необходима роль [managed-mysql.editor или выше](../../iam/concepts/access-control/roles.md) на каталог, в котором создается кластер. Роль `managed-mysql.viewer` позволит только просматривать список кластеров.
 
-Чтобы создать кластер {{ mmy-name }}, нужна роль [{{ roles-vpc-user }}](../../vpc/security/index.md#vpc-user) и роль `{{ roles.mmy.editor }}` или выше.
+Чтобы создать кластер {{ mmy-name }}, нужна роль [vpc.user](../../vpc/security/index.md#vpc-user) и роль `managed-mysql.editor` или выше.
 
 {% include [roles-mdb-viewer](../../_includes/mdb/roles-mdb-viewer-access-control.md) %}
 
-Вы всегда можете назначить роль, которая дает более широкие разрешения. Например, назначить `{{ roles.mmy.admin }}` вместо `{{ roles.mmy.editor }}`.
+Вы всегда можете назначить роль, которая дает более широкие разрешения. Например, назначить `managed-mysql.admin` вместо `managed-mysql.editor`.
 
 ## Что дальше {#whats-next}
 

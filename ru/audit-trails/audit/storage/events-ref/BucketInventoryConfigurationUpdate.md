@@ -326,7 +326,9 @@ Includes only one of the fields `isEnabled`. ||
 - `CHECKSUM_ALGORITHM`
 - `OBJECT_ACCESS_CONTROL_LIST`
 - `OBJECT_OWNER`
-- `INTELLIGENT_TIERING_ACCESS_TIER` ||
+- `INTELLIGENT_TIERING_ACCESS_TIER`
+- `OBJECT_LOCK_EVENT_HOLD_STATUS`
+- `OBJECT_LOCK_EVENT_HOLD_DURATION` ||
 |#
 
 ## InventoryDestination {#yandex.cloud.audit.storage.InventoryConfiguration.InventoryDestination}

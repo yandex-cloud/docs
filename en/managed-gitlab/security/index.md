@@ -70,11 +70,11 @@ You can assign a role for an organization, [cloud](../../resource-manager/concep
 
 ## Required roles {#required-roles}
 
-As a user, you need the [{{ roles.gitlab.editor }} role or higher](../../iam/concepts/access-control/roles.md) for the folder where you want to create projects. With the `{{ roles.gitlab.viewer }}` role, you can only view the list of the projects and the contents of uploaded files.
+As a user, you need the [gitlab.editor role or higher](../../iam/concepts/access-control/roles.md) for the folder where you want to create projects. With the `gitlab.viewer` role, you can only view the list of the projects and the contents of uploaded files.
 
-To create a {{ mgl-name }} instance, you need the [{{ roles-vpc-user }}](../../vpc/security/index.md#vpc-user) role and the `{{ roles.gitlab.editor }}` role or higher.
+To create a {{ mgl-name }} instance, you need the [vpc.user](../../vpc/security/index.md#vpc-user) role and the `gitlab.editor` role or higher.
 
-You can always assign a role with more permissions, e.g., `{{ roles.gitlab.admin }}` instead of `{{ roles.gitlab.editor }}`.
+You can always assign a role with more permissions, e.g., `gitlab.admin` instead of `gitlab.editor`.
 
 
 ## What's next {#whats-next}

@@ -13,7 +13,7 @@ If you no longer need the resources you created, [delete them](#clear-out).
 
 ## Get your cloud ready {#before-you-begin}
 
-If the [Docker image](../../container-registry/concepts/docker-image.md) you need is stored in [{{ container-registry-name }}](../../container-registry/), create a [service account](../../iam/operations/sa/create.md) with the [{{ roles-cr-puller }}](../../container-registry/security/index.md#choosing-roles) role for the [registry](../../container-registry/concepts/registry.md) in question. A {{ coi }} VM will pull the Docker image from the registry under this account.
+If the [Docker image](../../container-registry/concepts/docker-image.md) you need is stored in [{{ container-registry-name }}](../../container-registry/), create a [service account](../../iam/operations/sa/create.md) with the [container-registry.images.puller](../../container-registry/security/index.md#choosing-roles) role for the [registry](../../container-registry/concepts/registry.md) in question. A {{ coi }} VM will pull the Docker image from the registry under this account.
 
 {% include [cli-install](../../_includes/cli-install.md) %}
 

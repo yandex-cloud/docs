@@ -22,7 +22,7 @@ To set up notifications with {{ sf-name }}:
   1. [Navigate]({{ link-console-main }}/link/functions) to **{{ ui-key.yacloud.iam.folder.dashboard.label_serverless-functions }}**.
   1. [Create a function](../../../functions/operations/function/function-create.md) and a [function version](../../../functions/operations/function/version-manage.md).
   1. In the settings, enable [asynchronous invocation](../../../functions/operations/function/function-invoke-async.md).
-  1. [Create a service account](../../../iam/operations/sa/create.md) with the `{{ roles-functions-invoker }}` and `{{ roles-functions-viewer }}` roles. You will need it to invoke the function.
+  1. [Create a service account](../../../iam/operations/sa/create.md) with the `functions.functionInvoker` and `functions.viewer` roles. You will need it to invoke the function.
   1. On the [{{ monium-name }}]({{ link-monium }}) home page, select ![shield-exclamation](../../../_assets/console-icons/shield-exclamation.svg) **Alerts and SLOs** → ![bell](../../../_assets/console-icons/bell.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.notification-methods.title }}** on the left.
   1. In the top-right corner, click **{{ ui-key.yacloud_monitoring.actions.common.create }}** and select **{{ ui-key.yacloud_monitoring.notification-methods.create-button.channel }}**.
   1. Enter a name for your notification channel.

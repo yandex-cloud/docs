@@ -32,7 +32,7 @@ You can also assign a role for an individual cluster in the [management console]
 
 ## Roles this service has {#roles-list}
 
-The diagram below shows available service roles and their permission inheritance hierarchy. For example, `{{ roles-editor }}` inherits all `{{ roles-viewer }}` permissions. You can find role descriptions below the diagram.
+The diagram below shows available service roles and their permission inheritance hierarchy. For example, `editor` inherits all `viewer` permissions. You can find role descriptions below the diagram.
 
 {% include [roles-managed-storedoc](../../_mermaid/roles/managed-storedoc.md) %}
 
@@ -118,13 +118,13 @@ The diagram below shows available service roles and their permission inheritance
 
 ## Required roles {#required-roles}
 
-To use the service, you need the [{{ roles.mmg.editor }} role or higher](../../iam/concepts/access-control/roles.md) on the folder containing your new cluster. The `{{ roles.mmg.viewer }}` role only allows you to view the cluster list.
+To use the service, you need the [managed-mongodb.editor role or higher](../../iam/concepts/access-control/roles.md) on the folder containing your new cluster. The `managed-mongodb.viewer` role only allows you to view the cluster list.
 
-To create a {{ mmg-name }} cluster, you need the [{{ roles-vpc-user }}](../../vpc/security/index.md#vpc-user) role and the `{{ roles.mmg.editor }}` role or higher.
+To create a {{ mmg-name }} cluster, you need the [vpc.user](../../vpc/security/index.md#vpc-user) role and the `managed-mongodb.editor` role or higher.
 
 {% include [roles-mdb-viewer](../../_includes/mdb/roles-mdb-viewer-access-control.md) %}
 
-You can also assign a role with broader permissions, e.g., `{{ roles.mmg.admin }}` instead of `{{ roles.mmg.editor }}`.
+You can also assign a role with broader permissions, e.g., `managed-mongodb.admin` instead of `managed-mongodb.editor`.
 
 ## What's next {#whats-next}
 

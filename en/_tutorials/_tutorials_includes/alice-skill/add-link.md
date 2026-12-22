@@ -12,7 +12,7 @@
 
           {% note warning %}
 
-          The list shows the functions that you are allowed to view. To attach a function to a skill, you need permission to invoke the function. This permission comes with the [{{ roles-functions-invoker }}](*functions_invoker) role or higher.
+          The list shows the functions that you are allowed to view. To attach a function to a skill, you need permission to invoke the function. This permission comes with the [functions.functionInvoker](*functions_invoker) role or higher.
 
           {% endnote %}
 

@@ -34,7 +34,7 @@ You can also assign a role for an individual cluster in the [management console]
 
 ## Roles this service has {#roles-list}
 
-The diagram below shows available service roles and their permission inheritance hierarchy. For example, `{{ roles-editor }}` inherits all `{{ roles-viewer }}` permissions. You can find role descriptions below the diagram.
+The diagram below shows available service roles and their permission inheritance hierarchy. For example, `editor` inherits all `viewer` permissions. You can find role descriptions below the diagram.
 
 {% include [roles-managed-opensearch](../../_mermaid/roles/managed-opensearch.md) %}
 
@@ -109,13 +109,13 @@ The diagram below shows available service roles and their permission inheritance
 
 ## Required roles {#required-roles}
 
-As a user, you need the [{{ roles.mos.editor }} role or higher](../../iam/concepts/access-control/roles.md) for the folder that will contain the new cluster. The `{{ roles.mos.viewer }}` role only allows you to view the list of clusters.
+As a user, you need the [managed-opensearch.editor role or higher](../../iam/concepts/access-control/roles.md) for the folder that will contain the new cluster. The `managed-opensearch.viewer` role only allows you to view the list of clusters.
 
-To create a {{ mos-name }} cluster, you need the [{{ roles-vpc-user }}](../../vpc/security/index.md#vpc-user) role and the `{{ roles.mos.editor }}` role or higher.
+To create a {{ mos-name }} cluster, you need the [vpc.user](../../vpc/security/index.md#vpc-user) role and the `managed-opensearch.editor` role or higher.
 
 {% include [roles-mdb-viewer](../../_includes/mdb/roles-mdb-viewer-access-control.md) %}
 
-You can always assign a role with more permissions, e.g., `{{ roles.mos.admin }}` instead of `{{ roles.mos.editor }}`.
+You can always assign a role with more permissions, e.g., `managed-opensearch.admin` instead of `managed-opensearch.editor`.
 
 ## What's next {#whats-next}
 

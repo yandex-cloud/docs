@@ -11,7 +11,7 @@ alternate:
 
 {% note info %}
 
-To create a connection, you need a [service account]({{ link-docs }}/iam/concepts/users/service-accounts) with the `yq.editor` or `{{ roles-editor }}` [role]({{ link-docs }}/iam/operations/sa/assign-role-for-sa) for the folder with your {{ yq-full-name }} [connection]({{ link-docs }}/query/concepts/glossary#connection).
+To create a connection, you need a [service account]({{ link-docs }}/iam/concepts/users/service-accounts) with the `yq.editor` or `editor` [role]({{ link-docs }}/iam/operations/sa/assign-role-for-sa) for the folder with your {{ yq-full-name }} [connection]({{ link-docs }}/query/concepts/glossary#connection).
 
 {% endnote %}
 

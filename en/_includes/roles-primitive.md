@@ -1,18 +1,18 @@
 Primitive roles allow users to perform actions in all {{ yandex-cloud }} [services](../overview/concepts/services.md).
 
-#### {{ roles-auditor }} {#auditor}
+#### auditor {#auditor}
 
 {% include [auditor](../_roles/primitive-roles/auditor.md) %}
 
-#### {{ roles-viewer }} {#viewer}
+#### viewer {#viewer}
 
 {% include [viewer](../_roles/primitive-roles/viewer.md) %}
 
-#### {{ roles-editor }} {#editor}
+#### editor {#editor}
 
 {% include [editor](../_roles/primitive-roles/editor.md) %}
 
-#### {{ roles-admin }} {#admin}
+#### admin {#admin}
 
 {% include [admin](../_roles/primitive-roles/admin.md) %}
 

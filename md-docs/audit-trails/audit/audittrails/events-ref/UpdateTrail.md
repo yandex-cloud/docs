@@ -89,7 +89,7 @@
     "trailId": "string",
     "trailName": "string",
     "destination": {
-      // Includes only one of the fields `objectStorage`, `cloudLogging`, `dataStream`, `eventrouter`, `monium`
+      // Includes only one of the fields `objectStorage`, `cloudLogging`, `dataStream`, `eventrouter`, `monium`, `serverlessTrigger`
       "objectStorage": {
         "bucketId": "string",
         // Includes only one of the fields `objectPrefix`
@@ -113,7 +113,10 @@
       "eventrouter": {
         "eventrouterConnectorId": "string"
       },
-      "monium": "object"
+      "monium": "object",
+      "serverlessTrigger": {
+        "serverlessTriggerId": "string"
+      }
       // end of the list of possible fields
     },
     // Includes only one of the fields `serviceAccountId`
@@ -446,19 +449,22 @@ No more than 64 per resource. The maximum string length in characters for each v
 ||Field | Description ||
 || objectStorage | **[ObjectStorage](#yandex.cloud.audit.audittrails.ObjectStorage)**
 
-Includes only one of the fields `objectStorage`, `cloudLogging`, `dataStream`, `eventrouter`, `monium`. ||
+Includes only one of the fields `objectStorage`, `cloudLogging`, `dataStream`, `eventrouter`, `monium`, `serverlessTrigger`. ||
 || cloudLogging | **[CloudLogging](#yandex.cloud.audit.audittrails.CloudLogging)**
 
-Includes only one of the fields `objectStorage`, `cloudLogging`, `dataStream`, `eventrouter`, `monium`. ||
+Includes only one of the fields `objectStorage`, `cloudLogging`, `dataStream`, `eventrouter`, `monium`, `serverlessTrigger`. ||
 || dataStream | **[DataStream](#yandex.cloud.audit.audittrails.DataStream)**
 
-Includes only one of the fields `objectStorage`, `cloudLogging`, `dataStream`, `eventrouter`, `monium`. ||
+Includes only one of the fields `objectStorage`, `cloudLogging`, `dataStream`, `eventrouter`, `monium`, `serverlessTrigger`. ||
 || eventrouter | **[EventRouter](#yandex.cloud.audit.audittrails.EventRouter)**
 
-Includes only one of the fields `objectStorage`, `cloudLogging`, `dataStream`, `eventrouter`, `monium`. ||
+Includes only one of the fields `objectStorage`, `cloudLogging`, `dataStream`, `eventrouter`, `monium`, `serverlessTrigger`. ||
 || monium | **object**
 
-Includes only one of the fields `objectStorage`, `cloudLogging`, `dataStream`, `eventrouter`, `monium`. ||
+Includes only one of the fields `objectStorage`, `cloudLogging`, `dataStream`, `eventrouter`, `monium`, `serverlessTrigger`. ||
+|| serverlessTrigger | **[ServerlessTrigger](#yandex.cloud.audit.audittrails.ServerlessTrigger)**
+
+Includes only one of the fields `objectStorage`, `cloudLogging`, `dataStream`, `eventrouter`, `monium`, `serverlessTrigger`. ||
 |#
 
 ## ObjectStorage {#yandex.cloud.audit.audittrails.ObjectStorage}
@@ -504,6 +510,13 @@ Includes only one of the fields `codec`.
 #|
 ||Field | Description ||
 || eventrouterConnectorId | **string** ||
+|#
+
+## ServerlessTrigger {#yandex.cloud.audit.audittrails.ServerlessTrigger}
+
+#|
+||Field | Description ||
+|| serverlessTriggerId | **string** ||
 |#
 
 ## PathFilter {#yandex.cloud.audit.audittrails.PathFilter}

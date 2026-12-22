@@ -16,7 +16,7 @@ In {{ datalens-short-name }}, you can transfer [workbooks](./index.md) between i
 
 * You can only export and import workbooks.
 * Some connection types [are not available](#restrictions) for export and import.
-* Export is available to users with the `{{ roles-datalens-admin }}` role.
+* Export is available to users with the `datalens.admin` role.
 * Import is available to users who have permissions to create a new workbook.
 
 {% endnote %}

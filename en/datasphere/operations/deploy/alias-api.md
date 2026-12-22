@@ -13,8 +13,8 @@ alternate:
 
 All users logged into {{ yandex-cloud }} can send requests to a public alias. To send a request to a private alias, the following roles are required:
 
-* For users, the minimum role in the project is `{{ roles-datasphere-project-developer }}`.
-* Service accounts need the `{{ roles-datasphere-project-developer }}` role in the project; or else the service account must reside in the folder specified when creating the alias.
+* For users, the minimum role in the project is `datasphere.community-projects.developer`.
+* Service accounts need the `datasphere.community-projects.developer` role in the project; or else the service account must reside in the folder specified when creating the alias.
 
 {% list tabs %}
 

@@ -21,7 +21,7 @@ alternate:
 
         1. Измените имя и описание кластера.
         1. Удалите или добавьте новые [метки {{ yandex-cloud }}](../../../resource-manager/concepts/labels.md).
-        1. Выберите другой [сервисный аккаунт](../../../iam/concepts/users/service-accounts.md) или создайте новый с ролью `{{ roles.metastore.integrationProvider }}`.
+        1. Выберите другой [сервисный аккаунт](../../../iam/concepts/users/service-accounts.md) или создайте новый с ролью `managed-metastore.integrationProvider`.
         1. Измените версию {{ metastore-name }}.
 
             {% include [metastore-version](../../../_includes/metadata-hub/metastore-version-cluster-create.md) %}

@@ -33,11 +33,13 @@ yandex.cloud.audit.<имя_сервиса>.<имя_события>
 * [Yandex Cloud CDN](events.md#cdn)
 * [Yandex Cloud DNS](events.md#dns)
 * [Yandex Cloud Functions](events.md#functions)
+* [Yandex Cloud Interconnect](events.md#interconnect)
 * [Yandex Cloud Logging](events.md#cloud-logging)
 * [Yandex Cloud Marketplace](events.md#marketplace)
 * [Yandex Identity Hub](events.md#organization)
 * [Yandex Cloud Postbox](events.md#postbox)
 * [Yandex Cloud Registry](events.md#cloud-registry)
+* [Yandex Cloud Router](events.md#cloud-router)
 * [Yandex Cloud Video](events.md#video)
 * [Yandex Compute Cloud](events.md#compute)
 * [Yandex Container Registry](events.md#container-registry)
@@ -427,6 +429,28 @@ yandex.cloud.audit.<имя_сервиса>.<имя_события>
 `triggers.ResumeTrigger` | Запуск триггера
 `triggers.UpdateTrigger` | Изменение триггера
 
+
+## Yandex Cloud Interconnect {#interconnect}
+
+Имя сервиса — `cic`.
+
+Имя события | Описание
+--- | ---
+`CreatePrivateConnection` | Создание [приватного соединения](../../interconnect/concepts/priv-con.md)
+`CreatePublicConnection` | Создание [публичного соединения](../../interconnect/concepts/pub-con.md)
+`CreateTrunkConnection` | Создание [транкового подключения](../../interconnect/concepts/trunk.md)
+`DeletePrivateConnection` | Удаление приватного соединения
+`DeletePublicConnection` | Удаление публичного соединения
+`DeleteTrunkConnection` | Удаление транкового подключения
+`MovePrivateConnection` | Перемещение приватного соединения в другой каталог
+`MovePublicConnection` | Перемещение публичного соединения в другой каталог
+`MoveTrunkConnection` | Перемещение транкового подключения в другой каталог
+`RemovePrivateConnectionStaticRoute` | Удаление [статических маршрутов](../../interconnect/operations/priv-con-update.md) из приватного соединения
+`UpdatePrivateConnection` | Изменение параметров приватного соединения
+`UpdatePublicConnection` | Изменение параметров публичного соединения
+`UpdateTrunkConnection` | Изменение параметров транкового подключения
+`UpsertPrivateConnectionStaticRoute` | Добавление или изменение статических маршрутов приватного соединения
+
 ## Yandex Cloud Logging {#cloud-logging}
 
 Имя сервиса — `logging`.
@@ -649,6 +673,26 @@ yandex.cloud.audit.<имя_сервиса>.<имя_события>
 `UpdateScanPolicy` | Изменение политики сканирования
 `UpdateRegistryAccessBindings` | Изменение прав доступа на реестр
 `UpdateRegistryFolderAccessBindings` | Изменение прав доступа к каталогу реестра
+
+
+## Yandex Cloud Router {#cloud-router}
+
+Имя сервиса — `cloudrouter`.
+
+Имя события | Описание
+--- | ---
+`AddRoutingInstancePrivateConnection` | Добавление [приватного соединения](../../interconnect/concepts/priv-con.md) в [виртуальный маршрутизатор](../../cloud-router/concepts/routing-instance.md)
+`CreateRoutingInstance` | Создание виртуального маршрутизатора
+`DeleteRoutingInstance` | Удаление виртуального маршрутизатора
+`MoveRoutingInstance` | Перемещение виртуального маршрутизатора в другой каталог
+`MoveRoutingInstancePrefix` | Перемещение [IP-префикса](../../cloud-router/concepts/announces.md) виртуального маршрутизатора в другую [зону доступности](../../overview/concepts/geo-scope.md)
+`RemoveRoutingInstancePrefixes` | Удаление IP-префиксов из виртуального маршрутизатора
+`RemoveRoutingInstancePrivateConnection` | Удаление приватного соединения из виртуального маршрутизатора
+`UpdateRoutingInstance` | Изменение параметров виртуального маршрутизатора
+`UpdateRoutingInstanceNetworks` | Изменение списка [облачных сетей](../../vpc/concepts/network.md#network) и их IP-префиксов в виртуальном маршрутизаторе
+`UpdateRoutingInstancePrefixMask` | Изменение маски IP-префикса в виртуальном маршрутизаторе
+`UpdateRoutingInstancePrivateConnections` | Изменение списка приватных соединений виртуального маршрутизатора
+`UpsertRoutingInstancePrefixes` | Добавление или изменение IP-префиксов в виртуальном маршрутизаторе
 
 ## Sourcecraft {#sourcecraft}
 

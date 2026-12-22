@@ -312,7 +312,7 @@ alternate:
 
          {% endcut %}
 
-     Например, чтобы отозвать роль `{{ roles-viewer }}` у пользователя с идентификатором `ajel6l0jcb9s********` на кластер GPU:
+     Например, чтобы отозвать роль `viewer` у пользователя с идентификатором `ajel6l0jcb9s********` на кластер GPU:
 
      ```bash
      yc compute gpu-cluster remove-access-binding my-gpu-cluster \

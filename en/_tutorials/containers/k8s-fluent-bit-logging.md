@@ -34,7 +34,7 @@ Set up the infrastructure:
   1. If you do not have any [subnets](../../vpc/concepts/network.md#subnet) yet, [create them](../../vpc/operations/subnet-create.md) in the [availability zones](../../overview/concepts/geo-scope.md) the new {{ managed-k8s-name }} cluster and [node group](../../managed-kubernetes/concepts/index.md#node-group) will reside in.
   1. [Create these service accounts](../../iam/operations/sa/create.md#create-sa):
      * [Service account](../../iam/concepts/users/service-accounts.md) for the {{ managed-k8s-name }} resources with the `k8s.clusters.agent` and `vpc.publicAdmin` [roles](../../iam/concepts/access-control/roles.md) for the [folder](../../resource-manager/concepts/resources-hierarchy.md#folder) where the {{ managed-k8s-name }} cluster is being created.
-     * Service account for {{ managed-k8s-name }} nodes with the [{{ roles-cr-puller }}](../../container-registry/security/index.md#container-registry-images-puller) role for the folder containing the [Docker image](../../container-registry/concepts/docker-image.md) [registry](../../container-registry/concepts/registry.md). The {{ managed-k8s-name }} nodes will use this account to pull the required Docker images from the registry.
+     * Service account for {{ managed-k8s-name }} nodes with the [container-registry.images.puller](../../container-registry/security/index.md#container-registry-images-puller) role for the folder containing the [Docker image](../../container-registry/concepts/docker-image.md) [registry](../../container-registry/concepts/registry.md). The {{ managed-k8s-name }} nodes will use this account to pull the required Docker images from the registry.
 
        {% note tip %}
 
@@ -42,7 +42,7 @@ Set up the infrastructure:
 
        {% endnote %}
 
-  1. [Assign](../../iam/operations/sa/assign-role-for-sa.md#binding-role-resource) the [{{ roles-logging-writer }}](../../logging/migration-to-monium.md) role to the service account for resources. This role is required by the {{ managed-k8s-name }} cluster to send logs to {{ cloud-logging-name }}.
+  1. [Assign](../../iam/operations/sa/assign-role-for-sa.md#binding-role-resource) the [logging.writer](../../logging/migration-to-monium.md) role to the service account for resources. This role is required by the {{ managed-k8s-name }} cluster to send logs to {{ cloud-logging-name }}.
   1. [Create a {{ managed-k8s-name }} cluster](../../managed-kubernetes/operations/kubernetes-cluster/kubernetes-cluster-create.md#kubernetes-cluster-create) and [node group](../../managed-kubernetes/operations/node-group/node-group-create.md). When creating your {{ managed-k8s-name }} cluster, specify the previously created service accounts for the resources and nodes.
   1. [Configure security groups](../../managed-kubernetes/operations/connect/security-groups.md) for the {{ managed-k8s-name }} cluster.
   1. [Create a log group](../../logging/migration-to-monium.md).

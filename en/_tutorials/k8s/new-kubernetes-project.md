@@ -80,7 +80,7 @@ If you no longer need the resources you created, [delete them](#clear-out).
 
 For a {{ managed-k8s-name }} cluster and [load balancer](../../application-load-balancer/concepts/application-load-balancer.md), you need the following [service accounts](../../iam/concepts/users/service-accounts.md):
 * Service account with the `k8s.clusters.agent` and `vpc.publicAdmin` [roles](../../managed-kubernetes/security/index.md#yc-api) for the folder where you want to create a {{ managed-k8s-name }} cluster. This service account will be used to create the resources for the {{ managed-k8s-name }} cluster.
-* Service account with the [{{ roles-cr-puller }}](../../container-registry/security/index.md#container-registry-images-puller) role for the folder containing the [Docker image](../../container-registry/concepts/docker-image.md) [registry](../../container-registry/concepts/registry.md). The [nodes](../../managed-kubernetes/concepts/index.md#node-group) will use this service account to pull the required Docker images from the registry.
+* Service account with the [container-registry.images.puller](../../container-registry/security/index.md#container-registry-images-puller) role for the folder containing the [Docker image](../../container-registry/concepts/docker-image.md) [registry](../../container-registry/concepts/registry.md). The [nodes](../../managed-kubernetes/concepts/index.md#node-group) will use this service account to pull the required Docker images from the registry.
 * For the {{ alb-name }} ingress controller, you need service accounts with the following roles:
   * [alb.editor](../../application-load-balancer/security/index.md#alb-editor): To create the required resources.
   * [vpc.publicAdmin](../../vpc/security/index.md#vpc-public-admin): To manage [external connectivity](../../vpc/security/index.md#roles-list).
@@ -144,7 +144,7 @@ To create a service account that will be used to create the resources for the{{ 
 
    {% endlist %}
 
-1. Assign the [{{ roles-editor }}](../../iam/roles-reference.md#editor) role for the folder to the service account:
+1. Assign the [editor](../../iam/roles-reference.md#editor) role for the folder to the service account:
 
    ```bash
    yc resource-manager folder add-access-binding \
@@ -210,7 +210,7 @@ To create a service account the nodes will use to pull the required Docker image
 
    {% endlist %}
 
-1. Assign the [{{ roles-cr-puller }}](../../container-registry/security/index.md#container-registry-images-puller) role for the folder to the service account:
+1. Assign the [container-registry.images.puller](../../container-registry/security/index.md#container-registry-images-puller) role for the folder to the service account:
 
    ```bash
    yc resource-manager folder add-access-binding \
@@ -276,8 +276,8 @@ To create a service account the nodes will use to pull the required Docker image
    {% endlist %}
 
 1. Assign the following roles for the folder to the service account:
-   * [{{ roles-alb-editor }}](../../application-load-balancer/security/index.md#alb-editor).
-   * [{{ roles-vpc-public-admin }}](../../vpc/security/index.md#vpc-public-admin).
+   * [alb.editor](../../application-load-balancer/security/index.md#alb-editor).
+   * [vpc.publicAdmin](../../vpc/security/index.md#vpc-public-admin).
    * [certificate-manager.certificates.downloader](../../certificate-manager/security/index.md#certificate-manager-certificates-downloader).
    * [compute.viewer](../../compute/security/index.md#compute-viewer).
 

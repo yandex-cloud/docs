@@ -69,13 +69,19 @@ _Политики авторизации_ (политики) — это меха
 
 Политика запрещает создавать виртуальные машины Yandex Compute Cloud с несколькими [сетевыми интерфейсами](../../../compute/concepts/network.md), а также добавлять дополнительные сетевые интерфейсы на существующие ВМ.
 
+Политика не применяется, когда [Instance Groups](../../../compute/concepts/instance-groups/index.md) создает ВМ в составе группы.
+
 #### compute.denyPublicIpAssigning {#compute-denyPublicIpAssigning}
 
 Политика запрещает создавать виртуальные машины с [публичными IP-адресами](../../../vpc/concepts/address.md#public-addresses) или привязывать публичные IP-адреса к [сетевым интерфейсам](../../../compute/concepts/network.md) существующих виртуальных машин Yandex Compute Cloud.
 
+Политика не применяется, когда [Instance Groups](../../../compute/concepts/instance-groups/index.md) создает ВМ в составе группы.
+
 #### compute.denySerialPortEnabling {#compute-denySerialPortEnabling}
 
 Политика запрещает включать доступ к [серийной консоли](../../../compute/concepts/serial-console.md) виртуальных машин Yandex Compute Cloud.
+
+Политика не применяется, когда [Instance Groups](../../../compute/concepts/instance-groups/index.md) создает ВМ в составе группы.
 
 #### iam.denyServiceAccountAccessKeysCreation {#iam-denyServiceAccountAccessKeysCreation}
 
@@ -179,6 +185,14 @@ _Политики авторизации_ (политики) — это меха
 Настраиваемый параметр:
 
 * `allowed_image_ids` — список идентификаторов образов, из которых разрешено создавать виртуальные машины.
+
+{% note info %}
+
+Политика не применяется, когда [Instance Groups](../../../compute/concepts/instance-groups/index.md) создает ВМ в составе группы.
+
+Политика также не ограничивает выбор готового загрузочного диска. Вы можете создать загрузочный диск из образа, которого нет в списке разрешенных, и выбрать этот диск при создании ВМ.
+
+{% endnote %}
 
 #### postbox.identities.restrictNetworkAccess {#postbox-identities-restrictNetworkAccess}
 

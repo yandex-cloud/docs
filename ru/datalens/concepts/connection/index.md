@@ -72,4 +72,11 @@ _Подключение_ содержит информацию о парамет
 Вы можете настроить права доступа к подключению. Подробнее в разделе [{#T}](../../security/index.md).
 
 
+
+#### Полезные ссылки {#see-also}
+
+* [{#T}](../caching.md)
+
+
+
 {% include [clickhouse-disclaimer](../../../_includes/clickhouse-disclaimer.md) %}

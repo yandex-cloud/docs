@@ -214,8 +214,8 @@
 
       * `storage.uploader`
       * `storage.viewer`
-      * `{{ roles-lockbox-payloadviewer }}`
-      * `{{ roles-yagpt-user }}`
+      * `lockbox.payloadViewer`
+      * `ai.languageModels.user`
       * `ai.assistants.editor`
 
   1. Нажмите **{{ ui-key.yacloud.iam.folder.service-account.popup-robot_button_add }}**.
@@ -275,12 +275,12 @@
 
       yc resource-manager folder add-access-binding \
         --id $FOLDER_ID \
-        --role {{ roles-lockbox-payloadviewer }} \
+        --role lockbox.payloadViewer \
         --subject serviceAccount:$WF_SA
 
       yc resource-manager folder add-access-binding \
         --id $FOLDER_ID \
-        --role {{ roles-yagpt-user }} \
+        --role ai.languageModels.user \
         --subject serviceAccount:$WF_SA
 
       yc resource-manager folder add-access-binding \
@@ -301,7 +301,7 @@
       effective_deltas:
         - action: ADD
           access_binding:
-            role_id: {{ roles-yagpt-user }}
+            role_id: ai.languageModels.user
             subject:
               id: ajersnus6rb2********
               type: serviceAccount
@@ -313,8 +313,8 @@
 
   * `storage.uploader`
   * `storage.viewer`
-  * `{{ roles-lockbox-payloadviewer }}`
-  * `{{ roles-yagpt-user }}`
+  * `lockbox.payloadViewer`
+  * `ai.languageModels.user`
   * `ai.assistants.editor`
 
   Чтобы создать сервисный аккаунт, воспользуйтесь методом REST API [Create]({{ link-docs }}/iam/api-ref/ServiceAccount/create) для ресурса [ServiceAccount]({{ link-docs }}/iam/api-ref/ServiceAccount/index) или вызовом gRPC API [ServiceAccountService/Create]({{ link-docs }}/iam/api-ref/grpc/ServiceAccount/create).

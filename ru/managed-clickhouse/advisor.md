@@ -11,7 +11,7 @@ alternate:
 
 {% include [advisor-description](../_advisor/concept/advisor-description.md) %}
 
-Для управления рекомендациями в {{ mch-name }} требуется роль [{{ roles.mch.editor }} или выше](../managed-clickhouse/security.md).
+Для управления рекомендациями в {{ mch-name }} требуется роль [managed-clickhouse.editor или выше](../managed-clickhouse/security.md).
 
 ## Доступные инспекции в {{ mch-name }} {#mch-recommendations}
 

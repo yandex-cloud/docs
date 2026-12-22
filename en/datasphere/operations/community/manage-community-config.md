@@ -13,7 +13,7 @@ alternate:
 
 {% note info %}
 
-You can restrict the {{ ml-platform-name }} resources and features available across all your community projects only if you have the `{{ roles-datasphere-communities-admin }}` role in the community.
+You can restrict the {{ ml-platform-name }} resources and features available across all your community projects only if you have the `datasphere.communities.admin` role in the community.
 
 {% endnote %}
 

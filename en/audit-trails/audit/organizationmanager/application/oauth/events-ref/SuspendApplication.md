@@ -111,7 +111,10 @@ alternate:
     "labels": "object",
     "visibleInMyApps": "boolean",
     // Includes only one of the fields `targetLinkUri`
-    "targetLinkUri": "string"
+    "targetLinkUri": "string",
+    // end of the list of possible fields
+    // Includes only one of the fields `displayName`
+    "displayName": "string"
     // end of the list of possible fields
   },
   "requestParameters": "object",
@@ -299,6 +302,9 @@ A list of messages that carry the error details. ||
 || targetLinkUri | **string**
 
 Includes only one of the fields `targetLinkUri`. ||
+|| displayName | **string**
+
+Includes only one of the fields `displayName`. ||
 |#
 
 ## GroupClaimsSettingsDetails {#yandex.cloud.audit.organizationmanager.application.oauth.GroupClaimsSettingsDetails}

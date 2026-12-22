@@ -35,8 +35,8 @@
 
    1. [Создайте сервисные аккаунты](../../iam/operations/sa/create.md):
 
-      * `resource-sa` с [ролями](../../iam/concepts/access-control/roles.md) `{{ roles.k8s.clusters.agent }}`, `{{ roles-logging-writer }}` и `kms.keys.encrypterDecrypter` на каталог, в котором создается кластер {{ k8s }}. От имени этого аккаунта будут создаваться ресурсы, необходимые кластеру {{ k8s }}.
-      * `node-sa` с ролью `{{ roles-cr-puller }}`. От имени этого аккаунта узлы будут скачивать из реестра необходимые Docker-образы.
+      * `resource-sa` с [ролями](../../iam/concepts/access-control/roles.md) `k8s.clusters.agent`, `logging.writer` и `kms.keys.encrypterDecrypter` на каталог, в котором создается кластер {{ k8s }}. От имени этого аккаунта будут создаваться ресурсы, необходимые кластеру {{ k8s }}.
+      * `node-sa` с ролью `container-registry.images.puller`. От имени этого аккаунта узлы будут скачивать из реестра необходимые Docker-образы.
 
       {% note tip %}
 
@@ -128,7 +128,7 @@
 
    - Вручную {#manual}
 
-      1. Создайте сервисный аккаунт `vm-sa` с ролями `{{ roles.k8s.cluster-api.cluster-admin }}` и `{{ roles.k8s.admin }}`. От имени этого аккаунта вы подключитесь к кластеру {{ managed-k8s-name }}.
+      1. Создайте сервисный аккаунт `vm-sa` с ролями `k8s.cluster-api.cluster-admin` и `k8s.admin`. От имени этого аккаунта вы подключитесь к кластеру {{ managed-k8s-name }}.
       1. Создайте группу безопасности `vm-security-group` и укажите в ней правило для входящего трафика:
 
          * **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-port-range }}** — `{{ port-ssh }}`.

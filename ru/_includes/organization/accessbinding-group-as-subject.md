@@ -32,7 +32,7 @@
 
      Где:
 
-     * `--role` — идентификатор роли, например, `{{ roles-cloud-owner }}`.
+     * `--role` — идентификатор роли, например, `resource-manager.clouds.owner`.
      * `--subject` — обозначение [субъекта](../../iam/concepts/access-control/index.md#subject), которому назначается роль.
 
         {% cut "Обозначения субъектов" %}

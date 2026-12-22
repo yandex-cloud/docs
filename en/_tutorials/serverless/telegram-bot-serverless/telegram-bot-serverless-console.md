@@ -23,7 +23,7 @@ If you no longer need the resources you created, [delete them](#clear-out).
 ## Set up resources {#create-resources}
 
 1. [Download](https://sourcecraft.dev/yandex-cloud-examples/yc-telegram-bot-serverless/browse/sayhello.png?rev=main) an image for the bot.
-1. [Create](../../../iam/operations/sa/create.md) a service account and [assign](../../../iam/operations/sa/assign-role-for-sa.md) it the `{{ roles-editor }}` and `{{ roles-functions-invoker }}` roles for your folder.
+1. [Create](../../../iam/operations/sa/create.md) a service account and [assign](../../../iam/operations/sa/assign-role-for-sa.md) it the `editor` and `functions.functionInvoker` roles for your folder.
 
 
 ## Create a Telegram bot {#create-bot}

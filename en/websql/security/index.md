@@ -115,57 +115,57 @@ The table below lists the roles required for specific actions. You can always as
 Action | Required roles
 ----- | -----
 **Viewing queries** |
-Viewing information on connections | `{{ roles-connection-manager-viewer }}` for an organization, cloud, folder, or connection
-Viewing information on {{ PG }} connections | `{{ roles.mpg.viewer }}` for an organization, cloud, or folder
-Viewing information on {{ MY }} connections | `{{ roles.mmy.viewer }}` for an organization, cloud, or folder
-Viewing information on {{ CH }} connections | `{{ roles.mch.viewer }}` for an organization, cloud, or folder
-Viewing information on {{ VLK }} connections | `{{ roles.mrd.viewer }}` for an organization, cloud, or folder
-Viewing information on {{ SD }} connections | `{{ roles.mmg.viewer }}` for an organization, cloud, or folder
-Viewing information on {{ GP }} connections | `{{ roles.mgp.viewer }}` for an organization, cloud, or folder
+Viewing information on connections | `connection-manager.viewer` for an organization, cloud, folder, or connection
+Viewing information on {{ PG }} connections | `managed-postgresql.viewer` for an organization, cloud, or folder
+Viewing information on {{ MY }} connections | `managed-mysql.viewer` for an organization, cloud, or folder
+Viewing information on {{ CH }} connections | `managed-clickhouse.viewer` for an organization, cloud, or folder
+Viewing information on {{ VLK }} connections | `managed-redis.viewer` for an organization, cloud, or folder
+Viewing information on {{ SD }} connections | `managed-mongodb.viewer` for an organization, cloud, or folder
+Viewing information on {{ GP }} connections | `managed-greenplum.viewer` for an organization, cloud, or folder
 Viewing information on [{{ mtr-full-name }}](../../managed-trino/concepts/index.md) connections | `managed-trino.viewer` for an organization, cloud, or folder
 Viewing metadata of published queries | `websql.auditor` for an organization, cloud, or folder
 Viewing published queries | `websql.viewer` for an organization, cloud, or folder
 **Viewing and running queries** |
-Using a database connection | `{{ roles-connection-manager-user }}` for an organization, cloud, folder, or connection
-Viewing information on {{ PG }} connections | `{{ roles.mpg.viewer }}` for an organization, cloud, or folder
-Viewing information on {{ MY }} connections | `{{ roles.mmy.viewer }}` for an organization, cloud, or folder
-Viewing information on {{ CH }} connections | `{{ roles.mch.viewer }}` for an organization, cloud, or folder
-Viewing information on {{ VLK }} connections | `{{ roles.mrd.viewer }}` for an organization, cloud, or folder
-Viewing information on {{ SD }} connections | `{{ roles.mmg.viewer }}` for an organization, cloud, or folder
-Viewing information on {{ GP }} connections | `{{ roles.mgp.viewer }}` for an organization, cloud, or folder
+Using a database connection | `connection-manager.user` for an organization, cloud, folder, or connection
+Viewing information on {{ PG }} connections | `managed-postgresql.viewer` for an organization, cloud, or folder
+Viewing information on {{ MY }} connections | `managed-mysql.viewer` for an organization, cloud, or folder
+Viewing information on {{ CH }} connections | `managed-clickhouse.viewer` for an organization, cloud, or folder
+Viewing information on {{ VLK }} connections | `managed-redis.viewer` for an organization, cloud, or folder
+Viewing information on {{ SD }} connections | `managed-mongodb.viewer` for an organization, cloud, or folder
+Viewing information on {{ GP }} connections | `managed-greenplum.viewer` for an organization, cloud, or folder
 Viewing information on [{{ mtr-full-name }}](../../managed-trino/concepts/index.md) connections | `managed-trino.viewer` for an organization, cloud, or folder
 Running queries | `websql.user` for an organization, cloud, or folder
 Making [{{ mtr-full-name }}](../../managed-trino/concepts/index.md) queries | `managed-trino.user` for an organization, cloud, or folder
 **Viewing, running, and publishing queries** |
-Using a database connection | `{{ roles-connection-manager-user }}` for an organization, cloud, folder, or connection
-Viewing information on {{ PG }} connections | `{{ roles.mpg.viewer }}` for an organization, cloud, or folder
-Viewing information on {{ MY }} connections | `{{ roles.mmy.viewer }}` for an organization, cloud, or folder
-Viewing information on {{ CH }} connections | `{{ roles.mch.viewer }}` for an organization, cloud, or folder
-Viewing information on {{ VLK }} connections | `{{ roles.mrd.viewer }}` for an organization, cloud, or folder
-Viewing information on {{ SD }} connections | `{{ roles.mmg.viewer }}` for an organization, cloud, or folder
-Viewing information on {{ GP }} connections | `{{ roles.mgp.viewer }}` for an organization, cloud, or folder
+Using a database connection | `connection-manager.user` for an organization, cloud, folder, or connection
+Viewing information on {{ PG }} connections | `managed-postgresql.viewer` for an organization, cloud, or folder
+Viewing information on {{ MY }} connections | `managed-mysql.viewer` for an organization, cloud, or folder
+Viewing information on {{ CH }} connections | `managed-clickhouse.viewer` for an organization, cloud, or folder
+Viewing information on {{ VLK }} connections | `managed-redis.viewer` for an organization, cloud, or folder
+Viewing information on {{ SD }} connections | `managed-mongodb.viewer` for an organization, cloud, or folder
+Viewing information on {{ GP }} connections | `managed-greenplum.viewer` for an organization, cloud, or folder
 Viewing information on [{{ mtr-full-name }}](../../managed-trino/concepts/index.md) connections | `managed-trino.viewer` for an organization, cloud, or folder
 Running, publishing, and editing queries | `websql.editor` for an organization, cloud, or folder
 Making [{{ mtr-full-name }}](../../managed-trino/concepts/index.md) queries | `managed-trino.user` for an organization, cloud, or folder
 **Managing queries** |
-Using a database connection | `{{ roles-connection-manager-user }}` for an organization, cloud, folder, or connection
-Viewing information on {{ PG }} connections | `{{ roles.mpg.viewer }}` for an organization, cloud, or folder
-Viewing information on {{ MY }} connections | `{{ roles.mmy.viewer }}` for an organization, cloud, or folder
-Viewing information on {{ CH }} connections | `{{ roles.mch.viewer }}` for an organization, cloud, or folder
-Viewing information on {{ VLK }} connections | `{{ roles.mrd.viewer }}` for an organization, cloud, or folder
-Viewing information on {{ SD }} connections | `{{ roles.mmg.viewer }}` for an organization, cloud, or folder
-Viewing information on {{ GP }} connections | `{{ roles.mgp.viewer }}` for an organization, cloud, or folder
+Using a database connection | `connection-manager.user` for an organization, cloud, folder, or connection
+Viewing information on {{ PG }} connections | `managed-postgresql.viewer` for an organization, cloud, or folder
+Viewing information on {{ MY }} connections | `managed-mysql.viewer` for an organization, cloud, or folder
+Viewing information on {{ CH }} connections | `managed-clickhouse.viewer` for an organization, cloud, or folder
+Viewing information on {{ VLK }} connections | `managed-redis.viewer` for an organization, cloud, or folder
+Viewing information on {{ SD }} connections | `managed-mongodb.viewer` for an organization, cloud, or folder
+Viewing information on {{ GP }} connections | `managed-greenplum.viewer` for an organization, cloud, or folder
 Viewing information on [{{ mtr-full-name }}](../../managed-trino/concepts/index.md) connections | `managed-trino.viewer` for an organization, cloud, or folder
 Running, publishing, and editing queries and managing access permissions to them | `websql.admin` for an organization, cloud, or folder
 Making [{{ mtr-full-name }}](../../managed-trino/concepts/index.md) queries | `managed-trino.user` for an organization, cloud, or folder
 **Creating connections** |
-Creating a database connection | `{{ roles-connection-manager-editor }}` for an organization, cloud, or folder
-Creating a {{ PG }} connection | `{{ roles.mpg.editor }}` for an organization, cloud, or folder
-Creating a {{ MY }} connection | `{{ roles.mmy.editor }}` for an organization, cloud, or folder
-Creating a {{ CH }} connection | `{{ roles.mch.editor }}` for an organization, cloud, or folder
-Creating a {{ VLK }} connection | `{{ roles.mrd.editor }}` for an organization, cloud, or folder
-Creating a {{ SD }} connection | `{{ roles.mmg.editor }}` for an organization, cloud, or folder
-Creating a {{ GP }} connection | `{{ roles.mgp.editor }}` for an organization, cloud, or folder
+Creating a database connection | `connection-manager.editor` for an organization, cloud, or folder
+Creating a {{ PG }} connection | `managed-postgresql.editor` for an organization, cloud, or folder
+Creating a {{ MY }} connection | `managed-mysql.editor` for an organization, cloud, or folder
+Creating a {{ CH }} connection | `managed-clickhouse.editor` for an organization, cloud, or folder
+Creating a {{ VLK }} connection | `managed-redis.editor` for an organization, cloud, or folder
+Creating a {{ SD }} connection | `managed-mongodb.editor` for an organization, cloud, or folder
+Creating a {{ GP }} connection | `managed-greenplum.editor` for an organization, cloud, or folder
 Creating a [{{ mtr-full-name }}](../../managed-trino/concepts/index.md) connection | `managed-trino.editor` for an organization, cloud, or folder
 
 ## What's next {#whats-next}

@@ -230,14 +230,19 @@ alternate:
         }
       ]
     },
+    // Includes only one of the fields `logGroupId`
     "logGroupId": "string",
+    // end of the list of possible fields
     "securityGroupIds": [
       "string"
     ],
+    // Includes only one of the fields `autoScalePolicy`
     "autoScalePolicy": {
       "minZoneSize": "string",
       "maxSize": "string"
     },
+    // end of the list of possible fields
+    // Includes only one of the fields `logOptions`
     "logOptions": {
       "logGroupId": "string",
       "discardRules": [
@@ -256,6 +261,7 @@ alternate:
       ],
       "disable": "boolean"
     }
+    // end of the list of possible fields
   },
   "requestParameters": "object",
   "response": "object"
@@ -440,10 +446,16 @@ A list of messages that carry the error details. ||
 || networkId | **string** ||
 || listeners[] | **[Listener](#yandex.cloud.apploadbalancer.v1.Listener)** ||
 || allocationPolicy | **[AllocationPolicy](#yandex.cloud.apploadbalancer.v1.AllocationPolicy)** ||
-|| logGroupId | **string** ||
+|| logGroupId | **string**
+
+Includes only one of the fields `logGroupId`. ||
 || securityGroupIds[] | **string** ||
-|| autoScalePolicy | **[AutoScalePolicy](#yandex.cloud.apploadbalancer.v1.AutoScalePolicy)** ||
-|| logOptions | **[LogOptions](#yandex.cloud.apploadbalancer.v1.LogOptions)** ||
+|| autoScalePolicy | **[AutoScalePolicy](#yandex.cloud.apploadbalancer.v1.AutoScalePolicy)**
+
+Includes only one of the fields `autoScalePolicy`. ||
+|| logOptions | **[LogOptions](#yandex.cloud.apploadbalancer.v1.LogOptions)**
+
+Includes only one of the fields `logOptions`. ||
 |#
 
 ## Listener {#yandex.cloud.apploadbalancer.v1.Listener}

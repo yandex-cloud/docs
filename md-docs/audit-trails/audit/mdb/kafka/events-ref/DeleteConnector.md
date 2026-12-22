@@ -154,11 +154,15 @@
           "warehouse": "string"
         },
         "s3Connection": {
-          // Includes only one of the fields `externalS3`
+          // Includes only one of the fields `externalS3`, `yandexObjectStorage`
           "externalS3": {
             "accessKeyId": "string",
             "endpoint": "string",
             "region": "string"
+          },
+          "yandexObjectStorage": {
+            "bucket": "string",
+            "serviceAccountId": "string"
           }
           // end of the list of possible fields
         },
@@ -518,7 +522,10 @@ Includes only one of the fields `staticTables`, `dynamicTables`. ||
 ||Field | Description ||
 || externalS3 | **[ExternalIcebergS3Storage](#yandex.cloud.mdb.kafka.v1.ExternalIcebergS3Storage)**
 
-Includes only one of the fields `externalS3`. ||
+Includes only one of the fields `externalS3`, `yandexObjectStorage`. ||
+|| yandexObjectStorage | **[YandexObjectStorageIcebergStorage](#yandex.cloud.mdb.kafka.v1.YandexObjectStorageIcebergStorage)**
+
+Includes only one of the fields `externalS3`, `yandexObjectStorage`. ||
 |#
 
 ## ExternalIcebergS3Storage {#yandex.cloud.mdb.kafka.v1.ExternalIcebergS3Storage}
@@ -528,6 +535,14 @@ Includes only one of the fields `externalS3`. ||
 || accessKeyId | **string** ||
 || endpoint | **string** ||
 || region | **string** ||
+|#
+
+## YandexObjectStorageIcebergStorage {#yandex.cloud.mdb.kafka.v1.YandexObjectStorageIcebergStorage}
+
+#|
+||Field | Description ||
+|| bucket | **string** ||
+|| serviceAccountId | **string** ||
 |#
 
 ## StaticTables {#yandex.cloud.mdb.kafka.v1.StaticTables}

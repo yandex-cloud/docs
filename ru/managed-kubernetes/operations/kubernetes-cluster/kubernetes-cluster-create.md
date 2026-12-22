@@ -29,7 +29,7 @@ alternate:
   1. Если у вас еще нет [подсетей](../../../vpc/concepts/network.md#subnet), [создайте их](../../../vpc/operations/subnet-create.md) в [зонах доступности](../../../overview/concepts/geo-scope.md), где будут созданы кластер {{ managed-k8s-name }} и [группа узлов](../../concepts/index.md#node-group).
   1. Создайте [сервисные аккаунты](../../../iam/operations/sa/create.md):
       * Сервисный аккаунт с [ролями](../../security/index.md#yc-api) `k8s.clusters.agent` и `vpc.publicAdmin` на каталог, в котором создается кластер {{ managed-k8s-name }}. От его имени будут создаваться ресурсы, необходимые кластеру {{ managed-k8s-name }}.
-      * Сервисный аккаунт с ролью [{{ roles-cr-puller }}](../../../container-registry/security/index.md#container-registry-images-puller) на каталог с реестром [Docker-образов](../../../container-registry/concepts/docker-image.md) в [{{ container-registry-full-name }}](../../../container-registry/concepts/index.md). От его имени узлы будут скачивать из реестра необходимые Docker-образы.
+      * Сервисный аккаунт с ролью [container-registry.images.puller](../../../container-registry/security/index.md#container-registry-images-puller) на каталог с реестром [Docker-образов](../../../container-registry/concepts/docker-image.md) в [{{ container-registry-full-name }}](../../../container-registry/concepts/index.md). От его имени узлы будут скачивать из реестра необходимые Docker-образы.
 
         Если вы хотите использовать реестр [Docker-образов](../../../cloud-registry/concepts/artifacts/docker.md) в [{{ cloud-registry-full-name }}](../../../cloud-registry/concepts/index.md), назначьте сервисному аккаунту роль [cloud-registry.artifacts.puller](../../../cloud-registry/security/index.md#cloud-registry-artifacts-puller).
 
@@ -178,7 +178,7 @@ alternate:
 
   1. Чтобы включить отправку логов в [{{ cloud-logging-full-name }}](../../../logging/migration-to-monium.md):
 
-     1. [Назначьте](../../../iam/operations/sa/assign-role-for-sa.md) сервисному аккаунту для ресурсов роль [{{ roles-logging-writer }}](../../../logging/migration-to-monium.md).
+     1. [Назначьте](../../../iam/operations/sa/assign-role-for-sa.md) сервисному аккаунту для ресурсов роль [logging.writer](../../../logging/migration-to-monium.md).
      1. Передайте настройки отправки в команде создания кластера, в параметре `--master-logging`:
 
         ```bash
@@ -329,7 +329,7 @@ alternate:
 
      Чтобы включить отправку логов в [{{ cloud-logging-full-name }}](../../../logging/migration-to-monium.md):
 
-     1. [Назначьте](../../../iam/operations/sa/assign-role-for-sa.md) сервисному аккаунту для ресурсов роль [{{ roles-logging-writer }}](../../../logging/migration-to-monium.md).
+     1. [Назначьте](../../../iam/operations/sa/assign-role-for-sa.md) сервисному аккаунту для ресурсов роль [logging.writer](../../../logging/migration-to-monium.md).
      1. Добавьте к описанию кластера {{ managed-k8s-name }} блок `master_logging`:
 
         {% include [master-logging-tf.md](../../../_includes/managed-kubernetes/master-logging-tf.md) %}
@@ -383,7 +383,7 @@ alternate:
 
   Чтобы использовать для защиты секретов [ключ шифрования {{ kms-full-name }}](../../concepts/encryption.md), передайте его идентификатор в параметре `kmsProvider.keyId`.
 
-  Чтобы включить отправку логов в [{{ cloud-logging-full-name }}](../../../logging/migration-to-monium.md), [назначьте](../../../iam/operations/sa/assign-role-for-sa.md) сервисному аккаунту для ресурсов роль [{{ roles-logging-writer }}](../../../logging/migration-to-monium.md) и передайте настройки отправки в параметре `masterSpec.masterLogging`.
+  Чтобы включить отправку логов в [{{ cloud-logging-full-name }}](../../../logging/migration-to-monium.md), [назначьте](../../../iam/operations/sa/assign-role-for-sa.md) сервисному аккаунту для ресурсов роль [logging.writer](../../../logging/migration-to-monium.md) и передайте настройки отправки в параметре `masterSpec.masterLogging`.
 
   Чтобы добавить [облачную метку](../../concepts/labels.md#cloud-labels-cluster), передайте ее имя и значение в параметре `labels`.
 

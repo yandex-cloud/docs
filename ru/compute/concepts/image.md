@@ -69,7 +69,7 @@ _Образ_ — это полная копия структуры файлов�
 
 Подробнее о том, как [получить список публичных образов](../operations/images-with-pre-installed-software/get-list.md).
 
-Чтобы другие пользователи {{ yandex-cloud }} могли использовать ваш образ, предоставьте к нему публичный доступ. Для этого назначьте [роль](../security/) `{{ roles-image-user }}` [публичной группе](../../iam/concepts/access-control/public-group.md) `All authenticated users`. При этом роль `{{ roles-image-user }}` не дает прав удалить или изменить ваш образ.
+Чтобы другие пользователи {{ yandex-cloud }} могли использовать ваш образ, предоставьте к нему публичный доступ. Для этого назначьте [роль](../security/) `compute.images.user` [публичной группе](../../iam/concepts/access-control/public-group.md) `All authenticated users`. При этом роль `compute.images.user` не дает прав удалить или изменить ваш образ.
 
 ## Образы, оптимизированные для развертывания {#images-optimized-for-deployment}
 

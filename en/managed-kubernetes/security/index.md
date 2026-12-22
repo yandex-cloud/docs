@@ -68,11 +68,11 @@ To manage a {{ managed-k8s-name }} cluster and a node group without public acces
 
 To manage a {{ managed-k8s-name }} cluster and a node group with public access, you need the following roles:
 * `k8s.clusters.agent`
-* `{{ roles-vpc-public-admin }}`
+* `vpc.publicAdmin`
 
 To manage a {{ managed-k8s-name }} cluster with a cloud network from a different folder, you will additionally need the following roles in this folder:
-* [{{ roles-vpc-private-admin }}](../../vpc/security/index.md#vpc-private-admin)
-* [{{ roles-vpc-user }}](../../vpc/security/index.md#vpc-user)
+* [vpc.privateAdmin](../../vpc/security/index.md#vpc-private-admin)
+* [vpc.user](../../vpc/security/index.md#vpc-user)
 * [vpc.bridgeAdmin](../../vpc/security/index.md#vpc-bridge-admin)
 
 To manage a {{ managed-k8s-name }} cluster with [tunnel mode](../concepts/network-policy.md#cilium), you only need the `k8s.tunnelClusters.agent` role.
@@ -99,15 +99,15 @@ To manage a {{ managed-k8s-name }} cluster with [tunnel mode](../concepts/networ
 
 ### Primitive roles {#primitive-roles}
 
-#### {{ roles-viewer }} {#viewer}
+#### viewer {#viewer}
 
 {% include notitle [roles-viewer](../../_roles/primitive-roles/viewer.md) %}
 
-#### {{ roles-editor }} {#editor}
+#### editor {#editor}
 
 {% include notitle [roles-editor](../../_roles/primitive-roles/editor.md) %}
 
-#### {{ roles-admin }} {#admin}
+#### admin {#admin}
 
 {% include notitle [roles-admin](../../_roles/primitive-roles/admin.md) %}
 
@@ -159,10 +159,10 @@ Check if you can create resources in the cluster. In other namespaces, you will 
 ## Roles required for creating a {{ managed-k8s-name }} cluster {#required-roles}
 
 When creating a {{ managed-k8s-name }} cluster and a node group, make sure the [account](../../iam/concepts/users/accounts.md) used for this purpose has these [roles](../../iam/concepts/access-control/roles.md):
-* [{{ roles.k8s.editor }}](#k8s-editor) or higher.
+* [k8s.editor](#k8s-editor) or higher.
 * [iam.serviceAccounts.user](../../iam/security/index.md#iam-serviceAccounts-user).
 
-To create a {{ managed-k8s-name }} cluster and node group with public access, you will also need the [{{ roles-vpc-public-admin }}](../../vpc/security/index.md#vpc-public-admin) role.
+To create a {{ managed-k8s-name }} cluster and node group with public access, you will also need the [vpc.publicAdmin](../../vpc/security/index.md#vpc-public-admin) role.
 
 ## {{ managed-k8s-name }} cluster service accounts {#sa-annotation}
 
@@ -175,11 +175,11 @@ When creating a cluster in {{ managed-k8s-name }}, specify two [service accounts
   * For {{ container-registry-full-name }}, assign the [container-registry.images.puller](../../container-registry/security/index.md#container-registry-images-puller) role to the service account.
   * For {{ cloud-registry-full-name }}, assign the [cloud-registry.artifacts.puller](../../container-registry/security/index.md#container-registry-images-puller) role to the service account.
 
-To manage a {{ managed-k8s-name }} cluster and node groups with public access, you will also need the `{{ roles-vpc-public-admin }}` role.
+To manage a {{ managed-k8s-name }} cluster and node groups with public access, you will also need the `vpc.publicAdmin` role.
 
 If you use a cloud network from a different folder in a {{ managed-k8s-name }} cluster, the cluster service account will additionally need the following roles in this folder:
-* [{{ roles-vpc-private-admin }}](../../vpc/security/index.md#vpc-private-admin)
-* [{{ roles-vpc-user }}](../../vpc/security/index.md#vpc-user)
+* [vpc.privateAdmin](../../vpc/security/index.md#vpc-private-admin)
+* [vpc.user](../../vpc/security/index.md#vpc-user)
 * [vpc.bridgeAdmin](../../vpc/security/index.md#vpc-bridge-admin)
 
 ## Accessing the {{ managed-k8s-name }} management console {#ui-annotation}

@@ -11,7 +11,7 @@ alternate:
 
 {% include [advisor-description](../_advisor/concept/advisor-description.md) %}
 
-Managing recommendations in {{ mrd-name }} requires the [{{ roles.mrd.editor }} role or higher](../managed-valkey/security/index.md).
+Managing recommendations in {{ mrd-name }} requires the [managed-redis.editor role or higher](../managed-valkey/security/index.md).
 
 ## Available inspections in {{ mrd-name }} {#mrd-recommendations}
 

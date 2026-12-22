@@ -26,7 +26,7 @@ If you no longer need the resources you created, [delete them](#clear-out).
 1. [Create and activate](../../managed-gitlab/operations/instance/instance-create.md) a {{ mgl-name }} instance.
 1. [Create a {{ GL }} project]({{ gl.docs }}/ee/user/project/).
 1. [Create](../../lockbox/operations/secret-create.md) a {{ lockbox-name }} secret named `MY_SECRET`.
-1. [Create a service account](../../iam/operations/sa/create.md) with the `{{ roles-lockbox-payloadviewer }}` role.
+1. [Create a service account](../../iam/operations/sa/create.md) with the `lockbox.payloadViewer` role.
 
    This role has no permissions to get the list of secrets; therefore, without the secret ID, an attacker cannot retrieve the password from the secret.
 

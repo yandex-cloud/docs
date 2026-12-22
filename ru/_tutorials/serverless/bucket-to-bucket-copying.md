@@ -35,7 +35,7 @@
 
 ## Создайте сервисные аккаунты {#create-sa}
 
-Создайте [сервисный аккаунт](../../iam/concepts/users/service-accounts.md) `s3-copy-fn` с ролями `storage.uploader`, `storage.viewer` и `{{ roles-lockbox-payloadviewer }}`, от имени которого будет работать функция, и `s3-copy-trigger` с ролью `{{ roles-functions-invoker }}` для вызова функции.
+Создайте [сервисный аккаунт](../../iam/concepts/users/service-accounts.md) `s3-copy-fn` с ролями `storage.uploader`, `storage.viewer` и `lockbox.payloadViewer`, от имени которого будет работать функция, и `s3-copy-trigger` с ролью `functions.functionInvoker` для вызова функции.
 
 {% list tabs group=instructions %}
 
@@ -45,9 +45,9 @@
   1. [Перейдите]({{ link-console-main }}/link/iam) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_iam }}**.
   1. Нажмите кнопку **{{ ui-key.yacloud.iam.folder.service-accounts.button_add }}**.
   1. Укажите имя сервисного аккаунта: `s3-copy-fn`.
-  1. Нажмите **{{ ui-key.yacloud.iam.folder.service-account.label_add-role }}** и выберите роли `storage.uploader`, `storage.viewer` и `{{ roles-lockbox-payloadviewer }}`.
+  1. Нажмите **{{ ui-key.yacloud.iam.folder.service-account.label_add-role }}** и выберите роли `storage.uploader`, `storage.viewer` и `lockbox.payloadViewer`.
   1. Нажмите кнопку **{{ ui-key.yacloud.iam.folder.service-account.popup-robot_button_add }}**.
-  1. Повторите предыдущие шаги и создайте сервисный аккаунт `s3-copy-trigger` с ролью `{{ roles-functions-invoker }}`, от имени которого будет вызываться функция.
+  1. Повторите предыдущие шаги и создайте сервисный аккаунт `s3-copy-trigger` с ролью `functions.functionInvoker`, от имени которого будет вызываться функция.
 
 - {{ yandex-cloud }} CLI {#cli}
 
@@ -72,7 +72,7 @@
 
       Сохраните идентификатор сервисного аккаунта `s3-copy-fn` (`id`) и каталога, в котором его создали (`folder_id`).
 
-  1. Назначьте сервисному аккаунту роли `storage.uploader`, `storage.viewer` и `{{ roles-lockbox-payloadviewer }}` на каталог:
+  1. Назначьте сервисному аккаунту роли `storage.uploader`, `storage.viewer` и `lockbox.payloadViewer` на каталог:
 
       ```bash
       yc resource-manager folder add-access-binding <идентификатор_каталога> \
@@ -84,7 +84,7 @@
         --subject serviceAccount:<идентификатор_сервисного_аккаунта>
 
       yc resource-manager folder add-access-binding <идентификатор_каталога> \
-        --role {{ roles-lockbox-payloadviewer }} \
+        --role lockbox.payloadViewer \
         --subject serviceAccount:<идентификатор_сервисного_аккаунта>
       ```
 
@@ -102,7 +102,7 @@
 
       Сохраните идентификаторы сервисного аккаунта `s3-copy-trigger` (`id`) и каталога, в котором он был создан (`folder_id`).
 
-  1. Назначьте сервисному аккаунту роль `{{ roles-functions-invoker }}` на каталог:
+  1. Назначьте сервисному аккаунту роль `functions.functionInvoker` на каталог:
 
       ```bash
       yc resource-manager folder add-access-binding <идентификатор_каталога> \
@@ -139,7 +139,7 @@
 
       resource "yandex_resourcemanager_folder_iam_member" "payloadViewer" {
         folder_id = "<идентификатор_каталога>"
-        role      = "{{ roles-lockbox-payloadviewer }}"
+        role      = "lockbox.payloadViewer"
         member    = "serviceAccount:${yandex_iam_service_account.s3-copy-fn.id}"
       }
 
@@ -151,7 +151,7 @@
 
       resource "yandex_resourcemanager_folder_iam_member" "functionInvoker" {
         folder_id = "<идентификатор_каталога>"
-        role      = "{{ roles-functions-invoker }}"
+        role      = "functions.functionInvoker"
         member    = "serviceAccount:${yandex_iam_service_account.s3-copy-trigger.id}"
       }
       ```

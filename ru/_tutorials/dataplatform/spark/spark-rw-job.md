@@ -33,7 +33,7 @@
 
 1. [Создайте сервисный аккаунт](../../../iam/operations/sa/create.md) `spark-agent` и выдайте ему роль [managed-spark.integrationProvider](../../../iam/roles-reference.md#managed-spark-integrationProvider).
 
-1. [Создайте сервисный аккаунт](../../../iam/operations/sa/create.md) `metastore-agent` и выдайте ему роль [{{ roles.metastore.integrationProvider }}](../../../iam/roles-reference.md#managed-metastore-integrationProvider), чтобы кластер {{ metastore-name }} мог [взаимодействовать с другими ресурсами](../../../metadata-hub/concepts/metastore-impersonation.md).
+1. [Создайте сервисный аккаунт](../../../iam/operations/sa/create.md) `metastore-agent` и выдайте ему роль [managed-metastore.integrationProvider](../../../iam/roles-reference.md#managed-metastore-integrationProvider), чтобы кластер {{ metastore-name }} мог [взаимодействовать с другими ресурсами](../../../metadata-hub/concepts/metastore-impersonation.md).
 
 1. [Создайте бакеты](../../../storage/operations/buckets/create.md):
 

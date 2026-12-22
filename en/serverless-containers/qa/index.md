@@ -97,7 +97,7 @@ Request ID: ********-****-****-****-************; Trace ID: ****************;
 
 {% endcut %}
 
-1. Check user roles. Make sure the service account has a role for the folder or cloud that allows creating resources, such as `{{ roles-editor }}` or higher.
+1. Check user roles. Make sure the service account has a role for the folder or cloud that allows creating resources, such as `editor` or higher.
 1. Check the cloud status. The cloud status must be `ACTIVE`.
     * If the cloud is `PENDING_DELETION`, you cannot modify its resources. Try to [cancel the pending cloud deletion](../../resource-manager/operations/cloud/delete-cancel.md).
     * If the cloud is suspended, e.g., due to arrears, you resolve the issue causing the suspension.
@@ -108,11 +108,11 @@ If the error occurs when working with a mounted bucket, make sure the service ac
 
 If you get this error when working with triggers, make sure the service account associated with the function, container, or trigger has the required roles:
 
-* `{{ roles-functions-invoker }}` to invoke the function, or `{{ roles-serverless-containers-invoker }}` to invoke the container.
+* `functions.functionInvoker` to invoke the function, or `serverless-containers.containerInvoker` to invoke the container.
 * Additional roles for triggers:
     * Trigger for {{ message-queue-short-name }}: `ymq.reader` for the folder hosting the message queue.
-    * Trigger for {{ container-registry-short-name }}: `{{ roles-cr-puller }}` to pull Docker images.
-    * Trigger for {{ cloud-logging-name }}: `{{ roles-logging-reader }}` for the log group.
+    * Trigger for {{ container-registry-short-name }}: `container-registry.images.puller` to pull Docker images.
+    * Trigger for {{ cloud-logging-name }}: `logging.reader` for the log group.
     * Trigger for {{ yds-name }}: `yds.editor` for the data stream.
     * Email trigger: `storage.uploader` for the bucket storing email attachments.
     * Dead-letter queue: `ymq.writer` role for the DLQ to write unprocessed messages. This is optional.

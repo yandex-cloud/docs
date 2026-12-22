@@ -1,6 +1,6 @@
 For a [function](../../functions/concepts/function.md) to get access to a [secret](../../lockbox/concepts/secret.md), edit its parameters to specify a [service account](../../iam/concepts/users/service-accounts.md) with the following [roles](../../iam/concepts/access-control/roles.md) assigned:
 
-* `{{ roles-lockbox-payloadviewer }}` for the secret ([how to assign access permissions for a secret](../../lockbox/operations/secret-access.md)).
+* `lockbox.payloadViewer` for the secret ([how to assign access permissions for a secret](../../lockbox/operations/secret-access.md)).
 * `kms.keys.encrypterDecrypter` for the encryption [key](../../kms/concepts/key.md) if the secret was created using a [{{ kms-full-name }}](../../kms/) key ([how to assign access permissions for an encryption key](../../kms/operations/key-access.md)).
 
 A [{{ lockbox-full-name }}](../../lockbox/) secret provided to a function is cached in [{{ sf-full-name }}](../../functions/). After the service account loses access to the secret, the function may retain it for up to five minutes.
@@ -17,7 +17,7 @@ Providing secrets creates a new function version. You cannot provide secrets to 
   1. Navigate to the **{{ ui-key.yacloud.serverless-functions.item.switch_editor }}** tab.
   1. Under **{{ ui-key.yacloud.serverless-functions.item.editor.label_title-params }}**, specify:
      
-     * In the **{{ ui-key.yacloud.forms.label_service-account-select }}** field, the service account with the `{{ roles-lockbox-payloadviewer }}` role.
+     * In the **{{ ui-key.yacloud.forms.label_service-account-select }}** field, the service account with the `lockbox.payloadViewer` role.
      * In the **{{ ui-key.yacloud.serverless-functions.item.editor.label_lockbox-secret }}** field:
        
        * Name of the environment variable that will store the secret.
@@ -65,7 +65,7 @@ Providing secrets creates a new function version. You cannot provide secrets to 
   * `--memory`: Amount of RAM.
   * `--execution-timeout`: Maximum function execution time before timeout.
   * `--source-version-id`: ID of the function version from which you want to copy the code.
-  * `--service-account-id`: ID of the service account with the `{{ roles-lockbox-payloadviewer }}` role.
+  * `--service-account-id`: ID of the service account with the `lockbox.payloadViewer` role.
   * `--secret`:
     
     * `environment-variable`: Name of the environment variable that will store the secret.

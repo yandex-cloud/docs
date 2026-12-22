@@ -12,7 +12,7 @@
 ## Перед началом работы {#before-you-begin}
 
 1. [Создайте](../../iam/operations/sa/create.md) сервисный аккаунт с именем `asr-batch-sa`.
-1. [Назначьте](../../iam/operations/sa/assign-role-for-sa.md) сервисному аккаунту роли `storage.editor`, `{{ roles-functions-invoker }}` и `{{ roles-speechkit-stt }}` на каталог, в котором аккаунт был создан.
+1. [Назначьте](../../iam/operations/sa/assign-role-for-sa.md) сервисному аккаунту роли `storage.editor`, `functions.functionInvoker` и `ai.speechkit-stt.user` на каталог, в котором аккаунт был создан.
 1. [Создайте](../../iam/operations/authentication/manage-access-keys.md#create-access-key) статический ключ доступа для сервисного аккаунта.
 
 

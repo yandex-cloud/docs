@@ -33,7 +33,7 @@ If you no longer need the resources you created, [delete them](#clear-out).
 ## Set up your infrastructure {#create-infrastructure}
 
 1. [Create a service account](../../iam/operations/sa/create.md#create-sa) named `airflow-sa` with the following roles:
-   * `{{ roles.maf.integrationProvider }}`
+   * `managed-airflow.integrationProvider`
    * `lockbox.payloadViewer`
 
    {% note info %}

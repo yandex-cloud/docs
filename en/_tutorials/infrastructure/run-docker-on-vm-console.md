@@ -52,7 +52,7 @@ If you no longer need the resources you created, [delete them](#clear-out).
 
 ## Create a service account {#create-sa}
 
-Create a [service account](../../iam/concepts/users/service-accounts.md) and assign to it the `{{ roles-cr-puller }}` [role](../../iam/concepts/access-control/roles.md) for the registry you created earlier:
+Create a [service account](../../iam/concepts/users/service-accounts.md) and assign to it the `container-registry.images.puller` [role](../../iam/concepts/access-control/roles.md) for the registry you created earlier:
 
 {% list tabs group=instructions %}
 
@@ -69,7 +69,7 @@ Create a [service account](../../iam/concepts/users/service-accounts.md) and ass
   1. Navigate to the **{{ ui-key.yacloud.common.resource-acl.label_access-bindings }}** tab.
   1. In the top-right corner, click **{{ ui-key.yacloud_components.acl.action.assign-roles }}**.
   1. Click ![image](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.component.acl.update-dialog.button_select-subject }}** and add the service account by providing its ID.
-  1. Click **{{ ui-key.yacloud.component.acl.update-dialog.button_add-role }}** and select `{{ roles-cr-puller }}`.
+  1. Click **{{ ui-key.yacloud.component.acl.update-dialog.button_add-role }}** and select `container-registry.images.puller`.
   1. Click **{{ ui-key.yacloud.common.save }}**.
 
 - CLI {#cli}
@@ -99,11 +99,11 @@ Create a [service account](../../iam/concepts/users/service-accounts.md) and ass
       name: images-puller
       ```
 
-  1. Assign the `{{ roles-cr-puller }}` role to the service account:
+  1. Assign the `container-registry.images.puller` role to the service account:
 
       ```bash
       yc container registry add-access-binding <registry_name_or_ID> \
-        --role {{ roles-cr-puller }} \
+        --role container-registry.images.puller \
         --subject serviceAccount:<service_account_ID>
       ```
 

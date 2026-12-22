@@ -13,7 +13,7 @@
 
 ## Подготовьте облако к работе {#before-you-begin}
 
-Если нужный [Docker-образ](../../container-registry/concepts/docker-image.md) загружен в [{{ container-registry-name }}](../../container-registry/), создайте [сервисный аккаунт](../../iam/operations/sa/create.md) с ролью [{{ roles-cr-puller }}](../../container-registry/security/index.md#choosing-roles) на используемый [реестр](../../container-registry/concepts/registry.md). От его имени ВМ на базе {{ coi }} будет скачивать из реестра Docker-образ.
+Если нужный [Docker-образ](../../container-registry/concepts/docker-image.md) загружен в [{{ container-registry-name }}](../../container-registry/), создайте [сервисный аккаунт](../../iam/operations/sa/create.md) с ролью [container-registry.images.puller](../../container-registry/security/index.md#choosing-roles) на используемый [реестр](../../container-registry/concepts/registry.md). От его имени ВМ на базе {{ coi }} будет скачивать из реестра Docker-образ.
 
 {% include [cli-install](../../_includes/cli-install.md) %}
 

@@ -11,7 +11,7 @@ alternate:
 
 {% note info %}
 
-* An administrator (user with the `{{ roles-datalens-admin }}` role) can view the list of deleted objects (connections, datasets, charts, dashboards, reports, and HTML pages) and workbooks and restore them.
+* An administrator (user with the `datalens.admin` role) can view the list of deleted objects (connections, datasets, charts, dashboards, reports, and HTML pages) and workbooks and restore them.
 * Objects deleted from folders are not displayed in the list. They cannot be restored.
 
 {% endnote %}

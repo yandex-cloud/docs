@@ -29,7 +29,7 @@
   1. [Перейдите]({{ link-console-main }}/link/iam) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_iam }}**.
   1. Нажмите **{{ ui-key.yacloud.iam.folder.service-accounts.button_add }}**.
   1. Введите имя сервисного аккаунта: `functions-cicd-sa`.
-  1. Нажмите ![image](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.iam.folder.service-account.label_add-role }}** и выберите [роль](../../functions/security/index.md#functions-admin) `{{ roles-functions-admin }}`.
+  1. Нажмите ![image](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.iam.folder.service-account.label_add-role }}** и выберите [роль](../../functions/security/index.md#functions-admin) `functions.admin`.
   1. Нажмите **{{ ui-key.yacloud.iam.folder.service-account.popup-robot_button_add }}**.
 
 - CLI {#cli}
@@ -49,11 +49,11 @@
       name: functions-cicd-sa
       ```
 
-  1. Назначьте сервисному аккаунту [роль](../../functions/security/index.md#functions-admin) `{{ roles-functions-admin }}` на каталог:
+  1. Назначьте сервисному аккаунту [роль](../../functions/security/index.md#functions-admin) `functions.admin` на каталог:
 
       ```bash
       yc resource-manager folder add-access-binding <идентификатор_каталога> \
-        --role {{ roles-functions-admin }} \
+        --role functions.admin \
         --subject serviceAccount:<идентификатор_сервисного_аккаунта>
       ```
 
@@ -64,7 +64,7 @@
       effective_deltas:
         - action: ADD
           access_binding:
-            role_id: {{ roles-functions-admin }}
+            role_id: functions.admin
             subject:
               id: ajehb3tcdfa1********
               type: serviceAccount
@@ -74,7 +74,7 @@
 
   Чтобы создать сервисный аккаунт, воспользуйтесь методом REST API [create](../../iam/api-ref/ServiceAccount/create.md) для ресурса [ServiceAccount](../../iam/api-ref/ServiceAccount/index.md) или вызовом gRPC API [ServiceAccountService/Create](../../iam/api-ref/grpc/ServiceAccount/create.md).
 
-  Чтобы назначить сервисному аккаунту [роль](../../functions/security/index.md#functions-admin) `{{ roles-functions-admin }}` на каталог, воспользуйтесь методом [setAccessBindings](../../iam/api-ref/ServiceAccount/setAccessBindings.md) для ресурса [ServiceAccount](../../iam/api-ref/ServiceAccount/index.md) или вызовом gRPC API [ServiceAccountService/SetAccessBindings](../../iam/api-ref/grpc/ServiceAccount/setAccessBindings.md).
+  Чтобы назначить сервисному аккаунту [роль](../../functions/security/index.md#functions-admin) `functions.admin` на каталог, воспользуйтесь методом [setAccessBindings](../../iam/api-ref/ServiceAccount/setAccessBindings.md) для ресурса [ServiceAccount](../../iam/api-ref/ServiceAccount/index.md) или вызовом gRPC API [ServiceAccountService/SetAccessBindings](../../iam/api-ref/grpc/ServiceAccount/setAccessBindings.md).
 
 {% endlist %}
 

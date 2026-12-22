@@ -21,7 +21,6 @@
 * [Yandex Data Processing](data-processing-ref.md)
 * [Yandex Data Transfer](data-transfer-ref.md)
 * [Yandex Cloud DNS](dns-ref.md)
-* [Yandex Identity and Access Management](iam-ref.md)
 * [Yandex Key Management Service](kms-ref.md)
 * [Yandex Lockbox](lockbox-ref.md)
 * [Yandex Managed Service for Apache Airflow™](managed-airflow-ref.md)

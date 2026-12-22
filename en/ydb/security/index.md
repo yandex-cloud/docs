@@ -91,18 +91,18 @@ The list below shows all the roles used for access control in {{ ydb-name }}.
 
 ### Primitive roles {#primitive-roles}
 
-#### {{ roles-auditor }} {#auditor}
+#### auditor {#auditor}
 
 {% include [roles-auditor](../../_roles/primitive-roles/auditor.md) %}
 
-#### {{ roles-viewer }} {#viewer}
+#### viewer {#viewer}
 
 {% include [roles-viewer](../../_roles/primitive-roles/viewer.md) %}
 
-#### {{ roles-editor }} {#editor}
+#### editor {#editor}
 
 {% include [roles-editor](../../_roles/primitive-roles/editor.md) %}
 
-#### {{ roles-admin }} {#admin}
+#### admin {#admin}
 
 {% include [roles-admin](../../_roles/primitive-roles/admin.md) %}

@@ -24,8 +24,8 @@ Automatic migration of nodes is not supported. If the projects you want to migra
 
 {% endnote %}
 
-1. Select the cloud and projects you want to migrate. You can only select clouds which contain {{ ml-platform-name }} projects and where you have the `{{ roles-datasphere-admin }}` or `{{ roles-editor }}` [role](../security/index.md) for the project folder.
-1. Select the [community](../concepts/community.md) to transfer your projects to. Make sure this community has an active billing account. To migrate your projects to the selected community, you need the `{{ roles-datasphere-communities-admin }}` role in this community or the `{{ roles-editor }}` role in the organization.
+1. Select the cloud and projects you want to migrate. You can only select clouds which contain {{ ml-platform-name }} projects and where you have the `datasphere.admin` or `editor` [role](../security/index.md) for the project folder.
+1. Select the [community](../concepts/community.md) to transfer your projects to. Make sure this community has an active billing account. To migrate your projects to the selected community, you need the `datasphere.communities.admin` role in this community or the `editor` role in the organization.
 1. Click **{{ ui-key.yc-ui-datasphere.transferring.transfer-selected-projects }}**.
 
 Once transferred, the projects will be available in the community you selected.

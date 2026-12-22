@@ -96,7 +96,7 @@ alternate:
     "triggerId": "string",
     // Includes only one of the fields `triggerRule`
     "triggerRule": {
-      // Includes only one of the fields `timer`, `messageQueue`, `iotMessage`, `iotBrokerMessage`, `objectStorage`, `containerRegistry`, `cloudLogs`, `logging`, `billingBudget`, `dataStream`, `mail`
+      // Includes only one of the fields `timer`, `messageQueue`, `objectStorage`, `containerRegistry`, `cloudLogs`, `logging`, `billingBudget`, `dataStream`, `mail`
       "timer": {
         "cronExpression": "string",
         "payload": "string",
@@ -177,89 +177,6 @@ alternate:
         },
         "startWorkflow": {
           "workflowId": "string",
-          "serviceAccountId": "string"
-        }
-        // end of the list of possible fields
-      },
-      "iotMessage": {
-        "registryId": "string",
-        "deviceId": "string",
-        "mqttTopic": "string",
-        "batchSettings": {
-          "size": "string",
-          "cutoff": "string"
-        },
-        // Includes only one of the fields `invokeFunction`, `invokeContainer`, `gatewayWebsocketBroadcast`
-        "invokeFunction": {
-          "functionId": "string",
-          "functionTag": "string",
-          "serviceAccountId": "string",
-          "retrySettings": {
-            "retryAttempts": "string",
-            "interval": "string"
-          },
-          "deadLetterQueue": {
-            "queueId": "string",
-            "serviceAccountId": "string"
-          }
-        },
-        "invokeContainer": {
-          "containerId": "string",
-          "path": "string",
-          "serviceAccountId": "string",
-          "retrySettings": {
-            "retryAttempts": "string",
-            "interval": "string"
-          },
-          "deadLetterQueue": {
-            "queueId": "string",
-            "serviceAccountId": "string"
-          }
-        },
-        "gatewayWebsocketBroadcast": {
-          "gatewayId": "string",
-          "path": "string",
-          "serviceAccountId": "string"
-        }
-        // end of the list of possible fields
-      },
-      "iotBrokerMessage": {
-        "brokerId": "string",
-        "mqttTopic": "string",
-        "batchSettings": {
-          "size": "string",
-          "cutoff": "string"
-        },
-        // Includes only one of the fields `invokeFunction`, `invokeContainer`, `gatewayWebsocketBroadcast`
-        "invokeFunction": {
-          "functionId": "string",
-          "functionTag": "string",
-          "serviceAccountId": "string",
-          "retrySettings": {
-            "retryAttempts": "string",
-            "interval": "string"
-          },
-          "deadLetterQueue": {
-            "queueId": "string",
-            "serviceAccountId": "string"
-          }
-        },
-        "invokeContainer": {
-          "containerId": "string",
-          "path": "string",
-          "serviceAccountId": "string",
-          "retrySettings": {
-            "retryAttempts": "string",
-            "interval": "string"
-          },
-          "deadLetterQueue": {
-            "queueId": "string",
-            "serviceAccountId": "string"
-          }
-        },
-        "gatewayWebsocketBroadcast": {
-          "gatewayId": "string",
-          "path": "string",
           "serviceAccountId": "string"
         }
         // end of the list of possible fields
@@ -646,7 +563,7 @@ alternate:
     "description": "string",
     // Includes only one of the fields `triggerSource`
     "triggerSource": {
-      // Includes only one of the fields `timer`, `ymq`, `yds`, `mail`, `billingBudget`, `logging`, `objectStorage`, `containerRegistry`, `iotMessage`, `iotBrokerMessage`, `telegramMessage`, `yandexMessenger`, `maxMessage`, `yandexForms`, `vkMessenger`
+      // Includes only one of the fields `timer`, `ymq`, `yds`, `mail`, `billingBudget`, `logging`, `objectStorage`, `containerRegistry`, `telegramMessage`, `yandexMessenger`, `maxMessage`, `yandexForms`, `vkMessenger`
       "timer": {
         "cronExpression": "string",
         "payload": "string"
@@ -728,25 +645,6 @@ alternate:
         "registryId": "string",
         "imageName": "string",
         "tag": "string",
-        "batchSettings": {
-          "maxCount": "string",
-          "maxBytes": "string",
-          "cutoff": "string"
-        }
-      },
-      "iotMessage": {
-        "registryId": "string",
-        "deviceId": "string",
-        "mqttTopic": "string",
-        "batchSettings": {
-          "maxCount": "string",
-          "maxBytes": "string",
-          "cutoff": "string"
-        }
-      },
-      "iotBrokerMessage": {
-        "brokerId": "string",
-        "mqttTopic": "string",
         "batchSettings": {
           "maxCount": "string",
           "maxBytes": "string",
@@ -1031,37 +929,31 @@ Includes only one of the fields `triggerSource`. ||
 ||Field | Description ||
 || timer | **[Timer](#yandex.cloud.serverless.triggers.v1.Trigger.Timer)**
 
-Includes only one of the fields `timer`, `messageQueue`, `iotMessage`, `iotBrokerMessage`, `objectStorage`, `containerRegistry`, `cloudLogs`, `logging`, `billingBudget`, `dataStream`, `mail`. ||
+Includes only one of the fields `timer`, `messageQueue`, `objectStorage`, `containerRegistry`, `cloudLogs`, `logging`, `billingBudget`, `dataStream`, `mail`. ||
 || messageQueue | **[MessageQueue](#yandex.cloud.serverless.triggers.v1.Trigger.MessageQueue)**
 
-Includes only one of the fields `timer`, `messageQueue`, `iotMessage`, `iotBrokerMessage`, `objectStorage`, `containerRegistry`, `cloudLogs`, `logging`, `billingBudget`, `dataStream`, `mail`. ||
-|| iotMessage | **[IoTMessage](#yandex.cloud.serverless.triggers.v1.Trigger.IoTMessage)**
-
-Includes only one of the fields `timer`, `messageQueue`, `iotMessage`, `iotBrokerMessage`, `objectStorage`, `containerRegistry`, `cloudLogs`, `logging`, `billingBudget`, `dataStream`, `mail`. ||
-|| iotBrokerMessage | **[IoTBrokerMessage](#yandex.cloud.serverless.triggers.v1.Trigger.IoTBrokerMessage)**
-
-Includes only one of the fields `timer`, `messageQueue`, `iotMessage`, `iotBrokerMessage`, `objectStorage`, `containerRegistry`, `cloudLogs`, `logging`, `billingBudget`, `dataStream`, `mail`. ||
+Includes only one of the fields `timer`, `messageQueue`, `objectStorage`, `containerRegistry`, `cloudLogs`, `logging`, `billingBudget`, `dataStream`, `mail`. ||
 || objectStorage | **[ObjectStorage](#yandex.cloud.serverless.triggers.v1.Trigger.ObjectStorage)**
 
-Includes only one of the fields `timer`, `messageQueue`, `iotMessage`, `iotBrokerMessage`, `objectStorage`, `containerRegistry`, `cloudLogs`, `logging`, `billingBudget`, `dataStream`, `mail`. ||
+Includes only one of the fields `timer`, `messageQueue`, `objectStorage`, `containerRegistry`, `cloudLogs`, `logging`, `billingBudget`, `dataStream`, `mail`. ||
 || containerRegistry | **[ContainerRegistry](#yandex.cloud.serverless.triggers.v1.Trigger.ContainerRegistry)**
 
-Includes only one of the fields `timer`, `messageQueue`, `iotMessage`, `iotBrokerMessage`, `objectStorage`, `containerRegistry`, `cloudLogs`, `logging`, `billingBudget`, `dataStream`, `mail`. ||
+Includes only one of the fields `timer`, `messageQueue`, `objectStorage`, `containerRegistry`, `cloudLogs`, `logging`, `billingBudget`, `dataStream`, `mail`. ||
 || cloudLogs | **[CloudLogs](#yandex.cloud.serverless.triggers.v1.Trigger.CloudLogs)**
 
-Includes only one of the fields `timer`, `messageQueue`, `iotMessage`, `iotBrokerMessage`, `objectStorage`, `containerRegistry`, `cloudLogs`, `logging`, `billingBudget`, `dataStream`, `mail`. ||
+Includes only one of the fields `timer`, `messageQueue`, `objectStorage`, `containerRegistry`, `cloudLogs`, `logging`, `billingBudget`, `dataStream`, `mail`. ||
 || logging | **[Logging](#yandex.cloud.serverless.triggers.v1.Trigger.Logging)**
 
-Includes only one of the fields `timer`, `messageQueue`, `iotMessage`, `iotBrokerMessage`, `objectStorage`, `containerRegistry`, `cloudLogs`, `logging`, `billingBudget`, `dataStream`, `mail`. ||
+Includes only one of the fields `timer`, `messageQueue`, `objectStorage`, `containerRegistry`, `cloudLogs`, `logging`, `billingBudget`, `dataStream`, `mail`. ||
 || billingBudget | **[BillingBudget](#yandex.cloud.serverless.triggers.v1.BillingBudget)**
 
-Includes only one of the fields `timer`, `messageQueue`, `iotMessage`, `iotBrokerMessage`, `objectStorage`, `containerRegistry`, `cloudLogs`, `logging`, `billingBudget`, `dataStream`, `mail`. ||
+Includes only one of the fields `timer`, `messageQueue`, `objectStorage`, `containerRegistry`, `cloudLogs`, `logging`, `billingBudget`, `dataStream`, `mail`. ||
 || dataStream | **[DataStream](#yandex.cloud.serverless.triggers.v1.DataStream)**
 
-Includes only one of the fields `timer`, `messageQueue`, `iotMessage`, `iotBrokerMessage`, `objectStorage`, `containerRegistry`, `cloudLogs`, `logging`, `billingBudget`, `dataStream`, `mail`. ||
+Includes only one of the fields `timer`, `messageQueue`, `objectStorage`, `containerRegistry`, `cloudLogs`, `logging`, `billingBudget`, `dataStream`, `mail`. ||
 || mail | **[Mail](#yandex.cloud.serverless.triggers.v1.Mail)**
 
-Includes only one of the fields `timer`, `messageQueue`, `iotMessage`, `iotBrokerMessage`, `objectStorage`, `containerRegistry`, `cloudLogs`, `logging`, `billingBudget`, `dataStream`, `mail`. ||
+Includes only one of the fields `timer`, `messageQueue`, `objectStorage`, `containerRegistry`, `cloudLogs`, `logging`, `billingBudget`, `dataStream`, `mail`. ||
 |#
 
 ## Timer {#yandex.cloud.serverless.triggers.v1.Trigger.Timer}
@@ -1226,43 +1118,6 @@ The maximum string length in characters is 50. ||
 
 The maximum string length in characters is 50. ||
 || serviceAccountId | **string** ||
-|#
-
-## IoTMessage {#yandex.cloud.serverless.triggers.v1.Trigger.IoTMessage}
-
-#|
-||Field | Description ||
-|| registryId | **string** ||
-|| deviceId | **string** ||
-|| mqttTopic | **string** ||
-|| batchSettings | **[BatchSettings](#yandex.cloud.serverless.triggers.v1.BatchSettings)** ||
-|| invokeFunction | **[InvokeFunctionWithRetry](#yandex.cloud.serverless.triggers.v1.InvokeFunctionWithRetry)**
-
-Includes only one of the fields `invokeFunction`, `invokeContainer`, `gatewayWebsocketBroadcast`. ||
-|| invokeContainer | **[InvokeContainerWithRetry](#yandex.cloud.serverless.triggers.v1.InvokeContainerWithRetry)**
-
-Includes only one of the fields `invokeFunction`, `invokeContainer`, `gatewayWebsocketBroadcast`. ||
-|| gatewayWebsocketBroadcast | **[GatewayWebsocketBroadcast](#yandex.cloud.serverless.triggers.v1.GatewayWebsocketBroadcast)**
-
-Includes only one of the fields `invokeFunction`, `invokeContainer`, `gatewayWebsocketBroadcast`. ||
-|#
-
-## IoTBrokerMessage {#yandex.cloud.serverless.triggers.v1.Trigger.IoTBrokerMessage}
-
-#|
-||Field | Description ||
-|| brokerId | **string** ||
-|| mqttTopic | **string** ||
-|| batchSettings | **[BatchSettings](#yandex.cloud.serverless.triggers.v1.BatchSettings)** ||
-|| invokeFunction | **[InvokeFunctionWithRetry](#yandex.cloud.serverless.triggers.v1.InvokeFunctionWithRetry)**
-
-Includes only one of the fields `invokeFunction`, `invokeContainer`, `gatewayWebsocketBroadcast`. ||
-|| invokeContainer | **[InvokeContainerWithRetry](#yandex.cloud.serverless.triggers.v1.InvokeContainerWithRetry)**
-
-Includes only one of the fields `invokeFunction`, `invokeContainer`, `gatewayWebsocketBroadcast`. ||
-|| gatewayWebsocketBroadcast | **[GatewayWebsocketBroadcast](#yandex.cloud.serverless.triggers.v1.GatewayWebsocketBroadcast)**
-
-Includes only one of the fields `invokeFunction`, `invokeContainer`, `gatewayWebsocketBroadcast`. ||
 |#
 
 ## ObjectStorage {#yandex.cloud.serverless.triggers.v1.Trigger.ObjectStorage}
@@ -1495,49 +1350,43 @@ The maximum string length in characters is 50. ||
 ||Field | Description ||
 || timer | **[Timer](#yandex.cloud.serverless.triggers.v2.Timer)**
 
-Includes only one of the fields `timer`, `ymq`, `yds`, `mail`, `billingBudget`, `logging`, `objectStorage`, `containerRegistry`, `iotMessage`, `iotBrokerMessage`, `telegramMessage`, `yandexMessenger`, `maxMessage`, `yandexForms`, `vkMessenger`. ||
+Includes only one of the fields `timer`, `ymq`, `yds`, `mail`, `billingBudget`, `logging`, `objectStorage`, `containerRegistry`, `telegramMessage`, `yandexMessenger`, `maxMessage`, `yandexForms`, `vkMessenger`. ||
 || ymq | **[YMQ](#yandex.cloud.serverless.triggers.v2.YMQ)**
 
-Includes only one of the fields `timer`, `ymq`, `yds`, `mail`, `billingBudget`, `logging`, `objectStorage`, `containerRegistry`, `iotMessage`, `iotBrokerMessage`, `telegramMessage`, `yandexMessenger`, `maxMessage`, `yandexForms`, `vkMessenger`. ||
+Includes only one of the fields `timer`, `ymq`, `yds`, `mail`, `billingBudget`, `logging`, `objectStorage`, `containerRegistry`, `telegramMessage`, `yandexMessenger`, `maxMessage`, `yandexForms`, `vkMessenger`. ||
 || yds | **[YDS](#yandex.cloud.serverless.triggers.v2.YDS)**
 
-Includes only one of the fields `timer`, `ymq`, `yds`, `mail`, `billingBudget`, `logging`, `objectStorage`, `containerRegistry`, `iotMessage`, `iotBrokerMessage`, `telegramMessage`, `yandexMessenger`, `maxMessage`, `yandexForms`, `vkMessenger`. ||
+Includes only one of the fields `timer`, `ymq`, `yds`, `mail`, `billingBudget`, `logging`, `objectStorage`, `containerRegistry`, `telegramMessage`, `yandexMessenger`, `maxMessage`, `yandexForms`, `vkMessenger`. ||
 || mail | **[Mail](#yandex.cloud.serverless.triggers.v2.Mail)**
 
-Includes only one of the fields `timer`, `ymq`, `yds`, `mail`, `billingBudget`, `logging`, `objectStorage`, `containerRegistry`, `iotMessage`, `iotBrokerMessage`, `telegramMessage`, `yandexMessenger`, `maxMessage`, `yandexForms`, `vkMessenger`. ||
+Includes only one of the fields `timer`, `ymq`, `yds`, `mail`, `billingBudget`, `logging`, `objectStorage`, `containerRegistry`, `telegramMessage`, `yandexMessenger`, `maxMessage`, `yandexForms`, `vkMessenger`. ||
 || billingBudget | **[BillingBudget](#yandex.cloud.serverless.triggers.v2.BillingBudget)**
 
-Includes only one of the fields `timer`, `ymq`, `yds`, `mail`, `billingBudget`, `logging`, `objectStorage`, `containerRegistry`, `iotMessage`, `iotBrokerMessage`, `telegramMessage`, `yandexMessenger`, `maxMessage`, `yandexForms`, `vkMessenger`. ||
+Includes only one of the fields `timer`, `ymq`, `yds`, `mail`, `billingBudget`, `logging`, `objectStorage`, `containerRegistry`, `telegramMessage`, `yandexMessenger`, `maxMessage`, `yandexForms`, `vkMessenger`. ||
 || logging | **[Logging](#yandex.cloud.serverless.triggers.v2.Logging)**
 
-Includes only one of the fields `timer`, `ymq`, `yds`, `mail`, `billingBudget`, `logging`, `objectStorage`, `containerRegistry`, `iotMessage`, `iotBrokerMessage`, `telegramMessage`, `yandexMessenger`, `maxMessage`, `yandexForms`, `vkMessenger`. ||
+Includes only one of the fields `timer`, `ymq`, `yds`, `mail`, `billingBudget`, `logging`, `objectStorage`, `containerRegistry`, `telegramMessage`, `yandexMessenger`, `maxMessage`, `yandexForms`, `vkMessenger`. ||
 || objectStorage | **[ObjectStorage](#yandex.cloud.serverless.triggers.v2.ObjectStorage)**
 
-Includes only one of the fields `timer`, `ymq`, `yds`, `mail`, `billingBudget`, `logging`, `objectStorage`, `containerRegistry`, `iotMessage`, `iotBrokerMessage`, `telegramMessage`, `yandexMessenger`, `maxMessage`, `yandexForms`, `vkMessenger`. ||
+Includes only one of the fields `timer`, `ymq`, `yds`, `mail`, `billingBudget`, `logging`, `objectStorage`, `containerRegistry`, `telegramMessage`, `yandexMessenger`, `maxMessage`, `yandexForms`, `vkMessenger`. ||
 || containerRegistry | **[ContainerRegistry](#yandex.cloud.serverless.triggers.v2.ContainerRegistry)**
 
-Includes only one of the fields `timer`, `ymq`, `yds`, `mail`, `billingBudget`, `logging`, `objectStorage`, `containerRegistry`, `iotMessage`, `iotBrokerMessage`, `telegramMessage`, `yandexMessenger`, `maxMessage`, `yandexForms`, `vkMessenger`. ||
-|| iotMessage | **[IoTMessage](#yandex.cloud.serverless.triggers.v2.IoTMessage)**
-
-Includes only one of the fields `timer`, `ymq`, `yds`, `mail`, `billingBudget`, `logging`, `objectStorage`, `containerRegistry`, `iotMessage`, `iotBrokerMessage`, `telegramMessage`, `yandexMessenger`, `maxMessage`, `yandexForms`, `vkMessenger`. ||
-|| iotBrokerMessage | **[IoTBrokerMessage](#yandex.cloud.serverless.triggers.v2.IoTBrokerMessage)**
-
-Includes only one of the fields `timer`, `ymq`, `yds`, `mail`, `billingBudget`, `logging`, `objectStorage`, `containerRegistry`, `iotMessage`, `iotBrokerMessage`, `telegramMessage`, `yandexMessenger`, `maxMessage`, `yandexForms`, `vkMessenger`. ||
+Includes only one of the fields `timer`, `ymq`, `yds`, `mail`, `billingBudget`, `logging`, `objectStorage`, `containerRegistry`, `telegramMessage`, `yandexMessenger`, `maxMessage`, `yandexForms`, `vkMessenger`. ||
 || telegramMessage | **[TelegramMessage](#yandex.cloud.serverless.triggers.v2.TelegramMessage)**
 
-Includes only one of the fields `timer`, `ymq`, `yds`, `mail`, `billingBudget`, `logging`, `objectStorage`, `containerRegistry`, `iotMessage`, `iotBrokerMessage`, `telegramMessage`, `yandexMessenger`, `maxMessage`, `yandexForms`, `vkMessenger`. ||
+Includes only one of the fields `timer`, `ymq`, `yds`, `mail`, `billingBudget`, `logging`, `objectStorage`, `containerRegistry`, `telegramMessage`, `yandexMessenger`, `maxMessage`, `yandexForms`, `vkMessenger`. ||
 || yandexMessenger | **[YandexMessenger](#yandex.cloud.serverless.triggers.v2.YandexMessenger)**
 
-Includes only one of the fields `timer`, `ymq`, `yds`, `mail`, `billingBudget`, `logging`, `objectStorage`, `containerRegistry`, `iotMessage`, `iotBrokerMessage`, `telegramMessage`, `yandexMessenger`, `maxMessage`, `yandexForms`, `vkMessenger`. ||
+Includes only one of the fields `timer`, `ymq`, `yds`, `mail`, `billingBudget`, `logging`, `objectStorage`, `containerRegistry`, `telegramMessage`, `yandexMessenger`, `maxMessage`, `yandexForms`, `vkMessenger`. ||
 || maxMessage | **[MaxMessage](#yandex.cloud.serverless.triggers.v2.MaxMessage)**
 
-Includes only one of the fields `timer`, `ymq`, `yds`, `mail`, `billingBudget`, `logging`, `objectStorage`, `containerRegistry`, `iotMessage`, `iotBrokerMessage`, `telegramMessage`, `yandexMessenger`, `maxMessage`, `yandexForms`, `vkMessenger`. ||
+Includes only one of the fields `timer`, `ymq`, `yds`, `mail`, `billingBudget`, `logging`, `objectStorage`, `containerRegistry`, `telegramMessage`, `yandexMessenger`, `maxMessage`, `yandexForms`, `vkMessenger`. ||
 || yandexForms | **[YandexForms](#yandex.cloud.serverless.triggers.v2.YandexForms)**
 
-Includes only one of the fields `timer`, `ymq`, `yds`, `mail`, `billingBudget`, `logging`, `objectStorage`, `containerRegistry`, `iotMessage`, `iotBrokerMessage`, `telegramMessage`, `yandexMessenger`, `maxMessage`, `yandexForms`, `vkMessenger`. ||
+Includes only one of the fields `timer`, `ymq`, `yds`, `mail`, `billingBudget`, `logging`, `objectStorage`, `containerRegistry`, `telegramMessage`, `yandexMessenger`, `maxMessage`, `yandexForms`, `vkMessenger`. ||
 || vkMessenger | **[VkMessenger](#yandex.cloud.serverless.triggers.v2.VkMessenger)**
 
-Includes only one of the fields `timer`, `ymq`, `yds`, `mail`, `billingBudget`, `logging`, `objectStorage`, `containerRegistry`, `iotMessage`, `iotBrokerMessage`, `telegramMessage`, `yandexMessenger`, `maxMessage`, `yandexForms`, `vkMessenger`. ||
+Includes only one of the fields `timer`, `ymq`, `yds`, `mail`, `billingBudget`, `logging`, `objectStorage`, `containerRegistry`, `telegramMessage`, `yandexMessenger`, `maxMessage`, `yandexForms`, `vkMessenger`. ||
 |#
 
 ## Timer {#yandex.cloud.serverless.triggers.v2.Timer}
@@ -1684,25 +1533,6 @@ The number of elements must be greater than 0.
 || registryId | **string** ||
 || imageName | **string** ||
 || tag | **string** ||
-|| batchSettings | **[BatchSettings](#yandex.cloud.serverless.triggers.v2.BatchSettings)** ||
-|#
-
-## IoTMessage {#yandex.cloud.serverless.triggers.v2.IoTMessage}
-
-#|
-||Field | Description ||
-|| registryId | **string** ||
-|| deviceId | **string** ||
-|| mqttTopic | **string** ||
-|| batchSettings | **[BatchSettings](#yandex.cloud.serverless.triggers.v2.BatchSettings)** ||
-|#
-
-## IoTBrokerMessage {#yandex.cloud.serverless.triggers.v2.IoTBrokerMessage}
-
-#|
-||Field | Description ||
-|| brokerId | **string** ||
-|| mqttTopic | **string** ||
 || batchSettings | **[BatchSettings](#yandex.cloud.serverless.triggers.v2.BatchSettings)** ||
 |#
 

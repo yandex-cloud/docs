@@ -53,10 +53,10 @@ Set up your infrastructure:
 
 1. [Create a service account](../../../iam/operations/sa/create.md) named `integration-agent` with the following roles:
 
-   * [{{ roles.maf.integrationProvider }}](../../../iam/roles-reference.md#managed-airflow-integrationProvider): To enable the {{ AF }} cluster to [interact with other resources](../../../managed-airflow/concepts/impersonation.md).
+   * [managed-airflow.integrationProvider](../../../iam/roles-reference.md#managed-airflow-integrationProvider): To enable the {{ AF }} cluster to [interact with other resources](../../../managed-airflow/concepts/impersonation.md).
    * [managed-spark.editor](../../../iam/roles-reference.md#managed-spark-editor): To manage your {{ msp-full-name }} cluster from a DAG.
    * [iam.serviceAccounts.user](../../../iam/roles-reference.md#iam-serviceAccounts-user): To select the `integration-agent` service account when creating the {{ msp-full-name }} cluster.
-   * [{{ roles-vpc-user }}](../../../iam/roles-reference.md#vpc-user): To use the [{{ vpc-full-name }} subnet](../../../vpc/concepts/network.md#subnet) in the {{ AF }} cluster.
+   * [vpc.user](../../../iam/roles-reference.md#vpc-user): To use the [{{ vpc-full-name }} subnet](../../../vpc/concepts/network.md#subnet) in the {{ AF }} cluster.
    * [logging.editor](../../../iam/roles-reference.md#logging-editor): To work with log groups.
    * [logging.reader](../../../iam/roles-reference.md#logging-reader): To read logs.
    * [mdb.viewer](../../../iam/roles-reference.md#mdb-viewer): To get operation statuses.

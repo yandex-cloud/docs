@@ -43,7 +43,7 @@
 
     1. [Создайте сервисный аккаунт](../../../iam/operations/sa/create.md) `spark-agent` для кластера {{ msp-full-name }} с ролью [managed-spark.integrationProvider](../../../iam/roles-reference.md#managed-spark-integrationProvider) — чтобы кластер {{ msp-full-name }} мог взаимодействовать с другими ресурсами.
 
-    1. [Создайте сервисный аккаунт](../../../iam/operations/sa/create.md) `metastore-agent` с ролями [{{ roles.metastore.integrationProvider }}](../../../iam/roles-reference.md#managed-metastore-integrationProvider) и [storage.uploader](../../../iam/roles-reference.md#storage-uploader) — чтобы кластер {{ metastore-name }} мог [взаимодействовать с другими ресурсами](../../../metadata-hub/concepts/metastore-impersonation.md) и экспортировать метаданные в бакет {{ objstorage-name }}.
+    1. [Создайте сервисный аккаунт](../../../iam/operations/sa/create.md) `metastore-agent` с ролями [managed-metastore.integrationProvider](../../../iam/roles-reference.md#managed-metastore-integrationProvider) и [storage.uploader](../../../iam/roles-reference.md#storage-uploader) — чтобы кластер {{ metastore-name }} мог [взаимодействовать с другими ресурсами](../../../metadata-hub/concepts/metastore-impersonation.md) и экспортировать метаданные в бакет {{ objstorage-name }}.
 
     1. [Создайте бакеты](../../../storage/operations/buckets/create.md):
 

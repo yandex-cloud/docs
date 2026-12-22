@@ -20,7 +20,7 @@ Each {{ SPRK }} cluster contains computing resources to run Spark applications.
 To create a {{ SPRK }} cluster, your {{ yandex-cloud }} account needs the following roles:
 
 * [managed-spark.admin](../security.md#managed-spark-admin): To create a cluster.
-* [{{ roles-vpc-user }}](../../vpc/security/index.md#vpc-user): To use the cluster [network](../../vpc/concepts/network.md#network).
+* [vpc.user](../../vpc/security/index.md#vpc-user): To use the cluster [network](../../vpc/concepts/network.md#network).
 * [iam.serviceAccounts.user](../../iam/security/index.md#iam-serviceAccounts-user): To attach a service account to a cluster.
 
 Make sure to assign the `managed-spark.integrationProvider` and `storage.editor` roles to the cluster service account. The cluster will thus get the permissions it needs to work with user resources.

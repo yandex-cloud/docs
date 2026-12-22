@@ -298,7 +298,7 @@ alternate:
 
           {% endcut %}
 
-      Например, чтобы отозвать роль `{{ roles-viewer }}` у пользователя с идентификатором `ajel6l0jcb9s********` на снимок диска:
+      Например, чтобы отозвать роль `viewer` у пользователя с идентификатором `ajel6l0jcb9s********` на снимок диска:
 
       ```bash
       yc compute snapshot remove-access-binding my-snapshot \

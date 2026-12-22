@@ -37,7 +37,7 @@ You will use this [service account](../../iam/concepts/users/service-accounts.md
   1. In the **{{ ui-key.yacloud.iam.folder.service-account.popup-robot_field_name }}** field, specify `github-action`.
   1. Click ![image](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.iam.folder.service-account.label_add-role }}** and select these roles:
 
-      * `{{ roles-cr-pusher }}`: To work with Docker images in the registry.
+      * `container-registry.images.pusher`: To work with Docker images in the registry.
       * `serverless-containers.editor`: To manage the container.
       * `iam.serviceAccounts.user`: To enable specifying a service account when creating a container revision. This account will be used to pull the Docker image from the registry.
 
@@ -82,12 +82,12 @@ You will use this [service account](../../iam/concepts/users/service-accounts.md
           --folder-name <folder_name>
         ```
 
-      * `{{ roles-cr-pusher }}`: To work with Docker images in the registry:
+      * `container-registry.images.pusher`: To work with Docker images in the registry:
 
         ```bash
         yc resource-manager folder add-access-binding <folder_name> \
           --service-account-name github-action \
-          --role {{ roles-cr-pusher }} \
+          --role container-registry.images.pusher \
           --folder-name <folder_name>
         ```
 
@@ -98,7 +98,7 @@ You will use this [service account](../../iam/concepts/users/service-accounts.md
 
       * `iam.serviceAccounts.user`: To enable specifying a service account when creating a container revision. This account will be used to pull the Docker image from the registry.
       * `serverless-containers.editor`: To manage the container.
-      * `{{ roles-cr-pusher }}`: To work with Docker images in the registry.
+      * `container-registry.images.pusher`: To work with Docker images in the registry.
 
       Do it by using the [setAccessBindings](../../resource-manager/api-ref/Folder/setAccessBindings.md) REST API method for the [Folder](../../resource-manager/api-ref/Folder/index.md) resource or the [FolderService/SetAccessBindings](../../resource-manager/api-ref/grpc/Folder/setAccessBindings.md) gRPC API call.
 

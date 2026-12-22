@@ -20,7 +20,7 @@ If you no longer need the resources you created, [delete them](#clear-out).
 ### Set up your environment {#configure-env}
 
 * [Create](../../vpc/operations/network-create.md) a cloud network named `nlb-network` and [subnets](../../vpc/operations/subnet-create.md).
-* [Create](../../iam/operations/sa/create.md) a service account named `nlb-sa` and [assign](../../iam/operations/sa/assign-role-for-sa.md) the `{{ roles-editor }}` role to it.
+* [Create](../../iam/operations/sa/create.md) a service account named `nlb-sa` and [assign](../../iam/operations/sa/assign-role-for-sa.md) the `editor` role to it.
 * [Create](../../compute/operations/vm-connect/ssh.md#creating-ssh-keys) an SSH key pair.
 
 

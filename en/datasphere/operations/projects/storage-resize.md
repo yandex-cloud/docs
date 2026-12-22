@@ -11,7 +11,7 @@ alternate:
 
 {% note info %}
 
-You can only resize a project storage if you have the `{{ roles-datasphere-project-admin }}` [role](../../security/index.md) in the project or the `{{ roles-datasphere-communities-admin }}` role in the project community.
+You can only resize a project storage if you have the `datasphere.community-projects.admin` [role](../../security/index.md) in the project or the `datasphere.communities.admin` role in the project community.
 
 You can [restrict](../community/manage-community-config.md) resizing the project storage in the community settings.
 

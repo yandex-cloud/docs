@@ -39,8 +39,8 @@
 
    * `sa-kubernetes` с [ролями](../../managed-kubernetes/security/index.md#yc-api):
 
-     * `{{ roles.k8s.clusters.agent }}` и `{{ roles-vpc-public-admin }}` на каталог, в котором создается кластер {{ managed-k8s-name }}.
-     * `{{ roles-cr-puller }}` на каталог с [реестром](../../container-registry/concepts/registry.md) Docker-образов.
+     * `k8s.clusters.agent` и `vpc.publicAdmin` на каталог, в котором создается кластер {{ managed-k8s-name }}.
+     * `container-registry.images.puller` на каталог с [реестром](../../container-registry/concepts/registry.md) Docker-образов.
 
      От имени этого сервисного аккаунта будут создаваться необходимые кластеру ресурсы, а узлы {{ managed-k8s-name }} будут скачивать из реестра необходимые [Docker-образы](../../container-registry/concepts/docker-image.md).
 

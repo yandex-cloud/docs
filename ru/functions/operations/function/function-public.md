@@ -48,7 +48,7 @@ alternate:
      ```hcl
      resource "yandex_function_iam_binding" "function-iam" {
        function_id = "<идентификатор_функции>"
-       role        = "{{ roles-functions-invoker }}"
+       role        = "functions.functionInvoker"
        members = [
          "system:allUsers",
        ]
@@ -61,7 +61,7 @@ alternate:
      * `role` — роль, которую нужно назначить.
      * `members` — список пользователей, которым нужно назначить роль.
 
-        Чтобы функция стала публичной, назначьте роль `{{ roles-functions-invoker }}` всем неавторизованным пользователям ([публичной группе](../../../iam/concepts/access-control/public-group.md) `All users`).
+        Чтобы функция стала публичной, назначьте роль `functions.functionInvoker` всем неавторизованным пользователям ([публичной группе](../../../iam/concepts/access-control/public-group.md) `All users`).
 
      Подробнее о параметрах ресурса `yandex_function_iam_binding` в [документации провайдера]({{ tf-provider-resources-link }}/function_iam_binding).
 

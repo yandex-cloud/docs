@@ -312,7 +312,7 @@ To grant a user, group, or [service account](../../../iam/concepts/users/service
 
          {% endcut %}
 
-     For example, this command revokes the `{{ roles-viewer }}` role for the GPU cluster from a user with the `ajel6l0jcb9s********` ID:
+     For example, this command revokes the `viewer` role for the GPU cluster from a user with the `ajel6l0jcb9s********` ID:
 
      ```bash
      yc compute gpu-cluster remove-access-binding my-gpu-cluster \

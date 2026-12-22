@@ -6,9 +6,9 @@
 
 * [SDK видеоплеера для IFrame](iframe/index.md)
 * [SDK видеоплеера для iOS](ios-sdk.md)
+* [SDK видеоплеера для Flutter](flutter-sdk.md) (Android и iOS)
 * [SDK видеоплеера для JavaScript](javascript/index.md)
 
-Также планируется добавление SDK для Android.
 
 #### Полезные ссылки {#see-also}
 
@@ -16,4 +16,5 @@
 
 * [CloudVideoPlayer](CloudVideoPlayerSDK/Environment.md) — основная библиотека SDK для iOS.
 * [CloudVideoPlayerUI](CloudVideoPlayerSDKUI/VideoView.md) — библиотека интерфейсных элементов SDK для iOS.
+* [VideoPlayerController](CloudVideoPlayerFlutterSDK/VideoPlayerController.md) — управление воспроизведением в SDK для Flutter.
 * [Справочник API Cloud Video](../api-ref/authentication.md).

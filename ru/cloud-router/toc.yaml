@@ -394,6 +394,8 @@ items:
                 href: api-ref/RoutingInstance/move.md
               - name: ListOperations
                 href: api-ref/RoutingInstance/listOperations.md
+  - name: Аудитные логи {{ at-name }}
+    href: at-ref.md
   - name: История изменений
     href: release-notes.md
 path: ru/cloud-router/toc.yaml

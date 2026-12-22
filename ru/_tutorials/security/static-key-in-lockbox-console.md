@@ -65,11 +65,11 @@
 
       Подробнее о команде `yc resource-manager folder add-access-binding` читайте в [справочнике CLI](../../cli/cli-ref/resource-manager/cli-ref/folder/add-access-binding.md).
 
-  1. Аналогичным способом назначьте сервисному аккаунту [роль](../../lockbox/security/index.md#lockbox-payloadViewer) `{{ roles-lockbox-payloadviewer }}` на каталог:
+  1. Аналогичным способом назначьте сервисному аккаунту [роль](../../lockbox/security/index.md#lockbox-payloadViewer) `lockbox.payloadViewer` на каталог:
 
       ```bash
       yc resource-manager folder add-access-binding <имя_или_идентификатор_каталога> \
-        --role {{ roles-lockbox-payloadviewer }} \
+        --role lockbox.payloadViewer \
         --subject serviceAccount:<идентификатор_сервисного_аккаунта>
       ```
 

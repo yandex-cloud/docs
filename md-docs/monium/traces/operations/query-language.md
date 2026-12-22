@@ -8,30 +8,32 @@
 
 Запрос состоит из пар «ключ — значение», заключенных в фигурные скобки:
 
-```
+```text
 { key="value", key="value", ... }
 ```
 
 Условия внутри запроса объединяются по логике **И** (AND) — результат должен удовлетворять всем условиям одновременно.
 
-Пример:
+Пример запроса:
 
-```
-{ project="folder__b1g86q4m5vej********", service="api-gateway", span.duration>=1s }
+```text
+{ project="folder__b1g86q4m5vej********", service="checkout", span.duration>=1s }
 ```
 
-Этот запрос вернет трейсы (или спаны), которые одновременно:
-* относятся к проекту `folder__b1g86q4m5vej********`;
-* принадлежат сервису `api-gateway`;
-* содержат хотя бы один спан длительностью 1 секунда или больше.
+Запрос найдет спаны приложения `checkout` длительностью не менее секунды. В режиме поиска трейсов в результаты попадут трейсы, в которых есть хотя бы один такой спан.
+
 
 ## Поддерживаемые ключи {#keys}
 
 ### Системные ключи {#system-keys}
 
-* `project` — имя проекта (каталога). Обязательный ключ.
+* `project` — точный идентификатор одного проекта.
 * `cluster` — окружение (например, `production`, `staging`).
 * `service` — имя сервиса или приложения.
+* `trace.id` — идентификатор трейса. Чтобы [найти трейс или его спаны без указания проекта](traces-explorer.md#open-by-id), в строке поиска задайте один идентификатор трейса.
+
+От значений `service` и `cluster` зависит, [на какие ресурсы нужны права](../../security/index.md#granular-query-authorization) для поиска в проекте.
+
 
 ### Атрибуты спанов {#span-attributes}
 
@@ -44,7 +46,7 @@
 
 Также можно искать по любым атрибутам, которые были добавлены при инструментации. Атрибуты указываются напрямую по имени:
 
-```
+```text
 { project="folder__b1g86q4m5vej********", http.method="GET", http.status_code=200 }
 ```
 
@@ -78,18 +80,10 @@
 
 Длительность указывается с единицами измерения:
 
-* `ms` — миллисекунды
-* `s` — секунды
-* `m` — минуты
-* `h` — часы
-
-Примеры:
-
-```
-{ span.duration>=500ms }
-{ span.duration<2s }
-{ span.duration>=1m }
-```
+* `ms` — миллисекунды, например `span.duration>=500ms`;
+* `s` — секунды, например `span.duration<2s`;
+* `m` — минуты;
+* `h` — часы.
 
 ### Специальные селекторы {#special-selectors}
 
@@ -102,44 +96,44 @@
 
 ## Примеры запросов {#examples}
 
-Найти трейсы из сервиса `api-gateway`:
+Найти трейсы со спанами приложения `checkout`:
 
-```
-{ project="folder__b1g86q4m5vej********", service="api-gateway" }
+```text
+{ project="folder__b1g86q4m5vej********", service="checkout" }
 ```
 
 Найти трейсы из production-окружения, исключая тестовые сервисы:
 
-```
+```text
 { project="folder__b1g86q4m5vej********", cluster="production", service!="test-*" }
 ```
 
 Найти спаны со статусом ERROR:
 
-```
+```text
 { project="folder__b1g86q4m5vej********", span.status="ERROR" }
 ```
 
 Найти медленные HTTP-запросы к конкретному эндпоинту:
 
-```
-{ project="folder__b1g86q4m5vej********", service="api-gateway", http.route="/users/:id", span.duration>=500ms }
+```text
+{ project="folder__b1g86q4m5vej********", service="checkout", http.route="/users/:id", span.duration>=500ms }
 ```
 
 Найти ошибки в запросах к базе данных:
 
-```
+```text
 { project="folder__b1g86q4m5vej********", db.system="postgresql", span.status="ERROR" }
 ```
 
 Найти клиентские и серверные спаны:
 
-```
+```text
 { project="folder__b1g86q4m5vej********", span.kind="client|server" }
 ```
 
 Найти спаны с retry-попытками:
 
-```
+```text
 { project="folder__b1g86q4m5vej********", http.resend_count="*" }
 ```

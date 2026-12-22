@@ -38,7 +38,7 @@ Once created, a version cannot be changed. If you need to change key-value pairs
 
 Only one version of a secret can be valid at a time. You can manage a valid version of a secret by adding new versions or [rolling back to previous ones](../operations/secret-version-manage.md#backup).
 
-You can set up access to versions of a secret in addition to access to the secret itself. To do this, you need to assign the `{{ roles-lockbox-admin }}` or `{{ roles-lockbox-payloadviewer }}` role. For more information about managing access, see [{{ lockbox-full-name }} access management: What roles do I need](../security/index.md#choosing-roles).
+You can set up access to versions of a secret in addition to access to the secret itself. To do this, you need to assign the `lockbox.admin` or `lockbox.payloadViewer` role. For more information about managing access, see [{{ lockbox-full-name }} access management: What roles do I need](../security/index.md#choosing-roles).
 
 ## Secret encryption using {{ kms-full-name }} {#encryption}
 

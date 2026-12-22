@@ -56,10 +56,10 @@
 
 1. [Создайте сервисный аккаунт](../../../iam/operations/sa/create.md) `integration-agent` со следующими ролями:
 
-   * [{{ roles.maf.integrationProvider }}](../../../iam/roles-reference.md#managed-airflow-integrationProvider) — чтобы кластер {{ AF }} мог [взаимодействовать с другими ресурсами](../../../managed-airflow/concepts/impersonation.md).
+   * [managed-airflow.integrationProvider](../../../iam/roles-reference.md#managed-airflow-integrationProvider) — чтобы кластер {{ AF }} мог [взаимодействовать с другими ресурсами](../../../managed-airflow/concepts/impersonation.md).
    * [managed-spark.editor](../../../iam/roles-reference.md#managed-spark-editor) — чтобы управлять кластером {{ msp-full-name }} из DAG.
    * [iam.serviceAccounts.user](../../../iam/roles-reference.md#iam-serviceAccounts-user) — чтобы выбрать сервисный аккаунт `integration-agent` при создании кластера {{ msp-full-name }}.
-   * [{{ roles-vpc-user }}](../../../iam/roles-reference.md#vpc-user) — чтобы использовать в кластере {{ AF }} [подсеть {{ vpc-full-name }}](../../../vpc/concepts/network.md#subnet).
+   * [vpc.user](../../../iam/roles-reference.md#vpc-user) — чтобы использовать в кластере {{ AF }} [подсеть {{ vpc-full-name }}](../../../vpc/concepts/network.md#subnet).
    * [monium.logs.reader](../../../iam/roles-reference.md#monium-logs-reader) — чтобы получать логи задания из {{ monium-name }} с помощью `get_job_log`.
    * [mdb.viewer](../../../iam/roles-reference.md#mdb-viewer) — чтобы получать статусы операций.
 

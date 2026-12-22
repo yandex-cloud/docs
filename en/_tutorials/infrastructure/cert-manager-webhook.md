@@ -39,8 +39,8 @@ The certificate manager with the ACME webhook for {{ dns-full-name }} supports [
 
    * `sa-kubernetes` with the following [roles](../../managed-kubernetes/security/index.md#yc-api):
 
-     * `{{ roles.k8s.clusters.agent }}` and `{{ roles-vpc-public-admin }}` for the folder where you will create the {{ managed-k8s-name }} cluster.
-     * `{{ roles-cr-puller }}` for the folder containing a Docker image [registry](../../container-registry/concepts/registry.md).
+     * `k8s.clusters.agent` and `vpc.publicAdmin` for the folder where you will create the {{ managed-k8s-name }} cluster.
+     * `container-registry.images.puller` for the folder containing a Docker image [registry](../../container-registry/concepts/registry.md).
 
      This service account will be used to create the resources your cluster needs, and {{ managed-k8s-name }} nodes will pull the required [Docker images](../../container-registry/concepts/docker-image.md) from the registry.
 

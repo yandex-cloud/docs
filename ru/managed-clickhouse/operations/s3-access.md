@@ -95,7 +95,7 @@ alternate:
 
 - Таблица S3
 
-  1. Сервисному аккаунту, привязанному к кластеру {{ mch-name }}, назначьте роли `{{ roles.mch.editor }}` и `storage.uploader`.
+  1. Сервисному аккаунту, привязанному к кластеру {{ mch-name }}, назначьте роли `managed-clickhouse.editor` и `storage.uploader`.
   1. Создайте таблицу:
   
      ```sql
@@ -115,7 +115,7 @@ alternate:
 
 - Функция s3
 
-  1. Сервисному аккаунту, привязанному к кластеру {{ mch-name }}, назначьте роли `{{ roles.mch.editor }}` и `storage.uploader`.
+  1. Сервисному аккаунту, привязанному к кластеру {{ mch-name }}, назначьте роли `managed-clickhouse.editor` и `storage.uploader`.
   1. Вставьте данные:
      
      ```sql

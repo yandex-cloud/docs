@@ -386,4 +386,6 @@ Yandex Cloud Router — сервис для управления сетевым�
 
  - [ListOperations](api-ref/RoutingInstance/listOperations.md)
 
+ - [Аудитные логи Audit Trails](at-ref.md)
+
  - [История изменений](release-notes.md)

@@ -4,7 +4,7 @@
 
 * [Создайте подсеть](../../vpc/operations/subnet-create).
 * [Создайте NAT-шлюз для доступа в интернет](../../vpc/operations/create-nat-gateway).
-* [Создайте сервисный аккаунт](../../iam/operations/sa/create) с ролью `{{ roles-vpc-user }}`.
+* [Создайте сервисный аккаунт](../../iam/operations/sa/create) с ролью `vpc.user`.
 * [В настройках проекта](../../datasphere/operations/projects/update) добавьте подсеть и сервисный аккаунт.
 
 Вы также можете использовать базовые образы из других библиотек.

@@ -23,7 +23,7 @@
 
 * плата за постоянно запущенные инстансы ноды ([тарифы {{ ml-platform-name }}](../../datasphere/pricing.md));
 * плата за запуск ячеек с кодом для проверки работы развернутого сервиса;
-* объем хранилища, занятый данными {{ container-registry-full-name }} ([тарифы {{ container-registry-name }}](../../container-registry/pricing.md)).
+* объем хранилища, занятый данными {{ cloud-registry-full-name }} ([тарифы {{ cloud-registry-name }}](../../cloud-registry/pricing.md)).
 
 ## Подготовьте инфраструктуру {#infra}
 
@@ -49,20 +49,23 @@
 
 {% endlist %}
 
-### Создайте реестр {{ container-registry-name }} {#create-registry}
+### Создайте реестр {{ cloud-registry-name }} {#create-registry}
 
-{{ ml-platform-name }} может создать ноду из Docker-образа, который хранится в [{{ container-registry-full-name }}](../../container-registry/). Чтобы загрузить образ, создайте реестр:
+{{ ml-platform-name }} может создать ноду из Docker-образа, который хранится в [{{ cloud-registry-full-name }}](../../cloud-registry/). Чтобы загрузить образ, создайте локальный реестр:
 
 {% list tabs group=instructions %}
 
 - Консоль управления {#console}
 
   1. В [консоли управления]({{ link-console-main }}) выберите каталог `data-folder`.
-  1. [Перейдите]({{ link-console-main }}/link/container-registry) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_container-registry }}**.
-  1. Нажмите кнопку **{{ ui-key.yacloud.cr.overview.button_create }}**.
-  1. Задайте имя реестра, например `datasphere-registry`, и нажмите кнопку **{{ ui-key.yacloud.cr.overview.popup-create_button_create }}**.
+  1. [Перейдите]({{ link-console-main }}/link/cloud-registry) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_cloud-registry }}**.
+  1. Нажмите кнопку **{{ ui-key.yacloud.cloud-registry.action_registry-create }}**.
+  1. Выберите формат реестра `Docker`.
+  1. В поле **Тип реестра** выберите `Local`.
+  1. Задайте имя реестра, например `datasphere-registry`.
+  1. Нажмите кнопку **{{ ui-key.yacloud.common.create }}**.
 
-{% endlist %} 
+{% endlist %}
 
 ### Создайте сервисный аккаунт для проекта {{ ml-platform-name }} {#create-sa}
 
@@ -75,7 +78,7 @@
    1. Нажмите кнопку **{{ ui-key.yacloud.iam.folder.service-accounts.button_add }}**.
    1. Введите имя [сервисного аккаунта](../../iam/concepts/users/service-accounts.md), например `sa-for-datasphere`.
    1. Нажмите **{{ ui-key.yacloud.iam.folder.service-account.label_add-role }}** и назначьте сервисному аккаунту [роли](../../iam/concepts/access-control/roles.md):
-      * `container-registry.images.puller` — чтобы разрешить {{ ml-platform-name }} скачивать ваш Docker-образ для создания ноды.
+      * `cloud-registry.artifacts.puller` — чтобы разрешить {{ ml-platform-name }} скачивать ваш Docker-образ для создания ноды.
       * `vpc.user` — для работы с сетью {{ ml-platform-name }}.
       * `datasphere.user` — чтобы отправлять запросы в ноду.
 
@@ -83,11 +86,9 @@
 
 {% endlist %}
 
-### Создайте авторизованный ключ для сервисного аккаунта {#create-key}
+### Создайте API-ключ для сервисного аккаунта {#create-key}
 
-Чтобы сервисный аккаунт мог [аутентифицироваться в {{ container-registry-full-name }}](../../container-registry/operations/authentication.md), создайте авторизованный ключ.
-
-{% include [disclaimer](../../_includes/iam/authorized-keys-disclaimer.md) %}
+Чтобы сервисный аккаунт мог [аутентифицироваться в {{ cloud-registry-full-name }}](../../cloud-registry/operations/docker/authentication.md), создайте для него API-ключ с областью действия `yc.cloud-registry.artifacts.pull`.
 
 {% list tabs group=instructions %}
 
@@ -98,13 +99,14 @@
   1. На панели слева выберите ![FaceRobot](../../_assets/console-icons/face-robot.svg) **{{ ui-key.yacloud.iam.label_service-accounts }}**.
   1. В открывшемся списке выберите сервисный аккаунт `sa-for-datasphere`.
   1. Нажмите кнопку **{{ ui-key.yacloud.iam.folder.service-account.overview.button_create-key-popup }}** на верхней панели.
-  1. Выберите пункт **{{ ui-key.yacloud.iam.folder.service-account.overview.button_create_key }}**.
-  1. Выберите алгоритм шифрования.
-  1. Сохраните открытый и закрытый ключи: закрытый ключ не сохраняется в {{ yandex-cloud }}, открытый ключ нельзя будет посмотреть в консоли управления.
+  1. Выберите пункт **{{ ui-key.yacloud.iam.folder.service-account.overview.button_create_api_key }}**.
+  1. В поле **{{ ui-key.yacloud.iam.folder.service-account.overview.field_key-scope }}** выберите `yc.cloud-registry.artifacts.pull`.
+  1. Нажмите кнопку **{{ ui-key.yacloud.iam.folder.service-account.overview.popup-key_button_create }}**.
+  1. Сохраните секретный ключ: после закрытия диалога его значение будет недоступно.
 
      {% note tip %}
 
-     Вы можете сохранить файл с ключом на свой компьютер. Его содержимое понадобится позднее при создании секрета для доступа {{ ml-platform-name }} в {{ container-registry-name }}.
+     Секретный ключ понадобится позднее при создании секрета для доступа {{ ml-platform-name }} в {{ cloud-registry-name }}.
 
      {% endnote %}
 
@@ -131,7 +133,7 @@
    docker build --platform linux/amd64 -t grpc-docker .
    ```
 
-### Загрузите Docker-образ в {{ container-registry-name }} {#push-docker}
+### Загрузите Docker-образ в {{ cloud-registry-name }} {#push-docker}
 
 {% include [install cli](../../_includes/cli-install.md) %}
 
@@ -145,52 +147,35 @@
       yc config set folder-id <идентификатор_каталога>
       ```
 
-   1. [Аутентифицируйтесь в {{ container-registry-name }}](../../container-registry).
-
-      1. Получите [IAM-токен](../../iam/concepts/authorization/iam-token.md) для своего пользовательского аккаунта:
+   1. [Аутентифицируйтесь в {{ cloud-registry-name }}](../../cloud-registry/operations/docker/authentication.md). Настройте Docker credential helper:
 
       ```bash
-      yc iam create-token
+      yc cloud-registry configure-docker
       ```
-      
-      В ответе будет IAM-токен. Если вы аутентифицируетесь от имени федеративного аккаунта, CLI перенаправит вас в консоль управления для аутентификации, а после этого пришлет IAM-токен.
 
-      {% note info %}
-
-      {% include [iam-token-note](../../_includes/iam/iam-token-note.md) %}
-
-      {% endnote %}
-
-      1. Выполните команду, подставив вместо `<IAM-токен>` значение токена, которое вы получили на предыдущем шаге:
-
-      ```bash
-      docker login \
-        --username iam \
-        --password <IAM-токен> \
-        {{ registry }}
-      ```
+      Команда добавит в файл `~/.docker/config.json` настройку `credHelpers` для домена `{{ cloud-registry }}`. После этого выполнять `docker login` не нужно.
 
    1. Получите список реестров каталога `data-folder`:
 
       ```bash
-      yc container registry list
+      yc cloud-registry registry list
       ```
 
       Идентификатор реестра понадобится вам на следующем шаге. Пример вывода команды:
 
       ```text
-      +----------------------+---------------------+----------------------+
-      |          ID          |        NAME         |      FOLDER ID       |
-      +----------------------+---------------------+----------------------+
-      | crp86bmgl1da******** | datasphere-registry | b1g4bh24c406******** |
-      +----------------------+---------------------+----------------------+
+      +-----------------------+---------------------+--------+-------+----------------------+
+      |          ID           |        NAME         |  KIND  | TYPE  |     MODIFIED AT      |
+      +-----------------------+---------------------+--------+-------+----------------------+
+      | cn155996f1ok2******** | datasphere-registry | DOCKER | LOCAL | 2026-12-22T09:12:19Z |
+      +-----------------------+---------------------+--------+-------+----------------------+
       ```
 
-   1. Загрузите Docker-образ в {{ container-registry-name }}, подставив идентификатор вашего реестра `datasphere-registry`:
+   1. Загрузите Docker-образ в {{ cloud-registry-name }}, подставив идентификатор вашего реестра `datasphere-registry`:
 
       ```bash
-      docker tag grpc-docker {{ registry }}/<идентификатор_реестра>/grpc:v1
-      docker push {{ registry }}/<идентификатор_реестра>/grpc:v1
+      docker tag grpc-docker {{ cloud-registry }}/<идентификатор_реестра>/grpc:v1
+      docker push {{ cloud-registry }}/<идентификатор_реестра>/grpc:v1
       ```
 
 {% endlist %}
@@ -203,14 +188,15 @@
 1. [В настройках проекта](../../datasphere/operations/projects/update.md) укажите:
    *  **{{ ui-key.yc-ui-datasphere.project-page.settings.default-folder }}** — `data-folder`.
    *  **{{ ui-key.yc-ui-datasphere.project-page.settings.service-account }}** — `sa-for-datasphere`.
-1. [Создайте секрет](../../datasphere/operations/data/secrets.md) `key-for-sa`, хранящий полное содержимое файла с авторизованным ключом для сервисного аккаунта `sa-for-datasphere`.
+1. [Создайте секрет](../../datasphere/operations/data/secrets.md) `api-key-for-sa`, хранящий значение секретного ключа API для сервисного аккаунта `sa-for-datasphere`.
 1. Создайте ноду. Для этого на странице проекта в правом верхнем углу нажмите кнопку **{{ ui-key.yc-ui-datasphere.project-page.project-card.create-resource }}**. Во всплывающем окне выберите **{{ ui-key.yc-ui-datasphere.resources.node }}**. Укажите настройки ноды:
    1. В поле **{{ ui-key.yc-ui-datasphere.new-node.node-form-label.name }}** введите имя ноды — `grpc`.
    1. В блоке **{{ ui-key.yc-ui-datasphere.new-node.title.docker-image }}**:
       * **{{ ui-key.yc-ui-datasphere.new-node.node-form-label.type }}** — выберите **{{ ui-key.yc-ui-datasphere.common.docker }}**.
-      * **{{ ui-key.yc-ui-datasphere.new-node.source }}** — выберите **{{ ui-key.yc-ui-datasphere.new-node.ycr }}**.
-      * **{{ ui-key.yc-ui-datasphere.new-node.kdi-form-label.image-path }}** — задайте путь к образу {{ container-registry-name }} вида `cr.yandex/<идентификатор_реестра>/<имя_образа>:<тег>`. Его можно получить в консоли управления, скопировав полное значение на странице репозитория. Также вы можете заполнить поле вручную. Идентификатор реестра можно получить в CLI, выполнив команду `yc container registry list`.      
-      * **{{ ui-key.yc-ui-datasphere.new-node.kdi-form-label.password-secret }}** — выберите `key-for-sa`.
+      * **{{ ui-key.yc-ui-datasphere.new-node.source }}** — выберите **{{ ui-key.yc-ui-datasphere.common.other }}**.
+      * **{{ ui-key.yc-ui-datasphere.new-node.kdi-form-label.image-path }}** — задайте путь к образу {{ cloud-registry-name }} вида `{{ cloud-registry }}/<идентификатор_реестра>/<имя_образа>:<тег>`. Идентификатор реестра можно получить в CLI, выполнив команду `yc cloud-registry registry list`.
+      * **{{ ui-key.yc-ui-datasphere.new-node.kdi-form-label.user-name }}** — `api_key`.
+      * **{{ ui-key.yc-ui-datasphere.new-node.kdi-form-label.password-secret }}** — выберите `api-key-for-sa`.
    1. В блоке **{{ ui-key.yc-ui-datasphere.new-node.title.endpoint }}**:
       * **{{ ui-key.yc-ui-datasphere.new-node.endpoint-form-label.type }}** — выберите протокол **gRPC**.
       * **{{ ui-key.yc-ui-datasphere.new-node.endpoint-form-label.port }}** — 9875.
@@ -302,6 +288,11 @@
 
 1. [Удалите](../../datasphere/operations/deploy/node-delete.md) ноду.
 1. [Удалите](../../datasphere/operations/data/secrets.md#delete) секрет.
-1. [Удалите](../../iam/operations/authentication/manage-authorized-keys.md#delete-authorized-key) авторизованный ключ сервисного аккаунта.
-1. [Удалите](../../container-registry/operations/docker-image/docker-image-delete.md) Docker-образ.
-1. [Удалите](../../container-registry/operations/registry/registry-delete.md) реестр {{ container-registry-name }}.
+1. [Удалите](../../iam/operations/authentication/manage-api-keys.md#delete-api-key) API-ключ сервисного аккаунта.
+1. [Удалите](../../cloud-registry/operations/artifacts/delete.md) Docker-образ.
+1. Удалите реестр {{ cloud-registry-name }}:
+
+   1. [Перейдите]({{ link-console-main }}/link/cloud-registry) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_cloud-registry }}**.
+   1. Выберите реестр `datasphere-registry`.
+   1. Нажмите кнопку ![image](../../_assets/console-icons/ellipsis.svg) и выберите **{{ ui-key.yacloud.common.delete }}**.
+   1. В открывшемся окне подтвердите удаление.

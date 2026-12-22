@@ -155,6 +155,7 @@ yandex.cloud.audit.<имя_сервиса>.<имя_события>
 `GetSecretPayload` | Получение данных секрета
 `ListSecrets` | Получение списка секретов
 `NewAppSecDefect` | Обнаружение нового дефекта в [Sourcecraft Security](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/security-dashboard)
+`QueueCITask` | Постановка [задания CI/CD](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/ci-cd#tasks) в очередь выполнения
 
 ## Yandex DataLens {#datalens}
 
@@ -218,6 +219,10 @@ yandex.cloud.audit.<имя_сервиса>.<имя_события>
 `AlterConfigAdminApi` | Изменение конфигурации Admin API
 `CreateTopicAdminApi` | Создание топика Admin API
 `DeleteTopicAdminApi` | Удаление топика Admin API
+`GetTopic` | Получение информации о [топике](../../managed-kafka/concepts/topics.md#topics) кластера
+`GetUser` | Получение информации о [пользователе кластера](../../managed-kafka/operations/cluster-accounts.md)
+`ListTopics` | Получение списка топиков кластера
+`ListUsers` | Получение списка пользователей кластера
 
 ## Yandex Managed Service for ClickHouse® {#mch}
 

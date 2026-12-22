@@ -30,7 +30,7 @@ The maximum size of a request to and a response from the node API is 16 MB.
 
 {% endnote %}
 
-Requests to the node can be submitted by users and [service accounts](../../../iam/concepts/users/service-accounts.md) with the minimum project role of `{{ roles-datasphere-project-developer }}`. The service account must be created in the folder specified when creating the node.
+Requests to the node can be submitted by users and [service accounts](../../../iam/concepts/users/service-accounts.md) with the minimum project role of `datasphere.community-projects.developer`. The service account must be created in the folder specified when creating the node.
 
 ### Node from a model {#models-node}
 
@@ -99,8 +99,8 @@ An _alias_ is a special resource used for publishing and updating a service. It 
 
 An alias can be public or private. A public alias is available to all users logged into {{ yandex-cloud }}. A private alias is only available to accounts with the following roles:
 
-* Users with the minimum project role of `{{ roles-datasphere-project-developer }}`.
-* Service accounts with the minimum project role of `{{ roles-datasphere-project-developer }}` or created in the folder specified when creating the alias.
+* Users with the minimum project role of `datasphere.community-projects.developer`.
+* Service accounts with the minimum project role of `datasphere.community-projects.developer` or created in the folder specified when creating the alias.
 
 ## Use cases {#examples}
 

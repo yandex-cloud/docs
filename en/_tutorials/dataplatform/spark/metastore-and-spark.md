@@ -41,7 +41,7 @@ If you no longer need the resources you created, [delete them](#clear-out).
 
     1. [Create a service account](../../../iam/operations/sa/create.md) named `spark-agent` for the {{ msp-full-name }} cluster and assign it the [managed-spark.integrationProvider](../../../iam/roles-reference.md#managed-spark-integrationProvider) role to enable the {{ msp-full-name }} cluster to interact with other resources.
 
-    1. [Create a service account](../../../iam/operations/sa/create.md) named `metastore-agent` and assign it the [{{ roles.metastore.integrationProvider }}](../../../iam/roles-reference.md#managed-metastore-integrationProvider) and [storage.uploader](../../../iam/roles-reference.md#storage-uploader) roles to enable your {{ metastore-name }} cluster to [interact with other resources](../../../metadata-hub/concepts/metastore-impersonation.md) and export metadata to the {{ objstorage-name }} bucket.
+    1. [Create a service account](../../../iam/operations/sa/create.md) named `metastore-agent` and assign it the [managed-metastore.integrationProvider](../../../iam/roles-reference.md#managed-metastore-integrationProvider) and [storage.uploader](../../../iam/roles-reference.md#storage-uploader) roles to enable your {{ metastore-name }} cluster to [interact with other resources](../../../metadata-hub/concepts/metastore-impersonation.md) and export metadata to the {{ objstorage-name }} bucket.
 
     1. [Create buckets](../../../storage/operations/buckets/create.md):
 

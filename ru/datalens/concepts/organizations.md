@@ -17,7 +17,7 @@ alternate:
 
 ## Ограничения {#restrictions}
 
-* Для работы с {{ datalens-short-name }} в организации у пользователя должна быть роль `{{ roles-datalens-visitor }}` в ней. Подробнее о ролях читайте в разделе [Роли]({{ link-docs }}/iam/concepts/access-control/roles).
+* Для работы с {{ datalens-short-name }} в организации у пользователя должна быть роль `datalens.visitor` в ней. Подробнее о ролях читайте в разделе [Роли]({{ link-docs }}/iam/concepts/access-control/roles).
 * Создание новых экземпляров {{ datalens-short-name }} допускается только на уровне организации. Создание экземпляра {{ datalens-short-name }} в существующем облаке без организации теперь не поддерживается. Необходимо сначала создать организацию, а уже в ней создать {{ datalens-short-name }}.
 * В организации может быть только один экземпляр {{ datalens-short-name }}.
 * Для создания {{ datalens-short-name }} в организации необходима роль `admin` или `owner` в ней.

@@ -11,7 +11,7 @@ alternate:
 
 {% include [advisor-description](../_advisor/concept/advisor-description.md) %}
 
-Managing recommendations in {{ mmy-name }} requires the [{{ roles.mmy.editor }} role or higher](../managed-mysql/security/index.md).
+Managing recommendations in {{ mmy-name }} requires the [managed-mysql.editor role or higher](../managed-mysql/security/index.md).
 
 ## Available inspections in {{ mmy-name }} {#mmy-recommendations}
 

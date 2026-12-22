@@ -8,7 +8,7 @@ alternate:
 
 # Linking a subscription
 
-To link a subscription, you need the [{{ roles-license-manager-user }}](../../security/index.md#license-manager-user) role for the folder.
+To link a subscription, you need the [license-manager.user](../../security/index.md#license-manager-user) role for the folder.
 
 {% list tabs group=service %}
 

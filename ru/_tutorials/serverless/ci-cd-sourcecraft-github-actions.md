@@ -37,7 +37,7 @@
   1. В поле **{{ ui-key.yacloud.iam.folder.service-account.popup-robot_field_name }}** укажите `github-action`.
   1. Нажмите ![image](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.iam.folder.service-account.label_add-role }}** и выберите роли:
 
-      * `{{ roles-cr-pusher }}` — для работы с Docker-образами в реестре;
+      * `container-registry.images.pusher` — для работы с Docker-образами в реестре;
       * `serverless-containers.editor` — для управления контейнером;
       * `iam.serviceAccounts.user` — для возможности при создании ревизии контейнера указать сервисный аккаунт, от имени которого Docker-образ будет загружен из реестра.
 
@@ -82,12 +82,12 @@
           --folder-name <имя_каталога>
         ```
 
-      * `{{ roles-cr-pusher }}` — для работы с Docker-образами в реестре:
+      * `container-registry.images.pusher` — для работы с Docker-образами в реестре:
 
         ```bash
         yc resource-manager folder add-access-binding <имя_каталога> \
           --service-account-name github-action \
-          --role {{ roles-cr-pusher }} \
+          --role container-registry.images.pusher \
           --folder-name <имя_каталога>
         ```
 
@@ -98,7 +98,7 @@
 
       * `iam.serviceAccounts.user` — для возможности при создании ревизии контейнера указать сервисный аккаунт, от имени которого Docker-образ будет загружен из реестра;
       * `serverless-containers.editor` — для управления контейнером;
-      * `{{ roles-cr-pusher }}` — для работы с Docker-образами в реестре.
+      * `container-registry.images.pusher` — для работы с Docker-образами в реестре.
 
       Для этого воспользуйтесь методом REST API [setAccessBindings](../../resource-manager/api-ref/Folder/setAccessBindings.md) для ресурса [Folder](../../resource-manager/api-ref/Folder/index.md) или вызовом gRPC API [FolderService/SetAccessBindings](../../resource-manager/api-ref/grpc/Folder/setAccessBindings.md).
 

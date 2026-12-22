@@ -11,7 +11,7 @@ alternate:
 
 {% include [advisor-description](../_advisor/concept/advisor-description.md) %}
 
-Для управления рекомендациями в {{ mrd-name }} требуется роль [{{ roles.mrd.editor }} или выше](../managed-valkey/security/index.md).
+Для управления рекомендациями в {{ mrd-name }} требуется роль [managed-redis.editor или выше](../managed-valkey/security/index.md).
 
 ## Доступные инспекции в {{ mrd-name }} {#mrd-recommendations}
 

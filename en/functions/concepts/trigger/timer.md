@@ -17,7 +17,7 @@ For more information about creating a timer, see [{#T}](../../operations/trigger
 ## Roles required for timers to run correctly {#roles}
 
 * To create a timer, you need a permission for the service account under which the timer runs the operation. This permission comes with the [iam.serviceAccounts.user](../../../iam/security/index.md#iam-serviceAccounts-user) and [editor](../../../iam/roles-reference.md#editor) roles or higher.
-* To run a timer, the service account needs the `{{ roles-functions-invoker }}` role for the folder containing the function called by the timer.
+* To run a timer, the service account needs the `functions.functionInvoker` role for the folder containing the function called by the timer.
 
 Learn more about access management [here](../../security/index.md).
 

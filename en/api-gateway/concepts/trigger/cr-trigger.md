@@ -18,7 +18,7 @@ For more information about creating a trigger for {{ container-registry-name }},
 
 * To create a trigger, you need:
     * Permission for the service account under which the trigger runs the operation. This permission comes with the [iam.serviceAccounts.user](../../../iam/security/index.md#iam-serviceAccounts-user) and [editor](../../../iam/roles-reference.md#editor) roles or higher.
-    * The `{{ roles-cr-puller }}` role for the registry whose events are processed by the trigger.
+    * The `container-registry.images.puller` role for the registry whose events are processed by the trigger.
 * For the trigger to fire, the service account needs the `api-gateway.websocketBroadcaster` role for the folder containing the API gateway.
 
 Read more about [access management](../../security/index.md).

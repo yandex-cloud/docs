@@ -27,7 +27,7 @@ alternate:
 
 1. Настройте сервисный аккаунт, от имени которого будут записываться метрики в {{ monium-full-name }} и создайте авторизованный ключ.
 
-   1. [Создайте сервисный аккаунт](../../../iam/operations/sa/create.md) в каталоге, куда будут записываться метрики и [назначьте ему роль](../../../iam/operations/sa/assign-role-for-sa.md) `{{ roles-monitoring-editor }}`.
+   1. [Создайте сервисный аккаунт](../../../iam/operations/sa/create.md) в каталоге, куда будут записываться метрики и [назначьте ему роль](../../../iam/operations/sa/assign-role-for-sa.md) `monitoring.editor`.
 
    1. [Создайте авторизованный ключ](../../../iam/operations/authentication/manage-authorized-keys.md#create-authorized-key) для созданного сервисного аккаунта при помощи [{{ yandex-cloud }} CLI](../../../cli/quickstart.md):
 

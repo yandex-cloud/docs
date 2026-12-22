@@ -52,7 +52,7 @@
 
 ## Создайте сервисный аккаунт {#create-sa}
 
-Создайте [сервисный аккаунт](../../iam/concepts/users/service-accounts.md) и назначьте ему [роль](../../iam/concepts/access-control/roles.md) `{{ roles-cr-puller }}` на реестр, созданный ранее:
+Создайте [сервисный аккаунт](../../iam/concepts/users/service-accounts.md) и назначьте ему [роль](../../iam/concepts/access-control/roles.md) `container-registry.images.puller` на реестр, созданный ранее:
 
 {% list tabs group=instructions %}
 
@@ -69,7 +69,7 @@
   1. Перейдите на вкладку **{{ ui-key.yacloud.common.resource-acl.label_access-bindings }}**.
   1. В правом верхнем углу нажмите кнопку **{{ ui-key.yacloud_components.acl.action.assign-roles }}**.
   1. Нажмите кнопку ![image](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.component.acl.update-dialog.button_select-subject }}** и добавьте сервисный аккаунт, указав его идентификатор.
-  1. Нажмите **{{ ui-key.yacloud.component.acl.update-dialog.button_add-role }}** и выберите роль `{{ roles-cr-puller }}`.
+  1. Нажмите **{{ ui-key.yacloud.component.acl.update-dialog.button_add-role }}** и выберите роль `container-registry.images.puller`.
   1. Нажмите кнопку **{{ ui-key.yacloud.common.save }}**.
 
 - CLI {#cli}
@@ -99,11 +99,11 @@
       name: images-puller
       ```
 
-  1. Назначьте роль `{{ roles-cr-puller }}` сервисному аккаунту:
+  1. Назначьте роль `container-registry.images.puller` сервисному аккаунту:
 
       ```bash
       yc container registry add-access-binding <имя_или_идентификатор_реестра> \
-        --role {{ roles-cr-puller }} \
+        --role container-registry.images.puller \
         --subject serviceAccount:<идентификатор_сервисного_аккаунта>
       ```
 

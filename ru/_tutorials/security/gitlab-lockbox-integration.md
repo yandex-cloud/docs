@@ -26,7 +26,7 @@
 1. [Создайте и активируйте инстанс](../../managed-gitlab/operations/instance/instance-create.md) {{ mgl-name }}.
 1. [Создайте проект {{ GL }}]({{ gl.docs }}/ee/user/project/).
 1. [Создайте секрет](../../lockbox/operations/secret-create.md) {{ lockbox-name }} с названием `MY_SECRET`. При создании секрета укажите ключ `MY_SECRET` и текстовое значение (`textValue`) — CI-скрипт из этого руководства извлекает значение по ключу секрета.
-1. [Создайте сервисный аккаунт](../../iam/operations/sa/create.md) с ролью `{{ roles-lockbox-payloadviewer }}`.
+1. [Создайте сервисный аккаунт](../../iam/operations/sa/create.md) с ролью `lockbox.payloadViewer`.
 
     У этой роли нет прав на получение списка секретов, в результате без идентификатора секрета злоумышленник не сможет получить пароль из секрета.
 1. [Создайте переменную окружения]({{ gl.docs }}/ee/ci/variables/#for-a-project) {{ GL }} для проекта. Укажите в ней следующие настройки:

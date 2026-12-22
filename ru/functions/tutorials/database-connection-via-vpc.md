@@ -180,7 +180,7 @@ SA_ID=$(yc iam service-account get --name "$SA_NAME" --format json |
 
       ```bash
       yc lockbox secret add-access-binding --id "$SECRET_ID" \
-        --role {{ roles-lockbox-payloadviewer }} --service-account-id "$SA_ID"
+        --role lockbox.payloadViewer --service-account-id "$SA_ID"
       ```
 
       Если секрет зашифрован пользовательским ключом [{{ kms-name }}](../../kms/), дополнительно выдайте сервисному аккаунту роль `kms.keys.encrypterDecrypter` на ключ.
@@ -350,7 +350,7 @@ SA_ID=$(yc iam service-account get --name "$SA_NAME" --format json |
 
 ## Вызовите функцию {#invoke-function}
 
-Для вызова функции у вашего аккаунта должна быть роль `{{ roles-functions-invoker }}` или другая роль, дающая право вызывать функции.
+Для вызова функции у вашего аккаунта должна быть роль `functions.functionInvoker` или другая роль, дающая право вызывать функции.
 
 Вызовите функцию:
 

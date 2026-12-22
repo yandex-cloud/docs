@@ -50,7 +50,7 @@ To get started with {{ maf-name }}:
 
 1. [Create a {{ objstorage-full-name }} bucket](../storage/operations/buckets/create.md) for storing {{ maf-name }} [DAG files](concepts/index.md#about-the-service).
 1. [Create a service account](../iam/operations/sa/create.md).
-1. [Assign the service account](../iam/operations/sa/assign-role-for-sa.md) the `{{ roles.maf.integrationProvider }}` role for a folder or bucket.
+1. [Assign the service account](../iam/operations/sa/assign-role-for-sa.md) the `managed-airflow.integrationProvider` role for a folder or bucket.
 1. [Grant the `READ` permission](../storage/operations/buckets/edit-acl.md) for the bucket to the service account.
 
 ## Create a cluster {#cluster-create}
@@ -63,7 +63,7 @@ To get started with {{ maf-name }}:
 
 ## Open the {{ AF }} web interface {#web-gui}
 
-You can manage {{ AF }} through the web interface. Only users with the [{{ roles.maf.user }}](security/index.md#managed-airflow-user) role or higher can use it. To get started with the {{ AF }} web interface:
+You can manage {{ AF }} through the web interface. Only users with the [managed-airflow.user](security/index.md#managed-airflow-user) role or higher can use it. To get started with the {{ AF }} web interface:
 
 {% include [web interface](../_includes/mdb/maf/web-interface.md) %}
 

@@ -44,3 +44,7 @@ yandex.cloud.audit.mdb.kafka.<имя_события>
 `AlterConfigAdminApi` | Изменение конфигурации Admin API
 `CreateTopicAdminApi` | Создание топика Admin API
 `DeleteTopicAdminApi` | Удаление топика Admin API
+`GetTopic` | Получение информации о [топике](concepts/topics.md#topics) кластера
+`GetUser` | Получение информации о [пользователе кластера](operations/cluster-accounts.md)
+`ListTopics` | Получение списка топиков кластера
+`ListUsers` | Получение списка пользователей кластера

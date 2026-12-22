@@ -31,7 +31,7 @@ To add a user in {{ datalens-short-name }}:
 1. Enter email addresses of the users you want to invite, e.g., `{{ login-example }}`.
 1. Click **Send invitations**.
 
-The user will receive a {{ datalens-short-name }} invitation email. Once the user accepts the invitation and selects the account for access, they can log in to your organization. The user will get the `{{ roles-datalens-creator }}` role in the organization with the current {{ datalens-short-name }} instance. To log in to {{ datalens-short-name }}, the user will need a [seat](../settings/seats.md).
+The user will receive a {{ datalens-short-name }} invitation email. Once the user accepts the invitation and selects the account for access, they can log in to your organization. The user will get the `datalens.creator` role in the organization with the current {{ datalens-short-name }} instance. To log in to {{ datalens-short-name }}, the user will need a [seat](../settings/seats.md).
 
 ![image](../../_assets/datalens/settings/users-settings.png)
 
@@ -43,12 +43,12 @@ To invite a user with a Yandex account, follow [this {{ org-full-name }} guide](
 
 {% note warning %}
 
-Users can only use {{ datalens-short-name }} if they have a role that enables access to the service. To ensure they have access, wait for them to accept the invitation to your organization and [assign]({{ link-docs }}/organization/security/#add-role) them the `{{ roles-datalens-visitor }}` role.
+Users can only use {{ datalens-short-name }} if they have a role that enables access to the service. To ensure they have access, wait for them to accept the invitation to your organization and [assign]({{ link-docs }}/organization/security/#add-role) them the `datalens.visitor` role.
 
 {% endnote %}
 
 #### Adding a federated user {#federated-user}
 
-If you set up an [identity federation]({{ link-docs }}/organization/concepts/add-federation), follow [this guide]({{ link-docs }}/organization/operations/add-account#add-user-sso) to add a new federated user. After that, make sure to [assign]({{ link-docs }}/organization/security/#add-role) them the `{{ roles-datalens-visitor }}` role.
+If you set up an [identity federation]({{ link-docs }}/organization/concepts/add-federation), follow [this guide]({{ link-docs }}/organization/operations/add-account#add-user-sso) to add a new federated user. After that, make sure to [assign]({{ link-docs }}/organization/security/#add-role) them the `datalens.visitor` role.
 
 {% include [datalens-federation-user-link](../../_includes/datalens/datalens-federation-user-link.md) %}

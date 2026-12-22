@@ -11,7 +11,7 @@ alternate:
 
 {% include [advisor-description](../_advisor/concept/advisor-description.md) %}
 
-Managing recommendations in {{ mmg-name }} requires the [{{ roles.mmg.editor }} role or higher](../storedoc/security/index.md).
+Managing recommendations in {{ mmg-name }} requires the [managed-mongodb.editor role or higher](../storedoc/security/index.md).
 
 ## Available inspections in {{ mmg-name }} {#mmg-recommendations}
 

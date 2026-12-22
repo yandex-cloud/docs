@@ -4,6 +4,54 @@
 
 ## Текущая версия {#latest-release}
 
+### Версия 1.56.0 (22.12.26) {#v-1-56-0}
+
+#### Apache Hive™ Metastore {#v-1-56-0-metastore-name}
+
+* Для отправки логов в Monium используйте `--logging` и `--logging-min-level` вместо `--log-enabled` и `--log-min-level`. Параметры `--log-folder-id` и `--log-group-id` удалены из команд:
+  * `yc managed-metastore cluster create`;
+  * `yc managed-metastore cluster update`.
+
+#### Audit Trails {#v-1-56-0-at-name}
+
+* Добавлен параметр `--destination-serverless-trigger-id` в команды создания и изменения трейла для отправки событий аудита в триггер Serverless:
+  * `yc audit-trails trail create`;
+  * `yc audit-trails trail update`.
+
+#### Managed Service for Apache Airflow™ {#v-1-56-0-maf-name}
+
+* Для отправки логов в Monium используйте `--logging` и `--logging-min-level` вместо `--log-enabled` и `--log-min-level`. Параметры `--log-folder-id` и `--log-group-id` удалены из команд:
+  * `yc managed-airflow cluster create`;
+  * `yc managed-airflow cluster update`.
+
+#### Managed Service for Apache Kafka® {#v-1-56-0-mkf-name}
+
+* Добавлен параметр `--dedicated` в команду `yc managed-kafka connector-iceberg-sink create` для размещения воркеров коннектора на выделенных хостах.
+* Добавлены параметры `--bucket-name`, `--service-account-id` в команды для подключения Iceberg Sink коннектора на выделенных хостах к Object Storage через сервисный аккаунт:
+  * `yc managed-kafka connector-iceberg-sink create`;
+  * `yc managed-kafka connector-iceberg-sink update`.
+
+#### Managed Service for Apache Spark™ {#v-1-56-0-msp-name}
+
+* Для отправки логов в Monium используйте `--logging` вместо `--log-enabled`. Параметры `--log-folder-id` и `--log-group-id` удалены из команд:
+  * `yc managed-spark cluster create`;
+  * `yc managed-spark cluster update`.
+
+#### Managed Service for Trino {#v-1-56-0-mtr-name}
+
+* Для отправки логов в Monium используйте `--logging` и `--logging-min-level` вместо `--log-enabled` и `--log-min-level`. Параметры `--log-folder-id` и `--log-group-id` удалены из команд:
+  * `yc managed-trino cluster create`;
+  * `yc managed-trino cluster update`.
+
+#### Yandex Identity Hub {#v-1-56-0-org-name}
+
+* Добавлен параметр `--expires-at` для указания срока действия учетной записи пользователя в командах:
+  * `yc organization-manager idp user create`;
+  * `yc organization-manager idp user update`;
+  * `yc organization-manager idp user suspend`.
+
+## Предыдущие релизы {#previous-release}
+
 ### Версия 1.55.0 (18.12.26) {#v-1-55-0}
 
 #### Yandex Identity Hub {#v-1-55-0-org-name}
@@ -17,8 +65,6 @@
 
 * Если указанный в `--config` файл отсутствует, `yc` сообщает путь к нему до обращения к сервису. Команды `init`, `config set` и `config profile create` по-прежнему могут создать новый файл.
 * Добавлены автоматические проверки установки обновления `yc` и сохранения предыдущей версии при ошибке загрузки или запуска новой версии.
-
-## Предыдущие релизы {#previous-release}
 
 ### Версия 1.54.0 (17.12.26) {#v-1-54-0}
 

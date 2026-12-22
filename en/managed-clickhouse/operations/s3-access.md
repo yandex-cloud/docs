@@ -95,7 +95,7 @@ For example, if your {{ objstorage-name }} bucket contains a file named `table.t
 
 - S3 table
 
-  1. Assign the `{{ roles.mch.editor }}` and `storage.uploader` roles to the service account attached to the {{ mch-name }} cluster.
+  1. Assign the `managed-clickhouse.editor` and `storage.uploader` roles to the service account attached to the {{ mch-name }} cluster.
   1. Create a table:
   
      ```sql
@@ -115,7 +115,7 @@ For example, if your {{ objstorage-name }} bucket contains a file named `table.t
 
 - s3 function
 
-  1. Assign the `{{ roles.mch.editor }}` and `storage.uploader` roles to the service account attached to the {{ mch-name }} cluster.
+  1. Assign the `managed-clickhouse.editor` and `storage.uploader` roles to the service account attached to the {{ mch-name }} cluster.
   1. Insert data:
      
      ```sql

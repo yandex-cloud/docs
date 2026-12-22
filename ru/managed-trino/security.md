@@ -92,7 +92,7 @@ alternate:
 
 Чтобы [просматривать логи кластера](operations/cluster-logs.md) в {{ monium-name }}, назначьте пользователю роль [monium.logs.reader](../monium/security/index.md#monium-logs-reader) на каталог, в котором находится кластер.
 
-Чтобы создать кластер {{ mtr-name }}, нужна роль [managed-trino.editor](#managed-trino-editor) на каталог, а также роли [{{ roles-vpc-user }}](../vpc/security/index.md#vpc-user) для работы с сетью и [iam.serviceAccounts.user](../iam/security/index.md#iam-serviceAccounts-user) для привязки сервисного аккаунта.
+Чтобы создать кластер {{ mtr-name }}, нужна роль [managed-trino.editor](#managed-trino-editor) на каталог, а также роли [vpc.user](../vpc/security/index.md#vpc-user) для работы с сетью и [iam.serviceAccounts.user](../iam/security/index.md#iam-serviceAccounts-user) для привязки сервисного аккаунта.
 
 Сервисному аккаунту кластера назначьте роль [managed-trino.integrationProvider](#managed-trino-integrationProvider) на каталог {{ yandex-cloud }}, в котором находится кластер. Она позволяет кластеру отправлять метрики и логи в {{ monium-name }}. Дополнительные роли зависят от [интеграций кластера](concepts/impersonation.md).
 

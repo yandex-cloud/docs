@@ -10,7 +10,7 @@ alternate:
 
 {% note info %}
 
-Для включения возможности работы с удаленной IDE в сообществе у вас должна быть [роль](../../security/index.md#roles-list) `{{ roles-datasphere-communities-admin }}`. Получить ссылку для подключения к проекту из IDE может только пользователь с ролью `{{ roles-datasphere-project-developer }}` или выше.
+Для включения возможности работы с удаленной IDE в сообществе у вас должна быть [роль](../../security/index.md#roles-list) `datasphere.communities.admin`. Получить ссылку для подключения к проекту из IDE может только пользователь с ролью `datasphere.community-projects.developer` или выше.
 
 {% endnote %}
 

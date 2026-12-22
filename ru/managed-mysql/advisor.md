@@ -11,7 +11,7 @@ alternate:
 
 {% include [advisor-description](../_advisor/concept/advisor-description.md) %}
 
-Для управления рекомендациями в {{ mmy-name }} требуется роль [{{ roles.mmy.editor }} или выше](../managed-mysql/security/index.md).
+Для управления рекомендациями в {{ mmy-name }} требуется роль [managed-mysql.editor или выше](../managed-mysql/security/index.md).
 
 ## Доступные инспекции в {{ mmy-name }} {#mmy-recommendations}
 

@@ -17,8 +17,8 @@ alternate:
 
 ## Роли, необходимые для корректной работы триггера {#roles}
 
-* Для создания триггера вам необходимо разрешение на сервисный аккаунт, от имени которого будет вызываться контейнер. Это разрешение входит в роли [iam.serviceAccounts.user](../../../iam/roles-reference.md#iam-serviceAccounts-user), [{{ roles-editor }}](../../../iam/roles-reference.md#editor) и выше.
-* Сервисному аккаунту необходима роль `{{ roles-serverless-containers-invoker }}` на контейнер, который вызывает триггер.
+* Для создания триггера вам необходимо разрешение на сервисный аккаунт, от имени которого будет вызываться контейнер. Это разрешение входит в роли [iam.serviceAccounts.user](../../../iam/roles-reference.md#iam-serviceAccounts-user), [editor](../../../iam/roles-reference.md#editor) и выше.
+* Сервисному аккаунту необходима роль `serverless-containers.containerInvoker` на контейнер, который вызывает триггер.
 
 ## Формат сообщения от триггера для {{ forms-full-name }} {#format}
 

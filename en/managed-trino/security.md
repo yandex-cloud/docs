@@ -84,7 +84,7 @@ To run queries against {{ TR }} and use its web UI, the [managed-trino.user](#ma
 
 To view info on {{ TR }} clusters and access permissions granted for them, their maintenance tasks, and quotas, the [managed-trino.viewer](#managed-trino-viewer) for the resources in question is sufficient.
 
-To create a {{ mtr-name }} cluster, you need the [managed-trino.editor](#managed-trino-editor) role for the folder, as well as [{{ roles-vpc-user }}](../vpc/security/index.md#vpc-user) roles for working with the network and [iam.serviceAccounts.user](../iam/security/index.md#iam-serviceAccounts-user) for attaching a service account. Additional roles for working with logs are listed in the [cluster creation guide](operations/cluster-create.md#roles).
+To create a {{ mtr-name }} cluster, you need the [managed-trino.editor](#managed-trino-editor) role for the folder, as well as [vpc.user](../vpc/security/index.md#vpc-user) roles for working with the network and [iam.serviceAccounts.user](../iam/security/index.md#iam-serviceAccounts-user) for attaching a service account. Additional roles for working with logs are listed in the [cluster creation guide](operations/cluster-create.md#roles).
 
 You can always assign a role with more permissions, e.g., `managed-trino.admin` instead of `managed-trino.editor`.
 

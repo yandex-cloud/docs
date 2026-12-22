@@ -65,7 +65,7 @@ To create a network:
   1. [Navigate]({{ link-console-main }}/link/iam) to **{{ ui-key.yacloud.iam.folder.dashboard.label_iam }}**.
   1. Click **{{ ui-key.yacloud.iam.folder.service-accounts.button_add }}**.
   1. In the window that opens, enter the service account **{{ ui-key.yacloud.iam.folder.service-account.popup-robot_field_name }}**: `alb-logging-service-account`.
-  1. Add the `{{ roles-functions-invoker }}` and `editor` roles.
+  1. Add the `functions.functionInvoker` and `editor` roles.
   1. Click **{{ ui-key.yacloud.iam.folder.service-account.popup-robot_button_add }}**.
 
 {% endlist %}

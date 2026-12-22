@@ -18,7 +18,7 @@ The recommended visualization types are charts and dashboards in [{{ monitoring-
 ## Connecting a data source {#data-source}
 
 1. In the [management console]({{ link-console-main }}), go to the folder that stores your data.
-1. [Create a service account](../../../../iam/operations/sa/create.md) with the `{{ roles-monitoring-viewer }}` role for the selected folder.
+1. [Create a service account](../../../../iam/operations/sa/create.md) with the `monitoring.viewer` role for the selected folder.
 1. [Create an API key](../../../../iam/operations/authentication/manage-api-keys.md#create-api-key) for the service account.
 1. Open your {{ grafana-name }} homepage.
 1. In the main menu, select **Configuration → Data Sources**.
@@ -35,7 +35,7 @@ The recommended visualization types are charts and dashboards in [{{ monitoring-
 |----|----|----|
 | `404` | Endpoint not found. Make sure the configuration specifies the correct `url`. | ```not_found: workspace not found: monb1piptmdo********``` |
 | `401` | Service account not found. Make sure the configuration specifies the correct [API key](../../../../iam/concepts/authorization/api-key.md). | ```auth: cannot authenticate by either token or api-key, cause: UNAUTHENTICATED: The token is invalid``` |
-| `403` | No read permissions. Make sure the service account has the `{{ roles-monitoring-viewer }}` role for the selected folder. | ```auth: PERMISSION_DENIED: Permission denied```|
+| `403` | No read permissions. Make sure the service account has the `monitoring.viewer` role for the selected folder. | ```auth: PERMISSION_DENIED: Permission denied```|
 | `429` | [Number of HTTP API read requests per second](../index.md#limits) quota exceeded | ```execution: too many requests: monb1piptmdo********``` |
 | `400` | Too many lines returned in the response. Try refining your query. | ```bad_data: Too many metrics are loaded by selectors {job=='grafana'}, expected not more than: 300000``` |
 

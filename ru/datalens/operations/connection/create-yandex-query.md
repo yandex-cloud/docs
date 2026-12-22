@@ -17,7 +17,7 @@ alternate:
 
 {% note info %}
 
-Для создания подключения требуется [сервисный аккаунт]({{ link-docs }}/iam/concepts/users/service-accounts) с [ролью]({{ link-docs }}/iam/operations/sa/assign-role-for-sa) `yq.editor` (или `{{ roles-editor }}`) на каталог, в котором создано соединение {{ yq-full-name }}.
+Для создания подключения требуется [сервисный аккаунт]({{ link-docs }}/iam/concepts/users/service-accounts) с [ролью]({{ link-docs }}/iam/operations/sa/assign-role-for-sa) `yq.editor` (или `editor`) на каталог, в котором создано соединение {{ yq-full-name }}.
 
 {% endnote %}
 

@@ -115,6 +115,12 @@
               "ttl": "string",
               "ptr": "boolean"
             }
+          ],
+          "delegatedPrefixes": [
+            {
+              "ipamCidrId": "string",
+              "prefix": "string"
+            }
           ]
         },
         "primaryV6Address": {
@@ -137,6 +143,12 @@
               "dnsZoneId": "string",
               "ttl": "string",
               "ptr": "boolean"
+            }
+          ],
+          "delegatedPrefixes": [
+            {
+              "ipamCidrId": "string",
+              "prefix": "string"
             }
           ]
         },
@@ -340,6 +352,7 @@ A list of messages that carry the error details. ||
 || address | **string** ||
 || oneToOneNat | **[OneToOneNat](#yandex.cloud.compute.v1.OneToOneNat)** ||
 || dnsRecords[] | **[DnsRecord](#yandex.cloud.compute.v1.DnsRecord)** ||
+|| delegatedPrefixes[] | **[IpamCidr](#yandex.cloud.compute.v1.IpamCidr)** ||
 |#
 
 ## OneToOneNat {#yandex.cloud.compute.v1.OneToOneNat}
@@ -362,4 +375,12 @@ A list of messages that carry the error details. ||
 || dnsZoneId | **string** ||
 || ttl | **string** (int64) ||
 || ptr | **boolean** ||
+|#
+
+## IpamCidr {#yandex.cloud.compute.v1.IpamCidr}
+
+#|
+||Field | Description ||
+|| ipamCidrId | **string** ||
+|| prefix | **string** ||
 |#

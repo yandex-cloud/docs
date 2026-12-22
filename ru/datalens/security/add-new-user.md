@@ -31,7 +31,7 @@ alternate:
 1. Введите почтовые адреса пользователей, которых вы хотите пригласить (например, `{{ login-example }}`).
 1. Нажмите кнопку **Отправить приглашения**.
 
-Пользователь получит на почту приглашение в {{ datalens-short-name }}. Приняв приглашение и выбрав аккаунт для входа, пользователь сможет войти в вашу организацию. Пользователь получит роль `{{ roles-datalens-creator }}` в организации с текущим экземпляром {{ datalens-short-name }}. Для входа в {{ datalens-short-name }} пользователю потребуется [рабочее место](../settings/seats.md).
+Пользователь получит на почту приглашение в {{ datalens-short-name }}. Приняв приглашение и выбрав аккаунт для входа, пользователь сможет войти в вашу организацию. Пользователь получит роль `datalens.creator` в организации с текущим экземпляром {{ datalens-short-name }}. Для входа в {{ datalens-short-name }} пользователю потребуется [рабочее место](../settings/seats.md).
 
 ![image](../../_assets/datalens/settings/users-settings.png)
 
@@ -43,12 +43,12 @@ alternate:
 
 {% note warning %}
 
-Пользователь сможет открыть {{ datalens-short-name }} только после получения роли для доступа к сервису. Поэтому дождитесь, когда он примет приглашение в организацию и [назначьте]({{ link-docs }}/organization/security/#add-role) ему роль `{{ roles-datalens-visitor }}`.
+Пользователь сможет открыть {{ datalens-short-name }} только после получения роли для доступа к сервису. Поэтому дождитесь, когда он примет приглашение в организацию и [назначьте]({{ link-docs }}/organization/security/#add-role) ему роль `datalens.visitor`.
 
 {% endnote %}
 
 #### Добавить федеративного пользователя {#federated-user}
 
-Если у вас настроена [федерация удостоверений]({{ link-docs }}/organization/concepts/add-federation), добавьте федеративного пользователя по [инструкции]({{ link-docs }}/organization/operations/add-account#add-user-sso). После добавления [назначьте]({{ link-docs }}/organization/security/#add-role) ему роль `{{ roles-datalens-visitor }}`.
+Если у вас настроена [федерация удостоверений]({{ link-docs }}/organization/concepts/add-federation), добавьте федеративного пользователя по [инструкции]({{ link-docs }}/organization/operations/add-account#add-user-sso). После добавления [назначьте]({{ link-docs }}/organization/security/#add-role) ему роль `datalens.visitor`.
 
 {% include [datalens-federation-user-link](../../_includes/datalens/datalens-federation-user-link.md) %}

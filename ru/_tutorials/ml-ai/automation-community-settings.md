@@ -147,8 +147,8 @@
        projects[user_id] = res.json()['projects'][0]
        project_id = res.json()['projects'][0]['id']
       
-       # Добавьте в проект себя с ролью {{ roles-datasphere-project-admin }} 
-       # и пользователя с ролью {{ roles-datasphere-project-developer }}
+       # Добавьте в проект себя с ролью datasphere.community-projects.admin 
+       # и пользователя с ролью datasphere.community-projects.developer
        data={}
        data['accessBindings'] = [{
          "roleId": 'datasphere.community-projects.admin',

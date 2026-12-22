@@ -18,7 +18,11 @@ alternate:
 ## Подключить data source {#data-source}
 
 1. В [консоли управления]({{ link-console-main }}) перейдите в каталог, в котором хранятся данные.
-1. [Создайте сервисный аккаунт](../../../../iam/operations/sa/create.md) с ролью `{{ roles-monitoring-viewer }}` на выбранный каталог.
+1. [Создайте сервисный аккаунт](../../../../iam/operations/sa/create.md) или выберите существующий.
+1. Если у сервисного аккаунта нет права на чтение метрик из [шарда](../../../security/index.md#granular-access) воркспейса, [назначьте ему роль](../../../collector/project.md#project-access) `monium.metrics.reader` на этот шард.
+
+   {% include [prometheus-workspace-shard](../../../../_includes/monium/prometheus-workspace-shard.md) %}
+
 1. [Создайте API-ключ](../../../../iam/operations/authentication/manage-api-keys.md#create-api-key) для сервисного аккаунта.
 1. Откройте главную страницу вашей инсталляции {{ grafana-name }}.
 1. В главном меню выберите **Configuration → Data Sources**.
@@ -35,7 +39,7 @@ alternate:
 |----|----|----|
 | `404` | Эндпоинт не найден. Убедитесь, что в конфигурации указан правильный `url`. | ```not_found: workspace not found: monb1piptmdo********``` |
 | `401` | Сервисный аккаунт не найден. Убедитесь, что в конфигурации указан правильный [API-ключ](../../../../iam/concepts/authorization/api-key.md). | ```auth: cannot authenticate by either token or api-key, cause: UNAUTHENTICATED: The token is invalid``` |
-| `403` | Отсутствуют права на чтение. Убедитесь, что сервисный аккаунт имеет роль `{{ roles-monitoring-viewer }}` на выбранный каталог. | ```auth: PERMISSION_DENIED: Permission denied```|
+| `403` | Проверьте, есть ли у сервисного аккаунта право на чтение метрик из шарда, связанного с воркспейсом. | ```auth: PERMISSION_DENIED: Permission denied```|
 | `429` | Превышена квота [Количество запросов в секунду на чтение через HTTP API](../index.md#limits). | ```execution: too many requests: monb1piptmdo********``` |
 | `400` | Запрос вернул слишком много линий. Попробуйте уточнить запрос. | ```bad_data: Too many metrics are loaded by selectors {job=='grafana'}, expected not more than: 300000``` |
 

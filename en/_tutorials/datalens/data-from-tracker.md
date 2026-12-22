@@ -153,7 +153,7 @@ We recommend creating a separate {{ tracker-short-name }} account to use the ser
     1. Set the trigger type to **{{ ui-key.yacloud.serverless-functions.triggers.form.label_timer }}**.
     1. In the **{{ ui-key.yacloud.serverless-functions.triggers.form.field_cron-expression }}** field, select `{{ ui-key.yacloud.common.button_cron-day }}`.
     1. Under **{{ ui-key.yacloud.serverless-functions.triggers.form.section_function }}**, click **{{ ui-key.yacloud.common.create }}**.
-    1. Enter the account name. By default, the account has the `{{ roles-functions-invoker }}` role to work with the trigger.
+    1. Enter the account name. By default, the account has the `functions.functionInvoker` role to work with the trigger.
     1. Click **{{ ui-key.yacloud.iam.folder.service-account.popup-robot_button_add }}**.
     1. Click **{{ ui-key.yacloud.serverless-functions.triggers.form.button_create-trigger }}**.
 

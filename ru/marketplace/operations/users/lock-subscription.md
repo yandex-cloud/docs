@@ -8,7 +8,7 @@ alternate:
 
 # Привязка подписки
 
-Для привязки подписки необходима роль [{{ roles-license-manager-user }}](../../security/index.md#license-manager-user) на каталог.
+Для привязки подписки необходима роль [license-manager.user](../../security/index.md#license-manager-user) на каталог.
 
 {% note warning %}
 

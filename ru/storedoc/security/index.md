@@ -32,7 +32,7 @@ alternate:
 
 ## Какие роли действуют в сервисе {#roles-list}
 
-На диаграмме показано, какие роли есть в сервисе и как они наследуют разрешения друг друга. Например, в `{{ roles-editor }}` входят все разрешения `{{ roles-viewer }}`. После диаграммы дано описание каждой роли.
+На диаграмме показано, какие роли есть в сервисе и как они наследуют разрешения друг друга. Например, в `editor` входят все разрешения `viewer`. После диаграммы дано описание каждой роли.
 
 {% include [roles-managed-storedoc](../../_mermaid/roles/managed-storedoc.md) %}
 
@@ -118,13 +118,13 @@ alternate:
 
 ## Какие роли необходимы {#required-roles}
 
-Чтобы пользоваться сервисом, необходима роль [{{ roles.mmg.editor }} или выше](../../iam/concepts/access-control/roles.md) на каталог, в котором создается кластер. Роль `{{ roles.mmg.viewer }}` позволит только просматривать список кластеров.
+Чтобы пользоваться сервисом, необходима роль [managed-mongodb.editor или выше](../../iam/concepts/access-control/roles.md) на каталог, в котором создается кластер. Роль `managed-mongodb.viewer` позволит только просматривать список кластеров.
 
-Чтобы создать кластер {{ mmg-name }}, нужна роль [{{ roles-vpc-user }}](../../vpc/security/index.md#vpc-user) и роль `{{ roles.mmg.editor }}` или выше.
+Чтобы создать кластер {{ mmg-name }}, нужна роль [vpc.user](../../vpc/security/index.md#vpc-user) и роль `managed-mongodb.editor` или выше.
 
 {% include [roles-mdb-viewer](../../_includes/mdb/roles-mdb-viewer-access-control.md) %}
 
-Вы всегда можете назначить роль, которая дает более широкие разрешения. Например, назначить `{{ roles.mmg.admin }}` вместо `{{ roles.mmg.editor }}`.
+Вы всегда можете назначить роль, которая дает более широкие разрешения. Например, назначить `managed-mongodb.admin` вместо `managed-mongodb.editor`.
 
 ## Что дальше {#whats-next}
 

@@ -131,7 +131,7 @@
 
     {% endlist %}
 
-1. Назначьте сервисному аккаунту [роль](../../iam/concepts/access-control/roles.md) `{{ roles-admin }}` на облако: 
+1. Назначьте сервисному аккаунту [роль](../../iam/concepts/access-control/roles.md) `admin` на облако: 
 
     {% list tabs group=instructions %}
 
@@ -141,7 +141,7 @@
       1. Перейдите на вкладку **{{ ui-key.yacloud.common.resource-acl.label_access-bindings }}**.
       1. Найдите аккаунт `sa-live-debug` в списке и нажмите значок ![image](../../_assets/console-icons/ellipsis.svg).
       1. Выберите ![image](../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud_components.acl.action.edit-roles }}**.
-      1. В открывшемся окне нажмите кнопку ![image](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud_components.acl.button.add-role }}** и выберите роль `{{ roles-admin }}`.
+      1. В открывшемся окне нажмите кнопку ![image](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud_components.acl.button.add-role }}** и выберите роль `admin`.
       1. Нажмите кнопку **{{ ui-key.yacloud.common.save }}**.
 
     - CLI {#cli}
@@ -150,7 +150,7 @@
 
       ```
       yc resource-manager cloud add-access-binding <идентификатор_облака> \
-         --role {{ roles-admin }} \
+         --role admin \
          --subject serviceAccount:<идентификатор_сервисного_аккаунта>
       ```
 
@@ -164,9 +164,9 @@
       1. Опишите в конфигурационном файле параметры ресурсов, которые необходимо создать:
 
           ```
-          resource "yandex_resourcemanager_cloud_iam_member" "{{ roles-admin }}" {
+          resource "yandex_resourcemanager_cloud_iam_member" "admin" {
             cloud_id = "<идентификатор_облака>"
-            role     = "{{ roles-admin }}"
+            role     = "admin"
             member   = "serviceAccount:<идентификатор_сервисного_аккаунта>"
           }
           ```

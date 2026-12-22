@@ -17,7 +17,7 @@ alternate:
 
 ## Роли, необходимые для корректной работы триггера {#roles}
 
-* Для создания триггера вам необходимо разрешение на сервисный аккаунт, от имени которого сообщения будут отправляться в WebSocket-соединения. Это разрешение входит в роли [iam.serviceAccounts.user](../../../iam/roles-reference.md#iam-serviceAccounts-user), [{{ roles-editor }}](../../../iam/roles-reference.md#editor) и выше.
+* Для создания триггера вам необходимо разрешение на сервисный аккаунт, от имени которого сообщения будут отправляться в WebSocket-соединения. Это разрешение входит в роли [iam.serviceAccounts.user](../../../iam/roles-reference.md#iam-serviceAccounts-user), [editor](../../../iam/roles-reference.md#editor) и выше.
 * Сервисному аккаунту необходима роль `api-gateway.websocketBroadcaster` на каталог, в котором находится API-шлюз.
 
 ## Формат сообщения от триггера для {{ forms-full-name }} {#format}

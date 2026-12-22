@@ -52,13 +52,13 @@ resource "yandex_iam_service_account" "invoker" {
 
 resource "yandex_resourcemanager_folder_iam_member" "sa-role-scanner" {
   folder_id   = var.folder_id
-  role        = "{{ roles-cr-images-scanner }}"
+  role        = "container-registry.images.scanner"
   member      = "serviceAccount:${yandex_iam_service_account.scanner.id}"
 }
 
 resource "yandex_resourcemanager_folder_iam_member" "sa-role-invoker" {
   folder_id   = var.folder_id
-  role        = "{{ roles-functions-invoker }}"
+  role        = "functions.functionInvoker"
   member      = "serviceAccount:${yandex_iam_service_account.invoker.id}"
 }
 

@@ -548,4 +548,6 @@ Yandex Cloud Interconnect позволяет организовать выдел
 
  - [ListOperations](api-ref/TrunkConnection/listOperations.md)
 
+ - [Аудитные логи Audit Trails](at-ref.md)
+
  - [История изменений](release-notes.md)

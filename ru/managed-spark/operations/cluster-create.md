@@ -20,7 +20,7 @@ alternate:
 Для создания кластера {{ SPRK }} вашему аккаунту в {{ yandex-cloud }} нужны роли:
 
 * [managed-spark.admin](../security.md#managed-spark-admin) — чтобы создать кластер;
-* [{{ roles-vpc-user }}](../../vpc/security/index.md#vpc-user) — чтобы работать с [сетью](../../vpc/concepts/network.md#network) кластера;
+* [vpc.user](../../vpc/security/index.md#vpc-user) — чтобы работать с [сетью](../../vpc/concepts/network.md#network) кластера;
 * [iam.serviceAccounts.user](../../iam/security/index.md#iam-serviceAccounts-user) — чтобы привязать сервисный аккаунт к кластеру.
 
 Сервисному аккаунту кластера должны быть назначены роли `managed-spark.integrationProvider` и `storage.editor`. Это даст кластеру нужные права для работы с пользовательскими ресурсами.

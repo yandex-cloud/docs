@@ -110,7 +110,7 @@ Cоздайте два [сервисных аккаунта]({{ link-docs }}/iam
 * `workflow-sa` — от его имени будет выполняться [рабочий процесс]({{ link-docs-ai }}ai-studio/concepts/workflows/workflow) {{ sw-name }};
 * `github-worker` — от его имени будет запускаться рабочий процесс при получении запроса от сценария GitHub Actions.
 
-1. Создайте сервисный аккаунт `workflow-sa` и назначьте ему [роли]({{ link-docs }}/iam/concepts/access-control/roles) [`{{ roles-lockbox-payloadviewer }}`]({{ link-docs }}/lockbox/security/index#lockbox-payloadViewer) и [`ai.languageModels.user`]({{ link-docs-ai }}ai-studio/security/index#languageModels-user):
+1. Создайте сервисный аккаунт `workflow-sa` и назначьте ему [роли]({{ link-docs }}/iam/concepts/access-control/roles) [`lockbox.payloadViewer`]({{ link-docs }}/lockbox/security/index#lockbox-payloadViewer) и [`ai.languageModels.user`]({{ link-docs-ai }}ai-studio/security/index#languageModels-user):
 
     {% list tabs group=instructions %}
 
@@ -120,7 +120,7 @@ Cоздайте два [сервисных аккаунта]({{ link-docs }}/iam
         1. [Перейдите]({{ link-console-main }}/link/iam) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_iam }}**.
         1. Нажмите кнопку **{{ ui-key.yacloud.iam.folder.service-accounts.button_add }}**.
         1. Введите имя сервисного аккаунта `workflow-sa`.
-        1. Нажмите кнопку ![image](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.component.acl.update-dialog.button_add-role }}** и выберите роли [`{{ roles-lockbox-payloadviewer }}`]({{ link-docs }}/lockbox/security/index#lockbox-payloadViewer) и [`ai.languageModels.user`]({{ link-docs-ai }}ai-studio/security/index#languageModels-user).
+        1. Нажмите кнопку ![image](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.component.acl.update-dialog.button_add-role }}** и выберите роли [`lockbox.payloadViewer`]({{ link-docs }}/lockbox/security/index#lockbox-payloadViewer) и [`ai.languageModels.user`]({{ link-docs-ai }}ai-studio/security/index#languageModels-user).
         1. Нажмите кнопку **{{ ui-key.yacloud.iam.folder.service-account.popup-robot_button_add }}**.
 
     - CLI {#cli}

@@ -12,7 +12,7 @@ To set up automatic recognition of audio files using {{ speechkit-short-name }}:
 ## Getting started {#before-you-begin}
 
 1. [Create](../../iam/operations/sa/create.md) a service account named `asr-batch-sa`.
-1. [Assign](../../iam/operations/sa/assign-role-for-sa.md) the `storage.editor`, `{{ roles-functions-invoker }}`, and `{{ roles-speechkit-stt }}` roles to the service account for the folder in which it was created.
+1. [Assign](../../iam/operations/sa/assign-role-for-sa.md) the `storage.editor`, `functions.functionInvoker`, and `ai.speechkit-stt.user` roles to the service account for the folder in which it was created.
 1. [Create](../../iam/operations/authentication/manage-access-keys.md#create-access-key) a static access key for the service account.
 
 

@@ -18,7 +18,7 @@ alternate:
 
 * Для создания триггера вам необходимы:
     * Разрешение на сервисный аккаунт, от имени которого триггер выполняет операцию. Это разрешение входит в роли [iam.serviceAccounts.user](../../../iam/security/index.md#iam-serviceAccounts-user), [editor](../../../iam/roles-reference.md#editor) и выше.
-    * Роль `{{ roles-cr-puller }}` на реестр, события которого триггер обрабатывает.
+    * Роль `container-registry.images.puller` на реестр, события которого триггер обрабатывает.
 * Для работы триггера сервисному аккаунту необходима роль `api-gateway.websocketBroadcaster` на каталог, в котором находится API-шлюз.
 
 Подробнее об [управлении доступом](../../security/index.md).

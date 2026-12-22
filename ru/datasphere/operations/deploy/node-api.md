@@ -11,7 +11,7 @@ alternate:
 
 {% include [models-node-request](../../../_includes/datasphere/models-node-request.md) %}
 
-Отправлять запросы в ноду могут пользователи и [сервисные аккаунты](../../../iam/concepts/users/service-accounts.md) с минимальной ролью в проекте `{{ roles-datasphere-project-developer }}`. Сервисный аккаунт также должен находиться в том же каталоге, что и нода.
+Отправлять запросы в ноду могут пользователи и [сервисные аккаунты](../../../iam/concepts/users/service-accounts.md) с минимальной ролью в проекте `datasphere.community-projects.developer`. Сервисный аккаунт также должен находиться в том же каталоге, что и нода.
 
 {% list tabs %}
 

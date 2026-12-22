@@ -80,8 +80,8 @@ Install the following tools in the local environment:
    {% endnote %}
 
 1. [Create these service accounts](../../iam/operations/sa/create.md):
-   * Service account for resources with the [{{ roles-editor }}](../../iam/roles-reference.md#editor) [role](../../iam/concepts/access-control/roles.md) for the [{{ managed-k8s-full-name }} cluster](../../managed-kubernetes/concepts/index.md#kubernetes-cluster) folder. This service account will be used to create {{ managed-k8s-name }} cluster resources.
-   * Service account for [nodes](../../managed-kubernetes/concepts/index.md#node-group) with the [{{ roles-cr-puller }}](../../container-registry/security/index.md#choosing-roles) role for the Docker image registry folder. Nodes will use this account to pull the required Docker images from the registry.
+   * Service account for resources with the [editor](../../iam/roles-reference.md#editor) [role](../../iam/concepts/access-control/roles.md) for the [{{ managed-k8s-full-name }} cluster](../../managed-kubernetes/concepts/index.md#kubernetes-cluster) folder. This service account will be used to create {{ managed-k8s-name }} cluster resources.
+   * Service account for [nodes](../../managed-kubernetes/concepts/index.md#node-group) with the [container-registry.images.puller](../../container-registry/security/index.md#choosing-roles) role for the Docker image registry folder. Nodes will use this account to pull the required Docker images from the registry.
 
    You can use the same service account for both operations.
 1. [Create a {{ managed-k8s-name }} cluster](../../managed-kubernetes/operations/kubernetes-cluster/kubernetes-cluster-create.md#kubernetes-cluster-create) and a [node group](../../managed-kubernetes/operations/node-group/node-group-create.md). When creating the cluster, specify the service accounts you created for the resources and nodes.

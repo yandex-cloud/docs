@@ -29,7 +29,7 @@ This section provides recommendations for protecting authentication, authorizati
 
 &#x2713; **Use access policies**: Manage permissions for operations in a folder, cloud, or organization for all subject types using [access policies](../../iam/concepts/access-control/access-policies.md).
 
-&#x2713; **Assign `{{ roles-auditor }}` where data access is not required**: This role suits, e.g., external contractors and auditors, helping you observe the least privilege principle.
+&#x2713; **Assign `auditor` where data access is not required**: This role suits, e.g., external contractors and auditors, helping you observe the least privilege principle.
 
 &#x2713; **Protect privileged roles**: Assign these roles to federated or local accounts but not Yandex acccounts. This way, you can apply MFA and achieve centralized access management.
 

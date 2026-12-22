@@ -51,7 +51,7 @@ Create a [service account](../../iam/concepts/users/service-accounts.md) and ass
   1. [Navigate]({{ link-console-main }}/link/iam) to **{{ ui-key.yacloud.iam.folder.dashboard.label_iam }}**.
   1. Click **{{ ui-key.yacloud.iam.folder.service-accounts.button_add }}**.
   1. Enter the service account name: `mongo-express`.
-  1. Click ![image](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.iam.folder.service-account.label_add-role }}** and select the `{{ roles-cr-puller }}`, `{{ roles-lockbox-payloadviewer }}`, and `{{ roles-serverless-containers-invoker }}` roles.
+  1. Click ![image](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.iam.folder.service-account.label_add-role }}** and select the `container-registry.images.puller`, `lockbox.payloadViewer`, and `serverless-containers.containerInvoker` roles.
   1. Click **{{ ui-key.yacloud.iam.folder.service-account.popup-robot_button_add }}**.
 
 - CLI {#cli}
@@ -75,19 +75,19 @@ Create a [service account](../../iam/concepts/users/service-accounts.md) and ass
       name: mongo-express
       ```
 
-  1.  Assign the service account the `{{ roles-cr-puller }}`, `{{ roles-lockbox-payloadviewer }}`, and `{{ roles-serverless-containers-invoker }}` roles for the folder that will host your container:
+  1.  Assign the service account the `container-registry.images.puller`, `lockbox.payloadViewer`, and `serverless-containers.containerInvoker` roles for the folder that will host your container:
 
       ```bash
       yc resource-manager folder add-access-binding <folder_name_or_ID> \
-        --role {{ roles-cr-puller }} \
+        --role container-registry.images.puller \
         --subject serviceAccount:<service_account_ID>
 
       yc resource-manager folder add-access-binding <folder_name_or_ID> \
-        --role {{ roles-lockbox-payloadviewer }} \
+        --role lockbox.payloadViewer \
         --subject serviceAccount:<service_account_ID>
 
       yc resource-manager folder add-access-binding <folder_name_or_ID> \
-        --role {{ roles-serverless-containers-invoker }} \
+        --role serverless-containers.containerInvoker \
         --subject serviceAccount:<service_account_ID>
       ```
 

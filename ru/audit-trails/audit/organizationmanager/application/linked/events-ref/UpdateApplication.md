@@ -103,7 +103,10 @@ alternate:
     // end of the list of possible fields
     "labels": "object",
     // Includes only one of the fields `visibleForUsers`
-    "visibleForUsers": "boolean"
+    "visibleForUsers": "boolean",
+    // end of the list of possible fields
+    // Includes only one of the fields `displayName`
+    "displayName": "string"
     // end of the list of possible fields
   },
   "requestParameters": "object",
@@ -293,4 +296,7 @@ Includes only one of the fields `link`. ||
 || visibleForUsers | **boolean**
 
 Includes only one of the fields `visibleForUsers`. ||
+|| displayName | **string**
+
+Includes only one of the fields `displayName`. ||
 |#

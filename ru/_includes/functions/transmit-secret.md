@@ -1,6 +1,6 @@
 Чтобы [функция](../../functions/concepts/function.md) получила доступ к [секрету](../../lockbox/concepts/secret.md), в ее параметрах нужно указать [сервисный аккаунт](../../iam/concepts/users/service-accounts.md), у которого есть [роли](../../iam/concepts/access-control/roles.md):
 
-* `{{ roles-lockbox-payloadviewer }}` на секрет ([как назначить права доступа к секрету](../../lockbox/operations/secret-access.md)).
+* `lockbox.payloadViewer` на секрет ([как назначить права доступа к секрету](../../lockbox/operations/secret-access.md)).
 * `kms.keys.encrypterDecrypter` на [ключ](../../kms/concepts/key.md) шифрования, если секрет создан с использованием ключа [{{ kms-full-name }}](../../kms/) ([как назначить права доступа к ключу шифрования](../../kms/operations/key-access.md)).
 
 Секрет [{{ lockbox-full-name }}](../../lockbox/), который передается в функцию, кешируется в [{{ sf-full-name }}](../../functions/). После того как сервисный аккаунт потеряет доступ к секрету, функция может хранить его до 5 минут.
@@ -17,7 +17,7 @@
   1. Перейдите на вкладку **{{ ui-key.yacloud.serverless-functions.item.switch_editor }}**.
   1. В блоке **{{ ui-key.yacloud.serverless-functions.item.editor.label_title-params }}** укажите:
      
-     * В поле **{{ ui-key.yacloud.forms.label_service-account-select }}** — сервисный аккаунт, у которого есть роль `{{ roles-lockbox-payloadviewer }}`.
+     * В поле **{{ ui-key.yacloud.forms.label_service-account-select }}** — сервисный аккаунт, у которого есть роль `lockbox.payloadViewer`.
      * В поле **{{ ui-key.yacloud.serverless-functions.item.editor.label_lockbox-secret }}**:
        
        * Имя переменной окружения, в которой будет храниться секрет.
@@ -65,7 +65,7 @@
   * `--memory` — объем RAM.
   * `--execution-timeout` — максимальное время выполнения функции до таймаута.
   * `--source-version-id` — идентификатор версии функции, код которой вы хотите скопировать.
-  * `--service-account-id` — идентификатор сервисного аккаунта, у которого есть роль `{{ roles-lockbox-payloadviewer }}`.
+  * `--service-account-id` — идентификатор сервисного аккаунта, у которого есть роль `lockbox.payloadViewer`.
   * `--secret`:
     
     * `environment-variable` — имя переменной окружения, в которой будет храниться секрет.

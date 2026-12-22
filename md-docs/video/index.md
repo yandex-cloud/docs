@@ -198,6 +198,46 @@ Yandex Cloud Video — комплексная платформа управле�
 
  - [VideoView](sdk/CloudVideoPlayerSDKUI/VideoView.md)
 
+#### Flutter
+
+ - [Начало работы](sdk/flutter-sdk.md)
+
+##### Справочник API
+
+ - [LifecycleAwareVideoPlayerController](sdk/CloudVideoPlayerFlutterSDK/LifecycleAwareVideoPlayerController.md)
+
+ - [VideoPlayerController](sdk/CloudVideoPlayerFlutterSDK/VideoPlayerController.md)
+
+###### Модели
+
+ - [DurationRange](sdk/CloudVideoPlayerFlutterSDK/Models/DurationRange.md)
+
+ - [HTTPMethod](sdk/CloudVideoPlayerFlutterSDK/Models/HTTPMethod.md)
+
+ - [PlaybackConfig](sdk/CloudVideoPlayerFlutterSDK/Models/PlaybackConfig.md)
+
+ - [PlaybackSpeed](sdk/CloudVideoPlayerFlutterSDK/Models/PlaybackSpeed.md)
+
+ - [TelemetryEndpoint](sdk/CloudVideoPlayerFlutterSDK/Models/TelemetryEndpoint.md)
+
+ - [TelemetryEnvironment](sdk/CloudVideoPlayerFlutterSDK/Models/TelemetryEnvironment.md)
+
+ - [VideoPlayerValue](sdk/CloudVideoPlayerFlutterSDK/Models/VideoPlayerValue.md)
+
+ - [VideoType](sdk/CloudVideoPlayerFlutterSDK/Models/VideoType.md)
+
+###### Встроенные элементы управления
+
+ - [VideoPlayerSkin](sdk/CloudVideoPlayerFlutterSDK/Skin/VideoPlayerSkin.md)
+
+ - [VideoPlayerSkinController](sdk/CloudVideoPlayerFlutterSDK/Skin/VideoPlayerSkinController.md)
+
+###### Собственные элементы управления
+
+ - [VideoPlayerSurface](sdk/CloudVideoPlayerFlutterSDK/Surface/VideoPlayerSurface.md)
+
+ - [VideoPlayerSurfaceController](sdk/CloudVideoPlayerFlutterSDK/Surface/VideoPlayerSurfaceController.md)
+
 #### JavaScript
 
  - [Начало работы](sdk/javascript/index.md)

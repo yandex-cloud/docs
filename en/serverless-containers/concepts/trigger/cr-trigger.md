@@ -18,7 +18,7 @@ For more information about creating a trigger for {{ container-registry-name }},
 
 * To create a trigger, you need:
     * Permission for the service account under which the trigger runs the operation. This permission comes with the [iam.serviceAccounts.user](../../../iam/security/index.md#iam-serviceAccounts-user) and [editor](../../../iam/roles-reference.md#editor) roles or higher.
-    * The `{{ roles-cr-puller }}` role for the registry whose events are processed by the trigger.
+    * The `container-registry.images.puller` role for the registry whose events are processed by the trigger.
 * To use a trigger, the service account needs the `serverless.containers.invoker` role for the folder with the container the trigger will invoke.
 
 Learn more about access management [here](../../security/index.md).

@@ -22,7 +22,7 @@ This section describes how to install an agent when creating a VM. For other ins
 
 ## Before you begin installation {#before-you-begin}
 
-1. [Create a service account](../../../../iam/operations/sa/create.md) in the folder you want to write metrics to and [assign it](../../../../iam/operations/sa/assign-role-for-sa.md) the `{{ roles-monitoring-editor }}` role.
+1. [Create a service account](../../../../iam/operations/sa/create.md) in the folder you want to write metrics to and [assign it](../../../../iam/operations/sa/assign-role-for-sa.md) the `monitoring.editor` role.
 
 1. Set up agent authorization in the {{ monitoring-full-name }} API. To do this, [link your service account](../../../../compute/operations/vm-connect/auth-inside-vm.md#link-sa-with-instance) to the VM. This way, the agent will automatically get the service account IAM token from the metadata service.
 

@@ -14,8 +14,8 @@ For more information about creating an email trigger, see [{#T}](../../operation
 
 ## Roles required for the proper operation of an email trigger {#roles}
 
-* To create a trigger, you need a permission for the service account under which the trigger runs the operation. This permission comes with the [iam.serviceAccounts.user](../../../iam/roles-reference.md#iam-serviceAccounts-user) and [{{ roles-editor }}](../../../iam/roles-reference.md#editor) roles or higher.
-* For the trigger to fire, the service account requires the `{{ roles-functions-invoker }}` role for the function invoked by the trigger.
+* To create a trigger, you need a permission for the service account under which the trigger runs the operation. This permission comes with the [iam.serviceAccounts.user](../../../iam/roles-reference.md#iam-serviceAccounts-user) and [editor](../../../iam/roles-reference.md#editor) roles or higher.
+* For the trigger to fire, the service account requires the `functions.functionInvoker` role for the function invoked by the trigger.
 * {% include [attachments-requirements](../../../_includes/functions/attachments-requirements.md) %}
 
 ## Email trigger message format {#format}

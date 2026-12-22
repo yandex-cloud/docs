@@ -379,6 +379,9 @@
         }
         // end of the list of possible fields
       }
+    ],
+    "clusterAlias": [
+      "string"
     ]
   },
   "requestParameters": "object",
@@ -560,6 +563,7 @@ The maximum string length in characters is 63. ||
 || hosts[] | **[HostDetails](#yandex.cloud.audit.mdb.kafka.HostDetails)** ||
 || users[] | **[User](#yandex.cloud.mdb.kafka.v1.User)** ||
 || topics[] | **[Topic](#yandex.cloud.mdb.kafka.v1.Topic)** ||
+|| clusterAlias[] | **string** ||
 |#
 
 ## Cluster {#yandex.cloud.mdb.kafka.v1.Cluster}

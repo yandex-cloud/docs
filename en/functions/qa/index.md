@@ -27,7 +27,7 @@ You can upload a file up to 3.5 MB directly. To [upload  larger files, use {{ ob
 
 #### I am not the cloud owner, but I was granted access. What permissions/roles do I need to publish a function? {#roles}
 
-To manage function access, you need the `{{ roles-admin }}` or `{{ roles-cloud-owner }}` role. For more information, see [this guide](../security/index.md).
+To manage function access, you need the `admin` or `resource-manager.clouds.owner` role. For more information, see [this guide](../security/index.md).
 
 #### How do I access an environment variable in a Node.js function? {#env}
 

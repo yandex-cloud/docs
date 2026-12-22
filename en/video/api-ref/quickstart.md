@@ -87,7 +87,7 @@ Create a service account you will use to authenticate in the {{ video-name }} AP
 
 Assign the service account the `video.admin` or `video.editor` role for the organization. For details, see [{#T}](../security/index.md).
 
-To grant organization access permissions to a service account, you need the `{{ roles-organization-admin }}` role or higher.
+To grant organization access permissions to a service account, you need the `organization-manager.admin` role or higher.
 
 {% list tabs group=instructions %}
 

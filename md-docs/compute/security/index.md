@@ -560,13 +560,19 @@ flowchart BT
 
 Политика запрещает создавать виртуальные машины Yandex Compute Cloud с несколькими [сетевыми интерфейсами](../concepts/network.md), а также добавлять дополнительные сетевые интерфейсы на существующие ВМ.
 
+Политика не применяется, когда [Instance Groups](../concepts/instance-groups/index.md) создает ВМ в составе группы.
+
 #### compute.denyPublicIpAssigning {#compute-denyPublicIpAssigning}
 
 Политика запрещает создавать виртуальные машины с [публичными IP-адресами](../../vpc/concepts/address.md#public-addresses) или привязывать публичные IP-адреса к [сетевым интерфейсам](../concepts/network.md) существующих виртуальных машин Yandex Compute Cloud.
 
+Политика не применяется, когда [Instance Groups](../concepts/instance-groups/index.md) создает ВМ в составе группы.
+
 #### compute.denySerialPortEnabling {#compute-denySerialPortEnabling}
 
 Политика запрещает включать доступ к [серийной консоли](../concepts/serial-console.md) виртуальных машин Yandex Compute Cloud.
+
+Политика не применяется, когда [Instance Groups](../concepts/instance-groups/index.md) создает ВМ в составе группы.
 
 #### compute.restrictImage {#compute-restrictImage}
 
@@ -575,6 +581,14 @@ flowchart BT
 Настраиваемый параметр:
 
 * `allowed_image_ids` — список идентификаторов образов, из которых разрешено создавать виртуальные машины.
+
+{% note info %}
+
+Политика не применяется, когда [Instance Groups](../concepts/instance-groups/index.md) создает ВМ в составе группы.
+
+Политика также не ограничивает выбор готового загрузочного диска. Вы можете создать загрузочный диск из образа, которого нет в списке разрешенных, и выбрать этот диск при создании ВМ.
+
+{% endnote %}
 
 Политики авторизации могут быть назначены на уровне [каталога](*folders), [облака](*clouds) или [организации](*organizations) и позволяют запрещать соответствующие действия в этом каталоге, облаке или организации. Такой запрет действует даже в том случае, если пользователю явным образом назначены [роли](#choosing-roles), разрешающие выполнение указанных операций.
 

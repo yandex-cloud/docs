@@ -35,7 +35,7 @@
 Для привязки платежного аккаунта у пользователя должны быть [роли](../../video/security/index.md#service-roles):
 
 * на платежный аккаунт — `billing.accounts.editor` или выше;
-* на организацию с {{ video-short-name }} — [`video.admin`](../../video/security/index.md#video-admin) или роли, включающие ее полномочия, например `{{ roles-organization-owner }}`.
+* на организацию с {{ video-short-name }} — [`video.admin`](../../video/security/index.md#video-admin) или роли, включающие ее полномочия, например `organization-manager.organizations.owner`.
 
 {% endnote %}
 

@@ -33,7 +33,7 @@ The [service account](../../iam/concepts/users/service-accounts.md) will be link
   1. Click ![image](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.iam.folder.service-account.label_add-role }}** and select these [roles](../../iam/concepts/access-control/roles.md):
      * `compute.editor`: To manage the instance group.
      * `iam.serviceAccounts.user`: To link the service account to the group’s VM instances.
-     * `{{ roles-functions-invoker }}`: To call the {{ sf-name }} function.
+     * `functions.functionInvoker`: To call the {{ sf-name }} function.
   1. Click **{{ ui-key.yacloud.iam.folder.service-account.popup-robot_button_add }}**.
 
 - CLI {#cli}
@@ -74,12 +74,12 @@ The [service account](../../iam/concepts/users/service-accounts.md) will be link
          --folder-name example-folder
        ```
 
-     * `{{ roles-functions-invoker }}`: To call the {{ sf-name }} function:
+     * `functions.functionInvoker`: To call the {{ sf-name }} function:
 
        ```bash
        yc resource-manager folder add-access-binding example-folder \
          --service-account-name vm-scale-scheduled-sa \
-         --role {{ roles-functions-invoker }} \
+         --role functions.functionInvoker \
          --folder-name example-folder
        ```
 
@@ -91,7 +91,7 @@ The [service account](../../iam/concepts/users/service-accounts.md) will be link
   1. Assign the service account these [roles](../../iam/concepts/access-control/roles.md) for the current folder:
      * `compute.editor`: To manage the instance group.
      * `iam.serviceAccounts.user`: To link the service account to the group’s VM instances.
-     * `{{ roles-functions-invoker }}`: To call the {{ sf-name }} function.
+     * `functions.functionInvoker`: To call the {{ sf-name }} function.
 
      Do it by using the [setAccessBindings](../../resource-manager/api-ref/Folder/setAccessBindings.md) REST API method for the [Folder](../../resource-manager/api-ref/Folder/index.md) resource or the [FolderService/SetAccessBindings](../../resource-manager/api-ref/grpc/Folder/setAccessBindings.md) gRPC API call.
 

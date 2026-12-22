@@ -96,7 +96,7 @@ To delete a collection:
 
 ## Restoring deleted objects and workbooks {#restore-objects-workbooks}
 
-An administrator, i.e., a user holding the `{{ roles-datalens-admin }}` role, can use [settings](../settings/deleted-objects.md) to view and restore deleted workbooks or objects, including connections, datasets, charts, dashboards, reports, and HTML pages.
+An administrator, i.e., a user holding the `datalens.admin` role, can use [settings](../settings/deleted-objects.md) to view and restore deleted workbooks or objects, including connections, datasets, charts, dashboards, reports, and HTML pages.
 
 To restore an object or a workbook:
 

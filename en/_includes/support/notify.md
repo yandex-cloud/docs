@@ -8,7 +8,7 @@ You can receive notifications for the [entire cloud](#cloud-notifications) or [i
 
 ### Cloud notifications {#cloud-notifications}
 
-By default, notifications about upcoming maintenance and notifications from services in the cloud are sent to all cloud owners, i.e., users with the `{{ roles-cloud-owner }}` role. Organization owners (`{{ roles-organization-owner }}`) do not receive any notifications about their organization's clouds by default. They should subscribe to such notifications themselves. You can add cloud notification recipients in [Service notifications]({{ link-cloud-notifications }}).
+By default, notifications about upcoming maintenance and notifications from services in the cloud are sent to all cloud owners, i.e., users with the `resource-manager.clouds.owner` role. Organization owners (`organization-manager.organizations.owner`) do not receive any notifications about their organization's clouds by default. They should subscribe to such notifications themselves. You can add cloud notification recipients in [Service notifications]({{ link-cloud-notifications }}).
 
 {% note info %}
 
@@ -26,7 +26,7 @@ Cloud notifications are only sent to cloud subscribers. Users subscribed to fold
 
 ### Folder notifications {#folder-notifications}
 
-By default, notifications about folder resources are sent to users subscribed to parent cloud notifications and cloud owners (`{{ roles-cloud-owner }}`). Organization owners (`{{ roles-organization-owner }}`) do not receive any notifications about their organization's cloud folders by default. They should subscribe to such notifications themselves. You can add folder notification recipients in the [folder settings](../../resource-manager/operations/folder/notify.md).
+By default, notifications about folder resources are sent to users subscribed to parent cloud notifications and cloud owners (`resource-manager.clouds.owner`). Organization owners (`organization-manager.organizations.owner`) do not receive any notifications about their organization's cloud folders by default. They should subscribe to such notifications themselves. You can add folder notification recipients in the [folder settings](../../resource-manager/operations/folder/notify.md).
 
 Folder notifications include information about the following resources:
 

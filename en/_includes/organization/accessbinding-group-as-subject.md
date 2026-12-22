@@ -31,7 +31,7 @@
 
      Where:
 
-     * `--role`: Role ID, e.g., `{{ roles-cloud-owner }}`.
+     * `--role`: Role ID, e.g., `resource-manager.clouds.owner`.
      * `--subject`: [Subject](../../iam/concepts/access-control/index.md#subject) getting the role.
 
         {% cut "Subject designations" %}

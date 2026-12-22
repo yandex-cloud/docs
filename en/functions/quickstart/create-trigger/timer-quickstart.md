@@ -11,7 +11,7 @@ Create a [timer](../../concepts/trigger/timer.md) that invokes a [function](../.
 ## Getting started {#before-you-begin}
 
 1. [Create a function](../../operations/index.md#create-function) to invoke on a timer. For example, you can create any function from [this list](../../quickstart/create-function/index.md).
-1. [Create a service account](../../../iam/operations/sa/create.md) that will be used to invoke the function and assign it the `{{ roles-functions-invoker }}` role.
+1. [Create a service account](../../../iam/operations/sa/create.md) that will be used to invoke the function and assign it the `functions.functionInvoker` role.
 
 ## Create a timer {#timer-create}
 

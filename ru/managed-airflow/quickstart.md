@@ -50,7 +50,7 @@ alternate:
 
 1. [Создайте бакет {{ objstorage-full-name }}](../storage/operations/buckets/create.md) для хранения [DAG-файлов](concepts/index.md#about-the-service) {{ maf-name }}.
 1. [Создайте сервисный аккаунт](../iam/operations/sa/create.md).
-1. [Назначьте сервисному аккаунту роль](../iam/operations/sa/assign-role-for-sa.md) `{{ roles.maf.integrationProvider }}` на каталог или бакет.
+1. [Назначьте сервисному аккаунту роль](../iam/operations/sa/assign-role-for-sa.md) `managed-airflow.integrationProvider` на каталог или бакет.
 1. [Предоставьте разрешение](../storage/operations/buckets/edit-acl.md) `READ` сервисному аккаунту на бакет.
 
 ## Создайте кластер {#cluster-create}
@@ -63,7 +63,7 @@ alternate:
 
 ## Откройте веб-интерфейс {{ AF }} {#web-gui}
 
-Для управления {{ AF }} можно использовать веб-интерфейс. Работать с ним могут только пользователи с ролью не ниже [{{ roles.maf.user }}](security/index.md#managed-airflow-user). Чтобы начать работу в веб-интерфейсе {{ AF }}:
+Для управления {{ AF }} можно использовать веб-интерфейс. Работать с ним могут только пользователи с ролью не ниже [managed-airflow.user](security/index.md#managed-airflow-user). Чтобы начать работу в веб-интерфейсе {{ AF }}:
 
 {% include [web interface](../_includes/mdb/maf/web-interface.md) %}
 

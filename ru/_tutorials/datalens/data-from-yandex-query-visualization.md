@@ -30,7 +30,7 @@
 
 {% note info %}
 
-Для создания в {{ datalens-short-name }} подключения к {{ yq-full-name }} требуется [сервисный аккаунт](../../iam/concepts/users/service-accounts.md) с [ролью](../../iam/operations/sa/assign-role-for-sa.md) `{{ roles-editor }}` на каталог, в котором будет [создано соединение](#create_connection) с [бакетом](../../storage/concepts/bucket.md) {{ objstorage-short-name }}.
+Для создания в {{ datalens-short-name }} подключения к {{ yq-full-name }} требуется [сервисный аккаунт](../../iam/concepts/users/service-accounts.md) с [ролью](../../iam/operations/sa/assign-role-for-sa.md) `editor` на каталог, в котором будет [создано соединение](#create_connection) с [бакетом](../../storage/concepts/bucket.md) {{ objstorage-short-name }}.
 
 {% endnote %}
 

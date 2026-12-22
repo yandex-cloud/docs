@@ -43,7 +43,7 @@
 
 ### Создайте сервисный аккаунт для проекта {{ ml-platform-name }} {#create-sa}
 
-Для доступа к проекту {{ ml-platform-name }} из функции {{ sf-name }} вам понадобится [сервисный аккаунт](../../iam/concepts/users/service-accounts.md) с ролью `{{ roles-datasphere-project-editor }}`.
+Для доступа к проекту {{ ml-platform-name }} из функции {{ sf-name }} вам понадобится [сервисный аккаунт](../../iam/concepts/users/service-accounts.md) с ролью `datasphere.community-projects.editor`.
 
 {% list tabs group=instructions %}
 
@@ -53,7 +53,7 @@
    1. [Перейдите]({{ link-console-main }}/link/iam) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_iam }}**.
    1. Нажмите кнопку **{{ ui-key.yacloud.iam.folder.service-accounts.button_add }}**.
    1. Введите имя сервисного аккаунта, например, `datasphere-sa`.
-   1. Нажмите **{{ ui-key.yacloud.iam.folder.service-account.label_add-role }}** и назначьте сервисному аккаунту роль `{{ roles-datasphere-project-editor }}`.
+   1. Нажмите **{{ ui-key.yacloud.iam.folder.service-account.label_add-role }}** и назначьте сервисному аккаунту роль `datasphere.community-projects.editor`.
    1. Нажмите кнопку **{{ ui-key.yacloud.iam.folder.service-account.popup-robot_button_add }}**.
 
 {% endlist %}

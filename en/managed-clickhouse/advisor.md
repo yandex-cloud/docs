@@ -11,7 +11,7 @@ alternate:
 
 {% include [advisor-description](../_advisor/concept/advisor-description.md) %}
 
-Managing recommendations in {{ mch-name }} requires the [{{ roles.mch.editor }} role or higher](../managed-clickhouse/security.md).
+Managing recommendations in {{ mch-name }} requires the [managed-clickhouse.editor role or higher](../managed-clickhouse/security.md).
 
 ## Available inspections in {{ mch-name }} {#mch-recommendations}
 

@@ -56,8 +56,8 @@
         1. Создайте сервисный аккаунт, который будет использоваться кластером и группой узлов.
 
             Назначьте аккаунту следующие [роли](../../managed-kubernetes/security/index.md#sa-annotation) на каталог, в котором будет создан кластер:
-            * [{{ roles.k8s.clusters.agent }}](../../managed-kubernetes/security/index.md#k8s-clusters-agent)
-            * [{{ roles-vpc-public-admin }}](../../vpc/security/index.md#vpc-public-admin)
+            * [k8s.clusters.agent](../../managed-kubernetes/security/index.md#k8s-clusters-agent)
+            * [vpc.publicAdmin](../../vpc/security/index.md#vpc-public-admin)
 
         1. {% include [configure-sg-manual](../../_includes/managed-kubernetes/security-groups/configure-sg-manual-lvl3.md) %}
 

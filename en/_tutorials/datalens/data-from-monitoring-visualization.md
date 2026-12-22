@@ -42,7 +42,7 @@ To get started with {{ datalens-short-name }}:
 
 {% note info %}
 
-To create a connection, you need a [service account]({{ link-docs }}/iam/concepts/users/service-accounts) with the `{{ roles-monitoring-viewer }}` or `{{ roles-viewer }}` [role]({{ link-docs }}/iam/operations/sa/assign-role-for-sa).
+To create a connection, you need a [service account]({{ link-docs }}/iam/concepts/users/service-accounts) with the `monitoring.viewer` or `viewer` [role]({{ link-docs }}/iam/operations/sa/assign-role-for-sa).
 To write queries in QL charts, use the [{{ monitoring-full-name }} query language]({{ link-docs }}/monitoring/concepts/querying).
 
 {% endnote %}

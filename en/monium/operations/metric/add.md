@@ -13,7 +13,7 @@ To start writing custom metrics via the API, use the [write](../../api-ref/Metri
 To follow the examples in this section:
 
 1. Make sure you have installed [cURL](https://curl.haxx.se) that is used in the examples.
-1. [Get the ID of the folder](../../../resource-manager/operations/folder/get-id.md) for which you have the `{{ roles-monitoring-editor }}` role or higher.
+1. [Get the ID of the folder](../../../resource-manager/operations/folder/get-id.md) for which you have the `monitoring.editor` role or higher.
 1. Get an IAM token:
 
    * [Guide](../../../iam/operations/iam-token/create.md) for a Yandex account user.

@@ -32,7 +32,7 @@ You can also assign a role for an individual cluster in the [management console]
 
 ## Roles this service has {#roles-list}
 
-The diagram below shows available service roles and their permission inheritance hierarchy. For example, `{{ roles-editor }}` inherits all `{{ roles-viewer }}` permissions. You can find role descriptions below the diagram.
+The diagram below shows available service roles and their permission inheritance hierarchy. For example, `editor` inherits all `viewer` permissions. You can find role descriptions below the diagram.
 
 {% include [roles-managed-kafka](../../_mermaid/roles/managed-kafka.md) %}
 
@@ -104,13 +104,13 @@ The diagram below shows available service roles and their permission inheritance
 
 ## Required roles {#required-roles}
 
-As a user, you need the [{{ roles.mkf.editor }} role or higher](../../iam/concepts/access-control/roles.md) for the folder that will contain the new cluster. The `{{ roles.mkf.viewer }}` role only allows you to view the list of clusters.
+As a user, you need the [managed-kafka.editor role or higher](../../iam/concepts/access-control/roles.md) for the folder that will contain the new cluster. The `managed-kafka.viewer` role only allows you to view the list of clusters.
 
-To create a {{ mkf-name }} cluster, you need the [{{ roles-vpc-user }}](../../vpc/security/index.md#vpc-user) role and the `{{ roles.mkf.editor }}` role or higher.
+To create a {{ mkf-name }} cluster, you need the [vpc.user](../../vpc/security/index.md#vpc-user) role and the `managed-kafka.editor` role or higher.
 
 {% include [roles-mdb-viewer](../../_includes/mdb/roles-mdb-viewer-access-control.md) %}
 
-You can always assign a role with more permissions, e.g., `{{ roles.mkf.admin }}` instead of `{{ roles.mkf.editor }}`.
+You can always assign a role with more permissions, e.g., `managed-kafka.admin` instead of `managed-kafka.editor`.
 
 ## What's next {#whats-next}
 

@@ -66,7 +66,7 @@ You can manage access to secrets using both service and primitive roles.
 
 The table below lists the roles required for specific actions. You can always assign a role with more permissions. For example, you can assign the `editor` role instead of `viewer`.
 
-Action | `{{ roles-lockbox-admin }}` | `{{ roles-lockbox-editor }}` | `{{ roles-lockbox-viewer }}` | `{{ roles-lockbox-payloadviewer }}` | `kms.keys.encrypterDecrypter`
+Action | `lockbox.admin` | `lockbox.editor` | `lockbox.viewer` | `lockbox.payloadViewer` | `kms.keys.encrypterDecrypter`
 ----- | ----- | ----- | ----- | ----- | ----- 
 Create and delete secrets                | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/yes.svg) | - | - | -
 Change the metadata of the secret                | ![image](../../_assets/common/yes.svg) | ![image](../../_assets/common/yes.svg) | - | - | -

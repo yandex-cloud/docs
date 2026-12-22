@@ -17,6 +17,6 @@
    created_at: "<дата_и_время_создания>"
    ```
 
-1. [Создайте сервисный аккаунт]({{ link-docs }}/iam/operations/sa/create) с ролью `{{ roles-editor }}` на выбранный каталог.
+1. [Создайте сервисный аккаунт]({{ link-docs }}/iam/operations/sa/create) с ролью `editor` на выбранный каталог.
 1. [Создайте API-ключ]({{ link-docs }}/iam/operations/authentication/manage-api-keys#create-api-key) для сервисного аккаунта.
 1. Сообщите идентификатор созданного реестра команде {{ speechkit-name }}. В вашем реестре появятся все необходимые контейнеры, и вам предоставят файл `docker-compose.yaml` с настройками развертывания.

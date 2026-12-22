@@ -36,7 +36,7 @@ When invoking a container with a trigger, the following considerations apply:
 
 * You need to configure the container to return the `2xx` state code if invoked successfully. Other state codes will be interpreted as an invocation error followed by a retry attempt to invoke the container.
 * Before delivering messages to the container, the trigger changes their format. Each trigger type uses a message format of its own. For more details, see the relevant trigger description.
-* The service account which will invoke the container must have the `{{ roles-serverless-containers-invoker }}` role. Other roles required for the trigger to operate correctly depend on trigger type. For more details, see the relevant trigger description.
+* The service account which will invoke the container must have the `serverless-containers.containerInvoker` role. Other roles required for the trigger to operate correctly depend on trigger type. For more details, see the relevant trigger description.
 * If the trigger is suspended and then restarted by the user, it will not process any events that occurred during its idle time.
 
 {% include [trigger-filter-messages](../../../_includes/functions/trigger-filter-messages.md) %}

@@ -220,7 +220,7 @@ alternate:
 
          {% endcut %}
 
-     Например, чтобы отозвать роль `{{ roles-viewer }}` у пользователя с идентификатором `ajel6l0jcb9s********` на группу выделенных хостов:
+     Например, чтобы отозвать роль `viewer` у пользователя с идентификатором `ajel6l0jcb9s********` на группу выделенных хостов:
 
      ```bash
      yc compute host-group remove-access-binding my-host-group \

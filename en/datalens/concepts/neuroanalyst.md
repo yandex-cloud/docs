@@ -36,7 +36,7 @@ alternate:
 ## Banning the use of Neuroanalyst {#prohibit}
 
 
-All {{ datalens-name }} users can use Neuroanalyst by default. Any user with the `{{ roles-datalens-admin }}` role can disable this option at the {{ datalens-short-name }} instance level or for individual dashboards/reports:
+All {{ datalens-name }} users can use Neuroanalyst by default. Any user with the `datalens.admin` role can disable this option at the {{ datalens-short-name }} instance level or for individual dashboards/reports:
 
 
 {% list tabs %}

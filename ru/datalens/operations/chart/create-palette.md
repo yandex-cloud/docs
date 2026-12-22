@@ -14,7 +14,7 @@ alternate:
 
 {% note info %}
 
-Создать, изменить и удалить палитру может [администратор](../../security/roles.md#datalens-admin) экземпляра {{ datalens-short-name }} (роль `{{ roles-datalens-admin }}`).
+Создать, изменить и удалить палитру может [администратор](../../security/roles.md#datalens-admin) экземпляра {{ datalens-short-name }} (роль `datalens.admin`).
 
 {% endnote %}
 

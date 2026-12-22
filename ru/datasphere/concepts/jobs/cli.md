@@ -71,7 +71,7 @@ datasphere project job execute -p <идентификатор_проекта> -c
 * `<идентификатор_проекта>` — идентификатор проекта {{ ml-platform-name }}, в котором вы будете запускать задание.
 * `<файл_конфигурации>` — путь к [файлу конфигурации задания](index.md#config).
 
-Чтобы запускать задания с помощью сервисного аккаунта, [аутентифицируйтесь](../../../cli/operations/authentication/service-account.md) от его имени в {{ yandex-cloud }} CLI и [добавьте](../../operations/projects/update.md) его в список участников проекта {{ ml-platform-name }} с [ролью](../../security/index.md) `{{ roles-datasphere-project-developer }}`. Если вы запускаете задание с ВМ [{{ compute-full-name }}](../../../compute/), [привяжите](../../../compute/operations/vm-connect/auth-inside-vm.md#link-sa-with-instance) к ней этот сервисный аккаунт.
+Чтобы запускать задания с помощью сервисного аккаунта, [аутентифицируйтесь](../../../cli/operations/authentication/service-account.md) от его имени в {{ yandex-cloud }} CLI и [добавьте](../../operations/projects/update.md) его в список участников проекта {{ ml-platform-name }} с [ролью](../../security/index.md) `datasphere.community-projects.developer`. Если вы запускаете задание с ВМ [{{ compute-full-name }}](../../../compute/), [привяжите](../../../compute/operations/vm-connect/auth-inside-vm.md#link-sa-with-instance) к ней этот сервисный аккаунт.
 
 Запуск задания блокирует сессию командной оболочки до завершения задания. [Логи](#logs) работы кода задания будут выведены в стандартные потоки вывода `stdout` и ошибок `stderr`. Системные логи выполнения задания будут записаны в отдельный файл в рабочей директории пользователя.
 

@@ -20,7 +20,7 @@ alternate:
 Для создания кластера {{ mtr-name }} вашему аккаунту в {{ yandex-cloud }} нужны роли:
 
 * [managed-trino.editor](../security.md#managed-trino-editor) — чтобы создать кластер;
-* [{{ roles-vpc-user }}](../../vpc/security/index.md#vpc-user) — чтобы работать с [сетью](../../vpc/concepts/network.md#network) кластера;
+* [vpc.user](../../vpc/security/index.md#vpc-user) — чтобы работать с [сетью](../../vpc/concepts/network.md#network) кластера;
 * [iam.serviceAccounts.user](../../iam/security/index.md#iam-serviceAccounts-user) — чтобы привязать сервисный аккаунт к кластеру.
 
 [Сервисному аккаунту](../../iam/concepts/users/service-accounts.md) кластера назначьте роль [managed-trino.integrationProvider](../security.md#managed-trino-integrationProvider) на каталог {{ yandex-cloud }}, в котором создаете кластер. Эта роль позволяет отправлять метрики и логи в {{ monium-name }}.

@@ -3906,7 +3906,10 @@ alternate:
         "deletionProtection": "boolean"
       }
     ],
-    "clusterName": "string"
+    "clusterName": "string",
+    "clusterAlias": [
+      "string"
+    ]
   },
   "requestParameters": "object",
   "response": "object"
@@ -4083,6 +4086,7 @@ A list of messages that carry the error details. ||
 || databases[] | **[Database](#yandex.cloud.mdb.mongodb.v1.Database)** ||
 || users[] | **[User](#yandex.cloud.mdb.mongodb.v1.User)** ||
 || clusterName | **string** ||
+|| clusterAlias[] | **string** ||
 |#
 
 ## Cluster {#yandex.cloud.mdb.mongodb.v1.Cluster}

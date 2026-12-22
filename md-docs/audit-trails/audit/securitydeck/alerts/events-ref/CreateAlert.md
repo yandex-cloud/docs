@@ -41,8 +41,12 @@
       }
     ],
     "ruleId": "string",
+    // Includes only one of the fields `organizationId`
     "organizationId": "string",
+    // end of the list of possible fields
+    // Includes only one of the fields `number`
     "number": "string"
+    // end of the list of possible fields
   }
 }
 ```
@@ -126,8 +130,12 @@ In some languages, built-in datetime utilities do not support nanosecond precisi
 || details | **object** ||
 || relatedResources[] | **[RelatedResource](#yandex.cloud.audit.securitydeck.alerts.RelatedResource)** ||
 || ruleId | **string** ||
-|| organizationId | **string** ||
-|| number | **string** ||
+|| organizationId | **string**
+
+Includes only one of the fields `organizationId`. ||
+|| number | **string**
+
+Includes only one of the fields `number`. ||
 |#
 
 ## RelatedResource {#yandex.cloud.audit.securitydeck.alerts.RelatedResource}

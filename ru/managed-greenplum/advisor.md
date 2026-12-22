@@ -11,7 +11,7 @@ alternate:
 
 {% include [advisor-description](../_advisor/concept/advisor-description.md) %}
 
-Для управления рекомендациями в {{ mgp-name }} требуется роль [{{ roles.mgp.editor }} или выше](../managed-greenplum/security/index.md).
+Для управления рекомендациями в {{ mgp-name }} требуется роль [managed-greenplum.editor или выше](../managed-greenplum/security/index.md).
 
 ## Доступные инспекции в {{ mgp-name }} {#mgp-recommendations}
 

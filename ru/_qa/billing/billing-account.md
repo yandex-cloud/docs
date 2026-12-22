@@ -175,7 +175,7 @@
 
 #### Что делать при ошибке `Unauthorized` или другой ошибке создания платежного аккаунта? {#account-creation-error}
 
-При ошибке `Unauthorized` [проверьте роли своей учетной записи](../../iam/operations/roles/get-assigned-roles.md) в организации. Для создания платежного аккаунта нужна роль владельца организации `{{ roles-organization-owner }}`.
+При ошибке `Unauthorized` [проверьте роли своей учетной записи](../../iam/operations/roles/get-assigned-roles.md) в организации. Для создания платежного аккаунта нужна роль владельца организации `organization-manager.organizations.owner`.
 
 Попросите владельца организации [назначить эту роль](../../organization/security/index.md#add-role) либо [создайте новую организацию](../../organization/operations/enable-org.md), [переключитесь на нее](../../organization/operations/manage-organizations.md#switch-to-another-org) и повторите создание платежного аккаунта. Если роль уже назначена, обновите страницу.
 

@@ -199,7 +199,10 @@ alternate:
     },
     "description": "string",
     "labels": "object",
-    "visibleInMyApps": "boolean"
+    "visibleInMyApps": "boolean",
+    // Includes only one of the fields `displayName`
+    "displayName": "string"
+    // end of the list of possible fields
   },
   "requestParameters": "object",
   "response": "object"
@@ -385,6 +388,9 @@ A list of messages that carry the error details. ||
 || description | **string** ||
 || labels | **object** (map<**string**, **string**>) ||
 || visibleInMyApps | **boolean** ||
+|| displayName | **string**
+
+Includes only one of the fields `displayName`. ||
 |#
 
 ## ServiceProviderDetails {#yandex.cloud.audit.organizationmanager.application.saml.ServiceProviderDetails}

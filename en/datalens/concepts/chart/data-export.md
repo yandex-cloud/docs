@@ -152,7 +152,7 @@ To narrow down the list of exports, you can filter them by:
 * Export start date.
 
 
-Users with the `{{ roles-datalens-admin }}` role in the organization can also select to display `All` exports. This allows them to view all exports created within the organization and filter them by export initiator.
+Users with the `datalens.admin` role in the organization can also select to display `All` exports. This allows them to view all exports created within the organization and filter them by export initiator.
 
 
 ## Disabling data export {#data-export-disable}
@@ -164,7 +164,7 @@ By default, users can export data from charts. You can disable this option at th
 
 - Instance level
 
-  To disable data export, you need the `{{ roles-datalens-admin }}` role. An instance-level ban also prohibits data export from [non-publicly embedded](../../security/private-embedded-objects.md) charts and charts with [public access](../datalens-public.md) configured within this instance.
+  To disable data export, you need the `datalens.admin` role. An instance-level ban also prohibits data export from [non-publicly embedded](../../security/private-embedded-objects.md) charts and charts with [public access](../datalens-public.md) configured within this instance.
   
   1. In the left-hand panel, select ![sliders](../../../_assets/console-icons/sliders.svg) **Service settings**.
 

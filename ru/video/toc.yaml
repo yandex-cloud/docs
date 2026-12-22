@@ -194,6 +194,54 @@ items:
                 items:
                   - href: sdk/CloudVideoPlayerSDKUI/VideoView.md
                     name: VideoView
+          - name: Flutter
+            items:
+              - name: Начало работы
+                href: sdk/flutter-sdk.md
+              - name: Справочник API
+                items:
+                  - name: LifecycleAwareVideoPlayerController
+                    href: >-
+                      sdk/CloudVideoPlayerFlutterSDK/LifecycleAwareVideoPlayerController.md
+                  - name: VideoPlayerController
+                    href: sdk/CloudVideoPlayerFlutterSDK/VideoPlayerController.md
+                  - name: Модели
+                    items:
+                      - name: DurationRange
+                        href: sdk/CloudVideoPlayerFlutterSDK/Models/DurationRange.md
+                      - name: HTTPMethod
+                        href: sdk/CloudVideoPlayerFlutterSDK/Models/HTTPMethod.md
+                      - name: PlaybackConfig
+                        href: >-
+                          sdk/CloudVideoPlayerFlutterSDK/Models/PlaybackConfig.md
+                      - name: PlaybackSpeed
+                        href: sdk/CloudVideoPlayerFlutterSDK/Models/PlaybackSpeed.md
+                      - name: TelemetryEndpoint
+                        href: >-
+                          sdk/CloudVideoPlayerFlutterSDK/Models/TelemetryEndpoint.md
+                      - name: TelemetryEnvironment
+                        href: >-
+                          sdk/CloudVideoPlayerFlutterSDK/Models/TelemetryEnvironment.md
+                      - name: VideoPlayerValue
+                        href: >-
+                          sdk/CloudVideoPlayerFlutterSDK/Models/VideoPlayerValue.md
+                      - name: VideoType
+                        href: sdk/CloudVideoPlayerFlutterSDK/Models/VideoType.md
+                  - name: Встроенные элементы управления
+                    items:
+                      - name: VideoPlayerSkin
+                        href: sdk/CloudVideoPlayerFlutterSDK/Skin/VideoPlayerSkin.md
+                      - name: VideoPlayerSkinController
+                        href: >-
+                          sdk/CloudVideoPlayerFlutterSDK/Skin/VideoPlayerSkinController.md
+                  - name: Собственные элементы управления
+                    items:
+                      - name: VideoPlayerSurface
+                        href: >-
+                          sdk/CloudVideoPlayerFlutterSDK/Surface/VideoPlayerSurface.md
+                      - name: VideoPlayerSurfaceController
+                        href: >-
+                          sdk/CloudVideoPlayerFlutterSDK/Surface/VideoPlayerSurfaceController.md
           - name: JavaScript
             items:
               - name: Начало работы

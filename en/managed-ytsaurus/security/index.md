@@ -67,7 +67,7 @@ The list below shows all the roles used for access control in this service.
 
 As a user, you need the `managed-ytsaurus.editor` role or higher for the folder that will contain the new cluster. The `managed-ytsaurus.viewer` role only allows you to view the cluster list.
 
-To create an {{ myt-name }} cluster, the following roles are required: [{{ roles-vpc-user }}](../../vpc/security/index.md#vpc-user), [iam.serviceAccounts.user](../../iam/security/index.md#iam-serviceAccounts-user), and `managed-ytsaurus.admin` or higher.
+To create an {{ myt-name }} cluster, the following roles are required: [vpc.user](../../vpc/security/index.md#vpc-user), [iam.serviceAccounts.user](../../iam/security/index.md#iam-serviceAccounts-user), and `managed-ytsaurus.admin` or higher.
 
 {% include [roles-mdb-viewer](../../_includes/mdb/roles-mdb-viewer-access-control.md) %}
 

@@ -51,13 +51,13 @@
 1. Установите библиотеку [Diffusers](https://huggingface.co/docs/diffusers/index). Вставьте в ячейку указанный ниже код и нажмите значок ![run](../../_assets/datasphere/jupyterlab/run.svg).
 
    ```python
-   %pip install diffusers
+   %pip install diffusers==0.27.2 huggingface_hub==0.23.5
    ```
 
 1. Установите библиотеку [Transformers](https://huggingface.co/docs/transformers/index):
 
    ```python
-   %pip install transformers
+   %pip install transformers==4.38.2
    ```
 
 1. После завершения установки на верхней панели выберите **Kernel** ⟶ **Restart kernel...**

@@ -17,7 +17,7 @@ alternate:
 ## Перед началом работы {#before-you-begin}
 
 1. [Создайте сервисный аккаунт](../../../iam/operations/sa/create.md) `metastore-logging-sa`.
-1. [Назначьте сервисному аккаунту роль](../../../iam/operations/sa/assign-role-for-sa.md) `{{ roles.metastore.integrationProvider }}`.
+1. [Назначьте сервисному аккаунту роль](../../../iam/operations/sa/assign-role-for-sa.md) `managed-metastore.integrationProvider`.
 1. В подсети, к которой будет подключен кластер, [настройте NAT-шлюз](../../../vpc/operations/create-nat-gateway.md). Это нужно, чтобы кластер мог взаимодействовать с сервисами {{ yandex-cloud }}.
 1. [Настройте группу безопасности](configure-security-group.md).
 

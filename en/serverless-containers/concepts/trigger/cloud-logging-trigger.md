@@ -16,8 +16,8 @@ For more information about creating a trigger for {{ cloud-logging-name }}, see 
 
 * To create a trigger, you need a permission for the service account under which the trigger runs the operation. This permission comes with the [iam.serviceAccounts.user](../../../iam/roles-reference.md#iam-serviceAccounts-user) and [editor](../../../iam/roles-reference.md#editor) roles or higher.
 * For the trigger to fire, the service account needs the following roles:
-    * `{{ roles-serverless-containers-invoker }}` for the container the trigger invokes.
-    * `{{ roles-logging-reader }}` for the log group that will fire the trigger when entries are added to it.
+    * `serverless-containers.containerInvoker` for the container the trigger invokes.
+    * `logging.reader` for the log group that will fire the trigger when entries are added to it.
 
 ## Format of the message from the trigger for {{ cloud-logging-name }} {#format}
 

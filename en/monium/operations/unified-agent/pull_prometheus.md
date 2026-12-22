@@ -18,7 +18,7 @@ You can also use this method to deliver metrics from any custom applications tha
 
 1. Set up a service account to use for writing metrics to {{ monitoring-full-name }}.
 
-   1. [Create a service account](../../../iam/operations/sa/create.md) in the folder for metric storage and [assign it](../../../iam/operations/sa/assign-role-for-sa.md) the `{{ roles-monitoring-editor }}` role.
+   1. [Create a service account](../../../iam/operations/sa/create.md) in the folder for metric storage and [assign it](../../../iam/operations/sa/assign-role-for-sa.md) the `monitoring.editor` role.
 
    1. [Link your service account](../../../compute/operations/vm-connect/auth-inside-vm.md#link-sa-with-instance) to the VM where {{ unified-agent-short-name }} will be deployed.
 

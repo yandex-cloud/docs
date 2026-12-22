@@ -11,10 +11,10 @@ Permission denied
 This error occurs when the [resource service account](../../managed-kubernetes/security/index.md#sa-annotation) has no required [roles](../../iam/concepts/access-control/roles.md) in the [folder](../../resource-manager/concepts/resources-hierarchy.md#folder) that contains the [cloud network](../../vpc/concepts/network.md#network) selected when creating the cluster.
 
 To create a [{{ managed-k8s-name }} cluster](../../managed-kubernetes/concepts/index.md#kubernetes-cluster) in a cloud network of another folder, [assign](../../iam/operations/sa/assign-role-for-sa.md) the resource [service account](../../iam/concepts/users/service-accounts.md) the following roles in that folder:
-* [{{ roles-vpc-private-admin }}](../../vpc/security/index.md#vpc-private-admin)
-* [{{ roles-vpc-user }}](../../vpc/security/index.md#vpc-user)
+* [vpc.privateAdmin](../../vpc/security/index.md#vpc-private-admin)
+* [vpc.user](../../vpc/security/index.md#vpc-user)
 
-To use a [public IP address](../../vpc/concepts/address.md#public-addresses), also [assign](../../iam/operations/sa/assign-role-for-sa.md) the [{{ roles-vpc-public-admin }}](../../vpc/security/index.md#vpc-public-admin) role.
+To use a [public IP address](../../vpc/concepts/address.md#public-addresses), also [assign](../../iam/operations/sa/assign-role-for-sa.md) the [vpc.publicAdmin](../../vpc/security/index.md#vpc-public-admin) role.
 
 #### Namespace fails to delete and remains _Terminating_ {#namespace-terminating}
 
@@ -137,7 +137,7 @@ Make sure the new configuration of {{ managed-k8s-name }} nodes is within the [q
 
 If out of quotas, [request an increase]({{ link-console-quotas }}). Check both the {{ managed-k8s-name }} and [{{ compute-name }}](../../compute/concepts/limits.md) quotas.
 
-These checks are also useful where your cluster remains `STARTING` for a long time after being created or started. Also check the roles granted to the [service account for cluster resources](../../managed-kubernetes/security/index.md#sa-annotation). It must have the `{{ roles.k8s.clusters.agent }}` role; for using public IP addresses, `{{ roles-vpc-public-admin }}`.
+These checks are also useful where your cluster remains `STARTING` for a long time after being created or started. Also check the roles granted to the [service account for cluster resources](../../managed-kubernetes/security/index.md#sa-annotation). It must have the `k8s.clusters.agent` role; for using public IP addresses, `vpc.publicAdmin`.
 
 If the issue persists, [create a support ticket]({{ link-console-support }}). Specify the cluster ID, the time the error occurred, and the diagnostic results.
 

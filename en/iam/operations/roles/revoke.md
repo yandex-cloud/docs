@@ -54,7 +54,7 @@ If you want to prevent a [subject](../../concepts/access-control/index.md#subjec
 
         Where:
         * `--id`: ID of the resource to revoke the role from.
-        * `--role`: ID of the role to revoke, e.g., `{{ roles-cloud-owner }}`.
+        * `--role`: ID of the role to revoke, e.g., `resource-manager.clouds.owner`.
         * `--subject`: [Subject](../../concepts/access-control/index.md#subject) to revoke the role from.
 
             {% cut "Subject designations" %}

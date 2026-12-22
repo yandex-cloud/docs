@@ -30,7 +30,7 @@
 
 1. [Создайте сервисный аккаунт](../../iam/operations/sa/create.md#create-sa) `airflow-sa` с ролями:
 
-   * `{{ roles.maf.integrationProvider }}`;
+   * `managed-airflow.integrationProvider`;
    * `lockbox.payloadViewer`.
 
    {% note info %}

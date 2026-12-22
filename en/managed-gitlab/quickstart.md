@@ -34,7 +34,7 @@ For more information about the differences between {{ mgl-name }} and the custom
 
      {% include [create-folder](../_includes/create-folder.md) %}
 
-  1. [Assign](../iam/operations/roles/grant.md) the [{{ roles-vpc-user }}](../vpc/security/index.md#vpc-user) role and the [{{ roles.gitlab.editor }} role or higher](security/index.md#roles-list) to your {{ yandex-cloud }} account. These roles allow you to create an instance.
+  1. [Assign](../iam/operations/roles/grant.md) the [vpc.user](../vpc/security/index.md#vpc-user) role and the [gitlab.editor role or higher](security/index.md#roles-list) to your {{ yandex-cloud }} account. These roles allow you to create an instance.
 
       {% include [note-managing-roles](../_includes/mdb/note-managing-roles.md) %}
 

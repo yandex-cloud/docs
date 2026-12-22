@@ -85,7 +85,7 @@ Use the [role reference](../../roles-reference.md) to select roles.
       Where:
 
       * `--id`: ID of the resource to assign the role for.
-      * `--role`: ID of the role you need to assign, e.g., `{{ roles-cloud-owner }}`.
+      * `--role`: ID of the role you need to assign, e.g., `resource-manager.clouds.owner`.
       * `--subject`: Designation of the [subject](../../concepts/access-control/index.md#subject) the role is assigned to.
 
           {% cut "Subject designations" %}
@@ -171,7 +171,7 @@ Use the [role reference](../../roles-reference.md) to select roles.
 
 ## Assigning a role for an organization {#organization}
 
-To grant access permissions for an organization, you need the `{{ roles-organization-admin }}` role or higher. For more information on role sequence, see [this {{ org-full-name }} document](../../../organization/security/index.md#roles-list).
+To grant access permissions for an organization, you need the `organization-manager.admin` role or higher. For more information on role sequence, see [this {{ org-full-name }} document](../../../organization/security/index.md#roles-list).
 
 To assign a role for an organization:
 
@@ -226,7 +226,7 @@ To assign a role for an organization:
       Where:
 
       * `--id`: ID of the resource to assign the role for.
-      * `--role`: ID of the role you need to assign, e.g., `{{ roles-cloud-owner }}`.
+      * `--role`: ID of the role you need to assign, e.g., `resource-manager.clouds.owner`.
       * `--subject`: Designation of the [subject](../../concepts/access-control/index.md#subject) the role is assigned to.
 
           {% cut "Subject designations" %}
@@ -360,7 +360,7 @@ You can assign a role not only for an organization, cloud, or folder but their c
       Where:
 
       * `--id`: ID of the resource to assign the role for.
-      * `--role`: ID of the role you need to assign, e.g., `{{ roles-cloud-owner }}`.
+      * `--role`: ID of the role you need to assign, e.g., `resource-manager.clouds.owner`.
       * `--subject`: Designation of the [subject](../../concepts/access-control/index.md#subject) the role is assigned to.
 
           {% cut "Subject designations" %}
@@ -496,7 +496,7 @@ You can assign a role not only for an organization, cloud, or folder but their c
       Where:
 
       * `--id`: ID of the resource to assign the role for.
-      * `role`: ID of the role you need to assign, e.g., `{{ roles-cloud-owner }}`.
+      * `role`: ID of the role you need to assign, e.g., `resource-manager.clouds.owner`.
       * `subject`: Designation of the [subject](../../concepts/access-control/index.md#subject) the role is assigned to.
 
           {% cut "Subject designations" %}

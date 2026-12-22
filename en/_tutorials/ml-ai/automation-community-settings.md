@@ -147,8 +147,8 @@ To create projects, copy and paste the code into notebook cells and run them.
        projects[user_id] = res.json()['projects'][0]
        project_id = res.json()['projects'][0]['id']
       
-       # Add to the project yourself with the {{ roles-datasphere-project-admin }} role 
-       # and the user with the {{ roles-datasphere-project-developer }} role
+       # Add to the project yourself with the datasphere.community-projects.admin role 
+       # and the user with the datasphere.community-projects.developer role
        data={}
        data['accessBindings'] = [{
          "roleId": 'datasphere.community-projects.admin',

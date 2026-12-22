@@ -15,8 +15,8 @@ alternate:
 
 Если вы создаете [каталог {{ TR }}](../concepts/index.md#catalog) с подключением из [{{ connection-manager-name }}](../../metadata-hub/concepts/connection-manager.md), проверьте дополнительные роли.
 
-* Вашему аккаунту нужна роль [{{ roles-connection-manager-user }}](../../metadata-hub/security/connection-manager-roles.md#connection-manager-user) на подключение.
-* [Сервисному аккаунту](../../iam/concepts/users/service-accounts.md) кластера нужны роли [{{ roles-connection-manager-user }}](../../metadata-hub/security/connection-manager-roles.md#connection-manager-user) на подключение и [{{ roles-lockbox-payloadviewer }}](../../lockbox/security/index.md#lockbox-payloadViewer) на секрет этого подключения. Подробнее в разделе [Имперсонация](../concepts/impersonation.md).
+* Вашему аккаунту нужна роль [connection-manager.user](../../metadata-hub/security/connection-manager-roles.md#connection-manager-user) на подключение.
+* [Сервисному аккаунту](../../iam/concepts/users/service-accounts.md) кластера нужны роли [connection-manager.user](../../metadata-hub/security/connection-manager-roles.md#connection-manager-user) на подключение и [lockbox.payloadViewer](../../lockbox/security/index.md#lockbox-payloadViewer) на секрет этого подключения. Подробнее в разделе [Имперсонация](../concepts/impersonation.md).
 
 О назначении ролей читайте в [документации {{ iam-full-name }}](../../iam/operations/roles/grant.md).
 

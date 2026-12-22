@@ -230,7 +230,7 @@ The infrastructure support cost includes:
 
    {% endlist %}
 
-1. Assign the `{{ roles-lockbox-payloadviewer }}` [role](../../iam/concepts/access-control/roles.md) for the folder to the service account: 
+1. Assign the `lockbox.payloadViewer` [role](../../iam/concepts/access-control/roles.md) for the folder to the service account: 
 
    {% list tabs group=instructions %}
 
@@ -240,7 +240,7 @@ The infrastructure support cost includes:
       1. Navigate to the **{{ ui-key.yacloud.common.resource-acl.label_access-bindings }}** tab.
       1. Find the `sa-lockbox` account in the list and click ![image](../../_assets/console-icons/ellipsis.svg).
       1. Click **{{ ui-key.yacloud_components.acl.action.edit-roles }}**.
-      1. In the dialog that opens, click ![image](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.component.acl.update-dialog.button_add-role }}** and select the `{{ roles-lockbox-payloadviewer }}` role.
+      1. In the dialog that opens, click ![image](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.component.acl.update-dialog.button_add-role }}** and select the `lockbox.payloadViewer` role.
 
    {% endlist %}
 

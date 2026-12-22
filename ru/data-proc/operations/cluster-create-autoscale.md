@@ -14,7 +14,7 @@ alternate:
 Для создания кластера {{ dataproc-name }} вашему аккаунту в {{ yandex-cloud }} нужны роли:
 
 * [dataproc.editor](../security/index.md#dataproc-editor) — чтобы создать кластер;
-* [{{ roles-vpc-user }}](../../vpc/security/index.md#vpc-user) — чтобы работать с [сетью](../../vpc/concepts/network.md#network) кластера;
+* [vpc.user](../../vpc/security/index.md#vpc-user) — чтобы работать с [сетью](../../vpc/concepts/network.md#network) кластера;
 * [iam.serviceAccounts.user](../../iam/security/index.md#iam-serviceAccounts-user) — чтобы привязать [сервисный аккаунт](../../iam/concepts/users/service-accounts.md) к кластеру и создавать ресурсы от имени этого сервисного аккаунта.
 
 Сервисному аккаунту кластера {{ dataproc-name }} должны быть назначены роли:
@@ -31,7 +31,7 @@ alternate:
 1. Выдайте сервисному аккаунту кластера {{ dataproc-name }} [доступ к каталогу](../../resource-manager/operations/folder/set-access-bindings.md#access-to-sa) и роли:
 
    * [resource-manager.viewer](../../resource-manager/security/index.md#resource-manager-viewer) — чтобы просматривать метаинформацию облаков и каталогов;
-   * [{{ roles-vpc-user }}](../../vpc/security/index.md#vpc-user) — чтобы работать с [сетью](../../vpc/concepts/network.md#network);
+   * [vpc.user](../../vpc/security/index.md#vpc-user) — чтобы работать с [сетью](../../vpc/concepts/network.md#network);
    * [dns.editor](../../dns/security/index.md#dns-editor) — чтобы работать с [DNS](../../dns/concepts/index.md).
 
 ## Настройте сеть {#setup-network}

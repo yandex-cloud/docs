@@ -9,7 +9,7 @@ alternate:
 
 # Покупка подписки
 
-Для покупки подписки необходима [роль](../../security/index.md#license-manager-user) `{{ roles-license-manager-user }}` на каталог.
+Для покупки подписки необходима [роль](../../security/index.md#license-manager-user) `license-manager.user` на каталог.
 
 Подписка становится активной в момент покупки. Плата за первый период [взимается](../../concepts/users/subscription.md#billing) при первой привязке подписки или автоматически в установленный срок, в зависимости от того, что произойдет раньше.
 

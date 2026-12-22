@@ -98,7 +98,7 @@ Before you start creating your infrastructure, [make sure](../quota-manager/oper
       * **{{ ui-key.yacloud.vpc.subnetworks.create.field_zone }}**: `{{ region-id }}-a`
       * **{{ ui-key.yacloud.vpc.subnetworks.create.field_ip }}**: `10.16.0.0/24`
   1. In the `net-gitlab` network, [create a security group](../vpc/operations/security-group-create.md) named `gitlab-sg` for the [{{ mgl-name }} instance](../managed-gitlab/concepts/index.md#instance) and the VM. Follow the [guide](../managed-gitlab/operations/configure-security-group.md) to set up rules in this security group.
-  1. [Create](../iam/operations/sa/create.md) a service account named `gitlab-sa` and [assign](../iam/operations/sa/assign-role-for-sa.md) it the `compute.admin`, `{{ roles-vpc-admin }}`, and `iam.serviceAccounts.user` [roles](../iam/concepts/access-control/roles.md).
+  1. [Create](../iam/operations/sa/create.md) a service account named `gitlab-sa` and [assign](../iam/operations/sa/assign-role-for-sa.md) it the `compute.admin`, `vpc.admin`, and `iam.serviceAccounts.user` [roles](../iam/concepts/access-control/roles.md).
   1. [Create and activate a {{ GL }} instance](../managed-gitlab/operations/instance/instance-create.md) of any suitable configuration. When creating the instance, specify the subnet and security group you created earlier.
   1. [Create a VM from the {{ dsvm-short-name }} image](../compute/operations/dsvm/quickstart.md) named `vm-mlops` in the `{{ region-id }}-a` availability zone and the subnet created earlier. When creating the VM, specify the security group you created earlier.
 

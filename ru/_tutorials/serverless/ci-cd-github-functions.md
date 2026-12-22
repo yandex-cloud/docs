@@ -39,7 +39,7 @@
 
 ### Создайте сервисный аккаунт {#create-sa}
 
-От имени [сервисного аккаунта](../../iam/concepts/users/service-accounts.md) с [ролью](../../functions/security/index.md#functions-admin) `{{ roles-functions-admin }}` GitHub будет создавать функцию и ее версии.
+От имени [сервисного аккаунта](../../iam/concepts/users/service-accounts.md) с [ролью](../../functions/security/index.md#functions-admin) `functions.admin` GitHub будет создавать функцию и ее версии.
 
 {% list tabs group=instructions %}
 
@@ -49,7 +49,7 @@
   1. [Перейдите]({{ link-console-main }}/link/iam) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_iam }}**.
   1. Нажмите **{{ ui-key.yacloud.iam.folder.service-accounts.button_add }}**.
   1. Введите имя сервисного аккаунта: `ci-cd-github-sa`.
-  1. Нажмите ![plus](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.iam.folder.service-account.label_add-role }}** и выберите роль `{{ roles-functions-admin }}`.
+  1. Нажмите ![plus](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.iam.folder.service-account.label_add-role }}** и выберите роль `functions.admin`.
   1. Нажмите **{{ ui-key.yacloud.iam.folder.service-account.popup-robot_button_add }}**.
 
 - {{ yandex-cloud }} CLI {#cli}
@@ -73,11 +73,11 @@
       name: ci-cd-github-sa
       ```
 
-  1. Назначьте роль `{{ roles-functions-admin }}` сервисному аккаунту:
+  1. Назначьте роль `functions.admin` сервисному аккаунту:
 
       ```bash
       yc resource-manager folder add-access-binding <имя_или_идентификатор_каталога> \
-        --role {{ roles-functions-admin }} \
+        --role functions.admin \
         --subject serviceAccount:<идентификатор_сервисного_аккаунта>
       ```
 
@@ -87,7 +87,7 @@
       effective_deltas:
         - action: ADD
           access_binding:
-            role_id: {{ roles-functions-admin }}
+            role_id: functions.admin
             subject:
               id: ajejocsfa1jj********
               type: serviceAccount
@@ -97,7 +97,7 @@
 
   Чтобы создать сервисный аккаунт, воспользуйтесь методом REST API [create](../../iam/api-ref/ServiceAccount/create.md) для ресурса [ServiceAccount](../../iam/api-ref/ServiceAccount/index.md) или вызовом gRPC API [ServiceAccountService/Create](../../iam/api-ref/grpc/ServiceAccount/create.md).
 
-  Чтобы назначить сервисному аккаунту роль `{{ roles-functions-admin }}` на каталог, воспользуйтесь методом REST API [updateAccessBindings](../../resource-manager/api-ref/Folder/updateAccessBindings.md) для ресурса [Folder](../../resource-manager/api-ref/Folder/index.md) или вызовом gRPC API [FolderService/UpdateAccessBindings](../../resource-manager/api-ref/grpc/Folder/updateAccessBindings.md).
+  Чтобы назначить сервисному аккаунту роль `functions.admin` на каталог, воспользуйтесь методом REST API [updateAccessBindings](../../resource-manager/api-ref/Folder/updateAccessBindings.md) для ресурса [Folder](../../resource-manager/api-ref/Folder/index.md) или вызовом gRPC API [FolderService/UpdateAccessBindings](../../resource-manager/api-ref/grpc/Folder/updateAccessBindings.md).
 
 {% endlist %}
 

@@ -34,7 +34,7 @@ To integrate {{ managed-k8s-name }} with {{ container-registry-name }}:
 
 Create these [service accounts](../../iam/operations/sa/create.md):
 * Service account for resources with the `k8s.clusters.agent` and `vpc.publicAdmin` [roles](../../managed-kubernetes/security/index.md#yc-api) for the [folder](../../resource-manager/concepts/resources-hierarchy.md#folder) to host the new {{ managed-k8s-name }} cluster. This service account will be used to create {{ managed-k8s-name }} cluster resources.
-* Service account for [{{ managed-k8s-name }} nodes](../../managed-kubernetes/concepts/index.md#node-group) with the [{{ roles-cr-puller }}](../../container-registry/security/index.md#choosing-roles) role for the folder containing the Docker image registry. The {{ managed-k8s-name }} nodes will use this account to pull the required Docker images from the registry.
+* Service account for [{{ managed-k8s-name }} nodes](../../managed-kubernetes/concepts/index.md#node-group) with the [container-registry.images.puller](../../container-registry/security/index.md#choosing-roles) role for the folder containing the Docker image registry. The {{ managed-k8s-name }} nodes will use this account to pull the required Docker images from the registry.
 
 ### Create a service account for resources {#res-sa}
 
@@ -168,7 +168,7 @@ To create a service account the {{ managed-k8s-name }} nodes will use to pull th
 
    {% endlist %}
 
-1. Assign the [{{ roles-cr-puller }}](../../container-registry/security/index.md#choosing-roles) role for the folder to the service account:
+1. Assign the [container-registry.images.puller](../../container-registry/security/index.md#choosing-roles) role for the folder to the service account:
 
    ```bash
    yc resource-manager folder add-access-binding \

@@ -279,7 +279,7 @@ To grant an individual user, user group, or [service account](../../iam/concepts
 
           {% endcut %}
 
-      For example, to revoke the `{{ roles-viewer }}` role from the user with the `ajel6l0jcb9s********` ID:
+      For example, to revoke the `viewer` role from the user with the `ajel6l0jcb9s********` ID:
 
       ```bash
       yc certificate-manager certificate remove-access-binding my-certificate \

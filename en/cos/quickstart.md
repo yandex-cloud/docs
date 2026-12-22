@@ -13,7 +13,7 @@ Create a VM from a [{{ coi }}](concepts/index.md) and run a Docker container on 
 
 ## Getting started {#before-you-begin}
 
-If the Docker image you need is stored in {{ container-registry-name }}, create a [service account](../iam/operations/sa/create.md) with the [{{ roles-cr-puller }}](../container-registry/security/index.md#choosing-roles) role for the registry in question. A {{ coi }} VM will pull the Docker image from the registry under this account.
+If the Docker image you need is stored in {{ container-registry-name }}, create a [service account](../iam/operations/sa/create.md) with the [container-registry.images.puller](../container-registry/security/index.md#choosing-roles) role for the registry in question. A {{ coi }} VM will pull the Docker image from the registry under this account.
 
 ## Create a Docker container VM from a {{ coi }} {#create-vm}
 

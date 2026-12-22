@@ -309,7 +309,7 @@ alternate:
 
          {% endcut %}
 
-     Например, чтобы отозвать роль `{{ roles-viewer }}` у пользователя с идентификатором `ajel6l0jcb9s********` на образ:
+     Например, чтобы отозвать роль `viewer` у пользователя с идентификатором `ajel6l0jcb9s********` на образ:
 
      ```bash
      yc compute image remove-access-binding my-image \

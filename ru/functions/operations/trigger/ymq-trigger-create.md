@@ -21,7 +21,7 @@ alternate:
 
 * [Сервисные аккаунты](../../../iam/concepts/users/service-accounts.md) с правами:
 
-    * на вызов функции, например [{{ roles-functions-invoker }}](../../security/index.md#functions-functionInvoker);
+    * на вызов функции, например [functions.functionInvoker](../../security/index.md#functions-functionInvoker);
     * на чтение из очереди, из которой триггер будет принимать сообщения, например [ymq.reader](../../../message-queue/security/index.md#ymq-reader).
 
     Вы можете использовать один и тот же сервисный аккаунт или разные. Если у вас нет сервисного аккаунта, [создайте его](../../../iam/operations/sa/create.md).

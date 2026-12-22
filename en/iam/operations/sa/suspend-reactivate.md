@@ -9,7 +9,7 @@ alternate:
 
 # Suspending and reactivating a service account
 
-To [suspend](#suspend) or [reactivate](#reactivate) a service account, you must have the `editor` role for the service account or at least the `{{ roles-iam-sa-admin }}` [role](../../security/index.md#iam-serviceAccounts-admin) for the parent [folder](../../../resource-manager/concepts/resources-hierarchy.md#folder).
+To [suspend](#suspend) or [reactivate](#reactivate) a service account, you must have the `editor` role for the service account or at least the `iam.serviceAccounts.admin` [role](../../security/index.md#iam-serviceAccounts-admin) for the parent [folder](../../../resource-manager/concepts/resources-hierarchy.md#folder).
 
 ## Suspending a service account {#suspend}
 

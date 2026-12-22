@@ -27,11 +27,11 @@
 
    * `ymq.reader`;
    * `ymq.writer`;
-   * `{{ roles-lockbox-payloadviewer }}`;
+   * `lockbox.payloadViewer`;
    * `storage.viewer`;
    * `storage.uploader`;
    * `ydb.admin`;
-   * `{{ roles-functions-invoker }}`.
+   * `functions.functionInvoker`.
 
 1. [Создайте статический ключ](../../../iam/operations/authentication/manage-access-keys.md#create-access-key) для сервисного аккаунта. Сохраните идентификатор ключа и секретный ключ.
 1. [Создайте секрет](../../../lockbox/operations/secret-create.md) `ffmpeg-sa-secret` в {{ lockbox-name }}:

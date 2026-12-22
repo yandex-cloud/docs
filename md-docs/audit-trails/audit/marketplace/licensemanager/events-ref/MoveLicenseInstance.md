@@ -381,7 +381,8 @@ In some languages, built-in datetime utilities do not support nanosecond precisi
 - `CANCELLED`
 - `EXPIRED`
 - `DEPRECATED`
-- `DELETED` ||
+- `DELETED`
+- `PURCHASE_CANCELLED` ||
 || locks[] | **[Lock](#yandex.cloud.marketplace.licensemanager.v1.Lock)** ||
 || licenseTemplate | **[Template](#yandex.cloud.marketplace.licensemanager.v1.Template)** ||
 || prolongation | **boolean** ||

@@ -24,7 +24,7 @@ As consumption thresholds, you can use:
 
 You will need the following roles to manage costs:
 
-* `{{ roles-datasphere-project-editor }}`: To view project limits.
-* `{{ roles-datasphere-project-admin }}`: To set project limits.
+* `datasphere.community-projects.editor`: To view project limits.
+* `datasphere.community-projects.admin`: To set project limits.
 
 For more information about roles and access management in {{ ml-platform-name }}, see [{#T}](../security/index.md).

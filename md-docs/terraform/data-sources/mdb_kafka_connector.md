@@ -42,6 +42,9 @@ output "tasks_max" {
       - `endpoint` . 
       - `region` . 
       - `secret_access_key` . 
+    - `yandex_object_storage` . 
+      - `bucket` . 
+      - `service_account_id` . 
   - `static_tables` . 
     - `tables` . 
   - `tables_config` . 
@@ -92,5 +95,7 @@ output "tasks_max" {
   - `topics` . 
 - `id` (String). 
 - `name` (**Required**)(String). The resource name.
+- `placement` (*Read-Only*) (List Of Object). Connector placement settings. Cannot be changed after creation.
+  - `dedicated` . 
 - `properties` (*Read-Only*) (Map Of String). Additional properties for connector.
 - `tasks_max` (*Read-Only*) (Number). The number of the connector's parallel working tasks. Default is the number of brokers.

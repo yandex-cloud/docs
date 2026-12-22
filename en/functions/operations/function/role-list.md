@@ -34,7 +34,7 @@ A function automatically [inherits](../../../iam/concepts/access-control/index.m
     +------------------------------+--------------+-----------------------+
     |           ROLE ID            | SUBJECT TYPE |       SUBJECT ID      |
     +------------------------------+--------------+-----------------------+
-    | {{ roles-functions-invoker }}    | system       | allAuthenticatedUsers |
+    | functions.functionInvoker    | system       | allAuthenticatedUsers |
     +------------------------------+--------------+-----------------------+
     ```
 

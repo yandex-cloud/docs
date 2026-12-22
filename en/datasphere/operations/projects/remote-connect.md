@@ -10,7 +10,7 @@ alternate:
 
 {% note info %}
 
-You must have the `{{ roles-datasphere-communities-admin }}` [role](../../security/index.md#roles-list) in the community to enable the remote IDE support. Only users with the `{{ roles-datasphere-project-developer }}` role or higher can get a link for connecting to a project from an IDE.
+You must have the `datasphere.communities.admin` [role](../../security/index.md#roles-list) in the community to enable the remote IDE support. Only users with the `datasphere.community-projects.developer` role or higher can get a link for connecting to a project from an IDE.
 
 {% endnote %}
 

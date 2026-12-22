@@ -11,7 +11,7 @@ alternate:
 
 {% note info %}
 
-You can only delete the communities in which you have the `{{ roles-datasphere-communities-editor }}` or `{{ roles-datasphere-communities-admin }}` role [assigned](../../../organization/security/index.md#add-role).
+You can only delete the communities in which you have the `datasphere.communities.editor` or `datasphere.communities.admin` role [assigned](../../../organization/security/index.md#add-role).
 
 {% endnote %}
 

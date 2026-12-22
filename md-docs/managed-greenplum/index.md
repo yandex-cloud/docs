@@ -120,6 +120,8 @@ Greenplum<sup>®</sup> — аналитическая колоночная ма�
 
  - [pgcrypto](operations/extensions/pgcrypto.md)
 
+ - [tea](operations/extensions/tea.md)
+
  - [try_convert](operations/extensions/try_convert.md)
 
  - [uuid-cb](operations/extensions/uuid-cb.md)
@@ -161,6 +163,8 @@ Greenplum<sup>®</sup> — аналитическая колоночная ма�
  - [Миграция базы данных из MySQL® в Greenplum®](tutorials/mmy-to-mgp.md)
 
  - [Выгрузка данных Greenplum® в гибридное хранилище Object Storage](tutorials/yezzey.md)
+
+ - [Чтение таблиц Apache Iceberg из Object Storage с помощью расширения TEA](tutorials/tea.md)
 
  - [Загрузка данных из Object Storage в Yandex MPP Analytics for PostgreSQL с помощью Data Transfer](tutorials/object-storage-to-greenplum.md)
 

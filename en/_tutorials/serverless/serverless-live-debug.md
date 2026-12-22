@@ -131,7 +131,7 @@ The infrastructure support cost includes:
 
     {% endlist %}
 
-1. Assign the service account the `{{ roles-admin }}` [role](../../iam/concepts/access-control/roles.md) for the cloud:
+1. Assign the service account the `admin` [role](../../iam/concepts/access-control/roles.md) for the cloud:
 
     {% list tabs group=instructions %}
 
@@ -141,7 +141,7 @@ The infrastructure support cost includes:
       1. Navigate to the **{{ ui-key.yacloud.common.resource-acl.label_access-bindings }}** tab.
       1. Find the `sa-live-debug` account in the list and click ![image](../../_assets/console-icons/ellipsis.svg).
       1. Select ![image](../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud_components.acl.action.edit-roles }}**.
-      1. Click ![image](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud_components.acl.button.add-role }}** in the window that opens and select `{{ roles-admin }}`.
+      1. Click ![image](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud_components.acl.button.add-role }}** in the window that opens and select `admin`.
       1. Click **{{ ui-key.yacloud.common.save }}**.
 
     - CLI {#cli}
@@ -150,7 +150,7 @@ The infrastructure support cost includes:
 
       ```
       yc resource-manager cloud add-access-binding <cloud_ID> \
-         --role {{ roles-admin }} \
+         --role admin \
          --subject serviceAccount:<service_account_ID>
       ```
 
@@ -164,9 +164,9 @@ The infrastructure support cost includes:
       1. In the configuration file, specify the properties of the resources you want to create:
 
           ```
-          resource "yandex_resourcemanager_cloud_iam_member" "{{ roles-admin }}" {
+          resource "yandex_resourcemanager_cloud_iam_member" "admin" {
             cloud_id = "<cloud_ID>"
-            role     = "{{ roles-admin }}"
+            role     = "admin"
             member   = "serviceAccount:<service_account_ID>"
           }
           ```

@@ -64,11 +64,11 @@ The example below illustrates two scenarios. Select the one you find most releva
       || **Service account** | **Roles** ||
       || `airflow-agent` for an {{ AF }} cluster |
       * [dataproc.editor](../../../iam/roles-reference.md#dataproc-editor) to manage a {{ dataproc-name }} cluster from a DAG.
-      * [{{ roles-vpc-user }}](../../../iam/roles-reference.md#vpc-user) to use the [{{ vpc-name }} subnet](../../../vpc/concepts/network.md#subnet) in the {{ AF }} cluster.
-      * [{{ roles.maf.integrationProvider }}](../../../iam/roles-reference.md#managed-airflow-integrationProvider) to enable the {{ AF }} cluster to [interact with other resources](../../../managed-airflow/concepts/impersonation.md).
+      * [vpc.user](../../../iam/roles-reference.md#vpc-user) to use the [{{ vpc-name }} subnet](../../../vpc/concepts/network.md#subnet) in the {{ AF }} cluster.
+      * [managed-airflow.integrationProvider](../../../iam/roles-reference.md#managed-airflow-integrationProvider) to enable the {{ AF }} cluster to [interact with other resources](../../../managed-airflow/concepts/impersonation.md).
       * [iam.serviceAccounts.user](../../../iam/roles-reference.md#iam-serviceAccounts-user) to specify the `data-processing-agent` service account when creating a {{ dataproc-name }} cluster. ||
       || `metastore-agent` for a {{ metastore-name }} cluster |
-      * [{{ roles.metastore.integrationProvider }}](../../../iam/roles-reference.md#managed-metastore-integrationProvider) to enable the {{ metastore-name }} cluster to [interact with other resources](../../../metadata-hub/concepts/metastore-impersonation.md). ||
+      * [managed-metastore.integrationProvider](../../../iam/roles-reference.md#managed-metastore-integrationProvider) to enable the {{ metastore-name }} cluster to [interact with other resources](../../../metadata-hub/concepts/metastore-impersonation.md). ||
       || `data-processing-agent` for a {{ dataproc-name }} cluster |
       {% include [sa-roles](../../../_includes/data-processing/sa-roles.md) %}
       ||

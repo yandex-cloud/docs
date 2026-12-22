@@ -82,7 +82,7 @@ The list below shows all the roles used for access control in this service.
 
 As a user, you need the `managed-spark.editor` role or higher for the folder that will contain the new cluster. The `managed-spark.viewer` role only allows you to view the cluster list.
 
-To create an {{ msp-full-name }} cluster, the following roles are required: [{{ roles-vpc-user }}](../vpc/security/index.md#vpc-user), [iam.serviceAccounts.user](../iam/security/index.md#iam-serviceAccounts-user), and `managed-spark.admin` or higher.
+To create an {{ msp-full-name }} cluster, the following roles are required: [vpc.user](../vpc/security/index.md#vpc-user), [iam.serviceAccounts.user](../iam/security/index.md#iam-serviceAccounts-user), and `managed-spark.admin` or higher.
 
 You can always assign a role with more permissions, e.g., `managed-spark.admin` instead of `managed-spark.editor`.
 

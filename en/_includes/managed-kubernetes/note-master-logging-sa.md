@@ -1,1 +1,1 @@
-To send logs to {{ cloud-logging-full-name }}, [assign](../../iam/operations/sa/assign-role-for-sa.md) the [{{ roles-logging-writer }}](../../logging/migration-to-monium.md) role for resources to the service account.
+To send logs to {{ cloud-logging-full-name }}, [assign](../../iam/operations/sa/assign-role-for-sa.md) the [logging.writer](../../logging/migration-to-monium.md) role for resources to the service account.

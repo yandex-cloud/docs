@@ -29,7 +29,7 @@ The [Docker Compose specification](../../cos/concepts/coi-specifications.md#comp
 {% endnote %}
 
 * Make sure the Docker image name is correct.
-* Make sure the [service account](../../iam/concepts/users/service-accounts.md) linked to the VM has the `{{ roles-cr-puller }}` permissions for the appropriate Docker image.
+* Make sure the [service account](../../iam/concepts/users/service-accounts.md) linked to the VM has the `container-registry.images.puller` permissions for the appropriate Docker image.
 * Make sure the VM has internet access.
 * You can also view [log errors](../error/index.md) by running the `sudo journalctl -eu yc-container-daemon` command on the VM.
 

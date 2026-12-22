@@ -27,7 +27,7 @@ To get started:
 1. [Assign](../iam/operations/roles/grant.md) the following roles to your {{ yandex-cloud }} account:
 
     * [dataproc.editor](security/index.md#dataproc-editor) to create a cluster.
-    * [{{ roles-vpc-user }}](../vpc/security/index.md#vpc-user) to use the cluster [network](../vpc/concepts/network.md#network).
+    * [vpc.user](../vpc/security/index.md#vpc-user) to use the cluster [network](../vpc/concepts/network.md#network).
     * [iam.serviceAccounts.user](../iam/security/index.md#iam-serviceAccounts-user) to attach a [service account](../iam/concepts/users/service-accounts.md) to the cluster and use it to create resources.
 
     {% include [note-managing-roles](../_includes/mdb/note-managing-roles.md) %}

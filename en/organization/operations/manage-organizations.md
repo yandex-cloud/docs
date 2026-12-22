@@ -56,7 +56,7 @@ Only users with Yandex accounts can create organizations. [Federated users](../.
 
 {% endlist %}
 
-If there are multiple organizations registered in your account, you can [move](../../resource-manager/operations/cloud/change-organization.md) clouds between them. To move a cloud to a different organization, you need the `{{ roles-cloud-owner }}` [role](../security/index.md#organization-manager-organizations-owner) for the cloud you are transferring and the `{{ roles-organization-owner }}` [role](../../resource-manager/security/index.md#resource-manager-clouds-owner) for the destination organization.
+If there are multiple organizations registered in your account, you can [move](../../resource-manager/operations/cloud/change-organization.md) clouds between them. To move a cloud to a different organization, you need the `resource-manager.clouds.owner` [role](../security/index.md#organization-manager-organizations-owner) for the cloud you are transferring and the `organization-manager.organizations.owner` [role](../../resource-manager/security/index.md#resource-manager-clouds-owner) for the destination organization.
 
 #### Useful links {#see-also}
 

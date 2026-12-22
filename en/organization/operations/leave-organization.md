@@ -47,7 +47,7 @@ To leave an organization:
 
 {% endlist %}
 
-Please note: You will lose access to all clouds and other resources of the organization. To avoid this, you can [move](../../resource-manager/operations/cloud/change-organization.md) the cloud to another organization. To do this, you need the `{{ roles-cloud-owner }}` [role](../security/index.md#organization-manager-organizations-owner) for the cloud being transferred and the `{{ roles-organization-owner }}` [role](../../resource-manager/security/index.md#resource-manager-clouds-owner) for the organization to transfer the cloud to.
+Please note: You will lose access to all clouds and other resources of the organization. To avoid this, you can [move](../../resource-manager/operations/cloud/change-organization.md) the cloud to another organization. To do this, you need the `resource-manager.clouds.owner` [role](../security/index.md#organization-manager-organizations-owner) for the cloud being transferred and the `organization-manager.organizations.owner` [role](../../resource-manager/security/index.md#resource-manager-clouds-owner) for the organization to transfer the cloud to.
 
 To disable access to the clouds of the organization you are not going to leave, contact the appropriate cloud administrator.
 

@@ -42,7 +42,7 @@
 
 {% note info %}
 
-Для создания подключения требуется [сервисный аккаунт]({{ link-docs }}/iam/concepts/users/service-accounts) с [ролью]({{ link-docs }}/iam/operations/sa/assign-role-for-sa) `{{ roles-monitoring-viewer }}` (или `{{ roles-viewer }}`).
+Для создания подключения требуется [сервисный аккаунт]({{ link-docs }}/iam/concepts/users/service-accounts) с [ролью]({{ link-docs }}/iam/operations/sa/assign-role-for-sa) `monitoring.viewer` (или `viewer`).
 Для написания запросов в QL-чартах используйте [язык запросов {{ monium-full-name }}]({{ link-docs }}/monitoring/concepts/querying).
 
 {% endnote %}

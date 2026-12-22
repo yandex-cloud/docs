@@ -27,8 +27,8 @@ To get started:
 1. [Assign](../iam/operations/roles/grant.md) the following roles to your {{ yandex-cloud }} account:
 
     * [managed-trino.editor](security.md#managed-trino-editor): To create a cluster.
-    * [{{ roles-vpc-user }}](../vpc/security/index.md#vpc-user): To use the cluster [network](../vpc/concepts/network.md#network).
-    * [{{ roles-logging-reader }}](../logging/migration-to-monium.md): To view cluster logs.
+    * [vpc.user](../vpc/security/index.md#vpc-user): To use the cluster [network](../vpc/concepts/network.md#network).
+    * [logging.reader](../logging/migration-to-monium.md): To view cluster logs.
     * [logging.editor](../logging/migration-to-monium.md): To manage cluster logging settings.
     * [iam.serviceAccounts.user](../iam/security/index.md#iam-serviceAccounts-user): To attach a service account to a cluster.
 

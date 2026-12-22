@@ -223,6 +223,17 @@
               "ttl": "string",
               "ptr": "boolean"
             }
+          ],
+          "delegatedPrefixSpecs": [
+            {
+              // Includes only one of the fields `ipamCidrId`, `prefixLenSpec`
+              "ipamCidrId": "string",
+              "prefixLenSpec": {
+                "sourceIpamCidrId": "string",
+                "prefixLength": "string"
+              }
+              // end of the list of possible fields
+            }
           ]
         },
         "primaryV6AddressSpec": {
@@ -245,6 +256,17 @@
               "dnsZoneId": "string",
               "ttl": "string",
               "ptr": "boolean"
+            }
+          ],
+          "delegatedPrefixSpecs": [
+            {
+              // Includes only one of the fields `ipamCidrId`, `prefixLenSpec`
+              "ipamCidrId": "string",
+              "prefixLenSpec": {
+                "sourceIpamCidrId": "string",
+                "prefixLength": "string"
+              }
+              // end of the list of possible fields
             }
           ]
         },
@@ -307,6 +329,12 @@
               "ttl": "string",
               "ptr": "boolean"
             }
+          ],
+          "delegatedPrefixes": [
+            {
+              "ipamCidrId": "string",
+              "prefix": "string"
+            }
           ]
         },
         "primaryV6Address": {
@@ -329,6 +357,12 @@
               "dnsZoneId": "string",
               "ttl": "string",
               "ptr": "boolean"
+            }
+          ],
+          "delegatedPrefixes": [
+            {
+              "ipamCidrId": "string",
+              "prefix": "string"
             }
           ]
         },
@@ -714,6 +748,7 @@ Includes only one of the fields `imageId`, `snapshotId`. ||
 || address | **string** ||
 || oneToOneNatSpec | **[OneToOneNatSpec](#yandex.cloud.compute.v1.OneToOneNatSpec)** ||
 || dnsRecordSpecs[] | **[DnsRecordSpec](#yandex.cloud.compute.v1.DnsRecordSpec)** ||
+|| delegatedPrefixSpecs[] | **[IpamCidrSpec](#yandex.cloud.compute.v1.IpamCidrSpec)** ||
 |#
 
 ## OneToOneNatSpec {#yandex.cloud.compute.v1.OneToOneNatSpec}
@@ -736,6 +771,26 @@ Includes only one of the fields `imageId`, `snapshotId`. ||
 || dnsZoneId | **string** ||
 || ttl | **string** (int64) ||
 || ptr | **boolean** ||
+|#
+
+## IpamCidrSpec {#yandex.cloud.compute.v1.IpamCidrSpec}
+
+#|
+||Field | Description ||
+|| ipamCidrId | **string**
+
+Includes only one of the fields `ipamCidrId`, `prefixLenSpec`. ||
+|| prefixLenSpec | **[PrefixLenSpec](#yandex.cloud.compute.v1.IpamCidrSpec.PrefixLenSpec)**
+
+Includes only one of the fields `ipamCidrId`, `prefixLenSpec`. ||
+|#
+
+## PrefixLenSpec {#yandex.cloud.compute.v1.IpamCidrSpec.PrefixLenSpec}
+
+#|
+||Field | Description ||
+|| sourceIpamCidrId | **string** ||
+|| prefixLength | **string** (int64) ||
 |#
 
 ## Resources {#yandex.cloud.compute.v1.Resources}
@@ -792,6 +847,7 @@ Includes only one of the fields `imageId`, `snapshotId`. ||
 || address | **string** ||
 || oneToOneNat | **[OneToOneNat](#yandex.cloud.compute.v1.OneToOneNat)** ||
 || dnsRecords[] | **[DnsRecord](#yandex.cloud.compute.v1.DnsRecord)** ||
+|| delegatedPrefixes[] | **[IpamCidr](#yandex.cloud.compute.v1.IpamCidr)** ||
 |#
 
 ## OneToOneNat {#yandex.cloud.compute.v1.OneToOneNat}
@@ -814,4 +870,12 @@ Includes only one of the fields `imageId`, `snapshotId`. ||
 || dnsZoneId | **string** ||
 || ttl | **string** (int64) ||
 || ptr | **boolean** ||
+|#
+
+## IpamCidr {#yandex.cloud.compute.v1.IpamCidr}
+
+#|
+||Field | Description ||
+|| ipamCidrId | **string** ||
+|| prefix | **string** ||
 |#

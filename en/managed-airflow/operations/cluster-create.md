@@ -287,7 +287,7 @@ Use a NAT gateway to set up internet access from all subnets to which the {{ maf
 
         * Select an existing service account or create a new one.
 
-           Make sure to assign the `{{ roles.maf.integrationProvider }}` [role](../../iam/concepts/access-control/roles.md) to this service account:
+           Make sure to assign the `managed-airflow.integrationProvider` [role](../../iam/concepts/access-control/roles.md) to this service account:
 
   1. Under **{{ ui-key.yacloud.mdb.forms.section_network-settings }}**, select:
 

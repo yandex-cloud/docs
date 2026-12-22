@@ -44,7 +44,7 @@ To assign a role for a resource:
 
   * `<resource_category>`: `cloud` to assign a role for a cloud or `folder` to assign a role for a folder.
   * `<resource_name_or_ID>`: Name or ID of the resource to assign the role for.
-  * `--role`: Role ID, e.g., `{{ roles-viewer }}`.
+  * `--role`: Role ID, e.g., `viewer`.
   * `--service-account-id`: ID of the service account you are assigning the role to.
 
   For example, to assign a role for a [folder](../../resource-manager/concepts/resources-hierarchy.md#folder) to a service account:
@@ -100,7 +100,7 @@ To assign a role for a resource:
 
 All resources created within an organization inherit access permissions assigned to that organization. For example, if a service account gets a role for an organization, it will also get the required permissions for all resources across the organization’s clouds.
 
-To grant organization access permissions to a service account, you need the `{{ roles-organization-admin }}` role or higher.
+To grant organization access permissions to a service account, you need the `organization-manager.admin` role or higher.
 
 {% list tabs group=instructions %}
 
@@ -139,10 +139,10 @@ To grant organization access permissions to a service account, you need the `{{ 
   Where:
 
   * `<organization_name_or_ID>`: Technical name or [ID](../../organization/operations/organization-get-id.md) of the organization.
-  * `--role`: Role ID, e.g., `{{ roles-viewer }}`.
+  * `--role`: Role ID, e.g., `viewer`.
   * `--service-account-id`: ID of the service account you are assigning the role to.
 
-  For example, to assign the `{{ roles-viewer }}` role for the `MyOrg` organization to a service account:
+  For example, to assign the `viewer` role for the `MyOrg` organization to a service account:
 
   1. Select a role to assign to the service account. You can find the description of the roles in the {{ iam-full-name }} documentation in the [{{ yandex-cloud }} role reference](../../iam/roles-reference.md).
   1. Get a list of available organizations to find out their IDs and technical names:
@@ -194,7 +194,7 @@ To grant organization access permissions to a service account, you need the `{{ 
       +----------------------+------------------+-----------------+
       ```
 
-  1. Assign the `my-robot` service account the `{{ roles-viewer }}` role for the organization with the `bpf1smsil5q0********` ID:
+  1. Assign the `my-robot` service account the `viewer` role for the organization with the `bpf1smsil5q0********` ID:
 
       ```bash
       yc organization-manager organization add-access-binding bpf1smsil5q0******** \

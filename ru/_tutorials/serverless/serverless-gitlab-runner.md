@@ -166,8 +166,8 @@
 
 Создайте два сервисных аккаунта:
 
-* `gitlab-runner-lockbox-payload-viewer` с [ролью](../../lockbox/security/index.md#lockbox-payloadViewer) `{{ roles-lockbox-payloadviewer }}` для доступа к секрету {{ lockbox-short-name }}.
-* `gitlab-runner-caller` с [ролью](../../serverless-containers/security/index.md#serverless-containers-containerinvoker) `{{ roles-serverless-containers-invoker }}` на каталог. Этот сервисный аккаунт будет выполнять две функции:
+* `gitlab-runner-lockbox-payload-viewer` с [ролью](../../lockbox/security/index.md#lockbox-payloadViewer) `lockbox.payloadViewer` для доступа к секрету {{ lockbox-short-name }}.
+* `gitlab-runner-caller` с [ролью](../../serverless-containers/security/index.md#serverless-containers-containerinvoker) `serverless-containers.containerInvoker` на каталог. Этот сервисный аккаунт будет выполнять две функции:
 
     * От его имени {{ GL }} будет вызывать контейнер. API-ключ [будет указан](#configure-webhook-gitlab) в заголовке `Authorization`.
     * Его идентификатор будет использоваться {{ GL }} для постановки задачи раннеру на выполнение, чтобы вызов контейнера выполнялся асинхронно. Идентификатор будет передан при [создании](#create-container) ревизии контейнера.
@@ -182,7 +182,7 @@
   1. [Перейдите]({{ link-console-main }}/link/iam) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_iam }}**.
   1. Нажмите **{{ ui-key.yacloud.iam.folder.service-accounts.button_add }}**.
   1. Укажите имя сервисного аккаунта `gitlab-runner-caller`.
-  1. Нажмите ![plus](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.iam.folder.service-account.label_add-role }}** и выберите роль `{{ roles-serverless-containers-invoker }}`.
+  1. Нажмите ![plus](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.iam.folder.service-account.label_add-role }}** и выберите роль `serverless-containers.containerInvoker`.
   1. Нажмите **{{ ui-key.yacloud.iam.folder.service-account.popup-robot_button_add }}**.
   1. Аналогичным способом создайте сервисный аккаунт `gitlab-runner-lockbox-payload-viewer` без назначения роли.
   1. Назначьте сервисному аккаунту `gitlab-runner-lockbox-payload-viewer` роль на секрет:
@@ -193,7 +193,7 @@
       1. Перейдите на вкладку **{{ ui-key.yacloud.common.resource-acl.label_access-bindings }}**.
       1. Нажмите **{{ ui-key.yacloud_components.acl.action.assign-roles }}**.
       1. Найдите и выберите сервисный аккаунт `gitlab-runner-lockbox-payload-viewer`.
-      1. Нажмите ![image](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.component.acl.update-dialog.button_add-role }}** и выберите роль `{{ roles-lockbox-payloadviewer }}`.
+      1. Нажмите ![image](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.component.acl.update-dialog.button_add-role }}** и выберите роль `lockbox.payloadViewer`.
       1. Нажмите **{{ ui-key.yacloud.common.save }}**.
 
 - {{ yandex-cloud }} CLI {#cli}
@@ -224,12 +224,12 @@
       ```bash
       yc lockbox secret add-access-binding \
         --name gitlab-runner-token \
-        --role {{ roles-lockbox-payloadviewer }} \
+        --role lockbox.payloadViewer \
         --service-account-name gitlab-runner-lockbox-payload-viewer
 
       yc resource-manager folder add-access-binding \
         --id <идентификатор_каталога> \
-        --role {{ roles-serverless-containers-invoker }} \
+        --role serverless-containers.containerInvoker \
         --service-account-name gitlab-runner-caller
       ```
 
@@ -248,7 +248,7 @@
       effective_deltas:
         - action: ADD
           access_binding:
-            role_id: {{ roles-serverless-containers-invoker }}
+            role_id: serverless-containers.containerInvoker
             subject:
               id: ajetqjm00ji8********
               type: serviceAccount
@@ -258,9 +258,9 @@
 
   Чтобы создать сервисный аккаунт, воспользуйтесь методом REST API [create](../../iam/api-ref/ServiceAccount/create.md) для ресурса [ServiceAccount](../../iam/api-ref/ServiceAccount/index.md) или вызовом gRPC API [ServiceAccountService/Create](../../iam/api-ref/grpc/ServiceAccount/create.md).
 
-  Чтобы назначить сервисному аккаунту роль `{{ roles-lockbox-payloadviewer }}` на секрет, воспользуйтесь методом REST API [updateAccessBindings](../../lockbox/api-ref/Secret/updateAccessBindings.md) для ресурса [Secret](../../lockbox/api-ref/Secret/index.md) или вызовом gRPC API [SecretService/UpdateAccessBindings](../../lockbox/api-ref/grpc/Secret/updateAccessBindings.md).
+  Чтобы назначить сервисному аккаунту роль `lockbox.payloadViewer` на секрет, воспользуйтесь методом REST API [updateAccessBindings](../../lockbox/api-ref/Secret/updateAccessBindings.md) для ресурса [Secret](../../lockbox/api-ref/Secret/index.md) или вызовом gRPC API [SecretService/UpdateAccessBindings](../../lockbox/api-ref/grpc/Secret/updateAccessBindings.md).
 
-  Чтобы назначить сервисному аккаунту роль `{{ roles-serverless-containers-invoker }}` на каталог, воспользуйтесь методом REST API [updateAccessBindings](../../resource-manager/api-ref/Folder/updateAccessBindings.md) для ресурса [Folder](../../resource-manager/api-ref/Folder/index.md) или вызовом gRPC API [FolderService/UpdateAccessBindings](../../resource-manager/api-ref/grpc/Folder/updateAccessBindings.md).
+  Чтобы назначить сервисному аккаунту роль `serverless-containers.containerInvoker` на каталог, воспользуйтесь методом REST API [updateAccessBindings](../../resource-manager/api-ref/Folder/updateAccessBindings.md) для ресурса [Folder](../../resource-manager/api-ref/Folder/index.md) или вызовом gRPC API [FolderService/UpdateAccessBindings](../../resource-manager/api-ref/grpc/Folder/updateAccessBindings.md).
 
 {% endlist %}
 

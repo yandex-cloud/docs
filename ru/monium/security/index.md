@@ -11,17 +11,52 @@ alternate:
 
 {% include [operate-via-roles-paragraph](../../_includes/iam/operate-via-roles-paragraph.md) %}
 
-Чтобы разрешить доступ к ресурсам сервиса {{ monium-full-name }}, назначьте аккаунту на Яндексе, [сервисному аккаунту](../../iam/concepts/users/service-accounts.md), [федеративным](../../iam/concepts/users/accounts.md#saml-federation) или [локальным](../../iam/concepts/users/accounts.md#local) пользователям, [группе пользователей](../../organization/operations/manage-groups.md), [системной группе](../../iam/concepts/access-control/system-group.md) или [публичной группе](../../iam/concepts/access-control/public-group.md) нужные роли из приведенного ниже списка.
+Чтобы разрешить доступ к ресурсам {{ monium-full-name }}, назначьте [роли](#roles-list) аккаунту на Яндексе, [сервисному аккаунту](../../iam/concepts/users/service-accounts.md), [федеративным](../../iam/concepts/users/accounts.md#saml-federation) или [локальным](../../iam/concepts/users/accounts.md#local) пользователям, [группе пользователей](../../organization/operations/manage-groups.md), [системной группе](../../iam/concepts/access-control/system-group.md) или [публичной группе](../../iam/concepts/access-control/public-group.md).
 
-Подробнее о наследовании ролей читайте в разделе [{#T}](../../resource-manager/concepts/resources-hierarchy.md#access-rights-inheritance) документации сервиса {{ resmgr-full-name }}.
+По умолчанию роль действует на весь проект. Для чтения и записи метрик, а также для чтения трейсов можно назначить роль на [отдельные ресурсы проекта](#granular-access).
 
-На данный момент роль может быть назначена только на родительский ресурс (каталог или облако), роли которого наследуются вложенными ресурсами.
+Проект [наследует роли](../../resource-manager/concepts/resources-hierarchy.md#access-rights-inheritance), назначенные на родительский каталог или облако. Права по всем назначениям складываются. Если у пользователя уже есть доступ ко всему проекту, назначение роли на шард не ограничит этот доступ.
 
-{% include [roles-assign](../../_includes/iam/roles-assign.md) %}
+Для записи телеметрии из приложений и агентов можно использовать [ключи приложений](application-keys.md). Каждый ключ разрешает запись выбранных типов телеметрии только в один проект.
 
-Для записи телеметрии из приложений и агентов также можно использовать [ключи приложений](application-keys.md). Каждый ключ разрешает запись выбранных типов телеметрии только в один проект.
+Чтобы скрыть отдельные значения в доступных пользователю спанах, настройте [чувствительные атрибуты спанов](../traces/operations/sensitive-attributes.md).
 
-Чтобы ограничить доступ к отдельным значениям в трейсах, настройте [чувствительные атрибуты спанов](../traces/operations/sensitive-attributes.md). Доступ к остальным данным трейса сохранится.
+
+## Доступ к отдельным ресурсам проекта {#granular-access}
+
+Роли [monium.metrics.reader](#monium-metrics-reader), [monium.metrics.writer](#monium-metrics-writer) и [monium.traces.reader](#monium-traces-reader) можно назначить не только на проект, но и на отдельный кластер, сервис или шард.
+
+#|
+|| **Ресурс** | **Область действия роли** ||
+|| Проект | Все шарды проекта ||
+|| Кластер | Все сервисы в выбранном кластере ||
+|| Сервис | Выбранный сервис во всех кластерах проекта ||
+|| [Шард](../collector/shard.md) | Один сервис в одном кластере ||
+|#
+
+Например, чтобы открыть доступ только к метрикам сервиса `checkout` в кластере `production`, назначьте роль `monium.metrics.reader` на шард. Если назначить роль на сервис и кластер по отдельности, пользователь сможет читать все метрики сервиса `checkout` и все метрики кластера `production`.
+
+При [записи метрик](../operations/metric/add.md) {{ monium-name }} проверяет право на запись в целевой шард, а при [просмотре трейса](../traces/operations/trace-view.md) — право на чтение каждого спана.
+
+
+### Проверка прав при чтении метрик и поиске трейсов {#granular-query-authorization}
+
+При чтении метрик и [поиске трейсов и спанов](../traces/operations/traces-explorer.md) в проекте уровень проверки прав зависит от [селекторов](../concepts/querying.md#expressions) `service` и `cluster`. Имя сервиса или кластера считается неточным, если оно пропущено или задано маской.
+
+#|
+|| **Какие имена указаны точно** | **Пример условий в запросе** | **На что нужны права** ||
+|| Сервис и кластер | `service="checkout", cluster="production"` | На шард ||
+|| Только сервис | `service="checkout", cluster="prod*"` | На сервис ||
+|| Только кластер | `cluster="production"` | На кластер ||
+|| Ни сервис, ни кластер | `service="*", cluster="*"` | На проект ||
+|#
+
+Точные имена можно перечислить через `|`. Для каждого ресурса нужны права на уровне, указанном в таблице. Например, для `service="checkout|billing"` без `cluster` нужны права на оба сервиса.
+
+Если точно заданы и сервисы, и кластеры, {{ monium-name }} проверяет права на каждую пару «сервис — кластер». Запрос с `service="checkout", cluster="staging|production"` завершится ошибкой, если недоступен хотя бы один из двух шардов. Если заменить `production` на маску `prod*`, понадобятся права на весь сервис `checkout`.
+
+Если при чтении метрик одному набору селекторов соответствует больше 500 ресурсов, {{ monium-name }} проверяет права на более высоком уровне. При превышении лимита на уровне проектов запрос завершится ошибкой.
+
 
 ## Какие роли действуют в сервисе {#roles-list}
 
@@ -193,8 +228,19 @@ alternate:
 
 {% include [primitive-roles-footnote](../../_includes/primitive-roles-footnote.md) %}
 
+
 ## Назначение ролей {#grant-roles}
 
-Чтобы назначить пользователю роль:
+Администратор проекта (роль [monium.admin](#monium-admin)) может назначать роли на проект и его отдельные ресурсы в [настройках доступа {{ monium-name }}](../collector/project.md#project-access).
+
+
+### Назначение ролей на каталог или облако {#grant-folder-or-cloud-role}
+
+{% include [roles-assign](../../_includes/iam/roles-assign.md) %}
+
+В консоли управления можно [назначить роль на каталог](../../resource-manager/operations/folder/set-access-bindings.md#access-to-user) или [на облако](#grant-cloud-role).
+
+
+#### Назначить роль на облако {#grant-cloud-role}
 
 {% include [grant-role-console](../../_includes/grant-role-console.md) %}

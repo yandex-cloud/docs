@@ -21,7 +21,7 @@ To create a trigger, you will need:
 
 * [Service accounts](../../../iam/concepts/users/service-accounts.md) with the following permissions:
 
-    * To invoke functions, e.g., [{{ roles-functions-invoker }}](../../security/index.md#functions-functionInvoker).
+    * To invoke functions, e.g., [functions.functionInvoker](../../security/index.md#functions-functionInvoker).
     * To read from the queue the trigger receives messages from, e.g., [ymq.reader](../../../message-queue/security/index.md#ymq-reader).
 
     You can use the same service account or different ones. If you do not have a service account, [create one](../../../iam/operations/sa/create.md).

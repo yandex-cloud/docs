@@ -370,6 +370,9 @@ This is a local path for the artifact as defined in the CI configuration file. |
 Enum: `"registered"` `"success"` `"failed"` `"missing"` ||
 || `download_url` | _string_
 A temporary download URL, will be valid for a short period of time after acquisition. ||
+|| `content_type` | _string (ContentType)_
+
+Enum: `"workflow_summary"` `"current"` `"url_link"` `"html"` `"markdown"` `"terraform_plan"` ||
 |#
 
 ###### run.workflows.tasks.cubes.artifacts.dates {#run-workflows-tasks-cubes-artifacts-dates}
@@ -444,6 +447,9 @@ This is a local path for the artifact as defined in the CI configuration file. |
 Enum: `"registered"` `"success"` `"failed"` `"missing"` ||
 || `download_url` | _string_
 A temporary download URL, will be valid for a short period of time after acquisition. ||
+|| `content_type` | _string (ContentType)_
+
+Enum: `"workflow_summary"` `"current"` `"url_link"` `"html"` `"markdown"` `"terraform_plan"` ||
 |#
 
 ###### run.workflows.tasks.progress.current_cube.artifacts.dates {#run-workflows-tasks-progress-current-cube-artifacts-dates}
@@ -532,6 +538,9 @@ This is a local path for the artifact as defined in the CI configuration file. |
 Enum: `"registered"` `"success"` `"failed"` `"missing"` ||
 || `download_url` | _string_
 A temporary download URL, will be valid for a short period of time after acquisition. ||
+|| `content_type` | _string (ContentType)_
+
+Enum: `"workflow_summary"` `"current"` `"url_link"` `"html"` `"markdown"` `"terraform_plan"` ||
 |#
 
 ###### run.workflows.progress.current_cube.artifacts.dates {#run-workflows-progress-current-cube-artifacts-dates}
@@ -1122,6 +1131,9 @@ A temporary download URL, will be valid for a short period of time after acquisi
           "download_url": {
             "type": "string",
             "description": "A temporary download URL, will be valid for a short period of time after acquisition."
+          },
+          "content_type": {
+            "$ref": "#/components/schemas/ContentType"
           }
         }
       },
@@ -1149,6 +1161,17 @@ A temporary download URL, will be valid for a short period of time after acquisi
           "success",
           "failed",
           "missing"
+        ]
+      },
+      "ContentType": {
+        "type": "string",
+        "enum": [
+          "workflow_summary",
+          "current",
+          "url_link",
+          "html",
+          "markdown",
+          "terraform_plan"
         ]
       },
       "Relations": {

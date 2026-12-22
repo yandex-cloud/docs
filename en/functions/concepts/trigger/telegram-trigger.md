@@ -14,8 +14,8 @@ For more information about creating a Telegram trigger, see [this guide](../../o
 
 ## Roles required for the proper operation of a trigger for Telegram {#roles}
 
-* To create a trigger, you need a permission for the service account under which the trigger runs the operation. This permission comes with the [iam.serviceAccounts.user](../../../iam/roles-reference.md#iam-serviceAccounts-user) and [{{ roles-editor }}](../../../iam/roles-reference.md#editor) roles or higher.
-* For the trigger to fire, the service account requires the `{{ roles-functions-invoker }}` role for the function invoked by the trigger.
+* To create a trigger, you need a permission for the service account under which the trigger runs the operation. This permission comes with the [iam.serviceAccounts.user](../../../iam/roles-reference.md#iam-serviceAccounts-user) and [editor](../../../iam/roles-reference.md#editor) roles or higher.
+* For the trigger to fire, the service account requires the `functions.functionInvoker` role for the function invoked by the trigger.
 
 ## Telegram trigger message format {#format}
 

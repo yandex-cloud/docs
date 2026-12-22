@@ -19,12 +19,12 @@ For more information about creating a trigger for {{ message-queue-short-name }}
 ## Roles required for the proper operation of a trigger for {{ message-queue-short-name }} {#roles}
 
 * To create a trigger, you need: 
-    * `{{ roles-viewer }}` role for a folder with a message queue the trigger reads messages from.
-    * `{{ roles-viewer }}` role for the folder with the function that the trigger invokes.
+    * `viewer` role for a folder with a message queue the trigger reads messages from.
+    * `viewer` role for the folder with the function that the trigger invokes.
     * Permission for the service account under which the trigger runs the operations. This permission comes with the [iam.serviceAccounts.user](../../../iam/security/index.md#iam-serviceAccounts-user) and [editor](../../../iam/roles-reference.md#editor) roles or higher.
 * For the trigger to fire, service accounts need the following roles: 
-    * `{{ roles-editor }}` for the folder with a message queue the trigger reads messages from.
-    * `{{ roles-functions-invoker }}` for the folder with the function that the trigger invokes.
+    * `editor` for the folder with a message queue the trigger reads messages from.
+    * `functions.functionInvoker` for the folder with the function that the trigger invokes.
 
 Learn more about access management [here](../../security/index.md).
 

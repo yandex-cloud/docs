@@ -18,7 +18,7 @@ If you are sending the request using the same service account you are associatin
 
 The `Role 'resource-manager.clouds.owner' is only applicable to resources of type 'resource-manager.cloud'` error means that you are assigning the role for a resource of a different type, e.g., a folder or organization.
 
-You can assign the `{{ roles-cloud-owner }}` role only for a cloud. In the access permission section, select the cloud and assign the role by following [this guide](../../resource-manager/operations/cloud/set-access-bindings.md#access-to-user). Only the [cloud owner](../../resource-manager/concepts/resources-hierarchy.md#owner) can assign this role.
+You can assign the `resource-manager.clouds.owner` role only for a cloud. In the access permission section, select the cloud and assign the role by following [this guide](../../resource-manager/operations/cloud/set-access-bindings.md#access-to-user). Only the [cloud owner](../../resource-manager/concepts/resources-hierarchy.md#owner) can assign this role.
 
 #### What should I do if I get an error when sending or accepting an invitation to an organization? {#organization-invitation}
 

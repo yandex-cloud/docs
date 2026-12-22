@@ -51,7 +51,7 @@
   1. [Перейдите]({{ link-console-main }}/link/iam) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_iam }}**.
   1. Нажмите **{{ ui-key.yacloud.iam.folder.service-accounts.button_add }}**.
   1. Введите имя сервисного аккаунта — `mongo-express`.
-  1. Нажмите ![image](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.iam.folder.service-account.label_add-role }}** и выберите роли `{{ roles-cr-puller }}`, `{{ roles-lockbox-payloadviewer }}` и `{{ roles-serverless-containers-invoker }}`.
+  1. Нажмите ![image](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.iam.folder.service-account.label_add-role }}** и выберите роли `container-registry.images.puller`, `lockbox.payloadViewer` и `serverless-containers.containerInvoker`.
   1. Нажмите **{{ ui-key.yacloud.iam.folder.service-account.popup-robot_button_add }}**.
 
 - CLI {#cli}
@@ -75,19 +75,19 @@
       name: mongo-express
       ```
 
-  1.  Назначьте сервисному аккаунту роли `{{ roles-cr-puller }}`, `{{ roles-lockbox-payloadviewer }}` и `{{ roles-serverless-containers-invoker }}` на каталог, в котором будет размещаться контейнер:
+  1.  Назначьте сервисному аккаунту роли `container-registry.images.puller`, `lockbox.payloadViewer` и `serverless-containers.containerInvoker` на каталог, в котором будет размещаться контейнер:
 
       ```bash
       yc resource-manager folder add-access-binding <имя_или_идентификатор_каталога> \
-        --role {{ roles-cr-puller }} \
+        --role container-registry.images.puller \
         --subject serviceAccount:<идентификатор_сервисного_аккаунта>
 
       yc resource-manager folder add-access-binding <имя_или_идентификатор_каталога> \
-        --role {{ roles-lockbox-payloadviewer }} \
+        --role lockbox.payloadViewer \
         --subject serviceAccount:<идентификатор_сервисного_аккаунта>
 
       yc resource-manager folder add-access-binding <имя_или_идентификатор_каталога> \
-        --role {{ roles-serverless-containers-invoker }} \
+        --role serverless-containers.containerInvoker \
         --subject serviceAccount:<идентификатор_сервисного_аккаунта>
       ```
 

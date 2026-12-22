@@ -47,7 +47,7 @@ The cost of infrastructure support includes a fee for {{ mpg-full-name }} cluste
 1. [Assign](../../iam/operations/roles/grant.md) your {{ yandex-cloud }} account the following roles for the resource folder:
 
     * `data-catalog.dataSteward`: To create and manage Data Catalog resources.
-    * [{{ roles-vpc-user }}](../../vpc/security/index.md#vpc-user): To use the cluster [network](../../vpc/concepts/network.md#network).
+    * [vpc.user](../../vpc/security/index.md#vpc-user): To use the cluster [network](../../vpc/concepts/network.md#network).
 
     {% include [note-managing-roles](../../_includes/mdb/note-managing-roles.md) %}
 

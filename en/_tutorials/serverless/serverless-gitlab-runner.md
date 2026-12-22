@@ -166,8 +166,8 @@ Create a [{{ lockbox-full-name }}](../../lockbox/) secret with the runner authen
 
 Create two service accounts:
 
-* `gitlab-runner-lockbox-payload-viewer` with the `{{ roles-lockbox-payloadviewer }}` [role](../../lockbox/security/index.md#lockbox-payloadViewer) to access the {{ lockbox-short-name }} secret.
-* `gitlab-runner-caller` with the `{{ roles-serverless-containers-invoker }}` [role](../../serverless-containers/security/index.md#serverless-containers-containerinvoker) for the folder. This service account will perform these two functions:
+* `gitlab-runner-lockbox-payload-viewer` with the `lockbox.payloadViewer` [role](../../lockbox/security/index.md#lockbox-payloadViewer) to access the {{ lockbox-short-name }} secret.
+* `gitlab-runner-caller` with the `serverless-containers.containerInvoker` [role](../../serverless-containers/security/index.md#serverless-containers-containerinvoker) for the folder. This service account will perform these two functions:
 
     * {{ GL }} will use it to invoke the container. The API key [will be specified](#configure-webhook-gitlab) in the `Authorization` header.
     * {{ GL }} will use its ID to assign jobs to the runner, enabling asynchronous container invocations. The ID will be provided when [creating](#create-container) a container revision.
@@ -182,7 +182,7 @@ Create two service accounts:
   1. [Navigate]({{ link-console-main }}/link/iam) to **{{ ui-key.yacloud.iam.folder.dashboard.label_iam }}**.
   1. Click **{{ ui-key.yacloud.iam.folder.service-accounts.button_add }}**.
   1. Name the service account name: `gitlab-runner-caller`.
-  1. Click ![plus](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.iam.folder.service-account.label_add-role }}** and select `{{ roles-serverless-containers-invoker }}`.
+  1. Click ![plus](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.iam.folder.service-account.label_add-role }}** and select `serverless-containers.containerInvoker`.
   1. Click **{{ ui-key.yacloud.iam.folder.service-account.popup-robot_button_add }}**.
   1. Similarly, create the `gitlab-runner-lockbox-payload-viewer` service account without assigning a role to it.
   1. Assign a role for the secret to the `gitlab-runner-lockbox-payload-viewer` service account:
@@ -193,7 +193,7 @@ Create two service accounts:
       1. Navigate to the **{{ ui-key.yacloud.common.resource-acl.label_access-bindings }}** tab.
       1. Click **{{ ui-key.yacloud_components.acl.action.assign-roles }}**.
       1. Find and select the `gitlab-runner-lockbox-payload-viewer` service account.
-      1. Click ![image](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.component.acl.update-dialog.button_add-role }}** and select `{{ roles-lockbox-payloadviewer }}`.
+      1. Click ![image](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.component.acl.update-dialog.button_add-role }}** and select `lockbox.payloadViewer`.
       1. Click **{{ ui-key.yacloud.common.save }}**.
 
 - {{ yandex-cloud }} CLI {#cli}
@@ -224,12 +224,12 @@ Create two service accounts:
       ```bash
       yc lockbox secret add-access-binding \
         --name gitlab-runner-token \
-        --role {{ roles-lockbox-payloadviewer }} \
+        --role lockbox.payloadViewer \
         --service-account-name gitlab-runner-lockbox-payload-viewer
 
       yc resource-manager folder add-access-binding \
         --id <folder_ID> \
-        --role {{ roles-serverless-containers-invoker }} \
+        --role serverless-containers.containerInvoker \
         --service-account-name gitlab-runner-caller
       ```
 
@@ -248,7 +248,7 @@ Create two service accounts:
       effective_deltas:
         - action: ADD
           access_binding:
-            role_id: {{ roles-serverless-containers-invoker }}
+            role_id: serverless-containers.containerInvoker
             subject:
               id: ajetqjm00ji8********
               type: serviceAccount
@@ -258,9 +258,9 @@ Create two service accounts:
 
   To create a service account, use the [create](../../iam/api-ref/ServiceAccount/create.md) REST API method for the [ServiceAccount](../../iam/api-ref/ServiceAccount/index.md) resource or the [ServiceAccountService/Create](../../iam/api-ref/grpc/ServiceAccount/create.md) gRPC API call.
 
-  To assign the `{{ roles-lockbox-payloadviewer }}` role for a secret to the service account, use the [updateAccessBindings](../../lockbox/api-ref/Secret/updateAccessBindings.md) REST API method for the [Secret](../../lockbox/api-ref/Secret/index.md) resource or the [SecretService/UpdateAccessBindings](../../lockbox/api-ref/grpc/Secret/updateAccessBindings.md) gRPC API call.
+  To assign the `lockbox.payloadViewer` role for a secret to the service account, use the [updateAccessBindings](../../lockbox/api-ref/Secret/updateAccessBindings.md) REST API method for the [Secret](../../lockbox/api-ref/Secret/index.md) resource or the [SecretService/UpdateAccessBindings](../../lockbox/api-ref/grpc/Secret/updateAccessBindings.md) gRPC API call.
 
-  To assign the service account the `{{ roles-serverless-containers-invoker }}` role for the folder, use the [updateAccessBindings](../../resource-manager/api-ref/Folder/updateAccessBindings.md) REST API method for the [Folder](../../resource-manager/api-ref/Folder/index.md) resource or the [FolderService/UpdateAccessBindings](../../resource-manager/api-ref/grpc/Folder/updateAccessBindings.md) gRPC API call.
+  To assign the service account the `serverless-containers.containerInvoker` role for the folder, use the [updateAccessBindings](../../resource-manager/api-ref/Folder/updateAccessBindings.md) REST API method for the [Folder](../../resource-manager/api-ref/Folder/index.md) resource or the [FolderService/UpdateAccessBindings](../../resource-manager/api-ref/grpc/Folder/updateAccessBindings.md) gRPC API call.
 
 {% endlist %}
 

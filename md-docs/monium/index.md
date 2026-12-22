@@ -72,14 +72,6 @@ Monium платформа для сбора, хранения и анализа 
 
  - [Удаление](concepts/data-collection/unified-agent/delete.md)
 
-### Настройка
-
- - [Проект](collector/project.md)
-
- - [Шард](collector/shard.md)
-
- - [Часовой пояс](operations/set-time-zone.md)
-
 ## Метрики
 
  - [Начало работы с метриками приложений](metrics/quickstart-app.md)
@@ -163,8 +155,6 @@ Monium платформа для сбора, хранения и анализа 
  - [Data Transfer](metrics-ref/data-transfer-ref.md)
 
  - [Cloud DNS](metrics-ref/dns-ref.md)
-
- - [Identity and Access Management](metrics-ref/iam-ref.md)
 
  - [Key Management Service](metrics-ref/kms-ref.md)
 
@@ -447,6 +437,14 @@ Monium платформа для сбора, хранения и анализа 
  - [Время хранения данных (TTL)](concepts/common-ttl.md)
 
  - [Квоты и лимиты](concepts/limits.md)
+
+## Настройки
+
+ - [Создание и настройка проекта](collector/project.md)
+
+ - [Создание и настройка шарда](collector/shard.md)
+
+ - [Часовой пояс пользователя](operations/set-time-zone.md)
 
 ## Управление доступом
 

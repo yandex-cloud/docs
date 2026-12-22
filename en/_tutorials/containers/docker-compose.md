@@ -4,7 +4,7 @@ In this tutorial, you will create a VM from a [{{ coi }}](../../cos/concepts/ind
 
 ## Getting started {#before-you-begin}
 
-If the Docker image you need is stored in {{ container-registry-full-name }}, create a [service account](../../iam/operations/sa/create.md) with the [{{ roles-cr-puller }}](../../container-registry/security/index.md#choosing-roles) role for the registry in question. Your {{ coi }} VM will use this account to pull the Docker image from the registry.
+If the Docker image you need is stored in {{ container-registry-full-name }}, create a [service account](../../iam/operations/sa/create.md) with the [container-registry.images.puller](../../container-registry/security/index.md#choosing-roles) role for the registry in question. Your {{ coi }} VM will use this account to pull the Docker image from the registry.
 
 ## Create a VM with multiple Docker containers {#docker-compose}
 

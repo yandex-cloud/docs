@@ -100,6 +100,8 @@ items:
             href: operations/extensions/gp-url-tools.md
           - name: pgcrypto
             href: operations/extensions/pgcrypto.md
+          - name: tea
+            href: operations/extensions/tea.md
           - name: try_convert
             href: operations/extensions/try_convert.md
           - name: uuid-cb
@@ -146,6 +148,10 @@ items:
         href: tutorials/mmy-to-mgp.md
       - name: Выгрузка данных {{ GP }} в гибридное хранилище {{ objstorage-name }}
         href: tutorials/yezzey.md
+      - name: >-
+          Чтение таблиц Apache Iceberg из {{ objstorage-name }} с помощью
+          расширения TEA
+        href: tutorials/tea.md
       - name: >-
           Загрузка данных из {{ objstorage-name }} в {{ mgp-name }} с помощью {{
           data-transfer-name }}

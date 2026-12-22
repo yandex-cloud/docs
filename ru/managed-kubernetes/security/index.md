@@ -68,11 +68,11 @@ kubectl describe clusterrole <роль_в_{{ k8s }}_RBAC>
 
 Для управления кластером {{ managed-k8s-name }} и группой с публичным доступом необходимы роли:
 * `k8s.clusters.agent`.
-* `{{ roles-vpc-public-admin }}`.
+* `vpc.publicAdmin`.
 
 Для управления кластером {{ managed-k8s-name }} с облачной сетью из другого каталога дополнительно необходимы роли в этом каталоге:
-* [{{ roles-vpc-private-admin }}](../../vpc/security/index.md#vpc-private-admin)
-* [{{ roles-vpc-user }}](../../vpc/security/index.md#vpc-user)
+* [vpc.privateAdmin](../../vpc/security/index.md#vpc-private-admin)
+* [vpc.user](../../vpc/security/index.md#vpc-user)
 * [vpc.bridgeAdmin](../../vpc/security/index.md#vpc-bridge-admin)
 
 Для управления кластером {{ managed-k8s-name }} с [туннельным режимом](../concepts/network-policy.md#cilium) достаточно роли `k8s.tunnelClusters.agent`.
@@ -99,15 +99,15 @@ kubectl describe clusterrole <роль_в_{{ k8s }}_RBAC>
 
 ### Примитивные роли {#primitive-roles}
 
-#### {{ roles-viewer }} {#viewer}
+#### viewer {#viewer}
 
 {% include notitle [roles-viewer](../../_roles/primitive-roles/viewer.md) %}
 
-#### {{ roles-editor }} {#editor}
+#### editor {#editor}
 
 {% include notitle [roles-editor](../../_roles/primitive-roles/editor.md) %}
 
-#### {{ roles-admin }} {#admin}
+#### admin {#admin}
 
 {% include notitle [roles-admin](../../_roles/primitive-roles/admin.md) %}
 
@@ -159,10 +159,10 @@ kubectl describe clusterrole <роль_в_{{ k8s }}_RBAC>
 ## Какие роли необходимы для создания {{ managed-k8s-name }} {#required-roles}
 
 Для создания кластера {{ managed-k8s-name }} и группы узлов [аккаунт](../../iam/concepts/users/accounts.md), с помощью которого вы собираетесь создавать кластер, должен иметь [роли](../../iam/concepts/access-control/roles.md):
-* [{{ roles.k8s.editor }}](#k8s-editor) или выше.
+* [k8s.editor](#k8s-editor) или выше.
 * [iam.serviceAccounts.user](../../iam/security/index.md#iam-serviceAccounts-user).
 
-Чтобы создать кластер {{ managed-k8s-name }} и группу узлов с публичным доступом, дополнительно нужна роль [{{ roles-vpc-public-admin }}](../../vpc/security/index.md#vpc-public-admin).
+Чтобы создать кластер {{ managed-k8s-name }} и группу узлов с публичным доступом, дополнительно нужна роль [vpc.publicAdmin](../../vpc/security/index.md#vpc-public-admin).
 
 ## Сервисные аккаунты кластера {{ managed-k8s-name }} {#sa-annotation}
 
@@ -175,11 +175,11 @@ kubectl describe clusterrole <роль_в_{{ k8s }}_RBAC>
   * {{ container-registry-full-name }} — назначьте сервисному аккаунту роль [container-registry.images.puller](../../container-registry/security/index.md#container-registry-images-puller).
   * {{ cloud-registry-full-name }} — назначьте сервисному аккаунту роль [cloud-registry.artifacts.puller](../../cloud-registry/security/index.md#cloud-registry-artifacts-puller).
 
-Для управления кластером {{ managed-k8s-name }} и группами узлов с публичным доступом дополнительно необходима роль `{{ roles-vpc-public-admin }}`.
+Для управления кластером {{ managed-k8s-name }} и группами узлов с публичным доступом дополнительно необходима роль `vpc.publicAdmin`.
 
 При использовании в кластере {{ managed-k8s-name }} облачной сети из другого каталога сервисному аккаунту кластера дополнительно необходимы роли в этом каталоге:
-* [{{ roles-vpc-private-admin }}](../../vpc/security/index.md#vpc-private-admin)
-* [{{ roles-vpc-user }}](../../vpc/security/index.md#vpc-user)
+* [vpc.privateAdmin](../../vpc/security/index.md#vpc-private-admin)
+* [vpc.user](../../vpc/security/index.md#vpc-user)
 * [vpc.bridgeAdmin](../../vpc/security/index.md#vpc-bridge-admin)
 
 ## Доступ к консоли управления {{ managed-k8s-name }} {#ui-annotation}

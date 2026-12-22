@@ -41,7 +41,7 @@ You can assign a role for an individual cluster in the [management console]({{ l
 
 ## Roles this service has {#roles-list}
 
-The diagram below shows available service roles and their permission inheritance hierarchy. For example, `{{ roles-editor }}` inherits all `{{ roles-viewer }}` permissions. You can find role descriptions below the diagram.
+The diagram below shows available service roles and their permission inheritance hierarchy. For example, `editor` inherits all `viewer` permissions. You can find role descriptions below the diagram.
 
 {% include [roles-managed-greenplum](../../_mermaid/roles/managed-greenplum.md) %}
 
@@ -107,7 +107,7 @@ The diagram below shows available service roles and their permission inheritance
 
 {% include [mdb.maintenanceTask.editor](../../_roles/mdb/maintenanceTask/editor.md) %}
 
-When you create a {{ mgp-name }} cluster, an admin user with the `mdb_admin` role is created automatically. This role replaces the superuser when working with the database and is not analogous to the `{{ roles-mdb-admin }}` role in {{ yandex-cloud }}. For more information, see [{#T}](../concepts/cluster-users.md).
+When you create a {{ mgp-name }} cluster, an admin user with the `mdb_admin` role is created automatically. This role replaces the superuser when working with the database and is not analogous to the `mdb.admin` role in {{ yandex-cloud }}. For more information, see [{#T}](../concepts/cluster-users.md).
 
 #### vpc.publicAdmin {#vpc-public-admin}
 
@@ -122,13 +122,13 @@ When you create a {{ mgp-name }} cluster, an admin user with the `mdb_admin` rol
 
 ## Required roles {#required-roles}
 
-As a user, you need the [{{ roles.mgp.editor }} role or higher](../../iam/concepts/access-control/roles.md) for the folder that will contain the new cluster. The `{{ roles.mgp.viewer }}` role only allows you to view the list of clusters.
+As a user, you need the [managed-greenplum.editor role or higher](../../iam/concepts/access-control/roles.md) for the folder that will contain the new cluster. The `managed-greenplum.viewer` role only allows you to view the list of clusters.
 
-To create a {{ mgp-name }} cluster, you need the [{{ roles-vpc-user }}](../../vpc/security/index.md#vpc-user) role and the `{{ roles.mgp.editor }}` role or higher.
+To create a {{ mgp-name }} cluster, you need the [vpc.user](../../vpc/security/index.md#vpc-user) role and the `managed-greenplum.editor` role or higher.
 
 {% include [roles-mdb-viewer](../../_includes/mdb/roles-mdb-viewer-access-control.md) %}
 
-You can always assign a role with more permissions, e.g., `{{ roles.mgp.admin }}` instead of `{{ roles.mgp.editor }}`.
+You can always assign a role with more permissions, e.g., `managed-greenplum.admin` instead of `managed-greenplum.editor`.
 
 ## What's next {#whats-next}
 

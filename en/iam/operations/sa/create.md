@@ -16,7 +16,7 @@ Create a [service account](../../concepts/users/service-accounts.md) to manage r
 
 To pause a service account without deleting it, [suspend](suspend-reactivate.md#suspend) it. A suspended account cannot be used until [reactivated](suspend-reactivate.md#reactivate).
 
-You must have the `{{ roles-iam-sa-admin }}` [role](../../../iam/security/#iam-serviceAccounts-admin) or higher for the [folder](../../../resource-manager/concepts/resources-hierarchy.md#folder) to create a service account.
+You must have the `iam.serviceAccounts.admin` [role](../../../iam/security/#iam-serviceAccounts-admin) or higher for the [folder](../../../resource-manager/concepts/resources-hierarchy.md#folder) to create a service account.
 
 {% note info %}
 

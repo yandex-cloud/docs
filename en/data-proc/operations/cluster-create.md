@@ -14,7 +14,7 @@ alternate:
 To create a {{ dataproc-name }} cluster, your {{ yandex-cloud }} account needs the following roles:
 
 * [dataproc.editor](../security/index.md#dataproc-editor): To create a cluster.
-* [{{ roles-vpc-user }}](../../vpc/security/index.md#vpc-user): To use the cluster [network](../../vpc/concepts/network.md#network).
+* [vpc.user](../../vpc/security/index.md#vpc-user): To use the cluster [network](../../vpc/concepts/network.md#network).
 * [iam.serviceAccounts.user](../../iam/security/index.md#iam-serviceAccounts-user): To assign a [service account](../../iam/concepts/users/service-accounts.md) to the cluster and use it to create resources.
 * [resource-manager.auditor](../../resource-manager/security/index.md#resource-manager-auditor) or higher for the folder where you want to create the {{ dataproc-name }} cluster: To connect to the cluster using [{{ oslogin }}](../../organization/concepts/os-login.md).
 

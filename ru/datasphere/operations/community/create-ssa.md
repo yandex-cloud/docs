@@ -14,7 +14,7 @@ alternate:
 
 {% note info %}
 
-Чтобы включить сервисного агента в сообществе {{ ml-platform-name }}, понадобится [роль](../../security/index.md) `{{ roles-datasphere-communities-editor }}` или выше.
+Чтобы включить сервисного агента в сообществе {{ ml-platform-name }}, понадобится [роль](../../security/index.md) `datasphere.communities.editor` или выше.
 
 Для управления доступом сервисов к ресурсам необходима роль [администратора](../../../resource-manager/security/index.md#resource-manager-admin) или [владельца](../../../resource-manager/security/index.md#resource-manager-clouds-owner) облака.
 
@@ -32,7 +32,7 @@ alternate:
 
 1. [Создайте](../../../iam/operations/sa/create.md) сервисный аккаунт и [назначьте](../../../iam/operations/sa/assign-role-for-sa.md) ему роли, необходимые для работы с выбранным сервисом. Подробнее о необходимых ролях читайте в разделе Управление доступом соответствующего сервиса.
 
-    Чтобы отправлять запросы в ноды из ноутбука, назначьте сервисному аккаунту роль `{{ roles-datasphere-user }}`.       
+    Чтобы отправлять запросы в ноды из ноутбука, назначьте сервисному аккаунту роль `datasphere.user`.       
 
 1. {% include [ui-find-community](../../../_includes/datasphere/ui-find-community.md) %}
 1. Выберите сообщество, для которого вы хотите создать сервисного агента.

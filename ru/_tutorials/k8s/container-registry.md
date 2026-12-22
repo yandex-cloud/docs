@@ -34,7 +34,7 @@
 
 Создайте [сервисные аккаунты](../../iam/operations/sa/create.md):
 * Сервисный аккаунт для ресурсов с [ролями](../../managed-kubernetes/security/index.md#yc-api) `k8s.clusters.agent` и `vpc.publicAdmin` на [каталог](../../resource-manager/concepts/resources-hierarchy.md#folder), в котором создается кластер {{ managed-k8s-name }}. От его имени будут создаваться ресурсы, необходимые кластеру {{ managed-k8s-name }}.
-* Сервисный аккаунт для [узлов {{ managed-k8s-name }}](../../managed-kubernetes/concepts/index.md#node-group) с ролью [{{ roles-cr-puller }}](../../container-registry/security/index.md#choosing-roles) на каталог с реестром Docker-образов. От его имени узлы {{ managed-k8s-name }} будут скачивать из реестра необходимые Docker-образы.
+* Сервисный аккаунт для [узлов {{ managed-k8s-name }}](../../managed-kubernetes/concepts/index.md#node-group) с ролью [container-registry.images.puller](../../container-registry/security/index.md#choosing-roles) на каталог с реестром Docker-образов. От его имени узлы {{ managed-k8s-name }} будут скачивать из реестра необходимые Docker-образы.
 
 ### Создайте сервисный аккаунт для ресурсов {#res-sa}
 
@@ -168,7 +168,7 @@
 
    {% endlist %}
 
-1. Назначьте сервисному аккаунту роль [{{ roles-cr-puller }}](../../container-registry/security/index.md#choosing-roles) на каталог:
+1. Назначьте сервисному аккаунту роль [container-registry.images.puller](../../container-registry/security/index.md#choosing-roles) на каталог:
 
    ```bash
    yc resource-manager folder add-access-binding \

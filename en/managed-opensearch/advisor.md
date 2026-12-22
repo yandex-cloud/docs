@@ -11,7 +11,7 @@ alternate:
 
 {% include [advisor-description](../_advisor/concept/advisor-description.md) %}
 
-Managing recommendations in {{ mos-name }} requires the [{{ roles.mos.editor }} role or higher](../managed-opensearch/security/index.md).
+Managing recommendations in {{ mos-name }} requires the [managed-opensearch.editor role or higher](../managed-opensearch/security/index.md).
 
 ## Available inspections in {{ mos-name }} {#mos-recommendations}
 

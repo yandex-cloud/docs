@@ -54,7 +54,7 @@ alternate:
 
 Рекомендуем поручить первичную настройку {{ datalens-platform-short-name }} администратору облака. У пользователя, который выполняет настройку, должны быть следующие роли и права доступа:
 
-* Для настройки платформы — право [Администрирование](security/roles.md#service-admin). Это право предоставляет роль `datalens.tenants.admin` на экземпляр или `{{ roles-datalens-admin }}` на организацию.
+* Для настройки платформы — право [Администрирование](security/roles.md#service-admin). Это право предоставляет роль `datalens.tenants.admin` на экземпляр или `datalens.admin` на организацию.
 * Для создания окружения — одна из ролей:
 
   * Если вы используете существующее облако — [resource-manager.admin]({{ link-docs }}/resource-manager/security/#resource-manager-admin) на это облако или роль с более широкими разрешениями.
@@ -63,13 +63,13 @@ alternate:
 * Для привязки платежного аккаунта, если он еще не привязан, — [роли](../security/roles.md#service-roles):
 
   * на платежный аккаунт — `billing.accounts.editor` или выше;
-  * на организацию с {{ datalens-short-name }} — `{{ roles-datalens-admin }}` или роли, включающие ее полномочия, например `{{ roles-organization-owner }}`.
+  * на организацию с {{ datalens-short-name }} — `datalens.admin` или роли, включающие ее полномочия, например `organization-manager.organizations.owner`.
 
 ### Права для дальнейшей работы {#ongoing-work-roles}
 
 После создания окружения [предоставьте пользователям права](security/manage-access.md), необходимые для их задач:
 
-* Администратору платформы — право [Администрирование](security/roles.md#service-admin): роль `datalens.tenants.admin` на экземпляр или `{{ roles-datalens-admin }}` на организацию. Это право позволяет управлять всеми объектами платформы в подготовленном окружении.
+* Администратору платформы — право [Администрирование](security/roles.md#service-admin): роль `datalens.tenants.admin` на экземпляр или `datalens.admin` на организацию. Это право позволяет управлять всеми объектами платформы в подготовленном окружении.
 * Остальным пользователям — право [Посещение](security/roles.md#service-visitor): роль `datalens.tenants.visitor` на экземпляр или `datalens.visitor` на организацию. Дополнительно назначьте необходимые [права на конкретные объекты](security/manage-access.md#set-access), например коллекции, воркбуки или REST-каталоги.
 
 Рекомендуем назначать права в интерфейсе {{ datalens-platform-short-name }} на уровне экземпляра. Для создания нового окружения администратору платформы дополнительно потребуются [роли на облако или организацию](#initial-setup-roles).

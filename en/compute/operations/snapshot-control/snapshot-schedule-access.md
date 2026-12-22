@@ -301,7 +301,7 @@ To grant a user, group, or [service account](../../../iam/concepts/users/service
 
           {% endcut %}
 
-      For example, to revoke the `{{ roles-viewer }}` role for a schedule from the user with the `ajel6l0jcb9s********` ID:
+      For example, to revoke the `viewer` role for a schedule from the user with the `ajel6l0jcb9s********` ID:
 
       ```bash
       yc compute snapshot-schedule remove-access-binding my-schedule \

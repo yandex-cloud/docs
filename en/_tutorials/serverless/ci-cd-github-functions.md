@@ -39,7 +39,7 @@ You will need the GitHub repository and user names later.
 
 ### Create a service account {#create-sa}
 
-GitHub will use a [service account](../../iam/concepts/users/service-accounts.md) with the `{{ roles-functions-admin }}` [role](../../functions/security/index.md#functions-admin) to create a function and its versions.
+GitHub will use a [service account](../../iam/concepts/users/service-accounts.md) with the `functions.admin` [role](../../functions/security/index.md#functions-admin) to create a function and its versions.
 
 {% list tabs group=instructions %}
 
@@ -49,7 +49,7 @@ GitHub will use a [service account](../../iam/concepts/users/service-accounts.md
   1. [Navigate]({{ link-console-main }}/link/iam) to **{{ ui-key.yacloud.iam.folder.dashboard.label_iam }}**.
   1. Click **{{ ui-key.yacloud.iam.folder.service-accounts.button_add }}**.
   1. Name the service account: `ci-cd-github-sa`.
-  1. Click ![plus](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.iam.folder.service-account.label_add-role }}** and select `{{ roles-functions-admin }}`.
+  1. Click ![plus](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.iam.folder.service-account.label_add-role }}** and select `functions.admin`.
   1. Click **{{ ui-key.yacloud.iam.folder.service-account.popup-robot_button_add }}**.
 
 - {{ yandex-cloud }} CLI {#cli}
@@ -73,11 +73,11 @@ GitHub will use a [service account](../../iam/concepts/users/service-accounts.md
       name: ci-cd-github-sa
       ```
 
-  1. Assign the `{{ roles-functions-admin }}` role to the service account:
+  1. Assign the `functions.admin` role to the service account:
 
       ```bash
       yc resource-manager folder add-access-binding <folder_name_or_ID> \
-        --role {{ roles-functions-admin }} \
+        --role functions.admin \
         --subject serviceAccount:<service_account_ID>
       ```
 
@@ -87,7 +87,7 @@ GitHub will use a [service account](../../iam/concepts/users/service-accounts.md
       effective_deltas:
         - action: ADD
           access_binding:
-            role_id: {{ roles-functions-admin }}
+            role_id: functions.admin
             subject:
               id: ajejocsfa1jj********
               type: serviceAccount
@@ -97,7 +97,7 @@ GitHub will use a [service account](../../iam/concepts/users/service-accounts.md
 
   To create a service account, use the [create](../../iam/api-ref/ServiceAccount/create.md) REST API method for the [ServiceAccount](../../iam/api-ref/ServiceAccount/index.md) resource or the [ServiceAccountService/Create](../../iam/api-ref/grpc/ServiceAccount/create.md) gRPC API call.
 
-  To assign the service account the `{{ roles-functions-admin }}` role for the folder, use the [updateAccessBindings](../../resource-manager/api-ref/Folder/updateAccessBindings.md) REST API method for the [Folder](../../resource-manager/api-ref/Folder/index.md) resource or the [FolderService/UpdateAccessBindings](../../resource-manager/api-ref/grpc/Folder/updateAccessBindings.md) gRPC API call.
+  To assign the service account the `functions.admin` role for the folder, use the [updateAccessBindings](../../resource-manager/api-ref/Folder/updateAccessBindings.md) REST API method for the [Folder](../../resource-manager/api-ref/Folder/index.md) resource or the [FolderService/UpdateAccessBindings](../../resource-manager/api-ref/grpc/Folder/updateAccessBindings.md) gRPC API call.
 
 {% endlist %}
 

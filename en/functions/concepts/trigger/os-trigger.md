@@ -30,7 +30,7 @@ Prefixes and suffixes can be of any length. When using a prefix and suffix at th
 ## Roles required for the proper operation of a trigger for {{ objstorage-name }} {#roles}
 
 - To create a trigger, you need a permission for the service account under which the trigger runs the operation. This permission comes with the [iam.serviceAccounts.user](../../../iam/security/index.md#iam-serviceAccounts-user) and [editor](../../../iam/roles-reference.md#editor) roles or higher.
-- For the trigger to fire, the service account needs the `{{ roles-functions-invoker }}` role for the folder containing the function invoked by the trigger.
+- For the trigger to fire, the service account needs the `functions.functionInvoker` role for the folder containing the function invoked by the trigger.
 
 Learn more about access management [here](../../security/index.md).
 

@@ -21,7 +21,7 @@ alternate:
   
         1. Edit the cluster name and description.
         1. Delete or add new [{{ yandex-cloud }} labels](../../../resource-manager/concepts/labels.md).
-        1. Select another [service account](../../../iam/concepts/users/service-accounts.md) or create a new one with the `{{ roles.metastore.integrationProvider }}` role.
+        1. Select another [service account](../../../iam/concepts/users/service-accounts.md) or create a new one with the `managed-metastore.integrationProvider` role.
         1. Switch your {{ metastore-name }} version.
 
             {% include [metastore-version](../../../_includes/metadata-hub/metastore-version-cluster-create.md) %}

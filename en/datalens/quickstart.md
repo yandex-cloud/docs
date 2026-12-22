@@ -284,7 +284,7 @@ You can grant access to your dashboard to other users:
 
       1. Click **Send invitations**.
 
-   Once the user accepts the invitation and selects the account for login, they can log in to your organization and start using {{ datalens-short-name }}. The user will get the `{{ roles-datalens-creator }}` role in the organization with the current {{ datalens-short-name }} instance. To log in to {{ datalens-short-name }}, the user will need a [seat](./settings/seats.md).
+   Once the user accepts the invitation and selects the account for login, they can log in to your organization and start using {{ datalens-short-name }}. The user will get the `datalens.creator` role in the organization with the current {{ datalens-short-name }} instance. To log in to {{ datalens-short-name }}, the user will need a [seat](./settings/seats.md).
 
       ![image](../_assets/datalens/settings/users-settings.png)
 

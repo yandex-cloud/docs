@@ -110,7 +110,7 @@ Create two [service accounts]({{ link-docs }}/iam/concepts/users/service-account
 * `workflow-sa`: This one will be used to run the {{ sw-name }} [workflow]({{ link-docs-ai }}ai-studio/concepts/workflows/workflow).
 * `github-worker`: This one will be used to execute the workflow on a request from the GitHub Actions script.
 
-1. Create a service account named `workflow-sa` and assign the [`{{ roles-lockbox-payloadviewer }}`]({{ link-docs }}/lockbox/security/index#lockbox-payloadViewer) and [`ai.languageModels.user`]({{ link-docs-ai }}ai-studio/security/index#languageModels-user) [roles]({{ link-docs }}/iam/concepts/access-control/roles) to it.
+1. Create a service account named `workflow-sa` and assign the [`lockbox.payloadViewer`]({{ link-docs }}/lockbox/security/index#lockbox-payloadViewer) and [`ai.languageModels.user`]({{ link-docs-ai }}ai-studio/security/index#languageModels-user) [roles]({{ link-docs }}/iam/concepts/access-control/roles) to it.
 
     {% list tabs group=instructions %}
 
@@ -120,7 +120,7 @@ Create two [service accounts]({{ link-docs }}/iam/concepts/users/service-account
         1. [Navigate]({{ link-console-main }}/link/iam) to **{{ ui-key.yacloud.iam.folder.dashboard.label_iam }}**.
         1. Click **{{ ui-key.yacloud.iam.folder.service-accounts.button_add }}**.
         1. Name the service account: `workflow-sa`.
-        1. Click ![image](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.component.acl.update-dialog.button_add-role }}** and select the [`{{ roles-lockbox-payloadviewer }}`]({{ link-docs }}/lockbox/security/index#lockbox-payloadViewer) and [`ai.languageModels.user`]({{ link-docs-ai }}ai-studio/security/index#languageModels-user) roles.
+        1. Click ![image](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.component.acl.update-dialog.button_add-role }}** and select the [`lockbox.payloadViewer`]({{ link-docs }}/lockbox/security/index#lockbox-payloadViewer) and [`ai.languageModels.user`]({{ link-docs-ai }}ai-studio/security/index#languageModels-user) roles.
         1. Click **{{ ui-key.yacloud.iam.folder.service-account.popup-robot_button_add }}**.
 
     - CLI {#cli}

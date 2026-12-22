@@ -16,6 +16,7 @@ alternate:
 * [{#T}](./greenplum-to-clickhouse.md)
 * [{#T}](mmy-to-mgp.md)
 * [Выгрузка данных кластера в гибридное хранилище {{ objstorage-full-name }}](yezzey.md)
+* [Чтение таблиц Apache Iceberg из {{ objstorage-full-name }} с помощью расширения TEA](tea.md)
 * [{#T}](object-storage-to-greenplum.md)
 * [{#T}](opensearch-to-greenplum.md)
 * [{#T}](./managed-kafka-to-greenplum.md)

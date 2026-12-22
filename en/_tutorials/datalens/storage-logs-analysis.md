@@ -187,7 +187,7 @@ If you no longer need the resources you created, [delete them](#clear-out).
 ### Create a {{ CH }} cluster {#create-ch-cluster}
 
 
-To create a {{ mch-name }} cluster, you need the [{{ roles-vpc-user }}]({{ link-docs }}/vpc/security/#vpc-user) role along with the [{{ roles.mch.editor }} role or higher](../../managed-clickhouse/security.md#roles-list). For information on assigning roles, see [this {{ iam-name }} guide]({{ link-docs }}/iam/operations/roles/grant).
+To create a {{ mch-name }} cluster, you need the [vpc.user]({{ link-docs }}/vpc/security/#vpc-user) role along with the [managed-clickhouse.editor role or higher](../../managed-clickhouse/security.md#roles-list). For information on assigning roles, see [this {{ iam-name }} guide]({{ link-docs }}/iam/operations/roles/grant).
 
 
 {% list tabs group=instructions %}

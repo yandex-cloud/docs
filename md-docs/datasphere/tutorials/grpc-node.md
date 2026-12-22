@@ -29,7 +29,7 @@
 
 * плата за постоянно запущенные инстансы ноды ([тарифы DataSphere](../pricing.md));
 * плата за запуск ячеек с кодом для проверки работы развернутого сервиса;
-* объем хранилища, занятый данными Yandex Container Registry ([тарифы Container Registry](../../container-registry/pricing.md)).
+* объем хранилища, занятый данными Yandex Cloud Registry ([тарифы Cloud Registry](../../cloud-registry/pricing.md)).
 
 ## Подготовьте инфраструктуру {#infra}
 
@@ -61,20 +61,23 @@
 
 {% endlist %}
 
-### Создайте реестр Container Registry {#create-registry}
+### Создайте реестр Cloud Registry {#create-registry}
 
-DataSphere может создать ноду из Docker-образа, который хранится в [Yandex Container Registry](../../container-registry/index.md). Чтобы загрузить образ, создайте реестр:
+DataSphere может создать ноду из Docker-образа, который хранится в [Yandex Cloud Registry](../../cloud-registry/index.md). Чтобы загрузить образ, создайте локальный реестр:
 
 {% list tabs group=instructions %}
 
 - Консоль управления {#console}
 
   1. В [консоли управления](https://console.yandex.cloud) выберите каталог `data-folder`.
-  1. [Перейдите](https://console.yandex.cloud/link/container-registry) в сервис **Container Registry**.
+  1. [Перейдите](https://console.yandex.cloud/link/cloud-registry) в сервис **Cloud Registry**.
   1. Нажмите кнопку **Создать реестр**.
-  1. Задайте имя реестра, например `datasphere-registry`, и нажмите кнопку **Создать реестр**.
+  1. Выберите формат реестра `Docker`.
+  1. В поле **Тип реестра** выберите `Local`.
+  1. Задайте имя реестра, например `datasphere-registry`.
+  1. Нажмите кнопку **Создать**.
 
-{% endlist %} 
+{% endlist %}
 
 ### Создайте сервисный аккаунт для проекта DataSphere {#create-sa}
 
@@ -87,7 +90,7 @@ DataSphere может создать ноду из Docker-образа, кото
    1. Нажмите кнопку **Создать сервисный аккаунт**.
    1. Введите имя [сервисного аккаунта](../../iam/concepts/users/service-accounts.md), например `sa-for-datasphere`.
    1. Нажмите **Добавить роль** и назначьте сервисному аккаунту [роли](../../iam/concepts/access-control/roles.md):
-      * `container-registry.images.puller` — чтобы разрешить DataSphere скачивать ваш Docker-образ для создания ноды.
+      * `cloud-registry.artifacts.puller` — чтобы разрешить DataSphere скачивать ваш Docker-образ для создания ноды.
       * `vpc.user` — для работы с сетью DataSphere.
       * `datasphere.user` — чтобы отправлять запросы в ноду.
 
@@ -95,15 +98,9 @@ DataSphere может создать ноду из Docker-образа, кото
 
 {% endlist %}
 
-### Создайте авторизованный ключ для сервисного аккаунта {#create-key}
+### Создайте API-ключ для сервисного аккаунта {#create-key}
 
-Чтобы сервисный аккаунт мог [аутентифицироваться в Yandex Container Registry](../../container-registry/operations/authentication.md), создайте авторизованный ключ.
-
-{% note info %}
-
-Срок жизни авторизованных ключей не ограничен, но вы всегда можете получить новые авторизованные ключи и повторить процедуру аутентификации, если что-то пошло не так.
-
-{% endnote %}
+Чтобы сервисный аккаунт мог [аутентифицироваться в Yandex Cloud Registry](../../cloud-registry/operations/docker/authentication.md), создайте для него API-ключ с областью действия `yc.cloud-registry.artifacts.pull`.
 
 {% list tabs group=instructions %}
 
@@ -114,13 +111,14 @@ DataSphere может создать ноду из Docker-образа, кото
   1. На панели слева выберите ![FaceRobot](../../_assets/console-icons/face-robot.svg) **Сервисные аккаунты**.
   1. В открывшемся списке выберите сервисный аккаунт `sa-for-datasphere`.
   1. Нажмите кнопку **Создать новый ключ** на верхней панели.
-  1. Выберите пункт **Создать авторизованный ключ**.
-  1. Выберите алгоритм шифрования.
-  1. Сохраните открытый и закрытый ключи: закрытый ключ не сохраняется в Yandex Cloud, открытый ключ нельзя будет посмотреть в консоли управления.
+  1. Выберите пункт **Создать API-ключ**.
+  1. В поле **Область действия** выберите `yc.cloud-registry.artifacts.pull`.
+  1. Нажмите кнопку **Создать**.
+  1. Сохраните секретный ключ: после закрытия диалога его значение будет недоступно.
 
      {% note tip %}
 
-     Вы можете сохранить файл с ключом на свой компьютер. Его содержимое понадобится позднее при создании секрета для доступа DataSphere в Container Registry.
+     Секретный ключ понадобится позднее при создании секрета для доступа DataSphere в Cloud Registry.
 
      {% endnote %}
 
@@ -147,7 +145,7 @@ DataSphere может создать ноду из Docker-образа, кото
    docker build --platform linux/amd64 -t grpc-docker .
    ```
 
-### Загрузите Docker-образ в Container Registry {#push-docker}
+### Загрузите Docker-образ в Cloud Registry {#push-docker}
 
 Если у вас еще нет интерфейса командной строки Yandex Cloud (CLI), [установите и инициализируйте его](../../cli/quickstart.md#install).
 
@@ -161,52 +159,35 @@ DataSphere может создать ноду из Docker-образа, кото
       yc config set folder-id <идентификатор_каталога>
       ```
 
-   1. [Аутентифицируйтесь в Container Registry](../../container-registry/index.md).
-
-      1. Получите [IAM-токен](../../iam/concepts/authorization/iam-token.md) для своего пользовательского аккаунта:
+   1. [Аутентифицируйтесь в Cloud Registry](../../cloud-registry/operations/docker/authentication.md). Настройте Docker credential helper:
 
       ```bash
-      yc iam create-token
+      yc cloud-registry configure-docker
       ```
-      
-      В ответе будет IAM-токен. Если вы аутентифицируетесь от имени федеративного аккаунта, CLI перенаправит вас в консоль управления для аутентификации, а после этого пришлет IAM-токен.
 
-      {% note info %}
-
-      У IAM-токена короткое [время жизни](../../iam/concepts/authorization/iam-token.md#lifetime) — не более  12 часов. Поэтому такой способ подойдет для приложений, которые будут запрашивать IAM-токен автоматически.
-
-      {% endnote %}
-
-      1. Выполните команду, подставив вместо `<IAM-токен>` значение токена, которое вы получили на предыдущем шаге:
-
-      ```bash
-      docker login \
-        --username iam \
-        --password <IAM-токен> \
-        cr.yandex
-      ```
+      Команда добавит в файл `~/.docker/config.json` настройку `credHelpers` для домена `registry.yandexcloud.net`. После этого выполнять `docker login` не нужно.
 
    1. Получите список реестров каталога `data-folder`:
 
       ```bash
-      yc container registry list
+      yc cloud-registry registry list
       ```
 
       Идентификатор реестра понадобится вам на следующем шаге. Пример вывода команды:
 
       ```text
-      +----------------------+---------------------+----------------------+
-      |          ID          |        NAME         |      FOLDER ID       |
-      +----------------------+---------------------+----------------------+
-      | crp86bmgl1da******** | datasphere-registry | b1g4bh24c406******** |
-      +----------------------+---------------------+----------------------+
+      +-----------------------+---------------------+--------+-------+----------------------+
+      |          ID           |        NAME         |  KIND  | TYPE  |     MODIFIED AT      |
+      +-----------------------+---------------------+--------+-------+----------------------+
+      | cn155996f1ok2******** | datasphere-registry | DOCKER | LOCAL | 2026-12-22T09:12:19Z |
+      +-----------------------+---------------------+--------+-------+----------------------+
       ```
 
-   1. Загрузите Docker-образ в Container Registry, подставив идентификатор вашего реестра `datasphere-registry`:
+   1. Загрузите Docker-образ в Cloud Registry, подставив идентификатор вашего реестра `datasphere-registry`:
 
       ```bash
-      docker tag grpc-docker cr.yandex/<идентификатор_реестра>/grpc:v1
-      docker push cr.yandex/<идентификатор_реестра>/grpc:v1
+      docker tag grpc-docker registry.yandexcloud.net/<идентификатор_реестра>/grpc:v1
+      docker push registry.yandexcloud.net/<идентификатор_реестра>/grpc:v1
       ```
 
 {% endlist %}
@@ -219,14 +200,15 @@ DataSphere может создать ноду из Docker-образа, кото
 1. [В настройках проекта](../operations/projects/update.md) укажите:
    *  **Каталог по умолчанию** — `data-folder`.
    *  **Сервисный аккаунт** — `sa-for-datasphere`.
-1. [Создайте секрет](../operations/data/secrets.md) `key-for-sa`, хранящий полное содержимое файла с авторизованным ключом для сервисного аккаунта `sa-for-datasphere`.
+1. [Создайте секрет](../operations/data/secrets.md) `api-key-for-sa`, хранящий значение секретного ключа API для сервисного аккаунта `sa-for-datasphere`.
 1. Создайте ноду. Для этого на странице проекта в правом верхнем углу нажмите кнопку **Создать ресурс**. Во всплывающем окне выберите **Нода**. Укажите настройки ноды:
    1. В поле **Имя** введите имя ноды — `grpc`.
    1. В блоке **Образ Docker**:
       * **Тип** — выберите **Docker-образ**.
-      * **Хранилище Docker-образов** — выберите **Yandex Container Registry**.
-      * **Путь к образу** — задайте путь к образу Container Registry вида `cr.yandex/<идентификатор_реестра>/<имя_образа>:<тег>`. Его можно получить в консоли управления, скопировав полное значение на странице репозитория. Также вы можете заполнить поле вручную. Идентификатор реестра можно получить в CLI, выполнив команду `yc container registry list`.      
-      * **Секрет с паролем** — выберите `key-for-sa`.
+      * **Хранилище Docker-образов** — выберите **Другое**.
+      * **Путь к образу** — задайте путь к образу Cloud Registry вида `registry.yandexcloud.net/<идентификатор_реестра>/<имя_образа>:<тег>`. Идентификатор реестра можно получить в CLI, выполнив команду `yc cloud-registry registry list`.
+      * **Имя пользователя** — `api_key`.
+      * **Секрет с паролем** — выберите `api-key-for-sa`.
    1. В блоке **Эндпоинт**:
       * **Тип** — выберите протокол **gRPC**.
       * **Порт** — 9875.
@@ -320,6 +302,11 @@ DataSphere может создать ноду из Docker-образа, кото
 
 1. [Удалите](../operations/deploy/node-delete.md) ноду.
 1. [Удалите](../operations/data/secrets.md#delete) секрет.
-1. [Удалите](../../iam/operations/authentication/manage-authorized-keys.md#delete-authorized-key) авторизованный ключ сервисного аккаунта.
-1. [Удалите](../../container-registry/operations/docker-image/docker-image-delete.md) Docker-образ.
-1. [Удалите](../../container-registry/operations/registry/registry-delete.md) реестр Container Registry.
+1. [Удалите](../../iam/operations/authentication/manage-api-keys.md#delete-api-key) API-ключ сервисного аккаунта.
+1. [Удалите](../../cloud-registry/operations/artifacts/delete.md) Docker-образ.
+1. Удалите реестр Cloud Registry:
+
+   1. [Перейдите](https://console.yandex.cloud/link/cloud-registry) в сервис **Cloud Registry**.
+   1. Выберите реестр `datasphere-registry`.
+   1. Нажмите кнопку ![image](../../_assets/console-icons/ellipsis.svg) и выберите **Удалить**.
+   1. В открывшемся окне подтвердите удаление.

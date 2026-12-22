@@ -14,7 +14,7 @@ You can also [manage a service agent](../projects/jobs-with-ssa.md) from [{{ ds-
 
 {% note info %}
 
-To enable a service agent in a {{ ml-platform-name }} community, you need the `{{ roles-datasphere-communities-editor }}` [role](../../security/index.md) or higher.
+To enable a service agent in a {{ ml-platform-name }} community, you need the `datasphere.communities.editor` [role](../../security/index.md) or higher.
 
 You need the [admin](../../../resource-manager/security/index.md#resource-manager-admin) or [owner](../../../resource-manager/security/index.md#resource-manager-clouds-owner) role for the cloud to manage service access to resources.
 
@@ -32,7 +32,7 @@ You need the [admin](../../../resource-manager/security/index.md#resource-manage
 
 1. [Create](../../../iam/operations/sa/create.md) a service account and [assign](../../../iam/operations/sa/assign-role-for-sa.md) to it the roles required to use the selected service. For more information about the required roles, see **Access management** for the service in question.
 
-    To send requests to nodes from a notebook, assign the `{{ roles-datasphere-user }}` role to the service account.       
+    To send requests to nodes from a notebook, assign the `datasphere.user` role to the service account.       
 
 1. {% include [ui-find-community](../../../_includes/datasphere/ui-find-community.md) %}
 1. Select the community for which you want to create a service agent.

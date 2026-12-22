@@ -17,7 +17,7 @@ The appearance settings allow you to change how the interface looks for the enti
 
 {% note info %}
 
-These settings can be edited by the {{ datalens-short-name }} instance [administrator](../security/roles.md#datalens-admin) (the `{{ roles-datalens-admin }}` role).
+These settings can be edited by the {{ datalens-short-name }} instance [administrator](../security/roles.md#datalens-admin) (the `datalens.admin` role).
 
 {% endnote %}
 
@@ -34,7 +34,7 @@ To access the appearance settings:
 
 With UI customization, you can configure how your custom {{ datalens-short-name }} instance looks, i.e., its colors, logo, and individual elements.
 
-The customization settings can be edited by the {{ datalens-short-name }} instance [administrator](../security/roles.md#datalens-admin) (the `{{ roles-datalens-admin }}` role).
+The customization settings can be edited by the {{ datalens-short-name }} instance [administrator](../security/roles.md#datalens-admin) (the `datalens.admin` role).
 
 For UI customization:
 
@@ -106,7 +106,7 @@ For UI customization:
 In {{ datalens-full-name }}, you can [create](#create-palette), [edit](#edit-palette), or [delete](#delete-palette) a color palette and [configure the default palette](#default-palette).
 
 
-A palette can be created, edited, or deleted by the {{ datalens-short-name }} instance [administrator](../security/roles.md#datalens-admin) (the `{{ roles-datalens-admin }}` role).
+A palette can be created, edited, or deleted by the {{ datalens-short-name }} instance [administrator](../security/roles.md#datalens-admin) (the `datalens.admin` role).
 
 
 ### Creating a color palette {#create-palette}

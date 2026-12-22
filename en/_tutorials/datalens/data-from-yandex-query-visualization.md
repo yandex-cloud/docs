@@ -28,7 +28,7 @@ To visualize and explore data, [set up your cloud](#before-you-begin) and follow
 
 {% note info %}
 
-To create a {{ datalens-short-name }} connection to {{ yq-full-name }}, you will need a [service account](../../iam/concepts/users/service-accounts.md) with the `{{ roles-editor }}` [role](../../iam/operations/sa/assign-role-for-sa.md) for the folder where you will create the {{ objstorage-short-name }} [bucket](../../storage/concepts/bucket.md) [connection](#create_connection).
+To create a {{ datalens-short-name }} connection to {{ yq-full-name }}, you will need a [service account](../../iam/concepts/users/service-accounts.md) with the `editor` [role](../../iam/operations/sa/assign-role-for-sa.md) for the folder where you will create the {{ objstorage-short-name }} [bucket](../../storage/concepts/bucket.md) [connection](#create_connection).
 
 {% endnote %}
 

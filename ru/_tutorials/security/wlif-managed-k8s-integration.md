@@ -193,7 +193,7 @@
 
     {% endlist %}
 
-1. Назначьте сервисному аккаунту [роль](../../iam/concepts/access-control/roles.md) `{{ roles-lockbox-payloadviewer }}` на каталог: 
+1. Назначьте сервисному аккаунту [роль](../../iam/concepts/access-control/roles.md) `lockbox.payloadViewer` на каталог: 
 
     {% list tabs group=instructions %}
 
@@ -204,7 +204,7 @@
       1. Нажмите **{{ ui-key.yacloud.common.resource-acl.button_configure-access }}**.
       1. В открывшемся окне выберите раздел **{{ ui-key.yacloud_components.acl.label.service-accounts }}**.
       1. Выберите сервисный аккаунт, созданный ранее.
-      1. Нажмите ![image](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud_components.acl.button.add-role }}** и выберите [роль](../../lockbox/security/index.md#lockbox-payloadViewer) `{{ roles-lockbox-payloadviewer }}`.
+      1. Нажмите ![image](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud_components.acl.button.add-role }}** и выберите [роль](../../lockbox/security/index.md#lockbox-payloadViewer) `lockbox.payloadViewer`.
       1. Нажмите **{{ ui-key.yacloud_components.acl.AclEditDialogNew.action_apply }}**.
 
     - CLI {#cli}
@@ -213,7 +213,7 @@
 
       ```bash
       yc resource-manager folder add-access-binding <идентификатор_каталога> \
-        --role {{ roles-lockbox-payloadviewer }} \
+        --role lockbox.payloadViewer \
         --subject serviceAccount:<идентификатор_сервисного_аккаунта>
       ```
 
@@ -224,14 +224,14 @@
           ```hcl
           resource "yandex_resourcemanager_folder_iam_member" "lockbox" {
             folder_id   = "<идентификатор_каталога>"
-            role        = "{{ roles-lockbox-payloadviewer }}"
+            role        = "lockbox.payloadViewer"
             member      = "serviceAccount:<идентификатор_сервисного_аккаунта>"
           }
           ```
 
           Где:
           * `folder_id` — [идентификатор каталога](../../resource-manager/operations/folder/get-id.md).
-          * `role` — назначаемая роль, например `{{ roles-lockbox-payloadviewer }}`.
+          * `role` — назначаемая роль, например `lockbox.payloadViewer`.
           * `member` — [идентификатор сервисного аккаунта](../../iam/operations/sa/get-id.md), которому назначается роль. Указывается в виде `serviceAccount:<идентификатор_сервисного_аккаунта>`.
 
       1. Проверьте корректность конфигурационных файлов.

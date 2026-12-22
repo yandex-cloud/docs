@@ -11,7 +11,7 @@ alternate:
 
 {% include [advisor-description](../_advisor/concept/advisor-description.md) %}
 
-Для управления рекомендациями в {{ mmg-name }} требуется роль [{{ roles.mmg.editor }} или выше](../storedoc/security/index.md).
+Для управления рекомендациями в {{ mmg-name }} требуется роль [managed-mongodb.editor или выше](../storedoc/security/index.md).
 
 ## Доступные инспекции в {{ mmg-name }} {#mmg-recommendations}
 

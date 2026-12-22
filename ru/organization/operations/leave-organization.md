@@ -47,7 +47,7 @@ alternate:
 
 {% endlist %}
 
-Обратите внимание, вы потеряете доступ ко всем облакам и другим ресурсам, принадлежащим организации. Чтобы этого избежать, вы можете [перенести](../../resource-manager/operations/cloud/change-organization.md) облако в другую организацию. Для этого у вас должна быть [роль](../../resource-manager/security/index.md#resource-manager-clouds-owner) `{{ roles-cloud-owner }}` на переносимое облако и [роль](../security/index.md#organization-manager-organizations-owner) `{{ roles-organization-owner }}` на организацию, в которую вы это облако собираетесь перенести.
+Обратите внимание, вы потеряете доступ ко всем облакам и другим ресурсам, принадлежащим организации. Чтобы этого избежать, вы можете [перенести](../../resource-manager/operations/cloud/change-organization.md) облако в другую организацию. Для этого у вас должна быть [роль](../../resource-manager/security/index.md#resource-manager-clouds-owner) `resource-manager.clouds.owner` на переносимое облако и [роль](../security/index.md#organization-manager-organizations-owner) `organization-manager.organizations.owner` на организацию, в которую вы это облако собираетесь перенести.
 
 Чтобы закрыть доступ к облакам организации, которую вы не собираетесь покидать, обратитесь к администратору соответствующего облака.
 

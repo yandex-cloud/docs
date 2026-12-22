@@ -93,6 +93,7 @@
       "string"
     ]
   },
+  "requestParameters": "object",
   "response": "object"
 }
 ```
@@ -127,6 +128,7 @@ In some languages, built-in datetime utilities do not support nanosecond precisi
 
 The error result of the operation in case of failure or cancellation. ||
 || details | **[EventDetails](#yandex.cloud.audit.ai.guardrails.CreateDictionary.EventDetails)** ||
+|| requestParameters | **object** ||
 || response | **object** ||
 |#
 

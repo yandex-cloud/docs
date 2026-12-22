@@ -292,7 +292,7 @@ alternate:
 
         * Выберите существующий сервисный аккаунт или создайте новый.
 
-           Сервисному аккаунту должна быть назначена [роль](../../iam/concepts/access-control/roles.md) `{{ roles.maf.integrationProvider }}`.
+           Сервисному аккаунту должна быть назначена [роль](../../iam/concepts/access-control/roles.md) `managed-airflow.integrationProvider`.
 
   1. В блоке **{{ ui-key.yacloud.mdb.forms.section_network-settings }}** выберите:
 

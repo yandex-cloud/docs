@@ -147,7 +147,7 @@
 
    {% endlist %}
 
-1. Назначьте сервисному аккаунту роль [{{ roles-editor }}](../../iam/roles-reference.md#editor) на каталог:
+1. Назначьте сервисному аккаунту роль [editor](../../iam/roles-reference.md#editor) на каталог:
 
    ```bash
    yc resource-manager folder add-access-binding \
@@ -271,8 +271,8 @@
    {% endlist %}
 
 1. Назначьте сервисному аккаунту роли на каталог:
-   * [{{ roles-alb-editor }}](../../application-load-balancer/security/index.md#alb-editor).
-   * [{{ roles-vpc-public-admin }}](../../vpc/security/index.md#vpc-public-admin).
+   * [alb.editor](../../application-load-balancer/security/index.md#alb-editor).
+   * [vpc.publicAdmin](../../vpc/security/index.md#vpc-public-admin).
    * [certificate-manager.certificates.downloader](../../certificate-manager/security/index.md#certificate-manager-certificates-downloader).
    * [compute.viewer](../../compute/security/index.md#compute-viewer).
 

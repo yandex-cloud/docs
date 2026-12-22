@@ -121,7 +121,7 @@ If you no longer need the resources you created, [delete them](#clear-out).
 
    {% endlist %}
 
-1. Repeat the steps to create a service account named `invoker` and assign it the `{{ roles-functions-invoker }}` role for the folder where you created the registry.
+1. Repeat the steps to create a service account named `invoker` and assign it the `functions.functionInvoker` role for the folder where you created the registry.
 
 ## Create a function {#create-function}
 

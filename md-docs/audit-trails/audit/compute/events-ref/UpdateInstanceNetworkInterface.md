@@ -118,6 +118,17 @@
           "ttl": "string",
           "ptr": "boolean"
         }
+      ],
+      "delegatedPrefixSpecs": [
+        {
+          // Includes only one of the fields `ipamCidrId`, `prefixLenSpec`
+          "ipamCidrId": "string",
+          "prefixLenSpec": {
+            "sourceIpamCidrId": "string",
+            "prefixLength": "string"
+          }
+          // end of the list of possible fields
+        }
       ]
     },
     "primaryV6AddressSpec": {
@@ -140,6 +151,17 @@
           "dnsZoneId": "string",
           "ttl": "string",
           "ptr": "boolean"
+        }
+      ],
+      "delegatedPrefixSpecs": [
+        {
+          // Includes only one of the fields `ipamCidrId`, `prefixLenSpec`
+          "ipamCidrId": "string",
+          "prefixLenSpec": {
+            "sourceIpamCidrId": "string",
+            "prefixLength": "string"
+          }
+          // end of the list of possible fields
         }
       ]
     },
@@ -172,6 +194,12 @@
               "ttl": "string",
               "ptr": "boolean"
             }
+          ],
+          "delegatedPrefixes": [
+            {
+              "ipamCidrId": "string",
+              "prefix": "string"
+            }
           ]
         },
         "primaryV6Address": {
@@ -194,6 +222,12 @@
               "dnsZoneId": "string",
               "ttl": "string",
               "ptr": "boolean"
+            }
+          ],
+          "delegatedPrefixes": [
+            {
+              "ipamCidrId": "string",
+              "prefix": "string"
             }
           ]
         },
@@ -408,6 +442,7 @@ The rest of the fields will be reset to the default. ||
 || address | **string** ||
 || oneToOneNatSpec | **[OneToOneNatSpec](#yandex.cloud.compute.v1.OneToOneNatSpec)** ||
 || dnsRecordSpecs[] | **[DnsRecordSpec](#yandex.cloud.compute.v1.DnsRecordSpec)** ||
+|| delegatedPrefixSpecs[] | **[IpamCidrSpec](#yandex.cloud.compute.v1.IpamCidrSpec)** ||
 |#
 
 ## OneToOneNatSpec {#yandex.cloud.compute.v1.OneToOneNatSpec}
@@ -432,6 +467,26 @@ The rest of the fields will be reset to the default. ||
 || ptr | **boolean** ||
 |#
 
+## IpamCidrSpec {#yandex.cloud.compute.v1.IpamCidrSpec}
+
+#|
+||Field | Description ||
+|| ipamCidrId | **string**
+
+Includes only one of the fields `ipamCidrId`, `prefixLenSpec`. ||
+|| prefixLenSpec | **[PrefixLenSpec](#yandex.cloud.compute.v1.IpamCidrSpec.PrefixLenSpec)**
+
+Includes only one of the fields `ipamCidrId`, `prefixLenSpec`. ||
+|#
+
+## PrefixLenSpec {#yandex.cloud.compute.v1.IpamCidrSpec.PrefixLenSpec}
+
+#|
+||Field | Description ||
+|| sourceIpamCidrId | **string** ||
+|| prefixLength | **string** (int64) ||
+|#
+
 ## NetworkInterface {#yandex.cloud.compute.v1.NetworkInterface}
 
 #|
@@ -451,6 +506,7 @@ The rest of the fields will be reset to the default. ||
 || address | **string** ||
 || oneToOneNat | **[OneToOneNat](#yandex.cloud.compute.v1.OneToOneNat)** ||
 || dnsRecords[] | **[DnsRecord](#yandex.cloud.compute.v1.DnsRecord)** ||
+|| delegatedPrefixes[] | **[IpamCidr](#yandex.cloud.compute.v1.IpamCidr)** ||
 |#
 
 ## OneToOneNat {#yandex.cloud.compute.v1.OneToOneNat}
@@ -473,4 +529,12 @@ The rest of the fields will be reset to the default. ||
 || dnsZoneId | **string** ||
 || ttl | **string** (int64) ||
 || ptr | **boolean** ||
+|#
+
+## IpamCidr {#yandex.cloud.compute.v1.IpamCidr}
+
+#|
+||Field | Description ||
+|| ipamCidrId | **string** ||
+|| prefix | **string** ||
 |#

@@ -35,8 +35,8 @@ If you no longer need the resources you created, [delete them](#clear-out).
 
    1. [Create these service accounts](../../iam/operations/sa/create.md):
 
-      * `resource-sa` with the `{{ roles.k8s.clusters.agent }}`, `{{ roles-logging-writer }}`, and `kms.keys.encrypterDecrypter` [roles](../../iam/concepts/access-control/roles.md) for the folder where you want to create a {{ k8s }} cluster. This account will be used to create the resources for the {{ k8s }} cluster.
-      * `node-sa` with the `{{ roles-cr-puller }}` role. The nodes will use this account to pull the required Docker images from the registry.
+      * `resource-sa` with the `k8s.clusters.agent`, `logging.writer`, and `kms.keys.encrypterDecrypter` [roles](../../iam/concepts/access-control/roles.md) for the folder where you want to create a {{ k8s }} cluster. This account will be used to create the resources for the {{ k8s }} cluster.
+      * `node-sa` with the `container-registry.images.puller` role. The nodes will use this account to pull the required Docker images from the registry.
 
       {% note tip %}
 
@@ -128,7 +128,7 @@ As the {{ managed-k8s-name }} cluster has no internet access, you can only conne
 
    - Manually {#manual}
 
-      1. Create a service account named `vm-sa` with the `{{ roles.k8s.cluster-api.cluster-admin }}` and `{{ roles.k8s.admin }}` roles. You will use it to connect to the {{ managed-k8s-name }} cluster.
+      1. Create a service account named `vm-sa` with the `k8s.cluster-api.cluster-admin` and `k8s.admin` roles. You will use it to connect to the {{ managed-k8s-name }} cluster.
       1. Create a security group named `vm-security-group` and specify a rule for incoming traffic in it:
 
          * **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-port-range }}**: `{{ port-ssh }}`.

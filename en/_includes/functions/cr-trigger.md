@@ -9,9 +9,9 @@ For more information about creating a trigger for {{ container-registry-name }},
 ## Roles required for the proper operation of a trigger for {{ container-registry-name }} {#roles}
 
 * To create a trigger, you need:
-    * Permission for the service account used by the trigger to run the operation. This permission comes with the [iam.serviceAccounts.user](../../iam/security/index.md#iam-serviceAccounts-user) and [{{ roles-editor }}](../../iam/roles-reference.md#editor) roles or higher.
-    * The `{{ roles-cr-puller }}` role for the registry whose events are processed by the trigger.
-* For the trigger to fire, the service account needs the `{{ roles-functions-invoker }}` role for the folder containing the function invoked by the trigger.
+    * Permission for the service account used by the trigger to run the operation. This permission comes with the [iam.serviceAccounts.user](../../iam/security/index.md#iam-serviceAccounts-user) and [editor](../../iam/roles-reference.md#editor) roles or higher.
+    * The `container-registry.images.puller` role for the registry whose events are processed by the trigger.
+* For the trigger to fire, the service account needs the `functions.functionInvoker` role for the folder containing the function invoked by the trigger.
 
 Learn more about access management [here](../../functions/security/index.md).
 

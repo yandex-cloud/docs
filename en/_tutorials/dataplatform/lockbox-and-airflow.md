@@ -30,7 +30,7 @@ The support cost for this solution includes:
 
 1. [Create a service account](../../iam/operations/sa/create.md#create-sa) named `airflow-sa` with the following roles:
 
-   * `{{ roles.maf.integrationProvider }}`
+   * `managed-airflow.integrationProvider`
    * `lockbox.payloadViewer`
 
    {% note info %}

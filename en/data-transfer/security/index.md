@@ -52,15 +52,15 @@ To use the service, log in to the management console with your [Yandex account](
 
 ### Primitive roles {#primitive-roles}
 
-#### {{ roles-viewer }} {#viewer}
+#### viewer {#viewer}
 
 {% include [roles-viewer](../../_roles/primitive-roles/viewer.md) %}
 
-#### {{ roles-editor }} {#editor}
+#### editor {#editor}
 
 {% include [roles-editor](../../_roles/primitive-roles/editor.md) %}
 
-#### {{ roles-admin }} {#admin}
+#### admin {#admin}
 
 {% include [roles-admin](../../_roles/primitive-roles/admin.md) %}
 

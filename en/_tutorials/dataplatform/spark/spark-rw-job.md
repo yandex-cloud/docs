@@ -33,7 +33,7 @@ Set up your infrastructure:
 
 1. [Create a service account](../../../iam/operations/sa/create.md) named `spark-agent` and assign it the [managed-spark.integrationProvider](../../../iam/roles-reference.md#managed-spark-integrationProvider) role.
 
-1. [Create a service account](../../../iam/operations/sa/create.md) named `metastore-agent` and assign it the [{{ roles.metastore.integrationProvider }}](../../../iam/roles-reference.md#managed-metastore-integrationProvider) role to enable your {{ metastore-name }} cluster to [interact with other resources](../../../metadata-hub/concepts/metastore-impersonation.md).
+1. [Create a service account](../../../iam/operations/sa/create.md) named `metastore-agent` and assign it the [managed-metastore.integrationProvider](../../../iam/roles-reference.md#managed-metastore-integrationProvider) role to enable your {{ metastore-name }} cluster to [interact with other resources](../../../metadata-hub/concepts/metastore-impersonation.md).
 
 1. [Create buckets](../../../storage/operations/buckets/create.md):
 

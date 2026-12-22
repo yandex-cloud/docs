@@ -109,6 +109,13 @@ alternate:
 
 {% include [functions-events](../../_includes/audit-trails/events/functions-events.md) %}
 
+
+## {{ interconnect-full-name }} {#interconnect}
+
+Имя сервиса — `cic`.
+
+{% include [interconnect-events](../../_includes/audit-trails/events/interconnect-events.md) %}
+
 ## {{ cloud-logging-full-name }} {#cloud-logging}
 
 Имя сервиса — `logging`.
@@ -138,6 +145,13 @@ alternate:
 Имя сервиса — `cloudregistry`.
 
 {% include [cloudregistry-events](../../_includes/audit-trails/events/cloudregistry-events.md) %}
+
+
+## {{ cr-full-name }} {#cloud-router}
+
+Имя сервиса — `cloudrouter`.
+
+{% include [cloud-router-events](../../_includes/audit-trails/events/cloud-router-events.md) %}
 
 ## {{ src-full-name }} {#sourcecraft}
 

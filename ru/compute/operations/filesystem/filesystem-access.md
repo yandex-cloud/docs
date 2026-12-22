@@ -301,7 +301,7 @@ alternate:
 
          {% endcut %}
 
-     Например, чтобы отозвать роль `{{ roles-viewer }}` у пользователя с идентификатором `ajel6l0jcb9s********` на файловое хранилище:
+     Например, чтобы отозвать роль `viewer` у пользователя с идентификатором `ajel6l0jcb9s********` на файловое хранилище:
 
      ```bash
      yc compute filesystem remove-access-binding my-filesystem \

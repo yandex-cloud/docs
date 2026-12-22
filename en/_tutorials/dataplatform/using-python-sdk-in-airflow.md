@@ -27,7 +27,7 @@ If you no longer need the resources you created, [delete them](#clear-out).
 1. [Create a service account](../../iam/operations/sa/create.md#create-sa) named `airflow-sa` with the following roles:
 
    * `compute.viewer`
-   * `{{ roles.maf.integrationProvider }}`
+   * `managed-airflow.integrationProvider`
 
 1. [Create a {{ objstorage-name }} bucket](../../storage/operations/buckets/create.md) in any configuration.
 

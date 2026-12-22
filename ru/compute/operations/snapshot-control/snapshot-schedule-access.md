@@ -301,7 +301,7 @@ alternate:
 
           {% endcut %}
 
-      Например, чтобы отозвать роль `{{ roles-viewer }}` у пользователя с идентификатором `ajel6l0jcb9s********` на расписание:
+      Например, чтобы отозвать роль `viewer` у пользователя с идентификатором `ajel6l0jcb9s********` на расписание:
 
       ```bash
       yc compute snapshot-schedule remove-access-binding my-schedule \

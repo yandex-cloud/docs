@@ -89,7 +89,7 @@ By default, users can publish charts and dashboards for which they have the admi
 * All previously published objects will no longer be public.
 * Users will not be able to grant public access to objects.
 
-Only the instance [admin](../security/roles.md#datalens-admin) (the `{{ roles-datalens-admin }}`role) can disable publication.
+Only the instance [admin](../security/roles.md#datalens-admin) (the `datalens.admin`role) can disable publication.
 
 To disable object publication:
 

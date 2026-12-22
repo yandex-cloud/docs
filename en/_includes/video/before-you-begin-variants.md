@@ -35,7 +35,7 @@ Only users with a [Yandex ID](https://yandex.com/support/id/index.html) or [{{ y
 To link a billing account, the user needs to following [roles](../../video/security/index.md#service-roles):
 
 * `billing.accounts.editor` or higher for a billing account.
-* [`video.admin`](../../video/security/index.md#video-admin) or roles including its permissions, e.g., `{{ roles-organization-owner }}`, for an organization with {{ video-short-name }}.
+* [`video.admin`](../../video/security/index.md#video-admin) or roles including its permissions, e.g., `organization-manager.organizations.owner`, for an organization with {{ video-short-name }}.
 
 {% endnote %}
 

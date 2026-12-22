@@ -34,7 +34,7 @@ alternate:
     +------------------------------+--------------+-----------------------+
     |           ROLE ID            | SUBJECT TYPE |       SUBJECT ID      |
     +------------------------------+--------------+-----------------------+
-    | {{ roles-functions-invoker }}    | system       | allAuthenticatedUsers |
+    | functions.functionInvoker    | system       | allAuthenticatedUsers |
     +------------------------------+--------------+-----------------------+
     ```
 

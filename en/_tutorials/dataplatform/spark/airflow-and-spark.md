@@ -61,16 +61,16 @@ The example below illustrates two scenarios. Select the one you find most releva
      #|
      || **Service account** | **Roles** ||
      || `airflow-agent` for an {{ AF }} cluster |
-     * [{{ roles.maf.integrationProvider }}](../../../iam/roles-reference.md#managed-airflow-integrationProvider): To enable the {{ AF }} cluster to [interact with other resources](../../../managed-airflow/concepts/impersonation.md).
+     * [managed-airflow.integrationProvider](../../../iam/roles-reference.md#managed-airflow-integrationProvider): To enable the {{ AF }} cluster to [interact with other resources](../../../managed-airflow/concepts/impersonation.md).
      * [managed-spark.editor](../../../iam/roles-reference.md#managed-spark-editor): To manage your {{ msp-full-name }} cluster from a DAG.
      * [iam.serviceAccounts.user](../../../iam/roles-reference.md#iam-serviceAccounts-user): To specify the `spark-agent` service account when creating an {{ msp-full-name }} cluster.
-     * [{{ roles-vpc-user }}](../../../iam/roles-reference.md#vpc-user): To use the [{{ vpc-full-name }} subnet](../../../vpc/concepts/network.md#subnet) in the {{ AF }} cluster.
+     * [vpc.user](../../../iam/roles-reference.md#vpc-user): To use the [{{ vpc-full-name }} subnet](../../../vpc/concepts/network.md#subnet) in the {{ AF }} cluster.
      * [logging.editor](../../../iam/roles-reference.md#logging-editor): To work with log groups.
      * [logging.reader](../../../iam/roles-reference.md#logging-reader): To read logs.
      * [mdb.viewer](../../../iam/roles-reference.md#mdb-viewer): To get operation statuses.
-     * [{{ roles.metastore.viewer }}](../../../iam/roles-reference.md#managed-metastore-viewer): To view information about {{ metastore-name }} clusters. ||
+     * [managed-metastore.viewer](../../../iam/roles-reference.md#managed-metastore-viewer): To view information about {{ metastore-name }} clusters. ||
      || `metastore-agent` for an {{ metastore-name }} cluster |
-     * [{{ roles.metastore.integrationProvider }}](../../../iam/roles-reference.md#managed-metastore-integrationProvider): To enable the {{ metastore-name }} cluster to [interact with other resources](../../../metadata-hub/concepts/metastore-impersonation.md). ||
+     * [managed-metastore.integrationProvider](../../../iam/roles-reference.md#managed-metastore-integrationProvider): To enable the {{ metastore-name }} cluster to [interact with other resources](../../../metadata-hub/concepts/metastore-impersonation.md). ||
      || `spark-agent` for an {{ msp-full-name }} cluster |
      * [managed-spark.integrationProvider](../../../iam/roles-reference.md#managed-spark-integrationProvider): To enable the {{ msp-full-name }} cluster to interact with other resources. ||
      |#
@@ -155,15 +155,15 @@ The example below illustrates two scenarios. Select the one you find most releva
 
   1. [Create a service account](../../../iam/operations/sa/create.md) named `integration-agent` with the following roles:
 
-     * [{{ roles.maf.integrationProvider }}](../../../iam/roles-reference.md#managed-airflow-integrationProvider): To enable the {{ AF }} cluster to [interact with other resources](../../../managed-airflow/concepts/impersonation.md).
+     * [managed-airflow.integrationProvider](../../../iam/roles-reference.md#managed-airflow-integrationProvider): To enable the {{ AF }} cluster to [interact with other resources](../../../managed-airflow/concepts/impersonation.md).
      * [managed-spark.editor](../../../iam/roles-reference.md#managed-spark-editor): To manage your {{ msp-full-name }} cluster from a DAG.
      * [iam.serviceAccounts.user](../../../iam/roles-reference.md#iam-serviceAccounts-user): To specify the `spark-agent` service account when creating an {{ msp-full-name }} cluster.
-     * [{{ roles-vpc-user }}](../../../iam/roles-reference.md#vpc-user): To use the [{{ vpc-full-name }} subnet](../../../vpc/concepts/network.md#subnet) in the {{ AF }} cluster.
+     * [vpc.user](../../../iam/roles-reference.md#vpc-user): To use the [{{ vpc-full-name }} subnet](../../../vpc/concepts/network.md#subnet) in the {{ AF }} cluster.
      * [logging.editor](../../../iam/roles-reference.md#logging-editor): To work with log groups.
      * [logging.reader](../../../iam/roles-reference.md#logging-reader): To read logs.
      * [mdb.viewer](../../../iam/roles-reference.md#mdb-viewer): To get operation statuses.
-     * [{{ roles.metastore.viewer }}](../../../iam/roles-reference.md#managed-metastore-viewer): To view information about {{ metastore-name }} clusters.
-     * [{{ roles.metastore.integrationProvider }}](../../../iam/roles-reference.md#managed-metastore-integrationProvider): To enable the {{ metastore-name }} cluster to [interact with other resources](../../../metadata-hub/concepts/metastore-impersonation.md).
+     * [managed-metastore.viewer](../../../iam/roles-reference.md#managed-metastore-viewer): To view information about {{ metastore-name }} clusters.
+     * [managed-metastore.integrationProvider](../../../iam/roles-reference.md#managed-metastore-integrationProvider): To enable the {{ metastore-name }} cluster to [interact with other resources](../../../metadata-hub/concepts/metastore-impersonation.md).
      * [managed-spark.integrationProvider](../../../iam/roles-reference.md#managed-spark-integrationProvider): To enable the {{ msp-full-name }} cluster to interact with other resources.
 
   1. [Create a bucket](../../../storage/operations/buckets/create.md) named `<bucket_for_jobs_and_data>` and [grant](../../../storage/operations/buckets/edit-acl.md) `READ and WRITE` permissions to the `integration-agent` service account.

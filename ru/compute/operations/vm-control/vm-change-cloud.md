@@ -144,7 +144,7 @@ alternate:
     {% endlist %}
 
 1. [Добавьте пользователя](../../../organization/operations/add-account.md) из целевого облака (куда планируете перенести виртуальную машину) в облако, где расположен каталог с исходным образом.
-1. [Назначьте](../../../iam/operations/roles/grant.md) пользователю целевого облака роли `{{ roles-cloud-member }}` и `{{ roles-image-user }}` на облако, где расположен каталог с исходным образом.
+1. [Назначьте](../../../iam/operations/roles/grant.md) пользователю целевого облака роли `resource-manager.clouds.member` и `compute.images.user` на облако, где расположен каталог с исходным образом.
 1. Создайте новый образ в целевом облаке:
 
     {% list tabs group=instructions %}

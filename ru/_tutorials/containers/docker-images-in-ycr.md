@@ -63,9 +63,9 @@
    1. Если у вас еще нет [подсетей](../../vpc/concepts/network.md#subnet), [создайте их](../../vpc/operations/subnet-create.md) в [зонах доступности](../../overview/concepts/geo-scope.md), где будут созданы [кластер {{ managed-k8s-full-name }}](../../managed-kubernetes/concepts/index.md#kubernetes-cluster) и [группа узлов](../../managed-kubernetes/concepts/index.md#node-group).
    1. [Создайте сервисный аккаунт](../../iam/operations/sa/create.md) `account-for-container-registry` с [ролями](../../iam/concepts/access-control/roles.md) на каталог:
 
-      * `{{ roles-editor }}`
-      * `{{ roles-cr-pusher }}`
-      * `{{ roles-cr-puller }}`
+      * `editor`
+      * `container-registry.images.pusher`
+      * `container-registry.images.puller`
 
    1. [Создайте кластер {{ managed-k8s-name }}](../../managed-kubernetes/operations/kubernetes-cluster/kubernetes-cluster-create.md#kubernetes-cluster-create) с базовым мастером и [группу узлов](../../managed-kubernetes/operations/node-group/node-group-create.md). При создании кластера укажите созданный ранее сервисный аккаунт.
    1. Настройте группу безопасности для работы [кластера {{ managed-k8s-name }}](../../managed-kubernetes/operations/connect/security-groups.md) и [инстанса {{ mgl-name }}](../../managed-gitlab/operations/configure-security-group.md).

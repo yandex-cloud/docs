@@ -634,7 +634,10 @@
         "authType": "string"
       }
     ],
-    "clusterName": "string"
+    "clusterName": "string",
+    "clusterAlias": [
+      "string"
+    ]
   },
   "requestParameters": "object",
   "response": "object"
@@ -810,6 +813,7 @@ A list of messages that carry the error details. ||
 || hosts[] | **[HostDetails](#yandex.cloud.audit.mdb.redis.HostDetails)** ||
 || users[] | **[User](#yandex.cloud.mdb.redis.v1.User)** ||
 || clusterName | **string** ||
+|| clusterAlias[] | **string** ||
 |#
 
 ## Cluster {#yandex.cloud.mdb.redis.v1.Cluster}

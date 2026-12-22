@@ -21,7 +21,7 @@ There are two types of settings in {{ datalens-short-name }}:
 
 The **Service settings** section is where you configure a {{ datalens-short-name }} instance. It allows the administrator to configure the service to meet the needs of the team and organization in terms of user access management, controlled use of resources, appearance and security setup.
 
-These settings can only be edited by the {{ datalens-short-name }} instance [administrator](../security/roles.md#datalens-admin), i.e., a user with the `{{ roles-datalens-admin }}` role. This role gives full access to all the settings sections and puts every aspect of the service's operation under control.
+These settings can only be edited by the {{ datalens-short-name }} instance [administrator](../security/roles.md#datalens-admin), i.e., a user with the `datalens.admin` role. This role gives full access to all the settings sections and puts every aspect of the service's operation under control.
 
 For your convenience, all settings are grouped into thematic tabs:
 

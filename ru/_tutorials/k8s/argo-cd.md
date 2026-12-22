@@ -41,7 +41,7 @@
   1. Если у вас еще нет [подсетей](../../vpc/concepts/network.md#subnet), [создайте их](../../vpc/operations/subnet-create.md) в [зонах доступности](../../overview/concepts/geo-scope.md), где будут созданы кластер {{ managed-k8s-name }} и [группа узлов](../../managed-kubernetes/concepts/index.md#node-group).
   1. [Создайте сервисные аккаунты](../../iam/operations/sa/create.md):
      * Сервисный аккаунт для ресурсов {{ k8s }} с [ролями](../../managed-kubernetes/security/index.md#yc-api) `k8s.clusters.agent` и `vpc.publicAdmin` на [каталог](../../resource-manager/concepts/resources-hierarchy.md#folder), в котором создается кластер {{ managed-k8s-name }}.
-     * Сервисный аккаунт для узлов {{ managed-k8s-name }} с ролями [{{ roles-cr-puller }}](../../container-registry/security/index.md#container-registry-images-puller) и [{{ roles-cr-pusher }}](../../container-registry/security/index.md#container-registry-images-pusher). От его имени узлы {{ managed-k8s-name }} будут загружать в [реестр](../../container-registry/concepts/registry.md) собранные в {{ GL }} [Docker-образы](../../container-registry/concepts/docker-image.md), а также скачивать их для запуска [подов](../../managed-kubernetes/concepts/index.md#pod).
+     * Сервисный аккаунт для узлов {{ managed-k8s-name }} с ролями [container-registry.images.puller](../../container-registry/security/index.md#container-registry-images-puller) и [container-registry.images.pusher](../../container-registry/security/index.md#container-registry-images-pusher). От его имени узлы {{ managed-k8s-name }} будут загружать в [реестр](../../container-registry/concepts/registry.md) собранные в {{ GL }} [Docker-образы](../../container-registry/concepts/docker-image.md), а также скачивать их для запуска [подов](../../managed-kubernetes/concepts/index.md#pod).
 
      {% note tip %}
 
@@ -116,7 +116,7 @@
 
 ## Подготовьте репозиторий приложения для развертывания {#setup-repo}
 
-1. Получите [авторизованный ключ](../../iam/concepts/authorization/key.md) для созданного ранее сервисного аккаунта с ролями `{{ roles-cr-puller }}` и `{{ roles-cr-pusher }}`:
+1. Получите [авторизованный ключ](../../iam/concepts/authorization/key.md) для созданного ранее сервисного аккаунта с ролями `container-registry.images.puller` и `container-registry.images.pusher`:
 
    ```bash
    yc iam key create --service-account-name <имя_сервисного_аккаунта_для_узлов> -o key.json

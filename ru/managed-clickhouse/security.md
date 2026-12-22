@@ -32,7 +32,7 @@ alternate:
 
 ## Какие роли действуют в сервисе {#roles-list}
 
-На диаграмме показано, какие роли есть в сервисе и как они наследуют разрешения друг друга. Например, в `{{ roles-editor }}` входят все разрешения `{{ roles-viewer }}`. После диаграммы дано описание каждой роли.
+На диаграмме показано, какие роли есть в сервисе и как они наследуют разрешения друг друга. Например, в `editor` входят все разрешения `viewer`. После диаграммы дано описание каждой роли.
 
 {% include [roles-managed-clickhouse](../_mermaid/roles/managed-clickhouse.md) %}
 
@@ -110,13 +110,13 @@ alternate:
 
 ## Какие роли необходимы {#required-roles}
 
-Чтобы пользоваться сервисом, необходима роль [{{ roles.mch.editor }} или выше](../iam/concepts/access-control/roles.md) на каталог, в котором создается кластер. Роль `{{ roles.mch.viewer }}` позволит только просматривать список кластеров.
+Чтобы пользоваться сервисом, необходима роль [managed-clickhouse.editor или выше](../iam/concepts/access-control/roles.md) на каталог, в котором создается кластер. Роль `managed-clickhouse.viewer` позволит только просматривать список кластеров.
 
-Чтобы создать кластер {{ mch-name }}, нужна роль [{{ roles-vpc-user }}](../vpc/security/index.md#vpc-user) и роль `{{ roles.mch.editor }}` или выше.
+Чтобы создать кластер {{ mch-name }}, нужна роль [vpc.user](../vpc/security/index.md#vpc-user) и роль `managed-clickhouse.editor` или выше.
 
 {% include [roles-mdb-viewer](../_includes/mdb/roles-mdb-viewer-access-control.md) %}
 
-Вы всегда можете назначить роль, которая дает более широкие разрешения. Например, назначить `{{ roles.mch.admin }}` вместо `{{ roles.mch.editor }}`.
+Вы всегда можете назначить роль, которая дает более широкие разрешения. Например, назначить `managed-clickhouse.admin` вместо `managed-clickhouse.editor`.
 
 ## Что дальше {#whats-next}
 

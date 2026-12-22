@@ -45,7 +45,7 @@ The maximum string length in characters is 50. ||
   "description": "string",
   "labels": "map<string, string>",
   "destination": {
-    // Includes only one of the fields `object_storage`, `cloud_logging`, `data_stream`, `eventrouter`, `monium`
+    // Includes only one of the fields `object_storage`, `cloud_logging`, `data_stream`, `eventrouter`, `serverless_trigger`, `monium`
     "object_storage": {
       "bucket_id": "string",
       "object_prefix": "string",
@@ -63,6 +63,9 @@ The maximum string length in characters is 50. ||
     },
     "eventrouter": {
       "eventrouter_connector_id": "string"
+    },
+    "serverless_trigger": {
+      "serverless_trigger_id": "string"
     },
     "monium": "Monium"
     // end of the list of possible fields
@@ -296,27 +299,32 @@ Describes which groups of events will be sent and which resources will be monito
 Configuration for event delivery to Object Storage
 Uploaded objects will have prefix &lt;trail_id&gt;/ by default
 
-Includes only one of the fields `object_storage`, `cloud_logging`, `data_stream`, `eventrouter`, `monium`. ||
+Includes only one of the fields `object_storage`, `cloud_logging`, `data_stream`, `eventrouter`, `serverless_trigger`, `monium`. ||
 || cloud_logging | **[CloudLogging](#yandex.cloud.audittrails.v1.Trail.CloudLogging)**
 
 Configuration for event delivery to Cloud Logging
 
-Includes only one of the fields `object_storage`, `cloud_logging`, `data_stream`, `eventrouter`, `monium`. ||
+Includes only one of the fields `object_storage`, `cloud_logging`, `data_stream`, `eventrouter`, `serverless_trigger`, `monium`. ||
 || data_stream | **[DataStream](#yandex.cloud.audittrails.v1.Trail.DataStream)**
 
 Configuration for event delivery to YDS
 
-Includes only one of the fields `object_storage`, `cloud_logging`, `data_stream`, `eventrouter`, `monium`. ||
+Includes only one of the fields `object_storage`, `cloud_logging`, `data_stream`, `eventrouter`, `serverless_trigger`, `monium`. ||
 || eventrouter | **[EventRouter](#yandex.cloud.audittrails.v1.Trail.EventRouter)**
 
 Configuration for event delivery to EventRouter
 
-Includes only one of the fields `object_storage`, `cloud_logging`, `data_stream`, `eventrouter`, `monium`. ||
+Includes only one of the fields `object_storage`, `cloud_logging`, `data_stream`, `eventrouter`, `serverless_trigger`, `monium`. ||
+|| serverless_trigger | **[ServerlessTrigger](#yandex.cloud.audittrails.v1.Trail.ServerlessTrigger)**
+
+Configuration for event delivery to ServerlessTrigger
+
+Includes only one of the fields `object_storage`, `cloud_logging`, `data_stream`, `eventrouter`, `serverless_trigger`, `monium`. ||
 || monium | **[Monium](#yandex.cloud.audittrails.v1.Trail.Monium)**
 
 Configuration for event delivery to Monium
 
-Includes only one of the fields `object_storage`, `cloud_logging`, `data_stream`, `eventrouter`, `monium`. ||
+Includes only one of the fields `object_storage`, `cloud_logging`, `data_stream`, `eventrouter`, `serverless_trigger`, `monium`. ||
 |#
 
 ## ObjectStorage {#yandex.cloud.audittrails.v1.Trail.ObjectStorage}
@@ -378,6 +386,17 @@ Codec for compressing events
 || eventrouter_connector_id | **string**
 
 ID of the EventRouter Connector
+
+The maximum string length in characters is 64. ||
+|#
+
+## ServerlessTrigger {#yandex.cloud.audittrails.v1.Trail.ServerlessTrigger}
+
+#|
+||Field | Description ||
+|| serverless_trigger_id | **string**
+
+Required field. ID of the ServerlessTrigger
 
 The maximum string length in characters is 64. ||
 |#

@@ -109,6 +109,10 @@ alternate:
 || [tcn]({{ pg.docs.org }}/current/tcn.html)
 Добавляет триггерную функцию для уведомления подписчиков об изменениях в таблицах.
 | 1.0 | 1.0 ||
+|| [tea](https://github.com/lithium-tech/tea)
+
+Позволяет читать таблицы Apache Iceberg из S3-совместимого хранилища. Расширение в режиме Preview доступно в {{ GP }} начиная с версии 6.30. Подробнее читайте в разделе [Использование расширения TEA](./tea.md).
+| 1.80.0 | — ||
 || [try_convert](https://github.com/open-gpdb/gpdb/tree/OPENGPDB_STABLE/contrib/try_convert). Расширение от {{ yandex-cloud }}
 
 Добавляет функцию для преобразования данных из одного типа в другой. Подробнее читайте в разделе [Использование try_convert](try_convert.md).

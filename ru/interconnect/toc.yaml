@@ -552,6 +552,8 @@ items:
                 href: api-ref/TrunkConnection/move.md
               - name: ListOperations
                 href: api-ref/TrunkConnection/listOperations.md
+  - name: Аудитные логи {{ at-name }}
+    href: at-ref.md
   - name: История изменений
     href: release-notes.md
 path: ru/interconnect/toc.yaml

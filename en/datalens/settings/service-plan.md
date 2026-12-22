@@ -40,7 +40,7 @@ Only users with a Yandex ID or Yandex 360 account can create new billing account
 To link a billing account, the user needs to following [roles](../security/roles.md#service-roles):
 
 * `billing.accounts.editor` or higher for a billing account.
-* `{{ roles-datalens-admin }}` or roles including its permissions, e.g., `{{ roles-organization-owner }}`, for an organization with {{ datalens-short-name }}.
+* `datalens.admin` or roles including its permissions, e.g., `organization-manager.organizations.owner`, for an organization with {{ datalens-short-name }}.
 
 {% endnote %}
 

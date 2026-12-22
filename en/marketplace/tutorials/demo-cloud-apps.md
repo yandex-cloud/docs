@@ -164,7 +164,7 @@ In this tutorial, you will create a basic {{ cloud-apps-name }} product with a {
         Name | `lockbox-payload-viewer` | Click ![image](../../_assets/console-icons/pencil.svg) next to the auto-generated folder user name to change it. The resource name must be unique within the configuration. The user will see it when installing the application.
         Folder id | `Application attribute` → `Folder ID` | The specified roles will be assigned to the service account for the folder the user selected for app installation.
         Member | `Value` → `Service account` → `Reference` → `service-account` → `id` | The specified roles will be assigned to the `my-best-app` service account.
-        Role |  `Value` → `{{ roles-lockbox-payloadviewer }}` | The service account will get the [{{ roles-lockbox-payloadviewer }}](../../lockbox/security/index.md#lockbox-payloadViewer) role required for accessing the {{ lockbox-full-name }} secret that stores the DB user password.
+        Role |  `Value` → `lockbox.payloadViewer` | The service account will get the [lockbox.payloadViewer](../../lockbox/security/index.md#lockbox-payloadViewer) role required for accessing the {{ lockbox-full-name }} secret that stores the DB user password.
 
     * `New resource` → `{{ PG }} Cluster`:<br>
 

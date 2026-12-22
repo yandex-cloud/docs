@@ -11,7 +11,7 @@ alternate:
 
 {% include [advisor-description](../_advisor/concept/advisor-description.md) %}
 
-To manage recommendations in {{ mgp-name }}, you need the [{{ roles.mgp.editor }} role or higher](../managed-greenplum/security/index.md).
+To manage recommendations in {{ mgp-name }}, you need the [managed-greenplum.editor role or higher](../managed-greenplum/security/index.md).
 
 ## Inspections available in {{ mgp-name }} {#mgp-recommendations}
 

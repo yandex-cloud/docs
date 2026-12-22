@@ -34,7 +34,7 @@ alternate:
 
      {% include [create-folder](../_includes/create-folder.md) %}
 
-  1. [Назначьте](../iam/operations/roles/grant.md) вашему аккаунту в {{ yandex-cloud }} роль [{{ roles-vpc-user }}](../vpc/security/index.md#vpc-user) и роль [{{ roles.gitlab.editor }} или выше](security/index.md#roles-list). Эти роли позволяют создать инстанс.
+  1. [Назначьте](../iam/operations/roles/grant.md) вашему аккаунту в {{ yandex-cloud }} роль [vpc.user](../vpc/security/index.md#vpc-user) и роль [gitlab.editor или выше](security/index.md#roles-list). Эти роли позволяют создать инстанс.
 
       {% include [note-managing-roles](../_includes/mdb/note-managing-roles.md) %}
 

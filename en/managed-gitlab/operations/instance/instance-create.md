@@ -11,7 +11,7 @@ alternate:
 
 ## Creating a {{ mgl-name }} instance {#create}
 
-To create a {{ mgl-name }} instance, you need the [{{ roles-vpc-user }}](../../../vpc/security/index.md#vpc-user) role and the [{{ roles.gitlab.editor }} role or higher](../../security/index.md#roles-list). For more information on assigning roles, see [this {{ iam-name }} guide](../../../iam/operations/roles/grant.md).
+To create a {{ mgl-name }} instance, you need the [vpc.user](../../../vpc/security/index.md#vpc-user) role and the [gitlab.editor role or higher](../../security/index.md#roles-list). For more information on assigning roles, see [this {{ iam-name }} guide](../../../iam/operations/roles/grant.md).
 
 {% include [warn-subnet](../../../_includes/managed-gitlab/warn-subnet.md) %}
 

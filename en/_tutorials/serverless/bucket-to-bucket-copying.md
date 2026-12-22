@@ -35,7 +35,7 @@ The cost of resources includes:
 
 ## Create service accounts {#create-sa}
 
-Create a [service account](../../iam/concepts/users/service-accounts.md) named `s3-copy-fn` with the `storage.uploader`, `storage.viewer`, and `{{ roles-lockbox-payloadviewer }}` roles for the function, and a service account named `s3-copy-trigger` with the `{{ roles-functions-invoker }}` role to invoke the function.
+Create a [service account](../../iam/concepts/users/service-accounts.md) named `s3-copy-fn` with the `storage.uploader`, `storage.viewer`, and `lockbox.payloadViewer` roles for the function, and a service account named `s3-copy-trigger` with the `functions.functionInvoker` role to invoke the function.
 
 {% list tabs group=instructions %}
 
@@ -45,9 +45,9 @@ Create a [service account](../../iam/concepts/users/service-accounts.md) named `
   1. [Navigate]({{ link-console-main }}/link/iam) to **{{ ui-key.yacloud.iam.folder.dashboard.label_iam }}**.
   1. Click **{{ ui-key.yacloud.iam.folder.service-accounts.button_add }}**.
   1. Name the service account: `s3-copy-fn`.
-  1. Click **{{ ui-key.yacloud.iam.folder.service-account.label_add-role }}** and select the `storage.uploader`, `storage.viewer`, and `{{ roles-lockbox-payloadviewer }}` roles.
+  1. Click **{{ ui-key.yacloud.iam.folder.service-account.label_add-role }}** and select the `storage.uploader`, `storage.viewer`, and `lockbox.payloadViewer` roles.
   1. Click **{{ ui-key.yacloud.iam.folder.service-account.popup-robot_button_add }}**.
-  1. Repeat the previous steps to create a service account named `s3-copy-trigger` with the `{{ roles-functions-invoker }}` role. This service account will be used to invoke the function.
+  1. Repeat the previous steps to create a service account named `s3-copy-trigger` with the `functions.functionInvoker` role. This service account will be used to invoke the function.
 
 - {{ yandex-cloud }} CLI {#cli}
 
@@ -72,7 +72,7 @@ Create a [service account](../../iam/concepts/users/service-accounts.md) named `
 
       Save the ID of the `s3-copy-fn` service account (`id`) and the ID of the folder where you created it (`folder_id`).
 
-  1. Assign the `storage.uploader`, `storage.viewer`, and `{{ roles-lockbox-payloadviewer }}` roles to the service account:
+  1. Assign the `storage.uploader`, `storage.viewer`, and `lockbox.payloadViewer` roles to the service account:
 
       ```bash
       yc resource-manager folder add-access-binding <folder_ID> \
@@ -84,7 +84,7 @@ Create a [service account](../../iam/concepts/users/service-accounts.md) named `
         --subject serviceAccount:<service_account_ID>
 
       yc resource-manager folder add-access-binding <folder_ID> \
-        --role {{ roles-lockbox-payloadviewer }} \
+        --role lockbox.payloadViewer \
         --subject serviceAccount:<service_account_ID>
       ```
 
@@ -102,7 +102,7 @@ Create a [service account](../../iam/concepts/users/service-accounts.md) named `
 
       Save the ID of the `s3-copy-trigger` service account (`id`) and the ID of the folder where you created it (`folder_id`).
 
-  1. Assign the `{{ roles-functions-invoker }}` role for the folder to the service account:
+  1. Assign the `functions.functionInvoker` role for the folder to the service account:
 
       ```bash
       yc resource-manager folder add-access-binding <folder_ID> \
@@ -139,7 +139,7 @@ Create a [service account](../../iam/concepts/users/service-accounts.md) named `
 
       resource "yandex_resourcemanager_folder_iam_member" "payloadViewer" {
         folder_id = "<folder_ID>"
-        role      = "{{ roles-lockbox-payloadviewer }}"
+        role      = "lockbox.payloadViewer"
         member    = "serviceAccount:${yandex_iam_service_account.s3-copy-fn.id}"
       }
 
@@ -151,7 +151,7 @@ Create a [service account](../../iam/concepts/users/service-accounts.md) named `
 
       resource "yandex_resourcemanager_folder_iam_member" "functionInvoker" {
         folder_id = "<folder_ID>"
-        role      = "{{ roles-functions-invoker }}"
+        role      = "functions.functionInvoker"
         member    = "serviceAccount:${yandex_iam_service_account.s3-copy-trigger.id}"
       }
       ```

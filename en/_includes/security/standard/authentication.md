@@ -218,7 +218,7 @@ You should disable this option (`allow_edit_self_login: false`) for all user poo
 The best approach to account management, in terms of security, is using identity federations (for more information, see recommendation 1.1). Therefore, you should do your best to ensure that your organization's list of users only contains federated users (those with the <q>FEDERATION ID</q> attribute) and there are as few Yandex ID accounts on the list as possible. The following exceptions are allowed:
 
 * Account with the `billing.accounts.owner` permissions (technically, only a Yandex ID account can have this role at the moment).
-* Account with the `organization-manager.organizations.owner` and `{{ roles-cloud-owner }}` permissions, if used in emergencies only, e.g., when configuration of your federation fails. If you need to, you can [delete](../../../security/operations/account-deletion.md) a privileged [Yandex account](../../../iam/concepts/users/accounts.md#passport) with the `organization-manager.organizations.owner` role from an organization.
+* Account with the `organization-manager.organizations.owner` and `resource-manager.clouds.owner` permissions, if used in emergencies only, e.g., when configuration of your federation fails. If you need to, you can [delete](../../../security/operations/account-deletion.md) a privileged [Yandex account](../../../iam/concepts/users/accounts.md#passport) with the `organization-manager.organizations.owner` role from an organization.
 * External accounts, such as those of your contract partners or contractors, which, for some reason, you cannot register in your IdP.
 
 | Requirement ID | Severity |
@@ -309,7 +309,7 @@ You can conveniently control access to resources via [user groups](../../../orga
 
 You can edit group membership using the following roles:
 
-* `organization-manager.groups.memberAdmin`, `organization-manager.groups.admin`, or `{{ roles-admin }}` assigned for a specific group or an organization.
+* `organization-manager.groups.memberAdmin`, `organization-manager.groups.admin`, or `admin` assigned for a specific group or an organization.
 * `organization-manager.admin` or `organization-manager.organizations.owner` assigned for an organization.
 
 
@@ -335,9 +335,9 @@ To manage group membership, [assign](../../../organization/operations/access-man
 
 {% include [check-security-deck](../check-security-deck.md) %}
 
-#### 1.5 Service roles are used instead of primitive roles: {{ roles-admin }}, {{ roles-editor }}, {{ roles-viewer }}, {{ roles-auditor }} {#min-privileges}
+#### 1.5 Service roles are used instead of primitive roles: admin, editor, viewer, auditor {#min-privileges}
 
-The [principle of least privilege](../../../iam/best-practices/using-iam-securely.md#restrict-access) requires assigning the minimum required roles. We do not recommend using primitive roles, such as `{{ roles-admin }}`, `{{ roles-editor }}`, `{{ roles-viewer }}`, and `{{ roles-auditor }}` that are valid for all services, because this contradicts the principle of least privilege. To ensure more selective access control and implementation of the principle of least privilege, use service roles that only contain permissions for a certain type of resources in a given service. You can see the list of all service roles in the [{{ yandex-cloud }} roll reference](../../../iam/roles-reference.md).
+The [principle of least privilege](../../../iam/best-practices/using-iam-securely.md#restrict-access) requires assigning the minimum required roles. We do not recommend using primitive roles, such as `admin`, `editor`, `viewer`, and `auditor` that are valid for all services, because this contradicts the principle of least privilege. To ensure more selective access control and implementation of the principle of least privilege, use service roles that only contain permissions for a certain type of resources in a given service. You can see the list of all service roles in the [{{ yandex-cloud }} roll reference](../../../iam/roles-reference.md).
 
 To view configurations and metadata, use service roles without access to data, e.g., [compute.auditor](../../../iam/roles-reference.md#compute-auditor). Select roles only for the services and resources the user gets to deal with.
 
@@ -351,11 +351,11 @@ To view configurations and metadata, use service roles without access to data, e
 
   1. Open the {{ yandex-cloud }} console in your browser.
   1. Go to **All services** → **{{ org-full-name }}** → **Users**.
-  1. If no accounts in the **Access permissions** column have the primitive roles of `{{ roles-admin }}`, `{{ roles-editor }}`, `{{ roles-viewer }}`, and `{{ roles-auditor }}`, the recommendation is fulfilled. Otherwise, proceed to "Guides and solutions to use".
+  1. If no accounts in the **Access permissions** column have the primitive roles of `admin`, `editor`, `viewer`, and `auditor`, the recommendation is fulfilled. Otherwise, proceed to "Guides and solutions to use".
   1. Next, go to the global cloud menu (click the cloud in the initial cloud menu). Select the **Access permissions** tab.
-  1. If no accounts in the **Roles** column have the primitive roles of `{{ roles-admin }}`, `{{ roles-editor }}`, `{{ roles-viewer }}`, and `{{ roles-auditor }}`, the recommendation is fulfilled. Otherwise, proceed to "Guides and solutions to use".
+  1. If no accounts in the **Roles** column have the primitive roles of `admin`, `editor`, `viewer`, and `auditor`, the recommendation is fulfilled. Otherwise, proceed to "Guides and solutions to use".
   1. Next, go to each folder of each cloud and, similarly, navigate to the **Access permissions** tab.
-  1. If no accounts in the Roles column have the primitive roles of `{{ roles-admin }}`, `{{ roles-editor }}`, `{{ roles-viewer }}`, and `{{ roles-auditor }}`, the recommendation is fulfilled. Otherwise, proceed to "Guides and solutions to use".
+  1. If no accounts in the Roles column have the primitive roles of `admin`, `editor`, `viewer`, and `auditor`, the recommendation is fulfilled. Otherwise, proceed to "Guides and solutions to use".
  
 - Performing a check via the CLI {#cli}
 
@@ -492,31 +492,31 @@ To view configurations and metadata, use service roles without access to data, e
 
 **Guides and solutions to use**:
 
-Analyze the accounts you found with the `{{ roles-admin }}`, `{{ roles-editor }}`, `{{ roles-viewer }}`, and `{{ roles-auditor }}` primitive roles assigned and replace these roles with [granular service roles](../../../iam/roles-reference.md) based on your role matrix.
+Analyze the accounts you found with the `admin`, `editor`, `viewer`, and `auditor` primitive roles assigned and replace these roles with [granular service roles](../../../iam/roles-reference.md) based on your role matrix.
 
 Follow [this guide](../../../security-deck/operations/access-analyzer/analyze-permissions.md#view) to view the full list of a subject's access permissions.
 
 {% include [check-security-deck](../check-security-deck.md) %}
 
-#### 1.6 The {{ roles-auditor }} role is used to prevent access to user data {#roles-auditor}
+#### 1.6 The auditor role is used to prevent access to user data {#roles-auditor}
 
 {% note warning %}
 
-Instead of the `{{ roles-auditor }}` primitive role, we recommend assigning `auditor`-level service roles, e.g., [compute.auditor](../../../iam/roles-reference.md#compute-auditor). This is a safer approach, as it allows you to limit access to resources of a particular service.
+Instead of the `auditor` primitive role, we recommend assigning `auditor`-level service roles, e.g., [compute.auditor](../../../iam/roles-reference.md#compute-auditor). This is a safer approach, as it allows you to limit access to resources of a particular service.
 
-If using the `{{ roles-auditor }}` primitive role, choose the resources you assign it for carefully. This role is valid across all services, and its permissions are inherited by nested resources. Assign it only for the bare minimum of resources.
+If using the `auditor` primitive role, choose the resources you assign it for carefully. This role is valid across all services, and its permissions are inherited by nested resources. Assign it only for the bare minimum of resources.
 
 {% endnote %}
 
-Assign the `{{ roles-auditor }}` role to users who do not need access to data, e.g., external contractors or auditors.
-`{{ roles-auditor }}` is a role with least privilege without access to service data. It grants permission to read service configurations and metadata.
-The `{{ roles-auditor }}` role allows you to perform the following operations:
+Assign the `auditor` role to users who do not need access to data, e.g., external contractors or auditors.
+`auditor` is a role with least privilege without access to service data. It grants permission to read service configurations and metadata.
+The `auditor` role allows you to perform the following operations:
 
 * View information about a resource.
 * View resource metadata.
 * View a list of operations with the resource.
 
-To control access more selectively and implement the principle of least privilege, use the `{{ roles-auditor }}` role by default.
+To control access more selectively and implement the principle of least privilege, use the `auditor` role by default.
 
 | Requirement ID | Severity |
 | --- | --- |
@@ -532,7 +532,7 @@ To control access more selectively and implement the principle of least privileg
   1. In the **Configure access bindings** window, click **Select user**.
   1. Select a user from the list or use the user search option.
   1. Click **Add role**.
-  1. Select the `{{ roles-auditor }}` role in the folder.
+  1. Select the `auditor` role in the folder.
   1. Click **Save**.
 
 - Performing a check via the CLI {#cli}
@@ -543,7 +543,7 @@ To control access more selectively and implement the principle of least privileg
      yc organization-manager organization list
      ```
 
-  1. Run the command below to search for accounts with the `{{ roles-auditor }}` role assigned at the organization level:
+  1. Run the command below to search for accounts with the `auditor` role assigned at the organization level:
 
      ```bash
      export ORG_ID=<organization_ID>
@@ -554,7 +554,7 @@ To control access more selectively and implement the principle of least privileg
 
      If the list of accounts is empty, proceed to "Guides and solutions to use".
 
-  1. Run the command below to search for accounts with the `{{ roles-auditor }}` role assigned at the cloud level:
+  1. Run the command below to search for accounts with the `auditor` role assigned at the cloud level:
 
      ```bash
      export ORG_ID=<organization_ID>
@@ -565,7 +565,7 @@ To control access more selectively and implement the principle of least privileg
 
      If the list of accounts is empty, proceed to "Guides and solutions to use".
 
-  1. Run the command below to search for accounts with the `{{ roles-auditor }}` role assigned at the level of all folders in your clouds:
+  1. Run the command below to search for accounts with the `auditor` role assigned at the level of all folders in your clouds:
 
      ```bash
      export ORG_ID=<organization_ID>
@@ -582,7 +582,7 @@ To control access more selectively and implement the principle of least privileg
 
 **Guides and solutions to use**:
 
-1. [Assign](../../../iam/operations/roles/grant.md) the `{{ roles-auditor }}` role to users requiring no data access.
+1. [Assign](../../../iam/operations/roles/grant.md) the `auditor` role to users requiring no data access.
 1. Remove the excessive account permissions using {{ iam-short-name }}.
 
 ### Service accounts {#service-accounts}
@@ -1021,13 +1021,13 @@ To get an IAM token when executing a function, [assign](../../../functions/opera
 - Performing a check in the management console {#console}
 
   1. In the [management console]({{ link-console-main }}), click the name of the cloud you need in the left-hand panel.
-  1. Go to the **Access permissions** tab and check if the `{{ roles-iam-sa-tokencreator }}` role is there.
+  1. Go to the **Access permissions** tab and check if the `iam.serviceAccounts.tokenCreator` role is there.
 
 {% endlist %}
 
 **Guides and solutions to use**:
 
-If the `{{ roles-iam-sa-tokencreator }}` role is missing, set up impersonation for service accounts to provide temporary access to critical data by following this [guide](../../../iam/operations/sa/impersonate-sa.md).
+If the `iam.serviceAccounts.tokenCreator` role is missing, set up impersonation for service accounts to provide temporary access to critical data by following this [guide](../../../iam/operations/sa/impersonate-sa.md).
 
 
 ### VM metadata {#vm-metadata}
@@ -1439,13 +1439,13 @@ For a Yandex ID, set up 2FA using [this guide](https://yandex.com/support/id/au
 {{ yandex-cloud }} privileged users include accounts with the following roles:
 
 * `billing.accounts.owner`
-* `billing.accounts.admin`, `billing.accounts.editor`, and `{{ roles-admin }}` assigned for a billing account
+* `billing.accounts.admin`, `billing.accounts.editor`, and `admin` assigned for a billing account
 * `organization-manager.organizations.owner`
 * `organization-manager.admin`
-* `{{ roles-cloud-owner }}`
-* `{{ roles-admin }}` and `{{ roles-editor }}` assigned for an organization
-* `{{ roles-admin }}` and `{{ roles-editor }}` assigned for a cloud
-* `{{ roles-admin }}` and `{{ roles-editor }}` assigned for a folder
+* `resource-manager.clouds.owner`
+* `admin` and `editor` assigned for an organization
+* `admin` and `editor` assigned for a cloud
+* `admin` and `editor` assigned for a folder
 
 When creating your billing account, you get the `billing.accounts.owner` role automatically. Any user with the `billing.accounts.owner` role can remove this role from the billing account creator and change the owner. The role allows you to perform any action with the billing account.
 
@@ -1468,9 +1468,9 @@ To view billing data, assign the [billing.accounts.viewer](../../../billing/secu
 
 By default, the `organization-manager.organizations.owner` role is granted to the user who creates an organization: the organization owner. The role allows you to appoint organization owners and use all the administrator privileges.
 
-The `{{ roles-cloud-owner }}` role is assigned automatically when you create your first cloud in the organization. A user with this role can perform any operation with the cloud or its resources and grant cloud access to other users: assign roles and revoke them.
+The `resource-manager.clouds.owner` role is assigned automatically when you create your first cloud in the organization. A user with this role can perform any operation with the cloud or its resources and grant cloud access to other users: assign roles and revoke them.
 
-Assign the `{{ roles-cloud-owner }}` and `organization-manager.organizations.owner` roles to one or more employees with a federated account. Set a strong password for the Yandex ID account that was used to create the cloud, and use it only when absolutely necessary (for example, if the federated access fails).
+Assign the `resource-manager.clouds.owner` and `organization-manager.organizations.owner` roles to one or more employees with a federated account. Set a strong password for the Yandex ID account that was used to create the cloud, and use it only when absolutely necessary (for example, if the federated access fails).
 
 Make sure to fully protect your federated account that is granted one of the privileged roles listed above:
 
@@ -1492,25 +1492,25 @@ For administrative tasks, assign service roles with the minimum required permiss
 
   1. Open the {{ yandex-cloud }} management console in your browser.
   1. Go to [{{ billing-name }}]({{ link-console-billing }}).
-  1. Check which users have the `billing.accounts.owner`, `billing.accounts.admin`, `billing.accounts.editor`, and `{{ roles-admin }}` roles.
+  1. Check which users have the `billing.accounts.owner`, `billing.accounts.admin`, `billing.accounts.editor`, and `admin` roles.
 
   Checking roles for an organization:
 
   1. Open the {{ yandex-cloud }} management console in your browser.
   1. Go to **All services** → **{{ org-full-name }}** → **Users**.
-  1. Check which users have the `{{ roles-admin }}`, `organization-manager.organizations.owner`, `organization-manager.admin`, and `{{ roles-cloud-owner }}` roles.
+  1. Check which users have the `admin`, `organization-manager.organizations.owner`, `organization-manager.admin`, and `resource-manager.clouds.owner` roles.
 
   Checking roles for a cloud:
 
   1. Open the {{ yandex-cloud }} management console in your browser.
   1. Go to the global cloud menu: click the cloud in the initial cloud menu. Select the **Access permissions** tab.
-  1. Check which users have the `{{ roles-admin }}`, `{{ roles-editor }}`, and `{{ roles-cloud-owner }}` roles.
+  1. Check which users have the `admin`, `editor`, and `resource-manager.clouds.owner` roles.
 
   To check roles for a folder:
 
   1. Open the {{ yandex-cloud }} management console in your browser.
   1. Next, go to each folder of each cloud and, similarly, select the **Access permissions** tab.
-  1. Check to whom the `{{ roles-admin }}` role is granted.
+  1. Check to whom the `admin` role is granted.
   1. Make sure all the privileged roles are granted to trusted administrators. Otherwise, proceed to "Guides and solutions to use".
 
 - Performing a check via the CLI {#cli}

@@ -47,7 +47,7 @@ alternate:
 1. [Назначьте](../../iam/operations/roles/grant.md) вашему аккаунту в {{ yandex-cloud }} роли на каталог ресурсов:
 
     * `data-catalog.dataSteward` — чтобы создавать ресурсы Data Catalog и управлять ими;
-    * [{{ roles-vpc-user }}](../../vpc/security/index.md#vpc-user) — чтобы работать с [сетью](../../vpc/concepts/network.md#network) кластера.
+    * [vpc.user](../../vpc/security/index.md#vpc-user) — чтобы работать с [сетью](../../vpc/concepts/network.md#network) кластера.
 
     {% include [note-managing-roles](../../_includes/mdb/note-managing-roles.md) %}
 

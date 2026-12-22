@@ -11,7 +11,7 @@ alternate:
 
 {% include [models-node-request](../../../_includes/datasphere/models-node-request.md) %}
 
-Requests to the node can be submitted by users and [service accounts](../../../iam/concepts/users/service-accounts.md) with the minimum project role of `{{ roles-datasphere-project-developer }}`. The service account must reside in the same folder as the node.
+Requests to the node can be submitted by users and [service accounts](../../../iam/concepts/users/service-accounts.md) with the minimum project role of `datasphere.community-projects.developer`. The service account must reside in the same folder as the node.
 
 {% list tabs %}
 

@@ -1184,8 +1184,6 @@
 
  - [Cancel](workload/oidc/workload-identity/api-ref/Operation/cancel.md)
 
- - [Справочник метрик](metrics.md)
-
  - [Аудитные логи Audit Trails](at-ref.md)
 
  - [История изменений](release-notes.md)

@@ -38,7 +38,7 @@ The infrastructure support cost for this tutorial includes:
 
      {% include [name-format](../../_includes/name-format.md) %}
 
-  1. Click **{{ ui-key.yacloud.iam.folder.service-account.label_add-role }}** and select `{{ roles-editor }}`.
+  1. Click **{{ ui-key.yacloud.iam.folder.service-account.label_add-role }}** and select `editor`.
   1. Click **{{ ui-key.yacloud.iam.folder.service-account.popup-robot_button_add }}**.
 
 {% endlist %}

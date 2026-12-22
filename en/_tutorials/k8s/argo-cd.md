@@ -41,7 +41,7 @@ If you no longer need the resources you created, [delete them](#clear-out).
   1. If you do not have any [subnets](../../vpc/concepts/network.md#subnet) yet, [create them](../../vpc/operations/subnet-create.md) in the [availability zones](../../overview/concepts/geo-scope.md) where the new {{ managed-k8s-name }} cluster and [node group](../../managed-kubernetes/concepts/index.md#node-group) will reside.
   1. [Create these service accounts](../../iam/operations/sa/create.md):
      * Service account for {{ k8s }} resources with the `k8s.clusters.agent` and `vpc.publicAdmin` [roles](../../managed-kubernetes/security/index.md#yc-api) for the [folder](../../resource-manager/concepts/resources-hierarchy.md#folder) to host the new {{ managed-k8s-name }} cluster.
-     * Service account for {{ managed-k8s-name }} nodes with the [{{ roles-cr-puller }}](../../container-registry/security/index.md#container-registry-images-puller) and [{{ roles-cr-pusher }}](../../container-registry/security/index.md#container-registry-images-pusher) roles. The {{ managed-k8s-name }} nodes will use this service account to push the [Docker images](../../container-registry/concepts/docker-image.md) built in {{ GL }} to the [registry](../../container-registry/concepts/registry.md) and pull them to run [pods](../../managed-kubernetes/concepts/index.md#pod).
+     * Service account for {{ managed-k8s-name }} nodes with the [container-registry.images.puller](../../container-registry/security/index.md#container-registry-images-puller) and [container-registry.images.pusher](../../container-registry/security/index.md#container-registry-images-pusher) roles. The {{ managed-k8s-name }} nodes will use this service account to push the [Docker images](../../container-registry/concepts/docker-image.md) built in {{ GL }} to the [registry](../../container-registry/concepts/registry.md) and pull them to run [pods](../../managed-kubernetes/concepts/index.md#pod).
 
      {% note tip %}
 
@@ -116,7 +116,7 @@ Install the following tools in the local environment:
 
 ## Set up an application repository for deployment {#setup-repo}
 
-1. Get an [authorized key](../../iam/concepts/authorization/key.md) for the previously created service account with the `{{ roles-cr-puller }}` and `{{ roles-cr-pusher }}` roles:
+1. Get an [authorized key](../../iam/concepts/authorization/key.md) for the previously created service account with the `container-registry.images.puller` and `container-registry.images.pusher` roles:
 
    ```bash
    yc iam key create --service-account-name <name_of_service_account_for_nodes> -o key.json

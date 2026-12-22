@@ -17,7 +17,7 @@ If you do not use any other {{ yandex-cloud }} services except {{ datalens-short
 
 ## Limitations {#restrictions}
 
-* To use {{ datalens-short-name }} within an organization, a user must have the `{{ roles-datalens-visitor }}` role for the organization. To learn more about roles, see [Roles]({{ link-docs }}/iam/concepts/access-control/roles).
+* To use {{ datalens-short-name }} within an organization, a user must have the `datalens.visitor` role for the organization. To learn more about roles, see [Roles]({{ link-docs }}/iam/concepts/access-control/roles).
 * You can only create new {{ datalens-short-name }} instances at the organization level. Creating a {{ datalens-short-name }} instance in an existing cloud without an organization is no longer supported. You must first create an organization, and then create {{ datalens-short-name }} within it.
 * An organization can only have a single {{ datalens-short-name }} instance.
 * To create {{ datalens-short-name }} in an organization, you need the `admin` or `owner` role for that organization.

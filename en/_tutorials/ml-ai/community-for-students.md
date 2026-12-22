@@ -51,4 +51,4 @@ The students will be able to add the connector to their project and thus connect
 The instructor can opt for one of the two possible approaches:
 
 1. Students push their completed notebooks back to the repository, and the instructor [pulls the changes from it](../../datasphere/operations/projects/work-with-git.md#pull).
-1. The instructor has the `{{ roles-datasphere-communities-admin }}` role in each one of the students' projects and can open any of them to check the task there directly.
+1. The instructor has the `datasphere.communities.admin` role in each one of the students' projects and can open any of them to check the task there directly.
