@@ -101,6 +101,7 @@ alternate:
   {% include [terraform-install](../../../_includes/terraform-install.md) %}
 
   Чтобы изменить основные параметры в [политике резервного копирования](../../../backup/concepts/policy.md):
+  
   1. Откройте файл конфигурации {{ TF }} и измените необходимые параметры во фрагменте с описанием ресурса `yandex_backup_policy`:
 
      {% cut "Пример описания ресурса `yandex_backup_policy` в конфигурации {{ TF }}" %}
@@ -165,6 +166,7 @@ alternate:
      {% endcut %}
 
      Подробнее о параметрах ресурса `yandex_backup_policy` в [документации провайдера]({{ tf-provider-resources-link }}/backup_policy).
+  
   1. Примените изменения:
 
      {% include [terraform-validate-plan-apply](../../../_tutorials/_tutorials_includes/terraform-validate-plan-apply.md) %}
@@ -189,9 +191,10 @@ alternate:
 
   1. В [консоли управления]({{ link-console-main }}) выберите каталог, в котором находится политика резервного копирования.
   1. [Перейдите]({{ link-console-main }}/link/backup) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_backup }}**.
-  1. Перейдите на вкладку ![policies](../../../_assets/console-icons/calendar.svg) **{{ ui-key.yacloud.backup.label_policies }}**.
+  1. На панели слева перейдите в раздел ![policies](../../../_assets/console-icons/calendar.svg) **{{ ui-key.yacloud.backup.label_policies }}**.
   1. Выберите политику резервного копирования, в которой нужно изменить список [защищаемых ресурсов](../../concepts/index.md#protected-resources).
   1. Измените список привязанных ресурсов:
+     
      * Чтобы привязать новый ресурс, нажмите кнопку ![image](../../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.backup.button_attach-instance }}** и в открывшемся окне:
 
         * В зависимости от того, какой ресурс вы хотите привязать к политике, в поле **{{ ui-key.yacloud.backup.field_add-resource_resource-type }}** выберите значение:
@@ -200,10 +203,13 @@ alternate:
             * `{{ ui-key.yacloud.backup.value_bms-recourses }}` — для серверов {{ baremetal-name }}.
             * `{{ ui-key.yacloud.backup.label_external-vm-instances }}` — для внешних виртуальных машин.
             * `{{ ui-key.yacloud.backup.label_external-server-instances }}` — для внешних серверов.
+        
         * В поле ниже выберите нужный ресурс выбранного ранее типа.
 
             Если ресурса, который вы хотите привязать к политике, нет в списке, убедитесь, что он подключен к {{ backup-name }}.
+        
         * Нажмите кнопку **{{ ui-key.yacloud_billing.backup.button_attach-instance-submit }}**.
+     
      * Чтобы отвязать ресурс от политики:
 
         * В зависимости от того, какой ресурс вы хотите отвязать от политики резервного копирования, перейдите на вкладку:
@@ -212,6 +218,7 @@ alternate:
             * **{{ ui-key.yacloud.backup.label_baremetal-instances }}** — для серверов {{ baremetal-name }}.
             * **{{ ui-key.yacloud.backup.label_external-vm-instances }}** — для внешних виртуальных машин.
             * **{{ ui-key.yacloud.backup.label_external-server-instances }}** — для внешних серверов.
+        
         * В строке с ресурсом, который нужно отвязать от политики, нажмите значок ![options](../../../_assets/console-icons/ellipsis.svg) и выберите соответственно **{{ ui-key.yacloud.backup.action_detach-vm-instance }}**, **{{ ui-key.yacloud.backup.action_detach-baremetal-instance }}** или **{{ ui-key.yacloud.backup.action_detach-external-resource }}**.
         * В открывшемся окне подтвердите это действие.
 
@@ -230,6 +237,7 @@ alternate:
      {% include [get-resource-ids](../../../_includes/backup/operations/get-resource-ids.md) %}
 
   1. Измените список защищаемых ресурсов в политике резервного копирования.
+     
      * Чтобы привязать ресурс к политике резервного копирования:
 
        Посмотрите описание команды CLI:
@@ -248,6 +256,7 @@ alternate:
        Где `--instance-ids` — идентификаторы подключенных к {{ backup-name }} [виртуальных машин {{ compute-name }}](../../concepts/vm-connection/compute.md), [серверов {{ baremetal-name }}](../../concepts/vm-connection/baremetal.md) или [внешних ресурсов](../../concepts/vm-connection/external-resources.md), которые нужно привязать к политике резервного копирования. Несколько идентификаторов указываются через запятую.
 
        Подробнее о команде читайте в [справочнике CLI](../../../cli/cli-ref/backup/cli-ref/policy/apply.md).
+     
      * Чтобы отвязать защищаемые ресурсы от политики резервного копирования:
 
        Посмотрите описание команды CLI:
@@ -294,9 +303,11 @@ alternate:
       * `instance_id` — идентификаторы защищаемых ресурсов, которые должны быть привязаны к политике.
 
           Получить список идентификаторов, привязанных к сервису {{ backup-name }} ресурсов в каталоге по умолчанию, вы можете с помощью команды {{ yandex-cloud }} CLI `yc backup vm list`.
+      
       * `policy_id` — [идентификатор](./get-info.md) политики резервного копирования, к которой должны быть привязаны защищаемые ресурсы.
 
      Более подробную информацию о параметрах ресурса `yandex_backup_policy_bindings` см. в [документации провайдера]({{ tf-provider-resources-link }}/backup_policy_bindings).
+  
   1. Создайте ресурсы {{ TF }}:
 
      {% include [terraform-validate-plan-apply](../../../_tutorials/_tutorials_includes/terraform-validate-plan-apply.md) %}

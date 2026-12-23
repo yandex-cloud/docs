@@ -54,6 +54,8 @@ _Политики использования аутентификаторов_ �
 * [FIDO2](https://en.wikipedia.org/wiki/FIDO_Alliance#FIDO2) ([WebAuthn](https://en.wikipedia.org/wiki/WebAuthn)). Для подтверждения личности пользователя применяются различные виды аутентификаторов: аппаратные ключи, такие как [Рутокен](https://www.rutoken.ru/) или [YubiKey](https://developers.yubico.com/Passkeys/), аутентификаторы [Passkeys](https://www.passkeys.com/), платформенные аутентификаторы, такие как [Windows Hello](https://www.microsoft.com/en-us/windows/tips/windows-hello), и т.п.
 
     В зависимости от типа используемого аутентификатора метод может реализовывать разные факторы аутентификации: доказывающие владение (владение аутентификатором), знание (например, знание PIN-кода) и неотъемлемое свойство пользователя (например, отпечаток пальца). Метод устойчив к фишингу.
+    
+    Аутентификаторы FIDO2 могут использоваться для [беспарольного входа](passwordless.md) локальных пользователей.
 
     Подробнее о [поддержке WebAuthn браузерами и операционными системами](../mfa.md#webauthn-support).
 
@@ -106,6 +108,7 @@ _Политики использования аутентификаторов_ �
 * [Многофакторная аутентификация в Yandex Identity Hub](../mfa.md)
 * [Политики MFA в Yandex Identity Hub](mfa-policy.md)
 * [Политики аутентификации в Yandex Identity Hub](../authentication-policy.md)
+* [Беспарольный вход в Yandex Identity Hub](passwordless.md)
 * [Создать политику использования аутентификаторов](../../operations/authenticator-usage-policies/create-policy.md)
 * [Применить политику использования аутентификаторов к пользователям](../../operations/authenticator-usage-policies/add-users.md)
 * [Управлять исключениями политики использования аутентификаторов](../../operations/authenticator-usage-policies/excluded-audience.md)

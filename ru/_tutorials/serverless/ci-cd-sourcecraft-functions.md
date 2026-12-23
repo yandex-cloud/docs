@@ -87,8 +87,8 @@
 - Интерфейс {{ src-name }} {#src}
 
   1. Откройте [главную страницу сервиса]({{ link-src-main }}).
-  1. На панели слева нажмите ![image](../../_assets/console-icons/plus.svg) **{{ ui-key.sourcecraft.mainApp.route_create-repository_4e8Ef }}**.
-  1. В открывшемся окне выберите **{{ ui-key.sourcecraft.repoCreate.title_create-blank_2CxnQ }}**.
+  1. {% include [open-create-repo](../../_includes/sourcecraft/open-create-repo.md) %}
+  1. Перейдите на вкладку ![image](../../_assets/console-icons/archive.svg) **{{ ui-key.sourcecraft.repoCreate.title_create-blank_2CxnQ }}**.
   1. В блоке **{{ ui-key.sourcecraft.repoCreate.title_new-repo-details_riAaE }}**:
       * В поле **{{ ui-key.sourcecraft.repoCreate.title_owner-field_7gbCn }}** выберите [организацию]({{ link-src-docs }}/sourcecraft/concepts/#org), в которой вы создали сервисный аккаунт в {{ yandex-cloud }}.
       * В поле **{{ ui-key.sourcecraft.repoCreate.title_repo-field_p5MD3 }}** укажите название репозитория. 
@@ -117,9 +117,10 @@
 - Интерфейс {{ src-name }} {#src}
 
   1. Откройте [главную страницу]({{ link-src-main }}) {{ src-name }}.
-  1. Перейдите на вкладку ![image](../../_assets/console-icons/briefcase.svg) **{{ ui-key.sourcecraft.lib.organizations_5CjkW }}**.
+  1. {% include [open-account](../../_includes/sourcecraft/open-account.md) %}
+  1. Выберите ![image](../../_assets/console-icons/briefcase.svg) **{{ ui-key.sourcecraft.lib.organizations_5CjkW }}**.
   1. Выберите организацию, в которой вы создали сервисный аккаунт в {{ yandex-cloud }}.
-  1. На странице организации в разделе ![image](../../_assets/console-icons/gear.svg) **{{ ui-key.sourcecraft.lib.settings_cwUYS }}** перейдите в секцию ![image](../../_assets/console-icons/cloud-nut-hex.svg) **{{ ui-key.sourcecraft.mainApp.route_service-connections_2PPgz }}**.
+  1. На странице организации в разделе ![image](../../_assets/console-icons/sliders.svg) **{{ ui-key.sourcecraft.orgCommon.title_organization-settings_w5Ur9 }}** перейдите в секцию ![image](../../_assets/console-icons/cloud-nut-hex.svg) **{{ ui-key.sourcecraft.mainApp.route_service-connections_2PPgz }}**.
   1. Нажмите **{{ ui-key.sourcecraft.serviceConnections.button_add-connection_6Bj7i }}**.
   1. В открывшемся окне:
       * В блоке **{{ ui-key.sourcecraft.serviceConnections.section_basic_wmaiy }}** укажите имя сервисного подключения, например `default-service-connection`, опционально добавьте описание.
@@ -144,8 +145,8 @@
 
 - Интерфейс {{ src-name }} {#src}
 
-  1. Откройте [главную страницу]({{ link-src-main }}) {{ src-name }}.
-  1. На вкладке ![image](../../_assets/console-icons/house.svg) **{{ ui-key.sourcecraft.lib.home_t2KmK }}** в секции ![image](../../_assets/console-icons/layout-tabs.svg) **{{ ui-key.sourcecraft.orgCommon.link_your-craftspace_bHYz8 }}** перейдите в раздел ![image](../../_assets/console-icons/archive.svg) **{{ ui-key.sourcecraft.lib.repositories_vLJYc }}**.
+  1. {% include [select-organization](../../_includes/sourcecraft/select-organization.md) %}
+  1. На панели слева выберите ![image](../../_assets/console-icons/archive.svg) **{{ ui-key.sourcecraft.lib.repositories_vLJYc }}**.
   1. Выберите созданный ранее репозиторий.
   1. Выберите файл `.sourcecraft/ci.yaml`.
   1. В правом верхнем углу нажмите ![image](../../_assets/console-icons/pencil.svg) **Редактировать**.
@@ -288,10 +289,10 @@ workflows:
 
 - Интерфейс {{ src-name }} {#src}
 
-  1. Откройте [главную страницу]({{ link-src-main }}) {{ src-name }}.
-  1. На вкладке ![image](../../_assets/console-icons/house.svg) **{{ ui-key.sourcecraft.lib.home_t2KmK }}** в секции ![image](../../_assets/console-icons/layout-tabs.svg) **{{ ui-key.sourcecraft.orgCommon.link_your-craftspace_bHYz8 }}** перейдите в раздел ![image](../../_assets/console-icons/archive.svg) **{{ ui-key.sourcecraft.lib.repositories_vLJYc }}**.
+  1. {% include [select-organization](../../_includes/sourcecraft/select-organization.md) %}
+  1. На панели слева выберите ![image](../../_assets/console-icons/archive.svg) **{{ ui-key.sourcecraft.lib.repositories_vLJYc }}**.
   1. Выберите созданный ранее репозиторий.
-  1. На странице репозитория в разделе ![image](../../_assets/console-icons/code.svg) **{{ ui-key.sourcecraft.repo.title_navigation-code_8bgjg }}** перейдите в секцию ![image](../../_assets/console-icons/arrows-3-rotate-right.svg) **{{ ui-key.sourcecraft.repo.action_cicd_4jypo }}**.
+  1. На странице репозитория в разделе ![image](../../_assets/console-icons/terminal-line.svg) **{{ ui-key.sourcecraft.repo.title_navigation-automations_qSpsZ }}** выберите ![image](../../_assets/console-icons/arrows-3-rotate-right.svg) **{{ ui-key.sourcecraft.repo.action_cicd_4jypo }}**.
   1. В списке запусков автоматизаций вы увидите новый запуск со статусом ![image](../../_assets/console-icons/circle.svg) **{{ ui-key.sourcecraft.cicd.value_status-created_9AAET }}**. Дождитесь, когда статус изменится на ![image](../../_assets/console-icons/circle-check.svg) **{{ ui-key.sourcecraft.cicd.value_succeeded_3Dd8C }}**.
 
 {% endlist %}

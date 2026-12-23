@@ -461,6 +461,10 @@ For more information, see [{#T}](../audit-trails/security/index.md).
 
 {% include [baremetal-viewer](../_roles/baremetal/viewer.md) %}
 
+#### baremetal.user {#baremetal-user}
+
+{% include [baremetal-user](../_roles/baremetal/user.md) %}
+
 #### baremetal.operator {#baremetal-operator}
 
 {% include [baremetal-operator](../_roles/baremetal/operator.md) %}
@@ -923,6 +927,10 @@ For more information, see [{#T}](../cloud-registry/security/index.md).
 #### cloud-router.prefixEditor {#cloudrouter-prefixEditor}
 
 {% include [cloud-router.prefixEditor](../_roles/cloud-router/prefixEditor.md) %}
+
+#### cloud-router.policyEditor {#cloudrouter-policyEditor}
+
+{% include [cloud-router.policyEditor](../_roles/cloud-router/policyEditor.md) %}
 
 #### cloud-router.editor {#cloudrouter-editor}
 
@@ -3261,30 +3269,6 @@ For more information, see [{#T}](../websql/security/index.md).
 #### iot.viewer {#iot-viewer}
 
 {% include [iot-viewer](../_roles/iot/viewer.md) %}
-
-#### loadtesting.admin {#loadtesting-admin}
-
-{% include [loadtesting.admin](../_roles/loadtesting/admin.md) %}
-
-#### loadtesting.editor {#loadtesting-editor}
-
-{% include [loadtesting.editor](../_roles/loadtesting/editor.md) %}
-
-#### loadtesting.externalAgent {#loadtesting-externalagent}
-
-{% include [loadtesting.externalagent](../_roles/loadtesting/externalAgent.md) %}
-
-#### loadtesting.generatorClient {#loadtesting-generatorclient}
-
-{% include [loadtesting.generatorclient](../_roles/loadtesting/generatorClient.md) %}
-
-#### loadtesting.loadTester {#loadtesting-loadtester}
-
-{% include [loadtesting.loadtester](../_roles/loadtesting/loadTester.md) %}
-
-#### loadtesting.viewer {#loadtesting-viewer}
-
-{% include [loadtesting.viewer](../_roles/loadtesting/viewer.md) %}
 
 #### logging.admin {#logging-admin}
 

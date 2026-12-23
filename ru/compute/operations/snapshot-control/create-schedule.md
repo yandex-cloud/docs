@@ -21,7 +21,7 @@ alternate:
   1. В [консоли управления]({{ link-console-main }}) выберите [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder), в котором находится [диск](../../concepts/disk.md).
   1. [Перейдите]({{ link-console-main }}/link/compute) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_compute }}**.
   1. На панели слева выберите ![image](../../../_assets/console-icons/picture.svg) **{{ ui-key.yacloud.compute.snapshots_81jHX }}**.
-  1. На вкладке **{{ ui-key.yacloud.compute.snapshots-schedules.label_title }}** нажмите **{{ ui-key.yacloud.compute.snapshots-schedules.button_create-snapshot-schedule }}**.
+  1. На панели над вкладками нажмите **{{ ui-key.yacloud.compute.snapshots-schedules.button_create-snapshot-schedule }}**.
   1. {% include [section-schedule](../../_includes_service/schedule/section-schedule.md) %}
   1. {% include [section-storage](../../_includes_service/schedule/section-storage.md) %}
   1. {% include [section-general](../../_includes_service/schedule/section-general.md) %}
@@ -307,7 +307,7 @@ alternate:
 
 {% endlist %}
 
-#### Смотрите также {#see-also}
+#### Полезные ссылки {#see-also}
 
 * [{#T}](stop-and-start-schedule.md).
 * [{#T}](update-schedule.md).

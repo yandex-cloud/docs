@@ -471,8 +471,6 @@ items:
           Развертывание процессора {{ src-full-name }} на виртуальной машине {{
           compute-name }}
         href: dev/self-hosted-worker-sourcecraft.md
-      - name: Миграция нагрузочного тестирования на k6
-        href: testing/loadtesting-migration-to-k6.md
       - name: >-
           ИИ-ревью пул-реквестов на GitHub с помощью {{ sw-full-name }} и GitHub
           Actions
@@ -1973,16 +1971,6 @@ items:
             href: ml-ai/stable-diffusion.md
       - name: Аналитика с помощью {{ ml-platform-name }}
         items:
-          - name: Анализ данных с помощью {{ yq-name }}
-            href: ml-ai/yq.md
-          - name: Работа с данными в {{ objstorage-name }}
-            href: ml-ai/yq-storage.md
-          - name: Работа с данными в {{ mch-name }}
-            href: ml-ai/yq-clickhouse.md
-          - name: Работа с данными в {{ mpg-name }}
-            href: ml-ai/yq-postgre.md
-          - name: Федеративные запросы к данным
-            href: ml-ai/yq-federative-queries.md
           - name: Использование сервиса {{ msp-name }}
             href: dataplatform/spark-and-datasphere.md
       - name: Разработка с помощью {{ mgl-full-name }}

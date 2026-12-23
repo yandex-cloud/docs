@@ -19,14 +19,20 @@ alternate:
     {% include [sg-common-warning](../../../_includes/managed-kubernetes/security-groups/sg-common-warning.md) %}
 
 1. Откройте в браузере административную панель {{ GL }}:
+   
    * Если {{ GL }} развернут на [виртуальной машине](../../../compute/concepts/vm.md) [{{ compute-full-name }}](../../../compute/), используйте ее [публичный IP-адрес](../../../compute/concepts/network.md#public-ip).
    * Если {{ GL }} развернут в [сервисе {{ mgl-full-name }}](../../../managed-gitlab/), используйте [FQDN инстанса](../../../compute/concepts/network.md#hostname).
+
 1. Получите токен аутентификации {{ GLR }} (Runner authentication token):
+   
    * Для настройки {{ GLR }} для всего [инстанса {{ GL }}](../../../managed-gitlab/concepts/index.md#instance) (требуются права администратора {{ GL }}):
+     
      1. Нажмите кнопку **Admin area** и выберите пункт **CI/CD** → **Runners**.
      1. Нажмите кнопку **New instance runner** и создайте новый {{ GLR }}.
      1. Сохраните значение параметра `Runner authentication token`.
+   
    * Для настройки {{ GLR }} для группы или проекта:
+     
      1. Выберите необходимую группу или проект.
      1. В открывшемся окне слева нажмите кнопку **Settings** и выберите пункт **CI/CD**.
      1. В блоке **Runners** нажмите кнопку **Expand**.
@@ -38,9 +44,10 @@ alternate:
 1. В [консоли управления]({{ link-console-main }}) выберите каталог.
 1. [Перейдите]({{ link-console-main }}/link/managed-kubernetes) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-kubernetes }}**.
 1. Выберите [кластер {{ managed-k8s-name }}](../../concepts/index.md#kubernetes-cluster).
-1. Нажмите на вкладку **{{ ui-key.yacloud.shared.layout.PageTabs.button_other_hnYwF }}** ![chevron-down](../../../_assets/console-icons/chevron-down.svg) и выберите **{{ ui-key.yacloud.k8s.cluster.switch_marketplace }}**.
+1. Перейдите на вкладку **{{ ui-key.yacloud.k8s.cluster.switch_marketplace }}**.
 1. В разделе **{{ ui-key.yacloud.marketplace-v2.label_available-products }}** выберите [{{ GLR }}](/marketplace/products/yc/gitlab-runner) и нажмите кнопку **{{ ui-key.yacloud.marketplace-v2.button_k8s-product-use }}**.
 1. Задайте настройки приложения:
+   
    * **Пространство имен** — создайте новое [пространство имен](../../concepts/index.md#namespace) (например, `gitlab-runner-space`). Если вы оставите пространство имен по умолчанию, {{ GLR }} может работать некорректно.
    * **Название приложения** — укажите название приложения.
    * **Имя домена {{ GL }}** — укажите домен вашего инстанса {{ GL }}.
@@ -54,6 +61,7 @@ alternate:
         {% endnote %}
 
     * (Опционально) **Список тэгов (через запятую)** — укажите список тегов для распределения задач между несколькими {{ GLR }}.
+
 1. Нажмите кнопку **{{ ui-key.yacloud.k8s.cluster.marketplace.button_install }}**.
 1. Дождитесь перехода приложения в статус `Deployed`.
 1. Вернитесь на страницу **Runners** инстанса {{ GL }}, обновите ее и убедитесь, что появился новый {{ GLR }}.

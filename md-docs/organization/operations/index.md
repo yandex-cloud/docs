@@ -146,6 +146,15 @@
 * [Активировать и деактивировать политику использования аутентификаторов](authenticator-usage-policies/activate-deactivate.md)
 * [Удалить политику использования аутентификаторов](authenticator-usage-policies/delete-policy.md)
 
+### Управление беспарольным входом {#manage-passwordless}
+
+* [Создать политику входа](sign-in-policies/create.md)
+* [Применить политику входа к пользователям](sign-in-policies/add-users.md)
+* [Управлять исключениями политики входа](sign-in-policies/excluded-audience.md)
+* [Изменить политику входа](sign-in-policies/update.md)
+* [Активировать и деактивировать политику входа](sign-in-policies/activate-deactivate.md)
+* [Удалить политику входа](sign-in-policies/delete.md)
+
 ### Работа с OS Login {#os-login}
 
 * [Включить доступ по OS Login](os-login-access.md)

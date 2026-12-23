@@ -58,7 +58,7 @@ Syntax:
 
 - [yc load-balancer](load-balancer/cli-ref/index.md) — Manage Yandex Load Balancer resources
 
-- [yc loadtesting](loadtesting/cli-ref/index.md) — Manage Load Testing resources
+- [yc loadtesting](../../index.md) — Manage Load Testing resources
 
 - [yc lockbox](lockbox/cli-ref/index.md) — Manage Yandex Lockbox resources
 

@@ -9,8 +9,6 @@ alternate:
 
 # Посмотреть логи L7-балансировщика
 
-{% include [monium-logs-kz-note](../../_includes/application-load-balancer/monium-logs-kz-note.md) %}
-
 [Логи](../concepts/monitoring.md#logging) L7-балансировщика записываются в [{{ monium-logs-name }}](../../monium/logs/quickstart-resources.md). Если запись отключена, [включите ее](application-load-balancer-manage-logs.md#enable-logs).
 
 {% include [view-logs-monium](../../_includes/application-load-balancer/view-logs-monium.md) %}

@@ -416,8 +416,6 @@
 
  - [Развертывание процессора Sourcecraft на виртуальной машине Compute Cloud](dev/self-hosted-worker-sourcecraft.md)
 
- - [Миграция нагрузочного тестирования на k6](testing/loadtesting-migration-to-k6.md)
-
  - [ИИ-ревью пул-реквестов на GitHub с помощью Yandex Workflows и GitHub Actions](dev/ai-powered-github-pr-review.md)
 
 ## Базовая инфраструктура
@@ -1585,16 +1583,6 @@
  - [Генерация изображения с помощью модели Stable Diffusion](ml-ai/stable-diffusion.md)
 
 ### Аналитика с помощью DataSphere
-
- - [Анализ данных с помощью Query](ml-ai/yq.md)
-
- - [Работа с данными в Object Storage](ml-ai/yq-storage.md)
-
- - [Работа с данными в Managed Service for ClickHouse®](ml-ai/yq-clickhouse.md)
-
- - [Работа с данными в Managed Service for PostgreSQL](ml-ai/yq-postgre.md)
-
- - [Федеративные запросы к данным](ml-ai/yq-federative-queries.md)
 
  - [Использование сервиса Managed Service for Apache Spark™](dataplatform/spark-and-datasphere.md)
 

@@ -1,7 +1,8 @@
 Чтобы открыть центр контроля уязвимостей [репозитория]({{ link-src-docs }}/sourcecraft/concepts/#repos):
-1. Откройте [главную страницу]({{ link-src-main }}) {{ src-name }}.
-1. На вкладке ![image](../../_assets/console-icons/house.svg) **{{ ui-key.sourcecraft.lib.home_t2KmK }}** перейдите в раздел ![image](../../_assets/console-icons/archive.svg) **{{ ui-key.sourcecraft.mainApp.route_repositories_hzdYT }}** и выберите репозиторий.
+1. {% include [select-organization](./select-organization.md) %}
+1. {% include [open-repo](./open-repo.md) %}
 1. На странице репозитория в разделе ![image](../../_assets/console-icons/shield-exclamation.svg) **{{ ui-key.sourcecraft.mainApp.route_security_4Dbxc }}** перейдите в секцию ![image](../../_assets/console-icons/circles-4-square.svg) **{{ ui-key.sourcecraft.mainApp.route_security-overview_dQuX9 }}**.
+1. Перейдите на вкладку ![image](../../_assets/console-icons/chart-column.svg) **{{ ui-key.sourcecraft.appsec.tab_statistics_ceicR }}**.
 
     На дашбордах **{{ ui-key.sourcecraft.appsec.title_overview-secrets_c6BUu }}**, **{{ ui-key.sourcecraft.appsec.title_overview-sca_nxbV5 }}** и **{{ ui-key.sourcecraft.appsec.title_overview-sast_i4bAJ }}** представлена следующая статистика:
     * **{{ ui-key.sourcecraft.appsec.title_alert-status_8gX2y }}**;

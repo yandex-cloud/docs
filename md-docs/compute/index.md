@@ -226,12 +226,6 @@
 
  - [Получить информацию о публичном образе](operations/images-with-pre-installed-software/get-list.md)
 
-#### DSVM
-
- - [Обзор](operations/dsvm/index.md)
-
- - [Создать ВМ из публичного образа DSVM](operations/dsvm/quickstart.md)
-
 #### Создание
 
  - [Подготовить образ диска](operations/image-create/custom-image.md)

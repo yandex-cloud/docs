@@ -80,6 +80,7 @@ alternate:
    * **Сеть** — выберите сеть, в которой располагается кластер {{ managed-k8s-name }}.
    * В блоке **Хосты** проверьте, что опция **Публичный доступ** выключена для всех хостов.
    * **{{ ui-key.yacloud.mdb.forms.section_settings }}**:
+     
      * **Innodb Flush Log At Trx Commit** — `2`;
      * **Innodb Strict Mode** — `Выключено`;
      * **Join Buffer Size** — `2621440`;
@@ -122,9 +123,10 @@ alternate:
 1. В [консоли управления]({{ link-console-main }}) выберите каталог.
 1. [Перейдите]({{ link-console-main }}/link/managed-kubernetes) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-kubernetes }}**.
 1. Выберите [кластер {{ managed-k8s-name }}](../../concepts/index.md#kubernetes-cluster).
-1. Нажмите на вкладку **{{ ui-key.yacloud.shared.layout.PageTabs.button_other_hnYwF }}** ![chevron-down](../../../_assets/console-icons/chevron-down.svg) и выберите **{{ ui-key.yacloud.k8s.cluster.switch_marketplace }}**.
+1. Перейдите на вкладку **{{ ui-key.yacloud.k8s.cluster.switch_marketplace }}**.
 1. В разделе **{{ ui-key.yacloud.marketplace-v2.label_available-products }}** выберите [Битрикс](/marketplace/products/yc/bitrix-env) и нажмите кнопку **{{ ui-key.yacloud.marketplace-v2.button_k8s-product-use }}**.
 1. Задайте настройки приложения:
+   
    * **Пространство имен** — выберите пространство имен для административного окружения, созданное ранее.
    * **Название приложения** — укажите название приложения.
    * **Размер тома** — укажите размер [тома](../../concepts/volume.md) для хранения файлов Битрикс. Размер указывается в `Gi`.

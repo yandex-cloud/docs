@@ -13,7 +13,7 @@ Managed Service for Kubernetes позволяет использовать в к
   1. В [консоли управления](https://console.yandex.cloud) выберите каталог.
   1. [Перейдите](https://console.yandex.cloud/link/managed-kubernetes) в сервис **Managed Service for&nbsp;Kubernetes**.
   1. Выберите [кластер Managed Service for Kubernetes](../../concepts/index.md#kubernetes-cluster).
-  1. Нажмите на вкладку **Другое** ![chevron-down](../../../_assets/console-icons/chevron-down.svg) и выберите **Marketplace**.
+  1. Перейдите на вкладку **Marketplace**.
 
 {% endlist %}
 
@@ -26,7 +26,7 @@ Managed Service for Kubernetes позволяет использовать в к
   1. В [консоли управления](https://console.yandex.cloud) выберите каталог.
   1. [Перейдите](https://console.yandex.cloud/link/managed-kubernetes) в сервис **Managed Service for&nbsp;Kubernetes**.
   1. Выберите кластер Managed Service for Kubernetes.
-  1. Нажмите на вкладку **Другое** ![chevron-down](../../../_assets/console-icons/chevron-down.svg) и выберите **Marketplace**.
+  1. Перейдите на вкладку **Marketplace**.
   1. В разделе **Установленные приложения** нажмите на имя нужного вам приложения.
 
 {% endlist %}
@@ -52,7 +52,7 @@ Managed Service for Kubernetes позволяет использовать в к
   1. В [консоли управления](https://console.yandex.cloud) выберите каталог.
   1. [Перейдите](https://console.yandex.cloud/link/managed-kubernetes) в сервис **Managed Service for&nbsp;Kubernetes**.
   1. Выберите кластер Managed Service for Kubernetes.
-  1. Нажмите на вкладку **Другое** ![chevron-down](../../../_assets/console-icons/chevron-down.svg) и выберите **Marketplace**.
+  1. Перейдите на вкладку **Marketplace**.
   1. В разделе **Доступные для установки приложения** нажмите на имя нужного вам приложения.
   1. В открывшемся окне нажмите кнопку **Перейти к установке**.
   1. Укажите настройки приложения и нажмите кнопку **Установить**.
@@ -74,7 +74,7 @@ Managed Service for Kubernetes позволяет использовать в к
   1. В [консоли управления](https://console.yandex.cloud) выберите каталог.
   1. [Перейдите](https://console.yandex.cloud/link/managed-kubernetes) в сервис **Managed Service for&nbsp;Kubernetes**.
   1. Выберите кластер Managed Service for Kubernetes.
-  1. Нажмите на вкладку **Другое** ![chevron-down](../../../_assets/console-icons/chevron-down.svg) и выберите **Marketplace**.
+  1. Перейдите на вкладку **Marketplace**.
   1. В разделе **Установленные приложения** в строке приложения, которое нужно изменить, нажмите значок ![ellipsis](../../../_assets/console-icons/ellipsis.svg) и выберите ![pencil](../../../_assets/console-icons/pencil.svg) **Редактировать**.
   1. Внесите нужные изменения и нажмите кнопку **Сохранить**.
 
@@ -89,7 +89,7 @@ Managed Service for Kubernetes позволяет использовать в к
   1. В [консоли управления](https://console.yandex.cloud) выберите каталог.
   1. [Перейдите](https://console.yandex.cloud/link/managed-kubernetes) в сервис **Managed Service for&nbsp;Kubernetes**.
   1. Выберите кластер Managed Service for Kubernetes.
-  1. Нажмите на вкладку **Другое** ![chevron-down](../../../_assets/console-icons/chevron-down.svg) и выберите **Marketplace**.
+  1. Перейдите на вкладку **Marketplace**.
   1. В разделе **Установленные приложения** в строке приложения, которое нужно удалить, нажмите значок ![ellipsis](../../../_assets/console-icons/ellipsis.svg) и выберите ![trash-bin](../../../_assets/console-icons/trash-bin.svg) **Удалить**.
   1. В открывшемся окне подтвердите удаление.
 
@@ -108,7 +108,7 @@ Managed Service for Kubernetes позволяет использовать в к
   1. В [консоли управления](https://console.yandex.cloud) выберите каталог.
   1. [Перейдите](https://console.yandex.cloud/link/managed-kubernetes) в сервис **Managed Service for&nbsp;Kubernetes**.
   1. Выберите кластер Managed Service for Kubernetes.
-  1. Нажмите на вкладку **Другое** ![chevron-down](../../../_assets/console-icons/chevron-down.svg) и выберите **Marketplace**.
+  1. Перейдите на вкладку **Marketplace**.
   1. В блоке **Доступные для установки приложения** нажмите значок ![ellipsis](../../../_assets/console-icons/ellipsis.svg) и выберите ![image](../../../_assets/console-icons/ban.svg) **Запретить сбор статистики**.
 
 {% endlist %}

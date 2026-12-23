@@ -12,6 +12,7 @@
 {% endnote %}
 
 Установить Container Storage Interface для S3 можно следующими способами:
+
 * [В консоли управления с помощью Cloud Marketplace](#marketplace-install)
 * [C помощью Helm-чарта из репозитория Cloud Marketplace](#helm-install)
 * [С помощью Helm-чарта из репозитория на GitHub](#helm-github-install)
@@ -35,7 +36,7 @@
 1. В [консоли управления](https://console.yandex.cloud) выберите каталог.
 1. [Перейдите](https://console.yandex.cloud/link/managed-kubernetes) в сервис **Managed Service for&nbsp;Kubernetes**.
 1. Выберите [кластер Managed Service for Kubernetes](../../concepts/index.md#kubernetes-cluster).
-1. Нажмите на вкладку **Другое** ![chevron-down](../../../_assets/console-icons/chevron-down.svg) и выберите **Marketplace**.
+1. Перейдите на вкладку **Marketplace**.
 1. В разделе **Доступные для установки приложения** выберите [Container Storage Interface для S3](https://yandex.cloud/ru/marketplace/products/yc/csi-s3) и нажмите кнопку **Перейти к установке**.
 1. Задайте настройки приложения:
    * **Пространство имен** — выберите [пространство имен](../../concepts/index.md#namespace) `kube-system`.
@@ -55,11 +56,14 @@
    * **Адрес S3-сервиса** — адрес S3-сервиса, который будет использовать приложение. По умолчанию `https://storage.yandexcloud.net`.
    * **Опции монтирования GeeseFS** — опции монтирования для программы GeeseFS. Полный список опций приведен в [документации GeeseFS](https://github.com/yandex-cloud/geesefs).
    * **Политика очистки томов** — выберите политику очистки томов PersistentVolume при удалении PersistentVolumeClaim:
+     
      * **Retain** — сохранять том.
      * **Delete** — удалять том.
+   
    * **Название класса хранения** — если вы ранее выбрали опцию **Создать класс хранения**, укажите имя нового класса хранилища.
    * **Название секрета** — если вы ранее выбрали опцию **Создать секрет**, укажите имя нового секрета, который будет создан для класса хранилища. В ином случае укажите имя существующего секрета, который будет использован для класса хранилища.
    * **Игнорировать все политики taint** — выберите эту опцию, чтобы драйвер CSI, который монтирует файловую систему на узлах, игнорировал все политики taint для узлов кластера Managed Service for Kubernetes.
+
 1. Нажмите кнопку **Установить**.
 1. Дождитесь перехода приложения в статус `Deployed`.
 

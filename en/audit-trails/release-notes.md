@@ -2244,7 +2244,7 @@ Added new events for the services:
 
   {% endcut %}
 
-  {% cut "{{ load-testing-name }}" %}
+  {% cut "Load Testing" %}
 
   [Management events](./concepts/format.md):
 
@@ -2715,7 +2715,7 @@ Added new events for the services:
 
   {% endcut %}
 
-  {% cut "{{ load-testing-name }}" %}
+  {% cut "Load Testing" %}
 
   [Management events](./concepts/format.md):
 

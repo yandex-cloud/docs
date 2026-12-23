@@ -11,6 +11,8 @@ alternate:
 
 {% include [image-optimization-intro](../../_includes/cdn/image-optimization-intro.md) %}
 
+Обработку изображений можно включить при [создании](../operations/resources/optimize-images.md#enable-new) или [изменении](../operations/resources/optimize-images.md#enable) CDN-ресурса с помощью консоли управления или API.
+
 ## Как работает обработка {#how-it-works}
 
 Клиент запрашивает изображение по доменному имени CDN-ресурса и передает параметры обработки в сегменте `ycimg(...)` в начале пути URL. {{ cdn-name }} возвращает вариант изображения с запрошенными параметрами. Чтобы получить оригинал, используйте [прямую ссылку на файл](../operations/resources/optimize-images.md#original).
@@ -75,6 +77,7 @@ alternate:
 
 Подпись проверяется, когда запрос доходит до ресайзера. До истечения [времени жизни кеша](./caching.md#server-side-cache-age) CDN может вернуть ранее закешированный вариант. Чтобы новые правила применились сразу после включения подписи или отзыва ключа, [очистите кеш](../operations/resources/purge-cache.md) этих вариантов.
 
+
 ## Примеры использования {#examples}
 
 * Для каталога товаров можно получать [квадратные миниатюры](../operations/resources/optimize-images.md#square-thumbnail) и крупные изображения для карточек из одного оригинала.
@@ -86,4 +89,5 @@ alternate:
 #### Полезные ссылки {#see-also}
 
 * [{#T}](../operations/resources/optimize-images.md)
+* [Статистика обработки изображений](../operations/resources/get-stats.md#image-optimization)
 * [Что делать, если CDN не возвращает обработанное изображение](../troubleshooting.md#image-optimization)

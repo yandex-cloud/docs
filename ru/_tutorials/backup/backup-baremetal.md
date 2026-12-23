@@ -1,8 +1,3 @@
----
-title: Подключить существующий сервер {{ baremetal-full-name }} к {{ backup-full-name }}
-description: С помощью этого руководства вы можете подключить существующий сервер {{ baremetal-name }} к {{ backup-name }} и настроить на нем резервное копирование данных.
----
-
 # Подключить существующий сервер {{ baremetal-full-name }} к {{ backup-full-name }}
 
 
@@ -59,7 +54,7 @@ description: С помощью этого руководства вы может
   1. Выберите сервисный аккаунт, который создали ранее.
   1. На панели сверху нажмите кнопку ![plus-sign](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.iam.folder.service-account.overview.button_create-key-popup }}** и выберите `{{ ui-key.yacloud.iam.folder.service-account.overview.button_create_key }}`.
   1. Выберите алгоритм шифрования и нажмите кнопку **{{ ui-key.yacloud.iam.folder.service-account.overview.popup-key_button_create }}**.
-  1. В открывшемся окне нажмите кнопку **{{ ui-key.yacloud.iam.folder.service-account.overview.action_download-keys-file }}** и нажмите **{{ ui-key.yacloud.iam.folder.service-account.overview.popup-key_button_close }}**.
+  1. В открывшемся окне нажмите кнопку **{{ ui-key.yacloud.iam.folder.service-account.overview.action_download-keys-file }}** и затем нажмите **{{ ui-key.yacloud.iam.folder.service-account.overview.popup-key_button_close }}**.
 
   Авторизованный ключ сервисного аккаунта понадобится в дальнейшем.
 
@@ -81,20 +76,17 @@ description: С помощью этого руководства вы может
 
       Если кнопки **{{ ui-key.yacloud.backup.button_action-activate }}** нет, значит, сервис уже активирован. Переходите к следующему шагу.
 
+  {% include [default-policies](../../_includes/backup/default-policies.md) %}
+
 - CLI {#cli}
 
   {% include [cli-activate-service](../../_includes/backup/operations/cli-activate-service.md) %}
 
 {% endlist %}
 
-После активации автоматически создаются следующие политики резервного копирования:
-* `Default daily` — ежедневное создание инкрементальной копии с сохранением последних 15 копий.
-* `Default weekly` — еженедельное создание инкрементальной копии с сохранением последних 15 копий.
-* `Default monthly` — ежемесячное создание инкрементальной копии с сохранением последних 15 копий.
-
 ## Арендуйте тестовый сервер {#server-lease}
 
-Если у вас уже арендован сервер с [подходящей ОС](#os-support), перейдите к шагу [Подключитесь к серверу](#server-connect). Обратите внимание на необходимые [сетевые разрешения](#ip-access) на сервере.
+Если у вас уже арендован сервер с [подходящей ОС](#os-support), перейдите к шагу [Подключитесь к серверу](#server-connect). Обратите внимание на необходимые [сетевые разрешения](../../backup/concepts/vm-connection/baremetal.md#vm-network-access) на сервере.
 
 {% list tabs group=instructions %}
 
@@ -159,8 +151,6 @@ description: С помощью этого руководства вы может
 
           {% include [server-lease-cli-backup-network](../../_includes/baremetal/instruction-steps/server-lease-cli-backup-network.md) %}
 
-          {% include [outgoing traffic](../../_includes/backup/outgoing-rules.md) %}
-
       {% include [server-lease-cli-general](../../_includes/baremetal/instruction-steps/server-lease-cli-general.md) %}
 
 - API {#api}
@@ -169,11 +159,13 @@ description: С помощью этого руководства вы может
 
 {% endlist %}
 
-Сохраните имя и идентификатор сервера, они понадобятся в дальнейшем.
+Сохраните имя и идентификатор сервера — они понадобятся в дальнейшем.
 
 Подробнее об аренде сервера смотрите в [документации {{ baremetal-name }}](../../baremetal/operations/servers/server-lease.md).
 
 ## Подключитесь к серверу {#server-connect}
+
+Публичный IP-адрес сервера можно узнать в [консоли управления]({{ link-console-main }}), в поле **{{ ui-key.yacloud.baremetal.field_needed-public-ip }}** блока **{{ ui-key.yacloud.baremetal.title_section-network-interfaces }}** на странице сервера. Он понадобится для подключения по SSH.
 
 {% list tabs group=operating_system %}
 
@@ -181,18 +173,17 @@ description: С помощью этого руководства вы может
 
   1. В [консоли управления]({{ link-console-main }}) выберите каталог, которому принадлежит сервер.
   1. [Перейдите]({{ link-console-main }}/link/baremetal) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_baremetal }}**.
-  1. В строке с нужным сервером нажмите значок ![image](../../_assets/console-icons/ellipsis.svg) и выберите **Запустить KVM-консоль**.
-  1. В открывшемся окне нажмите кнопку **{{ ui-key.yacloud.baremetal.label_kvm-console_37Kma }}**.
+  1. В строке с нужным сервером нажмите значок ![image](../../_assets/console-icons/ellipsis.svg) и выберите **{{ ui-key.yacloud.baremetal.label_kvm-console_37Kma }}**.
 
 - Linux/macOS {#linux-macos}
-
-  Для подключения к серверу необходимо указать его публичный IP-адрес, который можно узнать в консоли управления, в поле **{{ ui-key.yacloud.baremetal.field_needed-public-ip }}** блока **Сетевые настройки** на странице сервера.
 
   1. В терминале выполните команду:
 
       ```bash
-      ssh root@<публичный_IP-адрес_сервера>
+      ssh -i <путь_к_закрытому_SSH-ключу> root@<публичный_IP-адрес_сервера>
       ```
+
+      Используйте закрытую часть SSH-ключа, выбранного при аренде сервера.
 
       При первом подключении к серверу появится предупреждение о неизвестном хосте:
 
@@ -204,19 +195,19 @@ description: С помощью этого руководства вы может
       ```
 
   1. Введите в терминале слово `yes` и нажмите **Enter**.
-  1. Введите пароль, который вы указали при создании сервера, и нажмите **Enter**.
+  1. Если образ ОС разрешает вход по паролю, введите пароль root-пользователя, который вы указали при аренде сервера, и нажмите **Enter**.
 
 - Windows 10/11 {#windows}
 
-  Для подключения к серверу необходимо указать его публичный IP-адрес, который можно узнать в консоли управления, в поле **{{ ui-key.yacloud.baremetal.field_needed-public-ip }}** блока **Сетевые настройки** на странице сервера.
-
   Убедитесь, что учетная запись Windows обладает правами на чтение файлов в папке с ключами.
 
-  1. Для подключения к серверу в командной строке выполните команду:
+  1. В командной строке выполните команду:
 
       ```shell
-      ssh root@<публичный_IP-адрес_сервера>
+      ssh -i <путь_к_закрытому_SSH-ключу> root@<публичный_IP-адрес_сервера>
       ```
+
+      Используйте закрытую часть SSH-ключа, выбранного при аренде сервера.
 
       При первом подключении к серверу появится предупреждение о неизвестном хосте:
 
@@ -227,7 +218,7 @@ description: С помощью этого руководства вы может
       ```
 
   1. Введите в терминале слово `yes` и нажмите **Enter**.
-  1. Введите пароль, который вы указали при создании сервера, и нажмите **Enter**.
+  1. Если образ ОС разрешает вход по паролю, введите пароль root-пользователя, который вы указали при аренде сервера, и нажмите **Enter**.
 
 {% endlist %}
 
@@ -236,7 +227,7 @@ description: С помощью этого руководства вы может
 1. Скопируйте на сервер файл с авторизованным ключом сервисного аккаунта, [созданным ранее](#prepare-service-account). Для этого _на локальной машине_ выполните команду:
 
     ```bash
-    scp <путь_к_файлу_с_авторизованным_ключом_на_локальной_машине> \
+    scp -i <путь_к_закрытому_SSH-ключу> <путь_к_файлу_с_авторизованным_ключом_на_локальной_машине> \
     root@<публичный_IP-адрес_сервера>:<абсолютный_путь_к_каталогу_на_сервере>
     ```
 
@@ -244,6 +235,12 @@ description: С помощью этого руководства вы может
 
     ```bash
     curl -sSL https://{{ s3-storage-host-cli }}{{ yc-install-path }} | bash
+    ```
+
+1. Обновите переменные окружения, чтобы команда `yc` стала доступна в текущей сессии:
+
+    ```bash
+    source ~/.bashrc
     ```
 
 1. Установите необходимые пакеты и утилиты:
@@ -271,6 +268,12 @@ description: С помощью этого руководства вы может
 
     ```bash
     yc config set service-account-key <абсолютный_путь_к_авторизованному_ключу>
+    ```
+
+1. Задайте идентификатор каталога, в котором находится сервер:
+
+    ```bash
+    yc config set folder-id <идентификатор_каталога>
     ```
 
 1. Получите [IAM-токен](../../iam/concepts/authorization/iam-token.md):
@@ -308,7 +311,7 @@ description: С помощью этого руководства вы может
   1. [Перейдите]({{ link-console-main }}/link/backup) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_backup }}**.
   1. На панели слева выберите ![policies](../../_assets/console-icons/calendar.svg) **{{ ui-key.yacloud_billing.backup.label_policies }}**.
   1. Выберите политику, к которой вы хотите привязать сервер.
-  
+
       При необходимости [создайте](../../backup/operations/policy-vm/create.md) новую политику резервного копирования.
   1. В блоке **{{ ui-key.yacloud.backup.title_linked-recourses }}** нажмите кнопку ![image](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.backup.button_attach-instance }}**.
   1. В открывшемся окне в поле **{{ ui-key.yacloud.backup.field_add-resource_resource-type }}** выберите `{{ ui-key.yacloud.backup.value_bms-recourses }}` и в списке серверов выберите нужный сервер.
@@ -316,7 +319,7 @@ description: С помощью этого руководства вы может
 
 - CLI {#cli}
 
-  1. Посмотрите описание команды CLI для привязки сервера {{ baremetal-name }} к политике: 
+  1. Посмотрите описание команды CLI для привязки сервера {{ baremetal-name }} к политике:
 
       ```bash
       yc backup policy apply --help
@@ -377,7 +380,7 @@ description: С помощью этого руководства вы может
 
   Дождитесь завершения операции.
 
-  Также вы можете выполнить команду в асинхронном режиме с помощью параметра `--async` и отслеживать процесс резервного копирования с помощью команды [yc backup resource list-tasks](../../cli/cli-ref/backup/cli-ref/vm/list-tasks.md).
+  Также вы можете выполнить команду в асинхронном режиме с помощью параметра `--async`. Отслеживайте процесс резервного копирования с помощью [команды](../../backup/operations/get-journal.md) `yc backup vm list-tasks <идентификатор_сервера>`.
 
 {% endlist %}
 
@@ -391,7 +394,7 @@ description: С помощью этого руководства вы может
 
 Если вам нужно восстановить резервную копию с одного сервера на другой, или если на исходном сервере была переустановлена операционная система, заново [установите](#agent-install) агент {{ backup-name }} на этом сервере.
 
-{% include [avoid-errors-when-restoring-from-backup.md](../../_includes/backup/avoid-errors-when-restoring-from-backup.md) %}
+{% include [avoid-errors-when-restoring-from-backup](../../_includes/backup/avoid-errors-when-restoring-from-backup.md) %}
 
 {% note tip %}
 
@@ -435,7 +438,7 @@ description: С помощью этого руководства вы может
 
       Будет запущен процесс восстановления сервера {{ baremetal-name }} из резервной копии — дождитесь его завершения.
 
-      Также вы можете выполнить команду в асинхронном режиме с помощью параметра `--async` и отслеживать процесс резервного копирования с помощью команды [yc backup resource list-tasks](../../cli/cli-ref/backup/cli-ref/vm/list-tasks.md).
+      Также вы можете выполнить команду в асинхронном режиме с помощью параметра `--async` и отслеживать процесс восстановления с помощью [команды](../../backup/operations/get-journal.md) `yc backup vm list-tasks <идентификатор_сервера>`.
 
       Подробнее о команде `yc backup backup recover` смотрите в [справочнике CLI](../../cli/cli-ref/backup/cli-ref/backup/recover.md).
 

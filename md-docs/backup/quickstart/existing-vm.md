@@ -27,7 +27,7 @@
 
 1. В [облачной сети](../../vpc/concepts/network.md#network) с подключаемой к Cloud Backup виртуальной машиной [создайте](../../vpc/operations/security-group-create.md) группу безопасности со следующими [правилами](../../vpc/concepts/security-groups.md#security-groups-rules) для исходящего трафика:
 
-    Диапазон портов | Протокол | Назначение | IPv4 CIDR
+    **Диапазон портов** | **Протокол** | **Назначение** | **IPv4 CIDR**
     --- | --- | --- | ---
     `80` | `TCP` | `Диапазон адресов` | `213.180.193.0/24`
     `80` | `TCP` | `Диапазон адресов` | `213.180.204.0/24`
@@ -50,7 +50,7 @@
       1. [Перейдите](https://console.yandex.cloud/link/compute) в сервис **Compute Cloud** и выберите нужную ВМ.
       1. В блоке **Сетевой интерфейс** добавьте группу безопасности в [сетевой интерфейс](../../compute/concepts/network.md) ВМ:
       
-          * В правом верхнем углу блока нажмите ![image](../../_assets/console-icons/ellipsis.svg) и выберите **Изменить**.
+          * В правом верхнем углу блока нажмите ![image](../../_assets/console-icons/ellipsis.svg) и выберите ![image](../../_assets/console-icons/pencil.svg) **Изменить**.
           * В открывшемся окне в поле **Группы безопасности** выберите созданную ранее группу безопасности.
           * Нажмите **Сохранить**.
       
@@ -82,7 +82,7 @@
 
       1. В [консоли управления](https://console.yandex.cloud) выберите [каталог](../../resource-manager/concepts/resources-hierarchy.md#folder), в котором нужно подключить ВМ к Cloud Backup.
       1. [Перейдите](https://console.yandex.cloud/link/compute) в сервис **Compute Cloud** и в открывшемся списке выберите нужную ВМ.
-      1. На панели сверху нажмите кнопку ![pencil](../../_assets/console-icons/pencil.svg) **Редактировать**.
+      1. На панели над вкладками нажмите кнопку ![pencil](../../_assets/console-icons/pencil.svg) **Редактировать**.
       1. В блоке **Дополнительно** выберите сервисный аккаунт с ролью `backup.user` или выше.
       1. Нажмите **Сохранить изменения**.
 

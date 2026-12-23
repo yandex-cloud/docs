@@ -9,6 +9,11 @@
   1. На панели слева выберите ![image](../../../_assets/console-icons/terminal.svg) **Редактор SQL**.
   1. В открывшемся списке выберите нужное подключение.
 
+     {% cut "Страница со списком подключений" %}
+
+     ![image](../../../_assets/datalens/operations/connection/sql-list-connections.png)
+
+     {% endcut %}
 
 - Страница подключения
 
@@ -19,6 +24,11 @@
 
 Откроется окно для работы с данными и выполнения запросов.
 
+{% cut "Окно для работы с данными" %}
+
+![image](../../../_assets/datalens/operations/connection/sql-default.png)
+
+{% endcut %}
 
 ### Выполнить запрос {#execute-query}
 

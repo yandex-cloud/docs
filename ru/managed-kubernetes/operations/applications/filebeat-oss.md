@@ -68,14 +68,16 @@ alternate:
 1. В [консоли управления]({{ link-console-main }}) выберите каталог.
 1. [Перейдите]({{ link-console-main }}/link/managed-kubernetes) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-kubernetes }}**.
 1. Выберите [кластер {{ managed-k8s-name }}](../../concepts/index.md#kubernetes-cluster).
-1. Нажмите на вкладку **{{ ui-key.yacloud.shared.layout.PageTabs.button_other_hnYwF }}** ![chevron-down](../../../_assets/console-icons/chevron-down.svg) и выберите **{{ ui-key.yacloud.k8s.cluster.switch_marketplace }}**.
+1. Перейдите на вкладку **{{ ui-key.yacloud.k8s.cluster.switch_marketplace }}**.
 1. В разделе **{{ ui-key.yacloud.marketplace-v2.label_available-products }}** выберите [Filebeat OSS](/marketplace/products/yc/filebeat-oss) и нажмите кнопку **{{ ui-key.yacloud.marketplace-v2.button_k8s-product-use }}**.
 1. Задайте настройки приложения:
+   
    * **Пространство имен** — создайте новое [пространство имен](../../concepts/index.md#namespace) (например, `filebeat-oss-space`). Если вы оставите пространство имен по умолчанию, Filebeat OSS может работать некорректно.
    * **Название приложения** — укажите название приложения, например `filebeat-oss`.
    * **Имя пользователя {{ OS }}** — введите имя учетной записи, под которой Filebeat OSS будет подключаться к кластеру {{ mos-name }}.
    * **Пароль для подключения к {{ OS }}** — введите пароль для учетной записи в кластере {{ mos-name }}.
    * **FQDN сервиса {{ OS }}** — укажите URL и порт для хоста кластера {{ mos-name }} с ролью DATA, например `https://rc1a-7hkolet********.{{ dns-zone }}:9200`. Подробнее о подключении к кластеру в [документации сервиса](../../../managed-opensearch/operations/connect/index.md).
+
 1. Нажмите кнопку **{{ ui-key.yacloud.k8s.cluster.marketplace.button_install }}**.
 1. Дождитесь перехода приложения в статус `Deployed`.
 

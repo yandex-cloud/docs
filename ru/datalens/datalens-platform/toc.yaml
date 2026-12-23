@@ -123,6 +123,10 @@ items:
         href: operations/sql/neuroanalyst.md
       - name: История запросов
         href: operations/sql/query-history.md
+      - name: SQL-запросы
+        href: operations/sql/sql-queries.md
+      - name: Параметризация запросов
+        href: operations/sql/parameterization.md
   - name: Рабочие пространства
     items:
       - name: Среда разработки и хранение файлов

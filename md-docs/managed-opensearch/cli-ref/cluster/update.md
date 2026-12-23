@@ -86,17 +86,20 @@ ID of the service account to be used for the cluster. ||
 || `--delete-protection` | `string`
 
 Wether to inhibit or not cluster deletion. Supported values: 'true' or 'false' ||
-|| `--maintenance` | `PROPERTY=VALUE[,PROPERTY=VALUE...]`
+|| `--maintenance-window-slot` | `PROPERTY=VALUE[,PROPERTY=VALUE...]`
 
-Cluster maintenance window configuration. It defaults to anytime maintenance schedule.
+Weekly maintenance slot. Can be repeated; replaces the complete schedule. Cannot be combined with --maintenance-anytime or --maintenance. Example: day=MONDAY,start-time=01:30:00,duration=1h,allow-temporary-unavailability=true
 
 Possible property names:
 
-- `schedule`: Cluster maintenance window schedule type. Supported values: 'anytime', 'weekly'
+- `day`: Day of week: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY. Values: 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'
 
-- `weekday`: For the weekly maintenance schedule, it specifies the day of the week (mon, tue, wed, thu, fry, sat, sun).
+- `start-time`: Start time in UTC, in HH:MM:SS format.
 
-- `hour`: For the weekly maintenance schedule, it specifies the maintenance start hour of the day. It defaults to 0. ||
+- `duration`: Positive slot duration, for example 1h or 90m.
+
+- `allow-temporary-unavailability`: Allow temporary unavailability during this slot. ||
+|| `--maintenance-anytime` | Allow maintenance at any time. Replaces the complete schedule. Cannot be combined with --maintenance-window-slot or --maintenance. ||
 || `--network-id` | `string`
 
 Network id. ||

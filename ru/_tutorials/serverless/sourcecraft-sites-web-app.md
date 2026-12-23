@@ -97,7 +97,7 @@
 Создайте подключение на уровне организации. Имя `default-service-connection` должно совпадать с указанным в `.sourcecraft/ci.yaml`.
 
 1. В {{ src-name }} откройте организацию, в которой вы создали ответвление репозитория.
-1. В разделе ![image](../../_assets/console-icons/gear.svg) **{{ ui-key.sourcecraft.lib.settings_cwUYS }}** перейдите в секцию ![image](../../_assets/console-icons/cloud-nut-hex.svg) **{{ ui-key.sourcecraft.mainApp.route_service-connections_2PPgz }}**.
+1. В разделе ![image](../../_assets/console-icons/sliders.svg) **{{ ui-key.sourcecraft.orgCommon.title_organization-settings_w5Ur9 }}** перейдите в секцию ![image](../../_assets/console-icons/cloud-nut-hex.svg) **{{ ui-key.sourcecraft.mainApp.route_service-connections_2PPgz }}**.
 1. В правом верхнем углу нажмите ![image](../../_assets/console-icons/plus.svg) **{{ ui-key.sourcecraft.serviceConnections.button_add-connection_6Bj7i }}**.
 1. В блоке **{{ ui-key.sourcecraft.serviceConnections.section_basic_wmaiy }}** укажите название `default-service-connection`.
 1. В блоке **{{ ui-key.sourcecraft.serviceConnections.section_scope_9gXcu }}** разрешите использование для всех репозиториев.

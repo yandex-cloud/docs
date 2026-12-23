@@ -20,7 +20,7 @@ This diagram depicts the model development and testing lifecycle in a {{ GL }} e
 
 ![mlops-pipeline](../_assets/architecture/mlops.svg)
 
-The development and testing environment is represented by a DSVM. Your {{ GL }} instance with the [ML Registry]({{ gl.docs }}/user/project/ml/model_registry/) package preinstalled is enabled by the scalable [{{ mgl-full-name }}](../managed-gitlab/index.yaml). This makes the following MLOps tools available to you:
+The development and testing environment is represented by a VM from the [Ubuntu 24.04 LTS OSLogin](/marketplace/products/yc/ubuntu-2404-lts-oslogin) public image. Your {{ GL }} instance with the [ML Registry]({{ gl.docs }}/user/project/ml/model_registry/) package preinstalled is enabled by the scalable [{{ mgl-full-name }}](../managed-gitlab/index.yaml). This makes the following MLOps tools available to you:
 
 * Model Registry, which you can use to log metrics, analyze model application experiments, and perform quality assessment.
 * The Model Experiments catalog used for model storage and versioning management.
@@ -55,7 +55,7 @@ To execute {{ GL }} CI/CD jobs, create and configure {{ GLR }} for your {{ mgl-n
 
 ### {{ compute-name }} {#compute}
 
-Local testing and uploads of changes to the model's source code repository are done with the help of a [{{ dsvm-name }}](../compute/operations/dsvm/index.md) virtual machine. A separate VM can be used to deploy {{ GLR }}.
+Local testing and uploads of changes to the model's source code repository are done on a VM from the [Ubuntu 24.04 LTS OSLogin](/marketplace/products/yc/ubuntu-2404-lts-oslogin) public image. A separate VM can be used to deploy {{ GLR }}.
 
 ## Test model {#sample-ml}
 
@@ -100,7 +100,7 @@ Before you start creating your infrastructure, [make sure](../quota-manager/oper
   1. In the `net-gitlab` network, [create a security group](../vpc/operations/security-group-create.md) named `gitlab-sg` for the [{{ mgl-name }} instance](../managed-gitlab/concepts/index.md#instance) and the VM. Follow the [guide](../managed-gitlab/operations/configure-security-group.md) to set up rules in this security group.
   1. [Create](../iam/operations/sa/create.md) a service account named `gitlab-sa` and [assign](../iam/operations/sa/assign-role-for-sa.md) it the `compute.admin`, `vpc.admin`, and `iam.serviceAccounts.user` [roles](../iam/concepts/access-control/roles.md).
   1. [Create and activate a {{ GL }} instance](../managed-gitlab/operations/instance/instance-create.md) of any suitable configuration. When creating the instance, specify the subnet and security group you created earlier.
-  1. [Create a VM from the {{ dsvm-short-name }} image](../compute/operations/dsvm/quickstart.md) named `vm-mlops` in the `{{ region-id }}-a` availability zone and the subnet created earlier. When creating the VM, specify the security group you created earlier.
+  1. [Create a VM from the Ubuntu 24.04 LTS OSLogin public image](../compute/operations/images-with-pre-installed-software/create.md) named `vm-mlops` in the `{{ region-id }}-a` availability zone and the subnet created earlier. When creating the VM, specify the security group you created earlier.
 
 - {{ TF }} {#tf}
 
@@ -117,7 +117,7 @@ Before you start creating your infrastructure, [make sure](../quota-manager/oper
         * [Subnet](../vpc/concepts/network.md#subnet).
         * [Security group](../vpc/concepts/security-groups.md) and rules the {{ mgl-name }} instance needs to operate.
         * {{ mgl-name }} instance.
-        * VM with a [DSVM](/marketplace/products/yc/dsvm) image.
+        * VM with the Ubuntu 24.04 LTS OSLogin image.
         * Service account.
 
     1. In `ml-ops-managed-gitlab.tf`, specify the following settings:

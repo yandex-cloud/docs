@@ -43,6 +43,9 @@ New email address for the user ||
 || `--phone-number` | `string`
 
 New phone number for the user ||
+|| `--expires-at` | `timestamp`
+
+Timestamp when the user account expires. ||
 |#
 
 #### Global Flags

@@ -24,6 +24,7 @@ alternate:
 || {{ k8s-version.5.name }} | {{ k8s-version.5.rapid }} | {{ k8s-version.5.regular }} | {{ k8s-version.5.stable }} | {{ k8s-version.5.deprecated }} ||
 || {{ k8s-version.6.name }} | {{ k8s-version.6.rapid }} | {{ k8s-version.6.regular }} | {{ k8s-version.6.stable }} | {{ k8s-version.6.deprecated }} ||
 || {{ k8s-version.7.name }} | {{ k8s-version.7.rapid }} | {{ k8s-version.7.regular }} | {{ k8s-version.7.stable }} | {{ k8s-version.7.deprecated }} ||
+|| {{ k8s-version.8.name }} | {{ k8s-version.8.rapid }} | {{ k8s-version.8.regular }} | {{ k8s-version.8.stable }} | {{ k8s-version.8.deprecated }} ||
 |#
 
 {% note info %}
@@ -34,7 +35,7 @@ alternate:
 
 {% note warning %}
 
-Версия {{ k8s }} 1.37 появится в канале `RAPID` позже, чем предполагает стандартный график. Сроки прекращения поддержки версий 1.32, 1.33 и 1.34 изменены.
+Версия {{ k8s }} 1.37 появится в канале `RAPID` позже, чем предполагает стандартный график. Сроки прекращения поддержки версий 1.32, 1.33, 1.34 и 1.35 изменены.
 
 {% endnote %}
 

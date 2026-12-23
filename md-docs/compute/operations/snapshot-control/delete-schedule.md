@@ -12,7 +12,7 @@
   1. [Перейдите](https://console.yandex.cloud/link/compute) в сервис **Compute Cloud**.
   1. На панели слева выберите ![image](../../../_assets/console-icons/picture.svg) **Снимки дисков**.
   1. Перейдите на вкладку **Расписания снимков**.
-  1. Напротив расписания, которое нужно удалить, нажмите ![image](../../../_assets/console-icons/ellipsis.svg) и выберите **Удалить**.
+  1. В строке расписания нажмите ![image](../../../_assets/console-icons/ellipsis.svg) и выберите **Удалить**.
   1. Подтвердите удаление расписания.
 
 - CLI {#cli}

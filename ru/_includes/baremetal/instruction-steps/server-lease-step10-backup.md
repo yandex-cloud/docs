@@ -1,4 +1,4 @@
-В блоке **{{ ui-key.yacloud.baremetal.title_section-network-interfaces }}** в разделе **Интерфейс 1**:
+В блоке **{{ ui-key.yacloud.baremetal.title_section-network-interfaces }}** в разделе **Интерфейс 2**:
 
 * В поле **{{ ui-key.yacloud.baremetal.field_needed-public-ip }}** выберите способ назначения публичного адреса:
 
@@ -9,5 +9,3 @@
 * {% include [server-lease-step10-ss4](./server-lease-step10-ss4.md) %}
 
 {% include [server-lease-cli-backup-network](./server-lease-cli-backup-network.md) %}
-
-{% include [outgoing traffic](../../backup/outgoing-rules.md) %}

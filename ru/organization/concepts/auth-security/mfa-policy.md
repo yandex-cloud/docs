@@ -47,6 +47,7 @@ alternate:
 * [{#T}](../mfa.md)
 * [{#T}](./authenticator-usage-policy.md)
 * [{#T}](../authentication-policy.md)
+* [{#T}](./passwordless.md)
 * [{#T}](../../operations/mfa/create-policy.md)
 * [{#T}](../../operations/mfa/add-users.md)
 * [{#T}](../../operations/mfa/excluded-audience.md)

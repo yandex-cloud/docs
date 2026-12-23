@@ -200,8 +200,6 @@ default:
   ds-node-endpoint: node-api.datasphere.yandexcloud.net
   dspm-full-name: Data Security Posture Management
   dspm-name: DSPM
-  dsvm-name: Data Science Virtual Machine
-  dsvm-short-name: DSVM
   dt-copy-regular: Периодическое
   dt-copy-regular-incremental: Периодическое инкрементальное
   dt-copy-snapshot: Однократное
@@ -368,8 +366,6 @@ default:
       docs: https://www.elastic.co/guide/en
     helm:
       install: https://helm.sh/ru/docs/intro/install/
-  load-testing-full-name: Yandex Load Testing
-  load-testing-name: Load Testing
   local-ssd-v3-max: 5888 ГБ
   local-ssd-v3-step: 368 ГБ
   lockbox-full-name: Yandex Lockbox
@@ -2265,6 +2261,7 @@ default:
     sourcecraft:
       appsec:
         paywall-action-billing_e7ueS: Начать бесплатный пробный период
+        tab_statistics_ceicR: Статистика
         title_alert-status_8gX2y: Статус проблем
         title_overview-sast_i4bAJ: Оповещения анализа кода
         title_overview-sca_nxbV5: Оповещения о зависимостях
@@ -2281,20 +2278,18 @@ default:
         value_status-created_9AAET: В очереди
         value_succeeded_3Dd8C: Успех
       lib:
-        home_t2KmK: Домой
+        create_sQVYw: Создать
         organizations_5CjkW: Организации
         repositories_vLJYc: Репозитории
-        settings_cwUYS: Настройки
+        repository_7N1xt: Репозиторий
         value_role-org-admin_sTd3t: Администратор организации
         value_role-org-owner_f9UaR: Владелец организации
       mainApp:
-        route_create-repository_4e8Ef: Создать репозиторий
-        route_repositories_hzdYT: Репозитории
         route_security_4Dbxc: Безопасность
         route_security-overview_dQuX9: Обзор
         route_service-connections_2PPgz: Сервисные подключения
       orgCommon:
-        link_your-craftspace_bHYz8: Ваша мастерская
+        title_organization-settings_w5Ur9: Настройки организации
       repo:
         action_cicd_4jypo: CI/CD
         action_commit_brj4B: Сохранить изменения
@@ -2305,7 +2300,7 @@ default:
         field_commit-branch_d1Mzi: Ветка изменений
         field_text_commit-directly-to-the-branch_mBfk8: 'Сохранить непосредственно в ветку:'
         option_just-commit_to5sC: Просто сохранить
-        title_navigation-code_8bgjg: Код
+        title_navigation-automations_qSpsZ: Автоматизации
         title_navigation-repository-settings_35xCK: Настройки репозитория
       repoCreate:
         button_browse-templates_bP3xB: Просмотр шаблонов
@@ -2569,6 +2564,7 @@ default:
           label_title: Выдача доступа
         action:
           assign-roles: Назначить роли
+          assign-roles_2NpbK: Назначить роли
           edit-roles: Изменить роли
           revoke-access: Отозвать доступ
         button:
@@ -3258,6 +3254,8 @@ default:
       center-layout:
         Layout:
           organization-description_kvoUz: Пользователи и приложения
+          organizationDashboard_7pMPz: Дашборд организации
+          overview_f1PcH: Обзор
         MyAccountLayout:
           activity_kyqSv: Активность
           apps_kv3qN: Приложения
@@ -5044,6 +5042,7 @@ default:
         label_copy-config: Копирование конфигурации
         label_custom-host-header: Значение заголовка
         label_dns-settings_title: Настройки DNS
+        label_edit-resource-content-title: Изменение контента
         label_headers: Заголовок
         label_host-header: Заголовок Host
         label_ignore: Игнорировать
@@ -5098,6 +5097,7 @@ default:
         label_section-security: Безопасность
         label_shielding: Экранирование источников
         label_shielding-location: Локация
+        label_shielding-section: Настройки экранирования источников
         label_shielding-settings-title: Настройки экранирования
         label_source-type: Тип источника
         label_status-active: Основной
@@ -5279,7 +5279,9 @@ default:
         menu_scanner: Сканер уязвимостей
         registries:
           button_update-ip-permissions-full: Настроить доступ
+          registry-column_type: Расположение
           registry-kind_docker: Docker
+          registry-type_transitional: Переходный
         scan-history-empty_button: Открыть Security Deck
         scan-history-placeholder_action_new-scan: Новое сканирование
         scan-policy-form-card:
@@ -5815,7 +5817,6 @@ default:
         images:
           button_action-image: Создать образ
           button_upload: Загрузить образ
-          label_title: Образы
           popup-confirm_button_delete: Удалить
           popup-upload_field_pooled: Оптимизация
           popup-upload_field_url: Ссылка на образ в Object Storage
@@ -5857,8 +5858,6 @@ default:
           popup-confirm_button_password-reset: Сгенерировать пароль
           service-console:
             raw-mode: Исходные данные
-          stop-dialog:
-            button_stop: Остановить
           switch_backups: Резервные копии
           switch_console: Серийная консоль
           switch_service-console: Последовательный порт
@@ -5960,10 +5959,10 @@ default:
         operations_kRLeR: Операции
         placement-group:
           disks:
-            button_add-disk: Добавить диск
+            button_empty-add: Добавить диск
           instances:
             button_action-delete: Удалить из группы
-            button_add-instance: Добавить ВМ
+            button_empty-add: Добавить ВМ
             popup-add_button_add: Добавить
             popup-confirm_button_delete: Удалить из группы
           overview:
@@ -6710,28 +6709,48 @@ default:
           node-groups:
             button_create: Создать группу узлов
             button_create-baremetal-ng: BareMetal
+            button_empty-create: Создать группу узлов
             label_type-baremetal: BareMetal
             label_type-custom: Внешняя
           overview:
             label_health: Состояние
-            label_master-title: Мастер
             label_status: Статус
             label_title: Обзор
             section_master: Конфигурация мастера
-          switch_access: Управление доступом
+            section_network: Сетевые настройки
           switch_cluster-overview: Управление кластером
-          switch_configuration: ConfigMaps и Secrets
           switch_custom-resources: Пользовательские ресурсы
-          switch_events: События
+          switch_k8s-resources: Ресурсы Kubernetes
           switch_marketplace: Marketplace
-          switch_namespaces: Пространства имён
           switch_network: Services и Ingresses
           switch_nodes-manager: Управление узлами
-          switch_storage: Постоянные тома
-          switch_workloads: Рабочая нагрузка
+          switch_operations: Операции
         Cluster:
           CommonInfo:
             access-section-title_fW4Au: Доступ
+          K8sManagementNext:
+            menu_access: Управление доступом
+            menu_config-maps: Config Maps
+            menu_configuration: Конфигурация
+            menu_cron-jobs: Cron Jobs
+            menu_daemon-sets: Daemon Sets
+            menu_deployments: Deployments
+            menu_events: События
+            menu_hpa: Horizontal Pod Autoscalers
+            menu_ingresses: Ingresses
+            menu_jobs: Jobs
+            menu_namespaces: Пространства имён
+            menu_network: Сеть
+            menu_nodes: Узлы
+            menu_pods: Поды
+            menu_pv: Persistent Volumes
+            menu_pvc: Persistent Volume Claims
+            menu_secrets: Secrets
+            menu_services: Services
+            menu_stateful-sets: Stateful Sets
+            menu_storage: Хранилища
+            menu_storage-classes: Storage Classes
+            menu_workloads: Рабочая нагрузка
         clusters:
           button_create: Создать кластер
           create:
@@ -6768,9 +6787,6 @@ default:
             value_maintenance-daily: Ежедневно
             value_maintenance-disabled: Отключено
             value_maintenance-weekly: В выбранные дни
-        configuration:
-          label_config-maps: ConfigMaps
-          label_secrets: Secrets
         custom-resources:
           label_tab-resources: Ресурсы
         IAMService:
@@ -6785,7 +6801,6 @@ default:
           popup-add_field_name: Имя
         network:
           label_ingress: Ingresses
-          label_services: Services
         node-group:
           access-method:
             field_os-login-access-method: Доступ по OS Login
@@ -6846,25 +6861,14 @@ default:
           button_create-custom-ng: Внешнюю
           button_create-ng: Облачную
           label_node-groups: Группы узлов
-          label_nodes: Узлы
         pv:
           overview:
             label_zone: Зона доступности
         storage:
           button_action-add-default: Использовать по умолчанию
           button_action-remove-default: Не использовать по умолчанию
-          label_pv: PersistentVolumes
-          label_pvc: PersistentVolumeClaims
-          label_storage-classes: StorageClasses
         switch_operations: Операции
         workloads:
-          label_cron-jobs: CronJobs
-          label_daemon-sets: DaemonSets
-          label_deployments: Deployments
-          label_hpa: HPA
-          label_jobs: Jobs
-          label_pods: Pods
-          label_stateful-sets: StatefulSets
           label_tab-logs: Логи
           label_tab-monitoring: Мониторинг
           label_tab-yaml: YAML
@@ -10475,12 +10479,6 @@ default:
           option-streaming: Потоковый
         audit-trails:
           title: Audit trails
-      yq-binding-actions:
-        clone-binding:
-          menu-item-text: Клонировать
-      yq-binding-add:
-        create-binding:
-          button-text: Создать
       yq-binding-form:
         binding-create:
           button-text: Создать
@@ -10489,45 +10487,18 @@ default:
             label: Автоматически заполнить настройки для
         binding-fields:
           title: Колонки
-        binding-format-settings-delimiter:
-          title: Разделитель {%secondary%}(необязательно){%secondary%}
-        binding-format-settings:
-          title: Настройки формата
         binding-format:
           title: Формат
-        binding-modify:
-          button-text: Изменить
-        binding-parameters:
-          title: Параметры привязки к данным
         binding-path-pattern:
           title: Путь
         binding-preview:
           button-text: Предпросмотр
         connection-bucket:
           title: Бакет
-        connection-parameters:
-          title: Параметры соединения
         connection-type:
           title: Тип
         connection:
           title: Соединение
-        projection-date-interval-max:
-          placeholder: Макс.
-        projection-date-interval-min:
-          placeholder: Мин.
-        projection-date-interval-step:
-          title: Шаг
-        projection-format-type:
-          title: Тип формата
-        projection-int-fixed-width:
-          title: Кол-во символов
-        projection-int-interval:
-          title: Интервал
-        projection-radio:
-          disabled:
-            label: Базовый
-          enabled:
-            label: Расширенный
         title_infer-columns: Автоопределить колонки
       yq-connection-form:
         action_create-new: Создать
@@ -10537,8 +10508,6 @@ default:
           input-label: Бакет
         cloud:
           input-label: Облако и каталог
-        cluster:
-          input-label: Кластер
         connection-name:
           input-label: Имя
         connection-type-parameters:
@@ -10547,28 +10516,16 @@ default:
           input-label: Тип
         create:
           button-text: Создать
-        database:
-          input-label: База данных
-        login:
-          input-label: Логин
-        password:
-          input-label: Пароль
         private:
           button-text: Приватный
-        public:
-          button-text: Публичный
         service-account:
           input-label: Сервисный аккаунт
         test:
           button-text: Проверить
       yq-connection:
-        action_clickhouse: Managed Service for ClickHouse
         action_datastreams: Data Streams
         action_object-storage: Object Storage
-        action_postgersql: Managed Service for PostgreSQL
       yq-ide-aside:
-        bindings:
-          tab-text: Привязки
         connections:
           tab-text: Соединения
       yq-navigation:
@@ -10577,9 +10534,6 @@ default:
       yq-query-actions:
         run-query:
           button-text: Выполнить
-      yq-schema:
-        schema-partitioning:
-          section-header: Колонки партиционирования
       yq-tutorial:
         create-connection:
           button-label: Создать соединение

@@ -328,9 +328,9 @@
 
 
 **Ссылки**:
-* [Custom Partitioning Key](https://clickhouse.com/docs/en/engines/table-engines/mergetree-family/custom-partitioning-key/)
-* [system.parts](https://clickhouse.com/docs/en/operations/system-tables/parts)
-* [system.part_log](https://clickhouse.com/docs/en/operations/system-tables/part-log)
+* [Custom Partitioning Key](https://clickhouse.com/docs/ru/reference/engines/table-engines/mergetree-family/custom-partitioning-key)
+* [system.parts](https://clickhouse.com/docs/ru/reference/system-tables/parts)
+* [system.part_log](https://clickhouse.com/docs/ru/reference/system-tables/part_log)
 
 ### 24. clickhouse-server Process Memory
 

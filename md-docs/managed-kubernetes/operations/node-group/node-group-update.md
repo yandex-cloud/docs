@@ -34,6 +34,7 @@ yc managed-kubernetes node-group list
 ## Изменить параметры группы узлов {#update-settings}
 
 Вы можете изменить следующие параметры [группы узлов Managed Service for Kubernetes](../../concepts/index.md#node-group):
+
 * Имя.
 * Описание.
 * Масштабирование: для фиксированного типа — количество узлов Managed Service for Kubernetes, для [автоматического](../../concepts/node-group/cluster-autoscaler.md) — минимальное, максимальное и начальное количество узлов Managed Service for Kubernetes. Тип масштабирования нельзя изменить.
@@ -69,10 +70,12 @@ yc managed-kubernetes node-group list
 - Консоль управления {#console}
 
   Чтобы изменить группу узлов Managed Service for Kubernetes:
+  
   1. В [консоли управления](https://console.yandex.cloud) выберите [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder).
   1. [Перейдите](https://console.yandex.cloud/link/managed-kubernetes) в сервис **Managed Service for&nbsp;Kubernetes**.
   1. Выберите кластер Managed Service for Kubernetes.
-  1. Перейдите на вкладку **Управление кластером** и выберите раздел **Группы узлов**.
+  1. Перейдите на вкладку **Управление кластером**.
+  1. Выберите раздел ![graph-nodes](../../../_assets/console-icons/graph-node.svg) **Группы узлов**.
   1. В строке группы узлов нажмите значок ![ellipsis](../../../_assets/console-icons/ellipsis.svg) и выберите ![pencil](../../../_assets/console-icons/pencil.svg) **Редактировать**.
   1. В открывшемся окне измените необходимые параметры.
   1. Нажмите кнопку **Сохранить**.
@@ -110,6 +113,7 @@ yc managed-kubernetes node-group list
     Если вы назначили узлам кластера публичные IP-адреса и затем настроили NAT-шлюз или NAT-инстанс, доступ в интернет через публичные адреса пропадет. Подробнее читайте в [документации Yandex Virtual Private Cloud](../../../vpc/concepts/routing.md).
 
   * `--network-acceleration-type` — выбор типа [ускорения сети](../../../compute/concepts/software-accelerated-network.md):
+    
     * `standard` — без ускорения.
     * `software-accelerated` — программно ускоренная сеть.
 
@@ -144,6 +148,7 @@ yc managed-kubernetes node-group list
 
   * `--auto-upgrade` — управлять автоматическими обновлениями.
   * Управление окном обновлений:
+    
     * `--anytime-maintenance-window` — обновлять в любое время.
     * `--daily-maintenance-window` — задать начало и длительность интервала времени в UTC, в течение которого запустится обновление.
     * `--weekly-maintenance-window` — задать день, начало и длительность интервала времени в UTC, в течение которого запустится обновление.
@@ -336,7 +341,8 @@ yc managed-kubernetes node-group list
   1. В [консоли управления](https://console.yandex.cloud) выберите [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder), в котором нужно изменить кластер Managed Service for Kubernetes.
   1. [Перейдите](https://console.yandex.cloud/link/managed-kubernetes) в сервис **Managed Service for&nbsp;Kubernetes**.
   1. Выберите кластер Managed Service for Kubernetes.
-  1. Перейдите на вкладку **Управление кластером** и выберите раздел **Группы узлов**.
+  1. Перейдите на вкладку **Управление кластером**.
+  1. Выберите раздел ![graph-nodes](../../../_assets/console-icons/graph-node.svg) **Группы узлов**.
   1. В строке группы узлов нажмите значок ![ellipsis](../../../_assets/console-icons/ellipsis.svg) и выберите ![pencil](../../../_assets/console-icons/pencil.svg) **Редактировать**.
   1. Укажите значения параметров в блоке **В процессе создания и обновления разрешено**:
 
@@ -454,6 +460,7 @@ yc managed-kubernetes node-group list
   * Идентификатор группы узлов в параметре `nodeGroupId`.
 
     Идентификатор группы узлов можно запросить со [списком групп узлов в каталоге](node-group-list.md#list).
+  
   * Параметр `updateMask` со значением `deployPolicy.maxExpansion,deployPolicy.maxUnavailable`.
 
     {% note warning %}
@@ -484,7 +491,8 @@ yc managed-kubernetes node-group list
   1. В [консоли управления](https://console.yandex.cloud) выберите [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder).
   1. [Перейдите](https://console.yandex.cloud/link/managed-kubernetes) в сервис **Managed Service for&nbsp;Kubernetes**.
   1. Выберите кластер Managed Service for Kubernetes.
-  1. Перейдите на вкладку **Управление кластером** и выберите раздел **Группы узлов**.
+  1. Перейдите на вкладку **Управление кластером**.
+  1. Выберите раздел ![graph-nodes](../../../_assets/console-icons/graph-node.svg) **Группы узлов**.
   1. В строке группы узлов нажмите значок ![ellipsis](../../../_assets/console-icons/ellipsis.svg) и выберите ![pencil](../../../_assets/console-icons/pencil.svg) **Редактировать**.
   1. В блоке **Сетевые настройки** в поле **Публичный адрес** выберите способ назначения адреса `Автоматически`. Узлам будут назначены случайные публичные IP-адреса из пула адресов Yandex Cloud.
   1. Нажмите кнопку **Сохранить**.
@@ -824,7 +832,8 @@ yc managed-kubernetes node-group list
     1. В [консоли управления](https://console.yandex.cloud) выберите [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder).
     1. [Перейдите](https://console.yandex.cloud/link/managed-kubernetes) в сервис **Managed Service for&nbsp;Kubernetes**.
     1. Выберите кластер Managed Service for Kubernetes.
-    1. Перейдите на вкладку **Управление кластером** и выберите раздел **Группы узлов**.
+    1. Перейдите на вкладку **Управление кластером**.
+    1. Выберите раздел ![graph-nodes](../../../_assets/console-icons/graph-node.svg) **Группы узлов**.
     1. В строке группы узлов нажмите значок ![ellipsis](../../../_assets/console-icons/ellipsis.svg) и выберите ![pencil](../../../_assets/console-icons/pencil.svg) **Редактировать**.
     1. Чтобы добавить метку группы узлов, в поле **Метки** нажмите **Добавить метку**.
 
@@ -960,7 +969,8 @@ yc managed-kubernetes node-group list
     1. В [консоли управления](https://console.yandex.cloud) выберите [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder).
     1. [Перейдите](https://console.yandex.cloud/link/managed-kubernetes) в сервис **Managed Service for&nbsp;Kubernetes**.
     1. Выберите кластер Managed Service for Kubernetes.
-    1. Перейдите на вкладку **Управление кластером** и выберите раздел **Группы узлов**.
+    1. Перейдите на вкладку **Управление кластером**.
+    1. Выберите раздел ![graph-nodes](../../../_assets/console-icons/graph-node.svg) **Группы узлов**.
     1. В строке группы узлов нажмите значок ![ellipsis](../../../_assets/console-icons/ellipsis.svg) и выберите ![pencil](../../../_assets/console-icons/pencil.svg) **Редактировать**.
     1. Чтобы удалить метку группы узлов, в поле **Метки** нажмите на крестик рядом с нужной меткой.
 
@@ -1097,7 +1107,8 @@ yc managed-kubernetes node-group list
     1. В [консоли управления](https://console.yandex.cloud) выберите [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder).
     1. [Перейдите](https://console.yandex.cloud/link/managed-kubernetes) в сервис **Managed Service for&nbsp;Kubernetes**.
     1. Выберите кластер Managed Service for Kubernetes.
-    1. Перейдите на вкладку **Управление кластером** и выберите раздел **Группы узлов**.
+    1. Перейдите на вкладку **Управление кластером**.
+    1. Выберите раздел ![graph-nodes](../../../_assets/console-icons/graph-node.svg) **Группы узлов**.
     1. В строке группы узлов нажмите значок ![ellipsis](../../../_assets/console-icons/ellipsis.svg) и выберите ![pencil](../../../_assets/console-icons/pencil.svg) **Редактировать**.
     1. Чтобы удалить метку группы узлов, в поле **Метки** нажмите на крестик рядом с нужной меткой.
 
@@ -1213,7 +1224,8 @@ yc managed-kubernetes node-group list
     1. В [консоли управления](https://console.yandex.cloud) выберите [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder).
     1. [Перейдите](https://console.yandex.cloud/link/managed-kubernetes) в сервис **Managed Service for&nbsp;Kubernetes**.
     1. Выберите кластер Managed Service for Kubernetes.
-    1. Перейдите на вкладку **Управление кластером** и выберите раздел **Группы узлов**.
+    1. Перейдите на вкладку **Управление кластером**.
+    1. Выберите раздел ![graph-nodes](../../../_assets/console-icons/graph-node.svg) **Группы узлов**.
     1. В строке группы узлов нажмите значок ![ellipsis](../../../_assets/console-icons/ellipsis.svg) и выберите ![pencil](../../../_assets/console-icons/pencil.svg) **Редактировать**.
     1. Измените настройки для способов подключения:
 
@@ -1351,7 +1363,8 @@ yc managed-kubernetes node-group list
     1. В [консоли управления](https://console.yandex.cloud) выберите [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder).
     1. [Перейдите](https://console.yandex.cloud/link/managed-kubernetes) в сервис **Managed Service for&nbsp;Kubernetes**.
     1. Выберите кластер Managed Service for Kubernetes.
-    1. Перейдите на вкладку **Управление кластером** и выберите раздел **Группы узлов**.
+    1. Перейдите на вкладку **Управление кластером**.
+    1. Выберите раздел ![graph-nodes](../../../_assets/console-icons/graph-node.svg) **Группы узлов**.
     1. В строке группы узлов нажмите значок ![ellipsis](../../../_assets/console-icons/ellipsis.svg) и выберите ![pencil](../../../_assets/console-icons/pencil.svg) **Редактировать**.
     1. Раскройте блок **Метаданные** и измените, добавьте или удалите метаданные для узлов.
 

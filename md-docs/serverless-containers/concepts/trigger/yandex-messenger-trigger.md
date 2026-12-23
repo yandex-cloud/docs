@@ -10,8 +10,8 @@
 
 ## Роли, необходимые для корректной работы триггера для Телемоста {#roles}
 
-* Для создания триггера вам необходимо разрешение на сервисный аккаунт, от имени которого триггер выполняет операцию. Это разрешение входит в роли [iam.serviceAccounts.user](../../../iam/concepts/access-control/roles.md#sa-user), [editor](../../../iam/concepts/access-control/roles.md#editor) и выше.
-* Для работы триггера сервисному аккаунту необходима роль serverless-containers.containerInvoker на каталог, в котором находится контейнер.
+* Для создания триггера вам необходимо разрешение на сервисный аккаунт, от имени которого триггер выполняет операцию. Это разрешение входит в роли [iam.serviceAccounts.user](../../../iam/roles-reference.md#iam-serviceAccounts-user), [editor](../../../iam/roles-reference.md#editor) и выше.
+* Для работы триггера сервисному аккаунту необходима роль `serverless-containers.containerInvoker` на каталог, в котором находится контейнер.
 
 ## Формат сообщения от триггера для Телемоста {#format}
 

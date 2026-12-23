@@ -21,12 +21,13 @@ alternate:
 
   1. В [консоли управления]({{ link-console-main }}) выберите [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder).
   1. [Перейдите]({{ link-console-main }}/link/managed-kubernetes) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-kubernetes }}**.
-  1. Выберите кластер {{ managed-k8s-name }} и перейдите на вкладку **{{ ui-key.yacloud.k8s.cluster.switch_storage }}**.
-  1. Перейдите на вкладку с типом ресурса, который нужно создать:
+  1. Выберите кластер {{ managed-k8s-name }}.
+  1. На вкладке **{{ ui-key.yacloud.k8s.cluster.switch_k8s-resources }}** выберите раздел ![db](../../../_assets/console-icons/database.svg) **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_storage }}** и тип ресурса, который нужно создать:
 
-      * **{{ ui-key.yacloud.k8s.storage.label_pvc }}**;
-      * **{{ ui-key.yacloud.k8s.storage.label_pv }}**;
-      * **{{ ui-key.yacloud.k8s.storage.label_storage-classes }}**.
+      * ![arrow](../../../_assets/console-icons/arrow-down-to-square.svg) **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_pvc }}**;
+      * ![tray](../../../_assets/console-icons/tray.svg) **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_pv }}**;
+      * ![hard-drive](../../../_assets/console-icons/hard-drive.svg) **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_storage-classes }}**.
+  
   1. Нажмите кнопку создания выбранного типа ресурса.
   1. В выпадающем списке выберите **{{ ui-key.yacloud.k8s.cluster.field_namespace }}**, в котором будет создан ресурс.
   1. Заполните файл манифеста в соответствии с документацией Kubernetes: [Persistent Volume Claim](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#persistentvolumeclaims), [Persistent Volume](https://kubernetes.io/docs/concepts/storage/persistent-volumes/), [класс хранилища](https://kubernetes.io/docs/concepts/storage/storage-classes/).
@@ -46,12 +47,13 @@ alternate:
 
   1. В [консоли управления]({{ link-console-main }}) выберите [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder).
   1. [Перейдите]({{ link-console-main }}/link/managed-kubernetes) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-kubernetes }}**.
-  1. Выберите кластер {{ managed-k8s-name }} и перейдите на вкладку **{{ ui-key.yacloud.k8s.cluster.switch_storage }}**.
-  1. Перейдите на вкладку с типом ресурса, который нужно отредактировать:
+  1. Выберите кластер {{ managed-k8s-name }}.
+  1. На вкладке **{{ ui-key.yacloud.k8s.cluster.switch_k8s-resources }}** выберите раздел ![db](../../../_assets/console-icons/database.svg) **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_storage }}** и тип ресурса, который нужно отредактировать:
 
-      * **{{ ui-key.yacloud.k8s.storage.label_pvc }}**;
-      * **{{ ui-key.yacloud.k8s.storage.label_pv }}**;
-      * **{{ ui-key.yacloud.k8s.storage.label_storage-classes }}**.
+      * ![arrow](../../../_assets/console-icons/arrow-down-to-square.svg) **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_pvc }}**;
+      * ![tray](../../../_assets/console-icons/tray.svg) **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_pv }}**;
+      * ![hard-drive](../../../_assets/console-icons/hard-drive.svg) **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_storage-classes }}**.
+  
   1. В строке ресурса нажмите значок ![ellipsis](../../../_assets/console-icons/ellipsis.svg) и выберите ![pencil](../../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.common.edit }}**.
   1. Внесите изменения в файл манифеста в правой части экрана. Изменения будут выделены цветом.
   1. В правом верхнем углу нажмите кнопку **{{ ui-key.yacloud.common.save }}**.
@@ -74,9 +76,9 @@ alternate:
 
   1. В [консоли управления]({{ link-console-main }}) выберите [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder).
   1. [Перейдите]({{ link-console-main }}/link/managed-kubernetes) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-kubernetes }}**.
-  1. Выберите кластер {{ managed-k8s-name }} и перейдите на вкладку **{{ ui-key.yacloud.k8s.cluster.switch_storage }}**.
-  1. Перейдите на вкладку **{{ ui-key.yacloud.k8s.storage.label_storage-classes }}**.
-  1. В строке класса хранилища нажмите значок ![ellipsis](../../../_assets/console-icons/ellipsis.svg) и выберите **{{ ui-key.yacloud.k8s.storage.button_action-add-default }}** или **{{ ui-key.yacloud.k8s.storage.button_action-remove-default }}**.
+  1. Выберите кластер {{ managed-k8s-name }}.
+  1. На вкладке **{{ ui-key.yacloud.k8s.cluster.switch_k8s-resources }}** выберите раздел ![db](../../../_assets/console-icons/database.svg) **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_storage }}** → ![hard-drive](../../../_assets/console-icons/hard-drive.svg) **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_storage-classes }}**.
+  1. В строке класса хранилища нажмите значок ![ellipsis](../../../_assets/console-icons/ellipsis.svg) и выберите ![image](../../../_assets/console-icons/target.svg) **{{ ui-key.yacloud.k8s.storage.button_action-add-default }}** или ![image](../../../_assets/console-icons/circle-xmark.svg) **{{ ui-key.yacloud.k8s.storage.button_action-remove-default }}**.
   1. В открывшемся окне подтвердите действие.
 
 {% endlist %}
@@ -93,12 +95,13 @@ alternate:
 
   1. В [консоли управления]({{ link-console-main }}) выберите [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder).
   1. [Перейдите]({{ link-console-main }}/link/managed-kubernetes) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-kubernetes }}**.
-  1. Выберите кластер {{ managed-k8s-name }} и перейдите на вкладку **{{ ui-key.yacloud.k8s.cluster.switch_storage }}**.
-  1. Перейдите на вкладку с типом ресурса, который нужно удалить:
+  1. Выберите кластер {{ managed-k8s-name }}.
+  1. На вкладке **{{ ui-key.yacloud.k8s.cluster.switch_k8s-resources }}** выберите раздел ![db](../../../_assets/console-icons/database.svg) **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_storage }}** и тип ресурса, который нужно удалить:
 
-      * **{{ ui-key.yacloud.k8s.storage.label_pvc }}**;
-      * **{{ ui-key.yacloud.k8s.storage.label_pv }}**;
-      * **{{ ui-key.yacloud.k8s.storage.label_storage-classes }}**.
+      * ![arrow](../../../_assets/console-icons/arrow-down-to-square.svg) **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_pvc }}**;
+      * ![tray](../../../_assets/console-icons/tray.svg) **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_pv }}**;
+      * ![hard-drive](../../../_assets/console-icons/hard-drive.svg) **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_storage-classes }}**.
+  
   1. В строке ресурса нажмите значок ![ellipsis](../../../_assets/console-icons/ellipsis.svg) и выберите ![trash-bin](../../../_assets/console-icons/trash-bin.svg) **{{ ui-key.yacloud.common.delete }}**.
   1. Подтвердите действие.
 

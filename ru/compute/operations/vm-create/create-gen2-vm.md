@@ -256,8 +256,8 @@ alternate:
 
   1. В консоли управления выберите [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder), в котором нужно создать образ.
   1. [Перейдите]({{ link-console-main }}/link/compute) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_compute }}**.
-  1. В зависимости от того, из какого источника вы хотите создать новый образ, на панели слева выберите ![archive](../../../_assets/console-icons/archive.svg) **{{ ui-key.yacloud.compute.storage_uisyT }}**, ![picture](../../../_assets/console-icons/picture.svg) **{{ ui-key.yacloud.compute.snapshots_81jHX }}** или ![layers](../../../_assets/console-icons/layers.svg) **{{ ui-key.yacloud.compute.images_e7RdQ }}**.
-  1. В зависимости от выбранного типа источника в открывшемся списке в строке с нужным образом, снимком или диском нажмите значок ![ellipsis](../../../_assets/console-icons/ellipsis.svg) и выберите ![layers](../../../_assets/console-icons/layers.svg) **{{ ui-key.yacloud.compute.disks.button_action-image }}**. В открывшемся окне:
+  1. В зависимости от того, из какого источника вы хотите создать новый образ, на панели слева выберите ![hard-drive](../../../_assets/console-icons/hard-drive.svg) **{{ ui-key.yacloud.compute.storage_uisyT }}**, ![picture](../../../_assets/console-icons/picture.svg) **{{ ui-key.yacloud.compute.snapshots_81jHX }}** или ![layers](../../../_assets/console-icons/layers.svg) **{{ ui-key.yacloud.compute.images_e7RdQ }}**.
+  1. В зависимости от выбранного типа источника в открывшемся списке в строке с нужным диском, снимком или образом нажмите значок ![ellipsis](../../../_assets/console-icons/ellipsis.svg) и выберите ![layers](../../../_assets/console-icons/layers.svg) **{{ ui-key.yacloud.compute.disks.button_action-image }}**. В открывшемся окне:
 
       1. В поле **{{ ui-key.yacloud.common.name }}** задайте имя создаваемого образа. Требования к имени:
 
@@ -688,11 +688,12 @@ alternate:
 
   1. В консоли управления выберите [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder), в котором нужно создать образ.
   1. [Перейдите]({{ link-console-main }}/link/compute) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_compute }}**.
-  1. На панели слева выберите ![archive](../../../_assets/console-icons/archive.svg) **{{ ui-key.yacloud.compute.storage_uisyT }}** и нажмите кнопку **{{ ui-key.yacloud.compute.storage.button_create-disk }}**. В открывшемся окне:
+  1. На панели слева выберите ![hard-drive](../../../_assets/console-icons/hard-drive.svg) **{{ ui-key.yacloud.compute.storage_uisyT }}** и нажмите кнопку **{{ ui-key.yacloud.compute.storage.button_create-disk }}**. В открывшемся окне:
 
       1. В поле **{{ ui-key.yacloud.compute.instances.create-disk.field_name }}** задайте имя диска. Требования к имени:
 
           {% include [name-format](../../../_includes/name-format.md) %}
+      
       1. В поле **{{ ui-key.yacloud.compute.disk-form.field_zone }}** выберите [зону доступности](../../../overview/concepts/geo-scope.md), в которой вы создаете диск.
       1. В зависимости от источника, на основе которого вы создаете диск, в поле **{{ ui-key.yacloud.compute.instances.create-disk.field_source }}** выберите `{{ ui-key.yacloud.compute.instances.create-disk.value_source-snapshot }}` или `{{ ui-key.yacloud.compute.instances.create-disk.value_source-image }}` и в появившемся списке выберите нужный снимок или образ.
       1. В поле **{{ ui-key.yacloud.compute.disk-form.field_type }}** выберите [тип](../../concepts/disk.md#disks-types) диска. Доступные значения:
@@ -950,7 +951,8 @@ alternate:
 
   1. В [консоли управления]({{ link-console-main }}) выберите [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder), в котором будет создана ВМ.
   1. [Перейдите]({{ link-console-main }}/link/compute) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_compute }}**.
-  1. На панели слева выберите ![server](../../../_assets/console-icons/server.svg) **{{ ui-key.yacloud.compute.instances_jsoza }}** и нажмите кнопку **{{ ui-key.yacloud.compute.instances.button_create }}**.
+  1. В зависимости от того, из какого источника вы хотите создать новый образ, на панели слева выберите ![hard-drive](../../../_assets/console-icons/hard-drive.svg) **{{ ui-key.yacloud.compute.storage_uisyT }}**, ![picture](../../../_assets/console-icons/picture.svg) **{{ ui-key.yacloud.compute.snapshots_81jHX }}** или ![layers](../../../_assets/console-icons/layers.svg) **{{ ui-key.yacloud.compute.images_e7RdQ }}**.
+  1. В зависимости от выбранного типа источника в открывшемся списке в строке с нужным диском, снимком или образом нажмите значок ![ellipsis](../../../_assets/console-icons/ellipsis.svg) и выберите ![layers](../../../_assets/console-icons/layers.svg) **{{ ui-key.yacloud.compute.disks.button_action-image }}**. В открывшемся окне:
   1. В блоке **{{ ui-key.yacloud.k8s.node-groups.create.section_allocation-policy }}** выберите [зону доступности](../../../overview/concepts/geo-scope.md), в которой будет находиться ВМ.
 
       {% note info %}
@@ -1383,4 +1385,4 @@ alternate:
 
 #### Полезные ссылки {#see-also}
 
-* [{#T}](../../concepts/hardware-generations.md)
+[{#T}](../../concepts/hardware-generations.md)

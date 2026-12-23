@@ -203,10 +203,12 @@ alternate:
   1. В [консоли управления]({{ link-console-main }}) выберите каталог, в который была перемещена ВМ.
   1. [Перейдите]({{ link-console-main }}/link/compute) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_compute }}**.
   1. Выберите нужную ВМ в списке.
-  1. Нажмите значок ![image](../../../_assets/console-icons/ellipsis.svg), выберите **{{ ui-key.yacloud.common.stop }}** и в открывшемся окне подтвердите остановку ВМ.
+  1. На панели над вкладками нажмите ![image](../../../_assets/console-icons/ellipsis.svg), выберите ![image](../../../_assets/console-icons/square.svg) **{{ ui-key.yacloud.common.stop }}** и в открывшемся окне подтвердите остановку ВМ.
   1. В секции **{{ ui-key.yacloud.compute.instance.overview.section_network }}** в правом верхнем углу блока нужного сетевого интерфейса нажмите ![image](../../../_assets/console-icons/ellipsis.svg) и выберите **{{ ui-key.yacloud.compute.instance.overview.button_edit-network-interface }}**.
   1. В поле **{{ ui-key.yacloud.component.compute.network-select.field_subnetwork }}** выберите новую подсеть и нажмите **{{ ui-key.yacloud.common.save }}**.
+      
       Если у ВМ несколько [сетевых интерфейсов](../../concepts/network.md), измените подсеть для каждого из них.
+  
   1. Нажмите кнопку **{{ ui-key.yacloud.common.start }}**.
 
 - CLI {#cli}

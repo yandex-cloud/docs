@@ -79,6 +79,11 @@ alternate:
 
 
 
+## Лимиты запросов к источнику {#request-limit-settings}
+
+{% include [datalens-db-connection-request-limit](../../../_includes/datalens/operations/datalens-db-connection-request-limit.md) %}
+
+
 ## Дополнительные настройки {#additional-settings}
 
 Вы можете указать дополнительные параметры подключения в разделе **Продвинутые настройки подключения**:

@@ -1451,6 +1451,22 @@
 
 Включает разрешения, предоставляемые ролью `baremetal.auditor`.
 
+#### baremetal.user {#baremetal-user}
+
+Роль `baremetal.user` позволяет использовать [виртуальные сегменты сети (VRF)](../baremetal/concepts/private-network.md#vrf-segment) и просматривать информацию о ресурсах Yandex BareMetal.
+
+Например, с этой ролью можно использовать VRF при создании [пиринга](../cloud-router/operations/peering-bms-onprem-create.md). Для создания самого пиринга нужны права в Cloud Router.
+
+Пользователи с этой ролью могут просматривать информацию:
+
+* о [серверах](../baremetal/concepts/servers.md) и их [конфигурациях](../baremetal/concepts/server-configurations.md);
+* о [приватных подсетях](../baremetal/concepts/private-network.md#private-subnet) и VRF;
+* о загруженных образах операционных систем серверов;
+* о [квотах](../baremetal/concepts/limits.md#baremetal-quotas) сервиса BareMetal;
+* о [каталоге](../resource-manager/concepts/resources-hierarchy.md#folder).
+
+Включает разрешения, предоставляемые ролью `baremetal.viewer`.
+
 #### baremetal.operator {#baremetal-operator}
 
 Роль `baremetal.operator` позволяет работать на серверах BareMetal, а также просматривать информацию о ресурсах сервиса Yandex BareMetal.
@@ -1489,7 +1505,7 @@
 * просматривать информацию об [облаке](../resource-manager/concepts/resources-hierarchy.md#cloud);
 * просматривать информацию о [каталоге](../resource-manager/concepts/resources-hierarchy.md#folder).
 
-Включает разрешения, предоставляемые ролями `baremetal.operator` и `backup.user`.
+Включает разрешения, предоставляемые ролями `baremetal.operator`, `baremetal.user` и `backup.user`.
 
 {% note info %}
 
@@ -2767,18 +2783,31 @@
 
 Включает разрешения, предоставляемые ролью `cloud-router.viewer`.
 
+#### cloud-router.policyEditor {#cloudrouter-policyEditor}
+
+Роль `cloud-router.policyEditor` позволяет управлять маршрутными политиками, наборами IP-префиксов и наборами значений атрибута BGP community в Cloud Router.
+
+Пользователи с этой ролью могут:
+
+* просматривать, создавать, изменять и удалять маршрутные политики, наборы IP-префиксов и наборы значений атрибута BGP community, а также перемещать эти ресурсы между [каталогами](../resource-manager/concepts/resources-hierarchy.md#folder);
+* просматривать информацию о [виртуальных маршрутизаторах](../cloud-router/concepts/routing-instance.md), связанных с ними ресурсах и пирингах;
+* просматривать информацию о [квотах](../cloud-router/concepts/limits.md) сервиса Cloud Router, [облаке](../resource-manager/concepts/resources-hierarchy.md#cloud) и каталоге.
+
+Включает разрешения, предоставляемые ролью `cloud-router.viewer`.
+
 #### cloud-router.editor {#cloudrouter-editor}
 
-Роль `cloud-router.editor` позволяет управлять Routing Instance, а также просматривать информацию о ресурсах сервиса Cloud Router.
+Роль `cloud-router.editor` позволяет управлять виртуальными маршрутизаторами, маршрутными политиками, наборами IP-префиксов и наборами значений атрибута BGP community, а также просматривать информацию о ресурсах сервиса Cloud Router.
 
 Пользователи с этой ролью могут:
 * просматривать информацию о [Routing Instance](../cloud-router/concepts/routing-instance.md), а также создавать, изменять и удалять их;
 * добавлять, изменять и удалять [IP-префиксы](../cloud-router/concepts/announces.md) облачных [подсетей](../vpc/concepts/network.md#subnet) в Routing Instance;
+* просматривать, создавать, изменять и удалять маршрутные политики, наборы IP-префиксов и наборы значений атрибута BGP community, а также перемещать эти ресурсы между каталогами;
 * просматривать информацию о квотах сервиса Cloud Router;
 * просматривать информацию об [облаке](../resource-manager/concepts/resources-hierarchy.md#cloud);
 * просматривать информацию о [каталоге](../resource-manager/concepts/resources-hierarchy.md#folder).
 
-Включает разрешения, предоставляемые ролью `cloud-router.prefixEditor`.
+Включает разрешения, предоставляемые ролями `cloud-router.prefixEditor` и `cloud-router.policyEditor`.
 
 #### cloud-router.admin {#cloudrouter-admin}
 
@@ -8837,41 +8866,6 @@
 
 Роль `iot.viewer` устарела и больше не используется.
 
-#### loadtesting.admin {#loadtesting-admin}
-
-Роль `loadtesting.admin` позволяет управлять агентами, нагрузочными тестами и их конфигурациями, хранилищами данных и дашбордами регрессий, а также регистрировать в сервисе агентов, созданных вне Load Testing.
-
-Роль `loadtesting.admin` устарела и больше не используется.
-
-#### loadtesting.editor {#loadtesting-editor}
-
-Роль `loadtesting.editor` позволяет управлять агентами, нагрузочными тестами и их конфигурациями, хранилищами данных и дашбордами регрессий, а также регистрировать в сервисе агентов, созданных вне Load Testing.
-
-Роль `loadtesting.editor` устарела и больше не используется.
-
-#### loadtesting.externalAgent {#loadtesting-externalagent}
-
-Роль `loadtesting.externalAgent` позволяет регистрировать в сервисе агентов, созданных вне Load Testing, а также создавать, изменять и выполнять нагрузочные тесты на агенте.
-
-Роль `loadtesting.externalAgent` устарела и больше не используется.
-
-#### loadtesting.generatorClient {#loadtesting-generatorclient}
-
-Роль `loadtesting.generatorClient` позволяет создавать, изменять и выполнять нагрузочные тесты на агенте, а также дает возможность загружать результаты тестов в хранилище.
-
-Роль `loadtesting.generatorClient` устарела и больше не используется.
-
-#### loadtesting.loadTester {#loadtesting-loadtester}
-
-Роль `loadtesting.loadTester` позволяет управлять агентами, нагрузочными тестами и их конфигурациями, хранилищами данных и дашбордами регрессий.
-
-Роль `loadtesting.loadTester` устарела и больше не используется.
-
-#### loadtesting.viewer {#loadtesting-viewer}
-
-Роль `loadtesting.viewer` позволяет просматривать информацию о генераторах нагрузки и нагрузочных тестах, а также метаданные каталога.
-
-Роль `loadtesting.viewer` устарела и больше не используется.
 
 #### logging.admin {#logging-admin}
 

@@ -23,6 +23,10 @@ Aliases:
 
 #### Command Tree
 
+- [yc organization-manager idp application linked](linked/index.md) — Manage linked applications and related resources
+
+
+
 - [yc organization-manager idp application oauth](oauth/index.md) — Manage oauth applications and related resources
 
 

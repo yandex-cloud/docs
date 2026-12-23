@@ -28,12 +28,14 @@
   1. [Перейдите](https://console.yandex.cloud/link/compute) в сервис **Compute Cloud**.
   1. На панели слева выберите ![image](../../../_assets/console-icons/hard-drive.svg) **Диски и хранилища**.
   1. (Опционально) Если у вас нет подходящего диска, [создайте](../disk-create/empty.md) новый.
-  1. В строке с диском, который вы хотите подключить, нажмите ![image](../../../_assets/console-icons/ellipsis.svg) и выберите **Присоединить**.
+  1. В строке с диском, который вы хотите подключить, нажмите ![image](../../../_assets/console-icons/ellipsis.svg) и выберите ![image](../../../_assets/console-icons/plug-connection.svg) **Присоединить**.
   1. В открывшемся окне:
+     
      * В поле **ВМ** выберите виртуальную машину, к которой нужно подключить диск.
      * Если в хотите подключить [зашифрованный](../../concepts/encryption.md) диск, выберите [сервисный аккаунт](../../../iam/concepts/users/service-accounts.md) c [ролью](../../../kms/security/index.md#kms-keys-encrypterDecrypter) `kms.keys.encrypterDecrypter` на [ключ KMS](../../../kms/concepts/key.md), которым зашифрован диск.
      * Укажите название устройства.
      * При необходимости включите опцию **Удалять вместе с виртуальной машиной**.
+  
   1. Нажмите кнопку **Подключить**.
 
 - CLI {#cli}

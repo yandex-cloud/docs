@@ -23,6 +23,12 @@ alternate:
   1. [Перейдите]({{ link-console-main }}/link/compute) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_compute }}**.
   1. На панели слева выберите ![image](../../../_assets/console-icons/server.svg) **{{ ui-key.yacloud.compute.instances_jsoza }}**.
   1. Нажмите кнопку **{{ ui-key.yacloud.compute.instances.button_create }}**.
+  1. В блоке **{{ ui-key.yacloud.compute.instances.create.section_base }}** задайте имя ВМ:
+
+      {% include [name-format](../../../_includes/name-format.md) %}
+
+      {% include [name-fqdn](../../../_includes/compute/name-fqdn.md) %}
+  
   1. В блоке **{{ ui-key.yacloud.compute.instances.create.section_image }}** выберите публичный [образ](../../concepts/image.md) с программным обеспечением, которое хотите использовать.
   1. В блоке **{{ ui-key.yacloud.k8s.node-groups.create.section_allocation-policy }}** выберите [зону доступности](../../../overview/concepts/geo-scope.md), в которой будет находиться ВМ.
   1. (Опционально) В блоке **{{ ui-key.yacloud.compute.instances.create.section_storages }}** настройте загрузочный [диск](../../concepts/disk.md):
@@ -48,13 +54,9 @@ alternate:
       Собственные SSH-ключи на ВМ с включенным доступом по {{ oslogin }} передавайте через [метаданные](../../concepts/metadata/sending-metadata.md).
 
       {% endnote %}
-  1. {% include [section-backup](../../../_includes/compute/create/section-backup.md) %} 
-  1. В блоке **{{ ui-key.yacloud.compute.instances.create.section_base }}** задайте имя ВМ:
-
-      {% include [name-format](../../../_includes/name-format.md) %}
-
-      {% include [name-fqdn](../../../_includes/compute/name-fqdn.md) %}
-
+  
+  1. {% include [section-backup](../../../_includes/compute/create/section-backup.md) %}
+  
   1. {% include [section-additional](../../../_includes/compute/create/section-additional.md) %}
   1. Нажмите кнопку **{{ ui-key.yacloud.compute.instances.create.button_create }}**.
 

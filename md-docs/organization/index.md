@@ -244,6 +244,20 @@
 
  - [Удалить политику](operations/authenticator-usage-policies/delete-policy.md)
 
+#### Управление беспарольным входом
+
+ - [Создать политику входа](operations/sign-in-policies/create.md)
+
+ - [Применить политику входа к пользователям](operations/sign-in-policies/add-users.md)
+
+ - [Управлять исключениями политики входа](operations/sign-in-policies/excluded-audience.md)
+
+ - [Изменить политику входа](operations/sign-in-policies/update.md)
+
+ - [Активировать и деактивировать политику входа](operations/sign-in-policies/activate-deactivate.md)
+
+ - [Удалить политику входа](operations/sign-in-policies/delete.md)
+
 #### Работа с OS Login
 
  - [Включить доступ по OS Login](operations/os-login-access.md)
@@ -450,6 +464,8 @@
 
  - [Политики использования аутентификаторов](concepts/auth-security/authenticator-usage-policy.md)
 
+ - [Беспарольный вход](concepts/auth-security/passwordless.md)
+
  - [Самостоятельный сброс пароля пользователем (SSPR)](concepts/sspr.md)
 
  - [OS Login](concepts/os-login.md)
@@ -635,6 +651,28 @@
 ##### application
 
  - [Overview](cli-ref/v0/idp/application/index.md)
+
+###### linked
+
+ - [Overview](cli-ref/v0/idp/application/linked/index.md)
+
+####### application
+
+ - [Overview](cli-ref/v0/idp/application/linked/application/index.md)
+
+ - [create](cli-ref/v0/idp/application/linked/application/create.md)
+
+ - [delete](cli-ref/v0/idp/application/linked/application/delete.md)
+
+ - [get](cli-ref/v0/idp/application/linked/application/get.md)
+
+ - [list](cli-ref/v0/idp/application/linked/application/list.md)
+
+ - [reactivate](cli-ref/v0/idp/application/linked/application/reactivate.md)
+
+ - [suspend](cli-ref/v0/idp/application/linked/application/suspend.md)
+
+ - [update](cli-ref/v0/idp/application/linked/application/update.md)
 
 ###### oauth
 
@@ -1071,6 +1109,28 @@
 #### application
 
  - [Overview](cli-ref/idp/application/index.md)
+
+##### linked
+
+ - [Overview](cli-ref/idp/application/linked/index.md)
+
+###### application
+
+ - [Overview](cli-ref/idp/application/linked/application/index.md)
+
+ - [create](cli-ref/idp/application/linked/application/create.md)
+
+ - [delete](cli-ref/idp/application/linked/application/delete.md)
+
+ - [get](cli-ref/idp/application/linked/application/get.md)
+
+ - [list](cli-ref/idp/application/linked/application/list.md)
+
+ - [reactivate](cli-ref/idp/application/linked/application/reactivate.md)
+
+ - [suspend](cli-ref/idp/application/linked/application/suspend.md)
+
+ - [update](cli-ref/idp/application/linked/application/update.md)
 
 ##### oauth
 

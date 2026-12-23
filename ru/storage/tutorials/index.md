@@ -124,7 +124,6 @@ alternate:
 
 * [{#T}](./copy-files-from-object-storage.md)
 * [{#T}](./s3-data-processing-ch.md)
-* [{#T}](./yq-storage.md)
 
 
 * [{#T}](mgp-config-server-for-s3.md)
@@ -140,7 +139,6 @@ alternate:
 
 * [{#T}](./sqoop-mmy.md)
 * [{#T}](./sqoop-mpg.md)
-* [{#T}](yq-federative-queries.md)
 * [{#T}](./data-from-yandex-query-visualization.md)
 
 

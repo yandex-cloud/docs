@@ -20,8 +20,8 @@
 
   1. В [консоли управления](https://console.yandex.cloud) выберите [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder).
   1. [Перейдите](https://console.yandex.cloud/link/managed-kubernetes) в сервис **Managed Service for&nbsp;Kubernetes**.
-  1. Выберите кластер Managed Service for Kubernetes и перейдите на вкладку **Services и Ingresses**.
-  1. Перейдите на вкладку с типом ресурса, который нужно создать: **Services** или **Ingresses**.
+  1. Выберите кластер Managed Service for Kubernetes.
+  1. На вкладке **Ресурсы Kubernetes** выберите раздел ![timestamps](../../../_assets/console-icons/timestamps.svg) **Сеть** и тип ресурса, который нужно создать: ![arrows](../../../_assets/console-icons/arrow-right-arrow-left.svg) **Services** или ![arrow](../../../_assets/console-icons/arrow-right-to-square.svg) **Ingresses**.
   1. Нажмите кнопку создания выбранного типа ресурса.
   1. В выпадающем списке выберите **Пространство имён**, в котором будет создан ресурс.
   1. Заполните файл манифеста в соответствии с документацией Kubernetes: [Service](https://kubernetes.io/docs/concepts/services-networking/service/), [Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/).
@@ -41,11 +41,11 @@
 
   1. В [консоли управления](https://console.yandex.cloud) выберите [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder).
   1. [Перейдите](https://console.yandex.cloud/link/managed-kubernetes) в сервис **Managed Service for&nbsp;Kubernetes**.
-  1. Выберите кластер Managed Service for Kubernetes и перейдите на вкладку **Services и Ingresses**.
-  1. Перейдите на вкладку с типом ресурса, который нужно отредактировать: **Services** или **Ingresses**.
+  1. Выберите кластер Managed Service for Kubernetes.
+  1. На вкладке **Ресурсы Kubernetes** выберите раздел ![timestamps](../../../_assets/console-icons/timestamps.svg) **Сеть** и тип ресурса, который нужно отредактировать: ![arrows](../../../_assets/console-icons/arrow-right-arrow-left.svg) **Services** или ![arrow](../../../_assets/console-icons/arrow-right-to-square.svg) **Ingresses**.
   1. В строке ресурса нажмите значок ![ellipsis](../../../_assets/console-icons/ellipsis.svg) и выберите ![pencil](../../../_assets/console-icons/pencil.svg) **Редактировать**.
   1. Внесите изменения в файл манифеста в правой части экрана. Изменения будут выделены цветом.
-  1. В правом верхнем углу нажмите кнопку **Сохранить**.
+  1. Нажмите кнопку **Сохранить**.
 
 {% endlist %}
 
@@ -63,8 +63,8 @@
 
   1. В [консоли управления](https://console.yandex.cloud) выберите [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder).
   1. [Перейдите](https://console.yandex.cloud/link/managed-kubernetes) в сервис **Managed Service for&nbsp;Kubernetes**.
-  1. Выберите кластер Managed Service for Kubernetes и перейдите на вкладку **Services и Ingresses**.
-  1. Перейдите на вкладку с типом ресурса, который нужно удалить: **Services** или **Ingresses**.
+  1. Выберите кластер Managed Service for Kubernetes.
+  1. На вкладке **Ресурсы Kubernetes** выберите раздел ![timestamps](../../../_assets/console-icons/timestamps.svg) **Сеть** и тип ресурса, который нужно удалить: ![arrow](../../../_assets/console-icons/arrow-right-arrow-left.svg) **Services** или ![arrow](../../../_assets/console-icons/arrow-right-to-square.svg) **Ingresses**.
   1. В строке ресурса нажмите значок ![ellipsis](../../../_assets/console-icons/ellipsis.svg) и выберите ![trash-bin](../../../_assets/console-icons/trash-bin.svg) **Удалить**.
   1. В открывшемся окне подтвердите действие.
 

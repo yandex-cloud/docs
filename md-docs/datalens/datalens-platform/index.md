@@ -62,6 +62,10 @@
 
  - [История запросов](operations/sql/query-history.md)
 
+ - [SQL-запросы](operations/sql/sql-queries.md)
+
+ - [Параметризация запросов](operations/sql/parameterization.md)
+
 ## Рабочие пространства
 
  - [Среда разработки и хранение файлов](concepts/workspaces/index.md)

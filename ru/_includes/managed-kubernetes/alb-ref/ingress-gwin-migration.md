@@ -142,10 +142,13 @@
 Протестируйте новый балансировщик нагрузки, чтобы убедиться в его корректной работе:
 
 1. Получите IP-адрес нового балансировщика нагрузки:
+    
     * Запросите статус ресурса `Ingress` командой `kubectl get Ingress`.
     * В [консоли управления]({{ link-console-main }}):
+      
       * Откройте страницу кластера {{ managed-k8s-name }}.
-      * Перейдите на вкладку **{{ ui-key.yacloud.k8s.cluster.switch_network }}**, затем **{{ ui-key.yacloud.k8s.network.label_ingress }}**.
+      * На вкладке **{{ ui-key.yacloud.k8s.cluster.switch_k8s-resources }}** выберите раздел ![timestamps](../../../_assets/console-icons/timestamps.svg) **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_network }}** → ![arrow](../../../_assets/console-icons/arrow-right-to-square.svg) **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_ingresses }}**.
+
 1. Убедитесь, что маршрутизация работает, как ожидается. Для этого протестируйте доступность HTTP/HTTPS-эндпоинтов вашего приложения.
 1. Убедитесь, что проверки статуса бэкендов показывают их работоспособность.
 1. Проверьте наличие ошибок в [логах](../../../application-load-balancer/operations/application-load-balancer-get-logs.md) и наличие признаков проблем с производительностью в [метриках балансировщика](../../../application-load-balancer/metrics.md).

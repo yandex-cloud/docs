@@ -34,7 +34,7 @@
   Docker-образы развернуты на четырех ВМ на основе [{{ coi }}](../../cos/). ВМ объединены в группу и расположены в двух различных [зонах доступности](../../overview/concepts/geo-scope.md).
 
 * Кластер БД работает под управлением сервиса {{ mpg-name }} и состоит из двух хостов, расположенных в различных зонах доступности.
-* Нагрузка генерируется приложением [{{ load-testing-name }} Tool](/marketplace/products/yc/load-testing) из {{ marketplace-full-name }} и подается на [{{ network-load-balancer-full-name }}](../../network-load-balancer/). Сетевой балансировщик нагрузки распределяет трафик по ВМ.
+* Нагрузка генерируется приложением [Load Testing Tool](/marketplace/products/yc/load-testing) из {{ marketplace-full-name }} и подается на [{{ network-load-balancer-full-name }}](../../network-load-balancer/). Сетевой балансировщик нагрузки распределяет трафик по ВМ.
 
 ### Подготовьте контейнеры приложения TodoList {#create-app}
 
@@ -138,21 +138,21 @@
 
 Для доступа к приложению перейдите по адресу `lb_address`, полученному в результате выполнения `terraform apply`.
 
-### Подготовьте и запустите приложение {{ load-testing-name }} Tool {#create-load-testing-tool}
+### Подготовьте и запустите приложение Load Testing Tool {#create-load-testing-tool}
 
 {% note warning %}
 
-Перед созданием {{ load-testing-name }} Tool [подготовьте контейнеры приложения TodoList](#create-app) и [разверните инфраструктуру](#create-environment).
+Перед созданием Load Testing Tool [подготовьте контейнеры приложения TodoList](#create-app) и [разверните инфраструктуру](#create-environment).
 
 {% endnote %}
 
-1. Перейдите в директорию со спецификацией {{ load-testing-name }} Tool:
+1. Перейдите в директорию со спецификацией Load Testing Tool:
 
    ```bash
    cd ../tank
    ```
 
-1. Инициализируйте {{ TF }} в директории со спецификацией {{ load-testing-name }} Tool:
+1. Инициализируйте {{ TF }} в директории со спецификацией Load Testing Tool:
 
    ```bash
    terraform init
@@ -167,8 +167,8 @@
 
    Где:
 
-   * `yc_folder` — каталог, в котором будет развернуто {{ load-testing-name }} Tool.
-   * `yc_token`— IAM-токен пользователя, от имени которого будет развернуто {{ load-testing-name }} Tool.
+   * `yc_folder` — каталог, в котором будет развернуто Load Testing Tool.
+   * `yc_token`— IAM-токен пользователя, от имени которого будет развернуто Load Testing Tool.
    * `overload_token` — токен для подключения к `<overload.yandex.net>`. Для получения токена нужно аутентифицироваться, после чего нажать справа вверху на свой профиль и в выпадающем меню выбрать **My api token**.
 
 1. Подключитесь к созданной ВМ по [SSH](../../glossary/ssh-keygen.md). Адрес для подключения указан в выводе команды `terraform apply`:
@@ -177,7 +177,7 @@
    ssh <имя_пользователя>@<IP-адрес_ВМ>
    ```
 
-1. Запустите {{ load-testing-name }} Tool:
+1. Запустите Load Testing Tool:
 
    ```bash
    sudo yandex-tank -c load.yaml
@@ -221,7 +221,7 @@
    1. Ожидает запуска приложения на созданной ВМ.
    1. Добавляет ВМ в балансировку.
 
-Балансировщику нагрузки и {{ ig-name }} требуется некоторое время, чтобы обнаружить проблему и отключить подачу трафика на неисправную ВМ. Из-за этого возможно появление ошибок Connection Timeout (HTTP-код `0` на графиках **Quantities** и **HTTP codes** в мониторинге {{ load-testing-name }} Tool).
+Балансировщику нагрузки и {{ ig-name }} требуется некоторое время, чтобы обнаружить проблему и отключить подачу трафика на неисправную ВМ. Из-за этого возможно появление ошибок Connection Timeout (HTTP-код `0` на графиках **Quantities** и **HTTP codes** в мониторинге Load Testing Tool).
 
 После выведения недоступной ВМ из балансировки пользовательская нагрузка обрабатывается корректно.
 
@@ -253,7 +253,7 @@ fail_random_host.sh <идентификатор_группы_ВМ>
    1. Ожидает запуска приложения на созданной ВМ.
    1. Добавляет ВМ в балансировку.
 
-{{ ig-name }} несколько раз опрашивает ВМ прежде чем отключить трафик и запустить восстановление. Из-за этого возможно появление ошибок Service Unavailable (HTTP-код `503` на графиках **Quantities** и **HTTP codes** в мониторинге {{ load-testing-name }} Tool).
+{{ ig-name }} несколько раз опрашивает ВМ прежде чем отключить трафик и запустить восстановление. Из-за этого возможно появление ошибок Service Unavailable (HTTP-код `503` на графиках **Quantities** и **HTTP codes** в мониторинге Load Testing Tool).
 
 После выведения неисправной ВМ из балансировки пользовательская нагрузка обрабатывается корректно.
 
@@ -290,7 +290,7 @@ fail_random_host.sh <идентификатор_группы_ВМ>
 
 Количество одновременно создаваемых и удаляемых ВМ определяется [политикой развертывания](../../compute/concepts/instance-groups/policies/deploy-policy.md).
 
-Во время выведения ВМ из балансировки возможно появление ошибок Connection Timeout (HTTP-код `0` на графиках **Quantities** и **HTTP codes** в мониторинге {{ load-testing-name }} Tool).
+Во время выведения ВМ из балансировки возможно появление ошибок Connection Timeout (HTTP-код `0` на графиках **Quantities** и **HTTP codes** в мониторинге Load Testing Tool).
 
 После выведения ВМ из балансировки пользовательская нагрузка обрабатывается корректно.
 
@@ -328,7 +328,7 @@ fail_random_host.sh <идентификатор_группы_ВМ>
 
 Количество одновременно создаваемых и удаляемых ВМ определяется [политикой развертывания](../../compute/concepts/instance-groups/policies/deploy-policy.md).
 
-Во время выведения ВМ из балансировки возможно появление ошибок Connection Timeout (HTTP-код `0` на графиках **Quantities** и **HTTP codes** в мониторинге {{ load-testing-name }} Tool).
+Во время выведения ВМ из балансировки возможно появление ошибок Connection Timeout (HTTP-код `0` на графиках **Quantities** и **HTTP codes** в мониторинге Load Testing Tool).
 
 После выведения ВМ из балансировки пользовательская нагрузка обрабатывается корректно.
 
@@ -356,7 +356,7 @@ fail_random_host.sh <идентификатор_группы_ВМ>
 
 {{ mpg-name }} запустит операцию изменения кластера.
 
-При переключении между мастером и репликой (в начале и в конце процесса изменения) возможно появление ошибок Internal Server Error (HTTP-код `500` на графиках **Quantities** и **HTTP codes** в мониторинге {{ load-testing-name }} Tool).
+При переключении между мастером и репликой (в начале и в конце процесса изменения) возможно появление ошибок Internal Server Error (HTTP-код `500` на графиках **Quantities** и **HTTP codes** в мониторинге Load Testing Tool).
 
 После переключения пользовательская нагрузка обрабатывается корректно.
 
@@ -364,11 +364,11 @@ fail_random_host.sh <идентификатор_группы_ВМ>
 
 {% note warning %}
 
-Если создана ВМ с {{ load-testing-name }} Tool, необходимо сначала удалить ее, иначе удаление сети {{ vpc-name }} завершится с ошибкой.
+Если создана ВМ с Load Testing Tool, необходимо сначала удалить ее, иначе удаление сети {{ vpc-name }} завершится с ошибкой.
 
 {% endnote %}
 
-Чтобы удалить приложение {{ load-testing-name }} Tool, перейдите в каталог `yandex-cloud-fault-tolerance-demo-master/terraform/tank` и выполните следующую команду:
+Чтобы удалить приложение Load Testing Tool, перейдите в каталог `yandex-cloud-fault-tolerance-demo-master/terraform/tank` и выполните следующую команду:
 
 ```bash
 terraform destroy -var yc_folder=$YC_FOLDER -var yc_token=$YC_TOKEN -var user=$USER -var overload_token=not-used

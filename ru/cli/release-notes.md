@@ -11,6 +11,72 @@ alternate:
 
 ## Текущая версия {#latest-release}
 
+### Версия 1.57.0 (23.12.26) {#v-1-57-0}
+
+#### {{ metastore-name }} {#v-1-57-0-metastore-name}
+
+* Добавлены параметры `--maintenance-window-slot` и `--maintenance-anytime` в команды для настройки слотов обслуживания:
+  * `yc managed-metastore cluster create`;
+  * `yc managed-metastore cluster update`.
+
+#### {{ maf-name }} {#v-1-57-0-maf-name}
+
+* Добавлены параметры `--maintenance-window-slot` и `--maintenance-anytime` в команды для настройки слотов обслуживания:
+  * `yc managed-airflow cluster create`;
+  * `yc managed-airflow cluster update`.
+
+#### {{ mkf-name }} {#v-1-57-0-mkf-name}
+
+* Добавлены параметры `--maintenance-window-slot` и `--maintenance-anytime` в команды для настройки слотов обслуживания:
+  * `yc managed-kafka cluster create`;
+  * `yc managed-kafka cluster update`.
+
+#### {{ mmy-name }} {#v-1-57-0-mmy-name}
+
+* Добавлены параметры `--maintenance-window-slot` и `--maintenance-anytime` в команды для настройки слотов обслуживания:
+  * `yc managed-mysql cluster create`;
+  * `yc managed-mysql cluster update`;
+  * `yc managed-mysql cluster restore`.
+
+#### {{ mos-name }} {#v-1-57-0-mos-name}
+
+* Добавлены параметры `--maintenance-window-slot` и `--maintenance-anytime` в команды для настройки слотов обслуживания:
+  * `yc managed-opensearch cluster create`;
+  * `yc managed-opensearch cluster update`;
+  * `yc managed-opensearch cluster restore`.
+
+#### {{ mrd-name }} {#v-1-57-0-mrd-name}
+
+* Добавлены параметры `--maintenance-window-slot` и `--maintenance-anytime` в команды для настройки слотов обслуживания:
+  * `yc managed-redis cluster create`;
+  * `yc managed-redis cluster update`;
+  * `yc managed-redis cluster restore`.
+
+#### {{ msp-name }} {#v-1-57-0-msp-name}
+
+* Добавлены параметры `--maintenance-window-slot` и `--maintenance-anytime` в команды для настройки слотов обслуживания:
+  * `yc managed-spark cluster create`;
+  * `yc managed-spark cluster update`.
+
+#### {{ mtr-name }} {#v-1-57-0-mtr-name}
+
+* Добавлены параметры `--maintenance-window-slot` и `--maintenance-anytime` в команды для настройки слотов обслуживания:
+  * `yc managed-trino cluster create`;
+  * `yc managed-trino cluster update`.
+
+#### {{ org-full-name }} {#v-1-57-0-org-name}
+
+* Добавлена группа команд `yc organization-manager idp application linked application` для управления приложениями со ссылкой:
+  * `yc organization-manager idp application linked application get`;
+  * `yc organization-manager idp application linked application list`;
+  * `yc organization-manager idp application linked application create`;
+  * `yc organization-manager idp application linked application update`;
+  * `yc organization-manager idp application linked application delete`;
+  * `yc organization-manager idp application linked application suspend`;
+  * `yc organization-manager idp application linked application reactivate`.
+
+## Предыдущие релизы {#previous-release}
+
 ### Версия 1.56.0 (22.12.26) {#v-1-56-0}
 
 #### {{ metastore-name }} {#v-1-56-0-metastore-name}
@@ -56,8 +122,6 @@ alternate:
   * `yc organization-manager idp user create`;
   * `yc organization-manager idp user update`;
   * `yc organization-manager idp user suspend`.
-
-## Предыдущие релизы {#previous-release}
 
 ### Версия 1.55.0 (18.12.26) {#v-1-55-0}
 
@@ -1344,9 +1408,9 @@ alternate:
 
 Исправлено определение типа содержимого в команде `yc storage s3 cp`.
 
-#### {{ load-testing-name }} {#v-1-15-0-load-testing-name}
+#### Load Testing {#v-1-15-0-load-testing-name}
 
-Удалена группа команд `yc loadtesting`, так как сервис {{ load-testing-name }} прекращает работу.
+Удалена группа команд `yc loadtesting`, так как сервис Load Testing прекращает работу.
 
 ### Версия 1.14.0 (18.06.26) {#v-1-14-0}
 
@@ -3933,7 +3997,7 @@ yc managed-greenplum cluster create --cloud-storage enabled=true
    * `yc managed-kubernetes marketplace helm-release get` — получение информации о Helm-чарте продукта {{ marketplace-name }}.
    * `yc managed-kubernetes marketplace helm-release list` — получение списка Helm-чартов {{ marketplace-name }}, установленных в кластере {{ managed-k8s-name }}.
 
-##### {{ load-testing-name }}
+##### Load Testing
 
 * В команду `yc loadtesting agent create` добавлены параметры `log-group-id` и `log-group-name` для указания целевой лог-группы для отправки логов агента нагрузочного тестирования.
 
@@ -4167,9 +4231,9 @@ yc managed-greenplum cluster create --cloud-storage enabled=true
 
 * В команду `yc compute host-group list-instances` добавлен параметр `--host-id`, позволяющий указать ID хоста в группе хостов для листинга виртуальных машин.
 
-##### {{ load-testing-name }}
+##### Load Testing
 
-* В команду `yc loadtesting agent create` добавлена возможность ожидания подключения созданного агента к сервису {{ load-testing-name }}:
+* В команду `yc loadtesting agent create` добавлена возможность ожидания подключения созданного агента к сервису Load Testing:
   * флаг `--wait-ready` — не завершать команду, пока агент не перейдет в статус `READY FOR TEST`;
   * параметр `--wait-ready-timeout` — максимальное время ожидания для `--wait-ready` (default: 5m).
 
@@ -4181,7 +4245,7 @@ yc managed-greenplum cluster create --cloud-storage enabled=true
 
 #### Изменения в сервисах {{ yandex-cloud }} {#services}
 
-##### {{ load-testing-name }}
+##### Load Testing
 
 * В команде `yc loadtesting test get-report-table` исправлена ошибка для тестов без табличного отчета.
 
@@ -4289,7 +4353,7 @@ yc managed-greenplum cluster create --cloud-storage enabled=true
    * Параметр `--delete-after` позволяет удалить облако через указанное время.
 * В команду `yc resource-manager folder delete` добавлен параметр `--delete-after` для отложенного удаления через указанное время.
 
-##### {{ load-testing-name }} {#load-testing}
+##### Load Testing {#load-testing}
 
 * В команду `yc loadtesting agent create` добавлен параметр `--platform-id` для создания виртуальной машины на указанной платформе.
 * В команду `yc loadtesting test create` добавлены параметры для управления выгрузкой артефактов агента в {{ objstorage-name }}:
@@ -4426,7 +4490,7 @@ yc managed-greenplum cluster create --cloud-storage enabled=true
 
 * Добавлены поля `origin` и `type` в результат `yc container image list-vulnerabilities`.
 
-##### {{ load-testing-name }} {#load-testing}
+##### Load Testing {#load-testing}
 
 * Добавлена команда `yc loadtesting test wait` для ожидания окончания нагрузочного теста.
 * В команде `yc loadtesting test create` добавлены флаги `--wait` и `--wait-idle-timeout` для ожидания окончания созданного нагрузочного теста.
@@ -4490,7 +4554,7 @@ yc managed-greenplum cluster create --cloud-storage enabled=true
 
 * Добавлена команда `yc organization-manager federation saml delete-user-accounts` для удаления федеративных пользователей.
 
-##### {{ load-testing-name }}
+##### Load Testing
 
 Добавлена команда `yc loadtesting test get-report-table` для получения табличного отчета по прошедшему нагрузочному тесту.
 
@@ -4556,7 +4620,7 @@ yc managed-greenplum cluster create --cloud-storage enabled=true
 * `--policy-type` — политика доступа клиентов по IP-адресам. Одно из значений *allow* или *deny*;
 * `--acl-excepted-values` — список IP-адресов, доступ по которым будет разрешен или запрещен в зависимости от указанного policy-type.
 
-##### {{ load-testing-name }}
+##### Load Testing
 
 Добавлено дерево команд `yc loadtesting` для управления сервисом нагрузочного тестирования:
 

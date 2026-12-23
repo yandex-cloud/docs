@@ -24,7 +24,8 @@ alternate:
 
   1. В [консоли управления]({{ link-console-main }}) откройте каталог, в котором находится кластер.
   1. [Перейдите]({{ link-console-main }}/link/managed-kubernetes) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-kubernetes }}**.
-  1. Выберите кластер {{ managed-k8s-name }} и перейдите на вкладку **{{ ui-key.yacloud.common.operations-key-value }}**.
+  1. Выберите кластер {{ managed-k8s-name }}.
+  1. На вкладке **{{ ui-key.yacloud.k8s.cluster.switch_cluster-overview }}** выберите раздел ![image](../../../_assets/console-icons/list-check.svg) **{{ ui-key.yacloud.k8s.cluster.switch_operations }}**.
 
      В открывшемся списке отображаются операции с выбранным кластером.
 

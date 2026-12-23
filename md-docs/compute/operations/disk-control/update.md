@@ -3,6 +3,7 @@
 # Изменить диск
 
 После создания [диска](../../concepts/disk.md) вы можете:
+
 * [Изменить имя и описание диска](#change-disk-name).
 * [Увеличить размер диска](#change-disk-size), в том числе подключенного к [запущенной](../../concepts/vm-statuses.md#list-of-statuses) [виртуальной машине](../../concepts/vm.md).
 
@@ -17,7 +18,7 @@
   1. В [консоли управления](https://console.yandex.cloud) выберите [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder), в котором будет изменен диск.
   1. [Перейдите](https://console.yandex.cloud/link/compute) в сервис **Compute Cloud**.
   1. На панели слева выберите ![image](../../../_assets/console-icons/hard-drive.svg) **Диски и хранилища**.
-  1. Нажмите значок ![image](../../../_assets/console-icons/ellipsis.svg) напротив нужного диска и выберите **Редактировать**.
+  1. Нажмите значок ![image](../../../_assets/console-icons/ellipsis.svg) напротив нужного диска и выберите ![image](../../../_assets/console-icons/pencil.svg) **Редактировать**.
   1. Измените имя и описание диска.
   1. Нажмите **Сохранить изменения**.
 
@@ -90,7 +91,7 @@
   1. В [консоли управления](https://console.yandex.cloud) выберите каталог, в котором находится диск.
   1. [Перейдите](https://console.yandex.cloud/link/compute) в сервис **Compute Cloud**.
   1. На панели слева выберите ![image](../../../_assets/console-icons/hard-drive.svg) **Диски и хранилища**.
-  1. Нажмите значок ![image](../../../_assets/console-icons/ellipsis.svg) напротив нужного диска и выберите **Редактировать**.
+  1. Нажмите значок ![image](../../../_assets/console-icons/ellipsis.svg) напротив нужного диска и выберите ![image](../../../_assets/console-icons/pencil.svg) **Редактировать**.
   1. Увеличьте размер диска.
   1. Нажмите **Сохранить изменения**.
 

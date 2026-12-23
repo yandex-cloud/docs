@@ -369,8 +369,9 @@
       1. В [консоли управления](https://console.yandex.cloud) выберите каталог с вашим кластером Managed Service for Kubernetes.
       1. [Перейдите](https://console.yandex.cloud/link/managed-kubernetes) в сервис **Managed Service for&nbsp;Kubernetes**.
       1. Выберите кластер Managed Service for Kubernetes.
-      1. Перейдите на вкладку **Рабочая нагрузка**, затем **Pods**.
-      1. Выберите под и перейдите на вкладку **YAML**.
+      1. На вкладке **Ресурсы Kubernetes** выберите раздел ![person-worker](../../_assets/console-icons/person-worker.svg) **Рабочая нагрузка** → ![cube](../../_assets/console-icons/cube.svg) **Поды**.
+      1. Выберите под.
+      1. На панели над вкладками выберите **YAML**.
       1. Проверьте, содержит ли манифест пода указанные параметры и Kubernetes-метки в них:
 
          * Параметры:
@@ -781,7 +782,7 @@
           1. В [консоли управления](https://console.yandex.cloud) выберите каталог с вашим кластером Managed Service for Kubernetes.
           1. [Перейдите](https://console.yandex.cloud/link/managed-kubernetes) в сервис **Managed Service for&nbsp;Kubernetes**.
           1. Выберите кластер Managed Service for Kubernetes.
-          1. Перейдите на вкладку **Постоянные тома**, затем **PersistentVolumes**.
+          1. На вкладке **Ресурсы Kubernetes** выберите раздел ![db](../../_assets/console-icons/database.svg) **Хранилища** → ![tray](../../_assets/console-icons/tray.svg) **Persistent Volumes**.
           1. Найдите объект `new-pv-test-<номер>`.
 
               У найденного объекта посмотрите значение поля **Зона доступности**. В нем должна отображаться зона доступности. Прочерк означает, что нет привязки к зоне доступности.

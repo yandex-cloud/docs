@@ -50,7 +50,7 @@ kubectl get all,ingress,gateway,httproute,yccertificate \
 
   1. В [консоли управления](https://console.yandex.cloud) выберите каталог.
   1. [Перейдите](https://console.yandex.cloud/link/managed-kubernetes) в сервис **Managed Service for&nbsp;Kubernetes**.
-  1. Выберите [кластер Managed Service for Kubernetes](../../../managed-kubernetes/concepts/index.md#kubernetes-cluster) и откройте вкладку **Marketplace**.
+  1. Выберите [кластер Managed Service for Kubernetes](../../../managed-kubernetes/concepts/index.md#kubernetes-cluster) и перейдите на вкладку **Marketplace**.
   1. В разделе **Установленные приложения** откройте карточку приложения Yandex Cloud Gwin.
   1. На вкладке **Основное**, в разделе **Настройки приложения**, найдите значение поля **Пространство имён**.
 
@@ -123,9 +123,9 @@ kubectl get all,ingress,gateway,httproute,yccertificate \
 
   1. В [консоли управления](https://console.yandex.cloud) выберите каталог.
   1. [Перейдите](https://console.yandex.cloud/link/managed-kubernetes) в сервис **Managed Service for&nbsp;Kubernetes**.
-  1. Выберите [кластер Managed Service for Kubernetes](../../../managed-kubernetes/concepts/index.md#kubernetes-cluster) и откройте вкладку **Marketplace**.
+  1. Выберите [кластер Managed Service for Kubernetes](../../../managed-kubernetes/concepts/index.md#kubernetes-cluster) и перейдите на вкладку **Marketplace**.
   1. В разделе **Установленные приложения** найдите установленное приложение Yandex Cloud Gwin. Если доступна новая версия Gwin, отобразится сообщение **Доступна новая версия приложения**.
-  1. Нажмите значок ![image](../../../_assets/console-icons/ellipsis.svg) в строке приложения Yandex Cloud Gwin и выберите **Редактировать**.
+  1. Нажмите значок ![image](../../../_assets/console-icons/ellipsis.svg) в строке приложения Yandex Cloud Gwin и выберите ![image](../../../_assets/console-icons/pencil.svg) **Редактировать**.
   1. Выберите новую версию Gwin и нажмите кнопку **Сохранить**.
 
 {% endlist %}

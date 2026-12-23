@@ -56,6 +56,7 @@ MFA дает возможность повысить степень защище
 * [{#T}](./auth-security/mfa-policy.md)
 * [{#T}](./auth-security/authenticator-usage-policy.md)
 * [{#T}](./authentication-policy.md)
+* [{#T}](./auth-security/passwordless.md)
 * [Двухфакторная аутентификация: защита от взлома в эпоху цифровых угроз](https://yandex.cloud/ru/blog/2fa)
 * [{#T}](../../security/domains/iam-checklist.md)
 

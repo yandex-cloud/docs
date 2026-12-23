@@ -47,6 +47,8 @@
           * [FIDO2](https://en.wikipedia.org/wiki/FIDO_Alliance#FIDO2) ([WebAuthn](https://en.wikipedia.org/wiki/WebAuthn)). Для подтверждения личности пользователя применяются различные виды аутентификаторов: аппаратные ключи, такие как [Рутокен](https://www.rutoken.ru/) или [YubiKey](https://developers.yubico.com/Passkeys/), аутентификаторы [Passkeys](https://www.passkeys.com/), платформенные аутентификаторы, такие как [Windows Hello](https://www.microsoft.com/en-us/windows/tips/windows-hello), и т.п.
           
               В зависимости от типа используемого аутентификатора метод может реализовывать разные факторы аутентификации: доказывающие владение (владение аутентификатором), знание (например, знание PIN-кода) и неотъемлемое свойство пользователя (например, отпечаток пальца). Метод устойчив к фишингу.
+              
+              Аутентификаторы FIDO2 могут использоваться для [беспарольного входа](../../concepts/auth-security/passwordless.md) локальных пользователей.
           
               Подробнее о [поддержке WebAuthn браузерами и операционными системами](../../concepts/mfa.md#webauthn-support).
           

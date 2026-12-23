@@ -20,7 +20,8 @@
 
   1. В [консоли управления](https://console.yandex.cloud) откройте каталог, в котором находится кластер.
   1. [Перейдите](https://console.yandex.cloud/link/managed-kubernetes) в сервис **Managed Service for&nbsp;Kubernetes**.
-  1. Выберите кластер Managed Service for Kubernetes и перейдите на вкладку **Операции**.
+  1. Выберите кластер Managed Service for Kubernetes.
+  1. На вкладке **Управление кластером** выберите раздел ![image](../../../_assets/console-icons/list-check.svg) **Операции**.
 
      В открывшемся списке отображаются операции с выбранным кластером.
 

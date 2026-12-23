@@ -44,6 +44,26 @@ Free-form message from the client to the support team.
 Resource labels as 'key:value' pairs.
 > - deletion-protection (boolean)\
 Deletion protection flag for the future TrunkConnection.
+> - joint (oneof)\
+Oneof joint field
+>> - single-port-direct-joint (structure)\
+Single-port joint config.
+>>> - transceiver-type (structure)\
+Type of transceiver that the trunkConnection is deployed on.
+>> - lag-direct-joint (structure)\
+LAG joint config.
+>>> - transceiver-type (structure)\
+Type of transceiver that the trunkConnection is deployed on.
+>>> - lag-allocation-settings (structure)\
+LAG allocation settings that the trunkConnection is deployed on.
+>>>> - lag (oneof)\
+Oneof lag field
+>>>>> - lag-size (integer)\
+Size of LAG. Must be from 1 to 10 inclusively.
+>> - partner-joint (structure)\
+Partner-managed joint config.
+>>> - partner-id (string)\
+ID of the partner that the trunkConnection is deployed on.
 
 {% endcut %}
 
@@ -54,6 +74,16 @@ Deletion protection flag for the future TrunkConnection.
   capacity = CAPACITY_50_MBPS|CAPACITY_100_MBPS|CAPACITY_200_MBPS|CAPACITY_300_MBPS|CAPACITY_400_MBPS|CAPACITY_500_MBPS|CAPACITY_1_GBPS|CAPACITY_2_GBPS|CAPACITY_3_GBPS|CAPACITY_4_GBPS|CAPACITY_5_GBPS|CAPACITY_10_GBPS|CAPACITY_20_GBPS|CAPACITY_30_GBPS|CAPACITY_40_GBPS|CAPACITY_50_GBPS|CAPACITY_100_GBPS|CAPACITY_200_GBPS,
   deletion-protection = boolean,
   description = string,
+  joint = lag-direct-joint={
+    lag-allocation-settings = {
+      lag = lag-size=integer
+    },
+    transceiver-type = TRANSCEIVER_TYPE_1000BASE_LX|TRANSCEIVER_TYPE_10GBASE_LR|TRANSCEIVER_TYPE_10GBASE_ER|TRANSCEIVER_TYPE_100GBASE_LR4|TRANSCEIVER_TYPE_100GBASE_ER4
+  } | partner-joint={
+    partner-id = string
+  } | single-port-direct-joint={
+    transceiver-type = TRANSCEIVER_TYPE_1000BASE_LX|TRANSCEIVER_TYPE_10GBASE_LR|TRANSCEIVER_TYPE_10GBASE_ER|TRANSCEIVER_TYPE_100GBASE_LR4|TRANSCEIVER_TYPE_100GBASE_ER4
+  },
   labels = {key=string, key=...},
   name = string,
   point-of-presence-id = string,
@@ -70,6 +100,22 @@ Deletion protection flag for the future TrunkConnection.
   "capacity": "CAPACITY_50_MBPS|CAPACITY_100_MBPS|CAPACITY_200_MBPS|CAPACITY_300_MBPS|CAPACITY_400_MBPS|CAPACITY_500_MBPS|CAPACITY_1_GBPS|CAPACITY_2_GBPS|CAPACITY_3_GBPS|CAPACITY_4_GBPS|CAPACITY_5_GBPS|CAPACITY_10_GBPS|CAPACITY_20_GBPS|CAPACITY_30_GBPS|CAPACITY_40_GBPS|CAPACITY_50_GBPS|CAPACITY_100_GBPS|CAPACITY_200_GBPS",
   "deletion-protection": "boolean",
   "description": "string",
+  "joint": {
+    "lag-direct-joint": {
+      "lag-allocation-settings": {
+        "lag": {
+          "lag-size": "integer"
+        }
+      },
+      "transceiver-type": "TRANSCEIVER_TYPE_1000BASE_LX|TRANSCEIVER_TYPE_10GBASE_LR|TRANSCEIVER_TYPE_10GBASE_ER|TRANSCEIVER_TYPE_100GBASE_LR4|TRANSCEIVER_TYPE_100GBASE_ER4"
+    },
+    "partner-joint": {
+      "partner-id": "string"
+    },
+    "single-port-direct-joint": {
+      "transceiver-type": "TRANSCEIVER_TYPE_1000BASE_LX|TRANSCEIVER_TYPE_10GBASE_LR|TRANSCEIVER_TYPE_10GBASE_ER|TRANSCEIVER_TYPE_100GBASE_LR4|TRANSCEIVER_TYPE_100GBASE_ER4"
+    }
+  },
   "labels": {
     "<key>": "string", ...
   },

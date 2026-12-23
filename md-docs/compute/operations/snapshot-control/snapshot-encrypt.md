@@ -19,7 +19,7 @@
 
       1. В [консоли управления](https://console.yandex.cloud) выберите каталог, в котором размещен исходный снимок.
       1. [Перейдите](https://console.yandex.cloud/link/compute) в сервис **Compute Cloud**.
-      1. На панели слева выберите ![image](../../../_assets/console-icons/hard-drive.svg) **Диски**.
+      1. На панели слева выберите ![image](../../../_assets/console-icons/hard-drive.svg) **Диски и хранилища**.
       1. Нажмите кнопку **Создать диск**.
       1. Введите имя диска.
 
@@ -301,7 +301,6 @@
   1. Удалите исходный снимок, используя метод REST API [delete](../../api-ref/Snapshot/delete.md) для ресурса [Snapshot](../../api-ref/Snapshot/index.md) или вызов gRPC API [SnapshotService/Delete](../../api-ref/grpc/Snapshot/delete.md).
 
 {% endlist %}
-
 
 #### Полезные ссылки {#see-also}
 

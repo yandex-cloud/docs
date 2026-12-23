@@ -2,8 +2,6 @@
 
 # Посмотреть логи L7-балансировщика
 
-
-
 [Логи](../concepts/monitoring.md#logging) L7-балансировщика записываются в [Monium Logs](../../monium/logs/quickstart-resources.md). Если запись отключена, [включите ее](application-load-balancer-manage-logs.md#enable-logs).
 
 {% list tabs group=instructions %}

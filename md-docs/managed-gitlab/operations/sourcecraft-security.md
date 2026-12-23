@@ -23,7 +23,9 @@
 - Интерфейс Sourcecraft {#src}
 
   1. Откройте [главную страницу](https://sourcecraft.dev) Sourcecraft.
-  1. Перейдите к списку **Организации** и выберите организацию Yandex Cloud, в которой находится инстанс GitLab.
+  1. Внизу левой панели нажмите **Учётная запись** ![image](../../_assets/console-icons/chevron-right.svg). Если меню свернуто, нажмите на свой аватар.
+  1. Выберите ![image](../../_assets/console-icons/briefcase.svg) **Организации**.
+  1. Выберите организацию Yandex Cloud, в которой находится инстанс GitLab.
   1. На странице организации в разделе ![image](../../_assets/console-icons/shield-exclamation.svg) **Безопасность** откройте секцию ![image](../../_assets/console-icons/circles-4-square.svg) **Обзор**.
   1. Убедитесь, что дополнение Sourcecraft Security подключено. Если вместо результатов сканирований отображается предложение включить дополнение **Безопасность**, подключите его для выбранной организации.
 
@@ -59,7 +61,7 @@
 - Интерфейс Sourcecraft {#src}
 
   1. Откройте организацию, для которой вы подключили дополнение Sourcecraft Security.
-  1. Перейдите к списку репозиториев организации и дождитесь появления зеркалируемых репозиториев инстанса GitLab.
+  1. На панели слева выберите ![image](../../_assets/console-icons/archive.svg) **Репозитории** и дождитесь появления зеркалируемых репозиториев инстанса GitLab.
 
       Их имена формируются из пути исходного репозитория: например, `test-group/test-subgroup/example-repo` преобразуется в `test-group-test-subgroup-example-repo`. Подробнее о [преобразовании адресов](../concepts/sourcecraft-security.md#repository-paths).
 
@@ -99,8 +101,7 @@
 - Интерфейс Sourcecraft {#src}
 
   Чтобы открыть центр контроля уязвимостей [организации](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/#org):
-  1. Откройте [главную страницу](https://sourcecraft.dev) Sourcecraft.
-  1. Перейдите на вкладку ![image](../../_assets/console-icons/briefcase.svg) **Организации** и выберите организацию.
+  1. Откройте [дашборд Sourcecraft](https://sourcecraft.dev/me/dashboard). Чтобы сменить организацию, нажмите ![image](../../_assets/console-icons/chevron-down.svg) справа от ее названия вверху страницы и выберите нужную организацию.
   1. В разделе ![image](../../_assets/console-icons/shield-exclamation.svg) **Безопасность** перейдите в секцию ![image](../../_assets/console-icons/circles-4-square.svg) **Обзор**.
   
       На дашбордах **Предупреждения сканирования секретов**, **Зависимости** и **Предупреждения сканирования кода** представлена следующая статистика:
@@ -128,9 +129,10 @@
 - Интерфейс Sourcecraft {#src}
 
   Чтобы открыть центр контроля уязвимостей [репозитория](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/#repos):
-  1. Откройте [главную страницу](https://sourcecraft.dev) Sourcecraft.
-  1. На вкладке ![image](../../_assets/console-icons/house.svg) **Домой** перейдите в раздел ![image](../../_assets/console-icons/archive.svg) **Репозитории** и выберите репозиторий.
+  1. Откройте [дашборд Sourcecraft](https://sourcecraft.dev/me/dashboard). Чтобы сменить организацию, нажмите ![image](../../_assets/console-icons/chevron-down.svg) справа от ее названия вверху страницы и выберите нужную организацию.
+  1. На панели слева выберите ![image](../../_assets/console-icons/archive.svg) **Репозитории** и откройте нужный репозиторий.
   1. На странице репозитория в разделе ![image](../../_assets/console-icons/shield-exclamation.svg) **Безопасность** перейдите в секцию ![image](../../_assets/console-icons/circles-4-square.svg) **Обзор**.
+  1. Перейдите на вкладку ![image](../../_assets/console-icons/chart-column.svg) **Статистика**.
   
       На дашбордах **Оповещения сканирования секретов**, **Оповещения о зависимостях** и **Оповещения анализа кода** представлена следующая статистика:
       * **Статус проблем**;

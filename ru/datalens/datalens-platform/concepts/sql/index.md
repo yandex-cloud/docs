@@ -13,7 +13,7 @@ alternate:
 
 В Редакторе SQL доступен [Нейроаналитик](../../operations/sql/neuroanalyst.md), который помогает создавать и объяснять SQL-запросы.
 
-Выполненные запросы можно [просматривать в истории запросов](../../operations/sql/query-history.md).
+Выполненные запросы можно [просматривать в истории запросов](../../operations/sql/query-history.md), а также [сохранять](../../operations/sql/sql-queries.md) и использовать [параметризацию](../../operations/sql/parameterization.md).
 
 #### Полезные ссылки {#see-also}
 
@@ -21,3 +21,5 @@ alternate:
 * [Настройка подключения](../../operations/sql/connection-setting.md)
 * [Нейроаналитик для работы с SQL-запросами](../../operations/sql/neuroanalyst.md)
 * [История запросов](../../operations/sql/query-history.md)
+* [SQL-запросы](../../operations/sql/sql-queries.md)
+* [Параметризация запросов](../../operations/sql/parameterization.md)

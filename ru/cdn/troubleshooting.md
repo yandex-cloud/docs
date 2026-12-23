@@ -162,6 +162,8 @@ ERROR: operation (id=bcdb6qaiw8mb********) failed: rpc error: code = InvalidArgu
 * `invalid_syntax` (HTTP 400) — проверьте [формат пути URL](./operations/resources/optimize-images.md#transform) и кодирование параметров.
 * `invalid_signature` (HTTP 403) — убедитесь, что URL содержит `img_sig`. [Рассчитайте подпись](./operations/resources/optimize-images.md#sign-url) заново с действующим ключом CDN-ресурса.
 
+Если ошибки возникают при обработке нескольких изображений, [посмотрите статистику обработки](./operations/resources/get-stats.md#image-optimization). Сравните число ошибок с количеством запросов и временем обработки за тот же период.
+
 
 ## Как включить поддержку протокола WebSocket? {#websocket-support}
 

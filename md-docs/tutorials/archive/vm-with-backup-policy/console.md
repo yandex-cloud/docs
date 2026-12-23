@@ -68,10 +68,8 @@
   1. Активируйте сервис в каталоге по умолчанию:
   
      ```bash
-     yc backup provider activate --async
+     yc backup provider activate
      ```
-  
-     Где `--async` — отображение информации о прогрессе операции. Необязательный параметр.
   
   1. После выполнения команды появится предупреждение об активации `This command will activate backup provider for your folder. Do you confirm this action to be executed? [Yes/no][y/N]`. Подтвердите активацию — в терминале введите `yes` или `y`.
   
@@ -120,7 +118,7 @@
   1. Нажмите кнопку ![plus-sign](../../../_assets/console-icons/plus.svg) **Добавить роль** и выберите [роль](../../../backup/security/index.md#backup-user) `backup.user`.
   1. Нажмите кнопку **Создать**.
 
-- Yandex Cloud CLI {#cli}
+- CLI {#cli}
 
   Если у вас еще нет интерфейса командной строки Yandex Cloud (CLI), [установите и инициализируйте его](../../../cli/quickstart.md#install).
 
@@ -188,10 +186,10 @@
   1. [Перейдите](https://console.yandex.cloud/link/vpc) в сервис **Virtual Private Cloud**.
   1. На панели сверху нажмите кнопку **Создать сеть**.
   1. В поле **Имя** укажите `cloud-network`.
-  1. В поле **Дополнительно** выберите опцию **Создать подсети**.
+  1. Выберите опцию **Создать подсети**.
   1. Нажмите кнопку **Создать сеть**.
 
-- Yandex Cloud CLI {#cli}
+- CLI {#cli}
 
   1. Создайте облачную сеть с именем `cloud-network`:
 
@@ -228,7 +226,7 @@
       created_at: "2024-06-08T09:27:00Z"
       name: cloud-network-ru-central1-d
       network_id: enptrcle5q3d********
-      zone_id: ru-central1-d
+      zone_id: ******
       v4_cidr_blocks:
       - 10.1.0.0/16
       ```
@@ -244,7 +242,7 @@
 
 ## Создайте и настройте группу безопасности {#create-sg}
 
-Чтобы [агент Cloud Backup](../../../backup/concepts/agent.md) мог обмениваться данными с серверами [провайдера резервного копирования](../../../backup/concepts/index.md#providers), группа безопасности должна содержать правила, разрешающие сетевой доступ к IP-адресам ресурсов сервиса Cloud Backup.
+Чтобы [агент Cloud Backup](../../../backup/concepts/agent.md) мог обмениваться данными с серверами [провайдера резервного копирования](../../../backup/concepts/index.md#providers), группа безопасности должна содержать правила, разрешающие сетевой доступ к IP-адресам ресурсов сервиса Cloud Backup.
 
 Также в группу безопасности будет добавлено правило для доступа на ВМ по SSH.
 
@@ -261,7 +259,7 @@
   1. В блоке **Правила** перейдите на вкладку **Исходящий трафик** и нажмите **Добавить правило**.
   1. Последовательно добавьте следующие правила для исходящего трафика:
 
-      Диапазон портов | Протокол | Назначение | IPv4 CIDR
+      **Диапазон портов** | **Протокол** | **Назначение** | **IPv4 CIDR**
       --- | --- | --- | ---
       `80` | `TCP` | `Диапазон адресов` | `213.180.193.0/24`
       `80` | `TCP` | `Диапазон адресов` | `213.180.204.0/24`
@@ -282,13 +280,13 @@
 
   1. Нажмите **Создать**.
 
-- Yandex Cloud CLI {#cli}
+- CLI {#cli}
 
   Выполните следующую команду:
 
   ```bash
   yc vpc security-group create backup-sg \
-    --network-name network-1 \
+    --network-name cloud-network \
     --rule "direction=egress,port=80,protocol=tcp,v4-cidrs=[213.180.193.0/24]" \
     --rule "direction=egress,port=80,protocol=tcp,v4-cidrs=[213.180.204.0/24]" \
     --rule "direction=egress,port=443,protocol=tcp,v4-cidrs=[84.47.172.0/24]" \
@@ -308,7 +306,7 @@
   id: enp0v73fe8fs********
   folder_id: b1g86q4m5vej********
   created_at: "2024-07-22T20:17:43Z"
-  name: backup-sgg
+  name: backup-sg
   network_id: enp3srbi9u49********
   status: ACTIVE
   rules:
@@ -379,7 +377,7 @@
 
 - CLI {#cli}
 
-  1. Опишите конфигурацию создаваемой политики резервного копирования в файле `backup-policy-scheme.json`.
+  1. Опишите конфигурацию создаваемой политики резервного копирования в файле `backup-policy-scheme.json`:
 
       ```json
       {
@@ -440,7 +438,7 @@
             "count": "30"
           },
           "scheme": "ALWAYS_INCREMENTAL",
-          "weeklyBackupDay": "MONDAY"
+          "weeklyBackupDay": "FRIDAY"
         },
         "cbt": "ENABLE_AND_USE",
         "fastBackupEnabled": true,
@@ -507,7 +505,7 @@
             type: MINUTES
             count: "30"
           scheme: ALWAYS_INCREMENTAL
-          weekly_backup_day: MONDAY
+          weekly_backup_day: FRIDAY
         cbt: ENABLE_AND_USE
         fast_backup_enabled: true
         quiesce_snapshotting_enabled: true
@@ -556,7 +554,7 @@
             * `Загрузить из файла` — загрузите открытую часть SSH-ключа. Пару SSH-ключей необходимо создать самостоятельно.
             * `Сгенерировать ключ` — автоматическое создание пары SSH-ключей.
             
-              При добавлении сгенерированного SSH-ключа будет создан и загружен архив с парой ключей. В ОС на базе Linux или macOS распакуйте архив в папку `/home/<имя_пользователя>/.ssh`. В ОС Windows распакуйте архив в папку `C:\Users\<имя_пользователя>/.ssh`. Дополнительно вводить открытый ключ в консоли управления не требуется.
+              При добавлении сгенерированного SSH-ключа будет создан и загружен архив с парой ключей. В ОС на базе Linux или macOS распакуйте архив в папку `/home/<имя_пользователя>/.ssh`. В ОС Windows распакуйте архив в папку `C:\Users\<имя_пользователя>\.ssh`. Дополнительно вводить открытый ключ в консоли управления не требуется.
         
         1. Нажмите кнопку **Добавить**.
         
@@ -566,7 +564,7 @@
   1. Разверните блок **Дополнительно** и в поле **Сервисный аккаунт** выберите сервисный аккаунт `backup-sa`.
   1. Нажмите кнопку **Создать ВМ**.
 
-- Yandex Cloud CLI {#cli}
+- CLI {#cli}
 
   {% note info %}
   
@@ -582,9 +580,6 @@
 
       ```yaml
       #cloud-config
-      datasource:
-        Ec2:
-        strict_id: false
       ssh_pwauth: no
       users:
       - name: vm-user
@@ -639,14 +634,14 @@
   {
     "folderId": "<идентификатор_каталога>",
     "name": "backup-instance",
-    "zoneId": "ru-central1-d",
+    "zoneId": "<зона_доступности>",
     "platformId": "standard-v3",
     "resourcesSpec": {
       "memory": "2147483648",
       "cores": "2"
     },
     "metadata": {
-      "user-data": "#cloud-config\ndatasource:\nEc2:\n  strict_id: false\nssh_pwauth: no\nusers:\n- name: vm-user\n  shell: /bin/bash\n  sudo: ALL=(ALL) NOPASSWD:ALL\n  ssh_authorized_keys:\n  - <публичный_SSH-ключ>\npackages:\n  - curl\n  - perl\n  - jq\nruncmd:\n  - curl https://storage.yandexcloud.net/backup-distributions/agent_installer.sh | sudo bash",
+      "user-data": "#cloud-config\nssh_pwauth: no\nusers:\n- name: vm-user\n  shell: /bin/bash\n  sudo: ALL=(ALL) NOPASSWD:ALL\n  ssh_authorized_keys:\n  - <публичный_SSH-ключ>\npackages:\n  - curl\n  - perl\n  - jq\nruncmd:\n  - curl https://storage.yandexcloud.net/backup-distributions/agent_installer.sh | sudo bash",
       "cloudbackup": "{\"initialPolicies\": [\"<идентификатор_политики>\"]}"
     },
     "bootDiskSpec": {

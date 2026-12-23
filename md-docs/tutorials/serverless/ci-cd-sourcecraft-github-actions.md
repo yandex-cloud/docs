@@ -163,8 +163,8 @@
 - Интерфейс Sourcecraft {#src}
 
   1. Откройте [главную страницу сервиса](https://sourcecraft.dev).
-  1. На панели слева нажмите ![image](../../_assets/console-icons/plus.svg) **Создать репозиторий**.
-  1. В открывшемся окне выберите **Пустой репозиторий**.
+  1. Вверху левой панели нажмите ![image](../../_assets/console-icons/plus.svg) **Создать** ![image](../../_assets/console-icons/chevron-right.svg) и выберите ![image](../../_assets/console-icons/archive.svg) **Репозиторий**.
+  1. Перейдите на вкладку ![image](../../_assets/console-icons/archive.svg) **Пустой репозиторий**.
   1. В блоке **Сведения о новом репозитории**:
       * В поле **Владелец** выберите [организацию](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/#org), в которой вы создали сервисный аккаунт в Yandex Cloud.
       * В поле **Название** укажите название репозитория. 
@@ -199,9 +199,10 @@
 - Интерфейс Sourcecraft {#src}
 
   1. Откройте [главную страницу](https://sourcecraft.dev) Sourcecraft.
-  1. Перейдите на вкладку ![image](../../_assets/console-icons/briefcase.svg) **Организации**.
+  1. Внизу левой панели нажмите **Учётная запись** ![image](../../_assets/console-icons/chevron-right.svg). Если меню свернуто, нажмите на свой аватар.
+  1. Выберите ![image](../../_assets/console-icons/briefcase.svg) **Организации**.
   1. Выберите организацию, в которой вы создали сервисный аккаунт в Yandex Cloud.
-  1. На странице организации в разделе ![image](../../_assets/console-icons/gear.svg) **Настройки** перейдите в секцию ![image](../../_assets/console-icons/cloud-nut-hex.svg) **Сервисные подключения**.
+  1. На странице организации в разделе ![image](../../_assets/console-icons/sliders.svg) **Настройки организации** перейдите в секцию ![image](../../_assets/console-icons/cloud-nut-hex.svg) **Сервисные подключения**.
   1. Нажмите **Новое сервисное подключение**.
   1. В блоке **Базовая информация** укажите имя сервисного подключения `default-service-connection`.
   1. В блоке **Область применения** выберите созданный ранее репозиторий.
@@ -238,8 +239,8 @@
 
 - Интерфейс Sourcecraft {#src}
 
-  1. Откройте [главную страницу](https://sourcecraft.dev) Sourcecraft.
-  1. На вкладке ![image](../../_assets/console-icons/house.svg) **Домой** в секции ![image](../../_assets/console-icons/layout-tabs.svg) **Ваша мастерская** перейдите в раздел ![image](../../_assets/console-icons/archive.svg) **Репозитории**.
+  1. Откройте [дашборд Sourcecraft](https://sourcecraft.dev/me/dashboard). Чтобы сменить организацию, нажмите ![image](../../_assets/console-icons/chevron-down.svg) справа от ее названия вверху страницы и выберите нужную организацию.
+  1. На панели слева выберите ![image](../../_assets/console-icons/archive.svg) **Репозитории**.
   1. Выберите созданный ранее репозиторий.
   1. Выберите файл `.sourcecraft/ci.yaml`.
   1. В правом верхнем углу нажмите ![image](../../_assets/console-icons/pencil.svg) **Редактировать**.
@@ -267,10 +268,10 @@
 
 - Интерфейс Sourcecraft {#src}
 
-  1. Откройте [главную страницу](https://sourcecraft.dev) Sourcecraft.
-  1. На вкладке ![image](../../_assets/console-icons/house.svg) **Домой** в секции ![image](../../_assets/console-icons/layout-tabs.svg) **Ваша мастерская** перейдите в раздел ![image](../../_assets/console-icons/archive.svg) **Репозитории**.
+  1. Откройте [дашборд Sourcecraft](https://sourcecraft.dev/me/dashboard). Чтобы сменить организацию, нажмите ![image](../../_assets/console-icons/chevron-down.svg) справа от ее названия вверху страницы и выберите нужную организацию.
+  1. На панели слева выберите ![image](../../_assets/console-icons/archive.svg) **Репозитории**.
   1. Выберите созданный ранее репозиторий.
-  1. На странице репозитория в разделе ![image](../../_assets/console-icons/code.svg) **Код** перейдите в секцию ![image](../../_assets/console-icons/arrows-3-rotate-right.svg) **CI/CD**.
+  1. На странице репозитория в разделе ![image](../../_assets/console-icons/terminal-line.svg) **Автоматизации** выберите ![image](../../_assets/console-icons/arrows-3-rotate-right.svg) **CI/CD**.
   1. В списке запусков автоматизаций вы увидите новый запуск. Дождитесь, когда статус изменится на ![image](../../_assets/console-icons/circle-check.svg) **Успех**.
 
 {% endlist %}

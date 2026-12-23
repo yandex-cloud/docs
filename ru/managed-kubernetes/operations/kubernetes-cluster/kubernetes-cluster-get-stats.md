@@ -35,7 +35,8 @@ alternate:
 - Консоль управления {#console}
 
   1. В [консоли управления]({{ link-console-main }}) перейдите на страницу кластера {{ managed-k8s-name }}.
-  1. Перейдите на вкладку **{{ ui-key.yacloud.common.overview }}**, затем **{{ ui-key.yacloud.k8s.cluster.overview.label_master-title }}**.
+  1. Перейдите на вкладку **{{ ui-key.yacloud.k8s.cluster.switch_cluster-overview }}**.
+  1. Выберите раздел ![chart-line](../../../_assets/console-icons/chart-line.svg) **{{ ui-key.yacloud.common.monitoring }}**.
 
       Откроются виджеты с метриками мастера {{ managed-k8s-name }}. Метрики перечислены в [справочнике](../../metrics.md#managed-kubernetes-master-metrics).
 
@@ -52,8 +53,9 @@ alternate:
 - Консоль управления {#console}
 
   1. В [консоли управления]({{ link-console-main }}) перейдите на страницу кластера {{ managed-k8s-name }}.
-  1. Перейдите на вкладку **{{ ui-key.yacloud.k8s.cluster.switch_nodes-manager }}**, затем **{{ ui-key.yacloud.k8s.nodes.label_nodes }}**.
-  1. Выберите узел, по которому вы хотите посмотреть статистику, и перейдите на вкладку **{{ ui-key.yacloud.k8s.node.overview.label_monitoring }}**.
+  1. На вкладке **{{ ui-key.yacloud.k8s.cluster.switch_k8s-resources }}** выберите раздел ![graph-node](../../../_assets/console-icons/graph-node.svg) **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_nodes }}**.
+  1. Выберите узел, по которому вы хотите посмотреть статистику.
+  1. Перейдите на вкладку **{{ ui-key.yacloud.k8s.node.overview.label_monitoring }}**.
 
       Откроются виджеты с метриками узла {{ managed-k8s-name }}. Метрики перечислены в [справочнике](../../metrics.md#managed-kubernetes-node-metrics).
 
@@ -72,8 +74,9 @@ alternate:
 - Консоль управления {#console}
 
   1. В [консоли управления]({{ link-console-main }}) перейдите на страницу кластера {{ managed-k8s-name }}.
-  1. Перейдите на вкладку **{{ ui-key.yacloud.k8s.cluster.switch_workloads }}**.
-  1. В списке подов выберите под, для которого хотите посмотреть статистику, и перейдите на вкладку **{{ ui-key.yacloud.k8s.workloads.label_tab-monitoring }}**.
+  1. На вкладке **{{ ui-key.yacloud.k8s.cluster.switch_k8s-resources }}** выберите раздел ![worker](../../../_assets/console-icons/person-worker.svg) **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_workloads }}** → ![cube](../../../_assets/console-icons/cube.svg) **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_pods }}**.
+  1. В списке подов выберите под, для которого хотите посмотреть статистику.
+  1. Перейдите на вкладку **{{ ui-key.yacloud.k8s.workloads.label_tab-monitoring }}**.
 
      Откроются виджеты с метриками пода {{ managed-k8s-name }}. Метрики перечислены в [справочнике](../../metrics.md#managed-kubernetes-pod-metrics).
 

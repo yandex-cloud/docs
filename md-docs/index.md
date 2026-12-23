@@ -82,8 +82,6 @@
 
  - [Key Management Service](kms/index.md)
 
- - [Load Testing](load-testing/sunset.md)
-
  - [Lockbox](lockbox/index.md)
 
  - [Managed Service for Apache Airflow™](managed-airflow/index.md)

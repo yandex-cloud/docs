@@ -354,8 +354,9 @@
       1. В [консоли управления]({{ link-console-main }}) выберите каталог с вашим кластером {{ managed-k8s-name }}.
       1. [Перейдите]({{ link-console-main }}/link/managed-kubernetes) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-kubernetes }}**.
       1. Выберите кластер {{ managed-k8s-name }}.
-      1. Перейдите на вкладку **{{ ui-key.yacloud.k8s.cluster.switch_workloads }}**, затем **{{ ui-key.yacloud.k8s.workloads.label_pods }}**.
-      1. Выберите под и перейдите на вкладку **{{ ui-key.yacloud.k8s.workloads.label_tab-yaml }}**.
+      1. На вкладке **{{ ui-key.yacloud.k8s.cluster.switch_k8s-resources }}** выберите раздел ![person-worker](../../_assets/console-icons/person-worker.svg) **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_workloads }}** → ![cube](../../_assets/console-icons/cube.svg) **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_pods }}**.
+      1. Выберите под.
+      1. На панели над вкладками выберите **{{ ui-key.yacloud.k8s.workloads.label_tab-yaml }}**.
       1. Проверьте, содержит ли манифест пода указанные параметры и {{ k8s }}-метки в них:
 
          * Параметры:
@@ -600,7 +601,7 @@
           1. В [консоли управления]({{ link-console-main }}) выберите каталог с вашим кластером {{ managed-k8s-name }}.
           1. [Перейдите]({{ link-console-main }}/link/managed-kubernetes) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-kubernetes }}**.
           1. Выберите кластер {{ managed-k8s-name }}.
-          1. Перейдите на вкладку **{{ ui-key.yacloud.k8s.cluster.switch_storage }}**, затем **{{ ui-key.yacloud.k8s.storage.label_pv }}**.
+          1. На вкладке **{{ ui-key.yacloud.k8s.cluster.switch_k8s-resources }}** выберите раздел ![db](../../_assets/console-icons/database.svg) **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_storage }}** → ![tray](../../_assets/console-icons/tray.svg) **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_pv }}**.
           1. Найдите объект `new-pv-test-<номер>`.
 
               У найденного объекта посмотрите значение поля **{{ ui-key.yacloud.k8s.pv.overview.label_zone }}**. В нем должна отображаться зона доступности. Прочерк означает, что нет привязки к зоне доступности.

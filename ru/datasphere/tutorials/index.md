@@ -37,9 +37,4 @@ alternate:
 
 * [{#T}](data-from-metrica-yc-visualization.md)
 * [{#T}](data-from-appmetrica-yc-visualization.md)
-* [{#T}](yq.md)
-* [{#T}](yq-storage.md)
-* [{#T}](yq-clickhouse.md)
-* [{#T}](yq-postgre.md)
-* [{#T}](yq-federative-queries.md)
 * [{#T}](spark-and-datasphere.md)

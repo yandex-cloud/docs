@@ -13,6 +13,7 @@ alternate:
 Приложение [{{ GLA }}](/marketplace/products/yc/gitlab-agent) используется для подключения [кластера {{ managed-k8s-name }}](../../concepts/index.md#kubernetes-cluster) к {{ GL }}. Вы можете развернуть приложение как в [инстансе](../../../managed-gitlab/concepts/index.md#instance) [{{ mgl-full-name }}](../../../managed-gitlab/), так и в standalone-инстансе {{ GL }}.
 
 {{ GL }} Agent позволяет:
+
 * Работать с кластерами {{ managed-k8s-name }}, находящимися за NAT.
 * Получать доступ к API кластера {{ managed-k8s-name }} в реальном времени.
 * Получать информацию о событиях в кластере {{ managed-k8s-name }}.
@@ -38,10 +39,13 @@ alternate:
 
     1. [Создайте инстанс {{ mgl-name }}](../../../managed-gitlab/operations/instance/instance-create.md) или standalone-инстанс.
     1. Создайте файл конфигурации агента в репозитории:
+       
        1. Откройте ваш [инстанс {{ GL }}](../../../managed-gitlab/concepts/index.md#instance) и перейдите в ваш проект.
        1. В ветке `main` создайте новый каталог `.gitlab/agents/<имя_агента_{{ GL }}>`.
        1. В каталоге `<имя_агента_{{ GL }}>` создайте пустой файл `config.yaml`.
+    
     1. Зарегистрируйте агента в {{ GL }} и получите токен доступа:
+       
        1. Откройте ваш инстанс {{ GL }} и перейдите в ваш проект.
        1. На панели слева выберите пункт **Operate** и в выпадающем меню выберите пункт **{{ k8s }} clusters**.
        1. Нажмите кнопку **Connect a cluster** и выберите имя агента `<имя_агента_{{ GL }}>`.
@@ -59,13 +63,15 @@ alternate:
 1. В [консоли управления]({{ link-console-main }}) выберите каталог.
 1. [Перейдите]({{ link-console-main }}/link/managed-kubernetes) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-kubernetes }}**.
 1. Выберите [кластер {{ managed-k8s-name }}](../../concepts/index.md#kubernetes-cluster).
-1. Нажмите на вкладку **{{ ui-key.yacloud.shared.layout.PageTabs.button_other_hnYwF }}** ![chevron-down](../../../_assets/console-icons/chevron-down.svg) и выберите **{{ ui-key.yacloud.k8s.cluster.switch_marketplace }}**.
+1. Перейдите на вкладку **{{ ui-key.yacloud.k8s.cluster.switch_marketplace }}**.
 1. В разделе **{{ ui-key.yacloud.marketplace-v2.label_available-products }}** выберите [{{ GLA }}](/marketplace/products/yc/gitlab-agent) и нажмите кнопку **{{ ui-key.yacloud.marketplace-v2.button_k8s-product-use }}**.
 1. Задайте настройки приложения:
+   
    * **Пространство имен** — создайте новое [пространство имен](../../concepts/index.md#namespace) (например, `gitlab-agent-space`). Если вы оставите пространство имен по умолчанию, {{ GL }} Agent может работать некорректно.
    * **Название приложения** — укажите название приложения, например `gitlab-agent`.
    * **Имя домена {{ GL }}** — укажите имя вашего домена {{ GL }}, например `gitlab-test.gitlab.yandexcloud.net`.
    * **Токен доступа агента** — скопируйте в это поле токен доступа {{ GL }}, [полученный ранее](#before-you-begin).
+
 1. Нажмите кнопку **{{ ui-key.yacloud.k8s.cluster.marketplace.button_install }}**.
 1. Дождитесь, пока статус приложения изменится на `Deployed`.
 1. Откройте ваш инстанс {{ GL }} и перейдите на страницу **Infrastructure → {{ k8s }} clusters**. Убедитесь, что агент перешел в состояние `Connected`.

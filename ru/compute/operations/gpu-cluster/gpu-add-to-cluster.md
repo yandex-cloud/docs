@@ -32,6 +32,7 @@ alternate:
   1. В [консоли управления]({{ link-console-main }}) выберите [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder), в котором вы хотите создать ВМ.
   1. [Перейдите]({{ link-console-main }}/link/compute) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_compute }}**.
   1. На панели слева выберите ![image](../../../_assets/console-icons/server.svg) **{{ ui-key.yacloud.compute.instances_jsoza }}** и нажмите кнопку **{{ ui-key.yacloud.compute.instances.button_create }}**.
+  1. В блоке **{{ ui-key.yacloud.compute.instances.create.section_base }}** задайте имя ВМ.
   1. В блоке **{{ ui-key.yacloud.compute.instances.create.section_image }}** выберите [образ с предустановленными драйверами NVIDIA](../../concepts/gpus.md#os).
   1. В поле **{{ ui-key.yacloud.compute.instances.create.field_zone }}** выберите [зону доступности](../../../overview/concepts/geo-scope.md), в которой находится кластер GPU.
   1. В блоке **{{ ui-key.yacloud.compute.instances.create.section_platform }}** перейдите на вкладку **{{ ui-key.yacloud.component.compute.resources.label_tab-custom }}** и укажите:
@@ -39,7 +40,7 @@ alternate:
       * **{{ ui-key.yacloud.component.compute.resources.field_platform }}** — одну из [платформ](../../concepts/vm-platforms.md#gpu-platforms): `{{ a100-epyc }}`, `GPU PLATFORM V4` или `Gen2`.
       * **{{ ui-key.yacloud.component.compute.resources.field_gpus }}** — `8`.
       * **{{ ui-key.yacloud.component.compute.resources.field_gpu-cluster }}** — ранее [созданный](gpu-cluster-create.md) кластер GPU.
-  1. В блоке **{{ ui-key.yacloud.compute.instances.create.section_base }}** задайте имя ВМ.
+  
   1. Нажмите кнопку **{{ ui-key.yacloud.compute.instances.create.button_create }}**.
 
 - CLI {#cli}

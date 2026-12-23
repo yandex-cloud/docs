@@ -153,6 +153,15 @@ alternate:
 * [{#T}](./authenticator-usage-policies/activate-deactivate.md)
 * [{#T}](./authenticator-usage-policies/delete-policy.md)
 
+### Управление беспарольным входом {#manage-passwordless}
+
+* [{#T}](./sign-in-policies/create.md)
+* [{#T}](./sign-in-policies/add-users.md)
+* [{#T}](./sign-in-policies/excluded-audience.md)
+* [{#T}](./sign-in-policies/update.md)
+* [{#T}](./sign-in-policies/activate-deactivate.md)
+* [{#T}](./sign-in-policies/delete.md)
+
 ### Работа с {{ oslogin }} {#os-login}
 
 * [{#T}](./os-login-access.md)

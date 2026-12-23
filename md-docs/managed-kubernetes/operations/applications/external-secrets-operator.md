@@ -16,8 +16,10 @@ External Secrets Operator с поддержкой Yandex Lockbox позволя�
 
 1. [Создайте сервисный аккаунт](../../../iam/operations/sa/create.md), необходимый для работы External Secrets Operator.
 1. Назначьте [сервисному аккаунту](../../../iam/concepts/users/service-accounts.md) необходимую [роль](../../../lockbox/security/index.md#service-roles):
+   
    * [Для ранее созданного секрета](../../../lockbox/operations/secret-access.md).
    * [Для всех секретов](../../../iam/operations/sa/assign-role-for-sa.md) [каталога](../../../resource-manager/concepts/resources-hierarchy.md#folder) или [облака](../../../resource-manager/concepts/resources-hierarchy.md#cloud).
+
 1. Создайте для сервисного аккаунта [авторизованный ключ](../../../iam/concepts/authorization/key.md) и сохраните его в файл `sa-key.json`:
 
    ```bash
@@ -39,12 +41,14 @@ External Secrets Operator с поддержкой Yandex Lockbox позволя�
 1. В [консоли управления](https://console.yandex.cloud) выберите каталог.
 1. [Перейдите](https://console.yandex.cloud/link/managed-kubernetes) в сервис **Managed Service for&nbsp;Kubernetes**.
 1. Выберите [кластер Managed Service for Kubernetes](../../concepts/index.md#kubernetes-cluster).
-1. Нажмите на вкладку **Другое** ![chevron-down](../../../_assets/console-icons/chevron-down.svg) и выберите **Marketplace**.
+1. Перейдите на вкладку **Marketplace**.
 1. В разделе **Доступные для установки приложения** выберите [External Secrets Operator с поддержкой Yandex Lockbox](https://yandex.cloud/ru/marketplace/products/yc/external-secrets) и нажмите кнопку **Перейти к установке**.
 1. Задайте настройки приложения:
+   
    * **Пространство имен** — создайте новое [пространство имен](../../concepts/index.md#namespace) (например, `external-secrets-operator-space`). Если вы оставите пространство имен по умолчанию, External Secrets Operator может работать некорректно.
    * **Название приложения** — укажите название приложения.
    * **Ключ сервисной учетной записи** — вставьте содержимое файла `sa-key.json`.
+
 1. Нажмите кнопку **Установить**.
 1. Дождитесь перехода приложения в статус `Deployed`.
 

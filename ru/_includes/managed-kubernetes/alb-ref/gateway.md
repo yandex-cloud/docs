@@ -14,8 +14,6 @@
 
 ## Gateway {#gateway}
 
-{% include [monium-logs-kz-note](../../application-load-balancer/monium-logs-kz-note.md) %}
-
 ```yaml
 apiVersion: gateway.networking.k8s.io/v1
 kind: Gateway

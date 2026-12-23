@@ -60,8 +60,10 @@ Gwin — инструмент для управления балансировщ
 
       1. [Настройте](../../../managed-kubernetes/operations/kubernetes-cluster/kubernetes-cluster-wlif-integration.md) поддержку федерации сервисных аккаунтов в кластере и группе узлов.
       1. [Создайте](../../../iam/operations/wlif/setup-wlif.md#create-wlif) федерацию сервисных аккаунтов:
+          
           * В качестве **{{ ui-key.yacloud.iam.federations.field_issuer }}** и **{{ ui-key.yacloud.iam.federations.field_audiences }}** используйте значение **{{ ui-key.yacloud.k8s.IAMService.ClusterIAMSection.iam-issuer_iKJcv }}**, полученное при настройке кластера.
           * В качестве **{{ ui-key.yacloud.iam.federations.field_jwks }}** используйте значение **{{ ui-key.yacloud.k8s.IAMService.ClusterIAMSection.iam-jwks-uri_x2AJJ }}**, полученное при настройке кластера.
+      
       1. [Привяжите](../../../iam/operations/wlif/setup-wlif.md#create-federated-credential) сервисный аккаунт {{ iam-short-name }} к федерации.
 
           В качестве идентификатора внешнего субъекта используйте следующее значение:
@@ -71,6 +73,7 @@ Gwin — инструмент для управления балансировщ
           ```
 
           Где:
+          
           * `<пространство_имен>` — пространство имен кластера, в которое вы хотите установить Gwin.
           * `<имя_сервисного_аккаунта_{{ k8s }}>` — имя сервисного аккаунта {{ k8s }} для Gwin. По умолчанию — `gwin`.
 
@@ -101,15 +104,19 @@ Gwin — инструмент для управления балансировщ
 1. В [консоли управления]({{ link-console-main }}) выберите каталог.
 1. [Перейдите]({{ link-console-main }}/link/managed-kubernetes) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-kubernetes }}**.
 1. Выберите [кластер {{ managed-k8s-name }}](../../../managed-kubernetes/concepts/index.md#kubernetes-cluster).
-1. Нажмите на вкладку **{{ ui-key.yacloud.shared.layout.PageTabs.button_other_hnYwF }}** ![chevron-down](../../../_assets/console-icons/chevron-down.svg) и выберите **{{ ui-key.yacloud.k8s.cluster.switch_marketplace }}**.
+1. Перейдите на вкладку **{{ ui-key.yacloud.k8s.cluster.switch_marketplace }}**.
 1. В разделе **{{ ui-key.yacloud.marketplace-v2.label_available-products }}** выберите [Gwin](/marketplace/products/yc/gwin) и нажмите кнопку **{{ ui-key.yacloud.marketplace-v2.button_k8s-product-use }}**.
 1. Задайте настройки приложения:
+    
     * **Пространство имен** — создайте новое [пространство имен](../../../managed-kubernetes/concepts/index.md#namespace) (например, `gwin-space`). Если вы оставите пространство имен по умолчанию, Gwin может работать некорректно.
     * **Название приложения** — укажите название приложения.
     * **Идентификатор каталога** — укажите [идентификатор каталога](../../../resource-manager/concepts/resources-hierarchy.md#folder), в котором будет работать Gwin.
+
 1. В зависимости от того, какой способ аутентификации вы выбрали, укажите один из параметров:
+    
     * **Ключ сервисного аккаунта** — скопируйте содержимое файла `sa-key.json`.
     * **Сервисный аккаунт, привязанный к WLIF** — выберите сервисный аккаунт {{ iam-short-name }}, настроенный ранее.
+
 1. Нажмите кнопку **{{ ui-key.yacloud.k8s.cluster.marketplace.button_install }}**.
 1. Дождитесь перехода приложения в статус `Deployed`.
 

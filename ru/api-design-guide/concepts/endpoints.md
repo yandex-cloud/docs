@@ -235,10 +235,6 @@ curl https://{{ api-host }}/endpoints
    "address": "load-balancer.{{ api-host }}:443"
   },
   {
-   "id": "loadtesting",
-   "address": "loadtesting.{{ api-host }}:443"
-  },
-  {
    "id": "locator",
    "address": "locator.{{ api-host }}:443"
   },

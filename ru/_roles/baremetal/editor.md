@@ -20,4 +20,4 @@
 * просматривать информацию об [облаке](../../resource-manager/concepts/resources-hierarchy.md#cloud);
 * просматривать информацию о [каталоге](../../resource-manager/concepts/resources-hierarchy.md#folder).
 
-Включает разрешения, предоставляемые ролями `baremetal.operator` и `backup.user`.
+Включает разрешения, предоставляемые ролями `baremetal.operator`, `baremetal.user` и `backup.user`.

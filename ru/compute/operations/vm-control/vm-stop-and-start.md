@@ -25,10 +25,10 @@ alternate:
 
   1. В [консоли управления]({{ link-console-main }}) выберите каталог, которому принадлежит ВМ.
   1. [Перейдите]({{ link-console-main }}/link/compute) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_compute }}**.
-  1. Чтобы остановить одну ВМ, выберите ВМ → нажмите значок ![image](../../../_assets/console-icons/ellipsis.svg) → **{{ ui-key.yacloud.common.stop }}**.
+  1. Чтобы остановить одну ВМ, в строке с нужной ВМ нажмите значок ![image](../../../_assets/console-icons/ellipsis.svg) → ![stop](../../../_assets/console-icons/square.svg) **{{ ui-key.yacloud.common.stop }}**.
   1. В открывшемся окне нажмите кнопку **{{ ui-key.yacloud.compute.instances.popup-confirm_button_stop }}**.
 
-  Чтобы выполнить это действие с несколькими виртуальными машинами, выделите нужные ВМ в списке → нажмите кнопку **{{ ui-key.yacloud.compute.instances.button_gr-action-stop }}** в нижней части экрана → в открывшемся окне нажмите кнопку **{{ ui-key.yacloud.compute.instances.popup-confirm_button_gr-stop }}**.
+  Чтобы выполнить это действие с несколькими виртуальными машинами, выделите нужные ВМ в списке → нажмите кнопку ![stop](../../../_assets/console-icons/square.svg) **{{ ui-key.yacloud.compute.instances.button_gr-action-stop }}** в нижней части экрана → в открывшемся окне нажмите кнопку **{{ ui-key.yacloud.compute.instances.popup-confirm_button_gr-stop }}**.
 
 - CLI {#cli}
 
@@ -73,10 +73,10 @@ alternate:
 
   1. В [консоли управления]({{ link-console-main }}) выберите каталог, которому принадлежит ВМ.
   1. [Перейдите]({{ link-console-main }}/link/compute) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_compute }}**.
-  1. Чтобы запустить одну ВМ, выберите ВМ → нажмите значок ![image](../../../_assets/console-icons/ellipsis.svg) → **{{ ui-key.yacloud.common.start }}**.
+  1. Чтобы запустить одну ВМ, в строке с нужной ВМ нажмите значок ![image](../../../_assets/console-icons/ellipsis.svg) → ![image](../../../_assets/console-icons/play.svg) **{{ ui-key.yacloud.common.start }}**.
   1. В открывшемся окне нажмите кнопку **{{ ui-key.yacloud.compute.instances.popup-confirm_button_start }}**.
 
-  Чтобы выполнить это действие с несколькими виртуальными машинами, выделите нужные ВМ в списке → нажмите кнопку **{{ ui-key.yacloud.common.start }}** в нижней части экрана → в открывшемся окне нажмите кнопку **{{ ui-key.yacloud.compute.instances.popup-confirm_button_start }}**.
+  Чтобы выполнить это действие с несколькими виртуальными машинами, выделите нужные ВМ в списке → нажмите кнопку ![image](../../../_assets/console-icons/play.svg) **{{ ui-key.yacloud.common.start }}** в нижней части экрана → в открывшемся окне нажмите кнопку **{{ ui-key.yacloud.compute.instances.popup-confirm_button_start }}**.
 
 - CLI {#cli}
 
@@ -119,10 +119,10 @@ alternate:
 
   1. В [консоли управления]({{ link-console-main }}) выберите каталог, которому принадлежит ВМ.
   1. [Перейдите]({{ link-console-main }}/link/compute) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_compute }}**.
-  1. Чтобы перезапустить одну ВМ, выберите ВМ → нажмите значок ![image](../../../_assets/console-icons/ellipsis.svg) → **{{ ui-key.yacloud.compute.instances.button_action-restart }}**.
+  1. Чтобы перезапустить одну ВМ, в строке с нужной ВМ нажмите значок ![image](../../../_assets/console-icons/ellipsis.svg) → ![image](../../../_assets/console-icons/arrow-rotate-right.svg) **{{ ui-key.yacloud.compute.instances.button_action-restart }}**.
   1. В открывшемся окне нажмите кнопку **{{ ui-key.yacloud.compute.instances.popup-confirm_button_restart }}**.
 
-  Чтобы выполнить это действие с несколькими виртуальными машинами, выделите нужные ВМ в списке → нажмите кнопку **{{ ui-key.yacloud.compute.instances.button_action-restart }}** в нижней части экрана → в открывшемся окне нажмите кнопку **{{ ui-key.yacloud.compute.instances.popup-confirm_button_restart }}**.
+  Чтобы выполнить это действие с несколькими виртуальными машинами, выделите нужные ВМ в списке → нажмите кнопку ![image](../../../_assets/console-icons/arrow-rotate-right.svg) **{{ ui-key.yacloud.compute.instances.button_action-restart }}** в нижней части экрана → в открывшемся окне нажмите кнопку **{{ ui-key.yacloud.compute.instances.popup-confirm_button_restart }}**.
 
 - CLI {#cli}
 

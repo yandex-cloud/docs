@@ -22,7 +22,7 @@ alternate:
   1. На панели слева выберите ![image](../../../_assets/console-icons/hard-drive.svg) **{{ ui-key.yacloud.compute.storage_uisyT }}** и перейдите на вкладку **{{ ui-key.yacloud.compute.file-storages_pNPw1 }}**.
   1. Выберите файловое хранилище из списка.
   1. Перейдите на вкладку **{{ ui-key.yacloud.common.resource-acl.label_access-bindings }}**.
-  1. Нажмите кнопку **{{ ui-key.yacloud_components.acl.action.assign-roles }}**.
+  1. Нажмите кнопку **{{ ui-key.yacloud.shared.iam.action_assign-roles_8vkmR }}**.
   1. В открывшемся окне выберите группу, пользователя или сервисный аккаунт, которым нужно предоставить доступ к файловому хранилищу.
   1. Нажмите кнопку ![image](../../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud_components.acl.button.add-role }}** и выберите необходимые [роли](../../security/index.md#roles-list).
   1. Нажмите кнопку **{{ ui-key.yacloud.common.save }}**.
@@ -133,7 +133,7 @@ alternate:
   1. На панели слева выберите ![image](../../../_assets/console-icons/hard-drive.svg) **{{ ui-key.yacloud.compute.storage_uisyT }}** и перейдите на вкладку **{{ ui-key.yacloud.compute.file-storages_pNPw1 }}**.
   1. Выберите файловое хранилище из списка.
   1. Перейдите на вкладку **{{ ui-key.yacloud.common.resource-acl.label_access-bindings }}**.
-  1. Нажмите кнопку **{{ ui-key.yacloud_components.acl.action.assign-roles }}**.
+  1. Нажмите кнопку **{{ ui-key.yacloud.shared.iam.action_assign-roles_8vkmR }}**.
   1. В открывшемся окне выберите группу, пользователя или сервисный аккаунт, которым нужно предоставить доступ к файловому хранилищу.
   1. Нажмите кнопку ![image](../../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud_components.acl.button.add-role }}** и выберите необходимые [роли](../../security/index.md#roles-list).
   1. Добавьте еще роль через кнопку **{{ ui-key.yacloud_components.acl.button.add-role }}**.
@@ -260,7 +260,7 @@ alternate:
   1. На панели слева выберите ![image](../../../_assets/console-icons/hard-drive.svg) **{{ ui-key.yacloud.compute.storage_uisyT }}** и перейдите на вкладку **{{ ui-key.yacloud.compute.file-storages_pNPw1 }}**.
   1. Выберите файловое хранилище из списка.
   1. Перейдите на вкладку **{{ ui-key.yacloud.common.resource-acl.label_access-bindings }}**.
-  1. В строке пользователя нажмите значок ![icon-context-menu](../../../_assets/console-icons/ellipsis.svg) и выберите **{{ ui-key.yacloud_components.acl.action.edit-roles }}**.
+  1. В строке пользователя нажмите значок ![icon-context-menu](../../../_assets/console-icons/ellipsis.svg) и выберите ![image](../../../_assets/console-icons/lock-open.svg) **{{ ui-key.yacloud_components.acl.action.edit-roles }}**.
   1. Нажмите значок ![cross](../../../_assets/console-icons/xmark.svg) рядом с ролью, чтобы удалить ее.
   1. Нажмите кнопку **{{ ui-key.yacloud.common.save }}**.
 

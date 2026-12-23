@@ -60,6 +60,12 @@ Endpoint of s3-compatible storage. Example: "storage.yandexcloud.net". ||
 || `--region` | `string`
 
 Region of s3-compatible storage. Default: "us-east-1". ||
+|| `--bucket-name` | `string`
+
+Name of the Yandex Object Storage bucket when using a service account. ||
+|| `--service-account-id` | `string`
+
+ID of the service account used for access to Yandex Object Storage on a dedicated connector. ||
 || `--tables` | `string`
 
 List of tables, separated by comma, for static table routing. ||
@@ -93,6 +99,7 @@ Number of threads for commit operations. Default: cores * 2. ||
 || `--transactional-prefix` | `string`
 
 Prefix for transactional operations. Default: "". ||
+|| `--dedicated` | Run the connector on dedicated Kafka Connect workers instead of broker hosts. ||
 || `--async` | Display information about the operation in progress, without waiting for the operation to complete. ||
 |#
 

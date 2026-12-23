@@ -13,7 +13,7 @@ alternate:
 
 Другие пользователи смогут [управлять группой](../operations/access-manage-group.md), если вы назначите им соответствующие [роли](../security/index.md#service-roles). Например, `organization-manager.groups.memberAdmin` для просмотра информации и добавления участников.
 
-Кроме групп, создаваемых администратором, в {{ yandex-cloud }} существуют [системные группы](../../iam/concepts/access-control/system-group.md) `All users in organization X` и `All users in federation N`, а также [публичные группы](../../iam/concepts/access-control/public-group.md) `All authenticated users` и `All users`.
+Кроме групп, создаваемых администратором, в {{ yandex-cloud }} существуют [системные группы](../../iam/concepts/access-control/system-group.md) `All users in organization X`, `All users in federation N` и `All users in userpool P`, а также [публичные группы](../../iam/concepts/access-control/public-group.md) `All authenticated users` и `All users`.
 
 Группы поддерживают только одноуровневую структуру. Нельзя создать группу внутри группы, а членство в группе дает равные права всем участникам.
 

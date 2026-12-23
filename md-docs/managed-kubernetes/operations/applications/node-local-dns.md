@@ -19,9 +19,10 @@
 1. В [консоли управления](https://console.yandex.cloud) выберите каталог.
 1. [Перейдите](https://console.yandex.cloud/link/managed-kubernetes) в сервис **Managed Service for&nbsp;Kubernetes**.
 1. Выберите [кластер Managed Service for Kubernetes](../../concepts/index.md#kubernetes-cluster).
-1. Нажмите на вкладку **Другое** ![chevron-down](../../../_assets/console-icons/chevron-down.svg) и выберите **Marketplace**.
+1. Перейдите на вкладку **Marketplace**.
 1. В разделе **Доступные для установки приложения** выберите [NodeLocal DNS](https://yandex.cloud/ru/marketplace/products/yc/node-local-dns) и нажмите кнопку **Перейти к установке**.
 1. Задайте настройки приложения:
+   
    * **Пространство имен** — выберите [пространство имен](../../concepts/index.md#namespace) `kube-system`.
 
       {% note warning %}
@@ -42,10 +43,12 @@
       Так как Yandex Cloud добавляет сервис `kube-dns` при создании кластера, IP-адрес сервиса предопределен. Поэтому его нельзя изменить в поле **Внутренний IP-адрес службы kube-dns**.
 
    * **Работа с Cilium** — выберите эту опцию, если кластер использует [контроллер сетевых политик Cilium](../../concepts/network-policy.md#cilium).
+
 1. Нажмите кнопку **Установить**.
 1. Дождитесь перехода приложения в статус `Deployed`.
 
 После установки NodeLocal DNS использует следующие значения:
+
 * Зона кластера Managed Service for Kubernetes — `cluster.local`.
 * Адрес кеша NodeLocal DNS — `169.254.20.10`.
 * Порт приложения для внешних запросов — `53`.

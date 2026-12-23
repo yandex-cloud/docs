@@ -9,11 +9,13 @@ alternate:
 
 # Network Protection
 
+
 {% note info %}
 
 Network Protection находится на стадии [Preview](../../overview/concepts/launch-stages.md). С 1 декабря 2026 года использование Network Protection [тарифицируется](../pricing.md#network-protection).
 
 {% endnote %}
+
 
 _Network Protection_ — компонент {{ sws-name }} для защиты от DDoS-атак на сетевом (L3) и транспортном (L4) уровнях модели [OSI](*osi). Он помогает сохранить доступность веб-приложения при атаках на канал связи и сетевые ресурсы [прокси-сервера](*proxy-server).
 

@@ -330,8 +330,6 @@
 
  - [Импорт данных из Object Storage, обработка и экспорт в Managed Service for ClickHouse®](tutorials/s3-data-processing-ch.md)
 
- - [Работа с данными с помощью Yandex Query](tutorials/yq-storage.md)
-
  - [Создание внешней таблицы на базе таблицы из бакета с помощью конфигурационного файла](tutorials/mgp-config-server-for-s3.md)
 
  - [Автоматизация задач с помощью Managed Service for Apache Airflow™](tutorials/airflow-auto-tasks.md)
@@ -345,8 +343,6 @@
  - [Импорт данных из Yandex Managed Service for MySQL® в Yandex Data Processing с помощью Sqoop](tutorials/sqoop-mmy.md)
 
  - [Импорт данных из Yandex Managed Service for PostgreSQL в Yandex Data Processing с помощью Sqoop](tutorials/sqoop-mpg.md)
-
- - [Федеративные запросы к данным с помощью Query](tutorials/yq-federative-queries.md)
 
  - [Визуализация данных Yandex Query](tutorials/data-from-yandex-query-visualization.md)
 

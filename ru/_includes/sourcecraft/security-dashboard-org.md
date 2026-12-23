@@ -1,6 +1,5 @@
 Чтобы открыть центр контроля уязвимостей [организации]({{ link-src-docs }}/sourcecraft/concepts/#org):
-1. Откройте [главную страницу]({{ link-src-main }}) {{ src-name }}.
-1. Перейдите на вкладку ![image](../../_assets/console-icons/briefcase.svg) **{{ ui-key.sourcecraft.lib.organizations_5CjkW }}** и выберите организацию.
+1. {% include [select-organization](./select-organization.md) %}
 1. В разделе ![image](../../_assets/console-icons/shield-exclamation.svg) **{{ ui-key.sourcecraft.mainApp.route_security_4Dbxc }}** перейдите в секцию ![image](../../_assets/console-icons/circles-4-square.svg) **{{ ui-key.sourcecraft.mainApp.route_security-overview_dQuX9 }}**.
 
     На дашбордах **{{ ui-key.sourcecraft.appsec.title_secrets-scanning_qjZ4J }}**, **{{ ui-key.sourcecraft.appsec.title_sca_djQmF }}** и **{{ ui-key.sourcecraft.appsec.title_sast_aUyTA }}** представлена следующая статистика:

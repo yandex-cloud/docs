@@ -16,14 +16,20 @@
     {% endnote %}
 
 1. Откройте в браузере административную панель GitLab:
+   
    * Если GitLab развернут на [виртуальной машине](../../../compute/concepts/vm.md) [Yandex Compute Cloud](../../../compute/index.md), используйте ее [публичный IP-адрес](../../../compute/concepts/network.md#public-ip).
    * Если GitLab развернут в [сервисе Yandex Managed Service for GitLab](../../../managed-gitlab/index.md), используйте [FQDN инстанса](../../../compute/concepts/network.md#hostname).
+
 1. Получите токен аутентификации GitLab Runner (Runner authentication token):
+   
    * Для настройки GitLab Runner для всего [инстанса GitLab](../../../managed-gitlab/concepts/index.md#instance) (требуются права администратора GitLab):
+     
      1. Нажмите кнопку **Admin area** и выберите пункт **CI/CD** → **Runners**.
      1. Нажмите кнопку **New instance runner** и создайте новый GitLab Runner.
      1. Сохраните значение параметра `Runner authentication token`.
+   
    * Для настройки GitLab Runner для группы или проекта:
+     
      1. Выберите необходимую группу или проект.
      1. В открывшемся окне слева нажмите кнопку **Settings** и выберите пункт **CI/CD**.
      1. В блоке **Runners** нажмите кнопку **Expand**.
@@ -35,9 +41,10 @@
 1. В [консоли управления](https://console.yandex.cloud) выберите каталог.
 1. [Перейдите](https://console.yandex.cloud/link/managed-kubernetes) в сервис **Managed Service for&nbsp;Kubernetes**.
 1. Выберите [кластер Managed Service for Kubernetes](../../concepts/index.md#kubernetes-cluster).
-1. Нажмите на вкладку **Другое** ![chevron-down](../../../_assets/console-icons/chevron-down.svg) и выберите **Marketplace**.
+1. Перейдите на вкладку **Marketplace**.
 1. В разделе **Доступные для установки приложения** выберите [GitLab Runner](https://yandex.cloud/ru/marketplace/products/yc/gitlab-runner) и нажмите кнопку **Перейти к установке**.
 1. Задайте настройки приложения:
+   
    * **Пространство имен** — создайте новое [пространство имен](../../concepts/index.md#namespace) (например, `gitlab-runner-space`). Если вы оставите пространство имен по умолчанию, GitLab Runner может работать некорректно.
    * **Название приложения** — укажите название приложения.
    * **Имя домена GitLab** — укажите домен вашего инстанса GitLab.
@@ -51,6 +58,7 @@
         {% endnote %}
 
     * (Опционально) **Список тэгов (через запятую)** — укажите список тегов для распределения задач между несколькими GitLab Runner.
+
 1. Нажмите кнопку **Установить**.
 1. Дождитесь перехода приложения в статус `Deployed`.
 1. Вернитесь на страницу **Runners** инстанса GitLab, обновите ее и убедитесь, что появился новый GitLab Runner.

@@ -9,7 +9,7 @@ Depending on the selected {{ yandex-cloud }} tools, you can extend your network 
 * Creating subnets in target folders with `CLI`.
 * Creating subnets in target folders with `Terraform`.
 
-Once you placed a subnet into the target folder, you can connect other folder resources to it, including VMs, {{ managed-k8s-name }} clusters, database hosts, load balancers, load testing agents, etc. As a result, you will have a network connecting resources from different folders. Folders will not need `next hop` to transfer packages between resources.
+Once you placed a subnet into the target folder, you can connect other folder resources to it, including VMs, {{ managed-k8s-name }} clusters, database hosts, load balancers, etc. As a result, you will have a network connecting resources from different folders. Folders will not need `next hop` to transfer packages between resources.
 
 In this tutorial, we will set up three VMs residing in different folders and connected by a shared network. Network connectivity between cloud resources hosted in different folders is established by creating a cloud network in one of these folders and then extending its scope to other folders. This way, a single-folder network is extended to multiple folders, which allows connecting required resources to `extended subnets` residing in these folders.
 

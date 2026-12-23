@@ -48,7 +48,7 @@ kubectl get all,ingress,gateway,httproute,yccertificate \
 
   1. В [консоли управления]({{ link-console-main }}) выберите каталог.
   1. [Перейдите]({{ link-console-main }}/link/managed-kubernetes) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-kubernetes }}**.
-  1. Выберите [кластер {{ managed-k8s-name }}](../../../managed-kubernetes/concepts/index.md#kubernetes-cluster) и откройте вкладку **{{ ui-key.yacloud.k8s.cluster.switch_marketplace }}**.
+  1. Выберите [кластер {{ managed-k8s-name }}](../../../managed-kubernetes/concepts/index.md#kubernetes-cluster) и перейдите на вкладку **{{ ui-key.yacloud.k8s.cluster.switch_marketplace }}**.
   1. В разделе **{{ ui-key.yacloud.k8s.cluster.marketplace.section_releases }}** откройте карточку приложения {{ yandex-cloud }} Gwin.
   1. На вкладке **{{ ui-key.yacloud.k8s.cluster.marketplace.label_tab-general }}**, в разделе **{{ ui-key.yacloud.k8s.cluster.marketplace.label_product-settings }}**, найдите значение поля **{{ ui-key.yacloud.k8s.cluster.marketplace.label_app-namespace }}**.
 
@@ -121,9 +121,9 @@ kubectl get all,ingress,gateway,httproute,yccertificate \
 
   1. В [консоли управления]({{ link-console-main }}) выберите каталог.
   1. [Перейдите]({{ link-console-main }}/link/managed-kubernetes) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-kubernetes }}**.
-  1. Выберите [кластер {{ managed-k8s-name }}](../../../managed-kubernetes/concepts/index.md#kubernetes-cluster) и откройте вкладку **{{ ui-key.yacloud.k8s.cluster.switch_marketplace }}**.
+  1. Выберите [кластер {{ managed-k8s-name }}](../../../managed-kubernetes/concepts/index.md#kubernetes-cluster) и перейдите на вкладку **{{ ui-key.yacloud.k8s.cluster.switch_marketplace }}**.
   1. В разделе **{{ ui-key.yacloud.k8s.cluster.marketplace.section_releases }}** найдите установленное приложение {{ yandex-cloud }} Gwin. Если доступна новая версия Gwin, отобразится сообщение **{{ ui-key.yacloud.k8s.cluster.marketplace.label_new-version-available }}**.
-  1. Нажмите значок ![image](../../../_assets/console-icons/ellipsis.svg) в строке приложения {{ yandex-cloud }} Gwin и выберите **{{ ui-key.yacloud.common.edit }}**.
+  1. Нажмите значок ![image](../../../_assets/console-icons/ellipsis.svg) в строке приложения {{ yandex-cloud }} Gwin и выберите ![image](../../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.common.edit }}**.
   1. Выберите новую версию Gwin и нажмите кнопку **{{ ui-key.yacloud.common.save }}**.
 
 {% endlist %}

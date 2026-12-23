@@ -56,6 +56,7 @@
 * [Многофакторная аутентификация в Yandex Identity Hub](../mfa.md)
 * [Политики использования аутентификаторов в Yandex Identity Hub](authenticator-usage-policy.md)
 * [Политики аутентификации в Yandex Identity Hub](../authentication-policy.md)
+* [Беспарольный вход в Yandex Identity Hub](passwordless.md)
 * [Создать политику MFA](../../operations/mfa/create-policy.md)
 * [Применить политику MFA к пользователям](../../operations/mfa/add-users.md)
 * [Управлять исключениями политики MFA](../../operations/mfa/excluded-audience.md)

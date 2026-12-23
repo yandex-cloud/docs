@@ -34,7 +34,7 @@ How a test environment works:
   Docker images are deployed on four [{{ coi }}](../../cos/)-based VMs. The VMs form an instance group and reside in two [availability zones](../../overview/concepts/geo-scope.md).
 
 * The DB cluster is managed by {{ mpg-name }} and consists of two hosts residing in different availability zones.
-* [{{ load-testing-name }} Tool](/marketplace/products/yc/load-testing) (you can find it in {{ marketplace-full-name }}) generates the load forwarded to [{{ network-load-balancer-full-name }}](../../network-load-balancer/) that distributes traffic across VMs.
+* [Load Testing Tool](/marketplace/products/yc/load-testing) (you can find it in {{ marketplace-full-name }}) generates the load forwarded to [{{ network-load-balancer-full-name }}](../../network-load-balancer/) that distributes traffic across VMs.
 
 ### Create TodoList application containers {#create-app}
 
@@ -138,15 +138,15 @@ To prepare your {{ yandex-cloud }} application environment:
 
 To access the application, navigate to `lb_address` received in the `terraform apply` command output.
 
-### Configure and run {{ load-testing-name }} Tool {#create-load-testing-tool}
+### Configure and run Load Testing Tool {#create-load-testing-tool}
 
 {% note warning %}
 
-Before creating your {{ load-testing-name }} Tool, [create TodoList application containers](#create-app) and [deploy the infrastructure](#create-environment).
+Before creating your Load Testing Tool, [create TodoList application containers](#create-app) and [deploy the infrastructure](#create-environment).
 
 {% endnote %}
 
-1. Navigate to the {{ load-testing-name }} Tool specification directory:
+1. Navigate to the Load Testing Tool specification directory:
 
    ```bash
    cd ../tank
@@ -167,8 +167,8 @@ Before creating your {{ load-testing-name }} Tool, [create TodoList application 
 
    Where:
 
-   * `yc_folder`: Folder where you will deploy {{ load-testing-name }} Tool.
-   * `yc_token`: IAM token of the {{ load-testing-name }} Tool user.
+   * `yc_folder`: Folder where you will deploy Load Testing Tool.
+   * `yc_token`: IAM token of the Load Testing Tool user.
    * `overload_token`: Token to connect to `<overload.yandex.net>`. To get this token, log in, click your profile at the top right, and select **My api token** from the drop-down menu.
 
 1. Connect to the new VM over SSH. You can find the connection address in the `terraform apply` command output:
@@ -177,7 +177,7 @@ Before creating your {{ load-testing-name }} Tool, [create TodoList application 
    ssh <username>@<VM_IP_address>
    ```
 
-1. Run {{ load-testing-name }} Tool:
+1. Run Load Testing Tool:
 
    ```bash
    sudo yandex-tank -c load.yaml
@@ -221,7 +221,7 @@ Test environment response:
    1. Waits for the application to start on the new VM.
    1. Adds the new VM to the load balancing pool.
 
-The load balancer and {{ ig-name }} need some time to detect the issue and disable traffic to the failed VM. This may cause `Connection Timeout` errors: HTTP code `0` in the **Quantities** and **HTTP codes** charts of the {{ load-testing-name }} Tool monitoring application.
+The load balancer and {{ ig-name }} need some time to detect the issue and disable traffic to the failed VM. This may cause `Connection Timeout` errors: HTTP code `0` in the **Quantities** and **HTTP codes** charts of the Load Testing Tool monitoring application.
 
 Once the failed VM is removed from the load balancing pool, the system continues to handle user traffic properly.
 
@@ -253,7 +253,7 @@ Test environment response:
    1. Waits for the application to start on the new VM.
    1. Adds the new VM to the load balancing pool.
 
-The {{ ig-name }} service polls the VM several times before disabling traffic and starting the recovery process. This may cause the `Service Unavailable` errors: HTTP code `503` in the **Quantities** and **HTTP codes** charts of the {{ load-testing-name }} Tool monitoring application.
+The {{ ig-name }} service polls the VM several times before disabling traffic and starting the recovery process. This may cause the `Service Unavailable` errors: HTTP code `503` in the **Quantities** and **HTTP codes** charts of the Load Testing Tool monitoring application.
 
 Once the failed VM is removed from the load balancing pool, the system continues to handle user traffic properly.
 
@@ -290,7 +290,7 @@ Test environment response:
 
 The number of VMs that can be created and deleted at one time depends on the [deployment policy](../../compute/concepts/instance-groups/policies/deploy-policy.md).
 
-Removing VMs from the load balancing pool can cause the `Connection Timeout` errors: HTTP code `0` in the **Quantities** and **HTTP codes** charts of the {{ load-testing-name }} Tool monitoring application.
+Removing VMs from the load balancing pool can cause the `Connection Timeout` errors: HTTP code `0` in the **Quantities** and **HTTP codes** charts of the Load Testing Tool monitoring application.
 
 Once the failed VMs are removed from the load balancing pool, the system continues to handle user traffic properly.
 
@@ -328,7 +328,7 @@ Refresh the application page. If the network load balancer sends your request to
 
 The number of VMs that can be created and deleted at one time depends on the [deployment policy](../../compute/concepts/instance-groups/policies/deploy-policy.md).
 
-Removing VMs from the load balancing pool can cause the `Connection Timeout` errors: HTTP code `0` in the **Quantities** and **HTTP codes** charts of the {{ load-testing-name }} Tool monitoring application.
+Removing VMs from the load balancing pool can cause the `Connection Timeout` errors: HTTP code `0` in the **Quantities** and **HTTP codes** charts of the Load Testing Tool monitoring application.
 
 Once the failed VMs are removed from the load balancing pool, the system continues to handle user traffic properly.
 
@@ -356,7 +356,7 @@ To scale your DB:
 
 {{ mpg-name }} will start updating the cluster.
 
-Switching between master and replica servers at the beginning and end of the update process can cause the `Internal Server Error`: HTTP code `500` in the **Quantities** and **HTTP codes** charts of the {{ load-testing-name }} Tool monitoring application.
+Switching between master and replica servers at the beginning and end of the update process can cause the `Internal Server Error`: HTTP code `500` in the **Quantities** and **HTTP codes** charts of the Load Testing Tool monitoring application.
 
 After switching is complete, the cluster will process the requests correctly.
 
@@ -364,11 +364,11 @@ After switching is complete, the cluster will process the requests correctly.
 
 {% note warning %}
 
-If you created your VM with {{ load-testing-name }} Tool, make sure to delete it first; otherwise, deleting the {{ vpc-name }} network will fail.
+If you created your VM with Load Testing Tool, make sure to delete it first; otherwise, deleting the {{ vpc-name }} network will fail.
 
 {% endnote %}
 
-To delete the {{ load-testing-name }} Tool app, navigate to the `yandex-cloud-fault-tolerance-demo-master/terraform/tank` folder and run this command:
+To delete the Load Testing Tool app, navigate to the `yandex-cloud-fault-tolerance-demo-master/terraform/tank` folder and run this command:
 
 ```bash
 terraform destroy -var yc_folder=$YC_FOLDER -var yc_token=$YC_TOKEN -var user=$USER -var overload_token=not-used

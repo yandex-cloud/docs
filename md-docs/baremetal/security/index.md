@@ -20,6 +20,8 @@ config:
 ---
 flowchart BT
     baremetal.editor --> baremetal.admin
+    baremetal.viewer --> baremetal.user
+    baremetal.user --> baremetal.editor
     baremetal.viewer --> baremetal.operator
     baremetal.operator --> baremetal.editor
     baremetal.auditor --> baremetal.viewer
@@ -50,6 +52,22 @@ flowchart BT
 * просматривать информацию о [каталоге](../../resource-manager/concepts/resources-hierarchy.md#folder).
 
 Включает разрешения, предоставляемые ролью `baremetal.auditor`.
+
+#### baremetal.user {#baremetal-user}
+
+Роль `baremetal.user` позволяет использовать [виртуальные сегменты сети (VRF)](../concepts/private-network.md#vrf-segment) и просматривать информацию о ресурсах Yandex BareMetal.
+
+Например, с этой ролью можно использовать VRF при создании [пиринга](../../cloud-router/operations/peering-bms-onprem-create.md). Для создания самого пиринга нужны права в Cloud Router.
+
+Пользователи с этой ролью могут просматривать информацию:
+
+* о [серверах](../concepts/servers.md) и их [конфигурациях](../concepts/server-configurations.md);
+* о [приватных подсетях](../concepts/private-network.md#private-subnet) и VRF;
+* о загруженных образах операционных систем серверов;
+* о [квотах](../concepts/limits.md#baremetal-quotas) сервиса BareMetal;
+* о [каталоге](../../resource-manager/concepts/resources-hierarchy.md#folder).
+
+Включает разрешения, предоставляемые ролью `baremetal.viewer`.
 
 #### baremetal.operator {#baremetal-operator}
 
@@ -89,7 +107,7 @@ flowchart BT
 * просматривать информацию об [облаке](../../resource-manager/concepts/resources-hierarchy.md#cloud);
 * просматривать информацию о [каталоге](../../resource-manager/concepts/resources-hierarchy.md#folder).
 
-Включает разрешения, предоставляемые ролями `baremetal.operator` и `backup.user`.
+Включает разрешения, предоставляемые ролями `baremetal.operator`, `baremetal.user` и `backup.user`.
 
 {% note info %}
 

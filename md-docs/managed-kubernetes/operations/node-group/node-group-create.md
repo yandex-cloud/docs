@@ -23,7 +23,8 @@
   1. В [консоли управления](https://console.yandex.cloud) выберите [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder).
   1. [Перейдите](https://console.yandex.cloud/link/managed-kubernetes) в сервис **Managed Service for&nbsp;Kubernetes**.
   1. Выберите кластер Managed Service for Kubernetes.
-  1. На странице кластера Managed Service for Kubernetes перейдите на вкладку **Управление кластером** и выберите раздел **Группы узлов**.
+  1. Перейдите на вкладку **Управление кластером**.
+  1. Выберите раздел ![graph-node](../../../_assets/console-icons/graph-node.svg) **Группы узлов**.
   1. Нажмите кнопку **Создать группу узлов**. Если открылось меню выбора типа группы, выберите ![cloud](../../../_assets/console-icons/cloud.svg) **Облачную**.
   1. Введите имя и описание группы узлов Managed Service for Kubernetes.
   1. В поле **Версия Kubernetes** выберите версию Kubernetes для узлов Managed Service for Kubernetes.

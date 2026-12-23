@@ -745,8 +745,6 @@ spec:
 
 ## IngressGroupSettings {#groupsettings}
 
-
-
 ```yaml
 apiVersion: alb.yc.io/v1alpha1
 kind: IngressGroupSettings

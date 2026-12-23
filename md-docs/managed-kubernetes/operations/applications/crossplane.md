@@ -5,6 +5,7 @@
 [Crossplane](https://crossplane.io/) — свободно распространяемое дополнение к Kubernetes, позволяющее командам разработки платформы собрать инфраструктуру для нескольких вендоров и производить более высокоуровневые [API](../../../glossary/rest-api.md) сервисов для потребления командами разработки приложений.
 
 Установить Crossplane можно следующими способами:
+
 * [В консоли управления с помощью Yandex Cloud Marketplace](#marketplace-install)
 * [C помощью Helm-чарта из репозитория Cloud Marketplace](#helm-install)
 * [С помощью Helm-чарта из репозитория Crossplane](#helm-repo-install)
@@ -39,12 +40,14 @@
 1. В [консоли управления](https://console.yandex.cloud) выберите каталог.
 1. [Перейдите](https://console.yandex.cloud/link/managed-kubernetes) в сервис **Managed Service for&nbsp;Kubernetes**.
 1. Выберите [кластер Managed Service for Kubernetes](../../concepts/index.md#kubernetes-cluster).
-1. Нажмите на вкладку **Другое** ![chevron-down](../../../_assets/console-icons/chevron-down.svg) и выберите **Marketplace**.
+1. Перейдите на вкладку **Marketplace**.
 1. В разделе **Доступные для установки приложения** выберите [Crossplane с поддержкой Yandex Cloud](https://yandex.cloud/ru/marketplace/products/yc/crossplane) и нажмите кнопку **Перейти к установке**.
 1. Задайте настройки приложения:
+   
    * **Пространство имен** — создайте новое [пространство имен](../../concepts/index.md#namespace) (например, `crossplane-space`). Если вы оставите пространство имен по умолчанию, Crossplane может работать некорректно.
    * **Название приложения** — укажите название приложения.
    * **Ключ сервисного аккаунта** — вставьте содержимое файла [авторизованного ключа](../../../iam/concepts/authorization/key.md) сервисного аккаунта, [полученного ранее](#before-you-begin), или создайте новый.
+
 1. Нажмите кнопку **Установить**.
 1. Дождитесь перехода приложения в статус `Deployed`.
 

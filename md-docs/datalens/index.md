@@ -114,6 +114,8 @@
 
  - [Кеширование](concepts/caching.md)
 
+ - [Лимиты запросов к источнику](concepts/connection/request-limit.md)
+
  - [Объединение данных](concepts/data-join.md)
 
  - [Добавление информации о подключении](operations/connection/add-description.md)
@@ -203,6 +205,8 @@
  - [Добавление информации о датасете](dataset/add-description.md)
 
  - [Параметризация источников](dataset/parametrization.md)
+
+ - [Системные параметры датасета](dataset/system-parameters.md)
 
  - [Инвалидация кешей](dataset/cache-invalidation.md)
 
@@ -1782,6 +1786,10 @@
 
  - [Нарушена конфигурация таблицы](troubleshooting/errors/ERR-DS_API-SOURCE_CONFIG-TABLE_NOT_CONFIGURED.md)
 
+ - [Попытка переопределения значения системного параметра в запросе](troubleshooting/errors/ERR-DS_API-SOURCE_CONFIG-PARAMETER_VALUE_INVALID-SYSTEM_PARAMETER_NOT_SETTABLE.md)
+
+ - [Используется неизвестный системный параметр](troubleshooting/errors/ERR-DS_API-SOURCE_CONFIG-UNKNOWN_SYSTEM_PARAMETER_TYPE.md)
+
  - [Empty document](troubleshooting/errors/ERR-DS_API-SOURCE-FILE-NO_DATA.md)
 
  - [Data sources are inconsistent](troubleshooting/errors/ERR-DS_API-SOURCE-INCONSISTENT.md)
@@ -1905,6 +1913,8 @@
  - [Reading multiple dynamic tables or dynamic table together with static table is not supported in CHYT](troubleshooting/errors/ERR-DS_API-DB-CHYT-MULTI_DYN_NOT_SUPPORTED.md)
 
  - [CHYT Error](troubleshooting/errors/ERR-DS_API-DB-CHYT.md)
+
+ - [Превышен лимит запросов на подключение](troubleshooting/errors/CONNECTION_REQUEST_LIMIT_EXCEEDED.md)
 
 ## Сборник рецептов для Yandex DataLens
 

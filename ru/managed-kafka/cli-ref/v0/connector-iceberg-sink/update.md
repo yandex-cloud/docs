@@ -60,6 +60,12 @@ Endpoint of s3-compatible storage. Example: "storage.yandexcloud.net". ||
 || `--region` | `string`
 
 Region of s3-compatible storage. Default: "us-east-1". ||
+|| `--bucket-name` | `string`
+
+Name of the Yandex Object Storage bucket when using a service account. ||
+|| `--service-account-id` | `string`
+
+ID of the service account used for access to Yandex Object Storage on a dedicated connector. ||
 || `--tables` | `string`
 
 List of tables, separated by comma, for static table routing. ||

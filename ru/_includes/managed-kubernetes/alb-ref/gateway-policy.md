@@ -126,8 +126,6 @@ status:
 
 Ресурс, определяющий облачные параметры балансировщика, которые могут быть заданы через политику.
 
-{% include [monium-logs-kz-note](../../application-load-balancer/monium-logs-kz-note.md) %}
-
 ```yaml
 subnets: [<string>, ...]
 securityGroups: [<string>, ...]

@@ -37,7 +37,7 @@
   1. Нажмите кнопку ![plus-sign](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.iam.folder.service-account.label_add-role }}** и выберите [роль](../../backup/security/index.md#backup-user) `backup.user`.
   1. Нажмите кнопку **{{ ui-key.yacloud.iam.folder.service-account.popup-robot_button_add }}**.
 
-- {{ yandex-cloud }} CLI {#cli}
+- CLI {#cli}
 
   {% include [cli-install](../../_includes/cli-install.md) %}
 
@@ -103,10 +103,10 @@
   1. [Перейдите]({{ link-console-main }}/link/vpc) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_vpc }}**.
   1. На панели сверху нажмите кнопку **{{ ui-key.yacloud.vpc.networks.button_create }}**.
   1. В поле **{{ ui-key.yacloud.vpc.networks.create.field_name }}** укажите `cloud-network`.
-  1. В поле **{{ ui-key.yacloud.vpc.networks.create.field_advanced }}** выберите опцию **{{ ui-key.yacloud.vpc.networks.create.field_is-default }}**.
+  1. Выберите опцию **{{ ui-key.yacloud.vpc.networks.create.field_is-default }}**.
   1. Нажмите кнопку **{{ ui-key.yacloud.vpc.networks.button_create }}**.
 
-- {{ yandex-cloud }} CLI {#cli}
+- CLI {#cli}
 
   1. Создайте облачную сеть с именем `cloud-network`:
 
@@ -143,7 +143,7 @@
       created_at: "2024-06-08T09:27:00Z"
       name: cloud-network-{{ region-id }}-d
       network_id: enptrcle5q3d********
-      zone_id: {{ region-id }}-d
+      zone_id: ******
       v4_cidr_blocks:
       - 10.1.0.0/16
       ```
@@ -159,7 +159,7 @@
 
 ## Создайте и настройте группу безопасности {#create-sg}
 
-Чтобы [агент {{ backup-name }}](../../backup/concepts/agent.md) мог обмениваться данными с серверами [провайдера резервного копирования](../../backup/concepts/index.md#providers), группа безопасности должна содержать правила, разрешающие сетевой доступ к IP-адресам ресурсов сервиса {{ backup-name }}.
+Чтобы [агент {{ backup-name }}](../../backup/concepts/agent.md) мог обмениваться данными с серверами [провайдера резервного копирования](../../backup/concepts/index.md#providers), группа безопасности должна содержать правила, разрешающие сетевой доступ к IP-адресам ресурсов сервиса {{ backup-name }}.
 
 Также в группу безопасности будет добавлено правило для доступа на ВМ по SSH.
 
@@ -186,13 +186,13 @@
 
   1. Нажмите **{{ ui-key.yacloud.common.create }}**.
 
-- {{ yandex-cloud }} CLI {#cli}
+- CLI {#cli}
 
   Выполните следующую команду:
 
   ```bash
   yc vpc security-group create backup-sg \
-    --network-name network-1 \
+    --network-name cloud-network \
     --rule "direction=egress,port=80,protocol=tcp,v4-cidrs=[213.180.193.0/24]" \
     --rule "direction=egress,port=80,protocol=tcp,v4-cidrs=[213.180.204.0/24]" \
     --rule "direction=egress,port=443,protocol=tcp,v4-cidrs=[84.47.172.0/24]" \
@@ -212,7 +212,7 @@
   id: enp0v73fe8fs********
   folder_id: b1g86q4m5vej********
   created_at: "2024-07-22T20:17:43Z"
-  name: backup-sgg
+  name: backup-sg
   network_id: enp3srbi9u49********
   status: ACTIVE
   rules:
@@ -283,7 +283,7 @@
 
 - CLI {#cli}
 
-  1. Опишите конфигурацию создаваемой политики резервного копирования в файле `backup-policy-scheme.json`.
+  1. Опишите конфигурацию создаваемой политики резервного копирования в файле `backup-policy-scheme.json`:
 
       ```json
       {
@@ -344,7 +344,7 @@
             "count": "30"
           },
           "scheme": "ALWAYS_INCREMENTAL",
-          "weeklyBackupDay": "MONDAY"
+          "weeklyBackupDay": "FRIDAY"
         },
         "cbt": "ENABLE_AND_USE",
         "fastBackupEnabled": true,
@@ -411,7 +411,7 @@
             type: MINUTES
             count: "30"
           scheme: ALWAYS_INCREMENTAL
-          weekly_backup_day: MONDAY
+          weekly_backup_day: FRIDAY
         cbt: ENABLE_AND_USE
         fast_backup_enabled: true
         quiesce_snapshotting_enabled: true
@@ -454,7 +454,7 @@
   1. Разверните блок **{{ ui-key.yacloud.compute.instances.create.section_additional }}** и в поле **{{ ui-key.yacloud.compute.instances.create.field_service-account }}** выберите сервисный аккаунт `backup-sa`.
   1. Нажмите кнопку **{{ ui-key.yacloud.compute.instances.create.button_create }}**.
 
-- {{ yandex-cloud }} CLI {#cli}
+- CLI {#cli}
 
   {% include [cli-metadata-variables-substitution-notice](../../_includes/compute/create/cli-metadata-variables-substitution-notice.md) %}
 
@@ -462,9 +462,6 @@
 
       ```yaml
       #cloud-config
-      datasource:
-        Ec2:
-        strict_id: false
       ssh_pwauth: no
       users:
       - name: vm-user
@@ -519,14 +516,14 @@
   {
     "folderId": "<идентификатор_каталога>",
     "name": "backup-instance",
-    "zoneId": "{{ region-id }}-d",
+    "zoneId": "<зона_доступности>",
     "platformId": "standard-v3",
     "resourcesSpec": {
       "memory": "2147483648",
       "cores": "2"
     },
     "metadata": {
-      "user-data": "#cloud-config\ndatasource:\nEc2:\n  strict_id: false\nssh_pwauth: no\nusers:\n- name: vm-user\n  shell: /bin/bash\n  sudo: ALL=(ALL) NOPASSWD:ALL\n  ssh_authorized_keys:\n  - <публичный_SSH-ключ>\npackages:\n  - curl\n  - perl\n  - jq\nruncmd:\n  - curl https://{{ s3-storage-host }}/backup-distributions/agent_installer.sh | sudo bash",
+      "user-data": "#cloud-config\nssh_pwauth: no\nusers:\n- name: vm-user\n  shell: /bin/bash\n  sudo: ALL=(ALL) NOPASSWD:ALL\n  ssh_authorized_keys:\n  - <публичный_SSH-ключ>\npackages:\n  - curl\n  - perl\n  - jq\nruncmd:\n  - curl https://{{ s3-storage-host }}/backup-distributions/agent_installer.sh | sudo bash",
       "cloudbackup": "{\"initialPolicies\": [\"<идентификатор_политики>\"]}"
     },
     "bootDiskSpec": {

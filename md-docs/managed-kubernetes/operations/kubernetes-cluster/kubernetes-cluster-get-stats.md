@@ -37,7 +37,8 @@ Managed Service for Kubernetes автоматически отправляет �
 - Консоль управления {#console}
 
   1. В [консоли управления](https://console.yandex.cloud) перейдите на страницу кластера Managed Service for Kubernetes.
-  1. Перейдите на вкладку **Обзор**, затем **Мастер**.
+  1. Перейдите на вкладку **Управление кластером**.
+  1. Выберите раздел ![chart-line](../../../_assets/console-icons/chart-line.svg) **Мониторинг**.
 
       Откроются виджеты с метриками мастера Managed Service for Kubernetes. Метрики перечислены в [справочнике](../../metrics.md#managed-kubernetes-master-metrics).
 
@@ -54,8 +55,9 @@ Managed Service for Kubernetes автоматически отправляет �
 - Консоль управления {#console}
 
   1. В [консоли управления](https://console.yandex.cloud) перейдите на страницу кластера Managed Service for Kubernetes.
-  1. Перейдите на вкладку **Управление узлами**, затем **Узлы**.
-  1. Выберите узел, по которому вы хотите посмотреть статистику, и перейдите на вкладку **Мониторинг**.
+  1. На вкладке **Ресурсы Kubernetes** выберите раздел ![graph-node](../../../_assets/console-icons/graph-node.svg) **Узлы**.
+  1. Выберите узел, по которому вы хотите посмотреть статистику.
+  1. Перейдите на вкладку **Мониторинг**.
 
       Откроются виджеты с метриками узла Managed Service for Kubernetes. Метрики перечислены в [справочнике](../../metrics.md#managed-kubernetes-node-metrics).
 
@@ -74,8 +76,9 @@ Managed Service for Kubernetes автоматически отправляет �
 - Консоль управления {#console}
 
   1. В [консоли управления](https://console.yandex.cloud) перейдите на страницу кластера Managed Service for Kubernetes.
-  1. Перейдите на вкладку **Рабочая нагрузка**.
-  1. В списке подов выберите под, для которого хотите посмотреть статистику, и перейдите на вкладку **Мониторинг**.
+  1. На вкладке **Ресурсы Kubernetes** выберите раздел ![worker](../../../_assets/console-icons/person-worker.svg) **Рабочая нагрузка** → ![cube](../../../_assets/console-icons/cube.svg) **Поды**.
+  1. В списке подов выберите под, для которого хотите посмотреть статистику.
+  1. Перейдите на вкладку **Мониторинг**.
 
      Откроются виджеты с метриками пода Managed Service for Kubernetes. Метрики перечислены в [справочнике](../../metrics.md#managed-kubernetes-pod-metrics).
 

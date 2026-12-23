@@ -8,7 +8,7 @@
 
 ![mlops-pipeline](../_assets/architecture/mlops.svg)
 
-В качестве среды разработки и тестирования используется виртуальная машина DSVM. Масштабируемый управляемый сервис [Yandex Managed Service for GitLab](../managed-gitlab/index.md) обеспечивает работу инстанса GitLab с предустановленным пакетом [ML Registry](https://docs.gitlab.com/user/project/ml/model_registry/). Благодаря этому вы можете пользоваться следующими инструментами MLOps:
+В качестве среды разработки и тестирования используется виртуальная машина из публичного образа [Ubuntu 24.04 LTS OSLogin](https://yandex.cloud/ru/marketplace/products/yc/ubuntu-2404-lts-oslogin). Масштабируемый управляемый сервис [Yandex Managed Service for GitLab](../managed-gitlab/index.md) обеспечивает работу инстанса GitLab с предустановленным пакетом [ML Registry](https://docs.gitlab.com/user/project/ml/model_registry/). Благодаря этому вы можете пользоваться следующими инструментами MLOps:
 
 * Реестр моделей (Model Registry) для логирования метрик, анализа экспериментов по применению модели и оценки качества.
 * Каталог экспериментов (Model Experiments) для управления хранением и версионированием модели.
@@ -43,7 +43,7 @@
 
 ### Compute Cloud {#compute}
 
-Для локального тестирования и загрузки изменений в репозиторий с исходным кодом модели используется виртуальная машина [Data Science Virtual Machine](../compute/operations/dsvm/index.md). Отдельная ВМ может использоваться для развертывания GitLab Runner.
+Для локального тестирования и загрузки изменений в репозиторий с исходным кодом модели используется виртуальная машина из публичного образа [Ubuntu 24.04 LTS OSLogin](https://yandex.cloud/ru/marketplace/products/yc/ubuntu-2404-lts-oslogin). Отдельная ВМ может использоваться для развертывания GitLab Runner.
 
 ## Тестовая модель {#sample-ml}
 
@@ -94,7 +94,7 @@
   1. В сети `net-gitlab` [создайте группу безопасности](../vpc/operations/security-group-create.md) с именем `gitlab-sg` для работы [инстанса Managed Service for GitLab](../managed-gitlab/concepts/index.md#instance) и ВМ. Настройте правила в этой группе безопасности [по инструкции](../managed-gitlab/operations/configure-security-group.md).
   1. [Создайте](../iam/operations/sa/create.md) сервисный аккаунт `gitlab-sa` и [назначьте](../iam/operations/sa/assign-role-for-sa.md) ему [роли](../iam/concepts/access-control/roles.md) `compute.admin`, `vpc.admin` и `iam.serviceAccounts.user`.
   1. [Создайте и активируйте инстанс GitLab](../managed-gitlab/operations/instance/instance-create.md) любой подходящей конфигурации. При создании инстанса укажите созданные ранее подсеть и группу безопасности.
-  1. [Создайте ВМ из образа DSVM](../compute/operations/dsvm/quickstart.md) с именем `vm-mlops` в зоне доступности `ru-central1-a` и созданной ранее подсети. При создании ВМ укажите созданную ранее группу безопасности.
+  1. [Создайте ВМ из публичного образа Ubuntu 24.04 LTS OSLogin](../compute/operations/images-with-pre-installed-software/create.md) с именем `vm-mlops` в зоне доступности `ru-central1-a` и созданной ранее подсети. При создании ВМ укажите созданную ранее группу безопасности.
 
 - Terraform {#tf}
 
@@ -111,7 +111,7 @@
         * [подсеть](../vpc/concepts/network.md#subnet);
         * [группа безопасности](../vpc/concepts/security-groups.md) и правила, необходимые для работы инстанса Managed Service for GitLab;
         * инстанс Managed Service for GitLab;
-        * ВМ с образом [DSVM](https://yandex.cloud/ru/marketplace/products/yc/dsvm);
+        * ВМ с образом [Ubuntu 24.04 LTS OSLogin](https://yandex.cloud/ru/marketplace/products/yc/ubuntu-2404-lts-oslogin);
         * сервисный аккаунт.
 
     1. Укажите в файле `ml-ops-managed-gitlab.tf` значения параметров:

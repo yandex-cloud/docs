@@ -34,6 +34,11 @@ alternate:
   1. [Перейдите]({{ link-console-main }}/link/compute) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_compute }}**.
   1. На панели слева выберите ![server](../../../_assets/console-icons/server.svg) **{{ ui-key.yacloud.compute.instances_jsoza }}**.
   1. Нажмите кнопку **{{ ui-key.yacloud.compute.instances.button_create }}**.
+  1. В блоке **{{ ui-key.yacloud.compute.instances.create.section_base }}** задайте имя ВМ:
+
+      {% include [name-format](../../../_includes/name-format.md) %}
+
+      {% include [name-fqdn](../../../_includes/compute/name-fqdn.md) %}
   1. В блоке **{{ ui-key.yacloud.compute.instances.create.section_image }}** выберите один из [образов](../../concepts/image.md) {{ marketplace-full-name }}.
   1. В блоке **{{ ui-key.yacloud.k8s.node-groups.create.section_allocation-policy }}** выберите [зону доступности](../../../overview/concepts/geo-scope.md), в которой будет находиться ВМ.
   1. В блоке **{{ ui-key.yacloud.compute.instances.create.section_platform }}** выберите одну из готовых конфигураций или создайте свою.
@@ -43,15 +48,10 @@ alternate:
 
           * У каждой сети должна быть как минимум одна [подсеть](../../../vpc/concepts/network.md#subnet). Если подсети нет, создайте ее, выбрав **{{ ui-key.yacloud.component.vpc.network-select.button_create-subnetwork }}**.
           * Если сети нет, нажмите **{{ ui-key.yacloud.component.vpc.network-select.button_create-network }}** и создайте ее.
+      
       * В поле **{{ ui-key.yacloud.component.compute.network-select.field_external }}** выберите способ назначения адреса `{{ ui-key.yacloud.component.compute.network-select.switch_auto }}`, чтобы назначить случайный IP-адрес из пула адресов {{ yandex-cloud }}.
       * Выберите [подходящие группы безопасности](../../../vpc/concepts/security-groups.md). Если оставить поле пустым, то виртуальной машине будет автоматически назначена группа безопасности по умолчанию.
   1. {% include [section-access](../../../_includes/compute/create/section-access.md) %}
-  1. В блоке **{{ ui-key.yacloud.compute.instances.create.section_base }}** задайте имя ВМ:
-
-      {% include [name-format](../../../_includes/name-format.md) %}
-
-      {% include [name-fqdn](../../../_includes/compute/name-fqdn.md) %}
-
   1. Разверните блок **{{ ui-key.yacloud.compute.instances.create.section_additional }}** и в поле **{{ ui-key.yacloud.compute.instance.overview.field_serial-port-enable }}** включите опцию **{{ ui-key.yacloud.compute.instances.create.value_serial-port-enable }}**.
   1. Нажмите кнопку **{{ ui-key.yacloud.compute.instances.create.button_create }}**.
 
@@ -185,6 +185,7 @@ alternate:
 
           * `true` — чтобы включить доступ к ВМ по {{ oslogin }}. В этом случае доступ по SSH-ключу, заданному через метаданные, будет невозможен.
           * `false` — чтобы отключить доступ к ВМ по {{ oslogin }}. Доступ к ВМ будет возможен только по SSH-ключу, заданному через метаданные.
+      
       * `serial-port-enable=0` — параметр, запрещающий доступ к ВМ через серийную консоль.
       * `ssh-keys` — имя локального пользователя ВМ и содержимое [публичного SSH-ключа](../vm-connect/ssh.md#creating-ssh-keys), с которым этот пользователь сможет подключаться к ВМ по SSH.
 

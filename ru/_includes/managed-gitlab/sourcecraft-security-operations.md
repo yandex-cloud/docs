@@ -11,7 +11,9 @@
 - Интерфейс {{ src-name }} {#src}
 
   1. Откройте [главную страницу]({{ link-src-main }}) {{ src-name }}.
-  1. Перейдите к списку **{{ ui-key.sourcecraft.lib.organizations_5CjkW }}** и выберите организацию {{ yandex-cloud }}, в которой находится инстанс {{ GL }}.
+  1. {% include [open-account](../sourcecraft/open-account.md) %}
+  1. Выберите ![image](../../_assets/console-icons/briefcase.svg) **{{ ui-key.sourcecraft.lib.organizations_5CjkW }}**.
+  1. Выберите организацию {{ yandex-cloud }}, в которой находится инстанс {{ GL }}.
   1. На странице организации в разделе ![image](../../_assets/console-icons/shield-exclamation.svg) **{{ ui-key.sourcecraft.mainApp.route_security_4Dbxc }}** откройте секцию ![image](../../_assets/console-icons/circles-4-square.svg) **{{ ui-key.sourcecraft.mainApp.route_security-overview_dQuX9 }}**.
   1. Убедитесь, что дополнение {{ src-name }} Security подключено. Если вместо результатов сканирований отображается предложение включить дополнение **Безопасность**, подключите его для выбранной организации.
 
@@ -47,7 +49,7 @@
 - Интерфейс {{ src-name }} {#src}
 
   1. Откройте организацию, для которой вы подключили дополнение {{ src-name }} Security.
-  1. Перейдите к списку репозиториев организации и дождитесь появления зеркалируемых репозиториев инстанса {{ GL }}.
+  1. На панели слева выберите ![image](../../_assets/console-icons/archive.svg) **{{ ui-key.sourcecraft.lib.repositories_vLJYc }}** и дождитесь появления зеркалируемых репозиториев инстанса {{ GL }}.
 
       Их имена формируются из пути исходного репозитория: например, `test-group/test-subgroup/example-repo` преобразуется в `test-group-test-subgroup-example-repo`. Подробнее о [преобразовании адресов](../../managed-gitlab/concepts/sourcecraft-security.md#repository-paths).
 

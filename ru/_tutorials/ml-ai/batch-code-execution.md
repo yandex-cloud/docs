@@ -115,6 +115,7 @@
 
     ```python
     import torch
+    import torch.nn as nn
     import torchvision
     import torchvision.transforms as transforms
     import torch.optim as optim
@@ -331,5 +332,6 @@
 ## Как удалить созданные ресурсы {#clear-out}
 
 Чтобы перестать платить за созданные ресурсы:
+
 * [Удалите](../../functions/operations/function/function-delete.md) функцию.
 * [Удалите](../../datasphere/operations/projects/delete.md) проект.

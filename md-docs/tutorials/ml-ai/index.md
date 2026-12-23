@@ -22,11 +22,6 @@
 
 ## Аналитика с помощью Yandex DataSphere {#datasphere-analytics}
 
-* [Анализ данных с помощью Yandex Query](yq.md)
-* [Работа с данными в Yandex Object Storage](yq-storage.md)
-* [Работа с данными в Yandex Managed Service for ClickHouse®](yq-clickhouse.md)
-* [Работа с данными в Yandex Managed Service for PostgreSQL](yq-postgre.md)
-* [Федеративные запросы к данным](yq-federative-queries.md)
 * [Использование сервиса Yandex Managed Service for Apache Spark™ в Yandex DataSphere](../dataplatform/spark-and-datasphere.md)
 
 ## Разработка с помощью Yandex Managed Service for GitLab {#gitlab-development}

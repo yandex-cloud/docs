@@ -55,9 +55,10 @@ alternate:
 1. В [консоли управления]({{ link-console-main }}) выберите каталог.
 1. [Перейдите]({{ link-console-main }}/link/managed-kubernetes) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-kubernetes }}**.
 1. Выберите [кластер {{ managed-k8s-name }}](../../concepts/index.md#kubernetes-cluster).
-1. Нажмите на вкладку **{{ ui-key.yacloud.shared.layout.PageTabs.button_other_hnYwF }}** ![chevron-down](../../../_assets/console-icons/chevron-down.svg) и выберите **{{ ui-key.yacloud.k8s.cluster.switch_marketplace }}**.
-1. В разделе **{{ ui-key.yacloud.marketplace-v2.label_available-products }}** выберите [KEDA с поддержкой {{ monium-full-name }}](/marketplace/products/yc/keda) и нажмите кнопку **{{ ui-key.yacloud.marketplace-v2.button_k8s-product-use }}**.
+1. Перейдите на вкладку **{{ ui-key.yacloud.k8s.cluster.switch_marketplace }}**.
+1. В разделе **{{ ui-key.yacloud.marketplace-v2.label_available-products }}** выберите [KEDA с поддержкой {{ monium-name }}](/marketplace/products/yc/keda) и нажмите кнопку **{{ ui-key.yacloud.marketplace-v2.button_k8s-product-use }}**.
 1. Задайте настройки приложения:
+   
    * **Пространство имен** — создайте новое [пространство имен](../../concepts/index.md#namespace) `keda-system`. Если вы оставите пространство имен по умолчанию, KEDA может работать некорректно.
    * **Название приложения** — укажите название приложения.
    * **Ключ сервисного аккаунта** — скопируйте в это поле содержимое файла `authorized-key.json`.
@@ -109,9 +110,11 @@ alternate:
    Параметры прореживания (`downsampling`). Для работы автомасштабирования нужно выбрать хотя бы один из параметров:
    * `downsampling.gridAggregation` — [функция агрегации](../../../monium/concepts/decimation.md#aggregation-functions) данных. Возможные значения: `MAX`, `MIN`, `SUM`, `AVG`, `LAST`, `COUNT`. Значение по умолчанию — `AVG`.
    * `downsampling.gapFilling` — настройки заполнения пропусков в данных:
+     
      * `NULL` — возвращает `null` в качестве значения метрики и `timestamp` в качестве временной метки.
      * `NONE` — не возвращает значений.
      * `PREVIOUS` — возвращает значение из предыдущей точки.
+   
    * `downsampling.maxPoints` — максимальное количество точек, которое будет получено в ответе на запрос. Значение параметра должно быть больше `10`.
    * `downsampling.gridInterval` — ширина временного окна (сетки) в миллисекундах. Используется для прореживания: точки внутри окна объединяются в одну при помощи функции агрегации. Значение параметра должно быть больше `0`.
    * `downsampling.disabled` — отключение прореживания данных. Возможные значения: `true` или `false`.
@@ -123,10 +126,12 @@ alternate:
      {% endnote %}
 
    Параметры временного окна:
+   
    * `timeWindow` — временной период, в котором рассчитывается функция агрегации (в формате `DdHhMmSs`, например `5d10h30m20s`).
    * `timeWindowOffset` — задержка вычисления функции во временном окне.
 
    Параметры логирования:
+   
    * `logLevel` — уровень логирования. Возможные значения: `debug`, `info`, `warn`, `error`, `none`. Значение по умолчанию — `info`.
    * `logMetrics` — разрешить логирование запросов {{ monium-name }}: `true` или `false`. Значение по умолчанию — `false`.
    * `logAggregation` — разрешить логирование агрегации данных: `true` или `false`. Значение по умолчанию — `false`.

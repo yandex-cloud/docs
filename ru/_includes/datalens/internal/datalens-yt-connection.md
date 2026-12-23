@@ -28,6 +28,11 @@
 
 
 
+## Лимиты запросов к источнику {#request-limit-settings}
+
+{% include [datalens-db-connection-request-limit](../../../_includes/datalens/operations/datalens-db-connection-request-limit.md) %}
+
+
 ## Дополнительные настройки {#additional-settings}
 
 {% include [datalens-db-connection-export-settings](../../../_includes/datalens/operations/datalens-db-connection-export-settings.md) %}

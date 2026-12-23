@@ -6,8 +6,6 @@ alternate:
 ---
 # Настроить запись логов L7-балансировщика
 
-{% include [monium-logs-kz-note](../../_includes/application-load-balancer/monium-logs-kz-note.md) %}
-
 Логи L7-балансировщика записываются в [{{ monium-logs-name }}](../../monium/logs/quickstart-resources.md) в [проект каталога](*monium-folder-project) с балансировщиком. Если вы ранее настраивали запись логов в {{ cloud-logging-name }}, идентификатор лог-группы можно оставить в конфигурации: теперь он игнорируется.
 
 {% note info %}

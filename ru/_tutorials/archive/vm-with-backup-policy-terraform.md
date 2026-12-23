@@ -69,9 +69,6 @@
 
             ```yaml
             #cloud-config
-            datasource:
-             Ec2:
-              strict_id: false
             ssh_pwauth: no
             users:
             - name: <имя_пользователя>
@@ -119,7 +116,7 @@
 
 Чтобы перестать платить за созданные ресурсы:
 
-1. Откройте конфигурационный файл `backup-policy-auto-binding.tf` и удалите описание создаваемой инфраструктуры из файла.
+1. Откройте конфигурационный файл `backup-policy-auto-binding-config.tf` и удалите описание создаваемой инфраструктуры из файла.
 1. Примените изменения:
 
     {% include [terraform-validate-plan-apply](../_tutorials_includes/terraform-validate-plan-apply.md) %}

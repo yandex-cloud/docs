@@ -18,9 +18,10 @@ alternate:
   1. [Перейдите]({{ link-console-main }}/link/compute) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_compute }}**.
   1. На панели слева выберите ![image](../../../_assets/console-icons/layers-3-diagonal.svg) **{{ ui-key.yacloud.compute.instance-groups_hx3kX }}**.
   1. Выберите группу, которую хотите изменить.
-  1. Нажмите кнопку ![pencil](../../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.common.edit }}**.
+  1. На панели над вкладками нажмите кнопку ![pencil](../../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.common.edit }}**.
   1. В блоке **{{ ui-key.yacloud.compute.groups.create.section_health-check }}** включите опцию **{{ ui-key.yacloud.compute.groups.create.field_enable-health-check }}**.
   1. Задайте настройки проверок состояния:
+     
      * **{{ ui-key.yacloud.load-balancer.network-load-balancer.label_health-check-protocol }}** — `{{ ui-key.yacloud.common.label_http }}` или `{{ ui-key.yacloud.common.label_tcp }}`.
      * **{{ ui-key.yacloud.load-balancer.network-load-balancer.label_health-check-path }}** (для HTTP) — URL‐путь запроса, на который {{ ig-name }} будет отправлять запросы проверки для HTTP.
      * **{{ ui-key.yacloud.load-balancer.network-load-balancer.label_health-check-port }}** — порт из диапазона 1-32767, на который {{ ig-name }} будет отправлять запросы проверки.
@@ -30,13 +31,20 @@ alternate:
        Поддерживается только HTTP/1.1 и ниже.
 
        {% endnote %}
+     
      * **{{ ui-key.yacloud.load-balancer.network-load-balancer.label_health-check-timeout }}** — время ожидания ответа в секундах.  
+       
        Если вы [подключили группу к сетевому балансировщику](create-with-balancer.md), рекомендуем здесь выставить значение _больше_, чем в балансировщике.
+     
      * **{{ ui-key.yacloud.load-balancer.network-load-balancer.label_health-check-interval }}** — интервал проверок в секундах.С этим интервалом {{ ig-name }} будет проверять состояние приложения.
      * **{{ ui-key.yacloud.load-balancer.network-load-balancer.label_health-check-healthy-threshold }}** — количество успешных проверок, после которого виртуальная машина будет считаться работающей нормально.  
+        
         Если вы подключили группу к сетевому балансировщику, рекомендуем здесь выставить значение _меньше_, чем в балансировщике.
+     
      * **{{ ui-key.yacloud.load-balancer.network-load-balancer.label_health-check-unhealthy-threshold }}** — количество неудачных проверок, после которого виртуальная машина будет считаться неработающей.
+       
        Если вы подключили группу к сетевому балансировщику, рекомендуем здесь выставить значение _больше_, чем в балансировщике.
+  
   1. Нажмите кнопку **{{ ui-key.yacloud.common.save }}**.
 
 - CLI {#cli}

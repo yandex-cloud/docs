@@ -271,8 +271,9 @@ kubectl logs -l k8s-app=kube-dns -n kube-system --all-containers=true
 
 1. В [консоли управления](https://console.yandex.cloud) выберите каталог.
 1. [Перейдите](https://console.yandex.cloud/link/managed-kubernetes) в сервис **Managed Service for&nbsp;Kubernetes**.
-1. Нажмите на имя нужного кластера Managed Service for Kubernetes и выберите вкладку **Управление узлами**.
-1. Перейдите на вкладку **Узлы** и нажмите на имя любого узла Managed Service for Kubernetes.
+1. Нажмите на имя нужного кластера Managed Service for Kubernetes.
+1. На вкладке **Ресурсы Kubernetes** выберите раздел ![graph-node](../../_assets/console-icons/graph-node.svg) **Узлы**
+1. Нажмите на имя любого узла Managed Service for Kubernetes.
 1. Перейдите на вкладку **Мониторинг**.
 1. Убедитесь, что на графике **CPU, [cores]** значения используемой мощности CPU `used` не достигают значений доступной мощности CPU `total`. Проверьте это для всех узлов кластера Managed Service for Kubernetes.
 
@@ -422,8 +423,10 @@ FATA[0000] rpc error: code = Unknown desc = error testing repository connectivit
      1. В [консоли управления](https://console.yandex.cloud) выберите каталог.
      1. [Перейдите](https://console.yandex.cloud/link/managed-kubernetes) в сервис **Managed Service for&nbsp;Kubernetes**.
      1. Нажмите на имя нужного кластера Kubernetes.
+     1. Перейдите на вкладку **Управление кластером**.
+     1. Выберите раздел ![image](../../_assets/console-icons/house.svg) **Обзор**.
      1. В блоке **Конфигурация мастера** нажмите на имя подсети.
-     1. Нажмите кнопку ![subnets](../../_assets/console-icons/pencil.svg) **Редактировать** в правом верхнем углу.
+     1. На панели над вкладками нажмите кнопку ![pencil](../../_assets/console-icons/pencil.svg) **Редактировать**.
      1. В открывшемся окне раскройте блок **Настройки DHCP**.
      1. Нажмите кнопку **Добавить NTP-сервер** и укажите IP-адрес NTP-сервера.
      1. Нажмите **Сохранить изменения**.

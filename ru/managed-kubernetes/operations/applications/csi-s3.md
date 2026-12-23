@@ -15,6 +15,7 @@ alternate:
 {% include [csi-s3-actual](../../../_includes/managed-kubernetes/csi-s3-actual.md) %}
 
 Установить Container Storage Interface для S3 можно следующими способами:
+
 * [В консоли управления с помощью {{ marketplace-name }}](#marketplace-install)
 * [C помощью Helm-чарта из репозитория {{ marketplace-name }}](#helm-install)
 * [С помощью Helm-чарта из репозитория на GitHub](#helm-github-install)
@@ -34,7 +35,7 @@ alternate:
 1. В [консоли управления]({{ link-console-main }}) выберите каталог.
 1. [Перейдите]({{ link-console-main }}/link/managed-kubernetes) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-kubernetes }}**.
 1. Выберите [кластер {{ managed-k8s-name }}](../../concepts/index.md#kubernetes-cluster).
-1. Нажмите на вкладку **{{ ui-key.yacloud.shared.layout.PageTabs.button_other_hnYwF }}** ![chevron-down](../../../_assets/console-icons/chevron-down.svg) и выберите **{{ ui-key.yacloud.k8s.cluster.switch_marketplace }}**.
+1. Перейдите на вкладку **{{ ui-key.yacloud.k8s.cluster.switch_marketplace }}**.
 1. В разделе **{{ ui-key.yacloud.marketplace-v2.label_available-products }}** выберите [Container Storage Interface для S3](/marketplace/products/yc/csi-s3) и нажмите кнопку **{{ ui-key.yacloud.marketplace-v2.button_k8s-product-use }}**.
 1. Задайте настройки приложения:
    * **Пространство имен** — выберите [пространство имен](../../concepts/index.md#namespace) `kube-system`.
@@ -50,11 +51,14 @@ alternate:
    * **Адрес S3-сервиса** — адрес S3-сервиса, который будет использовать приложение. По умолчанию `https://{{ s3-storage-host }}`.
    * **Опции монтирования GeeseFS** — опции монтирования для программы GeeseFS. Полный список опций приведен в [документации GeeseFS](https://github.com/yandex-cloud/geesefs).
    * **Политика очистки томов** — выберите политику очистки томов PersistentVolume при удалении PersistentVolumeClaim:
+     
      * **Retain** — сохранять том.
      * **Delete** — удалять том.
+   
    * **Название класса хранения** — если вы ранее выбрали опцию **Создать класс хранения**, укажите имя нового класса хранилища.
    * **Название секрета** — если вы ранее выбрали опцию **Создать секрет**, укажите имя нового секрета, который будет создан для класса хранилища. В ином случае укажите имя существующего секрета, который будет использован для класса хранилища.
    * **Игнорировать все политики taint** — выберите эту опцию, чтобы драйвер CSI, который монтирует файловую систему на узлах, игнорировал все политики taint для узлов кластера {{ managed-k8s-name }}.
+
 1. Нажмите кнопку **{{ ui-key.yacloud.k8s.cluster.marketplace.button_install }}**.
 1. Дождитесь перехода приложения в статус `Deployed`.
 

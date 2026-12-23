@@ -4,6 +4,72 @@
 
 ## Текущая версия {#latest-release}
 
+### Версия 1.57.0 (23.12.26) {#v-1-57-0}
+
+#### Apache Hive™ Metastore {#v-1-57-0-metastore-name}
+
+* Добавлены параметры `--maintenance-window-slot` и `--maintenance-anytime` в команды для настройки слотов обслуживания:
+  * `yc managed-metastore cluster create`;
+  * `yc managed-metastore cluster update`.
+
+#### Managed Service for Apache Airflow™ {#v-1-57-0-maf-name}
+
+* Добавлены параметры `--maintenance-window-slot` и `--maintenance-anytime` в команды для настройки слотов обслуживания:
+  * `yc managed-airflow cluster create`;
+  * `yc managed-airflow cluster update`.
+
+#### Managed Service for Apache Kafka® {#v-1-57-0-mkf-name}
+
+* Добавлены параметры `--maintenance-window-slot` и `--maintenance-anytime` в команды для настройки слотов обслуживания:
+  * `yc managed-kafka cluster create`;
+  * `yc managed-kafka cluster update`.
+
+#### Managed Service for MySQL® {#v-1-57-0-mmy-name}
+
+* Добавлены параметры `--maintenance-window-slot` и `--maintenance-anytime` в команды для настройки слотов обслуживания:
+  * `yc managed-mysql cluster create`;
+  * `yc managed-mysql cluster update`;
+  * `yc managed-mysql cluster restore`.
+
+#### Managed Service for OpenSearch {#v-1-57-0-mos-name}
+
+* Добавлены параметры `--maintenance-window-slot` и `--maintenance-anytime` в команды для настройки слотов обслуживания:
+  * `yc managed-opensearch cluster create`;
+  * `yc managed-opensearch cluster update`;
+  * `yc managed-opensearch cluster restore`.
+
+#### Yandex Managed Service for Valkey™ {#v-1-57-0-mrd-name}
+
+* Добавлены параметры `--maintenance-window-slot` и `--maintenance-anytime` в команды для настройки слотов обслуживания:
+  * `yc managed-redis cluster create`;
+  * `yc managed-redis cluster update`;
+  * `yc managed-redis cluster restore`.
+
+#### Managed Service for Apache Spark™ {#v-1-57-0-msp-name}
+
+* Добавлены параметры `--maintenance-window-slot` и `--maintenance-anytime` в команды для настройки слотов обслуживания:
+  * `yc managed-spark cluster create`;
+  * `yc managed-spark cluster update`.
+
+#### Managed Service for Trino {#v-1-57-0-mtr-name}
+
+* Добавлены параметры `--maintenance-window-slot` и `--maintenance-anytime` в команды для настройки слотов обслуживания:
+  * `yc managed-trino cluster create`;
+  * `yc managed-trino cluster update`.
+
+#### Yandex Identity Hub {#v-1-57-0-org-name}
+
+* Добавлена группа команд `yc organization-manager idp application linked application` для управления приложениями со ссылкой:
+  * `yc organization-manager idp application linked application get`;
+  * `yc organization-manager idp application linked application list`;
+  * `yc organization-manager idp application linked application create`;
+  * `yc organization-manager idp application linked application update`;
+  * `yc organization-manager idp application linked application delete`;
+  * `yc organization-manager idp application linked application suspend`;
+  * `yc organization-manager idp application linked application reactivate`.
+
+## Предыдущие релизы {#previous-release}
+
 ### Версия 1.56.0 (22.12.26) {#v-1-56-0}
 
 #### Apache Hive™ Metastore {#v-1-56-0-metastore-name}
@@ -49,8 +115,6 @@
   * `yc organization-manager idp user create`;
   * `yc organization-manager idp user update`;
   * `yc organization-manager idp user suspend`.
-
-## Предыдущие релизы {#previous-release}
 
 ### Версия 1.55.0 (18.12.26) {#v-1-55-0}
 

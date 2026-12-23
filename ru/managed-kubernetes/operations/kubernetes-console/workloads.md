@@ -23,16 +23,17 @@ alternate:
 
   1. В [консоли управления]({{ link-console-main }}) выберите [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder).
   1. [Перейдите]({{ link-console-main }}/link/managed-kubernetes) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-kubernetes }}**.
-  1. Выберите кластер {{ managed-k8s-name }} и перейдите на вкладку **{{ ui-key.yacloud.k8s.cluster.switch_workloads }}**.
-  1. Перейдите на вкладку с типом рабочей нагрузки, которую нужно создать:
+  1. Выберите кластер {{ managed-k8s-name }}.
+  1. На вкладке **{{ ui-key.yacloud.k8s.cluster.switch_k8s-resources }}** выберите раздел ![worker](../../../_assets/console-icons/person-worker.svg) **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_workloads }}** и тип рабочей нагрузки, которую нужно создать:
 
-      * **{{ ui-key.yacloud.k8s.workloads.label_pods }}**;
-      * **{{ ui-key.yacloud.k8s.workloads.label_deployments }}**;
-      * **{{ ui-key.yacloud.k8s.workloads.label_daemon-sets }}**;
-      * **{{ ui-key.yacloud.k8s.workloads.label_stateful-sets }}**;
-      * **{{ ui-key.yacloud.k8s.workloads.label_hpa }}**;
-      * **{{ ui-key.yacloud.k8s.workloads.label_jobs }}**;
-      * **{{ ui-key.yacloud.k8s.workloads.label_cron-jobs }}**.
+      * ![cube](../../../_assets/console-icons/cube.svg) **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_pods }}**;
+      * ![rocket](../../../_assets/console-icons/rocket.svg) **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_deployments }}**;
+      * ![gear](../../../_assets/console-icons/gear-branches.svg) **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_daemon-sets }}**;
+      * ![disk](../../../_assets/console-icons/floppy-disk.svg) **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_stateful-sets }}**;
+      * ![chevrons](../../../_assets/console-icons/chevrons-expand-horizontal.svg) **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_hpa }}**;
+      * ![trolley](../../../_assets/console-icons/trolley.svg) **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_jobs }}**;
+      * ![clock](../../../_assets/console-icons/clock.svg) **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_cron-jobs }}**.
+  
   1. Нажмите кнопку создания выбранной рабочей нагрузки.
   1. В выпадающем списке выберите **{{ ui-key.yacloud.k8s.cluster.field_namespace }}**, в котором будет создана рабочая нагрузка.
   1. Заполните файл манифеста в соответствии с документацией Kubernetes: [под](https://kubernetes.io/docs/concepts/workloads/pods/), [контроллер Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/), [контроллер DaemonSet](https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/), [контроллер StatefulSet](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/), [HPA](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale-walkthrough/), [задача](https://kubernetes.io/docs/concepts/workloads/controllers/job/), [cron-задача](https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/).
@@ -54,16 +55,17 @@ alternate:
 
   1. В [консоли управления]({{ link-console-main }}) выберите [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder).
   1. [Перейдите]({{ link-console-main }}/link/managed-kubernetes) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-kubernetes }}**.
-  1. Выберите кластер {{ managed-k8s-name }} и перейдите на вкладку **{{ ui-key.yacloud.k8s.cluster.switch_workloads }}**.
-  1. Перейдите на вкладку с типом рабочей нагрузки, которую нужно отредактировать:
+  1. Выберите кластер {{ managed-k8s-name }}.
+  1. На вкладке **{{ ui-key.yacloud.k8s.cluster.switch_k8s-resources }}** выберите раздел ![worker](../../../_assets/console-icons/person-worker.svg) **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_workloads }}** и тип рабочей нагрузки, которую нужно отредактировать:
 
-      * **{{ ui-key.yacloud.k8s.workloads.label_pods }}**;
-      * **{{ ui-key.yacloud.k8s.workloads.label_deployments }}**;
-      * **{{ ui-key.yacloud.k8s.workloads.label_daemon-sets }}**;
-      * **{{ ui-key.yacloud.k8s.workloads.label_stateful-sets }}**;
-      * **{{ ui-key.yacloud.k8s.workloads.label_hpa }}**;
-      * **{{ ui-key.yacloud.k8s.workloads.label_jobs }}**;
-      * **{{ ui-key.yacloud.k8s.workloads.label_cron-jobs }}**.
+      * ![cube](../../../_assets/console-icons/cube.svg) **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_pods }}**;
+      * ![rocket](../../../_assets/console-icons/rocket.svg) **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_deployments }}**;
+      * ![gear](../../../_assets/console-icons/gear-branches.svg) **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_daemon-sets }}**;
+      * ![disk](../../../_assets/console-icons/floppy-disk.svg) **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_stateful-sets }}**;
+      * ![chevrons](../../../_assets/console-icons/chevrons-expand-horizontal.svg) **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_hpa }}**;
+      * ![trolley](../../../_assets/console-icons/trolley.svg) **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_jobs }}**;
+      * ![clock](../../../_assets/console-icons/clock.svg) **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_cron-jobs }}**.
+  
   1. В строке рабочей нагрузки нажмите значок ![ellipsis](../../../_assets/console-icons/ellipsis.svg) и выберите ![pencil](../../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.common.edit }}**.
   1. Внесите изменения в файл манифеста в правой части экрана. Изменения будут выделены цветом.
   1. В правом верхнем углу нажмите кнопку **{{ ui-key.yacloud.common.save }}**.
@@ -82,9 +84,9 @@ alternate:
 
   1. В [консоли управления]({{ link-console-main }}) выберите [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder).
   1. [Перейдите]({{ link-console-main }}/link/managed-kubernetes) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-kubernetes }}**.
-  1. Выберите кластер {{ managed-k8s-name }} и перейдите на вкладку **{{ ui-key.yacloud.k8s.cluster.switch_workloads }}**.
-  1. Перейдите на вкладку **{{ ui-key.yacloud.k8s.workloads.label_cron-jobs }}**.
-  1. В строке cron-задачи нажмите значок ![ellipsis](../../../_assets/console-icons/ellipsis.svg) и выберите **{{ ui-key.yacloud.common.start }}** или **{{ ui-key.yacloud.common.stop }}**.
+  1. Выберите кластер {{ managed-k8s-name }}.
+  1. На вкладке **{{ ui-key.yacloud.k8s.cluster.switch_k8s-resources }}** выберите раздел ![worker](../../../_assets/console-icons/person-worker.svg) **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_workloads }}** → ![clock](../../../_assets/console-icons/clock.svg) **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_cron-jobs }}**.
+  1. В строке cron-задачи нажмите значок ![ellipsis](../../../_assets/console-icons/ellipsis.svg) и выберите ![image](../../../_assets/console-icons/play.svg) **{{ ui-key.yacloud.common.start }}** или ![image](../../../_assets/console-icons/square.svg) **{{ ui-key.yacloud.common.stop }}**.
   1. Подтвердите действие.
 
 {% endlist %}
@@ -101,16 +103,17 @@ alternate:
 
   1. В [консоли управления]({{ link-console-main }}) выберите [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder).
   1. [Перейдите]({{ link-console-main }}/link/managed-kubernetes) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-kubernetes }}**.
-  1. Выберите кластер {{ managed-k8s-name }} и перейдите на вкладку **{{ ui-key.yacloud.k8s.cluster.switch_workloads }}**.
-  1. Перейдите на вкладку с типом рабочей нагрузки, которую нужно удалить:
+  1. Выберите кластер {{ managed-k8s-name }}.
+  1. На вкладке **{{ ui-key.yacloud.k8s.cluster.switch_k8s-resources }}** выберите раздел ![worker](../../../_assets/console-icons/person-worker.svg) **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_workloads }}** и тип рабочей нагрузки, которую нужно удалить:
 
-      * **{{ ui-key.yacloud.k8s.workloads.label_pods }}**;
-      * **{{ ui-key.yacloud.k8s.workloads.label_deployments }}**;
-      * **{{ ui-key.yacloud.k8s.workloads.label_daemon-sets }}**;
-      * **{{ ui-key.yacloud.k8s.workloads.label_stateful-sets }}**;
-      * **{{ ui-key.yacloud.k8s.workloads.label_hpa }}**;
-      * **{{ ui-key.yacloud.k8s.workloads.label_jobs }}**;
-      * **{{ ui-key.yacloud.k8s.workloads.label_cron-jobs }}**.
+      * ![cube](../../../_assets/console-icons/cube.svg) **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_pods }}**;
+      * ![rocket](../../../_assets/console-icons/rocket.svg) **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_deployments }}**;
+      * ![gear](../../../_assets/console-icons/gear-branches.svg) **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_daemon-sets }}**;
+      * ![disk](../../../_assets/console-icons/floppy-disk.svg) **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_stateful-sets }}**;
+      * ![chevrons](../../../_assets/console-icons/chevrons-expand-horizontal.svg) **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_hpa }}**;
+      * ![trolley](../../../_assets/console-icons/trolley.svg) **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_jobs }}**;
+      * ![clock](../../../_assets/console-icons/clock.svg) **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_cron-jobs }}**.
+  
   1. В строке рабочей нагрузки нажмите значок ![ellipsis](../../../_assets/console-icons/ellipsis.svg) и выберите ![trash-bin](../../../_assets/console-icons/trash-bin.svg) **{{ ui-key.yacloud.common.delete }}**.
   1. Подтвердите действие.
 

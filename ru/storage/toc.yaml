@@ -372,8 +372,6 @@ items:
               Импорт данных из {{ objstorage-name }}, обработка и экспорт в {{
               mch-name }}
             href: tutorials/s3-data-processing-ch.md
-          - name: Работа с данными с помощью {{ yq-full-name }}
-            href: tutorials/yq-storage.md
           - name: >-
               Создание внешней таблицы на базе таблицы из бакета с помощью
               конфигурационного файла
@@ -394,8 +392,6 @@ items:
               Импорт данных из {{ mpg-full-name }} в {{ dataproc-full-name }} с
               помощью Sqoop
             href: tutorials/sqoop-mpg.md
-          - name: Федеративные запросы к данным с помощью {{ yq-name }}
-            href: tutorials/yq-federative-queries.md
           - name: Визуализация данных {{ yq-full-name }}
             href: tutorials/data-from-yandex-query-visualization.md
       - name: Машинное обучение и искусственный интеллект

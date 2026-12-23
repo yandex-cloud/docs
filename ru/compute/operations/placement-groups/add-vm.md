@@ -20,11 +20,10 @@ alternate:
 
   1. В [консоли управления]({{ link-console-main }}) выберите [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder), которому принадлежит группа размещения.
   1. [Перейдите]({{ link-console-main }}/link/compute) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_compute }}**.
-  1. На панели слева выберите ![image](../../../_assets/compute/group-placement-pic.svg) **{{ ui-key.yacloud.compute.placement-groups_3CwzD }}**.
-  1. Перейдите на вкладку **{{ ui-key.yacloud.compute.placement-groups.label_tab-instances }}**.
+  1. На панели слева выберите ![image](../../../_assets/console-icons/copy-transparent.svg) **{{ ui-key.yacloud.compute.placement-groups_3CwzD }}**.
   1. Выберите группу размещения, в которую хотите добавить ВМ.
   1. Перейдите на вкладку **{{ ui-key.yacloud.compute.placement-group.switch_instances }}**.
-  1. В правом верхнем углу нажмите кнопку ![image](../../../_assets/plus-sign.svg) **{{ ui-key.yacloud.compute.placement-group.instances.button_add-instance }}**.
+  1. Нажмите кнопку **{{ ui-key.yacloud.compute.placement-group.instances.button_empty-add }}**.
   1. В открывшемся окне выберите ВМ и нажмите кнопку **{{ ui-key.yacloud.compute.placement-group.instances.popup-add_button_add }}**.
 
   {% note info %}
@@ -226,6 +225,6 @@ alternate:
 
 {% endlist %}
 
-## Смотрите также {#see-also}
+#### Полезные ссылки {#see-also}
 
-* [Как создать ВМ в группе размещения](create-vm-in-pg.md).
+[Как создать ВМ в группе размещения](create-vm-in-pg.md)

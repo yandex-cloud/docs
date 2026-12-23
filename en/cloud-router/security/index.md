@@ -41,7 +41,9 @@ For more information about assigning roles, see [this {{ iam-full-name }} guide]
 
 ## Roles this service has {#roles-list}
 
-The list below shows all roles used for access control in {{ interconnect-name }}.
+You can use service and primitive roles to manage access to {{ cr-name }} resources.
+
+{% include [cloud-router](../../_mermaid/roles/cloud-router.md) %}
 
 ### Service roles {#service-roles}
 
@@ -56,6 +58,10 @@ The list below shows all roles used for access control in {{ interconnect-name }
 #### cloud-router.prefixEditor {#cloudrouter-prefixEditor}
 
 {% include [cloud-router.prefixEditor](../../_roles/cloud-router/prefixEditor.md) %}
+
+#### cloud-router.policyEditor {#cloudrouter-policyEditor}
+
+{% include [cloud-router.policyEditor](../../_roles/cloud-router/policyEditor.md) %}
 
 #### cloud-router.editor {#cloudrouter-editor}
 

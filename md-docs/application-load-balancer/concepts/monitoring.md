@@ -35,8 +35,6 @@
 
 ## Логирование {#logging}
 
-
-
 Логи балансировщика записываются в [Monium Logs](../../monium/logs/quickstart-resources.md), в [проект каталога](*monium-folder-project) с балансировщиком. [Настроить запись логов](../operations/application-load-balancer-manage-logs.md) можно через CLI, API или Terraform. Управление логированием и просмотр логов в интерфейсе Application Load Balancer пока недоступны.
 
 Как посмотреть логи: [Посмотреть логи L7-балансировщика](../operations/application-load-balancer-get-logs.md).

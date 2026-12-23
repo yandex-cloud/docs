@@ -28,6 +28,10 @@ In {{ baremetal-name }}, you can manage access using both service and primitive 
 
 {% include [baremetal-viewer](../../_roles/baremetal/viewer.md) %}
 
+#### baremetal.user {#baremetal-user}
+
+{% include [baremetal-user](../../_roles/baremetal/user.md) %}
+
 #### baremetal.operator {#baremetal-operator}
 
 {% include [baremetal-operator](../../_roles/baremetal/operator.md) %}

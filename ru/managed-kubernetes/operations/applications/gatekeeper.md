@@ -22,11 +22,12 @@ alternate:
 
 1. Выберите [кластер {{ managed-k8s-name }}](../../concepts/index.md#kubernetes-cluster).
 
-1. Нажмите на вкладку **{{ ui-key.yacloud.shared.layout.PageTabs.button_other_hnYwF }}** ![chevron-down](../../../_assets/console-icons/chevron-down.svg) и выберите **{{ ui-key.yacloud.k8s.cluster.switch_marketplace }}**.
+1. Перейдите на вкладку **{{ ui-key.yacloud.k8s.cluster.switch_marketplace }}**.
 
 1. В разделе **{{ ui-key.yacloud.marketplace-v2.label_available-products }}** выберите [Gatekeeper](https://yandex.cloud/ru/marketplace/products/yc/gatekeeper) и нажмите кнопку **{{ ui-key.yacloud.marketplace-v2.button_k8s-product-use }}**.
 
 1. Задайте настройки приложения:
+    
     * **Пространство имен** — создайте новое [пространство имен](../../concepts/index.md#namespace) (например, `gatekeeper-space`). Если вы оставите пространство имен по умолчанию, Gatekeeper может работать некорректно.
     * **Название приложения** — укажите название приложения.
     * **Интервал между аудитами** — задайте время в секундах между запусками аудитов. Значение `0` отключает выполнение аудитов.

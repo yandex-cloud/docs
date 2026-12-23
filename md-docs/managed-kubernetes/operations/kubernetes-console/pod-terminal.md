@@ -12,10 +12,12 @@
 
   1. В [консоли управления](https://console.yandex.cloud) выберите [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder).
   1. [Перейдите](https://console.yandex.cloud/link/managed-kubernetes) в сервис **Managed Service for&nbsp;Kubernetes**.
-  1. Выберите кластер Managed Service for Kubernetes и перейдите на вкладку **Рабочая нагрузка**.
+  1. Выберите кластер Managed Service for Kubernetes.
+  1. На вкладке **Ресурсы Kubernetes** выберите раздел ![image](../../../_assets/console-icons/person-worker.svg) **Рабочая нагрузка** → ![image](../../../_assets/console-icons/cube.svg) **Поды**.
   1. В строке пода нажмите значок ![ellipsis](../../../_assets/console-icons/ellipsis.svg) и выберите ![Terminal](../../../_assets/console-icons/terminal.svg) **Подключиться**.
 
       В нижней части экрана откроется терминал.
+  
   1. (Опционально) Если в поде несколько контейнеров, откроется терминал первого контейнера, указанного в манифесте пода в поле `spec.containers`.
   
       Чтобы перейти в оболочку другого контейнера, в левом верхнем углу терминала в выпадающем списке выберите нужный.

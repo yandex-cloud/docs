@@ -8,6 +8,7 @@
 Образ приложения содержит предустановленную сборку HashiCorp Vault, которая при помощи [Yandex Key Management Service](../../../kms/index.md) дополнительно поддерживает [Auto Unseal](https://developer.hashicorp.com/vault/docs/concepts/seal#auto-unseal). Сборка подготовлена на основе [HashiCorp Vault](https://github.com/hashicorp/vault/tags) соответствующей версии.
 
 Чтобы установить HashiCorp Vault:
+
 1. [Подготовьте все необходимое для начала работы](#before-you-begin).
 1. Установите HashiCorp Vault с помощью [Yandex Cloud Marketplace](#marketplace-install) или [Helm](#helm-install).
 1. [Выполните инициализацию хранилища](#vault-init).
@@ -15,6 +16,7 @@
 ## Перед началом работы {#before-you-begin}
 
 Для работы HashiCorp Vault требуется:
+
 * [Сервисный аккаунт](../../../iam/concepts/users/service-accounts.md) с [ролью](../../../iam/concepts/access-control/roles.md) `kms.keys.encrypterDecrypter`.
 * [Авторизованный ключ](../../../iam/concepts/authorization/key.md).
 * [Симметричный ключ шифрования](../../../kms/concepts/key.md).
@@ -75,13 +77,15 @@
 1. В [консоли управления](https://console.yandex.cloud) выберите каталог.
 1. [Перейдите](https://console.yandex.cloud/link/managed-kubernetes) в сервис **Managed Service for&nbsp;Kubernetes**.
 1. Выберите [кластер Managed Service for Kubernetes](../../concepts/index.md#kubernetes-cluster).
-1. Нажмите на вкладку **Другое** ![chevron-down](../../../_assets/console-icons/chevron-down.svg) и выберите **Marketplace**.
+1. Перейдите на вкладку **Marketplace**.
 1. В разделе **Доступные для установки приложения** выберите [HashiCorp Vault с поддержкой Key Management Service](https://yandex.cloud/ru/marketplace/products/yc/vault-yckms-k8s) и нажмите кнопку **Перейти к установке**.
 1. Задайте настройки приложения:
+   
    * **Пространство имен** — создайте новое [пространство имен](../../concepts/index.md#namespace) (например, `hashicorp-vault-space`). Если вы оставите пространство имен по умолчанию, HashiCorp Vault может работать некорректно.
    * **Название приложения** — укажите название приложения.
    * **Ключ сервисной учетной записи для Vault** — скопируйте в это поле содержимое файла `authorized-key.json`.
    * **ID ключа KMS для Vault** — укажите [полученный ранее](#before-you-begin) идентификатор ключа Key Management Service.
+
 1. Нажмите кнопку **Установить**.
 1. Дождитесь перехода приложения в статус `Deployed`.
 
@@ -113,6 +117,7 @@
    {% endnote %}
 
    Параметры команды:
+   
    * `<путь_к_файлу_с_авторизованным_ключом>` — путь к файлу `authorized-key.json`, [сохраненному ранее](#before-you-begin).
    * `<пространство_имен>` — новое пространство имен, которое будет создано для работы HashiCorp Vault. Если вы укажете пространство имен по умолчанию, HashiCorp Vault может работать некорректно. Рекомендуем указывать значение, отличное от всех существующих пространств имен (например, `hashicorp-vault-space`).
    * `<идентификатор_ключа_KMS>` — [полученный ранее](#before-you-begin) идентификатор ключа Key Management Service.

@@ -40,7 +40,8 @@
   1. В [консоли управления](https://console.yandex.cloud) выберите каталог.
   1. [Перейдите](https://console.yandex.cloud/link/managed-kubernetes) в сервис **Managed Service for&nbsp;Kubernetes**.
   1. Выберите кластер Managed Service for Kubernetes.
-  1. Перейдите на вкладку **Управление кластером** и выберите раздел **Группы узлов**.
+  1. Перейдите на вкладку **Управление кластером**.
+  1. Выберите раздел ![graph-node](../../_assets/console-icons/graph-node.svg) **Группы узлов**.
   1. В строке группы узлов нажмите значок ![ellipsis](../../_assets/console-icons/ellipsis.svg) и выберите ![pencil](../../_assets/console-icons/pencil.svg) **Редактировать**.
   1. Получите список доступных версий в поле **Версия Kubernetes**.
 
@@ -858,7 +859,8 @@
   1. В [консоли управления](https://console.yandex.cloud) выберите каталог.
   1. [Перейдите](https://console.yandex.cloud/link/managed-kubernetes) в сервис **Managed Service for&nbsp;Kubernetes**.
   1. Выберите кластер Managed Service for Kubernetes.
-  1. Перейдите на вкладку **Управление кластером** и выберите раздел **Группы узлов**.
+  1. Перейдите на вкладку **Управление кластером**.
+  1. Выберите раздел ![graph-node](../../_assets/console-icons/graph-node.svg) **Группы узлов**.
   1. В строке группы узлов нажмите значок ![ellipsis](../../_assets/console-icons/ellipsis.svg) и выберите ![pencil](../../_assets/console-icons/pencil.svg) **Редактировать**.
   1. В поле **Версия Kubernetes** выберите вариант `Обновить до версии <номер_версии>`.
   1. Нажмите кнопку **Сохранить**.
@@ -1041,7 +1043,8 @@
   1. В [консоли управления](https://console.yandex.cloud) выберите каталог.
   1. [Перейдите](https://console.yandex.cloud/link/managed-kubernetes) в сервис **Managed Service for&nbsp;Kubernetes**.
   1. Выберите кластер Managed Service for Kubernetes.
-  1. Перейдите на вкладку **Управление кластером** и выберите раздел **Группы узлов**.
+  1. Перейдите на вкладку **Управление кластером**.
+  1. Выберите раздел ![graph-node](../../_assets/console-icons/graph-node.svg) **Группы узлов**.
   1. В строке группы узлов нажмите значок ![ellipsis](../../_assets/console-icons/ellipsis.svg) и выберите ![pencil](../../_assets/console-icons/pencil.svg) **Редактировать**.
   1. В поле **Версия Kubernetes** выберите `Получить последние улучшения и исправления для версии...`.
   1. Нажмите кнопку **Сохранить**.

@@ -5250,107 +5250,107 @@
 
 ### loadtesting
 
- - [Overview](cli-ref/loadtesting/cli-ref/index.md)
+ - [Overview](../index.md)
 
 #### v1
 
- - [Overview](cli-ref/loadtesting/cli-ref/v1/index.md)
+ - [Overview](../index.md)
 
 ##### agent
 
- - [Overview](cli-ref/loadtesting/cli-ref/v1/agent/index.md)
+ - [Overview](../index.md)
 
- - [create](cli-ref/loadtesting/cli-ref/v1/agent/create.md)
+ - [create](../index.md)
 
- - [delete](cli-ref/loadtesting/cli-ref/v1/agent/delete.md)
+ - [delete](../index.md)
 
- - [get](cli-ref/loadtesting/cli-ref/v1/agent/get.md)
+ - [get](../index.md)
 
- - [list](cli-ref/loadtesting/cli-ref/v1/agent/list.md)
+ - [list](../index.md)
 
- - [update](cli-ref/loadtesting/cli-ref/v1/agent/update.md)
+ - [update](../index.md)
 
 ##### report
 
- - [Overview](cli-ref/loadtesting/cli-ref/v1/report/index.md)
+ - [Overview](../index.md)
 
- - [calculate-kpi-values](cli-ref/loadtesting/cli-ref/v1/report/calculate-kpi-values.md)
+ - [calculate-kpi-values](../index.md)
 
- - [get-table](cli-ref/loadtesting/cli-ref/v1/report/get-table.md)
+ - [get-table](../index.md)
 
 ##### test
 
- - [Overview](cli-ref/loadtesting/cli-ref/v1/test/index.md)
+ - [Overview](../index.md)
 
- - [create](cli-ref/loadtesting/cli-ref/v1/test/create.md)
+ - [create](../index.md)
 
- - [delete](cli-ref/loadtesting/cli-ref/v1/test/delete.md)
+ - [delete](../index.md)
 
- - [get](cli-ref/loadtesting/cli-ref/v1/test/get.md)
+ - [get](../index.md)
 
- - [list](cli-ref/loadtesting/cli-ref/v1/test/list.md)
+ - [list](../index.md)
 
- - [stop](cli-ref/loadtesting/cli-ref/v1/test/stop.md)
+ - [stop](../index.md)
 
 ##### test-config
 
- - [Overview](cli-ref/loadtesting/cli-ref/v1/test-config/index.md)
+ - [Overview](../index.md)
 
- - [create](cli-ref/loadtesting/cli-ref/v1/test-config/create.md)
+ - [create](../index.md)
 
- - [delete](cli-ref/loadtesting/cli-ref/v1/test-config/delete.md)
+ - [delete](../index.md)
 
- - [get](cli-ref/loadtesting/cli-ref/v1/test-config/get.md)
+ - [get](../index.md)
 
- - [list](cli-ref/loadtesting/cli-ref/v1/test-config/list.md)
+ - [list](../index.md)
 
 #### agent
 
- - [Overview](cli-ref/loadtesting/cli-ref/agent/index.md)
+ - [Overview](../index.md)
 
- - [create](cli-ref/loadtesting/cli-ref/agent/create.md)
+ - [create](../index.md)
 
- - [delete](cli-ref/loadtesting/cli-ref/agent/delete.md)
+ - [delete](../index.md)
 
- - [get](cli-ref/loadtesting/cli-ref/agent/get.md)
+ - [get](../index.md)
 
- - [list](cli-ref/loadtesting/cli-ref/agent/list.md)
+ - [list](../index.md)
 
- - [update](cli-ref/loadtesting/cli-ref/agent/update.md)
+ - [update](../index.md)
 
 #### report
 
- - [Overview](cli-ref/loadtesting/cli-ref/report/index.md)
+ - [Overview](../index.md)
 
- - [calculate-kpi-values](cli-ref/loadtesting/cli-ref/report/calculate-kpi-values.md)
+ - [calculate-kpi-values](../index.md)
 
- - [get-table](cli-ref/loadtesting/cli-ref/report/get-table.md)
+ - [get-table](../index.md)
 
 #### test
 
- - [Overview](cli-ref/loadtesting/cli-ref/test/index.md)
+ - [Overview](../index.md)
 
- - [create](cli-ref/loadtesting/cli-ref/test/create.md)
+ - [create](../index.md)
 
- - [delete](cli-ref/loadtesting/cli-ref/test/delete.md)
+ - [delete](../index.md)
 
- - [get](cli-ref/loadtesting/cli-ref/test/get.md)
+ - [get](../index.md)
 
- - [list](cli-ref/loadtesting/cli-ref/test/list.md)
+ - [list](../index.md)
 
- - [stop](cli-ref/loadtesting/cli-ref/test/stop.md)
+ - [stop](../index.md)
 
 #### test-config
 
- - [Overview](cli-ref/loadtesting/cli-ref/test-config/index.md)
+ - [Overview](../index.md)
 
- - [create](cli-ref/loadtesting/cli-ref/test-config/create.md)
+ - [create](../index.md)
 
- - [delete](cli-ref/loadtesting/cli-ref/test-config/delete.md)
+ - [delete](../index.md)
 
- - [get](cli-ref/loadtesting/cli-ref/test-config/get.md)
+ - [get](../index.md)
 
- - [list](cli-ref/loadtesting/cli-ref/test-config/list.md)
+ - [list](../index.md)
 
 ### lockbox
 
@@ -9816,6 +9816,28 @@
 
  - [Overview](cli-ref/organization-manager/cli-ref/v0/idp/application/index.md)
 
+####### linked
+
+ - [Overview](cli-ref/organization-manager/cli-ref/v0/idp/application/linked/index.md)
+
+######## application
+
+ - [Overview](cli-ref/organization-manager/cli-ref/v0/idp/application/linked/application/index.md)
+
+ - [create](cli-ref/organization-manager/cli-ref/v0/idp/application/linked/application/create.md)
+
+ - [delete](cli-ref/organization-manager/cli-ref/v0/idp/application/linked/application/delete.md)
+
+ - [get](cli-ref/organization-manager/cli-ref/v0/idp/application/linked/application/get.md)
+
+ - [list](cli-ref/organization-manager/cli-ref/v0/idp/application/linked/application/list.md)
+
+ - [reactivate](cli-ref/organization-manager/cli-ref/v0/idp/application/linked/application/reactivate.md)
+
+ - [suspend](cli-ref/organization-manager/cli-ref/v0/idp/application/linked/application/suspend.md)
+
+ - [update](cli-ref/organization-manager/cli-ref/v0/idp/application/linked/application/update.md)
+
 ####### oauth
 
  - [Overview](cli-ref/organization-manager/cli-ref/v0/idp/application/oauth/index.md)
@@ -10251,6 +10273,28 @@
 ##### application
 
  - [Overview](cli-ref/organization-manager/cli-ref/idp/application/index.md)
+
+###### linked
+
+ - [Overview](cli-ref/organization-manager/cli-ref/idp/application/linked/index.md)
+
+####### application
+
+ - [Overview](cli-ref/organization-manager/cli-ref/idp/application/linked/application/index.md)
+
+ - [create](cli-ref/organization-manager/cli-ref/idp/application/linked/application/create.md)
+
+ - [delete](cli-ref/organization-manager/cli-ref/idp/application/linked/application/delete.md)
+
+ - [get](cli-ref/organization-manager/cli-ref/idp/application/linked/application/get.md)
+
+ - [list](cli-ref/organization-manager/cli-ref/idp/application/linked/application/list.md)
+
+ - [reactivate](cli-ref/organization-manager/cli-ref/idp/application/linked/application/reactivate.md)
+
+ - [suspend](cli-ref/organization-manager/cli-ref/idp/application/linked/application/suspend.md)
+
+ - [update](cli-ref/organization-manager/cli-ref/idp/application/linked/application/update.md)
 
 ###### oauth
 

@@ -117,7 +117,6 @@
 
 * [Использование Object Storage в Yandex Data Processing](copy-files-from-object-storage.md)
 * [Импорт данных из Object Storage, обработка и экспорт в Yandex Managed Service for ClickHouse®](s3-data-processing-ch.md)
-* [Работа с данными с помощью Yandex Query](yq-storage.md)
 
 
 * [Создание внешней таблицы на базе таблицы из бакета с помощью конфигурационного файла](mgp-config-server-for-s3.md)
@@ -133,7 +132,6 @@
 
 * [Импорт данных из Yandex Managed Service for MySQL® в Yandex Data Processing с помощью Sqoop](sqoop-mmy.md)
 * [Импорт данных из Yandex Managed Service for PostgreSQL в Yandex Data Processing с помощью Sqoop](sqoop-mpg.md)
-* [Федеративные запросы к данным с помощью Yandex Query](yq-federative-queries.md)
 * [Визуализация данных из Yandex Object Storage в Yandex DataLens](data-from-yandex-query-visualization.md)
 
 

@@ -890,9 +890,9 @@ Added the following commands for managing address lists, ARL profiles, WAF profi
 
 Fixed content type detection in the `yc storage s3 cp` command.
 
-#### {{ load-testing-name }} {#v-1-15-0-load-testing-name}
+#### Load Testing {#v-1-15-0-load-testing-name}
 
-Removed the `yc loadtesting` command group since {{ load-testing-name }} is being discontinued.
+Removed the `yc loadtesting` command group since Load Testing is being discontinued.
 
 ### Version 1.14.0 (18/06/26) {#v-1-14-0}
 
@@ -3478,7 +3478,7 @@ yc managed-greenplum cluster create --cloud-storage enabled=true
    * `yc managed-kubernetes marketplace helm-release get`: Getting information about the Helm chart of a {{ marketplace-name }} product.
    * `yc managed-kubernetes marketplace helm-release list`: Returns a list of {{ marketplace-name }} Helm charts installed in a {{ managed-k8s-name }} cluster.
 
-##### {{ load-testing-name }}
+##### Load Testing
 
 * Added the `log-group-id` and `log-group-name` parameters to the `yc loadtesting agent create` command to specify a target log group for load testing agent logs.
 
@@ -3712,9 +3712,9 @@ yc managed-greenplum cluster create --cloud-storage enabled=true
 
 * Added the `--host-id` parameter to the `yc compute host-group list-instances` command to specify the host ID in a host group for VM listing.
 
-##### {{ load-testing-name }}
+##### Load Testing
 
-* In the `yc loadtesting agent create` command, you can now choose to wait for the new agent to connect to {{ load-testing-name }}:
+* In the `yc loadtesting agent create` command, you can now choose to wait for the new agent to connect to Load Testing:
   * `--wait-ready` flag: Do not terminate the command until the agent has the `READY FOR TEST` status.
   * `--wait-ready-timeout` parameter: Maximum wait time for `--wait-ready` (default: 5m).
 
@@ -3726,7 +3726,7 @@ yc managed-greenplum cluster create --cloud-storage enabled=true
 
 #### Changes to {{ yandex-cloud }} services {#services}
 
-##### {{ load-testing-name }}
+##### Load Testing
 
 * Fixed an error for tests without a tabular report in the `yc loadtesting test get-report-table` command.
 
@@ -3834,7 +3834,7 @@ Added the `--execution-timeout` parameter to the `yc serverless api-gateway crea
    * The `--delete-after` parameter allows you to delete a cloud after a specified period of time.
 * Added the `--delete-after` parameter to the `yc resource-manager folder delete` command for delayed deletion after a specified period of time.
 
-##### {{ load-testing-name }} {#load-testing}
+##### Load Testing {#load-testing}
 
 * Added the `--platform-id` parameter to the `yc loadtesting agent create` command to create a VM on a specified platform.
 * Added the following parameters to the `yc loadtesting test create` command to manage the export of agent artifacts to {{ objstorage-name }}:
@@ -3971,7 +3971,7 @@ Added the `--deletion-protection` parameter to the following commands to protect
 
 * Added the `origin` and `type` fields to the `yc container image list-vulnerabilities` result.
 
-##### {{ load-testing-name }} {#load-testing}
+##### Load Testing {#load-testing}
 
 * Added the `yc loadtesting test wait` command to wait for the end of the load test.
 * Added the `--wait` and `--wait-idle-timeout` flags to the `yc loadtesting test create` command to wait for the end of the load test.
@@ -4035,7 +4035,7 @@ Added the `--deletion-protection` parameter to the following commands to protect
 
 * Added the `yc organization-manager federation saml delete-user-accounts` command to delete federated users.
 
-##### {{ load-testing-name }}
+##### Load Testing
 
 Added the `yc loadtesting test get-report-table` command to get a tabular report on the completed load test.
 
@@ -4101,7 +4101,7 @@ Added the following parameters to the `yc cdn resource update` and `yc cdn resou
 * `--policy-type`: Client IP-based access policy, either *allow* or *deny*.
 * `--acl-excepted-values`: List of IP addresses for which access will be allowed or denied depending on the specified policy type.
 
-##### {{ load-testing-name }}
+##### Load Testing
 
 Added the `yc loadtesting` command tree to manage the load testing service:
 

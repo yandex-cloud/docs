@@ -67,14 +67,16 @@
 1. В [консоли управления](https://console.yandex.cloud) выберите каталог.
 1. [Перейдите](https://console.yandex.cloud/link/managed-kubernetes) в сервис **Managed Service for&nbsp;Kubernetes**.
 1. Выберите [кластер Managed Service for Kubernetes](../../concepts/index.md#kubernetes-cluster).
-1. Нажмите на вкладку **Другое** ![chevron-down](../../../_assets/console-icons/chevron-down.svg) и выберите **Marketplace**.
+1. Перейдите на вкладку **Marketplace**.
 1. В разделе **Доступные для установки приложения** выберите [Filebeat OSS](https://yandex.cloud/ru/marketplace/products/yc/filebeat-oss) и нажмите кнопку **Перейти к установке**.
 1. Задайте настройки приложения:
+   
    * **Пространство имен** — создайте новое [пространство имен](../../concepts/index.md#namespace) (например, `filebeat-oss-space`). Если вы оставите пространство имен по умолчанию, Filebeat OSS может работать некорректно.
    * **Название приложения** — укажите название приложения, например `filebeat-oss`.
    * **Имя пользователя OpenSearch** — введите имя учетной записи, под которой Filebeat OSS будет подключаться к кластеру Managed Service for OpenSearch.
    * **Пароль для подключения к OpenSearch** — введите пароль для учетной записи в кластере Managed Service for OpenSearch.
    * **FQDN сервиса OpenSearch** — укажите URL и порт для хоста кластера Managed Service for OpenSearch с ролью DATA, например `https://rc1a-7hkolet********.mdb.yandexcloud.net:9200`. Подробнее о подключении к кластеру в [документации сервиса](../../../managed-opensearch/operations/connect/index.md).
+
 1. Нажмите кнопку **Установить**.
 1. Дождитесь перехода приложения в статус `Deployed`.
 

@@ -128,7 +128,7 @@
 
     ```python
     REQUEST_URL = "https://tradestie.com/api/v1/apps/reddit"
-    FILE_NAME = "/home/jupyter/datasphere/project/stock_sentiments_data.csv"
+    FILE_NAME = "stock_sentiments_data.csv"
     TICKERS = ['NVDA', 'TSLA', 'AAPL']
     ```
 
@@ -184,6 +184,8 @@
     ```python
     stocks.to_csv(FILE_NAME, index=False)
     ```
+
+    Файл появится рядом с ноутбуком.
 
 ## Создайте Cloud Functions {#create-function}
 

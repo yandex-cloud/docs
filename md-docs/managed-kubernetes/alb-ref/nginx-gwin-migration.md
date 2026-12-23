@@ -158,10 +158,13 @@ Yandex Application Load Balancer позволяет создавать бала�
 Протестируйте новый балансировщик нагрузки, чтобы убедиться в его корректной работе:
 
 1. Получите IP-адрес нового балансировщика нагрузки:
+    
     * Запросите статус ресурса `Ingress` командой `kubectl get Ingress`.
     * В [консоли управления](https://console.yandex.cloud):
+      
       * Откройте страницу кластера Managed Service for Kubernetes.
-      * Перейдите на вкладку **Services и Ingresses**, затем **Ingresses**.
+      * На вкладке **Ресурсы Kubernetes** выберите раздел ![timestamps](../../_assets/console-icons/timestamps.svg) **Сеть** → ![arrow](../../_assets/console-icons/arrow-right-to-square.svg) **Ingresses**.
+
 1. Убедитесь, что маршрутизация работает, как ожидается. Для этого протестируйте доступность HTTP/HTTPS-эндпоинтов вашего приложения.
 1. Убедитесь, что проверки статуса бэкендов показывают их работоспособность.
 1. Проверьте наличие ошибок в [логах](../../application-load-balancer/operations/application-load-balancer-get-logs.md) и наличие признаков проблем с производительностью в [метриках балансировщика](../../application-load-balancer/metrics.md).

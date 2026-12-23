@@ -42,6 +42,9 @@ Password for the user ||
 || `--external-id` | `string`
 
 External identifier for the user ||
+|| `--expires-at` | `timestamp`
+
+Timestamp when the user account expires. ||
 || `--is-active` | Whether the user is active ||
 || `--generation-proof` | `string`
 

@@ -1,0 +1,1 @@
+Управлять политиками входа может пользователь, которому назначена [роль](../../organization/security/index.md#organization-manager-userpools-editor) `organization-manager.userpools.editor` или выше.

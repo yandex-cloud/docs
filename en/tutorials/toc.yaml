@@ -437,8 +437,6 @@ items:
           Deploying a {{ src-full-name }} worker on a {{ compute-name }} virtual
           machine
         href: dev/self-hosted-worker-sourcecraft.md
-      - name: Load testing migration to k6
-        href: testing/loadtesting-migration-to-k6.md
       - name: >-
           AI-powered review of GitHub pull requests with {{ sw-full-name }} and
           GitHub Actions

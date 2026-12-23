@@ -12,7 +12,7 @@
 
 - Консоль управления {#console}
 
-  Чтобы получить список кластеров Kubernetes, в [консоли управления](https://console.yandex.cloud) выберите каталог и перейдите в сервис **Managed Service for&nbsp;Kubernetes**.
+  Чтобы получить список кластеров Kubernetes, в [консоли управления](https://console.yandex.cloud) выберите каталог и [перейдите](https://console.yandex.cloud/link/managed-kubernetes) в сервис **Managed Service for&nbsp;Kubernetes**.
 
 - CLI {#cli}
 

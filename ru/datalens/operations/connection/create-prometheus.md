@@ -47,3 +47,8 @@ alternate:
 1. Выберите [воркбук](../../workbooks-collections/index.md), в котором сохранится подключение, или создайте новый. Если вы пользуетесь старой навигацией по папкам, выберите папку для сохранения подключения. Нажмите кнопку **Создать**.
 1. Укажите название подключения и нажмите кнопку **Создать**.
 
+
+## Лимиты запросов к источнику {#request-limit-settings}
+
+{% include [datalens-db-connection-request-limit](../../../_includes/datalens/operations/datalens-db-connection-request-limit.md) %}
+

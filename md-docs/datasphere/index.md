@@ -282,16 +282,6 @@ Yandex DataSphere помогает значительно сократить с�
 
  - [AppMetrica: экспорт, постобработка и визуализация данных](tutorials/data-from-appmetrica-yc-visualization.md)
 
- - [Анализ данных с помощью Query](tutorials/yq.md)
-
- - [Работа с данными в Object Storage](tutorials/yq-storage.md)
-
- - [Работа с данными в Managed Service for ClickHouse®](tutorials/yq-clickhouse.md)
-
- - [Работа с данными в Managed Service for PostgreSQL](tutorials/yq-postgre.md)
-
- - [Федеративные запросы к данным](tutorials/yq-federative-queries.md)
-
  - [Использование сервиса Yandex Managed Service for Apache Spark™](tutorials/spark-and-datasphere.md)
 
  - [Справочник Terraform](tf-ref.md)

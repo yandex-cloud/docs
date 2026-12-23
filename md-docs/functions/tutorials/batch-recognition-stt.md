@@ -13,6 +13,8 @@
 1. [Создайте триггер](#create-trigger) для периодического запуска облачной функции.
 1. [Проверьте работу функции](#check-function).
 
+Если созданные ресурсы вам больше не нужны, [удалите их](#clear-out).
+
 ## Перед началом работы {#before-you-begin}
 
 1. [Создайте](../../iam/operations/sa/create.md) сервисный аккаунт с именем `asr-batch-sa`.
@@ -35,7 +37,15 @@
 
    Если файл `config.json` отсутствует в бакете, для распознавания используется русский язык.
 
-   {% endnote %}
+    {% endnote %}
+
+### Необходимые платные ресурсы {#paid-resources}
+
+В стоимость регулярного распознавания аудиофайлов входят:
+
+* плата за хранение данных в бакете Object Storage и операции с ними ([тарифы Object Storage](../../storage/pricing.md));
+* плата за распознавание аудио в SpeechKit ([тарифы на асинхронное распознавание](https://aistudio.yandex.ru/docs/ru/speechkit/pricing#rules-stt-long));
+* плата за вызовы облачной функции, вычислительные ресурсы, выделенные для ее выполнения, и исходящий трафик ([тарифы Cloud Functions](../pricing.md)).
 
 ## Создайте облачную функцию {#create-function}
 
@@ -43,7 +53,7 @@
 1. [Перейдите](https://console.yandex.cloud/link/functions) в сервис **Cloud Functions**.
 1. Нажмите кнопку **Создать функцию** и укажите имя функции `asr-batch-function`.
 1. Нажмите кнопку **Создать**.
-1. В блоке **Редактор** выберите среду выполнения `Python` версии `3.8` и нажмите **Продолжить**.
+1. В блоке **Редактор** выберите среду выполнения `Python` версии `3.12` и нажмите **Продолжить**.
 1. Скачайте из репозитория Yandex Cloud [файл со скриптом](https://github.com/yandex-cloud-examples/yc-speechkit-async-recognizer/blob/main/examples/asr-batch-function/functions/main.py).
 1. В блоке **Код функции** удалите содержимое файла `index.py` и вставьте скачанный скрипт.
 1. В блоке **Код функции** создайте файл `requirements.txt` и добавьте в него код:
@@ -65,7 +75,6 @@
    * `S3_PREFIX_OUT` – `out`.
    * `S3_KEY` – ID статического ключа доступа.
    * `S3_SECRET` – секрет статического ключа доступа.
-   * `API_KEY` – ID API-ключа.
    * `API_SECRET` – секрет API-ключа.
 
 1. Нажмите кнопку **Сохранить изменения**.
@@ -110,3 +119,16 @@
 * [API v2 асинхронного распознавания](https://aistudio.yandex.ru/docs/ru/speechkit/stt/api/transcribation-api)
 * [Асинхронное распознавание аудиофайлов в формате LPCM в API v2](https://aistudio.yandex.ru/docs/ru/speechkit/stt/api/transcribation-lpcm)
 * [Асинхронное распознавание аудиофайлов в формате OggOpus в API v2](https://aistudio.yandex.ru/docs/ru/speechkit/stt/api/transcribation-ogg)
+
+
+
+## Как удалить созданные ресурсы {#clear-out}
+
+Чтобы перестать платить за созданные ресурсы:
+
+1. [Удалите триггер](../operations/trigger/trigger-delete.md).
+1. [Удалите облачную функцию](../operations/function/function-delete.md).
+1. [Удалите все объекты](../../storage/operations/objects/delete-all.md) из бакета, а затем [удалите бакет](../../storage/operations/buckets/delete.md).
+1. [Удалите статический ключ](../../iam/operations/authentication/manage-access-keys.md#delete-access-key).
+1. [Удалите API-ключ](../../iam/operations/authentication/manage-api-keys.md#delete-api-key).
+1. [Удалите сервисный аккаунт](../../iam/operations/sa/delete.md).

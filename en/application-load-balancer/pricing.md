@@ -20,13 +20,11 @@ alternate:
 
 ## What goes into the cost of using {{ alb-name }} {#rules}
 
-When using the {{ alb-name }} service, you pay for the actual use of computing resources of every active load balancer.
-
-The amount of used resources is determined by the number of [resource units](concepts/application-load-balancer.md#lcu-scaling), i.e., internal VMs provisioned for the load balancer in each availability zone.
+The cost of running each active load balancer depends on the number and size of its [resource units](concepts/application-load-balancer.md#lcu-scaling). These are internal VMs that {{ alb-name }} provisions in each of the load balancer's availability zones.
 
 {% note info %}
 
-To activate the option to modify resource unit size, contact your account manager. It may take up to 14 days to process your request, and it may be denied. The option will activate after confirmation.
+By default, the load balancer uses standard resource units. To use a different resource unit size, contact your account manager. The review may take up to 14 days. Approval is not guaranteed. You can change the resource unit size only after you receive confirmation.
 
 {% endnote %}
 
@@ -37,6 +35,8 @@ You can limit the number of load balancer resource units in its [autoscaling set
 The load balancer usage is billed hourly. You are charged for the maximum number of resource units that were running for an hour. When [creating](operations/application-load-balancer-create.md) an L7 load balancer, you can see its cost calculation in the [management console]({{ link-console-main }}) on the right.
 
 ### Cost calculation example {#example}
+
+This example uses standard resource units.
 
 A load balancer operates within a single availability zone. We use the default auto-scaling settings with the minimum of two resource units per zone and no limit on the maximum total number of units.
 

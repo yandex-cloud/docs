@@ -75,6 +75,7 @@
    * **Сеть** — выберите сеть, в которой располагается кластер Managed Service for Kubernetes.
    * В блоке **Хосты** проверьте, что опция **Публичный доступ** выключена для всех хостов.
    * **Настройки СУБД**:
+     
      * **Innodb Flush Log At Trx Commit** — `2`;
      * **Innodb Strict Mode** — `Выключено`;
      * **Join Buffer Size** — `2621440`;
@@ -121,9 +122,10 @@
 1. В [консоли управления](https://console.yandex.cloud) выберите каталог.
 1. [Перейдите](https://console.yandex.cloud/link/managed-kubernetes) в сервис **Managed Service for&nbsp;Kubernetes**.
 1. Выберите [кластер Managed Service for Kubernetes](../../concepts/index.md#kubernetes-cluster).
-1. Нажмите на вкладку **Другое** ![chevron-down](../../../_assets/console-icons/chevron-down.svg) и выберите **Marketplace**.
+1. Перейдите на вкладку **Marketplace**.
 1. В разделе **Доступные для установки приложения** выберите [Битрикс](https://yandex.cloud/ru/marketplace/products/yc/bitrix-env) и нажмите кнопку **Перейти к установке**.
 1. Задайте настройки приложения:
+   
    * **Пространство имен** — выберите пространство имен для административного окружения, созданное ранее.
    * **Название приложения** — укажите название приложения.
    * **Размер тома** — укажите размер [тома](../../concepts/volume.md) для хранения файлов Битрикс. Размер указывается в `Gi`.

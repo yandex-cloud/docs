@@ -67,6 +67,7 @@ alternate:
 - Windows 7/8 {#windows7-8}
 
   Создайте ключи с помощью приложения PuTTY:
+  
   1. [Скачайте](https://www.putty.org) и установите PuTTY.
   1. Добавьте папку с PuTTY в переменную `PATH`:
 
@@ -130,12 +131,16 @@ alternate:
 
   1. В [консоли управления]({{ link-console-main }}) выберите каталог.
   1. [Перейдите]({{ link-console-main }}/link/managed-kubernetes) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-kubernetes }}**.
-  1. Выберите кластер {{ managed-k8s-name }}, перейдите на вкладку **{{ ui-key.yacloud.k8s.cluster.switch_cluster-overview }}** и выберите раздел **{{ ui-key.yacloud.k8s.nodes.label_node-groups }}**.
+  1. Выберите кластер {{ managed-k8s-name }}.
+  1. Перейдите на вкладку **{{ ui-key.yacloud.k8s.cluster.switch_cluster-overview }}**.
+  1. Выберите раздел ![graph-node](../../_assets/console-icons/graph-node.svg) **{{ ui-key.yacloud.k8s.nodes.label_node-groups }}**.
   1. Нажмите кнопку **{{ ui-key.yacloud.k8s.cluster.node-groups.button_create }}**. Если открылось меню выбора типа группы, выберите ![cloud](../../_assets/console-icons/cloud.svg) **{{ ui-key.yacloud.k8s.nodes.button_create-ng }}**.
   1. Задайте параметры группы узлов.
   1. В блоке **{{ ui-key.yacloud.k8s.node-groups.create.section_access }}** укажите данные для доступа на узел {{ managed-k8s-name }}:
+      
       * В поле **{{ ui-key.yacloud.compute.instances.create.field_user }}** введите имя пользователя.
       * В поле **{{ ui-key.yacloud.compute.instances.create.field_key }}** вставьте содержимое файла публичного ключа.
+  
   1. Нажмите кнопку **{{ ui-key.yacloud.common.create }}**.
 
 - CLI {#cli}
@@ -243,7 +248,8 @@ alternate:
   1. В [консоли управления]({{ link-console-main }}) выберите каталог.
   1. [Перейдите]({{ link-console-main }}/link/managed-kubernetes) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-kubernetes }}**.
   1. Выберите кластер {{ managed-k8s-name }}.
-  1. Перейдите на вкладку **{{ ui-key.yacloud.k8s.cluster.switch_cluster-overview }}** и выберите раздел **{{ ui-key.yacloud.k8s.nodes.label_node-groups }}**.
+  1. Перейдите на вкладку **{{ ui-key.yacloud.k8s.cluster.switch_cluster-overview }}**.
+  1. Выберите раздел ![graph-node](../../_assets/console-icons/graph-node.svg) **{{ ui-key.yacloud.k8s.nodes.label_node-groups }}**.
   1. В строке группы узлов, в которой вы хотите обновить реквизиты, нажмите значок ![ellipsis](../../_assets/console-icons/ellipsis.svg) и выберите ![pencil](../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.common.edit }}**.
   1. Раскройте блок **{{ ui-key.yacloud.common.metadata }}**.
   1. Замените текущее значение ключа `ssh-keys` на содержимое файла с реквизитами.
@@ -468,10 +474,13 @@ alternate:
 
   В Windows соединение устанавливается с помощью приложения PuTTY.
   1. Запустите приложение Pageant.
+     
      1. Нажмите правой кнопкой мыши на значок Pageant на панели задач.
      1. В контекстном меню выберите пункт **Add key**.
      1. Выберите сгенерированный PuTTY приватный ключ в формате `.ppk`. Если для ключа задан пароль, введите его.
+  
   1. Запустите приложение PuTTY.
+     
      1. В поле **Host Name (or IP address)** введите [публичный IP-адрес](#node-public-ip) ВМ, к которой вы хотите подключиться. Укажите порт `22` и тип соединения **SSH**.
 
         ![ssh_add_ip](../../_assets/compute/ssh-putty/ssh_add_ip.png)
@@ -493,6 +502,7 @@ alternate:
         Нажмите кнопку **Да**. Откроется окно терминала с предложением ввести логин пользователя, от имени которого устанавливается соединение.
 
         Введите имя пользователя:
+        
         * Если вы передавали реквизиты для подключения по SSH при [создании группы узлов](#node-create) с помощью консоли управления, введите имя пользователя, которое вы указали в поле **{{ ui-key.yacloud.compute.instances.create.field_user }}**.
         * Если вы передавали реквизиты для подключения по SSH при [создании группы узлов](#node-create) с помощью CLI, {{ TF }}, API или [обновляли реквизиты](#node-add-metadata), введите имя пользователя, которое вы [указали в файле с реквизитами для подключения по SSH](#key-format). 
 
@@ -501,6 +511,7 @@ alternate:
         ![ssh_login](../../_assets/compute/ssh-putty/ssh_login.png)
 
   Если вы сохранили профиль сессии в PuTTY, в дальнейшем для установки соединения можно использовать Pageant:
+  
   1. Нажмите правой кнопкой мыши на значок pageant на панели задач.
   1. Выберите пункт меню **Saved sessions**.
   1. В списке сохраненных сессий выберите нужную сессию.

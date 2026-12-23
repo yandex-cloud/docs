@@ -11,6 +11,7 @@ alternate:
 
 
 [Velero](https://velero.io/) — это инструмент для резервного копирования, восстановления и миграции объектов [кластера {{ managed-k8s-name }}](../../concepts/index.md#kubernetes-cluster), в том числе [постоянных томов](../../concepts/volume.md#persistent-volume). Velero позволяет:
+
 * Защитить данные от потери с помощью гибкой системы резервного копирования.
 * Сократить время на восстановление кластера {{ managed-k8s-name }} в случае его недоступности.
 * Перенести данные с одного кластера {{ managed-k8s-name }} на другой.
@@ -67,9 +68,10 @@ alternate:
 1. В [консоли управления]({{ link-console-main }}) выберите каталог.
 1. [Перейдите]({{ link-console-main }}/link/managed-kubernetes) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-kubernetes }}**.
 1. Выберите [кластер {{ managed-k8s-name }}](../../concepts/index.md#kubernetes-cluster).
-1. Нажмите на вкладку **{{ ui-key.yacloud.shared.layout.PageTabs.button_other_hnYwF }}** ![chevron-down](../../../_assets/console-icons/chevron-down.svg) и выберите **{{ ui-key.yacloud.k8s.cluster.switch_marketplace }}**.
+1. Перейдите на вкладку **{{ ui-key.yacloud.k8s.cluster.switch_marketplace }}**.
 1. В разделе **{{ ui-key.yacloud.marketplace-v2.label_available-products }}** выберите [Velero](/marketplace/products/yc/velero-yc-csi) и нажмите кнопку **{{ ui-key.yacloud.marketplace-v2.button_k8s-product-use }}**.
 1. Задайте настройки приложения:
+   
    * **Пространство имен** — создайте новое [пространство имен](../../concepts/index.md#namespace) `velero`. Приложение использует его по умолчанию. Если вы оставите пространство имен по умолчанию, Velero может работать некорректно.
 
      {% note info %}
@@ -81,6 +83,7 @@ alternate:
    * **Название приложения** — укажите название приложения.
    * **Статический ключ для доступа к {{ objstorage-name }}** — скопируйте содержимое файла `sa-key.json` или создайте новый [ключ доступа](../../../iam/concepts/authorization/access-key.md) для сервисного аккаунта. Сервисный аккаунт должен иметь роль `storage.editor`.
    * **Имя бакета {{ objstorage-name }}** — укажите имя бакета {{ objstorage-name }}.
+
 1. Нажмите кнопку **{{ ui-key.yacloud.k8s.cluster.marketplace.button_install }}**.
 1. Дождитесь перехода приложения в статус `Deployed`.
 

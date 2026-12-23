@@ -303,10 +303,10 @@
 
 1. Удалите сервисное подключение Sourcecraft:
 
-   1. Откройте [главную страницу](https://sourcecraft.dev) Sourcecraft.
-   1. На вкладке ![image](../../_assets/console-icons/house.svg) **Домой** в секции ![image](../../_assets/console-icons/layout-tabs.svg) **Ваша мастерская** перейдите в раздел ![image](../../_assets/console-icons/archive.svg) **Репозитории**.
+   1. Откройте [дашборд Sourcecraft](https://sourcecraft.dev/me/dashboard). Чтобы сменить организацию, нажмите ![image](../../_assets/console-icons/chevron-down.svg) справа от ее названия вверху страницы и выберите нужную организацию.
+   1. На панели слева выберите ![image](../../_assets/console-icons/archive.svg) **Репозитории**.
    1. Выберите репозиторий, созданный из шаблона `cloudapp-gatsby`.
-   1. В разделе ![image](../../_assets/console-icons/gear.svg) **Настройки репозитория** перейдите в секцию ![image](../../_assets/console-icons/cloud-nut-hex.svg) **Сервисные подключения** и выберите нужное сервисное подключение.
+   1. В разделе ![image](../../_assets/console-icons/sliders.svg) **Настройки репозитория** перейдите в секцию ![image](../../_assets/console-icons/cloud-nut-hex.svg) **Сервисные подключения** и выберите нужное сервисное подключение.
    1. В правом верхнем углу нажмите ![image](../../_assets/console-icons/trash-bin.svg) **Удалить** и подтвердите удаление.
 
 1. [Удалите](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/repo-delete) репозиторий, созданный из шаблона в Sourcecraft.

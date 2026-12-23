@@ -99,5 +99,8 @@ Yandex Cloud не отвечает за настройки удаленного 
 * [Кеширование](../caching.md)
 
 
+* [Лимиты запросов к источнику в Yandex DataLens](request-limit.md)
+
+
 
 _ClickHouse® является зарегистрированным товарным знаком [ClickHouse, Inc](https://clickhouse.com)._

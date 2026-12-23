@@ -32,6 +32,8 @@ MFA дает возможность повысить степень защище
 * [FIDO2](https://en.wikipedia.org/wiki/FIDO_Alliance#FIDO2) ([WebAuthn](https://en.wikipedia.org/wiki/WebAuthn)). Для подтверждения личности пользователя применяются различные виды аутентификаторов: аппаратные ключи, такие как [Рутокен](https://www.rutoken.ru/) или [YubiKey](https://developers.yubico.com/Passkeys/), аутентификаторы [Passkeys](https://www.passkeys.com/), платформенные аутентификаторы, такие как [Windows Hello](https://www.microsoft.com/en-us/windows/tips/windows-hello), и т.п.
 
     В зависимости от типа используемого аутентификатора метод может реализовывать разные факторы аутентификации: доказывающие владение (владение аутентификатором), знание (например, знание PIN-кода) и неотъемлемое свойство пользователя (например, отпечаток пальца). Метод устойчив к фишингу.
+    
+    Аутентификаторы FIDO2 могут использоваться для [беспарольного входа](auth-security/passwordless.md) локальных пользователей.
 
     Подробнее о [поддержке WebAuthn браузерами и операционными системами](mfa.md#webauthn-support).
 
@@ -68,6 +70,7 @@ MFA дает возможность повысить степень защище
 * [Политики MFA в Yandex Identity Hub](auth-security/mfa-policy.md)
 * [Политики использования аутентификаторов в Yandex Identity Hub](auth-security/authenticator-usage-policy.md)
 * [Политики аутентификации в Yandex Identity Hub](authentication-policy.md)
+* [Беспарольный вход в Yandex Identity Hub](auth-security/passwordless.md)
 * [Двухфакторная аутентификация: защита от взлома в эпоху цифровых угроз](https://yandex.cloud/ru/blog/2fa)
 * [Чеклист безопасности аутентификации и авторизации](../../security/domains/iam-checklist.md)
 

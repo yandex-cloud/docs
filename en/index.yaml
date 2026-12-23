@@ -106,9 +106,6 @@ links:
   - title: Key Management Service
     description: Encryption key management
     href: kms/
-  - title: Yandex Load Testing
-    description: Service shutdown and migration to k6
-    href: load-testing/sunset
   - title: Yandex Lockbox
     description: Creating and storing secrets
     href: lockbox/

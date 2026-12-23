@@ -30,7 +30,7 @@
 
 Если созданные ресурсы вам больше не нужны, [удалите их](#clear-out).
 
-## Создайте репозиторий в GitHub {#create-github-repo}
+## Создайте репозиторий на GitHub {#create-github-repo}
 
 [Создайте](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository) на GitHub новый репозиторий или используйте существующий, в котором у вас есть права на просмотр и запуск GitHub Actions.
 
@@ -116,7 +116,7 @@
 
 ### Создайте сервисные аккаунты {#create-sa}
 
-Cоздайте два [сервисных аккаунта](../../iam/concepts/users/service-accounts.md):
+Создайте два [сервисных аккаунта](../../iam/concepts/users/service-accounts.md):
 * `workflow-sa` — от его имени будет выполняться [рабочий процесс](https://aistudio.yandex.ru/docs/ru/ai-studio/concepts/workflows/workflow) Workflows;
 * `github-worker` — от его имени будет запускаться рабочий процесс при получении запроса от сценария GitHub Actions.
 
@@ -195,7 +195,6 @@ Cоздайте два [сервисных аккаунта](../../iam/concepts/
 
 Создайте [авторизованный ключ](../../iam/concepts/authorization/key.md) для сервисного аккаунта `github-worker`. Авторизованный ключ позволит сценарию GitHub Actions получать IAM-токен для аутентификации в API Yandex Cloud.
 
-
 {% list tabs group=instructions %}
 
 - Консоль управления {#console}
@@ -205,7 +204,7 @@ Cоздайте два [сервисных аккаунта](../../iam/concepts/
   1. В открывшемся списке выберите сервисный аккаунт `github-worker`.
   1. На панели сверху нажмите кнопку ![plus](../../_assets/console-icons/plus.svg) **Создать новый ключ** и выберите `Создать авторизованный ключ`.
   1. Нажмите кнопку **Создать**.
-  1. В открывшемся окне нажмите кнопку **Скачать файл с ключами** и нажмите **Закрыть**.
+  1. В открывшемся окне нажмите **Скачать файл с ключами**, а затем — **Закрыть**.
 
   В результате на ваш компьютер скачается файл `authorized_key.json`, содержащий авторизованный ключ. Сохраните его, он понадобится позднее для настройки GitHub Actions.
 
@@ -300,7 +299,7 @@ Cоздайте два [сервисных аккаунта](../../iam/concepts/
     * `<имя_организации_на_GitHub>` — имя пользователя или организации — владельца репозитория на GitHub.
     * `<имя_репозитория>` — имя репозитория на GitHub.
     * `<идентификатор_секрета>` — сохраненный ранее идентификатор секрета Yandex Lockbox.
-    * `<имя_модели>` — [имя модели](https://aistudio.yandex.ru/docs/ru/ai-studio/concepts/generation/models#generation) генерации текста Yandex AI Studio. Например: `qwen3-235b-a22b-fp8`.
+    * `<имя_модели>` — [имя модели](https://aistudio.yandex.ru/docs/ru/ai-studio/concepts/generation/models#generation) генерации текста Yandex AI Studio. Например: `qwen3.6-35b-a3b`.
 
 1. Создайте рабочий процесс:
 
@@ -309,13 +308,13 @@ Cоздайте два [сервисных аккаунта](../../iam/concepts/
     - Консоль управления {#console}
 
       1. В [консоли управления](https://console.yandex.cloud) выберите каталог, в котором вы создаете инфраструктуру.
-      1. [Перейдите](https://console.yandex.cloud/link/serverless-integrations) в сервис **Serverless Integrations**.
+      1. [Перейдите](https://aistudio.yandex.ru/platform) в сервис **AI Studio**.
       1. На панели слева нажмите ![image](../../_assets/console-icons/graph-node.svg) **Workflows**.
       1. В правом верхнем углу нажмите **Создать рабочий процесс**.
       1. Выберите способ `YaML-спецификация`.
       1. В редакторе кода вставьте содержимое созданного ранее файла `yawl-spec.yaml`.
-      1. Раскройте блок **Дополнительные параметры**:
-      1. В поле **Имя** укажите имя рабочего процесса. Например: `github-ai-review-workflow`.
+      1. Раскройте блок ![image](../../_assets/console-icons/sliders.svg) **Дополнительные параметры**.
+      1. В поле **Описание** укажите `github-ai-review-workflow`.
       1. В поле **Сервисный аккаунт** выберите созданный ранее сервисный аккаунт `workflow-sa`.
       1. (Опционально) [Настройте](https://aistudio.yandex.ru/docs/ru/ai-studio/operations/workflows/workflow/logs-write) логирование запусков рабочего процесса.
       1. Нажмите **Создать**.
@@ -392,7 +391,7 @@ Cоздайте два [сервисных аккаунта](../../iam/concepts/
             id: issue-iam-token
             uses: yc-actions/yc-iam-token@v1
             with:
-              # в secrets храните JSON ключ авторизованного ключа SA
+              # secrets содержит авторизованный ключ сервисного аккаунта в формате JSON
               yc-sa-json-credentials: ${{ secrets.YC_SA_JSON_CREDENTIALS }}
 
           - name: Start Review Workflow

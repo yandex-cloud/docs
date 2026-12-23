@@ -49,7 +49,17 @@
 
 ## Какие роли действуют в сервисе {#roles-list}
 
-Ниже перечислены все роли, которые учитываются при проверке прав доступа в сервисе Cloud Interconnect.
+Для управления доступом к ресурсам Cloud Router можно использовать сервисные и примитивные роли.
+
+```mermaid
+flowchart BT
+    cloud-router.auditor --> cloud-router.viewer
+    cloud-router.viewer --> cloud-router.prefixEditor
+    cloud-router.viewer --> cloud-router.policyEditor
+    cloud-router.prefixEditor --> cloud-router.editor
+    cloud-router.policyEditor --> cloud-router.editor
+    cloud-router.editor --> cloud-router.admin
+```
 
 ### Сервисные роли {#service-roles}
 
@@ -88,18 +98,31 @@
 
 Включает разрешения, предоставляемые ролью `cloud-router.viewer`.
 
+#### cloud-router.policyEditor {#cloudrouter-policyEditor}
+
+Роль `cloud-router.policyEditor` позволяет управлять маршрутными политиками, наборами IP-префиксов и наборами значений атрибута BGP community в Cloud Router.
+
+Пользователи с этой ролью могут:
+
+* просматривать, создавать, изменять и удалять маршрутные политики, наборы IP-префиксов и наборы значений атрибута BGP community, а также перемещать эти ресурсы между [каталогами](../../resource-manager/concepts/resources-hierarchy.md#folder);
+* просматривать информацию о [виртуальных маршрутизаторах](../concepts/routing-instance.md), связанных с ними ресурсах и пирингах;
+* просматривать информацию о [квотах](../concepts/limits.md) сервиса Cloud Router, [облаке](../../resource-manager/concepts/resources-hierarchy.md#cloud) и каталоге.
+
+Включает разрешения, предоставляемые ролью `cloud-router.viewer`.
+
 #### cloud-router.editor {#cloudrouter-editor}
 
-Роль `cloud-router.editor` позволяет управлять Routing Instance, а также просматривать информацию о ресурсах сервиса Cloud Router.
+Роль `cloud-router.editor` позволяет управлять виртуальными маршрутизаторами, маршрутными политиками, наборами IP-префиксов и наборами значений атрибута BGP community, а также просматривать информацию о ресурсах сервиса Cloud Router.
 
 Пользователи с этой ролью могут:
 * просматривать информацию о [Routing Instance](../concepts/routing-instance.md), а также создавать, изменять и удалять их;
 * добавлять, изменять и удалять [IP-префиксы](../concepts/announces.md) облачных [подсетей](../../vpc/concepts/network.md#subnet) в Routing Instance;
+* просматривать, создавать, изменять и удалять маршрутные политики, наборы IP-префиксов и наборы значений атрибута BGP community, а также перемещать эти ресурсы между каталогами;
 * просматривать информацию о квотах сервиса Cloud Router;
 * просматривать информацию об [облаке](../../resource-manager/concepts/resources-hierarchy.md#cloud);
 * просматривать информацию о [каталоге](../../resource-manager/concepts/resources-hierarchy.md#folder).
 
-Включает разрешения, предоставляемые ролью `cloud-router.prefixEditor`.
+Включает разрешения, предоставляемые ролями `cloud-router.prefixEditor` и `cloud-router.policyEditor`.
 
 #### cloud-router.admin {#cloudrouter-admin}
 

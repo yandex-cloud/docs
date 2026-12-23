@@ -58,6 +58,7 @@ _Политики использования аутентификаторов_ �
 * [{#T}](../mfa.md)
 * [{#T}](./mfa-policy.md)
 * [{#T}](../authentication-policy.md)
+* [{#T}](./passwordless.md)
 * [{#T}](../../operations/authenticator-usage-policies/create-policy.md)
 * [{#T}](../../operations/authenticator-usage-policies/add-users.md)
 * [{#T}](../../operations/authenticator-usage-policies/excluded-audience.md)

@@ -134,11 +134,6 @@
 * [Работа с виртуальной машиной на базе публичного образа](images-with-pre-installed-software/operate.md)
 * [Получить информацию о публичном образе](images-with-pre-installed-software/get-list.md)
 
-### Yandex Data Science Virtual Machine {#dsvm}
-
-* [Yandex Data Science Virtual Machine](dsvm/index.md)
-* [Создание виртуальной машины из публичного образа DSVM](dsvm/quickstart.md)
-
 ### Создание образа {#image-create}
 
 * [Подготовить свой образ диска](image-create/custom-image.md)

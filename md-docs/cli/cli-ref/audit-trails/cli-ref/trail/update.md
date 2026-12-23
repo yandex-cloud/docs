@@ -53,6 +53,9 @@ Codec for compressing events. Allowed values: RAW, GZIP, ZSTD. Default: RAW. ||
 || `--destination-eventrouter-connector-id` | `string`
 
 Specifies the ID of the destination EventRouter Connector. ||
+|| `--destination-serverless-trigger-id` | `string`
+
+Specifies the ID of the Serverless trigger that receives audit events. ||
 || `--destination-monium` | Specifies Monium as the destination. ||
 || `--filter-all-folder-id` | `string`
 

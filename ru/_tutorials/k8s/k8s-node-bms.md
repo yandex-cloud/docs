@@ -35,6 +35,7 @@
 
 
 Чтобы подключить сервер {{ baremetal-name }} как внешний узел к кластеру {{ managed-k8s-name }}:
+
 1. [Подготовьтесь к работе](#before-you-begin)
 1. [Создайте внешнюю группу узлов](#node-group-create)
 1. [Установите на сервер {{ baremetal-name }} системные компоненты](#node-setup)
@@ -76,7 +77,8 @@
 
 - Консоль управления {#console}
 
-  1. На странице кластера {{ managed-k8s-name }} перейдите на вкладку **{{ ui-key.yacloud.k8s.cluster.switch_nodes-manager }}**.
+  1. На странице кластера {{ managed-k8s-name }} перейдите на вкладку **{{ ui-key.yacloud.k8s.cluster.switch_cluster-overview }}**.
+  1. Выберите раздел ![graph-nodes](../../_assets/console-icons/graph-node.svg) **{{ ui-key.yacloud.k8s.nodes.label_node-groups }}**.
   1. Нажмите кнопку **{{ ui-key.yacloud.k8s.cluster.node-groups.button_create }}** и выберите ![server](../../_assets/console-icons/server.svg) **{{ ui-key.yacloud.k8s.cluster.node-groups.label_type-custom }}**.
   1. Введите имя группы узлов {{ managed-k8s-name }}.
   1. В поле **{{ ui-key.yacloud.k8s.node-groups.create.field_ips }}** укажите приватный IP-адрес подключаемого сервера {{ baremetal-name }}.
@@ -120,7 +122,8 @@
     - Консоль управления {#console}
 
       1. В [консоли управления]({{ link-console-main }}) откройте страницу кластера {{ managed-k8s-name }}.
-      1. Перейдите на вкладку **{{ ui-key.yacloud.k8s.cluster.switch_nodes-manager }}**, затем **{{ ui-key.yacloud.k8s.nodes.label_node-groups }}**.
+      1. Перейдите на вкладку **{{ ui-key.yacloud.k8s.cluster.switch_cluster-overview }}**.
+      1. Выберите раздел ![graph-nodes](../../_assets/console-icons/graph-node.svg) **{{ ui-key.yacloud.k8s.nodes.label_node-groups }}**.
       1. В строке созданной группы узлов нажмите значок ![ellipsis](../../_assets/console-icons/ellipsis.svg) и выберите ![pencil](../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.common.edit }}**.
       1. В поле **{{ ui-key.yacloud.k8s.node-group.overview.label_secret }}** в выпадающем списке выберите имя созданного секрета.
       1. Нажмите **{{ ui-key.yacloud.common.save }}**.
@@ -181,8 +184,10 @@
 - Консоль управления {#console}
 
   1. В [консоли управления]({{ link-console-main }}) откройте страницу кластера {{ managed-k8s-name }}.
-  1. Перейдите на вкладку **{{ ui-key.yacloud.k8s.cluster.switch_nodes-manager }}**, затем **{{ ui-key.yacloud.k8s.nodes.label_node-groups }}**.
-  1. Выберите созданную группу узлов {{ managed-k8s-name }} и перейдите на вкладку **{{ ui-key.yacloud.k8s.node-group.overview.label_tab-nodes }}**.
+  1. Перейдите на вкладку **{{ ui-key.yacloud.k8s.cluster.switch_cluster-overview }}**.
+  1. Выберите раздел ![graph-nodes](../../_assets/console-icons/graph-node.svg) **{{ ui-key.yacloud.k8s.nodes.label_node-groups }}**.
+  1. Выберите созданную группу узлов {{ managed-k8s-name }}.
+  1. Перейдите на вкладку **{{ ui-key.yacloud.k8s.node-group.overview.label_tab-nodes }}**.
   1. Убедитесь, что созданный узел {{ managed-k8s-name }} имеет статус `Ready`.
   1. Откройте этот узел и перейдите на вкладку **{{ ui-key.yacloud.k8s.node.overview.label_events }}**.
   1. Убедитесь, что все этапы подключения сервера завершились успешно.

@@ -19,6 +19,19 @@ alternate:
 1. Перейдите на вкладку **{{ ui-key.yacloud_org.organization.security-settings.SecuritySettingsPageLayout.tab_ssh_p5mfs }}**.
 1. В блоке **{{ ui-key.yacloud_org.organization.osLogin.OsLoginSettingsForm.title_cloud-shell-management_rvdiy }}** включите опцию **{{ ui-key.yacloud_org.organization.osLogin.OsLoginSettingsForm.title_user-cloud-shell-settings_6Qvi5 }}**.
 
+## Разрешить AI-ассистенту использовать {{ cloud-shell-name }} {#allow-ai-assistant}
+
+Чтобы разрешить AI-ассистенту выполнять команды и скрипты в {{ cloud-shell-name }}:
+
+1. Откройте [{{ cloud-center }}]({{ cloud-center-link }}) и выберите организацию.
+1. Перейдите в раздел **{{ ui-key.yacloud_org.center-layout.Layout.overview_f1PcH }}** (**{{ ui-key.yacloud_org.center-layout.Layout.organizationDashboard_7pMPz }}**). 
+1. Откройте раздел ![manage-tools](../../_assets/console-icons/wrench.svg) **Управление инструментами** и перейдите на вкладку **Cloud Shell**.
+1. В разделе **Действия ассистента в Cloud Shell** включите **Разрешить ассистенту использовать Cloud Shell**.
+
+Если {{ cloud-shell-name }} отключен для организации, вместо этой настройки отображается кнопка **Включить Cloud Shell**. Нажмите кнопку, затем разрешите AI-ассистенту использовать {{ cloud-shell-name }}.
+
+При выполнении команд и скриптов {{ cloud-shell-name }} действуют все разрешения и ограничения, заданные для AI-ассистента. Перед запуском AI-ассистент покажет команды и запросит подтверждение. Если команды изменятся, подтвердите запуск еще раз. Запрещенные действия выполнить нельзя. Подробнее о настройке разрешений в разделе [Настроить разрешения AI-ассистента](./ai-assistant.md#configure-permissions).
+
 ## Запустить {{ cloud-shell-name }} {#init}
 
 Чтобы запустить терминал {{ cloud-shell-name }}:

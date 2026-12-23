@@ -22,7 +22,7 @@ alternate:
   1. [Перейдите]({{ link-console-main }}/link/compute) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_compute }}**.
   1. На панели слева выберите ![image](../../../_assets/console-icons/picture.svg) **{{ ui-key.yacloud.compute.snapshots_81jHX }}**.
   1. Перейдите на вкладку **{{ ui-key.yacloud.compute.snapshots-schedules.label_title }}**.
-  1. Напротив расписания, которое нужно изменить, нажмите ![image](../../../_assets/console-icons/ellipsis.svg) и выберите **{{ ui-key.yacloud.common.edit }}**.
+  1. В строке расписания нажмите ![image](../../../_assets/console-icons/ellipsis.svg) и выберите ![image](../../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.common.edit }}**.
   1. {% include [section-schedule](../../_includes_service/schedule/section-schedule.md) %}
   1. {% include [section-storage](../../_includes_service/schedule/section-storage.md) %}
   1. {% include [section-general](../../_includes_service/schedule/section-general.md) %}
@@ -140,8 +140,10 @@ alternate:
   1. В [консоли управления]({{ link-console-main }}) выберите каталог, в котором находится расписание.
   1. [Перейдите]({{ link-console-main }}/link/compute) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_compute }}**.
   1. На панели слева выберите ![image](../../../_assets/console-icons/picture.svg) **{{ ui-key.yacloud.compute.snapshots_81jHX }}**.
-  1. На вкладке **{{ ui-key.yacloud.compute.snapshots-schedules.label_title }}** выберите расписание, в котором нужно изменить список дисков.
+  1. Перейдите на вкладку **{{ ui-key.yacloud.compute.snapshots-schedules.label_title }}**.
+  1. Выберите расписание, в котором нужно изменить список дисков.
   1. Измените список дисков:
+     
      * Чтобы добавить новый диск, в блоке **{{ ui-key.yacloud.compute.snapshots-schedules.title_snapshot-schedule-disks }}** нажмите ![image](../../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.compute.snapshots-schedules.action_attach-disk }}**. В открывшемся окне выберите диск, который нужно добавить к расписанию, и нажмите **{{ ui-key.yacloud.common.save }}**.
 
        {% include [snapshot-disk-types](../../../_includes/compute/snapshot-disk-types.md) %}
@@ -371,5 +373,5 @@ alternate:
 
 #### Что дальше {#what-is-next}
 
-* [{#T}](stop-and-start-schedule.md).
-* [{#T}](delete-schedule.md).
+* [{#T}](stop-and-start-schedule.md)
+* [{#T}](delete-schedule.md)

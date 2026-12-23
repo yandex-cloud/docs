@@ -16,7 +16,7 @@ alternate:
 
 - Консоль управления {#console}
 
-  Чтобы получить список кластеров {{ k8s }}, в [консоли управления]({{ link-console-main }}) выберите каталог и перейдите в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-kubernetes }}**.
+  Чтобы получить список кластеров {{ k8s }}, в [консоли управления]({{ link-console-main }}) выберите каталог и [перейдите]({{ link-console-main }}/link/managed-kubernetes) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-kubernetes }}**.
 
 - CLI {#cli}
 

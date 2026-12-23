@@ -15,8 +15,6 @@ Gwin — инструмент для создания балансировщик
 * Использование [групп безопасности](../../../vpc/concepts/security-groups.md).
 * Интеграция с {{ certificate-manager-full-name }} и платформой {{ monium-full-name }} для [управления сертификатами](../../../certificate-manager/index.yaml) и [работы с логами](../../../monium/logs/quickstart-resources.md).
 
-{% include [monium-logs-kz-note](../../application-load-balancer/monium-logs-kz-note.md) %}
-
 Механизм политик открывает доступ к этим возможностям. Он также позволяет:
 
 * Расширять стандартные ресурсы с помощью аннотаций, не меняя спецификации этих ресурсов.

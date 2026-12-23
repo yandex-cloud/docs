@@ -693,8 +693,6 @@ spec:
 
 ## IngressGroupSettings {#groupsettings}
 
-{% include [monium-logs-kz-note](../../application-load-balancer/monium-logs-kz-note.md) %}
-
 ```yaml
 apiVersion: alb.yc.io/v1alpha1
 kind: IngressGroupSettings

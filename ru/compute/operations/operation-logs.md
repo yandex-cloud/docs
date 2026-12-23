@@ -29,9 +29,9 @@ alternate:
 
   1. В [консоли управления]({{ link-console-main }}) откройте каталог, в котором находится виртуальная машина.
   1. [Перейдите]({{ link-console-main }}/link/compute) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_compute }}**.
-  1. На панели слева выберите ![image](../../_assets/compute/vm-pic.svg) **{{ ui-key.yacloud.compute.instances_jsoza }}**.
+  1. На панели слева выберите ![image](../../_assets/console-icons/server.svg) **{{ ui-key.yacloud.compute.instances_jsoza }}**.
   1. Выберите нужную виртуальную машину.
-  1. Перейдите на вкладку **{{ ui-key.yacloud.compute.operations_kRLeR }}** для выбранной виртуальной машины.
+  1. Перейдите на вкладку **{{ ui-key.yacloud.compute.operations_kRLeR }}**.
 
      В открывшемся списке отображаются операции с выбранной виртуальной машиной и подключенными к ней ресурсами.
 
@@ -165,4 +165,4 @@ alternate:
 
 #### Полезные ссылки {#see-also}
 
-* [{#T}](../../api-design-guide/concepts/about-async.md)
+[{#T}](../../api-design-guide/concepts/about-async.md)

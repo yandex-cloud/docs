@@ -4,6 +4,7 @@
 
 
 [Velero](https://velero.io/) — это инструмент для резервного копирования, восстановления и миграции объектов [кластера Managed Service for Kubernetes](../../concepts/index.md#kubernetes-cluster), в том числе [постоянных томов](../../concepts/volume.md#persistent-volume). Velero позволяет:
+
 * Защитить данные от потери с помощью гибкой системы резервного копирования.
 * Сократить время на восстановление кластера Managed Service for Kubernetes в случае его недоступности.
 * Перенести данные с одного кластера Managed Service for Kubernetes на другой.
@@ -66,9 +67,10 @@
 1. В [консоли управления](https://console.yandex.cloud) выберите каталог.
 1. [Перейдите](https://console.yandex.cloud/link/managed-kubernetes) в сервис **Managed Service for&nbsp;Kubernetes**.
 1. Выберите [кластер Managed Service for Kubernetes](../../concepts/index.md#kubernetes-cluster).
-1. Нажмите на вкладку **Другое** ![chevron-down](../../../_assets/console-icons/chevron-down.svg) и выберите **Marketplace**.
+1. Перейдите на вкладку **Marketplace**.
 1. В разделе **Доступные для установки приложения** выберите [Velero](https://yandex.cloud/ru/marketplace/products/yc/velero-yc-csi) и нажмите кнопку **Перейти к установке**.
 1. Задайте настройки приложения:
+   
    * **Пространство имен** — создайте новое [пространство имен](../../concepts/index.md#namespace) `velero`. Приложение использует его по умолчанию. Если вы оставите пространство имен по умолчанию, Velero может работать некорректно.
 
      {% note info %}
@@ -80,6 +82,7 @@
    * **Название приложения** — укажите название приложения.
    * **Статический ключ для доступа к Object Storage** — скопируйте содержимое файла `sa-key.json` или создайте новый [ключ доступа](../../../iam/concepts/authorization/access-key.md) для сервисного аккаунта. Сервисный аккаунт должен иметь роль `storage.editor`.
    * **Имя бакета Object Storage** — укажите имя бакета Object Storage.
+
 1. Нажмите кнопку **Установить**.
 1. Дождитесь перехода приложения в статус `Deployed`.
 

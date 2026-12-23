@@ -141,11 +141,6 @@ alternate:
 * [{#T}](images-with-pre-installed-software/operate.md)
 * [{#T}](images-with-pre-installed-software/get-list.md)
 
-### Yandex Data Science Virtual Machine {#dsvm}
-
-* [{#T}](dsvm/index.md)
-* [{#T}](dsvm/quickstart.md)
-
 ### Creating an image {#image-create}
 
 * [{#T}](image-create/custom-image.md)

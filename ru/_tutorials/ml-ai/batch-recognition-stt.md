@@ -9,6 +9,8 @@
 1. [Создайте триггер](#create-trigger) для периодического запуска облачной функции.
 1. [Проверьте работу функции](#check-function).
 
+Если созданные ресурсы вам больше не нужны, [удалите их](#clear-out).
+
 ## Перед началом работы {#before-you-begin}
 
 1. [Создайте](../../iam/operations/sa/create.md) сервисный аккаунт с именем `asr-batch-sa`.
@@ -31,7 +33,15 @@
 
    Если файл `config.json` отсутствует в бакете, для распознавания используется русский язык.
 
-   {% endnote %}
+    {% endnote %}
+
+### Необходимые платные ресурсы {#paid-resources}
+
+В стоимость регулярного распознавания аудиофайлов входят:
+
+* плата за хранение данных в бакете {{ objstorage-name }} и операции с ними ([тарифы {{ objstorage-name }}](../../storage/pricing.md));
+* плата за распознавание аудио в {{ speechkit-name }} ([тарифы на асинхронное распознавание]({{ link-docs-ai }}speechkit/pricing#rules-stt-long));
+* плата за вызовы облачной функции, вычислительные ресурсы, выделенные для ее выполнения, и исходящий трафик ([тарифы {{ sf-name }}](../../functions/pricing.md)).
 
 ## Создайте облачную функцию {#create-function}
 
@@ -39,7 +49,7 @@
 1. [Перейдите]({{ link-console-main }}/link/functions) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_serverless-functions }}**.
 1. Нажмите кнопку **{{ ui-key.yacloud.serverless-functions.list.button_create }}** и укажите имя функции `asr-batch-function`.
 1. Нажмите кнопку **{{ ui-key.yacloud.common.create }}**.
-1. В блоке **{{ ui-key.yacloud.serverless-functions.item.editor.label_title }}** выберите среду выполнения `Python` версии `3.8` и нажмите **{{ ui-key.yacloud.serverless-functions.item.editor.button_action-continue }}**.
+1. В блоке **{{ ui-key.yacloud.serverless-functions.item.editor.label_title }}** выберите среду выполнения `Python` версии `3.12` и нажмите **{{ ui-key.yacloud.serverless-functions.item.editor.button_action-continue }}**.
 1. Скачайте из репозитория {{ yandex-cloud }} [файл со скриптом](https://github.com/yandex-cloud-examples/yc-speechkit-async-recognizer/blob/main/examples/asr-batch-function/functions/main.py).
 1. В блоке **{{ ui-key.yacloud.serverless-functions.item.editor.label_title-source }}** удалите содержимое файла `index.py` и вставьте скачанный скрипт.
 1. В блоке **{{ ui-key.yacloud.serverless-functions.item.editor.label_title-source }}** создайте файл `requirements.txt` и добавьте в него код:
@@ -61,7 +71,6 @@
    * `S3_PREFIX_OUT` – `out`.
    * `S3_KEY` – ID статического ключа доступа.
    * `S3_SECRET` – секрет статического ключа доступа.
-   * `API_KEY` – ID API-ключа.
    * `API_SECRET` – секрет API-ключа.
 
 1. Нажмите кнопку **{{ ui-key.yacloud.serverless-functions.item.editor.button_deploy-version }}**.
@@ -108,3 +117,14 @@
 * [Асинхронное распознавание аудиофайлов в формате OggOpus в API v2]({{ link-docs-ai }}speechkit/stt/api/transcribation-ogg)
 
 
+
+## Как удалить созданные ресурсы {#clear-out}
+
+Чтобы перестать платить за созданные ресурсы:
+
+1. [Удалите триггер](../../functions/operations/trigger/trigger-delete.md).
+1. [Удалите облачную функцию](../../functions/operations/function/function-delete.md).
+1. [Удалите все объекты](../../storage/operations/objects/delete-all.md) из бакета, а затем [удалите бакет](../../storage/operations/buckets/delete.md).
+1. [Удалите статический ключ](../../iam/operations/authentication/manage-access-keys.md#delete-access-key).
+1. [Удалите API-ключ](../../iam/operations/authentication/manage-api-keys.md#delete-api-key).
+1. [Удалите сервисный аккаунт](../../iam/operations/sa/delete.md).

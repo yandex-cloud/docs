@@ -393,7 +393,8 @@ Docker-образ будет создан из файла `app/Dockerfile` и б
 
    1. В [консоли управления](https://console.yandex.cloud) выберите нужный каталог.
    1. [Перейдите](https://console.yandex.cloud/link/managed-kubernetes) в сервис **Managed Service for&nbsp;Kubernetes**.
-   1. Выберите кластер Managed Service for Kubernetes и перейдите на вкладку **Рабочая нагрузка**.
+   1. Выберите кластер Managed Service for Kubernetes.
+   1. На вкладке **Ресурсы Kubernetes** выберите раздел ![image](../../_assets/console-icons/person-worker.svg) **Рабочая нагрузка** → ![image](../../_assets/console-icons/cube.svg) **Поды**.
    1. Выберите под `yc-alb-ingress-controller-*` (не `yc-alb-ingress-controller-hc-*`), в котором запущен процесс создания ресурсов.
    1. Перейдите на вкладку **Логи**.
 

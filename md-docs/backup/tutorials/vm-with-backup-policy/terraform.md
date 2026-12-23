@@ -64,10 +64,8 @@
   1. Активируйте сервис в каталоге по умолчанию:
   
      ```bash
-     yc backup provider activate --async
+     yc backup provider activate
      ```
-  
-     Где `--async` — отображение информации о прогрессе операции. Необязательный параметр.
   
   1. После выполнения команды появится предупреждение об активации `This command will activate backup provider for your folder. Do you confirm this action to be executed? [Yes/no][y/N]`. Подтвердите активацию — в терминале введите `yes` или `y`.
   
@@ -319,9 +317,6 @@ Terraform распространяется под лицензией [Business S
 
             ```yaml
             #cloud-config
-            datasource:
-             Ec2:
-              strict_id: false
             ssh_pwauth: no
             users:
             - name: <имя_пользователя>
@@ -403,7 +398,7 @@ Terraform распространяется под лицензией [Business S
 
 Чтобы перестать платить за созданные ресурсы:
 
-1. Откройте конфигурационный файл `backup-policy-auto-binding.tf` и удалите описание создаваемой инфраструктуры из файла.
+1. Откройте конфигурационный файл `backup-policy-auto-binding-config.tf` и удалите описание создаваемой инфраструктуры из файла.
 1. Примените изменения:
 
     1. В терминале перейдите в директорию с конфигурационным файлом.

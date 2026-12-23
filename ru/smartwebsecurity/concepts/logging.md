@@ -20,8 +20,6 @@ alternate:
 
 Логи профилей безопасности записываются в [{{ monium-logs-name }}](../../monium/logs/quickstart-resources.md) в [проект каталога](*monium-folder-project) с профилем. [Просматривать логи](../operations/configure-logging.md#view-logs) можно в интерфейсах {{ sws-name }} и {{ monium-name }}.
 
-{% include [monium-logs-kz-note](../../_includes/application-load-balancer/monium-logs-kz-note.md) %}
-
 При [настройке логирования в профиле безопасности](../operations/configure-logging.md) можно выбрать типы сработавших правил и вердикты: разрешение, блокировка или направление на проверку CAPTCHA либо JavaScript. Для разрешенных запросов (`ALLOW`) можно задать долю пропускаемых логов: от `0%` (записывать все) до `100%` (не записывать).
 
 {{ sws-name }} передает логи в формате JSON. Каждая запись лога содержит следующие структурные блоки: 

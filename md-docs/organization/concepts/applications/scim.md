@@ -14,7 +14,9 @@ _SCIM (System for Cross-domain Identity Management)_ — протокол для
 
 [SAML-](saml.md) и [OIDC-приложения](oidc.md) отвечают за аутентификацию: с их помощью пользователь входит во внешнее приложение. SCIM отвечает за управление учетными записями во внешних приложениях: он автоматически создает, обновляет и удаляет пользователей и группы пользователей. Поэтому SCIM не заменяет SAML или OIDC, а дополняет их.
 
+
 Для использования SCIM в организации должен быть настроен [тарифицируемый лимит подключений](../../pricing.md#rules). Отдельно синхронизация SCIM не тарифицируется.
+
 
 Управлять интеграцией SCIM может пользователь, которому назначена [роль](../../security/index.md#organization-manager-oauthApplications-admin) `organization-manager.oauthApplications.admin` (для OIDC-приложений) или [роль](../../security/index.md#organization-manager-samlApplications-admin) `organization-manager.samlApplications.admin` (для SAML-приложений) и выше.
 

@@ -16,8 +16,8 @@
 
   1. В [консоли управления](https://console.yandex.cloud) выберите [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder).
   1. [Перейдите](https://console.yandex.cloud/link/managed-kubernetes) в сервис **Managed Service for&nbsp;Kubernetes**.
-  1. Выберите кластер Managed Service for Kubernetes и перейдите на вкладку **Управление узлами**.
-  1. Перейдите на вкладку **Узлы**.
+  1. Выберите кластер Managed Service for Kubernetes.
+  1. На вкладке **Ресурсы Kubernetes** выберите раздел ![graph-node](../../../_assets/console-icons/graph-node.svg) **Узлы**.
   1. В строке узла нажмите значок ![ellipsis](../../../_assets/console-icons/ellipsis.svg) и выберите ![Cordon](../../../_assets/console-icons/lock.svg) **Cordon**.
   1. Подтвердите действие.
 
@@ -35,8 +35,8 @@
 
   1. В [консоли управления](https://console.yandex.cloud) выберите [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder).
   1. [Перейдите](https://console.yandex.cloud/link/managed-kubernetes) в сервис **Managed Service for&nbsp;Kubernetes**.
-  1. Выберите кластер Managed Service for Kubernetes и перейдите на вкладку **Управление узлами**.
-  1. Перейдите на вкладку **Узлы**.
+  1. Выберите кластер Managed Service for Kubernetes.
+  1. На вкладке **Ресурсы Kubernetes** выберите раздел ![graph-node](../../../_assets/console-icons/graph-node.svg) **Узлы**.
   1. В строке узла нажмите значок ![ellipsis](../../../_assets/console-icons/ellipsis.svg) и выберите ![Uncordon](../../../_assets/console-icons/lock-open.svg) **Uncordon**.
   1. Подтвердите действие.
 

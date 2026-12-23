@@ -31,14 +31,16 @@
 1. В [консоли управления](https://console.yandex.cloud) выберите каталог.
 1. [Перейдите](https://console.yandex.cloud/link/managed-kubernetes) в сервис **Managed Service for&nbsp;Kubernetes**.
 1. Выберите [кластер Managed Service for Kubernetes](../../concepts/index.md#kubernetes-cluster).
-1. Нажмите на вкладку **Другое** ![chevron-down](../../../_assets/console-icons/chevron-down.svg) и выберите **Marketplace**.
+1. Перейдите на вкладку **Marketplace**.
 1. В разделе **Доступные для установки приложения** выберите [Fluent Bit с плагином для Cloud Logging](https://yandex.cloud/ru/marketplace/products/yc/fluent-bit) и нажмите кнопку **Перейти к установке**.
 1. Задайте настройки приложения:
+   
    * **Пространство имен** — создайте новое [пространство имен](../../concepts/index.md#namespace) (например, `fluent-bit-space`). Если вы оставите пространство имен по умолчанию, Fluent Bit может работать некорректно.
    * **Название приложения** — укажите название приложения.
    * **ID целевой лог-группы** — укажите [идентификатор лог-группы](../../../logging/migration-to-monium.md), в которую будут сохраняться логи Fluent Bit.
    * **Идентификатор кластера** — укажите [идентификатор кластера Managed Service for Kubernetes](../kubernetes-cluster/kubernetes-cluster-list.md).
    * **Ключ сервисной учетной записи для Cloud Logging** — вставьте содержимое файла `sa-key.json`.
+
 1. Нажмите кнопку **Установить**.
 1. Дождитесь перехода приложения в статус `Deployed`.
 

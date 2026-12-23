@@ -207,10 +207,10 @@
 
 1. Удалите сервисное подключение {{ src-full-name }}:
 
-   1. Откройте [главную страницу]({{ link-src-main }}) {{ src-name }}.
-   1. На вкладке ![image](../../_assets/console-icons/house.svg) **{{ ui-key.sourcecraft.lib.home_t2KmK }}** в секции ![image](../../_assets/console-icons/layout-tabs.svg) **{{ ui-key.sourcecraft.orgCommon.link_your-craftspace_bHYz8 }}** перейдите в раздел ![image](../../_assets/console-icons/archive.svg) **{{ ui-key.sourcecraft.lib.repositories_vLJYc }}**.
+   1. {% include [select-organization](../../_includes/sourcecraft/select-organization.md) %}
+   1. На панели слева выберите ![image](../../_assets/console-icons/archive.svg) **{{ ui-key.sourcecraft.lib.repositories_vLJYc }}**.
    1. Выберите репозиторий, созданный из шаблона `cloudapp-hugo`.
-   1. В разделе ![image](../../_assets/console-icons/gear.svg) **{{ ui-key.sourcecraft.repo.title_navigation-repository-settings_35xCK }}** перейдите в секцию ![image](../../_assets/console-icons/cloud-nut-hex.svg) **{{ ui-key.sourcecraft.mainApp.route_service-connections_2PPgz }}** и выберите нужное сервисное подключение.
+   1. В разделе ![image](../../_assets/console-icons/sliders.svg) **{{ ui-key.sourcecraft.repo.title_navigation-repository-settings_35xCK }}** перейдите в секцию ![image](../../_assets/console-icons/cloud-nut-hex.svg) **{{ ui-key.sourcecraft.mainApp.route_service-connections_2PPgz }}** и выберите нужное сервисное подключение.
    1. В правом верхнем углу нажмите ![image](../../_assets/console-icons/trash-bin.svg) **{{ ui-key.yacloud.common.delete }}** и подтвердите удаление.
 
 1. [Удалите]({{ link-src-docs }}/sourcecraft/operations/repo-delete) репозиторий, созданный из шаблона в {{ src-full-name }}.

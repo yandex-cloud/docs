@@ -16,6 +16,6 @@
 
 - CLI {#cli}
 
-  {% include [default-policies](../../../_includes/backup/operations/cli-activate-service.md) %}
+  {% include [cli-activate-service](../../../_includes/backup/operations/cli-activate-service.md) %}
 
 {% endlist %}

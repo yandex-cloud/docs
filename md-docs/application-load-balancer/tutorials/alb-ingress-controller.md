@@ -535,7 +535,8 @@
 
      1. В [консоли управления](https://console.yandex.cloud) выберите нужный каталог.
      1. [Перейдите](https://console.yandex.cloud/link/managed-kubernetes) в сервис **Managed Service for&nbsp;Kubernetes**.
-     1. Выберите кластер Managed Service for Kubernetes и перейдите на вкладку **Рабочая нагрузка**.
+     1. Выберите кластер Managed Service for Kubernetes.
+     1. На вкладке **Ресурсы Kubernetes** выберите раздел ![image](../../_assets/console-icons/person-worker.svg) **Рабочая нагрузка** → ![image](../../_assets/console-icons/cube.svg) **Поды**.
      1. Выберите один из подов `alb-demo-***`, в котором запущен процесс создания балансировщика.
      1. Перейдите на вкладку **Логи**.
 
@@ -720,6 +721,7 @@
      ```
 
      Где:
+     
      * `ingress.alb.yc.io/subnets` — одна или несколько подсетей, в которых будет расположен L7-балансировщик Application Load Balancer.
      * `ingress.alb.yc.io/security-groups` — одна или несколько [групп безопасности](../concepts/application-load-balancer.md#security-groups) для балансировщика. Если параметр не задан, используется группа безопасности по умолчанию. Хотя бы одна из групп безопасности должна разрешать исходящее TCP-соединение к порту `10501` в подсети группы узлов Managed Service for Kubernetes или в ее группу безопасности.
      * `ingress.alb.yc.io/external-ipv4-address` — предоставление публичного доступа к балансировщику из интернета. Укажите [заранее полученный IP-адрес](../../vpc/operations/get-static-ip.md) либо установите значение `auto`, чтобы получить новый.
@@ -753,15 +755,18 @@
 
      * `ingress.alb.yc.io/internal-alb-subnet` — подсеть, в которой нужно разместить балансировщик. Обязательный параметр, если выбран параметр `ingress.alb.yc.io/internal-ipv4-address`.
      * `ingress.alb.yc.io/protocol` — протокол соединений между балансировщиком и бэкендами:
+       
        * `http` — HTTP/1.1. Значение по умолчанию.
        * `http2` — HTTP/2.
        * `grpc` — gRPC.
+     
      * `ingress.alb.yc.io/prefix-rewrite` — замена пути на указанное значение.
      * `ingress.alb.yc.io/upgrade-types` — допустимые значения HTTP-заголовка `Upgrade`, например, `websocket`.
      * `ingress.alb.yc.io/request-timeout` — максимальный период, на который может быть установлено соединение.
      * `ingress.alb.yc.io/idle-timeout` — максимальный период, в течение которого соединение может простаивать без передачи данных.
 
        Значения для `request-timeout` и `idle-timeout` следует указывать с единицами измерения, например: `300ms`, `1.5h`. Допустимые единицы измерения:
+       
        * `ns` — наносекунды.
        * `us` — микросекунды.
        * `ms` — миллисекунды.
@@ -786,6 +791,7 @@
      * `ingress.alb.yc.io/use-regex` — поддержка регулярных выражений стандарта [RE2](https://github.com/google/re2/wiki/Syntax) при сопоставлении пути запроса. Если передана строка `true`, поддержка включена. Применимо, только если для параметра `pathType` указано значение `Exact`.
 
      Подробное описание настроек ресурса Ingress смотрите в статье [Поля и аннотации ресурса Ingress](../../managed-kubernetes/alb-ref/ingress.md).
+  
   1. Создайте приложение Kubernetes, ресурс HttpBackendGroup и ресурс Ingress:
 
      ```bash
@@ -800,7 +806,8 @@
 
      1. В [консоли управления](https://console.yandex.cloud) выберите нужный каталог.
      1. [Перейдите](https://console.yandex.cloud/link/managed-kubernetes) в сервис **Managed Service for&nbsp;Kubernetes**.
-     1. Выберите кластер Managed Service for Kubernetes и перейдите на вкладку **Рабочая нагрузка**.
+     1. Выберите кластер Managed Service for Kubernetes.
+     1. На вкладке **Ресурсы Kubernetes** выберите раздел ![image](../../_assets/console-icons/person-worker.svg) **Рабочая нагрузка** → ![image](../../_assets/console-icons/cube.svg) **Поды**.
      1. Выберите один из подов `alb-demo-***`, в котором запущен процесс создания балансировщика.
      1. Перейдите на вкладку **Логи**.
 
@@ -826,8 +833,6 @@
 В параметрах ресурса [HttpBackendGroup](../k8s-ref/http-backend-group.md)/[GrpcBackendGroup](../k8s-ref/grpc-backend-group.md) вы можете настроить собственные проверки состояния. Подробнее в разделе [Проверка состояния приложений в кластере Yandex Managed Service for Kubernetes с помощью L7-балансировщика Yandex Application Load Balancer](../../managed-kubernetes/tutorials/custom-health-checks.md).
 
 ## (Опционально) Настройте группу ресурсов Ingress {#configure-group}
-
-
 
 Если в ресурсе Ingress задана аннотация `ingress.alb.yc.io/group-settings-name`, настройте правила отбрасывания логов в ресурсе `IngressGroupSettings`. Логи записываются в проект Monium `folder__<идентификатор_каталога>` для каталога с балансировщиком.
 

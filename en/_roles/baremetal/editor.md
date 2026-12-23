@@ -20,4 +20,4 @@ Users with this role can:
 * View info on the relevant [cloud](../../resource-manager/concepts/resources-hierarchy.md#cloud).
 * View info on the relevant [folder](../../resource-manager/concepts/resources-hierarchy.md#folder).
 
-This role includes the `baremetal.operator` and `backup.user` permissions.
+This role includes the `baremetal.operator`, `baremetal.user`, and `backup.user` permissions.

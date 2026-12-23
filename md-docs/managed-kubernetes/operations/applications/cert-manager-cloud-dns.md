@@ -57,17 +57,20 @@
 1. В [консоли управления](https://console.yandex.cloud) выберите каталог.
 1. [Перейдите](https://console.yandex.cloud/link/managed-kubernetes) в сервис **Managed Service for&nbsp;Kubernetes**.
 1. Выберите [кластер Managed Service for Kubernetes](../../concepts/index.md#kubernetes-cluster).
-1. Нажмите на вкладку **Другое** ![chevron-down](../../../_assets/console-icons/chevron-down.svg) и выберите **Marketplace**.
+1. Перейдите на вкладку **Marketplace**.
 1. В разделе **Доступные для установки приложения** выберите [cert-manager c плагином Yandex Cloud DNS ACME webhook](https://yandex.cloud/ru/marketplace/products/yc/cert-manager-webhook-yandex) и нажмите кнопку **Перейти к установке**.
 1. Задайте настройки приложения:
+   
    * **Пространство имен** — создайте новое [пространство имен](../../concepts/index.md#namespace) (например, `cert-manager-dns-space`). Если вы оставите пространство имен по умолчанию, cert-manager с плагином Yandex Cloud DNS может работать некорректно.
    * **Название приложения** — укажите название приложения, например, `cert-manager`.
    * **Ключ сервисной учетной записи** — вставьте содержимое файла `key.json` или создайте новый [ключ](../../../iam/concepts/authorization/key.md).
    * **ID каталога** — укажите идентификатор каталога, в котором находится зона Cloud DNS, для подтверждения владения доменом при проверке DNS-01.
    * **Адрес электронной почты для получения уведомлений от Let's Encrypt** — укажите адрес электронной почты для получения оповещений от Let's Encrypt®.
    * **Адрес сервера Let's Encrypt** — выберите из списка адрес сервера Let's Encrypt®:
+     
      * `https://acme-v02.api.letsencrypt.org/directory` — основной URL.
      * `https://acme-staging-v02.api.letsencrypt.org/directory` — тестовый URL.
+
 1. Нажмите кнопку **Установить**.
 1. Дождитесь перехода приложения в статус `Deployed`.
 

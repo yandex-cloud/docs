@@ -10,8 +10,6 @@
 * Запись в {{ monium-logs-name }} с отбрасыванием части логов.
 * Без записи логов.
 
-{% include [monium-logs-kz-note](../../_includes/application-load-balancer/monium-logs-kz-note.md) %}
-
 Чтобы задать настройки для L7-балансировщиков:
 
 1. [Создайте тестовое приложение](#install-app).

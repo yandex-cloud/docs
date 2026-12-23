@@ -213,8 +213,9 @@ kubectl logs -l k8s-app=kube-dns -n kube-system --all-containers=true
 
 1. В [консоли управления]({{ link-console-main }}) выберите каталог.
 1. [Перейдите]({{ link-console-main }}/link/managed-kubernetes) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-kubernetes }}**.
-1. Нажмите на имя нужного кластера {{ managed-k8s-name }} и выберите вкладку **{{ ui-key.yacloud.k8s.cluster.switch_nodes-manager }}**.
-1. Перейдите на вкладку **{{ ui-key.yacloud.k8s.nodes.label_nodes }}** и нажмите на имя любого узла {{ managed-k8s-name }}.
+1. Нажмите на имя нужного кластера {{ managed-k8s-name }}.
+1. На вкладке **{{ ui-key.yacloud.k8s.cluster.switch_k8s-resources }}** выберите раздел ![graph-node](../../_assets/console-icons/graph-node.svg) **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_nodes }}**
+1. Нажмите на имя любого узла {{ managed-k8s-name }}.
 1. Перейдите на вкладку **{{ ui-key.yacloud.k8s.node.overview.label_monitoring }}**.
 1. Убедитесь, что на графике **CPU, [cores]** значения используемой мощности CPU `used` не достигают значений доступной мощности CPU `total`. Проверьте это для всех узлов кластера {{ managed-k8s-name }}.
 
@@ -362,8 +363,10 @@ FATA[0000] rpc error: code = Unknown desc = error testing repository connectivit
      1. В [консоли управления]({{ link-console-main }}) выберите каталог.
      1. [Перейдите]({{ link-console-main }}/link/managed-kubernetes) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-kubernetes }}**.
      1. Нажмите на имя нужного кластера {{ k8s }}.
+     1. Перейдите на вкладку **{{ ui-key.yacloud.k8s.cluster.switch_cluster-overview }}**.
+     1. Выберите раздел ![image](../../_assets/console-icons/house.svg) **{{ ui-key.yacloud.common.overview }}**.
      1. В блоке **{{ ui-key.yacloud.k8s.cluster.overview.section_master }}** нажмите на имя подсети.
-     1. Нажмите кнопку ![subnets](../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.common.edit }}** в правом верхнем углу.
+     1. На панели над вкладками нажмите кнопку ![pencil](../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.common.edit }}**.
      1. В открывшемся окне раскройте блок **{{ ui-key.yacloud.vpc.subnetworks.create.section_dhcp-options }}**.
      1. Нажмите кнопку **{{ ui-key.yacloud.vpc.subnetworks.create.button_add-ntp-server }}** и укажите IP-адрес NTP-сервера.
      1. Нажмите **{{ ui-key.yacloud.vpc.subnetworks.update.button_update }}**.

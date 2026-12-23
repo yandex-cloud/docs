@@ -29,11 +29,6 @@ alternate:
 
 ## Аналитика с помощью {{ ml-platform-full-name }} {#datasphere-analytics}
 
-* [{#T}](yq.md)
-* [{#T}](yq-storage.md)
-* [{#T}](yq-clickhouse.md)
-* [{#T}](yq-postgre.md)
-* [{#T}](yq-federative-queries.md)
 * [{#T}](../dataplatform/spark-and-datasphere.md)
 
 ## Разработка с помощью {{ mgl-full-name }} {#gitlab-development}

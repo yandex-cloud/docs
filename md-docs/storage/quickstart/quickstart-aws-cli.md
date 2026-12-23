@@ -22,6 +22,7 @@
   1. Перейдите в [консоль управления](https://console.yandex.cloud), затем войдите в Yandex Cloud или зарегистрируйтесь, если вы еще не зарегистрированы.
   1. На странице [**Yandex Cloud Billing**](https://center.yandex.cloud/billing/accounts) убедитесь, что у вас подключен [платежный аккаунт](../../billing/concepts/billing-account.md) и он находится в статусе `ACTIVE` или `TRIAL_ACTIVE`. Если платежного аккаунта нет, [создайте его](../../billing/quickstart/index.md).
   1. [Назначьте](../../iam/operations/roles/grant.md) вашему аккаунту в Yandex Cloud _минимальные_ роли:
+      
       * для создания [сервисного аккаунта](../../iam/concepts/users/service-accounts.md) и получения на него ключей доступа — [iam.serviceAccounts.admin](../../iam/roles-reference.md#iam-serviceAccounts-admin) на [каталог](../../resource-manager/concepts/resources-hierarchy.md#folder). Если вы хотите использовать существующий сервисный аккаунт, достаточно роли `iam.serviceAccounts.admin` на этот сервисный аккаунт.
       * для назначения сервисному аккаунту нужной роли — [storage.admin](../security/index.md#storage-admin) на каталог.
 
@@ -65,7 +66,7 @@
   1. Назначьте сервисному аккаунту нужную [роль](../security/index.md#roles-list), например [storage.editor](../security/index.md#storage-editor) на каталог:
 
       1. В [консоли управления](https://console.yandex.cloud) выберите нужное облако или каталог.
-      1. Перейдите на вкладку **Права доступа**.
+      1. Перейдите на вкладку ![persons-lock](../../_assets/console-icons/persons-lock.svg) **Права доступа**.
       1. Нажмите кнопку **Настроить доступ**.
       1. В открывшемся окне выберите раздел **Сервисные аккаунты**.
       1. Выберите нужный сервисный аккаунт из списка или воспользуйтесь поиском.
@@ -86,9 +87,8 @@
 
       1. В [консоли управления](https://console.yandex.cloud) перейдите в каталог, которому принадлежит сервисный аккаунт.
       1. [Перейдите](https://console.yandex.cloud/link/iam) в сервис **Identity and Access Management**.
-      1. На панели слева выберите ![FaceRobot](../../_assets/console-icons/face-robot.svg) **Сервисные аккаунты**.
       1. В открывшемся списке выберите нужный сервисный аккаунт.
-      1. На панели сверху нажмите кнопку ![plus](../../_assets/console-icons/plus.svg) **Создать новый ключ** и выберите **Создать статический ключ доступа**.
+      1. На панели над вкладками нажмите кнопку ![plus](../../_assets/console-icons/plus.svg) **Создать новый ключ** и выберите **Создать статический ключ доступа**.
       1. Задайте описание ключа и нажмите кнопку **Создать**.
       1. Сохраните идентификатор и секретный ключ.
 

@@ -40,9 +40,8 @@ alternate:
   1. В [консоли управления]({{ link-console-main }}) выберите [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder), которому принадлежит ВМ.
   1. [Перейдите]({{ link-console-main }}/link/compute) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_compute }}**.
   1. Выберите нужную ВМ в списке.
-  1. Нажмите значок ![image](../../../_assets/console-icons/ellipsis.svg), выберите **{{ ui-key.yacloud.common.stop }}** и в открывшемся окне подтвердите остановку ВМ.
-  1. В открывшемся окне нажмите кнопку **{{ ui-key.yacloud.compute.instance.stop-dialog.button_stop }}**.
-  1. Подождите, пока ВМ перейдет в статус `Stopped`, и нажмите кнопку ![image](../../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.common.edit }}**.
+  1. На панели над вкладками нажмите значок ![image](../../../_assets/console-icons/ellipsis.svg), выберите ![stop](../../../_assets/console-icons/square.svg) **{{ ui-key.yacloud.common.stop }}** и в открывшемся окне подтвердите остановку ВМ.
+  1. Подождите, пока ВМ перейдет в статус `Stopped`, и на панели над вкладками нажмите кнопку ![image](../../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.common.edit }}**.
   1. В блоке **{{ ui-key.yacloud.compute.instances.create.section_platform }}** измените [конфигурацию](../../concepts/performance-levels.md) ВМ. Для этого:
 
       * Перейдите на вкладку **{{ ui-key.yacloud.component.compute.resources.label_tab-custom }}**.
@@ -51,7 +50,7 @@ alternate:
       * При необходимости сделайте ВМ [прерываемой](../../concepts/preemptible-vm.md).
 
   1. Нажмите кнопку **{{ ui-key.yacloud.compute.instance.edit.button_update }}**.
-  1. Нажмите кнопку **{{ ui-key.yacloud.common.start }}** и в открывшемся окне подтвердите запуск ВМ.
+  1. На панели над вкладками нажмите кнопку ![play](../../../_assets/console-icons/play.svg) **{{ ui-key.yacloud.common.start }}** и в открывшемся окне подтвердите запуск ВМ.
 
 - CLI {#cli}
 
@@ -92,6 +91,7 @@ alternate:
       ```
 
       Данная команда изменит конфигурацию ВМ:
+      
       * **Гарантированный уровень vCPU** — на 100%.
       * **vCPU** — на 4.
       * **RAM** — на 32 ГБ.
@@ -129,8 +129,8 @@ alternate:
   1. В [консоли управления]({{ link-console-main }}) выберите [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder), которому принадлежит ВМ.
   1. [Перейдите]({{ link-console-main }}/link/compute) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_compute }}**.
   1. Выберите нужную ВМ в списке.
-  1. Нажмите значок ![image](../../../_assets/console-icons/ellipsis.svg), выберите **{{ ui-key.yacloud.common.stop }}** и в открывшемся окне подтвердите остановку ВМ.
-  1. Подождите, пока ВМ перейдет в статус `Stopped`, и нажмите кнопку ![pencil](../../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.common.edit }}**.
+  1. На панели над вкладками нажмите значок ![image](../../../_assets/console-icons/ellipsis.svg), выберите ![stop](../../../_assets/console-icons/square.svg) **{{ ui-key.yacloud.common.stop }}** и в открывшемся окне подтвердите остановку ВМ.
+  1. Подождите, пока ВМ перейдет в статус `Stopped`, и на панели над вкладками нажмите кнопку ![pencil](../../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.common.edit }}**.
   1. В блоке **{{ ui-key.yacloud.compute.instances.create.section_platform }}**:
 
       * Перейдите на вкладку **{{ ui-key.yacloud.component.compute.resources.label_tab-gpu }}**.
@@ -145,7 +145,7 @@ alternate:
       * Выберите одну из предлагаемых конфигураций с необходимым количеством GPU, vCPU и объемом RAM.
 
   1. Нажмите кнопку **{{ ui-key.yacloud.compute.instance.edit.button_update }}**.
-  1. Нажмите кнопку **{{ ui-key.yacloud.common.start }}** и в открывшемся окне подтвердите запуск ВМ.
+  1. На панели над вкладками нажмите кнопку ![play](../../../_assets/console-icons/play.svg) **{{ ui-key.yacloud.common.start }}** и в открывшемся окне подтвердите запуск ВМ.
 
 - CLI {#cli}
 
@@ -224,8 +224,8 @@ alternate:
   1. В [консоли управления]({{ link-console-main }}) выберите [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder), которому принадлежит ВМ.
   1. [Перейдите]({{ link-console-main }}/link/compute) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_compute }}**.
   1. Выберите нужную ВМ в списке.
-  1. Нажмите значок ![ellipsis](../../../_assets/console-icons/ellipsis.svg), выберите **{{ ui-key.yacloud.common.stop }}** и в открывшемся окне подтвердите остановку ВМ.
-  1. Подождите, пока ВМ перейдет в статус `Stopped`, и нажмите кнопку ![pencil](../../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.common.edit }}**.
+  1. На панели над вкладками нажмите значок ![ellipsis](../../../_assets/console-icons/ellipsis.svg), выберите ![stop](../../../_assets/console-icons/square.svg) **{{ ui-key.yacloud.common.stop }}** и в открывшемся окне подтвердите остановку ВМ.
+  1. Подождите, пока ВМ перейдет в статус `Stopped`, и на панели над вкладками нажмите кнопку ![pencil](../../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.common.edit }}**.
   1. В блоке **{{ ui-key.yacloud.compute.instances.create.section_platform }}**:
 
       * Перейдите на вкладку **{{ ui-key.yacloud.component.compute.resources.label_tab-gpu }}**.
@@ -240,7 +240,7 @@ alternate:
       * Выберите одну из предлагаемых конфигураций с необходимым количеством GPU, vCPU и объемом RAM.
 
   1. Нажмите кнопку **{{ ui-key.yacloud.compute.instance.edit.button_update }}**.
-  1. Нажмите кнопку **{{ ui-key.yacloud.common.start }}** и в открывшемся окне подтвердите запуск ВМ.
+  1. На панели над вкладками нажмите кнопку ![play](../../../_assets/console-icons/play.svg) **{{ ui-key.yacloud.common.start }}** и в открывшемся окне подтвердите запуск ВМ.
 
 - CLI {#cli}
 
@@ -313,10 +313,10 @@ alternate:
   1. В [консоли управления]({{ link-console-main }}) выберите [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder), которому принадлежит ВМ.
   1. [Перейдите]({{ link-console-main }}/link/compute) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_compute }}**.
   1. Выберите нужную ВМ в списке.
-  1. Нажмите значок ![image](../../../_assets/console-icons/ellipsis.svg), выберите **{{ ui-key.yacloud.common.stop }}** и в открывшемся окне подтвердите остановку ВМ.
+  1. На панели над вкладками нажмите значок ![image](../../../_assets/console-icons/ellipsis.svg), выберите ![stop](../../../_assets/console-icons/square.svg) **{{ ui-key.yacloud.common.stop }}** и в открывшемся окне подтвердите остановку ВМ.
   1. Подождите, пока ВМ перейдет в статус `Stopped`, и нажмите кнопку ![pencil](../../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.common.edit }}**.
   1. В блоке **{{ ui-key.yacloud.compute.instances.create.section_platform }}** откройте вкладку **{{ ui-key.yacloud.component.compute.resources.label_tab-custom }}** и включите опцию **{{ ui-key.yacloud.component.compute.resources.field_sw-accelerated-net }}**.
   1. Нажмите кнопку **{{ ui-key.yacloud.compute.instance.edit.button_update }}**.
-  1. Нажмите кнопку **{{ ui-key.yacloud.common.start }}** и в открывшемся окне подтвердите запуск ВМ.
+  1. На панели над вкладками нажмите кнопку ![play](../../../_assets/console-icons/play.svg) **{{ ui-key.yacloud.common.start }}** и в открывшемся окне подтвердите запуск ВМ.
 
 {% endlist %}

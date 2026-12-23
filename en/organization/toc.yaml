@@ -577,6 +577,36 @@ items:
                 items:
                   - name: Overview
                     href: cli-ref/v0/idp/application/index.md
+                  - name: linked
+                    items:
+                      - name: Overview
+                        href: cli-ref/v0/idp/application/linked/index.md
+                      - name: application
+                        items:
+                          - name: Overview
+                            href: >-
+                              cli-ref/v0/idp/application/linked/application/index.md
+                          - name: create
+                            href: >-
+                              cli-ref/v0/idp/application/linked/application/create.md
+                          - name: delete
+                            href: >-
+                              cli-ref/v0/idp/application/linked/application/delete.md
+                          - name: get
+                            href: >-
+                              cli-ref/v0/idp/application/linked/application/get.md
+                          - name: list
+                            href: >-
+                              cli-ref/v0/idp/application/linked/application/list.md
+                          - name: reactivate
+                            href: >-
+                              cli-ref/v0/idp/application/linked/application/reactivate.md
+                          - name: suspend
+                            href: >-
+                              cli-ref/v0/idp/application/linked/application/suspend.md
+                          - name: update
+                            href: >-
+                              cli-ref/v0/idp/application/linked/application/update.md
                   - name: oauth
                     items:
                       - name: Overview
@@ -1054,6 +1084,29 @@ items:
             items:
               - name: Overview
                 href: cli-ref/idp/application/index.md
+              - name: linked
+                items:
+                  - name: Overview
+                    href: cli-ref/idp/application/linked/index.md
+                  - name: application
+                    items:
+                      - name: Overview
+                        href: cli-ref/idp/application/linked/application/index.md
+                      - name: create
+                        href: cli-ref/idp/application/linked/application/create.md
+                      - name: delete
+                        href: cli-ref/idp/application/linked/application/delete.md
+                      - name: get
+                        href: cli-ref/idp/application/linked/application/get.md
+                      - name: list
+                        href: cli-ref/idp/application/linked/application/list.md
+                      - name: reactivate
+                        href: >-
+                          cli-ref/idp/application/linked/application/reactivate.md
+                      - name: suspend
+                        href: cli-ref/idp/application/linked/application/suspend.md
+                      - name: update
+                        href: cli-ref/idp/application/linked/application/update.md
               - name: oauth
                 items:
                   - name: Overview

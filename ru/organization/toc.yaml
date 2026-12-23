@@ -245,6 +245,20 @@ items:
                 href: operations/authenticator-usage-policies/activate-deactivate.md
               - name: Удалить политику
                 href: operations/authenticator-usage-policies/delete-policy.md
+          - name: Управление беспарольным входом
+            items:
+              - name: Создать политику входа
+                href: operations/sign-in-policies/create.md
+              - name: Применить политику входа к пользователям
+                href: operations/sign-in-policies/add-users.md
+              - name: Управлять исключениями политики входа
+                href: operations/sign-in-policies/excluded-audience.md
+              - name: Изменить политику входа
+                href: operations/sign-in-policies/update.md
+              - name: Активировать и деактивировать политику входа
+                href: operations/sign-in-policies/activate-deactivate.md
+              - name: Удалить политику входа
+                href: operations/sign-in-policies/delete.md
           - name: Работа с {{ oslogin }}
             items:
               - name: Включить доступ по {{ oslogin }}
@@ -457,6 +471,8 @@ items:
             href: concepts/authentication-policy.md
           - name: Политики использования аутентификаторов
             href: concepts/auth-security/authenticator-usage-policy.md
+          - name: Беспарольный вход
+            href: concepts/auth-security/passwordless.md
           - name: Самостоятельный сброс пароля пользователем (SSPR)
             href: concepts/sspr.md
       - name: '{{ oslogin }}'
@@ -645,6 +661,36 @@ items:
                 items:
                   - name: Overview
                     href: cli-ref/v0/idp/application/index.md
+                  - name: linked
+                    items:
+                      - name: Overview
+                        href: cli-ref/v0/idp/application/linked/index.md
+                      - name: application
+                        items:
+                          - name: Overview
+                            href: >-
+                              cli-ref/v0/idp/application/linked/application/index.md
+                          - name: create
+                            href: >-
+                              cli-ref/v0/idp/application/linked/application/create.md
+                          - name: delete
+                            href: >-
+                              cli-ref/v0/idp/application/linked/application/delete.md
+                          - name: get
+                            href: >-
+                              cli-ref/v0/idp/application/linked/application/get.md
+                          - name: list
+                            href: >-
+                              cli-ref/v0/idp/application/linked/application/list.md
+                          - name: reactivate
+                            href: >-
+                              cli-ref/v0/idp/application/linked/application/reactivate.md
+                          - name: suspend
+                            href: >-
+                              cli-ref/v0/idp/application/linked/application/suspend.md
+                          - name: update
+                            href: >-
+                              cli-ref/v0/idp/application/linked/application/update.md
                   - name: oauth
                     items:
                       - name: Overview
@@ -1122,6 +1168,29 @@ items:
             items:
               - name: Overview
                 href: cli-ref/idp/application/index.md
+              - name: linked
+                items:
+                  - name: Overview
+                    href: cli-ref/idp/application/linked/index.md
+                  - name: application
+                    items:
+                      - name: Overview
+                        href: cli-ref/idp/application/linked/application/index.md
+                      - name: create
+                        href: cli-ref/idp/application/linked/application/create.md
+                      - name: delete
+                        href: cli-ref/idp/application/linked/application/delete.md
+                      - name: get
+                        href: cli-ref/idp/application/linked/application/get.md
+                      - name: list
+                        href: cli-ref/idp/application/linked/application/list.md
+                      - name: reactivate
+                        href: >-
+                          cli-ref/idp/application/linked/application/reactivate.md
+                      - name: suspend
+                        href: cli-ref/idp/application/linked/application/suspend.md
+                      - name: update
+                        href: cli-ref/idp/application/linked/application/update.md
               - name: oauth
                 items:
                   - name: Overview

@@ -42,8 +42,6 @@ alternate:
 
 ## Логирование {#logging}
 
-{% include [monium-logs-kz-note](../../_includes/application-load-balancer/monium-logs-kz-note.md) %}
-
 Логи балансировщика записываются в [{{ monium-logs-name }}](../../monium/logs/quickstart-resources.md), в [проект каталога](*monium-folder-project) с балансировщиком. [Настроить запись логов](../operations/application-load-balancer-manage-logs.md) можно через CLI, API или {{ TF }}. Управление логированием и просмотр логов в интерфейсе {{ alb-name }} пока недоступны.
 
 Как посмотреть логи: [{#T}](../operations/application-load-balancer-get-logs.md).

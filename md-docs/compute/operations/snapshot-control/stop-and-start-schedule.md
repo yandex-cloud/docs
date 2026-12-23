@@ -14,7 +14,7 @@
   1. [Перейдите](https://console.yandex.cloud/link/compute) в сервис **Compute Cloud**.
   1. На панели слева выберите ![image](../../../_assets/console-icons/picture.svg) **Снимки дисков**.
   1. Перейдите на вкладку **Расписания снимков**.
-  1. Напротив расписания, которое нужно остановить, нажмите ![image](../../../_assets/console-icons/ellipsis.svg) и выберите **Остановить**.
+  1. В строке расписания нажмите ![image](../../../_assets/console-icons/ellipsis.svg) и выберите ![image](../../../_assets/console-icons/square.svg) **Остановить**.
   1. Подтвердите остановку расписания.
 
 - CLI {#cli}
@@ -116,7 +116,7 @@
   1. [Перейдите](https://console.yandex.cloud/link/compute) в сервис **Compute Cloud**.
   1. На панели слева выберите ![image](../../../_assets/console-icons/picture.svg) **Снимки дисков**.
   1. Перейдите на вкладку **Расписания снимков**.
-  1. Напротив расписания, которое нужно запустить, нажмите ![image](../../../_assets/console-icons/ellipsis.svg) и выберите **Запустить**.
+  1. В строке расписания нажмите ![image](../../../_assets/console-icons/ellipsis.svg) и выберите ![image](../../../_assets/console-icons/play.svg) **Запустить**.
 
 - CLI {#cli}
 

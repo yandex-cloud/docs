@@ -41,7 +41,9 @@ alternate:
 
 ## Какие роли действуют в сервисе {#roles-list}
 
-Ниже перечислены все роли, которые учитываются при проверке прав доступа в сервисе {{ interconnect-name }}.
+Для управления доступом к ресурсам {{ cr-name }} можно использовать сервисные и примитивные роли.
+
+{% include [cloud-router](../../_mermaid/roles/cloud-router.md) %}
 
 ### Сервисные роли {#service-roles}
 
@@ -56,6 +58,10 @@ alternate:
 #### cloud-router.prefixEditor {#cloudrouter-prefixEditor}
 
 {% include [cloud-router.prefixEditor](../../_roles/cloud-router/prefixEditor.md) %}
+
+#### cloud-router.policyEditor {#cloudrouter-policyEditor}
+
+{% include [cloud-router.policyEditor](../../_roles/cloud-router/policyEditor.md) %}
 
 #### cloud-router.editor {#cloudrouter-editor}
 

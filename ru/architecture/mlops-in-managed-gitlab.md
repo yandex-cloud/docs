@@ -20,7 +20,7 @@ alternate:
 
 ![mlops-pipeline](../_assets/architecture/mlops.svg)
 
-В качестве среды разработки и тестирования используется виртуальная машина DSVM. Масштабируемый управляемый сервис [{{ mgl-full-name }}](../managed-gitlab/index.yaml) обеспечивает работу инстанса {{ GL }} с предустановленным пакетом [ML Registry]({{ gl.docs }}/user/project/ml/model_registry/). Благодаря этому вы можете пользоваться следующими инструментами MLOps:
+В качестве среды разработки и тестирования используется виртуальная машина из публичного образа [Ubuntu 24.04 LTS OSLogin](/marketplace/products/yc/ubuntu-2404-lts-oslogin). Масштабируемый управляемый сервис [{{ mgl-full-name }}](../managed-gitlab/index.yaml) обеспечивает работу инстанса {{ GL }} с предустановленным пакетом [ML Registry]({{ gl.docs }}/user/project/ml/model_registry/). Благодаря этому вы можете пользоваться следующими инструментами MLOps:
 
 * Реестр моделей (Model Registry) для логирования метрик, анализа экспериментов по применению модели и оценки качества.
 * Каталог экспериментов (Model Experiments) для управления хранением и версионированием модели.
@@ -55,7 +55,7 @@ alternate:
 
 ### {{ compute-name }} {#compute}
 
-Для локального тестирования и загрузки изменений в репозиторий с исходным кодом модели используется виртуальная машина [{{ dsvm-name }}](../compute/operations/dsvm/index.md). Отдельная ВМ может использоваться для развертывания {{ GLR }}.
+Для локального тестирования и загрузки изменений в репозиторий с исходным кодом модели используется виртуальная машина из публичного образа [Ubuntu 24.04 LTS OSLogin](/marketplace/products/yc/ubuntu-2404-lts-oslogin). Отдельная ВМ может использоваться для развертывания {{ GLR }}.
 
 ## Тестовая модель {#sample-ml}
 
@@ -100,7 +100,7 @@ alternate:
   1. В сети `net-gitlab` [создайте группу безопасности](../vpc/operations/security-group-create.md) с именем `gitlab-sg` для работы [инстанса {{ mgl-name }}](../managed-gitlab/concepts/index.md#instance) и ВМ. Настройте правила в этой группе безопасности [по инструкции](../managed-gitlab/operations/configure-security-group.md).
   1. [Создайте](../iam/operations/sa/create.md) сервисный аккаунт `gitlab-sa` и [назначьте](../iam/operations/sa/assign-role-for-sa.md) ему [роли](../iam/concepts/access-control/roles.md) `compute.admin`, `vpc.admin` и `iam.serviceAccounts.user`.
   1. [Создайте и активируйте инстанс {{ GL }}](../managed-gitlab/operations/instance/instance-create.md) любой подходящей конфигурации. При создании инстанса укажите созданные ранее подсеть и группу безопасности.
-  1. [Создайте ВМ из образа {{ dsvm-short-name }}](../compute/operations/dsvm/quickstart.md) с именем `vm-mlops` в зоне доступности `{{ region-id }}-a` и созданной ранее подсети. При создании ВМ укажите созданную ранее группу безопасности.
+  1. [Создайте ВМ из публичного образа Ubuntu 24.04 LTS OSLogin](../compute/operations/images-with-pre-installed-software/create.md) с именем `vm-mlops` в зоне доступности `{{ region-id }}-a` и созданной ранее подсети. При создании ВМ укажите созданную ранее группу безопасности.
 
 - {{ TF }} {#tf}
 
@@ -117,7 +117,7 @@ alternate:
         * [подсеть](../vpc/concepts/network.md#subnet);
         * [группа безопасности](../vpc/concepts/security-groups.md) и правила, необходимые для работы инстанса {{ mgl-name }};
         * инстанс {{ mgl-name }};
-        * ВМ с образом [DSVM](/marketplace/products/yc/dsvm);
+        * ВМ с образом [Ubuntu 24.04 LTS OSLogin](/marketplace/products/yc/ubuntu-2404-lts-oslogin);
         * сервисный аккаунт.
 
     1. Укажите в файле `ml-ops-managed-gitlab.tf` значения параметров:

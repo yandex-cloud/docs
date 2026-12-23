@@ -15,17 +15,135 @@ alternate:
 
 Чтобы попробовать обработку до подключения, откройте ссылки из раздела [Примеры запросов](#request-examples).
 
-## Подключить обработку изображений {#enable}
 
-1. [Включите экранирование источников](./enable-shielding.md), если оно еще не включено для вашего CDN-ресурса.
-1. Откройте [форму заявки на подключение](https://forms.yandex.ru/surveys/13761016.e1f5d0518f2a8b67d128859b480376c6401fde35/).
-1. Опишите проект и сценарий обработки. Укажите, какие размеры и форматы вам нужны и где будут использоваться изображения.
-1. Укажите ожидаемое количество запросов к изображениям в месяц и идентификатор CDN-ресурса. Идентификатор можно найти в [информации о ресурсе](./get-resources-info.md) в консоли управления.
-1. Укажите адрес электронной почты и отправьте заявку. После рассмотрения заявки на этот адрес поступит информация о доступе.
+## Настроить обработку изображений для нового ресурса {#enable-new}
+
+{% list tabs group=instructions %}
+
+- Консоль управления {#console}
+
+  1. В [консоли управления]({{ link-console-main }}) выберите каталог, в котором хотите создать CDN-ресурс.
+  1. [Перейдите]({{ link-console-main }}/link/cdn) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_cdn }}**.
+  1. На вкладке ![nodes-right](../../../_assets/console-icons/nodes-right.svg) **{{ ui-key.yacloud.cdn.label_resources-list }}** нажмите **{{ ui-key.yacloud.cdn.button_resource-create }}**.
+  1. Задайте [основные настройки ресурса](./create-resource.md), параметры кеширования и HTTP-заголовки. Нажмите **{{ ui-key.yacloud.cdn.button_wizard-create }}**.
+  1. На шаге **{{ ui-key.yacloud.cdn.value_stepper-additional }}** в блоке **{{ ui-key.yacloud.cdn.label_shielding-section }}** включите опцию **{{ ui-key.yacloud.cdn.label_shielding-settings-title }}**.
+  1. В поле **{{ ui-key.yacloud.cdn.label_shielding-location }}** выберите локацию экранирующего сервера, например `Russia / Moscow / msk`.
+  1. В блоке **Настройка конвертера и ресайзера изображений**:
+      1. Включите опцию **Конвертер и ресайзер изображений**. Без экранирования источников эта опция недоступна.
+      1. Чтобы разрешить обработку только по [подписанным ссылкам](#sign-url), включите опцию **Доступ к оригиналу изображений по защищенному токену**. В обязательном поле **{{ ui-key.yacloud.cdn.field_secure-key }}** введите ключ подписи.
+  1. Нажмите **{{ ui-key.yacloud.common.continue }}**.
+
+- REST API {#api}
+
+    1. Чтобы [создать CDN-ресурс](./create-resource.md), вызовите метод [create](../../api-ref/Resource/create.md) для ресурса [Resource](../../api-ref/Resource/index.md). Дождитесь завершения операции и сохраните идентификатор ресурса из поля `metadata.resourceId`.
+    1. В консоли управления [включите экранирование источников](./enable-shielding.md) для созданного ресурса.
+    1. [Включите обработку изображений](#enable) методом [update](../../api-ref/Resource/update.md). Задайте для `options.imageResizer.enabled` значение `true`. Чтобы разрешить обработку только по [подписанным ссылкам](#sign-url), укажите ключи подписи в `options.imageResizer.secrets.values`.
+
+- gRPC API {#grpc-api}
+
+    1. Чтобы [создать CDN-ресурс](./create-resource.md), вызовите [ResourceService/Create](../../api-ref/grpc/Resource/create.md). Дождитесь завершения операции и сохраните идентификатор ресурса из поля `resource_id` в метаданных `CreateResourceMetadata`.
+    1. Получите список локаций экранирующих серверов вызовом [ShieldingService/ListAvailableLocations](../../api-ref/grpc/Shielding/listAvailableLocations.md). Передайте идентификаторы каталога `folder_id` и ресурса `resource_id`.
+    1. Чтобы включить [экранирование источников](../../concepts/origins-shielding.md), вызовите [ShieldingService/Activate](../../api-ref/grpc/Shielding/activate.md). Передайте идентификатор ресурса `resource_id` и идентификатор выбранной локации `location_id`. Дождитесь завершения операции.
+    1. [Включите обработку изображений](#enable) вызовом [ResourceService/Update](../../api-ref/grpc/Resource/update.md). Задайте для `options.image_resizer.enabled` значение `true`. Чтобы разрешить обработку только по [подписанным ссылкам](#sign-url), укажите ключи подписи в `options.image_resizer.secrets.values`.
+
+{% endlist %}
+
+Дождитесь [применения настроек](../../concepts/resource.md#delay). Это может занять до 15 минут. Затем [запросите обработанное изображение](#transform).
+
+
+## Настроить обработку изображений для существующего ресурса {#enable}
+
+Убедитесь, что для CDN-ресурса [включено экранирование источников](./enable-shielding.md).
+
+{% list tabs group=instructions %}
+
+- Консоль управления {#console}
+
+  1. В [консоли управления]({{ link-console-main }}) выберите каталог, в котором находится CDN-ресурс.
+  1. [Перейдите]({{ link-console-main }}/link/cdn) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_cdn }}**.
+  1. На вкладке ![nodes-right](../../../_assets/console-icons/nodes-right.svg) **{{ ui-key.yacloud.cdn.label_resources-list }}** выберите нужный ресурс.
+  1. На вкладке ![box](../../../_assets/console-icons/box.svg) **{{ ui-key.yacloud.cdn.label_resource-content }}** нажмите ![pencil](../../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.common.edit }}**.
+  1. На странице **{{ ui-key.yacloud.cdn.label_edit-resource-content-title }}** в блоке **{{ ui-key.yacloud.cdn.label_additional }}** включите опцию **Конвертер и ресайзер изображений**.
+  1. Чтобы разрешить обработку только по [подписанным ссылкам](#sign-url), включите опцию **Доступ к оригиналу изображений по защищенному токену**. В обязательном поле **{{ ui-key.yacloud.cdn.field_secure-key }}** введите ключ подписи.
+  1. Нажмите **{{ ui-key.yacloud.common.save }}**.
+
+  Чтобы отключить обработку, на странице **{{ ui-key.yacloud.cdn.label_edit-resource-content-title }}** выключите опцию **Конвертер и ресайзер изображений** и нажмите **{{ ui-key.yacloud.common.save }}**.
+
+- REST API {#api}
+
+    1. [Получите идентификатор CDN-ресурса](./get-resources-info.md) и [IAM-токен](../../api-ref/authentication.md).
+    1. Воспользуйтесь методом [update](../../api-ref/Resource/update.md) для ресурса [Resource](../../api-ref/Resource/index.md). Чтобы изменить только настройки обработки изображений, укажите в `updateMask` путь `options.imageResizer`.
+
+        Следующий запрос включает обработку изображений с проверкой подписи.
+
+        ```http
+        PATCH https://cdn.{{ api-host }}/cdn/v1/resources/<идентификатор_ресурса>
+        Authorization: Bearer <iam_токен>
+        Content-Type: application/json
+
+        {
+          "updateMask": "options.imageResizer",
+          "options": {
+            "imageResizer": {
+              "enabled": true,
+              "secrets": {
+                "values": ["<ключ_подписи>"]
+              }
+            }
+          }
+        }
+        ```
+
+        Где:
+        * `enabled` — задайте `true`, чтобы включить обработку, или `false`, чтобы отключить.
+        * `secrets.values` — полный список ключей подписи. Можно указать до четырех ключей длиной до 256 байт каждый. Новый список заменяет предыдущий, поэтому включите в него все ключи, которые хотите сохранить.
+
+        При первом включении без проверки подписи не передавайте блок `secrets`. Если при обновлении настроек опустить этот блок, действующие ключи сохранятся даже при отключении обработки. Чтобы удалить все ключи, передайте `"secrets": {"values": []}`.
+
+    1. Дождитесь завершения операции и запросите настройки ресурса методом [get](../../api-ref/Resource/get.md). Если обработка включена, поле `options.imageResizer.enabled` имеет значение `true`.
+
+- gRPC API {#grpc-api}
+
+    1. [Получите идентификатор CDN-ресурса](./get-resources-info.md) и [IAM-токен](../../api-ref/authentication.md). Передайте токен в метаданных запроса `authorization: Bearer <iam_токен>`.
+    1. Вызовите [ResourceService/Update](../../api-ref/grpc/Resource/update.md). Чтобы изменить только настройки обработки изображений, добавьте путь `options.image_resizer` в `update_mask.paths`.
+
+        Следующий запрос `UpdateResourceRequest` в текстовом формате Protobuf включает обработку изображений с проверкой подписи.
+
+        ```text
+        resource_id: "<идентификатор_ресурса>"
+        update_mask {
+          paths: "options.image_resizer"
+        }
+        options {
+          image_resizer {
+            enabled { value: true }
+            secrets {
+              values: "<ключ_подписи>"
+            }
+          }
+        }
+        ```
+
+        Где:
+        * `enabled.value` — задайте `true`, чтобы включить обработку, или `false`, чтобы отключить.
+        * `secrets.values` — полный список ключей подписи. Передайте до четырех ключей длиной до 256 байт каждый. Для каждого ключа повторите поле `values`. Новый список заменяет предыдущий, поэтому включите в него все ключи, которые хотите сохранить.
+
+        При первом включении без проверки подписи не передавайте блок `secrets`. Если при обновлении настроек опустить этот блок, действующие ключи сохранятся даже при отключении обработки. Чтобы удалить все ключи, передайте `secrets {}`.
+
+    1. Дождитесь завершения операции и запросите настройки ресурса вызовом [ResourceService/Get](../../api-ref/grpc/Resource/get.md). Если обработка включена, поле `options.image_resizer.enabled` имеет значение `true`.
+
+{% endlist %}
+
+На [применение настроек](../../concepts/resource.md#delay) может потребоваться до 15 минут.
+
+Если вы включили проверку подписи или отозвали ключ, [очистите кеш](./purge-cache.md) ранее полученных вариантов изображения. Иначе CDN может [вернуть их без проверки подписи](../../concepts/image-optimization.md#signed-parameters).
+
 
 ## Запросить обработанное изображение {#transform}
 
-1. После подтверждения доступа возьмите URL изображения на домене CDN-ресурса. В примере используется [изображение JPEG размером 2 205 × 1 240 пикселей](https://demo.yccdn.ru/img/1mb.jpg).
+В {{ cdn-name }} проверяется подпись только в запросах с сегментом `ycimg(...)`. Доступ к [оригиналу по прямой ссылке](#original) регулируется в настройках CDN-ресурса.
+
+1. Возьмите URL изображения на домене CDN-ресурса. В примере используется [изображение JPEG размером 2 205 × 1 240 пикселей](https://demo.yccdn.ru/img/1mb.jpg).
 1. Добавьте сегмент `ycimg(...)` в начало пути URL. В скобках перечислите через запятую [параметры обработки](../../concepts/image-optimization.md#parameters) в формате `имя=значение`. Если для ресурса заданы ключи, [подпишите ссылку](#sign-url).
 
     ```text
@@ -188,6 +306,8 @@ X-YC-Image-Height: 360
 |#
 
 Например, при [запросе с недопустимой шириной](<https://demo.yccdn.ru/ycimg(w=0)/img/1mb.jpg>) (`w=0`) CDN возвращает демонстрационный оригинал с кодом HTTP 200 и заголовком `X-YC-Image-Fallback: yes`. На ошибку указывают заголовки `X-YC-Image-Error: 400` и `X-YC-Image-Error-Parameter: w`. Если получили оригинал вместо обработанного изображения или ответ без изображения, воспользуйтесь [рекомендациями по диагностике](../../troubleshooting.md#image-optimization).
+
+Чтобы оценить нагрузку, количество ошибок и время обработки на всем ресурсе, [посмотрите графики мониторинга](./get-stats.md#image-optimization).
 
 #### Полезные ссылки {#see-also}
 

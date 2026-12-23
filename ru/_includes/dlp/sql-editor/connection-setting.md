@@ -8,6 +8,11 @@
 
 {% endnote %}
 
+{% cut "Настройка подключения" %}
+
+![image](../../../_assets/datalens/operations/connection/connection-setting.png)
+
+{% endcut %}
 
 Чтобы открыть подключение в Редакторе SQL:
 

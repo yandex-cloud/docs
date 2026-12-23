@@ -99,7 +99,7 @@
 Создайте подключение на уровне организации. Имя `default-service-connection` должно совпадать с указанным в `.sourcecraft/ci.yaml`.
 
 1. В Sourcecraft откройте организацию, в которой вы создали ответвление репозитория.
-1. В разделе ![image](../../_assets/console-icons/gear.svg) **Настройки** перейдите в секцию ![image](../../_assets/console-icons/cloud-nut-hex.svg) **Сервисные подключения**.
+1. В разделе ![image](../../_assets/console-icons/sliders.svg) **Настройки организации** перейдите в секцию ![image](../../_assets/console-icons/cloud-nut-hex.svg) **Сервисные подключения**.
 1. В правом верхнем углу нажмите ![image](../../_assets/console-icons/plus.svg) **Новое сервисное подключение**.
 1. В блоке **Базовая информация** укажите название `default-service-connection`.
 1. В блоке **Область применения** разрешите использование для всех репозиториев.

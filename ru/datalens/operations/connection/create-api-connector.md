@@ -51,4 +51,9 @@ API Connector в {{ datalens-full-name }} позволяет отправлят�
 
 
 
+## Лимиты запросов к источнику {#request-limit-settings}
+
+{% include [datalens-db-connection-request-limit](../../../_includes/datalens/operations/datalens-db-connection-request-limit.md) %}
+
+
 {% include [clickhouse-disclaimer](../../../_includes/clickhouse-disclaimer.md) %}

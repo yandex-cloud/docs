@@ -197,8 +197,6 @@ default:
   ds-node-endpoint: node-api.datasphere.yandexcloud.net
   dspm-full-name: Data Security Posture Management
   dspm-name: DSPM
-  dsvm-name: Data Science Virtual Machine
-  dsvm-short-name: DSVM
   dt-copy-regular: Regular
   dt-copy-regular-incremental: Regular incremental
   dt-copy-snapshot: Single
@@ -364,8 +362,6 @@ default:
       docs: https://www.elastic.co/guide/en
     helm:
       install: https://helm.sh/docs/intro/install/
-  load-testing-full-name: Yandex Load Testing
-  load-testing-name: Load Testing
   local-ssd-v3-max: 5888 GB
   local-ssd-v3-step: 368 GB
   lockbox-full-name: Yandex Lockbox

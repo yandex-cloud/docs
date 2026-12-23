@@ -10,6 +10,7 @@ alternate:
 # Поддержать несколько доменных имен с помощью консоли управления, CLI или API
 
 Чтобы создать инфраструктуру для поддержки [нескольких доменных имен](index.md) сайта с помощью консоли управления {{ yandex-cloud }}, CLI или API:
+
 1. [Создайте бакеты](#buckets).
 1. [Настройте статический сайт для основного домена](#common).
 1. [Настройте переадресацию для дополнительного домена](#extra).
@@ -28,7 +29,7 @@ alternate:
 
       1. В [консоли управления]({{ link-console-main }}) выберите каталог, в котором хотите создать бакет.
       1. [Перейдите]({{ link-console-main }}/link/storage) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_storage }}**.
-      1. На панели сверху нажмите **{{ ui-key.yacloud.storage.buckets.button_create }}**.
+      1. Нажмите **{{ ui-key.yacloud.storage.buckets.button_create }}**.
       1. На странице создания бакета:
 
           1. Введите имя бакета в соответствии с основным доменным именем сайта, например `example.com`.
@@ -68,6 +69,7 @@ alternate:
           ```
 
           Где 
+          
           * `--name` — имя бакета в соответствии с основным доменным именем сайта, например `example.com`.
 
               {% note info %}
@@ -116,11 +118,13 @@ alternate:
       1. Выберите бакет, для которого хотите настроить хостинг.
       1. Перейдите на вкладку **{{ ui-key.yacloud.storage.bucket.switch_settings }}**, затем на вкладку **{{ ui-key.yacloud.storage.bucket.switch_website }}**.
       1. Выберите режим `{{ ui-key.yacloud.storage.bucket.website.switch_hosting }}` и укажите:
+          
           * В поле **{{ ui-key.yacloud.storage.bucket.website.field_index }}** укажите абсолютный путь к файлу в бакете для главной страницы сайта, например `index.html`.
       
             {% include [static-site-index-restriction](../../../../_includes/storage/static-site-index-restriction.md) %}
       
           * (опционально) В поле **{{ ui-key.yacloud.storage.bucket.website.field_error }}** укажите абсолютный путь к файлу в бакете, который будет отображаться при ошибках 4xx, например `pages/error404.html`. По умолчанию {{ objstorage-name }} возвращает собственную страницу.
+      
       1. Нажмите кнопку **{{ ui-key.yacloud.storage.bucket.website.button_save }}**.
 
       Проверить хостинг можно, перейдя по ссылке в поле **{{ ui-key.yacloud.storage.bucket.website.field_link }}**.
@@ -176,6 +180,7 @@ alternate:
           {% cut "Пример параметров зоны DNS и ресурсной записи" %}
 
           Параметры зоны DNS:
+          
           * Зона — `example.com.`.
           * Тип — `публичная`.
 
@@ -192,6 +197,7 @@ alternate:
         - Внешний DNS-сервер {#third-party-dns-server}
 
           Пример параметров зоны DNS:
+          
           * Зона — `example.com.`.
           * Тип — `публичная`.
           
@@ -221,7 +227,6 @@ alternate:
 
 В результате статический сайт будет доступен по адресу `example.com` по протоколу HTTPS.
 
-
 ## Настройте переадресацию для дополнительного домена {#extra}
 
 Для бакета с дополнительным доменным именем `example2.com`:
@@ -237,8 +242,10 @@ alternate:
       1. Выберите бакет, для которого хотите настроить переадресацию всех запросов.
       1. Перейдите на вкладку **{{ ui-key.yacloud.storage.bucket.switch_settings }}**, затем на вкладку **{{ ui-key.yacloud.storage.bucket.switch_website }}**.
       1. Выберите вариант `{{ ui-key.yacloud.storage.bucket.website.switch_redirect }}` и укажите:
+          
           * **{{ ui-key.yacloud.storage.bucket.website.field_hostname }}** — доменное имя, на которое будут переадресованы все запросы, например `example.com`.
           * **{{ ui-key.yacloud.storage.bucket.website.field_protocol }}** — **{{ ui-key.yacloud.common.label_https }}**.
+      
       1. Нажмите кнопку **{{ ui-key.yacloud.storage.bucket.website.button_save }}**.
 
     - {{ yandex-cloud }} CLI {#cli}
@@ -261,6 +268,7 @@ alternate:
           ```
 
           Где:
+          
           * `protocol` — протокол передачи данных.
           * `hostname` — доменное имя хоста, на который будут перенаправляться все запросы к текущему бакету.
 
@@ -272,6 +280,7 @@ alternate:
           ```
 
           Где:
+          
           * `--name` — имя бакета.
           * `--website-settings-from-file` — путь к файлу с настройками переадресации.
 
@@ -299,11 +308,9 @@ alternate:
 
 1. [Свяжите](../own-domain.md) доменное имя `example2.com` и соответствующий бакет.
 
-
 ## Проверьте работу нескольких доменов {#test}
 
 {% include [website-multiple-domain-test](../../../../_includes/storage/website-multiple-domain-test.md) %}
-
 
 #### Полезные ссылки {#see-also}
 

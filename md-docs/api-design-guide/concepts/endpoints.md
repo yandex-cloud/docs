@@ -228,10 +228,6 @@ curl https://api.cloud.yandex.net/endpoints
    "address": "load-balancer.api.cloud.yandex.net:443"
   },
   {
-   "id": "loadtesting",
-   "address": "loadtesting.api.cloud.yandex.net:443"
-  },
-  {
    "id": "locator",
    "address": "locator.api.cloud.yandex.net:443"
   },

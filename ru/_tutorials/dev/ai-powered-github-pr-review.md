@@ -28,7 +28,7 @@
 
 Если созданные ресурсы вам больше не нужны, [удалите их](#clear-out).
 
-## Создайте репозиторий в GitHub {#create-github-repo}
+## Создайте репозиторий на GitHub {#create-github-repo}
 
 [Создайте](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository) на GitHub новый репозиторий или используйте существующий, в котором у вас есть права на просмотр и запуск GitHub Actions.
 
@@ -106,7 +106,7 @@
 
 ### Создайте сервисные аккаунты {#create-sa}
 
-Cоздайте два [сервисных аккаунта]({{ link-docs }}/iam/concepts/users/service-accounts):
+Создайте два [сервисных аккаунта]({{ link-docs }}/iam/concepts/users/service-accounts):
 * `workflow-sa` — от его имени будет выполняться [рабочий процесс]({{ link-docs-ai }}ai-studio/concepts/workflows/workflow) {{ sw-name }};
 * `github-worker` — от его имени будет запускаться рабочий процесс при получении запроса от сценария GitHub Actions.
 
@@ -185,7 +185,6 @@ Cоздайте два [сервисных аккаунта]({{ link-docs }}/iam
 
 Создайте [авторизованный ключ]({{ link-docs }}/iam/concepts/authorization/key) для сервисного аккаунта `github-worker`. Авторизованный ключ позволит сценарию GitHub Actions получать IAM-токен для аутентификации в API {{ yandex-cloud }}.
 
-
 {% list tabs group=instructions %}
 
 - Консоль управления {#console}
@@ -195,7 +194,7 @@ Cоздайте два [сервисных аккаунта]({{ link-docs }}/iam
   1. В открывшемся списке выберите сервисный аккаунт `github-worker`.
   1. На панели сверху нажмите кнопку ![plus](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.iam.folder.service-account.overview.button_create-key-popup }}** и выберите `{{ ui-key.yacloud.iam.folder.service-account.overview.button_create_key }}`.
   1. Нажмите кнопку **{{ ui-key.yacloud.iam.folder.service-account.overview.popup-key_button_create }}**.
-  1. В открывшемся окне нажмите кнопку **{{ ui-key.yacloud.iam.folder.service-account.overview.action_download-keys-file }}** и нажмите **{{ ui-key.yacloud.iam.folder.service-account.overview.popup-key_button_close }}**.
+  1. В открывшемся окне нажмите **{{ ui-key.yacloud.iam.folder.service-account.overview.action_download-keys-file }}**, а затем — **{{ ui-key.yacloud.iam.folder.service-account.overview.popup-key_button_close }}**.
 
   В результате на ваш компьютер скачается файл `authorized_key.json`, содержащий авторизованный ключ. Сохраните его, он понадобится позднее для настройки GitHub Actions.
 
@@ -286,7 +285,7 @@ Cоздайте два [сервисных аккаунта]({{ link-docs }}/iam
     * `<имя_организации_на_GitHub>` — имя пользователя или организации — владельца репозитория на GitHub.
     * `<имя_репозитория>` — имя репозитория на GitHub.
     * `<идентификатор_секрета>` — сохраненный ранее идентификатор секрета {{ lockbox-name }}.
-    * `<имя_модели>` — [имя модели]({{ link-docs-ai }}ai-studio/concepts/generation/models#generation) генерации текста {{ ai-studio-full-name }}. Например: `qwen3-235b-a22b-fp8`.
+    * `<имя_модели>` — [имя модели]({{ link-docs-ai }}ai-studio/concepts/generation/models#generation) генерации текста {{ ai-studio-full-name }}. Например: `qwen3.6-35b-a3b`.
 
 1. Создайте рабочий процесс:
 
@@ -295,13 +294,13 @@ Cоздайте два [сервисных аккаунта]({{ link-docs }}/iam
     - Консоль управления {#console}
 
       1. В [консоли управления]({{ link-console-main }}) выберите каталог, в котором вы создаете инфраструктуру.
-      1. [Перейдите]({{ link-console-main }}/link/serverless-integrations) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_serverless-integrations }}**.
+      1. [Перейдите]({{ link-console-ai }}) в сервис **{{ ai-studio-name }}**.
       1. На панели слева нажмите ![image](../../_assets/console-icons/graph-node.svg) **{{ ui-key.yacloud.serverless-workflows.label_service }}**.
       1. В правом верхнем углу нажмите **{{ ui-key.yacloud.serverless-workflows.button_create-workflow }}**.
       1. Выберите способ `{{ ui-key.yacloud.serverless-workflows.spec-editor-type_label_text-editor }}`.
       1. В редакторе кода вставьте содержимое созданного ранее файла `yawl-spec.yaml`.
-      1. Раскройте блок **{{ ui-key.yacloud.serverless-workflows.label_additional-parameters }}**:
-      1. В поле **{{ ui-key.yacloud.common.name }}** укажите имя рабочего процесса. Например: `github-ai-review-workflow`.
+      1. Раскройте блок ![image](../../_assets/console-icons/sliders.svg) **{{ ui-key.yacloud.serverless-workflows.label_additional-parameters }}**.
+      1. В поле **{{ ui-key.yacloud.common.description }}** укажите `github-ai-review-workflow`.
       1. В поле **{{ ui-key.yacloud.serverless-workflows.label_service-account }}** выберите созданный ранее сервисный аккаунт `workflow-sa`.
       1. (Опционально) [Настройте]({{ link-docs-ai }}ai-studio/operations/workflows/workflow/logs-write) логирование запусков рабочего процесса.
       1. Нажмите **{{ ui-key.yacloud.common.create }}**.
@@ -378,7 +377,7 @@ Cоздайте два [сервисных аккаунта]({{ link-docs }}/iam
             id: issue-iam-token
             uses: yc-actions/yc-iam-token@v1
             with:
-              # в secrets храните JSON ключ авторизованного ключа SA
+              # secrets содержит авторизованный ключ сервисного аккаунта в формате JSON
               yc-sa-json-credentials: $not_var{{ secrets.YC_SA_JSON_CREDENTIALS }}
 
           - name: Start Review Workflow

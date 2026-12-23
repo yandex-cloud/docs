@@ -6,6 +6,7 @@
 Приложение [GitLab Agent](https://yandex.cloud/ru/marketplace/products/yc/gitlab-agent) используется для подключения [кластера Managed Service for Kubernetes](../../concepts/index.md#kubernetes-cluster) к GitLab. Вы можете развернуть приложение как в [инстансе](../../../managed-gitlab/concepts/index.md#instance) [Yandex Managed Service for GitLab](../../../managed-gitlab/index.md), так и в standalone-инстансе GitLab.
 
 GitLab Agent позволяет:
+
 * Работать с кластерами Managed Service for Kubernetes, находящимися за NAT.
 * Получать доступ к API кластера Managed Service for Kubernetes в реальном времени.
 * Получать информацию о событиях в кластере Managed Service for Kubernetes.
@@ -37,10 +38,13 @@ GitLab Agent не исполняет конвейеры [CI/CD](https://yandex.c
 
     1. [Создайте инстанс Managed Service for GitLab](../../../managed-gitlab/operations/instance/instance-create.md) или standalone-инстанс.
     1. Создайте файл конфигурации агента в репозитории:
+       
        1. Откройте ваш [инстанс GitLab](../../../managed-gitlab/concepts/index.md#instance) и перейдите в ваш проект.
        1. В ветке `main` создайте новый каталог `.gitlab/agents/<имя_агента_GitLab>`.
        1. В каталоге `<имя_агента_GitLab>` создайте пустой файл `config.yaml`.
+    
     1. Зарегистрируйте агента в GitLab и получите токен доступа:
+       
        1. Откройте ваш инстанс GitLab и перейдите в ваш проект.
        1. На панели слева выберите пункт **Operate** и в выпадающем меню выберите пункт **Kubernetes clusters**.
        1. Нажмите кнопку **Connect a cluster** и выберите имя агента `<имя_агента_GitLab>`.
@@ -58,13 +62,15 @@ GitLab Agent не исполняет конвейеры [CI/CD](https://yandex.c
 1. В [консоли управления](https://console.yandex.cloud) выберите каталог.
 1. [Перейдите](https://console.yandex.cloud/link/managed-kubernetes) в сервис **Managed Service for&nbsp;Kubernetes**.
 1. Выберите [кластер Managed Service for Kubernetes](../../concepts/index.md#kubernetes-cluster).
-1. Нажмите на вкладку **Другое** ![chevron-down](../../../_assets/console-icons/chevron-down.svg) и выберите **Marketplace**.
+1. Перейдите на вкладку **Marketplace**.
 1. В разделе **Доступные для установки приложения** выберите [GitLab Agent](https://yandex.cloud/ru/marketplace/products/yc/gitlab-agent) и нажмите кнопку **Перейти к установке**.
 1. Задайте настройки приложения:
+   
    * **Пространство имен** — создайте новое [пространство имен](../../concepts/index.md#namespace) (например, `gitlab-agent-space`). Если вы оставите пространство имен по умолчанию, GitLab Agent может работать некорректно.
    * **Название приложения** — укажите название приложения, например `gitlab-agent`.
    * **Имя домена GitLab** — укажите имя вашего домена GitLab, например `gitlab-test.gitlab.yandexcloud.net`.
    * **Токен доступа агента** — скопируйте в это поле токен доступа GitLab, [полученный ранее](#before-you-begin).
+
 1. Нажмите кнопку **Установить**.
 1. Дождитесь, пока статус приложения изменится на `Deployed`.
 1. Откройте ваш инстанс GitLab и перейдите на страницу **Infrastructure → Kubernetes clusters**. Убедитесь, что агент перешел в состояние `Connected`.

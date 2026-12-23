@@ -495,7 +495,8 @@
 
      1. В [консоли управления]({{ link-console-main }}) выберите нужный каталог.
      1. [Перейдите]({{ link-console-main }}/link/managed-kubernetes) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-kubernetes }}**.
-     1. Выберите кластер {{ managed-k8s-name }} и перейдите на вкладку **{{ ui-key.yacloud.k8s.cluster.switch_workloads }}**.
+     1. Выберите кластер {{ managed-k8s-name }}.
+     1. На вкладке **{{ ui-key.yacloud.k8s.cluster.switch_k8s-resources }}** выберите раздел ![image](../../_assets/console-icons/person-worker.svg) **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_workloads }}** → ![image](../../_assets/console-icons/cube.svg) **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_pods }}**.
      1. Выберите один из подов `alb-demo-***`, в котором запущен процесс создания балансировщика.
      1. Перейдите на вкладку **{{ ui-key.yacloud.k8s.workloads.label_tab-logs }}**.
 
@@ -680,6 +681,7 @@
      ```
 
      Где:
+     
      * `ingress.alb.yc.io/subnets` — одна или несколько подсетей, в которых будет расположен L7-балансировщик {{ alb-name }}.
      * `ingress.alb.yc.io/security-groups` — одна или несколько [групп безопасности](../../application-load-balancer/concepts/application-load-balancer.md#security-groups) для балансировщика. Если параметр не задан, используется группа безопасности по умолчанию. Хотя бы одна из групп безопасности должна разрешать исходящее TCP-соединение к порту `10501` в подсети группы узлов {{ managed-k8s-name }} или в ее группу безопасности.
      * `ingress.alb.yc.io/external-ipv4-address` — предоставление публичного доступа к балансировщику из интернета. Укажите [заранее полученный IP-адрес](../../vpc/operations/get-static-ip.md) либо установите значение `auto`, чтобы получить новый.
@@ -707,15 +709,18 @@
 
      * `ingress.alb.yc.io/internal-alb-subnet` — подсеть, в которой нужно разместить балансировщик. Обязательный параметр, если выбран параметр `ingress.alb.yc.io/internal-ipv4-address`.
      * `ingress.alb.yc.io/protocol` — протокол соединений между балансировщиком и бэкендами:
+       
        * `http` — HTTP/1.1. Значение по умолчанию.
        * `http2` — HTTP/2.
        * `grpc` — gRPC.
+     
      * `ingress.alb.yc.io/prefix-rewrite` — замена пути на указанное значение.
      * `ingress.alb.yc.io/upgrade-types` — допустимые значения HTTP-заголовка `Upgrade`, например, `websocket`.
      * `ingress.alb.yc.io/request-timeout` — максимальный период, на который может быть установлено соединение.
      * `ingress.alb.yc.io/idle-timeout` — максимальный период, в течение которого соединение может простаивать без передачи данных.
 
        Значения для `request-timeout` и `idle-timeout` следует указывать с единицами измерения, например: `300ms`, `1.5h`. Допустимые единицы измерения:
+       
        * `ns` — наносекунды.
        * `us` — микросекунды.
        * `ms` — миллисекунды.
@@ -736,6 +741,7 @@
      * `ingress.alb.yc.io/use-regex` — поддержка регулярных выражений стандарта [RE2](https://github.com/google/re2/wiki/Syntax) при сопоставлении пути запроса. Если передана строка `true`, поддержка включена. Применимо, только если для параметра `pathType` указано значение `Exact`.
 
      Подробное описание настроек ресурса Ingress смотрите в статье [{#T}](../../managed-kubernetes/alb-ref/ingress.md).
+  
   1. Создайте приложение {{ k8s }}, ресурс HttpBackendGroup и ресурс Ingress:
 
      ```bash
@@ -750,7 +756,8 @@
 
      1. В [консоли управления]({{ link-console-main }}) выберите нужный каталог.
      1. [Перейдите]({{ link-console-main }}/link/managed-kubernetes) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-kubernetes }}**.
-     1. Выберите кластер {{ managed-k8s-name }} и перейдите на вкладку **{{ ui-key.yacloud.k8s.cluster.switch_workloads }}**.
+     1. Выберите кластер {{ managed-k8s-name }}.
+     1. На вкладке **{{ ui-key.yacloud.k8s.cluster.switch_k8s-resources }}** выберите раздел ![image](../../_assets/console-icons/person-worker.svg) **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_workloads }}** → ![image](../../_assets/console-icons/cube.svg) **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_pods }}**.
      1. Выберите один из подов `alb-demo-***`, в котором запущен процесс создания балансировщика.
      1. Перейдите на вкладку **{{ ui-key.yacloud.k8s.workloads.label_tab-logs }}**.
 
@@ -776,8 +783,6 @@
 В параметрах ресурса [HttpBackendGroup](../../application-load-balancer/k8s-ref/http-backend-group.md)/[GrpcBackendGroup](../../application-load-balancer/k8s-ref/grpc-backend-group.md) вы можете настроить собственные проверки состояния. Подробнее в разделе [{#T}](../../managed-kubernetes/tutorials/custom-health-checks.md).
 
 ## (Опционально) Настройте группу ресурсов Ingress {#configure-group}
-
-{% include [monium-logs-kz-note](../../_includes/application-load-balancer/monium-logs-kz-note.md) %}
 
 Если в ресурсе Ingress задана аннотация `ingress.alb.yc.io/group-settings-name`, настройте правила отбрасывания логов в ресурсе `IngressGroupSettings`. Логи записываются в проект {{ monium-name }} `folder__<идентификатор_каталога>` для каталога с балансировщиком.
 

@@ -2600,7 +2600,7 @@ alternate:
 
   {% endcut %}
 
-  {% cut "{{ load-testing-name }}" %}
+  {% cut "Load Testing" %}
 
   [События уровня конфигурации](./concepts/format.md):
 
@@ -3071,7 +3071,7 @@ alternate:
 
   {% endcut %}
 
-  {% cut "{{ load-testing-name }}" %}
+  {% cut "Load Testing" %}
 
   [События уровня конфигурации](./concepts/format.md):
 

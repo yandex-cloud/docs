@@ -21,7 +21,8 @@
   1. В [консоли управления](https://console.yandex.cloud) выберите каталог.
   1. [Перейдите](https://console.yandex.cloud/link/managed-kubernetes) в сервис **Managed Service for&nbsp;Kubernetes**.
   1. Выберите кластер.
-  1. Перейдите на вкладку **Управление кластером** и выберите раздел **Группы узлов**.
+  1. Перейдите на вкладку **Управление кластером**.
+  1. Выберите раздел ![graph-node](../../../_assets/console-icons/graph-node.svg) **Группы узлов**.
   1. Нажмите кнопку **Создать группу узлов** и выберите ![objects-align-justify-horizontal](../../../_assets/console-icons/objects-align-justify-horizontal.svg) **BareMetal**.
   1. На шаге **Выбор конфигурации BareMetal**:
 
