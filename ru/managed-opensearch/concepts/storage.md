@@ -52,7 +52,7 @@ alternate:
 1. [Создайте канал уведомлений](../../monium/operations/alert/create-channel.md).
 1. [Создайте алерт](../../monium/operations/alert/create-alert.md) со следующими параметрами:
 
-   1. **{{ ui-key.yacloud_monitoring.alert.title_name }}** — задайте название алерта.
+   1. **Название** — задайте название алерта.
 
    1. В блоке **Настройки алерта** задайте метки запроса:
 
@@ -66,20 +66,20 @@ alternate:
       * `resource_id = <идентификатор_кластера>` — идентификатор кластера {{ mos-name }}. Его можно [получить со списком кластеров в каталоге](../operations/cluster-list.md#list-clusters).
       * `host = <fqdn_хоста>` — хост, свободное место на котором нужно отслеживать.
 
-   1. **{{ ui-key.yacloud_monitoring.alert.title_conditions }}** — задайте условие уменьшения свободного дискового пространства, при котором сработает алерт:
+   1. **Условия срабатывания** — задайте условие уменьшения свободного дискового пространства, при котором сработает алерт:
 
-      * **{{ ui-key.yacloud_monitoring.alert.label_evaluation-type }}** — `{{ ui-key.yacloud_monitoring.alert-template.threshold-type.min }}` (минимальное значение метрики за период).
-      * **{{ ui-key.yacloud_monitoring.monitoring-alerts.threshold-table.trigger-condition }}** — `{{ ui-key.yacloud_monitoring.alert.title_comparison-lte }}`.
-      * **{{ ui-key.yacloud_monitoring.alert.status_warn }}** — свободное место в байтах, соответствующее 10% размера хранилища хоста (90% занято).
-      * **{{ ui-key.yacloud_monitoring.alert.status_alarm }}** — свободное место в байтах, соответствующее 5% размера хранилища хоста (95% занято).
-      * **{{ ui-key.yacloud_monitoring.alert.label_evaluation-window }}** — период, за который вычисляется минимальное значение метрики.
-      * **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.time-shift }}** — предпочтительный сдвиг по времени назад в секундах. Позволяет исключить срабатывания алерта, когда в нем указано несколько метрик и они собираются с разным интервалом. Подробнее о задержке вычисления в [документации {{ monium-full-name }}](../../monium/concepts/alerting/alert.md#evaluation-delay).
+      * **Функция агрегации** — `Минимум` (минимальное значение метрики за период).
+      * **Функция сравнения** — `Меньше или равно`.
+      * **{{ ui-key.yacloud.dashboard.monium.statusWarning }}** — свободное место в байтах, соответствующее 10% размера хранилища хоста (90% занято).
+      * **{{ ui-key.yacloud.dashboard.monium.statusAlarm }}** — свободное место в байтах, соответствующее 5% размера хранилища хоста (95% занято).
+      * **Окно вычисления** — период, за который вычисляется минимальное значение метрики.
+      * **Задержка вычисления** — предпочтительный сдвиг по времени назад в секундах. Позволяет исключить срабатывания алерта, когда в нем указано несколько метрик и они собираются с разным интервалом. Подробнее о задержке вычисления в [документации {{ monium-full-name }}](../../monium/concepts/alerting/alert.md#evaluation-delay).
 
-      Например, для хранилища размером 100 ГБ укажите порог `10737418240` байтов для `{{ ui-key.yacloud_monitoring.alert.status_warn }}` и `5368709120` байтов для `{{ ui-key.yacloud_monitoring.alert.status_alarm }}`. При изменении размера хранилища пересчитайте пороги.
+      Например, для хранилища размером 100 ГБ укажите порог `10737418240` байтов для `{{ ui-key.yacloud.dashboard.monium.statusWarning }}` и `5368709120` байтов для `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}`. При изменении размера хранилища пересчитайте пороги.
 
    1. **Уведомления** — добавьте созданный ранее канал уведомлений.
 
-1. Нажмите **{{ ui-key.yacloud_monitoring.actions.common.create }}**.
+1. Нажмите **Создать**.
 
 ### Автоматическое увеличение размера хранилища {#auto-rescale}
 

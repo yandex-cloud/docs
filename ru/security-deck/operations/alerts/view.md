@@ -44,10 +44,20 @@ alternate:
   1. Перейдите в сервис [{{ sd-full-name }}]({{ link-sd-main }}).
   1. На панели слева выберите ![alerts](../../../_assets/security-deck/alerts.svg) **{{ ui-key.yacloud_org.security-center.label_alerts }}** → ![alt](../../../_assets/console-icons/list-check.svg) **Очередь алертов**.
   1. В верхней части окна выберите [окружение](../../concepts/workspace.md), для которого хотите найти алерты.
-  1. В строке поиска введите номер, часть заголовка или описания необходимого алерта.
+  1. В строке поиска укажите искомое значение.
+
+
   1. (Опционально) [Настройте](#configure) отображение результатов поиска.
 
+  Чтобы сбросить результаты поиска, очистите строку поиска — список алертов вернется к состоянию с учетом текущих фильтров и группировки.
+
+- API {#api}
+
+  Чтобы получить список [алертов](../../concepts/alerts.md), воспользуйтесь методом REST API [Alert.List](../../api-ref/Alert/list.md) для ресурса [Alert](../../api-ref/Alert/index.md) или вызовом gRPC API [AlertService/List](../../api-ref/grpc/Alert/list.md).
+
 {% endlist %}
+
+Подробнее о принципах и возможностях полнотекстового поиска — в разделе [{#T}](../../concepts/alerts.md#search).
 
 ## Настроить отображение алертов {#configure}
 
@@ -84,7 +94,7 @@ alternate:
 
         Вкладка **{{ ui-key.yacloud_org.security-center.alerts.title_alert_overview }}** содержит:
         * Базовую информацию.
-        * Список фактов.
+        * Список срабатываний.
         * Список затронутых ресурсов.
 
       - {{ ui-key.yacloud_org.security-center.alerts.title_alert_details }}

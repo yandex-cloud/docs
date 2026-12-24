@@ -32,7 +32,7 @@ There are two ways to report a problem:
 
 * Via the {{ datalens-full-name }} interface:
   
-  1. Next to the error code, click **Report problem** and select ![image](../../_assets/console-icons/circle-question.svg) **Support center** → **Create request** on the left-hand panel.
+  1. Next to the error code, click **Report problem** and select ![image](../../_assets/console-icons/circle-question.svg) **Help Center** → **Create request** on the left-hand panel.
   1. Select a request type and specify a subject. If you select the `Question` or `Issue` type, the system will generate a suggested solution via the {{ search-api-full-name }} based on the subject you enter. If you did not find the information you need, click **Continue**.
   1. Provide relevant details about the issue in the description and click **Create request**. A {{ yandex-cloud }} support ticket will be created automatically.
 

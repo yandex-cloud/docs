@@ -60,7 +60,7 @@ To add a domain you will need:
           1. Copy or upload the certificate, intermediate certificate chain, and your private key in PEM format.
           1. Click **{{ ui-key.yacloud.certificate-manager.CertificateImportDialog.createCertificate_x7Ww3 }}**.
 
-      * `{{ ui-key.yacloud.certificate-manager.CertificateField.letsEncryptCertificate_5ack4 }}`: If your web application does not have a TLS certificate.
+      * `{{ ui-key.yacloud.certificate-manager.managedCertificate_7sBNF }}`: If your web application does not have a TLS certificate.
 
           1. Enter a name and description for the certificate.
           1. Optionally, enable deletion protection to prevent the certificate from being deleted.

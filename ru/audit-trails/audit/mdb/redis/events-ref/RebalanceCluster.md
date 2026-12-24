@@ -1305,10 +1305,10 @@ The minimum value is 0. ||
 || enabled | **boolean** ||
 || minShards | **string** (int64)
 
-The minimum value is 1. ||
+The minimum value is 0. ||
 || maxShards | **string** (int64)
 
-The minimum value is 1. ||
+The minimum value is 0. ||
 || cpuThreshold | **[ShardAutoscalingThreshold](#yandex.cloud.mdb.redis.v1.ShardAutoscalingThreshold)** ||
 || memoryThreshold | **[ShardAutoscalingThreshold](#yandex.cloud.mdb.redis.v1.ShardAutoscalingThreshold)** ||
 || networkThreshold | **[ShardAutoscalingThreshold](#yandex.cloud.mdb.redis.v1.ShardAutoscalingThreshold)** ||

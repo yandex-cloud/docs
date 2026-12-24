@@ -64,13 +64,13 @@ done
 
 ## Connect {{ yq-name }} to your data stream {#connect-query}
 
-1. [Create a connection](../../query/operations/connection.md#create) named `cloud-logging-connection` of the `{{ ui-key.yql.yq-connection.action_datastreams }}` type.
+1. [Create a connection](../../query/operations/connection.md#create) named `cloud-logging-connection` of the `{{ yds-name }}` type.
 1. On the binding creation page:
-    * Select **{{ ui-key.yql.yq-binding-form.binding-fields-templates.button.label }}** ![image](../../_assets/console-icons/chevron-down.svg) → `{{ cloud-logging-short-name }}`.
+    * Select **Automatically fill settings for** ![image](../../_assets/console-icons/chevron-down.svg) → `{{ cloud-logging-short-name }}`.
     * Enter the binding name: `cloud-logging-binding`.
     * Specify the data stream: `cloud-logging-stream`.
     * Set the `json-list` format.
-1. Click **{{ ui-key.yql.yq-binding-form.binding-create.button-text }}**.
+1. Click **Create**.
 
 ## Query the data {#query}
 

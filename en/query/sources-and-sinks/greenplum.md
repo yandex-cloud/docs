@@ -33,28 +33,28 @@ To create a connection to {{ mgp-name }}:
 
 1. In the [management console]({{ link-console-main }}), select the folder where you want to create a connection.
 1. [Navigate]({{ link-console-yq }}) to **{{ ui-key.yacloud.iam.folder.dashboard.label_yq_ru }}**.
-1. In the left-hand panel, select **{{ ui-key.yql.yq-ide-aside.connections.tab-text }}**.
-1. Click ![info](../../_assets/console-icons/plus.svg) **{{ ui-key.yql.yq-connection-form.action_create-new }}**.
+1. In the left-hand panel, select **Connections**.
+1. Click ![info](../../_assets/console-icons/plus.svg) **Create new**.
 1. Specify the connection settings:
 
-   1. Under **{{ ui-key.yql.yq-connection-form.general-parameters.section-title }}**:
+   1. Under **General parameters**:
 
-      * **{{ ui-key.yql.yq-connection-form.connection-name.input-label }}**: {{ mgp-name }} connection name.
-      * **{{ ui-key.yql.yq-connection-form.connection-type.input-label }}**: `{{ ui-key.yql.yq-connection.action_greenplum }}`.
+      * **Name**: {{ mgp-name }} connection name.
+      * **Type**: `Managed Service for Greenplum`.
 
-   1. Under **{{ ui-key.yql.yq-connection-form.connection-type-parameters.section-title }}**:
+   1. Under **Connection type parameters**:
 
-      * **{{ ui-key.yql.yq-connection-form.cluster.input-label }}**: Select an existing {{ mgp-name }} cluster or create a new one.
-      * **{{ ui-key.yql.yq-connection-form.service-account.input-label }}**: Select an existing {{ mgp-name }} [service account](../../iam/concepts/users/service-accounts.md) or create a new one. Assign it the [`managed-greenplum.viewer`](../../managed-greenplum/security/index.md#managed-greenplum-viewer) role allowing it to connect to {{ mgp-name }} clusters.
+      * **Cluster**: Select an existing {{ mgp-name }} cluster or create a new one.
+      * **Service account**: Select an existing {{ mgp-name }} [service account](../../iam/concepts/users/service-accounts.md) or create a new one. Assign it the [`managed-greenplum.viewer`](../../managed-greenplum/security/index.md#managed-greenplum-viewer) role allowing it to connect to {{ mgp-name }} clusters.
 
         {% include [service accounts role](../../_includes/query/service-accounts-role.md) %}
 
-      * **{{ ui-key.yql.yq-connection-form.database.input-label }}**: Select the database you will use when working with the {{ GP }} cluster.
-      * **{{ ui-key.yql.yq-connection-form.schema.input-label }}**: Specify the [namespace](https://docs.vmware.com/en/VMware-Greenplum/7/greenplum-database/admin_guide-ddl-ddl-schema.html) you will be using when working with the {{ GP }} database.
-      * **{{ ui-key.yql.yq-connection-form.login.input-label }}**: User name for connecting to the {{ GP }} database.
-      * **{{ ui-key.yql.yq-connection-form.password.input-label }}**: User password for connecting to the {{ GP }} database.
+      * **Database**: Select the database you will use when working with the {{ GP }} cluster.
+      * **Schema**: Specify the [namespace](https://docs.vmware.com/en/VMware-Greenplum/7/greenplum-database/admin_guide-ddl-ddl-schema.html) you will be using when working with the {{ GP }} database.
+      * **Login**: User name for connecting to the {{ GP }} database.
+      * **Password**: User password for connecting to the {{ GP }} database.
 
-1. Click **{{ ui-key.yql.yq-connection-form.create.button-text }}**.
+1. Click **Create**.
 
 A service account is required to detect {{ mgp-name }} cluster connection endpoints inside {{ yandex-cloud }}. To work with data, you need a separate username and password.
 

@@ -33,7 +33,7 @@ Creating and deleting keys requires project administrator permissions.
 
 - {{ monium-name }} UI {#console}
 
-  1. On the [{{ monium-name }}]({{ link-monium }}) home page, select ![alt](../../_assets/console-icons/sliders.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.all-panel.menu.category.configure }}** → ![alt](../../_assets/console-icons/key.svg) **Application keys** on the left.
+  1. On the [{{ monium-name }}]({{ link-monium }}) home page, select ![alt](../../_assets/console-icons/sliders.svg) **{{ ui-key.yacloud.components.AsideNavigation.label_settings_kWbE2 }}** → ![alt](../../_assets/console-icons/key.svg) **Application keys** on the left.
   1. Select the project in the top left.
   1. Click **Create key**.
   1. In the window that opens, set the parameters:
@@ -89,7 +89,7 @@ To rotate the key or change its scope, replace it with a new one:
 
   1. [Create a new key](#create) with the required scope.
   1. Replace the key in the application settings and make sure telemetry is being sent to {{ monium-name }}.
-  1. On the [{{ monium-name }}]({{ link-monium }}) home page, select ![alt](../../_assets/console-icons/sliders.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.all-panel.menu.category.configure }}** → ![alt](../../_assets/console-icons/key.svg) **Application keys** on the left.
+  1. On the [{{ monium-name }}]({{ link-monium }}) home page, select ![alt](../../_assets/console-icons/sliders.svg) **{{ ui-key.yacloud.components.AsideNavigation.label_settings_kWbE2 }}** → ![alt](../../_assets/console-icons/key.svg) **Application keys** on the left.
   1. Select the project in the top left.
   1. To delete the old key, click ![image](../../_assets/console-icons/trash-bin.svg) in its row.
 

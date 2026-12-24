@@ -3,10 +3,10 @@
 
     1. Откройте [главную страницу]({{ link-monium }}) {{ monium-name }}.
     1. Выберите [проект](../../monium/concepts/glossary.md#project), в котором находится созданный ранее воркспейс {{ prometheus-name }}.
-    1. Слева выберите ![alt](../../_assets/console-icons/box.svg) **Поставка и хранение** → ![alt](../../_assets/console-icons/flame.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.prometheus.title }}**.
+    1. Слева выберите ![alt](../../_assets/console-icons/box.svg) **Поставка и хранение** → ![alt](../../_assets/console-icons/flame.svg) **Prometheus**.
     1. Выберите воркспейс {{ prometheus-name }}.
-    1. Перейдите на вкладку **{{ ui-key.yacloud_monitoring.prometheus.tab.alert-manager-key-value }}**.
-    1. Нажмите кнопку **{{ ui-key.yacloud_monitoring.prometheus.alert-manager.upload-config }}** и загрузите файл [конфигурации](https://prometheus.io/docs/alerting/latest/configuration/) в формате `YAML`.
+    1. Перейдите на вкладку **Конфигурация Alert manager**.
+    1. Нажмите кнопку **Загрузить файл конфигурации** и загрузите файл [конфигурации](https://prometheus.io/docs/alerting/latest/configuration/) в формате `YAML`.
 
         {% cut "Пример файла конфигурации" %}
 
@@ -61,7 +61,7 @@
 
     1. Откройте [главную страницу]({{ link-monium }}) {{ monium-name }}.
     1. Выберите проект, в котором находится воркспейс {{ prometheus-name }}.
-    1. Слева выберите ![alt](../../_assets/console-icons/box.svg) **Поставка и хранение** → ![alt](../../_assets/console-icons/flame.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.prometheus.title }}**.
+    1. Слева выберите ![alt](../../_assets/console-icons/box.svg) **Поставка и хранение** → ![alt](../../_assets/console-icons/flame.svg) **Prometheus**.
     1. Выберите воркспейс {{ prometheus-name }}.
-    1. Перейдите на вкладку **{{ ui-key.yacloud_monitoring.prometheus.managing-rule.tabs.alerts }}**.
+    1. Перейдите на вкладку **Алерты**.
     1. Убедитесь, что тестовый алерт перешел в состояние `FIRING`.

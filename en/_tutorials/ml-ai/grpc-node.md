@@ -43,7 +43,7 @@ In our example, both the {{ yandex-cloud }} infrastructure and the deployed serv
 
 - Management console {#console}
 
-   1. In the [management console]({{ link-console-main }}), select a cloud and click ![create](../../_assets/console-icons/plus.svg)**{{ ui-key.yacloud.component.console-dashboard.button_action-create-folder }}**.
+   1. In the [management console]({{ link-console-main }}), select a cloud and click ![create](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.component.console-dashboard.button_action-create-folder }}**.
    1. Name your folder, e.g., `data-folder`.
    1. Click **{{ ui-key.yacloud.iam.cloud.folders-create.button_create }}**.
 
@@ -201,34 +201,34 @@ If you do not have Docker yet, [install](https://docs.docker.com/install/) it.
 1. Select a community with a billing account linked.
 1. [Create a project](../../datasphere/operations/projects/create.md) named `Node from Docker`.
 1. [In the project settings](../../datasphere/operations/projects/update.md), specify:
-   * **{{ ui-key.yc-ui-datasphere.project-page.settings.default-folder }}**: `data-folder`
-   * **{{ ui-key.yc-ui-datasphere.project-page.settings.service-account }}**: `sa-for-datasphere`
+   * **Default folder**: `data-folder`
+   * **Service account**: `sa-for-datasphere`
 1. [Create a secret](../../datasphere/operations/data/secrets.md) named `key-for-sa` to store the full contents of the authorized key file for the `sa-for-datasphere` service account.
-1. Create a node. To do this, click **{{ ui-key.yc-ui-datasphere.project-page.project-card.create-resource }}** in the top-right corner of the project page. In the pop-up window, select **{{ ui-key.yc-ui-datasphere.resources.node }}**. Specify the node settings:
-   1. Enter `grpc` as the node name in the **{{ ui-key.yc-ui-datasphere.new-node.node-form-label.name }}** field.
-   1. Under **{{ ui-key.yc-ui-datasphere.new-node.title.docker-image }}**:
-      * **{{ ui-key.yc-ui-datasphere.new-node.node-form-label.type }}**: Select **{{ ui-key.yc-ui-datasphere.common.docker }}**.
-      * **{{ ui-key.yc-ui-datasphere.new-node.source }}**: Select **{{ ui-key.yc-ui-datasphere.new-node.ycr }}**.
-      * **{{ ui-key.yc-ui-datasphere.new-node.kdi-form-label.image-path }}**: Specify the path to the {{ container-registry-name }} image in `cr.yandex/<registry_ID>/<image_name>:<tag>` format. You can get it in the management console by copying the full value on the repository page. You can also fill out this field manually. You can get the registry ID in the CLI by running the `yc container registry list` command.      
-      * **{{ ui-key.yc-ui-datasphere.new-node.kdi-form-label.password-secret }}**: Select `key-for-sa`.
-   1. Under **{{ ui-key.yc-ui-datasphere.new-node.title.endpoint }}**:
-      * **{{ ui-key.yc-ui-datasphere.new-node.endpoint-form-label.type }}**: Select **gRPC**.
-      * **{{ ui-key.yc-ui-datasphere.new-node.endpoint-form-label.port }}**: 9875.
-   1. Enable **{{ ui-key.yc-ui-datasphere.new-node.title.telemetry }}** and specify:
-      * **{{ ui-key.yc-ui-datasphere.new-node.node-form-label.type }}**: Select **{{ ui-key.yc-ui-datasphere.new-node.telemetry-form-label.prometheus }}**.
-      * **{{ ui-key.yc-ui-datasphere.new-node.telemetry-form-label.http-path }}**: `/`.
-      * **{{ ui-key.yc-ui-datasphere.new-node.telemetry-form-label.port }}**: 9875.
-   1. Enable **{{ ui-key.yc-ui-datasphere.new-node.title.healthcheck }}** and specify:
-      * **{{ ui-key.yc-ui-datasphere.new-node.healthcheck-form-label.type }}**: Select **gRPC**.
-      * **{{ ui-key.yc-ui-datasphere.new-node.healthcheck-form-label.path }}**: `echo.v1.Echo`.
-      * **{{ ui-key.yc-ui-datasphere.common.port }}**: 9875.
-      * **{{ ui-key.yc-ui-datasphere.new-node.healthcheck-form-label.timeout }}**: 1.
-      * **{{ ui-key.yc-ui-datasphere.new-node.healthcheck-form-label.interval }}**: 15.
-      * **{{ ui-key.yc-ui-datasphere.new-node.healthcheck-form-label.fails-threshold }}**: 3.
-      * **{{ ui-key.yc-ui-datasphere.new-node.healthcheck-form-label.passes-threshold }}**: 3.
-   1. Under **{{ ui-key.yc-ui-datasphere.new-node.title.folder }}**, select `data-folder`.
-   1. Under **{{ ui-key.yc-ui-datasphere.new-node.title.provisioning }}**, select the `g1.1` [configuration](../../datasphere/concepts/configurations.md).
-   1. Click **{{ ui-key.yc-ui-datasphere.common.create }}**.
+1. Create a node. To do this, click **Create resource** in the top-right corner of the project page. In the pop-up window, select **Node**. Specify the node settings:
+   1. Enter `grpc` as the node name in the **Name** field.
+   1. Under **Docker image**:
+      * **Type**: Select **Docker**.
+      * **Docker image storage**: Select **{{ container-registry-full-name }}**.
+      * **Image path**: Specify the path to the {{ container-registry-name }} image in `cr.yandex/<registry_ID>/<image_name>:<tag>` format. You can get it in the management console by copying the full value on the repository page. You can also fill out this field manually. You can get the registry ID in the CLI by running the `yc container registry list` command.      
+      * **Password secret**: Select `key-for-sa`.
+   1. Under **Endpoint**:
+      * **Type**: Select **gRPC**.
+      * **Port**: 9875.
+   1. Enable **Telemetry** and specify:
+      * **Type**: Select **{{ prometheus-name }}**.
+      * **HTTP path**: `/`.
+      * **Port**: 9875.
+   1. Enable **Healthcheck** and specify:
+      * **Type**: Select **gRPC**.
+      * **Path**: `echo.v1.Echo`.
+      * **Port**: 9875.
+      * **Timeout**: 1.
+      * **Interval**: 15.
+      * **Fails threshold**: 3.
+      * **Passes threshold**: 3.
+   1. Under **Folder**, select `data-folder`.
+   1. Under **Provisioning**, select the `g1.1` [configuration](../../datasphere/concepts/configurations.md).
+   1. Click **Create**.
 
 ## Run a health check for the service you deployed {#check-node}
 
@@ -237,9 +237,9 @@ If you do not have Docker yet, [install](https://docs.docker.com/install/) it.
 - gRPCurl
 
   1. {% include [find project](../../_includes/datasphere/ui-find-project.md) %}
-  1. In the list of services, select **{{ ui-key.yc-ui-datasphere.resources.node }}**.
+  1. In the list of services, select **Node**.
   1. Click the `grpc` node you created.
-  1. Navigate to the **{{ ui-key.yc-ui-datasphere.node-page.tab.request }}** tab.
+  1. Navigate to the **Request** tab.
   1. In the **Path** field, enter `echo.v1.Echo/Reflect`.
   1. In the **Input values** field, enter `{"message": "Hello, world!"}`.
   1. Run the command you got in the terminal inserting the IAM token value.

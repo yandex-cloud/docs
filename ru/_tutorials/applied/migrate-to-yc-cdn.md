@@ -172,20 +172,22 @@
   1. [Перейдите]({{ link-console-main }}/link/cdn) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_cdn }}**.
   1. Нажмите **{{ ui-key.yacloud.cdn.button_resource-create }}**.
   1. Задайте основные настройки CDN-ресурса:
-      * В блоке **{{ ui-key.yacloud.cdn.label_section-content }}**:
+      * В блоке **{{ ui-key.yacloud.cdn.label_resource-content }}**:
         * Включите **{{ ui-key.yacloud.cdn.label_access }}**.
         * В поле **{{ ui-key.yacloud.cdn.label_content-query-type }}** выберите `{{ ui-key.yacloud.cdn.value_query-type-one-origin }}`.
         * В поле **{{ ui-key.yacloud.cdn.label_source-type }}** выберите `{{ ui-key.yacloud.cdn.value_source-type-url }}`.
         * В поле **{{ ui-key.yacloud.cdn.field_origin }}** укажите доменное имя или публичный IP-адрес вашего источника статического контента.
-        * В поле **{{ ui-key.yacloud.cdn.label_protocol }}** выберите протокол, по которому CDN-ресурс будет взаимодействовать с источником. Если вы выбираете варианты `{{ ui-key.yacloud.common.label_https }}` или `{{ ui-key.yacloud.cdn.value_protocol-match }}`, убедитесь, что ваш источник поддерживает HTTPS.
+        * В поле **{{ ui-key.yacloud.cdn.label_protocol }}** выберите протокол, по которому CDN-ресурс будет взаимодействовать с источником. Если вы выбираете варианты `{{ ui-key.yacloud.common.label_https }}` или `{{ ui-key.yacloud.cdn.value_host-header-resend }}`, убедитесь, что ваш источник поддерживает HTTPS.
         * В поле **{{ ui-key.yacloud.cdn.label_personal-domain }}** укажите новое доменное имя, которое вы присвоили вашему новому CDN-ресурсу. Например: `cdn-new.example.com`.
-      * В блоке **{{ ui-key.yacloud.cdn.label_section-additional }}**:
+      * В блоке **{{ ui-key.yacloud.cdn.label_additional }}**:
         * В поле **{{ ui-key.yacloud.cdn.label_certificate-type }}** выберите `{{ ui-key.yacloud.cdn.value_certificate-custom }}` и в появившемся списке выберите созданный ранее сертификат, например: `my-cdn-certificate`.
         * Включите опцию **{{ ui-key.yacloud.cdn.sections.FollowRedirectsOptionSection.field_follow-redirects-enabled_6Y5ig }}**.
         * В поле **{{ ui-key.yacloud.cdn.sections.FollowRedirectsOptionSection.field_follow-redirects-codes_kDoT8 }}** выберите коды `301` и `302`.
         * В поле **{{ ui-key.yacloud.cdn.sections.FollowRedirectsOptionSection.field_follow-redirects-use-custom-host_e3yZ7 }}** выберите **{{ ui-key.yacloud.cdn.resources.FollowRedirectsField.option_use-custom-host-from-origin_iirxa }}**.
   1. Нажмите **{{ ui-key.yacloud.common.continue }}**.
-  1. В разделах **{{ ui-key.yacloud.cdn.label_resource-cache }}**, **{{ ui-key.yacloud.cdn.label_resource-http-headers }}** и **{{ ui-key.yacloud.cdn.label_section-additional }}** оставьте настройки по умолчанию и нажмите **{{ ui-key.yacloud.common.continue }}**.
+  1. На шаге **{{ ui-key.yacloud.cdn.label_resource-cache }}** оставьте настройки по умолчанию и нажмите **{{ ui-key.yacloud.common.continue }}**.
+  1. На шаге **{{ ui-key.yacloud.cdn.label_resource-http-headers }}** оставьте настройки по умолчанию и нажмите **{{ ui-key.yacloud.cdn.button_wizard-create }}**.
+  1. На шаге **{{ ui-key.yacloud.common.label_additionally }}** оставьте настройки по умолчанию и нажмите **{{ ui-key.yacloud.common.continue }}**.
 
 - CLI {#cli}
 
@@ -335,7 +337,7 @@
   1. В [консоли управления]({{ link-console-main }}) выберите каталог, в котором расположен ваш CDN-ресурс.
   1. [Перейдите]({{ link-console-main }}/link/cdn) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_cdn }}**.
   1. В строке с созданным ранее CDN-ресурсом нажмите значок ![ellipsis](../../_assets/console-icons/ellipsis.svg) и выберите ![pencil](../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.common.edit }}**.
-  1. В блоке **{{ ui-key.yacloud.cdn.label_section-domain }}** нажмите кнопку ![plus](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.cdn.button_add-domain }}** и в появившемся поле введите доменное имя, оставшееся от прежнего CDN-ресурса. Например: `cdn.example.com`.
+  1. В блоке **{{ ui-key.yacloud.cdn.label_resource-content }}** нажмите кнопку ![plus](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.cdn.button_add-domain }}** и в появившемся поле введите доменное имя, оставшееся от прежнего CDN-ресурса. Например: `cdn.example.com`.
   1. Нажмите кнопку **{{ ui-key.yacloud.common.save }}**.
 
 - CLI {#cli}

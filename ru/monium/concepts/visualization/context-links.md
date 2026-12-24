@@ -104,18 +104,18 @@ alternate:
   1. Откройте настройки ссылок:
 
      * **На дашборде** — в правом верхнем углу нажмите ![image](../../../_assets/console-icons/gear.svg) и выберите **Ссылки**.
-     * **В виджете** — в меню ![image](../../../_assets/console-icons/ellipsis.svg) нужного графика выберите **{{ ui-key.yacloud_monitoring.dashboard.dash.edit }}**. В правом верхнем углу панели графика нажмите ![image](../../../_assets/console-icons/gear.svg) **{{ ui-key.yacloud_monitoring.wizard.settings }}** и откройте раздел **{{ ui-key.yacloud_monitoring.component.juggler-modal.form.juggler-links.title }}**.
+     * **В виджете** — в меню ![image](../../../_assets/console-icons/ellipsis.svg) нужного графика выберите **Редактировать**. В правом верхнем углу панели графика нажмите ![image](../../../_assets/console-icons/gear.svg) **Настройки** и откройте раздел **Ссылки**.
 
-  1. Нажмите **{{ ui-key.yacloud_monitoring.quicklinks.action.add-link }}** и укажите заголовок ссылки.
+  1. Нажмите **Добавить ссылку** и укажите заголовок ссылки.
 
      Для ссылки на дашборде при необходимости выберите **Группу** или нажмите **Создать новую группу**.
 
   1. Выберите тип ссылки:
 
-     * **{{ ui-key.yacloud_monitoring.context-links.label.type.url }}** — укажите URL внешнего ресурса.
-     * **{{ ui-key.yacloud_monitoring.context-links.target.dashboard }}** — выберите целевой дашборд. Для ссылки в виджете можно включить **{{ ui-key.yacloud_monitoring.wizard.tab.links.add-dialog.field.share-timeframe }}**, чтобы открыть его за тот же период, что и график.
+     * **Внешняя ссылка** — укажите URL внешнего ресурса.
+     * **Дашборд** — выберите целевой дашборд. Для ссылки в виджете можно включить **Передавать временной интервал**, чтобы открыть его за тот же период, что и график.
 
-  1. Укажите, нужно ли **{{ ui-key.yacloud_monitoring.wizard.tab.links.add-dialog.field.show-in-new-tab }}**. Для ссылки на дашборде нажмите **Добавить**, для ссылки в виджете — сохраните настройки ссылки.
+  1. Укажите, нужно ли **Открывать в новом окне**. Для ссылки на дашборде нажмите **Добавить**, для ссылки в виджете — сохраните настройки ссылки.
   1. Закройте окно ссылок или настройки графика и сохраните дашборд кнопкой ![image](../../../_assets/console-icons/floppy-disk.svg) в правом верхнем углу.
 
 {% endlist %}

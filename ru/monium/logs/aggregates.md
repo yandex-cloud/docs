@@ -32,24 +32,24 @@ _Метрика по логам_ — непрерывное вычисление
   Чтобы создать метрику по логам:
 
   1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите один из разделов:
-     * ![alt](../../_assets/console-icons/compass.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.all-panel.menu.category.explore }}** → **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.logs.title }}**. Нажмите кнопку **{{ ui-key.yacloud_monitoring.logs.logs-metrics.title }}**.
-     * ![alt](../../_assets/console-icons/box.svg) **Поставка и хранение** → **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.logs-metrics.title }}**.
+     * ![alt](../../_assets/console-icons/compass.svg) **Обзор** → **Логи**. Нажмите кнопку **Метрики по логам**.
+     * ![alt](../../_assets/console-icons/box.svg) **Поставка и хранение** → **Метрики по логам**.
   1. Справа вверху нажмите **Создать**.
   1. (Опционально) Введите название метрики.
   1. Введите **ID** метрики — значение имени метрики. Обычно это `name`, но может использоваться и другая метка, например `sensor` или `signal`. Это имя задается в настройках шарда. Подробнее в разделе [{#T}](../concepts/querying.md).
-  1. В блоке **{{ ui-key.yacloud_monitoring.logs-metrics.form.block.log-selector }}** введите запрос, выбирая метки из списка или в текстовом режиме. Запрос определяет, какие строки логов участвуют в вычислении метрики.
+  1. В блоке **Селектор логов** введите запрос, выбирая метки из списка или в текстовом режиме. Запрос определяет, какие строки логов участвуют в вычислении метрики.
   1. В блоке **Правило вычисления** укажите:
-     * **{{ ui-key.yacloud_monitoring.logs-metrics.form.row.aggregate-function-key-value }}** — `count`, `sum`, `min`, `max`, `avg`, `unique` или `uniqueNewfound`.
-     * **{{ ui-key.yacloud_monitoring.logs-metrics.form.row.window }}** — `1 минута` или `5 минут`.
-  1. Если нужно разбить метрику по значениям атрибута, в блоке **{{ ui-key.yacloud_monitoring.logs-metrics.form.block.group-by }}** введите имя атрибута.
-  1. В блоке **{{ ui-key.yacloud_monitoring.logs-metrics.view.field.output-metric }}** проверьте автоматически сформированный запрос и при необходимости уточните значения меток `cluster` и `service`.
+     * **Функция агрегации** — `count`, `sum`, `min`, `max`, `avg`, `unique` или `uniqueNewfound`.
+     * **Окно вычисления** — `1 минута` или `5 минут`.
+  1. Если нужно разбить метрику по значениям атрибута, в блоке **Группировать по** введите имя атрибута.
+  1. В блоке **Итоговая метрика** проверьте автоматически сформированный запрос и при необходимости уточните значения меток `cluster` и `service`.
   1. Нажмите **Создать**.
 
   Чтобы создать метрику по уже построенному графику логов:
 
-  1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите **Обзор** → **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.logs.title }}**.
-  1. Введите запрос и нажмите **{{ ui-key.yacloud_monitoring.querystring.action.execute-query }}**.
-  1. На вкладке **Статистика** рядом с графиком нажмите **{{ ui-key.yacloud_monitoring.logs.logs-metrics.create }}**.
+  1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите **Обзор** → **Логи**.
+  1. Введите запрос и нажмите **Выполнить запрос**.
+  1. На вкладке **Статистика** рядом с графиком нажмите **Создать метрику**.
   1. Укажите параметры метрики и при необходимости уточните запрос.
   1. Нажмите **Создать**.
 
@@ -63,46 +63,46 @@ _Метрика по логам_ — непрерывное вычисление
 
 Вычисление частоты запросов к API:
 
-* **{{ ui-key.yacloud_monitoring.logs-metrics.form.block.log-selector }}**: `{project = "logging", service = "query", cluster = "production", message = "*started"}`
-* **{{ ui-key.yacloud_monitoring.logs-metrics.form.row.aggregate-function-key-value }}**: `count`
+* **Селектор логов**: `{project = "logging", service = "query", cluster = "production", message = "*started"}`
+* **Функция агрегации**: `count`
 * **Атрибут для агрегации**: —
-* **{{ ui-key.yacloud_monitoring.logs-metrics.form.block.group-by }}**: —
-* **{{ ui-key.yacloud_monitoring.logs-metrics.form.row.window }}**: `1 минута`
-* **{{ ui-key.yacloud_monitoring.logs-metrics.view.field.output-metric }}**: `{project=logging, cluster=production, service=logging_aggregates, name=query_got_reqs_1m}`
+* **Группировать по**: —
+* **Окно вычисления**: `1 минута`
+* **Итоговая метрика**: `{project=logging, cluster=production, service=logging_aggregates, name=query_got_reqs_1m}`
 
 
 ### Объем прочитанных логов в байтах {#example-bytes}
 
 Сколько байт за пять минут прочитал сервис в ответ на запросы пользователей:
 
-* **{{ ui-key.yacloud_monitoring.logs-metrics.form.block.log-selector }}**: `{project='logging', service='query', cluster='production', meta.ch.profile.bytes='*'}`
-* **{{ ui-key.yacloud_monitoring.logs-metrics.form.row.aggregate-function-key-value }}**: `sum`
+* **Селектор логов**: `{project='logging', service='query', cluster='production', meta.ch.profile.bytes='*'}`
+* **Функция агрегации**: `sum`
 * **Атрибут для агрегации**: `meta.ch.profile.bytes`
-* **{{ ui-key.yacloud_monitoring.logs-metrics.form.block.group-by }}**: —
-* **{{ ui-key.yacloud_monitoring.logs-metrics.form.row.window }}**: `5 минут`
-* **{{ ui-key.yacloud_monitoring.logs-metrics.view.field.output-metric }}**: `{project=logging, cluster=production, service=logging_aggregates, name=query_bytes_read_5m}`
+* **Группировать по**: —
+* **Окно вычисления**: `5 минут`
+* **Итоговая метрика**: `{project=logging, cluster=production, service=logging_aggregates, name=query_bytes_read_5m}`
 
 ### Количество уникальных пользователей в разбивке по методу API {#example-unique-users}
 
 Сколько уникальных пользователей обратилось к отдельным методам API за одну минуту:
 
-* **{{ ui-key.yacloud_monitoring.logs-metrics.form.block.log-selector }}**: `{project='logging', service='query', cluster='production', origin.login='*', func='AutocompleteKeys|AutocompleteValues|SearchLogs'}`
-* **{{ ui-key.yacloud_monitoring.logs-metrics.form.row.aggregate-function-key-value }}**: `unique`
+* **Селектор логов**: `{project='logging', service='query', cluster='production', origin.login='*', func='AutocompleteKeys|AutocompleteValues|SearchLogs'}`
+* **Функция агрегации**: `unique`
 * **Атрибут для агрегации**: `origin.login`
-* **{{ ui-key.yacloud_monitoring.logs-metrics.form.block.group-by }}**: `func`
-* **{{ ui-key.yacloud_monitoring.logs-metrics.form.row.window }}**: `1 минута`
-* **{{ ui-key.yacloud_monitoring.logs-metrics.view.field.output-metric }}**: `{project=logging, cluster=production, service=logging_aggregates, name=query_unique_users_by_func_1m}`
+* **Группировать по**: `func`
+* **Окно вычисления**: `1 минута`
+* **Итоговая метрика**: `{project=logging, cluster=production, service=logging_aggregates, name=query_unique_users_by_func_1m}`
 
 ## Принцип работы {#how-it-works}
 
 ### Параметры метрик по логам {#rules}
 
-* **{{ ui-key.yacloud_monitoring.logs-metrics.form.block.log-selector }}** — какие логи попадут в выборку.
-* **{{ ui-key.yacloud_monitoring.logs-metrics.form.row.aggregate-function-key-value }}** — функция, с помощью которой вычисляется значение метрики: `count`, `min`, `max`, `avg`, `sum`, `unique`, `uniqueNewfound`.
+* **Селектор логов** — какие логи попадут в выборку.
+* **Функция агрегации** — функция, с помощью которой вычисляется значение метрики: `count`, `min`, `max`, `avg`, `sum`, `unique`, `uniqueNewfound`.
 * **Атрибут для агрегации** — для `min`, `max`, `avg`, `sum`, `unique`, `uniqueNewfound`: имя атрибута, значение которого используется как аргумент функции.
-* **{{ ui-key.yacloud_monitoring.logs-metrics.form.block.group-by }}** — по какому атрибуту создавать отдельные агрегаты для каждого значения.
-* **{{ ui-key.yacloud_monitoring.logs-metrics.form.row.window }}** — временной диапазон для вычисления функции агрегации. Поддерживаются диапазоны: `1 минута` и `5 минут`.
-* **{{ ui-key.yacloud_monitoring.logs-metrics.view.field.output-metric }}** — с каким селектором записать метрику в {{ monium-name }}.
+* **Группировать по** — по какому атрибуту создавать отдельные агрегаты для каждого значения.
+* **Окно вычисления** — временной диапазон для вычисления функции агрегации. Поддерживаются диапазоны: `1 минута` и `5 минут`.
+* **Итоговая метрика** — с каким селектором записать метрику в {{ monium-name }}.
 
 ### Селектор логов (запрос) {#selector}
 
@@ -223,11 +223,11 @@ _Селектор логов_ — это фильтр на [языке запр�
 
 Помимо автоматической подстановки, подстановку можно задать вручную. Следующие селекторы метрик дают одинаковый результат:
 
-* **{{ ui-key.yacloud_monitoring.logs-metrics.form.block.log-selector }}**: `{project=logging, service=query, cluster=production, host=*}`
-* **{{ ui-key.yacloud_monitoring.logs-metrics.form.row.aggregate-function-key-value }}**: `count`
-* **{{ ui-key.yacloud_monitoring.logs-metrics.form.block.group-by }}**: `host`
-* **{{ ui-key.yacloud_monitoring.logs-metrics.view.field.output-metric }} 1**: `{project=logging, service=logs_to_metrics, cluster=production, name=cnt}`
-* **{{ ui-key.yacloud_monitoring.logs-metrics.view.field.output-metric }} 2**: `{project=logging, service=logs_to_metrics, cluster=production, name=cnt, host='not_var{{host}}'}`
+* **Селектор логов**: `{project=logging, service=query, cluster=production, host=*}`
+* **Функция агрегации**: `count`
+* **Группировать по**: `host`
+* **Итоговая метрика 1**: `{project=logging, service=logs_to_metrics, cluster=production, name=cnt}`
+* **Итоговая метрика 2**: `{project=logging, service=logs_to_metrics, cluster=production, name=cnt, host='not_var{{host}}'}`
 
 В таких подстановках можно изменять и ключ, и значение. Например:
 
@@ -240,26 +240,26 @@ _Селектор логов_ — это фильтр на [языке запр�
 
 Вариант 1 — кластер как значение метки `cluster`:
 
-* **{{ ui-key.yacloud_monitoring.logs-metrics.form.block.log-selector }}**: `{project=logging, service=query}`
-* **{{ ui-key.yacloud_monitoring.logs-metrics.form.row.aggregate-function-key-value }}**: `count`
-* **{{ ui-key.yacloud_monitoring.logs-metrics.form.block.group-by }}**: `cluster`
-* **{{ ui-key.yacloud_monitoring.logs-metrics.view.field.output-metric }}**: `{project=logging, service=logs_to_metrics, cluster='not_var{{cluster}}', name=cnt}`
+* **Селектор логов**: `{project=logging, service=query}`
+* **Функция агрегации**: `count`
+* **Группировать по**: `cluster`
+* **Итоговая метрика**: `{project=logging, service=logs_to_metrics, cluster='not_var{{cluster}}', name=cnt}`
 
 Вариант 2 — кластер как значение пользовательской метки `user_cluster`:
 
-* **{{ ui-key.yacloud_monitoring.logs-metrics.form.block.log-selector }}**: `{project=logging, service=query}`
-* **{{ ui-key.yacloud_monitoring.logs-metrics.form.row.aggregate-function-key-value }}**: `count`
-* **{{ ui-key.yacloud_monitoring.logs-metrics.form.block.group-by }}**: `cluster`
-* **{{ ui-key.yacloud_monitoring.logs-metrics.view.field.output-metric }}**: `{project=logging, service=logs_to_metrics, cluster=production, name=cnt, user_cluster='not_var{{cluster}}'}`
+* **Селектор логов**: `{project=logging, service=query}`
+* **Функция агрегации**: `count`
+* **Группировать по**: `cluster`
+* **Итоговая метрика**: `{project=logging, service=logs_to_metrics, cluster=production, name=cnt, user_cluster='not_var{{cluster}}'}`
 
 #### Группировка по сервису {#group-by-service}
 
 Группировка по `service` поддерживается только при явном перечислении значений:
 
-* **{{ ui-key.yacloud_monitoring.logs-metrics.form.block.log-selector }}**: `{project=logging, service=query|collector}`
-* **{{ ui-key.yacloud_monitoring.logs-metrics.form.row.aggregate-function-key-value }}**: `count`
-* **{{ ui-key.yacloud_monitoring.logs-metrics.form.block.group-by }}**: `service`
-* **{{ ui-key.yacloud_monitoring.logs-metrics.view.field.output-metric }}**: `{project=logging, service='not_var{{service}}', cluster=production, name=cnt}`
+* **Селектор логов**: `{project=logging, service=query|collector}`
+* **Функция агрегации**: `count`
+* **Группировать по**: `service`
+* **Итоговая метрика**: `{project=logging, service='not_var{{service}}', cluster=production, name=cnt}`
 
 ## Квоты и лимиты {#quota}
 

@@ -102,15 +102,15 @@ alternate:
 
   1. Откройте [{{ monium-name }}]({{ link-monium }}).
   1. На панели сверху выберите [проект каталога](*monium-folder-project), в котором находится кластер.
-  1. На панели слева выберите ![layout-cells-large](../../_assets/console-icons/layout-cells-large.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.dashboards.title }}** и перейдите на вкладку **{{ ui-key.yacloud_monitoring.dashboard.tab.service-dashboards }}**.
+  1. На панели слева выберите ![layout-cells-large](../../_assets/console-icons/layout-cells-large.svg) **Дашборды** и перейдите на вкладку **Сервисные дашборды**.
   1. Откройте **{{ mkf-name }} — Cluster Overview** или **{{ mkf-name }} — Host Overview**. Если на дашборде доступны параметры, выберите нужный кластер или хост.
   1. На нужном графике нажмите ![rectangle-pulse](../../_assets/console-icons/rectangle-pulse.svg) **Перейти в Метрики**.
-  1. На панели нужного запроса справа вверху нажмите ![ellipsis](../../_assets/console-icons/ellipsis.svg) и выберите **Создать алерт по запросу** или **{{ ui-key.yacloud_monitoring.querystring.action.create-alert-from-all-queries }}**.
+  1. На панели нужного запроса справа вверху нажмите ![ellipsis](../../_assets/console-icons/ellipsis.svg) и выберите **Создать алерт по запросу** или **Создать алерт по всем запросам**.
   1. Укажите название алерта.
   1. В блоке **Условия срабатывания** выберите запрос для проверки, функции агрегации и сравнения. Задайте пороги **Warning** и **Alarm**, окно и задержку вычисления. Подробнее о параметрах в разделе [{#T}](../../monium/operations/alert/create-alert.md).
   1. Чтобы получать уведомления, добавьте [канал уведомлений](../../monium/operations/alert/create-channel.md).
-  1. Нажмите **{{ ui-key.yacloud_monitoring.monitoring-alerts.action.calculate-alert }}**, чтобы проверить вычисление алерта.
-  1. Нажмите **{{ ui-key.yacloud_monitoring.actions.common.create }}**.
+  1. Нажмите **Проверить результат**, чтобы проверить вычисление алерта.
+  1. Нажмите **Создать**.
 
 {% endlist %}
 
@@ -118,17 +118,17 @@ alternate:
 
 Рекомендуемые пороговые значения для некоторых метрик:
 
-| Метрика                            | Обозначение                                             | `{{ ui-key.yacloud_monitoring.alert.label_alarm }}`                    | `{{ ui-key.yacloud_monitoring.alert.label_warning }}`                  |
+| Метрика                            | Обозначение                                             | `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}`                    | `{{ ui-key.yacloud.dashboard.monium.statusWarning }}`                  |
 |------------------------------------|---------------------------------------------------------|----------------------------|----------------------------|
 | Количество работоспособных хостов  | `kafka_is_alive`                                        | `<количество хостов> - 2`  | `<количество хостов> - 1`  |
 | Состояние репликации разделов      | `kafka_server_ReplicaManager_UnderReplicatedPartitions` | —                          | `Больше 0`                 |
 | Число отстающих реплик             | `kafka_server_ReplicaManager_UnderMinIsrPartitionCount` | `Больше 0`                 | —                          |
 | Объем использованного хранилища    | `disk.used_bytes`                                       | 90% от размера хранилища | 80% от размера хранилища |
 
-Для метрики `disk.used_bytes` пороговые значения `{{ ui-key.yacloud_monitoring.alert.label_alarm }}` и `{{ ui-key.yacloud_monitoring.alert.label_warning }}` задаются только в байтах. Например, рекомендуемые значения для диска размером в 100 ГБ:
+Для метрики `disk.used_bytes` пороговые значения `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}` и `{{ ui-key.yacloud.dashboard.monium.statusWarning }}` задаются только в байтах. Например, рекомендуемые значения для диска размером в 100 ГБ:
 
-* `{{ ui-key.yacloud_monitoring.alert.label_alarm }}` — `96636764160` байт (90%).
-* `{{ ui-key.yacloud_monitoring.alert.label_warning }}` — `85899345920` байт (80%).
+* `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}` — `96636764160` байт (90%).
+* `{{ ui-key.yacloud.dashboard.monium.statusWarning }}` — `85899345920` байт (80%).
 
 Текущий размер хранилища можно посмотреть в [детальной информации о кластере](cluster-list.md#get-cluster). Полный список поддерживаемых метрик приведен в [справочнике метрик](../metrics.md).
 

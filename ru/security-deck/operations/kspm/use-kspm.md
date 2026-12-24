@@ -16,7 +16,7 @@ alternate:
 - Интерфейс {{ sd-name }} {#cloud-sd}
 
   1. Перейдите в сервис [{{ sd-full-name }}]({{ link-sd-main }}).
-  1. На панели слева выберите ![alt](../../../_assets/console-icons/shield.svg) **{{ ui-key.yacloud_org.security-center.overview.title_security-deck }}** → ![image](../../../_assets/security-deck/kspm.svg) **Контроль {{ k8s }}®**.
+  1. На панели слева выберите ![alt](../../../_assets/console-icons/shield.svg) **{{ ui-key.yacloud_org.security.label_security-deck_wtaTT }}** → ![image](../../../_assets/security-deck/kspm.svg) **Контроль {{ k8s }}®**.
   1. В верхней части окна выберите [окружение](../../concepts/workspace.md).
   1. На вкладке **{{ ui-key.yacloud_org.security-center.kspm.title_clusters }}** убедитесь, что все кластеры подключены к {{ kspm-name }} и находятся в активном статусе контроля.
   1. Изучите вкладку **{{ ui-key.yacloud_org.security-center.kspm.title_dashboard }}**. На ней размещены следующие блоки:

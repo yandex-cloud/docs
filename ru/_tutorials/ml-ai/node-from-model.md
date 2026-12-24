@@ -42,7 +42,7 @@
 
 - Консоль управления {#console}
 
-   1. В [консоли управления]({{ link-console-main }}) выберите облако и нажмите кнопку ![create](../../_assets/console-icons/plus.svg)**{{ ui-key.yacloud.component.console-dashboard.button_action-create-folder }}**.
+   1. В [консоли управления]({{ link-console-main }}) выберите облако и нажмите кнопку ![create](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.component.console-dashboard.button_action-create-folder }}**.
    1. Введите имя каталога, например `data-folder`.
    1. Нажмите кнопку **{{ ui-key.yacloud.iam.cloud.folders-create.button_create }}**.
 
@@ -101,14 +101,14 @@
 ## Создайте ноду {#create-node}
 
 1. {% include [find project](../../_includes/datasphere/ui-find-project.md) %}
-1. В правом верхнем углу нажмите кнопку **{{ ui-key.yc-ui-datasphere.project-page.project-card.create-resource }}**. Во всплывающем окне выберите **{{ ui-key.yc-ui-datasphere.resources.node }}**.
-1. В поле **{{ ui-key.yc-ui-datasphere.new-node.node-form-label.name }}** введите имя ноды.
-1. В блоке **{{ ui-key.yc-ui-datasphere.new-node.node-form-label.type }}** укажите тип ресурса — **{{ ui-key.yc-ui-datasphere.common.model }}**.
-1. В поле **{{ ui-key.yc-ui-datasphere.common.models }}** выберите модель `onnx-model`.
-1. В блоке **{{ ui-key.yc-ui-datasphere.new-node.title.folder }}** выберите каталог `data-folder`.
-1. В блоке **{{ ui-key.yc-ui-datasphere.new-node.title.provisioning }}** выберите [конфигурацию](../../datasphere/concepts/configurations.md) вычислительных ресурсов [инстанса](../../datasphere/concepts/deploy/index.md), [зону доступности](../../overview/concepts/geo-scope.md) и идентификатор [подсети](../../vpc/concepts/network.md#subnet) в которых будет размещен инстанс.
-1. В блоке **{{ ui-key.yc-ui-datasphere.new-node.title.acl }}** нажмите кнопку ![Add](../../_assets/console-icons/plus.svg) **{{ ui-key.yc-ui-datasphere.new-node.add-acl }}** и укажите [идентификаторы каталогов](../../resource-manager/operations/folder/get-id.md), из которых можно будет подключаться к ноде. По умолчанию указывается идентификатор каталога пользователя, создающего ноду.
-1. Нажмите кнопку **{{ ui-key.yc-ui-datasphere.common.create }}**.
+1. В правом верхнем углу нажмите кнопку **Создать ресурс**. Во всплывающем окне выберите **Нода**.
+1. В поле **Имя** введите имя ноды.
+1. В блоке **Тип** укажите тип ресурса — **Модель**.
+1. В поле **Модели** выберите модель `onnx-model`.
+1. В блоке **Каталог** выберите каталог `data-folder`.
+1. В блоке **Обеспечение** выберите [конфигурацию](../../datasphere/concepts/configurations.md) вычислительных ресурсов [инстанса](../../datasphere/concepts/deploy/index.md), [зону доступности](../../overview/concepts/geo-scope.md) и идентификатор [подсети](../../vpc/concepts/network.md#subnet) в которых будет размещен инстанс.
+1. В блоке **Список управления доступом (ACL)** нажмите кнопку ![Add](../../_assets/console-icons/plus.svg) **Добавить ACL** и укажите [идентификаторы каталогов](../../resource-manager/operations/folder/get-id.md), из которых можно будет подключаться к ноде. По умолчанию указывается идентификатор каталога пользователя, создающего ноду.
+1. Нажмите кнопку **Создать**.
 
 ## Проверьте работу развернутого сервиса {#check-node}
 

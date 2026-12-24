@@ -203,7 +203,7 @@ alternate:
         * In the field below, select the resource of the previously selected type.
 
             If the resource you want to link to the backup policy is not listed, make sure it is connected to {{ backup-name }}.
-        * Click **{{ ui-key.yacloud_billing.backup.button_attach-instance-submit }}**.
+        * Click **{{ ui-key.yacloud.compute.components.AttachInstanceToPoolDialog.button_attach_pHLyg }}**.
      * To unlink a resource from a policy:
 
         * Depending on which resource you want to unlink from the backup policy, go to one of these tabs:

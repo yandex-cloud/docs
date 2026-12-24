@@ -324,13 +324,13 @@
       ```json
       {project = "folder__<идентификатор_каталога>", cluster = "default", service = "__private-endpoint__", name = "processed_bytes"}
       ```
-  1. Нажмите кнопку **{{ ui-key.yacloud_monitoring.querystring.action.add-query }}**, переключите его в режим кода и введите еще один запрос:
+  1. Нажмите кнопку **Добавить запрос**, переключите его в режим кода и введите еще один запрос:
 
       ```json
       {project = "folder__<идентификатор_каталога>", cluster = "default", service = "__private-endpoint__", name = "processed_packets"}
       ```
-  1. Включите опцию **{{ ui-key.yacloud_monitoring.wizard.one-graph-per-query.label }}**.
-  1. Нажмите кнопку **{{ ui-key.yacloud_monitoring.querystring.action.execute-query }}**.
+  1. Включите опцию **Один график на запрос**.
+  1. Нажмите кнопку **Выполнить запрос**.
   1. Убедитесь, что на графиках отображается прохождение входящего и исходящего трафика через сервисные подключения в моменты времени, когда вы загружали Docker-образ в реестр и скачивали его из реестра.
 
       {% note tip %}

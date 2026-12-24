@@ -36,13 +36,13 @@ The map shows each service as a node and each service call as a connection betwe
 
 - {{ monium-name }} UI {#console}
 
-  1. On the [{{ monium-name }}]({{ link-monium }}) home page, select ![alt](../../../_assets/console-icons/compass.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.all-panel.menu.category.explore }}** → ![alt](../../../_assets/console-icons/hierarchy.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.traces.title }}** on the left.
+  1. On the [{{ monium-name }}]({{ link-monium }}) home page, select ![alt](../../../_assets/console-icons/compass.svg) **Explore** → ![alt](../../../_assets/console-icons/hierarchy.svg) **Traces** on the left.
   1. At the top, set the data search period on the timeline.
   1. Enter the following query in the search bar:
           
      {% include [application-labels](../../../_includes/monium/application-labels.md) %}
      
-  1. Click **{{ ui-key.yacloud_monitoring.querystring.action.execute-query }}**.
+  1. Click **Execute query**.
 
      This will open a service map with the found service and its immediate connections.
 

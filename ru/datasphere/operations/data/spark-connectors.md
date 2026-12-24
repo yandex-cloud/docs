@@ -15,22 +15,22 @@ alternate:
 ## Создать коннектор Spark {#create}
 
 1. {% include [find project](../../../_includes/datasphere/ui-find-project.md) %}
-1. В блоке **{{ ui-key.yc-ui-datasphere.project-page.project-resources }}** нажмите ![spark-connector](../../../_assets/console-icons/route.svg)**{{ ui-key.yc-ui-datasphere.common.spark-connector }}**.
-1. Нажмите **{{ ui-key.yc-ui-datasphere.open-project.create-connector }}**.
-1. В поле **{{ ui-key.yc-ui-datasphere.common.name }}** задайте имя коннектора. Формат имени:
+1. В блоке **Ресурсы проекта** нажмите ![spark-connector](../../../_assets/console-icons/route.svg) **Коннектор Spark**.
+1. Нажмите **Создать коннектор**.
+1. В поле **Имя** задайте имя коннектора. Формат имени:
 
    {% include [name-format](../../../_includes/name-format-2.md) %}
 
-1. В блоке **{{ ui-key.yc-ui-datasphere.spark-connector.dataproc-cluster }}** выберите, с каким кластером вы планируете работать:
+1. В блоке **Кластер {{ dataproc-full-name }}** выберите, с каким кластером вы планируете работать:
 
-   * **{{ ui-key.yc-ui-datasphere.spark-connector.select-cluster.title }}** — выберите существующий кластер {{ dataproc-name }} или нажмите **{{ ui-key.yc-ui-datasphere.spark-connector.create-cluster-in-dataproc }}**, чтобы перейти в {{ dataproc-name }} и создать новый. Постоянный кластер {{ dataproc-name }} должен иметь настройку `livy:livy.spark.deploy-mode : client`.
-   * **{{ ui-key.yc-ui-datasphere.spark-connector.create-temporary-cluster.title }}** — выберите, чтобы создать временный кластер {{ dataproc-name }}. Временный кластер будет создан при первом запуске вычислений в ноутбуке проекта.
+   * **Выберите кластер** — выберите существующий кластер {{ dataproc-name }} или нажмите **Создать кластер в {{ dataproc-full-name }}**, чтобы перейти в {{ dataproc-name }} и создать новый. Постоянный кластер {{ dataproc-name }} должен иметь настройку `livy:livy.spark.deploy-mode : client`.
+   * **Создать временный кластер** — выберите, чтобы создать временный кластер {{ dataproc-name }}. Временный кластер будет создан при первом запуске вычислений в ноутбуке проекта.
 
-1. (Опционально) В блоке **{{ ui-key.yc-ui-datasphere.spark-connector.s3-settings }}** укажите идентификатор [статического ключа доступа](../../../iam/operations/authentication/manage-access-keys.md#create-access-key) и [секрет](../../concepts/secrets.md), в котором хранится секретная часть статического ключа для [коннектора S3](../../concepts/s3-connector.md).
+1. (Опционально) В блоке **Настройки S3** укажите идентификатор [статического ключа доступа](../../../iam/operations/authentication/manage-access-keys.md#create-access-key) и [секрет](../../concepts/secrets.md), в котором хранится секретная часть статического ключа для [коннектора S3](../../concepts/s3-connector.md).
 
-   **{{ ui-key.yc-ui-datasphere.spark-connector.s3-settings }}** позволяет указать данные для подключения к бакету S3. Это рекомендуется при работе с бакетами {{ objstorage-name }} в любых кластерах, и крайне желательно для кластеров {{ dataproc-name }} без включенной опции HDFS.
+   **Настройки S3** позволяет указать данные для подключения к бакету S3. Это рекомендуется при работе с бакетами {{ objstorage-name }} в любых кластерах, и крайне желательно для кластеров {{ dataproc-name }} без включенной опции HDFS.
 
-1. В блоке **{{ ui-key.yc-ui-datasphere.spark-connector.spark-settings }}** выберите опцию **{{ ui-key.yc-ui-datasphere.spark-connector.use-default-settings.title }}**, чтобы использовать стандартные настройки кластера {{ dataproc-name }} или укажите параметры *{{ ui-key.yc-ui-datasphere.common.placeholder.key }}* и *{{ ui-key.yc-ui-datasphere.common.placeholder.value }}*, чтобы вручную дополнить или изменить параметры кластера {{ dataproc-name }}.
+1. В блоке **Настройки Spark** выберите опцию **Использовать настройки по умолчанию**, чтобы использовать стандартные настройки кластера {{ dataproc-name }} или укажите параметры *Ключ* и *Значение*, чтобы вручную дополнить или изменить параметры кластера {{ dataproc-name }}.
 
    {% note tip %}
 
@@ -40,7 +40,7 @@ alternate:
 
    {% endnote %}
 
-1. Нажмите **{{ ui-key.yc-ui-datasphere.common.create }}**. Откроется страница с информацией о созданном коннекторе.
+1. Нажмите **Создать**. Откроется страница с информацией о созданном коннекторе.
 
 ## Использовать кластер {{ dataproc-name }} в проекте {#usage}
 
@@ -49,9 +49,9 @@ alternate:
 {% include [ui-before-begin](../../../_includes/datasphere/ui-before-begin.md) %}
 
 1. Запустите любую ячейку, выбрав в меню **Run** ⟶ **Run Selected Cells** или использовав сочетание клавиш **Shift** + **Enter**.
-1. В открывшемся окне **{{ ui-key.yc-ui-datasphere.open-project.select-configuration }}** перейдите на вкладку **{{ ui-key.yc-ui-datasphere.open-project.with-dataproc-cluster }}**.
+1. В открывшемся окне **Конфигурации ВМ ноутбука** перейдите на вкладку **Для кластера {{ dataproc-full-name }}**.
 1. Выберите необходимую конфигурацию и коннектор.
-1. Нажмите **{{ ui-key.yc-ui-datasphere.common.select }}**.
+1. Нажмите **Выбрать**.
 
 Чтобы выключить временный кластер {{ dataproc-name }}, созданный с помощью коннектора Spark, остановите ВМ ноутбука.
 
@@ -60,10 +60,10 @@ alternate:
 ## Изменить коннектор Spark {#change}
 
 1. {% include [find project](../../../_includes/datasphere/ui-find-project.md) %}
-1. В блоке **{{ ui-key.yc-ui-datasphere.project-page.project-resources }}** нажмите ![spark-connector](../../../_assets/console-icons/route.svg) **{{ ui-key.yc-ui-datasphere.common.spark-connector }}**.
-1. В списке коннекторов Spark выберите тот, который вы хотите изменить. Нажмите ![pencil](../../../_assets/console-icons/pencil-to-line.svg) **{{ ui-key.yc-ui-datasphere.common.edit }}**.
+1. В блоке **Ресурсы проекта** нажмите ![spark-connector](../../../_assets/console-icons/route.svg) **Коннектор Spark**.
+1. В списке коннекторов Spark выберите тот, который вы хотите изменить. Нажмите ![pencil](../../../_assets/console-icons/pencil-to-line.svg) **Редактировать**.
 1. Измените коннектор Spark: отредактируйте имя или параметры.
-1. Нажмите **{{ ui-key.yc-ui-datasphere.common.save }}**.
+1. Нажмите **Сохранить**.
 
 ## Поделиться коннектором Spark {#share}
 
@@ -72,21 +72,21 @@ alternate:
 Чтобы поделиться коннектором Spark в сообществе, понадобятся роли `Editor` в проекте и `Developer` в сообществе. Подробнее о ролях, действующих в {{ ml-platform-name }}, читайте в разделе [{#T}](../../security/index.md).
 
 1. {% include [find project](../../../_includes/datasphere/ui-find-project.md) %}
-1. В блоке **{{ ui-key.yc-ui-datasphere.project-page.project-resources }}** нажмите ![spark-connector](../../../_assets/console-icons/route.svg) **{{ ui-key.yc-ui-datasphere.common.spark-connector }}**.
+1. В блоке **Ресурсы проекта** нажмите ![spark-connector](../../../_assets/console-icons/route.svg) **Коннектор Spark**.
 1. Выберите нужный коннектор Spark в списке.
-1. Перейдите на вкладку **{{ ui-key.yc-ui-datasphere.common.access }}**.
+1. Перейдите на вкладку **Доступ**.
 1. Включите опцию видимости напротив названия сообщества, с которым нужно поделиться коннектором Spark.
 
-Чтобы коннектор Spark стал доступен для работы в другом проекте, администратор проекта должен [добавить](../projects/use-shared-resource.md) его на вкладке **{{ ui-key.yc-ui-datasphere.common.shared-with-project-resources }}**.
+Чтобы коннектор Spark стал доступен для работы в другом проекте, администратор проекта должен [добавить](../projects/use-shared-resource.md) его на вкладке **Доступные**.
 
 ## Удалить коннектор Spark {#delete}
 
 Вы можете удалить только коннектор, который недоступен в сообществе.
 
 1. {% include [find project](../../../_includes/datasphere/ui-find-project.md) %}
-1. В блоке **{{ ui-key.yc-ui-datasphere.project-page.project-resources }}** нажмите ![spark-connector](../../../_assets/console-icons/route.svg) **{{ ui-key.yc-ui-datasphere.common.spark-connector }}**.
-1. В списке коннекторов Spark выберите тот, который хотите удалить. Нажмите **{{ ui-key.yc-ui-datasphere.common.delete }}**.
-1. Нажмите **{{ ui-key.yc-ui-datasphere.common.submit }}**.
+1. В блоке **Ресурсы проекта** нажмите ![spark-connector](../../../_assets/console-icons/route.svg) **Коннектор Spark**.
+1. В списке коннекторов Spark выберите тот, который хотите удалить. Нажмите **Удалить**.
+1. Нажмите **Подтвердить**.
 
 Отобразится сообщение о том, что коннектор удален.
 

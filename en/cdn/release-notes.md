@@ -23,7 +23,7 @@ alternate:
       * **{{ ui-key.yacloud.cdn.label_protocol }}**
       * **{{ ui-key.yacloud.cdn.field_origin }}**
       * **{{ ui-key.yacloud.cdn.label_host-header }}**
-    * Moved these fields to a dedicated tab, **{{ ui-key.yacloud.cdn.label_section-security }}**:
+    * Moved these fields to a dedicated tab, **{{ ui-key.yacloud.cdn.label_resource-security }}**:
       * **{{ ui-key.yacloud.cdn.label_redirect }}**
       * **{{ ui-key.yacloud.cdn.field_secure-key-enabled }}**
       * **{{ ui-key.yacloud.cdn.field_secure-key-type }}**

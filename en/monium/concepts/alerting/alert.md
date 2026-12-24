@@ -43,7 +43,7 @@ By clicking a column, you bring up the alert settings information as of the sele
 
 {% note info %}
 
-When drawing data from the evaluation history, the alert status is re-evaluated and presented in the **{{ ui-key.yacloud_monitoring.monitoring-alerts.list-table.evaluation-stats-single }}** field. The alert status in the history may differ from the current evaluation result due to the specifics of [historical data decimation](../decimation.md) or delays in [data delivery](../data-collection/unified-agent/index.md) to {{ monitoring-name }}.
+When drawing data from the evaluation history, the alert status is re-evaluated and presented in the **Evaluation status** field. The alert status in the history may differ from the current evaluation result due to the specifics of [historical data decimation](../decimation.md) or delays in [data delivery](../data-collection/unified-agent/index.md) to {{ monitoring-name }}.
 
 {% endnote %}
 
@@ -68,7 +68,7 @@ This is a set of [queries](../querying.md#queries) that return a line or multipl
 
 You can:
 
-* Disable query calculation by clicking ![image](../../../_assets/console-icons/ellipsis.svg) and selecting **{{ ui-key.yacloud_monitoring.actions.common.deactivate }}**. Links to queries that are not calculated will return errors.
+* Disable query calculation by clicking ![image](../../../_assets/console-icons/ellipsis.svg) and selecting **Deactivate**. Links to queries that are not calculated will return errors.
 * Hide query calculation results from the chart by clicking ![image](../../../_assets/console-icons/eye.svg).
 * Display query calculation results on the chart by clicking ![image](../../../_assets/console-icons/eye-slash.svg).
 
@@ -84,30 +84,30 @@ The aggregation function is applied to the result of the [query for verification
 
 Aggregation function| Description
 ----- | -----
-**{{ ui-key.yacloud_monitoring.monitoring-alerts.threshold-type.at-least-one }}** | Checks if at least one evaluation window value has reached the threshold. Suitable for short but critical spikes, e.g., `5xx` errors or a sharp increase in API latency.
-**{{ ui-key.yacloud_monitoring.monitoring-alerts.threshold-type.at-all-times }}** | Checks if all evaluation window values have reached the threshold. Helps respond only to persistent issues, e.g., consistently high CPU load.
-**{{ ui-key.yacloud_monitoring.monitoring-alerts.threshold-type.avg }}** | Calculates an average value for each metric in the specified period. Use this function for smoothed metrics, e.g., average response latency or average CPU utilization.
-**{{ ui-key.yacloud_monitoring.monitoring-alerts.threshold-type.count }}** | Calculates the number of metric values in the specified period. Use this function when the fact of data points coming in is what matters, e.g., to count errors or events within a window.
-**{{ ui-key.yacloud_monitoring.monitoring-alerts.threshold-type.last-non-nan }}** | Uses the latest metric value in the specified period. Suitable for status metrics, e.g., instance availability or health check result.
-**{{ ui-key.yacloud_monitoring.monitoring-alerts.threshold-type.max }}** | Uses the maximum metric value in the specified period. Helps detect peak values, e.g., maximum request latency or disk space usage.
-**{{ ui-key.yacloud_monitoring.monitoring-alerts.threshold-type.min }}** | Uses the minimum metric value in the specified period. Suitable for free resource metrics, e.g., free disk space or available replica count.
-**{{ ui-key.yacloud_monitoring.monitoring-alerts.threshold-type.sum }}** | Calculates the sum of values for each metric in the specified period. Use this function for event counters, e.g., error or container restart count.
+**At least one value** | Checks if at least one evaluation window value has reached the threshold. Suitable for short but critical spikes, e.g., `5xx` errors or a sharp increase in API latency.
+**All values** | Checks if all evaluation window values have reached the threshold. Helps respond only to persistent issues, e.g., consistently high CPU load.
+**Average** | Calculates an average value for each metric in the specified period. Use this function for smoothed metrics, e.g., average response latency or average CPU utilization.
+**Count** | Calculates the number of metric values in the specified period. Use this function when the fact of data points coming in is what matters, e.g., to count errors or events within a window.
+**Last value** | Uses the latest metric value in the specified period. Suitable for status metrics, e.g., instance availability or health check result.
+**Maximum** | Uses the maximum metric value in the specified period. Helps detect peak values, e.g., maximum request latency or disk space usage.
+**Minimum** | Uses the minimum metric value in the specified period. Suitable for free resource metrics, e.g., free disk space or available replica count.
+**Sum** | Calculates the sum of values for each metric in the specified period. Use this function for event counters, e.g., error or container restart count.
 
-For example, to track the metric's last value within the last 15 minutes, select the **{{ ui-key.yacloud_monitoring.alert.title_aggregation-last_non_nan }}** function and set the [evaluation window](#evaluation-window) to `15m`.
+For example, to track the metric's last value within the last 15 minutes, select the **Last** function and set the [evaluation window](#evaluation-window) to `15m`.
 
 #### Comparison function {#comparison}
 
-Comparison functions are applied to [aggregation function](#aggregation) calculation results and the [{{ ui-key.yacloud_monitoring.alert.status_warn }}](#warning) and [{{ ui-key.yacloud_monitoring.alert.status_alarm }}](#alarm) threshold values. If the aggregated value meets the specified comparison condition, {{ monitoring-name }} changes the alert status.
+Comparison functions are applied to [aggregation function](#aggregation) calculation results and the [{{ ui-key.yacloud.dashboard.monium.statusWarning }}](#warning) and [{{ ui-key.yacloud.dashboard.monium.statusAlarm }}](#alarm) threshold values. If the aggregated value meets the specified comparison condition, {{ monitoring-name }} changes the alert status.
 
-Choose the comparison based on the meaning of the metric. For latency, error rate, CPU utilization, and disk usage the **{{ ui-key.yacloud_monitoring.alert.title_comparison-gt }}** or **{{ ui-key.yacloud_monitoring.alert.title_comparison-gte }}** conditions are typically used. For free disk space, available memory, number of available replicas, and remaining quota, **{{ ui-key.yacloud_monitoring.alert.title_comparison-lt }}** or **{{ ui-key.yacloud_monitoring.alert.title_comparison-lte }}** are typically used.
+Choose the comparison based on the meaning of the metric. For latency, error rate, CPU utilization, and disk usage the **Greater than** or **Greater than or equals** conditions are typically used. For free disk space, available memory, number of available replicas, and remaining quota, **Less than** or **Less than or equals** are typically used.
 
-#### {{ ui-key.yacloud_monitoring.alert.status_warn }} {#warning}
+#### {{ ui-key.yacloud.dashboard.monium.statusWarning }} {#warning}
 
-Threshold value upon which the alert status changes to `{{ ui-key.yacloud_monitoring.alert.status_warn }}`.
+Threshold value upon which the alert status changes to `{{ ui-key.yacloud.dashboard.monium.statusWarning }}`.
 
-#### {{ ui-key.yacloud_monitoring.alert.status_alarm }} {#alarm}
+#### {{ ui-key.yacloud.dashboard.monium.statusAlarm }} {#alarm}
 
-Threshold value upon which the alert status changes to `{{ ui-key.yacloud_monitoring.alert.status_alarm }}`.
+Threshold value upon which the alert status changes to `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}`.
 
 #### Evaluation window {#evaluation-window}
 
@@ -134,17 +134,17 @@ Data decimation reduces the number of points used to evaluate the alert. If ther
 
 Select a decimation function based on the metric type:
 
-* **{{ ui-key.yacloud_monitoring.monitoring-alerts.downsampling.aggregation.default }}**: Use if no separate logic is required for a dense stream of data points.
-* **{{ ui-key.yacloud_monitoring.monitoring-alerts.downsampling.aggregation.avg }}**: Suitable for stable load metrics, e.g., average CPU load.
-* **{{ ui-key.yacloud_monitoring.monitoring-alerts.downsampling.aggregation.max }}**: Keeps the peak values, e.g., maximum response latency or disk utilization.
-* **{{ ui-key.yacloud_monitoring.monitoring-alerts.downsampling.aggregation.min }}**: Keeps the lower boundary, e.g., minimum free space.
-* **{{ ui-key.yacloud_monitoring.monitoring-alerts.downsampling.aggregation.last }}**: Suitable for status metrics, e.g., instance availability indicator.
-* **{{ ui-key.yacloud_monitoring.monitoring-alerts.downsampling.aggregation.sum }}**: Suitable for event counters, e.g., the number of errors over a period.
-* **{{ ui-key.yacloud_monitoring.monitoring-alerts.downsampling.aggregation.count }}**: Shows the number of data points that fall within a period.
+* **Default**: Use if no separate logic is required for a dense stream of data points.
+* **Average**: Suitable for stable load metrics, e.g., average CPU load.
+* **Maximum**: Keeps the peak values, e.g., maximum response latency or disk utilization.
+* **Minimum**: Keeps the lower boundary, e.g., minimum free space.
+* **Last**: Suitable for status metrics, e.g., instance availability indicator.
+* **Sum**: Suitable for event counters, e.g., the number of errors over a period.
+* **Count**: Shows the number of data points that fall within a period.
 
 If the alert needs respond to a short spike, do not use decimation with averaging as it may hide the peak. For p95 or p99 latency, **Maximum** is commonly used to capture the worst values. For error counters, **Sum** is used to avoid losing the total volume of events.
 
-The **{{ ui-key.yacloud_monitoring.monitoring-alerts.label.downsampling-fill }}** parameter determines how gaps between data points are handled before an alert is calculated. **{{ ui-key.yacloud_monitoring.monitoring-alerts.downsampling.fill.previous }}** is suitable for state metrics that change infrequently, e.g., an instance's availability status. **{{ ui-key.yacloud_monitoring.monitoring-alerts.downsampling.fill.null }}** preserves the gap, which helps in detecting failures in metric delivery. **{{ ui-key.yacloud_monitoring.monitoring-alerts.downsampling.fill.empty }}** does not insert a point into the calculation and reduces the risk of a false average value.
+The **Fill** parameter determines how gaps between data points are handled before an alert is calculated. **Previous value** is suitable for state metrics that change infrequently, e.g., an instance's availability status. **Null** preserves the gap, which helps in detecting failures in metric delivery. **Empty** does not insert a point into the calculation and reduces the risk of a false average value.
 
 ## No data policy {#no-data-policy}
 
@@ -163,8 +163,8 @@ A data point is a metric value collected over a specific time period. Missing da
 
 Available policy options:
 
-* `{{ ui-key.yacloud_monitoring.alert-template.no-metrics-policy.manual }}`: Policy for manual no data handling. If historical data is available, the chart will be displayed even if the evaluation window contains no data. You can use this policy to view the current values for an in-depth analysis.
-* `{{ ui-key.yacloud_monitoring.alert-template.no-metrics-policy.ok }}`, `{{ ui-key.yacloud_monitoring.alert-template.no-metrics-policy.warn }}`, `{{ ui-key.yacloud_monitoring.alert-template.no-metrics-policy.alarm }}`, `{{ ui-key.yacloud_monitoring.alert-template.no-metrics-policy.no-data-key-value }}`: If data for at least one metric is missing in the evaluation window, each of these policies automatically sets the alert to the appropriate status. Historical data is ignored. When there is no data in the evaluation window, the chart will no longer be displayed.
+* `Manual`: Policy for manual no data handling. If historical data is available, the chart will be displayed even if the evaluation window contains no data. You can use this policy to view the current values for an in-depth analysis.
+* `{{ ui-key.yacloud.dashboard.monium.statusOk }}`, `{{ ui-key.yacloud.dashboard.monium.statusWarning }}`, `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}`, `{{ ui-key.yacloud.dashboard.monium.statusNoData }}`: If data for at least one metric is missing in the evaluation window, each of these policies automatically sets the alert to the appropriate status. Historical data is ignored. When there is no data in the evaluation window, the chart will no longer be displayed.
 
     Changing the evaluation window size may affect the availability of data points and the chart display.
 
@@ -188,10 +188,10 @@ The possible causes include the deletion of the resource, change in the label, o
 Its possible values are:
 
 * `Default`: `No data` for all alert types.
-* `{{ ui-key.yacloud_monitoring.alert-template.no-metrics-policy.ok }}`: Changes the alert status to `OK`.
-* `{{ ui-key.yacloud_monitoring.alert-template.no-metrics-policy.warn }}`: Changes the alert status to `Warning`.
-* `{{ ui-key.yacloud_monitoring.alert-template.no-metrics-policy.alarm }}`: Changes the alert status to `Alarm`.
-* `{{ ui-key.yacloud_monitoring.alert-template.no-metrics-policy.no-data-key-value }}`: Changes the alert status to `No data`.
+* `{{ ui-key.yacloud.dashboard.monium.statusOk }}`: Changes the alert status to `OK`.
+* `{{ ui-key.yacloud.dashboard.monium.statusWarning }}`: Changes the alert status to `Warning`.
+* `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}`: Changes the alert status to `Alarm`.
+* `{{ ui-key.yacloud.dashboard.monium.statusNoData }}`: Changes the alert status to `No data`.
 
 ### No points in evaluation window {#no-points-policy}
 
@@ -204,11 +204,11 @@ For threshold alerts that monitor several metrics, predicates are checked for ea
 Its possible values are:
 
 * `Default`: Default value (`No data`) for all types of threshold alerts.
-* `{{ ui-key.yacloud_monitoring.alert-template.no-points-policy.ok }}`: Changes the alert status to `OK`.
-* `{{ ui-key.yacloud_monitoring.alert-template.no-points-policy.warn }}`: Changes the alert status to `Warning`.
-* `{{ ui-key.yacloud_monitoring.alert-template.no-points-policy.alarm }}`: Changes the alert status to `Alarm`.
-* `{{ ui-key.yacloud_monitoring.alert-template.no-points-policy.no-data-key-value }}`: Changes the alert status to `No data`.
-* `{{ ui-key.yacloud_monitoring.alert-template.no-points-policy.manual }}`: Gives control to the predicates or alert program for [manual handling](#manual-policy).
+* `{{ ui-key.yacloud.dashboard.monium.statusOk }}`: Changes the alert status to `OK`.
+* `{{ ui-key.yacloud.dashboard.monium.statusWarning }}`: Changes the alert status to `Warning`.
+* `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}`: Changes the alert status to `Alarm`.
+* `{{ ui-key.yacloud.dashboard.monium.statusNoData }}`: Changes the alert status to `No data`.
+* `Manual`: Gives control to the predicates or alert program for [manual handling](#manual-policy).
 
 ### Manual processing of no data {#manual-policy}
 
@@ -236,12 +236,12 @@ A _composite alert_ is an alert that calculates its status based on the statuses
 
 The composite alert uses a selector to find the source alerts and applies the selected composition strategy to them:
 
-* **{{ ui-key.yacloud_monitoring.monitoring-alerts.aggregate.strategy-type.percentage }}**: The composite alert triggers if the specified share of the found alerts are in the selected statuses.
-* **{{ ui-key.yacloud_monitoring.monitoring-alerts.aggregate.strategy-type.count }}**: The composite alert triggers if at least the specified number of the found alerts are in the selected statuses.
+* **By percentage**: The composite alert triggers if the specified share of the found alerts are in the selected statuses.
+* **By count**: The composite alert triggers if at least the specified number of the found alerts are in the selected statuses.
 
-For `Warning` and `Alarm`, you need to configure separate thresholds and source statuses. The threshold type depends on the composition strategy: **{{ ui-key.yacloud_monitoring.monitoring-alerts.aggregate.strategy-type.percentage }}** uses a percentage, **{{ ui-key.yacloud_monitoring.monitoring-alerts.aggregate.strategy-type.count }}**, an integer.
+For `Warning` and `Alarm`, you need to configure separate thresholds and source statuses. The threshold type depends on the composition strategy: **By percentage** uses a percentage, **By count**, an integer.
 
-Let's assume, the selected strategy is **{{ ui-key.yacloud_monitoring.monitoring-alerts.aggregate.strategy-type.percentage }}**, the `Alarm` threshold equals `10%`, and the statuses are `Warning` and `Alarm`. In this case, the composite alert will get the `Alarm` status if at least 10% of alerts found by the selector are in one of these statuses.
+Let's assume, the selected strategy is **By percentage**, the `Alarm` threshold equals `10%`, and the statuses are `Warning` and `Alarm`. In this case, the composite alert will get the `Alarm` status if at least 10% of alerts found by the selector are in one of these statuses.
 
 Additional composite alert settings:
 
@@ -259,7 +259,7 @@ An SLO alert uses the calculated metrics of a selected SLO. You cannot set your 
 
 There are two available types of SLO alerts:
 
-* **{{ ui-key.yacloud_monitoring.monitoring-alerts.slo-type.error-budget-key-value }}**: Monitors the remaining error budget or its actual consumption over the alert window.
+* **Error Budget**: Monitors the remaining error budget or its actual consumption over the alert window.
 * **Burn Rate**: Compares the rate at which the error budget is being consumed to the defined thresholds. Helps you detect the risk of an SLO violation in advance, assuming the current rate of budget consumption continues.
 
 For `Warning` and `Alarm`, you need to configure separate thresholds. You need to set at least one of them. If both are set, the `Alarm` threshold value must be lower than the `Warning` threshold value when checking the remaining budget, and higher when checking expenditure or burn rate.
@@ -270,11 +270,11 @@ To create an SLO alert, follow [{#T}](../../operations/alert/create-slo-alert.md
 
 ### Error budget remaining and consumed {#slo-error-budget}
 
-For the type **{{ ui-key.yacloud_monitoring.monitoring-alerts.slo-type.error-budget-key-value }}**, two calculation methods are available: **{{ ui-key.yacloud_monitoring.monitoring-alerts.slo.alert-type.absolute }}** and **{{ ui-key.yacloud_monitoring.monitoring-alerts.slo.alert-type.diff }}**. Specify the thresholds for both methods as a percentage of the error budget.
+For the type **Error Budget**, two calculation methods are available: **Error Budget Remaining** and **Error Budget Exhaustion Rate**. Specify the thresholds for both methods as a percentage of the error budget.
 
-The **{{ ui-key.yacloud_monitoring.monitoring-alerts.slo.alert-type.absolute }}** method compares the average remaining budget over the alert calculation window against thresholds. The smaller the remaining balance, the higher the risk of violating an SLO. For example, given the `Warning = 20%` and `Alarm = 10%` thresholds, an alert will switch to `Warning` if the average balance falls below 20%, and to `Alarm` if it falls below 10%. If an SLO has already been breached, the remaining budget may be negative.
+The **Error Budget Remaining** method compares the average remaining budget over the alert calculation window against thresholds. The smaller the remaining balance, the higher the risk of violating an SLO. For example, given the `Warning = 20%` and `Alarm = 10%` thresholds, an alert will switch to `Warning` if the average balance falls below 20%, and to `Alarm` if it falls below 10%. If an SLO has already been breached, the remaining budget may be negative.
 
-The **{{ ui-key.yacloud_monitoring.monitoring-alerts.slo.alert-type.diff }}** method compares actual expenditure against thresholds: the remaining budget at the end of the window is subtracted from the initial balance at the start. For example, with the `1h` window and the `Alarm = 5%` threshold, the alert will switch to `Alarm` if more than 5% of the budget is spent in an hour. This method is resilient to the issue of low traffic, as it tracks the budget actually spent.
+The **Error Budget Exhaustion Rate** method compares actual expenditure against thresholds: the remaining budget at the end of the window is subtracted from the initial balance at the start. For example, with the `1h` window and the `Alarm = 5%` threshold, the alert will switch to `Alarm` if more than 5% of the budget is spent in an hour. This method is resilient to the issue of low traffic, as it tracks the budget actually spent.
 
 ### Burn Rate {#slo-burn-rate}
 
@@ -304,7 +304,7 @@ Budget consumption share = burn rate × alert window / SLO window
 
 Make sure the windows share the same unit of time. For example, a 30-day SLO window is equal to 720 hours. For an SLO of this type, a coefficient of 14.4 over the `1h` window matches the share of 14.4 × 1 / 720 = 0.02, i.e., the consumption of 2% of the budget. A coefficient of 6 for the `6h` window matches the expenditure of 5% of the budget.
 
-When traffic is low, the burn rate can increase even if the number of errors remains constant: the error share rises because the total number of events has decreased. To reduce noise, you can maintain a background load using synthetic checks. If you need to monitor a budget that has already been spent, use the **{{ ui-key.yacloud_monitoring.monitoring-alerts.slo.alert-type.diff }}** method.
+When traffic is low, the burn rate can increase even if the number of errors remains constant: the error share rises because the total number of events has decreased. To reduce noise, you can maintain a background load using synthetic checks. If you need to monitor a budget that has already been spent, use the **Error Budget Exhaustion Rate** method.
 
 ## Multialerts {#multi-alerts}
 
@@ -312,7 +312,7 @@ Multialerts allow you to use the same checks for same-type entities, e.g., for a
 
 ### Creating a multialert {#create-multi-alert}
 
-To create a multialert, specify one or more labels in **{{ ui-key.yacloud_monitoring.monitoring-alerts.label.group-by-labels }}**. {{ monium-name }} will automatically create a separate subalert for each unique label value or a combination of several label values.
+To create a multialert, specify one or more labels in **Deсomposition by labels**. {{ monium-name }} will automatically create a separate subalert for each unique label value or a combination of several label values.
 
 Decomposition examples:
 
@@ -344,11 +344,11 @@ To create a multialert to monitor CPU utilization by the {{ compute-name }} reso
 {project = "<project_id>", service = "__compute__", cluster = "default", name = "cpu_usage", resource_id = "*", resource_type = "*"}
 ```
 
-Specify the `resource_id` and `resource_type` labels in the **{{ ui-key.yacloud_monitoring.monitoring-alerts.label.group-by-labels }}** parameter. This create a separate subalert for every unique combination of type and resource ID.
+Specify the `resource_id` and `resource_type` labels in the **Deсomposition by labels** parameter. This create a separate subalert for every unique combination of type and resource ID.
 
 ### Viewing a multialert {#view-multi-alert}
 
 On the multialert page:
 
-* Under **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.calculation-history-alert }}**, you can see a summary of the number of subalerts in each status.
+* Under **Alert evaluation history**, you can see a summary of the number of subalerts in each status.
 * Under **Subalerts**, there is a list of subalerts which you can filter by label and status.

@@ -16,7 +16,7 @@ alternate:
 {% include [note-monitoring-auto-units](../../_includes/mdb/note-monitoring-auto-units.md) %}
 
 
-Вы можете [настроить алерты](#monitoring-integration) в {{ monium-name }} для получения уведомлений о сбоях в работе БД. В {{ monium-name }} используются два порога срабатывания алерта: `{{ ui-key.yacloud_monitoring.alert.status_warn }}` и `{{ ui-key.yacloud_monitoring.alert.status_alarm }}`. При превышении заданного порога вы получите оповещения через настроенные [каналы уведомлений](../../monium/concepts/alerting/notification-channel.md).
+Вы можете [настроить алерты](#monitoring-integration) в {{ monium-name }} для получения уведомлений о сбоях в работе БД. В {{ monium-name }} используются два порога срабатывания алерта: `{{ ui-key.yacloud.dashboard.monium.statusWarning }}` и `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}`. При превышении заданного порога вы получите оповещения через настроенные [каналы уведомлений](../../monium/concepts/alerting/notification-channel.md).
 
 
 ## Просмотр графиков мониторинга {#monitoring-database}
@@ -37,12 +37,12 @@ alternate:
 1. [Откройте графики состояния БД](#monitoring-database) в {{ monium-name }}.
 1. На панели сверху выберите [проект каталога](*monium-folder-project), в котором находится БД.
 1. На нужном графике нажмите ![rectangle-pulse](../../_assets/console-icons/rectangle-pulse.svg) **Перейти в Метрики**.
-1. На панели нужного запроса справа вверху нажмите ![ellipsis](../../_assets/console-icons/ellipsis.svg) и выберите **Создать алерт по запросу** или **{{ ui-key.yacloud_monitoring.querystring.action.create-alert-from-all-queries }}**.
+1. На панели нужного запроса справа вверху нажмите ![ellipsis](../../_assets/console-icons/ellipsis.svg) и выберите **Создать алерт по запросу** или **Создать алерт по всем запросам**.
 1. Укажите название алерта.
 1. В блоке **Условия срабатывания** выберите запрос для проверки, функции агрегации и сравнения. Задайте пороги **Warning** и **Alarm**, окно и задержку вычисления. Подробнее о параметрах в разделе [{#T}](../../monium/operations/alert/create-alert.md).
 1. Чтобы получать уведомления, добавьте [канал уведомлений](../../monium/operations/alert/create-channel.md).
-1. Нажмите **{{ ui-key.yacloud_monitoring.monitoring-alerts.action.calculate-alert }}**, чтобы проверить условие на текущих данных.
-1. Нажмите **{{ ui-key.yacloud_monitoring.actions.common.create }}**.
+1. Нажмите **Проверить результат**, чтобы проверить условие на текущих данных.
+1. Нажмите **Создать**.
 
 Подробнее о метриках состояния {{ ydb-name }} смотрите в [справочнике метрик](../metrics.md).
 

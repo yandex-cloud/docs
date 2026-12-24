@@ -24,7 +24,7 @@
 1. Выберите нужный проект в своем сообществе или на [главной странице](https://datasphere.yandex.cloud) DataSphere во вкладке **Недавние проекты**.
 1. Откройте проект.
 1. На панели справа выберите ![models](../../../_assets/console-icons/nodes-right.svg). В появившемся окне выберите модель, которую вы хотите загрузить, и нажмите ![options](../../../_assets/console-icons/ellipsis.svg).
-1. Выберите ![load](../../../_assets/datasphere/jupyterlab/load.svg)**Загрузить**.
+1. Выберите ![load](../../../_assets/datasphere/jupyterlab/load.svg) **Загрузить**.
 1. Введите имя переменной, в которую вы хотите загрузить модель, и нажмите **Загрузить**.
 
    После окончания загрузки модель будет доступна в коде в переменной, которую вы ввели.
@@ -38,15 +38,15 @@
 - JupyterLab
 
    1. В интерфейсе JupyterLab на панели справа выберите ![models](../../../_assets/console-icons/nodes-right.svg).
-   1. В списке моделей выберите ту, которую вы хотите удалить, нажмите ![options](../../../_assets/console-icons/ellipsis.svg) и выберите ![delete](../../../_assets/datasphere/jupyterlab/delete-red.svg)**Удалить**.
+   1. В списке моделей выберите ту, которую вы хотите удалить, нажмите ![options](../../../_assets/console-icons/ellipsis.svg) и выберите ![delete](../../../_assets/datasphere/jupyterlab/delete-red.svg) **Удалить**.
    1. Нажмите **Подтвердить**.
 
 - Ресурсы проекта
 
    1. Выберите нужный проект в своем сообществе или на [главной странице](https://datasphere.yandex.cloud) DataSphere во вкладке **Недавние проекты**.
-   1. В блоке **Ресурсы проекта** нажмите ![model](../../../_assets/console-icons/nodes-right.svg)**Модель**.
+   1. В блоке **Ресурсы проекта** нажмите ![model](../../../_assets/console-icons/nodes-right.svg) **Модель**.
    1. В списке моделей выберите ту, которую хотите удалить.
-   1. На странице просмотра модели нажмите **Еще** и выберите ![delete](../../../_assets/datasphere/jupyterlab/delete-red.svg)**Удалить**.
+   1. На странице просмотра модели нажмите **Еще** и выберите ![delete](../../../_assets/datasphere/jupyterlab/delete-red.svg) **Удалить**.
    1. Нажмите **Подтвердить**.
 
 {% endlist %}

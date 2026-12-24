@@ -23,7 +23,7 @@ Make sure you have added [recipients](../../concepts/alerting/notification-chann
 
 - {{ monium-name }} UI {#console}
 
-  1. On the [{{ monium-name }}]({{ link-monium }}) home page, select ![alt](../../../_assets/console-icons/shield-exclamation.svg) **Alerts and SLOs** → ![alt](../../../_assets/console-icons/bell.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.notification-methods.title }}** on the left.
+  1. On the [{{ monium-name }}]({{ link-monium }}) home page, select ![alt](../../../_assets/console-icons/shield-exclamation.svg) **Alerts and SLOs** → ![alt](../../../_assets/console-icons/bell.svg) **Notification methods** on the left.
   1. At the top right, click **Create** → **Escalation policy**.
   1. Optionally, specify **Name** and **Description**.
   
@@ -89,7 +89,7 @@ Make sure you have added [recipients](../../concepts/alerting/notification-chann
         The number of escalation steps is unlimited.
 
   1. Drag and drop steps to create the escalation sequence you need.
-  1. Click **{{ ui-key.yacloud_monitoring.actions.common.create }}**.
+  1. Click **Create**.
 
 {% endlist %}
 
@@ -101,7 +101,7 @@ You will see the escalation policy that you have just created on the right of th
 
 - {{ monium-name }} UI {#console}
 
-  1. On the [{{ monium-name }}]({{ link-monium }}) home page, select ![alt](../../../_assets/console-icons/shield-exclamation.svg) **Alerts and SLOs** → ![alt](../../../_assets/console-icons/megaphone.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.alerts.title }}** on the left.
+  1. On the [{{ monium-name }}]({{ link-monium }}) home page, select ![alt](../../../_assets/console-icons/shield-exclamation.svg) **Alerts and SLOs** → ![alt](../../../_assets/console-icons/megaphone.svg) **Alerts** on the left.
   1. Open an alert for editing or [create a new one](create-alert.md).
   1. Add a notification method and select an escalation policy from the list.
 
@@ -118,7 +118,7 @@ To keep track of sent escalation notifications:
 - {{ monium-name }} UI {#console}
 
   * Add a widget to your [dashboard](../dashboard/add-widget.md#escalation).
-  * Navigate to ![alt](../../../_assets/console-icons/shield-exclamation.svg) **Alerts and SLOs** → ![alt](../../../_assets/console-icons/triangle-thunderbolt.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.notification-feed.title }}**.
+  * Navigate to ![alt](../../../_assets/console-icons/shield-exclamation.svg) **Alerts and SLOs** → ![alt](../../../_assets/console-icons/triangle-thunderbolt.svg) **Notification feed**.
 
 {% endlist %}
 
@@ -128,10 +128,10 @@ To keep track of sent escalation notifications:
 
 - {{ monium-name }} UI {#console}
 
-  1. On the [{{ monium-name }}]({{ link-monium }}) home page, select ![alt](../../../_assets/console-icons/shield-exclamation.svg) **Alerts and SLOs** → ![alt](../../../_assets/console-icons/bell.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.notification-methods.title }}** on the left.
+  1. On the [{{ monium-name }}]({{ link-monium }}) home page, select ![alt](../../../_assets/console-icons/shield-exclamation.svg) **Alerts and SLOs** → ![alt](../../../_assets/console-icons/bell.svg) **Notification methods** on the left.
   1. Click ![image](../../../_assets/console-icons/ellipsis.svg) next to the escalation policy and select **{{ ui-key.yacloud.common.edit }}**.
   1. Specify new policy settings.
-  1. Click **{{ ui-key.yacloud_monitoring.actions.common.save }}**.
+  1. Click **Save**.
 
 {% endlist %}
 

@@ -13,7 +13,7 @@ alternate:
 
 Access settings depend on the dashboard location, either a workbook or a folder.
 
-To find out the dashboard location, click ![image](../../../_assets/console-icons/layout-cells-large.svg) **{{ ui-key.datalens.component.aside-header.view.switch_dashboards }}** in the left-hand panel. Optionally, use the filter by name to find the dashboard you need.
+To find out the dashboard location, click ![image](../../../_assets/console-icons/layout-cells-large.svg) **Dashboards** in the left-hand panel. Optionally, use the filter by name to find the dashboard you need.
 
 ![image](../../../_assets/datalens/dashboard-navigation.png)
 
@@ -38,11 +38,11 @@ To configure access permissions for a dashboard:
 
 - In a folder
 
-  1. In the row with the dashboard, click ![image](../../../_assets/console-icons/ellipsis.svg) and select **{{ ui-key.datalens.component.access-rights.view.section_main-title }}**.
+  1. In the row with the dashboard, click ![image](../../../_assets/console-icons/ellipsis.svg) and select **Permissions**.
 
      ![screen02-1](../../../_assets/datalens/operations/dashboard/manage-access/screen02-1.png)
 
-  1. Click **{{ ui-key.datalens.component.access-rights.view.button_access-to-dash }}**.
+  1. Click **Dashboard access**.
 
      ![screen03-1](../../../_assets/datalens/operations/dashboard/manage-access/screen03-1.png)
 
@@ -50,7 +50,7 @@ To configure access permissions for a dashboard:
 
   1. Optionally, write a comment for the user you are granting permissions to.
 
-  1. Specify the appropriate access permissions and click **{{ ui-key.datalens.component.access-rights.view.button_add }}**.
+  1. Specify the appropriate access permissions and click **Add**.
 
      ![screen04-1](../../../_assets/datalens/operations/dashboard/manage-access/screen04-1.png)  
 

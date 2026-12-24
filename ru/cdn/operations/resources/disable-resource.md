@@ -25,7 +25,7 @@ alternate:
 
   1. В правом верхнем углу нажмите кнопку ![image](../../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.common.edit }}**.
 
-  1. В блоке **{{ ui-key.yacloud.cdn.label_section-additional }}** выключите опцию **{{ ui-key.yacloud.cdn.label_access }}**.
+  1. В блоке **{{ ui-key.yacloud.cdn.label_resource-content }}** выключите опцию **{{ ui-key.yacloud.cdn.label_access }}**.
 
   1. Нажмите кнопку **{{ ui-key.yacloud.common.save }}**.
 
@@ -179,7 +179,7 @@ alternate:
 
   1. В правом верхнем углу нажмите кнопку ![image](../../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.common.edit }}**.
 
-  1. В блоке **{{ ui-key.yacloud.cdn.label_section-additional }}** включите опцию **{{ ui-key.yacloud.cdn.label_access }}**.
+  1. В блоке **{{ ui-key.yacloud.cdn.label_resource-content }}** включите опцию **{{ ui-key.yacloud.cdn.label_access }}**.
 
   1. Нажмите кнопку **{{ ui-key.yacloud.common.save }}**.
 

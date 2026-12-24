@@ -14,7 +14,7 @@ alternate:
 
 1. {% include [include](../../../_includes/datasphere/ui-find-project.md) %}
 
-1. В правом верхнем углу нажмите кнопку **{{ ui-key.yc-ui-datasphere.common.more }}** и в выпадающем списке выберите **{{ ui-key.yc-ui-datasphere.common.manage-labels }}**.
+1. В правом верхнем углу нажмите кнопку **Еще** и в выпадающем списке выберите **Управление метками**.
 1. Нажмите кнопку **Добавить метку**.
 1. Введите ключ и значение и нажмите **Enter**.
 1. Нажмите кнопку **{{ ui-key.yacloud.common.save }}**.
@@ -23,6 +23,6 @@ alternate:
 
 1. {% include [include](../../../_includes/datasphere/ui-find-project.md) %}
 
-1. В правом верхнем углу нажмите кнопку **{{ ui-key.yc-ui-datasphere.common.more }}** и в выпадающем списке выберите **{{ ui-key.yc-ui-datasphere.common.manage-labels }}**.
+1. В правом верхнем углу нажмите кнопку **Еще** и в выпадающем списке выберите **Управление метками**.
 1. Справа от метки нажмите значок ![image](../../../_assets/console-icons/xmark.svg).
 1. Нажмите кнопку **{{ ui-key.yacloud.common.save }}**.

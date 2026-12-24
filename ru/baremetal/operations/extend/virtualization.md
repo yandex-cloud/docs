@@ -28,13 +28,13 @@ alternate:
   1. Нажмите кнопку **{{ ui-key.yacloud.baremetal.extend.VirtualizationListPage.leaveRequest }}**.
   1. Укажите параметры требуемой инфраструктуры:
 
-      * **{{ ui-key.yacloud.baremetal.extend.RequestClusterDialog.fieldVcpu }}**;
-      * **{{ ui-key.yacloud.baremetal.extend.RequestClusterDialog.fieldRam }}**;
-      * **{{ ui-key.yacloud.baremetal.extend.RequestClusterDialog.fieldStorage }}**;
-      * **{{ ui-key.yacloud.baremetal.extend.RequestClusterDialog.fieldTask }}** — опишите назначение кластера, требования к виртуальным машинам, сети и отказоустойчивости.
+      * **Ядра vCPU**;
+      * **Количество RAM**;
+      * **Хранилище**;
+      * **Опишите вашу техническую задачу** — опишите назначение кластера, требования к виртуальным машинам, сети и отказоустойчивости.
 
   1. Укажите компанию, имя и фамилию, номер телефона и электронную почту для связи.
-  1. Нажмите кнопку **{{ ui-key.yacloud.baremetal.extend.RequestClusterDialog.actionSubmit }}**.
+  1. Нажмите кнопку **Отправить**.
 
 {% endlist %}
 

@@ -2,7 +2,7 @@
 
 In the [management console]({{ link-console-main }}), go to the cluster page. To view [cluster charts](../../managed-mysql/operations/monitoring.md#monitoring-cluster), navigate to **{{ ui-key.yacloud.mysql.cluster.switch_monitoring }}**. For [individual host charts](../../managed-mysql/operations/monitoring.md#monitoring-hosts), go to **{{ ui-key.yacloud.mysql.cluster.switch_hosts }}** → **{{ ui-key.yacloud.mdb.cluster.hosts.switch_monitoring }}**.
 
-To view charts in [{{ monitoring-full-name }}]({{ link-monitoring }}), select the **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-mysql }}** service dashboard on the home page. To view individual metrics, go to **{{ ui-key.yacloud_monitoring.header.title.mx-mode }}** and set `service` to **{{ ui-key.yacloud_monitoring.services.label_mysql }}**.
+To view charts in [{{ monitoring-full-name }}]({{ link-monitoring }}), select the **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-mysql }}** service dashboard on the home page. To view individual metrics, go to **Metrics** and set `service` to **Managed Service for MySQL**.
 
 #### How do I view logs? {#logs}
 
@@ -65,7 +65,7 @@ To grant a user the `PROCESS` privilege, run this [CLI](../../cli/) command:
 
 Use [{{ monitoring-full-name }}]({{ link-monitoring }}). For the setup guide, see [{#T}](../../monium/operations/alert/create-alert.md).
 
-When selecting a metric, set `service` to **{{ ui-key.yacloud_monitoring.services.label_mysql }}**.
+When selecting a metric, set `service` to **Managed Service for MySQL**.
 
 
 #### How do I configure an alert for when disk space usage reaches a certain percentage? {#disk-space-percentage}
@@ -74,10 +74,10 @@ When selecting a metric, set `service` to **{{ ui-key.yacloud_monitoring.service
 
 For `disk.used_bytes`, use notification thresholds. With the following recommended values:
 
-* `{{ ui-key.yacloud_monitoring.alert.status_alarm }}`: 90% of disk space.
-* `{{ ui-key.yacloud_monitoring.alert.status_warn }}`: 80% of disk space.
+* `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}`: 90% of disk space.
+* `{{ ui-key.yacloud.dashboard.monium.statusWarning }}`: 80% of disk space.
 
 Thresholds are set in bytes only. For example, the recommended values for a 100 GB disk are as follows:
 
-* `{{ ui-key.yacloud_monitoring.alert.status_alarm }}`: `96636764160` bytes (90%).
-* `{{ ui-key.yacloud_monitoring.alert.status_warn }}`: `85899345920` bytes (80%).
+* `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}`: `96636764160` bytes (90%).
+* `{{ ui-key.yacloud.dashboard.monium.statusWarning }}`: `85899345920` bytes (80%).

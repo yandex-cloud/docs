@@ -418,7 +418,7 @@ You will need the AWS CLI to complete the final step of this scenario, i.e., to 
 
         1. Navigate to the **{{ ui-key.yacloud.compute.instances.create-disk.value_source-image }}** tab.
         1. Select an image with a name that begins with `queue-autoscale-image`.
-        1. Click **{{ ui-key.yacloud_monitoring.actions.common.apply }}**.
+        1. Click **Apply**.
 
      1. Under **{{ ui-key.yacloud.compute.instances.create.section_network }}**:
 

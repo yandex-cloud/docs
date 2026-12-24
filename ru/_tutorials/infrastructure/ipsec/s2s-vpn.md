@@ -212,7 +212,7 @@
 
 [Убедитесь](../../../quota-manager/operations/read-quotas.md), что в целевом облаке не израсходованы квоты:
 
-* **{{ ui-key.yacloud_billing.iam.cloud.quotas.label_quota-name-iam.serviceAccounts.count }}**
+* **{{ ui-key.yacloud_quotas.quotas.iam.serviceAccounts.count }}**
 * **{{ ui-key.yacloud_quotas.quotas.vpc.subnets.count }}**
 * **{{ ui-key.yacloud_quotas.quotas.vpc.externalStaticAddresses.count }}**
 * **{{ ui-key.yacloud_quotas.quotas.vpc.routeTables.count }}**

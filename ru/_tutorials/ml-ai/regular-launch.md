@@ -69,8 +69,8 @@
 - Консоль управления {#console}
 
     1. {% include [find project](../../_includes/datasphere/ui-find-project.md) %}
-    1. На вкладке **{{ ui-key.yc-ui-datasphere.project-page.tab.members }}** нажмите **{{ ui-key.yc-ui-datasphere.common.add-member }}**.
-    1. Выберите аккаунт `reddit-user` и нажмите **{{ ui-key.yc-ui-datasphere.common.add }}**.
+    1. На вкладке **Участники** нажмите **Добавить участника**.
+    1. Выберите аккаунт `reddit-user` и нажмите **Добавить**.
 
 {% endlist %}
 
@@ -79,15 +79,15 @@
 Чтобы сократить расходы на использование сервиса {{ ml-platform-name }}, настройте время, через которое освобождается закрепленная за проектом ВМ.
 
 1. {% include [include](../../_includes/datasphere/ui-find-project.md) %}
-1. Перейдите на вкладку **{{ ui-key.yc-ui-datasphere.project-page.tab.settings }}**.
-1. В блоке **{{ ui-key.yc-ui-datasphere.common.general }}** нажмите кнопку ![pencil](../../_assets/console-icons/pencil-to-line.svg) **{{ ui-key.yc-ui-datasphere.common.edit }}**
-1. Для настройки **{{ ui-key.yc-ui-datasphere.edit-project-page.dedicated-vm-inactivity-timeout }}** выберите `{{ ui-key.yc-ui-datasphere.common.custom }}` и укажите 5 минут.
-1. Нажмите кнопку **{{ ui-key.yc-ui-datasphere.common.save }}**.
+1. Перейдите на вкладку **Настройки**.
+1. В блоке **Общие настройки** нажмите кнопку ![pencil](../../_assets/console-icons/pencil-to-line.svg) **Редактировать**
+1. Для настройки **Остановить простаивающую ВМ через** выберите `Другое` и укажите 5 минут.
+1. Нажмите кнопку **Сохранить**.
 
 ## Создайте ноутбук {#create-notebook}
 
 1. {% include [find project](../../_includes/datasphere/ui-find-project.md) %}
-1. Нажмите кнопку **{{ ui-key.yc-ui-datasphere.project-page.project-card.go-to-jupyter }}** и дождитесь окончания загрузки.
+1. Нажмите кнопку **Открыть проект в JupyterLab** и дождитесь окончания загрузки.
 1. На верхней панели нажмите **File** и выберите **New** → **Notebook**.
 1. Выберите ядро и нажмите **Select**.
 1. Нажмите правой кнопкой мыши на ноутбук и выберите **Rename**. Введите название `test_classifier.ipynb`.

@@ -34,13 +34,13 @@ alternate:
 
      1. Перейдите на вкладку **{{ ui-key.yacloud.cdn.label_resource-raw-logs }}**.
 
-     1. В правом верхнем углу нажмите **{{ ui-key.yacloud.cdn.button_resource-activate-raw-logs }}**.
+     1. В правом верхнем углу нажмите **{{ ui-key.yacloud.cdn.button_activate-shielding }}**.
 
      1. Выберите **{{ ui-key.yacloud.cdn.label_bucket }}**.
 
      1. (Опционально) Укажите **{{ ui-key.yacloud.cdn.label_bucket-key-prefix }}** для имен файлов с логами.
 
-     1. Нажмите кнопку **{{ ui-key.yacloud.cdn.button_resource-activate-raw-logs }}**.
+     1. Нажмите кнопку **{{ ui-key.yacloud.cdn.button_activate-shielding }}**.
 
    - API {#api}
 
@@ -94,7 +94,7 @@ alternate:
 
   1. Перейдите на вкладку **{{ ui-key.yacloud.cdn.label_resource-raw-logs }}**.
 
-  1. В правом верхнем углу нажмите **{{ ui-key.yacloud.cdn.button_resource-deactivate-raw-logs }}**.
+  1. В правом верхнем углу нажмите **{{ ui-key.yacloud.cdn.button_deactivate-shielding }}**.
 
 - API {#api}
 

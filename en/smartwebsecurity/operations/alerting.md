@@ -55,7 +55,7 @@ Let's set up our alerts:
 
 ### Creating a notification channel {#create-channel}
 
-1. On the [{{ monium-name }}]({{ link-monium }}) home page on the left, select  **Alerts and SLOs** →  **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.alerts.title }}**.
+1. On the [{{ monium-name }}]({{ link-monium }}) home page on the left, select  **Alerts and SLOs** →  **Alerts**.
 1. At the top right, click **Create** → **Notification channel**.
 1. Specify the channel name, notification method, and recipients.
 
@@ -65,7 +65,7 @@ Let's set up our alerts:
 
     {% endnote %}
 
-1. Click **{{ ui-key.yacloud_monitoring.actions.common.create }}**.
+1. Click **Create**.
 
 ### Selecting metrics for monitoring {#select-metrics}
 
@@ -79,10 +79,10 @@ With `A = 0`, the percentage is not determined.
 
 ### Creating an alert {#create-alert}
 
-1. On the [{{ monium-name }} home page]({{ link-monium }}) on the left, select  **Alerts and SLOs** →  **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.alerts.title }}**.
-1. At the top right, click **{{ ui-key.yacloud_monitoring.homepage.button_alerts-action }}** → **Custom**.
+1. On the [{{ monium-name }} home page]({{ link-monium }}) on the left, select  **Alerts and SLOs** →  **Alerts**.
+1. At the top right, click **Create alert** → **Custom**.
 1. Name your alert, e.g., `exceeding-blocked-requests`.
-1. Under **{{ ui-key.yacloud_monitoring.alert.title_alerts-config }}**, describe your request to get the `A` value:
+1. Under **Alerts config**, describe your request to get the `A` value:
 
    1. In the request string, specify shared labels `project`, `cluster`, `service` and add:
 
@@ -96,7 +96,7 @@ With `A = 0`, the percentage is not determined.
       * `series_sum()`: Sums up the values of selected time series.
       * `replace_nan(0)`: Replaces `NaN` values with zero.
 
-1. Click **{{ ui-key.yacloud_monitoring.querystring.action.add-query }}**.
+1. Click **Add query**.
 1. Describe your query to get the `B` value:
 
    1. Specify shared labels `project`, `cluster`, `service` and add:
@@ -108,7 +108,7 @@ With `A = 0`, the percentage is not determined.
 
    1. Add the functions `series_sum()` and `replace_nan(0)` one by one.
 
-1. Click **{{ ui-key.yacloud_monitoring.querystring.action.add-query }}**.
+1. Click **Add query**.
 1. Describe you query for `C` to get the `B` to `A` percentage:
 
    1. Click ![code](../../_assets/console-icons/code.svg) to switch to text mode to edit the query.
@@ -124,10 +124,10 @@ With `A = 0`, the percentage is not determined.
      * `Evaluation window`: `30 seconds`
      * `Evaluation delay`: `15 seconds`
 
-1. Under **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.no-data }}** set the [no data policies](../../monium/concepts/alerting/alert.md#no-data-policy) or leave the default values.
+1. Under **No data policy** set the [no data policies](../../monium/concepts/alerting/alert.md#no-data-policy) or leave the default values.
 1. Optionally, add [annotations](../../monium/concepts/alerting/annotation.md) with additional information for notifications.
-1. Under **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.notification-channels }}**, add a channel and select the `Warning` and `Alarm` statuses for notifications.
-1. Click **{{ ui-key.yacloud_monitoring.monitoring-alerts.action.calculate-alert }}** and check the chart, request values, and alert status.
+1. Under **Notifications**, add a channel and select the `Warning` and `Alarm` statuses for notifications.
+1. Click **Check result** and check the chart, request values, and alert status.
 1. Click **{{ ui-key.yacloud.common.create }}**.
 
 ## Alert for a high rate of legitimate requests {#exceeding-speed-requests}
@@ -162,10 +162,10 @@ The example applies if `B > 0`. If ARL does not allow a single request, the exce
 
 ### Creating an alert {#create-alert}
 
-1. On the [{{ monium-name }}]({{ link-monium }}) home page on the left, select **Alerts and SLOs** →  **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.alerts.title }}**.
-1. At the top right, click **{{ ui-key.yacloud_monitoring.homepage.button_alerts-action }}** → **Custom**.
+1. On the [{{ monium-name }}]({{ link-monium }}) home page on the left, select **Alerts and SLOs** →  **Alerts**.
+1. At the top right, click **Create alert** → **Custom**.
 1. Name your alert, e.g., `inbound-over-ARL`.
-1. Under **{{ ui-key.yacloud_monitoring.alert.title_alerts-config }}**, describe your query to get the `A` value:
+1. Under **Alerts config**, describe your query to get the `A` value:
 
    1. In the request string, specify shared labels `project`, `cluster`, `service` and add:
 
@@ -179,7 +179,7 @@ The example applies if `B > 0`. If ARL does not allow a single request, the exce
       * `series_sum()`: Sums up the values of selected time series.
       * `replace_nan(0)`: Replaces `NaN` values with zero.
 
-1. Click **{{ ui-key.yacloud_monitoring.querystring.action.add-query }}**.
+1. Click **Add query**.
 1. Describe your query to get the `B` value:
 
    1. Specify shared labels `project`, `cluster`, `service` and add:
@@ -191,7 +191,7 @@ The example applies if `B > 0`. If ARL does not allow a single request, the exce
 
    1. Add the functions `series_sum()` and `replace_nan(0)` one by one.
 
-1. Click **{{ ui-key.yacloud_monitoring.querystring.action.add-query }}**.
+1. Click **Add query**.
 1. Describe query `C` to get the excess of `A` over `B` in percent:
 
    1. Click ![code](../../_assets/console-icons/code.svg) to switch to text mode to edit the query.
@@ -207,10 +207,10 @@ The example applies if `B > 0`. If ARL does not allow a single request, the exce
      * `Evaluation window`: `30 seconds`
      * `Evaluation delay`: `15 seconds`
 
-1. Under **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.no-data }}** set the [no data policies](../../monium/concepts/alerting/alert.md#no-data-policy) or leave the default values.
+1. Under **No data policy** set the [no data policies](../../monium/concepts/alerting/alert.md#no-data-policy) or leave the default values.
 1. Optionally, add [annotations](../../monium/concepts/alerting/annotation.md) with additional information for notifications.
-1. Under **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.notification-channels }}**, add a channel and select the `Warning` and `Alarm` statuses for notifications.
-1. Click **{{ ui-key.yacloud_monitoring.monitoring-alerts.action.calculate-alert }}** and check the chart, query values, and alert status.
+1. Under **Notifications**, add a channel and select the `Warning` and `Alarm` statuses for notifications.
+1. Click **Check result** and check the chart, query values, and alert status.
 1. Click **{{ ui-key.yacloud.common.create }}**.
 
 #### Useful links {#see-also}

@@ -33,7 +33,7 @@ _Ключ приложения_ (Application Key) позволяет прило�
 
 - Интерфейс {{ monium-name }} {#console}
 
-  1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![alt](../../_assets/console-icons/sliders.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.all-panel.menu.category.configure }}** → ![alt](../../_assets/console-icons/key.svg) **Ключи приложений**.
+  1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![alt](../../_assets/console-icons/sliders.svg) **{{ ui-key.yacloud.components.AsideNavigation.label_settings_kWbE2 }}** → ![alt](../../_assets/console-icons/key.svg) **Ключи приложений**.
   1. Слева вверху выберите нужный проект.
   1. Нажмите **Создать ключ**.
   1. В открывшемся окне задайте параметры:
@@ -89,7 +89,7 @@ curl -sS -i -X POST \
 
   1. [Создайте новый ключ](#create) с нужной областью действия.
   1. Замените ключ в настройках приложения и убедитесь, что телеметрия поступает в {{ monium-name }}.
-  1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![alt](../../_assets/console-icons/sliders.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.all-panel.menu.category.configure }}** → ![alt](../../_assets/console-icons/key.svg) **Ключи приложений**.
+  1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![alt](../../_assets/console-icons/sliders.svg) **{{ ui-key.yacloud.components.AsideNavigation.label_settings_kWbE2 }}** → ![alt](../../_assets/console-icons/key.svg) **Ключи приложений**.
   1. Слева вверху выберите нужный проект.
   1. Чтобы удалить старый ключ, в его строке нажмите ![image](../../_assets/console-icons/trash-bin.svg).
 

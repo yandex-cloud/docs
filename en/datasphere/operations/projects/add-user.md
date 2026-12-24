@@ -13,11 +13,11 @@ alternate:
 
 1. {% include [include](../../../_includes/datasphere/ui-find-project.md) %}
 
-1. Go to the **{{ ui-key.yc-ui-datasphere.project-page.tab.members }}** tab.
+1. Go to the **Members** tab.
 
 1. {% include [select-user](../../../_includes/datasphere/select-from-list.md) %}
 
-   If the user you need is not on the list, click **{{ ui-key.yc-ui-datasphere.common.copy-link }}** and send them the copied link in any convenient way.
+   If the user you need is not on the list, click **Copy link** and send them the copied link in any convenient way.
 
    Once the user accepts the invitation and follows the link, they become a member of the project.
 

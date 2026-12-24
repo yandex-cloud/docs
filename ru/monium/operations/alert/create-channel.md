@@ -16,15 +16,15 @@ alternate:
 - Интерфейс {{ monium-name }} {#console}
 
   1. Откройте [{{ monium-name }}]({{ link-monium }}) и на панели сверху выберите проект, в котором будете создавать алерты.
-  1. Слева выберите ![alt](../../../_assets/console-icons/shield-exclamation.svg) **Алерты и SLO** → ![alt](../../../_assets/console-icons/bell.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.notification-methods.title }}**.
+  1. Слева выберите ![alt](../../../_assets/console-icons/shield-exclamation.svg) **Алерты и SLO** → ![alt](../../../_assets/console-icons/bell.svg) **Способы уведомления**.
   1. Вверху справа нажмите **Создать** → **Канал уведомления**.
   1. Укажите параметры канала:
   
-     * **{{ ui-key.yacloud_monitoring.channel.field_name }}** — произвольное имя канала.
+     * **Имя** — произвольное имя канала.
      * **ID** — уникальный идентификатор. По умолчанию формируется из идентификатора проекта и имени канала.
      * **По умолчанию для уровней** — уровни алертов, уведомления для которых будут отправляться в этот канал автоматически.
-     * **{{ ui-key.yacloud_monitoring.channel.field_method }}** — метод отправки уведомлений.
-     * **{{ ui-key.yacloud_monitoring.channel.field_recipients }}** — получатели уведомлений.
+     * **Метод** — метод отправки уведомлений.
+     * **Получатели** — получатели уведомлений.
 
        {% note info %}
 
@@ -47,7 +47,7 @@ alternate:
 
        Чтобы указать [{{ messenger-full-name }}](https://360.yandex.ru/business/messenger/):
 
-       1. В [настройках]({{ link-console-main }}/settings) консоли управления напротив **{{ ui-key.yacloud_monitoring.monitoring-alerts-channels.method.ya-chats }}** нажмите **Настроить**.
+       1. В [настройках]({{ link-console-main }}/settings) консоли управления напротив **{{ messenger-full-name }}** нажмите **Настроить**.
        1. Нажмите **{{ ui-key.yacloud_components.settings.label_yandexMessenger-link }}**.
        1. Добавьте бота **Yandex Cloud Notify**:
 
@@ -59,7 +59,7 @@ alternate:
 
            Для уведомлений в {{ messenger-full-name }} можно включить отправку скриншота графика с метриками алерта.
    
-   1. Нажмите **{{ ui-key.yacloud_monitoring.actions.common.save }}**. Канал появится в списке.
+   1. Нажмите **Сохранить**. Канал появится в списке.
 
       После создания канала настройте в алерте статусы, при которых нужно отправлять уведомления, и интервал повторной отправки.
 

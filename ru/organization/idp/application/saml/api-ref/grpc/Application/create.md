@@ -36,7 +36,8 @@ Creates a SAML application in the specified organization.
         "response_url": "string",
         "protocol_binding": "ProtocolBinding"
       }
-    ]
+    ],
+    "sign_on_url": "string"
   },
   "security_settings": {
     "signature_mode": "SignatureMode"
@@ -57,7 +58,9 @@ Creates a SAML application in the specified organization.
     "group_distribution_type": "GroupDistributionType",
     "group_attribute_name": "string",
     "group_attribute_value": "GroupAttributeValue"
-  }
+  },
+  "visible_in_my_apps": "bool",
+  "display_name": "string"
 }
 ```
 
@@ -97,6 +100,15 @@ Attribute mapping configuration for the SAML application. ||
 || group_claims_settings | **[GroupClaimsSettings](#yandex.cloud.organizationmanager.v1.idp.application.saml.GroupClaimsSettings)**
 
 Group claims settings for the SAML application. ||
+|| visible_in_my_apps | **bool**
+
+Whether the application is visible to assigned users in the My Applications portal.
+Default value: false. ||
+|| display_name | **string**
+
+Convenient name of the application.
+
+The maximum string length in characters is 256. ||
 |#
 
 ## ServiceProvider {#yandex.cloud.organizationmanager.v1.idp.application.saml.ServiceProvider}
@@ -120,6 +132,11 @@ The number of elements must be in the range 1-100. ||
 Single Logout Service URLs.
 
 The number of elements must be in the range 0-100. ||
+|| sign_on_url | **string**
+
+SP-initiated sign-on URL.
+
+The maximum string length in characters is 8000. ||
 |#
 
 ## AssertionConsumerServiceURL {#yandex.cloud.organizationmanager.v1.idp.application.saml.AssertionConsumerServiceURL}

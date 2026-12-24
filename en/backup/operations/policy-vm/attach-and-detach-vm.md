@@ -18,7 +18,7 @@ You can only link [resources](../../concepts/index.md#protected-resources) to a 
 
   1. In the [management console]({{ link-console-main }}), select the folder where you want to link a resource to a backup policy.
   1. [Navigate]({{ link-console-main }}/link/backup) to **{{ ui-key.yacloud.iam.folder.dashboard.label_backup }}**.
-  1. In the left-hand panel, select ![policies](../../../_assets/console-icons/calendar.svg) **{{ ui-key.yacloud_billing.backup.label_policies }}**.
+  1. In the left-hand panel, select ![policies](../../../_assets/console-icons/calendar.svg) **{{ ui-key.yacloud.backup.label_policies }}**.
   1. Select the policy you want to link the VM or server to.
   1. Under **{{ ui-key.yacloud.backup.title_linked-recourses }}**, click ![image](../../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.backup.button_attach-instance }}**, and in the window that opens:
 
@@ -31,7 +31,7 @@ You can only link [resources](../../concepts/index.md#protected-resources) to a 
       1. In the field below, select the resource of the previously selected type.
 
           If the resource you want to link to the backup policy is not listed, make sure it is connected to {{ backup-name }}.
-      1. Click **{{ ui-key.yacloud_billing.backup.button_attach-instance-submit }}**.
+      1. Click **{{ ui-key.yacloud.compute.components.AttachInstanceToPoolDialog.button_attach_pHLyg }}**.
 
 - CLI {#cli}
 

@@ -82,23 +82,23 @@
 - Интерфейс {{ yq-full-name }} {#console}
 
   1. [Перейдите]({{ link-console-yq }}) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_yq_ru }}**.
-  1. Перейдите на вкладку **{{ ui-key.yql.yq-ide-aside.connections.tab-text }}**.
-  1. Нажмите кнопку ![info](../../_assets/console-icons/plus.svg) **{{ ui-key.yql.yq-connection-form.action_create-new }}**.
+  1. Перейдите на вкладку **Соединения**.
+  1. Нажмите кнопку ![info](../../_assets/console-icons/plus.svg) **Создать**.
   1. Введите имя соединения, например `bucket-logs-connection`.
-  1. Выберите тип соединения **{{ ui-key.yql.yq-connection.action_object-storage }}** и укажите **{{ ui-key.yql.yq-connection-form.connection-type-parameters.section-title }}**.
-  1. В поле **{{ ui-key.yql.yq-connection-form.bucket-auth.input-label }}** выберите `{{ ui-key.yql.yq-connection-form.private.button-text }}` и задайте параметры:
+  1. Выберите тип соединения **{{ objstorage-name }}** и укажите **Параметры типа соединения**.
+  1. В поле **Аутентификация бакета** выберите `Приватный` и задайте параметры:
 
-      * **{{ ui-key.yql.yq-connection-form.cloud.input-label }}** — выберите облако и каталог, в которых вы создали бакеты.
-      * **{{ ui-key.yql.yq-connection-form.bucket.input-label }}** — `logs-bucket`.
-      * **{{ ui-key.yql.yq-connection-form.service-account.input-label }}** — `yq-sa`.
+      * **Облако и каталог** — выберите облако и каталог, в которых вы создали бакеты.
+      * **Бакет** — `logs-bucket`.
+      * **Сервисный аккаунт** — `yq-sa`.
 
-  1. Нажмите кнопку **{{ ui-key.yql.yq-connection-form.test.button-text }}**. После успешной проверки нажмите кнопку **{{ ui-key.yql.yq-connection-form.create.button-text }}**.
-  1. Нажмите кнопку **{{ ui-key.yql.yq-binding-form.binding-fields-templates.button.label }}** и в выпадающем списке выберите **Object Storage Access Logs**.
+  1. Нажмите кнопку **Проверить**. После успешной проверки нажмите кнопку **Создать**.
+  1. Нажмите кнопку **Автоматически заполнить настройки для** и в выпадающем списке выберите **Object Storage Access Logs**.
 
       1. Введите имя привязки, например `bucket-logs-binding`.
-      1. В поле **{{ ui-key.yql.yq-binding-form.binding-path-pattern.title }}** укажите путь к данным статистики внутри бакета. Если данные статистики хранятся в корневой директории бакета, укажите `/`.
-      1. Нажмите кнопку **{{ ui-key.yql.yq-binding-form.binding-preview.button-text }}** для проверки правильности настроек.
-      1. Нажмите кнопку **{{ ui-key.yql.yq-binding-form.binding-create.button-text }}** для завершения создания привязки.
+      1. В поле **Путь** укажите путь к данным статистики внутри бакета. Если данные статистики хранятся в корневой директории бакета, укажите `/`.
+      1. Нажмите кнопку **Предпросмотр** для проверки правильности настроек.
+      1. Нажмите кнопку **Создать** для завершения создания привязки.
 
 {% endlist %}
 
@@ -111,7 +111,7 @@
 - Интерфейс {{ yq-full-name }} {#console}
 
   1. [Перейдите]({{ link-console-yq }}) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_yq_ru }}**.
-  1. Перейдите на вкладку **{{ ui-key.yql.yq-ide-aside.connections.tab-text }}**.
+  1. Перейдите на вкладку **Соединения**.
   1. Выберите соединение `bucket-logs-connection`.
   1. В редакторе справа введите запрос:
 
@@ -123,7 +123,7 @@
 
       Такой запрос вернет 100 записей со статистикой запросов к объектам {{ objstorage-name }}. Лимит записей можно снять, а результаты фильтровать с помощью `WHERE`.
 
-  1. Нажмите кнопку ![image](../../_assets/console-icons/play-fill.svg) **{{ ui-key.yql.yq-query-actions.run-query.button-text }}** и посмотрите результат.
+  1. Нажмите кнопку ![image](../../_assets/console-icons/play-fill.svg) **Выполнить** и посмотрите результат.
 
 {% endlist %}
 

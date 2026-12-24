@@ -20,8 +20,8 @@ alternate:
   1. На панели слева выберите ![image](../../../_assets/console-icons/folder-tree.svg) **{{ ui-key.yacloud.cdn.label_origins-groups-list }}**.
   1. Нажмите кнопку **{{ ui-key.yacloud.cdn.button_origins-group-create }}**.
   1. Введите название группы источников.
-  1. Настройте **{{ ui-key.yacloud.cdn.label_section-origins-list }}**:
-     * Укажите **{{ ui-key.yacloud.cdn.label_source-type }}**: `{{ ui-key.yacloud.cdn.value_source-type-url }}`, `{{ ui-key.yacloud.cdn.value_source-type-bucket }}` или `{{ ui-key.yacloud.cdn.value_source-type-balancer }}`. Подробнее о типах в разделе [{#T}](../../concepts/origins.md).
+  1. Настройте источники:
+     * Укажите **{{ ui-key.yacloud.cdn.label_source-type }}**: `{{ ui-key.yacloud.cdn.value_source-type-url }}`, `{{ ui-key.yacloud.cdn.label_bucket }}` или `{{ ui-key.yacloud.cdn.label_balancer }}`. Подробнее о типах в разделе [{#T}](../../concepts/origins.md).
 
        {% include [bucket-website-hosting-tip](../../../_includes/cdn/bucket-website-hosting-tip.md) %}
 

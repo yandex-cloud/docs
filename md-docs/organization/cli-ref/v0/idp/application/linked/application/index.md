@@ -16,6 +16,10 @@ Aliases:
 
 #### Command Tree
 
+- [yc organization-manager v0 idp application linked application add-access-bindings](add-access-bindings.md) — Add access bindings for the specified Linked application
+
+- [yc organization-manager v0 idp application linked application add-assignments](add-assignments.md) — Add user assignments for the specified Linked application
+
 - [yc organization-manager v0 idp application linked application create](create.md) — Create a Linked application
 
 - [yc organization-manager v0 idp application linked application delete](delete.md) — Delete the specified Linked application
@@ -24,7 +28,17 @@ Aliases:
 
 - [yc organization-manager v0 idp application linked application list](list.md) — List Linked applications
 
+- [yc organization-manager v0 idp application linked application list-access-bindings](list-access-bindings.md) — List access bindings for the specified Linked application
+
+- [yc organization-manager v0 idp application linked application list-assignments](list-assignments.md) — List user assignments for the specified Linked application
+
 - [yc organization-manager v0 idp application linked application reactivate](reactivate.md) — Reactivate a previously suspended Linked application
+
+- [yc organization-manager v0 idp application linked application remove-access-bindings](remove-access-bindings.md) — Remove access bindings from the specified Linked application
+
+- [yc organization-manager v0 idp application linked application remove-assignments](remove-assignments.md) — Remove user assignments from the specified Linked application
+
+- [yc organization-manager v0 idp application linked application set-access-bindings](set-access-bindings.md) — Set access bindings for the specified Linked application
 
 - [yc organization-manager v0 idp application linked application suspend](suspend.md) — Suspend the specified Linked application
 

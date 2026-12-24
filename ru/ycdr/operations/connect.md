@@ -14,10 +14,10 @@ alternate:
 Заявку создает [владелец организации](../../organization/security/index.md#organization-manager-organizations-owner) или [пользователь с правами администратора](../../organization/security/index.md#organization-manager-admin) на уровне организации.
 
 1. Откройте [главную страницу поддержки]({{ link-console-support }}) в {{ support-center-name }}.
-1. Нажмите **{{ ui-key.support-center.tickets.common.action_create-ticket }}**.
-1. Выберите формат обращения **{{ ui-key.support-center.tickets.common.label_ticket-type-question }}**.
-1. В поле **{{ ui-key.support-center.ticket.create.field_service }}** укажите сервис `{{ ycdr-full-name }}`.
-1. В поле **{{ ui-key.support-center.ticket.create.field_subject }}** введите тему, например: `Запрос на подключение к {{ ycdr-name }}`.
+1. Нажмите **Создать обращение**.
+1. Выберите формат обращения **Вопрос**.
+1. В поле **Сервис** укажите сервис `{{ ycdr-full-name }}`.
+1. В поле **Тема** введите тему, например: `Запрос на подключение к {{ ycdr-name }}`.
 1. Нажмите **{{ ui-key.yacloud.common.continue }}** и в текстовом поле опишите запрос. Укажите, что хотите подключить организацию к {{ ycdr-name }}. Организация подключается целиком — со всеми облаками и каталогами.
 1. Отправьте обращение.
 1. Сохраните идентификатор созданного обращения — он понадобится далее.
@@ -37,8 +37,8 @@ alternate:
 1. [Создайте](../../resource-manager/operations/folder/create.md) отдельный каталог в выбранном облаке.
 1. [Назначьте](../../iam/operations/roles/grant.md) роль `editor` на этот каталог только аналитикам центра мониторинга и реагирования на инциденты информационной безопасности ([SOC](../../security/standarts.md#incident-resp), Security Operations Center) и сотрудникам службы безопасности.
 1. [Перейдите]({{ link-sd-main }}) в сервис {{ sd-name }}.
-1. На панели слева выберите **{{ ui-key.yacloud_org.security-center.label_settings }}**.
-1. Откройте вкладку **{{ ui-key.yacloud_org.security.settings.SettingsPageLayout.alertSinkLabel_gvxBa }}**.
+1. На панели слева выберите **Алерты**.
+1. Откройте вкладку **{{ ui-key.yacloud_org.security.label_alert-sinks_eZxkH }}**.
 1. Чтобы создать приемник алертов, нажмите **{{ ui-key.yacloud_org.security-center.alerts.sink.action_create }}**.
 1. В открывшемся окне:
    * Введите имя приемника и при необходимости описание.
@@ -49,13 +49,13 @@ alternate:
 ## Передайте данные в {{ yandex-cloud }} {#provide-data}
 
 1. Откройте [главную страницу поддержки]({{ link-console-support }}) в {{ support-center-name }}.
-1. В списке обращений выберите [созданную ранее](#create-ticket) заявку. Чтобы найти ее, укажите идентификатор в поле **{{ ui-key.support-center.navigation.title_search }}**.
+1. В списке обращений выберите [созданную ранее](#create-ticket) заявку. Чтобы найти ее, укажите идентификатор в поле **Поиск**.
 1. Добавьте в заявку данные:
    * [Идентификатор]({{ link-sd-main }}/settings/alert-sink) приемника алертов, созданного ранее.
    * [Идентификатор федерации](#get-federation-id), если используется федеративная аутентификация.
    * Почтовые домены — если используются учетные записи Яндекс 360 или другие корпоративные аккаунты.
    * Адреса электронной почты для получения алертов. Можно указать до пяти адресов.
-1. Нажмите **{{ ui-key.support-center.ticket.details.action_send-comment }}**.
+1. Нажмите **Отправить**.
 
 При необходимости продублируйте данные в рабочем чате или по электронной почте.
 

@@ -395,7 +395,7 @@ AI-агент — это программный помощник на базе �
   1. [Перейдите](https://console.yandex.cloud/link/iam) в сервис **Identity and Access Management**.
   1. Выберите созданный ранее сервисный аккаунт `agent-streamer-sa`.
   1. На панели сверху нажмите ![image](../../_assets/console-icons/plus.svg) **Создать новый ключ** и выберите **Создать API-ключ**.
-  1. В поле **Область действия** выберите [область действия](../../iam/concepts/authorization/api-key.md#scoped-api-keys) `yc.ai.languageModels.execute`.
+  1. В поле **Область действия ключа** выберите [область действия](../../iam/concepts/authorization/api-key.md#scoped-api-keys) `yc.ai.languageModels.execute`.
   1. Нажмите **Создать**.
   1. Сохраните полученный идентификатор и секретный ключ — они понадобятся при создании функции.
 
@@ -538,7 +538,7 @@ AI-агент — это программный помощник на базе �
 
              * `FOLDER_ID` — [идентификатор каталога](../../resource-manager/operations/folder/get-id.md), в котором вы создаете инфраструктуру.
 
-         * **Секреты Lockbox**:
+         * **Секреты Yandex Lockbox**:
 
              * В поле **Переменная окружения** укажите `API_KEY` и выберите созданный ранее секрет `api-key-secret`, его версию и ключ `api-key`.
 

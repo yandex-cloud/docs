@@ -24,7 +24,7 @@ If you no longer need the resources you created, [delete them](#clear-out).
 1. [Log in]({{ link-passport-login }}) to your Yandex account. If you do not have an account, [create]({{ support-passport-create }}) one.
 1. Sign up for {{ yandex-cloud }} and create a [billing account]({{ link-docs }}/billing/concepts/billing-account):
     1. Navigate to the [management console]({{ link-console-main }}) and log in to {{ yandex-cloud }} or create a new account.
-    1. On the **[{{ ui-key.yacloud_billing.billing.label_service }}]({{ link-console-billing }})** page, make sure you have a billing account linked and it has the `ACTIVE` or `TRIAL_ACTIVE` [status]({{ link-docs }}/billing/concepts/billing-account-statuses). If you do not have a billing account, [create one]({{ link-docs }}/billing/quickstart/index) and [link]({{ link-docs }}/billing/operations/pin-cloud) a cloud to it.
+    1. On the **[{{ ui-key.yacloud.component.navigation-menu.label_billing }}]({{ link-console-billing }})** page, make sure you have a billing account linked and it has the `ACTIVE` or `TRIAL_ACTIVE` [status]({{ link-docs }}/billing/concepts/billing-account-statuses). If you do not have a billing account, [create one]({{ link-docs }}/billing/quickstart/index) and [link]({{ link-docs }}/billing/operations/pin-cloud) a cloud to it.
 
     If you have an active billing account, you can create or select a [folder]({{ link-docs }}/resource-manager/concepts/resources-hierarchy#folder) for your infrastructure on the [cloud page]({{ link-console-cloud }}).
 
@@ -516,14 +516,14 @@ To enable the workflow to send emails, create a {{ postbox-name }} [address]({{ 
     - Management console {#console}
 
         1. In the [management console]({{ link-console-main }}), select the folder containing the previously created resources: service account, secret, and {{ postbox-name }} address.
-        1. [Navigate]({{ link-console-main }}/link/serverless-integrations) to **{{ ui-key.yacloud.iam.folder.dashboard.label_serverless-integrations }}**.
-        1. In the left-hand panel, select ![GraphNode](../../_assets/console-icons/graph-node.svg) **{{ ui-key.yacloud.serverless-workflows.label_service }}**.
-        1. In the top-right corner, click **{{ ui-key.yacloud.serverless-workflows.button_create-workflow }}** and in the window that opens:
+        1. [Navigate]({{ link-console-main }}/link/serverless-integrations) to **Serverless Integrations**.
+        1. In the left-hand panel, select ![GraphNode](../../_assets/console-icons/graph-node.svg) **{{ ui-key.yc-ui-ai-studio.ui.services.workflows_6i1cr }}**.
+        1. In the top-right corner, click **{{ ui-key.yc-ui-ai-studio.ui.workflows.create-workflow_4sUMA }}** and in the window that opens:
 
-            1. In the **{{ ui-key.yacloud.serverless-workflows.spec-editor-type_label_text-editor }}** field, add the previously selected specification.
-            1. Expand **{{ ui-key.yacloud.serverless-workflows.label_additional-parameters }}**.
+            1. In the **{{ ui-key.yc-ui-ai-studio.ui.workflows.label_yaml-specification_ub3GK }}** field, add the previously selected specification.
+            1. Expand **{{ ui-key.yc-ui-ai-studio.ui.workflows.label_additional-parameters_9GABa }}**.
             1. In the **{{ ui-key.yacloud.common.name }}** field, enter the workflow name: `my-tracker-workflow`.
-            1. In the **{{ ui-key.yacloud.serverless-workflows.label_service-account }}** field, select the `workflow-sa` service account you previously created.
+            1. In the **Service account** field, select the `workflow-sa` service account you previously created.
         1. Click **{{ ui-key.yacloud.common.create }}**.
 
     {% endlist %}
@@ -537,11 +537,11 @@ Make sure the workflow is running successfully.
 - Management console {#console}
 
     1. In the [management console]({{ link-console-main }}), select the folder with the workflow you created.
-    1. [Navigate]({{ link-console-main }}/link/serverless-integrations) to **{{ ui-key.yacloud.iam.folder.dashboard.label_serverless-integrations }}**.
-    1. In the left-hand panel, select ![GraphNode](../../_assets/console-icons/graph-node.svg) **{{ ui-key.yacloud.serverless-workflows.label_service }}**.
-    1. Click ![ellipsis](../../_assets/console-icons/ellipsis.svg) next to `my-tracker-workflow` and select ![TriangleRight](../../_assets/console-icons/triangle-right.svg) **{{ ui-key.yacloud.serverless-workflows.label_run-workflow }}**.
+    1. [Navigate]({{ link-console-main }}/link/serverless-integrations) to **Serverless Integrations**.
+    1. In the left-hand panel, select ![GraphNode](../../_assets/console-icons/graph-node.svg) **{{ ui-key.yc-ui-ai-studio.ui.services.workflows_6i1cr }}**.
+    1. Click ![ellipsis](../../_assets/console-icons/ellipsis.svg) next to `my-tracker-workflow` and select ![TriangleRight](../../_assets/console-icons/triangle-right.svg) **{{ ui-key.yc-ui-ai-studio.ui.pages.label_run-workflow_vv9bC }}**.
     1. In the window that opens, click **{{ ui-key.yacloud.common.start }}**. The workflow will run and may take a few minutes to complete.
-    1. Navigate to the ![Timeline](../../_assets/console-icons/timeline.svg) **{{ ui-key.yacloud.serverless-workflows.label_timeline }}** tab.
+    1. Navigate to the ![Timeline](../../_assets/console-icons/timeline.svg) **{{ ui-key.yc-ui-ai-studio.ui.workflows.label_timeline_3ycx8 }}** tab.
 
         Make sure all workflow steps are completed successfully. Each successful step will be marked by a green box with the ![CircleCheck](../../_assets/console-icons/circle-check.svg) icon in the relevant line of the time scale.
 
@@ -561,8 +561,8 @@ To stop paying for the resources you created:
     - Management console {#console}
 
         1. In the [management console]({{ link-console-main }}), select the folder containing the created resources.
-        1. [Navigate]({{ link-console-main }}/link/serverless-integrations) to **{{ ui-key.yacloud.iam.folder.dashboard.label_serverless-integrations }}**.
-        1. In the left-hand panel, select ![GraphNode](../../_assets/console-icons/graph-node.svg) **{{ ui-key.yacloud.serverless-workflows.label_service }}**.
+        1. [Navigate]({{ link-console-main }}/link/serverless-integrations) to **Serverless Integrations**.
+        1. In the left-hand panel, select ![GraphNode](../../_assets/console-icons/graph-node.svg) **{{ ui-key.yc-ui-ai-studio.ui.services.workflows_6i1cr }}**.
         1. Click ![ellipsis](../../_assets/console-icons/ellipsis.svg) next to `my-tracker-workflow` and select ![TrashBin](../../_assets/console-icons/trash-bin.svg) **{{ ui-key.yacloud.common.delete }}**.
         1. Confirm the deletion.
 

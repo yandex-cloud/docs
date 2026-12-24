@@ -26,25 +26,25 @@ When the [storage](../concepts/storage.md) usage exceeds 97%, the host automatic
 1. [Create a notification channel](../../monium/operations/alert/create-channel.md).
 1. [Create an alert](../../monium/operations/alert/create-alert.md) with the following settings:
 
-    1. **{{ ui-key.yacloud_monitoring.alert.section_metrics }}**: Configure the following metric settings:
+    1. **Metrics**: Configure the following metric settings:
 
         * Cloud.
         * Folder.
-        * **{{ ui-key.yacloud_monitoring.services.label_managed-kafka }}**.
+        * `service = __managed-kafka__`.
         * {{ mkf-name }} cluster ID.
 
             You can get the ID with the [list of clusters in the folder](../operations/cluster-list.md#list-clusters).
 
         * `disk.free_bytes` label.
 
-    1. **{{ ui-key.yacloud_monitoring.alert.title_conditions }}**: Set the condition for free disk space usage to trigger the alert:
+    1. **Alert condition**: Set the condition for free disk space usage to trigger the alert:
 
-        * **{{ ui-key.yacloud_monitoring.alert.label_evaluation-type }}**: `{{ ui-key.yacloud_monitoring.alert-template.threshold-type.min }}` (metric’s minimum value over the period).
-        * **{{ ui-key.yacloud_monitoring.monitoring-alerts.threshold-table.trigger-condition }}**: `{{ ui-key.yacloud_monitoring.alert.title_comparison-lte }}`.
-        * **{{ ui-key.yacloud_monitoring.alert.status_warn }}**: `95` (95% of the storage size).
-        * **{{ ui-key.yacloud_monitoring.alert.status_alarm }}**: `90` (90% of the storage size).
-        * **{{ ui-key.yacloud_monitoring.alert.label_evaluation-window }}**: Preferred metric update period.
-        * **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.time-shift }}**: Preferred time shift backward, in seconds. It allows to keep the alert from triggering when multiple metrics are specified and collected at different intervals. Learn more about the calculation delay, see [this {{ monitoring-full-name }} guide](../../monium/concepts/alerting/alert.md#evaluation-delay).
+        * **Aggregation function**: `Minimum` (metric’s minimum value over the period).
+        * **Comparison function**: `Less than or equals`.
+        * **{{ ui-key.yacloud.dashboard.monium.statusWarning }}**: `95` (95% of the storage size).
+        * **{{ ui-key.yacloud.dashboard.monium.statusAlarm }}**: `90` (90% of the storage size).
+        * **Evaluation window**: Preferred metric update period.
+        * **Evaluation delay**: Preferred time shift backward, in seconds. It allows to keep the alert from triggering when multiple metrics are specified and collected at different intervals. Learn more about the calculation delay, see [this {{ monitoring-full-name }} guide](../../monium/concepts/alerting/alert.md#evaluation-delay).
 
     1. **Notifications**: Add the notification channel you created earlier.
 

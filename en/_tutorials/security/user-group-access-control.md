@@ -36,7 +36,7 @@ If you no longer need the test organization you created, [delete](#clear-out) it
 Sign up for {{ yandex-cloud }} and create a [billing account](../../billing/concepts/billing-account.md):
 
 1. Go to the [management console]({{ link-console-main }}) and log in to {{ yandex-cloud }} or create a new account.
-1. On the [**{{ ui-key.yacloud_billing.billing.label_service }}**]({{ link-console-billing }}) page, make sure you have a billing account linked and its [status](../../billing/concepts/billing-account-statuses.md) is `ACTIVE` or `TRIAL_ACTIVE`. If you do not have a billing account yet, [create one](../../billing/quickstart/index.md).
+1. On the [**{{ ui-key.yacloud.component.navigation-menu.label_billing }}**]({{ link-console-billing }}) page, make sure you have a billing account linked and its [status](../../billing/concepts/billing-account-statuses.md) is `ACTIVE` or `TRIAL_ACTIVE`. If you do not have a billing account yet, [create one](../../billing/quickstart/index.md).
 
 ## Create an organization {#create-organization}
 
@@ -107,11 +107,11 @@ In your new organization, create two [clouds](../../resource-manager/concepts/re
 
       1. {% include [move-to-billing-step](../../billing/_includes/move-to-billing-step.md) %}
       1. Select your billing account.
-      1. Make sure you can see both clouds, `production` and `testing`, under **{{ ui-key.yacloud_billing.billing.account.dashboard-resources.title_section-billable }}** on the account information page.
+      1. Make sure you can see both clouds, `production` and `testing`, under **{{ ui-key.yacloud_org.billing.account.entities.label_section-title }}** on the account information page.
       1. If either of the clouds is missing, link them:
 
-          1. Under **{{ ui-key.yacloud_billing.billing.account.dashboard-resources.title_section-billable }}**, click ![link](../../_assets/console-icons/link.svg) **{{ ui-key.yacloud_billing.billing.account.dashboard-resources.button_bind-cloud }}**.
-          1. In the window that opens, select the cloud to link and click **{{ ui-key.yacloud_billing.billing.accounts.button_bind }}**.
+          1. Under **{{ ui-key.yacloud_org.billing.account.entities.label_section-title }}**, click ![link](../../_assets/console-icons/link.svg) **Link cloud**.
+          1. In the window that opens, select the cloud to link and click **Bind**.
 
     {% endlist %}
 

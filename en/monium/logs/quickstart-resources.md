@@ -22,7 +22,7 @@ To view the logs:
    
    For the list of services that support log transfer to {{ monium-name }}, see [{#T}](../../overview/concepts/monitoring-logging-tools.md).
 
-1. On the [{{ monium-name }}]({{ link-monium }}) home page, select ![alt](../../_assets/console-icons/compass.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.all-panel.menu.category.explore }}** → **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.logs.title }}** on the left.
+1. On the [{{ monium-name }}]({{ link-monium }}) home page, select ![alt](../../_assets/console-icons/compass.svg) **Explore** → **Logs** on the left.
 1. At the top, set the data search period on the timeline.
 1. In the search bar, select query labels:
 
@@ -32,8 +32,8 @@ To view the logs:
 
    For more on how to make queries, see [{#T}](../concepts/data-model.md) and [{#T}](../concepts/querying.md).
 
-1. To view the logs of another resource immediately, click **{{ ui-key.yacloud_monitoring.querystring.action.add-query }}** and specify the properties of the {{ yandex-cloud }} resource at hand.
-1. Click **{{ ui-key.yacloud_monitoring.querystring.action.execute-query }}**.
+1. To view the logs of another resource immediately, click **Add query** and specify the properties of the {{ yandex-cloud }} resource at hand.
+1. Click **Execute query**.
 
 For information on how to work with logs, see [{#T}](logs-explorer.md).
 

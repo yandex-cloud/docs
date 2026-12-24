@@ -31,7 +31,7 @@ alternate:
 
 
 
-Создать запрос в центре поддержки может только [пользователь](../overview/roles-and-resources.md#users) {{ yandex-cloud }}. [Убедитесь](./cloud-center.md#before-you-begin), что вы создаете запрос от имени нужной организации. Если возникла проблема с продакшн-средой вашей инфраструктуры, выберите тип обращения ![image](../_assets/console-icons/hand-stop.svg) **{{ ui-key.yacloud_org.support.tickets.common.label_ticket-type-v2-high-problem }}** с приоритетом _{{ ui-key.support-center.tariff-plans.info.context_response-critical }}_.
+Создать запрос в центре поддержки может только [пользователь](../overview/roles-and-resources.md#users) {{ yandex-cloud }}. [Убедитесь](./cloud-center.md#before-you-begin), что вы создаете запрос от имени нужной организации. Если возникла проблема с продакшн-средой вашей инфраструктуры, выберите тип обращения ![image](../_assets/console-icons/hand-stop.svg) **{{ ui-key.yacloud_org.support.tickets.common.label_ticket-type-v2-high-problem }}** с приоритетом _Критичный_.
 
 Рекомендуем создавать для каждой проблемы отдельное обращение. Если в обращении будет описано несколько проблем, техническая поддержка может создать отдельные обращения для каждой из них.
 

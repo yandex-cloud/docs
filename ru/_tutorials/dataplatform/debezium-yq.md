@@ -53,12 +53,12 @@
 
 ## Подключите {{ yq-name }} к потоку данных {#connect-query}
 
-1. Создайте соединение с именем `yds-connection` и типом `{{ ui-key.yql.yq-connection.action_datastreams }}`.
+1. Создайте соединение с именем `yds-connection` и типом `{{ yds-name }}`.
 1. На странице создания привязки:
     * Введите имя привязки `debezium`.
     * Укажите поток данных `cdebezium`.
     * Добавьте колонку `data` с типом `JSON`.
-1. Нажмите кнопку **{{ ui-key.yql.yq-connection-form.create.button-text }}**.
+1. Нажмите кнопку **Создать**.
 
 ## Выполните запрос к данным {#query}
 

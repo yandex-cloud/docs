@@ -93,6 +93,14 @@ resource "yandex_organizationmanager_idp_application_saml_application" "example_
 - `name` (**Required**)(String). Name of the SAML application.
 - `organization_id` (**Required**)(String). ID of the organization that the application belongs to.
 - `security_settings` [Block]. Security settings for the SAML application.
+  - `response_encryption` [Block]. Settings for encrypting responses.
+    - `data_encryption_algorithm` (String). Algorithm for encrypting SAML assertions.
+ Defaults to AES_128_CBC.
+    - `encryption_certificate_id` (String). ID of the service provider certificate uploaded for this application with type ENCRYPT_RESPONSE.
+ Required when encryption is enabled.
+    - `key_encryption_algorithm` (String). Algorithm for encrypting the data encryption key.
+ Defaults to RSA_OAEP_SHA1.
+    - `require_response_encryption` (Bool). Whether to encrypt assertions in SAML responses. Disabled by default.
   - `signature_certificate_id` (String). ID of the signature certificate to use.
   - `signature_mode` (String). Signature mode for SAML messages.
 - `service_provider` [Block]. Service provider configuration for the SAML application.

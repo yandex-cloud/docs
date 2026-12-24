@@ -45,7 +45,7 @@ To configure logging in a security profile, you need the [smart-web-security.edi
   1. [Navigate]({{ link-console-main }}/link/smartwebsecurity) to **{{ ui-key.yacloud.iam.folder.dashboard.label_smartwebsecurity }}**.
   1. In the left-hand panel, select ![image](../../_assets/smartwebsecurity/domain-protection-icon.svg) **{{ ui-key.yacloud.smart-web-security.label_domain-protection }}**.
   1. In the row of the proxy server in question, click ![ellipsis](../../_assets/console-icons/ellipsis.svg) and select ![pencil](../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.common.edit }}**.
-  1. Enable **{{ ui-key.yacloud.smart-web-security.ProxyServerForm.swith-enable-logging_e42nT }}**.
+  1. Enable **{{ ui-key.yacloud.smart-web-security.ProxyServerForm.moniumWriteLogs }}**.
   1. Select the {{ cloud-logging-name }} [log group](../../logging/migration-to-monium.md) to write logs to or [create a new one](../../logging/migration-to-monium.md).
   1. Optionally, to reduce the volume of logs, create a discard rule:
 
@@ -118,14 +118,14 @@ To configure logging in a security profile, you need the [smart-web-security.edi
 
 - {{ monium-name }} {#monium}
 
-  1. On the [{{ monium-name }}]({{ link-monium }}) home page, select ![compass](../../_assets/console-icons/compass.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.all-panel.menu.category.explore }}** → **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.logs.title }}** on the left.
+  1. On the [{{ monium-name }}]({{ link-monium }}) home page, select ![compass](../../_assets/console-icons/compass.svg) **Explore** → **Logs** on the left.
   1. Specify the log search period.
   1. In the query string, specify `project = "folder__<folder_id>` for the folder containing the security profile. Select the cluster and service values for the {{ sws-name }} logs from the drop-down lists.
   1. To find the logs of a specific profile, add the `security_profile_id = "<profile_id>"` condition.
 
      The query can be composed from labels in the drop-down lists or entered in the [{{ monium-name }} query language](../../monium/logs/query.md). To enter the query, click ![code](../../_assets/console-icons/code.svg).
 
-  1. Click **{{ ui-key.yacloud_monitoring.querystring.action.execute-query }}**. To view the contents of a record, expand it.
+  1. Click **Execute query**. To view the contents of a record, expand it.
 
 - {{ at-name }} {#at}
 

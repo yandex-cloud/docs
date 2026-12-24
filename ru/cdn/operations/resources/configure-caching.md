@@ -40,9 +40,10 @@ alternate:
       * В блоке **{{ ui-key.yacloud.cdn.label_resource-cache-cdn-cache }}**:
 
           * Включите опцию **{{ ui-key.yacloud.cdn.label_resource-cache-cdn-cache-enabled }}**.
-          * Выберите тип настроек: `{{ ui-key.yacloud.cdn.label_resource-cache-cdn-cache-settings-type-source-settings }}` или `{{ ui-key.yacloud.cdn.label_resource-cache-cdn-cache-settings-type-custom-settings }}`.
-          * Выберите время жизни кеша из списка.
-          * (Опционально) Для типа настроек `{{ ui-key.yacloud.cdn.label_resource-cache-cdn-cache-settings-type-custom-settings }}` задайте время жизни кеша для нужных HTTP-кодов ответа.
+          * Выберите режим кеширования и задайте время жизни кеша.
+
+            * Если выбрали `{{ ui-key.yacloud.cdn.resources.label_resource-cache-cdn-cache-settings-type-origin-headers_bQ9is }}`, укажите резервный срок. Он применяется, если источник не задал срок кеширования в заголовках `Cache-Control` или `Expires`.
+            * Если выбрали `{{ ui-key.yacloud.cdn.resources.label_resource-cache-cdn-cache-settings-type-cdn-settings_wWAT7 }}`, укажите срок по умолчанию. Он не зависит от заголовков ответа источника. При необходимости задайте отдельные сроки для разных HTTP-кодов ответа.
 
       * В блоке **{{ ui-key.yacloud.cdn.label_resource-cache-browser-cache }}**:
 

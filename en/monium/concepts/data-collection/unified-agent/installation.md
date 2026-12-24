@@ -267,7 +267,7 @@ Check the collected metrics:
 
 - {{ monium-name }} UI {#console}
 
-  1. On the [{{ monium-name }}]({{ link-monium }}) home page, select ![alt](../../../../_assets/console-icons/compass.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.all-panel.menu.category.explore }}** → ![alt](../../../../_assets/console-icons/rectangle-pulse.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.explorer.title }}** on the left.
+  1. On the [{{ monium-name }}]({{ link-monium }}) home page, select ![alt](../../../../_assets/console-icons/compass.svg) **Explore** → ![alt](../../../../_assets/console-icons/rectangle-pulse.svg) **Metrics** on the left.
   1. In the query editor, in the ![image](../../../../_assets/monitoring/chart.svg) line with the cloud and folder names, specify the following:
      
      * `service` = `custom`
@@ -275,7 +275,7 @@ Check the collected metrics:
      * `name` = `memory.Active`
      * `host` = `<VM_name>`.
   
-  1. Click **{{ ui-key.yacloud_monitoring.querystring.action.execute-query }}**.
+  1. Click **Execute query**.
      The chart that appears will display metrics collected by {{ unified-agent-short-name }}.
 
 {% endlist %}

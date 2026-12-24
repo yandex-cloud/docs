@@ -25,7 +25,7 @@ alternate:
 
 - Консоль управления {#console}
 
-  1. На странице [**{{ ui-key.yacloud_billing.billing.label_service }}**]({{ link-console-billing }}) убедитесь, что [платежный аккаунт](../../../billing/concepts/billing-account.md) находится в статусе `ACTIVE` или `TRIAL_ACTIVE`. Если платежного аккаунта нет, [создайте его](../../../billing/quickstart/index.md) или попросите вашего администратора назначить вам роль `billing.accounts.member` на платежный аккаунт.
+  1. На странице [**{{ ui-key.yacloud.component.navigation-menu.label_billing }}**]({{ link-console-billing }}) убедитесь, что [платежный аккаунт](../../../billing/concepts/billing-account.md) находится в статусе `ACTIVE` или `TRIAL_ACTIVE`. Если платежного аккаунта нет, [создайте его](../../../billing/quickstart/index.md) или попросите вашего администратора назначить вам роль `billing.accounts.member` на платежный аккаунт.
   1. В [консоли управления]({{ link-console-main }}) на панели сверху нажмите ![image](../../../_assets/console-icons/layout-side-content-left.svg) или ![image](../../../_assets/console-icons/chevron-down.svg) и выберите нужную [организацию](../../../organization/concepts/organization.md).
   1. Справа от названия организации нажмите ![image](../../../_assets/console-icons/ellipsis.svg).
   1. Выберите ![image](../../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.iam.cloud.label_create_cloud }}**.
@@ -80,7 +80,7 @@ alternate:
           {% include [name-format.md](../../../_includes/name-format.md) %}
       * `--billing-account-id` – идентификатор [платежного аккаунта](../../../billing/concepts/billing-account.md), к которому будет привязано создаваемое облако.
 
-          Идентификатор платежного аккаунта можно узнать в [интерфейсе {{ billing-name }}]({{ link-console-billing }}) в блоке **{{ ui-key.yacloud_billing.billing.account.dashboard-info.title_main }}** на странице нужного платежного аккаунта.
+          Идентификатор платежного аккаунта можно узнать в [интерфейсе {{ billing-name }}]({{ link-console-billing }}) в блоке **Информация об аккаунте** на странице нужного платежного аккаунта.
 
       Результат:
 
@@ -129,7 +129,7 @@ alternate:
       * `organization_id` — [идентификатор](../../../organization/operations/organization-get-id.md) организации. {{ TF }} позволяет создать облако только для существующей организации.
       * `billing_account_id` — идентификатор [платежного аккаунта](../../../billing/concepts/billing-account.md), к которому будет привязано создаваемое облако.
 
-          [Идентификатор платежного аккаунта](../../../billing/concepts/billing-account.md#billing-account-id) можно узнать в [интерфейсе {{ billing-name }}]({{ link-console-billing }}) в блоке **{{ ui-key.yacloud_billing.billing.account.dashboard-info.title_main }}** на странице нужного платежного аккаунта.
+          [Идентификатор платежного аккаунта](../../../billing/concepts/billing-account.md#billing-account-id) можно узнать в [интерфейсе {{ billing-name }}]({{ link-console-billing }}) в блоке **Информация об аккаунте** на странице нужного платежного аккаунта.
       * `cloud_id` — [идентификатор](../../../resource-manager/operations/cloud/get-id.md) облака, которое будет привязано к платежному аккаунту.
 
       Подробнее о параметрах ресурсов `yandex_resourcemanager_cloud` и `yandex_billing_cloud_binding` в {{ TF }} читайте в [документации провайдера]({{ tf-docs-link }}).

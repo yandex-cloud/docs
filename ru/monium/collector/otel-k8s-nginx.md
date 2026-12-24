@@ -196,7 +196,7 @@ alternate:
 
 - Интерфейс {{ monium-name }} {#console}
 
-  1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![alt](../../_assets/console-icons/compass.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.all-panel.menu.category.explore }}** → ![alt](../../_assets/console-icons/rectangle-pulse.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.explorer.title }}**.       
+  1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![alt](../../_assets/console-icons/compass.svg) **Обзор** → ![alt](../../_assets/console-icons/rectangle-pulse.svg) **Метрики**.       
   1. В строке запроса последовательно выберите:
      
      * `project=folder__<идентификатор_каталога>`; 
@@ -212,7 +212,7 @@ alternate:
      
      Метрика показывает статус доступности Nginx: `1` — доступен, `0` — недоступен. Агрегированное значение равно `3` по количеству подов.
 
-  1. Нажмите **{{ ui-key.yacloud_monitoring.querystring.action.execute-query }}**.
+  1. Нажмите **Выполнить запрос**.
 
 {% endlist %}
 
@@ -239,7 +239,7 @@ alternate:
 
 Разница между обработанными и принятыми соединениями покажет количество соединений, которые были приняты, но не были корректно обработаны Nginx.
 
-Создайте три запроса: `Запрос A` — для метрики `nginx_connections_accepted`, `Запрос B` — для метрики `nginx_connections_handled`, `Запрос C` — для вычисления разницы между метриками. Чтобы создать дополнительный запрос, нажмите кнопку **{{ ui-key.yacloud_monitoring.querystring.action.add-query }}**.
+Создайте три запроса: `Запрос A` — для метрики `nginx_connections_accepted`, `Запрос B` — для метрики `nginx_connections_handled`, `Запрос C` — для вычисления разницы между метриками. Чтобы создать дополнительный запрос, нажмите кнопку **Добавить запрос**.
 
 * Запрос A:
   
@@ -300,14 +300,14 @@ alternate:
 
 - Интерфейс {{ monium-name }} {#console}
 
-  1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![alt](../../_assets/console-icons/compass.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.all-panel.menu.category.explore }}** → **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.logs.title }}**.
+  1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![alt](../../_assets/console-icons/compass.svg) **Обзор** → **Логи**.
        
   1. В строке запроса выберите:
      
      * `project=folder__<идентификатор_каталога>`; 
      * `service=nginx`.
 
-  1. Нажмите **{{ ui-key.yacloud_monitoring.querystring.action.execute-query }}**.
+  1. Нажмите **Выполнить запрос**.
 
    {% cut "Пример страницы с логами Nginx" %}
         

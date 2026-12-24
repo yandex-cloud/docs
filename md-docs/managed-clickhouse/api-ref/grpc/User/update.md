@@ -230,7 +230,8 @@ Updates the specified ClickHouse user.
     "connection_folder_id": "string",
     "secret_folder_id": "string"
   },
-  "deletion_protection_mode": "DeletionProtectionMode"
+  "deletion_protection_mode": "DeletionProtectionMode",
+  "constraints": "map<string, SettingConstraint>"
 }
 ```
 
@@ -284,6 +285,10 @@ Deletion protection mode.
 - `DELETION_PROTECTION_MODE_DISABLED`: Deletion protection is disabled.
 - `DELETION_PROTECTION_MODE_ENABLED`: Deletion protection is enabled.
 - `DELETION_PROTECTION_MODE_INHERITED`: Deletion protection mode is inherited from the cluster. ||
+|| constraints | **object** (map<**string**, **[SettingConstraint](#yandex.cloud.mdb.clickhouse.v1.SettingConstraint)**>)
+
+Constraints keyed by the REST field name in UserSettings.
+Including constraints in update_mask replaces all rules. An empty map clears them. ||
 |#
 
 ## Permission {#yandex.cloud.mdb.clickhouse.v1.Permission}
@@ -1933,6 +1938,23 @@ A Connection Manager setting for a user's connection created by MDB integration.
 ID of the folder where secret for the user's connection is created.
 Optional. Defaults to the cluster's ClusterConnectionManager.secrets_folder_id if not specified,
 or the cluster's ClusterConnectionManager.connections_folder_id, or the cluster's folder. ||
+|#
+
+## SettingConstraint {#yandex.cloud.mdb.clickhouse.v1.SettingConstraint}
+
+Constraints on changes to a user setting.
+
+#|
+||Field | Description ||
+|| min | **[google.protobuf.StringValue](https://developers.google.com/protocol-buffers/docs/reference/csharp/class/google/protobuf/well-known-types/string-value)**
+
+Inclusive lower bound for a numeric setting, as a decimal string in the setting's API units. ||
+|| max | **[google.protobuf.StringValue](https://developers.google.com/protocol-buffers/docs/reference/csharp/class/google/protobuf/well-known-types/string-value)**
+
+Inclusive upper bound for a numeric setting, as a decimal string in the setting's API units. ||
+|| readonly | **bool**
+
+Whether the user is prevented from changing this setting. ||
 |#
 
 ## operation.Operation {#yandex.cloud.operation.Operation}

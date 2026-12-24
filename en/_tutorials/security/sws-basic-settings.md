@@ -106,7 +106,7 @@ This guide assumes that you already have a configured web resource. If your reso
     1. In the left-hand panel, select ![domain-protection-icon](../../_assets/smartwebsecurity/domain-protection-icon.svg) **{{ ui-key.yacloud.smart-web-security.label_domain-protection }}**.
     1. Click **{{ ui-key.yacloud.smart-web-security.ProxyServers.createProxyServer_jatYQ }}**.
     1. Enter a name for the proxy server, e.g., `test-proxy`.
-    1. Optionally, enable **{{ ui-key.yacloud.smart-web-security.ProxyServerForm.swith-enable-logging_e42nT }}** and select a [log group](../../logging/migration-to-monium.md) in {{ cloud-logging-name }} or [create a new one](../../logging/migration-to-monium.md).
+    1. Optionally, enable **{{ ui-key.yacloud.smart-web-security.ProxyServerForm.moniumWriteLogs }}** and select a [log group](../../logging/migration-to-monium.md) in {{ cloud-logging-name }} or [create a new one](../../logging/migration-to-monium.md).
 
        To reduce the volume of logs, set up a discard rule:
 
@@ -366,7 +366,7 @@ Examine the `site-protection` profile logs in the {{ sws-name }} or {{ monium-na
 
      Select the `cluster` and `service` values from the drop-down lists.
 
-  1. Click **{{ ui-key.yacloud_monitoring.querystring.action.execute-query }}**.
+  1. Click **Execute query**.
 
 {% endlist %}
 
@@ -490,7 +490,7 @@ To test ARL rules, use a suitable load testing tool with HTTP support.
         meta.arl_verdict = "DENY"
         ```
 
-  1. Click **{{ ui-key.yacloud_monitoring.querystring.action.execute-query }}**.
+  1. Click **Execute query**.
 
 {% endlist %}
 
@@ -613,7 +613,7 @@ You may need to disable certain rules to prevent false positives and create excl
         module_type = "WAF", meta.matched_rule_verdict = "DENY"
         ```
 
-  1. Click **{{ ui-key.yacloud_monitoring.querystring.action.execute-query }}**.
+  1. Click **Execute query**.
 
 {% endlist %}
 

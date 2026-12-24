@@ -97,7 +97,7 @@ alternate:
         * **{{ ui-key.yacloud.serverless-functions.item.editor.field_entry }}** — `hello.handler`.
         * **{{ ui-key.yacloud.serverless-functions.item.editor.field_timeout }}** — `3`.
         * **{{ ui-key.yacloud.serverless-functions.item.editor.field_resources-memory }}** — `128 {{ ui-key.yacloud.common.units.label_megabyte }}`.
-        * **{{ ui-key.yacloud.forms.label_service-account-select }}** — `{{ ui-key.yacloud.component.service-account-select.label_no-service-account }}`.
+        * **{{ ui-key.yacloud.forms.label_service-account-select }}** — `{{ ui-key.yacloud.common.label_not-selected }}`.
     1. Нажмите кнопку **{{ ui-key.yacloud.serverless-functions.item.editor.button_deploy-version }}**.
 
 - CLI {#cli}

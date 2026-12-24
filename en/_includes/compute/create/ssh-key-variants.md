@@ -1,6 +1,6 @@
 If there are no SSH keys in your profile or you want to add a new key:
 
-1. Click **{{ ui-key.yacloud.compute.instances.create.button_add-ssh-key }}**.
+1. Click **{{ ui-key.yacloud.components.ssh-key-select-field.button_add-ssh-key }}**.
 1. Enter a name for the SSH key.
 1. Select one of the following:
 

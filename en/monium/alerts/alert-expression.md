@@ -18,7 +18,7 @@ An expression consolidates data loading, processing, and alert trigger logic. Th
 The creation process is identical to [regular alerts](../operations/alert/create-alert.md), except:
 
 * Instead of a query, you specify an expression.
-* In trigger conditions, only two parameters are available: **{{ ui-key.yacloud_monitoring.alert-template.field.evaluation-window-key-value }}** and **{{ ui-key.yacloud_monitoring.alert-template.field.delay-key-value }}**.
+* In trigger conditions, only two parameters are available: **Evaluation window** and **Evaluation delay**.
 
 {% note info %}
 

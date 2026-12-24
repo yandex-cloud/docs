@@ -120,28 +120,28 @@ To work with {{ SPRK }} clusters in {{ ml-platform-name }}, create and set up a 
 
 ### Edit the project settings {#change-settings}
 
-1. Navigate to the **{{ ui-key.yc-ui-datasphere.project-page.tab.settings }}** tab.
-1. Under **{{ ui-key.yc-ui-datasphere.edit-project-page.advanced-settings }}**, click ![pencil](../../../_assets/console-icons/pencil-to-line.svg) **{{ ui-key.yc-ui-datasphere.common.edit }}**.
+1. Navigate to the **Settings** tab.
+1. Under **Advanced settings**, click ![pencil](../../../_assets/console-icons/pencil-to-line.svg) **Edit**.
 1. Specify the parameters:
-   * **{{ ui-key.yc-ui-datasphere.project-page.settings.default-folder }}**: `data-folder`.
-   * **{{ ui-key.yc-ui-datasphere.project-page.settings.service-account }}**: `sa-for-spark`.
-   * **{{ ui-key.yc-ui-datasphere.project-page.settings.subnet }}**: `data-network-{{ region-id }}-a`.
+   * **Default folder**: `data-folder`.
+   * **Service account**: `sa-for-spark`.
+   * **Subnet**: `data-network-{{ region-id }}-a`.
 
      {% include [subnet-create](../../../_includes/subnet-create.md) %}
 
    * [Security groups](../../../vpc/concepts/security-groups.md), if used in your organization.
 
-1. Click **{{ ui-key.yc-ui-datasphere.common.save }}**.
+1. Click **Save**.
 
 ### Edit the community settings {#change-settings-community}
 
 To set up a connection to {{ SPRK }} clusters:
 
 1. Select the community where you have [created a project](#create-project).
-1. Navigate to the **{{ ui-key.yc-ui-datasphere.common.settings-key-value }}** tab.
-1. Under **{{ ui-key.yc-ui-datasphere.spaces-page.ssa.settings.title }}**, click **{{ ui-key.yc-ui-datasphere.spaces-page.ssa.add-service-account.button }}**.
-1. In the window that opens, select the service account you [created earlier](#create-sa) and click **{{ ui-key.yc-ui-datasphere.common.add }}**.
-1. Under **{{ ui-key.yc-ui-datasphere.spaces-page.data-processing-sa.title }}**, click **{{ ui-key.yc-ui-datasphere.spaces-page.ssa.add-service-account.button }}** and select the service account you created earlier.
+1. Navigate to the **Settings** tab.
+1. Under **Service agent**, click **Add service account**.
+1. In the window that opens, select the service account you [created earlier](#create-sa) and click **Add**.
+1. Under **Spark clusters**, click **Add service account** and select the service account you created earlier.
 
 ## Create a {{ msp-name }} cluster and a Spark connector {#create-spark}
 
@@ -152,26 +152,26 @@ To set up a connection to {{ SPRK }} clusters:
     * **Subnet**: `data-network-{{ region-id }}-a`.
 
 1. Go to your [{{ ml-platform-name }} workspace]({{ link-datasphere-main }}).
-1. In the left-hand panel, select ![image](../../../_assets/console-icons/circles-concentric.svg) **{{ ui-key.yc-ui-datasphere.common.spaces }}**.
+1. In the left-hand panel, select ![image](../../../_assets/console-icons/circles-concentric.svg) **Communities**.
 1. Open the community you [created the project](#create-project) in and select the project you need.
-1. Under **{{ ui-key.yc-ui-datasphere.project-page.project-resources }}**, click ![spark-connector](../../../_assets/console-icons/route.svg) **{{ ui-key.yc-ui-datasphere.common.spark-connector }}**.
-1. Click **{{ ui-key.yc-ui-datasphere.open-project.create-connector }}**.
-1. In the **{{ ui-key.yc-ui-datasphere.common.name }}** field, enter a name for your connector. The name format is as follows:
+1. Under **Project resources**, click ![spark-connector](../../../_assets/console-icons/route.svg) **Spark connector**.
+1. Click **Create connector**.
+1. In the **Name** field, enter a name for your connector. The name format is as follows:
 
    {% include [name-format](../../../_includes/name-format-2.md) %}
 
-1. Under **{{ ui-key.yc-ui-datasphere.spark-connector.dataproc-cluster }}**:
+1. Under **{{ dataproc-full-name }} cluster**:
 
-   1. Click the **{{ ui-key.yc-ui-datasphere.spark-connector.select-cluster.title }}** tile.
+   1. Click the **Select cluster** tile.
    1. Select the previously created {{ msp-name }} cluster from the list.
 
-1. Optionally, to use an {{ objstorage-name }} bucket for computations, under **{{ ui-key.yc-ui-datasphere.spark-connector.s3-settings }}**, specify the [static access key](../../../iam/operations/authentication/manage-access-keys.md#create-access-key) ID and the [secret](../../../datasphere/concepts/secrets.md) storing the secret part of the static key.
-1. Under **{{ ui-key.yc-ui-datasphere.spark-connector.spark-settings }}**, specify the SparkConnect job settings:
+1. Optionally, to use an {{ objstorage-name }} bucket for computations, under **S3 settings**, specify the [static access key](../../../iam/operations/authentication/manage-access-keys.md#create-access-key) ID and the [secret](../../../datasphere/concepts/secrets.md) storing the secret part of the static key.
+1. Under **Spark settings**, specify the SparkConnect job settings:
 
-    * To use the standard {{ SPRK }} cluster settings for computations, select **{{ ui-key.yc-ui-datasphere.spark-connector.use-default-settings.title }}**.
-    * To manually add or update job settings, specify one or more *{{ ui-key.yc-ui-datasphere.common.placeholder.key }}* and *{{ ui-key.yc-ui-datasphere.common.placeholder.value }}* settings.
+    * To use the standard {{ SPRK }} cluster settings for computations, select **Use default settings**.
+    * To manually add or update job settings, specify one or more *Key* and *Value* settings.
 
-1. Click **{{ ui-key.yc-ui-datasphere.common.create }}**. You will see a page with detailed info on the connector you created.
+1. Click **Create**. You will see a page with detailed info on the connector you created.
 
 ## Run the computations {#run-code}
 
@@ -184,9 +184,9 @@ To set up a connection to {{ SPRK }} clusters:
    ```
 
 1. Select **Run** → **Run Selected Cells** from the menu or press **Shift** + **Enter**.
-1. In the **{{ ui-key.yc-ui-datasphere.open-project.select-configuration }}** window that opens, go to the **{{ ui-key.yc-ui-datasphere.open-project.with-dataproc-cluster }}** tab.
+1. In the **Notebook VM configurations** window that opens, go to the **With {{ dataproc-full-name }} cluster** tab.
 1. Select the required configuration and connector.
-1. Click **{{ ui-key.yc-ui-datasphere.common.select }}**.
+1. Click **Select**.
 
    A [local PySpark](https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.SparkSession.html) session will become available in the notebook via the `spark` variable. To run code in the notebook cells, the system will create and initiate a SparkConnect [job](../../../managed-spark/concepts/index.md#job) in the {{ SPRK }} cluster.
 

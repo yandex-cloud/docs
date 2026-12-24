@@ -15,15 +15,15 @@ A notification channel defines where and how {{ monium-name }} sends messages ab
 
 - {{ monium-name }} UI {#console}
 
-  1. On the [{{ monium-name }}]({{ link-monium }}) home page, select ![alt](../../../_assets/console-icons/shield-exclamation.svg) **Alerts and SLOs** → ![alt](../../../_assets/console-icons/megaphone.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.alerts.title }}** on the left.
+  1. On the [{{ monium-name }}]({{ link-monium }}) home page, select ![alt](../../../_assets/console-icons/shield-exclamation.svg) **Alerts and SLOs** → ![alt](../../../_assets/console-icons/megaphone.svg) **Alerts** on the left.
   1. At the top right, click **Create** → **Notification channel**.
   1. Specify the channel settings:
   
-     * **{{ ui-key.yacloud_monitoring.channel.field_name }}**: Channel name (can be any).
+     * **Name**: Channel name (can be any).
      * **ID**: Unique ID. By default, it is formed from the project ID and channel name.
      * **Default for levels**: Alert levels the notifications for which will be sent to this channel automatically.
-     * **{{ ui-key.yacloud_monitoring.channel.field_method }}**: Notification method.
-     * **{{ ui-key.yacloud_monitoring.channel.field_recipients }}**: Notification recipients.
+     * **Method**: Notification method.
+     * **Recipients**: Notification recipients.
 
        {% note info %}
 
@@ -46,7 +46,7 @@ A notification channel defines where and how {{ monium-name }} sends messages ab
 
        To specify [{{ messenger-full-name }}](https://360.yandex.ru/business/messenger/):
 
-       1. In the management console [settings]({{ link-console-main }}/settings), click **Configure** next to **{{ ui-key.yacloud_monitoring.monitoring-alerts-channels.method.ya-chats }}**.
+       1. In the management console [settings]({{ link-console-main }}/settings), click **Configure** next to **{{ messenger-full-name }}**.
        1. Click **{{ ui-key.yacloud_components.settings.label_yandexMessenger-link }}**.
        1. Add the **Yandex Cloud Notify** bot:
 
@@ -58,7 +58,7 @@ A notification channel defines where and how {{ monium-name }} sends messages ab
 
            {{ messenger-full-name }} notifications can include a screenshot of the alert metrics chart.
    
-   1. Click **{{ ui-key.yacloud_monitoring.actions.common.create }}**. The channel will appear in the list.
+   1. Click **Create**. The channel will appear in the list.
 
       After creating the channel, update the alert configuration: set the alert statuses that trigger notifications and choose how often the alert should resend notifications.
 

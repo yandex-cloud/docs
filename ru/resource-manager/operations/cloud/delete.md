@@ -26,7 +26,7 @@ alternate:
 
      ![delete-cloud1](../../../_assets/resource-manager/delete-cloud-1.png)
 
-  1. Выберите срок удаления облака, по истечении которого облако будет удалено. Выберите один из возможных периодов или `{{ ui-key.yacloud_billing.component.iam-delete-folder-or-cloud-dialog.label_delete-now }}`. Срок удаления облака по умолчанию — 7 дней.
+  1. Выберите срок удаления облака, по истечении которого облако будет удалено. Выберите один из возможных периодов или `{{ ui-key.yacloud_components.cloud.label_delete-now }}`. Срок удаления облака по умолчанию — 7 дней.
   1. Введите название облака, чтобы подтвердить удаление.
   1. Нажмите **{{ ui-key.yacloud.common.delete }}**.
 

@@ -24,7 +24,7 @@ To update a {{ sd-name }} [workspace](../../concepts/workspace.md):
 - {{ sd-name }} UI {#cloud-sd}
 
   1. Go to [{{ sd-full-name }}]({{ link-sd-main }}).
-  1. In the left-hand panel, select ![sliders](../../../_assets/console-icons/sliders.svg) **{{ ui-key.yacloud_org.security-center.label_settings }}** and go to the **{{ ui-key.yacloud_org.security.settings.SettingsPageLayout.workspacesLabel_kZyU1 }}** tab.
+  1. In the left-hand panel, select ![sliders](../../../_assets/console-icons/sliders.svg) **Alerts** and go to the **{{ ui-key.yacloud_org.security.settings.SettingsPageLayout.workspacesLabel_kZyU1 }}** tab.
   1. In the list that opens, click the required workspace to update its settings.
 
       {% note tip %}
@@ -97,7 +97,7 @@ To update a {{ sd-name }} [connector](../../concepts/workspace.md#connectors):
 - {{ sd-name }} UI {#cloud-sd}
 
   1. Go to [{{ sd-full-name }}]({{ link-sd-main }}).
-  1. In the left-hand panel, select ![sliders](../../../_assets/console-icons/sliders.svg) **{{ ui-key.yacloud_org.security-center.label_settings }}** and go to the **{{ ui-key.yacloud_org.security.settings.SettingsPageLayout.connectorsLabel_2NoP9 }}** tab.
+  1. In the left-hand panel, select ![sliders](../../../_assets/console-icons/sliders.svg) **Alerts** and go to the **{{ ui-key.yacloud_org.security.settings.SettingsPageLayout.connectorsLabel_2NoP9 }}** tab.
 
       {% note tip %}
 
@@ -120,7 +120,7 @@ To update a {{ sd-name }} [alert sink](../../concepts/workspace.md#alert-sinks):
 - {{ sd-name }} UI {#cloud-sd}
 
   1. Go to [{{ sd-full-name }}]({{ link-sd-main }}).
-  1. In the left-hand panel, select ![sliders](../../../_assets/console-icons/sliders.svg) **{{ ui-key.yacloud_org.security-center.label_settings }}** and go to the **{{ ui-key.yacloud_org.security.settings.SettingsPageLayout.alertSinkLabel_gvxBa }}** tab.
+  1. In the left-hand panel, select ![sliders](../../../_assets/console-icons/sliders.svg) **Alerts** and go to the **{{ ui-key.yacloud_org.security.label_alert-sinks_eZxkH }}** tab.
 
       {% note tip %}
 

@@ -34,13 +34,13 @@ To enable log export for a [resource](../../concepts/resource.md):
 
      1. Navigate to the **{{ ui-key.yacloud.cdn.label_resource-raw-logs }}** tab.
 
-     1. In the top-right corner, click **{{ ui-key.yacloud.cdn.button_resource-activate-raw-logs }}**.
+     1. In the top-right corner, click **{{ ui-key.yacloud.cdn.button_activate-shielding }}**.
 
      1. Select **{{ ui-key.yacloud.cdn.label_bucket }}**.
 
      1. Optionally, specify a **{{ ui-key.yacloud.cdn.label_bucket-key-prefix }}** for log file names.
 
-     1. Click **{{ ui-key.yacloud.cdn.button_resource-activate-raw-logs }}**.
+     1. Click **{{ ui-key.yacloud.cdn.button_activate-shielding }}**.
 
    - API {#api}
 
@@ -94,7 +94,7 @@ To disable export:
 
   1. Navigate to the **{{ ui-key.yacloud.cdn.label_resource-raw-logs }}** tab.
 
-  1. In the top-right corner, click **{{ ui-key.yacloud.cdn.button_resource-deactivate-raw-logs }}**.
+  1. In the top-right corner, click **{{ ui-key.yacloud.cdn.button_deactivate-shielding }}**.
 
 - API {#api}
 

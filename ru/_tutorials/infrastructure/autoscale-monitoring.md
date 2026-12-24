@@ -418,7 +418,7 @@
 
         1. Перейдите на вкладку **{{ ui-key.yacloud.compute.instances.create-disk.value_source-image }}**.
         1. Выберите образ, имя которого начинается на `queue-autoscale-image`.
-        1. Нажмите кнопку **{{ ui-key.yacloud_monitoring.actions.common.apply }}**.
+        1. Нажмите кнопку **Применить**.
 
      1. В блоке **{{ ui-key.yacloud.compute.instances.create.section_network }}**:
 
@@ -527,7 +527,7 @@
    - Интерфейс {{ monium-name }} {#console}
 
      1. В [{{ monium-name }}]({{ link-monium }}) выберите проект каталога `example-folder`.
-     1. На панели слева выберите ![image](../../_assets/console-icons/layout-cells-large.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.dashboards.title }}** и перейдите на вкладку **{{ ui-key.yacloud_monitoring.dashboard.tab.service-dashboards }}**.
+     1. На панели слева выберите ![image](../../_assets/console-icons/layout-cells-large.svg) **Дашборды** и перейдите на вкладку **Сервисные дашборды**.
      1. Откройте дашборд **Compute — Instance Groups**. В поле **Instance Group ID** выберите `queue-autoscale-ig`.
      1. Вернитесь к списку сервисных дашбордов и откройте дашборд **Message Queue**. В поле **Queue ID** выберите `queue-autoscale-queue`.
 

@@ -30,7 +30,7 @@ alternate:
   1. Нажмите на имя необходимого ресурса.
   1. Перейдите на вкладку **{{ ui-key.yacloud.cdn.label_resource-content }}**.
   1. В правом верхнем углу экрана нажмите кнопку ![image](../../../_assets/console-icons/ellipsis.svg) и выберите **{{ ui-key.yacloud.cdn.button_resource-content-prefetch-cache }}**.
-  1. В поле **{{ ui-key.yacloud.cdn.label_resource-content-prefetch-cache-paths }}** укажите имена нужных файлов.
+  1. В поле **{{ ui-key.yacloud.cdn.label_resource-content-purging-cache-paths }}** укажите имена нужных файлов.
   1. Нажмите кнопку **{{ ui-key.yacloud.cdn.button_resource-content-prefetch-cache }}**.
 
 - CLI {#cli}

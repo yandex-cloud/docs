@@ -723,10 +723,10 @@ To check on the workflow:
 - Management console {#console}
 
   1. In the [management console]({{ link-console-main }}), select the relevant folder.
-  1. [Navigate]({{ link-console-main }}/link/serverless-integrations) to **{{ ui-key.yacloud.iam.folder.dashboard.label_serverless-integrations }}**.
-  1. In the left-hand panel, select ![GraphNode](../../../_assets/console-icons/graph-node.svg) **{{ ui-key.yacloud.serverless-workflows.label_service }}**.
+  1. [Navigate]({{ link-console-main }}/link/serverless-integrations) to **{{ ui-key.yc-ui-ai-studio.ui.label_serverless-integrations_5BcVu }}**.
+  1. In the left-hand panel, select ![GraphNode](../../../_assets/console-icons/graph-node.svg) **{{ ui-key.yc-ui-ai-studio.ui.services.workflows_6i1cr }}**.
   1. Click the workflow name. By default, it is `wf-speechsense-upload`.
-  1. Navigate to the **{{ ui-key.yacloud.serverless-workflows.label_workflow-executions }}** tab.
+  1. Navigate to the **{{ ui-key.yc-ui-ai-studio.ui.pages.label_runs_eFnyP }}** tab.
   1. Make sure the workflow status is `Complete`.
 
 {% endlist %}
@@ -767,8 +767,8 @@ Some resources are not free of charge. Delete the resources you no longer need t
 1. Delete the {{ sw-name }} workflow:
 
     1. In the [management console]({{ link-console-main }}), select the folder to delete a workflow from.
-    1. [Navigate]({{ link-console-main }}/link/serverless-integrations) to **{{ ui-key.yacloud.iam.folder.dashboard.label_serverless-integrations }}**.
-    1. In the left-hand panel, select ![GraphNode](../../../_assets/console-icons/graph-node.svg) **{{ ui-key.yacloud.serverless-workflows.label_service }}**.
+    1. [Navigate]({{ link-console-main }}/link/serverless-integrations) to **{{ ui-key.yc-ui-ai-studio.ui.label_serverless-integrations_5BcVu }}**.
+    1. In the left-hand panel, select ![GraphNode](../../../_assets/console-icons/graph-node.svg) **{{ ui-key.yc-ui-ai-studio.ui.services.workflows_6i1cr }}**.
     1. Click ![image](../../../_assets/console-icons/ellipsis.svg) next to `wf-speechsense-upload` and select ![image](../../../_assets/console-icons/trash-bin.svg) **{{ ui-key.yacloud.common.delete }}**.
     1. In the window that opens, click **{{ ui-key.yacloud.common.delete }}**.
 

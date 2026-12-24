@@ -104,7 +104,7 @@ alternate:
 
 1. Убедитесь, что метрики поступают в {{ monium-full-name }}:
 
-    1. На [главной странице]({{ link-monium }}) сервиса {{ monium-full-name }} перейдите в раздел **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.explorer.title }}**.
+    1. На [главной странице]({{ link-monium }}) сервиса {{ monium-full-name }} перейдите в раздел **Метрики**.
 
     1. В строке запроса выберите:
       - каталог, в который собираются метрики;

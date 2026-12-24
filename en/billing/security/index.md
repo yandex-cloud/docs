@@ -131,10 +131,10 @@ The steps for adding a new billing account user depend on whether the billing ac
 
   1. {% include [move-to-billing-step](../_includes/move-to-billing-step.md) %}
   1. Select a billing account.
-  1. Go to the **{{ ui-key.yacloud_billing.billing.account.switch_users }}** page.
-  1. At the top right, click **{{ ui-key.yacloud_billing.billing.account.users.button_add }}**.
+  1. Go to the **Access management** page.
+  1. At the top right, click **Add user**.
   1. Select the user from the drop-down list. The list shows users whose clouds are linked to your billing account.
-  1. Click **{{ ui-key.yacloud_billing.billing.account.user-dialog.button_submit }}**.
+  1. Click **Add**.
 
   The user or service account will get the `billing.accounts.member` role and be added to the **Users** list. To grant billing account access, assign them the required role.
 
@@ -153,7 +153,7 @@ The steps for assigning a role for a billing account depend on whether the billi
   1. [Make sure](../../organization/operations/users-get.md) that the user you need belongs to your organization. If not, [add them](../../organization/operations/add-account.md).
   1. {% include [move-to-billing-step](../_includes/move-to-billing-step.md) %}
   1. Select a billing account.
-  1. In the left-hand panel, select ![persons](../../_assets/console-icons/persons.svg) **{{ ui-key.yacloud_billing.billing.account.switch_users }}**.
+  1. In the left-hand panel, select ![persons](../../_assets/console-icons/persons.svg) **Access management**.
   1. At the top right, click **{{ ui-key.yacloud_components.acl.action.assign-roles }}**. In the window that opens:
 
      1. Select a user, service account, or user group. Use the search bar if needed.
@@ -172,9 +172,9 @@ The steps for assigning a role for a billing account depend on whether the billi
  
   1. {% include [move-to-billing-step](../_includes/move-to-billing-step.md) %}
   1. Select a billing account.
-  1. In the left-hand panel, select ![persons](../../_assets/console-icons/persons.svg) **{{ ui-key.yacloud_billing.billing.account.switch_users }}**.
+  1. In the left-hand panel, select ![persons](../../_assets/console-icons/persons.svg) **Access management**.
   1. Find the required user, service account, or user group in the users list or use the filter. 
-  1. In the line with the required user, service account, or group, click ![image](../../_assets/console-icons/ellipsis.svg) and select ![pencil](../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud_billing.common.resource-acl.button_assign-binding }}**. In the window that opens:
+  1. In the line with the required user, service account, or group, click ![image](../../_assets/console-icons/ellipsis.svg) and select ![pencil](../../_assets/console-icons/pencil.svg) **Edit roles**. In the window that opens:
   
       1. Click ![image](../../_assets/create.svg) **{{ ui-key.yacloud_components.acl.button.add-role }}**.
       1. Select a role from the list.
@@ -196,9 +196,9 @@ The steps for revoking a role for a billing account depend on whether the billin
 
   1. {% include [move-to-billing-step](../_includes/move-to-billing-step.md) %}
   1. Select a billing account.
-  1. In the left-hand panel, select ![persons](../../_assets/console-icons/persons.svg) **{{ ui-key.yacloud_billing.billing.account.switch_users }}**.
+  1. In the left-hand panel, select ![persons](../../_assets/console-icons/persons.svg) **Access management**.
   1. Find the required user, service account, or user group in the users list or use the filter.
-  1. In the line with the required user, service account, or group, click ![image](../../_assets/horizontal-ellipsis.svg) and select ![pencil](../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud_billing.common.resource-acl.button_assign-binding }}**. In the window that opens:
+  1. In the line with the required user, service account, or group, click ![image](../../_assets/horizontal-ellipsis.svg) and select ![pencil](../../_assets/console-icons/pencil.svg) **Edit roles**. In the window that opens:
 
       1. Click ![image](../../_assets/cross.svg) to the right of the role you want to revoke.
       1. Click **{{ ui-key.yacloud_components.acl.AclEditDialogNew.action_apply }}**. The role will be revoked.
@@ -209,9 +209,9 @@ The steps for revoking a role for a billing account depend on whether the billin
 
   1. {% include [move-to-billing-step](../_includes/move-to-billing-step.md) %}
   1. Select a billing account.
-  1. In the left-hand panel, select ![persons](../../_assets/console-icons/persons.svg) **{{ ui-key.yacloud_billing.billing.account.switch_users }}**.
+  1. In the left-hand panel, select ![persons](../../_assets/console-icons/persons.svg) **Access management**.
   1. Find the required user, service account, or user group in the users list or use the filter. 
-  1. In the line with the required user, service account, or group, click ![image](../../_assets/horizontal-ellipsis.svg) and select ![pencil](../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud_billing.common.resource-acl.button_assign-binding }}**. In the window that opens:
+  1. In the line with the required user, service account, or group, click ![image](../../_assets/horizontal-ellipsis.svg) and select ![pencil](../../_assets/console-icons/pencil.svg) **Edit roles**. In the window that opens:
 
       1. Click ![image](../../_assets/cross.svg) to the right of the role you want to revoke.
       1. Click **{{ ui-key.yacloud_components.acl.AclEditDialogNew.action_apply }}**. The role will be revoked.
@@ -230,10 +230,10 @@ You can only delete users from billing accounts not linked to the organization. 
 
 1. {% include [move-to-billing-step](../_includes/move-to-billing-step.md) %}
 1. Select a billing account.
-1. In the left-hand panel, select ![persons](../../_assets/console-icons/persons.svg) **{{ ui-key.yacloud_billing.billing.account.switch_users }}** and find the user or service account in the list that opens.
+1. In the left-hand panel, select ![persons](../../_assets/console-icons/persons.svg) **Access management** and find the user or service account in the list that opens.
 
     Optionally, use the filter in the right part of the screen.
-1. In the line with the user or service account, click ![image](../../_assets/console-icons/ellipsis.svg) and select **{{ ui-key.yacloud_billing.billing.account.users.button_remove-user }}**.
+1. In the line with the user or service account, click ![image](../../_assets/console-icons/ellipsis.svg) and select **Remove user**.
 1. This will delete the user from the list of the billing account users.
 
 If the billing account is linked to the organization, simply [revoke](#delete-role) the role from the user or service account. You can also [delete a user from the organization](../../organization/operations/edit-account.md) to revoke access to all its clouds and resources.

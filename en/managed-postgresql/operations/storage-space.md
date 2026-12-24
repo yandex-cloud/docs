@@ -24,27 +24,27 @@ To prevent issues with database write operations, use one of the following metho
 ## Setting up alerts in {{ monitoring-full-name }} {#set-alert}
 
 1. [Navigate]({{ link-console-main }}/link/monitoring) to **{{ ui-key.yacloud.iam.folder.dashboard.label_monitoring }}**.
-1. Select the **{{ ui-key.yacloud_monitoring.services.label_postgresql }}** service dashboard.
+1. Select the **{{ mpg-name }}** service dashboard.
 1. [Create a notification channel](../../monium/operations/alert/create-channel.md).
 1. [Create an alert](../../monium/operations/alert/create-alert.md) with the following settings:
 
-    1. **{{ ui-key.yacloud_monitoring.alert.section_metrics }}**: Configure the following metric settings:
+    1. **Metrics**: Configure the following metric settings:
 
         * Cloud
         * Folder
-        * **{{ ui-key.yacloud_monitoring.services.label_postgresql }}** service
+        * **{{ mpg-name }}** service
         * {{ mpg-name }} cluster ID
 
             You can get the cluster ID from the [folder’s cluster list](../operations/cluster-list.md#list-clusters).
 
         * `disk.free_bytes` label
 
-    1. **{{ ui-key.yacloud_monitoring.alert.title_conditions }}**: Define the `{{ ui-key.yacloud_monitoring.alert.title_comparison-lte }}` condition for disk usage percentage that will trigger the alert:
+    1. **Alert condition**: Define the `Less than or equals` condition for disk usage percentage that will trigger the alert:
 
-        * **{{ ui-key.yacloud_monitoring.alert.label_evaluation-type }}**: `{{ ui-key.yacloud_monitoring.alert-template.threshold-type.min }}` (metric’s minimum value over the period).
-        * **{{ ui-key.yacloud_monitoring.alert.status_warn }}**: `90` (90% of the storage size).
-        * **{{ ui-key.yacloud_monitoring.alert.status_alarm }}**: `95` (95% of the storage size).
-        * **{{ ui-key.yacloud_monitoring.alert.label_evaluation-window }}**: Preferred metric update period.
+        * **Aggregation function**: `Minimum` (metric’s minimum value over the period).
+        * **{{ ui-key.yacloud.dashboard.monium.statusWarning }}**: `90` (90% of the storage size).
+        * **{{ ui-key.yacloud.dashboard.monium.statusAlarm }}**: `95` (95% of the storage size).
+        * **Evaluation window**: Preferred metric update period.
 
     1. Add the notification channel you created earlier.
 

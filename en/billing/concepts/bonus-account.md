@@ -37,8 +37,8 @@ You can view your grants in {{ billing-name }} or in the management console widg
 
   1. {% include [move-to-billing-step](../_includes/move-to-billing-step.md) %}
   1. Select the billing account from the list.
-  1. On the ![image](../../_assets/console-icons/flag.svg) **{{ ui-key.yacloud_org.billing.account.switch_overview }}** page, under **{{ ui-key.yacloud_billing.billing.account.dashboard-grants.section_grants }}**, click ![image](../../_assets/console-icons/chevron-right.svg) **{{ ui-key.yacloud_billing.billing.account.dashboard-grants.action_show-all }}**.
-  1. On the **{{ ui-key.yacloud_billing.billing.account.offers.label_title }}** page, the **{{ ui-key.yacloud_billing.billing.account.offers.value_grants }}** tab shows all grants you received.
+  1. On the ![image](../../_assets/console-icons/flag.svg) **{{ ui-key.yacloud_org.billing.account.switch_overview }}** page, under **Grants**, click ![image](../../_assets/console-icons/chevron-right.svg) **Show all**.
+  1. On the **Pricing** page, the **Grants** tab shows all grants you received.
 
 - Management console {#console}
 

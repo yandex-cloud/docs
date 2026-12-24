@@ -33,32 +33,32 @@ To create a connection to {{ mch-name }}:
 
 1. In the [management console]({{ link-console-main }}), select the folder where you want to create a connection.
 1. [Navigate]({{ link-console-yq }}) to **{{ ui-key.yacloud.iam.folder.dashboard.label_yq_ru }}**.
-1. In the left-hand panel, select **{{ ui-key.yql.yq-ide-aside.connections.tab-text }}**.
-1. Click ![info](../../_assets/console-icons/plus.svg) **{{ ui-key.yql.yq-connection-form.action_create-new }}**.
+1. In the left-hand panel, select **Connections**.
+1. Click ![info](../../_assets/console-icons/plus.svg) **Create new**.
 1. Specify the connection settings:
 
-   1. Under **{{ ui-key.yql.yq-connection-form.general-parameters.section-title }}**:
+   1. Under **General parameters**:
 
-      * **{{ ui-key.yql.yq-connection-form.connection-name.input-label }}**: {{ mch-name }} connection name.
-      * **{{ ui-key.yql.yq-connection-form.connection-type.input-label }}**: `{{ ui-key.yql.yq-connection.action_clickhouse }}`.
-   1. Under **{{ ui-key.yql.yq-connection-form.connection-type-parameters.section-title }}**:
+      * **Name**: {{ mch-name }} connection name.
+      * **Type**: `Managed Service for ClickHouse`.
+   1. Under **Connection type parameters**:
 
-      * **{{ ui-key.yql.yq-connection-form.cluster.input-label }}**: Select an existing {{ mch-name }} cluster or create a new one.
-      * **{{ ui-key.yql.yq-connection-form.service-account.input-label }}**: Select an existing {{ mch-name }} [service account](../../iam/concepts/users/service-accounts.md) or create a new one. Assign it the [`managed-clickhouse.viewer`](../../managed-clickhouse/security.md#managed-clickhouse-viewer) role allowing it to connect to {{ mch-name }} clusters.
+      * **Cluster**: Select an existing {{ mch-name }} cluster or create a new one.
+      * **Service account**: Select an existing {{ mch-name }} [service account](../../iam/concepts/users/service-accounts.md) or create a new one. Assign it the [`managed-clickhouse.viewer`](../../managed-clickhouse/security.md#managed-clickhouse-viewer) role allowing it to connect to {{ mch-name }} clusters.
 
         {% include [service accounts role](../../_includes/query/service-accounts-role.md) %}
 
-      * **{{ ui-key.yql.yq-connection-info.database.label }}**: Select the database you will use to work with the {{ CH }} cluster.
-      * **{{ ui-key.yql.yq-connection-form.login.input-label }}**: Username you will use to connect to {{ CH }} databases.
-      * **{{ ui-key.yql.yq-connection-form.password.input-label }}**: Password you will use to connect to {{ CH }} databases.
+      * **Database**: Select the database you will use to work with the {{ CH }} cluster.
+      * **Login**: Username you will use to connect to {{ CH }} databases.
+      * **Password**: Password you will use to connect to {{ CH }} databases.
 
-1. Click **{{ ui-key.yql.yq-connection-form.create.button-text }}**.
+1. Click **Create**.
 
 You need a service account to detect {{ mch-name }} cluster connection endpoints inside {{ yandex-cloud }}. To work with data, set a username and password separately.
 
 {% note warning %}
 
-Allow network access from {{ yq-full-name }} to {{ mch-name }} clusters. Do it by enabling **{{ ui-key.yacloud.mdb.forms.additional-field-yandex-query_ru }}** in the target database settings.
+Allow network access from {{ yq-full-name }} to {{ mch-name }} clusters. Do it by enabling **Yandex Query access** in the target database settings.
 
 {% endnote %}
 

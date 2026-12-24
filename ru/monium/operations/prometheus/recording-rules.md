@@ -45,12 +45,12 @@ API представлен набором REST-ресурсов, которые 
 
 - Интерфейс {{ monium-name }} {#console}
 
-  1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![alt](../../../_assets/console-icons/box.svg) **Поставка и хранение** → ![alt](../../../_assets/console-icons/flame.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.prometheus.title }}**.
+  1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![alt](../../../_assets/console-icons/box.svg) **Поставка и хранение** → ![alt](../../../_assets/console-icons/flame.svg) **Prometheus**.
   1. Выберите или создайте воркспейс.
-  1. Перейдите на вкладку **{{ ui-key.yacloud_monitoring.prometheus.managing-rule.tabs.rules }}**.
-  1. Если у вас еще нет загруженных файлов, нажмите **{{ ui-key.yacloud_monitoring.prometheus.recording-rules.action_add-file }}** и выберите файл `.yml` с правилами.
-  1. Чтобы добавить еще один файл, нажмите **{{ ui-key.yacloud_monitoring.prometheus.recording-rules.action_add-file }}**.
-  1. Чтобы заменить существующий файл, справа от него нажмите **![options](../../../_assets/horizontal-ellipsis.svg)** > **{{ ui-key.yacloud_monitoring.prometheus.common.action_replace }}**. 
+  1. Перейдите на вкладку **{{ ui-key.yacloud_org.security.controls.ControlExceptionForm.ExceptionRulesSection.section-title }}**.
+  1. Если у вас еще нет загруженных файлов, нажмите **Добавить файл** и выберите файл `.yml` с правилами.
+  1. Чтобы добавить еще один файл, нажмите **Добавить файл**.
+  1. Чтобы заменить существующий файл, справа от него нажмите **![options](../../../_assets/horizontal-ellipsis.svg)** > **Заменить файл**. 
 
 - API {#api}
 
@@ -106,9 +106,9 @@ API представлен набором REST-ресурсов, которые 
 
 - Интерфейс {{ monium-name }} {#console}
 
-  1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![alt](../../../_assets/console-icons/box.svg) **Поставка и хранение** → ![alt](../../../_assets/console-icons/flame.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.prometheus.title }}**.
+  1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![alt](../../../_assets/console-icons/box.svg) **Поставка и хранение** → ![alt](../../../_assets/console-icons/flame.svg) **Prometheus**.
    1. Выберите воркспейс.
-   1. Перейдите на вкладку **{{ ui-key.yacloud_monitoring.prometheus.approved.tab.recording-rules }}**. 
+   1. Перейдите на вкладку **Recording rules**. 
 
 - API {#api}
 
@@ -141,10 +141,10 @@ API представлен набором REST-ресурсов, которые 
 
 - Интерфейс {{ monium-name }} {#console}
 
-  1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![alt](../../../_assets/console-icons/box.svg) **Поставка и хранение** → ![alt](../../../_assets/console-icons/flame.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.prometheus.title }}**.
+  1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![alt](../../../_assets/console-icons/box.svg) **Поставка и хранение** → ![alt](../../../_assets/console-icons/flame.svg) **Prometheus**.
   1. Выберите воркспейс.
-  1. Перейдите на вкладку **{{ ui-key.yacloud_monitoring.prometheus.approved.tab.recording-rules }}**.
-  1. Справа от файла нажмите **![options](../../../_assets/horizontal-ellipsis.svg)** > **{{ ui-key.yacloud_monitoring.prometheus.common.action_code }}**.
+  1. Перейдите на вкладку **Recording rules**.
+  1. Справа от файла нажмите **![options](../../../_assets/horizontal-ellipsis.svg)** > **Код файла**.
 
 - API {#api}
 
@@ -176,9 +176,9 @@ API представлен набором REST-ресурсов, которые 
 
 - Интерфейс {{ monium-name }} {#console}
 
-  1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![alt](../../../_assets/console-icons/box.svg) **Поставка и хранение** → ![alt](../../../_assets/console-icons/flame.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.prometheus.title }}**.
+  1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![alt](../../../_assets/console-icons/box.svg) **Поставка и хранение** → ![alt](../../../_assets/console-icons/flame.svg) **Prometheus**.
   1. Выберите воркспейс.
-  1. Перейдите на вкладку **{{ ui-key.yacloud_monitoring.prometheus.approved.tab.recording-rules }}**.
+  1. Перейдите на вкладку **Recording rules**.
   1. Выберите файл с правилами. На открывшейся странице будет отражено состояние последних вычислений по данному правилу.
 
 - API {#api}
@@ -230,10 +230,10 @@ API представлен набором REST-ресурсов, которые 
 
 - Интерфейс {{ monium-name }} {#console}
 
-  1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![alt](../../../_assets/console-icons/box.svg) **Поставка и хранение** → ![alt](../../../_assets/console-icons/flame.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.prometheus.title }}**.
+  1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![alt](../../../_assets/console-icons/box.svg) **Поставка и хранение** → ![alt](../../../_assets/console-icons/flame.svg) **Prometheus**.
   1. Выберите воркспейс.
-  1. Перейдите на вкладку **{{ ui-key.yacloud_monitoring.prometheus.approved.tab.recording-rules }}**.
-  1. Справа от файла нажмите **![options](../../../_assets/horizontal-ellipsis.svg)** > **{{ ui-key.yacloud_monitoring.prometheus.common.action_destroy }}**.
+  1. Перейдите на вкладку **Recording rules**.
+  1. Справа от файла нажмите **![options](../../../_assets/horizontal-ellipsis.svg)** > **Удалить**.
 
 - API {#api}
 
@@ -256,10 +256,10 @@ API представлен набором REST-ресурсов, которые 
 
 - Интерфейс {{ monium-name }} {#console}
 
-  1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![alt](../../../_assets/console-icons/box.svg) **Поставка и хранение** → ![alt](../../../_assets/console-icons/flame.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.prometheus.title }}**.
+  1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![alt](../../../_assets/console-icons/box.svg) **Поставка и хранение** → ![alt](../../../_assets/console-icons/flame.svg) **Prometheus**.
   1. Выберите воркспейс.
-  1. Перейдите на вкладку **{{ ui-key.yacloud_monitoring.prometheus.approved.tab.recording-rules }}**.
-  1. Слева от файла нажмите **![options](../../../_assets/horizontal-ellipsis.svg)** > **{{ ui-key.yacloud_monitoring.prometheus.common.action_download }}**.
+  1. Перейдите на вкладку **Recording rules**.
+  1. Слева от файла нажмите **![options](../../../_assets/horizontal-ellipsis.svg)** > **Скачать файл**.
 
 {% endlist %}
 

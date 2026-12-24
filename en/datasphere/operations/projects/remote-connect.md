@@ -18,12 +18,12 @@ Here is an example of connecting to a project using [Visual Studio Code](https:/
 
 1. {% include [include](../../../_includes/datasphere/ui-find-community.md) %}
 1. Select the community your project belongs to.
-1. Go to the **{{ ui-key.yc-ui-datasphere.common.restrictions }}** tab.
-1. Under **{{ ui-key.yc-ui-datasphere.restrictions.project-mode }}**, enable **{{ ui-key.yc-ui-datasphere.restrictions.JUPYTER_TOKEN }}**.
-1. Go to the **{{ ui-key.yc-ui-datasphere.common.projects }}** tab and select your project.
-1. In the project settings, under **{{ ui-key.yc-ui-datasphere.common.general }}**, click **{{ ui-key.yc-ui-datasphere.common.edit }}**.
-1. In the **{{ ui-key.yc-ui-datasphere.external-ide.external-ide-vm-configuration }}** field, select the [VM configuration](../../concepts/configurations.md) and click **{{ ui-key.yc-ui-datasphere.common.save }}**.
-1. Click **{{ ui-key.yc-ui-datasphere.project-page.project-card.go-to-jupyter }}** and wait for the project to load.
+1. Go to the **Restrictions** tab.
+1. Under **Project mode**, enable **Connect external IDEs**.
+1. Go to the **Projects** tab and select your project.
+1. In the project settings, under **General settings**, click **Edit**.
+1. In the **VM configuration for remote connection** field, select the [VM configuration](../../concepts/configurations.md) and click **Save**.
+1. Click **Open project in JupyterLab** and wait for the project to load.
 1. In the top-right corner, click **Share** ⟶ **Link for external IDE**.
 1. Click **Copy link**.
 1. Open an `ipynb` file in Visual Studio Code.

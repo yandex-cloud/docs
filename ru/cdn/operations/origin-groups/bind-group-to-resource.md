@@ -6,7 +6,7 @@ alternate:
 ---
 # Подключение группы источников к ресурсу
 
-Чтобы подключить [группу источников](../../concepts/origins.md#groups) к [ресурсу](../../concepts/resource.md), при [создании](../resources/create-resource.md) или [изменении настроек ресурса](../resources/configure-basics.md) в блоке **{{ ui-key.yacloud.cdn.label_section-content }}** выберите **Группу источников**.
+Чтобы подключить [группу источников](../../concepts/origins.md#groups) к [ресурсу](../../concepts/resource.md), при [создании](../resources/create-resource.md) или [изменении настроек ресурса](../resources/configure-basics.md) в блоке **{{ ui-key.yacloud.cdn.label_resource-content }}** выберите **Группу источников**.
 
 ## Подключение группы источников при создании ресурса {#connect-while-creating}
 
@@ -20,7 +20,7 @@ alternate:
 
   1. Нажмите кнопку **{{ ui-key.yacloud.cdn.button_resource-create }}**.
 
-  1. В блоке **{{ ui-key.yacloud.cdn.label_section-content }}** в поле **{{ ui-key.yacloud.cdn.label_content-query-type }}** выберите `{{ ui-key.yacloud.cdn.value_query-type-group-origin }}`.
+  1. В блоке **{{ ui-key.yacloud.cdn.label_resource-content }}** в поле **{{ ui-key.yacloud.cdn.label_content-query-type }}** выберите `{{ ui-key.yacloud.cdn.value_query-type-group-origin }}`.
 
   1. Выберите группу источников.
 

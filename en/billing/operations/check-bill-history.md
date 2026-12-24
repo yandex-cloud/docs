@@ -6,7 +6,7 @@ alternate:
 ---
 # Viewing your payment history
 
-You can view the full history of payments to your [personal account](../concepts/personal-account.md#balance) on the **{{ ui-key.yacloud_billing.billing.account.switch_history }}** page. The tracking method depends on your legal status ([billing account type](../concepts/billing-account.md#ba-types)).
+You can view the full history of payments to your [personal account](../concepts/personal-account.md#balance) on the **Payment history** page. The tracking method depends on your legal status ([billing account type](../concepts/billing-account.md#ba-types)).
 
 {% list tabs group=customers %}
         
@@ -16,11 +16,11 @@ You can view the full history of payments to your [personal account](../concepts
   
 - Individuals {#individuals}
   
-  Individuals can view the full history of payments on the **{{ ui-key.yacloud_billing.billing.account.switch_history }}** page.
+  Individuals can view the full history of payments on the **Payment history** page.
 
   1. {% include [move-to-billing-step](../_includes/move-to-billing-step.md) %}
   1. Select a billing account.
-  1. In the left-hand panel, select ![image](../../_assets/console-icons/clock-arrow-rotate-left.svg) **{{ ui-key.yacloud_billing.billing.account.switch_history }}**.
+  1. In the left-hand panel, select ![image](../../_assets/console-icons/clock-arrow-rotate-left.svg) **Payment history**.
 
   <br/>All payments are arranged chronologically, with the earliest payment displayed at the very bottom.
   <br/>To filter the payments, set the date range. The results will be shown in a table.

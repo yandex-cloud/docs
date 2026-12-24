@@ -19,8 +19,8 @@ alternate:
 
 - Интерфейс {{ monium-name }} {#console}
 
-  1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![alt](../../../_assets/console-icons/shield-exclamation.svg) **Алерты и SLO** → ![alt](../../../_assets/console-icons/megaphone.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.alerts.title }}**.
-  1. Вверху справа нажмите **{{ ui-key.yacloud_monitoring.homepage.button_alerts-action }}** → **Пользовательский**.
+  1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![alt](../../../_assets/console-icons/shield-exclamation.svg) **Алерты и SLO** → ![alt](../../../_assets/console-icons/megaphone.svg) **Алерты**.
+  1. Вверху справа нажмите **Создать алерт** → **Пользовательский**.
   1. Укажите основные параметры алерта:
 
       {% include [alert-basic-parameters](../../../_includes/monium/alert-basic-parameters.md) %}
@@ -72,7 +72,7 @@ alternate:
 
       {% include [alert-check-result](../../../_includes/monium/alert-check-result.md) %}
 
-  1. Нажмите **{{ ui-key.yacloud_monitoring.actions.common.create }}**. Алерт появится в списке.
+  1. Нажмите **Создать**. Алерт появится в списке.
 
 {% endlist %}
 

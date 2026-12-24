@@ -267,7 +267,7 @@ alternate:
 
 - Интерфейс {{ monium-name }} {#console}
 
-  1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![alt](../../../../_assets/console-icons/compass.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.all-panel.menu.category.explore }}** → ![alt](../../../../_assets/console-icons/rectangle-pulse.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.explorer.title }}**.
+  1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![alt](../../../../_assets/console-icons/compass.svg) **Обзор** → ![alt](../../../../_assets/console-icons/rectangle-pulse.svg) **Метрики**.
   1. В редакторе запроса в строке ![image](../../../../_assets/monitoring/chart.svg) с именем нужного облака и каталога выберите:
      
      * `service` = `custom`;
@@ -275,7 +275,7 @@ alternate:
      * `name` = `memory.Active`;
      * `host` = `<имя_ВМ>`.
   
-  1. Нажмите **{{ ui-key.yacloud_monitoring.querystring.action.execute-query }}**.
+  1. Нажмите **Выполнить запрос**.
      На появившемся графике отобразятся метрики, которые собирает {{ unified-agent-short-name }}.
 
 {% endlist %}

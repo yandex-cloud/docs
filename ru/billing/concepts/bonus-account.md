@@ -36,8 +36,8 @@ alternate:
 
   1. {% include [move-to-billing-step](../_includes/move-to-billing-step.md) %}
   1. Выберите платежный аккаунт из списка.
-  1. На странице ![image](../../_assets/console-icons/flag.svg) **{{ ui-key.yacloud_org.billing.account.switch_overview }}** в блоке **{{ ui-key.yacloud_billing.billing.account.dashboard-grants.section_grants }}** нажмите ![image](../../_assets/console-icons/chevron-right.svg) **{{ ui-key.yacloud_billing.billing.account.dashboard-grants.action_show-all }}**.
-  1. На странице **{{ ui-key.yacloud_billing.billing.account.offers.label_title }}** на вкладке **{{ ui-key.yacloud_billing.billing.account.offers.value_grants }}** отобразится информация обо всех полученных грантах.
+  1. На странице ![image](../../_assets/console-icons/flag.svg) **{{ ui-key.yacloud_org.billing.account.switch_overview }}** в блоке **Гранты** нажмите ![image](../../_assets/console-icons/chevron-right.svg) **Показать все**.
+  1. На странице **Ценообразование** на вкладке **Гранты** отобразится информация обо всех полученных грантах.
 
 - Консоль управления {#console}
 

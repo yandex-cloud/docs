@@ -40,7 +40,8 @@ The maximum string length in characters is 50. ||
   "postLogoutRedirectUris": [
     "string"
   ],
-  "pkceRequired": "boolean"
+  "pkceRequired": "boolean",
+  "initiateLoginUri": "string"
 }
 ```
 
@@ -85,6 +86,11 @@ The maximum string length in characters for each value is 1000. The maximum numb
 || pkceRequired | **boolean**
 
 Whether PKCE (Proof Key for Code Exchange) is required for the oauth client during the authorization code flow. ||
+|| initiateLoginUri | **string**
+
+URI where third-party initiated login requests are sent to the oauth client.
+
+The maximum string length in characters is 1000. ||
 |#
 
 ## Response {#yandex.cloud.operation.Operation}

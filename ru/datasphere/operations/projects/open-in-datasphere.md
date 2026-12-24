@@ -24,9 +24,9 @@ alternate:
     {{ link-datasphere-main }}/import-ipynb?path=https://raw.githubusercontent.com/yandex-cloud-examples/yc-datasphere-batch-execution/main/src/train_classifier.ipynb
     ```
 
-1. Перейдите по ссылке и нажмите **{{ ui-key.yc-ui-datasphere.import-ipynb.open-in-dataSphere }}**.
+1. Перейдите по ссылке и нажмите **Запустить в {{ ml-platform-full-name }}**.
 
-1. В открывшемся окне выберите нужный проект и нажмите **{{ ui-key.yc-ui-datasphere.common.add }}**.
+1. В открывшемся окне выберите нужный проект и нажмите **Добавить**.
 
 Копия ноутбука появится в хранилище проекта.
 

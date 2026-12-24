@@ -185,7 +185,7 @@ Create a virtual machine for Windows Server with Remote Desktop Services. This V
    - Management console {#console}
 
      1. In the [management console]({{ link-console-main }}), select the folder where you want to create your preemptible VM.
-     1. [Navigate]({{ link-console-main }}/link/compute) to **{{ ui-key.yacloud_billing.iam.folder.dashboard.label_compute }}**.
+     1. [Navigate]({{ link-console-main }}/link/compute) to **{{ ui-key.yacloud.iam.folder.dashboard.label_compute }}**.
      1. Select the `my-rds-vm` VM.
      1. Click ![image](../../_assets/console-icons/ellipsis.svg) and select **{{ ui-key.yacloud.compute.instances.button_action-restart }}**.
    

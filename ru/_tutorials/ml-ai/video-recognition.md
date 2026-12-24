@@ -155,27 +155,27 @@
 ### Измените настройки проекта {#change-settings}
 
 1. {% include [include](../../_includes/datasphere/ui-find-project.md) %}
-1. Перейдите на вкладку **{{ ui-key.yc-ui-datasphere.project-page.tab.settings }}**.
-1. В блоке **{{ ui-key.yc-ui-datasphere.edit-project-page.advanced-settings }}** нажмите кнопку **![pencil](../../_assets/console-icons/pencil-to-line.svg) {{ ui-key.yc-ui-datasphere.common.edit }}**.
+1. Перейдите на вкладку **Настройки**.
+1. В блоке **Расширенные настройки** нажмите кнопку **![pencil](../../_assets/console-icons/pencil-to-line.svg) Редактировать**.
 1. Укажите параметры:
-   * **{{ ui-key.yc-ui-datasphere.project-page.settings.default-folder }}** — `data-folder`.
-   * **{{ ui-key.yc-ui-datasphere.project-page.settings.service-account }}** — `sa-for-project`.
-   * **{{ ui-key.yc-ui-datasphere.project-page.settings.subnet }}** — подсеть в каталоге `data-folder`.
+   * **Каталог по умолчанию** — `data-folder`.
+   * **Сервисный аккаунт** — `sa-for-project`.
+   * **Подсеть** — подсеть в каталоге `data-folder`.
 
    {% include [subnet-create](../../_includes/subnet-create.md) %}
 
-   * **{{ ui-key.yc-ui-datasphere.edit-project-page.security-group }}** — укажите [группу безопасности](../../vpc/concepts/security-groups.md), если они используются в вашей организации.
-1. Нажмите **{{ ui-key.yc-ui-datasphere.common.save }}**.
+   * **Группа безопасности** — укажите [группу безопасности](../../vpc/concepts/security-groups.md), если они используются в вашей организации.
+1. Нажмите **Сохранить**.
 
 ## Создайте секреты {#create-secrets}
 
 Создайте [секреты](../../datasphere/concepts/secrets.md) для хранения идентификатора и секретной части статического ключа доступа: 
 
-1. В блоке **{{ ui-key.yc-ui-datasphere.project-page.project-resources }}** на странице проекта нажмите ![secret](../../_assets/console-icons/shield-check.svg)**{{ ui-key.yc-ui-datasphere.resources.secret }}**.
-1. Нажмите кнопку **{{ ui-key.yc-ui-datasphere.common.create }}**.
-1. В поле **{{ ui-key.yc-ui-datasphere.secret.name }}** задайте имя секрета. Секрет с идентификатором статического ключа назовите `token`, а секрет с секретной частью — `key_value`.
-1. В поле **{{ ui-key.yc-ui-datasphere.secret.content }}** введите значение, которое будет храниться в зашифрованном виде.
-1. Нажмите кнопку **{{ ui-key.yc-ui-datasphere.common.create }}**. Откроется страница с информацией о созданном секрете.
+1. В блоке **Ресурсы проекта** на странице проекта нажмите ![secret](../../_assets/console-icons/shield-check.svg) **Секрет**.
+1. Нажмите кнопку **Создать**.
+1. В поле **Имя** задайте имя секрета. Секрет с идентификатором статического ключа назовите `token`, а секрет с секретной частью — `key_value`.
+1. В поле **Значение** введите значение, которое будет храниться в зашифрованном виде.
+1. Нажмите кнопку **Создать**. Откроется страница с информацией о созданном секрете.
 
 ## Подготовьте ноутбуки {#set-notebooks}
 

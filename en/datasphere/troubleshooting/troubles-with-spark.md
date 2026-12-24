@@ -12,7 +12,7 @@ A Spark session is created before the start of the first notebook cell and can b
 
 ## Error writing data to S3 {#s3-load-data}
 
-If a `Could not find any valid local directory for s3ablock-0001` error occurs when writing data to S3, add one of the following parameters in the Spark connector settings under **{{ ui-key.yc-ui-datasphere.spark-connector.spark-settings }}**:
+If a `Could not find any valid local directory for s3ablock-0001` error occurs when writing data to S3, add one of the following parameters in the Spark connector settings under **Spark settings**:
 
 Parameter | Description
 ---|---

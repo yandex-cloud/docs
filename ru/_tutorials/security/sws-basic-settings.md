@@ -106,7 +106,7 @@ description: Руководство помогает с нуля настрои�
   1. На панели слева выберите ![domain-protection-icon](../../_assets/smartwebsecurity/domain-protection-icon.svg) **{{ ui-key.yacloud.smart-web-security.label_domain-protection }}**.
   1. Нажмите **{{ ui-key.yacloud.smart-web-security.ProxyServers.createProxyServer_jatYQ }}**.
   1. Введите произвольное имя для прокси-сервера, например, `test-proxy`.
-  1. (Опционально) Включите **{{ ui-key.yacloud.smart-web-security.ProxyServerForm.swith-enable-logging_e42nT }}**. Логи будут записываться в {{ monium-logs-name }} в [проект каталога](*monium-folder-project) с прокси-сервером.
+  1. (Опционально) Включите **{{ ui-key.yacloud.smart-web-security.ProxyServerForm.moniumWriteLogs }}**. Логи будут записываться в {{ monium-logs-name }} в [проект каталога](*monium-folder-project) с прокси-сервером.
 
      Чтобы уменьшить объем логов, настройте правило отбрасывания:
 
@@ -357,7 +357,7 @@ description: Руководство помогает с нуля настрои�
 - {{ monium-name }} {#monium}
 
   1. Откройте [{{ monium-name }}]({{ link-monium }}).
-  1. На панели слева выберите ![compass](../../_assets/console-icons/compass.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.all-panel.menu.category.explore }}** → **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.logs.title }}**.
+  1. На панели слева выберите ![compass](../../_assets/console-icons/compass.svg) **Обзор** → **Логи**.
   1. Задайте период поиска логов.
   1. В строке запроса укажите метки:
 
@@ -365,7 +365,7 @@ description: Руководство помогает с нуля настрои�
      * `service` = `__smartwebsecurity__`;
      * `security_profile_id` — [идентификатор профиля безопасности](../../smartwebsecurity/operations/profile-get.md) `site-protection`.
 
-  1. Нажмите **{{ ui-key.yacloud_monitoring.querystring.action.execute-query }}**.
+  1. Нажмите **Выполнить запрос**.
 
 {% endlist %}
 
@@ -489,7 +489,7 @@ description: Руководство помогает с нуля настрои�
         meta.arl_verdict = "DENY"
         ```
 
-  1. Нажмите **{{ ui-key.yacloud_monitoring.querystring.action.execute-query }}**.
+  1. Нажмите **Выполнить запрос**.
 
 {% endlist %}
 
@@ -612,7 +612,7 @@ Web Application Firewall (WAF) защищает от эксплуатации р
         module_type = "WAF", meta.matched_rule_verdict = "DENY"
         ```
 
-  1. Нажмите **{{ ui-key.yacloud_monitoring.querystring.action.execute-query }}**.
+  1. Нажмите **Выполнить запрос**.
 
 {% endlist %}
 

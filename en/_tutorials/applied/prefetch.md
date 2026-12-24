@@ -308,15 +308,16 @@ Make sure that when a user sends a request, files are downloaded from the CDN se
   1. [Navigate]({{ link-console-main }}/link/cdn) to **{{ ui-key.yacloud.iam.folder.dashboard.label_cdn }}**.
   1. In the left-hand panel, select ![image](../../_assets/console-icons/nodes-right.svg) **{{ ui-key.yacloud.cdn.label_resources-list }}** and click **{{ ui-key.yacloud.cdn.button_resource-create }}**.
   1. Configure the basic CDN resource settings:
-      * Under **{{ ui-key.yacloud.cdn.label_section-content }}**:
-        * Enable **{{ ui-key.yacloud.cdn.label_access }}**.
+      * Under **{{ ui-key.yacloud.cdn.label_resource-content }}**:
+        * Turn on **{{ ui-key.yacloud.cdn.label_access }}**.
         * In the **{{ ui-key.yacloud.cdn.label_content-query-type }}** field, select `{{ ui-key.yacloud.cdn.value_query-type-one-origin }}`.
-        * In the **{{ ui-key.yacloud.cdn.label_source-type }}** field, select `{{ ui-key.yacloud.cdn.value_source-type-bucket }}`.
+        * In the **{{ ui-key.yacloud.cdn.label_source-type }}** field, select `{{ ui-key.yacloud.cdn.label_bucket }}`.
 
           {% include [bucket-website-hosting-tip](../../_includes/cdn/bucket-website-hosting-tip.md) %}
 
         * In the **{{ ui-key.yacloud.cdn.label_bucket }}** field, select `<bucket_name_with_files>`.
         * In the **{{ ui-key.yacloud.cdn.label_protocol }}** field, select `{{ ui-key.yacloud.common.label_https }}`.
+        * In the **{{ ui-key.yacloud.cdn.label_host-header }}** field, select `{{ ui-key.yacloud.cdn.value_host-header-custom }}`. In the **{{ ui-key.yacloud.cdn.label_custom-host-header }}** field, specify the origin domain name, `<name_of_bucket_with_files>.{{ s3-storage-host }}`, for the source bucket to respond to CDN server requests correctly.
         * In the **{{ ui-key.yacloud.cdn.label_personal-domain }}** field, enter the primary domain name you will use to publish patches, e.g., `cdn.ycprojectblue.example`.
 
           {% note alert %}
@@ -325,17 +326,18 @@ Make sure that when a user sends a request, files are downloaded from the CDN se
 
           {% endnote %}
 
-      * Under **{{ ui-key.yacloud.cdn.label_section-additional }}**:
-        * In the **{{ ui-key.yacloud.cdn.label_redirect }}** field, select `{{ ui-key.yacloud.cdn.value_redirect-http-to-https }}`.
-        * In the **{{ ui-key.yacloud.cdn.label_certificate-type }}** field, specify `{{ ui-key.yacloud.cdn.value_certificate-custom }}` and select a [certificate](#add-certificate) for the `cdn.ycprojectblue.example` domain name.
-        * In the **{{ ui-key.yacloud.cdn.label_host-header }}** field, select `{{ ui-key.yacloud.cdn.value_host-header-custom }}`. In the **{{ ui-key.yacloud.cdn.label_custom-host-header }}** field, specify the origin domain name, `<name_of_bucket_with_files>.{{ s3-storage-host }}`, for the source bucket to respond to CDN server requests correctly.
+      * Under **{{ ui-key.yacloud.cdn.label_additional }}**, in the **{{ ui-key.yacloud.cdn.label_certificate-type }}** field, specify `{{ ui-key.yacloud.cdn.value_certificate-custom }}` and select a [certificate](#add-certificate) for the `cdn.ycprojectblue.example` domain name.
+
+      * Under **{{ ui-key.yacloud.cdn.label_resource-security }}**, in the **{{ ui-key.yacloud.cdn.label_redirect }}** field, select `{{ ui-key.yacloud.cdn.value_redirect-http-to-https }}`.
+
   1. Click **{{ ui-key.yacloud.common.continue }}**.
   1. Under **{{ ui-key.yacloud.cdn.label_resource-cache }}** in the **{{ ui-key.yacloud.cdn.label_resource-cache-cdn-cache }}** section, enable **{{ ui-key.yacloud.cdn.label_resource-cache-cdn-cache-enabled }}**.
 
       [Learn more about caching](../../cdn/concepts/caching.md)
 
   1. Click **{{ ui-key.yacloud.common.continue }}**.
-  1. Keep the default settings for **{{ ui-key.yacloud.cdn.label_resource-http-headers }}** and **{{ ui-key.yacloud.cdn.label_section-additional }}** and click **{{ ui-key.yacloud.common.continue }}**.
+  1. In the **{{ ui-key.yacloud.cdn.label_resource-http-headers }}** step, keep the default settings and click **{{ ui-key.yacloud.cdn.button_wizard-create }}**.
+  1. In the **{{ ui-key.yacloud.common.label_additionally }}** step, keep the default settings and click **{{ ui-key.yacloud.common.continue }}**.
 
 - CLI {#cli}
 
@@ -594,7 +596,7 @@ Make sure that when a user sends a request, files are downloaded from the CDN se
   1. Select the CDN resource you created (the list of resources will contain its primary domain name: `cdn.ycprojectblue.example`).
   1. Navigate to the **{{ ui-key.yacloud.cdn.label_resource-content }}** tab.
   1. Click **{{ ui-key.yacloud.shared.layout.PageContentActions.button_more_axqoH }}** and select ![image](../../_assets/console-icons/arrow-up-from-line.svg) **{{ ui-key.yacloud.cdn.button_resource-content-prefetch-cache }}**.
-  1. In the **{{ ui-key.yacloud.cdn.label_resource-content-prefetch-cache-paths }}** field, specify the path to the file stored in the origin while omitting the domain name:
+  1. In the **{{ ui-key.yacloud.cdn.label_resource-content-purging-cache-paths }}** field, specify the path to the file stored in the origin while omitting the domain name:
 
      ```text
      /ycgame-update-v1.1.exe

@@ -32,7 +32,7 @@
   1. Перейдите в сервис [Yandex Security Deck](https://center.yandex.cloud/security/).
   1. На панели слева выберите ![alerts](../../../_assets/security-deck/alerts.svg) **Алерты** → ![alt](../../../_assets/console-icons/list-check.svg) **Очередь алертов**.
   1. В верхней части окна выберите [окружение](../../concepts/workspace.md).
-  1. Отметьте ![image](../../../_assets/console-icons/check.svg) необходимые алерты и нажмите ![image](../../../_assets/console-icons/tag.svg) **Добавить теги**.
+  1. Отметьте ![image](../../../_assets/console-icons/check.svg) необходимые алерты и нажмите ![image](../../../_assets/console-icons/tag.svg) **Управлять тегами**.
   1. В открывшемся окне нажмите **Добавить тег** и введите название тега или выберите из списка.
 
 {% endlist %}

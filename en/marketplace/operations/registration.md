@@ -41,4 +41,4 @@ If you already have a user account, create a [billing account](../../billing/con
    1. {% include [create-ba-contacts-step](../../billing/_includes/create-ba-contacts-step.md) %}
    1. Click **{{ ui-key.yacloud.common.create }}**.
 
-   If you select the `{{ ui-key.yacloud_billing.billing.account.overview.payment-type_label_invoice }}` payment method, further instructions will be emailed to you at the address specified in your user account. Once your documents have been verified, you can activate your billing account and start using {{ yandex-cloud }}.
+   If you select the `Wire transfer` payment method, further instructions will be emailed to you at the address specified in your user account. Once your documents have been verified, you can activate your billing account and start using {{ yandex-cloud }}.

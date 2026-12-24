@@ -1,7 +1,7 @@
 
 
 1. Перейдите в сервис [{{ sd-full-name }}]({{ link-sd-main }}).
-1. На панели слева выберите ![alt](../../_assets/console-icons/shield.svg) **{{ ui-key.yacloud_org.security-center.overview.title_security-deck }}** → ![Database-Magnifier](../../_assets/console-icons/database-magnifier.svg) **{{ ui-key.yacloud_org.security-center.label_dspm }}**.
+1. На панели слева выберите ![alt](../../_assets/console-icons/shield.svg) **{{ ui-key.yacloud_org.security.label_security-deck_wtaTT }}** → ![Database-Magnifier](../../_assets/console-icons/database-magnifier.svg) **{{ ui-key.yacloud_org.security-center.label_dspm }}**.
 1. На странице модуля **{{ ui-key.yacloud_org.security-center.dspm.label_dspm }}** выберите `{{ ui-key.yacloud_org.security.dspm.DspmPageLayout.title_prefix_iWUEX }}{{ ui-key.yacloud_org.security.dspm.DspmPageLayout.title_discovery_kkTCM }}` и перейдите на вкладку **{{ ui-key.yacloud_org.security.dspm.DiscoveryScanCreatePage.label_scan-scopes_1wnUU }}**.
 1. Нажмите **{{ ui-key.yacloud_org.dspm.scan.action_create-scan }}** или **{{ ui-key.yacloud_org.security.dspm.DiscoveryScansPage.action_new-scan-scope_puKvy }}**, если у вас уже есть запущенное сканирование. Откроется окно создания области сканирования.
 1. Выберите нужные бакеты, каталоги или облака и нажмите **{{ ui-key.yacloud_org.security.discovery.action_include-in-scan_2wT6B }}**. 

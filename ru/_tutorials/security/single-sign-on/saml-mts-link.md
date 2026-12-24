@@ -182,7 +182,7 @@
 - Интерфейс {{ cloud-center }} {#cloud-center}
 
     1. На странице приложения `mts-link-saml` перейдите на вкладку **{{ ui-key.yacloud_org.organization.apps.AppPageLayout.attributes_to71e }}**.
-    1. Нажмите **{{ ui-key.yacloud_org.organization.apps.AppPageLayout.action_add_group_attribute }}**. Если атрибут группы уже существует, нажмите на строку с ним.
+    1. Нажмите **{{ ui-key.yacloud_org.organization.apps.AppAttributesPage.action_add_group_attribute_cGM1b }}**. Если атрибут группы уже существует, нажмите на строку с ним.
     1. Укажите параметры атрибута:
 
         * **{{ ui-key.yacloud_org.organization.apps.GroupAttributeFormDialog.field_attribute_name_rPYTn }}** — `http://schemas.xmlsoap.org/claims/Group`.

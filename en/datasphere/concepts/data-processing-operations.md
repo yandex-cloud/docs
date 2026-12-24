@@ -8,7 +8,7 @@ alternate:
 
 To work with {{ dataproc-name }} clusters, a project needs to be pre-configured. For more information, see [this concept](data-processing.md#settings).
 
-Regardless of the deployment option, all {{ dataproc-name }} clusters are charged based on the [{{ dataproc-full-name }} pricing policy](../../data-proc/pricing.md). To view all the clusters available in your project, navigate to **{{ ui-key.yc-ui-datasphere.project-page.project-resources }}** ⟶ ![image](../../_assets/data-processing/data-processing.svg) **{{ ui-key.yc-ui-datasphere.resources.dataProc }}** on the project page.
+Regardless of the deployment option, all {{ dataproc-name }} clusters are charged based on the [{{ dataproc-full-name }} pricing policy](../../data-proc/pricing.md). To view all the clusters available in your project, navigate to **Project resources** ⟶ ![image](../../_assets/data-processing/data-processing.svg) **{{ dataproc-full-name }}** on the project page.
 
 {% note warning %}
 
@@ -47,11 +47,11 @@ When working with Python Spark via {{ ml-platform-name }}, there is no need to m
 
 1. Once the installation is complete, from the top panel, select **Kernel** ⟶ **Restart kernel...**. If the installation completes without [errors](../troubleshooting/troubles-with-spark.md), the virtual environment will be automatically created and available in the Spark session using the `spark` variable.
 
-To synchronize the environment, the Spark connector settings in the **{{ ui-key.yc-ui-datasphere.spark-connector.s3-settings }}** section must specify the [static access key](../../iam/concepts/authorization/access-key.md) ID for the bucket and the [secret](secrets.md) containing the static access key.
+To synchronize the environment, the Spark connector settings in the **S3 settings** section must specify the [static access key](../../iam/concepts/authorization/access-key.md) ID for the bucket and the [secret](secrets.md) containing the static access key.
 
 {% note warning %}
 
-Python environment synchronization is running in test mode. To enable environment synchronization, in the Spark connector settings, under **{{ ui-key.yc-ui-datasphere.spark-connector.spark-settings }}**, specify the `.options` = `venv` parameter.
+Python environment synchronization is running in test mode. To enable environment synchronization, in the Spark connector settings, under **Spark settings**, specify the `.options` = `venv` parameter.
 
 {% endnote %}
 

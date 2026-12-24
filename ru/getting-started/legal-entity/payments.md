@@ -13,9 +13,9 @@ alternate:
 
 ## Активируйте платную версию {#pay-activate}
 
-1. В [сервисе {{ billing-name }}]({{ link-console-billing }}) на странице **{{ ui-key.yacloud_billing.billing.title_accounts }}** выберите платежный аккаунт.
-1. На странице ![image](../../_assets/console-icons/flag.svg) **{{ ui-key.yacloud_org.billing.account.switch_overview }}** нажмите кнопку **{{ ui-key.yacloud_billing.billing.account.button_billing-payment-action }}**.
-1. Подтвердите переход, для этого еще раз нажмите кнопку **{{ ui-key.yacloud_billing.billing.account.button_billing-payment-action }}**.
+1. В [сервисе {{ billing-name }}]({{ link-console-billing }}) на странице **Платёжные аккаунты** выберите платежный аккаунт.
+1. На странице ![image](../../_assets/console-icons/flag.svg) **{{ ui-key.yacloud_org.billing.account.switch_overview }}** нажмите кнопку **Перейти на платную версию**.
+1. Подтвердите переход, для этого еще раз нажмите кнопку **Перейти на платную версию**.
 
 После активации платной версии [баланс лицевого счета](../../billing/concepts/personal-account.md#balance) по умолчанию равен нулю. Мы рекомендуем следить за балансом и [пополнять](../../billing/operations/pay-the-bill.md) его до положительного значения.
 
@@ -38,15 +38,15 @@ alternate:
 
 
 Чтобы пополнить лицевой счет:
-1. В [сервисе {{ billing-name }}]({{ link-console-billing }}) на странице **{{ ui-key.yacloud_billing.billing.title_accounts }}** выберите платежный аккаунт.
-1. Нажмите кнопку **{{ ui-key.yacloud_billing.billing.account.dashboard-overview.button_refill }}**.
+1. В [сервисе {{ billing-name }}]({{ link-console-billing }}) на странице **Платёжные аккаунты** выберите платежный аккаунт.
+1. Нажмите кнопку **Пополнить баланс**.
 1. Выберите способ оплаты:
 
   {% list tabs group=payments %}
 
   - Банковская карта {#card}
 
-    Введите сумму платежа и нажмите кнопку **{{ ui-key.yacloud_billing.billing.account.dashboard-overview.popup-refill_button_individual-action }}**. Затем введите данные карты и нажмите кнопку **Оплатить**.
+    Введите сумму платежа и нажмите кнопку **Пополнить баланс**. Затем введите данные карты и нажмите кнопку **Оплатить**.
 
     {% include [payment-card-types](../../_includes/billing/payment-card-types-business.md) %}
 
@@ -54,7 +54,7 @@ alternate:
 
   - Банковский перевод {#transfer}
 
-    Введите сумму платежа и нажмите кнопку **{{ ui-key.yacloud_billing.billing.account.dashboard-overview.popup-refill_button_company-action }}**.
+    Введите сумму платежа и нажмите кнопку **Выписать счет**.
 
     Система сформирует счет для оплаты. Распечатайте счет и используйте его для оплаты в отделении банка или через систему клиент-банк.
 
@@ -102,6 +102,6 @@ _Уведомления о потреблении_ — это способ ко�
 
 ## Контролируйте историю платежей {#control-pay}
 
-Всю историю зачислений на [лицевой счет](../../billing/concepts/personal-account.md#balance) вы можете отслеживать либо на странице **{{ ui-key.yacloud_billing.billing.account.switch_history }}**, либо в сервисе Яндекс Баланс. Способ отслеживания зависит от вашего юридического статуса ([типа платежного аккаунта](../../billing/concepts/billing-account.md#ba-types)).
+Всю историю зачислений на [лицевой счет](../../billing/concepts/personal-account.md#balance) вы можете отслеживать либо на странице **История платежей**, либо в сервисе Яндекс Баланс. Способ отслеживания зависит от вашего юридического статуса ([типа платежного аккаунта](../../billing/concepts/billing-account.md#ba-types)).
 
 Организации и ИП могут отслеживать всю историю зачислений в сервисе Яндекс Баланс на странице [Счета](https://balance.yandex.ru/invoices.xml).

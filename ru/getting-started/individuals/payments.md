@@ -23,9 +23,9 @@ alternate:
 
 ## Пополните лицевой счет {#pay-personal-account}
 
-1. В [сервисе {{ billing-name }}]({{ link-console-billing }}) в разделе **{{ ui-key.yacloud_billing.billing.title_accounts }}** выберите платежный аккаунт.
-1. Нажмите кнопку **{{ ui-key.yacloud_billing.billing.account.dashboard-overview.button_refill }}**.
-1. Введите сумму платежа и нажмите кнопку **{{ ui-key.yacloud_billing.billing.account.dashboard-overview.popup-refill_button_individual-action }}**.
+1. В [сервисе {{ billing-name }}]({{ link-console-billing }}) в разделе **Платёжные аккаунты** выберите платежный аккаунт.
+1. Нажмите кнопку **Пополнить баланс**.
+1. Введите сумму платежа и нажмите кнопку **Пополнить баланс**.
 1. Введите данные карты и нажмите кнопку **Оплатить**.
 
 {% include [payment-card-types](../../_includes/billing/payment-card-types.md) %}
@@ -60,18 +60,18 @@ _Уведомления о потреблении_ — это способ ко�
 
 ## Контролируйте историю платежей {#control-pay}
 
-Всю историю зачислений на [лицевой счет](../../billing/concepts/personal-account.md#balance) вы можете отслеживать либо на странице **{{ ui-key.yacloud_billing.billing.account.switch_history }}**, либо в сервисе [Яндекс Баланс](https://yandex.ru/support/balance/operations/find-bill.html). Способ отслеживания зависит от вашего юридического статуса ([типа платежного аккаунта](../../billing/concepts/billing-account.md#ba-types)).
+Всю историю зачислений на [лицевой счет](../../billing/concepts/personal-account.md#balance) вы можете отслеживать либо на странице **История платежей**, либо в сервисе [Яндекс Баланс](https://yandex.ru/support/balance/operations/find-bill.html). Способ отслеживания зависит от вашего юридического статуса ([типа платежного аккаунта](../../billing/concepts/billing-account.md#ba-types)).
 Информация о чеках формируется сервисом Яндекс Баланс (подробнее в документации [Яндекс Баланса](https://yandex.ru/support/balance/concepts/receipts.html)).
 
-Физические лица могут посмотреть всю историю зачислений на странице **{{ ui-key.yacloud_billing.billing.account.switch_history }}**.
+Физические лица могут посмотреть всю историю зачислений на странице **История платежей**.
 <br/>Все платежи расположены в хронологическом порядке (самый старый платеж находится в самом низу).
 <br/>Чтобы отфильтровать платежи, задайте необходимый период. Результаты отобразятся в таблице со следующими колонками:
 
   Название  | Описание
   ----- | -----
-  {{ ui-key.yacloud_billing.billing.account.history.column_description }} | Подробная информация о платеже.
-  {{ ui-key.yacloud_billing.billing.account.history.column_date }} | Дата зачисления средств на баланс лицевого счета.
-  {{ ui-key.yacloud_billing.billing.account.history.column_status }} | Статус платежа.
-  {{ ui-key.yacloud_billing.billing.account.history.column_money }} | Фактически зачисленные средства на баланс лицевого счета, в рублях.
+  Описание | Подробная информация о платеже.
+  Дата платежа | Дата зачисления средств на баланс лицевого счета.
+  Статус | Статус платежа.
+  Сумма платежа | Фактически зачисленные средства на баланс лицевого счета, в рублях.
 
 <br/>История платежей содержит агрегированные данные по всем сервисам. Подробная информация по оказанным услугам доступа на странице [Детализация](../../billing/operations/check-charges.md).

@@ -12,7 +12,7 @@ alternate:
 
 - Интерфейс {{ monium-name }} {#console}
 
-  На главной странице сервиса [{{ monium-name }}]({{ link-monium }}) слева выберите ![alt](../../_assets/console-icons/shield-exclamation.svg) **Алерты и SLO** → ![alt](../../_assets/console-icons/calculator.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.slo.title }}**.
+  На главной странице сервиса [{{ monium-name }}]({{ link-monium }}) слева выберите ![alt](../../_assets/console-icons/shield-exclamation.svg) **Алерты и SLO** → ![alt](../../_assets/console-icons/calculator.svg) **SLO**.
 
 {% endlist %}
 

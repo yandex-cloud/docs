@@ -18,7 +18,7 @@ alternate:
 
   1. В [консоли управления]({{ link-console-main }}) выберите каталог, в котором вы хотите привязать защищаемый ресурс к политике.
   1. [Перейдите]({{ link-console-main }}/link/backup) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_backup }}**.
-  1. На панели слева выберите ![policies](../../../_assets/console-icons/calendar.svg) **{{ ui-key.yacloud_billing.backup.label_policies }}**.
+  1. На панели слева выберите ![policies](../../../_assets/console-icons/calendar.svg) **{{ ui-key.yacloud.backup.label_policies }}**.
   1. Выберите политику, к которой вы хотите привязать ВМ или сервер.
   1. В блоке **{{ ui-key.yacloud.backup.title_linked-recourses }}** нажмите кнопку ![image](../../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.backup.button_attach-instance }}** и в открывшемся окне:
 
@@ -31,7 +31,7 @@ alternate:
       1. В поле ниже выберите нужный ресурс выбранного ранее типа.
 
           Если ресурса, который вы хотите привязать к политике, нет в списке, убедитесь, что он подключен к {{ backup-name }}.
-      1. Нажмите кнопку **{{ ui-key.yacloud_billing.backup.button_attach-instance-submit }}**.
+      1. Нажмите кнопку **{{ ui-key.yacloud.compute.components.AttachInstanceToPoolDialog.button_attach_pHLyg }}**.
 
 - CLI {#cli}
 

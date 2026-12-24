@@ -213,8 +213,8 @@ For further diagnostics, follow the [{{ k8s }} guide on checking DNS](https://ku
 
 1. In the [management console]({{ link-console-main }}), select the folder.
 1. [Navigate]({{ link-console-main }}/link/managed-kubernetes) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-kubernetes }}**.
-1. Locate the {{ managed-k8s-name }} cluster you need in the list, click its name, and select the **{{ ui-key.yacloud.k8s.cluster.switch_nodes-manager }}** tab.
-1. Go to the **{{ ui-key.yacloud.k8s.nodes.label_nodes }}** tab and click the name of any {{ managed-k8s-name }} node.
+1. Locate the {{ managed-k8s-name }} cluster you need in the list, click its name, and select the **{{ ui-key.yacloud.k8s.cluster.switch_k8s-resources }}** tab.
+1. Go to the **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_nodes }}** tab and click the name of any {{ managed-k8s-name }} node.
 1. Navigate to the **{{ ui-key.yacloud.k8s.node.overview.label_monitoring }}** tab.
 1. Make sure that, in the **CPU, [cores]** chart, the `used` CPU values have not reached the `total` available CPU values. Check this for each {{ managed-k8s-name }} cluster node.
 

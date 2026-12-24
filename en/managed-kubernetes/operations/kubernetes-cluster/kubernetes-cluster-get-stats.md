@@ -35,7 +35,7 @@ There are several alternative ways:
 - Management console {#console}
 
   1. In the [management console]({{ link-console-main }}), go to the {{ managed-k8s-name }} cluster page.
-  1. Navigate to the **{{ ui-key.yacloud.common.overview }}** tab, then to **{{ ui-key.yacloud.k8s.cluster.overview.label_master-title }}**.
+  1. Navigate to the **{{ ui-key.yacloud.common.overview }}** tab, then to **Master**.
 
       Widgets with {{ managed-k8s-name }} master metrics will open. The metrics are listed in the [reference](../../metrics.md#managed-kubernetes-master-metrics).
 
@@ -52,7 +52,7 @@ There are several alternative ways:
 - Management console {#console}
 
   1. In the [management console]({{ link-console-main }}), go to the {{ managed-k8s-name }} cluster page.
-  1. Navigate to the **{{ ui-key.yacloud.k8s.cluster.switch_nodes-manager }}** tab, then to **{{ ui-key.yacloud.k8s.nodes.label_nodes }}**.
+  1. Navigate to the **{{ ui-key.yacloud.k8s.cluster.switch_k8s-resources }}** tab, then to **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_nodes }}**.
   1. Select the node you want to view statistics for and go to the **{{ ui-key.yacloud.k8s.node.overview.label_monitoring }}** tab.
 
       Widgets with {{ managed-k8s-name }} node metrics will open. The metrics are listed in the [reference](../../metrics.md#managed-kubernetes-node-metrics).
@@ -88,7 +88,7 @@ There are several alternative ways:
 ## Viewing statistics in {{ monitoring-name }} {#monitoring}
 
 1. Open the {{ monitoring-name }} [home page]({{ link-monitoring }}).
-1. In the left-hand panel, select **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.explorer.title }}**.
+1. In the left-hand panel, select **Metrics**.
 1. In the request field, click ![image](../../../_assets/console-icons/code.svg).
 1. [Make a request for statistics](#requests-in-monitoring).
 1. Specify the period to view the statistics for.

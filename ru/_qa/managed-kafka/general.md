@@ -29,13 +29,13 @@
 
 Для `disk.used_bytes` используются пороги для оповещения. Их рекомендуемые значения:
 
-* `{{ ui-key.yacloud_monitoring.alert.status_alarm }}` — 90% дискового пространства.
-* `{{ ui-key.yacloud_monitoring.alert.status_warn }}` — 80% дискового пространства.
+* `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}` — 90% дискового пространства.
+* `{{ ui-key.yacloud.dashboard.monium.statusWarning }}` — 80% дискового пространства.
 
 Значения порогов задаются только в байтах. Например, рекомендуемые значения для диска размером в 100 ГБ:
 
-* `{{ ui-key.yacloud_monitoring.alert.status_alarm }}` — `96636764160` байт (90%).
-* `{{ ui-key.yacloud_monitoring.alert.status_warn }}` — `85899345920` байт (80%).
+* `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}` — `96636764160` байт (90%).
+* `{{ ui-key.yacloud.dashboard.monium.statusWarning }}` — `85899345920` байт (80%).
 
 #### Почему кластер работает медленно, хотя вычислительные ресурсы использованы не до предела? {#throttling}
 

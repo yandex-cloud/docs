@@ -6,7 +6,7 @@ alternate:
 ---
 # Adding an origin group to a resource
 
-To add an [origin group](../../concepts/origins.md#groups) to a [resource](../../concepts/resource.md), under **{{ ui-key.yacloud.cdn.label_section-content }}**, select the appropriate **Origin group** when [creating](../resources/create-resource.md) or [updating the resource settings](../resources/configure-basics.md).
+To add an [origin group](../../concepts/origins.md#groups) to a [resource](../../concepts/resource.md), under **{{ ui-key.yacloud.cdn.label_resource-content }}**, select the appropriate **Origin group** when [creating](../resources/create-resource.md) or [updating the resource settings](../resources/configure-basics.md).
 
 ## Adding an origin group when creating a resource {#connect-while-creating}
 
@@ -20,7 +20,7 @@ To add an [origin group](../../concepts/origins.md#groups) to a [resource](../..
 
   1. Click **{{ ui-key.yacloud.cdn.button_resource-create }}**.
 
-  1. Under **{{ ui-key.yacloud.cdn.label_section-content }}**, select `{{ ui-key.yacloud.cdn.value_query-type-group-origin }}` in the **{{ ui-key.yacloud.cdn.label_content-query-type }}** field.
+  1. Under **{{ ui-key.yacloud.cdn.label_resource-content }}**, select `{{ ui-key.yacloud.cdn.value_query-type-group-origin }}` in the **{{ ui-key.yacloud.cdn.label_content-query-type }}** field.
 
   1. Select an origin group.
 

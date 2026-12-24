@@ -3,7 +3,7 @@
 1. В поле **{{ ui-key.yacloud_org.organization.security-settings.ScopeCardBlock.include_label_8Kp2A }}** выберите:
 
     * `{{ ui-key.yacloud_org.organization.security-settings.AppsCard.scope_all_iXjnP }}` — чтобы создаваемая политика применялась к аутентификации пользователей во всех SAML- и OIDC-приложениях организации.
-    * `{{ ui-key.yacloud_org.organization.security-settings.ScopeCardBlock.selected_resources_qvwZX }}` — чтобы политика применялась к аутентификации только в выбранных SAML- и OIDC-приложениях.
+    * `{{ ui-key.yacloud_org.organization.security-settings.ScopeCardBlock.selected_resources_hY9n6 }}` — чтобы политика применялась к аутентификации только в выбранных SAML- и OIDC-приложениях.
 
         В появившемся поле выберите нужные приложения. При необходимости воспользуйтесь строкой поиска по имени или идентификатору приложения.
 1. (Опционально) В поле **{{ ui-key.yacloud_org.organization.security-settings.ScopeCardBlock.exclude_label_4Mn7B }}** выберите SAML- и OIDC-приложения, к аутентификации в которых не будет применяться политика.

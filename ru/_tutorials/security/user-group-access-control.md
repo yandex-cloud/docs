@@ -36,7 +36,7 @@
 Зарегистрируйтесь в {{ yandex-cloud }} и создайте [платежный аккаунт](../../billing/concepts/billing-account.md):
 
 1. Перейдите в [консоль управления]({{ link-console-main }}), затем войдите в {{ yandex-cloud }} или зарегистрируйтесь.
-1. На странице **[{{ ui-key.yacloud_billing.billing.label_service }}]({{ link-console-billing }})** убедитесь, что у вас подключен платежный аккаунт, и он находится в [статусе](../../billing/concepts/billing-account-statuses.md) `ACTIVE` или `TRIAL_ACTIVE`. Если платежного аккаунта нет, [создайте его](../../billing/quickstart/index.md).
+1. На странице **[{{ ui-key.yacloud.component.navigation-menu.label_billing }}]({{ link-console-billing }})** убедитесь, что у вас подключен платежный аккаунт, и он находится в [статусе](../../billing/concepts/billing-account-statuses.md) `ACTIVE` или `TRIAL_ACTIVE`. Если платежного аккаунта нет, [создайте его](../../billing/quickstart/index.md).
 
 ## Создайте организацию {#create-organization}
 
@@ -107,11 +107,11 @@
 
       1. {% include [move-to-billing-step](../../billing/_includes/move-to-billing-step.md) %}
       1. Выберите ваш платежный аккаунт.
-      1. На странице с информацией об аккаунте убедитесь, что в блоке **{{ ui-key.yacloud_billing.billing.account.dashboard-resources.title_section-billable }}** указаны оба созданных облака — `production` и `testing`.
+      1. На странице с информацией об аккаунте убедитесь, что в блоке **{{ ui-key.yacloud_org.billing.account.entities.label_section-title }}** указаны оба созданных облака — `production` и `testing`.
       1. Если какое-то из облаков (или оба облака) отсутствуют в этом блоке, привяжите их:
 
-          1. В блоке **{{ ui-key.yacloud_billing.billing.account.dashboard-resources.title_section-billable }}** нажмите кнопку ![link](../../_assets/console-icons/link.svg) **{{ ui-key.yacloud_billing.billing.account.dashboard-resources.button_bind-cloud }}**.
-          1. В открывшемся окне выберите облако, которое необходимо привязать, и нажмите кнопку **{{ ui-key.yacloud_billing.billing.accounts.button_bind }}**.
+          1. В блоке **{{ ui-key.yacloud_org.billing.account.entities.label_section-title }}** нажмите кнопку ![link](../../_assets/console-icons/link.svg) **Привязать облако**.
+          1. В открывшемся окне выберите облако, которое необходимо привязать, и нажмите кнопку **Привязать**.
 
     {% endlist %}
 

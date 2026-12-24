@@ -20,7 +20,7 @@ alternate:
 
   1. {% include [move-to-billing-step](../_includes/move-to-billing-step.md) %}
   1. Выберите аккаунт, для которого хотите получить детализацию.
-  1. На панели слева выберите ![image](../../_assets/console-icons/square-chart-column.svg) **{{ ui-key.yacloud_billing.billing.account.switch_detail }}**.
+  1. На панели слева выберите ![image](../../_assets/console-icons/square-chart-column.svg) **{{ ui-key.yacloud_billing_account.create-detail-export-dialog.field_detail-type }}**.
   1. Справа вверху нажмите ![image](../../_assets/console-icons/arrow-up-right-from-square.svg) **{{ ui-key.yacloud_org.billing.account.detail.button_move-to-datalens-header }}**.
   1. Нажмите **Создать подключение**.
   1. В открывшемся окне укажите название подключения и нажмите **Создать**.

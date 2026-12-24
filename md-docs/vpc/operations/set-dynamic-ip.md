@@ -12,7 +12,7 @@
    1. [Перейдите](https://console.yandex.cloud/link/vpc) в сервис **Virtual Private Cloud**.
    1. На панели слева выберите ![image](../../_assets/console-icons/map-pin.svg) **Публичные IP-адреса**.
    1. Нажмите ![image](../../_assets/console-icons/ellipsis.svg) в строке нужного адреса и выберите **Сделать динамическим**.
-   1. В открывшемся окне нажмите **Изменить**.
+   1. В открывшемся окне нажмите **Сделать динамическим**.
 
 - CLI {#cli}
 

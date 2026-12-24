@@ -179,7 +179,7 @@ You need to create a connection only when connecting the trail to {{ yq-short-na
     1. In the [management console]({{ link-console-main }}), select `example-folder`.
     1. [Navigate]({{ link-console-main }}/link/audit-trails) to **{{ ui-key.yacloud.iam.folder.dashboard.label_audit-trails }}**.
     1. Select the `logsyq` trail.
-    1. At the top right, click ![cube](../../../_assets/console-icons/cube.svg) **{{ ui-key.yacloud.audit-trails.button_process-in-yq }}**.
+    1. At the top right, click ![cube](../../../_assets/console-icons/cube.svg) **Process in YQ**.
     1. Create a connection:
         * Select the `bucket-yq-sa` **{{ ui-key.yacloud.common.resource-acl.label_service-account }}**.
         * Leave the other settings at their defaults.
@@ -202,7 +202,7 @@ Open the page to create an analytical query to {{ at-name }} logs:
     1. In the [management console]({{ link-console-main }}), select the folder with your trail.
     1. [Navigate]({{ link-console-main }}/link/audit-trails) to **{{ ui-key.yacloud.iam.folder.dashboard.label_audit-trails }}**.
     1. Select the trail for which you configured a [connection to {{ yq-short-name }}](#trail-yq).
-    1. Click **{{ ui-key.yacloud.audit-trails.button_process-in-yq }}** to go to the analytical query execution page.
+    1. Click **Process in YQ** to go to the analytical query execution page.
 
 {% endlist %}
 

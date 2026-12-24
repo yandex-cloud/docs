@@ -27,9 +27,9 @@ For more information, see [How to add a dashboard parameter](../../operations/da
 
 {% include [dash-parameters](../../../_includes/monitoring/dash-parameters.md) %}
 
-For parameters of the *{{ ui-key.yacloud_monitoring.component.parametrizer.type.query }}* and *{{ ui-key.yacloud_monitoring.component.parametrizer.type.custom }}* type, the *{{ ui-key.yacloud_monitoring.component.parametrizer.dashboard.multivalue-key-value }}* setting is available to select multiple parameter values at the same time.
+For parameters of the *Label* and *Custom* type, the *Multivalue* setting is available to select multiple parameter values at the same time.
 
-For all parameter types, you can set the *{{ ui-key.yacloud_monitoring.component.parametrizer.default-value }}* that will be used when loading a dashboard in the {{ monitoring-full-name }} web interface.
+For all parameter types, you can set the *Default value* that will be used when loading a dashboard in the {{ monitoring-full-name }} web interface.
 
 ### Parameter substitution {#templates}
 
@@ -54,11 +54,11 @@ Substituting parameter values in query strings when [adding a widget to the dash
 
 ### Label value filter {#common-labels-filter}
 
-The label value filter enables you to limit the list of possible parameter values of the *{{ ui-key.yacloud_monitoring.component.parametrizer.type.query }}* type. The filter specifies labels and their values. The filter is applied to all parameters of the *{{ ui-key.yacloud_monitoring.component.parametrizer.type.query }}* type at the same time.
+The label value filter enables you to limit the list of possible parameter values of the *Label* type. The filter specifies labels and their values. The filter is applied to all parameters of the *Label* type at the same time.
 
 #### Examples of filtering label values {#common-labels-filter-example}
 
-Let's assume a dashboard has a specified *{{ ui-key.yacloud_monitoring.component.parametrizer.type.query }}* type parameter for the `cluster` label which takes the `prod`, `preprod-1`, `preprod-2`, and `testing` values.
+Let's assume a dashboard has a specified *Label* type parameter for the `cluster` label which takes the `prod`, `preprod-1`, `preprod-2`, and `testing` values.
 
 Filtering settings and result:
 
@@ -77,7 +77,7 @@ Below is a more complex example. Let's say the system has the following metrics:
 Filtering settings:
 
 * The filter contains the `cluster=*prod*` value.
-* The dashboard has the *{{ ui-key.yacloud_monitoring.component.parametrizer.type.query }}* type parameters specified for the `cluster` and `account` labels.
+* The dashboard has the *Label* type parameters specified for the `cluster` and `account` labels.
 
 Result:
 

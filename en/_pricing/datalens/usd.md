@@ -1,3 +1,4 @@
-Service | Price per month, without VAT
+Product | Price per month, without VAT
 ----- | -----
-| Seat in {{ datalens-name }} | {{ sku|USD|datalens.users.v1|string }} |
+| One seat per {{ datalens-name }} instance | Free of charge |
+| Two or more seats | {{ sku|USD|datalens.users.v1|string }} per seat |

@@ -118,7 +118,7 @@ You need a [workload identity federation](../../iam/concepts/workload-identity.m
   1. In the **{{ ui-key.yacloud.iam.federations.field_audiences }}** field, enter the token recipient: `https://github.com/<GitHub_user_name>`.
   1. In the **{{ ui-key.yacloud.iam.federations.field_jwks }}** field, enter the URL of the public key list: `https://token.actions.githubusercontent.com/.well-known/jwks`.
   1. In the **{{ ui-key.yacloud.iam.federations.field_name }}** field, enter the federation name: `ci-cd-github-federation`.
-  1. Click **{{ ui-key.yacloud_billing.iam.cloud.create.popup-create-cloud_button_add }}**.
+  1. Click **{{ ui-key.yacloud.common.create }}**.
 
 - {{ yandex-cloud }} CLI {#cli}
 

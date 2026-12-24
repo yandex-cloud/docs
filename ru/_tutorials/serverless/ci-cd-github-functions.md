@@ -118,7 +118,7 @@
   1. В поле **{{ ui-key.yacloud.iam.federations.field_audiences }}** введите получателя токена: `https://github.com/<имя_пользователя_GitHub>`.
   1. В поле **{{ ui-key.yacloud.iam.federations.field_jwks }}** введите URL списка публичных ключей: `https://token.actions.githubusercontent.com/.well-known/jwks`.
   1. В поле **{{ ui-key.yacloud.iam.federations.field_name }}** введите имя федерации: `ci-cd-github-federation`.
-  1. Нажмите **{{ ui-key.yacloud_billing.iam.cloud.create.popup-create-cloud_button_add }}**.
+  1. Нажмите **{{ ui-key.yacloud.common.create }}**.
 
 - {{ yandex-cloud }} CLI {#cli}
 

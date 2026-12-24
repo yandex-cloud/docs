@@ -4,7 +4,7 @@
 
 Чтобы посмотреть графики в консоли управления, [откройте страницу сервера](../../../baremetal/operations/servers/get-info.md) и перейдите на вкладку **{{ ui-key.yacloud.baremetal.label_server-monitoring }}**.
 
-Чтобы открыть готовый дашборд, в [{{ monium-name }}]({{ link-monium }}) выберите проект каталога с сервером. Откройте раздел **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.dashboards.title }}**. На вкладке **{{ ui-key.yacloud_monitoring.dashboard.tab.service-dashboards }}** найдите дашборд по названию сервиса {{ baremetal-name }}.
+Чтобы открыть готовый дашборд, в [{{ monium-name }}]({{ link-monium }}) выберите проект каталога с сервером. Откройте раздел **Дашборды**. На вкладке **Сервисные дашборды** найдите дашборд по названию сервиса {{ baremetal-name }}.
 
 Общие метки для метрик сервиса {{ baremetal-name }}:
 

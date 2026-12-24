@@ -18,7 +18,7 @@ alternate:
 
 - Интерфейс {{ monium-name }} {#console}
 
-  1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![image](../../_assets/console-icons/compass.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.all-panel.menu.category.explore }}** → ![image](../../_assets/console-icons/rectangle-pulse.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.explorer.title }}**.
+  1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![image](../../_assets/console-icons/compass.svg) **Обзор** → ![image](../../_assets/console-icons/rectangle-pulse.svg) **Метрики**.
   1. Вверху на шкале времени задайте промежуток поиска данных.
   1. В строке запроса укажите метки метрик ресурсов {{ yandex-cloud }}:
 
@@ -28,7 +28,7 @@ alternate:
       * `name` = `cpu_usage` — загрузка CPU;
       * (опционально) `resource_id` = `<идентификатор_ВМ>` — чтобы посмотреть метрики конкретной виртуальной машины.
 
-  1. Нажмите **{{ ui-key.yacloud_monitoring.querystring.button.apply-and-parse }}**.
+  1. Нажмите **Выполнить**.
 
   Подробнее о поиске и анализе метрик читайте в разделе [{#T}](../../monium/metrics/metric-explorer.md).
 
@@ -44,7 +44,7 @@ alternate:
 
 - Интерфейс {{ monium-name }} {#console}
 
-  1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![image](../../_assets/console-icons/compass.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.all-panel.menu.category.explore }}** → ![image](../../_assets/console-icons/rectangle-pulse.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.explorer.title }}**.
+  1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![image](../../_assets/console-icons/compass.svg) **Обзор** → ![image](../../_assets/console-icons/rectangle-pulse.svg) **Метрики**.
   1. Вверху на шкале времени задайте промежуток поиска данных.
   1. В строке запроса укажите метки метрик ресурсов {{ yandex-cloud }}:
 
@@ -54,7 +54,7 @@ alternate:
       * `name` = `disk.read_bytes` — количество байт, прочитанных с диска или имя другой метрики диска из [справочника](../metrics.md);
       * (опционально) `disk` = `<идентификатор_диска>` — чтобы посмотреть метрики конкретного диска.
 
-  1. Нажмите **{{ ui-key.yacloud_monitoring.querystring.button.apply-and-parse }}**.
+  1. Нажмите **Выполнить**.
 
   Подробнее о поиске и анализе метрик читайте в разделе [{#T}](../../monium/metrics/metric-explorer.md).
 

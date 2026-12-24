@@ -1012,6 +1012,36 @@ default:
   si-name: Serverless Integrations
   sk-hybrid-full-name: Yandex SpeechKit Hybrid
   sk-hybrid-name: SpeechKit Hybrid
+  sku|KZT|datalens:
+    users:
+      v1|number: 4950
+      v1|string: ₸4950
+  sku|KZT|storage:
+    bucket:
+      used_space:
+        standard|pricingRate:
+          720|month|number: 11.88
+          720|month|string: ₸11.88
+  sku|KZT|vpc:
+    gateway:
+      shared_egress_gateway:
+        v1|number: 1.9764
+        v1|string: ₸1.9764
+  sku|RUB|datalens:
+    users:
+      v1|number: 990
+      v1|string: ₽990
+  sku|RUB|storage:
+    bucket:
+      used_space:
+        standard|pricingRate:
+          720|month|number: 2.376
+          720|month|string: ₽2.376
+  sku|RUB|vpc:
+    gateway:
+      shared_egress_gateway:
+        v1|number: 0.39528
+        v1|string: ₽0.39528
   sku|USD|ai:
     datasphere:
       computing:
@@ -1110,6 +1140,7 @@ default:
         v3|string: $0.0027049176
   sku|USD|datalens:
     users:
+      v1|number: 8.1147528
       v1|string: $8.1147528
   sku|USD|datasphere:
     docker|number: 0.0000106557
@@ -1542,6 +1573,11 @@ default:
       vod:
         v1|number: 0.000025082
         v1|string: $0.000025082
+  sku|USD|vpc:
+    gateway:
+      shared_egress_gateway:
+        v1|number: 0.0032399995
+        v1|string: $0.0032399995
   sku|USD|ydb:
     v1:
       serverless:
@@ -1624,7 +1660,7 @@ default:
   stt-streaming-fileSize: 10 MB
   subnet-id: b0rcctk2rvtr8efcch64
   subnet-name: default-ru-central1-c
-  support-center-name: Support Center
+  support-center-name: Cloud Center
   support-passport-create: https://yandex.com/support/passport/authorization/registration.html
   sw-full-name: Yandex Workflows
   sw-name: Workflows
@@ -1749,32 +1785,8 @@ default:
               ingest_all:
                 title: Upload from all databases
               title: PostgreSQL source
-    datalens:
-      component:
-        access-rights:
-          view:
-            button_access-to-dash: Dashboard access
-            button_add: Add
-            section_main-title: Permissions
-        aside-header:
-          view:
-            switch_dashboards: Dashboards
-        iam-access-dialog:
-          action_add-user: Add user
-          action_save: Save
-        plugin-with-menu:
-          view:
-            button_duplicate: Duplicate
-      main:
-        service-settings:
-          view:
-            branding-tabs-user-title: Users
-        user-management:
-          view:
-            button_invite-user: Invite users
     sourcecraft:
       appsec:
-        paywall-action-billing_e7ueS: Start free trial
         title_alert-status_8gX2y: Alert status
         title_overview-sast_i4bAJ: Code analysis alerts
         title_overview-sca_nxbV5: Dependency scanning alerts
@@ -1788,46 +1800,22 @@ default:
         action_start_7MWxe: Launch now
         action_start-workflow_njaSz: New launch
         title_cicd_qoXmk: CI/CD
-        value_status-created_9AAET: Queued
         value_succeeded_3Dd8C: Success
       lib:
         home_t2KmK: Home
         organizations_5CjkW: Organizations
-        repositories_vLJYc: Repositories
         settings_cwUYS: Settings
         value_role-org-admin_sTd3t: Organization admin
         value_role-org-owner_f9UaR: Organization owner
       mainApp:
-        route_create-repository_4e8Ef: Create repository
         route_repositories_hzdYT: Repositories
         route_security_4Dbxc: Security
         route_security-overview_dQuX9: Overview
         route_service-connections_2PPgz: Service connections
-      orgCommon:
-        link_your-craftspace_bHYz8: Your craftspace
       repo:
         action_cicd_4jypo: CI/CD
         action_commit_brj4B: Commit changes
         action_edit_ahQT7: Edit
-        button_commit_si86H: Commit changes
-        button_use-template_ttBnP: Use template
-        field_after-commit-action_mKjo4: After commit action
-        field_commit-branch_d1Mzi: Commit branch
-        field_text_commit-directly-to-the-branch_mBfk8: 'Commit directly to the branch:'
-        option_just-commit_to5sC: Just commit
-        title_navigation-code_8bgjg: Code
-        title_navigation-repository-settings_35xCK: Repository settings
-      repoCreate:
-        button_browse-templates_bP3xB: Browse templates
-        button_create-repo_nMrwv: Create repository
-        button_preview-template_2WJAq: Preview
-        section_template_vc5Jc: Repository template
-        title_create-blank_2CxnQ: Blank repository
-        title_new-repo-details_riAaE: Your new repository details
-        title_owner-field_7gbCn: Owner
-        title_repo-field_p5MD3: Name
-      repoSettings:
-        field_description_1274t: Description
       serviceConnections:
         button_add-connection_6Bj7i: New service connection
         button_create-connection_uyK29: Create service connection
@@ -1835,43 +1823,9 @@ default:
         section_cloud-settings_tDMfn: Yandex Cloud settings
         section_scope_9gXcu: Scope
         title_oidc-federation_eC6Jw: Workload identity federation
-    support-center:
-      billing-account:
-        common:
-          action_edit: Edit
-          title_billing-account: Billing account
-      common:
-        plans: Service plans
-        tickets: Tickets
-      search:
-        common:
-          action_search-in-documentation: Search documentation
-      tariff-plans:
-        info:
-          action_go: Go
-          action_leave-request: Send a request
-          context_response-critical: Critical
-        tariff-card:
-          title_business: Business
-          title_free: Basic
-          title_premium: Premium
-      ticket:
-        create:
-          action_create-ticket: Create ticket
-          field_service: Service
-          field_subject: Subject
-          title_create-ticket-page: New ticket
-      tickets:
-        common:
-          action_create-ticket: Create ticket
-          label_ticket-type-incident: Medium priority
-          label_ticket-type-question: Question
-        filters:
-          action_reset-filters: Reset filters
-        list:
-          title_ticket_table: Tickets
     yacloud_billing_account:
       billing-account-detail:
+        column_expense: Due and payable
         filter_label-labels-all: All labels
         filter_label-products-all: All products
         filter_label-services-all: All services
@@ -1892,180 +1846,21 @@ default:
         section_country: Country
         section_organization: Organization
         section_payment_method: Payment method
-    yacloud_billing:
-      alb:
-        button_add-modification: Change header
-        button_add-upgrade-type: Add upgrade type
-        label_backends: Backends
-        label_listener-type: Listener type
-        label_max-timeout: Maximum timeout, sec.
-        label_path: Path
-      backup:
-        button_attach-instance-submit: Attach
-        label_instances: Virtual machines
-        label_policies: Backup policies
-      billing:
-        account:
-          acts_batch-download-text_pdf: Download documents (PDF)
-          acts_batch-download-text_zip: Download documents (ZIP)
-          bind-cloud:
-            button_bind: Link
-          budgets:
-            button_create: Create budget
-            label_amount: Amount
-            label_budgets: Budgets
-            label_expire: Expires
-            label_limits: Limits
-            label_notify: Notify
-            label_reset-period: Calculation period
-            label_type: Budget type
-            label_type-balance: Balance
-            label_type-cost: Cost
-            label_type-expense: Due and payable
-            reset-period_value_annually: Annually
-            reset-period_value_custom: Custom
-            reset-period_value_monthly: Monthly
-            reset-period_value_quarter: Quarterly
-            section_scope: Scope
-          button_billing-payment-action: Switch to the paid version
-          button_download-action: Download
-          create-new:
-            account-type_label_company: Business account
-            account-type_label_individual: Individual account
-            label_title: Create a billing account
-            payment-type_label_card: Bank card
-            payment-type_label_invoice: Bank transfer
-          dashboard-grants:
-            action_show-all: Show all
-            button_activate-grant: Activate promo code
-            section_grants: Grants
-          dashboard-info:
-            company_label_edit_ru: Edit data in Yandex Balance
-            title_main: Account information
-          dashboard-overview:
-            button_refill: Top up account
-            popup-refill_button_company-action: Issue receipt
-            popup-refill_button_individual-action: Top up account
-          dashboard-resources:
-            button_action-rename-account: Rename
-            button_bind-cloud: Link cloud
-            title_section-billable: Linked clouds and services
-          dashboard:
-            button_go-pay: Upgrade to paid version
-            card_label_threshold-description: Detailed
-            label_inactivation: Delete
-            label_rename: Rename
-            popup-go-pay_button_cancel: Cancel
-            popup-grant-activation_button_activate: Activate
-          detail:
-            button_create-periodic-export: Periodic export
-            column_cloud-name: Cloud
-            column_cost: Consumption cost
-            column_credit: Discount
-            column_expense: Due and payable
-            column_product: Product
-            column_service: Service
-            column_unit: Unit
-            filter_label_aggregation: 'Grouping:'
-            filter_label_all-filters: Filters
-            filter_label_label-key: 'Label key:'
-            filter_label-services: 'Services:'
-            label_from: From
-            label_title-usage-short: Consumption for
-            label_to: To
-            label_top-total: Due and payable
-            tab_label: By labels
-            tab_product: By product
-            tab_service: By service
-            value_cost: Consumption
-          exports:
-            button_create-periodic-export: Create periodic export
-            button_open-yandex-query: Process in YQ
-            button_resume-export: Resume
-            field_bucket: Bucket
-            field_detail-type: Usage details
-            field_locale: Language
-            label_include-resources: Resource
-            label_not-include-resources: General
-            locale_value_en-lang: English
-            locale_value_ru-lang: Русский
-          history:
-            column_date: Payment date
-            column_description: Description
-            column_money: Payment amount
-            column_status: Status
-          label_consumption: Consumption
-          offers:
-            label_title: Pricing
-            value_grants: Grants
-          overview:
-            account-data_label_organization: Organization
-            card_label_edit: Change bank card
-            company_label_rs: Billing account
-            payment-type_label_invoice: Wire transfer
-            section_account-data: General information
-            section_contract: Information about the agreement
-            usage-type_label_paid: Paid version
-          reconciliation-reports:
-            action_download-with-facsimile: Download signed report
-            action_download-without-facsimile: Download unsigned report
-            action_request-report: Request reconciliation report
-            action_request-report-short: Request
-            field_actions: Actions
-            value_completed: Done
-          switch_acts: Reporting documents
-          switch_budgets: Budgets
-          switch_detail: Usage details
-          switch_expences: Expense history
-          switch_exports: Export details
-          switch_history: Payment history
-          switch_offers: Committed volume
-          switch_users: Access management
-          tab_acts-title: Closing documents
-          tab_reconciliation-reports-title: Reconciliation reports
-          user-dialog:
-            button_submit: Add
-          users:
-            button_add: Add user
-            button_remove-user: Remove user
-        accounts:
-          button_bind: Bind
-          column_status: Status
-        cud:
-          purchase:
-            button_purchase: Purchase commitment
-        label_service: Yandex Cloud Billing
-        title_accounts: Billing accounts
-      common:
-        monitoring: Monitoring
-        resource-acl:
-          button_assign-binding: Edit roles
-        units:
-          label_time-sec_many: seconds
-      component:
-        bank-card:
-          label_add: Add card
-        iam-delete-folder-or-cloud-dialog:
-          label_delete-now: Delete now
-        key-values-input:
-          label_key: Key
-          label_value: Value
-        label-set:
-          label_labels: Labels
-      iam:
-        cloud:
-          create:
-            popup-create-cloud_button_add: Create
-          quotas:
-            label_quota-name-iam:
-              serviceAccounts:
-                count: Number of service accounts
-        folder:
-          dashboard:
-            label_compute: Compute Cloud
-          service-account:
-            label_add-role: Add role
-            popup-robot_button_add: Create
+      create-detail-export-dialog:
+        field_detail-type: Usage details
+        field_locale: Language
+        label_include-resources: Resource
+        locale_value_en-lang: English
+        locale_value_ru-lang: Русский
+      create-periodic-export-dialog:
+        addNewServiceAccount: Create service account
+        button_ca-roles-update: Add roles
+        field_bucket: Bucket
+        field_date: Start from
+        field_period: Export historical data
+        field_prefix: Path within the bucket
+      grant-filters:
+        title_scope: Scope
     yacloud_components:
       acl-filters:
         placeholder:
@@ -2090,7 +1885,6 @@ default:
           label_subject: User
       baremetal:
         addDiskButton: Add
-        allTemplates: All templates
         amount: Number
         assemblyDiscountLabel: Cheaper with assembly
         cpuTitle: CPU
@@ -2099,12 +1893,11 @@ default:
         goToAssembly: "Go\_to\_assembly"
         networkLabel: Network
         poolFilter: Pool
-        prefillWithTemplate: Prefill with template
         ramLabel: RAM
-        size: Size
         StockConfigurations: Choose from stock
-        type: Type
         withReserve: Enable
+      cloud:
+        label_delete-now: Delete now
       fileinput:
         button_attach-file: Attach file
       iam:
@@ -2120,6 +1913,8 @@ default:
         product-pricing-type_license: Subscription
         product-pricing-type_payg: PAYG
         related-products_row_vm: "VM\_Image"
+      notificationbell:
+        label_title: Notifications
       notify-subs:
         label_inherited-subscribers: Default subscribers
         label_subscribers-dialog-header: Adding users
@@ -2207,443 +2002,6 @@ default:
         value_radio-generate: Generate key
         value_radio-manual: Enter manually
         value_radio-upload: Load from file
-    yacloud_monitoring:
-      actions:
-        common:
-          add: Add
-          apply: Apply
-          copy: Copy
-          create: Create
-          deactivate: Deactivate
-          delete: Delete
-          duplicate: Duplicate
-          edit: Edit
-          save: Save
-      alert-template:
-        field:
-          delay-key-value: Evaluation delay
-          evaluation-window-key-value: Evaluation window
-        no-metrics-policy:
-          alarm: Alarm
-          manual: Manual
-          no-data-key-value: No data
-          ok: Ok
-          warn: Warn
-        no-points-policy:
-          alarm: Alarm
-          manual:
-            default: Default (Manual)
-          no-data-key-value: No data
-          ok: Ok
-          warn: Warn
-        section:
-          type-settings: Alert settings
-        threshold-status:
-          alarm: Alarm
-          warn: Warning
-        threshold-type:
-          max: Maximum
-          min: Minimum
-      alert:
-        button_add-channel: Add channel
-        button_create-alert: Create alert
-        label_alarm: Alarm
-        label_evaluation-period: Evaluation window
-        label_evaluation-type: Aggregation function
-        label_evaluation-window: Evaluation window
-        label_trigger-condition: Condition
-        label_warning: Warning
-        section_alert-conditions: Alert parameters
-        section_metrics: Metrics
-        section_notifications: Notification channels
-        status_alarm: Alarm
-        status_error: Error
-        status_no_data: No data
-        status_ok: OK
-        status_warn: Warning
-        title_aggregation-last_non_nan: Last
-        title_aggregation-min: Minimum
-        title_alerts-config: Alerts config
-        title_comparison-eq: Equals to
-        title_comparison-gt: Greater than
-        title_comparison-gte: Greater than or equals
-        title_comparison-lt: Less than
-        title_comparison-lte: Less than or equals
-        title_comparison-ne: Not equals to
-        title_conditions: Alert condition
-        title_description: Description
-        title_name: Name
-      aside-navigation:
-        all-panel:
-          menu:
-            category:
-              configure: Configure
-              explore: Explore
-        menu-item:
-          alerts:
-            title: Alerts
-          channels:
-            title: Notification channels
-          dashboards:
-            title: Dashboards
-          explorer:
-            title: Metrics
-          llm-monitoring:
-            title: LLM Observability
-          logs-analytics:
-            title: Errors
-          logs-metrics:
-            title: Logs metrics
-          logs:
-            title: Logs
-          notification-feed:
-            title: Notification feed
-          notification-methods:
-            title: Notification methods
-          project:
-            title: Project settings
-          prometheus:
-            title: Prometheus
-          quotas:
-            title: Quotas
-          shards:
-            title: Shards
-          slo:
-            title: SLO
-          traces:
-            title: Traces
-      channel:
-        button_create: Create
-        button_new-channel: Create channel
-        button_save: Save
-        field_function_title: Cloud function
-        field_method: Method
-        field_name: Name
-        field_recipients: Recipients
-        field_service-account_title: Service account
-        status-description_error: Failed to send
-        status-description_resource_exhausted: Resource exhausted
-        status-description_success: Success
-        title_method-email: Email
-        title_method-push: Push notifications
-        title_method-sms: SMS
-        type_cloud-function: Cloud Function
-        type_telegram: Telegram
-      component:
-        add-to-dashboard-form:
-          action:
-            add: Add
-            add-and-go: Add and edit
-            copy-and-go: Copy and edit
-          dash-picker:
-            new-dashboard: New dashboard
-        entities-list:
-          common-filter-placeholder: Search by entry
-        juggler-modal:
-          form:
-            juggler-links:
-              title: Links
-        parametrizer:
-          add: Add parameter
-          dashboard:
-            multivalue-key-value: Multivalue
-          default-value: Default value
-          parameters: Parameters
-          save: Save
-          type:
-            custom: Custom
-            query: Label
-            text-field: Text
-        range-date-picker:
-          preset-last-hour: Last hour
-        share-form:
-          action:
-            copy-key-value: Copy
-      context-links:
-        label:
-          type:
-            url: External link
-        target:
-          dashboard: Dashboard
-      dashboard:
-        dash:
-          create-alert: Create alert
-          edit: Edit
-          save: Save
-          setup: Edit
-        group-widget:
-          settings:
-            collapsed: Section state
-            repeat: Repeat by
-        settings:
-          general:
-            labels:
-              title: Labels
-          tab:
-            general: General
-            json: JSON
-        tab:
-          service-dashboards: Service dashboards
-        widget-placeholder:
-          add-alert: Alert
-          add-escalation-policy: Escalation
-          add-graph: Graph
-          add-group: Section
-          add-text: Text
-          add-title: Heading
-        widget-settings:
-          addToSelection: Add to selection
-          display-legend: Show legend
-          fix-time: Fixed time range
-        widget-type:
-          graph: Chart
-        widget:
-          copy: Copy to another dashboard
-          delete-key-value: Delete
-          share: Share
-          share-screenshot-key-value: Share screenshot
-      dialog:
-        confirm:
-          button_continue: Continue
-      header:
-        action:
-          settings: Settings
-        description:
-          field:
-            id: ID
-        title:
-          mx-mode: Metrics
-      homepage:
-        button_alerts-action: Create alert
-        button_dashboards-action: Create dashboard
-        title_service-dashboards: Service dashboards
-        title_service-features: Features
-      llm-tracing:
-        search:
-          actions:
-            execute: Run query
-      logs-metrics:
-        form:
-          block:
-            group-by: Group by
-            log-selector: Log selector
-          row:
-            aggregate-function-key-value: Aggregate function
-            window: Evaluation window
-        view:
-          field:
-            output-metric: Output metric
-      logs:
-        logs-metrics:
-          create: Create metric
-          title: Logs metrics
-      monitoring-alerts-channels:
-        method:
-          ya-chats: Yandex Messenger
-      monitoring-alerts:
-        action:
-          calculate-alert: Check result
-        aggregate:
-          strategy-type:
-            count: By count
-            percentage: By percentage
-        button:
-          create-custom-title: Custom
-          create-slo-title: SLO
-        channel-table:
-          notify-statuses: Notify about statuses
-          repeat: Re-notification
-        downsampling:
-          aggregation:
-            avg: Average
-            count: Count
-            default: Default
-            last: Last
-            max: Maximum
-            min: Minimum
-            sum: Sum
-          fill:
-            empty: Empty
-            'null': 'Null'
-            previous: Previous value
-        flap-suppressor:
-          checkbox: Noise suppression
-        label:
-          downsampling-fill: Fill
-          edit-notify-methods: Edit
-          group-by-labels: Deсomposition by labels
-          sent-notify-statuses: Notification statuses
-          severity-level: Severity
-          slo-alert-type: Type
-          type: Type
-        labels:
-          tokenized-input:
-            copy-button: Copy all labels
-        list-table:
-          evaluation-stats-single: Evaluation status
-          name: Name
-        slo-type:
-          error-budget-key-value: Error Budget
-        slo:
-          alarm-threshold: Alarm
-          alert-type-key-value: Calculation method
-          alert-type:
-            absolute: Error Budget Remaining
-            diff: Error Budget Exhaustion Rate
-          warn-threshold: Warning
-        status:
-          alarm: Alarm
-          warn: Warning
-        threshold-table:
-          evaluation-type: Aggregation function
-          trigger-condition: Comparison function
-        threshold-type:
-          at-all-times: All values
-          at-least-one: At least one value
-          avg: Average
-          count: Count
-          last-non-nan: Last value
-          max: Maximum
-          min: Minimum
-          sum: Sum
-        title:
-          alert-conditions: Alert conditions
-          alert-config: Alert configuration
-          annotations: Annotations
-          calculation-history-alert: Alert evaluation history
-          evaluation-window-key-value: Evaluation window
-          main-info: Basic information
-          no-data: No data policy
-          notification-channels: Notifications
-          time-shift: Evaluation delay
-      navigation:
-        dialogs:
-          button_save: Save
-      notification-methods:
-        create-button:
-          channel: Notification Channel
-      prometheus:
-        action_create: Create workspace
-        alert-manager:
-          config-action:
-            download: Download
-            replace: Replace file
-          upload-config: Upload a configuration file
-        approved:
-          tab:
-            info: General information
-            recording-rules: Recording rules
-        common:
-          action_code: File code
-          action_destroy: Delete
-          action_download: Download file
-          action_replace: Replace file
-        managing-rule:
-          tabs:
-            alerts: Alerts
-            rules: Rules
-        query:
-          action_execute: Execute
-          label: Query in PromQL
-        recording-rules:
-          action_add-file: Add file
-        tab:
-          alert-manager-key-value: Alert manager configuration
-          managing-rules: Managing rules
-      querystring:
-        action:
-          add-query: Add query
-          create-alert-from-all-queries: Create alert from all queries
-          execute-query: Execute query
-        button:
-          apply-and-parse: Execute
-      quicklinks:
-        action:
-          add-link: Add a link
-      service:
-        field:
-          function: Aggregation function
-      services:
-        label_managed-kafka: Managed Service for Kafka
-        label_mysql: Managed Service for MySQL
-        label_postgresql: Managed Service for PostgreSQL
-      tooltip:
-        actions:
-          go-to-line: Go to line
-          go-to-window: Go to selected window
-      traces:
-        trace-id-input:
-          placeholder: Enter trace.id
-        trace-tabs:
-          crit-path: Critical path
-        traces-search:
-          mode:
-            spans: Search by spans
-            traces: Search by traces
-      wizard:
-        axes:
-          primary-y: Left Y axis
-          secondary-y: Right Y axis
-        button:
-          top-by: Chart split
-        chart:
-          area: Area
-          column: Column
-          line: Line
-          pie: Pie
-          points: Points
-          tiles: Tiles
-        general:
-          chartsInRow: Number of graphs per row
-          repeatByParam: Repeat by parameter
-          repeatSettings: Repeat graphs
-        group-by:
-          execute: Execute
-          label-field-title: Split by label
-          limit-field-title: Display
-          sort-by: Sort by
-        legend:
-          copy-as-csv: Copy as CSV
-        one-graph-per-query:
-          label: One graph per query
-        select:
-          charts-count:
-            label: Graphs in row
-        settings: Settings
-        settings-select:
-          show-legend: Show legend
-        tab:
-          axes: Axes
-          downsampling: Downsampling
-          general: General
-          links-key-value: Links
-          links:
-            add-dialog:
-              field:
-                share-timeframe: Share timeframe
-                show-in-new-tab: Open in new tab
-          pivot-table: Pivot table
-          table: Raw data
-          thresholds: Thresholds
-          visualization: Visualization
-        thresholds:
-          add: Add threshold
-          show-on-graph: Show on graph
-        vis:
-          aggregation-key-value: Aggregation
-          color-scheme: Color scheme
-          downsampling:
-            none: No downsampling
-          interpolate-key-value: Interpolation
-          normalize: Normalize
-          scheme-auto: Auto
-          scheme-gradient: Gradient
-          scheme-hash: Line name
-          scheme-standard: Default
-          scheme-thresholds: By threshold
-        wizard:
-          mx:
-            save-as: Add to dashboard
     yacloud_org:
       action:
         applications:
@@ -2697,28 +2055,33 @@ default:
           secret_section_title: App secrets
       billing:
         account:
+          acts_batch-download-text_pdf: Download documents (PDF)
+          acts_batch-download-text_zip: Download documents (ZIP)
+          bind-cloud:
+            button_bind: Link
+          budgets:
+            label_amount: Amount
+            label_expire: Expires
+            label_notify: Notify
           dashboard-info:
             contract_label_general: General
             contract_label_offer: Offer
+            payment-type_label_card: Bank card
             title_main: Account information
           detail:
-            button_create-periodic-export: Periodic export
             button_download-details: Export usage details
             button_move-to-datalens-header: Usage details in DataLens
-            popup-export_button_download: Download
           entities:
+            label_section-title: Linked clouds and services
             label_title: Clouds and services
             label_type: Type
           exports:
             button_force-reexport: Additional export
             column_service_account: Service account
-            field_date: Start from
-            field_period: Export historical data
-            field_prefix: Path within the bucket
-            locale_value_en-lang: English
-            locale_value_ru-lang: Русский
           force-reexport:
             field_range: Period
+          overview:
+            section_account-data: General information
           proposals_page:
             type_Error: Application error
           proposals:
@@ -2730,16 +2093,14 @@ default:
             tariff_activating-title: Applying
             tariff_available-title: Available
             tariff_blocked-title: Available via the support service
+          switch_offers: Committed volume
           switch_overview: Account
           switch_proposals: Offers
         accounts:
           dialog_button_create: Create an account
           listing_button_create: Create an account
-        exports:
-          ServiceAccountAddField:
-            addNewServiceAccount: Create service account
-        providers:
-          button_ca-roles-update: Add roles
+      bot:
+        bind_button: Link account
       center-layout:
         Layout:
           organization-description_kvoUz: Users & applications
@@ -2922,7 +2283,7 @@ default:
             tab-idp: IdP group
         mfa-enforcement:
           caption:
-            acr_id: Factor types
+            acr_id: Authentication strength
             active: Policy active
             creation_time: Creation deadline
             ttl: Lifetime
@@ -2973,7 +2334,7 @@ default:
             field_description: Description
       kspm:
         TopClustersByErrorsWidget:
-          table_clusters: Top clusters with alerts
+          table_clusters: Top clusters
       layout:
         organization: Identity Hub
       mfa-policy-audiences:
@@ -3016,6 +2377,8 @@ default:
         apps:
           AppAssignmentsPage:
             action_add-assignments: Add users
+          AppAttributesPage:
+            action_add_group_attribute_cGM1b: Add group attribute
           AppCreateForm:
             create-app-submit_myxPn: Create application
             field-description_kzkNB: Description
@@ -3028,7 +2391,6 @@ default:
             field-require-pkce_9rAab: Require PKCE
           AppPageLayout:
             action_add_attribute: Add attribute
-            action_add_group_attribute: Add group attribute
             assignments_kKzJS: Users and groups
             attributes_to71e: Attributes
             overview_b5LJQ: Overview
@@ -3098,7 +2460,6 @@ default:
           ChangeLimitsBlock:
             change_limit_action: Change limit
           layout:
-            bind_account_action: Link account
             change_account_action: Change account
           LoggedUsersBlock:
             title: Users logged into external applications
@@ -3151,7 +2512,7 @@ default:
             action-activate: Activate
             action-deactivate: Deactivate
           AuthPolicyForm:
-            section_title_scope_b9vbe: Conditions
+            section_title_scope_b9vbe: Scope
           i18n:
             ts:
               sspr_two-any_16pJs: Sequential entry of any two authenticators
@@ -3182,18 +2543,18 @@ default:
             effect_allow: Allow
             effect_deny: Deny
             field_access: Access
-            field_factor-type: Factor type
+            field_factor-type: Authentication strength
             field_login-requirements: Login requirements
             field_require-once: Request once on first login
             field_ttl: Duration
             login-requirement_reauth_j8x8i: Re-authentication
             login-requirement_skip-mfa: Skip MFA
             login-requirement_step-up: Enforce step-up verification
-            section_title: Result
+            section_title: Policy result
           ScopeCardBlock:
             exclude_label_4Mn7B: Exclude
             include_label_8Kp2A: Include
-            selected_resources_qvwZX: Selected
+            selected_resources_hY9n6: Selected
           SecuritySettingsPageLayout:
             tab_auth_policies: Authentication policies
             tab_mfa_policies_m8oE3: MFA policies
@@ -3280,7 +2641,7 @@ default:
         users:
           action:
             add-federated-users: Add federated users
-            add-userpool-user: Create new user
+            add-userpool-user: Create local user
             invite-users: Invite users with a Yandex account
           dropdown:
             button-text: Add user
@@ -3322,7 +2683,6 @@ default:
         label_comp: Compliance
         label_dspm: DSPM
         label_kspm: KSPM
-        label_settings: Security Deck parameters
         onboarding:
           label_select-default-folder: Choose your default folder
         settings:
@@ -3355,7 +2715,7 @@ default:
             send: Send
           i18n:
             ts:
-              action-add-tags_kUsL6: Add tags
+              action-manage-tags_ouEcR: Manage tags
         comp:
           CompSetPage:
             urn_off_checking_button: Disable verification
@@ -3522,11 +2882,11 @@ default:
             section-title_mode: Effect
             title_audit: Disable lock mode for rule
             title_ignore: Ignore rule
+        label_alert-sinks_eZxkH: Sinks
         rules:
           create_rule_pcNF6: Create rule
         settings:
           SettingsPageLayout:
-            alertSinkLabel_gvxBa: Alert Sinks
             connectorsLabel_2NoP9: Connectors
             workspacesLabel_kZyU1: Workspaces
         siem:
@@ -3678,7 +3038,7 @@ default:
             pageTitle_ehdBw: Creating and configuring workspace
           WorkspacePageLayout:
             acl_tab: Access bindings
-            edit_action: Workspace parameters
+            configure_action_1wHyN: Configure workspace
             operations_tab: Operations
             overview_tab: Dashboard
           WorkspaceParticipantsForm:
@@ -3718,7 +3078,6 @@ default:
             label_ticket-type-v2-high-problem: Problem
           label_search-placeholder: Describe issue or ask a question
       ui:
-        label_access-analyzer_4bfVo: Access Analyzer
         label_cspm_amGv8: CSPM
       user:
         title_groups: Groups
@@ -4054,6 +3413,7 @@ default:
         button_add-sni-match: Add SNI match
         button_add-target: Add target resource
         button_add-targets: Add targets
+        button_add-upgrade-type: Add upgrade type
         button_backend-group-create: Create backend group
         button_http-router-create: Create HTTP router
         button_load-balancer-create: Create L7 load balancer
@@ -4081,7 +3441,6 @@ default:
         label_body: Response body
         label_bucket: Bucket
         label_certificate: Certificates
-        label_default-log-group: Default log group
         label_detailed-settings: Advanced settings
         label_disable-traffic: Receive traffic
         label_discard-grpc-codes: gRPC codes
@@ -4117,7 +3476,6 @@ default:
         label_load-balancers: Load balancers
         label_load-balancing-mode: Balancing mode
         label_locality-aware-routing: Locality aware routing
-        label_log-group: Cloud Logging log group
         label_log-requests: Write logs
         label_map: Balancing map
         label_match-exact: Matches
@@ -4194,7 +3552,6 @@ default:
       audit-trails:
         button_create-encryption-key: Create key
         button_create-trail: Create trail
-        button_process-in-yq: Process in YQ
         label_bucket: Bucket
         label_cloudLogging: Cloud Logging
         label_control-plane-collection-new: Control plane log collection
@@ -4252,6 +3609,7 @@ default:
           value_overwrite-all: Overwrite all files in folder
           value_overwrite-none: Do not overwrite files
           value_overwrite-older: Overwrite only existing files
+        group_recover-target_compute: Virtual machines
         label_backups: Backups
         label_baremetal-instances: BareMetal servers
         label_connected-resources: Connected resources
@@ -4335,12 +3693,6 @@ default:
         actions_add-partition: Add partition
         addAdditionalSubnet: Add additional subnet
         extend:
-          RequestClusterDialog:
-            actionSubmit: Send request
-            fieldRam: RAM amount
-            fieldStorage: Storage
-            fieldTask: Describe your technical task
-            fieldVcpu: vCPU cores
           StacklandListPage:
             leaveRequest: Submit a request
           VirtualizationListPage:
@@ -4439,16 +3791,12 @@ default:
         button_add-domain: Add domain name
         button_deactivate-shielding: Deactivate
         button_origins-group-create: Create origin group
-        button_resource-activate-raw-logs: Activate
         button_resource-content-prefetch-cache: Preload content
         button_resource-content-purge-cache: Purge cache
         button_resource-create: Create resource
-        button_resource-deactivate-raw-logs: Deactivate
         button_resource-locations-empty-action: Add rule
         button_wizard-create: Create and continue
-        column_location-rule-pattern: Regular expression
         column_name: Name
-        colunm_location-weight: Rule weight
         field_access: End-user access to content
         field_address-acl: IP-based access
         field_address-acl_excepted-values: List of IP addresses
@@ -4470,6 +3818,7 @@ default:
         label_bucket-key-prefix: Prefix
         label_cache-hit-ratio: Cache hit ratio
         label_certificate-type: Certificate type
+        label_cname: Primary domain name
         label_content-query-type: Content query
         label_copy-config: Copy a configuration
         label_custom-host-header: Header value
@@ -4489,18 +3838,16 @@ default:
         label_personal-domain: Domain name
         label_protocol: Origin request protocol
         label_redirect: Redirect clients
+        label_regexp: Regular expression
         label_resource-cache: Caching
         label_resource-cache-browser-cache: Browser
         label_resource-cache-browser-cache-enabled: Browser caching
         label_resource-cache-cdn-cache: CDN
         label_resource-cache-cdn-cache-enabled: CDN caching
-        label_resource-cache-cdn-cache-settings-type-custom-settings: Custom settings
-        label_resource-cache-cdn-cache-settings-type-source-settings: Same as origin
         label_resource-content: Content
         label_resource-content-compress-true: Compress
         label_resource-content-gzip-on: GZip
         label_resource-content-optimize-true: Optimize delivery
-        label_resource-content-prefetch-cache-paths: File path
         label_resource-content-purging-cache-paths: File path
         label_resource-content-purging-cache-type: Purge type
         label_resource-content-purging-cache-type-full: Full
@@ -4521,23 +3868,19 @@ default:
         label_responses-miss: Response miss
         label_responses2xx: Responses with 2xx codes
         label_rule-condition-section: Condition
-        label_section-additional: Additional settings
-        label_section-content: Content
-        label_section-domain: Domain names for content distribution
-        label_section-origins-list: Origin
-        label_section-security: Security
         label_shielding: Origin shielding
         label_shielding-location: Location
         label_shielding-settings-title: Shielding settings
         label_source-type: Origin type
-        label_status-active: Active
-        label_status-backup: Backup
         label_tls-profile: TLS security profile
         label_use-bucket-site: Use bucket site
+        label_weight-rule: Rule weight
         md_value_certificate-le: Let's Encrypt^®^
         resources:
           FollowRedirectsField:
             option_use-custom-host-from-origin_iirxa: From the main source
+          label_resource-cache-cdn-cache-settings-type-cdn-settings_wWAT7: Set in CDN
+          label_resource-cache-cdn-cache-settings-type-origin-headers_bQ9is: By origin headers
           QueriesField:
             button_add-query-param_x8JXA: Add query parameter
           QueryParamsOptions:
@@ -4560,22 +3903,15 @@ default:
         value_active: Active
         value_backup: Backup
         value_certificate-custom: Use from Certificate Manager
-        value_certificate-no: Don't use
         value_do-not-use: Don't use
         value_host-header-custom: Custom
-        value_host-header-default: Primary domain name
         value_host-header-resend: Match client
-        value_protocol-match: Match client
         value_query-type-group-origin: From origin group
         value_query-type-one-origin: From one origin
         value_redirect-http-to-https: HTTP to HTTPS
-        value_redirect-https-to-http: HTTPS to HTTP
         value_secure-key-type-disable: No restrictions
         value_secure-key-type-enable: Only trusted IP addresses
-        value_source-type-balancer: L7 load balancer
-        value_source-type-bucket: Bucket
         value_source-type-url: Server
-        value_stepper-additional: Additional
         value_stepper-main-settings: Main settings
         value_tls-profile-compatible: Compatible (TLSv1.2+)
         value_tls-profile-legacy: Legacy (TLSv1.0+)
@@ -4583,10 +3919,8 @@ default:
         value_tls-profile-strict: Strict (TLSv1.3)
       certificate-manager:
         action_import: User certificate
-        action_request: Let's Encrypt certificate
         button_empty-action: Add certificate
         CertificateField:
-          letsEncryptCertificate_5ack4: Let's Encrypt certificate
           userCertificate_bChXn: Custom certificate
         CertificateImportDialog:
           createCertificate_x7Ww3: Create certificate
@@ -4597,6 +3931,7 @@ default:
           field_certificate: Certificate
           field_chain: Intermediate certificate chain
           field_privateKey: Private key
+        managedCertificate_7sBNF: Managed certificate
         metadata:
           field_description: ' Description'
           field_name: Name
@@ -4683,8 +4018,8 @@ default:
             action_add-host-item: Create host
             action_submit: Create hosts
         PerformanceDiagnostics:
-          ClusterDiagnosticsTabs:
-            label_query-groups_w3anM: Query groups
+          DiagnosticsModeSelect:
+            label_query-groups: Query groups
         RestoreCluster:
           RestorePatternsField:
             action_add-pattern_o12PG: Add
@@ -4837,6 +4172,7 @@ default:
         folder: Folder
         id: ID
         label_access-rights: Access permissions
+        label_additionally: Additional
         label_author: Author
         label_auto: Auto
         label_filters: Filters
@@ -4847,6 +4183,8 @@ default:
         label_key: Key
         label_list: List
         label_load-more: Load more
+        label_not-selected: Not selected
+        label_seconds_many: seconds
         label_status: Status
         label_subnet: Subnet
         label_tcp: TCP
@@ -4999,11 +4337,12 @@ default:
           label_enter-keyboard-key: Enter
           label_labels: Labels
           label_labels_1qrKA: Labels
+          label_labels_5xABf: Labels
           label_labels_kbb4Z: Labels
         maintenance-alert:
           button_reschedule: Reschedule
           value_next-available-window: Next window
-          value_specific-time: Choose date (UTC)
+          value_specific-time: Choose date
         mdb:
           settings:
             button_reset: Reset
@@ -5017,7 +4356,6 @@ default:
           label_managed-kubernetes: Managed Service for Kubernetes
           label_managed-postgresql: Managed Service for PostgreSQL
           label_monitoring: Monitoring
-          label_notifications: Notifications
           label_serverless-containers: Serverless Containers
           label_serverless-functions: Cloud Functions
           label_vpc: Virtual Private Cloud
@@ -5033,8 +4371,6 @@ default:
         service-account-field:
           label_sg-auto: Auto
           label_sg-from-list: From list
-        service-account-select:
-          label_no-service-account: Not selected
         symmetric-key-select:
           button_create-key: Create key
           button_create-key-new: Create
@@ -5046,6 +4382,7 @@ default:
       components:
         AsideNavigation:
           label_all-services_6sGQy: All services
+          label_settings_kWbE2: Settings
         BalancerAllocationDialog:
           AllocationForm:
             disable_block_after_bqnjE: Disable block after
@@ -5054,6 +4391,8 @@ default:
           button_action-delete-cloud_3simi: Delete cloud
         FolderActions:
           button_action-delete-folder_mu24C: Delete folder
+        ssh-key-select-field:
+          button_add-ssh-key: Add key
         Terraform:
           button:
             TerraformButton:
@@ -5270,7 +4609,7 @@ default:
             label_public-ipv4: Public IPv4 address
             label_ssh-connect-card-title: Connect via the client SSH
             label_title: Overview
-            popup-confirm_button_remove-one-to-one-nat: Delete
+            popup-confirm_button_remove-one-to-one-nat: Disassociate
             section_monitoring: Monitoring
             section_network: Network
           popup-confirm_button_password-reset: Generate password
@@ -5299,7 +4638,6 @@ default:
             value_source-none: Empty
             value_source-snapshot: Snapshot
           create:
-            button_add-ssh-key: Add key
             button_create: Create VM
             button_create-subnetwork-new: Create subnet
             button_net_empty-create: Create a network
@@ -5512,6 +4850,12 @@ default:
         label_infrastructure-map_1jB82: Infrastructure map
         label_notifications_uWDue: Notifications
         label_quotas_gAtoT: Quotas
+        monium:
+          statusAlarm: Alarm
+          statusError: Error
+          statusNoData: No data
+          statusOk: OK
+          statusWarning: Warning
         TogglCloudTreeButton:
           tooltip__pin_panel: Pin folder tree
       data-catalog:
@@ -5902,8 +5246,6 @@ default:
         section_resource-segment: Segment
       iam:
         cloud:
-          change-org:
-            button_change: Change
           edit:
             popup-edit-cloud_button_save: Save
           folders-create:
@@ -5943,7 +5285,6 @@ default:
             label_cdn: Cloud CDN
             label_certificate-manager: Certificate Manager
             label_cloud-apps: Cloud Apps
-            label_cloud-desktop: Cloud Desktop
             label_cloud-registry: Cloud Registry
             label_cns: Cloud Notification Service
             label_compute: Compute Cloud
@@ -5985,7 +5326,6 @@ default:
             label_schema-registry: Schema Registry
             label_serverless-containers: Serverless Containers
             label_serverless-functions: Cloud Functions
-            label_serverless-integrations: Serverless Integrations
             label_smartcaptcha: SmartCaptcha
             label_smartcaptcha_ru: Yandex SmartCaptcha
             label_smartwebsecurity: Smart Web Security
@@ -6021,7 +5361,7 @@ default:
               field_key-algorithm: Encryption algorithm
               field_key-description: Description
               field_key-expires-at: Expires at
-              field_key-scope: Scope
+              field_key-scope: Key scope
               label_id: ID
               label_id-title: Key ID
               label_secret-key-title: Your secret key
@@ -6070,6 +5410,9 @@ default:
         trunk-connection:
           point-of-presence_265QN: Point of presence
           trunk-connections_kBGNL: Trunk connections
+          TrunkConnectionCreateScreen:
+            create-ticket: Create a request
+            ticket-page-title: Create request for trunk connection
           TrunkConnectionListScreen:
             create-support-request_dF6Pd: Create support request
             create-trunk-connection_oUuYo: Create trunk connection
@@ -6079,7 +5422,6 @@ default:
         access:
           button_filter-create-sa: Create service account
           label_service-accounts: ServiceAccounts
-          label_title: Access management
           popup-add-sa_field_name: Name
           popup-add-sa_field_namespace: Namespace
         baremetal-node-groups:
@@ -6112,24 +5454,25 @@ default:
             label_type-custom: External
           overview:
             label_health: State
-            label_master-title: Master
             label_status: Status
-            label_title: Overview
             section_master: Master configuration
           switch_access: Access management
           switch_cluster-overview: Cluster management
           switch_configuration: ConfigMaps and Secrets
           switch_custom-resources: Custom resources
           switch_events: Events
+          switch_k8s-resources: Kubernetes resources
           switch_marketplace: Marketplace
           switch_namespaces: Namespaces
           switch_network: Services and Ingresses
-          switch_nodes-manager: Node management
           switch_storage: Persistent volumes
           switch_workloads: Workload
         Cluster:
           CommonInfo:
             access-section-title_fW4Au: Access
+          K8sManagementNext:
+            menu_access: Access management
+            menu_nodes: Nodes
         clusters:
           button_create: Create cluster
           create:
@@ -6140,13 +5483,11 @@ default:
             field_master-type: Type of master
             field_master-version: Kubernetes version
             field_network: Cloud network
-            field_network-policy: Сalico CNI
             field_node-service-account: Service account for nodes
             field_release-channel: Release channel
             field_service-account: Service account for resources
             field_service-cidr: CIDR services
             field_subnetwork: Subnet
-            field_tunnel-mode: Сilium CNI
             label_logging-enabled: Write logs
             label_master-computing-resources: Computing resources
             label_master-preset-group-cpu-optimized: CPU-optimized
@@ -6162,6 +5503,8 @@ default:
             section_maintenance: Maintenance window settings
             switch_auto: Auto
             switch_none: No address
+            title_cni-calico: Calico
+            title_cni-cilium: Cilium
             value_maintenance-anytime: Anytime
             value_maintenance-daily: Daily
             value_maintenance-disabled: Disable
@@ -6242,7 +5585,6 @@ default:
           button_create-custom-ng: External
           button_create-ng: Cloud
           label_node-groups: Node group
-          label_nodes: Nodes
         pv:
           overview:
             label_zone: Availability zone
@@ -6576,6 +5918,8 @@ default:
           value_type-monthly_8xt6g: Monthly
           value_type-weekly_69MML: By day of the week
         cluster:
+          alerts:
+            action_save: Save
           backups:
             action_delete-backup: Delete
             button_create: Create backup
@@ -6787,10 +6131,9 @@ default:
           additional-field-connman: Use Connection Manager
           additional-field-datalens: DataLens access
           additional-field-datatransfer: Access from Data Transfer
-          additional-field-metrika: Access from Metrica and AppMetrica
+          additional-field-metrika: Access from Yandex.Metrica and AppMetrica
           additional-field-serverless: Serverless access
           additional-field-websql-service: WebSQL access
-          additional-field-yandex-query_ru: Yandex Query access
           backup-retain-period: Retention period for automatic backups, days
           backup-window-start: Backup start time (UTC)
           base_field_description: Description
@@ -7245,7 +6588,7 @@ default:
             label_failed-sa: Destination for unsuccessful result
             label_gce_http_endpoint: Access metadata using the Google Compute Engine format
             label_lockbox-env-key: Environment variable
-            label_lockbox-secret: Lockbox secrets
+            label_lockbox-secret: Yandex Lockbox secrets
             label_lockbox-secret-id: Secret ID
             label_lockbox-secret-key: Secret key
             label_lockbox-version-id: Version ID
@@ -7334,7 +6677,7 @@ default:
             field_type: Type
             field_ymq-cutoff: Waiting time, s
             label_any-budget: Any budget
-            label_billing-budget: Budget
+            label_billing-budget: Usage notifications
             label_container: Container
             label_container-registry: Container Registry
             label_data-streams: Data Streams
@@ -7346,13 +6689,13 @@ default:
             label_ymq: Message Queue
             section_base: Basic settings
             section_batch-settings: Batch message settings
-            section_billing-budget: Budget settings
+            section_billing-budget: Usage notifications settings
             section_container: Container settings
             section_container-registry: Container Registry settings
             section_data-streams: Data Streams settings
-            section_dlq: Dead Letter Queue settings
+            section_dlq: Dead-letter queue
             section_function: Function settings
-            section_function-retry: Repeat request settings
+            section_function-retry: Retry requests
             section_gateway-broadcast: API gateway settings
             section_logging: Cloud Logging settings
             section_mail-attachments: Settings for saving attachments
@@ -7367,17 +6710,6 @@ default:
       serverless-mdb-proxy:
         list:
           button_create: Create connection
-      serverless-workflows:
-        button_create-workflow: Create workflow
-        label_additional-parameters: Additional parameters
-        label_execution-url: Start URL
-        label_public-access: Public workflow
-        label_run-workflow: Execute
-        label_service: Workflows
-        label_service-account: Service account
-        label_timeline: Timeline
-        label_workflow-executions: Executions
-        spec-editor-type_label_text-editor: YaML specification
       shared:
         iam:
           action_assign-roles_8vkmR: Assign roles
@@ -7536,7 +6868,7 @@ default:
         ProxyServerForm:
           add-rule_fnmLk: Add rule
           discard-rules-title_xn6cP: Rules for discarding logs
-          swith-enable-logging_e42nT: Log requests
+          moniumWriteLogs: Write logs
         ProxyServerFormCreate:
           createServer_sycVk: Create server
         ProxyServers:
@@ -7710,7 +7042,7 @@ default:
             label_add-cors-settings: Add rule
           encryption:
             button_save: Save
-            field_key: KMS Key
+            field_key: Configure KMS key encryption
           https:
             button_action-configure: Configure
             button_empty-action: Configure
@@ -7847,7 +7179,7 @@ default:
             field_force-cloud-console-access_5bS8y: Access from console
             field_label-strict-mode_2ttnd: Strict mode
           BucketVersioningFormSection:
-            label_versioning-disabled_ngMWc: Store object change history
+            label_versioning-enable_tuh2H: Bucket versioning
           Service_onnectionsField:
             field_lable-service-connections_iGyHa: VPC service connections
         switch_buckets: Buckets
@@ -7946,8 +7278,6 @@ default:
               label_profile-table-row-limit_c8X7A: Table row limit
               label_profile-table-size-limit_wgTaU: Table size limit
               label_query-combiner-enabled_mUDtA: Enable query joining
-      vdi:
-        label_desktops: Desktops
       vpc:
         add-static-route:
           button_add: Add
@@ -7964,9 +7294,9 @@ default:
           label_dns-spec-title: DNS settings
           label_title: Public IP addresses
           popup-confirm_button_disable-protection: Disable
-          popup-confirm_button_dynamic: Change
+          popup-confirm_button_dynamic: Make dynamic
           popup-confirm_button_enable-protection: Enable
-          popup-confirm_button_static: Change
+          popup-confirm_button_static: Make static
           popup-create_button_create: ' Reserve'
           popup-create_field_advanced: Advanced
           popup-create_field_deletion-protection_jVSCP: Deletion protection
@@ -7985,6 +7315,7 @@ default:
             button_create_route-table: Create routing table
             button_create_subnetwork: Create subnet
             column_route-table_network: Network
+            column_route-table_static-routes: Static routes
             column_subnetwork_route-table-id: Routing table
             section_subnetworks: Subnets
           security-groups:
@@ -8059,8 +7390,6 @@ default:
             button_create: Create routing table
           edit:
             button_edit: Save
-        route-tables:
-          column_static-routes: Static routes
         subnet-used-addresses:
           label_resource-type-vpc_virtualGateway: Gateway
         subnet:
@@ -9476,253 +8805,21 @@ default:
         LabelSet:
           button_add-label_7L5iz: Add label
       ui:
-        add-description_dYQ89: Add description
-        field_logging_qiiYa: Write logs
-    yc-ui-datasphere:
-      alias:
-        private: Private
-        public: Public
-      common:
-        access: Access
-        activate: Activate
-        add: Add
-        add-link: Add link
-        add-member: Add member
-        add-to-project: Add to project
-        alias: Alias
-        billing: Billing
-        bucket: Bucket
-        build: Build
-        clear-cache: Clear cache
-        clone: Clone
-        communication: Communications
-        copy-link: Copy link
-        create: Create
-        create-community: Create community
-        create-resource: Create resource
-        custom: Custom
-        datasets: Datasets
-        deactivate: Deactivate
-        delete: Delete
-        description: Description
-        dimension: Tensor dimension
-        docker: Docker
-        edit: Edit
-        endpoint: Endpoint
-        execute: Execute
-        factory-reset: Factory reset
-        folder: Folder
-        general: General settings
-        id: ID
-        input: Input
-        link: Link
-        manage-labels: Manage labels
-        member:
-          remove: Remove
-        members: Members
-        model: Model
-        models: Models
-        more: More
-        name: Name
-        other: Other
-        overview: Overview
-        placeholder:
-          key: Key
-          value: Value
-        port: Port
-        prefix: Prefix
-        projects: Projects
-        resize: Resize
-        resources: Resources
-        response: Response
-        restrictions: Restrictions
-        resume: Resume
-        save: Save
-        select: Select
-        settings-key-value: Settings
-        shared-with-project-resources: Shared
-        spaces: Communities
-        spark-connector: Spark connector
-        submit: Confirm
-        suspend: Suspend
-        timeout: Timeout
-        type: Type
-      data-proc:
-        available-clusters: Available clusters
-        create-template: Create template
-        running: Running
-        template-name: Template name
-      docker:
-        build-path: Project storage mounting point
-        credentials-switcher-label: Authentication data
-        disk-size:
-          label: Disk size, GB
-        docker-template: Docker template
-        dockerfile: Docker file
-        location:
-          datasphere:
-            title: DataSphere
-        repository: Docker name
-        tag: Tag
-      edit-project-page:
-        add-description: Add description
-        advanced-settings: Advanced settings
-        balance: Project balance
-        dataproc-cluster: Yandex Data&nbsp;Processing cluster
-        dedicated-vm-inactivity-timeout: Stop inactive VM after
-        name: Name
-        security-group: Security group
-      external-ide:
-        external-ide-vm-configuration: VM configuration for remote connection
-      filestore:
-        create-filestore: Create filestore
-        mount-path-key-value: Mount path
-      import-ipynb:
-        open-in-dataSphere: Run in Yandex DataSphere
-      invite-link:
-        reset-invitation-link: Recreate invite link
-        reset-link: Recreate link
-      main-page:
-        recent-projects: Recent projects
-      new-alias:
-        add-new: Add
-        field:
-          label-acl: Access control list (ACL)
-          label-metadata: Metadata
-          label-nodes: Nodes and load balancing
-      new-node:
-        add-acl: Add ACL
-        additional-disk:
-          title: Additional disk
-        endpoint-form-label:
-          idle-timeout: Idle timeout
-          port: Port
-          type: Type
-        healthcheck-form-label:
-          fails-threshold: Fails threshold
-          interval: Interval
-          passes-threshold: Passes threshold
-          path: Path
-          timeout: Timeout
-          type: Type
-        kdi-form-label:
-          image-path: Image path
-          password-secret: Password secret
-          user-name: Username
-        node-form-label:
-          Description: Description
-          maintenance-limit: Maintenance limit
-          name: Name
-          type: Type
-        source: Docker image storage
-        telemetry-form-label:
-          http-path: HTTP path
-          port: Port
-          prometheus: Prometheus
-          yandex-monitoring: Yandex Monitoring
-        title:
-          acl: Access control list (ACL)
-          docker-image: Docker image
-          endpoint: Endpoint
-          folder: Folder
-          healthcheck: Healthcheck
-          provisioning: Provisioning
-          runtime-options: Docker image settings
-          telemetry: Telemetry
-        ycr: Yandex Container Registry
-      new-s3-page:
-        access-key-id: Static access key ID
-        mode: Mode
-        mount-name: Mount name
-        static-access-key: Static access key
-      node-page:
-        instance-spec: Instance configuration
-        provisioning:
-          distribution-by-zones: Distribution by zones
-        request:
-          create-test-request: Create test request
-          curl: cURL
-          server-response: Server response
-        tab:
-          request: Request
-      open-project:
-        create-connector: Create connector
-        select-configuration: Notebook VM configurations
-        with-dataproc-cluster: With Yandex Data&nbsp;Processing cluster
-      project-page:
-        change-project-disk-size: Change project storage size
-        debugging-tools-key-value: Troubleshooting
-        debugging-tools:
-          clear-all-output:
-            title: Clear output
-          reset-jupyter-workspace:
-            title: Reset JupyterLab workspace
-        executions: Running executions
-        launch-history: Launch history
-        project-card:
-          create-resource: Create resource
-          go-to-jupyter: Open project in JupyterLab
-        project-disk: Project storage
-        project-jobs: DataSphere Jobs
-        project-resources: Project resources
-        settings:
-          default-folder: Default folder
-          limits: Limits
-          service-account: Service account
-          subnet: Subnet
-        stop-ide-executions: Stop JupyterLab and VM
-        stop-ide-title: Stop JupyterLab and VM
-        tab:
-          members: Members
-          overview: Overview
-          settings: Settings
-      projects:
-        create-project: Create project
-      resources:
-        dataProc: Yandex Data&nbsp;Processing
-        dataset: Dataset
-        docker: Docker
-        filestore: Filestore
-        node: Node
-        s3: S3 Connector
-        secret: Secret
-      restrictions:
-        CHANGING_DISK_SIZE: Changing the size of project storage
-        DATAPROC_TEMPLATES: Yandex Data&nbsp;Processing templates
-        DEDICATED_INSTANCE_COUNT: Maximum number of VMs in the project
-        JUPYTER_TOKEN: Connect external IDEs
-        NODES_AND_ALIASES: Deploying models
-        project-mode: Project mode
-      s3-page:
-        mode-read: Read only
-        mode-read-write: Read and write
-      secret:
-        content: Value
-        name: Name
-      spaces-page:
-        community-resources: Community resources
-        configurations: Configurations
-        data-processing-sa:
-          title: Spark clusters
-        ssa:
-          add-service-account:
-            button: Add service account
-          settings:
-            title: Service agent
-      spark-connector:
-        create-cluster-in-dataproc: Create cluster in Yandex Data&nbsp;Processing
-        create-temporary-cluster:
-          title: Create temporary cluster
-        dataproc-cluster: Yandex Data&nbsp;Processing cluster
-        s3-settings: S3 settings
-        select-cluster:
-          title: Select cluster
-        spark-settings: Spark settings
-        use-default-settings:
-          title: Use default settings
-      transferring:
-        title: Transfer projects
-        transfer-selected-projects: Transfer selected projects
+        action_add-description_jKfVT: Add description
+        label_serverless-integrations_5BcVu: Serverless Integrations
+        logging:
+          label_write-logs_bqk7g: Write logs
+        pages:
+          label_run-workflow_vv9bC: Execute
+          label_runs_eFnyP: Runs
+        services:
+          workflows_6i1cr: Workflows
+        workflows:
+          create-workflow_4sUMA: Create workflow
+          label_additional-parameters_9GABa: Additional parameters
+          label_execution-url_atb4a: Start URL
+          label_timeline_3ycx8: Timeline
+          label_yaml-specification_ub3GK: YaML specification
     yc-ui-talkanalytics:
       assistants:
         applying_T3ZVB: Enable assistant
@@ -9757,208 +8854,6 @@ default:
         create-space_FvLT9: Create space
       team:
         add-from-organization_2PoId: Add from organization
-    yql:
-      yq-audit-trails:
-        audit-trails-type-toggle:
-          option-analytical: Analytical
-          option-streaming: Streaming
-        audit-trails:
-          title: Audit trails
-      yq-billing:
-        billing:
-          title: Billing
-      yq-binding-actions:
-        clone-binding:
-          menu-item-text: Clone
-        delete-binding:
-          menu-item-text: Delete
-        edit-binding:
-          menu-item-text: Edit
-      yq-binding-add:
-        create-binding:
-          button-text: Create
-      yq-binding-form:
-        action_upload-schema-file: Upload from file
-        binding-create:
-          button-text: Create
-        binding-fields-templates:
-          button:
-            label: Automatically fill settings for
-        binding-fields:
-          title: Columns
-        binding-format-settings-delimiter:
-          title: Delimiter {%secondary%}(optional){%secondary%}
-        binding-format-settings:
-          title: Format settings
-        binding-format:
-          title: Format
-        binding-modify:
-          button-text: Modify
-        binding-name:
-          title: Name
-        binding-parameters:
-          title: Binding parameters
-        binding-path-pattern:
-          title: Path
-        binding-preview:
-          button-text: Preview
-        binding-stream:
-          title: Stream
-        connection-bucket:
-          title: Bucket
-        connection-parameters:
-          title: Connection parameters
-        connection-type:
-          title: Type
-        connection:
-          title: Connection
-        field-type-required:
-          title: Required
-        projection-date-interval-max:
-          placeholder: Max
-        projection-date-interval-min:
-          placeholder: Min
-        projection-date-interval-step:
-          title: Step
-        projection-format-type:
-          title: Format type
-        projection-int-fixed-width:
-          title: Fixed width
-        projection-int-interval:
-          title: Interval
-        projection-radio:
-          disabled:
-            label: Basic
-          enabled:
-            label: Extended
-        title_infer-columns: Detect columns
-      yq-binding-info:
-        compression:
-          label-text: Compression
-        connection-parameters:
-          section-header: Connection parameters
-        format:
-          label-text: Format
-        general:
-          section-header: General
-      yq-common-meta-section:
-        meta:
-          section-header: Meta
-      yq-connection-actions:
-        delete-connection:
-          menu-item-text: Delete
-        edit-connection:
-          menu-item-text: Edit
-      yq-connection-form:
-        action_create-new: Create new
-        bucket-auth:
-          input-label: Bucket auth
-        bucket:
-          input-label: Bucket
-        cloud:
-          input-label: Cloud and Folder
-        cluster:
-          input-label: Cluster
-        connection-name:
-          input-label: Name
-        connection-type-parameters:
-          section-title: Connection type parameters
-        connection-type:
-          input-label: Type
-        create:
-          button-text: Create
-        database:
-          input-label: Database
-        description_iceberg-directory: Directory
-        general-parameters:
-          section-title: General parameters
-        login:
-          input-label: Login
-        modify:
-          button-text: Modify
-        password:
-          input-label: Password
-        private:
-          button-text: Private
-        public:
-          button-text: Public
-        schema:
-          input-label: Schema
-        service-account:
-          input-label: Service account
-        test:
-          button-text: Check
-      yq-connection-info:
-        database:
-          label: Database
-        general:
-          section-header: General
-      yq-connection:
-        action_clickhouse: Managed Service for ClickHouse
-        action_datastreams: Data Streams
-        action_greenplum: Managed Service for Greenplum
-        action_monitoring: Monitoring
-        action_mysql: Managed Service for MySQL
-        action_object-storage: Object Storage
-        action_postgersql: Managed Service for PostgreSQL
-        action_ydb: Managed Service for YDB
-      yq-ide-aside:
-        bindings:
-          tab-text: Bindings
-        connections:
-          tab-text: Connections
-        queries:
-          tab-text: Queries
-      yq-ide-header:
-        new-analytics-query:
-          button-text: New analytics query
-        new-streaming-query:
-          button-text: New streaming query
-      yq-job-query-actions:
-        force-stop-query:
-          button-text: Force stop
-        stop-query:
-          button-text: Stop
-      yq-navigation:
-        tutorial:
-          menu-text: Tutorial
-      yq-query-actions:
-        clone:
-          link-text: Clone
-        continue-force-query:
-          button-text: Continue (force)
-        continue-query:
-          button-text: Continue
-        run-query:
-          button-text: Run
-      yq-query-results:
-        issues:
-          tab-text: Issues
-        meta:
-          tab-text: Meta
-        plan:
-          tab-text: Plan
-        result:
-          tab-text: Result
-        statistics:
-          tab-text: Statistics
-      yq-schema:
-        schema-partitioning:
-          section-header: Partitioned columns
-      yq-show-query-launches:
-        show-launches:
-          button-text: Show launches
-      yq-tutorial:
-        create-connection:
-          button-label: Create connection
-        create-tutorial-infrastructure:
-          label: Create infrastructure for tutorial
-        run-stream:
-          button-label: Start
-        stop-stream:
-          button-label: Stop
-        tutorial-type-toggle:
-          option-streaming: Streaming
   unified-agent-full-name: Yandex Unified Agent
   unified-agent-short-name: Unified Agent
   v100-broadwell: Intel Broadwell with NVIDIA® Tesla® V100

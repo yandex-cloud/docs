@@ -28,7 +28,7 @@ To request a full or partial refund of any positive balance in your account, con
 
 #### I received no email with instructions on what to do after creating a billing account. Why? {#account-notification}
 
-If you select the **{{ ui-key.yacloud_billing.billing.account.create-new.payment-type_label_invoice }}** payment method or if the payer is a non-resident of Russia and Kazakhstan, further instructions will be emailed to you at the address specified in your Yandex or Yandex 360 account. You can also get that email after you select **{{ ui-key.yacloud_billing.billing.account.create-new.payment-type_label_card }}** for payment method if your new billing account requires verification. Once your documents and credentials are verified, you can activate your billing account and start using {{ yandex-cloud }}.
+If you select the **Bank transfer** payment method or if the payer is a non-resident of Russia and Kazakhstan, further instructions will be emailed to you at the address specified in your Yandex or Yandex 360 account. You can also get that email after you select **{{ ui-key.yacloud_org.billing.account.dashboard-info.payment-type_label_card }}** for payment method if your new billing account requires verification. Once your documents and credentials are verified, you can activate your billing account and start using {{ yandex-cloud }}.
 If you still get no email, inquire at [{{ billing-docs-email }}](mailto:{{ billing-docs-email }}).
 
 {% include [change-payment-docs](../../billing/_includes/change-payment-docs.md) %}
@@ -47,7 +47,7 @@ To create a billing account with a payer being a resident of a different country
 
 Most likely, our service does not support your bank card's payment system.
 
-To resolve the issue, try linking a different bank card or, if you are a legal entity, create a billing account of the **{{ ui-key.yacloud_billing.billing.account.create-new.account-type_label_company }}** type with the **{{ ui-key.yacloud_billing.billing.account.create-new.payment-type_label_invoice }}** payment method.
+To resolve the issue, try linking a different bank card or, if you are a legal entity, create a billing account of the **Business account** type with the **Bank transfer** payment method.
 
 #### What happens if I do not link a bank card when creating a billing account? {#no-linked-card}
 
@@ -101,10 +101,10 @@ To specify a bank account for your billing account:
    1. {% include [move-to-billing-step](../../billing/_includes/move-to-billing-step.md) %}
    1. Select a billing account.
    1. Go to the ![image](../../_assets/console-icons/flag.svg) **{{ ui-key.yacloud_org.billing.account.switch_overview }}** page.
-   1. Click **{{ ui-key.yacloud_billing.billing.account.dashboard-info.company_label_edit_ru }}**.
+   1. Click **Edit data in Yandex Balance**.
       This will redirect you to [Yandex Balance](https://balance.yandex.ru/).
    1. Select a payer and click **{{ ui-key.yacloud.common.edit }}**.
-   1. Under **Payment details**, fill out the **{{ ui-key.yacloud_billing.billing.account.overview.company_label_rs }}** field.
+   1. Under **Payment details**, fill out the **Billing account** field.
 
 {% endlist %}
 
@@ -123,6 +123,6 @@ For more information, see [Managing a billing account in an organization](../../
 #### How do I stop using the platform and delete my billing account? {#delete-account}
 
 
-Delete all [clouds](../../resource-manager/concepts/resources-hierarchy.md#cloud), [folders](../../resource-manager/concepts/resources-hierarchy.md#folder), and resources within them, pay the outstanding balance, and select **{{ ui-key.yacloud_billing.billing.account.dashboard.label_inactivation }}** on the billing account page in [**{{ billing-name }}**]({{ link-console-billing }}). For details, see [{#T}](../../billing/operations/delete-account.md).
+Delete all [clouds](../../resource-manager/concepts/resources-hierarchy.md#cloud), [folders](../../resource-manager/concepts/resources-hierarchy.md#folder), and resources within them, pay the outstanding balance, and select **Delete** on the billing account page in [**{{ billing-name }}**]({{ link-console-billing }}). For details, see [{#T}](../../billing/operations/delete-account.md).
 
 

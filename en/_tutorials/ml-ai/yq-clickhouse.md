@@ -34,7 +34,7 @@ If you no longer need the resources you created, [delete them](#clear-out).
 
 - Management console {#console}
 
-   1. In the [management console]({{ link-console-main }}), select a cloud and click ![create](../../_assets/console-icons/plus.svg)**{{ ui-key.yacloud.component.console-dashboard.button_action-create-folder }}**.
+   1. In the [management console]({{ link-console-main }}), select a cloud and click ![create](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.component.console-dashboard.button_action-create-folder }}**.
    1. Name your folder, e.g., `data-folder`.
    1. Click **{{ ui-key.yacloud.iam.cloud.folders-create.button_create }}**.
 
@@ -62,8 +62,8 @@ If you no longer need the resources you created, [delete them](#clear-out).
 To enable the service account to run a {{ ml-platform-name }} project, add it to the list of project members.
 
 1. {% include [find project](../../_includes/datasphere/ui-find-project.md) %}
-1. In the **{{ ui-key.yc-ui-datasphere.project-page.tab.members }}** tab, click **{{ ui-key.yc-ui-datasphere.common.add-member }}**.
-1. Select the `yq-sa` account and click **{{ ui-key.yc-ui-datasphere.common.add }}**.
+1. In the **Members** tab, click **Add member**.
+1. Select the `yq-sa` account and click **Add**.
 1. Switch your service account role to **Editor**.
 
 ### Create an authorized key for a service account {#create-key}
@@ -91,18 +91,18 @@ To allow the service account to send queries using {{ yq-name }}, create an [aut
 To get an authorized key from the notebook, create a [secret](../../datasphere/concepts/secrets.md) with the contents of the authorized key file.
 
 1. {% include [find project](../../_includes/datasphere/ui-find-project.md) %}
-1. Under **{{ ui-key.yc-ui-datasphere.project-page.project-resources }}**, click ![secret](../../_assets/console-icons/shield-check.svg)**{{ ui-key.yc-ui-datasphere.resources.secret }}**.
-1. Click **{{ ui-key.yc-ui-datasphere.common.create }}**.
-1. In the **{{ ui-key.yc-ui-datasphere.secret.name }}** field, enter the name for the secret: `yq_access_key`.
-1. In the **{{ ui-key.yc-ui-datasphere.secret.content }}** field, paste the full contents of the authorized key file you downloaded.
-1. Click **{{ ui-key.yc-ui-datasphere.common.create }}**.
+1. Under **Project resources**, click ![secret](../../_assets/console-icons/shield-check.svg) **Secret**.
+1. Click **Create**.
+1. In the **Name** field, enter the name for the secret: `yq_access_key`.
+1. In the **Value** field, paste the full contents of the authorized key file you downloaded.
+1. Click **Create**.
 
 ### Create a notebook {#create-notebook}
 
 Queries to the {{ mch-name }} database through {{ yq-name }} will be sent from the notebook.
 
 1. {% include [find project](../../_includes/datasphere/ui-find-project.md) %}
-1. Click **{{ ui-key.yc-ui-datasphere.project-page.project-card.go-to-jupyter }}** and wait for the loading to complete.
+1. Click **Open project in JupyterLab** and wait for the loading to complete.
 1. In the top panel, click **File** and select **New** ⟶ **Notebook**.
 1. Select a kernel and click **Select**.
 
@@ -112,7 +112,7 @@ Queries to the {{ mch-name }} database through {{ yq-name }} will be sent from t
 
 ## Create a {{ mch-name }} cluster {#create-cluster}
 
-Any running {{ mch-name }} cluster with the **{{ ui-key.yacloud.mdb.forms.additional-field-yandex-query_ru }}** option enabled is suitable for sending queries.
+Any running {{ mch-name }} cluster with the **Yandex Query access** option enabled is suitable for sending queries.
 
 {% list tabs group=instructions %}
 
@@ -131,7 +131,7 @@ Any running {{ mch-name }} cluster with the **{{ ui-key.yacloud.mdb.forms.additi
   1. Under **{{ ui-key.yacloud.mdb.forms.section_service-settings }}**:
 
       * Select the `yq-sa` service account.
-      * Enable **{{ ui-key.yacloud.mdb.forms.additional-field-yandex-query_ru }}** and **Access from the management console**.
+      * Enable **Yandex Query access** and **Access from the management console**.
 
   1. You can leave the other settings at their defaults.
   1. Click **{{ ui-key.yacloud.mdb.forms.button_create }}**.
@@ -175,17 +175,17 @@ To create a {{ yq-name }} [connection](../../query/concepts/glossary.md#connecti
   
   1. In the [management console]({{ link-console-main }}), select `data-folder`.
   1. [Navigate]({{ link-console-yq }}) to **{{ ui-key.yacloud.iam.folder.dashboard.label_yq_ru }}**.
-  1. In the left-hand panel, select **{{ ui-key.yql.yq-ide-aside.connections.tab-text }}**.
-  1. Click ![info](../../_assets/console-icons/plus.svg)**{{ ui-key.yql.yq-connection-form.action_create-new }}**.
+  1. In the left-hand panel, select **Connections**.
+  1. Click ![info](../../_assets/console-icons/plus.svg) **Create new**.
   1. Name the connection, e.g., `clickhouse`.
-  1. Select the **{{ ui-key.yql.yq-connection.action_clickhouse }}** connection type.
-  1. Under **{{ ui-key.yql.yq-connection-form.connection-type-parameters.section-title }}**:
+  1. Select the **Managed Service for ClickHouse** connection type.
+  1. Under **Connection type parameters**:
 
-     * **{{ ui-key.yql.yq-connection-form.cluster.input-label }}**: Select the `clickhouse` cluster you created earlier.
-     * **{{ ui-key.yql.yq-connection-form.service-account.input-label }}**: Select the `yq-sa` service account.
-     * Enter **{{ ui-key.yql.yq-connection-form.login.input-label }}** and **{{ ui-key.yql.yq-connection-form.password.input-label }}** you specified when creating the cluster.
+     * **Cluster**: Select the `clickhouse` cluster you created earlier.
+     * **Service account**: Select the `yq-sa` service account.
+     * Enter **Login** and **Password** you specified when creating the cluster.
 
-  1. Click **{{ ui-key.yql.yq-connection-form.create.button-text }}**.
+  1. Click **Create**.
 
 {% endlist %}
 

@@ -92,7 +92,7 @@ alternate:
 
 1. Откройте [главную страницу]({{ link-monium }}) {{ monium-name }}.
 1. Выберите [проект](../../../monium/concepts/glossary.md#project) `folder__<идентификатор_каталога>` для каталога, в котором находится кластер. Метрики ресурсов автоматически поступают в этот проект.
-1. Слева выберите ![alt](../../../_assets/console-icons/compass.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.all-panel.menu.category.explore }}** → ![alt](../../../_assets/console-icons/rectangle-pulse.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.explorer.title }}**.
+1. Слева выберите ![alt](../../../_assets/console-icons/compass.svg) **Обзор** → ![alt](../../../_assets/console-icons/rectangle-pulse.svg) **Метрики**.
 1. В поле для ввода запроса нажмите на значок ![image](../../../_assets/console-icons/code.svg).
 1. [Задайте запрос на статистику](#requests-in-monitoring).
 1. Укажите период, за который нужно получить статистику.

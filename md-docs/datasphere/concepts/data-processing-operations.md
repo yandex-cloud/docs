@@ -4,7 +4,7 @@
 
 Для работы с кластерами Yandex Data Processing требуется предварительная настройка проекта, подробнее смотрите в [концепции](data-processing.md#settings).
 
-Все кластеры Yandex Data Processing вне зависимости от варианта развертывания тарифицируются по [правилам сервиса Yandex Data Processing](../../data-proc/pricing.md). Все кластеры, доступные в проекте, можно посмотреть в разделе **Ресурсы проекта** ⟶ ![image](../../_assets/data-processing/data-processing.svg) **Yandex Data&nbsp;Processing** на странице проекта.
+Все кластеры Yandex Data Processing вне зависимости от варианта развертывания тарифицируются по [правилам сервиса Yandex Data Processing](../../data-proc/pricing.md). Все кластеры, доступные в проекте, можно посмотреть в разделе **Ресурсы проекта** ⟶ ![image](../../_assets/data-processing/data-processing.svg) **Yandex Data Processing** на странице проекта.
 
 {% note warning %}
 
@@ -44,7 +44,7 @@ DataSphere поддерживает работу с кластерами Yandex 
    print("Pi is roughly %f" % (4.0 * count / NUM_SAMPL))
    ```
 1. Выберите ячейку с кодом и запустите вычисления.
-1. В открывшемся окне **Конфигурации ВМ ноутбука** перейдите на вкладку **Для кластера Yandex Data&nbsp;Processing**.
+1. В открывшемся окне **Конфигурации ВМ ноутбука** перейдите на вкладку **Для кластера Yandex Data Processing**.
 1. Выберите конфигурацию вычислительных ресурсов и коннектор Spark.
 1. Нажмите кнопку **Выбрать**.
 

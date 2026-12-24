@@ -28,13 +28,13 @@ Before submitting your request, decide on the following:
   1. Click **{{ ui-key.yacloud.baremetal.extend.VirtualizationListPage.leaveRequest }}**.
   1. Specify your required infrastructure specs:
 
-      * **{{ ui-key.yacloud.baremetal.extend.RequestClusterDialog.fieldVcpu }}**.
-      * **{{ ui-key.yacloud.baremetal.extend.RequestClusterDialog.fieldRam }}**.
-      * **{{ ui-key.yacloud.baremetal.extend.RequestClusterDialog.fieldStorage }}**.
-      * **{{ ui-key.yacloud.baremetal.extend.RequestClusterDialog.fieldTask }}**: Describe how you intend to use the cluster, detailing the requirements to VMs, network, and fault tolerance.
+      * **vCPU cores**.
+      * **RAM amount**.
+      * **Storage**.
+      * **Describe your technical task**: Describe how you intend to use the cluster, detailing the requirements to VMs, network, and fault tolerance.
 
   1. Specify your company name, your full name, phone number, and email address.
-  1. Click **{{ ui-key.yacloud.baremetal.extend.RequestClusterDialog.actionSubmit }}**.
+  1. Click **Send**.
 
 {% endlist %}
 

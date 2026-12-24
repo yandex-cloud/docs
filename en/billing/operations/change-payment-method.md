@@ -9,7 +9,7 @@ alternate:
 
 # Changing the payment method
 
-The payment method can only be changed for the **{{ ui-key.yacloud_billing.billing.account.create-new.account-type_label_company }}** type billing accounts. 
+The payment method can only be changed for the **Business account** type billing accounts. 
 
 To change the payment method:
 
@@ -21,6 +21,6 @@ To change the payment method:
 
 {% note info %}
 
-Once you switch to the **{{ ui-key.yacloud_billing.billing.account.create-new.payment-type_label_invoice }}** payment method, your card will be unlinked from your billing account and you will not be able to link a new one. You will only be able to [top up your billing account](../operations/pay-the-bill.md) by [wiring money in from your bank account (via your bank)](../payment/payment-methods-business.md).
+Once you switch to the **Bank transfer** payment method, your card will be unlinked from your billing account and you will not be able to link a new one. You will only be able to [top up your billing account](../operations/pay-the-bill.md) by [wiring money in from your bank account (via your bank)](../payment/payment-methods-business.md).
 
 {% endnote %}

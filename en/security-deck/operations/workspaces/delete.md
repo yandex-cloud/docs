@@ -16,7 +16,7 @@ To delete a {{ sd-name }} [workspace](../../concepts/workspace.md):
 - {{ sd-name }} UI {#cloud-sd}
 
   1. Go to [{{ sd-full-name }}]({{ link-sd-main }}).
-  1. In the left-hand panel, select ![sliders](../../../_assets/console-icons/sliders.svg) **{{ ui-key.yacloud_org.security-center.label_settings }}** and go to the **{{ ui-key.yacloud_org.security.settings.SettingsPageLayout.workspacesLabel_kZyU1 }}** tab.
+  1. In the left-hand panel, select ![sliders](../../../_assets/console-icons/sliders.svg) **Alerts** and go to the **{{ ui-key.yacloud_org.security.settings.SettingsPageLayout.workspacesLabel_kZyU1 }}** tab.
 
       {% note tip %}
 

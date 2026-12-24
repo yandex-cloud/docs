@@ -13,7 +13,7 @@ alternate:
 
 To delete a notebook from a project:
 1. {% include [include](../../../_includes/datasphere/ui-find-project.md) %}
-1. Click **{{ ui-key.yc-ui-datasphere.project-page.project-card.go-to-jupyter }}**.
+1. Click **Open project in JupyterLab**.
 1. On the left-hand panel, right-click the name of the notebook you want to delete.
 1. Select ![image](../../../_assets/console-icons/xmark.svg) **Delete** and click **Delete** in the window that opens.
 
@@ -27,7 +27,7 @@ Once you delete a project, all its notebooks and created resources will be lost.
 
 To delete a project:
 1. {% include [include](../../../_includes/datasphere/ui-find-project.md) %}
-1. In the top-right corner, click **{{ ui-key.yc-ui-datasphere.common.more }}** and select ![image](../../../_assets/console-icons/trash-bin.svg) **{{ ui-key.yc-ui-datasphere.common.delete }}**.
-1. In the window that opens, click **{{ ui-key.yc-ui-datasphere.common.delete }}**.
+1. In the top-right corner, click **More** and select ![image](../../../_assets/console-icons/trash-bin.svg) **Delete**.
+1. In the window that opens, click **Delete**.
 
 {% include [deletion-time](../../../_includes/datasphere/deletion-time.md) %}

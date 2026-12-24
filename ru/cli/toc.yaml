@@ -2442,6 +2442,8 @@ items:
                     href: cli-ref/cloud-registry/cli-ref/v1/artifact/upsert.md
               - name: configure-docker
                 href: cli-ref/cloud-registry/cli-ref/v1/configure-docker.md
+              - name: create-long-token
+                href: cli-ref/cloud-registry/cli-ref/v1/create-long-token.md
               - name: migration
                 items:
                   - name: Overview
@@ -2623,6 +2625,8 @@ items:
                 href: cli-ref/cloud-registry/cli-ref/artifact/upsert.md
           - name: configure-docker
             href: cli-ref/cloud-registry/cli-ref/configure-docker.md
+          - name: create-long-token
+            href: cli-ref/cloud-registry/cli-ref/create-long-token.md
           - name: migration
             items:
               - name: Overview
@@ -11194,6 +11198,12 @@ items:
                               - name: Overview
                                 href: >-
                                   cli-ref/organization-manager/cli-ref/v0/idp/application/linked/application/index.md
+                              - name: add-access-bindings
+                                href: >-
+                                  cli-ref/organization-manager/cli-ref/v0/idp/application/linked/application/add-access-bindings.md
+                              - name: add-assignments
+                                href: >-
+                                  cli-ref/organization-manager/cli-ref/v0/idp/application/linked/application/add-assignments.md
                               - name: create
                                 href: >-
                                   cli-ref/organization-manager/cli-ref/v0/idp/application/linked/application/create.md
@@ -11206,9 +11216,24 @@ items:
                               - name: list
                                 href: >-
                                   cli-ref/organization-manager/cli-ref/v0/idp/application/linked/application/list.md
+                              - name: list-access-bindings
+                                href: >-
+                                  cli-ref/organization-manager/cli-ref/v0/idp/application/linked/application/list-access-bindings.md
+                              - name: list-assignments
+                                href: >-
+                                  cli-ref/organization-manager/cli-ref/v0/idp/application/linked/application/list-assignments.md
                               - name: reactivate
                                 href: >-
                                   cli-ref/organization-manager/cli-ref/v0/idp/application/linked/application/reactivate.md
+                              - name: remove-access-bindings
+                                href: >-
+                                  cli-ref/organization-manager/cli-ref/v0/idp/application/linked/application/remove-access-bindings.md
+                              - name: remove-assignments
+                                href: >-
+                                  cli-ref/organization-manager/cli-ref/v0/idp/application/linked/application/remove-assignments.md
+                              - name: set-access-bindings
+                                href: >-
+                                  cli-ref/organization-manager/cli-ref/v0/idp/application/linked/application/set-access-bindings.md
                               - name: suspend
                                 href: >-
                                   cli-ref/organization-manager/cli-ref/v0/idp/application/linked/application/suspend.md
@@ -11836,6 +11861,12 @@ items:
                           - name: Overview
                             href: >-
                               cli-ref/organization-manager/cli-ref/idp/application/linked/application/index.md
+                          - name: add-access-bindings
+                            href: >-
+                              cli-ref/organization-manager/cli-ref/idp/application/linked/application/add-access-bindings.md
+                          - name: add-assignments
+                            href: >-
+                              cli-ref/organization-manager/cli-ref/idp/application/linked/application/add-assignments.md
                           - name: create
                             href: >-
                               cli-ref/organization-manager/cli-ref/idp/application/linked/application/create.md
@@ -11848,9 +11879,24 @@ items:
                           - name: list
                             href: >-
                               cli-ref/organization-manager/cli-ref/idp/application/linked/application/list.md
+                          - name: list-access-bindings
+                            href: >-
+                              cli-ref/organization-manager/cli-ref/idp/application/linked/application/list-access-bindings.md
+                          - name: list-assignments
+                            href: >-
+                              cli-ref/organization-manager/cli-ref/idp/application/linked/application/list-assignments.md
                           - name: reactivate
                             href: >-
                               cli-ref/organization-manager/cli-ref/idp/application/linked/application/reactivate.md
+                          - name: remove-access-bindings
+                            href: >-
+                              cli-ref/organization-manager/cli-ref/idp/application/linked/application/remove-access-bindings.md
+                          - name: remove-assignments
+                            href: >-
+                              cli-ref/organization-manager/cli-ref/idp/application/linked/application/remove-assignments.md
+                          - name: set-access-bindings
+                            href: >-
+                              cli-ref/organization-manager/cli-ref/idp/application/linked/application/set-access-bindings.md
                           - name: suspend
                             href: >-
                               cli-ref/organization-manager/cli-ref/idp/application/linked/application/suspend.md

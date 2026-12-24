@@ -23,14 +23,14 @@ To set up notifications with {{ sf-name }}:
   1. [Create a function](../../../functions/operations/function/function-create.md) and a [function version](../../../functions/operations/function/version-manage.md).
   1. In the settings, enable [asynchronous invocation](../../../functions/operations/function/function-invoke-async.md).
   1. [Create a service account](../../../iam/operations/sa/create.md) with the `functions.functionInvoker` and `functions.viewer` roles. You will need it to invoke the function.
-  1. On the [{{ monium-name }}]({{ link-monium }}) home page, select ![shield-exclamation](../../../_assets/console-icons/shield-exclamation.svg) **Alerts and SLOs** → ![bell](../../../_assets/console-icons/bell.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.notification-methods.title }}** on the left.
-  1. In the top-right corner, click **{{ ui-key.yacloud_monitoring.actions.common.create }}** and select **{{ ui-key.yacloud_monitoring.notification-methods.create-button.channel }}**.
+  1. On the [{{ monium-name }}]({{ link-monium }}) home page, select ![shield-exclamation](../../../_assets/console-icons/shield-exclamation.svg) **Alerts and SLOs** → ![bell](../../../_assets/console-icons/bell.svg) **Notification methods** on the left.
+  1. In the top-right corner, click **Create** and select **Notification Channel**.
   1. Enter a name for your notification channel.
   1. Optionally, specify the alert levels for which the channel will operate by default.
-  1. In the **{{ ui-key.yacloud_monitoring.channel.field_method }}** field, select ![bell](../../../_assets/console-icons/code.svg) **{{ ui-key.yacloud_monitoring.channel.type_cloud-function }}**.
+  1. In the **Method** field, select ![bell](../../../_assets/console-icons/code.svg) **Cloud Function**.
   1. In the field that appears, select the folder containing the function from **{{ sf-name }}**.
-  1. In the **{{ ui-key.yacloud_monitoring.channel.field_service-account_title }}** field, select an account to run the function.
-  1. Click **{{ ui-key.yacloud_monitoring.channel.button_save }}**.
+  1. In the **Service account** field, select an account to run the function.
+  1. Click **{{ ui-key.yacloud.mdb.cluster.alerts.action_save }}**.
 
 {% endlist %}
 

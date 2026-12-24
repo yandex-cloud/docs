@@ -23,7 +23,7 @@ To work with {{ dataproc-name }} clusters:
       * `vpc.user` to use the {{ dataproc-name }} cluster network.
       * `iam.serviceAccounts.user` to create resources in the folder on behalf of the service account.
 
-   1. Under **{{ ui-key.yc-ui-datasphere.spaces-page.data-processing-sa.title }}** in the community settings, click **{{ ui-key.yc-ui-datasphere.spaces-page.ssa.add-service-account.button }}** and select the service account you created.
+   1. Under **Spark clusters** in the community settings, click **Add service account** and select the service account you created.
    
 {% note warning %}
 

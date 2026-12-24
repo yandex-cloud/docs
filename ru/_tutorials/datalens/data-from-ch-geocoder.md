@@ -53,16 +53,16 @@
 
 Создайте [секрет](../../datasphere/concepts/secrets.md) для хранения [ключа API Геокодера](#get-key):
 
-1. В блоке **{{ ui-key.yc-ui-datasphere.project-page.project-resources }}** на странице проекта нажмите ![secret](../../_assets/datasphere/jupyterlab/secret.svg)**{{ ui-key.yc-ui-datasphere.resources.secret }}**.
-1. Нажмите кнопку **{{ ui-key.yc-ui-datasphere.common.create }}**.
-1. В поле **{{ ui-key.yc-ui-datasphere.secret.name }}** задайте имя секрета — `API_KEY`.
-1. В поле **{{ ui-key.yc-ui-datasphere.secret.content }}** введите значение ключа.
-1. Нажмите кнопку **{{ ui-key.yc-ui-datasphere.common.create }}**. Откроется страница с информацией о созданном секрете.
+1. В блоке **Ресурсы проекта** на странице проекта нажмите ![secret](../../_assets/datasphere/jupyterlab/secret.svg) **Секрет**.
+1. Нажмите кнопку **Создать**.
+1. В поле **Имя** задайте имя секрета — `API_KEY`.
+1. В поле **Значение** введите значение ключа.
+1. Нажмите кнопку **Создать**. Откроется страница с информацией о созданном секрете.
 
 ### Создайте ноутбук {#create-notebook}
 
 1. {% include [find project](../../_includes/datasphere/ui-find-project.md) %}
-1. Нажмите кнопку **{{ ui-key.yc-ui-datasphere.project-page.project-card.go-to-jupyter }}** и дождитесь окончания загрузки.
+1. Нажмите кнопку **Открыть проект в JupyterLab** и дождитесь окончания загрузки.
 1. На верхней панели в окне проекта нажмите **File** и выберите **New** → **Notebook**.
 1. Выберите ядро **{{ ml-platform-name }} Kernel** и нажмите **Select**.
 

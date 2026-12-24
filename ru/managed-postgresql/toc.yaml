@@ -5,6 +5,8 @@ items:
     href: quickstart.md
   - name: Пошаговые инструкции
     items:
+      - name: Проведение учений
+        href: operations/zonal-shift.md
       - name: Все инструкции
         href: operations/index.md
       - name: Кластеры
@@ -212,6 +214,8 @@ items:
             href: tutorials/rdbms-to-clickhouse.md
   - name: Концепции
     items:
+      - name: Учения с отключением зоны доступности
+        href: concepts/zonal-shift.md
       - name: Взаимосвязь ресурсов сервиса
         href: concepts/index.md
       - name: Классы хостов

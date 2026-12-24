@@ -36,8 +36,8 @@ To create a VM with a custom configuration script:
   1. [Set](create-linux-vm.md) the required VM parameters.
   1. Expand the **{{ ui-key.yacloud.common.metadata }}** section and specify:
 
-      * **{{ ui-key.yacloud_billing.component.key-values-input.label_key }}**: `user-data`.
-      * **{{ ui-key.yacloud_billing.component.key-values-input.label_value }}**: `cloud-config` configuration in YAML format. For `user-data` configuration examples, see [Examples](#examples).
+      * **{{ ui-key.yacloud.common.label_key }}**: `user-data`.
+      * **{{ ui-key.yacloud.common.value }}**: `cloud-config` configuration in YAML format. For `user-data` configuration examples, see [Examples](#examples).
 
   1. Click **{{ ui-key.yacloud.compute.instances.create.button_create }}**.
 

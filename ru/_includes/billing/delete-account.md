@@ -3,10 +3,10 @@
 
     {% include [account-access-lost](../../_includes/billing/account-access-lost.md) %}
 
-1. На странице ![image](../../_assets/console-icons/flag.svg) **{{ ui-key.yacloud_org.billing.account.switch_overview }}** в правом верхнем углу нажмите кнопку **{{ ui-key.yacloud_org.common.more }}** и выберите пункт ![image](../../_assets/console-icons/trash-bin.svg) **{{ ui-key.yacloud_billing.billing.account.dashboard.label_inactivation }}**.
+1. На странице ![image](../../_assets/console-icons/flag.svg) **{{ ui-key.yacloud_org.billing.account.switch_overview }}** в правом верхнем углу нажмите кнопку **{{ ui-key.yacloud_org.common.more }}** и выберите пункт ![image](../../_assets/console-icons/trash-bin.svg) **Удалить**.
 1. Подтвердите ваше намерение и дождитесь окончания проверки.
-1. Если аккаунт может быть удален, вы увидите уведомление о начале удаления. В этот момент вы еще можете прервать операцию, нажав кнопку **{{ ui-key.yacloud_billing.billing.account.dashboard.popup-go-pay_button_cancel }}**.
-1. Если аккаунт не может быть удален, нажмите кнопку **{{ ui-key.yacloud_billing.billing.account.dashboard.card_label_threshold-description }}**, чтобы посмотреть причину отказа.
+1. Если аккаунт может быть удален, вы увидите уведомление о начале удаления. В этот момент вы еще можете прервать операцию, нажав кнопку **Отменить**.
+1. Если аккаунт не может быть удален, нажмите кнопку **Подробнее**, чтобы посмотреть причину отказа.
    Перечень причин включает, но не ограничивается следующими фактами:
      * У аккаунта остались привязанные:
        * [ресурсы](../../resource-manager/concepts/resources-hierarchy.md#rm-resources),

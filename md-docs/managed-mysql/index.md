@@ -18,6 +18,8 @@ Managed Service for MySQL<sup>®</sup> помогает разворачиват
 
 ## Пошаговые инструкции
 
+ - [Проведение учений](operations/zonal-shift.md)
+
  - [Все инструкции](operations/index.md)
 
 ### Кластеры
@@ -87,6 +89,8 @@ Managed Service for MySQL<sup>®</sup> помогает разворачиват
  - [Подключение из DataLens](operations/datalens-connect.md)
 
 ## Концепции
+
+ - [Учения с отключением зоны доступности](concepts/zonal-shift.md)
 
  - [Взаимосвязь ресурсов сервиса](concepts/index.md)
 

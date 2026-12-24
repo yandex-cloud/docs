@@ -22,6 +22,8 @@
 
 ## Пошаговые инструкции
 
+ - [Проведение учений](operations/zonal-shift.md)
+
  - [Все инструкции](operations/index.md)
 
 ### Кластеры
@@ -111,6 +113,8 @@
  - [Поставка данных из Yandex Managed Service for Apache Kafka® с помощью Yandex Data Transfer](tutorials/migration-from-kafka.md)
 
 ## Концепции
+
+ - [Учения с отключением зоны доступности](concepts/zonal-shift.md)
 
  - [Взаимосвязь ресурсов сервиса](concepts/index.md)
 
@@ -616,6 +620,8 @@
 
  - [StepdownHosts](api-ref/grpc/Cluster/stepdownHosts.md)
 
+ - [PromoteHosts](api-ref/grpc/Cluster/promoteHosts.md)
+
  - [ListAccessBindings](api-ref/grpc/Cluster/listAccessBindings.md)
 
  - [SetAccessBindings](api-ref/grpc/Cluster/setAccessBindings.md)
@@ -787,6 +793,8 @@
  - [RestartHosts](api-ref/Cluster/restartHosts.md)
 
  - [StepdownHosts](api-ref/Cluster/stepdownHosts.md)
+
+ - [PromoteHosts](api-ref/Cluster/promoteHosts.md)
 
  - [ListAccessBindings](api-ref/Cluster/listAccessBindings.md)
 

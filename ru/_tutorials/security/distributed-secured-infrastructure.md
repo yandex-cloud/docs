@@ -332,7 +332,7 @@
 
       Чтобы добавить новый ключ:
 
-      1. Нажмите **{{ ui-key.yacloud.compute.instances.create.button_add-ssh-key }}**.
+      1. Нажмите **{{ ui-key.yacloud.components.ssh-key-select-field.button_add-ssh-key }}**.
       1. Задайте имя SSH-ключа.
       1. Выберите вариант:
 
@@ -419,7 +419,7 @@
   1. Введите имя группы бэкендов: `backend-group-1`.
   1. Тип группы оставьте `HTTP`.
   1. Чтобы запросы одной пользовательской сессии обрабатывал один и тот же ресурс бэкенда, активируйте опцию **{{ ui-key.yacloud.alb.label_session-affinity }}**.
-  1. В блоке **{{ ui-key.yacloud_billing.alb.label_backends }}**:
+  1. В блоке **{{ ui-key.yacloud.alb.label_backends }}**:
 
       * Введите имя бэкенда: `backend-1`.
       * Оставьте тип бэкенда — `Целевая группа`.
@@ -429,7 +429,7 @@
   1. В блоке **HTTP проверка состояния**:
 
       * Укажите тот же порт, который вы указали выше — `8000`.
-      * В поле **{{ ui-key.yacloud_billing.alb.label_path }}** оставьте значение без изменений, поскольку тестовый сервис не имеет специально выделенного эндпоинта для проверки состояния.
+      * В поле **{{ ui-key.yacloud.alb.label_path }}** оставьте значение без изменений, поскольку тестовый сервис не имеет специально выделенного эндпоинта для проверки состояния.
 
   1. Нажмите **{{ ui-key.yacloud.alb.button_wizard-create-tg }}**. Визард перейдет на страницу настройки HTTP-роутера.
 
@@ -483,7 +483,7 @@
       * Введите имя обработчика: `alb-listener`.
       * В блоке **{{ ui-key.yacloud.alb.section_common-address-specs }}** укажите:
 
-          * **{{ ui-key.yacloud_billing.alb.label_listener-type }}** — `HTTP`.
+          * **{{ ui-key.yacloud.alb.label_listener-type }}** — `HTTP`.
           * **{{ ui-key.yacloud.alb.label_protocol }}** — `HTTP`.
           * **{{ ui-key.yacloud.alb.label_http-router }}** — выберите созданный ранее роутер.
 

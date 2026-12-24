@@ -18,7 +18,7 @@ alternate:
 Sign up for {{ yandex-cloud }} and create a [billing account](../../../billing/concepts/billing-account.md):
 
 1. Navigate to the [management console]({{ link-console-main }}) and log in to {{ yandex-cloud }} or create a new account.
-1. On the **[{{ ui-key.yacloud_billing.billing.label_service }}]({{ link-console-billing }})** page, check that you have a linked billing account with the `ACTIVE` status. If you do not have a billing account, [create one](../../../billing/quickstart/index.md) and [link](../../../billing/operations/pin-cloud.md) a cloud to it.
+1. On the **[{{ ui-key.yacloud.component.navigation-menu.label_billing }}]({{ link-console-billing }})** page, check that you have a linked billing account with the `ACTIVE` status. If you do not have a billing account, [create one](../../../billing/quickstart/index.md) and [link](../../../billing/operations/pin-cloud.md) a cloud to it.
 1. On the [cloud page]({{ link-console-cloud }}), [create](../../../resource-manager/operations/folder/create.md) or select a [folder](../../../resource-manager/concepts/resources-hierarchy.md#folder) your {{ marketplace-name }} solution will operate in.
 
 

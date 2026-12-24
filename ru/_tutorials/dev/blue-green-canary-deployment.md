@@ -1103,10 +1103,10 @@
   1. [Перейдите]({{ link-console-main }}/link/cdn) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_cdn }}**.
   1. Нажмите кнопку **{{ ui-key.yacloud.cdn.button_resource-create }}**.
   1. Задайте основные настройки CDN-ресурса:
-      * В блоке **{{ ui-key.yacloud.cdn.label_section-content }}**:
+      * В блоке **{{ ui-key.yacloud.cdn.label_resource-content }}**:
         * Включите **{{ ui-key.yacloud.cdn.label_access }}**.
         * В поле **{{ ui-key.yacloud.cdn.label_content-query-type }}** выберите `{{ ui-key.yacloud.cdn.value_query-type-one-origin }}`.
-        * В поле **{{ ui-key.yacloud.cdn.label_source-type }}** выберите `{{ ui-key.yacloud.cdn.value_source-type-balancer }}`.
+        * В поле **{{ ui-key.yacloud.cdn.label_source-type }}** выберите `{{ ui-key.yacloud.cdn.label_balancer }}`.
         * В поле **{{ ui-key.yacloud.cdn.label_balancer }}** выберите `canary-balancer`.
         * В поле **{{ ui-key.yacloud.cdn.label_ip-address }}** выберите IP-адрес, назначенный балансировщику (будет единственным в списке).
         * В поле **{{ ui-key.yacloud.cdn.label_protocol }}** выберите `{{ ui-key.yacloud.common.label_http }}`.
@@ -1119,14 +1119,14 @@
 
           {% endnote %}
 
-      * В блоке **{{ ui-key.yacloud.cdn.label_section-additional }}**:
+      * В блоке **{{ ui-key.yacloud.cdn.label_additional }}**:
         * В поле **{{ ui-key.yacloud.cdn.label_redirect }}** выберите `{{ ui-key.yacloud.cdn.value_redirect-http-to-https }}`.
         * В поле **{{ ui-key.yacloud.cdn.label_certificate-type }}** укажите `{{ ui-key.yacloud.cdn.value_certificate-custom }}` и выберите [сертификат](#add-certificate) для доменных имен `cdn.yandexcloud.example` и `cdn-staging.yandexcloud.example`.
         * В поле **{{ ui-key.yacloud.cdn.label_host-header }}** выберите `{{ ui-key.yacloud.cdn.value_host-header-resend }}`.
   1. Нажмите **{{ ui-key.yacloud.common.continue }}**.
   1. В разделе **{{ ui-key.yacloud.cdn.label_resource-cache }}** в блоке **{{ ui-key.yacloud.cdn.label_resource-cache-cdn-cache }}** включите опцию **{{ ui-key.yacloud.cdn.label_resource-cache-cdn-cache-enabled }}**.
   1. Нажмите **{{ ui-key.yacloud.common.continue }}**.
-  1. В разделах **{{ ui-key.yacloud.cdn.label_resource-http-headers }}** и **{{ ui-key.yacloud.cdn.label_section-additional }}** оставьте настройки по умолчанию и нажмите **{{ ui-key.yacloud.common.continue }}**.
+  1. В разделах **{{ ui-key.yacloud.cdn.label_resource-http-headers }}** и **{{ ui-key.yacloud.common.label_additionally }}** оставьте настройки по умолчанию и нажмите **{{ ui-key.yacloud.common.continue }}**.
 
 - {{ yandex-cloud }} CLI {#cli}
 

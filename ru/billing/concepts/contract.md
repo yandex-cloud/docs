@@ -46,7 +46,7 @@ alternate:
 
 ## Информация о договоре {#info}
 
-Информация о номере и типе договора отображается в сервисе {{ billing-name }} на странице ![image](../../_assets/console-icons/flag.svg) **{{ ui-key.yacloud_org.billing.account.switch_overview }}** в блоке **{{ ui-key.yacloud_billing.billing.account.overview.section_contract }}**.
+Информация о номере и типе договора отображается в сервисе {{ billing-name }} на странице ![image](../../_assets/console-icons/flag.svg) **{{ ui-key.yacloud_org.billing.account.switch_overview }}** в блоке **Информация о договоре**.
 
 ## Расторжение договора {#termination}
 

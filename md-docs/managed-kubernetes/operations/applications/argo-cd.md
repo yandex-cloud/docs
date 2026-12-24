@@ -267,9 +267,12 @@ kubectl --namespace <пространство_имен> get secret argocd-initia
    
    {% endnote %}
 
+
 ## Примеры использования {#examples}
 
-[Интеграция с Argo CD](../../tutorials/marketplace/argo-cd.md)
+* [Развертывание приложений из Sourcecraft с помощью Argo CD](https://sourcecraft.dev/portal/docs/ru/sourcecraft/tutorials/argo-cd)
+* [Интеграция Argo CD с Managed Service for Kubernetes и Managed Service for GitLab](../../tutorials/marketplace/argo-cd.md)
+
 
 #### Полезные ссылки {#see-also}
 

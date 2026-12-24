@@ -80,6 +80,19 @@ apiPlayground:
             **[GroupClaimsSettings](#yandex.cloud.organizationmanager.v1.idp.application.saml.GroupClaimsSettings)**
             New group claims settings for the SAML application.
           $ref: '#/definitions/GroupClaimsSettings'
+        visibleInMyApps:
+          description: |-
+            **boolean**
+            Whether the application is visible to assigned users in the My Applications portal.
+            Default value: false.
+          default: false
+          type: boolean
+        displayName:
+          description: |-
+            **string**
+            Convenient name of the application.
+            The maximum string length in characters is 256.
+          type: string
       additionalProperties: false
     definitions:
       AssertionConsumerServiceURL:
@@ -153,8 +166,52 @@ apiPlayground:
             type: array
             items:
               $ref: '#/definitions/SingleLogoutServiceURL'
+          signOnUrl:
+            description: |-
+              **string**
+              SP-initiated sign-on URL.
+              The maximum string length in characters is 8000.
+            type: string
         required:
           - entityId
+      ResponseEncryption:
+        type: object
+        properties:
+          requireResponseEncryption:
+            description: |-
+              **boolean**
+              Whether to encrypt assertions in SAML responses. Disabled by default.
+            type: boolean
+          encryptionCertificateId:
+            description: |-
+              **string**
+              ID of the service provider certificate uploaded for this application with type ENCRYPT_RESPONSE.
+              Required when encryption is enabled.
+            type: string
+          dataEncryptionAlgorithm:
+            description: |-
+              **enum** (DataEncryptionAlgorithm)
+              Algorithm for encrypting SAML assertions.
+              Defaults to AES_128_CBC.
+              - `AES_128_CBC`: AES in CBC mode with a 128-bit key.
+              - `AES_256_CBC`: AES in CBC mode with a 256-bit key.
+            type: string
+            enum:
+              - DATA_ENCRYPTION_ALGORITHM_UNSPECIFIED
+              - AES_128_CBC
+              - AES_256_CBC
+          keyEncryptionAlgorithm:
+            description: |-
+              **enum** (KeyEncryptionAlgorithm)
+              Algorithm for encrypting the data encryption key.
+              Defaults to RSA_OAEP_SHA1.
+              - `RSA_OAEP_SHA1`: RSA-OAEP with SHA-1.
+              - `RSA_OAEP_SHA256`: RSA-OAEP with SHA-256.
+            type: string
+            enum:
+              - KEY_ENCRYPTION_ALGORITHM_UNSPECIFIED
+              - RSA_OAEP_SHA1
+              - RSA_OAEP_SHA256
       SecuritySettings:
         type: object
         properties:
@@ -176,6 +233,11 @@ apiPlayground:
               **string**
               ID of the signature certificate to use.
             type: string
+          responseEncryption:
+            description: |-
+              **[ResponseEncryption](#yandex.cloud.organizationmanager.v1.idp.application.saml.ResponseEncryption)**
+              Settings for encrypting responses.
+            $ref: '#/definitions/ResponseEncryption'
       NameIdSpec:
         type: object
         properties:
@@ -322,11 +384,18 @@ The maximum string length in characters is 50. ||
         "responseUrl": "string",
         "protocolBinding": "string"
       }
-    ]
+    ],
+    "signOnUrl": "string"
   },
   "securitySettings": {
     "signatureMode": "string",
-    "signatureCertificateId": "string"
+    "signatureCertificateId": "string",
+    "responseEncryption": {
+      "requireResponseEncryption": "boolean",
+      "encryptionCertificateId": "string",
+      "dataEncryptionAlgorithm": "string",
+      "keyEncryptionAlgorithm": "string"
+    }
   },
   "attributeMapping": {
     "nameId": {
@@ -344,7 +413,9 @@ The maximum string length in characters is 50. ||
     "groupDistributionType": "string",
     "groupAttributeName": "string",
     "groupAttributeValue": "string"
-  }
+  },
+  "visibleInMyApps": "boolean",
+  "displayName": "string"
 }
 ```
 
@@ -389,6 +460,15 @@ New attribute mapping configuration for the SAML application. ||
 || groupClaimsSettings | **[GroupClaimsSettings](#yandex.cloud.organizationmanager.v1.idp.application.saml.GroupClaimsSettings)**
 
 New group claims settings for the SAML application. ||
+|| visibleInMyApps | **boolean**
+
+Whether the application is visible to assigned users in the My Applications portal.
+Default value: false. ||
+|| displayName | **string**
+
+Convenient name of the application.
+
+The maximum string length in characters is 256. ||
 |#
 
 ## ServiceProvider {#yandex.cloud.organizationmanager.v1.idp.application.saml.ServiceProvider}
@@ -412,6 +492,11 @@ The number of elements must be in the range 1-100. ||
 Single Logout Service URLs.
 
 The number of elements must be in the range 0-100. ||
+|| signOnUrl | **string**
+
+SP-initiated sign-on URL.
+
+The maximum string length in characters is 8000. ||
 |#
 
 ## AssertionConsumerServiceURL {#yandex.cloud.organizationmanager.v1.idp.application.saml.AssertionConsumerServiceURL}
@@ -470,6 +555,38 @@ Signature mode for SAML messages.
 || signatureCertificateId | **string**
 
 ID of the signature certificate to use. ||
+|| responseEncryption | **[ResponseEncryption](#yandex.cloud.organizationmanager.v1.idp.application.saml.ResponseEncryption)**
+
+Settings for encrypting responses. ||
+|#
+
+## ResponseEncryption {#yandex.cloud.organizationmanager.v1.idp.application.saml.ResponseEncryption}
+
+Settings for encrypting assertions in SAML responses.
+
+#|
+||Field | Description ||
+|| requireResponseEncryption | **boolean**
+
+Whether to encrypt assertions in SAML responses. Disabled by default. ||
+|| encryptionCertificateId | **string**
+
+ID of the service provider certificate uploaded for this application with type ENCRYPT_RESPONSE.
+Required when encryption is enabled. ||
+|| dataEncryptionAlgorithm | **enum** (DataEncryptionAlgorithm)
+
+Algorithm for encrypting SAML assertions.
+Defaults to AES_128_CBC.
+
+- `AES_128_CBC`: AES in CBC mode with a 128-bit key.
+- `AES_256_CBC`: AES in CBC mode with a 256-bit key. ||
+|| keyEncryptionAlgorithm | **enum** (KeyEncryptionAlgorithm)
+
+Algorithm for encrypting the data encryption key.
+Defaults to RSA_OAEP_SHA1.
+
+- `RSA_OAEP_SHA1`: RSA-OAEP with SHA-1.
+- `RSA_OAEP_SHA256`: RSA-OAEP with SHA-256. ||
 |#
 
 ## AttributeMappingSpec {#yandex.cloud.organizationmanager.v1.idp.application.saml.AttributeMappingSpec}

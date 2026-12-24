@@ -650,7 +650,7 @@
               * `VCAP_APP_PORT` — укажите порт `8080`.
               * `ME_CONFIG_MONGODB_SERVER` — укажите публичный адрес ВМ, полученный [ранее](#create-vm).
 
-          1. В блоке **Секреты Lockbox** укажите секреты:
+          1. В блоке **Секреты Yandex Lockbox** укажите секреты:
 
               * `ME_CONFIG_MONGODB_AUTH_USERNAME` — укажите секрет с ключом `login`.
               * `ME_CONFIG_MONGODB_AUTH_PASSWORD` — укажите секрет с ключом `password`.

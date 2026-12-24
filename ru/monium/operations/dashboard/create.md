@@ -19,16 +19,16 @@ alternate:
 
 - Интерфейс {{ monium-name }} {#console}
 
-  1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![alt](../../../_assets/console-icons/layout-cells-large.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.dashboards.title }}**.
+  1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![alt](../../../_assets/console-icons/layout-cells-large.svg) **Дашборды**.
   1. Слева вверху выберите проект каталога, в котором находится нужный ресурс.
   1. Справа вверху нажмите **Создать**.
-  1. Добавьте [виджет](../../concepts/visualization/widget.md) на дашборд. Например, виджет **{{ ui-key.yacloud_monitoring.dashboard.widget-placeholder.add-title }}**.
-      1. Нажмите **{{ ui-key.yacloud_monitoring.dashboard.widget-placeholder.add-title }}**.
+  1. Добавьте [виджет](../../concepts/visualization/widget.md) на дашборд. Например, виджет **Заголовок**.
+      1. Нажмите **Заголовок**.
       1. Введите текст в поле ввода.
       1. Выберите размер заголовка.
-      1. Нажмите **{{ ui-key.yacloud_monitoring.actions.common.add }}**. Виджет с заголовком добавится на дашборд.
-  1. Нажмите **{{ ui-key.yacloud_monitoring.actions.common.save }}** в правом верхнем углу.
-  1. Введите имя дашборда и нажмите **{{ ui-key.yacloud_monitoring.actions.common.save }}**.
+      1. Нажмите **Добавить**. Виджет с заголовком добавится на дашборд.
+  1. Нажмите **Сохранить** в правом верхнем углу.
+  1. Введите имя дашборда и нажмите **Сохранить**.
 
 {% endlist %}
   
@@ -38,18 +38,18 @@ alternate:
 
 - Интерфейс {{ monium-name }} {#console}
   
-  1. Перейдите в раздел ![alt](../../../_assets/console-icons/layout-cells-large.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.dashboards.title }}**.
+  1. Перейдите в раздел ![alt](../../../_assets/console-icons/layout-cells-large.svg) **Дашборды**.
   1. Выберите нужный дашборд.
-  1. Справа вверху нажмите ![image](../../../_assets/console-icons/gear.svg) **{{ ui-key.yacloud_monitoring.header.action.settings }}** и выберите один из вариантов:
-     * **{{ ui-key.yacloud_monitoring.dashboard.settings.tab.general }}**. В этом окне можно настроить:
+  1. Справа вверху нажмите ![image](../../../_assets/console-icons/gear.svg) **Настройки** и выберите один из вариантов:
+     * **Основные**. В этом окне можно настроить:
        * **Заголовок** — отображается вверху дашборда.
        * **Имя** — используется в URL-ссылке на дашборд. Если имя не указано, в ссылке будет использоваться заголовок дашборда.
        * **Описание** — дополнительная информация о дашборде.
-       * **{{ ui-key.yacloud_monitoring.dashboard.settings.general.labels.title }}** — [лейблы](#labels) для более гибкого поиска дашбордов.
-     * **{{ ui-key.yacloud_monitoring.dashboard.settings.tab.json }}** — редактирование дашборда в формате JSON.
-     * **{{ ui-key.yacloud_monitoring.component.parametrizer.parameters }}** — в этом окне можно добавить [параметры](add-parameters.md) для интерактивных дашбордов.
-     * **{{ ui-key.yacloud_monitoring.wizard.tab.links-key-value }}** — в этом окне можно [добавить ссылки](../../concepts/visualization/context-links.md#dashboard-links) на внешние ресурсы или другие дашборды.
-  1. Справа вверху нажмите ![image](../../../_assets/console-icons/floppy-disk.svg) **{{ ui-key.yacloud_monitoring.dashboard.dash.save }}**.
+       * **Лейблы** — [лейблы](#labels) для более гибкого поиска дашбордов.
+     * **JSON** — редактирование дашборда в формате JSON.
+     * **Параметры** — в этом окне можно добавить [параметры](add-parameters.md) для интерактивных дашбордов.
+     * **Ссылки** — в этом окне можно [добавить ссылки](../../concepts/visualization/context-links.md#dashboard-links) на внешние ресурсы или другие дашборды.
+  1. Справа вверху нажмите ![image](../../../_assets/console-icons/floppy-disk.svg) **Сохранить**.
 
 {% endlist %}
 
@@ -65,12 +65,12 @@ alternate:
 
 - Интерфейс {{ monium-name }} {#console}
   
-  1. Перейдите в раздел ![alt](../../../_assets/console-icons/layout-cells-large.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.dashboards.title }}**.
+  1. Перейдите в раздел ![alt](../../../_assets/console-icons/layout-cells-large.svg) **Дашборды**.
   1. Выберите нужный дашборд.
-  1. Справа вверху нажмите ![image](../../../_assets/console-icons/gear.svg) **{{ ui-key.yacloud_monitoring.header.action.settings }}** и выберите **{{ ui-key.yacloud_monitoring.dashboard.settings.tab.general }}**.
-  1. В блоке **{{ ui-key.yacloud_monitoring.dashboard.settings.general.labels.title }}** введите значения в формате `ключ=значение`.
-  1. Нажмите **{{ ui-key.yacloud_monitoring.navigation.dialogs.button_save }}**.
-  1. Справа вверху нажмите ![image](../../../_assets/console-icons/floppy-disk.svg) **{{ ui-key.yacloud_monitoring.dashboard.dash.save }}**.
+  1. Справа вверху нажмите ![image](../../../_assets/console-icons/gear.svg) **Настройки** и выберите **Основные**.
+  1. В блоке **Лейблы** введите значения в формате `ключ=значение`.
+  1. Нажмите **Сохранить**.
+  1. Справа вверху нажмите ![image](../../../_assets/console-icons/floppy-disk.svg) **Сохранить**.
 
 {% endlist %}
 
@@ -84,7 +84,7 @@ alternate:
 
 - Интерфейс {{ monium-name }} {#console}
 
-  1. В разделе **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.dashboards.title }}** откройте нужный дашборд.
+  1. В разделе **Дашборды** откройте нужный дашборд.
   1. На графике дашборда или в режиме редактирования графика нажмите на точку или выделите интервал.
   1. В тултипе нажмите **Добавить комментарий**.
 
@@ -124,8 +124,8 @@ alternate:
 
 - Интерфейс {{ monium-name }} {#console}
 
-  1. Перейдите в раздел ![alt](../../../_assets/console-icons/layout-cells-large.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.dashboards.title }}**.
-  1. В поле **{{ ui-key.yacloud_monitoring.component.entities-list.common-filter-placeholder }}** начните вводить один из параметров поиска:
+  1. Перейдите в раздел ![alt](../../../_assets/console-icons/layout-cells-large.svg) **Дашборды**.
+  1. В поле **Поиск по вхождению** начните вводить один из параметров поиска:
      * ID (идентификатор);
      * заголовок;
      * имя или описание дашборда;
@@ -139,7 +139,7 @@ alternate:
 
 - Интерфейс {{ monium-name }} {#console}
 
-  1. В разделе ![alt](../../../_assets/console-icons/layout-cells-large.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.dashboards.title }}** откройте нужный дашборд.
+  1. В разделе ![alt](../../../_assets/console-icons/layout-cells-large.svg) **Дашборды** откройте нужный дашборд.
   1. Задайте временной интервал и, если нужно, значения параметров.
   1. Справа вверху рядом с кнопкой ![image](../../../_assets/console-icons/arrow-shape-turn-up-right.svg) **Поделиться** нажмите ![image](../../../_assets/console-icons/chevron-down.svg) и выберите:
 

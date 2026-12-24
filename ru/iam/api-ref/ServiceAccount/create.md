@@ -13,7 +13,8 @@ apiPlayground:
             **string**
             Required field. ID of the folder to create a service account in.
             To get the folder ID, use a [yandex.cloud.resourcemanager.v1.FolderService.List](/docs/resource-manager/api-ref/Folder/list#List) request.
-            The maximum string length in characters is 50.
+            The maximum string length in characters is 50. Value must match the regular expression ` [a-z][-_0-9a-zA-Z.]* `.
+          pattern: '[a-z][-_0-9a-zA-Z.]*'
           type: string
         name:
           description: |-
@@ -96,7 +97,7 @@ POST https://iam.{{ api-host }}/iam/v1/serviceAccounts
 Required field. ID of the folder to create a service account in.
 To get the folder ID, use a [yandex.cloud.resourcemanager.v1.FolderService.List](/docs/resource-manager/api-ref/Folder/list#List) request.
 
-The maximum string length in characters is 50. ||
+The maximum string length in characters is 50. Value must match the regular expression ` [a-z][-_0-9a-zA-Z.]* `. ||
 || name | **string**
 
 Required field. Name of the service account.

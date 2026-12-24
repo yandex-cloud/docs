@@ -28,5 +28,7 @@ A set of methods for managing users in the Identity Provider system.
 || [ConvertToExternal](convertToExternal.md) | Converts a user to use external authentication. ||
 || [SetPasswordHash](setPasswordHash.md) | Sets a password hash for the specified user. ||
 || [ResolveExternalIds](resolveExternalIds.md) | Resolves external IDs to internal user IDs. ||
+|| [GetUserBlock](getUserBlock.md) | Returns the current sign-in block caused by failed password attempts for the specified user. ||
+|| [RemoveUserBlock](removeUserBlock.md) | Removes all sign-in blocks caused by failed password attempts for the specified user ||
 || [CommitPassword](commitPassword.md) | Commits the result of a password writeback operation. ||
 |#

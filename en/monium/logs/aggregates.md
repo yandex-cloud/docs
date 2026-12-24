@@ -32,24 +32,24 @@ Address for logging via the API: `{{ api-host-monium }}:443`.
   To create a log-based metric:
 
   1. On the [{{ monium-name }}]({{ link-monium }}) home page, select one of the following sections on the left:
-     * ![alt](../../_assets/console-icons/compass.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.all-panel.menu.category.explore }}** → **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.logs.title }}**. Click **{{ ui-key.yacloud_monitoring.logs.logs-metrics.title }}**.
-     * ![alt](../../_assets/console-icons/box.svg) **Delivery and storage** → **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.logs-metrics.title }}**.
+     * ![alt](../../_assets/console-icons/compass.svg) **Explore** → **Logs**. Click **Logs metrics**.
+     * ![alt](../../_assets/console-icons/box.svg) **Delivery and storage** → **Logs metrics**.
   1. At the top right, click **Create**.
   1. Optionally, enter a name for the metric.
   1. Enter the metric **ID** (metric name value). Usually, it is `name`, but you can also use another label, e.g., `sensor` or `signal`. This name is specified in the shard settings. For details, see [{#T}](../concepts/querying.md).
-  1. Under **{{ ui-key.yacloud_monitoring.logs-metrics.form.block.log-selector }}**, enter a query by selecting labels from the list or in text mode. Your query determines which log entries to use to calculate the metric.
+  1. Under **Log selector**, enter a query by selecting labels from the list or in text mode. Your query determines which log entries to use to calculate the metric.
   1. Under **Calculation rule**, specify:
-     * **{{ ui-key.yacloud_monitoring.logs-metrics.form.row.aggregate-function-key-value }}**: `count`, `sum`, `min`, `max`, `avg`, `unique`, or `uniqueNewfound`.
-     * **{{ ui-key.yacloud_monitoring.logs-metrics.form.row.window }}**: `1 minute` or `5 minutes`.
-  1. If you need to break the metric down by attribute values, enter the attribute name under **{{ ui-key.yacloud_monitoring.logs-metrics.form.block.group-by }}**.
-  1. Under **{{ ui-key.yacloud_monitoring.logs-metrics.view.field.output-metric }}**, check the automatically generated query and, optionally, update the values of the `cluster` and `service` labels.
+     * **Aggregate function**: `count`, `sum`, `min`, `max`, `avg`, `unique`, or `uniqueNewfound`.
+     * **Evaluation window**: `1 minute` or `5 minutes`.
+  1. If you need to break the metric down by attribute values, enter the attribute name under **Group by**.
+  1. Under **Output metric**, check the automatically generated query and, optionally, update the values of the `cluster` and `service` labels.
   1. Click **Create**.
 
   To create a metric based on a previously built log chart:
 
-  1. On the [{{ monium-name }}]({{ link-monium }}) home page, select **Overview** → **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.logs.title }}** on the left.
-  1. Enter your query and click **{{ ui-key.yacloud_monitoring.querystring.action.execute-query }}**.
-  1. On the **Statistics** tab next to the chart, click **{{ ui-key.yacloud_monitoring.logs.logs-metrics.create }}**.
+  1. On the [{{ monium-name }}]({{ link-monium }}) home page, select **Overview** → **Logs** on the left.
+  1. Enter your query and click **Execute query**.
+  1. On the **Statistics** tab next to the chart, click **Create metric**.
   1. Specify the metric parameters and, optionally, update your query.
   1. Click **Create**.
 
@@ -63,46 +63,46 @@ Below are some examples of metrics you can set up based on logs: The project, se
 
 Calculation of the API query frequency:
 
-* **{{ ui-key.yacloud_monitoring.logs-metrics.form.block.log-selector }}**: `{project = "logging", service = "query", cluster = "production", message = "*started"}`
-* **{{ ui-key.yacloud_monitoring.logs-metrics.form.row.aggregate-function-key-value }}**: `count`
+* **Log selector**: `{project = "logging", service = "query", cluster = "production", message = "*started"}`
+* **Aggregate function**: `count`
 * **Aggregation attribute**: —
-* **{{ ui-key.yacloud_monitoring.logs-metrics.form.block.group-by }}**: —
-* **{{ ui-key.yacloud_monitoring.logs-metrics.form.row.window }}**: `1 minute`
-* **{{ ui-key.yacloud_monitoring.logs-metrics.view.field.output-metric }}**: `{project=logging, cluster=production, service=logging_aggregates, name=query_got_reqs_1m}`
+* **Group by**: —
+* **Evaluation window**: `1 minute`
+* **Output metric**: `{project=logging, cluster=production, service=logging_aggregates, name=query_got_reqs_1m}`
 
 
 ### Amount of logs read in bytes {#example-bytes}
 
 Bytes read by the service in response to user queries in five minutes:
 
-* **{{ ui-key.yacloud_monitoring.logs-metrics.form.block.log-selector }}**: `{project='logging', service='query', cluster='production', meta.ch.profile.bytes='*'}`
-* **{{ ui-key.yacloud_monitoring.logs-metrics.form.row.aggregate-function-key-value }}**: `sum`
+* **Log selector**: `{project='logging', service='query', cluster='production', meta.ch.profile.bytes='*'}`
+* **Aggregate function**: `sum`
 * **Aggregation attribute**: `meta.ch.profile.bytes`
-* **{{ ui-key.yacloud_monitoring.logs-metrics.form.block.group-by }}**: —
-* **{{ ui-key.yacloud_monitoring.logs-metrics.form.row.window }}**: `5 minutes`
-* **{{ ui-key.yacloud_monitoring.logs-metrics.view.field.output-metric }}**: `{project=logging, cluster=production, service=logging_aggregates, name=query_bytes_read_5m}`
+* **Group by**: —
+* **Evaluation window**: `5 minutes`
+* **Output metric**: `{project=logging, cluster=production, service=logging_aggregates, name=query_bytes_read_5m}`
 
 ### Number of unique users with a breakdown by the API method {#example-unique-users}
 
 How many unique users have used specific API methods in one minute:
 
-* **{{ ui-key.yacloud_monitoring.logs-metrics.form.block.log-selector }}**: `{project='logging', service='query', cluster='production', origin.login='*', func='AutocompleteKeys|AutocompleteValues|SearchLogs'}`
-* **{{ ui-key.yacloud_monitoring.logs-metrics.form.row.aggregate-function-key-value }}**: `unique`
+* **Log selector**: `{project='logging', service='query', cluster='production', origin.login='*', func='AutocompleteKeys|AutocompleteValues|SearchLogs'}`
+* **Aggregate function**: `unique`
 * **Aggregation attribute**: `origin.login`
-* **{{ ui-key.yacloud_monitoring.logs-metrics.form.block.group-by }}**: `func`
-* **{{ ui-key.yacloud_monitoring.logs-metrics.form.row.window }}**: `1 minute`
-* **{{ ui-key.yacloud_monitoring.logs-metrics.view.field.output-metric }}**: `{project=logging, cluster=production, service=logging_aggregates, name=query_unique_users_by_func_1m}`
+* **Group by**: `func`
+* **Evaluation window**: `1 minute`
+* **Output metric**: `{project=logging, cluster=production, service=logging_aggregates, name=query_unique_users_by_func_1m}`
 
 ## How it works {#how-it-works}
 
 ### Log-based metric parameters {#rules}
 
-* **{{ ui-key.yacloud_monitoring.logs-metrics.form.block.log-selector }}**: Logs to select.
-* **{{ ui-key.yacloud_monitoring.logs-metrics.form.row.aggregate-function-key-value }}**: Function that calculates the metric value: `count`, `min`, `max`, `avg`, `sum`, `unique`, or `uniqueNewfound`.
+* **Log selector**: Logs to select.
+* **Aggregate function**: Function that calculates the metric value: `count`, `min`, `max`, `avg`, `sum`, `unique`, or `uniqueNewfound`.
 * **Aggregation attribute** for `min`, `max`, `avg`, `sum`, `unique`, and `uniqueNewfound`: Name of the attribute whose value is used as a function argument.
-* **{{ ui-key.yacloud_monitoring.logs-metrics.form.block.group-by }}**: Attribute used for creating separate aggregates for each value.
-* **{{ ui-key.yacloud_monitoring.logs-metrics.form.row.window }}**: Time range for the calculation of the aggregation function. Supported ranges: `1 minute` and `5 minutes`.
-* **{{ ui-key.yacloud_monitoring.logs-metrics.view.field.output-metric }}**: Selector to write the metric to {{ monium-name }} with.
+* **Group by**: Attribute used for creating separate aggregates for each value.
+* **Evaluation window**: Time range for the calculation of the aggregation function. Supported ranges: `1 minute` and `5 minutes`.
+* **Output metric**: Selector to write the metric to {{ monium-name }} with.
 
 ### Log selector (query) {#selector}
 
@@ -223,11 +223,11 @@ If grouping by several attributes, e.g., `host` and `component`, they will be ad
 
 In addition to automatic substitution, you can set up substitution manually. The following metric selectors yield the same result:
 
-* **{{ ui-key.yacloud_monitoring.logs-metrics.form.block.log-selector }}**: `{project=logging, service=query, cluster=production, host=*}`
-* **{{ ui-key.yacloud_monitoring.logs-metrics.form.row.aggregate-function-key-value }}**: `count`
-* **{{ ui-key.yacloud_monitoring.logs-metrics.form.block.group-by }}**: `host`
-* **{{ ui-key.yacloud_monitoring.logs-metrics.view.field.output-metric }} 1**: `{project=logging, service=logs_to_metrics, cluster=production, name=cnt}`
-* **{{ ui-key.yacloud_monitoring.logs-metrics.view.field.output-metric }} 2**: `{project=logging, service=logs_to_metrics, cluster=production, name=cnt, host='not_var{{host}}'}`
+* **Log selector**: `{project=logging, service=query, cluster=production, host=*}`
+* **Aggregate function**: `count`
+* **Group by**: `host`
+* **Output metric 1**: `{project=logging, service=logs_to_metrics, cluster=production, name=cnt}`
+* **Output metric 2**: `{project=logging, service=logs_to_metrics, cluster=production, name=cnt, host='not_var{{host}}'}`
 
 In such substitutions, you can replace both the key and the value. Here is an example:
 
@@ -240,26 +240,26 @@ There are several supported options for grouping by `cluster`:
 
 Option 1. Cluster as the `cluster` label value:
 
-* **{{ ui-key.yacloud_monitoring.logs-metrics.form.block.log-selector }}**: `{project=logging, service=query}`
-* **{{ ui-key.yacloud_monitoring.logs-metrics.form.row.aggregate-function-key-value }}**: `count`
-* **{{ ui-key.yacloud_monitoring.logs-metrics.form.block.group-by }}**: `cluster`
-* **{{ ui-key.yacloud_monitoring.logs-metrics.view.field.output-metric }}**: `{project=logging, service=logs_to_metrics, cluster='not_var{{cluster}}', name=cnt}`
+* **Log selector**: `{project=logging, service=query}`
+* **Aggregate function**: `count`
+* **Group by**: `cluster`
+* **Output metric**: `{project=logging, service=logs_to_metrics, cluster='not_var{{cluster}}', name=cnt}`
 
 Option 2. Cluster as the custom `user_cluster` label value:
 
-* **{{ ui-key.yacloud_monitoring.logs-metrics.form.block.log-selector }}**: `{project=logging, service=query}`
-* **{{ ui-key.yacloud_monitoring.logs-metrics.form.row.aggregate-function-key-value }}**: `count`
-* **{{ ui-key.yacloud_monitoring.logs-metrics.form.block.group-by }}**: `cluster`
-* **{{ ui-key.yacloud_monitoring.logs-metrics.view.field.output-metric }}**: `{project=logging, service=logs_to_metrics, cluster=production, name=cnt, user_cluster='not_var{{cluster}}'}`
+* **Log selector**: `{project=logging, service=query}`
+* **Aggregate function**: `count`
+* **Group by**: `cluster`
+* **Output metric**: `{project=logging, service=logs_to_metrics, cluster=production, name=cnt, user_cluster='not_var{{cluster}}'}`
 
 #### Grouping by service {#group-by-service}
 
 Grouping by service is only supported when the values are listed explicitly:
 
-* **{{ ui-key.yacloud_monitoring.logs-metrics.form.block.log-selector }}**: `{project=logging, service=query|collector}`
-* **{{ ui-key.yacloud_monitoring.logs-metrics.form.row.aggregate-function-key-value }}**: `count`
-* **{{ ui-key.yacloud_monitoring.logs-metrics.form.block.group-by }}**: `service`
-* **{{ ui-key.yacloud_monitoring.logs-metrics.view.field.output-metric }}**: `{project=logging, service='not_var{{service}}', cluster=production, name=cnt}`
+* **Log selector**: `{project=logging, service=query|collector}`
+* **Aggregate function**: `count`
+* **Group by**: `service`
+* **Output metric**: `{project=logging, service='not_var{{service}}', cluster=production, name=cnt}`
 
 ## Quotas and limits {#quota}
 

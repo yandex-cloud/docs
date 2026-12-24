@@ -10,7 +10,7 @@ The {{ traces-name }} interface enables you to search for traces and spans by sp
 
 ## Viewing a trace by ID {#open-by-id}
 
-If you know the `trace_id`, enter it in the **{{ ui-key.yacloud_monitoring.traces.trace-id-input.placeholder }}** field in the top-right corner of the page and click **Open**. The [trace view](trace-view.md) page will open.
+If you know the `trace_id`, enter it in the **Enter trace.id** field in the top-right corner of the page and click **Open**. The [trace view](trace-view.md) page will open.
 
 ## Time range {#time-range}
 

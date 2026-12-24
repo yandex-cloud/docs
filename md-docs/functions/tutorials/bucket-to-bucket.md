@@ -594,7 +594,7 @@
               * `S3_ENDPOINT` — `https://storage.yandexcloud.net`.
               * `DST_BUCKET` — имя резервного бакета, в который нужно копировать объекты.
 
-          * **Секреты Lockbox**:
+          * **Секреты Yandex Lockbox**:
 
               * `AWS_ACCESS_KEY_ID` — идентификатор секрета `s3-static-key`, идентификатор версии `latest`, ключ секрета `key_id`.
               * `AWS_SECRET_ACCESS_KEY` — идентификатор секрета `s3-static-key`, идентификатор версии `latest`, ключ секрета `secret`.

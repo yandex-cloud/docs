@@ -39,7 +39,7 @@ Tags make it easier to search for alerts. You can also use tags to add alert con
   1. Go to [{{ sd-full-name }}]({{ link-sd-main }}).
   1. In the left-hand panel, select ![alerts](../../../_assets/security-deck/alerts.svg) **{{ ui-key.yacloud_org.security-center.label_alerts }}**.
   1. At the top of the window, select the [workspace](../../concepts/workspace.md).
-  1. Select the alerts with ![image](../../../_assets/console-icons/check.svg) and click ![image](../../../_assets/console-icons/tag.svg) **{{ ui-key.yacloud_org.security.alerts.i18n.ts.action-add-tags_kUsL6 }}**.
+  1. Select the alerts with ![image](../../../_assets/console-icons/check.svg) and click ![image](../../../_assets/console-icons/tag.svg) **{{ ui-key.yacloud_org.security.alerts.i18n.ts.action-manage-tags_ouEcR }}**.
   1. In the window that opens, click **{{ ui-key.yacloud_org.security.alerts.AlertTagsControl.action_add-tag_bu4cy }}** and enter a tag name or select one from the list.
 
 {% endlist %}

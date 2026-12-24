@@ -8,7 +8,7 @@ alternate:
 
 Для работы с кластерами {{ dataproc-name }} требуется предварительная настройка проекта, подробнее смотрите в [концепции](data-processing.md#settings).
 
-Все кластеры {{ dataproc-name }} вне зависимости от варианта развертывания тарифицируются по [правилам сервиса {{ dataproc-full-name }}](../../data-proc/pricing.md). Все кластеры, доступные в проекте, можно посмотреть в разделе **{{ ui-key.yc-ui-datasphere.project-page.project-resources }}** ⟶ ![image](../../_assets/data-processing/data-processing.svg) **{{ ui-key.yc-ui-datasphere.resources.dataProc }}** на странице проекта.
+Все кластеры {{ dataproc-name }} вне зависимости от варианта развертывания тарифицируются по [правилам сервиса {{ dataproc-full-name }}](../../data-proc/pricing.md). Все кластеры, доступные в проекте, можно посмотреть в разделе **Ресурсы проекта** ⟶ ![image](../../_assets/data-processing/data-processing.svg) **{{ dataproc-full-name }}** на странице проекта.
 
 {% note warning %}
 
@@ -47,11 +47,11 @@ alternate:
 
 1. После завершения установки на верхней панели выберите **Kernel** ⟶ **Restart kernel...**. Если установка прошла без [ошибок](../troubleshooting/troubles-with-spark.md), виртуальное окружение будет автоматически создано и доступно в Spark-сессии c помощью переменной `spark`.
 
-Для синхронизации окружения в настройках коннектора Spark в блоке **{{ ui-key.yc-ui-datasphere.spark-connector.s3-settings }}** должны быть указаны идентификатор [статического ключа](../../iam/concepts/authorization/access-key.md) доступа для бакета и [секрет](secrets.md), содержащий сам статический ключ доступа.
+Для синхронизации окружения в настройках коннектора Spark в блоке **Настройки S3** должны быть указаны идентификатор [статического ключа](../../iam/concepts/authorization/access-key.md) доступа для бакета и [секрет](secrets.md), содержащий сам статический ключ доступа.
 
 {% note warning %}
 
-Синхронизация окружения Python работает в тестовом режиме. Чтобы разрешить синхронизацию окружения, в настройках коннектора Spark в блоке **{{ ui-key.yc-ui-datasphere.spark-connector.spark-settings }}** укажите параметр `.options` = `venv`.
+Синхронизация окружения Python работает в тестовом режиме. Чтобы разрешить синхронизацию окружения, в настройках коннектора Spark в блоке **Настройки Spark** укажите параметр `.options` = `venv`.
 
 {% endnote %}
 

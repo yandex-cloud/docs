@@ -31,7 +31,11 @@ Aliases:
 
   - [yc cloud-registry v1 configure-docker](v1/configure-docker.md) — Configure the Docker credential helper for Cloud Registry.
 
+  - [yc cloud-registry v1 create-long-token](v1/create-long-token.md) — Create a long-lived token for pulling Cloud Registry artifacts
+
 - [yc cloud-registry configure-docker](configure-docker.md) — Configure the Docker credential helper for Cloud Registry.
+
+- [yc cloud-registry create-long-token](create-long-token.md) — Create a long-lived token for pulling Cloud Registry artifacts
 
 - [yc cloud-registry artifact](artifact/index.md) — A set of methods for managing Artifacts.
 

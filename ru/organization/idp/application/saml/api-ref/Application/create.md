@@ -63,6 +63,19 @@ apiPlayground:
             **[GroupClaimsSettings](#yandex.cloud.organizationmanager.v1.idp.application.saml.GroupClaimsSettings)**
             Group claims settings for the SAML application.
           $ref: '#/definitions/GroupClaimsSettings'
+        visibleInMyApps:
+          description: |-
+            **boolean**
+            Whether the application is visible to assigned users in the My Applications portal.
+            Default value: false.
+          default: false
+          type: boolean
+        displayName:
+          description: |-
+            **string**
+            Convenient name of the application.
+            The maximum string length in characters is 256.
+          type: string
       required:
         - organizationId
         - name
@@ -139,6 +152,12 @@ apiPlayground:
             type: array
             items:
               $ref: '#/definitions/SingleLogoutServiceURL'
+          signOnUrl:
+            description: |-
+              **string**
+              SP-initiated sign-on URL.
+              The maximum string length in characters is 8000.
+            type: string
         required:
           - entityId
       SecuritySettingsSpec:
@@ -290,7 +309,8 @@ POST https://organization-manager.{{ api-host }}/organization-manager/v1/idp/app
         "responseUrl": "string",
         "protocolBinding": "string"
       }
-    ]
+    ],
+    "signOnUrl": "string"
   },
   "securitySettings": {
     "signatureMode": "string"
@@ -311,7 +331,9 @@ POST https://organization-manager.{{ api-host }}/organization-manager/v1/idp/app
     "groupDistributionType": "string",
     "groupAttributeName": "string",
     "groupAttributeValue": "string"
-  }
+  },
+  "visibleInMyApps": "boolean",
+  "displayName": "string"
 }
 ```
 
@@ -351,6 +373,15 @@ Attribute mapping configuration for the SAML application. ||
 || groupClaimsSettings | **[GroupClaimsSettings](#yandex.cloud.organizationmanager.v1.idp.application.saml.GroupClaimsSettings)**
 
 Group claims settings for the SAML application. ||
+|| visibleInMyApps | **boolean**
+
+Whether the application is visible to assigned users in the My Applications portal.
+Default value: false. ||
+|| displayName | **string**
+
+Convenient name of the application.
+
+The maximum string length in characters is 256. ||
 |#
 
 ## ServiceProvider {#yandex.cloud.organizationmanager.v1.idp.application.saml.ServiceProvider}
@@ -374,6 +405,11 @@ The number of elements must be in the range 1-100. ||
 Single Logout Service URLs.
 
 The number of elements must be in the range 0-100. ||
+|| signOnUrl | **string**
+
+SP-initiated sign-on URL.
+
+The maximum string length in characters is 8000. ||
 |#
 
 ## AssertionConsumerServiceURL {#yandex.cloud.organizationmanager.v1.idp.application.saml.AssertionConsumerServiceURL}

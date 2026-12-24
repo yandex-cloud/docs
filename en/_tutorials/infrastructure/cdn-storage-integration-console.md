@@ -110,7 +110,7 @@ This guide describes a scenario where the CDN resource is issued a new Let's Enc
 
       1. In the [management console]({{ link-console-main }}), select `example-folder`.
       1. [Navigate]({{ link-console-main }}/link/certificate-manager) to **{{ ui-key.yacloud.iam.folder.dashboard.label_certificate-manager }}**.
-      1. Click **{{ ui-key.yacloud.certificate-manager.button_empty-action }}** and select **{{ ui-key.yacloud.certificate-manager.action_request }}**.
+      1. Click **{{ ui-key.yacloud.certificate-manager.button_empty-action }}** and select **{{ ui-key.yacloud.certificate-manager.managedCertificate_7sBNF }}**.
       1. In the window that opens, specify `mymanagedcert` in the **{{ ui-key.yacloud.certificate-manager.metadata.field_name }}** field.
       1. In the **{{ ui-key.yacloud.certificate-manager.request.field_domains }}** field, enter a name for your domain, e.g., `example.com`.
       1. Select [domain ownership verification type](../../certificate-manager/concepts/challenges.md): `{{ ui-key.yacloud.certificate-manager.request.challenge-type_label_dns }}`.
@@ -849,11 +849,11 @@ To create security groups:
   1. Click **{{ ui-key.yacloud.cdn.button_resource-create }}**.
   1. Configure the basic CDN resource settings:
 
-      1. Under **{{ ui-key.yacloud.cdn.label_section-content }}**:
+      1. Under **{{ ui-key.yacloud.cdn.label_resource-content }}**:
 
-         * Enable **{{ ui-key.yacloud.cdn.label_access }}**.
+         * Turn on **{{ ui-key.yacloud.cdn.label_access }}**.
          * In the **{{ ui-key.yacloud.cdn.label_content-query-type }}** field, select `{{ ui-key.yacloud.cdn.value_query-type-one-origin }}`.
-         * In the **{{ ui-key.yacloud.cdn.label_source-type }}** field, select `{{ ui-key.yacloud.cdn.value_source-type-balancer }}` and then, in the field that appears, `example-balancer`.
+         * In the **{{ ui-key.yacloud.cdn.label_source-type }}** field, select `{{ ui-key.yacloud.cdn.label_balancer }}` and then, in the field that appears, `example-balancer`.
          * In the **{{ ui-key.yacloud.cdn.label_ip-address }}** field, select the IP address assigned to the load balancer (the only one in the list).
          * In the **{{ ui-key.yacloud.cdn.label_protocol }}** field, select `{{ ui-key.yacloud.common.label_http }}`.
          * In the **{{ ui-key.yacloud.cdn.label_host-header }}** field, select `{{ ui-key.yacloud.cdn.value_host-header-resend }}`.
@@ -865,12 +865,13 @@ To create security groups:
 
              {% endnote %}
 
-      1. In the **{{ ui-key.yacloud.cdn.label_section-additional }}** section, specify `{{ ui-key.yacloud.cdn.value_certificate-custom }}` in the **{{ ui-key.yacloud.cdn.label_certificate-type }}** field and select the `mymanagedcert` [certificate](#add-certificate) you created earlier for your domain name.
+      1. In the **{{ ui-key.yacloud.cdn.label_additional }}** section, specify `{{ ui-key.yacloud.cdn.value_certificate-custom }}` in the **{{ ui-key.yacloud.cdn.label_certificate-type }}** field and select the `mymanagedcert` [certificate](#add-certificate) you created earlier for your domain name.
       1. Under **{{ ui-key.yacloud.cdn.label_resource-security }}**, select `{{ ui-key.yacloud.cdn.value_redirect-http-to-https }}` in the **{{ ui-key.yacloud.cdn.label_redirect }}** field.
 
   1. Click **{{ ui-key.yacloud.common.continue }}**.
-  1. Keep the default settings for **{{ ui-key.yacloud.cdn.label_resource-cache }}** and **{{ ui-key.yacloud.cdn.label_resource-http-headers }}** and click **{{ ui-key.yacloud.cdn.button_wizard-create }}**.
-  1. Keep the default settings in the **{{ ui-key.yacloud.cdn.value_stepper-additional }}** section and click **{{ ui-key.yacloud.common.continue }}**.
+  1. In the **{{ ui-key.yacloud.cdn.label_resource-cache }}** step, keep the default settings and click **{{ ui-key.yacloud.common.continue }}**.
+  1. In the **{{ ui-key.yacloud.cdn.label_resource-http-headers }}** step, keep the default settings and click **{{ ui-key.yacloud.cdn.button_wizard-create }}**.
+  1. In the **{{ ui-key.yacloud.common.label_additionally }}** step, keep the default settings and click **{{ ui-key.yacloud.common.continue }}**.
 
 - {{ yandex-cloud }} CLI {#cli}
 

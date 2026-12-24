@@ -27,6 +27,8 @@ Yandex Managed Service for Valkey™ часто используется, что
 
 ## Пошаговые инструкции
 
+ - [Проведение учений](operations/zonal-shift.md)
+
  - [Все инструкции](operations/index.md)
 
 ### Кластеры
@@ -122,6 +124,8 @@ Yandex Managed Service for Valkey™ часто используется, что
  - [Использование кластера Yandex Managed Service for Valkey™ в качестве хранилища кеша для «1С-Битрикс: Управление сайтом»](tutorials/yc-valkey-as-1c-cache-storage.md)
 
 ## Концепции
+
+ - [Учения с отключением зоны доступности](concepts/zonal-shift.md)
 
  - [Взаимосвязь ресурсов сервиса](concepts/index.md)
 

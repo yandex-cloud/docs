@@ -36,9 +36,9 @@ alternate:
 
 1. {% include [ui-find-community](../../../_includes/datasphere/ui-find-community.md) %}
 1. Выберите сообщество, для которого вы хотите создать сервисного агента.
-1. Перейдите на вкладку **{{ ui-key.yc-ui-datasphere.common.settings-key-value }}**.
-1. В блоке **{{ ui-key.yc-ui-datasphere.spaces-page.ssa.settings.title }}** нажмите **{{ ui-key.yc-ui-datasphere.spaces-page.ssa.add-service-account.button }}**.
-1. В открывшемся окне выберите сервисный аккаунт и нажмите **{{ ui-key.yc-ui-datasphere.common.add }}**.
+1. Перейдите на вкладку **Настройки**.
+1. В блоке **Сервисный агент** нажмите **Добавить сервисный аккаунт**.
+1. В открывшемся окне выберите сервисный аккаунт и нажмите **Добавить**.
 
 {% note info %}
 

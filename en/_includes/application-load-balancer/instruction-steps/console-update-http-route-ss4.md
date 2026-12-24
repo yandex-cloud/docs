@@ -12,7 +12,7 @@ In the **{{ ui-key.yacloud.alb.label_route-action }}** field, select one of the 
   * Optionally, in the **{{ ui-key.yacloud.alb.label_idle-timeout }}** field, specify the maximum connection idle timeout (keep-alive time).
   * Optionally, in the **{{ ui-key.yacloud.alb.label_upgrade-types }}** field:
 
-      * Optionally, list the protocols the backend group can switch to within a TCP connection on client's request. To add more protocols, click **{{ ui-key.yacloud_billing.alb.button_add-upgrade-type }}**.
+      * Optionally, list the protocols the backend group can switch to within a TCP connection on client's request. To add more protocols, click **{{ ui-key.yacloud.alb.button_add-upgrade-type }}**.
       * Optionally, enable **{{ ui-key.yacloud.alb.label_web-socket }}** if you want to use the [WebSocket](https://en.wikipedia.org/wiki/WebSocket) protocol.
 
 - {{ ui-key.yacloud.alb.label_route-action-redirect }}

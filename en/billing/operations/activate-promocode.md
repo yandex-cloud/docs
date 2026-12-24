@@ -26,18 +26,18 @@ To activate:
 - {{ billing-interface }} {#billing}
 
   1. {% include [move-to-billing-step](../_includes/move-to-billing-step.md) %}
-  1. Select an account on the **{{ ui-key.yacloud_billing.billing.title_accounts }}** page.
-  1. In the left-hand panel, select ![image](../../_assets/console-icons/flag.svg) **{{ ui-key.yacloud_org.billing.account.switch_overview }}** and click **{{ ui-key.yacloud_billing.billing.account.dashboard-grants.button_activate-grant }}**. The button only appears when a promo code becomes available.
-  1. Enter your promo code and click **{{ ui-key.yacloud_billing.billing.account.dashboard.popup-grant-activation_button_activate }}**.
+  1. Select an account on the **Billing accounts** page.
+  1. In the left-hand panel, select ![image](../../_assets/console-icons/flag.svg) **{{ ui-key.yacloud_org.billing.account.switch_overview }}** and click **Activate promo code**. The button only appears when a promo code becomes available.
+  1. Enter your promo code and click **Activate**.
 
-  All information about the promo code will be available in [{{ billing-name }}]({{ link-console-billing }}) under **{{ ui-key.yacloud_billing.billing.account.dashboard-grants.section_grants }}**.
+  All information about the promo code will be available in [{{ billing-name }}]({{ link-console-billing }}) under **Grants**.
 
 - Management console {#console}
 
     1. Open the [management console]({{ link-console-main }}).
     1. In the top-right corner, click ![credit-card](../../_assets/console-icons/credit-card.svg).
     1. In the widget that opens, click **{{ ui-key.yacloud_billing_account.billing-widget.activate_promocode }}**.
-    1. Enter your promo code and click **{{ ui-key.yacloud_billing.billing.account.dashboard.popup-grant-activation_button_activate }}**.
+    1. Enter your promo code and click **Activate**.
 
     The widget will display information about the added promo code.
 

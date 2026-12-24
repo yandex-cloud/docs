@@ -73,13 +73,13 @@ done
 
 ## Подключите {{ yq-name }} к потоку данных {#connect-query}
 
-1. Создайте соединение с именем `cloud-logging-connection` и типом `{{ ui-key.yql.yq-connection.action_datastreams }}`.
+1. Создайте соединение с именем `cloud-logging-connection` и типом `{{ yds-name }}`.
 1. На странице создания привязки:
-    * Выберите **{{ ui-key.yql.yq-binding-form.binding-fields-templates.button.label }}** ![image](../../_assets/console-icons/chevron-down.svg) → `{{ cloud-logging-short-name }}`.
+    * Выберите **Автоматически заполнить настройки для** ![image](../../_assets/console-icons/chevron-down.svg) → `{{ cloud-logging-short-name }}`.
     * Введите имя привязки `cloud-logging-binding`.
     * Укажите поток данных `cloud-logging-stream`.
     * Задайте формат `json-list`.
-1. Нажмите кнопку **{{ ui-key.yql.yq-binding-form.binding-create.button-text }}**.
+1. Нажмите кнопку **Создать**.
 
 
 ## Выполните запрос к данным {#query}

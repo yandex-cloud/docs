@@ -23,7 +23,7 @@ The amount of the guaranteed discount depends on the amount of service resources
 
 ## Purchase and validity period {#how-to-enable}
 
-You can view the available offers and purchase a CVoS in {{ billing-name }} under **{{ ui-key.yacloud_billing.billing.account.switch_offers }}**.
+You can view the available offers and purchase a CVoS in {{ billing-name }} under **{{ ui-key.yacloud_org.billing.account.switch_offers }}**.
 
 When [purchasing a CVoS](../operations/purchase-cvos.md), you yourself should choose the following:
 * Validity period: 6 months or 1 year.

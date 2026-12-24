@@ -79,7 +79,7 @@ When you run a job, the `datasphere` library analyzes the environment, collects 
 - {{ ml-platform-full-name }} interface
 
   1. {% include [include](../../../_includes/datasphere/ui-find-project.md) %}
-  1. Navigate to **{{ ui-key.yc-ui-datasphere.project-page.project-jobs }}** ⟶ **{{ ui-key.yc-ui-datasphere.project-page.launch-history }}** and select the job you need.
+  1. Navigate to **{{ ml-platform-name }} Jobs** ⟶ **Launch history** and select the job you need.
   1. You will see its progress bar at the top of the page.
 
 - Locally

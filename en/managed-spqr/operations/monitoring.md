@@ -80,13 +80,13 @@ To configure automatic monitoring of key cluster health metrics:
 
     1. In the [management console]({{ link-console-main }}), select the folder with the cluster for which you want to set up alerts.
     1. [Navigate]({{ link-monitoring }}) to ![image](../../_assets/console-icons/display-pulse.svg) **{{ ui-key.yacloud.iam.folder.dashboard.label_monitoring }}**.
-    1. Under **{{ ui-key.yacloud_monitoring.homepage.title_service-dashboards }}**, select:
+    1. Under **Service dashboards**, select:
         * **{{ mspqr-name }} — Cluster Overview** to configure cluster alerts.
         * **{{ mspqr-name }} — Host Overview** to set up host alerts.
-    1. Click ![options](../../_assets/console-icons/ellipsis.svg) on the relevant chart and select **{{ ui-key.yacloud_monitoring.alert.button_create-alert }}**.
+    1. Click ![options](../../_assets/console-icons/ellipsis.svg) on the relevant chart and select **Create alert**.
     1. If the chart displays multiple metrics, select the data query for the relevant metric and click **{{ ui-key.yacloud.common.continue }}**. For more on the query language, see [this {{ monitoring-full-name }} guide](../../monium/concepts/querying.md).
-    1. Set the `{{ ui-key.yacloud_monitoring.alert-template.threshold-status.alarm }}` and `{{ ui-key.yacloud_monitoring.alert-template.threshold-status.warn }}` alert thresholds.
-    1. Click **{{ ui-key.yacloud_monitoring.alert.button_create-alert }}**.
+    1. Set the `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}` and `{{ ui-key.yacloud.dashboard.monium.statusWarning }}` alert thresholds.
+    1. Click **Create alert**.
 
 {% endlist %}
 
@@ -94,7 +94,7 @@ To configure automatic monitoring of key cluster health metrics:
 
 Recommended threshold values for selected metrics:
 
-| Metric                                         |   Designation   | `{{ ui-key.yacloud_monitoring.alert-template.threshold-status.alarm }}` | `{{ ui-key.yacloud_monitoring.alert-template.threshold-status.warn }}` |
+| Metric                                         |   Designation   | `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}` | `{{ ui-key.yacloud.dashboard.monium.statusWarning }}` |
 |-------------------------------------------------|:---------------:|:-----------------------------------------------------------------------:|:----------------------------------------------------------------------:|
 | Number of healthy router hosts      | `spqr-is-alive` |                   `<number_of_router_hosts> - 2`                    |                   `<number_of_router_hosts> - 1`                   |
 | Number of healthy coordinator hosts | `etcd-is-alive` |                 `<number_of_coordinator_hosts> - 2`                 |                `<number_of_coordinator_hosts> - 1`                 |

@@ -71,8 +71,8 @@ If you no longer need the resources you created, [delete them](#clear-out).
 To enable the service account to run a {{ ml-platform-name }} project, add it to the list of project members.
 
 1. {% include [find project](../../_includes/datasphere/ui-find-project.md) %}
-1. In the **{{ ui-key.yc-ui-datasphere.project-page.tab.members }}** tab, click **{{ ui-key.yc-ui-datasphere.common.add-member }}**.
-1. Select the `yq-sa` account and click **{{ ui-key.yc-ui-datasphere.common.add }}**.
+1. In the **Members** tab, click **Add member**.
+1. Select the `yq-sa` account and click **Add**.
 1. Switch your service account role to **Editor**.
 
 ### Create an authorized key for a service account {#create-key}
@@ -100,18 +100,18 @@ To allow the service account to send queries using {{ yq-name }}, create an [aut
 To get an authorized key from the notebook, create a [secret](../../datasphere/concepts/secrets.md) with the contents of the authorized key file.
 
 1. {% include [find project](../../_includes/datasphere/ui-find-project.md) %}
-1. Under **{{ ui-key.yc-ui-datasphere.project-page.project-resources }}**, click ![secret](../../_assets/console-icons/shield-check.svg) **{{ ui-key.yc-ui-datasphere.resources.secret }}**.
-1. Click **{{ ui-key.yc-ui-datasphere.common.create }}**.
-1. In the **{{ ui-key.yc-ui-datasphere.secret.name }}** field, enter the name for the secret: `yq_access_key`.
-1. In the **{{ ui-key.yc-ui-datasphere.secret.content }}** field, paste the full contents of the authorized key file you downloaded.
-1. Click **{{ ui-key.yc-ui-datasphere.common.create }}**.
+1. Under **Project resources**, click ![secret](../../_assets/console-icons/shield-check.svg) **Secret**.
+1. Click **Create**.
+1. In the **Name** field, enter the name for the secret: `yq_access_key`.
+1. In the **Value** field, paste the full contents of the authorized key file you downloaded.
+1. Click **Create**.
 
 ### Create a notebook {#create-notebook}
 
 Queries to the {{ mpg-name }} database through {{ yq-name }} will be sent from the notebook.
 
 1. {% include [find project](../../_includes/datasphere/ui-find-project.md) %}
-1. Click **{{ ui-key.yc-ui-datasphere.project-page.project-card.go-to-jupyter }}** and wait for the loading to complete.
+1. Click **Open project in JupyterLab** and wait for the loading to complete.
 1. In the top panel, click **File** and select **New** ⟶ **Notebook**.
 1. Select a kernel and click **Select**.
 
@@ -159,17 +159,17 @@ The {{ objstorage-name }} [bucket](../../storage/concepts/bucket.md) will contai
   
   1. In the [management console]({{ link-console-main }}), select `data-folder`.
   1. [Navigate]({{ link-console-yq }}) to **{{ ui-key.yacloud.iam.folder.dashboard.label_yq_ru }}**.
-  1. Navigate to the **{{ ui-key.yql.yq-ide-aside.connections.tab-text }}** tab.
-  1. Click ![info](../../_assets/console-icons/plus.svg)**{{ ui-key.yql.yq-connection-form.action_create-new }}**.
+  1. Navigate to the **Connections** tab.
+  1. Click ![info](../../_assets/console-icons/plus.svg) **Create new**.
   1. Enter a name for the connection, e.g., `storage-connection`.
-  1. Select the **{{ ui-key.yql.yq-connection.action_object-storage }}** connection type and specify the **{{ ui-key.yql.yq-connection-form.connection-type-parameters.section-title }}**.
-  1. In the **{{ ui-key.yql.yq-connection-form.bucket-auth.input-label }}** field, select `{{ ui-key.yql.yq-connection-form.private.button-text }}` and set these properties:
+  1. Select the **{{ objstorage-name }}** connection type and specify the **Connection type parameters**.
+  1. In the **Bucket auth** field, select `Private` and set these properties:
 
-     * **{{ ui-key.yql.yq-connection-form.cloud.input-label }}**: `data-folder`.
-     * **{{ ui-key.yql.yq-connection-form.bucket.input-label }}**: Select the bucket you created.
-     * **{{ ui-key.yql.yq-connection-form.service-account.input-label }}**: `yq-sa`.
+     * **Cloud and Folder**: `data-folder`.
+     * **Bucket**: Select the bucket you created.
+     * **Service account**: `yq-sa`.
   
-  1. Click **{{ ui-key.yql.yq-connection-form.create.button-text }}**.
+  1. Click **Create**.
 
 {% endlist %}
 
@@ -185,31 +185,31 @@ To create a data binding:
 
   1. In the [management console]({{ link-console-main }}), select `data-folder`.
   1. [Navigate]({{ link-console-yq }}) to **{{ ui-key.yacloud.iam.folder.dashboard.label_yq_ru }}**.
-  1. Navigate to the **{{ ui-key.yql.yq-ide-aside.bindings.tab-text }}** tab.
-  1. Click ![info](../../_assets/console-icons/plus.svg) **{{ ui-key.yql.yq-binding-add.create-binding.button-text }}**.
-  1. Under **{{ ui-key.yql.yq-binding-form.connection-parameters.title }}**:
+  1. Navigate to the **Bindings** tab.
+  1. Click ![info](../../_assets/console-icons/plus.svg) **Create**.
+  1. Under **Connection parameters**:
 
-     * **{{ ui-key.yql.yq-binding-form.connection-type.title }}**: Select **{{ ui-key.yql.yq-connection.action_object-storage }}**.
-     * **{{ ui-key.yql.yq-binding-form.connection.title }}**: Select `storage-connection`.
+     * **Type**: Select **{{ objstorage-name }}**.
+     * **Connection**: Select `storage-connection`.
 
-  1. Under **{{ ui-key.yql.yq-binding-form.binding-parameters.title }}**:
+  1. Under **Binding parameters**:
   
      1. Enter a name for the binding, e.g., `visits`.
-     1. In the **{{ ui-key.yql.yq-binding-form.binding-path-pattern.title }}** field, specify the [path to the table](../../query/sources-and-sinks/object-storage.md#path-format) in the bucket: `/visits.csv`.
+     1. In the **Path** field, specify the [path to the table](../../query/sources-and-sinks/object-storage.md#path-format) in the bucket: `/visits.csv`.
   
-  1. Under **{{ ui-key.yql.yq-binding-form.binding-format-settings.title }}**:
+  1. Under **Format settings**:
      
-     * **{{ ui-key.yql.yq-binding-form.binding-format.title }}**: Select `csv_with_names`.
-     * **{{ ui-key.yql.yq-binding-form.binding-format-settings-delimiter.title }}**: `|`.
+     * **Format**: Select `csv_with_names`.
+     * **Delimiter {%secondary%}(optional){%secondary%}**: `|`.
 
-  1. Under **{{ ui-key.yql.yq-binding-form.binding-fields.title }}**, add three columns with the following names and data types:
+  1. Under **Columns**, add three columns with the following names and data types:
 
      * `date`: `DATETIME`
      * `person_id`: `INT32`
      * `items_id`: `INT32`
   
-  1. To verify the data you specified is correct, click **{{ ui-key.yql.yq-binding-form.binding-preview.button-text }}**. Your table should appear below.
-  1. Click **{{ ui-key.yql.yq-binding-form.binding-create.button-text }}**.
+  1. To verify the data you specified is correct, click **Preview**. Your table should appear below.
+  1. Click **Create**.
 
 {% endlist %}
 
@@ -225,7 +225,7 @@ For operations with {{ mch-name }} data, you will need a cluster with a table an
 
 ### Create a {{ mch-name }} cluster {#cluster-ch}
 
-Any running {{ mch-name }} cluster with the **{{ ui-key.yacloud.mdb.forms.additional-field-yandex-query_ru }}** option enabled is suitable for sending queries.
+Any running {{ mch-name }} cluster with the **Yandex Query access** option enabled is suitable for sending queries.
 
 {% list tabs group=instructions %}
 
@@ -244,7 +244,7 @@ Any running {{ mch-name }} cluster with the **{{ ui-key.yacloud.mdb.forms.additi
   1. Under **{{ ui-key.yacloud.mdb.forms.section_service-settings }}**:
 
       * Select the `yq-sa` service account.
-      * Enable **{{ ui-key.yacloud.mdb.forms.additional-field-yandex-query_ru }}** and **Access from the management console**.
+      * Enable **Yandex Query access** and **Access from the management console**.
 
   1. You can leave the other settings at their defaults.
   1. Click **{{ ui-key.yacloud.mdb.forms.button_create }}**.
@@ -287,17 +287,17 @@ The {{ mch-name }} table will contain the item names.
   
   1. In the [management console]({{ link-console-main }}), select `data-folder`.
   1. [Navigate]({{ link-console-yq }}) to **{{ ui-key.yacloud.iam.folder.dashboard.label_yq_ru }}**.
-  1. Navigate to the **{{ ui-key.yql.yq-ide-aside.connections.tab-text }}** tab.
-  1. Click ![info](../../_assets/console-icons/plus.svg)**{{ ui-key.yql.yq-connection-form.action_create-new }}**.
+  1. Navigate to the **Connections** tab.
+  1. Click ![info](../../_assets/console-icons/plus.svg) **Create new**.
   1. Name the connection, e.g., `clickhouse`.
-  1. Select the **{{ ui-key.yql.yq-connection.action_clickhouse }}** connection type.
-  1. Under **{{ ui-key.yql.yq-connection-form.connection-type-parameters.section-title }}**:
+  1. Select the **Managed Service for ClickHouse** connection type.
+  1. Under **Connection type parameters**:
 
-     * **{{ ui-key.yql.yq-connection-form.cluster.input-label }}**: Select the `clickhouse` cluster you created earlier.
-     * **{{ ui-key.yql.yq-connection-form.service-account.input-label }}**: Select the `yq-sa` service account.
-     * Enter **{{ ui-key.yql.yq-connection-form.login.input-label }}** and **{{ ui-key.yql.yq-connection-form.password.input-label }}** you specified when creating the cluster.
+     * **Cluster**: Select the `clickhouse` cluster you created earlier.
+     * **Service account**: Select the `yq-sa` service account.
+     * Enter **Login** and **Password** you specified when creating the cluster.
 
-  1. Click **{{ ui-key.yql.yq-connection-form.create.button-text }}**.
+  1. Click **Create**.
 
 {% endlist %}
 
@@ -313,7 +313,7 @@ For operations with {{ mpg-name }} data, you will need a cluster with a table an
 
 ### Create a {{ mpg-name }} cluster {#cluster-pg}
 
-Any running {{ mpg-name }} cluster with the **{{ ui-key.yacloud.mdb.forms.additional-field-yandex-query_ru }}** option enabled is suitable for sending queries.
+Any running {{ mpg-name }} cluster with the **Yandex Query access** option enabled is suitable for sending queries.
 
 {% list tabs group=instructions %}
 
@@ -326,7 +326,7 @@ Any running {{ mpg-name }} cluster with the **{{ ui-key.yacloud.mdb.forms.additi
   1. Under **{{ ui-key.yacloud.mdb.forms.section_database }}**:
      * Specify **{{ ui-key.yacloud.mdb.forms.database_field_name }}**, e.g., `db1`.
      * Specify **{{ ui-key.yacloud.mdb.forms.database_field_user-login }}** and **{{ ui-key.yacloud.mdb.forms.database_field_user-password }}**.
-  1. Under **{{ ui-key.yacloud.mdb.forms.section_service-settings }}**, enable **{{ ui-key.yacloud.mdb.forms.additional-field-yandex-query_ru }}** and **Access from the management console**.
+  1. Under **{{ ui-key.yacloud.mdb.forms.section_service-settings }}**, enable **Yandex Query access** and **Access from the management console**.
   1. You can leave the other settings at their defaults.
   1. Click **{{ ui-key.yacloud.mdb.forms.button_create }}**.
 
@@ -366,18 +366,18 @@ The {{ mpg-name }} table will contain the names of the customers.
   
   1. In the [management console]({{ link-console-main }}), select `data-folder`.
   1. [Navigate]({{ link-console-yq }}) to **{{ ui-key.yacloud.iam.folder.dashboard.label_yq_ru }}**.
-  1. Navigate to the **{{ ui-key.yql.yq-ide-aside.connections.tab-text }}** tab.
-  1. Click ![info](../../_assets/console-icons/plus.svg)**{{ ui-key.yql.yq-connection-form.action_create-new }}**.
+  1. Navigate to the **Connections** tab.
+  1. Click ![info](../../_assets/console-icons/plus.svg) **Create new**.
   1. Name the connection, e.g., `postgresql`.
-  1. Select the **{{ ui-key.yql.yq-connection.action_postgersql }}** connection type.
-  1. Under **{{ ui-key.yql.yq-connection-form.connection-type-parameters.section-title }}**:
+  1. Select the **{{ mpg-name }}** connection type.
+  1. Under **Connection type parameters**:
 
-     * **{{ ui-key.yql.yq-connection-form.cluster.input-label }}**: Select the `postgresql` cluster you created earlier.
-     * **{{ ui-key.yql.yq-connection-form.service-account.input-label }}**: `yq-sa`.
-     * **{{ ui-key.yql.yq-connection-form.database.input-label }}**: `db1`.
-     * Enter **{{ ui-key.yql.yq-connection-form.login.input-label }}** and **{{ ui-key.yql.yq-connection-form.password.input-label }}** you specified when creating the cluster.
+     * **Cluster**: Select the `postgresql` cluster you created earlier.
+     * **Service account**: `yq-sa`.
+     * **Database**: `db1`.
+     * Enter **Login** and **Password** you specified when creating the cluster.
 
-  1. Click **{{ ui-key.yql.yq-connection-form.create.button-text }}**.
+  1. Click **Create**.
 
 {% endlist %}
 

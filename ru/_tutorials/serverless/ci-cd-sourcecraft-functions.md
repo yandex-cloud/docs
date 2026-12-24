@@ -97,16 +97,16 @@
 
         Под названием отображается адрес, по которому репозиторий будет доступен.
 
-      * (опционально) В поле **{{ ui-key.sourcecraft.repoSettings.field_description_1274t }}** укажите описание репозитория.
+      * (опционально) В поле **Описание** укажите описание репозитория.
 
-  1. В блоке **{{ ui-key.sourcecraft.repoCreate.section_template_vc5Jc }}** нажмите **{{ ui-key.sourcecraft.repoCreate.button_browse-templates_bP3xB }}**, выберите шаблон [yc-cloud-functions-template]({{ link-src-main }}/sourcecraft/yc-cloud-functions-template) и нажмите **{{ ui-key.sourcecraft.repo.button_use-template_ttBnP }}**.
+  1. В блоке **Шаблон репозитория** нажмите **Просмотр шаблонов**, выберите шаблон [yc-cloud-functions-template]({{ link-src-main }}/sourcecraft/yc-cloud-functions-template) и нажмите **Использовать шаблон**.
 
-      Чтобы посмотреть содержимое шаблона, нажмите **{{ ui-key.sourcecraft.repoCreate.button_preview-template_2WJAq }}**.
+      Чтобы посмотреть содержимое шаблона, нажмите **Предварительный просмотр**.
 
       В шаблоне содержатся:
       * файл [.sourcecraft/ci.yaml]({{ link-src-main }}/sourcecraft/yc-cloud-functions-template/browse/.sourcecraft/ci.yaml) с предустановленной конфигурацией CI/CD-процесса, который может быть запущен [вручную]({{ link-src-docs }}/sourcecraft/operations/run-workflow-manually) для публикации функции в конкретной [среде выполнения](../../functions/concepts/runtime/index.md#runtimes) или автоматически для среды выполнения `nodejs22` при создании коммита в основную ветку репозитория.
       * директории с примерами кода функций для разных языков программирования и фреймворков.
-  1. Нажмите **{{ ui-key.sourcecraft.repoCreate.button_create-repo_nMrwv }}**.
+  1. Нажмите **Создать репозиторий**.
 
 {% endlist %}
 
@@ -123,15 +123,15 @@
   1. На странице организации в разделе ![image](../../_assets/console-icons/sliders.svg) **{{ ui-key.sourcecraft.orgCommon.title_organization-settings_w5Ur9 }}** перейдите в секцию ![image](../../_assets/console-icons/cloud-nut-hex.svg) **{{ ui-key.sourcecraft.mainApp.route_service-connections_2PPgz }}**.
   1. Нажмите **{{ ui-key.sourcecraft.serviceConnections.button_add-connection_6Bj7i }}**.
   1. В открывшемся окне:
-      * В блоке **{{ ui-key.sourcecraft.serviceConnections.section_basic_wmaiy }}** укажите имя сервисного подключения, например `default-service-connection`, опционально добавьте описание.
-      * В блоке **{{ ui-key.sourcecraft.serviceConnections.section_scope_9gXcu }}** выберите, для каких репозиториев и веток будет доступно сервисное подключение, например, выберите репозиторий, созданный ранее.
-      * В блоке **{{ ui-key.sourcecraft.serviceConnections.section_cloud-settings_tDMfn }}** выберите:
+      * В блоке **Базовая информация** укажите имя сервисного подключения, например `default-service-connection`, опционально добавьте описание.
+      * В блоке **Область применения** выберите, для каких репозиториев и веток будет доступно сервисное подключение, например, выберите репозиторий, созданный ранее.
+      * В блоке **Настройки {{ yandex-cloud }}** выберите:
         * Каталог, на который вы назначили роль сервисному аккаунту.
         * Сервисный аккаунт, созданный ранее.
 
         {% include [service-connection-synchronization](../../_includes/sourcecraft/service-connection-synchronization.md) %}
 
-  1. Нажмите **{{ ui-key.sourcecraft.serviceConnections.button_create-connection_uyK29 }}**.
+  1. Нажмите **Создать сервисное подключение**.
 
 {% endlist %}
 
@@ -160,13 +160,13 @@
       * `ENVIRONMENT` — переменные окружения для функции, например `MY_ENV=SOURCECRAFT`. Аналог параметра `--environment` для команды {{ yandex-cloud }} CLI [yc serverless function version create](../../cli/cli-ref/serverless/cli-ref/function/version/create.md).
       * `PUBLIC` — сделать функцию доступной публично. Значение — `true`. Аналог команды {{ yandex-cloud }} CLI [yc serverless function allow-unauthenticated-invoke](../../cli/cli-ref/serverless/cli-ref/function/allow-unauthenticated-invoke.md).
 
-  1. В правом верхнем углу нажмите **{{ ui-key.sourcecraft.repo.action_commit_brj4B }}**.
+  1. В правом верхнем углу нажмите **Сохранить изменения**.
   1. Сделайте коммит:
 
       1. Введите сообщение об изменениях.
-      1. В блоке **{{ ui-key.sourcecraft.repo.field_commit-branch_d1Mzi }}** выберите **{{ ui-key.sourcecraft.repo.field_text_commit-directly-to-the-branch_mBfk8 }} main**.
-      1. В блоке **{{ ui-key.sourcecraft.repo.field_after-commit-action_mKjo4 }}** выберите **{{ ui-key.sourcecraft.repo.option_just-commit_to5sC }}**.
-      1. Нажмите **{{ ui-key.sourcecraft.repo.button_commit_si86H }}**.
+      1. В блоке **Ветка изменений** выберите **Сохранить непосредственно в ветку: main**.
+      1. В блоке **Действие после сохранения изменений** выберите **Просто сохранить**.
+      1. Нажмите **Сохранить изменения**.
 
 {% endlist %}
 

@@ -20,7 +20,7 @@ You can view information on your {{ yandex-cloud }} service usage by building a 
 
   1. {% include [move-to-billing-step](../_includes/move-to-billing-step.md) %}
   1. Select the account you want the details for.
-  1. In the left-hand panel, select ![image](../../_assets/console-icons/square-chart-column.svg) **{{ ui-key.yacloud_billing.billing.account.switch_detail }}**.
+  1. In the left-hand panel, select ![image](../../_assets/console-icons/square-chart-column.svg) **{{ ui-key.yacloud_billing_account.create-detail-export-dialog.field_detail-type }}**.
   1. Click ![image](../../_assets/console-icons/arrow-up-right-from-square.svg) **{{ ui-key.yacloud_org.billing.account.detail.button_move-to-datalens-header }}** at the top right.
   1. Click **Create connection**.
   1. In the window that opens, specify the connection name and click **Create**.

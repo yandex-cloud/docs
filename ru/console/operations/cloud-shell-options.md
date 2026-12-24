@@ -17,7 +17,7 @@ alternate:
 1. В верхней части экрана выберите **Security**.
 1. На панели слева выберите **{{ ui-key.yacloud_org.pages.securitySettings }}**.
 1. Перейдите на вкладку **{{ ui-key.yacloud_org.organization.security-settings.SecuritySettingsPageLayout.tab_ssh_p5mfs }}**.
-1. В блоке **{{ ui-key.yacloud_org.organization.osLogin.OsLoginSettingsForm.title_cloud-shell-management_rvdiy }}** включите опцию **{{ ui-key.yacloud_org.organization.osLogin.OsLoginSettingsForm.title_user-cloud-shell-settings_6Qvi5 }}**.
+1. В блоке **Cloud Shell** включите опцию **{{ ui-key.yacloud_org.organization.osLogin.OsLoginSettingsForm.title_user-cloud-shell-settings_6Qvi5 }}**.
 
 ## Разрешить AI-ассистенту использовать {{ cloud-shell-name }} {#allow-ai-assistant}
 

@@ -55,7 +55,7 @@
    * **{{ ui-key.yacloud.k8s.clusters.create.field_master-type }}** — `{{ ui-key.yacloud.k8s.clusters.create.option_master-type-highly-available }}`.
    * **{{ ui-key.yacloud.k8s.clusters.create.field_network }}** — `k8s-network`.
    * **{{ ui-key.yacloud.mdb.forms.field_security-group }}** — выберите созданные ранее группы безопасности, которые содержат правила для служебного трафика и для доступа к API {{ k8s }}.
-   * **{{ ui-key.yacloud.k8s.clusters.create.field_tunnel-mode }}** — `{{ ui-key.yacloud.common.enabled }}`.
+   * **{{ ui-key.yacloud.k8s.clusters.create.title_cni-cilium }}** — `{{ ui-key.yacloud.common.enabled }}`.
 1. [Создайте две группы узлов](../../managed-kubernetes/operations/node-group/node-group-create.md) в двух разных зонах доступности со следующими настройками:
    * В блоке **{{ ui-key.yacloud.k8s.node-groups.create.section_scale }}**:
      * **{{ ui-key.yacloud.k8s.node-groups.create.field_scale-type }}** — `{{ ui-key.yacloud.k8s.node-groups.create.value_scale-auto }}`.

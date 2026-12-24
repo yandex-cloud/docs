@@ -27,7 +27,7 @@ To run this example:
 ## Get ready to work {#before-you-begin}
 
 1. Log in to the [management console]({{ link-console-main }}) or sign up if you have not already. If you have not signed up yet, navigate to the management console and follow the instructions.
-1. On the [**{{ ui-key.yacloud_billing.billing.label_service }}**]({{ link-console-billing }}) page, make sure you have an `ACTIVE` or `TRIAL_ACTIVE` [billing account](../../billing/concepts/billing-account.md). If you do not have a billing account yet, [create one](../../billing/quickstart/index.md).
+1. On the [**{{ ui-key.yacloud.component.navigation-menu.label_billing }}**]({{ link-console-billing }}) page, make sure you have an `ACTIVE` or `TRIAL_ACTIVE` [billing account](../../billing/concepts/billing-account.md). If you do not have a billing account yet, [create one](../../billing/quickstart/index.md).
 1. If you do not have a folder yet, [create one](../../resource-manager/operations/folder/create.md).
 1. We will connect to the data stream using a [service account](../../iam/concepts/users/service-accounts.md). [Create](../../iam/operations/sa/create.md#create-sa) a service account named `datastream-connection-account` and assign it the `ydb.editor` role.
 1. Data streams use {{ ydb-full-name }}. You will need to [create](../../ydb/quickstart.md#serverless) a serverless database.
@@ -40,11 +40,11 @@ To run this example:
 
 {% include [streaming-infra](../_includes/create-tutorial-streaming-infra.md) %}
 
-The generator will start writing data to the `yellow-taxi` stream. You can control the generator using the **{{ ui-key.yql.yq-tutorial.stop-stream.button-label }}** and **{{ ui-key.yql.yq-tutorial.run-stream.button-label }}** buttons.
+The generator will start writing data to the `yellow-taxi` stream. You can control the generator using the **Stop** and **Start** buttons.
 
 ## Run the query {#run-query}
 
-1. In the query editor within the {{ yq-name }} interface, click **{{ ui-key.yql.yq-ide-header.new-streaming-query.button-text }}**.
+1. In the query editor within the {{ yq-name }} interface, click **New streaming query**.
 1. Enter the query text in the text field:
 
    ```sql
@@ -64,7 +64,7 @@ The generator will start writing data to the `yellow-taxi` stream. You can contr
        HOP(CAST(tpep_pickup_datetime AS Timestamp), "PT1M", "PT1M", "PT1M");
    ```
 
-1. Click **{{ ui-key.yql.yq-query-actions.run-query.button-text }}**.
+1. Click **Run**.
 
 ## Check the result {#check-result}
 

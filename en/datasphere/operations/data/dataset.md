@@ -198,30 +198,30 @@ Once initialized, the dataset becomes active in the project and available at `/h
 To activate a dataset:
 
 1. {% include [find project](../../../_includes/datasphere/ui-find-project.md) %}
-1. Under **{{ ui-key.yc-ui-datasphere.project-page.project-resources }}**, click ![dataset](../../../_assets/console-icons/layers.svg) **{{ ui-key.yc-ui-datasphere.resources.dataset }}**.
-1. Next the dataset in question, click ![options](../../../_assets/console-icons/ellipsis.svg) and select **{{ ui-key.yc-ui-datasphere.common.activate }}**.
+1. Under **Project resources**, click ![dataset](../../../_assets/console-icons/layers.svg) **Dataset**.
+1. Next the dataset in question, click ![options](../../../_assets/console-icons/ellipsis.svg) and select **Activate**.
 
 ## Viewing a list of datasets available in the project {#list}
 
-On the project page under **{{ ui-key.yc-ui-datasphere.project-page.project-resources }}**, select ![dataset](../../../_assets/console-icons/layers.svg) **{{ ui-key.yc-ui-datasphere.resources.dataset }}**. Next, go to the **{{ ui-key.yc-ui-datasphere.common.shared-with-project-resources }}** tab.
+On the project page under **Project resources**, select ![dataset](../../../_assets/console-icons/layers.svg) **Dataset**. Next, go to the **Shared** tab.
 
 ## Sharing a dataset {#share}
 
 {% include [zones](../../../_includes/datasphere/zones.md) %}
 
 1. {% include [find project](../../../_includes/datasphere/ui-find-project.md) %}
-1. Under **{{ ui-key.yc-ui-datasphere.project-page.project-resources }}**, click ![dataset](../../../_assets/console-icons/layers.svg) **{{ ui-key.yc-ui-datasphere.resources.dataset }}**.
+1. Under **Project resources**, click ![dataset](../../../_assets/console-icons/layers.svg) **Dataset**.
 1. Select the dataset from the list.
-1. Go to the **{{ ui-key.yc-ui-datasphere.common.access }}** tab.
+1. Go to the **Access** tab.
 1. Enable the visibility option next to the name of the community you want to share the dataset with.
 
-To make a dataset available for use in another project, you need to [add](../projects/use-shared-resource.md) that dataset in the **{{ ui-key.yc-ui-datasphere.common.shared-with-project-resources }}** tab.
+To make a dataset available for use in another project, you need to [add](../projects/use-shared-resource.md) that dataset in the **Shared** tab.
 
 ## Disabling a dataset {#deactivate}
 
 1. {% include [find project](../../../_includes/datasphere/ui-find-project.md) %}
-1. On the project page under **{{ ui-key.yc-ui-datasphere.project-page.project-resources }}**, click ![dataset](../../../_assets/console-icons/layers.svg) **{{ ui-key.yc-ui-datasphere.resources.dataset }}**.
-1. Next to the dataset in question, click ![options](../../../_assets/console-icons/ellipsis.svg) and select **{{ ui-key.yc-ui-datasphere.common.deactivate }}**.
+1. On the project page under **Project resources**, click ![dataset](../../../_assets/console-icons/layers.svg) **Dataset**.
+1. Next to the dataset in question, click ![options](../../../_assets/console-icons/ellipsis.svg) and select **Deactivate**.
 
 ## Deleting a dataset {#delete}
 
@@ -233,7 +233,7 @@ You can delete a dataset only if it is:
 
 To delete a dataset:
 
-1. On the project page under **{{ ui-key.yc-ui-datasphere.project-page.project-resources }}**, click ![dataset](../../../_assets/console-icons/layers.svg) **{{ ui-key.yc-ui-datasphere.resources.dataset }}**.
-1. Next the dataset in question, click ![options](../../../_assets/console-icons/ellipsis.svg) and select **{{ ui-key.yc-ui-datasphere.common.delete }}**.
+1. On the project page under **Project resources**, click ![dataset](../../../_assets/console-icons/layers.svg) **Dataset**.
+1. Next the dataset in question, click ![options](../../../_assets/console-icons/ellipsis.svg) and select **Delete**.
 
 {% include [deletion-time](../../../_includes/datasphere/deletion-time.md) %}

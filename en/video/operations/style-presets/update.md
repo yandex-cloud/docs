@@ -57,7 +57,7 @@ You can update the pre-installed `Default Style Preset` and `Summarization Style
 
   1. Open the {{ video-name }} [home page]({{ link-video-main }}).
   1. Select a channel.
-  1. On the ![image](../../../_assets/console-icons/gear-play.svg) **{{ ui-key.yacloud_video.presets.title_presets }}** tab, in the relevant preset row, click ![image](../../../_assets/console-icons/ellipsis.svg) and select **{{ ui-key.datalens.component.plugin-with-menu.view.button_duplicate }}**.
+  1. On the ![image](../../../_assets/console-icons/gear-play.svg) **{{ ui-key.yacloud_video.presets.title_presets }}** tab, in the relevant preset row, click ![image](../../../_assets/console-icons/ellipsis.svg) and select **Duplicate**.
   1. The duplicate will appear in the preset list. Change the widget and style settings, if required.
   
 - API {#api}

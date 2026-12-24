@@ -245,7 +245,7 @@ For more information about creating and configuring a {{ managed-k8s-name }} clu
    1. Open the [management console]({{ link-console-main }}) in your browser.
    1. Go to the appropriate folder.
    1. Go to **{{ ui-key.yacloud.component.navigation-menu.label_managed-kubernetes }}** and select the cluster.
-   1. Make sure the cluster has no `Public IPv4` field in the **{{ ui-key.yacloud.k8s.cluster.overview.label_title }}** tab. Otherwise, proceed to **Guides and solutions to use**.
+   1. Make sure the cluster has no `Public IPv4` field in the **{{ ui-key.yacloud.common.overview }}** tab. Otherwise, proceed to **Guides and solutions to use**.
    1. Go to **{{ ui-key.yacloud.component.navigation-menu.label_vpc }} / {{ ui-key.yacloud.vpc.addresses.label_title }}**.
    1. Make sure that no reserved public IP addresses are assigned to VMs (cluster nodes) or L7 load balancers or that you see this message: `You do not have public IP addresses yet`. Otherwise, proceed to **Guides and solutions to use**.
    1. Go to **{{ ui-key.yacloud.component.navigation-menu.label_vpc }} / {{ ui-key.yacloud.vpc.gateways.label_gateways }}**.

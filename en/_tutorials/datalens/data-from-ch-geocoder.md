@@ -53,16 +53,16 @@ Get a key required to use the Geocoder API:
 
 Create a [secret](../../datasphere/concepts/secrets.md) to store the [Geocoder API key](#get-key):
 
-1. Under **{{ ui-key.yc-ui-datasphere.project-page.project-resources }}** on the project page, click ![secret](../../_assets/datasphere/jupyterlab/secret.svg)**{{ ui-key.yc-ui-datasphere.resources.secret }}**.
-1. Click **{{ ui-key.yc-ui-datasphere.common.create }}**.
-1. In the **{{ ui-key.yc-ui-datasphere.secret.name }}** field, enter the name for the secret: `API_KEY`.
-1. In the **{{ ui-key.yc-ui-datasphere.secret.content }}** field, enter the key value.
-1. Click **{{ ui-key.yc-ui-datasphere.common.create }}**. You will see a page with detailed info on the secret you created.
+1. Under **Project resources** on the project page, click ![secret](../../_assets/datasphere/jupyterlab/secret.svg) **Secret**.
+1. Click **Create**.
+1. In the **Name** field, enter the name for the secret: `API_KEY`.
+1. In the **Value** field, enter the key value.
+1. Click **Create**. You will see a page with detailed info on the secret you created.
 
 ### Create a notebook {#create-notebook}
 
 1. {% include [find project](../../_includes/datasphere/ui-find-project.md) %}
-1. Click **{{ ui-key.yc-ui-datasphere.project-page.project-card.go-to-jupyter }}** and wait for the loading to complete.
+1. Click **Open project in JupyterLab** and wait for the loading to complete.
 1. In the top panel of the project window, click **File** and select **New** → **Notebook**.
 1. Select **{{ ml-platform-name }} Kernel** and click **Select**.
 

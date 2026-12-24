@@ -222,7 +222,7 @@
   Чтобы узнать список доступных версий для группы узлов {{ k8s }}:
   1. В [консоли управления]({{ link-console-main }}) выберите нужный [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder).
   1. [Перейдите]({{ link-console-main }}/link/managed-kubernetes) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-kubernetes }}**.
-  1. Нажмите на имя нужного кластера {{ k8s }} и перейдите на вкладку **{{ ui-key.yacloud.k8s.cluster.switch_nodes-manager }}**.
+  1. Нажмите на имя нужного кластера {{ k8s }} и перейдите на вкладку **{{ ui-key.yacloud.k8s.cluster.switch_k8s-resources }}**.
   1. Выберите нужную группу узлов {{ k8s }} в списке и нажмите кнопку **{{ ui-key.yacloud.common.edit }}** в правом верхнем углу.
   1. Получите список доступных версий в поле **{{ ui-key.yacloud.k8s.node-groups.create.field_node-version }}**.
 
@@ -337,7 +337,7 @@
 
 Подробнее о настройке сбора событий аудита на разных уровнях читайте в разделе [{#T}](../../../security/domains/kubernetes.md#collection-monitoring-analysis-audit-logs).
 
-{{ managed-k8s-name }} предоставляет возможность проводить аудит текущей ролевой модели в сервисе. Для этого в [консоли управления]({{ link-console-main }}) откройте страницу кластера {{ k8s }} и перейдите на вкладку **{{ ui-key.yacloud.k8s.access.label_title }}**.
+{{ managed-k8s-name }} предоставляет возможность проводить аудит текущей ролевой модели в сервисе. Для этого в [консоли управления]({{ link-console-main }}) откройте страницу кластера {{ k8s }} и перейдите на вкладку **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_access }}**.
 
 Также можно использовать:
 

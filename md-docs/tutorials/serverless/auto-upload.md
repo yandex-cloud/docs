@@ -158,7 +158,7 @@ Workflows находится на стадии [Preview](../../overview/concepts
   1. На панели слева выберите ![FaceRobot](../../_assets/console-icons/face-robot.svg) **Сервисные аккаунты**.
   1. Выберите сервисный аккаунт `speechsense-sa`.
   1. На панели сверху нажмите кнопку ![image](../../_assets/console-icons/plus.svg) **Создать новый ключ** и выберите пункт **Создать API-ключ**.
-  1. В открывшемся окне в поле **Область действия** выберите [область действия](../../iam/concepts/authorization/api-key.md#scoped-api-keys) `yc.speech-sense.use`.
+  1. В открывшемся окне в поле **Область действия ключа** выберите [область действия](../../iam/concepts/authorization/api-key.md#scoped-api-keys) `yc.speech-sense.use`.
   1. Нажмите кнопку **Создать**.
   1. Сохраните идентификатор и секретный ключ.
 

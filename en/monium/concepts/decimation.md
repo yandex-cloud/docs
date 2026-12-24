@@ -42,7 +42,7 @@ Decimation reduces the number of points returned from the {{ monitoring-name }} 
 1. An aggregation function, e.g., the average value, is applied to the metric values from the interval. As the result, you get a decimated value.
 1. The timestamp of the decimated value is the start of the interval in which the value is calculated.
 
-You can select a decimation method when setting up charts in the **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.explorer.title }}** and **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.dashboards.title }}** sections. 
+You can select a decimation method when setting up charts in the **Metrics** and **Dashboards** sections. 
 
 ### Decimation methods {#decimation-methods}
 

@@ -63,8 +63,8 @@ To access a {{ ml-platform-name }} project from a {{ sf-name }} function, you ne
 To enable the service account to run a {{ ml-platform-name }} project, add it to the list of project members:
 
 1. {% include [find project](../../_includes/datasphere/ui-find-project.md) %}
-1. In the **{{ ui-key.yc-ui-datasphere.project-page.tab.members }}** tab, click **{{ ui-key.yc-ui-datasphere.common.add-member }}**.
-1. Select the `datasphere-sa` account and click **{{ ui-key.yc-ui-datasphere.common.add }}**.
+1. In the **Members** tab, click **Add member**.
+1. Select the `datasphere-sa` account and click **Add**.
 
 ## Prepare notebooks and your neural network architecture {#set-notebooks}
 

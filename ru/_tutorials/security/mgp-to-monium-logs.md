@@ -221,7 +221,7 @@
 
 Чтобы проверить поступление логов в {{ monium-logs-name }}:
 
-1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![alt](../../_assets/console-icons/compass.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.all-panel.menu.category.explore }}** → **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.logs.title }}**.
+1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![alt](../../_assets/console-icons/compass.svg) **Обзор** → **Логи**.
 1. Вверху на шкале времени задайте промежуток поиска данных.
 1. В блоке запроса нажмите ![raw](../../_assets/console-icons/code.svg), чтобы переключиться в текстовый режим, и введите запрос:
 
@@ -235,7 +235,7 @@
    * `cluster` — идентификатор кластера {{ mgp-name }}.
    * `service` — источник логов: `greenplum` для логов СУБД или `yagpcc` для логов командного центра.
 
-1. Нажмите **{{ ui-key.yacloud_monitoring.querystring.action.execute-query }}**.
+1. Нажмите **Выполнить запрос**.
 1. Чтобы просмотреть поля записи, нажмите стрелку слева от записи в таблице под графиком.
 
 Подробнее в разделе [Поиск и анализ логов](../../monium/logs/logs-explorer.md).

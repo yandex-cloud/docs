@@ -25,7 +25,7 @@ To create a cloud:
 
 - Management console {#console}
 
-  1. Navigate to the [**{{ ui-key.yacloud_billing.billing.label_service }}**]({{ link-console-billing }}) page and make sure your [billing account](../../../billing/concepts/billing-account.md) status is `ACTIVE` or `TRIAL_ACTIVE`. If you do not have a billing account, [create one](../../../billing/quickstart/index.md) or ask your administrator to assign you the `billing.accounts.member` role for a billing account.
+  1. Navigate to the [**{{ ui-key.yacloud.component.navigation-menu.label_billing }}**]({{ link-console-billing }}) page and make sure your [billing account](../../../billing/concepts/billing-account.md) status is `ACTIVE` or `TRIAL_ACTIVE`. If you do not have a billing account, [create one](../../../billing/quickstart/index.md) or ask your administrator to assign you the `billing.accounts.member` role for a billing account.
   1. In the [management console]({{ link-console-main }}), in the top panel, click ![image](../../../_assets/console-icons/layout-side-content-left.svg) or ![image](../../../_assets/console-icons/chevron-down.svg) and select the [organization](../../../organization/concepts/organization.md).
   1. Click ![image](../../../_assets/console-icons/ellipsis.svg) to the right of the organization name.
   1. Select ![image](../../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.iam.cloud.label_create_cloud }}**.
@@ -80,7 +80,7 @@ To create a cloud:
           {% include [name-format.md](../../../_includes/name-format.md) %}
       * `--billing-account-id`: ID of the [billing account](../../../billing/concepts/billing-account.md) to link the new cloud to.
 
-          You can get the billing account ID in the [{{ billing-name }} interface]({{ link-console-billing }}) under **{{ ui-key.yacloud_billing.billing.account.dashboard-info.title_main }}** on the billing account page.
+          You can get the billing account ID in the [{{ billing-name }} interface]({{ link-console-billing }}) under **Account information** on the billing account page.
 
       Result:
 
@@ -129,7 +129,7 @@ To create a cloud:
       * `organization_id`: Organization [ID](../../../organization/operations/organization-get-id.md). {{ TF }} allows you to create a cloud only for an existing organization.
       * `billing_account_id`: ID of the [billing account](../../../billing/concepts/billing-account.md) to link the new cloud to.
 
-          You can get the [billing account ID](../../../billing/concepts/billing-account.md#billing-account-id) in the [{{ billing-name }}]({{ link-console-billing }}) interface under **{{ ui-key.yacloud_billing.billing.account.dashboard-info.title_main }}** on the billing account page.
+          You can get the [billing account ID](../../../billing/concepts/billing-account.md#billing-account-id) in the [{{ billing-name }}]({{ link-console-billing }}) interface under **Account information** on the billing account page.
       * `cloud_id`: [ID](../../../resource-manager/operations/cloud/get-id.md) of the cloud to link to the billing account.
 
       For more on the properties of the `yandex_resourcemanager_cloud` and `yandex_billing_cloud_binding` resources in {{ TF }}, see [this provider guide]({{ tf-docs-link }}).

@@ -71,7 +71,7 @@ A request satisfying the route conditions can be forwarded to a backend group fo
 
 * **{{ ui-key.yacloud.alb.label_timeout }}**: Maximum lifetime of an HTTP connection between a load balancer node and the backend. This option is only available for HTTP backend groups. The default value is `60`.
 
-* **{{ ui-key.yacloud_billing.alb.label_max-timeout }}**: Maximum period for which a connection between a load balancer node and a backend can be established. This option is only available for gRPC backend groups. You can specify a shorter timeout in the `grpc-timeout` request HTTP header. The default value is `60`.
+* **{{ ui-key.yacloud.alb.label_max-timeout }}**: Maximum period for which a connection between a load balancer node and a backend can be established. This option is only available for gRPC backend groups. You can specify a shorter timeout in the `grpc-timeout` request HTTP header. The default value is `60`.
 
 * **{{ ui-key.yacloud.alb.label_idle-timeout }}**: Maximum connection lifetime with no data being transferred. There is no default value. If the timeout is not specified, it is ignored. You can use the idle timeout in streaming scenarios (e.g., for long polls or server-sent events). In some cases, when no primary timeout is specified, the idle timeout can be set automatically.
 

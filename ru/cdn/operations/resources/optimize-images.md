@@ -26,7 +26,7 @@ alternate:
   1. [Перейдите]({{ link-console-main }}/link/cdn) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_cdn }}**.
   1. На вкладке ![nodes-right](../../../_assets/console-icons/nodes-right.svg) **{{ ui-key.yacloud.cdn.label_resources-list }}** нажмите **{{ ui-key.yacloud.cdn.button_resource-create }}**.
   1. Задайте [основные настройки ресурса](./create-resource.md), параметры кеширования и HTTP-заголовки. Нажмите **{{ ui-key.yacloud.cdn.button_wizard-create }}**.
-  1. На шаге **{{ ui-key.yacloud.cdn.value_stepper-additional }}** в блоке **{{ ui-key.yacloud.cdn.label_shielding-section }}** включите опцию **{{ ui-key.yacloud.cdn.label_shielding-settings-title }}**.
+  1. На шаге **{{ ui-key.yacloud.common.label_additionally }}** в блоке **{{ ui-key.yacloud.cdn.label_shielding-section }}** включите опцию **{{ ui-key.yacloud.cdn.label_shielding-settings-title }}**.
   1. В поле **{{ ui-key.yacloud.cdn.label_shielding-location }}** выберите локацию экранирующего сервера, например `Russia / Moscow / msk`.
   1. В блоке **Настройка конвертера и ресайзера изображений**:
       1. Включите опцию **Конвертер и ресайзер изображений**. Без экранирования источников эта опция недоступна.

@@ -79,7 +79,7 @@ alternate:
 - Интерфейс {{ ml-platform-full-name }}
 
   1. {% include [include](../../../_includes/datasphere/ui-find-project.md) %}
-  1. Перейдите на вкладку **{{ ui-key.yc-ui-datasphere.project-page.project-jobs }}** ⟶ **{{ ui-key.yc-ui-datasphere.project-page.launch-history }}** и выберите нужное задание.
+  1. Перейдите на вкладку **{{ ml-platform-name }} Jobs** ⟶ **История запусков** и выберите нужное задание.
   1. В верхней части страницы отобразится полоса прогресса.
 
 - Локально

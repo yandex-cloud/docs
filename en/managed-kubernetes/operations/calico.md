@@ -39,7 +39,7 @@ If you no longer need the resources you created, [delete them](#clear-out).
         {% include [sg-common-warning](../../_includes/managed-kubernetes/security-groups/sg-common-warning.md) %}
 
      1. [Create a {{ managed-k8s-name }} cluster](kubernetes-cluster/kubernetes-cluster-create.md) and a [node group](node-group/node-group-create.md) with any suitable configuration. When creating it, specify the network, subnet, and security groups you prepared earlier. Also, enable the Calico network policy controller in the cluster:
-        * In the management console, by selecting **{{ ui-key.yacloud.k8s.clusters.create.field_network-policy }}**.
+        * In the management console, by selecting **{{ ui-key.yacloud.k8s.clusters.create.title_cni-calico }}**.
         * Using the CLI, by setting the `--enable-network-policy` flag.
         * Using the [create](../managed-kubernetes/api-ref/Cluster/create.md) method for the [Cluster](../managed-kubernetes/api-ref/Cluster) resource.
 

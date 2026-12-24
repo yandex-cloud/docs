@@ -13,10 +13,10 @@ To streamline the repetitive steps when configuring schemas for [data bindings](
 
 1. In the [management console]({{ link-console-main }}), select the folder containing the data binding you want to update.
 1. [Navigate]({{ link-console-yq }}) to **{{ ui-key.yacloud.iam.folder.dashboard.label_yq_ru }}**.
-1. In the left-hand panel, select **{{ ui-key.yql.yq-ide-aside.bindings.tab-text }}**.
-1. Locate the binding you need in the list, click ![ellipsis](../../_assets/console-icons/ellipsis.svg) in its row, and select **{{ ui-key.yql.yq-binding-actions.edit-binding.menu-item-text }}**.
-1. Click **{{ ui-key.yql.yq-binding-form.action_upload-schema-file }}** and select your [schema](#schema) file.
-1. Click **{{ ui-key.yql.yq-binding-form.binding-modify.button-text }}**.
+1. In the left-hand panel, select **Bindings**.
+1. Locate the binding you need in the list, click ![ellipsis](../../_assets/console-icons/ellipsis.svg) in its row, and select **Edit**.
+1. Click **Upload from file** and select your [schema](#schema) file.
+1. Click **Modify**.
 
 ## Data schemas {#schema}
 

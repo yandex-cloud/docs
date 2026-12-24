@@ -32,7 +32,7 @@ Creates an OIDC workload identity federation in the specified folder.
 Required field. ID of the folder to create an OIDC workload identity federation in.
 To get the folder ID, make a [yandex.cloud.resourcemanager.v1.FolderService.List](../../../../../../../resource-manager/api-ref/grpc/Folder/list.md#List) request.
 
-The maximum string length in characters is 50. ||
+The maximum string length in characters is 50. Value must match the regular expression ` [a-z][-_0-9a-zA-Z.]* `. ||
 || name | **string**
 
 Required field. Name of the OIDC workload identity federation.

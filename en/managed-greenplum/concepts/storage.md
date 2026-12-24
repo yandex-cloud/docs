@@ -69,15 +69,15 @@ To monitor storage usage on cluster hosts, configure alerts in {{ monitoring-ful
 
         * `disk.free` label
 
-    1. **{{ ui-key.yacloud_monitoring.alert.label_trigger-condition }}**: Define the `{{ ui-key.yacloud_monitoring.alert.title_comparison-lte }}` condition for disk usage percentage that will trigger the alert:
+    1. **Condition**: Define the `Less than or equals` condition for disk usage percentage that will trigger the alert:
 
-        * 95% of the storage size for `{{ ui-key.yacloud_monitoring.alert.status_alarm }}`
-        * 90% of the storage size for `{{ ui-key.yacloud_monitoring.alert.status_warn }}`
+        * 95% of the storage size for `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}`
+        * 90% of the storage size for `{{ ui-key.yacloud.dashboard.monium.statusWarning }}`
 
     1. **{{ ui-key.yacloud.mdb.cluster.overview.section_additional }}**:
 
-        * **{{ ui-key.yacloud_monitoring.service.field.function }}**: `{{ ui-key.yacloud_monitoring.alert.title_aggregation-min }}` (metric’s minimum value over the period).
-        * **{{ ui-key.yacloud_monitoring.alert-template.field.evaluation-window-key-value }}**: Preferred metric update period.
+        * **Aggregation function**: `Minimum` (metric’s minimum value over the period).
+        * **Evaluation window**: Preferred metric update period.
 
     1. Add the notification channel you created earlier.
 

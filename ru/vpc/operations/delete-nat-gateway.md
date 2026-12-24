@@ -20,7 +20,7 @@ alternate:
   1. В [консоли управления]({{ link-console-main }}) выберите каталог, где требуется отвязать NAT-шлюз.
   1. [Перейдите]({{ link-console-main }}/link/vpc) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_vpc }}**.
   1. На панели слева выберите ![image](../../_assets/console-icons/route.svg) **{{ ui-key.yacloud.vpc.network.switch_route-table }}**.
-  1. В открывшемся списке найдите таблицу маршрутизации, у которой в колонке **{{ ui-key.yacloud.vpc.route-tables.column_static-routes }}** указан нужный NAT-шлюз.
+  1. В открывшемся списке найдите таблицу маршрутизации, у которой в колонке **{{ ui-key.yacloud.vpc.network.overview.column_route-table_static-routes }}** указан нужный NAT-шлюз.
   1. В строке с нужной таблицей нажмите на значок ![image](../../_assets/console-icons/ellipsis.svg) и выберите **{{ ui-key.yacloud.common.edit }}**.
   1. В открывшемся окне нажмите на значок ![image](../../_assets/console-icons/xmark.svg) в строке с названием NAT-шлюза.
   1. Нажмите кнопку **{{ ui-key.yacloud.common.save }}**.

@@ -40,9 +40,10 @@ To configure the caching parameters of a resource:
       * Under **{{ ui-key.yacloud.cdn.label_resource-cache-cdn-cache }}**:
 
           * Enable **{{ ui-key.yacloud.cdn.label_resource-cache-cdn-cache-enabled }}**.
-          * Select the setting type: `{{ ui-key.yacloud.cdn.label_resource-cache-cdn-cache-settings-type-source-settings }}` or `{{ ui-key.yacloud.cdn.label_resource-cache-cdn-cache-settings-type-custom-settings }}`.
-          * Select the cache lifetime from the list.
-          * Optionally, for the `{{ ui-key.yacloud.cdn.label_resource-cache-cdn-cache-settings-type-custom-settings }}` setting type, set the cache lifetime for the required HTTP response codes.
+          * Select a caching mode and set the cache lifetime.
+
+            * For `{{ ui-key.yacloud.cdn.resources.label_resource-cache-cdn-cache-settings-type-origin-headers_bQ9is }}`, specify a fallback lifetime. It applies if the origin does not set a cache lifetime in the `Cache-Control` or `Expires` header.
+            * For `{{ ui-key.yacloud.cdn.resources.label_resource-cache-cdn-cache-settings-type-cdn-settings_wWAT7 }}`, specify the default lifetime. It applies regardless of the origin’s caching headers. You can also set a separate lifetime for each HTTP status code.
 
       * Under **{{ ui-key.yacloud.cdn.label_resource-cache-browser-cache }}**:
 

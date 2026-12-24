@@ -35,7 +35,7 @@
 
 - Консоль управления {#console}
 
-   1. В [консоли управления]({{ link-console-main }}) выберите облако и нажмите ![create](../../_assets/console-icons/plus.svg)**{{ ui-key.yacloud.component.console-dashboard.button_action-create-folder }}**.
+   1. В [консоли управления]({{ link-console-main }}) выберите облако и нажмите ![create](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.component.console-dashboard.button_action-create-folder }}**.
    1. Введите имя каталога, например `data-folder`.
    1. Отключите опцию **{{ ui-key.yacloud.iam.cloud.folders-create.field_default-net }}**, чтобы создать сеть и подсеть вручную.
    1. Нажмите **{{ ui-key.yacloud.iam.cloud.folders-create.button_create }}**.
@@ -172,25 +172,25 @@
 
 ### Измените настройки проекта {#change-settings}
 
-1. Перейдите на вкладку **{{ ui-key.yc-ui-datasphere.project-page.tab.settings }}**.
-1. В блоке **{{ ui-key.yc-ui-datasphere.edit-project-page.advanced-settings }}** нажмите кнопку **![pencil](../../_assets/console-icons/pencil-to-line.svg) {{ ui-key.yc-ui-datasphere.common.edit }}**.
+1. Перейдите на вкладку **Настройки**.
+1. В блоке **Расширенные настройки** нажмите кнопку **![pencil](../../_assets/console-icons/pencil-to-line.svg) Редактировать**.
 1. Укажите параметры:
-   * **{{ ui-key.yc-ui-datasphere.project-page.settings.default-folder }}** — `data-folder`.
-   * **{{ ui-key.yc-ui-datasphere.project-page.settings.service-account }}** — `sa-for-data-proc`.
-   * **{{ ui-key.yc-ui-datasphere.project-page.settings.subnet }}** — `data-subnet`.
+   * **Каталог по умолчанию** — `data-folder`.
+   * **Сервисный аккаунт** — `sa-for-data-proc`.
+   * **Подсеть** — `data-subnet`.
    * [Группу безопасности](../../vpc/concepts/security-groups.md), если они используются в вашей организации.
 
-1. Нажмите **{{ ui-key.yc-ui-datasphere.common.save }}**.
+1. Нажмите **Сохранить**.
 
 ### Измените настройки сообщества {#change-settings-community}
 
 Чтобы настроить подключение к кластерам {{ dataproc-name }}:
 
 1. Выберите сообщество, в котором вы [создали проект](#create-project).
-1. Перейдите на вкладку **{{ ui-key.yc-ui-datasphere.common.settings-key-value }}**.
-1. В блоке **{{ ui-key.yc-ui-datasphere.spaces-page.ssa.settings.title }}** нажмите **{{ ui-key.yc-ui-datasphere.spaces-page.ssa.add-service-account.button }}**.
-1. В открывшемся окне выберите [созданный ранее](#create-sa) сервисный аккаунт и нажмите **{{ ui-key.yc-ui-datasphere.common.add }}**.
-1. В блоке **{{ ui-key.yc-ui-datasphere.spaces-page.data-processing-sa.title }}** нажмите **{{ ui-key.yc-ui-datasphere.spaces-page.ssa.add-service-account.button }}** и выберите созданный ранее сервисный аккаунт.
+1. Перейдите на вкладку **Настройки**.
+1. В блоке **Сервисный агент** нажмите **Добавить сервисный аккаунт**.
+1. В открывшемся окне выберите [созданный ранее](#create-sa) сервисный аккаунт и нажмите **Добавить**.
+1. В блоке **Кластеры Spark** нажмите **Добавить сервисный аккаунт** и выберите созданный ранее сервисный аккаунт.
 
 ## Создайте бакет {#create-bucket}
 
@@ -271,9 +271,9 @@
 
 {% endlist %}
 
-{{ dataproc-name }} запустит операцию создания кластера. После того как кластер перейдет в статус **{{ ui-key.yc-ui-datasphere.data-proc.running }}**, вы можете [подключиться](../../data-proc/operations/connect-ssh.md) к любому активному подкластеру с помощью указанного SSH-ключа.
+{{ dataproc-name }} запустит операцию создания кластера. После того как кластер перейдет в статус **Running**, вы можете [подключиться](../../data-proc/operations/connect-ssh.md) к любому активному подкластеру с помощью указанного SSH-ключа.
 
-Созданный кластер {{ dataproc-name }} появится в проекте {{ ml-platform-name }} в разделе **{{ ui-key.yc-ui-datasphere.project-page.project-resources }}** ⟶ **{{ ui-key.yc-ui-datasphere.resources.dataProc }}** ⟶ **{{ ui-key.yc-ui-datasphere.data-proc.available-clusters }}**.
+Созданный кластер {{ dataproc-name }} появится в проекте {{ ml-platform-name }} в разделе **Ресурсы проекта** ⟶ **{{ dataproc-full-name }}** ⟶ **Доступные кластеры**.
 
 ## Запустите вычисления на кластере {#run-code}
 
@@ -307,7 +307,7 @@
    ```
 
 1. Запустите все ячейки, выбрав в меню **Run** ⟶ **Run All Cells**.
-1. В открывшемся окне **{{ ui-key.yc-ui-datasphere.open-project.select-configuration }}** выберите конфигурацию ВМ и нажмите **{{ ui-key.yc-ui-datasphere.common.select }}**.
+1. В открывшемся окне **Конфигурации ВМ ноутбука** выберите конфигурацию ВМ и нажмите **Выбрать**.
 
    Дождитесь запуска вычислений. Под ячейкой в процессе вычисления будут отображаться логи.
 

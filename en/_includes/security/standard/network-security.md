@@ -463,8 +463,8 @@ Use this service to:
 - Performing a check in the management console {#console}
 
   1. In the [management console]({{ link-console-main }}), select the folder you want to check for the presence of desktops.
-  1. Navigate to **{{ ui-key.yacloud.iam.folder.dashboard.label_cloud-desktop }}**.
-  1. In the left-hand panel, select ![image](../../../_assets/console-icons/display.svg) **{{ ui-key.yacloud.vdi.label_desktops }}**.
+  1. Navigate to **{{ cloud-desktop-name }}**.
+  1. In the left-hand panel, select ![image](../../../_assets/console-icons/display.svg) **Desktops**.
   1. If the list contains at least one created desktop, the recommendation is fulfilled; Otherwise, proceed to "Guides and solutions to use".
 
 {% endlist %}

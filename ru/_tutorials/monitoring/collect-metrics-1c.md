@@ -326,14 +326,14 @@
 
 - Консоль управления {#console}
 
-    1. На [главной странице]({{ link-monium }}) сервиса {{ monium-name }} на панели слева выберите **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.explorer.title }}**.
+    1. На [главной странице]({{ link-monium }}) сервиса {{ monium-name }} на панели слева выберите **Метрики**.
     1. В строке запроса выберите:
        * Каталог, в который собираются метрики.
        * Значение метки `service` — `custom`.
        * Значение метки `name`, начинающееся с префикса `app1c_`. Например, `app1c_available_performance`.
        * Значение метки `host` — имя ВМ кластера «1С:Предприятие».
 
-    1. Нажмите кнопку **{{ ui-key.yacloud_monitoring.querystring.action.execute-query }}**.
+    1. Нажмите кнопку **Выполнить запрос**.
 
 {% endlist %}
 
@@ -345,15 +345,15 @@
 
 - Консоль управления {#console}
 
-    1. На [главной странице]({{ link-monium }}) сервиса {{ monium-name }} нажмите **{{ ui-key.yacloud_monitoring.homepage.button_dashboards-action }}**.
-    1. Справа вверху нажмите ![image](../../_assets/console-icons/plus.svg) и выберите ![image](../../_assets/console-icons/chart-column.svg) **{{ ui-key.yacloud_monitoring.dashboard.widget-placeholder.add-graph }}**.
+    1. На [главной странице]({{ link-monium }}) сервиса {{ monium-name }} нажмите **Создать дашборд**.
+    1. Справа вверху нажмите ![image](../../_assets/console-icons/plus.svg) и выберите ![image](../../_assets/console-icons/chart-column.svg) **График**.
     1. Переключите строку запроса в [текстовый режим](../../monium/concepts/visualization/query-string.md#query-text). Для этого справа от строки нажмите ![raw](../../_assets/console-icons/code.svg). В текстовом режиме удобно добавлять уже готовые запросы.
     1. Укажите запрос для доступной производительности хоста:
 
          ```
          "app1c.available_performance"{folderId = "<идентификатор_каталога>", service = "custom", quantile = "0.99", type = "available", host = "<имя_ВМ_1C>"}
          ```
-    1. Справа вверху нажмите ![image](../../_assets/console-icons/floppy-disk.svg) **{{ ui-key.yacloud_monitoring.actions.common.save }}**.
+    1. Справа вверху нажмите ![image](../../_assets/console-icons/floppy-disk.svg) **Сохранить**.
     1. Таким же образом добавьте на дашборд графики:
 
        * Использование клиентских лицензий:

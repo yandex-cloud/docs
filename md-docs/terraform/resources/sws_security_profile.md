@@ -15,6 +15,7 @@ resource "yandex_sws_security_profile" "demo-profile-simple" {
   default_action           = "ALLOW"
   disallow_data_processing = false
 
+  // Without a rule condition, this rule applies to all requests.
   security_rule {
     name     = "smart-protection"
     priority = 99999
@@ -152,6 +153,44 @@ resource "yandex_sws_security_profile" "demo-profile-advanced" {
           }
           asn_ranges_not_match {
             asn_ranges = [0]
+          }
+        }
+      }
+    }
+  }
+}
+```
+```terraform
+// Create a security profile with a rule for POST requests to the API host.
+resource "yandex_sws_security_profile" "demo-profile-conditioned" {
+  name                     = "demo-profile-conditioned"
+  default_action           = "ALLOW"
+  disallow_data_processing = false
+
+  security_rule {
+    name     = "smart-protection-api-post"
+    priority = 100
+
+    smart_protection {
+      mode = "API"
+
+      // All conditions must match; other requests follow remaining rules or the default action.
+      condition {
+        authority {
+          authority_matcher {
+            exact_match = "api.example.com"
+          }
+        }
+
+        http_method {
+          http_method_matcher {
+            exact_match = "POST"
+          }
+        }
+
+        request_uri {
+          path {
+            prefix_match = "/api/"
           }
         }
       }
@@ -479,8 +518,8 @@ resource "yandex_sws_security_profile" "demo-profile-advanced" {
         - `verified` [Block]. Matches if the bot is verified or not.
           - `match` (Bool). Boolean value to match against.
   - `smart_protection` [Block]. Smart Protection rule, see [Smart Protection rules](../../smartwebsecurity/concepts/rules.md#smart-protection-rules).
-    - `mode` (**Required**)(String). Mode of protection.
-    - `condition` [Block]. The condition for matching the rule.
+    - `mode` (**Required**)(String). Mode of protection. Supported values: `FULL` (ML and behavioral analysis with SmartCaptcha or other browser checks for suspicious requests) and `API` (the same analysis without SmartCaptcha or JS Challenge). Blocking policies still apply in `API` mode, but requests that would be challenged in `FULL` mode may be allowed.
+    - `condition` [Block]. Conditions for selecting requests for Smart Protection analysis. If omitted or empty, all requests match. All configured conditions must match (AND); IP ranges in one `ip_ranges_match` check are alternatives (OR). A match does not by itself block requests or send them to SmartCaptcha.
       - `authority` [Block]. Match authority (Host header).
         - `authorities` [Block]. List of authorities. OR semantics implied.
           - `defined` (Bool). Matches if the field is defined.

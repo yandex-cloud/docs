@@ -25,6 +25,10 @@ Aliases:
 
 - [yc organization-manager v0 idp application linked application](application/index.md) — Manage Linked applications
 
+  - [yc organization-manager v0 idp application linked application add-access-bindings](application/add-access-bindings.md) — Add access bindings for the specified Linked application
+
+  - [yc organization-manager v0 idp application linked application add-assignments](application/add-assignments.md) — Add user assignments for the specified Linked application
+
   - [yc organization-manager v0 idp application linked application create](application/create.md) — Create a Linked application
 
   - [yc organization-manager v0 idp application linked application delete](application/delete.md) — Delete the specified Linked application
@@ -33,7 +37,17 @@ Aliases:
 
   - [yc organization-manager v0 idp application linked application list](application/list.md) — List Linked applications
 
+  - [yc organization-manager v0 idp application linked application list-access-bindings](application/list-access-bindings.md) — List access bindings for the specified Linked application
+
+  - [yc organization-manager v0 idp application linked application list-assignments](application/list-assignments.md) — List user assignments for the specified Linked application
+
   - [yc organization-manager v0 idp application linked application reactivate](application/reactivate.md) — Reactivate a previously suspended Linked application
+
+  - [yc organization-manager v0 idp application linked application remove-access-bindings](application/remove-access-bindings.md) — Remove access bindings from the specified Linked application
+
+  - [yc organization-manager v0 idp application linked application remove-assignments](application/remove-assignments.md) — Remove user assignments from the specified Linked application
+
+  - [yc organization-manager v0 idp application linked application set-access-bindings](application/set-access-bindings.md) — Set access bindings for the specified Linked application
 
   - [yc organization-manager v0 idp application linked application suspend](application/suspend.md) — Suspend the specified Linked application
 

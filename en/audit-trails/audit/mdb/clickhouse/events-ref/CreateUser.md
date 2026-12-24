@@ -313,7 +313,8 @@ alternate:
         "connectionFolderId": "string",
         "secretFolderId": "string"
       },
-      "deletionProtectionMode": "string"
+      "deletionProtectionMode": "string",
+      "constraints": "object"
     },
     "clusterName": "string"
   },
@@ -512,6 +513,7 @@ A list of messages that carry the error details. ||
 - `DELETION_PROTECTION_MODE_DISABLED`
 - `DELETION_PROTECTION_MODE_ENABLED`
 - `DELETION_PROTECTION_MODE_INHERITED` ||
+|| constraints | **object** (map<**string**, **[SettingConstraint](#yandex.cloud.mdb.clickhouse.v1.SettingConstraint)**>) ||
 |#
 
 ## Permission {#yandex.cloud.mdb.clickhouse.v1.Permission}
@@ -840,4 +842,13 @@ A list of messages that carry the error details. ||
 || connectionId | **string** ||
 || connectionFolderId | **string** ||
 || secretFolderId | **string** ||
+|#
+
+## SettingConstraint {#yandex.cloud.mdb.clickhouse.v1.SettingConstraint}
+
+#|
+||Field | Description ||
+|| min | **string** ||
+|| max | **string** ||
+|| readonly | **boolean** ||
 |#

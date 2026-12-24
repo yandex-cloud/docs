@@ -26,7 +26,7 @@ Also, if the `resourceManager.denyFolderRemoval` access policy is created for a 
 
      ![delete-cloud1](../../../_assets/resource-manager/delete-cloud-1.png)
 
-  1. Select a cloud deletion delay, after which the cloud will be deleted. Select one of the suggested periods or `{{ ui-key.yacloud_billing.component.iam-delete-folder-or-cloud-dialog.label_delete-now }}`. The default period is seven days.
+  1. Select a cloud deletion delay, after which the cloud will be deleted. Select one of the suggested periods or `{{ ui-key.yacloud_components.cloud.label_delete-now }}`. The default period is seven days.
   1. Enter the cloud name to confirm deletion.
   1. Click **{{ ui-key.yacloud.common.delete }}**.
 

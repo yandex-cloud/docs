@@ -21,6 +21,8 @@ Syntax:
 
 - [yc cloud-registry v1 configure-docker](configure-docker.md) — Configure the Docker credential helper for Cloud Registry.
 
+- [yc cloud-registry v1 create-long-token](create-long-token.md) — Create a long-lived token for pulling Cloud Registry artifacts
+
 - [yc cloud-registry v1 artifact](artifact/index.md) — A set of methods for managing Artifacts.
 
   - [yc cloud-registry v1 artifact add-access-binding](artifact/add-access-binding.md) — Add access binding for the specified artifact.

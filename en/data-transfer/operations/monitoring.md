@@ -101,11 +101,11 @@ Type of the operation in progress: `1`, meaning the task is active.
 
   1. In the [management console]({{ link-console-main }}), select the folder with the transfer you want to set up alerts for.
   1. [Navigate]({{ link-monitoring }}/link/monitoring) to ![image](../../_assets/console-icons/display-pulse.svg) **{{ ui-key.yacloud.iam.folder.dashboard.label_monitoring }}**.
-  1. Under **{{ ui-key.yacloud_monitoring.dashboard.tab.service-dashboards }}**, select **{{ ui-key.yacloud.iam.folder.dashboard.value_data-transfer }}**.
-  1. On the chart of interest, click ![options](../../_assets/console-icons/ellipsis.svg) and select **{{ ui-key.yacloud_monitoring.dashboard.dash.create-alert }}**.
-  1. If the chart displays multiple metrics, select the data query for the relevant metric and click **{{ ui-key.yacloud_monitoring.dialog.confirm.button_continue }}**. Learn more about the query language in [this {{ monitoring-full-name }} guide](../../monium/concepts/querying.md).
-  1. Set the `{{ ui-key.yacloud_monitoring.alert-template.threshold-status.alarm }}` and `{{ ui-key.yacloud_monitoring.alert-template.threshold-status.warn }}` alert thresholds.
-  1. Click **{{ ui-key.yacloud_monitoring.alert.button_create-alert }}**.
+  1. Under **Service dashboards**, select **{{ ui-key.yacloud.iam.folder.dashboard.value_data-transfer }}**.
+  1. On the chart of interest, click ![options](../../_assets/console-icons/ellipsis.svg) and select **Create alert**.
+  1. If the chart displays multiple metrics, select the data query for the relevant metric and click **Continue**. Learn more about the query language in [this {{ monitoring-full-name }} guide](../../monium/concepts/querying.md).
+  1. Set the `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}` and `{{ ui-key.yacloud.dashboard.monium.statusWarning }}` alert thresholds.
+  1. Click **Create alert**.
 
 {% endlist %}
 
@@ -130,16 +130,16 @@ Alert parameters:
 
 * Alert settings:
 
-    * {{ ui-key.yacloud_monitoring.alert.label_trigger-condition }}: `{{ ui-key.yacloud_monitoring.alert.title_comparison-lte }}`.
-    * {{ ui-key.yacloud_monitoring.alert-template.threshold-status.alarm }}: `0`.
-    * {{ ui-key.yacloud_monitoring.alert-template.threshold-status.warn }}: `-`.
+    * Condition: `Less than or equals`.
+    * {{ ui-key.yacloud.dashboard.monium.statusAlarm }}: `0`.
+    * {{ ui-key.yacloud.dashboard.monium.statusWarning }}: `-`.
 
-    You can additionally set the `{{ ui-key.yacloud_monitoring.alert-template.threshold-status.warn }}` triggering condition for the situations when the number of replicated operations is below the expected value.
+    You can additionally set the `{{ ui-key.yacloud.dashboard.monium.statusWarning }}` triggering condition for the situations when the number of replicated operations is below the expected value.
 
     Additional settings:
 
-    * **{{ ui-key.yacloud_monitoring.alert.label_evaluation-type }}**: `{{ ui-key.yacloud_monitoring.alert-template.threshold-type.max }}`.
-    * **{{ ui-key.yacloud_monitoring.alert.label_evaluation-period }}**: `5 minutes`. If the source database changes less frequently than once every five minutes, increase the evaluation window to the maximum allowable interval between two DML operations with data in the source.
+    * **Aggregation function**: `Maximum`.
+    * **Evaluation window**: `5 minutes`. If the source database changes less frequently than once every five minutes, increase the evaluation window to the maximum allowable interval between two DML operations with data in the source.
 
 ### Number of target events {#target-change-items}
 
@@ -160,16 +160,16 @@ Alert parameters:
 
 * Alert settings:
 
-    * {{ ui-key.yacloud_monitoring.alert.label_trigger-condition }}: `{{ ui-key.yacloud_monitoring.alert.title_comparison-lte }}`.
-    * {{ ui-key.yacloud_monitoring.alert-template.threshold-status.alarm }}: `0`.
-    * {{ ui-key.yacloud_monitoring.alert-template.threshold-status.warn }}: `-`.
+    * Condition: `Less than or equals`.
+    * {{ ui-key.yacloud.dashboard.monium.statusAlarm }}: `0`.
+    * {{ ui-key.yacloud.dashboard.monium.statusWarning }}: `-`.
 
-    You can additionally set the `{{ ui-key.yacloud_monitoring.alert-template.threshold-status.warn }}` triggering condition for the situations when the number of replicated operations is below the expected value.
+    You can additionally set the `{{ ui-key.yacloud.dashboard.monium.statusWarning }}` triggering condition for the situations when the number of replicated operations is below the expected value.
 
     Additional settings:
 
-    * **{{ ui-key.yacloud_monitoring.alert.label_evaluation-type }}**: `{{ ui-key.yacloud_monitoring.alert-template.threshold-type.max }}`.
-    * **{{ ui-key.yacloud_monitoring.alert.label_evaluation-period }}**: `5 minutes`. If the source database changes less frequently than once every five minutes, increase the evaluation window to the maximum allowable interval between two DML operations with data in the source.
+    * **Aggregation function**: `Maximum`.
+    * **Evaluation window**: `5 minutes`. If the source database changes less frequently than once every five minutes, increase the evaluation window to the maximum allowable interval between two DML operations with data in the source.
 
 ### Maximum data transfer delay {#row-max-lag}
 
@@ -189,14 +189,14 @@ Alert parameters:
 
 * Alert settings:
 
-    * {{ ui-key.yacloud_monitoring.alert.label_trigger-condition }}: `{{ ui-key.yacloud_monitoring.alert.title_comparison-gte }}`.
-    *  {{ ui-key.yacloud_monitoring.alert-template.threshold-status.alarm }}: `15`. If the target database is slow, or large blocks of data are being replicated at a time, set the maximum possible value.
-    * {{ ui-key.yacloud_monitoring.alert-template.threshold-status.warn }}: `-`.
+    * Condition: `Greater than or equals`.
+    *  {{ ui-key.yacloud.dashboard.monium.statusAlarm }}: `15`. If the target database is slow, or large blocks of data are being replicated at a time, set the maximum possible value.
+    * {{ ui-key.yacloud.dashboard.monium.statusWarning }}: `-`.
 
     Additional settings:
 
-    * **{{ ui-key.yacloud_monitoring.alert.label_evaluation-type }}**: `{{ ui-key.yacloud_monitoring.alert-template.threshold-type.min }}`.
-    * **{{ ui-key.yacloud_monitoring.alert.label_evaluation-period }}**: `1 minute`.
+    * **Aggregation function**: `Minimum`.
+    * **Evaluation window**: `1 minute`.
 
 ### Reading {#reading}
 
@@ -216,14 +216,14 @@ Alert parameters:
 
 * Alert settings:
 
-    * {{ ui-key.yacloud_monitoring.alert.label_trigger-condition }}: `{{ ui-key.yacloud_monitoring.alert.title_comparison-eq }}`.
-    * {{ ui-key.yacloud_monitoring.alert-template.threshold-status.alarm }}: `0`.
-    * {{ ui-key.yacloud_monitoring.alert-template.threshold-status.warn }}: `-`.
+    * Condition: `Equals to`.
+    * {{ ui-key.yacloud.dashboard.monium.statusAlarm }}: `0`.
+    * {{ ui-key.yacloud.dashboard.monium.statusWarning }}: `-`.
 
     Additional settings:
 
-    * **{{ ui-key.yacloud_monitoring.alert.label_evaluation-type }}**: `{{ ui-key.yacloud_monitoring.alert-template.threshold-type.max }}`.
-    * **{{ ui-key.yacloud_monitoring.alert.label_evaluation-period }}**: `15 minutes`. If the source database changes less frequently than once every 15 minutes, increase the evaluation window to the maximum allowable interval between two DML operations with data in the source.
+    * **Aggregation function**: `Maximum`.
+    * **Evaluation window**: `15 minutes`. If the source database changes less frequently than once every 15 minutes, increase the evaluation window to the maximum allowable interval between two DML operations with data in the source.
 
 ## Working with alerts {#alert-specifics}
 

@@ -67,7 +67,7 @@ alternate:
   1. В [консоли управления]({{ link-console-main }}) выберите каталог, в котором находится кластер.
   1. [Перейдите]({{ link-console-main }}/link/managed-clickhouse) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
   1. Нажмите на имя нужного кластера, затем перейдите в раздел **Администрирование** → **{{ ui-key.yacloud.common.performance }}**.
-  1. Перейдите на вкладку **{{ ui-key.yacloud.clickhouse.PerformanceDiagnostics.ClusterDiagnosticsTabs.label_query-groups_w3anM }}**.
+  1. Перейдите на вкладку **{{ ui-key.yacloud.clickhouse.PerformanceDiagnostics.DiagnosticsModeSelect.label_query-groups }}**.
 
       На странице отображаются уникальные запросы за выбранный интервал времени.
   

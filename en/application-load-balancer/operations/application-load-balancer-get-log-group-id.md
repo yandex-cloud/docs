@@ -18,7 +18,7 @@ To get the ID of the {{ cloud-logging-full-name }} [log group](../../logging/mig
   1. In the [management console]({{ link-console-main }}), select the folder the load balancer is in.
   1. [Navigate]({{ link-console-main }}/link/application-load-balancer) to **{{ ui-key.yacloud.iam.folder.dashboard.label_application-load-balancer }}**.
   1. Click your load balancer's name.
-  1. Under **{{ ui-key.yacloud.alb.section_logs-settings }}**, click the log group name in the **{{ ui-key.yacloud.alb.label_log-group }}** field.
+  1. Under **{{ ui-key.yacloud.alb.section_logs-settings }}**, click the log group name in the **Cloud Logging log group** field.
 
 - CLI {#cli}
 
@@ -67,7 +67,7 @@ To get the ID of the {{ cloud-logging-full-name }} [log group](../../logging/mig
 
 {% endlist %}
 
-If you kept the **{{ ui-key.yacloud.alb.label_default-log-group }}** value in the **{{ ui-key.yacloud.alb.label_log-group }}** field when creating an L7 load balancer, do the following to get its ID:
+If you kept the **Default log group** value in the **Cloud Logging log group** field when creating an L7 load balancer, do the following to get its ID:
 
 {% list tabs group=instructions %}
 

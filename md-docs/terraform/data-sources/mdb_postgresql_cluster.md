@@ -24,6 +24,10 @@ data "yandex_mdb_postgresql_cluster" "my_cluster" {
 output "fqdn" {
   value = data.yandex_mdb_postgresql_cluster.my_cluster.host.0.fqdn
 }
+
+output "balancer_ports" {
+  value = try(data.yandex_mdb_postgresql_cluster.my_cluster.config[0].balancer_config[0].port_config, [])
+}
 ```
 
 ## Arguments & Attributes Reference
@@ -40,6 +44,13 @@ output "fqdn" {
   - `backup_window_start` . 
     - `hours` . 
     - `minutes` . 
+  - `balancer_config` . 
+    - `enabled` . 
+    - `port_config` . 
+      - `balancing_policy` . 
+      - `max_lag` . 
+      - `port` . 
+      - `port_type` . 
   - `client_tls_mode` . 
   - `connection_manager` . 
     - `connections_folder_id` . 

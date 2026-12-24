@@ -101,7 +101,7 @@ routes:
 
 1. [Установите и запустите](./installation.md) {{ unified-agent-short-name }}.
 1. Откройте нужный дашборд или [создайте](../../../operations/dashboard/create.md) новый.
-1. В правом верхнем углу нажмите значок ![square-plus](../../../../_assets/console-icons/square-plus.svg) и выберите ![chart-column](../../../../_assets/console-icons/chart-column.svg) **{{ ui-key.yacloud_monitoring.dashboard.widget-type.graph }}**, чтобы добавить на дашборд новый виджет.
+1. В правом верхнем углу нажмите значок ![square-plus](../../../../_assets/console-icons/square-plus.svg) и выберите ![chart-column](../../../../_assets/console-icons/chart-column.svg) **График**, чтобы добавить на дашборд новый виджет.
 1. В добавляемом виджете создайте в текстовом режиме (значок ![code](../../../../_assets/console-icons/code.svg)) три запроса:
 
     1. Запрос `UsefulTime`:
@@ -127,5 +127,5 @@ routes:
         ```text
         100 * UsefulTime / (IdleTime + UsefulTime)
         ```
-1. Нажмите кнопку **{{ ui-key.yacloud_monitoring.querystring.action.execute-query }}** и убедитесь, что график загрузки процессора построен.
+1. Нажмите кнопку **Выполнить запрос** и убедитесь, что график загрузки процессора построен.
 1. В правом верхнем углу нажмите значок ![floppy-disk.svg](../../../../_assets/console-icons/floppy-disk.svg), чтобы сохранить ваш виджет.

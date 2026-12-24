@@ -16,7 +16,7 @@ Once your billing account is set up, you can start using {{ yandex-cloud }} serv
    1. Under **Disks**, specify the size and type of the disk.
    1. Enter the **VM name**.
    1. Set the **Login** of the VM administrator.
-   1. In the **{{ ui-key.yacloud.compute.instances.create.field_key }}** field, click **{{ ui-key.yacloud.compute.instances.create.button_add-ssh-key }}**. In the window that opens:
+   1. In the **{{ ui-key.yacloud.compute.instances.create.field_key }}** field, click **{{ ui-key.yacloud.components.ssh-key-select-field.button_add-ssh-key }}**. In the window that opens:
       1. Enter a **Name** for the SSH key.
       1. Under **SSH key**, select **Generate key**.
       1. Click **{{ ui-key.yacloud.common.add }}**.

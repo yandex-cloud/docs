@@ -61,7 +61,7 @@ alternate:
       * В поле **{{ ui-key.yacloud.compute.instances.create.field_user }}** введите имя пользователя.
       * В поле **{{ ui-key.yacloud.compute.instances.create.field_key }}** выберите SSH-ключ, сохраненный в вашем профиле [пользователя организации](../../organization/concepts/membership.md).
 
-      Если в вашем профиле нет сохраненных SSH-ключей, нажмите кнопку **{{ ui-key.yacloud.compute.instances.create.button_add-ssh-key }}**, чтобы добавить новый ключ.
+      Если в вашем профиле нет сохраненных SSH-ключей, нажмите кнопку **{{ ui-key.yacloud.components.ssh-key-select-field.button_add-ssh-key }}**, чтобы добавить новый ключ.
   1. {% include [backup-vm-creation-step-console](../../_includes/backup/backup-vm-creation-step-console.md) %}
   1. В блоке **{{ ui-key.yacloud.compute.instances.create.section_base }}** задайте имя ВМ:
 

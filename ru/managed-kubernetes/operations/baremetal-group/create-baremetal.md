@@ -38,7 +38,7 @@ alternate:
    * В полях **{{ ui-key.yacloud.k8s.clusters.create.field_service-account }}** и **{{ ui-key.yacloud.k8s.clusters.create.field_node-service-account }}** выберите созданный сервисный аккаунт.
    * В блоке **{{ ui-key.yacloud.k8s.clusters.create.section_main-cluster }}** в поле **{{ ui-key.yacloud.k8s.clusters.create.field_address-type }}** выберите `{{ ui-key.yacloud.k8s.clusters.create.switch_auto }}`, чтобы подключаться к мастеру через интернет.
    * В поле **{{ ui-key.yacloud.mdb.forms.field_security-group }}** укажите подготовленные группы безопасности.
-   * В блоке **{{ ui-key.yacloud.k8s.clusters.create.section_allocation }}** включите опцию **{{ ui-key.yacloud.k8s.clusters.create.field_tunnel-mode }}**, чтобы использовать туннельный режим.
+   * В блоке **{{ ui-key.yacloud.k8s.clusters.create.section_allocation }}** включите опцию **{{ ui-key.yacloud.k8s.clusters.create.title_cni-cilium }}**, чтобы использовать туннельный режим.
 
 На вкладке **{{ ui-key.yacloud.k8s.cluster.switch_cluster-overview }}** в разделе ![image](../../../_assets/console-icons/house.svg) **{{ ui-key.yacloud.common.overview }}** в блоке **{{ ui-key.yacloud.k8s.cluster.overview.section_network }}** посмотрите CIDR кластера и CIDR сервисов. Они понадобятся для настройки маршрутизации.
 

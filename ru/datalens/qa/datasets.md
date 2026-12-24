@@ -55,7 +55,7 @@ alternate:
 
 ### Почему в датасетах {{ metrika }} отображаются не все поля? {#metrika-fields}
 
-Состав доступных полей можно посмотреть на [демонстрационном дашборде Metrica Live](https://yandex.cloud/ru/marketplace/products/yandex/metrica-live-demo). После подключения дашборда в разделе **{{ ui-key.datalens.component.aside-header.view.switch_datasets }}** появятся датасеты `Метрика Визиты` и `Метрика Просмотры`.
+Состав доступных полей можно посмотреть на [демонстрационном дашборде Metrica Live](https://yandex.cloud/ru/marketplace/products/yandex/metrica-live-demo). После подключения дашборда в разделе **Датасеты** появятся датасеты `Метрика Визиты` и `Метрика Просмотры`.
 
 Если нужных полей нет, экспортируйте данные из [Logs API {{ metrika }}](https://yandex.ru/dev/metrika/doc/api2/logs/intro.html) в [{{ mch-name }}](../../managed-clickhouse/) и подключите {{ datalens-name }} к созданной базе данных.
 

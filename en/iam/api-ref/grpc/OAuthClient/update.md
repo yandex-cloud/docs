@@ -33,7 +33,8 @@ Updates the specified oauth client.
   "post_logout_redirect_uris": [
     "string"
   ],
-  "pkce_required": "bool"
+  "pkce_required": "bool",
+  "initiate_login_uri": "string"
 }
 ```
 
@@ -77,6 +78,11 @@ The maximum string length in characters for each value is 1000. The maximum numb
 || pkce_required | **bool**
 
 Whether PKCE (Proof Key for Code Exchange) is required for the oauth client during the authorization code flow. ||
+|| initiate_login_uri | **string**
+
+URI where third-party initiated login requests are sent to the oauth client.
+
+The maximum string length in characters is 1000. ||
 |#
 
 ## operation.Operation {#yandex.cloud.operation.Operation}

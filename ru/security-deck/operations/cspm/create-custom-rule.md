@@ -16,7 +16,7 @@ alternate:
 - Интерфейс {{ sd-name }} {#cloud-sd}
 
   1. Перейдите в сервис [{{ sd-full-name }}]({{ link-sd-main }}).
-  1. На панели слева выберите ![alt](../../../_assets/console-icons/shield.svg) **{{ ui-key.yacloud_org.security-center.overview.title_security-deck }}** → ![file-text](../../../_assets/console-icons/file-text.svg) **{{ ui-key.yacloud_org.app.security.control_rules_rWmUV }}**.
+  1. На панели слева выберите ![alt](../../../_assets/console-icons/shield.svg) **{{ ui-key.yacloud_org.security.label_security-deck_wtaTT }}** → ![file-text](../../../_assets/console-icons/file-text.svg) **{{ ui-key.yacloud_org.app.security.control_rules_rWmUV }}**.
   1. В верхней части окна выберите [окружение](../../concepts/workspace.md).
   1. Перейдите на вкладку **Конфигурация** и нажмите **{{ ui-key.yacloud_org.security.rules.create_rule_pcNF6 }}**.
   1. В блоке **Базовое правило** выберите правило, параметры которого будут использоваться как основа для создания пользовательского правила.

@@ -196,7 +196,7 @@ In this step, you will install [OpenTelemetry Collector Contrib](https://github.
 
 - {{ monium-name }} UI {#console}
 
-  1. On the [{{ monium-name }}]({{ link-monium }}) home page, select ![alt](../../_assets/console-icons/compass.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.all-panel.menu.category.explore }}** → ![alt](../../_assets/console-icons/rectangle-pulse.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.explorer.title }}** on the left.       
+  1. On the [{{ monium-name }}]({{ link-monium }}) home page, select ![alt](../../_assets/console-icons/compass.svg) **Explore** → ![alt](../../_assets/console-icons/rectangle-pulse.svg) **Metrics** on the left.       
   1. In the query string, select the following one by one:
 
      * `project=folder__<folder_ID>`
@@ -212,7 +212,7 @@ In this step, you will install [OpenTelemetry Collector Contrib](https://github.
      
      This metric shows the Nginx availability status: `1` for available, `0` for unavailable. The aggregate value of `3` indicates the number of pods.
 
-  1. Click **{{ ui-key.yacloud_monitoring.querystring.action.execute-query }}**.
+  1. Click **Execute query**.
 
 {% endlist %}
 
@@ -239,7 +239,7 @@ To estimate the number of connections unprocessed by Nginx, use these metrics:
 
 The difference between processed and accepted connections will be the number of connections that were accepted but not correctly processed by Nginx.
 
-Create three queries: `Query A` for `nginx_connections_accepted`, `Query B` for `nginx_connections_handled`, and `Query C` to calculate the difference between these metrics. To create an extra query, click **{{ ui-key.yacloud_monitoring.querystring.action.add-query }}**.
+Create three queries: `Query A` for `nginx_connections_accepted`, `Query B` for `nginx_connections_handled`, and `Query C` to calculate the difference between these metrics. To create an extra query, click **Add query**.
 
 * Query A:
   
@@ -300,14 +300,14 @@ In the test example, there are no unprocessed connections, so all query `C` valu
 
 - {{ monium-name }} UI {#console}
 
-  1. On the [{{ monium-name }}]({{ link-monium }}) home page, select ![alt](../../_assets/console-icons/compass.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.all-panel.menu.category.explore }}** → **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.logs.title }}** on the left.
+  1. On the [{{ monium-name }}]({{ link-monium }}) home page, select ![alt](../../_assets/console-icons/compass.svg) **Explore** → **Logs** on the left.
        
   1. In the query string, specify the following:
 
      * `project=folder__<folder_ID>`
      * `service=nginx`
 
-  1. Click **{{ ui-key.yacloud_monitoring.querystring.action.execute-query }}**.
+  1. Click **Execute query**.
 
    {% cut "Page example with Nginx logs" %}
         

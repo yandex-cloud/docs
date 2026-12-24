@@ -8,6 +8,27 @@ alternate:
     title: Markdown version
 ---
 
+## 0.271.0 (December 24, 2026)
+
+##### FEATURES:
+* organizationmanager: add `yandex_organizationmanager_idp_userpool_iam_binding` resource
+* organizationmanager: add `yandex_organizationmanager_idp_userpool_iam_member` resource
+* postgresql: add `balancer_config` to `yandex_mdb_postgresql_cluster` and `yandex_mdb_postgresql_cluster_v2`
+
+##### ENHANCEMENTS:
+* organizationmanager: add `security_settings.response_encryption.key_encryption_algorithm` to `yandex_organizationmanager_idp_application_saml_application` resource
+* organizationmanager: add `security_settings.response_encryption` to `yandex_organizationmanager_idp_application_saml_application` data source
+* organizationmanager: add `security_settings.response_encryption.data_encryption_algorithm` to `yandex_organizationmanager_idp_application_saml_application` data source
+* organizationmanager: add `security_settings.response_encryption.data_encryption_algorithm` to `yandex_organizationmanager_idp_application_saml_application` resource
+* organizationmanager: add `security_settings.response_encryption.key_encryption_algorithm` to `yandex_organizationmanager_idp_application_saml_application` data source
+* organizationmanager: add `security_settings.response_encryption.encryption_certificate_id` to `yandex_organizationmanager_idp_application_saml_application` data source
+* organizationmanager: add `security_settings.response_encryption.require_response_encryption` to `yandex_organizationmanager_idp_application_saml_application` data source
+* organizationmanager: add `security_settings.response_encryption` to `yandex_organizationmanager_idp_application_saml_application` resource
+* organizationmanager: add `security_settings.response_encryption.encryption_certificate_id` to `yandex_organizationmanager_idp_application_saml_application` resource
+* organizationmanager: add `security_settings.response_encryption.require_response_encryption` to `yandex_organizationmanager_idp_application_saml_application` resource
+
+
+
 ## 0.270.0 (December 22, 2026)
 
 ##### FEATURES:

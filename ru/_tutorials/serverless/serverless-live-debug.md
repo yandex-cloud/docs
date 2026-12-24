@@ -346,7 +346,7 @@
 
   1. В [консоли управления]({{ link-console-cloud }}) выберите каталог `live-debug`. 
   1. Справа от каталога нажмите ![image](../../_assets/console-icons/ellipsis.svg) → ![image](../../_assets/console-icons/trash-bin.svg) **{{ ui-key.yacloud.components.FolderActions.button_action-delete-folder_mu24C }}**.
-  1. В поле **{{ ui-key.yacloud.component.iam-delete-folder-or-cloud-dialog.field_folder-delete-after }}** выберите `{{ ui-key.yacloud_billing.component.iam-delete-folder-or-cloud-dialog.label_delete-now }}`.
+  1. В поле **{{ ui-key.yacloud.component.iam-delete-folder-or-cloud-dialog.field_folder-delete-after }}** выберите `{{ ui-key.yacloud_components.cloud.label_delete-now }}`.
   1. Нажмите **{{ ui-key.yacloud.common.delete }}**.
 
 - API {#api}

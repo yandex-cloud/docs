@@ -36,13 +36,13 @@ alternate:
 
 - Интерфейс {{ monium-name }} {#console}
 
-  1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![alt](../../../_assets/console-icons/compass.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.all-panel.menu.category.explore }}** → ![alt](../../../_assets/console-icons/hierarchy.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.traces.title }}**.
+  1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![alt](../../../_assets/console-icons/compass.svg) **Обзор** → ![alt](../../../_assets/console-icons/hierarchy.svg) **Трейсы**.
   1. Вверху на шкале времени задайте промежуток поиска данных.
   1. В строке поиска введите запрос:
           
      {% include [application-labels](../../../_includes/monium/application-labels.md) %}
      
-  1. Нажмите **{{ ui-key.yacloud_monitoring.querystring.action.execute-query }}**.
+  1. Нажмите **Выполнить запрос**.
 
      Откроется карта сервисов с найденным сервисом и его ближайшими связями.
 

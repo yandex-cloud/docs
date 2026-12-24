@@ -167,7 +167,7 @@ The system will deploy your application backends on the [target group](../../app
   1. Leave `HTTP` as the group type.
   1. To ensure the same backend resource handles requests from a single user session, enable **{{ ui-key.yacloud.alb.label_session-affinity }}**. If your target is an internal NLB, you do not have to enable session affinity.
    
-  1. Under **{{ ui-key.yacloud_billing.alb.label_backends }}**:
+  1. Under **{{ ui-key.yacloud.alb.label_backends }}**:
 
      * Specify the backend name: `backend-1`.
      * Leave `Target group` as the backend type.

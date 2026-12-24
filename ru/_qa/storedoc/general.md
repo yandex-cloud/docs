@@ -166,13 +166,13 @@ _Кластер БД_ — это один или более хостов БД, �
 
 Выберите функцию сравнения **Больше или равно** и задайте пороги для оповещения. Примеры значений:
 
-* `{{ ui-key.yacloud_monitoring.alert.status_alarm }}` — 90% дискового пространства.
-* `{{ ui-key.yacloud_monitoring.alert.status_warn }}` — 70% дискового пространства.
+* `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}` — 90% дискового пространства.
+* `{{ ui-key.yacloud.dashboard.monium.statusWarning }}` — 70% дискового пространства.
 
 Значения порогов задаются в байтах. Например, для диска размером 100 ГБ пороги 90% и 70% соответствуют значениям:
 
-* `{{ ui-key.yacloud_monitoring.alert.status_alarm }}` — `96636764160` байтов (90%).
-* `{{ ui-key.yacloud_monitoring.alert.status_warn }}` — `75161927680` байтов (70%).
+* `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}` — `96636764160` байтов (90%).
+* `{{ ui-key.yacloud.dashboard.monium.statusWarning }}` — `75161927680` байтов (70%).
 
 #### Какую часть работы по управлению и сопровождению баз данных берет на себя {{ mmg-short-name }}? {#services}
 

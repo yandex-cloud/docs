@@ -17,9 +17,9 @@ alternate:
 
 1. {% include [ui-find-community](../../../_includes/datasphere/ui-find-community.md) %}
 1. Выберите сообщество, из которого вы хотите удалить пользователей.
-1. Перейдите на вкладку **{{ ui-key.yc-ui-datasphere.common.members }}**.
-1. Напротив нужного пользователя нажмите ![image](../../../_assets/console-icons/ellipsis.svg) и выберите **{{ ui-key.yc-ui-datasphere.common.member.remove }}**.
-1. Нажмите кнопку **{{ ui-key.yc-ui-datasphere.common.submit }}**.
+1. Перейдите на вкладку **Участники**.
+1. Напротив нужного пользователя нажмите ![image](../../../_assets/console-icons/ellipsis.svg) и выберите **Удалить**.
+1. Нажмите кнопку **Подтвердить**.
 1. Если вы добавляли пользователя с помощью ссылки, то ее необходимо пересоздать:
-    * Нажмите кнопку **{{ ui-key.yc-ui-datasphere.common.add-member }}**.
-    * Внизу открывшегося окна нажмите **{{ ui-key.yc-ui-datasphere.invite-link.reset-invitation-link }}** ⟶ **{{ ui-key.yc-ui-datasphere.invite-link.reset-link }}**.
+    * Нажмите кнопку **Добавить участника**.
+    * Внизу открывшегося окна нажмите **Пересоздать ссылку для приглашения** ⟶ **Пересоздать ссылку**.

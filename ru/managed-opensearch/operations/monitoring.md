@@ -182,7 +182,7 @@ alternate:
   1. На панели сверху выберите [проект](../../monium/concepts/glossary.md#project), в который поступают метрики кластера.
 
       Метрики кластера передаются в проект {{ monium-name }} `folder__<идентификатор_каталога>`, автоматически созданный для [каталога](../../resource-manager/concepts/resources-hierarchy.md#folder), в котором расположен этот кластер.
-  1. На панели слева выберите ![layout-cells-large](../../_assets/console-icons/layout-cells-large.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.dashboards.title }}** и перейдите на вкладку **{{ ui-key.yacloud_monitoring.dashboard.tab.service-dashboards }}**.
+  1. На панели слева выберите ![layout-cells-large](../../_assets/console-icons/layout-cells-large.svg) **Дашборды** и перейдите на вкладку **Сервисные дашборды**.
   1. В открывшемся списке выберите сервисные дашборды:
 
       * **{{ mos-name }}** для настройки алертов кластера;
@@ -190,13 +190,13 @@ alternate:
       * **{{ mos-name }} — Data** для настройки алертов хостов с ролью `DATA`;
       * **{{ mos-name }} — Manager** для настройки алертов хостов с ролью `MANAGER`.
   1. На дашборде выберите нужный кластер. Для алерта по отдельному хосту также выберите этот хост.
-  1. На нужном графике нажмите на значок ![options](../../_assets/console-icons/ellipsis.svg) и выберите пункт **{{ ui-key.yacloud_monitoring.alert.button_create-alert }}**.
-  1. Если на графике несколько показателей, выберите запрос данных для формирования метрики и нажмите **{{ ui-key.yacloud_monitoring.dialog.confirm.button_continue }}**. Подробнее о языке запросов в [документации {{ monium-full-name }}](../../monium/concepts/querying.md).
-  1. Укажите **{{ ui-key.yacloud_monitoring.alert.title_name }}** алерта.
+  1. На нужном графике нажмите на значок ![options](../../_assets/console-icons/ellipsis.svg) и выберите пункт **Создать алерт**.
+  1. Если на графике несколько показателей, выберите запрос данных для формирования метрики и нажмите **Продолжить**. Подробнее о языке запросов в [документации {{ monium-full-name }}](../../monium/concepts/querying.md).
+  1. Укажите **Название** алерта.
   1. Задайте функцию агрегации, функцию сравнения и окно вычисления для выбранной метрики.
-  1. Задайте значения порогов `{{ ui-key.yacloud_monitoring.alert.status_alarm }}` и `{{ ui-key.yacloud_monitoring.alert.status_warn }}` для срабатывания алерта.
+  1. Задайте значения порогов `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}` и `{{ ui-key.yacloud.dashboard.monium.statusWarning }}` для срабатывания алерта.
   1. Добавьте [канал уведомлений](../../monium/concepts/alerting/notification-channel.md). Если канала нет, [создайте его](../../monium/operations/alert/create-channel.md).
-  1. Нажмите кнопку **{{ ui-key.yacloud_monitoring.actions.common.create }}**.
+  1. Нажмите кнопку **Создать**.
 
 {% endlist %}
 
@@ -204,7 +204,7 @@ alternate:
 
 Рекомендуемые значения порогов для некоторых метрик:
 
-| Метрика                                      |                Обозначение             |         Формула        |              `{{ ui-key.yacloud_monitoring.alert.status_alarm }}`              |             `{{ ui-key.yacloud_monitoring.alert.status_warn }}`             |
+| Метрика                                      |                Обозначение             |         Формула        |              `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}`              |             `{{ ui-key.yacloud.dashboard.monium.statusWarning }}`             |
 |----------------------------------------------|:--------------------------------------:|:----------------------:|:---------------------------------:|:---------------------------------:|
 | Статус кластера                              |           `opensearch_status`          |     `bottom_last(1)`   |              `равно 0`            |              `равно 1`            |
 | Число неназначенных шардов                   |     `opensearch_unassigned_shards`     |      `top_last(1)`     |             `больше 0`            |                                   |
@@ -216,10 +216,10 @@ alternate:
 | Показатель давления на кучу JVM             |   `opensearch_jvm_mem_heap_pressure`   |      `top_last(1)`     | больше 90                       | больше 75                       |
 | Размер использованного хранилища             | `disk.used_bytes`                      | —                      | 90% от размера хранилища          | 80% от размера хранилища          |
 
-Для метрики `disk.used_bytes` значения порогов `{{ ui-key.yacloud_monitoring.alert.status_alarm }}` и `{{ ui-key.yacloud_monitoring.alert.status_warn }}` задаются только в байтах. Например, рекомендуемые значения для диска размером в 100 ГБ:
+Для метрики `disk.used_bytes` значения порогов `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}` и `{{ ui-key.yacloud.dashboard.monium.statusWarning }}` задаются только в байтах. Например, рекомендуемые значения для диска размером в 100 ГБ:
 
-* `{{ ui-key.yacloud_monitoring.alert.status_alarm }}` — `96636764160` байтов (90%).
-* `{{ ui-key.yacloud_monitoring.alert.status_warn }}` — `85899345920` байтов (80%).
+* `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}` — `96636764160` байтов (90%).
+* `{{ ui-key.yacloud.dashboard.monium.statusWarning }}` — `85899345920` байтов (80%).
 
 Текущий размер хранилища и объем RAM на хостах можно посмотреть в [детальной информации о кластере](cluster-list.md#get-cluster). Полный список поддерживаемых метрик в [документации {{ monium-name }}](../../monium/metrics-ref/managed-opensearch-ref.md).
 

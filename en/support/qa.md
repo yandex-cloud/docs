@@ -11,7 +11,7 @@ alternate:
 
 {% note info %}
 
-This section offers tips and recommendations on contacts with technical support. For problems related to {{ yandex-cloud }} services, visit the [Support Center]({{ link-console-support }}).
+This section offers tips and recommendations on contacts with technical support. For problems related to {{ yandex-cloud }} services, visit the [Cloud Center]({{ link-console-support }}).
 
 {% endnote %}
 
@@ -46,7 +46,7 @@ The response time depends on your service plan. For more information about servi
 
 You can also find a link to your request in:
 * {{ yandex-cloud }} support emails you get at the mailbox specified in your Yandex account.
-* {{ yandex-cloud }} notifications. In the {{ yandex-cloud }} management console, click ![image](../_assets/console-icons/bell.svg)**{{ ui-key.yacloud.component.navigation-menu.label_notifications }}** in the left-hand panel. To quickly jump to your request, follow the link in the notification.
+* {{ yandex-cloud }} notifications. In the {{ yandex-cloud }} management console, click ![image](../_assets/console-icons/bell.svg)**{{ ui-key.yacloud_components.notificationbell.label_title }}** in the left-hand panel. To quickly jump to your request, follow the link in the notification.
 * SMS and Telegram bot messages, if these notification methods are available and properly [configured](../console/operations/update.md#notifications).
 
 For more information on how to get notifications, see [this section](../support/notify.md#notification-settings).
@@ -65,7 +65,7 @@ There is no limit to the number of times you can contact technical support.
 
 #### How can I get help with architecture-related tasks? {#help-with-arch-tasks}
 
-To get help with architecture-related tasks, use the feedback form on the [support center]({{ link-console-support }})'s support page.
+To get help with architecture-related tasks, use the feedback form on the [Cloud Center]({{ link-console-support }})'s support page.
 
 #### What third-party software is covered by {{ yandex-cloud }} technical support? {#supported-third-party-sw}
 

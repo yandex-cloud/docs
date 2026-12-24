@@ -26,7 +26,10 @@ Updates the specified OAuth application.
       "string"
     ]
   },
-  "labels": "map<string, string>"
+  "labels": "map<string, string>",
+  "visible_in_my_apps": "bool",
+  "target_link_uri": "string",
+  "display_name": "string"
 }
 ```
 
@@ -65,6 +68,20 @@ Connection to the OAuth client with specified scopes ||
 Resource labels as key:value pairs.
 
 The maximum string length in characters for each value is 63. The string length in characters for each key must be 1-63. Each key must match the regular expression ` [a-z][-_0-9a-z]* `. Each value must match the regular expression ` [-_0-9a-z]* `. No more than 64 per resource. ||
+|| visible_in_my_apps | **bool**
+
+Whether the application is visible to assigned users in the My Applications portal.
+Default value: false. ||
+|| target_link_uri | **string**
+
+Optional URL used by SP to redirect the user to after successful authentication.
+
+The maximum string length in characters is 8000. ||
+|| display_name | **string**
+
+Convenient name of the application.
+
+The maximum string length in characters is 256. ||
 |#
 
 ## GroupClaimsSettings {#yandex.cloud.organizationmanager.v1.idp.application.oauth.GroupClaimsSettings}

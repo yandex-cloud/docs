@@ -47,14 +47,14 @@ Install and configure the [AWS CLI](../../storage/tools/aws-cli.md).
 
   1. {% include [move-to-billing-step](../../billing/_includes/move-to-billing-step.md) %}
   1. Select the billing account you need from the list.
-  1. Navigate to the **{{ ui-key.yacloud_billing.billing.account.switch_detail }}** tab.
-  1. At the top right, click **{{ ui-key.yacloud_org.common.more }}** ![chevron-down](../../_assets/console-icons/chevron-down.svg) and select **{{ ui-key.yacloud_billing.billing.account.detail.button_create-periodic-export }}**.
+  1. Navigate to the **{{ ui-key.yacloud_billing_account.create-detail-export-dialog.field_detail-type }}** tab.
+  1. At the top right, click **{{ ui-key.yacloud_org.common.more }}** ![chevron-down](../../_assets/console-icons/chevron-down.svg) and select **Periodic export**.
   1. In the window that opens:
 
-     * In the **{{ ui-key.yacloud_billing.billing.account.exports.field_bucket }}** field, enter the name of the bucket you [created earlier](#create-bucket). This bucket will store a CSV file with your expense details.
-     * In the **{{ ui-key.yacloud_org.billing.account.exports.field_prefix }}** field, enter the directory name for the file. The name must end with `/`.
-     * In the **{{ ui-key.yacloud_billing.billing.account.exports.field_locale }}** field, select the language to display product names in: **{{ ui-key.yacloud_billing.billing.account.exports.locale_value_en-lang }}** or **{{ ui-key.yacloud_billing.billing.account.exports.locale_value_ru-lang }}**.
-     * In the **{{ ui-key.yacloud_billing.billing.account.exports.field_detail-type }}** field, select **{{ ui-key.yacloud_billing.billing.account.exports.label_include-resources }}**.
+     * In the **{{ ui-key.yacloud_billing_account.create-periodic-export-dialog.field_bucket }}** field, enter the name of the bucket you [created earlier](#create-bucket). This bucket will store a CSV file with your expense details.
+     * In the **{{ ui-key.yacloud_billing_account.create-periodic-export-dialog.field_prefix }}** field, enter the directory name for the file. The name must end with `/`.
+     * In the **{{ ui-key.yacloud_billing_account.create-detail-export-dialog.field_locale }}** field, select the language to display product names in: **{{ ui-key.yacloud_billing_account.create-detail-export-dialog.locale_value_en-lang }}** or **{{ ui-key.yacloud_billing_account.create-detail-export-dialog.locale_value_ru-lang }}**.
+     * In the **{{ ui-key.yacloud_billing_account.create-detail-export-dialog.field_detail-type }}** field, select **{{ ui-key.yacloud_billing_account.create-detail-export-dialog.label_include-resources }}**.
 
   1. Click **{{ ui-key.yacloud.common.create }}**.
 

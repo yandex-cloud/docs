@@ -50,7 +50,7 @@ For a full list of metrics, see [this reference](../../metrics-yc.md).
 
   1. In the [management console]({{ link-console-main }}), select the folder where the CDN resource was created.
   1. [Navigate]({{ link-monitoring }}) to **{{ ui-key.yacloud.iam.folder.dashboard.label_monitoring }}**.
-  1. In the left-hand panel, select ![image](../../../_assets/monitoring/concepts/visualization/legend-goto-chart.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.explorer.title }}**.
+  1. In the left-hand panel, select ![image](../../../_assets/monitoring/concepts/visualization/legend-goto-chart.svg) **Metrics**.
   1. In the query string, specify the following:
       1. **{{ cdn-name }}**.
       1. Metric you want to visualize.

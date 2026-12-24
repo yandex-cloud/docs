@@ -32,8 +32,8 @@ Let's set up our alerts:
 
 1. In the [management console]({{ link-console-main }}), select a folder.
 1. [Navigate]({{ link-monitoring }}) to **{{ ui-key.yacloud.iam.folder.dashboard.label_monitoring }}**.
-1. Select **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.channels.title }}**.
-1. Click **{{ ui-key.yacloud_monitoring.channel.button_new-channel }}**.
+1. Select **Notification channels**.
+1. Click **Create channel**.
 1. Specify the channel name, notification method, and recipients.
 
     {% note info %}
@@ -42,7 +42,7 @@ Let's set up our alerts:
 
     {% endnote %}
 
-1. Click **{{ ui-key.yacloud_monitoring.actions.common.create }}**.
+1. Click **Create**.
 
 ### Selecting metrics for monitoring {#select-metrics}
 
@@ -52,9 +52,9 @@ Let's set up our alerts:
 
 ### Creating an alert {#create-alert}
 
-1. On the **{{ monitoring-short-name }}** home page, click **{{ ui-key.yacloud_monitoring.homepage.button_alerts-action }}**.
+1. On the **{{ monitoring-short-name }}** home page, click **Create alert**.
 1. Name your alert, e.g., `unavailable_service`.
-1. Under **{{ ui-key.yacloud_monitoring.alert.title_alerts-config }}**, describe your query to get the `A` value:
+1. Under **Alerts config**, describe your query to get the `A` value:
    
    1. Next to ![image](../../_assets/monitoring/chart.svg), add the following parameters:
       
@@ -64,7 +64,7 @@ Let's set up our alerts:
 
    1. Next to ![image](../../_assets/monitoring/function.svg), set the `replace_nan(0)` function to replace missing data with `0`, ensuring a continuous chart.
 
-1. Click **{{ ui-key.yacloud_monitoring.querystring.action.add-query }}**.
+1. Click **Add query**.
 
 1. Describe your query to get the `B` value:
    
@@ -77,14 +77,14 @@ Let's set up our alerts:
    
    1. Set the `replace_nan(0)` function.
 
-1. Click **{{ ui-key.yacloud_monitoring.querystring.action.add-query }}**.
+1. Click **Add query**.
    
 1. Describe you query for `C` to get the `B` to `A` ratio in percent:
    
    1. Click ![image](../../_assets/monitoring/raw.svg) to switch to text mode to edit the query.
    1. Enter `100 * B / A` in the query string.
 
-1. Under **{{ ui-key.yacloud_monitoring.alert.title_conditions }}**, specify:
+1. Under **Alert condition**, specify:
      
      * `Query to evaluate`: `C`
      * `Aggregation function`: `All values`
@@ -93,7 +93,7 @@ Let's set up our alerts:
      * `Evaluation window`: `30 seconds`
      * `Evaluation delay`: `15 seconds`
 
-1. Leave the default values under **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.no-data }}**.
-1. Optionally, under [**{{ ui-key.yacloud_monitoring.monitoring-alerts.title.annotations }}**](../../monium/concepts/alerting/annotation.md), add the information to log when the alert triggers.
-1. Under **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.notification-channels }}**, add the notification channel.
+1. Leave the default values under **No data policy**.
+1. Optionally, under [**Annotations**](../../monium/concepts/alerting/annotation.md), add the information to log when the alert triggers.
+1. Under **Notifications**, add the notification channel.
 1. Click **{{ ui-key.yacloud.common.create }}**.

@@ -37,10 +37,10 @@ alternate:
 
     1. {% include [move-to-billing-step](../_includes/move-to-billing-step.md) %}
     1. Выберите платежный аккаунт.
-    1. Перейдите в раздел **{{ ui-key.yacloud_billing.billing.account.switch_acts }}**.
-    1. Откройте вкладку **{{ ui-key.yacloud_billing.billing.account.tab_reconciliation-reports-title }}**.
-    1. Нажмите на кнопку **{{ ui-key.yacloud_billing.billing.account.reconciliation-reports.action_request-report }}**. В открывшемся окне выберите период, за который требуется сформировать акт сверки, и нажмите **{{ ui-key.yacloud_billing.billing.account.reconciliation-reports.action_request-report-short }}**.
-    1. Когда статус запроса изменится на **{{ ui-key.yacloud_billing.billing.account.reconciliation-reports.value_completed }}**, в столбце **{{ ui-key.yacloud_billing.billing.account.reconciliation-reports.field_actions }}** появится кнопка для скачивания. Выберите **{{ ui-key.yacloud_billing.billing.account.reconciliation-reports.action_download-with-facsimile }}** или **{{ ui-key.yacloud_billing.billing.account.reconciliation-reports.action_download-without-facsimile }}**.
+    1. Перейдите в раздел **Отчётные документы**.
+    1. Откройте вкладку **Акты сверки**.
+    1. Нажмите на кнопку **Заказать акт сверки**. В открывшемся окне выберите период, за который требуется сформировать акт сверки, и нажмите **Заказать**.
+    1. Когда статус запроса изменится на **Готово**, в столбце **Действия** появится кнопка для скачивания. Выберите **Скачать подписанный акт** или **Скачать акт без подписи**.
     1. Нажмите кнопку с выбранным типом скачивания. Документ откроется в новом окне, и вы сможете его сохранить.
 
     Для обмена оригиналами документов скачайте акт без подписи, распечатайте два экземпляра, подпишите их и отправьте:
@@ -69,11 +69,11 @@ alternate:
 
     1. {% include [move-to-billing-step](../_includes/move-to-billing-step.md) %}
     1. Выберите платежный аккаунт.
-    1. Перейдите в раздел **{{ ui-key.yacloud_billing.billing.account.switch_acts }}**.
-    1. Откройте вкладку **{{ ui-key.yacloud_billing.billing.account.tab_acts-title }}**.
-    1. В строке с нужным отчетным периодом нажмите ![image](../../_assets/console-icons/ellipsis.svg) → **{{ ui-key.yacloud_billing.billing.account.button_download-action }}**. Откроется окно с актами за выбранный период.
+    1. Перейдите в раздел **Отчётные документы**.
+    1. Откройте вкладку **Закрывающие документы**.
+    1. В строке с нужным отчетным периодом нажмите ![image](../../_assets/console-icons/ellipsis.svg) → **Скачать**. Откроется окно с актами за выбранный период.
     1. Справа от документа нажмите ![image](../../_assets/console-icons/ellipsis.svg) → **{{ ui-key.yacloud.common.open }}**. Документ откроется в новой вкладке браузера, и вы сможете его сохранить.
-    1. Чтобы скачать акты за несколько периодов одним архивом, отметьте нужные периоды в левом столбце (отметка в заголовке таблицы позволяет выбрать все периоды) и нажмите **{{ ui-key.yacloud_billing.billing.account.acts_batch-download-text_pdf }}** или **{{ ui-key.yacloud_billing.billing.account.acts_batch-download-text_zip }}**.
+    1. Чтобы скачать акты за несколько периодов одним архивом, отметьте нужные периоды в левом столбце (отметка в заголовке таблицы позволяет выбрать все периоды) и нажмите **{{ ui-key.yacloud_org.billing.account.acts_batch-download-text_pdf }}** или **{{ ui-key.yacloud_org.billing.account.acts_batch-download-text_zip }}**.
 
     ### Электронный счет-фактура {#electronic-invoice}
 
@@ -89,10 +89,10 @@ alternate:
 
     1. {% include [move-to-billing-step](../_includes/move-to-billing-step.md) %}
     1. Выберите платежный аккаунт.
-    1. Перейдите в раздел **{{ ui-key.yacloud_billing.billing.account.switch_acts }}**.
-    1. Откройте вкладку **{{ ui-key.yacloud_billing.billing.account.tab_reconciliation-reports-title }}**.
-    1. Нажмите на кнопку **{{ ui-key.yacloud_billing.billing.account.reconciliation-reports.action_request-report }}**. В открывшемся окне выберите период, за который требуется сформировать акт сверки, и нажмите **{{ ui-key.yacloud_billing.billing.account.reconciliation-reports.action_request-report-short }}**.
-    1. Когда статус запроса изменится на **{{ ui-key.yacloud_billing.billing.account.reconciliation-reports.value_completed }}**, в столбце **{{ ui-key.yacloud_billing.billing.account.reconciliation-reports.field_actions }}** появится кнопка для скачивания. Выберите **{{ ui-key.yacloud_billing.billing.account.reconciliation-reports.action_download-with-facsimile }}** или **{{ ui-key.yacloud_billing.billing.account.reconciliation-reports.action_download-without-facsimile }}**.
+    1. Перейдите в раздел **Отчётные документы**.
+    1. Откройте вкладку **Акты сверки**.
+    1. Нажмите на кнопку **Заказать акт сверки**. В открывшемся окне выберите период, за который требуется сформировать акт сверки, и нажмите **Заказать**.
+    1. Когда статус запроса изменится на **Готово**, в столбце **Действия** появится кнопка для скачивания. Выберите **Скачать подписанный акт** или **Скачать акт без подписи**.
     1. Нажмите кнопку с выбранным типом скачивания. Документ откроется в новом окне, и вы сможете его сохранить.
     
     Для обмена оригиналами документов, скачайте акт без подписи, распечатайте два экземпляра, подпишите их и отправьте по адресу: 050059, Республика Казахстан, город Алматы, Бостандыкский район, Проспект Аль-Фараби, дом 11/1, ресепшн. Документы будут подписаны, и вам отправят ваш экземпляр.
@@ -108,7 +108,7 @@ alternate:
 
     1. {% include [move-to-billing-step](../_includes/move-to-billing-step.md) %}
     1. Выберите платежный аккаунт.
-    1. Перейдите в раздел **{{ ui-key.yacloud_billing.billing.account.switch_expences }}**.
+    1. Перейдите в раздел **История расходов**.
 
   Для физических лиц недоступно скачивание отчетных документов.
 

@@ -76,7 +76,7 @@ Added support for [setting a retention period for automatic backups](operations/
 
 ## September 2024 {#sep-2024}
 
-Added the **{{ ui-key.yacloud.mdb.forms.additional-field-yandex-query_ru }}** option to cluster settings. It enables you to run YQL queries from [{{ yq-full-name }}](../query/concepts/index.md) to a {{ mgp-name }} database.
+Added the **Yandex Query access** option to cluster settings. It enables you to run YQL queries from [{{ yq-full-name }}](../query/concepts/index.md) to a {{ mgp-name }} database.
 
 
 ## May 2024 {#may-2024}

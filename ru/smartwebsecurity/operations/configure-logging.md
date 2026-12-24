@@ -49,7 +49,7 @@ alternate:
   1. [Перейдите]({{ link-console-main }}/link/smartwebsecurity) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_smartwebsecurity }}**.
   1. На панели слева выберите ![image](../../_assets/smartwebsecurity/domain-protection-icon.svg) **{{ ui-key.yacloud.smart-web-security.label_domain-protection }}**.
   1. В строке с нужным прокси-сервером нажмите ![ellipsis](../../_assets/console-icons/ellipsis.svg) и выберите ![pencil](../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.common.edit }}**.
-  1. Включите **{{ ui-key.yacloud.smart-web-security.ProxyServerForm.swith-enable-logging_e42nT }}**.
+  1. Включите **{{ ui-key.yacloud.smart-web-security.ProxyServerForm.moniumWriteLogs }}**.
   1. (Опционально) Чтобы уменьшить объем логов, создайте правило отбрасывания:
 
       1. Нажмите **{{ ui-key.yacloud.smart-web-security.ProxyServerForm.add-rule_fnmLk }}** в блоке **{{ ui-key.yacloud.smart-web-security.ProxyServerForm.discard-rules-title_xn6cP }}**.
@@ -60,7 +60,7 @@ alternate:
 
   1. Нажмите **{{ ui-key.yacloud.common.save }}**.
 
-  Чтобы отключить логирование, выключите **{{ ui-key.yacloud.smart-web-security.ProxyServerForm.swith-enable-logging_e42nT }}** в той же форме и сохраните изменения.
+  Чтобы отключить логирование, выключите **{{ ui-key.yacloud.smart-web-security.ProxyServerForm.moniumWriteLogs }}** в той же форме и сохраните изменения.
 
 - Аудитные события {#audit-trails}
 
@@ -123,14 +123,14 @@ alternate:
 
      Для ввода запроса в текстовом режиме нажмите ![code](../../_assets/console-icons/code.svg) и используйте [язык запросов {{ monium-name }}](../../monium/logs/query.md). Сохраните метки, выбранные по умолчанию.
 
-  1. Нажмите **{{ ui-key.yacloud_monitoring.querystring.action.execute-query }}**. Чтобы посмотреть содержимое записи, разверните ее.
+  1. Нажмите **Выполнить запрос**. Чтобы посмотреть содержимое записи, разверните ее.
 
 - {{ monium-name }} {#monium}
 
   Для просмотра логов нужна роль [monium.logs.reader](../../monium/security/index.md#monium-logs-reader) на каталог с профилем безопасности или прокси-сервером.
 
   1. Откройте [{{ monium-name }}]({{ link-monium }}).
-  1. На панели слева выберите ![compass](../../_assets/console-icons/compass.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.all-panel.menu.category.explore }}** → **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.logs.title }}**.
+  1. На панели слева выберите ![compass](../../_assets/console-icons/compass.svg) **Обзор** → **Логи**.
   1. Задайте период поиска логов.
   1. В строке запроса для метки `project` выберите [проект каталога](*monium-folder-project) с профилем безопасности или прокси-сервером.
   1. Выберите значение метки `service` в зависимости от типа логов. Чтобы просмотреть логи конкретного ресурса, добавьте фильтр:
@@ -145,7 +145,7 @@ alternate:
 
      Запрос можно составить в режиме токенов или ввести на [языке запросов {{ monium-name }}](../../monium/logs/query.md). Для ввода запроса в текстовом режиме нажмите ![code](../../_assets/console-icons/code.svg).
 
-  1. Нажмите **{{ ui-key.yacloud_monitoring.querystring.action.execute-query }}**. Чтобы посмотреть содержимое записи, разверните ее.
+  1. Нажмите **Выполнить запрос**. Чтобы посмотреть содержимое записи, разверните ее.
 
   Подробнее о работе с логами — в разделе [«Поиск и анализ логов»](../../monium/logs/logs-explorer.md).
 

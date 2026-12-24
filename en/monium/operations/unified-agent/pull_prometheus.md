@@ -180,9 +180,9 @@ You can also use this method to deliver metrics from any custom applications tha
       
       You can find more ways to install the agent in [{#T}](../../concepts/data-collection/unified-agent/installation.md).
 
- 1. Make sure {{ monitoring-full-name }} receives the metrics:
+1. Make sure {{ monitoring-full-name }} receives the metrics:
 
-    1. On the {{ monitoring-full-name }} [home page]({{ link-monitoring }}), go to **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.explorer.title }}**.
+    1. On the {{ monitoring-full-name }} [home page]({{ link-monitoring }}), go to **Metrics**.
 
     1. In the query string, specify the following:
       - Folder for storing collected metrics.

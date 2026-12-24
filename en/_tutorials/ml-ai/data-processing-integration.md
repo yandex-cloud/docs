@@ -35,7 +35,7 @@ Create a folder where your {{ dataproc-name }} cluster will run.
 
 - Management console {#console}
 
-   1. In the [management console]({{ link-console-main }}), select a cloud and click ![create](../../_assets/console-icons/plus.svg)**{{ ui-key.yacloud.component.console-dashboard.button_action-create-folder }}**.
+   1. In the [management console]({{ link-console-main }}), select a cloud and click ![create](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.component.console-dashboard.button_action-create-folder }}**.
    1. Name your folder, e.g., `data-folder`.
    1. Disable **{{ ui-key.yacloud.iam.cloud.folders-create.field_default-net }}** to create a network and subnet manually.
    1. Click **{{ ui-key.yacloud.iam.cloud.folders-create.button_create }}**.
@@ -172,25 +172,25 @@ To work with {{ dataproc-name }} clusters in {{ ml-platform-name }}, create and 
 
 ### Edit the project settings {#change-settings}
 
-1. Navigate to the **{{ ui-key.yc-ui-datasphere.project-page.tab.settings }}** tab.
-1. Under **{{ ui-key.yc-ui-datasphere.edit-project-page.advanced-settings }}**, click **![pencil](../../_assets/console-icons/pencil-to-line.svg) {{ ui-key.yc-ui-datasphere.common.edit }}**.
+1. Navigate to the **Settings** tab.
+1. Under **Advanced settings**, click **![pencil](../../_assets/console-icons/pencil-to-line.svg) Edit**.
 1. Specify the parameters:
-   * **{{ ui-key.yc-ui-datasphere.project-page.settings.default-folder }}**: `data-folder`.
-   * **{{ ui-key.yc-ui-datasphere.project-page.settings.service-account }}**: `sa-for-data-proc`.
-   * **{{ ui-key.yc-ui-datasphere.project-page.settings.subnet }}**: `data-subnet`.
+   * **Default folder**: `data-folder`.
+   * **Service account**: `sa-for-data-proc`.
+   * **Subnet**: `data-subnet`.
    * [Security groups](../../vpc/concepts/security-groups.md), if used in your organization.
 
-1. Click **{{ ui-key.yc-ui-datasphere.common.save }}**.
+1. Click **Save**.
 
 ### Edit the community settings {#change-settings-community}
 
 To set up a connection to {{ dataproc-name }} clusters:
 
 1. Select the community you [created the project](#create-project) in.
-1. Navigate to the **{{ ui-key.yc-ui-datasphere.common.settings-key-value }}** tab.
-1. Under **{{ ui-key.yc-ui-datasphere.spaces-page.ssa.settings.title }}**, click **{{ ui-key.yc-ui-datasphere.spaces-page.ssa.add-service-account.button }}**.
-1. In the window that opens, select the service account you [created earlier](#create-sa) and click **{{ ui-key.yc-ui-datasphere.common.add }}**.
-1. Under **{{ ui-key.yc-ui-datasphere.spaces-page.data-processing-sa.title }}**, click **{{ ui-key.yc-ui-datasphere.spaces-page.ssa.add-service-account.button }}** and select the service account you created earlier.
+1. Navigate to the **Settings** tab.
+1. Under **Service agent**, click **Add service account**.
+1. In the window that opens, select the service account you [created earlier](#create-sa) and click **Add**.
+1. Under **Spark clusters**, click **Add service account** and select the service account you created earlier.
 
 ## Create a bucket {#create-bucket}
 
@@ -271,9 +271,9 @@ You can view your current resources under [Quotas]({{ link-console-quotas }}) in
 
 {% endlist %}
 
-{{ dataproc-name }} will run the cluster create operation. After the cluster status changes to **{{ ui-key.yc-ui-datasphere.data-proc.running }}**, you can [connect](../../data-proc/operations/connect-ssh.md) to any active subcluster using the specified SSH key.
+{{ dataproc-name }} will run the cluster create operation. After the cluster status changes to **Running**, you can [connect](../../data-proc/operations/connect-ssh.md) to any active subcluster using the specified SSH key.
 
-The {{ dataproc-name }} cluster you created will be added to your {{ ml-platform-name }} project under **{{ ui-key.yc-ui-datasphere.project-page.project-resources }}** ⟶ **{{ ui-key.yc-ui-datasphere.resources.dataProc }}** ⟶ **{{ ui-key.yc-ui-datasphere.data-proc.available-clusters }}**.
+The {{ dataproc-name }} cluster you created will be added to your {{ ml-platform-name }} project under **Project resources** ⟶ **{{ dataproc-full-name }}** ⟶ **Available clusters**.
 
 ## Run your computations on the cluster {#run-code}
 
@@ -307,7 +307,7 @@ The {{ dataproc-name }} cluster you created will be added to your {{ ml-platform
    ```
 
 1. Run all cells by selecting **Run** ⟶ **Run All Cells**.
-1. In the **{{ ui-key.yc-ui-datasphere.open-project.select-configuration }}** window that opens, select a VM configuration and click **{{ ui-key.yc-ui-datasphere.common.select }}**.
+1. In the **Notebook VM configurations** window that opens, select a VM configuration and click **Select**.
 
    Wait for computations to run. While they are in progress, logs will be displayed under the cell.
 

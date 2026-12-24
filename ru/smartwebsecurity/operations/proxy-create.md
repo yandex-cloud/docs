@@ -28,7 +28,7 @@ alternate:
   1. (Опционально) Добавьте [метки](../../resource-manager/concepts/labels.md).
   1. (Опционально) Чтобы записывать HTTP-запросы и результаты их проверки:
 
-      1. Включите опцию **{{ ui-key.yacloud.smart-web-security.ProxyServerForm.swith-enable-logging_e42nT }}**.
+      1. Включите опцию **{{ ui-key.yacloud.smart-web-security.ProxyServerForm.moniumWriteLogs }}**.
 
          Логи будут записываться в {{ monium-logs-name }} в [проект каталога](*monium-folder-project) с прокси-сервером.
       1. (Опционально) Чтобы уменьшить объем хранимых логов, добавьте правила отбрасывания логов:

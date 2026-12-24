@@ -13,7 +13,7 @@ alternate:
 
 Настройка доступа зависит от расположения дашборда — в воркбуке или в папке.
 
-Чтобы узнать расположение дашборда, на панели слева нажмите ![image](../../../_assets/console-icons/layout-cells-large.svg) **{{ ui-key.datalens.component.aside-header.view.switch_dashboards }}**. При необходимости для поиска нужного дашборда используйте фильтр по имени.
+Чтобы узнать расположение дашборда, на панели слева нажмите ![image](../../../_assets/console-icons/layout-cells-large.svg) **Дашборды**. При необходимости для поиска нужного дашборда используйте фильтр по имени.
 
 ![image](../../../_assets/datalens/dashboard-navigation.png)
 
@@ -38,11 +38,11 @@ alternate:
 
 - В папке
 
-  1. В строке с нужным дашбордом нажмите значок ![image](../../../_assets/console-icons/ellipsis.svg) и выберите **{{ ui-key.datalens.component.access-rights.view.section_main-title }}**.
+  1. В строке с нужным дашбордом нажмите значок ![image](../../../_assets/console-icons/ellipsis.svg) и выберите **Права доступа**.
 
      ![screen02-1](../../../_assets/datalens/operations/dashboard/manage-access/screen02-1.png)
 
-  1. Нажмите кнопку **{{ ui-key.datalens.component.access-rights.view.button_access-to-dash }}**.
+  1. Нажмите кнопку **Права на дашборд**.
 
      ![screen03-1](../../../_assets/datalens/operations/dashboard/manage-access/screen03-1.png)
 
@@ -50,7 +50,7 @@ alternate:
 
   1. (опционально) Напишите комментарий для пользователя, которому выдаете доступ.
 
-  1. Укажите права доступа и нажмите кнопку **{{ ui-key.datalens.component.access-rights.view.button_add }}**.
+  1. Укажите права доступа и нажмите кнопку **Добавить**.
 
      ![screen04-1](../../../_assets/datalens/operations/dashboard/manage-access/screen04-1.png)  
 

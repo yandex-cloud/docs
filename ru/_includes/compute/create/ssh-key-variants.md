@@ -1,6 +1,6 @@
 Если в вашем профиле нет сохраненных SSH-ключей или вы хотите добавить новый ключ:
 
-1. Нажмите кнопку **{{ ui-key.yacloud.compute.instances.create.button_add-ssh-key }}**.
+1. Нажмите кнопку **{{ ui-key.yacloud.components.ssh-key-select-field.button_add-ssh-key }}**.
 1. Задайте имя SSH-ключа.
 1. Выберите вариант:
 

@@ -2,17 +2,17 @@
 
 To change your {{ yandex-cloud }} technical support service plan:
 
-1. On the [support home page]({{ link-console-support }}) in {{ support-center-name }}, select **{{ ui-key.support-center.common.plans }}** in the left-hand panel.
-1. In the **{{ ui-key.support-center.common.plans }}** window, you will see the billing account to be debited for paid technical support plans.
+1. On the [support home page]({{ link-console-support }}) in {{ support-center-name }}, select **Service plans** in the left-hand panel.
+1. In the **Service plans** window, you will see the billing account to be debited for paid technical support plans.
 1. Change your plan:
-    * To switch to the **{{ ui-key.support-center.tariff-plans.tariff-card.title_free }}** plan, click **{{ ui-key.support-center.tariff-plans.info.action_go }}**.
-    * To switch to the **{{ ui-key.support-center.tariff-plans.tariff-card.title_business }}** plan, click **{{ ui-key.support-center.tariff-plans.info.action_go }}**.
-    * To switch to the **{{ ui-key.support-center.tariff-plans.tariff-card.title_premium }}** plan, click **{{ ui-key.support-center.tariff-plans.info.action_leave-request }}**.
+    * To switch to the **Basic** plan, click **Go**.
+    * To switch to the **Business** plan, click **Go**.
+    * To switch to the **Premium** plan, click **Create request**.
 
-If an organization with an activated support service plan uses resources paid from different billing accounts, the percentage part of the plan will be charged to each billing account according to the cost of consumed resources. The fixed part will be paid by only one account: the one specified when selecting the **{{ ui-key.support-center.tariff-plans.tariff-card.title_business }}** service plan. When you change your plan, you can choose the billing account to cover the fixed portion of the plan. This option is only available to the organization owner. To change your billing account:
+If an organization with an activated support service plan uses resources paid from different billing accounts, the percentage part of the plan will be charged to each billing account according to the cost of consumed resources. The fixed part will be paid by only one account: the one specified when selecting the **Business** service plan. When you change your plan, you can choose the billing account to cover the fixed portion of the plan. This option is only available to the organization owner. To change your billing account:
 
-1. In the **{{ ui-key.support-center.common.plans }}** window, click **{{ ui-key.support-center.billing-account.common.action_edit }}** to select another account.
-1. In the **{{ ui-key.support-center.billing-account.common.title_billing-account }}** window, specify another account using one of the following methods:
+1. In the **Service plans** window, click **Edit** to select another account.
+1. In the **Billing account** window, specify another account using one of the following methods:
     * Select an account from the list.
     * Create a new account.
 

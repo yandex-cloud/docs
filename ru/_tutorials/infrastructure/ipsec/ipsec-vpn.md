@@ -132,7 +132,7 @@
     * В поле **{{ ui-key.yacloud.compute.instances.create.field_user }}** укажите `ipsec`.
     * В поле **{{ ui-key.yacloud.compute.instances.create.field_key }}**:
 
-        * Нажмите кнопку **{{ ui-key.yacloud.compute.instances.create.button_add-ssh-key }}**.
+        * Нажмите кнопку **{{ ui-key.yacloud.components.ssh-key-select-field.button_add-ssh-key }}**.
         * Задайте имя SSH-ключа.
         * Загрузите или вставьте содержимое [созданного ранее](#create-ssh-keys) публичного SSH-ключа для доступа к ВМ.
         * Нажмите кнопку **{{ ui-key.yacloud.common.add }}**.
@@ -385,7 +385,7 @@
 
         Если в вашем профиле нет сохраненных SSH-ключей или вы хотите добавить новый ключ:
 
-        * Нажмите кнопку **{{ ui-key.yacloud.compute.instances.create.button_add-ssh-key }}**.
+        * Нажмите кнопку **{{ ui-key.yacloud.components.ssh-key-select-field.button_add-ssh-key }}**.
         * Задайте имя SSH-ключа.
         * Загрузите или вставьте содержимое [созданного ранее](#create-ssh-keys) публичного SSH-ключа для доступа к ВМ.
         * Нажмите кнопку **{{ ui-key.yacloud.common.add }}**.

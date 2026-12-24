@@ -37,9 +37,9 @@ alternate:
 
       Это может быть как проект, автоматически созданный для [каталога](../../resource-manager/concepts/resources-hierarchy.md#folder) (`folder__<идентификатор_каталога>`), так и другой доступный проект.
   1. На панели слева выберите ![shield-exclamation](../../_assets/console-icons/shield-exclamation.svg) **Алерты и SLO**, затем ![megaphone](../../_assets/console-icons/megaphone.svg) **Алерты**.
-  1. Вверху справа нажмите **{{ ui-key.yacloud_monitoring.homepage.button_alerts-action }}** → **{{ ui-key.yacloud_monitoring.monitoring-alerts.button.create-custom-title }}**.
-  1. В поле **{{ ui-key.yacloud_monitoring.alert.title_name }}** укажите `agent_available_new_version`
-  1. В блоке **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.alert-config }}**:
+  1. Вверху справа нажмите **Создать алерт** → **Пользовательский**.
+  1. В поле **Название** укажите `agent_available_new_version`
+  1. В блоке **Настройки алерта**:
       1. Включите режим кода, нажав ![image](../../_assets/console-icons/code.svg).
       1. Введите запрос на языке запросов:
 
@@ -58,13 +58,13 @@ alternate:
           * `name` — имя метрики.
           * `resource_name` — имя ВМ {{ compute-name }} или сервера {{ baremetal-name }}. Чтобы выбрать все ресурсы с этой меткой, укажите `"*"`.
 
-  1. В блоке **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.alert-conditions }}** укажите:
-      * **{{ ui-key.yacloud_monitoring.monitoring-alerts.threshold-table.trigger-condition }}** — `{{ ui-key.yacloud_monitoring.alert.title_comparison-ne }}`.
-      * **{{ ui-key.yacloud_monitoring.alert.status_warn }}** — удалите значение.
-      * **{{ ui-key.yacloud_monitoring.alert.status_alarm }}** — `0`.
+  1. В блоке **Условия срабатывания** укажите:
+      * **Функция сравнения** — `Не равно`.
+      * **{{ ui-key.yacloud.dashboard.monium.statusWarning }}** — удалите значение.
+      * **{{ ui-key.yacloud.dashboard.monium.statusAlarm }}** — `0`.
 
-  1. В блоке **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.notification-channels }}** добавьте нужные каналы уведомлений.
-  1. Нажмите **{{ ui-key.yacloud_monitoring.actions.common.create }}**.
+  1. В блоке **Уведомления** добавьте нужные каналы уведомлений.
+  1. Нажмите **Создать**.
 
 {% endlist %}
 
@@ -82,9 +82,9 @@ alternate:
 
       Это может быть как проект, автоматически созданный для [каталога](../../resource-manager/concepts/resources-hierarchy.md#folder) (`folder__<идентификатор_каталога>`), так и другой доступный проект.
   1. На панели слева выберите ![shield-exclamation](../../_assets/console-icons/shield-exclamation.svg) **Алерты и SLO**, затем ![megaphone](../../_assets/console-icons/megaphone.svg) **Алерты**.
-  1. Вверху справа нажмите **{{ ui-key.yacloud_monitoring.homepage.button_alerts-action }}** → **{{ ui-key.yacloud_monitoring.monitoring-alerts.button.create-custom-title }}**.
-  1. В поле **{{ ui-key.yacloud_monitoring.alert.title_name }}** укажите `agent_status_offline`
-  1. В блоке **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.alert-config }}**:
+  1. Вверху справа нажмите **Создать алерт** → **Пользовательский**.
+  1. В поле **Название** укажите `agent_status_offline`
+  1. В блоке **Настройки алерта**:
       1. Включите режим кода, нажав ![image](../../_assets/console-icons/code.svg).
       1. Введите запрос на языке запросов:
 
@@ -103,13 +103,13 @@ alternate:
           * `name` — имя метрики.
           * `resource_name` — имя ВМ {{ compute-name }} или сервера {{ baremetal-name }}. Чтобы выбрать все ресурсы с этой меткой, укажите `"*"`.
 
-  1. В блоке **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.alert-conditions }}** укажите:
-      * **{{ ui-key.yacloud_monitoring.monitoring-alerts.threshold-table.trigger-condition }}** — `{{ ui-key.yacloud_monitoring.alert.title_comparison-eq }}`.
-      * **{{ ui-key.yacloud_monitoring.alert.status_warn }}** — удалите значение.
-      * **{{ ui-key.yacloud_monitoring.alert.status_alarm }}** — `0`.
+  1. В блоке **Условия срабатывания** укажите:
+      * **Функция сравнения** — `Равно`.
+      * **{{ ui-key.yacloud.dashboard.monium.statusWarning }}** — удалите значение.
+      * **{{ ui-key.yacloud.dashboard.monium.statusAlarm }}** — `0`.
 
-  1. В блоке **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.notification-channels }}** добавьте нужные каналы уведомлений.
-  1. Нажмите **{{ ui-key.yacloud_monitoring.actions.common.create }}**.
+  1. В блоке **Уведомления** добавьте нужные каналы уведомлений.
+  1. Нажмите **Создать**.
 
 {% endlist %}
 
@@ -127,9 +127,9 @@ alternate:
 
       Это может быть как проект, автоматически созданный для [каталога](../../resource-manager/concepts/resources-hierarchy.md#folder) (`folder__<идентификатор_каталога>`), так и другой доступный проект.
   1. На панели слева выберите ![shield-exclamation](../../_assets/console-icons/shield-exclamation.svg) **Алерты и SLO**, затем ![megaphone](../../_assets/console-icons/megaphone.svg) **Алерты**.
-  1. Вверху справа нажмите **{{ ui-key.yacloud_monitoring.homepage.button_alerts-action }}** → **{{ ui-key.yacloud_monitoring.monitoring-alerts.button.create-custom-title }}**.
-  1. В поле **{{ ui-key.yacloud_monitoring.alert.title_name }}** укажите `agent_operation_failure`
-  1. В блоке **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.alert-config }}**:
+  1. Вверху справа нажмите **Создать алерт** → **Пользовательский**.
+  1. В поле **Название** укажите `agent_operation_failure`
+  1. В блоке **Настройки алерта**:
       1. Включите режим кода, нажав ![image](../../_assets/console-icons/code.svg).
       1. Введите запрос на языке запросов:
 
@@ -149,13 +149,13 @@ alternate:
           * `action` — тип действия.
           * `resource_name` — имя ВМ {{ compute-name }} или сервера {{ baremetal-name }}. Чтобы выбрать все ресурсы с этой меткой, укажите `"*"`.
 
-  1. В блоке **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.alert-conditions }}** укажите:
-      * **{{ ui-key.yacloud_monitoring.monitoring-alerts.threshold-table.trigger-condition }}** — `{{ ui-key.yacloud_monitoring.alert.title_comparison-gt }}`.
-      * **{{ ui-key.yacloud_monitoring.alert.status_warn }}** — удалите значение.
-      * **{{ ui-key.yacloud_monitoring.alert.status_alarm }}** — `0`.
+  1. В блоке **Условия срабатывания** укажите:
+      * **Функция сравнения** — `Больше`.
+      * **{{ ui-key.yacloud.dashboard.monium.statusWarning }}** — удалите значение.
+      * **{{ ui-key.yacloud.dashboard.monium.statusAlarm }}** — `0`.
 
-  1. В блоке **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.notification-channels }}** добавьте нужные каналы уведомлений.
-  1. Нажмите **{{ ui-key.yacloud_monitoring.actions.common.create }}**.
+  1. В блоке **Уведомления** добавьте нужные каналы уведомлений.
+  1. Нажмите **Создать**.
 
 {% endlist %}
 

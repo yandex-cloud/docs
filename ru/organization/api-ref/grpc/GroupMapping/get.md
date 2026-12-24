@@ -30,7 +30,7 @@ the call FAILED_PRECONDITION will be returned.
 ||Field | Description ||
 || federation_id | **string**
 
-Required field.
+Required field. ID of the federation.
 
 The maximum string length in characters is 50. ||
 |#
@@ -48,7 +48,9 @@ The maximum string length in characters is 50. ||
 
 #|
 ||Field | Description ||
-|| group_mapping | **[GroupMapping](#yandex.cloud.organizationmanager.v1.GroupMapping)** ||
+|| group_mapping | **[GroupMapping](#yandex.cloud.organizationmanager.v1.GroupMapping)**
+
+Group mapping for the federation. ||
 |#
 
 ## GroupMapping {#yandex.cloud.organizationmanager.v1.GroupMapping}

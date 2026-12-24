@@ -31,7 +31,7 @@ alternate:
 
   1. Войдите в сервис [{{ sd-full-name }}]({{ link-sd-main }}).
   1. Убедитесь, что модуль {{ access-analyzer-name }} включен в вашем [окружении](../../concepts/workspace.md).
-  1. На панели слева выберите ![alt](../../../_assets/console-icons/shield.svg) **{{ ui-key.yacloud_org.security-center.overview.title_security-deck }}** → ![person-gear](../../../_assets/console-icons/person-gear.svg) **{{ ui-key.yacloud_org.ui.label_access-analyzer_4bfVo }}**.
+  1. На панели слева выберите ![alt](../../../_assets/console-icons/shield.svg) **{{ ui-key.yacloud_org.security.label_security-deck_wtaTT }}** → ![person-gear](../../../_assets/console-icons/person-gear.svg) **{{ access-analyzer-name }}**.
   1. В верхней части экрана выберите нужное окружение.
   1. Перейдите на вкладку **{{ ui-key.yacloud_org.security.access-analyzer.AccessAnalyzerPageLayout.recommendations_24yZa }}**.
 

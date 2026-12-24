@@ -24,9 +24,9 @@ To open a notebook in {{ ml-platform-name }}:
     {{ link-datasphere-main }}/import-ipynb?path=https://raw.githubusercontent.com/yandex-cloud-examples/yc-datasphere-batch-execution/main/src/train_classifier.ipynb
     ```
 
-1. Follow the link and click **{{ ui-key.yc-ui-datasphere.import-ipynb.open-in-dataSphere }}**.
+1. Follow the link and click **Run in {{ ml-platform-full-name }}**.
 
-1. In the window that opens, select the project and click **{{ ui-key.yc-ui-datasphere.common.add }}**.
+1. In the window that opens, select the project and click **Add**.
 
 This will add a notebook copy to the project storage.
 

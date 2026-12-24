@@ -28,25 +28,29 @@ alternate:
 
       {% endnote %}
 
-      * В блоке **{{ ui-key.yacloud.cdn.label_section-content }}**:
+      * В блоке **{{ ui-key.yacloud.cdn.label_resource-content }}**:
         * Включите или отключите **{{ ui-key.yacloud.cdn.label_access }}**.
         * В поле **{{ ui-key.yacloud.cdn.label_content-query-type }}** выберите `{{ ui-key.yacloud.cdn.value_query-type-one-origin }}` или `{{ ui-key.yacloud.cdn.value_query-type-group-origin }}`:
-          * При запросе контента `{{ ui-key.yacloud.cdn.value_query-type-one-origin }}` выберите **{{ ui-key.yacloud.cdn.label_source-type }}**: `{{ ui-key.yacloud.cdn.value_source-type-url }}`, `{{ ui-key.yacloud.cdn.value_source-type-bucket }}` или `{{ ui-key.yacloud.cdn.value_source-type-balancer }}` и укажите [источник](../../concepts/origins.md).
+          * При запросе контента `{{ ui-key.yacloud.cdn.value_query-type-one-origin }}` выберите **{{ ui-key.yacloud.cdn.label_source-type }}**: `{{ ui-key.yacloud.cdn.value_source-type-url }}`, `{{ ui-key.yacloud.cdn.label_bucket }}` или `{{ ui-key.yacloud.cdn.label_balancer }}` и укажите [источник](../../concepts/origins.md).
           * При запросе контента `{{ ui-key.yacloud.cdn.value_query-type-group-origin }}` выберите [группу источников](../../concepts/origins.md#groups) или создайте новую:
             1. Нажмите кнопку **{{ ui-key.yacloud.common.create }}**.
             1. Введите **{{ ui-key.yacloud.cdn.field_group-name }}**.
-            1. Настройте **{{ ui-key.yacloud.cdn.label_section-origins-list }}**:
-                * Укажите **{{ ui-key.yacloud.cdn.label_source-type }}**: `{{ ui-key.yacloud.cdn.value_source-type-url }}`, `{{ ui-key.yacloud.cdn.value_source-type-bucket }}` или `{{ ui-key.yacloud.cdn.value_source-type-balancer }}`.
+            1. Настройте источники:
+                * Укажите **{{ ui-key.yacloud.cdn.label_source-type }}**: `{{ ui-key.yacloud.cdn.value_source-type-url }}`, `{{ ui-key.yacloud.cdn.label_bucket }}` или `{{ ui-key.yacloud.cdn.label_balancer }}`.
 
                   {% include [bucket-website-hosting-tip](../../../_includes/cdn/bucket-website-hosting-tip.md) %}
 
                 * Укажите источник.
-                * Выберите **{{ ui-key.yacloud.cdn.field_origin-state }}**: `{{ ui-key.yacloud.cdn.label_status-active }}` или `{{ ui-key.yacloud.cdn.label_status-backup }}`.
+                * Выберите **{{ ui-key.yacloud.cdn.field_origin-state }}**: `{{ ui-key.yacloud.cdn.value_active }}` или `{{ ui-key.yacloud.cdn.value_backup }}`.
             1. Добавьте другие источники, если необходимо.
             1. Нажмите кнопку **{{ ui-key.yacloud.common.create }}**. В поле **{{ ui-key.yacloud.cdn.label_origins-group }}** вы увидите название созданной группы источников.
 
           Подробнее в разделе [{#T}](../../concepts/origins.md).
         * В поле **{{ ui-key.yacloud.cdn.label_protocol }}** выберите протокол для источников.
+        * В поле **{{ ui-key.yacloud.cdn.label_host-header }}** выберите `{{ ui-key.yacloud.cdn.label_cname }}`, `{{ ui-key.yacloud.cdn.value_host-header-resend }}` или `{{ ui-key.yacloud.cdn.value_host-header-custom }}`. В последнем случае заполните поле **{{ ui-key.yacloud.cdn.label_custom-host-header }}**.
+
+          [Подробнее о заголовке Host в запросах CDN-серверов к источникам](../../concepts/servers-to-origins-host.md)
+
         * В поле **{{ ui-key.yacloud.cdn.label_personal-domain }}** укажите основное доменное имя, которое будете использовать в ссылках с сайта на контент, размещенный в CDN. Например: `cdn.example.com`.
 
           Вы можете добавить более одного **Доменного имени**. Поддерживаются имена с символами не из [ASCII](https://{{ lang }}.wikipedia.org/wiki/ASCII), например, кириллическими, и [Punycode](https://{{ lang }}.wikipedia.org/wiki/Punycode). Первое имя считается основным.
@@ -62,20 +66,14 @@ alternate:
           1. Введите метку в формате `ключ: значение`.
           1. Нажмите **Enter**.
 
-      * В блоке **{{ ui-key.yacloud.cdn.label_section-additional }}**:
-        * В поле **{{ ui-key.yacloud.cdn.label_redirect }}** выберите `{{ ui-key.yacloud.cdn.value_do-not-use }}` или `{{ ui-key.yacloud.cdn.value_redirect-https-to-http }}`.
-
-          Чтобы включить переадресацию клиентов с HTTP на HTTPS, создайте CDN-ресурс без переадресации и получите [TLS-сертификат](../../concepts/clients-to-servers-tls.md) для доменного имени. Затем в настройках CDN-ресурса [выберите](configure-basics.md) переадресацию клиентов `{{ ui-key.yacloud.cdn.value_redirect-http-to-https }}`.
+      * В блоке **{{ ui-key.yacloud.cdn.label_additional }}**:
         * В поле **{{ ui-key.yacloud.cdn.label_certificate-type }}** выберите одну из опций:
-          * `{{ ui-key.yacloud.cdn.value_certificate-no }}` — ресурс будет доступен только по протоколу HTTP.
+          * `{{ ui-key.yacloud.cdn.value_do-not-use }}` — ресурс будет доступен только по протоколу HTTP.
           * `{{ ui-key.yacloud.cdn.value_certificate-custom }}` — выберите сертификат. Ресурс будет доступен по протоколам HTTP и HTTPS.
 
           {% include [certificate-usage](../../../_includes/cdn/certificate-usage.md) %}
 
           [Подробнее о настройке TLS-сертификатов для HTTPS-соединений](../../concepts/clients-to-servers-tls.md)
-        * В поле **{{ ui-key.yacloud.cdn.label_host-header }}** выберите значение: `{{ ui-key.yacloud.cdn.value_host-header-default }}`, `{{ ui-key.yacloud.cdn.value_host-header-resend }}` или выберите `{{ ui-key.yacloud.cdn.value_host-header-custom }}` и введите **{{ ui-key.yacloud.cdn.label_custom-host-header }}**. 
-      
-          [Подробнее о заголовке Host в запросах CDN-серверов к источникам](../../concepts/servers-to-origins-host.md)
         * (опционально) Чтобы включить [перенаправление запросов](../../concepts/http-rewrite.md) на CDN-ресурсе:
           1. Включите опцию **{{ ui-key.yacloud.cdn.field_rewrite-rule-redirect }}**.
           1. В поле **{{ ui-key.yacloud.cdn.field_rewrite-rule-body }}** задайте правило. Например: `/(.*) /new-folder/$1`.
@@ -86,6 +84,13 @@ alternate:
 
               {% include [rewrite-flag-list](../../../_includes/cdn/rewrite-flag-list.md) %}
 
+      * В блоке **{{ ui-key.yacloud.cdn.label_resource-security }}**:
+
+        * В поле **{{ ui-key.yacloud.cdn.label_tls-profile }}** выберите [профиль безопасности TLS](../../concepts/clients-to-servers-tls.md#tls-profiles).
+        * В поле **{{ ui-key.yacloud.cdn.label_redirect }}** выберите `{{ ui-key.yacloud.cdn.value_do-not-use }}` или `{{ ui-key.yacloud.cdn.value_redirect-http-to-https }}`.
+
+          Для переадресации с HTTP на HTTPS выберите [TLS-сертификат](../../concepts/clients-to-servers-tls.md) для доменного имени ресурса. Если сертификата еще нет, создайте ресурс без переадресации. Когда получите сертификат, [добавьте его к ресурсу](configure-basics.md) и включите переадресацию.
+
         * (опционально) Чтобы ограничить доступ к контенту ресурса с помощью [защищенных токенов](../../concepts/secure-tokens.md), включите опцию **{{ ui-key.yacloud.cdn.field_secure-key-enabled }}**:
 
           {% include [enable-secure-token](../../../_includes/cdn/enable-secure-token.md) %}
@@ -94,9 +99,6 @@ alternate:
 
         * {% include [enable-ip-policy](../../../_includes/cdn/enable-ip-policy.md) %}
 
-      * В блоке **{{ ui-key.yacloud.cdn.label_section-security }}**:
-
-        * В поле **{{ ui-key.yacloud.cdn.label_tls-profile }}** выберите [профиль безопасности TLS](../../concepts/clients-to-servers-tls.md#tls-profiles).
         * (Опционально) Чтобы настроить [политику доступа по странам](../../concepts/geo-acl.md):
 
           1. Включите опцию **Доступ по странам**.
@@ -112,9 +114,11 @@ alternate:
 
       * В блоке **{{ ui-key.yacloud.cdn.label_resource-cache-cdn-cache }}**:
         * Включите опцию **{{ ui-key.yacloud.cdn.label_resource-cache-cdn-cache-enabled }}**.
-        * Выберите тип настроек: `{{ ui-key.yacloud.cdn.label_resource-cache-cdn-cache-settings-type-source-settings }}` или `{{ ui-key.yacloud.cdn.label_resource-cache-cdn-cache-settings-type-custom-settings }}`.
-        * Выберите время жизни кеша из списка.
-        * (Опционально) Для типа настроек `{{ ui-key.yacloud.cdn.label_resource-cache-cdn-cache-settings-type-custom-settings }}` задайте время жизни кеша для нужных HTTP-кодов ответа.
+        * Выберите режим кеширования и задайте время жизни кеша.
+
+          * Если выбрали `{{ ui-key.yacloud.cdn.resources.label_resource-cache-cdn-cache-settings-type-origin-headers_bQ9is }}`, укажите резервный срок. Он применяется, если источник не задал срок кеширования в заголовках `Cache-Control` или `Expires`.
+          * Если выбрали `{{ ui-key.yacloud.cdn.resources.label_resource-cache-cdn-cache-settings-type-cdn-settings_wWAT7 }}`, укажите срок по умолчанию. Он не зависит от заголовков ответа источника. При необходимости задайте отдельные сроки для разных HTTP-кодов ответа.
+
       * В блоке **{{ ui-key.yacloud.cdn.label_resource-cache-browser-cache }}**:
         * Включите опцию **{{ ui-key.yacloud.cdn.label_resource-cache-browser-cache-enabled }}**.
         * Выберите время жизни кеша из списка.
@@ -181,7 +185,7 @@ alternate:
           [Подробнее о настройке HTTP-ответа](configure-response.md).
 
   1. Нажмите **Создать и продолжить**.
-  1. (опционально) В разделе **{{ ui-key.yacloud.cdn.value_stepper-additional }}**:
+  1. (опционально) В разделе **{{ ui-key.yacloud.cdn.label_additional }}**:
 
       {% include [setup-later](../../../_includes/cdn/setup-later.md) %}
 

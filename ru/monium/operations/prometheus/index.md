@@ -28,8 +28,8 @@ alternate:
 
 - Интерфейс {{ monium-name }} {#console}
 
-  1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![alt](../../../_assets/console-icons/box.svg) **Поставка и хранение** → ![alt](../../../_assets/console-icons/flame.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.prometheus.title }}**.
-  1. Нажмите кнопку **{{ ui-key.yacloud_monitoring.prometheus.action_create }}**.
+  1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![alt](../../../_assets/console-icons/box.svg) **Поставка и хранение** → ![alt](../../../_assets/console-icons/flame.svg) **Prometheus**.
+  1. Нажмите кнопку **Создать воркспейс**.
   1. На открывшейся странице появятся ссылки на эндпоинты.
      
      Используйте эти эндпоинты, чтобы настроить [запись](ingestion/index.md) и [чтение](querying/index.md) метрик из воркспейса в формате {{ prometheus-name }}.
@@ -85,7 +85,7 @@ alternate:
 
 ^1^ Если новые значения не поступают для метрики в течение 60 дней, она считается устаревшей и удаляется. Если новые значения поступают, время хранения метрики не ограничено.
 
-На вкладке **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.prometheus.title }}** > Воркспейс > **Общая информация** вы можете:
+На вкладке **Prometheus** > Воркспейс > **Общая информация** вы можете:
 
 * посмотреть количество записанных метрик;
 * перейти на страницу с сервисными [дашбордами](../../concepts/visualization/dashboard.md) и посмотреть количество запросов, ошибок и HTTP-статусов в секунду для разных эндпоинтов.

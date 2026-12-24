@@ -18,6 +18,8 @@ Managed Service for PostgreSQL помогает разворачивать и п
 
 ## Пошаговые инструкции
 
+ - [Проведение учений](operations/zonal-shift.md)
+
  - [Все инструкции](operations/index.md)
 
 ### Кластеры
@@ -193,6 +195,8 @@ Managed Service for PostgreSQL помогает разворачивать и п
  - [Асинхронная репликация данных из PostgreSQL в ClickHouse®](tutorials/rdbms-to-clickhouse.md)
 
 ## Концепции
+
+ - [Учения с отключением зоны доступности](concepts/zonal-shift.md)
 
  - [Взаимосвязь ресурсов сервиса](concepts/index.md)
 

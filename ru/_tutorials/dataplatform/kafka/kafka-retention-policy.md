@@ -150,7 +150,7 @@
 
 ## Создайте графики мониторинга {#create-chart}
 
-В [{{ monium-name }}]({{ link-monium }}) откройте **{{ ui-key.yacloud_monitoring.aside-navigation.all-panel.menu.category.explore }}** → **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.explorer.title }}**. [Отобразите на одном графике](../../../monium/metrics/metric-explorer.md#add-graph) метрики `kafka_group_topic_partition_offset`, `kafka_log_Log_LogStartOffset` и `kafka_log_Log_LogEndOffset`. В каждом запросе укажите `project = folder__<идентификатор_каталога>` для каталога с кластером {{ mkf-name }} и `cluster = default`.
+В [{{ monium-name }}]({{ link-monium }}) откройте **Обзор** → **Метрики**. [Отобразите на одном графике](../../../monium/metrics/metric-explorer.md#add-graph) метрики `kafka_group_topic_partition_offset`, `kafka_log_Log_LogStartOffset` и `kafka_log_Log_LogEndOffset`. В каждом запросе укажите `project = folder__<идентификатор_каталога>` для каталога с кластером {{ mkf-name }} и `cluster = default`.
 
 Дополнительно задайте метки для каждой метрики.
 

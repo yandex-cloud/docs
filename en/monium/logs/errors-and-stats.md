@@ -9,11 +9,11 @@ alternate:
 
 # Working with errors and statistics
 
-The log interface features additional sections **[{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.logs-analytics.title }}](#view-errors)** and **[Statistics](#view-stats)**, which make it easier to navigate logs with errors and to generate and analyze log volume and distribution statistics.
+The log interface features additional sections **[Errors](#view-errors)** and **[Statistics](#view-stats)**, which make it easier to navigate logs with errors and to generate and analyze log volume and distribution statistics.
 
 ## Viewing errors {#view-errors}
 
-The **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.logs-analytics.title }}** tab shows a separate graph and log records containing the `level="ERROR"` field.
+The **Errors** tab shows a separate graph and log records containing the `level="ERROR"` field.
 
 This section can be useful if you need to quickly highlight errors in the general log stream without creating a separate query manually, or to track an error trend over time. For example, you can quickly detect a spike in the number of errors after a release.
 
@@ -23,8 +23,8 @@ This section can be useful if you need to quickly highlight errors in the genera
 
 - {{ monium-name }} UI {#console}
 
-  1. On the [{{ monium-name }}]({{ link-monium }}) home page, select **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.logs.title }}** in the left-hand menu.
-  1. Select the **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.logs-analytics.title }}** tab in the center of the screen.
+  1. On the [{{ monium-name }}]({{ link-monium }}) home page, select **Logs** in the left-hand menu.
+  1. Select the **Errors** tab in the center of the screen.
   1. At the top of the screen, specify the data search interval using one of the following methods:
 
       * Select an interval: `5m`, `30m`, etc., to search for data for the last 5, 30 minutes, etc.
@@ -57,7 +57,7 @@ This section can be useful if you need to quickly highlight errors in the genera
       {project = "market", cluster = "production", service = "basket"}
       ```
 
-  1. Click **{{ ui-key.yacloud_monitoring.querystring.action.execute-query }}**.
+  1. Click **Execute query**.
 
 {% endlist %}
 
@@ -129,7 +129,7 @@ This section can be useful if you need to:
 
 - {{ monium-name }} UI {#console}
 
-  1. On the [{{ monium-name }}]({{ link-monium }}) home page, select **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.logs.title }}** in the left-hand menu.
+  1. On the [{{ monium-name }}]({{ link-monium }}) home page, select **Logs** in the left-hand menu.
   1. Select the **Stats** tab in the center of the screen.
   1. At the top of the screen, specify the data search interval using one of the following methods:
 
@@ -163,7 +163,7 @@ This section can be useful if you need to:
       {project = "market", cluster = "production", service = "basket"}
       ```
 
-  1. Click **{{ ui-key.yacloud_monitoring.querystring.action.execute-query }}**.
+  1. Click **Execute query**.
 
       As a result, {{ monium-name }} will graph the number of logs recorded over the specified period. The graph automatically updates if you change the query or time range.
   1. To graph log data aggregated using a different method:

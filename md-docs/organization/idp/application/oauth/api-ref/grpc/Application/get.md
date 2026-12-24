@@ -50,7 +50,10 @@ The maximum string length in characters is 50. ||
   "status": "Status",
   "labels": "map<string, string>",
   "created_at": "google.protobuf.Timestamp",
-  "updated_at": "google.protobuf.Timestamp"
+  "updated_at": "google.protobuf.Timestamp",
+  "visible_in_my_apps": "bool",
+  "target_link_uri": "string",
+  "display_name": "string"
 }
 ```
 
@@ -94,6 +97,16 @@ Creation timestamp. ||
 || updated_at | **[google.protobuf.Timestamp](https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#timestamp)**
 
 Modification timestamp. ||
+|| visible_in_my_apps | **bool**
+
+Whether the application is visible to assigned users in the My Applications portal.
+Default value: false. ||
+|| target_link_uri | **string**
+
+Optional URL used by SP to redirect the user to after successful authentication. ||
+|| display_name | **string**
+
+Convenient name of the application. ||
 |#
 
 ## GroupClaimsSettings {#yandex.cloud.organizationmanager.v1.idp.application.oauth.GroupClaimsSettings}

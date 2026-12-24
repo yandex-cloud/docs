@@ -29,7 +29,8 @@ POST https://iam.api.cloud.yandex.net/iam/v1/oauthClients
     "string"
   ],
   "profileId": "string",
-  "pkceRequired": "boolean"
+  "pkceRequired": "boolean",
+  "initiateLoginUri": "string"
 }
 ```
 
@@ -56,7 +57,7 @@ The maximum string length in characters for each value is 255. Each value must m
 Required field. ID of the folder to create an oauth client in.
 To get the folder ID, use a [yandex.cloud.resourcemanager.v1.FolderService.List](../../../resource-manager/api-ref/Folder/list.md#List) request.
 
-The maximum string length in characters is 255. ||
+The maximum string length in characters is 255. Value must match the regular expression ` [a-z][-_0-9a-zA-Z.]* `. ||
 || authenticationMethods[] | **string**
 
 List of authentication methods allowed for the oauth client.
@@ -75,6 +76,11 @@ The maximum string length in characters is 32. ||
 || pkceRequired | **boolean**
 
 Whether PKCE (Proof Key for Code Exchange) is required for the oauth client during the authorization code flow. ||
+|| initiateLoginUri | **string**
+
+URI where third-party initiated login requests are sent to the oauth client.
+
+The maximum string length in characters is 1000. ||
 |#
 
 ## Response {#yandex.cloud.operation.Operation}

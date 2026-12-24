@@ -631,6 +631,7 @@ Cluster status.
 Valkey cluster mode on/off. ||
 || maintenanceWindow | **[MaintenanceWindow](#yandex.cloud.mdb.redis.v1.MaintenanceWindow)**
 
+Deprecated. Use maintenance_windows instead.
 Maintenance window for the cluster. ||
 || plannedOperation | **[MaintenanceOperation](#yandex.cloud.mdb.redis.v1.MaintenanceOperation)**
 
@@ -1519,15 +1520,17 @@ When enabled, at least one of the thresholds must have a non-zero
 || minShards | **string** (int64)
 
 Minimum number of shards the cluster can scale down to.
+Zero means unspecified; the API requires a positive value when autoscaling is enabled.
 
-The minimum value is 1. ||
+The minimum value is 0. ||
 || maxShards | **string** (int64)
 
 Maximum number of shards the cluster can scale up to.
 Must be greater than or equal to `minShards` and must not exceed
 the maximum number of shards allowed for the cluster.
+Zero means unspecified; the API requires a positive value when autoscaling is enabled.
 
-The minimum value is 1. ||
+The minimum value is 0. ||
 || cpuThreshold | **[ShardAutoscalingThreshold](#yandex.cloud.mdb.redis.v1.ShardAutoscalingThreshold)**
 
 CPU utilization threshold. ||

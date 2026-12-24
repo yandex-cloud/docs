@@ -112,8 +112,8 @@ alternate:
 
   1. Откройте [{{ monium-name }}]({{ link-monium }}).
   1. На панели сверху выберите [проект каталога](*monium-folder-project), в котором находится кластер.
-  1. В меню слева выберите ![dashboards](../../_assets/console-icons/layout-cells-large.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.dashboards.title }}**.
-  1. Перейдите на вкладку **{{ ui-key.yacloud_monitoring.dashboard.tab.service-dashboards }}** и выберите **{{ msp-name }} — Cluster Overview**.
+  1. В меню слева выберите ![dashboards](../../_assets/console-icons/layout-cells-large.svg) **Дашборды**.
+  1. Перейдите на вкладку **Сервисные дашборды** и выберите **{{ msp-name }} — Cluster Overview**.
   1. В параметрах дашборда выберите нужный кластер и задайте период просмотра данных.
 
   Дашборд отображает использование ресурсов кластера, состояние пулов драйверов и исполнителей, а также показатели выполнения заданий {{ SPRK }}.
@@ -130,10 +130,10 @@ alternate:
 
   1. Откройте [{{ monium-name }}]({{ link-monium }}).
   1. На панели сверху выберите [проект каталога](*monium-folder-project), в котором находится кластер.
-  1. В меню слева выберите ![alerts](../../_assets/console-icons/shield-exclamation.svg) **Алерты и SLO** → ![megaphone](../../_assets/console-icons/megaphone.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.alerts.title }}**.
-  1. Вверху справа нажмите **{{ ui-key.yacloud_monitoring.homepage.button_alerts-action }}** → **{{ ui-key.yacloud_monitoring.monitoring-alerts.button.create-custom-title }}**.
-  1. Укажите **{{ ui-key.yacloud_monitoring.alert.title_name }}** и при необходимости заполните описание алерта.
-  1. В блоке **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.alert-config }}** добавьте запрос для нужного показателя. В строке запроса укажите:
+  1. В меню слева выберите ![alerts](../../_assets/console-icons/shield-exclamation.svg) **Алерты и SLO** → ![megaphone](../../_assets/console-icons/megaphone.svg) **Алерты**.
+  1. Вверху справа нажмите **Создать** → **Пользовательский**.
+  1. Укажите **Название** и при необходимости заполните описание алерта.
+  1. В блоке **Настройки алерта** добавьте запрос для нужного показателя. В строке запроса укажите:
 
       * `project = folder__<идентификатор_каталога>`.
       * `cluster = default`.
@@ -143,11 +143,11 @@ alternate:
 
       Для контроля отдельного хоста добавьте метку `node_name`, а для пула драйверов или исполнителей — `node_role`. Описание меток приведено в [справочнике метрик](../metrics.md).
 
-  1. В блоке **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.alert-conditions }}** выберите запрос для проверки, функцию агрегации и функцию сравнения. Задайте пороги **{{ ui-key.yacloud_monitoring.alert-template.threshold-status.warn }}** и **{{ ui-key.yacloud_monitoring.alert-template.threshold-status.alarm }}**, окно и задержку вычисления. Подробнее о параметрах в разделе [Условие срабатывания алерта](../../monium/concepts/alerting/alert.md#condition).
+  1. В блоке **Условия срабатывания** выберите запрос для проверки, функцию агрегации и функцию сравнения. Задайте пороги **{{ ui-key.yacloud.dashboard.monium.statusWarning }}** и **{{ ui-key.yacloud.dashboard.monium.statusAlarm }}**, окно и задержку вычисления. Подробнее о параметрах в разделе [Условие срабатывания алерта](../../monium/concepts/alerting/alert.md#condition).
   1. Настройте [политики обработки отсутствия данных](../../monium/concepts/alerting/alert.md#no-data-policy). Учитывайте, что при автомасштабировании отдельные хосты могут исчезать.
   1. В настройках уведомлений добавьте созданный канал и выберите статусы алерта, о которых нужно сообщать.
-  1. Вверху справа нажмите **{{ ui-key.yacloud_monitoring.monitoring-alerts.action.calculate-alert }}**. Убедитесь, что запрос получает данные нужного кластера, а условие срабатывания соответствует выбранным порогам.
-  1. Нажмите **{{ ui-key.yacloud_monitoring.actions.common.create }}**.
+  1. Вверху справа нажмите **Проверить результат**. Убедитесь, что запрос получает данные нужного кластера, а условие срабатывания соответствует выбранным порогам.
+  1. Нажмите **Создать**.
 
 {% endlist %}
 

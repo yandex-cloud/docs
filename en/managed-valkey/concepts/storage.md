@@ -43,14 +43,14 @@ To monitor the cluster storage utilization percentage, set up alerts in {{ monit
 
    * Metric expression: `disk.used_bytes / disk.total_bytes * 100`.
 
-   * **{{ ui-key.yacloud_monitoring.alert.title_conditions }}**: Set alert trigger conditions:
+   * **Alert condition**: Set alert trigger conditions:
 
-      * **{{ ui-key.yacloud_monitoring.alert.label_evaluation-type }}**: `{{ ui-key.yacloud_monitoring.alert-template.threshold-type.max }}` (maximum metric value over the period).
-      * **{{ ui-key.yacloud_monitoring.monitoring-alerts.threshold-table.trigger-condition }}**: `{{ ui-key.yacloud_monitoring.alert.title_comparison-gte }}`.
-      * **{{ ui-key.yacloud_monitoring.alert.status_warn }}**: `90` (90 % of storage size).
-      * **{{ ui-key.yacloud_monitoring.alert.status_alarm }}**: `95` (95 % of storage size).
-      * **{{ ui-key.yacloud_monitoring.alert.label_evaluation-window }}**: Metric value calculation period.
-      * **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.time-shift }}**: Preferred time shift backward, in seconds. Allows to exclude incorrectly triggered alerts with several metrics collected at different time intervals. To learn more about the calculation delay, see [this {{ monitoring-full-name }} guide](../../monium/concepts/alerting/alert.md#evaluation-delay).
+      * **Aggregation function**: `Maximum` (maximum metric value over the period).
+      * **Comparison function**: `Greater than or equals`.
+      * **{{ ui-key.yacloud.dashboard.monium.statusWarning }}**: `90` (90 % of storage size).
+      * **{{ ui-key.yacloud.dashboard.monium.statusAlarm }}**: `95` (95 % of storage size).
+      * **Evaluation window**: Metric value calculation period.
+      * **Evaluation delay**: Preferred time shift backward, in seconds. Allows to exclude incorrectly triggered alerts with several metrics collected at different time intervals. To learn more about the calculation delay, see [this {{ monitoring-full-name }} guide](../../monium/concepts/alerting/alert.md#evaluation-delay).
 
    * **Notifications**: Add the notification channel you created earlier.
 

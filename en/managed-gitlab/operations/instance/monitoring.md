@@ -1,5 +1,5 @@
 ---
-title: '{{ GP }} instance and host monitoring'
+title: '{{ GL }} instance and host monitoring'
 description: You can monitor the state of a {{ mgl-name }} instance using the monitoring tools in the management console. These tools display diagnostic information as charts. You can also set up alerts in {{ monitoring-full-name }} to monitor the instance state automatically.
 alternate:
   - href: en/managed-gitlab/operations/instance/monitoring.md
@@ -40,11 +40,11 @@ You will see the following charts:
 
    1. In the [management console]({{ link-console-main }}), select the folder with the instance for which you want to set up alerts.
    1. [Navigate]({{ link-monitoring }}) to ![image](../../../_assets/console-icons/display-pulse.svg) **{{ ui-key.yacloud.iam.folder.dashboard.label_monitoring }}**.
-   1. On the home page, under **{{ ui-key.yacloud_monitoring.homepage.title_service-dashboards }}**, select **Managed Gitlab**.
-   1. On the chart of interest, click ![options](../../../_assets/console-icons/ellipsis.svg) and select **{{ ui-key.yacloud_monitoring.alert.button_create-alert }}**.
-   1. If the selected chart contains multiple metrics in the **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.alert-config }}** section, you can keep all data queries or only specific ones. For example, for the **System disk** metric, you can remove the redundant free storage space query and keep only the used space query.
+   1. On the home page, under **Service dashboards**, select **Managed Gitlab**.
+   1. On the chart of interest, click ![options](../../../_assets/console-icons/ellipsis.svg) and select **Create alert**.
+   1. If the selected chart contains multiple metrics in the **Alert configuration** section, you can keep all data queries or only specific ones. For example, for the **System disk** metric, you can remove the redundant free storage space query and keep only the used space query.
 
-      To remove the redundant query, click ![options](../../../_assets/console-icons/ellipsis.svg) → **{{ ui-key.yacloud_monitoring.actions.common.delete }}** in the query row.
+      To remove the redundant query, click ![options](../../../_assets/console-icons/ellipsis.svg) → **Delete** in the query row.
 
       Learn more about the query language in [this {{ monitoring-name }} guide](../../../monium/concepts/querying.md).
 
@@ -56,11 +56,11 @@ You will see the following charts:
 
       * Select the comparison function to compare the aggregation function result with threshold values.
 
-      * Specify the `{{ ui-key.yacloud_monitoring.alert-template.threshold-status.warn }}` and `{{ ui-key.yacloud_monitoring.alert-template.threshold-status.alarm }}` threshold values. Select whether the current chart value should exceed, fall below, or match the threshold. 
+      * Specify the `{{ ui-key.yacloud.dashboard.monium.statusWarning }}` and `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}` threshold values. Select whether the current chart value should exceed, fall below, or match the threshold.
 
       * Set the time window for alert evaluation and the evaluation delay.
 
-   1. Click **{{ ui-key.yacloud_monitoring.actions.common.create }}**.
+   1. Click **Create**.
 
 {% endlist %}
 
@@ -70,12 +70,12 @@ Recommended threshold values for certain metrics:
 
 The recommended thresholds for the **Remaining free disk space** (`sys.filesystem.FreeB`) metric are as follows:
 
-1. **{{ ui-key.yacloud_monitoring.monitoring-alerts.threshold-table.evaluation-type }}**: **Average**.
-1. **{{ ui-key.yacloud_monitoring.monitoring-alerts.threshold-table.trigger-condition }}**: **Less than or equal to**.
-1. **{{ ui-key.yacloud_monitoring.alert-template.threshold-status.alarm }}**: 7% of the storage size.
-1. **{{ ui-key.yacloud_monitoring.alert-template.threshold-status.warn }}**: 10% of the storage size.
-1. **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.evaluation-window-key-value }}**: 5 minutes.
-1. **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.time-shift }}**: 30 seconds.
+1. **Aggregation function**: **Average**.
+1. **Comparison function**: **Less than or equal to**.
+1. **{{ ui-key.yacloud.dashboard.monium.statusAlarm }}**: 7% of the storage size.
+1. **{{ ui-key.yacloud.dashboard.monium.statusWarning }}**: 10% of the storage size.
+1. **Evaluation window**: 5 minutes.
+1. **Evaluation delay**: 30 seconds.
 
 ## Instance statuses {#statuses}
 

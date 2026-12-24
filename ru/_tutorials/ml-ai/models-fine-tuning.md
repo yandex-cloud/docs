@@ -36,7 +36,7 @@
 
 - Консоль управления {#console}
 
-   1. В [консоли управления]({{ link-console-main }}) выберите облако и нажмите кнопку ![create](../../_assets/console-icons/plus.svg)**{{ ui-key.yacloud.component.console-dashboard.button_action-create-folder }}**.
+   1. В [консоли управления]({{ link-console-main }}) выберите облако и нажмите кнопку ![create](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.component.console-dashboard.button_action-create-folder }}**.
    1. Введите имя каталога, например `data-folder`.
    1. Нажмите кнопку **{{ ui-key.yacloud.iam.cloud.folders-create.button_create }}**.
 
@@ -66,8 +66,8 @@
 - Консоль управления {#console}
 
   1. {% include [find project](../../_includes/datasphere/ui-find-project.md) %}
-  1. На вкладке **{{ ui-key.yc-ui-datasphere.project-page.tab.members }}** нажмите **{{ ui-key.yc-ui-datasphere.common.add-member }}**.
-  1. Выберите аккаунт `gpt-user` и нажмите **{{ ui-key.yc-ui-datasphere.common.add }}**.
+  1. На вкладке **Участники** нажмите **Добавить участника**.
+  1. Выберите аккаунт `gpt-user` и нажмите **Добавить**.
 
 {% endlist %}
 
@@ -94,11 +94,11 @@
 Чтобы получить API-ключ и идентификатор каталога из ноутбука, создайте [секреты]({{ link-docs }}/datasphere/concepts/secrets) с идентификаторами ключа и каталога.
 
 1. {% include [find project](../../_includes/datasphere/ui-find-project.md) %}
-1. В блоке **{{ ui-key.yc-ui-datasphere.project-page.project-resources }}** нажмите ![secret](../../_assets/console-icons/shield-check.svg)**{{ ui-key.yc-ui-datasphere.resources.secret }}**.
-1. Нажмите **{{ ui-key.yc-ui-datasphere.common.create }}**.
-1. В поле **{{ ui-key.yc-ui-datasphere.secret.name }}** задайте имя секрета — `API_KEY`.
-1. В поле **{{ ui-key.yc-ui-datasphere.secret.content }}** вставьте идентификатор ключа.
-1. Нажмите **{{ ui-key.yc-ui-datasphere.common.create }}**.
+1. В блоке **Ресурсы проекта** нажмите ![secret](../../_assets/console-icons/shield-check.svg) **Секрет**.
+1. Нажмите **Создать**.
+1. В поле **Имя** задайте имя секрета — `API_KEY`.
+1. В поле **Значение** вставьте идентификатор ключа.
+1. Нажмите **Создать**.
 1. Создайте еще один секрет `FOLDER_ID` с идентификатором каталога.
 
 ## Дообучите модель {#fine-tuning}

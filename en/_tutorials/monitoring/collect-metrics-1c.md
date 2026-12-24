@@ -326,14 +326,14 @@ You need a service account to send metrics from the VM to {{ monitoring-name }}.
 
 - Management console {#console}
 
-    1. On the {{ monitoring-name }} [home page]({{ link-monitoring }}), select **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.explorer.title }}** in the left-hand panel.
+    1. On the {{ monitoring-name }} [home page]({{ link-monitoring }}), select **Metrics** in the left-hand panel.
     1. In the query string, specify the following:
        * Folder for storing collected metrics.
        * `service` label value: `custom`.
        * `name` label value prefixed with `app1c_`, e.g., `app1c_available_performance`.
        * `host` label value: Name of the 1C:Enterprise cluster VM.
 
-    1. Click **{{ ui-key.yacloud_monitoring.querystring.action.execute-query }}**.
+    1. Click **Execute query**.
 
 {% endlist %}
 
@@ -345,15 +345,15 @@ Below is an example of a dashboard for monitoring metrics provided in the export
 
 - Management console {#console}
 
-    1. On the {{ monitoring-name }} [home page]({{ link-monitoring }}), click **{{ ui-key.yacloud_monitoring.homepage.button_dashboards-action }}**.
-    1. At the top right, click ![image](../../_assets/console-icons/plus.svg) and select ![image](../../_assets/console-icons/chart-column.svg) **{{ ui-key.yacloud_monitoring.dashboard.widget-placeholder.add-graph }}**.
+    1. On the {{ monitoring-name }} [home page]({{ link-monitoring }}), click **Create dashboard**.
+    1. At the top right, click ![image](../../_assets/console-icons/plus.svg) and select ![image](../../_assets/console-icons/chart-column.svg) **Graph**.
     1. Switch the query string to [text mode](../../monium/concepts/visualization/query-string.md). To do this, click ![raw](../../_assets/console-icons/code.svg) to the right of the string. Text mode makes it easier to add pre-written queries.
     1. Specify the query for available host performance:
 
          ```
          "app1c.available_performance"{folderId = "<folder_ID>", service = "custom", quantile = "0.99", type = "available", host = "<1C_VM_name>"}
          ```
-    1. Click ![image](../../_assets/console-icons/floppy-disk.svg) **{{ ui-key.yacloud_monitoring.actions.common.save }}** at the top right.
+    1. Click ![image](../../_assets/console-icons/floppy-disk.svg) **Save** at the top right.
     1. Add the following charts to the dashboard in the same way:
 
        * Use of client licenses:

@@ -6,4 +6,4 @@
 
    To enter your query in text mode, click ![code](../../_assets/console-icons/code.svg) and use the [{{ monium-name }} query language](../../monium/logs/query.md). Save the `project`, `cluster`, and `service` labels selected by default.
 
-1. Click **{{ ui-key.yacloud_monitoring.querystring.action.execute-query }}**. To view the contents of a record, expand it.
+1. Click **Execute query**. To view the contents of a record, expand it.

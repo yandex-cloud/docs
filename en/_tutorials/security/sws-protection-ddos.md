@@ -11,7 +11,7 @@ This guide will help you stop a live [DDoS attack](https://en.wikipedia.org/wiki
 
 {% note tip %}
 
-Estimate your standard service load. You can do this in {{ alb-name }} under **{{ ui-key.yacloud_billing.common.monitoring }}**. The **RPS** chart displays the total number of incoming requests per second the load balancer receives. To analyze the normal load, select a period before the DDoS attack.
+Estimate your standard service load. You can do this in {{ alb-name }} under **{{ ui-key.yacloud.common.monitoring }}**. The **RPS** chart displays the total number of incoming requests per second the load balancer receives. To analyze the normal load, select a period before the DDoS attack.
 
 {% endnote %}
 
@@ -123,7 +123,7 @@ For a description of charts, metrics, and labels, see [{#T}](../../smartwebsecur
   1. Select the load balancer with an associated security profile.
   1. Navigate to the **{{ ui-key.yacloud.common.logs }}** tab.
   1. Select a log display period using one of the available methods, e.g., **Last hour**.
-  1. In the **Query** row, specify your query using the [filter expression language](../../logging/migration-to-monium.md) and click **{{ ui-key.yacloud_monitoring.querystring.action.execute-query }}**.
+  1. In the **Query** row, specify your query using the [filter expression language](../../logging/migration-to-monium.md) and click **Execute query**.
 
       Request examples:
 

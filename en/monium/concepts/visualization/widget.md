@@ -31,28 +31,28 @@ There are two groups of charts: **Timeseries** show how metrics change over time
 
 The X axis displays time, and the Y axis shows the metric value.
 
-* ![image](../../../_assets/console-icons/chart-line.svg) **{{ ui-key.yacloud_monitoring.wizard.chart.line }}**: Metric values ​​are connected by lines.
-* ![image](../../../_assets/console-icons/chart-area-stacked.svg) **{{ ui-key.yacloud_monitoring.wizard.chart.area }}**: Metric values ​​are shown as color-filled areas.
-* ![image](../../../_assets/console-icons/chart-column.svg) **{{ ui-key.yacloud_monitoring.wizard.chart.column }}**: Metric values ​​are shown as columns of equal width. The height of a column is equal to the sum of the metric values ​​at a given point in time, while the height of each segment matches the value of the appropriate metric.
-* ![image](../../../_assets/console-icons/grip-horizontal.svg) **{{ ui-key.yacloud_monitoring.wizard.chart.points }}**: Metric values ​​are shown as individual points.
+* ![image](../../../_assets/console-icons/chart-line.svg) **Line**: Metric values ​​are connected by lines.
+* ![image](../../../_assets/console-icons/chart-area-stacked.svg) **Area**: Metric values ​​are shown as color-filled areas.
+* ![image](../../../_assets/console-icons/chart-column.svg) **Column**: Metric values ​​are shown as columns of equal width. The height of a column is equal to the sum of the metric values ​​at a given point in time, while the height of each segment matches the value of the appropriate metric.
+* ![image](../../../_assets/console-icons/grip-horizontal.svg) **Points**: Metric values ​​are shown as individual points.
 
 #### Aggregations {#aggregations}
 
-For each element of the chart, a single value is calculated for the selected period. In the **{{ ui-key.yacloud_monitoring.wizard.vis.aggregation-key-value }}** setting, you can select the average, minimum, maximum, last value, sum, or number of points.
+For each element of the chart, a single value is calculated for the selected period. In the **Aggregation** setting, you can select the average, minimum, maximum, last value, sum, or number of points.
 
-* ![image](../../../_assets/console-icons/chart-pie.svg) **{{ ui-key.yacloud_monitoring.wizard.chart.pie }}**: Aggregated values ​​are shown as sectors of a circle.
-* ![image](../../../_assets/console-icons/rectangles-4.svg) **{{ ui-key.yacloud_monitoring.wizard.chart.tiles }}**: Aggregated values ​​are shown on separate tiles.
+* ![image](../../../_assets/console-icons/chart-pie.svg) **Pie**: Aggregated values ​​are shown as sectors of a circle.
+* ![image](../../../_assets/console-icons/rectangles-4.svg) **Tiles**: Aggregated values ​​are shown on separate tiles.
 * ![image](../../../_assets/console-icons/chart-bar.svg) **Bars**: Metrics are grouped into categories and subgroups based on label values. The aggregated value determines the height of a vertical column or the length of a horizontal column. For this chart, options are available for sorting, selecting orientation, and arranging the columns within each category. For more details, see [Configuring the _Bars_ chart](../../metrics/metric-explorer.md#bar-chart).
 
 ### Color schemes {#color-schemes}
 
-* **{{ ui-key.yacloud_monitoring.wizard.vis.scheme-auto }}**: Applies one of the following color schemes:
-  * **{{ ui-key.yacloud_monitoring.wizard.vis.scheme-gradient }}**: For a chart of the **{{ ui-key.yacloud_monitoring.wizard.chart.area }}** type, provided that all lines have at least one numerical value.
-  * **{{ ui-key.yacloud_monitoring.wizard.vis.scheme-standard }}**: In all the other cases.
-* **{{ ui-key.yacloud_monitoring.wizard.vis.scheme-standard }}**: Color is defined by an algorithm installed in the system.
-* **{{ ui-key.yacloud_monitoring.wizard.vis.scheme-gradient }}**: Red-to-green gradient blend, where red represents high metric values, and green, low values.
-* **{{ ui-key.yacloud_monitoring.wizard.vis.scheme-hash }}**: For each line, a unique value (hash) will be calculated, based on which the color will be generated. Lines with the same name will be displayed identically in most cases.
-* **{{ ui-key.yacloud_monitoring.wizard.vis.scheme-thresholds }}**: Line color is selected based on user-defined [thresholds](../../operations/dashboard/add-widget.md#thresholds) and data aggregation method. Use this setting to highlight lines which represent critical or target values.
+* **Auto**: Applies one of the following color schemes:
+  * **Gradient**: For a chart of the **Area** type, provided that all lines have at least one numerical value.
+  * **Default**: In all the other cases.
+* **Default**: Color is defined by an algorithm installed in the system.
+* **Gradient**: Red-to-green gradient blend, where red represents high metric values, and green, low values.
+* **Line name**: For each line, a unique value (hash) will be calculated, based on which the color will be generated. Lines with the same name will be displayed identically in most cases.
+* **By threshold**: Line color is selected based on user-defined [thresholds](../../operations/dashboard/add-widget.md#thresholds) and data aggregation method. Use this setting to highlight lines which represent critical or target values.
 
 ### Time period on charts {#time-period-on-charts}
 

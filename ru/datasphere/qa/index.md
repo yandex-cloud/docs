@@ -40,7 +40,7 @@ ERROR: No matching distribution found for langchain
 
 #### Если запущенную ячейку удалить, вычисления остановятся? {#delete-cell}
 
-Нет, вычисления будут продолжаться, даже если вы удалите ячейку из ноутбука. Поэтому перед удалением ячейки обязательно остановите ее. Если же вы удалили работающую ячейку, остановите запущенные вычисления. Для этого выберите **File ⟶ Stop IDE executions** в {{ jlab }}Lab или нажмите **{{ ui-key.yc-ui-datasphere.project-page.stop-ide-executions }}** в виджете **{{ ui-key.yc-ui-datasphere.project-page.executions }}** на странице проекта.
+Нет, вычисления будут продолжаться, даже если вы удалите ячейку из ноутбука. Поэтому перед удалением ячейки обязательно остановите ее. Если же вы удалили работающую ячейку, остановите запущенные вычисления. Для этого выберите **File ⟶ Stop IDE executions** в {{ jlab }}Lab или нажмите **Остановить JupyterLab и ВМ** в виджете **Запущенные операции** на странице проекта.
 
 #### Как очистить вывод ячеек? {#clear-outputs}
 
@@ -131,4 +131,4 @@ ERROR: Could not install packages due to an OSError: [Errno 16] Device or resour
 Это служебное сообщение, связанное с работой ресурсов. Чтобы устранить ошибку:
 
 1. Перезапустите ядро, выбрав в меню **Kernel** ⟶ **Restart Kernel**.
-1. Остановите вычисления: выберите **File** ⟶ **Stop IDE executions** в {{ jlab }}Lab или нажмите **{{ ui-key.yc-ui-datasphere.project-page.stop-ide-executions }}** в виджете **{{ ui-key.yc-ui-datasphere.project-page.executions }}** на странице проекта.
+1. Остановите вычисления: выберите **File** ⟶ **Stop IDE executions** в {{ jlab }}Lab или нажмите **Остановить JupyterLab и ВМ** в виджете **Запущенные операции** на странице проекта.

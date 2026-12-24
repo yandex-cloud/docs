@@ -29,7 +29,7 @@ To view logs, configure their delivery:
 
 - {{ monium-name }} UI {#console}
 
-  1. On the [{{ monium-name }}]({{ link-monium }}) home page, select ![alt](../../_assets/console-icons/compass.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.all-panel.menu.category.explore }}** → **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.logs.title }}** on the left.
+  1. On the [{{ monium-name }}]({{ link-monium }}) home page, select ![alt](../../_assets/console-icons/compass.svg) **Explore** → **Logs** on the left.
   1. At the top, specify the data search interval using one of the following methods:
      * Select an interval: `5m`, `30m`, etc., to search for data for the last 5, 30 minutes, etc.
      * Enter a time interval manually.
@@ -68,7 +68,7 @@ To view logs, configure their delivery:
      {project = "folder__{{ folder-id-example }}", service = "default", resource_type = "alb.loadBalancer", level = "ERROR"}
      ```
 
-  1. Click **{{ ui-key.yacloud_monitoring.querystring.action.execute-query }}**.
+  1. Click **Execute query**.
 
 {% endlist %}
 

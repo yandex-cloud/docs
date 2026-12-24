@@ -47,7 +47,7 @@ To ensure data encryption when accessing the new CDN resource, add a new [TLS ce
 
       1. In the [management console]({{ link-console-main }}), select the [folder](../../resource-manager/concepts/resources-hierarchy.md#folder) to add your certificate to.
       1. [Navigate]({{ link-console-main }}/link/certificate-manager) to **{{ ui-key.yacloud.iam.folder.dashboard.label_certificate-manager }}**.
-      1. Click **{{ ui-key.yacloud.certificate-manager.button_empty-action }}** and select **{{ ui-key.yacloud.certificate-manager.action_request }}**.
+      1. Click **{{ ui-key.yacloud.certificate-manager.button_empty-action }}** and select **{{ ui-key.yacloud.certificate-manager.managedCertificate_7sBNF }}**.
       1. In the window that opens, enter a name for your certificate in the **{{ ui-key.yacloud.certificate-manager.metadata.field_name }}** field, e.g., `my-cdn-certificate`.
       1. In the **{{ ui-key.yacloud.certificate-manager.request.field_domains }}** field, specify the wildcard for your domain and its subdomains, e.g., `*.example.com`, where `example.com` is your website’s domain name.
       1. In the **{{ ui-key.yacloud.certificate-manager.request.field_challenge-type }}** field, select `{{ ui-key.yacloud.certificate-manager.request.challenge-type_label_dns }}`.
@@ -172,20 +172,22 @@ Create a CDN resource in {{ cdn-full-name }}:
   1. [Navigate]({{ link-console-main }}/link/cdn) to **{{ ui-key.yacloud.iam.folder.dashboard.label_cdn }}**.
   1. Click **{{ ui-key.yacloud.cdn.button_resource-create }}**.
   1. Configure the basic CDN resource settings:
-      * Under **{{ ui-key.yacloud.cdn.label_section-content }}**:
-        * Enable **{{ ui-key.yacloud.cdn.label_access }}**.
+      * Under **{{ ui-key.yacloud.cdn.label_resource-content }}**:
+        * Turn on **{{ ui-key.yacloud.cdn.label_access }}**.
         * In the **{{ ui-key.yacloud.cdn.label_content-query-type }}** field, select `{{ ui-key.yacloud.cdn.value_query-type-one-origin }}`.
         * In the **{{ ui-key.yacloud.cdn.label_source-type }}** field, select `{{ ui-key.yacloud.cdn.value_source-type-url }}`.
         * In the **{{ ui-key.yacloud.cdn.field_origin }}** field, specify the domain name or public IP address of your static content origin.
-        * In the **{{ ui-key.yacloud.cdn.label_protocol }}** field, select the protocol the CDN resource will use to communicate with the origin. If you select `{{ ui-key.yacloud.common.label_https }}` or `{{ ui-key.yacloud.cdn.value_protocol-match }}`, make sure your origin supports HTTPS.
+        * In the **{{ ui-key.yacloud.cdn.label_protocol }}** field, select the protocol the CDN resource will use to communicate with the origin. If you select `{{ ui-key.yacloud.common.label_https }}` or `{{ ui-key.yacloud.cdn.value_host-header-resend }}`, make sure your origin supports HTTPS.
         * In the **{{ ui-key.yacloud.cdn.label_personal-domain }}** field, specify the new domain name you assigned to your new CDN resource, e.g., `cdn-new.example.com`.
-      * Under **{{ ui-key.yacloud.cdn.label_section-additional }}**:
+      * Under **{{ ui-key.yacloud.cdn.label_additional }}**:
         * In the **{{ ui-key.yacloud.cdn.label_certificate-type }}** field, select `{{ ui-key.yacloud.cdn.value_certificate-custom }}` and then, from the list that opens, select the certificate you created earlier, such as `my-cdn-certificate`.
         * Enable **{{ ui-key.yacloud.cdn.sections.FollowRedirectsOptionSection.field_follow-redirects-enabled_6Y5ig }}**.
         * In the **{{ ui-key.yacloud.cdn.sections.FollowRedirectsOptionSection.field_follow-redirects-codes_kDoT8 }}** field, select the `301` and `302` codes.
         * In the **{{ ui-key.yacloud.cdn.sections.FollowRedirectsOptionSection.field_follow-redirects-use-custom-host_e3yZ7 }}** field, select **{{ ui-key.yacloud.cdn.resources.FollowRedirectsField.option_use-custom-host-from-origin_iirxa }}**.
   1. Click **{{ ui-key.yacloud.common.continue }}**.
-  1. Keep the default settings for **{{ ui-key.yacloud.cdn.label_resource-cache }}**, **{{ ui-key.yacloud.cdn.label_resource-http-headers }}**, and **{{ ui-key.yacloud.cdn.label_section-additional }}** and click **{{ ui-key.yacloud.common.continue }}**.
+  1. In the **{{ ui-key.yacloud.cdn.label_resource-cache }}** step, keep the default settings and click **{{ ui-key.yacloud.common.continue }}**.
+  1. In the **{{ ui-key.yacloud.cdn.label_resource-http-headers }}** step, keep the default settings and click **{{ ui-key.yacloud.cdn.button_wizard-create }}**.
+  1. In the **{{ ui-key.yacloud.common.label_additionally }}** step, keep the default settings and click **{{ ui-key.yacloud.common.continue }}**.
 
 - CLI {#cli}
 
@@ -335,7 +337,7 @@ Once you have deleted the third-party CDN resource that was using the original C
   1. In the [management console]({{ link-console-main }}), select the folder with your CDN resource.
   1. [Navigate]({{ link-console-main }}/link/cdn) to **{{ ui-key.yacloud.iam.folder.dashboard.label_cdn }}**.
   1. In the line with the CDN resource you created earlier, click ![ellipsis](../../_assets/console-icons/ellipsis.svg) and select ![pencil](../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.common.edit }}**.
-  1. Under **{{ ui-key.yacloud.cdn.label_section-domain }}**, click ![plus](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.cdn.button_add-domain }}** and then, in the field that appears, enter the domain name the old CDN resource used, e.g., `cdn.example.com`.
+  1. Under **{{ ui-key.yacloud.cdn.label_resource-content }}**, click ![plus](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.cdn.button_add-domain }}** and then, in the field that appears, enter the domain name the old CDN resource used, e.g., `cdn.example.com`.
   1. Click **{{ ui-key.yacloud.common.save }}**.
 
 - CLI {#cli}

@@ -1,4 +1,4 @@
 Organization owners with multiple billing accounts can select an account for debiting the fixed portion of their paid plan.
 
-1. In the **{{ ui-key.support-center.common.plans }}** window, click **{{ ui-key.support-center.billing-account.common.action_edit }}** to select another account.
-1. In the **{{ ui-key.support-center.billing-account.common.title_billing-account }}** window, select an account from the list.
+1. In the **Service plans** window, click **Edit** to select another account.
+1. In the **Billing account** window, select an account from the list.

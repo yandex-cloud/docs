@@ -1,10 +1,14 @@
 title: '{{ gost-gateway-name }}'
 href: index.yaml
 items:
+  - name: Подключить {{ gost-gateway-name }}
+    href: quickstart.md
   - name: Концепции
     items:
-      - name: О сервисе {{ gost-gateway-name }}
+      - name: Обзор {{ gost-gateway-name }}
         href: concepts/index.md
+      - name: Доступность
+        href: concepts/availability.md
   - name: Правила тарификации
     href: pricing.md
 path: ru/gost-gateway/toc.yaml

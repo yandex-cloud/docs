@@ -15,7 +15,7 @@ To get started with {{ cloud-shell-name }}:
 
 1. Navigate to the [management console]({{ link-console-main }}) and log in to {{ yandex-cloud }}, or sign up if you have not already.
 
-1. On the **[{{ ui-key.yacloud_billing.billing.label_service }}]({{ link-console-billing }})** page, make sure you have a billing account linked and it has the `ACTIVE` or `TRIAL_ACTIVE` [status](../../billing/concepts/billing-account-statuses.md). If you do not have a billing account, [create one](../../billing/quickstart/index.md) and [link](../../billing/operations/pin-cloud.md) a cloud to it.
+1. On the **[{{ ui-key.yacloud.component.navigation-menu.label_billing }}]({{ link-console-billing }})** page, make sure you have a billing account linked and it has the `ACTIVE` or `TRIAL_ACTIVE` [status](../../billing/concepts/billing-account-statuses.md). If you do not have a billing account, [create one](../../billing/quickstart/index.md) and [link](../../billing/operations/pin-cloud.md) a cloud to it.
 
 1. In the [management console]({{ link-console-main }}), select ![{{ cloud-shell-name }}](../../_assets/console-icons/cloud-shell.svg) **{{ ui-key.yacloud.cloud-shell.label_service }}** in the left-hand panel.
 
@@ -62,7 +62,7 @@ If the session still cannot be created, record an [HAR file](../../support/creat
 
 You can get a code `403` error if there is no active billing account or the user has no permissions to view it.
 
-On the [{{ ui-key.yacloud_billing.billing.label_service }}]({{ link-console-billing }}) page, check if there is a billing account and what its [status](../../billing/concepts/billing-account-statuses.md) is. To use {{ cloud-shell-name }}, you need an account which is either `ACTIVE` or `TRIAL_ACTIVE`. If there is no billing account, [create one](../../billing/quickstart/index.md) and [link](../../billing/operations/pin-cloud.md) a cloud to it, then try creating a session again.
+On the [{{ ui-key.yacloud.component.navigation-menu.label_billing }}]({{ link-console-billing }}) page, check if there is a billing account and what its [status](../../billing/concepts/billing-account-statuses.md) is. To use {{ cloud-shell-name }}, you need an account which is either `ACTIVE` or `TRIAL_ACTIVE`. If there is no billing account, [create one](../../billing/quickstart/index.md) and [link](../../billing/operations/pin-cloud.md) a cloud to it, then try creating a session again.
 
 If a billing account exists and is active, ask its administrator to [assign](../../billing/security/index.md#set-role) to you the `billing.accounts.viewer` role for the billing account directly and try creating a session again.
 

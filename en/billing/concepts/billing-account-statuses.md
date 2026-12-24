@@ -54,7 +54,7 @@ Status | Balance                                    | Description
 - {{ billing-interface }} {#billing}
 
   1. {% include [move-to-billing-step](../../billing/_includes/move-to-billing-step.md) %}
-  1. Billing account status is displayed under **{{ ui-key.yacloud_billing.billing.title_accounts }}** in the **{{ ui-key.yacloud_billing.billing.accounts.column_status }}** column.
+  1. Billing account status is displayed under **Billing accounts** in the **Status** column.
   
   ![billing-account-statuses](../../_assets/billing/concepts/billing-account-statuses/billing-account-statuses.png)
 

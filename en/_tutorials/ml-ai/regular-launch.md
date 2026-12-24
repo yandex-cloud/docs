@@ -69,8 +69,8 @@ To enable the service account to run a {{ ml-platform-name }} project, add it to
 - Management console {#console}
 
     1. {% include [find project](../../_includes/datasphere/ui-find-project.md) %}
-    1. In the **{{ ui-key.yc-ui-datasphere.project-page.tab.members }}** tab, click **{{ ui-key.yc-ui-datasphere.common.add-member }}**.
-    1. Select the `reddit-user` account and click **{{ ui-key.yc-ui-datasphere.common.add }}**.
+    1. In the **Members** tab, click **Add member**.
+    1. Select the `reddit-user` account and click **Add**.
 
 {% endlist %}
 
@@ -79,15 +79,15 @@ To enable the service account to run a {{ ml-platform-name }} project, add it to
 To reduce {{ ml-platform-name }} usage costs, configure the time to release the VM attached to the project.
 
 1. {% include [include](../../_includes/datasphere/ui-find-project.md) %}
-1. Navigate to the **{{ ui-key.yc-ui-datasphere.project-page.tab.settings }}** tab.
-1. Under **{{ ui-key.yc-ui-datasphere.common.general }}**, click ![pencil](../../_assets/console-icons/pencil-to-line.svg) **{{ ui-key.yc-ui-datasphere.common.edit }}**.
-1. To configure **{{ ui-key.yc-ui-datasphere.edit-project-page.dedicated-vm-inactivity-timeout }}**, select `{{ ui-key.yc-ui-datasphere.common.custom }}` and specify 5 minutes.
-1. Click **{{ ui-key.yc-ui-datasphere.common.save }}**.
+1. Navigate to the **Settings** tab.
+1. Under **General settings**, click ![pencil](../../_assets/console-icons/pencil-to-line.svg) **Edit**.
+1. To configure **Stop inactive VM after**, select `Custom` and specify 5 minutes.
+1. Click **Save**.
 
 ## Create a notebook {#create-notebook}
 
 1. {% include [find project](../../_includes/datasphere/ui-find-project.md) %}
-1. Click **{{ ui-key.yc-ui-datasphere.project-page.project-card.go-to-jupyter }}** and wait for the loading to complete.
+1. Click **Open project in JupyterLab** and wait for the loading to complete.
 1. In the top panel, click **File** and select **New** → **Notebook**.
 1. Select a kernel and click **Select**.
 1. Right-click the notebook and select **Rename**. Enter the name: `test_classifier.ipynb`.

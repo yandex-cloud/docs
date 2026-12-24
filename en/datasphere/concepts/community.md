@@ -8,7 +8,7 @@ alternate:
 
 _Communities_ represent a way to organize team work in {{ ml-platform-name }}. A community determines the scope of projects and resources and helps set up team activities.
 
-Roles determine what the community members can do. A community member may be a _developer_, _editor_, or _administrator_. For a full list of community members, see the **{{ ui-key.yc-ui-datasphere.common.members }}** tab. Developers can create projects and their resources, run calculations in the IDE, and share resources in the community. Editors can change [settings](../operations/community/manage-community-config.md). Community administrators can invite new members to the community and manage their roles. For more information about roles in {{ ml-platform-name }}, see [this article](../security/index.md).
+Roles determine what the community members can do. A community member may be a _developer_, _editor_, or _administrator_. For a full list of community members, see the **Members** tab. Developers can create projects and their resources, run calculations in the IDE, and share resources in the community. Editors can change [settings](../operations/community/manage-community-config.md). Community administrators can invite new members to the community and manage their roles. For more information about roles in {{ ml-platform-name }}, see [this article](../security/index.md).
 
 You can attach to a community [any link](../operations/community/link-channel.md) you want to share with its members.
 

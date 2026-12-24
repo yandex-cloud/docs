@@ -36,9 +36,9 @@ You need the [admin](../../../resource-manager/security/index.md#resource-manage
 
 1. {% include [ui-find-community](../../../_includes/datasphere/ui-find-community.md) %}
 1. Select the community for which you want to create a service agent.
-1. Go to the **{{ ui-key.yc-ui-datasphere.common.settings-key-value }}** tab.
-1. Under **{{ ui-key.yc-ui-datasphere.spaces-page.ssa.settings.title }}**, click **{{ ui-key.yc-ui-datasphere.spaces-page.ssa.add-service-account.button }}**.
-1. In the window that opens, select the service account and click **{{ ui-key.yc-ui-datasphere.common.add }}**.
+1. Go to the **Settings** tab.
+1. Under **Service agent**, click **Add service account**.
+1. In the window that opens, select the service account and click **Add**.
 
 {% note info %}
 

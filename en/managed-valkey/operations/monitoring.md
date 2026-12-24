@@ -251,15 +251,15 @@ To configure state indicator alerts for a [cluster](#monitoring-cluster) and [ho
 
   1. In the [management console]({{ link-console-main }}), select the folder with the cluster for which you want to set up alerts.
   1. [Navigate]({{ link-monitoring }}) to ![image](../../_assets/console-icons/display-pulse.svg) **{{ ui-key.yacloud.iam.folder.dashboard.label_monitoring }}**.
-  1. Under **{{ ui-key.yacloud_monitoring.homepage.title_service-dashboards }}**, select:
+  1. Under **Service dashboards**, select:
       
       * **{{ mrd-name }} — Cluster Overview** to set up cluster alerts.
       * **{{ mrd-name }} — Host Overview** to set up host alerts.
   
-  1. Click ![options](../../_assets/console-icons/ellipsis.svg) on the relevant chart and select **{{ ui-key.yacloud_monitoring.dashboard.dash.create-alert }}**.
-  1. If the chart displays multiple metrics, select the data query for the relevant metric and click **{{ ui-key.yacloud_monitoring.dialog.confirm.button_continue }}**. Learn more about the query language in [this {{ monitoring-full-name }} guide](../../monium/concepts/querying.md).
+  1. Click ![options](../../_assets/console-icons/ellipsis.svg) on the relevant chart and select **Create alert**.
+  1. If the chart displays multiple metrics, select the data query for the relevant metric and click **Continue**. Learn more about the query language in [this {{ monitoring-full-name }} guide](../../monium/concepts/querying.md).
   1. Set the `Alarm` and `Warning` alert thresholds.
-  1. Click **{{ ui-key.yacloud_monitoring.alert.button_create-alert }}**.
+  1. Click **Create alert**.
 
 {% endlist %}
 

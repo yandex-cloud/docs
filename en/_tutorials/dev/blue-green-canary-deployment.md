@@ -1096,10 +1096,10 @@ To create security groups:
   1. [Navigate]({{ link-console-main }}/link/cdn) to **{{ ui-key.yacloud.iam.folder.dashboard.label_cdn }}**.
   1. Click **{{ ui-key.yacloud.cdn.button_resource-create }}**.
   1. Configure the basic CDN resource settings:
-      * Under **{{ ui-key.yacloud.cdn.label_section-content }}**:
+      * Under **{{ ui-key.yacloud.cdn.label_resource-content }}**:
         * Enable **{{ ui-key.yacloud.cdn.label_access }}**.
         * In the **{{ ui-key.yacloud.cdn.label_content-query-type }}** field, select `{{ ui-key.yacloud.cdn.value_query-type-one-origin }}`.
-        * In the **{{ ui-key.yacloud.cdn.label_source-type }}** field, select `{{ ui-key.yacloud.cdn.value_source-type-balancer }}`.
+        * In the **{{ ui-key.yacloud.cdn.label_source-type }}** field, select `{{ ui-key.yacloud.cdn.label_balancer }}`.
         * In the **{{ ui-key.yacloud.cdn.label_balancer }}** field, select `canary-balancer`.
         * In the **{{ ui-key.yacloud.cdn.label_ip-address }}** field, select the IP address assigned to the load balancer (the only one in the list).
         * In the **{{ ui-key.yacloud.cdn.label_protocol }}** field, select `{{ ui-key.yacloud.common.label_http }}`.
@@ -1112,7 +1112,7 @@ To create security groups:
 
           {% endnote %}
 
-      * Under **{{ ui-key.yacloud.cdn.label_section-additional }}**:
+      * Under **{{ ui-key.yacloud.cdn.label_additional }}**:
         * In the **{{ ui-key.yacloud.cdn.label_redirect }}** field, select `{{ ui-key.yacloud.cdn.value_redirect-http-to-https }}`.
         * In the **{{ ui-key.yacloud.cdn.label_certificate-type }}** field, specify `{{ ui-key.yacloud.cdn.value_certificate-custom }}` and select a [certificate](#add-certificate) for the `cdn.yandexcloud.example` and `cdn-staging.yandexcloud.example` domain names.
         * In the **{{ ui-key.yacloud.cdn.label_host-header }}** field, select `{{ ui-key.yacloud.cdn.value_host-header-resend }}`.

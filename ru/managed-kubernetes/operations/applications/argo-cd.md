@@ -1,6 +1,6 @@
 ---
-title: Установка Argo CD
-description: Следуя данной инструкции, вы сможете установить Agro CD.
+title: Установка Argo CD в {{ managed-k8s-full-name }}
+description: Установите Argo CD в кластер {{ managed-k8s-name }} из {{ marketplace-name }} или с помощью Helm и настройте доступ к интерфейсу приложения.
 alternate:
   - href: ru/managed-kubernetes/operations/applications/argo-cd.md
     type: text/markdown
@@ -242,9 +242,12 @@ kubectl --namespace <пространство_имен> get secret argocd-initia
 
    {% include [Настройка групп безопасности при недоступности ресурса](../../../_includes/managed-kubernetes/security-groups/check-sg-if-url-unavailable-lvl3.md) %}
 
+
 ## Примеры использования {#examples}
 
-[{#T}](../../tutorials/marketplace/argo-cd.md)
+* [Развертывание приложений из {{ src-name }} с помощью Argo CD]({{ link-src-docs }}/sourcecraft/tutorials/argo-cd)
+* [Интеграция Argo CD с {{ managed-k8s-name }} и {{ mgl-name }}](../../tutorials/marketplace/argo-cd.md)
+
 
 #### Полезные ссылки {#see-also}
 

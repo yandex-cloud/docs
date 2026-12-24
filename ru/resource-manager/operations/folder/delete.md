@@ -24,7 +24,7 @@ alternate:
 
      ![delete-folder1](../../../_assets/resource-manager/delete-folder-1.png)
 
-  1. Выберите срок удаления каталога, по истечении которого каталог будет удален. Выберите один из возможных периодов или `{{ ui-key.yacloud_billing.component.iam-delete-folder-or-cloud-dialog.label_delete-now }}`. По умолчанию срок удаления каталога — 7 дней.
+  1. Выберите срок удаления каталога, по истечении которого каталог будет удален. Выберите один из возможных периодов или `{{ ui-key.yacloud_components.cloud.label_delete-now }}`. По умолчанию срок удаления каталога — 7 дней.
   1. Введите название каталога, чтобы подтвердить удаление. 
   1. Нажмите **{{ ui-key.yacloud.common.delete }}**.
 

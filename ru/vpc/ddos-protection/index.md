@@ -24,7 +24,7 @@ alternate:
 
 Ширина полос пропускания паразитного и очищенного трафика не ограничены. Тарифицируется каждый гигабайт очищенного входящего трафика.
 
-Чтобы узнать объем трафика, обработанного сервисом {{ ddos-protection-name }}, перейдите в раздел **{{ ui-key.yacloud_billing.billing.account.switch_detail }}** сервиса [{{ billing-name }}]({{ link-console-billing }}). Объем трафика отобразится в [детализации расходов](../../billing/operations/check-charges.md#services_1) по сервису {{ vpc-name }}.
+Чтобы узнать объем трафика, обработанного сервисом {{ ddos-protection-name }}, перейдите в раздел **{{ ui-key.yacloud_billing_account.create-detail-export-dialog.field_detail-type }}** сервиса [{{ billing-name }}]({{ link-console-billing }}). Объем трафика отобразится в [детализации расходов](../../billing/operations/check-charges.md#services_1) по сервису {{ vpc-name }}.
 
 Обратите внимание, что при включении {{ ddos-protection-short-name }} рекомендуется уменьшить значения [MTU и TCP MSS](../concepts/mtu-mss.md).
 

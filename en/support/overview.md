@@ -21,17 +21,17 @@ Depending on your service plan, you can contact technical support using one of t
 The expected response time is shown in the table below.
 
 
-| Channel | Basic | Business | Premium |
-| --------------- | ------- | ------ | ------- |
-|  | For personal and research projects | For business projects | For business projects with increased fault tolerance requirements |
-| Request to [Support Center](cloud-center.md) | Question: 24 hours<br>Issue: 24 hours<br>Supply: 5 business days | Question: 4 hours<br>Issue,_medium_ priority: 4 hours<br>Issue, _important_ priority: 4 hours<br>Issue, _critical_ priority: 30 minutes<br>Supply: 5 business days | Question: 2 hours<br>Issue,_medium_ priority: 2 hours<br>Issue, _important_ priority: 2 hours<br>Issue, _critical_ priority: 15 minutes<br>Supply: 5 business days |
+| Channel                                                                          | Basic | Business | Premium |
+|----------------------------------------------------------------------------------| ------- | ------ | ------- |
+|                                                                                  | For personal and research projects | For business projects | For business projects with increased fault tolerance requirements |
+| Request to [Cloud Center](cloud-center.md)                                       | Question: 24 hours<br>Issue: 24 hours<br>Supply: 5 business days | Question: 4 hours<br>Issue,_medium_ priority: 4 hours<br>Issue, _important_ priority: 4 hours<br>Issue, _critical_ priority: 30 minutes<br>Supply: 5 business days | Question: 2 hours<br>Issue,_medium_ priority: 2 hours<br>Issue, _important_ priority: 2 hours<br>Issue, _critical_ priority: 15 minutes<br>Supply: 5 business days |
 | Requests to [increase quotas](https://console.yandex.cloud/cloud?section=quotas) | Within the specified [limits](../overview/concepts/quotas-limits.md): 30 minutes<br>Non-standard quotas exceeding the limits: up to 2 business days | Within the specified [limits](../overview/concepts/quotas-limits.md): 30 minutes<br>Non-standard quotas exceeding the limits: up to 2 business days | Within the specified [limits](../overview/concepts/quotas-limits.md): 30 minutes<br>Non-standard quotas exceeding the limits: up to 2 business days |
-| Chat in the {{ yandex-cloud }} interface,<br>[Telegram chat](tg-chat.md) | 15 minutes | 5 minutes | 5 minutes |
-| Email | 24 hours | 24 hours | 24 hours |
+| Chat in the {{ yandex-cloud }} interface,<br>[Telegram chat](tg-chat.md)         | 15 minutes | 5 minutes | 5 minutes |
+| Email                                                                            | 24 hours | 24 hours | 24 hours |
 
 
 
-Only a {{ yandex-cloud }} [user](../overview/roles-and-resources.md#users) can create a request in the support center. [Make sure](./cloud-center.md#before-you-begin) you are making a request on behalf of the right organization. If your infrastructure has a production environment issue, select the ![image](../_assets/console-icons/hand-stop.svg) **{{ ui-key.yacloud_org.support.tickets.common.label_ticket-type-v2-high-problem }}** request type with the _{{ ui-key.support-center.tariff-plans.info.context_response-critical }}_ priority.
+Only a {{ yandex-cloud }} [user](../overview/roles-and-resources.md#users) can create a request in the Cloud Center. [Make sure](./cloud-center.md#before-you-begin) you are making a request on behalf of the right organization. If your infrastructure has a production environment issue, select the ![image](../_assets/console-icons/hand-stop.svg) **{{ ui-key.yacloud_org.support.tickets.common.label_ticket-type-v2-high-problem }}** request type with the _Critical_ priority.
 
 We recommend creating a separate ticket for each issue. If your ticket describes multiple issues, technical support may create separate tickets for each one.
 

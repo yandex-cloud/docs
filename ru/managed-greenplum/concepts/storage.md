@@ -55,20 +55,20 @@ alternate:
 
 1. [Перейдите]({{ link-monium }}) в {{ monium-name }}.
 1. Выберите [проект](../../monium/concepts/glossary.md#project) `folder__<идентификатор_каталога>` для каталога, в котором находится кластер.
-1. На панели слева выберите ![image](../../_assets/console-icons/layout-cells-large.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.dashboards.title }}** и перейдите на вкладку **{{ ui-key.yacloud_monitoring.dashboard.tab.service-dashboards }}**.
+1. На панели слева выберите ![image](../../_assets/console-icons/layout-cells-large.svg) **Дашборды** и перейдите на вкладку **Сервисные дашборды**.
 1. Выберите **{{ mgp-name }} — Host Overview**.
 1. В параметрах дашборда выберите нужный кластер и хосты, заполненность хранилища которых нужно отслеживать.
-1. На графике **Disk usage percent** с метрикой `disk.used_percent` нажмите на значок ![options](../../_assets/console-icons/ellipsis.svg) и выберите пункт **{{ ui-key.yacloud_monitoring.alert.button_create-alert }}**. Метрика показывает процент занятого места на диске.
+1. На графике **Disk usage percent** с метрикой `disk.used_percent` нажмите на значок ![options](../../_assets/console-icons/ellipsis.svg) и выберите пункт **Создать алерт**. Метрика показывает процент занятого места на диске.
 1. Укажите название алерта.
 1. В блоке **Условия срабатывания** выберите запрос с метрикой `disk.used_percent` и задайте параметры:
 
-    * **Функция агрегации** — `{{ ui-key.yacloud_monitoring.alert.title_aggregation-max }}`, чтобы алерт реагировал на заполнение диска любого из выбранных хостов.
-    * **Функция сравнения** — `{{ ui-key.yacloud_monitoring.alert.title_comparison-gte }}`.
-    * `{{ ui-key.yacloud_monitoring.alert.status_warn }}` — `90`.
-    * `{{ ui-key.yacloud_monitoring.alert.status_alarm }}` — `95`.
+    * **Функция агрегации** — `Максимум`, чтобы алерт реагировал на заполнение диска любого из выбранных хостов.
+    * **Функция сравнения** — `Больше или равно`.
+    * `{{ ui-key.yacloud.dashboard.monium.statusWarning }}` — `90`.
+    * `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}` — `95`.
 
 1. Добавьте [канал уведомлений](../../monium/operations/alert/create-channel.md).
-1. Нажмите кнопку **{{ ui-key.yacloud_monitoring.actions.common.create }}**.
+1. Нажмите кнопку **Создать**.
 
 
 ### Вывод кластера из режима read-only {#read-only-solutions}

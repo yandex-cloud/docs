@@ -34,7 +34,7 @@ The cost of infrastructure support for working with {{ objstorage-name }} data i
 
 - Management console {#console}
 
-   1. In the [management console]({{ link-console-main }}), select a cloud and click ![create](../../_assets/console-icons/plus.svg)**{{ ui-key.yacloud.component.console-dashboard.button_action-create-folder }}**.
+   1. In the [management console]({{ link-console-main }}), select a cloud and click ![create](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.component.console-dashboard.button_action-create-folder }}**.
    1. Name your folder, e.g., `data-folder`.
    1. Click **{{ ui-key.yacloud.iam.cloud.folders-create.button_create }}**.
 
@@ -62,8 +62,8 @@ The cost of infrastructure support for working with {{ objstorage-name }} data i
 To enable the service account to run a {{ ml-platform-name }} project, add it to the list of project members.
 
 1. {% include [find project](../../_includes/datasphere/ui-find-project.md) %}
-1. In the **{{ ui-key.yc-ui-datasphere.project-page.tab.members }}** tab, click **{{ ui-key.yc-ui-datasphere.common.add-member }}**.
-1. Select the `yq-sa` account and click **{{ ui-key.yc-ui-datasphere.common.add }}**.
+1. In the **Members** tab, click **Add member**.
+1. Select the `yq-sa` account and click **Add**.
 1. Switch your service account role to **Editor**.
 
 ### Create an authorized key for a service account {#create-key}
@@ -91,16 +91,16 @@ To allow the service account to send queries using {{ yq-name }}, create an [aut
 To get an authorized key from the notebook, create a [secret](../../datasphere/concepts/secrets.md) with the contents of the authorized key file.
 
 1. {% include [find project](../../_includes/datasphere/ui-find-project.md) %}
-1. Under **{{ ui-key.yc-ui-datasphere.project-page.project-resources }}**, click ![secret](../../_assets/console-icons/shield-check.svg) **{{ ui-key.yc-ui-datasphere.resources.secret }}**.
-1. Click **{{ ui-key.yc-ui-datasphere.common.create }}**.
-1. In the **{{ ui-key.yc-ui-datasphere.secret.name }}** field, enter the name for the secret: `yq_access_key`.
-1. In the **{{ ui-key.yc-ui-datasphere.secret.content }}** field, paste the full contents of the authorized key file you downloaded.
-1. Click **{{ ui-key.yc-ui-datasphere.common.create }}**.
+1. Under **Project resources**, click ![secret](../../_assets/console-icons/shield-check.svg) **Secret**.
+1. Click **Create**.
+1. In the **Name** field, enter the name for the secret: `yq_access_key`.
+1. In the **Value** field, paste the full contents of the authorized key file you downloaded.
+1. Click **Create**.
 
 ### Create a notebook {#create-notebook}
 
 1. {% include [find project](../../_includes/datasphere/ui-find-project.md) %}
-1. Click **{{ ui-key.yc-ui-datasphere.project-page.project-card.go-to-jupyter }}** and wait for the loading to complete.
+1. Click **Open project in JupyterLab** and wait for the loading to complete.
 1. In the top panel, click **File** and select **New** ⟶ **Notebook**.
 1. Select a kernel and click **Select**.
 
@@ -126,15 +126,15 @@ Create a {{ yq-name }} [connection](../../query/concepts/glossary.md#connection)
   
   1. In the [management console]({{ link-console-main }}), select `data-folder`.
   1. [Navigate]({{ link-console-yq }}) to **{{ ui-key.yacloud.iam.folder.dashboard.label_yq_ru }}**.
-  1. Navigate to the **{{ ui-key.yql.yq-ide-aside.connections.tab-text }}** tab.
-  1. Click ![info](../../_assets/console-icons/plus.svg)**{{ ui-key.yql.yq-connection-form.action_create-new }}**.
+  1. Navigate to the **Connections** tab.
+  1. Click ![info](../../_assets/console-icons/plus.svg) **Create new**.
   1. Enter a name for the connection, e.g., `storage-connection`.
-  1. Select the **{{ ui-key.yql.yq-connection.action_object-storage }}** connection type and specify the **{{ ui-key.yql.yq-connection-form.connection-type-parameters.section-title }}**:
+  1. Select the **{{ objstorage-name }}** connection type and specify the **Connection type parameters**:
   
-     * In the **{{ ui-key.yql.yq-connection-form.bucket-auth.input-label }}** field, select `{{ ui-key.yql.yq-connection-form.public.button-text }}` and specify the bucket name.
+     * In the **Bucket auth** field, select `Public` and specify the bucket name.
      * Name the bucket: `yq-sample-data`.
   
-  1. Click **{{ ui-key.yql.yq-connection-form.create.button-text }}**.
+  1. Click **Create**.
 
 {% endlist %}
 
@@ -150,28 +150,28 @@ To create a data binding:
 
   1. In the [management console]({{ link-console-main }}), select `data-folder`.
   1. [Navigate]({{ link-console-yq }}) to **{{ ui-key.yacloud.iam.folder.dashboard.label_yq_ru }}**.
-  1. Navigate to the **{{ ui-key.yql.yq-ide-aside.bindings.tab-text }}** tab.
-  1. Click ![info](../../_assets/console-icons/plus.svg) **{{ ui-key.yql.yq-binding-add.create-binding.button-text }}**.
-  1. Under **{{ ui-key.yql.yq-binding-form.connection-parameters.title }}**:
+  1. Navigate to the **Bindings** tab.
+  1. Click ![info](../../_assets/console-icons/plus.svg) **Create**.
+  1. Under **Connection parameters**:
 
-     * **{{ ui-key.yql.yq-binding-form.connection-type.title }}**: Select **{{ ui-key.yql.yq-connection.action_object-storage }}**.
-     * **{{ ui-key.yql.yq-binding-form.connection.title }}**: Select `storage-connection`.
+     * **Type**: Select **{{ objstorage-name }}**.
+     * **Connection**: Select `storage-connection`.
 
-  1. Under **{{ ui-key.yql.yq-binding-form.binding-parameters.title }}**:
+  1. Under **Binding parameters**:
   
      1. Enter a name for the binding, e.g., `yq_binding`.
-     1. In the **{{ ui-key.yql.yq-binding-form.binding-path-pattern.title }}** field, specify the [path to the data](../../query/sources-and-sinks/object-storage.md#path-format): `nyc_taxi_sample/data/`.
+     1. In the **Path** field, specify the [path to the data](../../query/sources-and-sinks/object-storage.md#path-format): `nyc_taxi_sample/data/`.
      1. Select the compression type: `gzip`.
   
-  1. Under **{{ ui-key.yql.yq-binding-form.binding-format-settings.title }}**, select `csv_with_names` in the **{{ ui-key.yql.yq-binding-form.binding-format.title }}** field.
+  1. Under **Format settings**, select `csv_with_names` in the **Format** field.
 
-  1. Under **{{ ui-key.yql.yq-binding-form.binding-fields.title }}**, add two columns with these names and data types:
+  1. Under **Columns**, add two columns with these names and data types:
 
      * `tpep_pickup_datetime`: `DATETIME`
      * `trip_distance`: `DOUBLE`
   
-  1. To verify the data you specified is correct, click **{{ ui-key.yql.yq-binding-form.binding-preview.button-text }}**. A table should appear below.
-  1. Click **{{ ui-key.yql.yq-binding-form.binding-create.button-text }}**.
+  1. To verify the data you specified is correct, click **Preview**. A table should appear below.
+  1. Click **Create**.
 
 {% endlist %}
 
@@ -209,16 +209,16 @@ Configure Hive partitioning:
    
      1. In the [management console]({{ link-console-main }}), select `data-folder`.
      1. [Navigate]({{ link-console-yq }}) to **{{ ui-key.yacloud.iam.folder.dashboard.label_yq_ru }}**.
-     1. Navigate to the **{{ ui-key.yql.yq-ide-aside.bindings.tab-text }}** tab.
-     1. In the row with `yq_binding`, click ![ellipsis](../../_assets/console-icons/ellipsis.svg) and select **{{ ui-key.yql.yq-binding-actions.clone-binding.menu-item-text }}**.
+     1. Navigate to the **Bindings** tab.
+     1. In the row with `yq_binding`, click ![ellipsis](../../_assets/console-icons/ellipsis.svg) and select **Clone**.
      1. Enter a name for the binding: `yq_tutorial_hive_partitioned`.
-     1. Under **{{ ui-key.yql.yq-schema.schema-partitioning.section-header }}**:
+     1. Under **Partitioned columns**:
 
-        1. Select **{{ ui-key.yql.yq-binding-form.projection-radio.disabled.label }}**.
+        1. Select **Basic**.
         1. Add a column named `year` with the `UINT32` data type.
         1. Add a column named `month` with the `UINT32` data type.
 
-     1. Click **{{ ui-key.yql.yq-binding-form.binding-modify.button-text }}**.
+     1. Click **Modify**.
    
    {% endlist %}
 
@@ -244,28 +244,28 @@ Configure partition projection:
    
      1. In the [management console]({{ link-console-main }}), select `data-folder`.
      1. [Navigate]({{ link-console-yq }}) to **{{ ui-key.yacloud.iam.folder.dashboard.label_yq_ru }}**.
-     1. Navigate to the **{{ ui-key.yql.yq-ide-aside.bindings.tab-text }}** tab.
-     1. In the row with `yq_binding`, click ![ellipsis](../../_assets/console-icons/ellipsis.svg) and select **{{ ui-key.yql.yq-binding-actions.clone-binding.menu-item-text }}**.
+     1. Navigate to the **Bindings** tab.
+     1. In the row with `yq_binding`, click ![ellipsis](../../_assets/console-icons/ellipsis.svg) and select **Clone**.
      1. Enter a name for the binding: `yq_tutorial_partition_projection`.
-     1. Under **{{ ui-key.yql.yq-schema.schema-partitioning.section-header }}**:
+     1. Under **Partitioned columns**:
         
-        1. Select **{{ ui-key.yql.yq-binding-form.projection-radio.enabled.label }}**.
+        1. Select **Extended**.
         1. Add a column named `year` with the `UINT32` data type:
-           * **{{ ui-key.yql.yq-binding-form.projection-format-type.title }}**: `integer`
-           * **{{ ui-key.yql.yq-binding-form.projection-int-interval.title }}**:
-             * **{{ ui-key.yql.yq-binding-form.projection-date-interval-min.placeholder }}**: `2019`
-             * **{{ ui-key.yql.yq-binding-form.projection-date-interval-max.placeholder }}**: `2024`
-             * **{{ ui-key.yql.yq-binding-form.projection-date-interval-step.title }}**: 1
-           * **{{ ui-key.yql.yq-binding-form.projection-int-fixed-width.title }}**: 2
+           * **Format type**: `integer`
+           * **Interval**:
+             * **Min**: `2019`
+             * **Max**: `2024`
+             * **Step**: 1
+           * **Fixed width**: 2
         1. Add a column named `month` with the `UINT32` data type:
-           * **{{ ui-key.yql.yq-binding-form.projection-format-type.title }}**: `integer`
-           * **{{ ui-key.yql.yq-binding-form.projection-int-interval.title }}**:
-             * **{{ ui-key.yql.yq-binding-form.projection-date-interval-min.placeholder }}**: `1`
-             * **{{ ui-key.yql.yq-binding-form.projection-date-interval-max.placeholder }}**: `12`
-             * **{{ ui-key.yql.yq-binding-form.projection-date-interval-step.title }}**: 1
-           * **{{ ui-key.yql.yq-binding-form.projection-int-fixed-width.title }}**: 2
+           * **Format type**: `integer`
+           * **Interval**:
+             * **Min**: `1`
+             * **Max**: `12`
+             * **Step**: 1
+           * **Fixed width**: 2
 
-     1. Click **{{ ui-key.yql.yq-binding-form.binding-modify.button-text }}**.
+     1. Click **Modify**.
    
    {% endlist %}
 

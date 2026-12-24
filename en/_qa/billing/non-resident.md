@@ -33,7 +33,7 @@ Non-residents of Russia and Kazakhstan must pay all the taxes and fees themselve
 
 To activate a billing account, non-residents of Russia and Kazakhstan need to have it approved by {{ yandex-cloud }} representatives. 
 
-Clicking **{{ ui-key.yacloud.common.create }}** on the **{{ ui-key.yacloud_billing.billing.account.create-new.label_title }}** page will create a billing account with the `PAYMENT_NOT_CONFIRMED` status. Further instructions will be emailed to you at the address specified in your Yandex or Yandex 360 account. It may take up to three business days to activate your account.
+Clicking **{{ ui-key.yacloud.common.create }}** on the **Create a billing account** page will create a billing account with the `PAYMENT_NOT_CONFIRMED` status. Further instructions will be emailed to you at the address specified in your Yandex or Yandex 360 account. It may take up to three business days to activate your account.
 
 #### I received no email with instructions on what to do after creating a billing account. Why? {#account-notification}
 

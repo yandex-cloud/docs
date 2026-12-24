@@ -196,18 +196,18 @@ To view detailed information on the state of individual {{ mmy-name }} hosts:
 
     1. [Navigate]({{ link-monitoring }}) to ![image](../../_assets/console-icons/display-pulse.svg) **{{ ui-key.yacloud.iam.folder.dashboard.label_monitoring }}**.
 
-    1. Under **{{ ui-key.yacloud_monitoring.dashboard.tab.service-dashboards }}**, select:
+    1. Under **Service dashboards**, select:
 
         * **{{ mmy-name }} — Cluster Overview** to set up cluster alerts.
         * **{{ mmy-name }} — Host Overview** to set up host alerts.
 
-    1. Click ![options](../../_assets/console-icons/ellipsis.svg) on the chart of interest and select **{{ ui-key.yacloud_monitoring.alert.button_create-alert }}**.
+    1. Click ![options](../../_assets/console-icons/ellipsis.svg) on the chart of interest and select **Create alert**.
 
-    1. If the chart displays multiple metrics, select the data query for the relevant metric and click **{{ ui-key.yacloud_monitoring.dialog.confirm.button_continue }}**. For more on the query language, see [this {{ monitoring-full-name }} guide](../../monium/concepts/querying.md).
+    1. If the chart displays multiple metrics, select the data query for the relevant metric and click **Continue**. For more on the query language, see [this {{ monitoring-full-name }} guide](../../monium/concepts/querying.md).
 
-    1. Set the `{{ ui-key.yacloud_monitoring.alert.status_alarm }}` and `{{ ui-key.yacloud_monitoring.alert.status_warn }}` alert thresholds.
+    1. Set the `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}` and `{{ ui-key.yacloud.dashboard.monium.statusWarning }}` alert thresholds.
 
-    1. Click **{{ ui-key.yacloud_monitoring.alert.button_create-alert }}**.
+    1. Click **Create alert**.
 
 {% endlist %}
 
@@ -215,7 +215,7 @@ To view detailed information on the state of individual {{ mmy-name }} hosts:
 
 Recommended threshold values for selected metrics:
 
-| Metric                             | Internal metric name               | `{{ ui-key.yacloud_monitoring.alert.status_alarm }}`                   | `{{ ui-key.yacloud_monitoring.alert.status_warn }}`                 |
+| Metric                             | Internal metric name               | `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}`                   | `{{ ui-key.yacloud.dashboard.monium.statusWarning }}`                 |
 |-------------------------------------|:-------------------------:|:-------------------------:|:-------------------------:|
 | Replication lag                 | `mysql_replication_lag`   | `600`                     | `60`                      |
 | Number of healthy hosts   | `mysql_is_alive`          | `<number_of_hosts> - 2` | `<number_of_hosts> - 1` |
@@ -223,10 +223,10 @@ Recommended threshold values for selected metrics:
 | Storage space used    | `disk.used_bytes`         | 90% of the storage size  | 80% of the storage size  |
 | CPU usage                      | `cpu.idle`                | `10`                      | `20`                      |
 
-The `{{ ui-key.yacloud_monitoring.alert.status_alarm }}` and `{{ ui-key.yacloud_monitoring.alert.status_warn }}` thresholds for the `disk.used_bytes` metric are specified exclusively in bytes. For example, the recommended values for a 100 GB disk are as follows:
+The `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}` and `{{ ui-key.yacloud.dashboard.monium.statusWarning }}` thresholds for the `disk.used_bytes` metric are specified exclusively in bytes. For example, the recommended values for a 100 GB disk are as follows:
 
-* `{{ ui-key.yacloud_monitoring.alert.status_alarm }}`: `96,636,764,160` bytes (90%)
-* `{{ ui-key.yacloud_monitoring.alert.status_warn }}`: `85,899,345,920` bytes (80%)
+* `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}`: `96,636,764,160` bytes (90%)
+* `{{ ui-key.yacloud.dashboard.monium.statusWarning }}`: `85,899,345,920` bytes (80%)
 
 You can check the current storage size in the [cluster details](cluster-list.md#get-cluster). For a complete list of supported metrics, see [this {{ monitoring-name }} guide](../../monium/metrics-ref/managed-mysql-ref.md).
 

@@ -2,7 +2,7 @@
 
 # Работа с шаблонами Yandex Data Processing
 
-[Шаблоны Yandex Data Processing](../concepts/data-processing-template.md) позволяют заранее подготовить конфигурацию кластера для проекта и упростить развертывание временных кластеров. Список шаблонов доступен на странице проекта в блоке **Ресурсы проекта** → ![data-proc-template](../../_assets/data-processing/data-processing.svg) **Yandex Data&nbsp;Processing**, вкладка **Доступные**.
+[Шаблоны Yandex Data Processing](../concepts/data-processing-template.md) позволяют заранее подготовить конфигурацию кластера для проекта и упростить развертывание временных кластеров. Список шаблонов доступен на странице проекта в блоке **Ресурсы проекта** → ![data-proc-template](../../_assets/data-processing/data-processing.svg) **Yandex Data Processing**, вкладка **Доступные**.
 
 Для работы с кластерами Yandex Data Processing:
 
@@ -40,7 +40,7 @@
 ## Создать шаблон Yandex Data Processing {#create}
 
 1. Выберите нужный проект в своем сообществе или на [главной странице](https://datasphere.yandex.cloud) DataSphere во вкладке **Недавние проекты**.
-1. В блоке **Ресурсы проекта** нажмите ![data-proc-template](../../_assets/data-processing/data-processing.svg) **Yandex Data&nbsp;Processing**.
+1. В блоке **Ресурсы проекта** нажмите ![data-proc-template](../../_assets/data-processing/data-processing.svg) **Yandex Data Processing**.
 1. Нажмите **Создать шаблон**.
 1. В поле **Имя шаблона** задайте имя. Требования к имени:
 
@@ -53,7 +53,7 @@
 ## Активировать шаблон Yandex Data Processing {#activate}
 
 1. Выберите нужный проект в своем сообществе или на [главной странице](https://datasphere.yandex.cloud) DataSphere во вкладке **Недавние проекты**.
-1. В блоке **Ресурсы проекта** нажмите ![data-proc-template](../../_assets/data-processing/data-processing.svg) **Yandex Data&nbsp;Processing**.
+1. В блоке **Ресурсы проекта** нажмите ![data-proc-template](../../_assets/data-processing/data-processing.svg) **Yandex Data Processing**.
 1. Справа от нужного шаблона нажмите ![options](../../_assets/console-icons/ellipsis.svg) и выберите **Активировать**.
 
 Кластер на основе активированного шаблона Yandex Data Processing будет создан при запуске проекта в IDE.
@@ -61,7 +61,7 @@
 ## Поделиться шаблоном Yandex Data Processing {#share}
 
 1. Выберите нужный проект в своем сообществе или на [главной странице](https://datasphere.yandex.cloud) DataSphere во вкладке **Недавние проекты**.
-1. В блоке **Ресурсы проекта** нажмите ![data-proc-template](../../_assets/data-processing/data-processing.svg) **Yandex Data&nbsp;Processing**.
+1. В блоке **Ресурсы проекта** нажмите ![data-proc-template](../../_assets/data-processing/data-processing.svg) **Yandex Data Processing**.
 1. Выберите нужный шаблон в списке.
 1. Перейдите на вкладку **Доступ**.
 1. Включите опцию видимости напротив названия сообщества, в котором нужно поделиться шаблоном.
@@ -73,14 +73,14 @@
 Вы можете изменить только имя уже созданного шаблона. Чтобы изменить конфигурацию, [создайте](#create) шаблон заново.
 
 1. Выберите нужный проект в своем сообществе или на [главной странице](https://datasphere.yandex.cloud) DataSphere во вкладке **Недавние проекты**.
-1. В блоке **Ресурсы проекта** нажмите ![data-proc-template](../../_assets/data-processing/data-processing.svg) **Yandex Data&nbsp;Processing**.
+1. В блоке **Ресурсы проекта** нажмите ![data-proc-template](../../_assets/data-processing/data-processing.svg) **Yandex Data Processing**.
 1. Выберите нужный шаблон в списке, нажмите ![options](../../_assets/console-icons/ellipsis.svg) и выберите **Редактировать**.
 1. Измените имя и нажмите **Сохранить**.
 
 ## Удалить шаблон Yandex Data Processing {#delete}
 
 1. Выберите нужный проект в своем сообществе или на [главной странице](https://datasphere.yandex.cloud) DataSphere во вкладке **Недавние проекты**.
-1. В блоке **Ресурсы проекта** нажмите ![data-proc-template](../../_assets/datasphere/data-processing-template.svg) **Yandex Data&nbsp;Processing**.
+1. В блоке **Ресурсы проекта** нажмите ![data-proc-template](../../_assets/datasphere/data-processing-template.svg) **Yandex Data Processing**.
 1. Выберите в списке шаблон, который нужно удалить.
 1. Нажмите ![options](../../_assets/console-icons/ellipsis.svg) и выберите **Удалить**.
 1. Нажмите **Подтвердить**.

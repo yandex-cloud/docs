@@ -92,7 +92,7 @@ _Окружение {{ sd-name }}_ — это контейнер, который
 
 Для внесения изменений в конфигурацию и возобновления проверок безопасности, [активируйте](../operations/workspaces/deactivate-activate.md#deactivate) окружение.  
 
-Чтобы посмотреть статус всех окружений, перейдите на страницу ![sliders](../../_assets/console-icons/sliders.svg) **{{ ui-key.yacloud_org.security-center.label_settings }}** и откройте вкладку **{{ ui-key.yacloud_org.security.settings.SettingsPageLayout.workspacesLabel_kZyU1 }}**.
+Чтобы посмотреть статус всех окружений, перейдите на страницу ![sliders](../../_assets/console-icons/sliders.svg) **Алерты** и откройте вкладку **{{ ui-key.yacloud_org.security.settings.SettingsPageLayout.workspacesLabel_kZyU1 }}**.
 
 #### Полезные ссылки {#see-also}
 

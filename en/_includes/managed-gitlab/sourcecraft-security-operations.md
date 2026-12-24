@@ -11,11 +11,11 @@
 - {{ src-name }} UI {#src}
 
   1. Open the {{ src-name }} [home page]({{ link-src-main }}).
-  1. Navigate to the **{{ ui-key.sourcecraft.lib.organizations_5CjkW }}** list and select the {{ yandex-cloud }} organization containing the {{ GL }} instance.
-  1. On the organization's page, under ![image](../../_assets/console-icons/shield-exclamation.svg) **{{ ui-key.sourcecraft.mainApp.route_security_4Dbxc }}**, open the ![image](../../_assets/console-icons/circles-4-square.svg) **{{ ui-key.sourcecraft.mainApp.route_security-overview_dQuX9 }}** section.
+  1. Navigate to the **Organizations** list and select the {{ yandex-cloud }} organization containing the {{ GL }} instance.
+  1. On the organization's page, under ![image](../../_assets/console-icons/shield-exclamation.svg) **Security**, open the ![image](../../_assets/console-icons/circles-4-square.svg) **Overview** section.
   1. Make sure the {{ src-name }} Security add-on is enabled. If a prompt to enable the **Security** add-on appears instead of scan results, enable it for the selected organization.
 
-      If a trial period is available, click **{{ ui-key.sourcecraft.appsec.paywall-action-billing_e7ueS }}** and follow the instructions in the UI. If you do not have permission to connect the add-on, contact your organization's administrator.
+      If a trial period is available, click **Start free trial** and follow the instructions in the UI. If you do not have permission to connect the add-on, contact your organization's administrator.
 
 {% endlist %}
 

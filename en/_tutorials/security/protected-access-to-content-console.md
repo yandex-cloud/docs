@@ -417,7 +417,7 @@ This will create a VM named `mywebserver` in your folder. To [connect](../../com
 
       1. In the [management console]({{ link-console-main }}), select the folder to create your resources in.
       1. [Navigate]({{ link-console-main }}/link/certificate-manager) to **{{ ui-key.yacloud.iam.folder.dashboard.label_certificate-manager }}**.
-      1. Click **{{ ui-key.yacloud.certificate-manager.button_empty-action }}** and select **{{ ui-key.yacloud.certificate-manager.action_request }}**.
+      1. Click **{{ ui-key.yacloud.certificate-manager.button_empty-action }}** and select **{{ ui-key.yacloud.certificate-manager.managedCertificate_7sBNF }}**.
       1. In the window that opens, specify `mymanagedcert` in the **{{ ui-key.yacloud.certificate-manager.metadata.field_name }}** field.
       1. In the **{{ ui-key.yacloud.certificate-manager.request.field_domains }}** field, specify your domain name, e.g., `example.com`.
 
@@ -802,22 +802,27 @@ This will create a VM named `mywebserver` in your folder. To [connect](../../com
   1. [Navigate]({{ link-console-main }}/link/cdn) to **{{ ui-key.yacloud.iam.folder.dashboard.label_cdn }}**.
   1. Click **{{ ui-key.yacloud.cdn.button_resource-create }}**.
   1. Configure the basic CDN resource settings:
-      * Under **{{ ui-key.yacloud.cdn.label_section-content }}**:
-        * Enable **{{ ui-key.yacloud.cdn.label_access }}**.
+      * Under **{{ ui-key.yacloud.cdn.label_resource-content }}**:
+        * Turn on **{{ ui-key.yacloud.cdn.label_access }}**.
         * In the **{{ ui-key.yacloud.cdn.label_content-query-type }}** field, select `{{ ui-key.yacloud.cdn.value_query-type-one-origin }}`.
         * In the **{{ ui-key.yacloud.cdn.label_source-type }}** field, select `{{ ui-key.yacloud.cdn.value_source-type-url }}`.
         * In the **{{ ui-key.yacloud.cdn.field_origin }}** field, specify `<bucket_name>.{{ s3-web-host }}`, where `<bucket_name>` is the name of the bucket you created earlier, which the CDN resource uses as a source.
-        * In the **{{ ui-key.yacloud.cdn.label_protocol }}** field, select `{{ ui-key.yacloud.cdn.value_protocol-match }}`.
-        * In the **{{ ui-key.yacloud.cdn.label_personal-domain }}** field, specify the domain name you intend to assign to your CDN resource, e.g., `cdn.example.com`.
-      * Under **{{ ui-key.yacloud.cdn.label_section-additional }}**:
-        * In the **{{ ui-key.yacloud.cdn.label_redirect }}** field, select `{{ ui-key.yacloud.cdn.value_do-not-use }}`.
-        * In the **{{ ui-key.yacloud.cdn.label_certificate-type }}** field, select `{{ ui-key.yacloud.cdn.value_certificate-custom }}` and then the `mymanagedcert` certificate you created earlier from the list that opens.
+        * In the **{{ ui-key.yacloud.cdn.label_protocol }}** field, select `{{ ui-key.yacloud.cdn.value_host-header-resend }}`.
         * In the **{{ ui-key.yacloud.cdn.label_host-header }}** field, select `{{ ui-key.yacloud.cdn.value_host-header-custom }}`. Then, in the **{{ ui-key.yacloud.cdn.label_custom-host-header }}** field that opens, specify `<bucket_name>.{{ s3-web-host }}`, where `<bucket_name>` is the name of the bucket you created earlier, which the CDN resource uses as a source.
+        * In the **{{ ui-key.yacloud.cdn.label_personal-domain }}** field, specify the domain name you intend to assign to your CDN resource, e.g., `cdn.example.com`.
+
+      * Under **{{ ui-key.yacloud.cdn.label_additional }}**, in the **{{ ui-key.yacloud.cdn.label_certificate-type }}** field, select `{{ ui-key.yacloud.cdn.value_certificate-custom }}` and then the `mymanagedcert` certificate you created earlier from the list that opens.
+
+      * Under **{{ ui-key.yacloud.cdn.label_resource-security }}**:
+
+        * In the **{{ ui-key.yacloud.cdn.label_redirect }}** field, select `{{ ui-key.yacloud.cdn.value_do-not-use }}`.
         * Enable **{{ ui-key.yacloud.cdn.field_secure-key-enabled }}**:
-          1. In the **{{ ui-key.yacloud.cdn.field_secure-key }}** fieled that appears, specify a secret key, a string of 6 to 32 characters. It will be transmitted to the CDN resource configuration and used to generate and check signed URLs.
+          1. In the **{{ ui-key.yacloud.cdn.field_secure-key }}** field that appears, specify a secret key, a string of 6 to 32 characters. It will be transmitted to the CDN resource configuration and used to generate and check signed URLs.
           1. In the **{{ ui-key.yacloud.cdn.field_secure-key-type }}** field, select `{{ ui-key.yacloud.cdn.value_secure-key-type-enable }}`.
   1. Click **{{ ui-key.yacloud.common.continue }}**.
-  1. Under **{{ ui-key.yacloud.cdn.label_resource-cache }}**, **{{ ui-key.yacloud.cdn.label_resource-http-headers }}**, and **Advanced**, leave the default settings, then click **Continue**.
+  1. In the **{{ ui-key.yacloud.cdn.label_resource-cache }}** step, keep the default settings and click **{{ ui-key.yacloud.common.continue }}**.
+  1. In the **{{ ui-key.yacloud.cdn.label_resource-http-headers }}** step, keep the default settings and click **{{ ui-key.yacloud.cdn.button_wizard-create }}**.
+  1. In the **{{ ui-key.yacloud.common.label_additionally }}** step, keep the default settings and click **{{ ui-key.yacloud.common.continue }}**.
 
 - {{ yandex-cloud }} CLI {#cli}
 

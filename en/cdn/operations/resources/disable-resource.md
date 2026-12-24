@@ -25,7 +25,7 @@ To suspend a resource, disable end-user access to the content. Proceed as follow
 
   1. In the top-right corner, click ![image](../../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.common.edit }}**.
 
-  1. Under **{{ ui-key.yacloud.cdn.label_section-additional }}**, disable **{{ ui-key.yacloud.cdn.label_access }}**.
+  1. Under **{{ ui-key.yacloud.cdn.label_resource-content }}**, turn off **{{ ui-key.yacloud.cdn.label_access }}**.
 
   1. Click **{{ ui-key.yacloud.common.save }}**.
 
@@ -179,7 +179,7 @@ To restore a resource to working order, enable end-user access to the content. P
 
   1. In the top-right corner, click ![image](../../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.common.edit }}**.
 
-  1. Under **{{ ui-key.yacloud.cdn.label_section-additional }}**, enable **{{ ui-key.yacloud.cdn.label_access }}**.
+  1. Under **{{ ui-key.yacloud.cdn.label_resource-content }}**, turn on **{{ ui-key.yacloud.cdn.label_access }}**.
 
   1. Click **{{ ui-key.yacloud.common.save }}**.
 

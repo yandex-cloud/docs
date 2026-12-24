@@ -79,7 +79,7 @@ Once the status switches to `Inactive`:
 
 To modify the configuration and resume security checks, [activate](../operations/workspaces/deactivate-activate.md#deactivate) the workspace.  
 
-To view the statuses of all workspaces, navigate to the ![sliders](../../_assets/console-icons/sliders.svg) **{{ ui-key.yacloud_org.security-center.label_settings }}** page and open the **{{ ui-key.yacloud_org.security.settings.SettingsPageLayout.workspacesLabel_kZyU1 }}** tab.
+To view the statuses of all workspaces, navigate to the ![sliders](../../_assets/console-icons/sliders.svg) **Alerts** page and open the **{{ ui-key.yacloud_org.security.settings.SettingsPageLayout.workspacesLabel_kZyU1 }}** tab.
 
 
 

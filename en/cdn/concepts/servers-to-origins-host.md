@@ -13,9 +13,9 @@ The `Host` header tells the [origin](origins.md) which domain name the content i
 
 To make sure CDN servers send correct requests to origins, configure the `Host` HTTP header value for such requests:
 
-* **{{ ui-key.yacloud.cdn.value_host-header-default }}**: First [domain name for content distribution](resource.md#hostnames) specified in the CDN resource settings.
+* **{{ ui-key.yacloud.cdn.label_cname }}**: First [domain name for content distribution](resource.md#hostnames) specified in the CDN resource settings.
 * **{{ ui-key.yacloud.cdn.value_host-header-custom }}**: Arbitrary domain name.
-* **{{ ui-key.yacloud.cdn.value_protocol-match }}**: Same value as the `Host` header value in the client request to CDN.
+* **{{ ui-key.yacloud.cdn.value_host-header-resend }}**: Same value as the `Host` header value in the client request to CDN.
 
 The `Host` header value is selected when creating a resource. You can change it afterwards along with other basic resource settings. For more information, see these guides:
 
@@ -34,7 +34,7 @@ Choosing the correct setting for the `Host` header depends on the origins you us
 
   In other cases, the setting depends on what requests the origin accepts.
 
-  > For example, in [blue-green and canary deployment scenarios](../tutorials/blue-green-canary-deployment.md), the L7 load balancer is configured to accept requests with two values of the `Host` header. For the CDN resource, the `{{ ui-key.yacloud.cdn.value_protocol-match }}` option is selected.
+  > For example, in [blue-green and canary deployment scenarios](../tutorials/blue-green-canary-deployment.md), the L7 load balancer is configured to accept requests with two values of the `Host` header. For the CDN resource, the `{{ ui-key.yacloud.cdn.value_host-header-resend }}` option is selected.
 
   To check that the origin accepts requests with the selected `Host` header value correctly, run this command:
 

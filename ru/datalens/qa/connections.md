@@ -96,9 +96,9 @@ db_message": "odyssey: ***********: SSL is required"
 
 ### Что делать, если при создании подключения возникает ошибка `ERR.DS_API.US.BAD_REQUEST data.key should not start with /`? {#bad-request-data-key}
 
-Ошибка может возникнуть при создании подключения в корне иерархии {{ datalens-name }}, внутри каталога **«{{ ui-key.datalens.component.aside-header.view.switch_root }}»**.
+Ошибка может возникнуть при создании подключения в корне иерархии {{ datalens-name }}, внутри каталога **«Все объекты»**.
 
-После нажатия кнопки **{{ ui-key.datalens.connection.connections-list.modify.button_create-connection }}** укажите во всплывающем окне другой каталог.
+После нажатия кнопки **Создать подключение** укажите во всплывающем окне другой каталог.
 
 ### Что делать, если при подключении к API {{ metrika }} возникает ошибка `direct_client_logins`? {#metrika-direct-client-logins}
 

@@ -36,6 +36,12 @@ The maximum string length in characters is 2000. ||
 A filter expression that filters resources listed in the response.
 
 The maximum string length in characters is 1000. ||
+|| type | **enum** (SignatureCertificateType)
+
+Type of certificates to list.
+
+- `SIGN_RESPONSE`: Sign SAML responses.
+- `ENCRYPT_RESPONSE`: Encrypt assertions in SAML responses. ||
 |#
 
 ## Response {#yandex.cloud.organizationmanager.v1.idp.application.saml.ListSignatureCertificatesResponse}

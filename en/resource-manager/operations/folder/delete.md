@@ -24,7 +24,7 @@ Deleting a folder may be denied if there is a `resourceManager.denyFolderRemoval
 
      ![delete-folder1](../../../_assets/resource-manager/delete-folder-1.png)
 
-  1. Select a folder deletion delay: a time period after which the folder will be deleted. Select one of the suggested periods or `{{ ui-key.yacloud_billing.component.iam-delete-folder-or-cloud-dialog.label_delete-now }}`. The default folder deletion delay is 7 days.
+  1. Select a folder deletion delay: a time period after which the folder will be deleted. Select one of the suggested periods or `{{ ui-key.yacloud_components.cloud.label_delete-now }}`. The default folder deletion delay is 7 days.
   1. Enter the folder name to confirm deletion. 
   1. Click **{{ ui-key.yacloud.common.delete }}**.
 

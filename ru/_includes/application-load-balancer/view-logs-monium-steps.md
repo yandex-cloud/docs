@@ -1,7 +1,7 @@
 Для просмотра логов нужна роль [monium.logs.reader](../../monium/security/index.md#monium-logs-reader) на каталог с балансировщиком.
 
 1. Откройте [{{ monium-name }}]({{ link-monium }}). Просмотр логов в интерфейсе {{ alb-name }} пока недоступен.
-1. На панели слева выберите ![compass](../../_assets/console-icons/compass.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.all-panel.menu.category.explore }}** → **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.logs.title }}**.
+1. На панели слева выберите ![compass](../../_assets/console-icons/compass.svg) **Обзор** → **Логи**.
 1. Задайте период поиска логов.
 1. В строке запроса укажите значения меток:
 
@@ -15,7 +15,7 @@
    {project="folder__<идентификатор_каталога>", service="__application-load-balancer__", resource_id="<идентификатор_балансировщика>"}
    ```
 
-1. Нажмите **{{ ui-key.yacloud_monitoring.querystring.action.execute-query }}**. Чтобы посмотреть содержимое записи, разверните ее.
+1. Нажмите **Выполнить запрос**. Чтобы посмотреть содержимое записи, разверните ее.
 
 Для дополнительной фильтрации используйте [язык запросов {{ monium-name }}](../../monium/logs/query.md).
 

@@ -24,16 +24,22 @@ Filtering is only supported by external_group_id or internal_group_id
 ||Field | Description ||
 || federation_id | **string**
 
-Required field.
+Required field. ID of the federation.
 
 The maximum string length in characters is 50. ||
 || page_size | **int64**
 
+Maximum number of items to return.
+
 Acceptable values are 0 to 1000, inclusive. ||
 || page_token | **string**
 
+Page token from the previous list response.
+
 The maximum string length in characters is 2000. ||
 || filter | **string**
+
+Filter by `external_group_id` or `internal_group_id`.
 
 The maximum string length in characters is 1000. ||
 |#
@@ -54,8 +60,12 @@ The maximum string length in characters is 1000. ||
 
 #|
 ||Field | Description ||
-|| group_mapping_items[] | **[GroupMappingItem](#yandex.cloud.organizationmanager.v1.GroupMappingItem)** ||
-|| next_page_token | **string** ||
+|| group_mapping_items[] | **[GroupMappingItem](#yandex.cloud.organizationmanager.v1.GroupMappingItem)**
+
+Group mapping items for the federation. ||
+|| next_page_token | **string**
+
+Token for the next page. Empty when there are no more results. ||
 |#
 
 ## GroupMappingItem {#yandex.cloud.organizationmanager.v1.GroupMappingItem}

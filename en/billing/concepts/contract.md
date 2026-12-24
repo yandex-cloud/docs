@@ -46,7 +46,7 @@ Depending on which company you signed the agreement with, you can find the agree
 
 ## Agreement details {#info}
 
-For agreement number and type info, refer to **{{ ui-key.yacloud_billing.billing.account.overview.section_contract }}** on the ![image](../../_assets/console-icons/flag.svg) **{{ ui-key.yacloud_org.billing.account.switch_overview }}** page in {{ billing-name }}.
+For agreement number and type info, refer to **Information about the agreement** on the ![image](../../_assets/console-icons/flag.svg) **{{ ui-key.yacloud_org.billing.account.switch_overview }}** page in {{ billing-name }}.
 
 ## Agreement termination {#termination}
 

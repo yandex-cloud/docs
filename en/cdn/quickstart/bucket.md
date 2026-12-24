@@ -42,23 +42,12 @@ Set up content distribution over a CDN with an {{ objstorage-name }} [bucket](..
 1. [Navigate]({{ link-console-main }}/link/cdn) to **{{ ui-key.yacloud.iam.folder.dashboard.label_cdn }}**.
 1. In the ![image](../../_assets/console-icons/nodes-right.svg) **{{ ui-key.yacloud.cdn.label_resources-list }}** tab, click **{{ ui-key.yacloud.cdn.button_resource-create }}**.
 1. Under **{{ ui-key.yacloud.cdn.value_stepper-main-settings }}**, configure the basic CDN resource settings:
-   * Under **{{ ui-key.yacloud.cdn.label_section-content }}**:
-      * Enable **{{ ui-key.yacloud.cdn.label_access }}**.
+   * Under **{{ ui-key.yacloud.cdn.label_resource-content }}**:
+      * Turn on **{{ ui-key.yacloud.cdn.label_access }}**.
       * In the **{{ ui-key.yacloud.cdn.label_content-query-type }}** field, select `{{ ui-key.yacloud.cdn.value_query-type-one-origin }}`.
-      * In the **{{ ui-key.yacloud.cdn.label_source-type }}** field, select `{{ ui-key.yacloud.cdn.value_source-type-bucket }}`.
+      * In the **{{ ui-key.yacloud.cdn.label_source-type }}** field, select `{{ ui-key.yacloud.cdn.label_bucket }}`.
       * In the **{{ ui-key.yacloud.cdn.label_bucket }}** field, select the bucket you created in {{ objstorage-name }}.
       * In the **{{ ui-key.yacloud.cdn.label_protocol }}** field, select `{{ ui-key.yacloud.common.label_http }}`.
-      * In the **{{ ui-key.yacloud.cdn.label_personal-domain }}** field, specify the primary domain name you will use in your website links to CDN-hosted content, e.g., `cdn.example.com`.
-
-         {% note alert %}
-
-         You cannot change the primary domain name used for content distribution after creating a CDN resource.
-
-         {% endnote %}
-
-   * Under **{{ ui-key.yacloud.cdn.label_section-additional }}**:
-      * In the **{{ ui-key.yacloud.cdn.label_redirect }}** field, select `{{ ui-key.yacloud.cdn.value_do-not-use }}`.
-      * In the **{{ ui-key.yacloud.cdn.label_certificate-type }}** field, select `{{ ui-key.yacloud.cdn.value_certificate-no }}`.
       * In the **{{ ui-key.yacloud.cdn.label_host-header }}** field, select `{{ ui-key.yacloud.cdn.value_host-header-custom }}`.
       * In the **{{ ui-key.yacloud.cdn.label_custom-host-header }}** field, specify the domain name from the [bucket URL](../../storage/concepts/bucket.md#bucket-url) in `<bucket_name>.{{ s3-storage-host }}` format, omitting the schema (`http` or `https`). Here is an example:
 
@@ -72,8 +61,22 @@ Set up content distribution over a CDN with an {{ objstorage-name }} [bucket](..
 
          {% endnote %}
 
+      * In the **{{ ui-key.yacloud.cdn.label_personal-domain }}** field, specify the primary domain name you will use in your website links to CDN-hosted content, e.g., `cdn.example.com`.
+
+         {% note alert %}
+
+         You cannot change the primary domain name used for content distribution after creating a CDN resource.
+
+         {% endnote %}
+
+   * Under **{{ ui-key.yacloud.cdn.label_additional }}**, in the **{{ ui-key.yacloud.cdn.label_certificate-type }}** field, select `{{ ui-key.yacloud.cdn.value_do-not-use }}`.
+
+   * Under **{{ ui-key.yacloud.cdn.label_resource-security }}**, in the **{{ ui-key.yacloud.cdn.label_redirect }}** field, select `{{ ui-key.yacloud.cdn.value_do-not-use }}`.
+
 1. Click **{{ ui-key.yacloud.common.continue }}**.
-1. Under **{{ ui-key.yacloud.cdn.label_resource-cache }}**, **{{ ui-key.yacloud.cdn.label_resource-http-headers }}**, and **Advanced**, leave the default settings, then click **Continue**. You can configure these settings later, if required.
+1. In the **{{ ui-key.yacloud.cdn.label_resource-cache }}** step, keep the default settings and click **{{ ui-key.yacloud.common.continue }}**.
+1. In the **{{ ui-key.yacloud.cdn.label_resource-http-headers }}** step, keep the default settings and click **{{ ui-key.yacloud.cdn.button_wizard-create }}**.
+1. In the **{{ ui-key.yacloud.common.label_additionally }}** step, keep the default settings and click **{{ ui-key.yacloud.common.continue }}**. You can change these settings later.
 
 {% include [create-resource-time](../../_includes/cdn/create-resource-time.md) %}
 

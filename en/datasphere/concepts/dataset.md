@@ -35,7 +35,7 @@ For each dataset, the following information is stored:
 * Name of the user who created the dataset.
 * Dataset creation date in [UTC](https://en.wikipedia.org/wiki/Coordinated_Universal_Time) format, e.g., `July 18, 2022, 14:23`.
 
-To view dataset details, click its name in the project's dataset list. On the dataset's **{{ ui-key.yc-ui-datasphere.common.overview }}** tab, you can see:
+To view dataset details, click its name in the project's dataset list. On the dataset's **Overview** tab, you can see:
 
 * [Availability zone](../../overview/concepts/geo-scope.md) the dataset is stored in.
 * Size.

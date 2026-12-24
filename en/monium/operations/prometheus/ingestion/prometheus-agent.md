@@ -200,7 +200,7 @@ To view metrics your agent transfers to {{ managed-prometheus-name }}:
   1. [Navigate]({{ link-monitoring }}) to **{{ monitoring-short-name }}**.
   1. Navigate to **{{ prometheus-name }}**.
   1. Select the workspace your VM metrics are written to.
-  1. Open the **Metrics** tab and enter a **{{ ui-key.yacloud_monitoring.prometheus.query.label }}** to view:
+  1. Open the **Metrics** tab and enter a **Query in PromQL** to view:
      
      * Linux system metrics: `{job="linux_metrics", instance="<VM_name>", __name__="<metric_name>"}`.
 
@@ -218,6 +218,6 @@ To view metrics your agent transfers to {{ managed-prometheus-name }}:
 
          Example: `{job="web_server", instance="my_server:9100", __name__="http_requests_total"}`.
   
-  1. Click **{{ ui-key.yacloud_monitoring.prometheus.query.action_execute }}**.
+  1. Click **Execute**.
 
 {% endlist %}

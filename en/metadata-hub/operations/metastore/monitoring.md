@@ -94,11 +94,11 @@ To configure [cluster](#monitoring-cluster) state indicator alerts:
 
   1. In the [management console]({{ link-console-main }}), select the folder with the cluster for which you want to set up alerts.
   1. [Go]({{ link-monitoring }}) to ![image](../../../_assets/console-icons/display-pulse.svg) **{{ ui-key.yacloud.iam.folder.dashboard.label_monitoring }}**.
-  1. Under **{{ ui-key.yacloud_monitoring.dashboard.tab.service-dashboards }}**, select  **Managed Service For Hive Metastore – Cluster Overview**.
-  1. Click ![options](../../../_assets/console-icons/ellipsis.svg) on the relevant chart and select **{{ ui-key.yacloud_monitoring.alert.button_create-alert }}**.
-  1. If the chart displays multiple metrics, select the data query for the relevant metric and click **{{ ui-key.yacloud_monitoring.dialog.confirm.button_continue }}**. Learn more about the query language in [this {{ monitoring-full-name }} guide](../../../monium/concepts/querying.md).
-  1. Set the `{{ ui-key.yacloud_monitoring.alert.label_alarm }}` and `{{ ui-key.yacloud_monitoring.alert.label_warning }}` threshold values to trigger the alert.
-  1. Click **{{ ui-key.yacloud_monitoring.alert.button_create-alert }}**.
+  1. Under **Service dashboards**, select  **Managed Service For Hive Metastore – Cluster Overview**.
+  1. Click ![options](../../../_assets/console-icons/ellipsis.svg) on the relevant chart and select **Create alert**.
+  1. If the chart displays multiple metrics, select the data query for the relevant metric and click **Continue**. Learn more about the query language in [this {{ monitoring-full-name }} guide](../../../monium/concepts/querying.md).
+  1. Set the `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}` and `{{ ui-key.yacloud.dashboard.monium.statusWarning }}` threshold values to trigger the alert.
+  1. Click **Create alert**.
 
 {% endlist %}
 
@@ -106,7 +106,7 @@ To configure [cluster](#monitoring-cluster) state indicator alerts:
 
 Recommended threshold values for selected metrics:
 
-| Metric                               | Designation                | `{{ ui-key.yacloud_monitoring.alert-template.threshold-status.alarm }}`                   | `{{ ui-key.yacloud_monitoring.alert-template.threshold-status.warn }}`                 |
+| Metric                               | Designation                | `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}`                   | `{{ ui-key.yacloud.dashboard.monium.statusWarning }}`                 |
 |---------------------------------------|:--------------------------:|:-------------------------:|:-------------------------:|
 | CPU usage                   | `cpu_usage` | 90%                      | 80%                       |
 | RAM usage     | `memory_usage`        | 90% | 80% |

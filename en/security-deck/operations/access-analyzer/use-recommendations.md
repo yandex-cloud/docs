@@ -31,7 +31,7 @@ To view {{ access-analyzer-name }} recommendations:
 
   1. Log in to [{{ sd-full-name }}]({{ link-sd-main }}).
   1. Ensure that the {{ access-analyzer-name }} module is enabled in your [workspace](../../concepts/workspace.md).
-  1. On the left panel, select ![person-gear](../../../_assets/console-icons/person-gear.svg) **{{ ui-key.yacloud_org.ui.label_access-analyzer_4bfVo }}**, and at the top of the screen, select the workspace.
+  1. On the left panel, select ![person-gear](../../../_assets/console-icons/person-gear.svg) **{{ access-analyzer-name }}**, and at the top of the screen, select the workspace.
   1. Navigate to the **{{ ui-key.yacloud_org.security.access-analyzer.AccessAnalyzerPageLayout.recommendations_24yZa }}** tab.
 
 {% endlist %}

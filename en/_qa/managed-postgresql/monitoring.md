@@ -79,10 +79,10 @@ Use [{{ monitoring-full-name }}]({{ link-monitoring }}) and [set up alerts](../.
 
 For `disk.used_bytes`, use notification thresholds with the following recommended values:
 
-* `{{ ui-key.yacloud_monitoring.alert.status_alarm }}`: 90% of disk space.
-* `{{ ui-key.yacloud_monitoring.alert.status_warn }}`: 80% of disk space.
+* `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}`: 90% of disk space.
+* `{{ ui-key.yacloud.dashboard.monium.statusWarning }}`: 80% of disk space.
 
 Thresholds are set in bytes only. For example, the recommended values for a 100 GB disk are as follows:
 
-* `{{ ui-key.yacloud_monitoring.alert.status_alarm }}`: `96636764160` bytes (90%).
-* `{{ ui-key.yacloud_monitoring.alert.status_warn }}`: `85899345920` bytes (80%).
+* `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}`: `96636764160` bytes (90%).
+* `{{ ui-key.yacloud.dashboard.monium.statusWarning }}`: `85899345920` bytes (80%).

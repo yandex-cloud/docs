@@ -22,9 +22,9 @@ To create an analytical query and get started:
 
 1. In the [management console]({{ link-console-main }}), select the folder where you want to create a connection.
 1. In the list of services, select **{{ ui-key.yacloud.iam.folder.dashboard.label_yq_ru }}**.
-1. In the left-hand panel, select ![study](../../_assets/console-icons/graduation-cap.svg) **{{ ui-key.yql.yq-navigation.tutorial.menu-text }}**.
-1. Click **{{ ui-key.yql.yq-tutorial.create-connection.button-label }}**. In the Create connection section, all the parameter fields are pre-filled. Just enter an optional description and click **{{ ui-key.yql.yq-connection-form.create.button-text }}**. You will see the Create data binding screen.
-1. Enter the optional data binding description and click **{{ ui-key.yql.yq-binding-form.binding-create.button-text }}**. This will create the resources required for this tutorial.
+1. In the left-hand panel, select ![study](../../_assets/console-icons/graduation-cap.svg) **Tutorial**.
+1. Click **Create connection**. In the Create connection section, all the parameter fields are pre-filled. Just enter an optional description and click **Create**. You will see the Create data binding screen.
+1. Enter the optional data binding description and click **Create**. This will create the resources required for this tutorial.
 
 From the list on the left-hand panel, select a tutorial section:
 
@@ -41,14 +41,14 @@ To create a streaming query and get started:
 
 1. In the [management console]({{ link-console-main }}), select the folder where you want to create a connection.
 1. In the list of services, select **{{ ui-key.yacloud.iam.folder.dashboard.label_yq_ru }}**.
-1. In the left-hand panel, select ![study](../../_assets/console-icons/graduation-cap.svg) **{{ ui-key.yql.yq-navigation.tutorial.menu-text }}**.
-1. Select `{{ ui-key.yql.yq-tutorial.tutorial-type-toggle.option-streaming }}`.
-1. Click **{{ ui-key.yql.yq-tutorial.create-connection.button-label }}**. In the `create connection` section, some settings are pre-filled.
+1. In the left-hand panel, select ![study](../../_assets/console-icons/graduation-cap.svg) **Tutorial**.
+1. Select `Streaming``.
+1. Click **Create connection**. In the `create connection` section, some settings are pre-filled.
 1. Select an existing database or create a new one.
 1. Select an existing service account or create a new one.
-1. Click **{{ ui-key.yql.yq-connection-form.create.button-text }}**. You will see the `create data binding` screen.
+1. Click **Create**. You will see the `create data binding` screen.
 1. Select an existing data stream or create a new one.
-1. Enter the optional data binding description and click **{{ ui-key.yql.yq-binding-form.binding-create.button-text }}**. This will create the resources required for this tutorial.
+1. Enter the optional data binding description and click **Create**. This will create the resources required for this tutorial.
 
 From the list on the left-hand panel, select a tutorial section:
 

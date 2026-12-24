@@ -37,7 +37,7 @@ alternate:
             * **{{ ui-key.yacloud.k8s.clusters.create.field_address-type }}** — `{{ ui-key.yacloud.k8s.clusters.create.switch_auto }}`.
             * **{{ ui-key.yacloud.mdb.forms.field_security-group }}** — `{{ ui-key.yacloud.component.security-group-field.label_sg-from-list }}`. Укажите группы безопасности для кластера.
 
-        * В блоке **{{ ui-key.yacloud.k8s.clusters.create.section_allocation }}** выберите опцию **{{ ui-key.yacloud.k8s.clusters.create.field_tunnel-mode }}**.
+        * В блоке **{{ ui-key.yacloud.k8s.clusters.create.section_allocation }}** выберите опцию **{{ ui-key.yacloud.k8s.clusters.create.title_cni-cilium }}**.
 
     1. [Создайте для кластера группу узлов](node-group/node-group-create.md) любой подходящей конфигурации.
 

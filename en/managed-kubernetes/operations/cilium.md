@@ -37,7 +37,7 @@ To use the Cilium network policy controller in a cluster:
             * **{{ ui-key.yacloud.k8s.clusters.create.field_address-type }}**: `{{ ui-key.yacloud.k8s.clusters.create.switch_auto }}`.
             * **{{ ui-key.yacloud.mdb.forms.field_security-group }}**: `{{ ui-key.yacloud.component.security-group-field.label_sg-from-list }}`. Specify security groups for the cluster.
 
-        * Under **{{ ui-key.yacloud.k8s.clusters.create.section_allocation }}**, select **{{ ui-key.yacloud.k8s.clusters.create.field_tunnel-mode }}**.
+        * Under **{{ ui-key.yacloud.k8s.clusters.create.section_allocation }}**, select **{{ ui-key.yacloud.k8s.clusters.create.title_cni-cilium }}**.
 
     1. [Create a node group for the cluster](node-group/node-group-create.md) with any suitable configuration.
 

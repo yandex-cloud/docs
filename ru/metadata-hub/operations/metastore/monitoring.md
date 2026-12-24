@@ -94,14 +94,14 @@ alternate:
 
   1. Откройте [{{ monium-name }}]({{ link-monium }}).
   1. На панели сверху выберите проект каталога с кластером: `folder__<идентификатор_каталога>`.
-  1. На панели слева выберите ![layout-cells-large](../../../_assets/console-icons/layout-cells-large.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.dashboards.title }}** и перейдите на вкладку **{{ ui-key.yacloud_monitoring.dashboard.tab.service-dashboards }}**.
+  1. На панели слева выберите ![layout-cells-large](../../../_assets/console-icons/layout-cells-large.svg) **Дашборды** и перейдите на вкладку **Сервисные дашборды**.
   1. Откройте дашборд **Managed Service For Hive Metastore — Cluster Overview**. Если на дашборде доступны параметры, выберите нужный кластер.
   1. На нужном графике нажмите ![rectangle-pulse](../../../_assets/console-icons/rectangle-pulse.svg) **Перейти в Метрики**.
-  1. На панели нужного запроса справа вверху нажмите ![ellipsis](../../../_assets/console-icons/ellipsis.svg) и выберите **Создать алерт по запросу** или **{{ ui-key.yacloud_monitoring.querystring.action.create-alert-from-all-queries }}**.
+  1. На панели нужного запроса справа вверху нажмите ![ellipsis](../../../_assets/console-icons/ellipsis.svg) и выберите **Создать алерт по запросу** или **Создать алерт по всем запросам**.
   1. Укажите название алерта. В блоке **Условия срабатывания** выберите запрос для проверки, функцию агрегации и функцию сравнения. Задайте пороги **Warning** и **Alarm**, окно и задержку вычисления.
   1. Добавьте [канал уведомлений](../../../monium/operations/alert/create-channel.md) и выберите статусы для отправки уведомлений.
-  1. Нажмите **{{ ui-key.yacloud_monitoring.monitoring-alerts.action.calculate-alert }}** и проверьте график, значения запросов и статус алерта.
-  1. Нажмите **{{ ui-key.yacloud_monitoring.actions.common.create }}**.
+  1. Нажмите **Проверить результат** и проверьте график, значения запросов и статус алерта.
+  1. Нажмите **Создать**.
 
 {% endlist %}
 
@@ -115,7 +115,7 @@ alternate:
 
 Рекомендуемые значения порогов для некоторых показателей:
 
-| Метрика                               | Обозначение                | `{{ ui-key.yacloud_monitoring.alert-template.threshold-status.alarm }}`                   | `{{ ui-key.yacloud_monitoring.alert-template.threshold-status.warn }}`                 |
+| Метрика                               | Обозначение                | `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}`                   | `{{ ui-key.yacloud.dashboard.monium.statusWarning }}`                 |
 |---------------------------------------|:--------------------------:|:-------------------------:|:-------------------------:|
 | Использование процессорного времени                   | `cpu_usage.gauge`, `cpu_limit.gauge` | 90%                      | 80%                     |
 | Использование оперативной памяти     | `memory_usage.gauge`, `memory_limit.gauge`        | 90% | 80% |

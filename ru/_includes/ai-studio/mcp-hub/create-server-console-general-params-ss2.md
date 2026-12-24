@@ -1,1 +1,1 @@
-(Опционально) Добавьте создаваемому серверу описание и метки, воспользовавшись кнопками **{{ ui-key.yc-ui-ai-studio.ui.add-description_dYQ89 }}** и **{{ ui-key.yc-ui-ai-studio.components.LabelSet.button_add-label_7L5iz }}**.
+(Опционально) Добавьте создаваемому серверу описание и метки, воспользовавшись кнопками **{{ ui-key.yc-ui-ai-studio.ui.action_add-description_jKfVT }}** и **{{ ui-key.yc-ui-ai-studio.components.LabelSet.button_add-label_7L5iz }}**.

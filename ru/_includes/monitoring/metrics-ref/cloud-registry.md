@@ -17,7 +17,7 @@
 - Интерфейс {{ monium-name }} {#monium}
 
   1. В [{{ monium-name }}]({{ link-monium }}) выберите проект каталога с реестром.
-  1. На панели слева выберите **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.dashboards.title }}** и перейдите на вкладку **{{ ui-key.yacloud_monitoring.dashboard.tab.service-dashboards }}**.
+  1. На панели слева выберите **Дашборды** и перейдите на вкладку **Сервисные дашборды**.
   1. Откройте дашборд **Cloud Registry metrics**.
 
 {% endlist %}

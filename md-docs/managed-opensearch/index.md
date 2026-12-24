@@ -18,6 +18,8 @@
 
 ## Пошаговые инструкции
 
+ - [Проведение учений](operations/zonal-shift.md)
+
  - [Все инструкции](operations/index.md)
 
 ### Кластеры
@@ -115,6 +117,8 @@
  - [Отправка оповещений по электронной почте](tutorials/opensearch-email-notifications.md)
 
 ## Концепции
+
+ - [Учения с отключением зоны доступности](concepts/zonal-shift.md)
 
  - [Взаимосвязь ресурсов сервиса](concepts/index.md)
 

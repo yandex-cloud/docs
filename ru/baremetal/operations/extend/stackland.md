@@ -48,7 +48,7 @@ alternate:
   1. Нажмите кнопку **{{ ui-key.yacloud.baremetal.extend.StacklandListPage.leaveRequest }}**.
   1. Опишите задачу, которую планируете решать с помощью {{ stackland-name }}.
   1. Выберите компоненты {{ stackland-name }}, которые планируете использовать.
-  1. Заполните контактные данные и нажмите кнопку **{{ ui-key.yacloud.baremetal.extend.RequestClusterDialog.actionSubmit }}**.
+  1. Заполните контактные данные и нажмите кнопку **Отправить**.
 
   Специалист {{ yandex-cloud }} свяжется с вами по указанным контактам, чтобы уточнить требования и порядок предоставления решения.
 

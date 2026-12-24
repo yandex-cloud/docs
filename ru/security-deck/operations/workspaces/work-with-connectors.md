@@ -16,7 +16,7 @@ alternate:
 - Интерфейс {{ sd-name }} {#cloud-sd}
 
   1. Перейдите в сервис [{{ sd-full-name }}]({{ link-sd-main }}).
-  1. На панели слева выберите ![alt](../../../_assets/console-icons/shield.svg) **{{ ui-key.yacloud_org.security-center.overview.title_security-deck }}** → ![alt](../../../_assets/console-icons/sliders.svg) **Настройки сервиса**.
+  1. На панели слева выберите ![alt](../../../_assets/console-icons/shield.svg) **{{ ui-key.yacloud_org.security.label_security-deck_wtaTT }}** → ![alt](../../../_assets/console-icons/sliders.svg) **Настройки сервиса**.
   1. Перейдите на вкладку **{{ ui-key.yacloud_org.security.settings.SettingsPageLayout.connectorsLabel_2NoP9 }}**.
   1. Нажмите кнопку **{{ ui-key.yacloud_org.security.workspaces.ConnectorAddField.addNewConnector }}**. В открывшемся окне:
   
@@ -38,7 +38,7 @@ alternate:
 - Интерфейс {{ sd-name }} {#cloud-sd}
 
   1. Перейдите в сервис [{{ sd-full-name }}]({{ link-sd-main }}).
-  1. На панели слева выберите ![alt](../../../_assets/console-icons/shield.svg) **{{ ui-key.yacloud_org.security-center.overview.title_security-deck }}** → ![alt](../../../_assets/console-icons/sliders.svg) **Настройки сервиса**.
+  1. На панели слева выберите ![alt](../../../_assets/console-icons/shield.svg) **{{ ui-key.yacloud_org.security.label_security-deck_wtaTT }}** → ![alt](../../../_assets/console-icons/sliders.svg) **Настройки сервиса**.
   1. Перейдите на вкладку **{{ ui-key.yacloud_org.security.settings.SettingsPageLayout.connectorsLabel_2NoP9 }}**.
   1. Слева от коннектора нажмите значок ![ellipsis](../../../_assets/console-icons/ellipsis.svg) и выберите ![pencil](../../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud_org.actions.edit }}**.
   1. В открывшемся окне измените настройки коннектора и нажмите кнопку **{{ ui-key.yacloud.common.save }}**.
@@ -67,7 +67,7 @@ alternate:
 - Интерфейс {{ sd-name }} {#cloud-sd}
 
   1. Перейдите в сервис [{{ sd-full-name }}]({{ link-sd-main }}).
-  1. На панели слева выберите ![alt](../../../_assets/console-icons/shield.svg) **{{ ui-key.yacloud_org.security-center.overview.title_security-deck }}** → ![alt](../../../_assets/console-icons/sliders.svg) **Настройки сервиса**.
+  1. На панели слева выберите ![alt](../../../_assets/console-icons/shield.svg) **{{ ui-key.yacloud_org.security.label_security-deck_wtaTT }}** → ![alt](../../../_assets/console-icons/sliders.svg) **Настройки сервиса**.
   1. Перейдите на вкладку **{{ ui-key.yacloud_org.security.settings.SettingsPageLayout.connectorsLabel_2NoP9 }}**.
   1. Слева от коннектора нажмите значок ![ellipsis](../../../_assets/console-icons/ellipsis.svg) и выберите ![trash-bin](../../../_assets/console-icons/trash-bin.svg) **{{ ui-key.yacloud_org.security.workspaces.WorkspaceResourcesForm.actionDelete }}**.
   1. В открывшемся окне подтвердите удаление.

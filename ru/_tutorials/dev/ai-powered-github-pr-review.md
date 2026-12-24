@@ -295,13 +295,13 @@
 
       1. В [консоли управления]({{ link-console-main }}) выберите каталог, в котором вы создаете инфраструктуру.
       1. [Перейдите]({{ link-console-ai }}) в сервис **{{ ai-studio-name }}**.
-      1. На панели слева нажмите ![image](../../_assets/console-icons/graph-node.svg) **{{ ui-key.yacloud.serverless-workflows.label_service }}**.
-      1. В правом верхнем углу нажмите **{{ ui-key.yacloud.serverless-workflows.button_create-workflow }}**.
-      1. Выберите способ `{{ ui-key.yacloud.serverless-workflows.spec-editor-type_label_text-editor }}`.
+      1. На панели слева нажмите ![image](../../_assets/console-icons/graph-node.svg) **{{ ui-key.yc-ui-ai-studio.ui.services.workflows_6i1cr }}**.
+      1. В правом верхнем углу нажмите **{{ ui-key.yc-ui-ai-studio.ui.workflows.create-workflow_4sUMA }}**.
+      1. Выберите способ `{{ ui-key.yc-ui-ai-studio.ui.workflows.label_yaml-specification_ub3GK }}`.
       1. В редакторе кода вставьте содержимое созданного ранее файла `yawl-spec.yaml`.
-      1. Раскройте блок ![image](../../_assets/console-icons/sliders.svg) **{{ ui-key.yacloud.serverless-workflows.label_additional-parameters }}**.
+      1. Раскройте блок ![image](../../_assets/console-icons/sliders.svg) **{{ ui-key.yc-ui-ai-studio.ui.workflows.label_additional-parameters_9GABa }}**.
       1. В поле **{{ ui-key.yacloud.common.description }}** укажите `github-ai-review-workflow`.
-      1. В поле **{{ ui-key.yacloud.serverless-workflows.label_service-account }}** выберите созданный ранее сервисный аккаунт `workflow-sa`.
+      1. В поле **Сервисный аккаунт** выберите созданный ранее сервисный аккаунт `workflow-sa`.
       1. (Опционально) [Настройте]({{ link-docs-ai }}ai-studio/operations/workflows/workflow/logs-write) логирование запусков рабочего процесса.
       1. Нажмите **{{ ui-key.yacloud.common.create }}**.
 

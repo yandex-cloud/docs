@@ -20,7 +20,7 @@ alternate:
   1. В [консоли управления]({{ link-console-main }}) выберите каталог, в котором создан ресурс.
   1. [Перейдите]({{ link-console-main }}/link/cdn) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_cdn }}**.
   1. В строке с нужным CDN-ресурсом нажмите значок ![image](../../../_assets/console-icons/ellipsis.svg) и выберите ![image](../../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.common.edit }}**.
-  1. В блоке **{{ ui-key.yacloud.cdn.label_section-content }}** найдите поле **{{ ui-key.yacloud_billing.component.label-set.label_labels }}**.
+  1. В блоке **{{ ui-key.yacloud.cdn.label_resource-content }}** найдите поле **{{ ui-key.yacloud.component.label-set.label_labels_5xABf }}**.
   1. Нажмите кнопку **{{ ui-key.yacloud.component.label-set.button_add-label }}**.
   1. Введите метку в формате `ключ: значение`. Чтобы изменить существующую метку, введите ее ключ и новое значение.
   1. Нажмите **Enter**.
@@ -91,7 +91,7 @@ alternate:
   1. В [консоли управления]({{ link-console-main }}) выберите каталог, в котором создан ресурс.
   1. [Перейдите]({{ link-console-main }}/link/cdn) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_cdn }}**.
   1. Перейдите в нужный CDN-ресурс.
-  1. В блоке **{{ ui-key.yacloud.cdn.label_section-content }}** найдите поле **{{ ui-key.yacloud_billing.component.label-set.label_labels }}**.
+  1. В блоке **{{ ui-key.yacloud.cdn.label_resource-content }}** найдите поле **{{ ui-key.yacloud.component.label-set.label_labels_5xABf }}**.
 
 - CLI {#cli}
 
@@ -155,7 +155,7 @@ alternate:
   1. В [консоли управления]({{ link-console-main }}) выберите каталог, в котором создан ресурс.
   1. [Перейдите]({{ link-console-main }}/link/cdn) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_cdn }}**.
   1. В строке с нужным CDN-ресурсом нажмите значок ![image](../../../_assets/console-icons/ellipsis.svg) и выберите ![image](../../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.common.edit }}**.
-  1. В блоке **{{ ui-key.yacloud.cdn.label_section-content }}** найдите поле **{{ ui-key.yacloud_billing.component.label-set.label_labels }}**.
+  1. В блоке **{{ ui-key.yacloud.cdn.label_resource-content }}** найдите поле **{{ ui-key.yacloud.component.label-set.label_labels_5xABf }}**.
   1. Напротив нужной метки нажмите значок ![image](../../../_assets/console-icons/xmark.svg).
   1. Нажмите кнопку **{{ ui-key.yacloud.common.save }}**.
 

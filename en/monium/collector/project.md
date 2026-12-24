@@ -38,7 +38,7 @@ You should now see the new project in the **Projects** menu.
 
 - {{ monium-name }} UI {#console}
 
-  1. On the [{{ monium-name }}]({{ link-monium }}) home page, select ![alt](../../_assets/console-icons/sliders.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.all-panel.menu.category.configure }}** → ![alt](../../_assets/console-icons/flag.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.project.title }}** on the left.
+  1. On the [{{ monium-name }}]({{ link-monium }}) home page, select ![alt](../../_assets/console-icons/sliders.svg) **{{ ui-key.yacloud.components.AsideNavigation.label_settings_kWbE2 }}** → ![alt](../../_assets/console-icons/flag.svg) **Project settings** on the left.
   1. In the top-left corner, click the current project name and select the project you need.
   1. On the **General information** tab, view information about the project.
   1. On the **Access** tab, configure permissions:

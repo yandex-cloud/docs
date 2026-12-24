@@ -48,7 +48,10 @@ The maximum string length in characters is 50. ||
   "status": "string",
   "labels": "object",
   "createdAt": "string",
-  "updatedAt": "string"
+  "updatedAt": "string",
+  "visibleInMyApps": "boolean",
+  "targetLinkUri": "string",
+  "displayName": "string"
 }
 ```
 
@@ -106,6 +109,16 @@ String in [RFC3339](https://www.ietf.org/rfc/rfc3339.txt) text format. The range
 To work with values in this field, use the APIs described in the
 [Protocol Buffers reference](https://developers.google.com/protocol-buffers/docs/reference/overview).
 In some languages, built-in datetime utilities do not support nanosecond precision (9 digits). ||
+|| visibleInMyApps | **boolean**
+
+Whether the application is visible to assigned users in the My Applications portal.
+Default value: false. ||
+|| targetLinkUri | **string**
+
+Optional URL used by SP to redirect the user to after successful authentication. ||
+|| displayName | **string**
+
+Convenient name of the application. ||
 |#
 
 ## GroupClaimsSettings {#yandex.cloud.organizationmanager.v1.idp.application.oauth.GroupClaimsSettings}

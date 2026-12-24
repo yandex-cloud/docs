@@ -2,7 +2,7 @@
 
 В [консоли управления]({{ link-console-main }}) перейдите на страницу кластера. Чтобы просмотреть [графики кластера](../../managed-mysql/operations/monitoring.md#monitoring-cluster), перейдите в раздел **{{ ui-key.yacloud.mysql.cluster.switch_monitoring }}**. Для [графиков отдельных хостов](../../managed-mysql/operations/monitoring.md#monitoring-hosts) перейдите в раздел **{{ ui-key.yacloud.mysql.cluster.switch_hosts }}** → **{{ ui-key.yacloud.mdb.cluster.hosts.switch_monitoring }}**.
 
-Чтобы посмотреть графики в сервисе [{{ monium-full-name }}]({{ link-monium }}), на главной странице выберите сервисный дашборд **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-mysql }}**. Для просмотра отдельных метрик перейдите в раздел **{{ ui-key.yacloud_monitoring.header.title.mx-mode }}** и задайте параметру `service` значение **{{ ui-key.yacloud_monitoring.services.label_mysql }}**.
+Чтобы посмотреть графики в сервисе [{{ monium-full-name }}]({{ link-monium }}), на главной странице выберите сервисный дашборд **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-mysql }}**. Для просмотра отдельных метрик перейдите в раздел **Метрики** и задайте параметру `service` значение **Managed Service for MySQL**.
 
 #### Как посмотреть логи? {#logs}
 
@@ -65,7 +65,7 @@ SHOW PROCESSLIST;
 
 Используйте сервис [{{ monium-full-name }}]({{ link-monium }}), инструкция по настройке в разделе [{#T}](../../monium/operations/alert/create-alert.md).
 
-При выборе метрики задайте параметру `service` значение **{{ ui-key.yacloud_monitoring.services.label_mysql }}**.
+При выборе метрики задайте параметру `service` значение **Managed Service for MySQL**.
 
 
 #### Как настроить алерт, который срабатывает при заполнении определенного процента дискового пространства? {#disk-space-percentage}
@@ -74,10 +74,10 @@ SHOW PROCESSLIST;
 
 Для `disk.used_bytes` используются пороги для оповещения. Их рекомендуемые значения:
 
-* `{{ ui-key.yacloud_monitoring.alert.status_alarm }}` — 90% дискового пространства.
-* `{{ ui-key.yacloud_monitoring.alert.status_warn }}` — 80% дискового пространства.
+* `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}` — 90% дискового пространства.
+* `{{ ui-key.yacloud.dashboard.monium.statusWarning }}` — 80% дискового пространства.
 
 Значения порогов задаются только в байтах. Например, рекомендуемые значения для диска размером в 100 ГБ:
 
-* `{{ ui-key.yacloud_monitoring.alert.status_alarm }}` — `96636764160` байтов (90%).
-* `{{ ui-key.yacloud_monitoring.alert.status_warn }}` — `85899345920` байтов (80%).
+* `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}` — `96636764160` байтов (90%).
+* `{{ ui-key.yacloud.dashboard.monium.statusWarning }}` — `85899345920` байтов (80%).

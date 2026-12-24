@@ -1,4 +1,4 @@
-You can view all submitted tickets you have access to on the {{ support-center-name }} [home page]({{ link-console-support }}) under **{{ ui-key.support-center.tickets.list.title_ticket_table }}**. 
+You can view all submitted tickets you have access to on the {{ support-center-name }} [home page]({{ link-console-support }}) under **Tickets**. 
 
 To quickly find the ticket you need, use filters and sorting by:
 * Ticket subject or ID.
@@ -10,4 +10,4 @@ To quickly find the ticket you need, use filters and sorting by:
 
   ![image](../../_assets/support/problem-solution/cloud-center-filters.png)
 
-To clear the ticket filters, click **{{ ui-key.support-center.tickets.filters.action_reset-filters }}**.
+To clear the ticket filters, click **Clear**.

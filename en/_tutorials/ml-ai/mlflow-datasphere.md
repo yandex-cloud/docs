@@ -339,11 +339,11 @@ For MLFlow to run automatically after the VM restarts, you need to convert it in
 ## Create secrets {#create-secrets}
 
 1. {% include [find project](../../_includes/datasphere/ui-find-project.md) %}
-1. Under **{{ ui-key.yc-ui-datasphere.project-page.project-resources }}**, click ![secret](../../_assets/console-icons/shield-check.svg) **{{ ui-key.yc-ui-datasphere.resources.secret }}**.
-1. Click **{{ ui-key.yc-ui-datasphere.common.create }}**.
-1. In the **{{ ui-key.yc-ui-datasphere.secret.name }}** field, enter the secret name: `MLFLOW_S3_ENDPOINT_URL`.
-1. In the **{{ ui-key.yc-ui-datasphere.secret.content }}** field, paste the URL: `https://{{ s3-storage-host }}/`.
-1. Click **{{ ui-key.yc-ui-datasphere.common.create }}**.
+1. Under **Project resources**, click ![secret](../../_assets/console-icons/shield-check.svg) **Secret**.
+1. Click **Create**.
+1. In the **Name** field, enter the secret name: `MLFLOW_S3_ENDPOINT_URL`.
+1. In the **Value** field, paste the URL: `https://{{ s3-storage-host }}/`.
+1. Click **Create**.
 1. Create three more secrets:
    * `MLFLOW_TRACKING_URI` with the `http://<VM_internal_IP_address>:8000` value.
    * `AWS_ACCESS_KEY_ID` with the static key ID.

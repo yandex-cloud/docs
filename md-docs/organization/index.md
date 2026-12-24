@@ -660,6 +660,10 @@
 
  - [Overview](cli-ref/v0/idp/application/linked/application/index.md)
 
+ - [add-access-bindings](cli-ref/v0/idp/application/linked/application/add-access-bindings.md)
+
+ - [add-assignments](cli-ref/v0/idp/application/linked/application/add-assignments.md)
+
  - [create](cli-ref/v0/idp/application/linked/application/create.md)
 
  - [delete](cli-ref/v0/idp/application/linked/application/delete.md)
@@ -668,7 +672,17 @@
 
  - [list](cli-ref/v0/idp/application/linked/application/list.md)
 
+ - [list-access-bindings](cli-ref/v0/idp/application/linked/application/list-access-bindings.md)
+
+ - [list-assignments](cli-ref/v0/idp/application/linked/application/list-assignments.md)
+
  - [reactivate](cli-ref/v0/idp/application/linked/application/reactivate.md)
+
+ - [remove-access-bindings](cli-ref/v0/idp/application/linked/application/remove-access-bindings.md)
+
+ - [remove-assignments](cli-ref/v0/idp/application/linked/application/remove-assignments.md)
+
+ - [set-access-bindings](cli-ref/v0/idp/application/linked/application/set-access-bindings.md)
 
  - [suspend](cli-ref/v0/idp/application/linked/application/suspend.md)
 
@@ -1118,6 +1132,10 @@
 
  - [Overview](cli-ref/idp/application/linked/application/index.md)
 
+ - [add-access-bindings](cli-ref/idp/application/linked/application/add-access-bindings.md)
+
+ - [add-assignments](cli-ref/idp/application/linked/application/add-assignments.md)
+
  - [create](cli-ref/idp/application/linked/application/create.md)
 
  - [delete](cli-ref/idp/application/linked/application/delete.md)
@@ -1126,7 +1144,17 @@
 
  - [list](cli-ref/idp/application/linked/application/list.md)
 
+ - [list-access-bindings](cli-ref/idp/application/linked/application/list-access-bindings.md)
+
+ - [list-assignments](cli-ref/idp/application/linked/application/list-assignments.md)
+
  - [reactivate](cli-ref/idp/application/linked/application/reactivate.md)
+
+ - [remove-access-bindings](cli-ref/idp/application/linked/application/remove-access-bindings.md)
+
+ - [remove-assignments](cli-ref/idp/application/linked/application/remove-assignments.md)
+
+ - [set-access-bindings](cli-ref/idp/application/linked/application/set-access-bindings.md)
 
  - [suspend](cli-ref/idp/application/linked/application/suspend.md)
 
@@ -1612,6 +1640,12 @@
 
  - [Cancel](idp/api-ref/grpc/Operation/cancel.md)
 
+##### PasswordAuth
+
+ - [Overview](idp/api-ref/grpc/PasswordAuth/index.md)
+
+ - [BeginAuthentication](idp/api-ref/grpc/PasswordAuth/beginAuthentication.md)
+
 ##### Synchronization
 
  - [Overview](idp/api-ref/grpc/Synchronization/index.md)
@@ -1712,9 +1746,53 @@
 
  - [ResolveExternalIds](idp/api-ref/grpc/User/resolveExternalIds.md)
 
+ - [GetUserBlock](idp/api-ref/grpc/User/getUserBlock.md)
+
+ - [RemoveUserBlock](idp/api-ref/grpc/User/removeUserBlock.md)
+
  - [GetPasswordChanges](idp/api-ref/grpc/User/getPasswordChanges.md)
 
  - [CommitPassword](idp/api-ref/grpc/User/commitPassword.md)
+
+##### Linked Application API
+
+ - [Overview](idp/application/linked/api-ref/grpc/index.md)
+
+###### Application
+
+ - [Overview](idp/application/linked/api-ref/grpc/Application/index.md)
+
+ - [Get](idp/application/linked/api-ref/grpc/Application/get.md)
+
+ - [List](idp/application/linked/api-ref/grpc/Application/list.md)
+
+ - [Create](idp/application/linked/api-ref/grpc/Application/create.md)
+
+ - [Update](idp/application/linked/api-ref/grpc/Application/update.md)
+
+ - [Suspend](idp/application/linked/api-ref/grpc/Application/suspend.md)
+
+ - [Reactivate](idp/application/linked/api-ref/grpc/Application/reactivate.md)
+
+ - [Delete](idp/application/linked/api-ref/grpc/Application/delete.md)
+
+ - [ListAccessBindings](idp/application/linked/api-ref/grpc/Application/listAccessBindings.md)
+
+ - [SetAccessBindings](idp/application/linked/api-ref/grpc/Application/setAccessBindings.md)
+
+ - [UpdateAccessBindings](idp/application/linked/api-ref/grpc/Application/updateAccessBindings.md)
+
+ - [ListAssignments](idp/application/linked/api-ref/grpc/Application/listAssignments.md)
+
+ - [UpdateAssignments](idp/application/linked/api-ref/grpc/Application/updateAssignments.md)
+
+###### Operation
+
+ - [Overview](idp/application/linked/api-ref/grpc/Operation/index.md)
+
+ - [Get](idp/application/linked/api-ref/grpc/Operation/get.md)
+
+ - [Cancel](idp/application/linked/api-ref/grpc/Operation/cancel.md)
 
 ##### OAUTH Application API
 
@@ -1757,6 +1835,48 @@
  - [Get](idp/application/oauth/api-ref/grpc/Operation/get.md)
 
  - [Cancel](idp/application/oauth/api-ref/grpc/Operation/cancel.md)
+
+##### RADIUS Application API
+
+ - [Overview](idp/application/radius/api-ref/grpc/index.md)
+
+###### Application
+
+ - [Overview](idp/application/radius/api-ref/grpc/Application/index.md)
+
+ - [Get](idp/application/radius/api-ref/grpc/Application/get.md)
+
+ - [List](idp/application/radius/api-ref/grpc/Application/list.md)
+
+ - [Create](idp/application/radius/api-ref/grpc/Application/create.md)
+
+ - [Update](idp/application/radius/api-ref/grpc/Application/update.md)
+
+ - [Delete](idp/application/radius/api-ref/grpc/Application/delete.md)
+
+ - [Suspend](idp/application/radius/api-ref/grpc/Application/suspend.md)
+
+ - [Reactivate](idp/application/radius/api-ref/grpc/Application/reactivate.md)
+
+ - [ListOperations](idp/application/radius/api-ref/grpc/Application/listOperations.md)
+
+ - [ListAccessBindings](idp/application/radius/api-ref/grpc/Application/listAccessBindings.md)
+
+ - [SetAccessBindings](idp/application/radius/api-ref/grpc/Application/setAccessBindings.md)
+
+ - [UpdateAccessBindings](idp/application/radius/api-ref/grpc/Application/updateAccessBindings.md)
+
+ - [ListAssignments](idp/application/radius/api-ref/grpc/Application/listAssignments.md)
+
+ - [UpdateAssignments](idp/application/radius/api-ref/grpc/Application/updateAssignments.md)
+
+###### Operation
+
+ - [Overview](idp/application/radius/api-ref/grpc/Operation/index.md)
+
+ - [Get](idp/application/radius/api-ref/grpc/Operation/get.md)
+
+ - [Cancel](idp/application/radius/api-ref/grpc/Operation/cancel.md)
 
 ##### SAML Application API
 
@@ -1815,6 +1935,8 @@
  - [Update](idp/application/saml/api-ref/grpc/SignatureCertificate/update.md)
 
  - [Delete](idp/application/saml/api-ref/grpc/SignatureCertificate/delete.md)
+
+ - [Upload](idp/application/saml/api-ref/grpc/SignatureCertificate/upload.md)
 
 #### Organization Policy API
 
@@ -1913,6 +2035,22 @@
 ### REST (англ.)
 
  - [Overview](api-ref/index.md)
+
+#### GroupMapping
+
+ - [Overview](api-ref/GroupMapping/index.md)
+
+ - [Get](api-ref/GroupMapping/get.md)
+
+ - [Create](api-ref/GroupMapping/create.md)
+
+ - [Update](api-ref/GroupMapping/update.md)
+
+ - [Delete](api-ref/GroupMapping/delete.md)
+
+ - [ListItems](api-ref/GroupMapping/listItems.md)
+
+ - [UpdateItems](api-ref/GroupMapping/updateItems.md)
 
 #### Group
 
@@ -2072,6 +2210,12 @@
 
  - [Cancel](idp/api-ref/Operation/cancel.md)
 
+##### PasswordAuth
+
+ - [Overview](idp/api-ref/PasswordAuth/index.md)
+
+ - [BeginAuthentication](idp/api-ref/PasswordAuth/beginAuthentication.md)
+
 ##### Synchronization
 
  - [Overview](idp/api-ref/Synchronization/index.md)
@@ -2172,7 +2316,51 @@
 
  - [ResolveExternalIds](idp/api-ref/User/resolveExternalIds.md)
 
+ - [GetUserBlock](idp/api-ref/User/getUserBlock.md)
+
+ - [RemoveUserBlock](idp/api-ref/User/removeUserBlock.md)
+
  - [CommitPassword](idp/api-ref/User/commitPassword.md)
+
+##### Linked Application API
+
+ - [Overview](idp/application/linked/api-ref/index.md)
+
+###### Application
+
+ - [Overview](idp/application/linked/api-ref/Application/index.md)
+
+ - [Get](idp/application/linked/api-ref/Application/get.md)
+
+ - [List](idp/application/linked/api-ref/Application/list.md)
+
+ - [Create](idp/application/linked/api-ref/Application/create.md)
+
+ - [Update](idp/application/linked/api-ref/Application/update.md)
+
+ - [Suspend](idp/application/linked/api-ref/Application/suspend.md)
+
+ - [Reactivate](idp/application/linked/api-ref/Application/reactivate.md)
+
+ - [Delete](idp/application/linked/api-ref/Application/delete.md)
+
+ - [ListAccessBindings](idp/application/linked/api-ref/Application/listAccessBindings.md)
+
+ - [SetAccessBindings](idp/application/linked/api-ref/Application/setAccessBindings.md)
+
+ - [UpdateAccessBindings](idp/application/linked/api-ref/Application/updateAccessBindings.md)
+
+ - [ListAssignments](idp/application/linked/api-ref/Application/listAssignments.md)
+
+ - [UpdateAssignments](idp/application/linked/api-ref/Application/updateAssignments.md)
+
+###### Operation
+
+ - [Overview](idp/application/linked/api-ref/Operation/index.md)
+
+ - [Get](idp/application/linked/api-ref/Operation/get.md)
+
+ - [Cancel](idp/application/linked/api-ref/Operation/cancel.md)
 
 ##### OAUTH Application API
 
@@ -2215,6 +2403,48 @@
  - [Get](idp/application/oauth/api-ref/Operation/get.md)
 
  - [Cancel](idp/application/oauth/api-ref/Operation/cancel.md)
+
+##### RADIUS Application API
+
+ - [Overview](idp/application/radius/api-ref/index.md)
+
+###### Application
+
+ - [Overview](idp/application/radius/api-ref/Application/index.md)
+
+ - [Get](idp/application/radius/api-ref/Application/get.md)
+
+ - [List](idp/application/radius/api-ref/Application/list.md)
+
+ - [Create](idp/application/radius/api-ref/Application/create.md)
+
+ - [Update](idp/application/radius/api-ref/Application/update.md)
+
+ - [Delete](idp/application/radius/api-ref/Application/delete.md)
+
+ - [Suspend](idp/application/radius/api-ref/Application/suspend.md)
+
+ - [Reactivate](idp/application/radius/api-ref/Application/reactivate.md)
+
+ - [ListOperations](idp/application/radius/api-ref/Application/listOperations.md)
+
+ - [ListAccessBindings](idp/application/radius/api-ref/Application/listAccessBindings.md)
+
+ - [SetAccessBindings](idp/application/radius/api-ref/Application/setAccessBindings.md)
+
+ - [UpdateAccessBindings](idp/application/radius/api-ref/Application/updateAccessBindings.md)
+
+ - [ListAssignments](idp/application/radius/api-ref/Application/listAssignments.md)
+
+ - [UpdateAssignments](idp/application/radius/api-ref/Application/updateAssignments.md)
+
+###### Operation
+
+ - [Overview](idp/application/radius/api-ref/Operation/index.md)
+
+ - [Get](idp/application/radius/api-ref/Operation/get.md)
+
+ - [Cancel](idp/application/radius/api-ref/Operation/cancel.md)
 
 ##### SAML Application API
 
@@ -2273,6 +2503,8 @@
  - [Update](idp/application/saml/api-ref/SignatureCertificate/update.md)
 
  - [Delete](idp/application/saml/api-ref/SignatureCertificate/delete.md)
+
+ - [Upload](idp/application/saml/api-ref/SignatureCertificate/upload.md)
 
 #### Organization Policy API
 

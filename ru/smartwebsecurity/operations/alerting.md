@@ -58,8 +58,8 @@ alternate:
 
 Для одного алерта задайте два порога:
 
-* `B` составляет не менее 30% от `A` — предупреждение (`{{ ui-key.yacloud_monitoring.monitoring-alerts.status.warn }}`);
-* `B` составляет не менее 50% от `A` — критический уровень (`{{ ui-key.yacloud_monitoring.monitoring-alerts.status.alarm }}`).
+* `B` составляет не менее 30% от `A` — предупреждение (`{{ ui-key.yacloud.dashboard.monium.statusWarning }}`);
+* `B` составляет не менее 50% от `A` — критический уровень (`{{ ui-key.yacloud.dashboard.monium.statusAlarm }}`).
 
 ### Создание канала уведомления {#create-channel}
 
@@ -80,10 +80,10 @@ alternate:
 ### Создание алерта {#create-alert}
 
 1. Откройте [{{ monium-name }}]({{ link-monium }}) и выберите проект, в котором создан канал уведомлений.
-1. На панели слева выберите ![shield-exclamation](../../_assets/console-icons/shield-exclamation.svg) **Алерты и SLO** → ![megaphone](../../_assets/console-icons/megaphone.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.alerts.title }}**.
-1. Вверху справа нажмите **{{ ui-key.yacloud_monitoring.homepage.button_alerts-action }}** → **Пользовательский**.
+1. На панели слева выберите ![shield-exclamation](../../_assets/console-icons/shield-exclamation.svg) **Алерты и SLO** → ![megaphone](../../_assets/console-icons/megaphone.svg) **Алерты**.
+1. Вверху справа нажмите **Создать алерт** → **Пользовательский**.
 1. Введите название алерта, например, `exceeding-blocked-requests`.
-1. В блоке **{{ ui-key.yacloud_monitoring.alert.title_alerts-config }}** опишите запрос для получения `A`:
+1. В блоке **Настройки алерта** опишите запрос для получения `A`:
 
     1. В строке запроса укажите общие метки, перечисленные выше, и добавьте:
 
@@ -92,30 +92,30 @@ alternate:
         * `load_balancer` — идентификатор балансировщика;
         * `security_profile` — идентификатор профиля безопасности.
     1. Задайте функцию обработки данных `series_sum()`.
-1. Нажмите **{{ ui-key.yacloud_monitoring.querystring.action.add-query }}**.
+1. Нажмите **Добавить запрос**.
 1. Опишите запрос для получения `B`:
 
     1. Укажите те же метки, что в запросе `A`, но замените значение метки `antirobot_verdict` на `deny`.
     1. Последовательно примените функции `series_sum()` и `replace_nan(0)`.
-1. Нажмите **{{ ui-key.yacloud_monitoring.querystring.action.add-query }}**.
+1. Нажмите **Добавить запрос**.
 1. Опишите запрос `C` для получения доли `B` от `A` в процентах:
 
     1. Переключите строку запроса в текстовый режим ![code](../../_assets/console-icons/code.svg).
     1. В строке запроса введите `100 * B / A`.
-1. В блоке **{{ ui-key.yacloud_monitoring.alert.title_conditions }}** укажите:
+1. В блоке **Условия срабатывания** укажите:
 
-    * **{{ ui-key.yacloud_monitoring.monitoring-alerts.label.query-to-check }}** — `C`.
-    * **{{ ui-key.yacloud_monitoring.alert.label_evaluation-type }}** — `{{ ui-key.yacloud_monitoring.alert.title_aggregation-at_all_times }}`.
-    * **Функция сравнения** — **{{ ui-key.yacloud_monitoring.alert.title_comparison-gte }}**.
-    * **{{ ui-key.yacloud_monitoring.monitoring-alerts.status.warn }}** — `30` (предупреждение).
-    * **{{ ui-key.yacloud_monitoring.monitoring-alerts.status.alarm }}** — `50` (критический уровень).
-    * **{{ ui-key.yacloud_monitoring.alert.label_evaluation-window }}** — `30 секунд`.
-    * **{{ ui-key.yacloud_monitoring.monitoring-alerts.label.evaluation-delay }}** — `15 секунд`.
-1. В блоке **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.no-data }}** выберите статус `No data` для отсутствия метрик и точек данных.
-1. (Опционально) В блоке **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.annotations }}** добавьте [информацию](../../monium/concepts/alerting/annotation.md), которую следует записывать при срабатывании алерта.
-1. В блоке **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.notification-channels }}** добавьте канал для отправки уведомления.
+    * **Запрос для проверки** — `C`.
+    * **Функция агрегации** — `Все значения`.
+    * **Функция сравнения** — **Больше или равно**.
+    * **{{ ui-key.yacloud.dashboard.monium.statusWarning }}** — `30` (предупреждение).
+    * **{{ ui-key.yacloud.dashboard.monium.statusAlarm }}** — `50` (критический уровень).
+    * **Окно вычисления** — `30 секунд`.
+    * **Задержка вычисления** — `15 секунд`.
+1. В блоке **Обработка отсутствия данных** выберите статус `No data` для отсутствия метрик и точек данных.
+1. (Опционально) В блоке **Аннотации** добавьте [информацию](../../monium/concepts/alerting/annotation.md), которую следует записывать при срабатывании алерта.
+1. В блоке **Уведомления** добавьте канал для отправки уведомления.
 1. [Проверьте вычисление алерта](../../monium/operations/alert/create-alert.md) на периоде, в котором есть запросы. Убедитесь, что запрос `C` возвращает один временной ряд.
-1. Нажмите **{{ ui-key.yacloud_monitoring.actions.common.create }}**.
+1. Нажмите **Создать**.
 
 ## Алерт об ограничении запросов профилем ARL {#exceeding-speed-requests}
 
@@ -130,8 +130,8 @@ alternate:
 
 Для одного алерта задайте два порога:
 
-* `A` превышает `B` не менее чем на 30% — предупреждение (`{{ ui-key.yacloud_monitoring.monitoring-alerts.status.warn }}`);
-* `A` превышает `B` не менее чем на 50% — критический уровень (`{{ ui-key.yacloud_monitoring.monitoring-alerts.status.alarm }}`).
+* `A` превышает `B` не менее чем на 30% — предупреждение (`{{ ui-key.yacloud.dashboard.monium.statusWarning }}`);
+* `A` превышает `B` не менее чем на 50% — критический уровень (`{{ ui-key.yacloud.dashboard.monium.statusAlarm }}`).
 
 ### Создание канала уведомления {#create-channel2}
 
@@ -150,10 +150,10 @@ alternate:
 ### Создание алерта {#create-alert2}
 
 1. Откройте [{{ monium-name }}]({{ link-monium }}) и выберите проект, в котором создан канал уведомлений.
-1. На панели слева выберите ![shield-exclamation](../../_assets/console-icons/shield-exclamation.svg) **Алерты и SLO** → ![megaphone](../../_assets/console-icons/megaphone.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.alerts.title }}**.
-1. Вверху справа нажмите **{{ ui-key.yacloud_monitoring.homepage.button_alerts-action }}** → **Пользовательский**.
+1. На панели слева выберите ![shield-exclamation](../../_assets/console-icons/shield-exclamation.svg) **Алерты и SLO** → ![megaphone](../../_assets/console-icons/megaphone.svg) **Алерты**.
+1. Вверху справа нажмите **Создать алерт** → **Пользовательский**.
 1. Введите название алерта, например, `inbound-over-ARL`.
-1. В блоке **{{ ui-key.yacloud_monitoring.alert.title_alerts-config }}** опишите запрос для получения `A`:
+1. В блоке **Настройки алерта** опишите запрос для получения `A`:
 
     1. В строке запроса укажите общие метки, перечисленные выше, и добавьте:
 
@@ -162,30 +162,30 @@ alternate:
         * `load_balancer` — идентификатор балансировщика;
         * `security_profile` — идентификатор профиля безопасности.
     1. Задайте функцию обработки данных `series_sum()`.
-1. Нажмите **{{ ui-key.yacloud_monitoring.querystring.action.add-query }}**.
+1. Нажмите **Добавить запрос**.
 1. Опишите запрос для получения `B`:
 
     1. Укажите те же метки ресурса и общие метки, что в запросе `A`. Для метки `name` выберите `load_balancer.smart_web_security.arl_requests_per_second`, а вместо `antirobot_verdict` укажите `arl_verdict = allow`.
     1. Задайте функцию обработки данных `series_sum()`.
-1. Нажмите **{{ ui-key.yacloud_monitoring.querystring.action.add-query }}**.
+1. Нажмите **Добавить запрос**.
 1. Опишите запрос `C` для получения разницы между `A` и `B` в процентах:
 
     1. Переключите строку запроса в текстовый режим ![code](../../_assets/console-icons/code.svg).
     1. В строке запроса введите `100 * (A - B) / B`.
-1. В блоке **{{ ui-key.yacloud_monitoring.alert.title_conditions }}** укажите:
+1. В блоке **Условия срабатывания** укажите:
 
-     * **{{ ui-key.yacloud_monitoring.monitoring-alerts.label.query-to-check }}** — `C`.
-     * **{{ ui-key.yacloud_monitoring.alert.label_evaluation-type }}** — `{{ ui-key.yacloud_monitoring.alert.title_aggregation-at_all_times }}`.
-     * **Функция сравнения** — **{{ ui-key.yacloud_monitoring.alert.title_comparison-gte }}**.
-     * **{{ ui-key.yacloud_monitoring.monitoring-alerts.status.warn }}** — `30` (предупреждение).
-     * **{{ ui-key.yacloud_monitoring.monitoring-alerts.status.alarm }}** — `50` (критический уровень).
-     * **{{ ui-key.yacloud_monitoring.alert.label_evaluation-window }}** — `30 секунд`.
-     * **{{ ui-key.yacloud_monitoring.monitoring-alerts.label.evaluation-delay }}** — `15 секунд`.
-1. В блоке **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.no-data }}** выберите статус `No data` для отсутствия метрик и точек данных.
-1. (Опционально) В блоке **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.annotations }}** добавьте [информацию](../../monium/concepts/alerting/annotation.md), которую следует записывать при срабатывании алерта.
-1. В блоке **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.notification-channels }}** добавьте канал для отправки уведомления.
+     * **Запрос для проверки** — `C`.
+     * **Функция агрегации** — `Все значения`.
+     * **Функция сравнения** — **Больше или равно**.
+     * **{{ ui-key.yacloud.dashboard.monium.statusWarning }}** — `30` (предупреждение).
+     * **{{ ui-key.yacloud.dashboard.monium.statusAlarm }}** — `50` (критический уровень).
+     * **Окно вычисления** — `30 секунд`.
+     * **Задержка вычисления** — `15 секунд`.
+1. В блоке **Обработка отсутствия данных** выберите статус `No data` для отсутствия метрик и точек данных.
+1. (Опционально) В блоке **Аннотации** добавьте [информацию](../../monium/concepts/alerting/annotation.md), которую следует записывать при срабатывании алерта.
+1. В блоке **Уведомления** добавьте канал для отправки уведомления.
 1. [Проверьте вычисление алерта](../../monium/operations/alert/create-alert.md) на периоде, в котором есть запросы. Убедитесь, что запрос `C` возвращает один временной ряд.
-1. Нажмите **{{ ui-key.yacloud_monitoring.actions.common.create }}**.
+1. Нажмите **Создать**.
 
 #### Полезные ссылки {#see-also}
 

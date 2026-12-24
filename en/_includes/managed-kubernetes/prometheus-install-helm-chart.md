@@ -7,9 +7,9 @@
    - Management console {#console}
 
       1. Open the {{ monitoring-name }} [home page]({{ link-monitoring }}).
-      1. Select **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.prometheus.title }}** on the left.
+      1. Select **Prometheus** on the left.
       1. Select a {{ prometheus-name }} workspace.
-      1. This will open the **{{ ui-key.yacloud_monitoring.prometheus.approved.tab.info }}** tab displaying the workspace ID. Save the ID.
+      1. This will open the **General information** tab displaying the workspace ID. Save the ID.
 
    {% endlist %}
 

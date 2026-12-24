@@ -339,11 +339,11 @@
 ## Создайте секреты {#create-secrets}
 
 1. {% include [find project](../../_includes/datasphere/ui-find-project.md) %}
-1. В блоке **{{ ui-key.yc-ui-datasphere.project-page.project-resources }}** нажмите ![secret](../../_assets/console-icons/shield-check.svg) **{{ ui-key.yc-ui-datasphere.resources.secret }}**.
-1. Нажмите **{{ ui-key.yc-ui-datasphere.common.create }}**.
-1. В поле **{{ ui-key.yc-ui-datasphere.secret.name }}** задайте имя секрета — `MLFLOW_S3_ENDPOINT_URL`.
-1. В поле **{{ ui-key.yc-ui-datasphere.secret.content }}** вставьте адрес — `https://{{ s3-storage-host }}/`.
-1. Нажмите **{{ ui-key.yc-ui-datasphere.common.create }}**.
+1. В блоке **Ресурсы проекта** нажмите ![secret](../../_assets/console-icons/shield-check.svg) **Секрет**.
+1. Нажмите **Создать**.
+1. В поле **Имя** задайте имя секрета — `MLFLOW_S3_ENDPOINT_URL`.
+1. В поле **Значение** вставьте адрес — `https://{{ s3-storage-host }}/`.
+1. Нажмите **Создать**.
 1. Создайте еще три секрета:
    * `MLFLOW_TRACKING_URI` со значением `http://<внутренний_IP-адрес_виртуальной_машины>:8000`;
    * `AWS_ACCESS_KEY_ID` с идентификатором статического ключа;

@@ -25,7 +25,7 @@ alternate:
 
   1. {% include [move-to-billing-step](../_includes/move-to-billing-step.md) %}
   1. Выберите аккаунт, данные которого хотите проанализировать.
-  1. На панели слева выберите ![image](../../_assets/console-icons/square-chart-column.svg) **{{ ui-key.yacloud_billing.billing.account.switch_detail }}**.
+  1. На панели слева выберите ![image](../../_assets/console-icons/square-chart-column.svg) **Детализация**.
 
      {% note tip %}
      
@@ -45,9 +45,9 @@ alternate:
   1. Справа откроется чат с ответом AI-ассистента. В чате можно:
 
      * Задать уточняющий вопрос в поле ввода.
-     * Начать новый чат: нажмите ![alt](../../_assets/console-icons/comment-plus.svg) **{{ ui-key.yacloud.app.ai-assistant.Chat.default_chat-name_s9XxP }}**.
+     * Начать новый чат: нажмите ![alt](../../_assets/console-icons/comment-plus.svg) **Новый чат**.
      * Вернуться к предыдущим чатам: нажмите ![alt](../../_assets/console-icons/clock-arrow-rotate-left.svg) и выберите нужный чат или воспользуйтесь строкой поиска.
-     * Задать инструкции, которым ассистент будет следовать во всех чатах: нажмите ![alt](../../_assets/console-icons/ellipsis.svg) и выберите **{{ ui-key.yacloud.app.ai-assistant.ChatHeaderMenu.user-instructions-menu-item_e5Fg6 }}**. В открывшемся поле ввода укажите инструкции для AI-ассистента.
+     * Задать инструкции, которым ассистент будет следовать во всех чатах: нажмите ![alt](../../_assets/console-icons/ellipsis.svg) и выберите **Пользовательские инструкции**. В открывшемся поле ввода укажите инструкции для AI-ассистента.
      * Сохранить чат:
 
        * Скопировать чат в формате Markdown: нажмите ![alt](../../_assets/console-icons/ellipsis.svg) и выберите **Скопировать чат в Markdown**.

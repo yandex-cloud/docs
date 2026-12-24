@@ -47,7 +47,7 @@ Monium — платформа для сбора [метрик](metrics/overview.
   1. Нажмите кнопку **Создать**.
   1. В открывшемся списке выберите созданный сервисный аккаунт.
   1. На панели сверху нажмите кнопку ![image](../_assets/console-icons/plus.svg) **Создать новый ключ** и выберите пункт **Создать API-ключ**.
-  1. Выберите **Область действия** — `yc.monium.telemetry.write`.
+  1. Выберите **Область действия ключа** — `yc.monium.telemetry.write`.
   
       Если вы планируете передавать только некоторые типы данных, вместо `yc.monium.telemetry.write` выберите одну или несколько более узких [областей действия](../iam/concepts/authorization/api-key.md#scoped-api-keys): `yc.monium.metrics.write`, `yc.monium.logs.write`, `yc.monium.traces.write`.
   

@@ -15,7 +15,7 @@ alternate:
 
 Диагностическая информация о состоянии инстанса представлена в виде графиков. На них автоматически применяются наиболее подходящие кратные единицы измерения (гигабайты, проценты и т. д.).
 
-Вы можете [настроить алерты](#monitoring-integration) в {{ monium-full-name }} для получения уведомлений о сбоях в работе инстанса. В {{ monium-name }} используются два порога срабатывания алерта: `{{ ui-key.yacloud_monitoring.alert-template.threshold-status.warn }}` и `{{ ui-key.yacloud_monitoring.alert-template.threshold-status.alarm }}`. При превышении заданного порога вы получите оповещения через настроенные [каналы уведомлений](../../../monium/concepts/alerting/notification-channel.md).
+Вы можете [настроить алерты](#monitoring-integration) в {{ monium-full-name }} для получения уведомлений о сбоях в работе инстанса. В {{ monium-name }} используются два порога срабатывания алерта: `{{ ui-key.yacloud.dashboard.monium.statusWarning }}` и `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}`. При превышении заданного порога вы получите оповещения через настроенные [каналы уведомлений](../../../monium/concepts/alerting/notification-channel.md).
 
 ## Мониторинг состояния инстанса {#view-graphs}
 
@@ -50,46 +50,46 @@ alternate:
 
    1. Откройте [главную страницу]({{ link-monium }}) {{ monium-name }}.
    1. Вверху слева выберите [проект](../../../monium/concepts/glossary.md#project), соответствующий каталогу, в котором размещен инстанс {{ mgl-name }}.
-   1. На панели слева выберите ![alt](../../../_assets/console-icons/layout-cells-large.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.dashboards.title }}**.
-   1. Перейдите на вкладку **{{ ui-key.yacloud_monitoring.dashboard.tab.service-dashboards }}** и выберите **Managed GitLab**.
+   1. На панели слева выберите ![alt](../../../_assets/console-icons/layout-cells-large.svg) **Дашборды**.
+   1. Перейдите на вкладку **Сервисные дашборды** и выберите **Managed GitLab**.
    1. Нажмите на селектор **Host id**, в строке поиска введите имя хоста инстанса в домене `.gitlab.yandexcloud.net`, например `example` для инстанса с доменным именем `example.gitlab.yandexcloud.net`, и нажмите клавишу **Enter**.
-   1. На нужном графике нажмите на значок ![options](../../../_assets/console-icons/ellipsis.svg) и выберите пункт **{{ ui-key.yacloud_monitoring.alert.button_create-alert }}**.
+   1. На нужном графике нажмите на значок ![options](../../../_assets/console-icons/ellipsis.svg) и выберите пункт **Создать алерт**.
    1. Укажите название алерта, например `gitlab_disk_free`.
-   1. Выберите **{{ ui-key.yacloud_monitoring.monitoring-alerts.type.threshold_2 }}** тип алерта. Он срабатывает при сравнении результата выбранного запроса с пороговыми значениями. Позволяет использовать имя запроса в качестве переменной в другом запросе.
+   1. Выберите **Пороговый** тип алерта. Он срабатывает при сравнении результата выбранного запроса с пороговыми значениями. Позволяет использовать имя запроса в качестве переменной в другом запросе.
    1. Выберите уровень алерта:
        * `Unspecified` — черновик или тест без выбранного уровня.
        * `Disaster` — недоступность сервиса или риск потери данных.
        * `Critical` — деградация сервиса или нехватка ресурсов.
        * `Info` — плановая операция или тестовый алерт.
-   1. Посмотрите график метрик, по значениям которых будет создан алерт. Если на графике несколько показателей, в разделе **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.alert-config }}** вы можете оставить все запросы данных или только некоторые из них. Например, для метрики **System disk** можно удалить лишний запрос на занятое место в хранилище и оставить только запрос на свободное место.
+   1. Посмотрите график метрик, по значениям которых будет создан алерт. Если на графике несколько показателей, в разделе **Настройки алерта** вы можете оставить все запросы данных или только некоторые из них. Например, для метрики **System disk** можно удалить лишний запрос на занятое место в хранилище и оставить только запрос на свободное место.
 
-      Чтобы убрать лишний запрос, в его строке нажмите ![options](../../../_assets/console-icons/ellipsis.svg) → **{{ ui-key.yacloud_monitoring.actions.common.delete }}**.
+      Чтобы убрать лишний запрос, в его строке нажмите ![options](../../../_assets/console-icons/ellipsis.svg) → **Удалить**.
 
-      Также в блоке **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.alert-config }}** вы можете описать произвольный запрос к метрикам инстанса. Для поиска метрик {{ mgl-name }} укажите метку `service` = `__managed-gitlab__` и метку `host`. В метке `host` укажите имя хоста инстанса в домене `.gitlab.yandexcloud.net`, например, `example` для инстанса с доменным именем `example.gitlab.yandexcloud.net`. Подробнее о метриках и метках в [справочнике метрик](../../metrics.md).
+      Также в блоке **Настройки алерта** вы можете описать произвольный запрос к метрикам инстанса. Для поиска метрик {{ mgl-name }} укажите метку `service` = `__managed-gitlab__` и метку `host`. В метке `host` укажите имя хоста инстанса в домене `.gitlab.yandexcloud.net`, например, `example` для инстанса с доменным именем `example.gitlab.yandexcloud.net`. Подробнее о метриках и метках в [справочнике метрик](../../metrics.md).
 
       Подробнее о языке запросов в [документации {{ monium-name }}](../../../monium/concepts/querying.md).
-   1. В блоке **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.alert-conditions }}** задайте [условия перехода алерта](../../../monium/concepts/alerting/alert.md#condition) в статусы `Warning` и `Alarm`:
+   1. В блоке **Условия срабатывания** задайте [условия перехода алерта](../../../monium/concepts/alerting/alert.md#condition) в статусы `Warning` и `Alarm`:
 
-      * **{{ ui-key.yacloud_monitoring.monitoring-alerts.threshold-table.evaluation-type }}** — функция для применения к значениям метрик во временном окне.
-      * **{{ ui-key.yacloud_monitoring.monitoring-alerts.threshold-table.trigger-condition }}** — условие сравнения результата с порогами `Warning` и `Alarm`.
-      * **{{ ui-key.yacloud_monitoring.alert-template.threshold-status.warn }}** — порог раннего предупреждения.
-      * **{{ ui-key.yacloud_monitoring.alert-template.threshold-status.alarm }}** — порог критической ошибки.
-      * **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.evaluation-window-key-value }}** — интервал, за который рассчитывается функция агрегации.
-      * **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.time-shift }}** — сдвиг окна вычисления назад.
+      * **Функция агрегации** — функция для применения к значениям метрик во временном окне.
+      * **Функция сравнения** — условие сравнения результата с порогами `Warning` и `Alarm`.
+      * **{{ ui-key.yacloud.dashboard.monium.statusWarning }}** — порог раннего предупреждения.
+      * **{{ ui-key.yacloud.dashboard.monium.statusAlarm }}** — порог критической ошибки.
+      * **Окно вычисления** — интервал, за который рассчитывается функция агрегации.
+      * **Задержка вычисления** — сдвиг окна вычисления назад.
 
    1. Настройте [уведомления](../../../monium/concepts/alerting/notification-channel.md). Если у вас нет канала уведомлений, [создайте его](../../../monium/operations/alert/create-channel.md).
-   1. Нажмите кнопку **{{ ui-key.yacloud_monitoring.actions.common.create }}**.
+   1. Нажмите кнопку **Создать**.
 
 {% endlist %}
 
 Рекомендуемые значения порогов для метрики **Оставшееся свободное место на диске** (`sys.filesystem.FreeB`):
 
-1. **{{ ui-key.yacloud_monitoring.monitoring-alerts.threshold-table.evaluation-type }}** — `Среднее`.
-1. **{{ ui-key.yacloud_monitoring.monitoring-alerts.threshold-table.trigger-condition }}** — `Меньше или равно`.
-1. **{{ ui-key.yacloud_monitoring.alert-template.threshold-status.warn }}** — 10% от размера хранилища, в байтах.
-1. **{{ ui-key.yacloud_monitoring.alert-template.threshold-status.alarm }}** — 7% от размера хранилища, в байтах.
-1. **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.evaluation-window-key-value }}** — `5m`.
-1. **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.time-shift }}** — `30s`.
+1. **Функция агрегации** — `Среднее`.
+1. **Функция сравнения** — `Меньше или равно`.
+1. **{{ ui-key.yacloud.dashboard.monium.statusWarning }}** — 10% от размера хранилища, в байтах.
+1. **{{ ui-key.yacloud.dashboard.monium.statusAlarm }}** — 7% от размера хранилища, в байтах.
+1. **Окно вычисления** — `5m`.
+1. **Задержка вычисления** — `30s`.
 
 ## Статусы инстанса {#statuses}
 

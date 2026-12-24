@@ -23,7 +23,7 @@ alternate:
 
 1. [Создайте кластер {{ managed-k8s-name }}](kubernetes-cluster/kubernetes-cluster-create.md) любой подходящей конфигурации.
 
-   При создании укажите сервисный аккаунт и группы безопасности, подготовленные заранее. В блоке **{{ ui-key.yacloud.k8s.clusters.create.section_allocation }}** выберите опцию **{{ ui-key.yacloud.k8s.clusters.create.field_tunnel-mode }}**.
+   При создании укажите сервисный аккаунт и группы безопасности, подготовленные заранее. В блоке **{{ ui-key.yacloud.k8s.clusters.create.section_allocation }}** выберите опцию **{{ ui-key.yacloud.k8s.clusters.create.title_cni-cilium }}**.
 
 1. [Создайте группу узлов](node-group/node-group-create.md) любой подходящей конфигурации. При создании укажите группы безопасности, подготовленные заранее.
 

@@ -11,7 +11,7 @@ alternate:
 
 Создавать и удалять ресурсы {{ yandex-cloud }}, а также управлять их настройками вы можете с помощью [AI-ассистента]({{ link-docs-ai }}ai-studio/concepts/agents/index), интегрированного в консоль управления. AI-ассистент позволяет управлять облачными ресурсами в свободной текстовой форме в формате чата с генеративной моделью.
 
-Чтобы отключить AI-ассистента для организации, перейдите в [настройки безопасности]({{ cloud-center-link }}/security/security-settings/other) и отключите опцию **{{ ui-key.yacloud_org.organization.security-settings.OtherSecuritySettingsForm.title_enable-ai-assistant_3mN2P }}**.
+Чтобы отключить AI-ассистента для организации, перейдите в [настройки безопасности]({{ cloud-center-link }}/security/security-settings/other) и отключите опцию **Включить AI-ассистента в организации**.
 
 AI-ассистент выполняет операции с ресурсами от имени пользователя, который отправил запрос в чат. Поэтому набор доступных ему действий определяется [ролями](../../iam/concepts/access-control/roles.md), которые [назначены этому пользователю](../../iam/operations/roles/grant.md).
 

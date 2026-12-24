@@ -20,7 +20,7 @@ alternate:
   1. In the [management console]({{ link-console-main }}), select the folder the resource is in.
   1. [Navigate]({{ link-console-main }}/link/cdn) to **{{ ui-key.yacloud.iam.folder.dashboard.label_cdn }}**.
   1. In the CDN resource row, click ![image](../../../_assets/console-icons/ellipsis.svg) and select ![image](../../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.common.edit }}**.
-  1. Under **{{ ui-key.yacloud.cdn.label_section-content }}**, find the **{{ ui-key.yacloud_billing.component.label-set.label_labels }}** field.
+  1. Under **{{ ui-key.yacloud.cdn.label_resource-content }}**, find the **{{ ui-key.yacloud.component.label-set.label_labels_5xABf }}** field.
   1. Click **{{ ui-key.yacloud.component.label-set.button_add-label }}**.
   1. Enter a label in `key: value` format. To update an existing label, enter its key and a new value.
   1. Press **Enter**.
@@ -91,7 +91,7 @@ alternate:
   1. In the [management console]({{ link-console-main }}), select the folder the resource is in.
   1. [Navigate]({{ link-console-main }}/link/cdn) to **{{ ui-key.yacloud.iam.folder.dashboard.label_cdn }}**.
   1. Navigate to the CDN resource.
-  1. Under **{{ ui-key.yacloud.cdn.label_section-content }}**, find the **{{ ui-key.yacloud_billing.component.label-set.label_labels }}** field.
+  1. Under **{{ ui-key.yacloud.cdn.label_resource-content }}**, find the **{{ ui-key.yacloud.component.label-set.label_labels_5xABf }}** field.
 
 - CLI {#cli}
 
@@ -155,7 +155,7 @@ alternate:
   1. In the [management console]({{ link-console-main }}), select the folder the resource is in.
   1. [Navigate]({{ link-console-main }}/link/cdn) to **{{ ui-key.yacloud.iam.folder.dashboard.label_cdn }}**.
   1. In the CDN resource row, click ![image](../../../_assets/console-icons/ellipsis.svg) and select ![image](../../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.common.edit }}**.
-  1. Under **{{ ui-key.yacloud.cdn.label_section-content }}**, find the **{{ ui-key.yacloud_billing.component.label-set.label_labels }}** field.
+  1. Under **{{ ui-key.yacloud.cdn.label_resource-content }}**, find the **{{ ui-key.yacloud.component.label-set.label_labels_5xABf }}** field.
   1. Click ![image](../../../_assets/console-icons/xmark.svg) next to the label.
   1. Click **{{ ui-key.yacloud.common.save }}**.
 

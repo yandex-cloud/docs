@@ -39,7 +39,7 @@ To update the basic settings of a [resource](../../concepts/resource.md):
 
       * To configure a [TLS certificate](../../concepts/clients-to-servers-tls.md) for a CDN resource, in the **{{ ui-key.yacloud.cdn.label_certificate-type }}** field, select one of the options:
 
-          * `{{ ui-key.yacloud.cdn.value_certificate-no }}`: Resource will only be available over HTTP.
+          * `{{ ui-key.yacloud.cdn.value_do-not-use }}`: Resource will only be available over HTTP.
 
 
           * `{{ ui-key.yacloud.cdn.value_certificate-custom }}`: Select a certificate. The resource will be available over HTTP and HTTPS.

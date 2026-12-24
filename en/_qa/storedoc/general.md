@@ -158,13 +158,13 @@ You can monitor metrics with a five-second minimum granularity.
 
 For the `disk.used_bytes` metric, you can use notification thresholds with the following recommended values:
 
-* `{{ ui-key.yacloud_monitoring.alert.status_alarm }}`: 90% of disk space.
-* `{{ ui-key.yacloud_monitoring.alert.status_warn }}`: 70% of disk space.
+* `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}`: 90% of disk space.
+* `{{ ui-key.yacloud.dashboard.monium.statusWarning }}`: 70% of disk space.
 
 Thresholds can only be set in bytes. For example, the recommended values for a 100 GB disk are as follows:
 
-* `{{ ui-key.yacloud_monitoring.alert.status_alarm }}`: `96636764160` bytes (90%)
-* `{{ ui-key.yacloud_monitoring.alert.status_warn }}`: `75161927680` bytes (70%)
+* `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}`: `96636764160` bytes (90%)
+* `{{ ui-key.yacloud.dashboard.monium.statusWarning }}`: `75161927680` bytes (70%)
 
 #### What is the role of {{ mmg-short-name }} in database management and maintenance? {#services}
 

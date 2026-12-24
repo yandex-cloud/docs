@@ -19,7 +19,7 @@ GET https://iam.api.cloud.yandex.net/iam/v1/workload/oidc/federations
 Required field. ID of the folder to list OIDC workload identity federations in.
 To get the folder ID, make a [yandex.cloud.resourcemanager.v1.FolderService.List](../../../../../../resource-manager/api-ref/Folder/list.md#List) request.
 
-The maximum string length in characters is 50. ||
+The maximum string length in characters is 50. Value must match the regular expression ` [a-z][-_0-9a-zA-Z.]* `. ||
 || pageSize | **string** (int64)
 
 The maximum number of results per page to return. If the number of available

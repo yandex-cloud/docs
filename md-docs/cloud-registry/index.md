@@ -338,6 +338,8 @@ Yandex Cloud Registry — сервис для безопасного хране�
 
  - [configure-docker](cli-ref/v1/configure-docker.md)
 
+ - [create-long-token](cli-ref/v1/create-long-token.md)
+
 #### migration
 
  - [Overview](cli-ref/v1/migration/index.md)
@@ -477,6 +479,8 @@ Yandex Cloud Registry — сервис для безопасного хране�
  - [upsert](cli-ref/artifact/upsert.md)
 
  - [configure-docker](cli-ref/configure-docker.md)
+
+ - [create-long-token](cli-ref/create-long-token.md)
 
 ### migration
 

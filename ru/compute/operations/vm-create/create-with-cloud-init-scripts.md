@@ -37,8 +37,8 @@ alternate:
   1. [Задайте](create-linux-vm.md) нужные параметры ВМ.
   1. Раскройте блок **{{ ui-key.yacloud.common.metadata }}** и в появившихся полях укажите:
 
-      * **{{ ui-key.yacloud_billing.component.key-values-input.label_key }}** — `user-data`.
-      * **{{ ui-key.yacloud_billing.component.key-values-input.label_value }}** — конфигурация `cloud-config` в формате YAML. Примеры конфигурации для `user-data` приведены в подразделе [Примеры](#examples).
+      * **{{ ui-key.yacloud.common.label_key }}** — `user-data`.
+      * **{{ ui-key.yacloud.common.value }}** — конфигурация `cloud-config` в формате YAML. Примеры конфигурации для `user-data` приведены в подразделе [Примеры](#examples).
 
   1. Нажмите кнопку **{{ ui-key.yacloud.compute.instances.create.button_create }}**.
 

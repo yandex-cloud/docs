@@ -8,4 +8,4 @@
     * `remove`: To delete the header. Both the header value and the header itself will be removed.
     * `rename`: To change the header name. Specify the new header name in the field on the right. The header value will not change.
 
-If required, click **{{ ui-key.yacloud_billing.alb.button_add-modification }}** to add new rows if you need to modify multiple headers at once.
+If required, click **{{ ui-key.yacloud.alb.label_modifications }}** to add new rows if you need to modify multiple headers at once.

@@ -19,17 +19,17 @@ Requests to the node can be submitted by users and [service accounts](../../../i
 
   Send a test request to a [node](../../concepts/deploy/index.md#node) from the {{ ml-platform-name }} interface:
   1. {% include [find project](../../../_includes/datasphere/ui-find-project.md) %}
-  1. Under **{{ ui-key.yc-ui-datasphere.project-page.project-resources }}**, select **{{ ui-key.yc-ui-datasphere.resources.node }}**.
+  1. Under **Project resources**, select **Node**.
   1. Select the node to send the request to.
-  1. Go to the **{{ ui-key.yc-ui-datasphere.node-page.tab.request }}** tab.
-  1. Under **{{ ui-key.yc-ui-datasphere.node-page.request.create-test-request }}**, in the **{{ ui-key.yc-ui-datasphere.common.input }}** field, enter the request input variables in `{"a":2,"b":3}` format and click **{{ ui-key.yc-ui-datasphere.common.execute }}**.
-  1. View the request processing results under **{{ ui-key.yc-ui-datasphere.common.response }}**.
+  1. Go to the **Request** tab.
+  1. Under **Create test request**, in the **Input** field, enter the request input variables in `{"a":2,"b":3}` format and click **Execute**.
+  1. View the request processing results under **Response**.
   
   {% note info %}
   
-  The **{{ ui-key.yc-ui-datasphere.node-page.request.curl }}** section contains examples of requests to a node for `cURL` and `gRPCurl`.
+  The **cURL** section contains examples of requests to a node for `cURL` and `gRPCurl`.
   
-  The **{{ ui-key.yc-ui-datasphere.node-page.request.server-response }}** section provides sample code and node response descriptions.
+  The **Server response** section provides sample code and node response descriptions.
   
   {% endnote %}
 

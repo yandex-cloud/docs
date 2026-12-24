@@ -26,12 +26,12 @@ alternate:
   1. На панели слева выберите ![credit-card](../../_assets/console-icons/credit-card.svg) **{{ ui-key.yacloud_org.pages.organization-billing }}**.
   1. Чтобы впервые привязать платежный аккаунт:
   
-      1. В правом верхнем углу нажмите кнопку **{{ ui-key.yacloud_org.organization.billing.layout.bind_account_action }}** и в открывшемся окне:
+      1. В правом верхнем углу нажмите кнопку **{{ ui-key.yacloud_org.bot.bind_button }}** и в открывшемся окне:
 
           1. В списке платежных аккаунтов выберите нужный.
 
               Если у вас нет платежного аккаунта или вы хотите создать новый, нажмите кнопку **{{ ui-key.yacloud_org.billing.accounts.dialog_button_create }}** и создайте новый платежный аккаунт по инструкции [{#T}](../../billing/operations/create-new-account.md).
-          1. Нажмите кнопку **{{ ui-key.yacloud_billing.billing.account.bind-cloud.button_bind }}**.
+          1. Нажмите кнопку **Привязать**.
 
   1. Чтобы изменить привязанный к {{ org-full-name }} платежный аккаунт:
 
@@ -40,7 +40,7 @@ alternate:
           1. В списке платежных аккаунтов выберите нужный.
 
               Если вы хотите создать новый платежный аккаунт, нажмите кнопку **{{ ui-key.yacloud_org.billing.accounts.dialog_button_create }}** и создайте новый платежный аккаунт по инструкции [{#T}](../../billing/operations/create-new-account.md).
-          1. Нажмите кнопку **{{ ui-key.yacloud_billing.billing.account.bind-cloud.button_bind }}**.
+          1. Нажмите кнопку **Привязать**.
 
 {% endlist %}
 

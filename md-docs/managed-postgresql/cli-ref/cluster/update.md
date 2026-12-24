@@ -108,6 +108,18 @@ Possible property names:
 - `planned-usage-threshold`: Planned usage threshold
 
 - `emergency-usage-threshold`: Emergency usage threshold ||
+|| `--balancer-enabled` | Enable the internal PostgreSQL load balancer. Use --balancer-enabled=false to disable it. When updating a cluster, change balancer settings separately. ||
+|| `--balancer-port` | `PROPERTY=VALUE[,PROPERTY=VALUE...]`
+
+Configure one load balancer port. For example, --balancer-port type=all-replicas-lag,policy=leastconn,max-lag=15. Repeat for different port types. The service assigns port numbers.
+
+Possible property names:
+
+- `type`: Port type. Values: 'master', 'all-replicas', 'cascade-replicas', 'all-replicas-lag' (required)
+
+- `policy`: Load balancing policy. Choose round-robin, localized-round-robin or leastconn. (required)
+
+- `max-lag`: Maximum replication lag in seconds for replica ports. Set to 0 to disable the lag check. ||
 || `--connection-manager` | `PROPERTY=VALUE[,PROPERTY=VALUE...]`
 
 Connection Manager cluster integration settings

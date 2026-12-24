@@ -19,8 +19,8 @@ This section explains how to create a custom alert and a multialert. {{ monium-n
 
 - {{ monium-name }} UI {#console}
 
-  1. On the [{{ monium-name }}]({{ link-monium }}) home page, select ![alt](../../../_assets/console-icons/shield-exclamation.svg) **Alerts and SLOs** → ![alt](../../../_assets/console-icons/megaphone.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.alerts.title }}** on the left.
-  1. At the top right, click **{{ ui-key.yacloud_monitoring.homepage.button_alerts-action }}** → **Custom**.
+  1. On the [{{ monium-name }}]({{ link-monium }}) home page, select ![alt](../../../_assets/console-icons/shield-exclamation.svg) **Alerts and SLOs** → ![alt](../../../_assets/console-icons/megaphone.svg) **Alerts** on the left.
+  1. At the top right, click **Create alert** → **Custom**.
   1. Specify the main alert parameters:
 
       {% include [alert-basic-parameters](../../../_includes/monium/alert-basic-parameters.md) %}
@@ -72,7 +72,7 @@ This section explains how to create a custom alert and a multialert. {{ monium-n
 
       {% include [alert-check-result](../../../_includes/monium/alert-check-result.md) %}
 
-  1. Click **{{ ui-key.yacloud_monitoring.actions.common.create }}**. The alert will appear in the list.
+  1. Click **Create**. The alert will appear in the list.
 
 {% endlist %}
 

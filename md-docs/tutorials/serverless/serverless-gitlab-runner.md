@@ -287,7 +287,7 @@
   1. [Перейдите](https://console.yandex.cloud/link/iam) в сервис **Identity and Access Management**.
   1. Выберите созданный ранее сервисный аккаунт `gitlab-runner-caller`.
   1. На панели сверху нажмите ![image](../../_assets/console-icons/plus.svg) **Создать новый ключ** и выберите пункт **Создать API-ключ**.
-  1. В поле **Область действия** выберите [область действия](../../iam/concepts/authorization/api-key.md#scoped-api-keys) `yc.serverless.containers.invoke`.
+  1. В поле **Область действия ключа** выберите [область действия](../../iam/concepts/authorization/api-key.md#scoped-api-keys) `yc.serverless.containers.invoke`.
   1. Нажмите **Создать**.
 
 - CLI {#cli}
@@ -361,7 +361,7 @@
           * `CI_SERVER_URL` — `https://gitlab.com`.
           * `WEBHOOK_PATH` — `/webhook`.
 
-      1. В блоке **Секреты Lockbox** укажите:
+      1. В блоке **Секреты Yandex Lockbox** укажите:
 
           * **Переменная окружения** — `RUNNER_TOKEN`.
           * **Идентификатор секрета** — `gitlab-runner-token`.

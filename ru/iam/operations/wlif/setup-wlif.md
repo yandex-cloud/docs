@@ -60,7 +60,7 @@ alternate:
 
           Чтобы узнать это значение, обратитесь к документации или в службу технической поддержки используемого OIDC-провайдера.
       1. В поле **{{ ui-key.yacloud.iam.federations.field_name }}** введите имя создаваемой федерации, например `sample-iam-federation`.
-      1. Нажмите кнопку **{{ ui-key.yacloud_billing.iam.cloud.create.popup-create-cloud_button_add }}**.
+      1. Нажмите кнопку **{{ ui-key.yacloud.common.create }}**.
 
 - CLI {#cli}
 

@@ -26,7 +26,7 @@ To run this example:
 ## Get ready to work {#before-you-begin}
 
 1. Log in to the [management console]({{ link-console-main }}) or sign up if you have not already. If you have not signed up yet, navigate to the management console and follow the instructions.
-1. On the [**{{ ui-key.yacloud_billing.billing.label_service }}**]({{ link-console-billing }}) page, make sure you have an `ACTIVE` or `TRIAL_ACTIVE` [billing account](../../billing/concepts/billing-account.md). If you do not have a billing account yet, [create one](../../billing/quickstart/index.md).
+1. On the [**{{ ui-key.yacloud.component.navigation-menu.label_billing }}**]({{ link-console-billing }}) page, make sure you have an `ACTIVE` or `TRIAL_ACTIVE` [billing account](../../billing/concepts/billing-account.md). If you do not have a billing account yet, [create one](../../billing/quickstart/index.md).
 1. If you do not have a folder yet, [create one](../../resource-manager/operations/folder/create.md).
 
 ## Connect to the data source {#create-binding}
@@ -35,7 +35,7 @@ To run this example:
 
 ## Run the query {#run-query}
 
-1. In the query editor within the {{ yq-name }} interface, click **{{ ui-key.yql.yq-ide-header.new-analytics-query.button-text }}**.
+1. In the query editor within the {{ yq-name }} interface, click **New analytics query**.
 1. Enter the query text in the text field:
 
    ```sql
@@ -57,7 +57,7 @@ To run this example:
        $ride_time;
    ```
 
-1. Click **{{ ui-key.yql.yq-query-actions.run-query.button-text }}**.
+1. Click **Run**.
 
 ## Check the result {#check-result}
 

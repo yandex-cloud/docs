@@ -3,6 +3,6 @@
 
     {% include [application-labels](application-labels.md) %}
 
-1. Click **{{ ui-key.yacloud_monitoring.querystring.action.execute-query }}** or **{{ ui-key.yacloud_monitoring.querystring.button.apply-and-parse }}**.
+1. Click **Execute query** or **Execute**.
 
     The page will show data that matches the query.

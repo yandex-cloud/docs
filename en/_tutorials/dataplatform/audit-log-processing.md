@@ -32,12 +32,12 @@ In this use case, you will create [trails](../../audit-trails/concepts/trail.md)
 To set up integration:
 
 1. Open the list of trails in the {{ yandex-cloud }} console.
-1. Select the trail you previously created for uploading cloud audit logs to the bucket and click ![cube](../../_assets/console-icons/cube.svg) **{{ ui-key.yacloud.audit-trails.button_process-in-yq }}**.
+1. Select the trail you previously created for uploading cloud audit logs to the bucket and click ![cube](../../_assets/console-icons/cube.svg) **Process in YQ**.
 1. When switching from {{ at-name }} to {{ yq-name }} for the first time, set up integration:
-   1. In the {{ yq-name }} interface, select the service account you want to use to read data from {{ objstorage-name }} in the connection creation dialog and click **{{ ui-key.yql.yq-connection-form.create.button-text }}**.
-   1. In the {{ yq-name }} interface, check the preset parameters by clicking **{{ ui-key.yql.yq-binding-form.binding-preview.button-text }}** in the binding creation dialog. Next, click **{{ ui-key.yql.yq-binding-form.binding-create.button-text }}** to complete the integration.
+   1. In the {{ yq-name }} interface, select the service account you want to use to read data from {{ objstorage-name }} in the connection creation dialog and click **Create**.
+   1. In the {{ yq-name }} interface, check the preset parameters by clicking **Preview** in the binding creation dialog. Next, click **Create** to complete the integration.
 
-This will automatically redirect you to the **{{ ui-key.yql.yq-audit-trails.audit-trails.title }}** panel of the {{ yq-name }} interface.
+This will automatically redirect you to the **{{ at-name }}** panel of the {{ yq-name }} interface.
 
 Perform similar actions for the previously created trail for sending data to the stream in {{ yds-name }}.
 
@@ -45,8 +45,8 @@ Perform similar actions for the previously created trail for sending data to the
 
 To query {{ at-name }} analytical data stored in {{ objstorage-name }}:
 
-1. Under **{{ ui-key.yql.yq-audit-trails.audit-trails.title }}** in the {{ yq-name }} interface, select **{{ ui-key.yql.yq-audit-trails.audit-trails-type-toggle.option-analytical }}** as the data analysis type. In the list of [data bindings](../../query/concepts/glossary.md#binding), select `audit-trails-test-object_storage`.
-1. Select the query to {{ objstorage-name }} data from the list and click **{{ ui-key.yql.yq-query-actions.run-query.button-text }}**.
+1. Under **{{ at-name }}** in the {{ yq-name }} interface, select **Analytical** as the data analysis type. In the list of [data bindings](../../query/concepts/glossary.md#binding), select `audit-trails-test-object_storage`.
+1. Select the query to {{ objstorage-name }} data from the list and click **Run**.
 
 You can do the following with analytical query results:
 
@@ -60,8 +60,8 @@ You can do the following with analytical query results:
 
 To query {{ at-name }} streaming data transferred through {{ yds-name }}:
 
-1. Under **{{ ui-key.yql.yq-audit-trails.audit-trails.title }}** in the **{{ yq-full-name }}** interface, select **{{ ui-key.yql.yq-audit-trails.audit-trails-type-toggle.option-streaming }}** as the data analysis type. In the list of [data bindings](../../query/concepts/glossary.md#binding), select the one you need.
-1. Select the query to {{ objstorage-name }} data from the list and click **{{ ui-key.yql.yq-query-actions.run-query.button-text }}**.
+1. Under **{{ at-name }}** in the **{{ yq-full-name }}** interface, select **Streaming** as the data analysis type. In the list of [data bindings](../../query/concepts/glossary.md#binding), select the one you need.
+1. Select the query to {{ objstorage-name }} data from the list and click **Run**.
 
 You can do the following with streaming query results:
 

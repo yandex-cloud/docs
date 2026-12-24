@@ -63,8 +63,8 @@
 Чтобы сервисный аккаунт мог запускать проект {{ ml-platform-name }}, добавьте его в список участников проекта:
 
 1. {% include [find project](../../_includes/datasphere/ui-find-project.md) %}
-1. На вкладке **{{ ui-key.yc-ui-datasphere.project-page.tab.members }}** нажмите **{{ ui-key.yc-ui-datasphere.common.add-member }}**.
-1. Выберите аккаунт `datasphere-sa` и нажмите **{{ ui-key.yc-ui-datasphere.common.add }}**.
+1. На вкладке **Участники** нажмите **Добавить участника**.
+1. Выберите аккаунт `datasphere-sa` и нажмите **Добавить**.
 
 ## Подготовьте ноутбуки и архитектуру нейросети {#set-notebooks}
 

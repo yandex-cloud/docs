@@ -34,22 +34,22 @@ To create a connection to {{ ydb-name }}:
 
 1. In the [management console]({{ link-console-main }}), select the folder where you want to create a connection.
 1. [Navigate]({{ link-console-yq }}) to **{{ ui-key.yacloud.iam.folder.dashboard.label_yq_ru }}**.
-1. In the left-hand panel, select **{{ ui-key.yql.yq-ide-aside.connections.tab-text }}**.
-1. Click ![info](../../_assets/console-icons/plus.svg) **{{ ui-key.yql.yq-connection-form.action_create-new }}**.
+1. In the left-hand panel, select **Connections**.
+1. Click ![info](../../_assets/console-icons/plus.svg) **Create new**.
 1. Specify the connection settings:
 
-   1. Under **{{ ui-key.yql.yq-connection-form.general-parameters.section-title }}**:
+   1. Under **General parameters**:
 
-      * **{{ ui-key.yql.yq-connection-form.connection-name.input-label }}**: {{ ydb-name }} connection name.
-      * **{{ ui-key.yql.yq-connection-form.connection-type.input-label }}**: `{{ ui-key.yql.yq-connection.action_ydb }}`.
-   1. Under **{{ ui-key.yql.yq-connection-form.connection-type-parameters.section-title }}**:
-      * **{{ ui-key.yql.yq-connection-form.cluster.input-label }}**: Select an existing {{ ydb-name }} database or create a new one.
-      * **{{ ui-key.yql.yq-connection-form.service-account.input-label }}**: Select the {{ ydb-name }} [service account](../../iam/concepts/users/service-accounts.md) you will use for connection and database authentication. If you do not have a service account, create one and assign the [`ydb.viewer`](../../ydb/security/index.md#ydb-viewer) role to it.
+      * **Name**: {{ ydb-name }} connection name.
+      * **Type**: `{{ ydb-name }}`.
+   1. Under **Connection type parameters**:
+      * **Cluster**: Select an existing {{ ydb-name }} database or create a new one.
+      * **Service account**: Select the {{ ydb-name }} [service account](../../iam/concepts/users/service-accounts.md) you will use for connection and database authentication. If you do not have a service account, create one and assign the [`ydb.viewer`](../../ydb/security/index.md#ydb-viewer) role to it.
 
         {% include [service accounts role](../../_includes/query/service-accounts-role.md) %}
 
 
-1. Click **{{ ui-key.yql.yq-connection-form.create.button-text }}**.
+1. Click **Create**.
 
 ## Query syntax {#query}
 

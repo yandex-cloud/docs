@@ -222,7 +222,7 @@ In {{ k8s }}, both automatic and manual updates are available for [clusters](../
   To get a list of available versions for a {{ k8s }} node group:
   1. In the [management console]({{ link-console-main }}), select the relevant [folder](../../../resource-manager/concepts/resources-hierarchy.md#folder).
   1. [Navigate]({{ link-console-main }}/link/managed-kubernetes) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-kubernetes }}**.
-  1. Click the name of your {{ k8s }} cluster and open the **{{ ui-key.yacloud.k8s.cluster.switch_nodes-manager }}** tab.
+  1. Click the name of your {{ k8s }} cluster and open the **{{ ui-key.yacloud.k8s.cluster.switch_k8s-resources }}** tab.
   1. Select the {{ k8s }} node group from the list and click **{{ ui-key.yacloud.common.edit }}** in the top-right corner.
   1. Get a list of available versions in the **{{ ui-key.yacloud.k8s.node-groups.create.field_node-version }}** field.
 
@@ -337,7 +337,7 @@ Events available to the user in the {{ managed-k8s-name }} service can be classi
 
 For more information about setting up audit event logging at different levels, see [{#T}](../../../security/domains/kubernetes.md#collection-monitoring-analysis-audit-logs).
 
-In {{ managed-k8s-name }}, you can audit the current role-based access control model. To do this, open the {{ k8s }} cluster page in the [management console]({{ link-console-main }}), and go to the **{{ ui-key.yacloud.k8s.access.label_title }}** tab.
+In {{ managed-k8s-name }}, you can audit the current role-based access control model. To do this, open the {{ k8s }} cluster page in the [management console]({{ link-console-main }}), and go to the **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_access }}** tab.
 
 You can also use:
 

@@ -28,7 +28,7 @@ alternate:
   1. Click ![image](../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.common.edit }}**.
   1. Edit group settings:
      
-     * Backend group **{{ ui-key.yacloud.common.name }}** and **{{ ui-key.yc-ui-datasphere.common.description }}**.
+     * Backend group **{{ ui-key.yacloud.common.name }}** and **Description**.
      * **{{ ui-key.yacloud.alb.label_session-affinity }}**: If you select this option, the same endpoint will process all requests within one user session.
 
        {% include [session-affinity-prereqs](../../_includes/application-load-balancer/session-affinity-prereqs.md) %}

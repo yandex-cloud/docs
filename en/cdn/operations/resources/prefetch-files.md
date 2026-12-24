@@ -30,7 +30,7 @@ To forcibly upload content from a CDN resource to the CDN server cache:
   1. Click the resource name.
   1. Navigate to the **{{ ui-key.yacloud.cdn.label_resource-content }}** tab.
   1. In the top-right corner, click ![image](../../../_assets/console-icons/ellipsis.svg) and select **{{ ui-key.yacloud.cdn.button_resource-content-prefetch-cache }}**.
-  1. Enter the file names in the **{{ ui-key.yacloud.cdn.label_resource-content-prefetch-cache-paths }}** field.
+  1. Enter the file names in the **{{ ui-key.yacloud.cdn.label_resource-content-purging-cache-paths }}** field.
   1. Click **{{ ui-key.yacloud.cdn.button_resource-content-prefetch-cache }}**.
 
 - CLI {#cli}

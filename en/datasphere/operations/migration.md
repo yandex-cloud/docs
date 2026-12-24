@@ -10,7 +10,7 @@ The update to the {{ ml-platform-name }} interface also brought changes to its [
 
 ## Migrating projects and data automatically {#auto}
 
-You can automatically migrate your projects, interpreter state, project resources, and all data from the old {{ ml-platform-name }} version to the new one using the project migration tool. To do this, select ![transfer](../../_assets/console-icons/folder-arrow-right.svg) **{{ ui-key.yc-ui-datasphere.transferring.title }}** in the left-hand menu and follow the prompts in the interface.
+You can automatically migrate your projects, interpreter state, project resources, and all data from the old {{ ml-platform-name }} version to the new one using the project migration tool. To do this, select ![transfer](../../_assets/console-icons/folder-arrow-right.svg) **Transfer projects** in the left-hand menu and follow the prompts in the interface.
 
 {% note warning %}
 
@@ -26,6 +26,6 @@ Automatic migration of nodes is not supported. If the projects you want to migra
 
 1. Select the cloud and projects you want to migrate. You can only select clouds which contain {{ ml-platform-name }} projects and where you have the `datasphere.admin` or `editor` [role](../security/index.md) for the project folder.
 1. Select the [community](../concepts/community.md) to transfer your projects to. Make sure this community has an active billing account. To migrate your projects to the selected community, you need the `datasphere.communities.admin` role in this community or the `editor` role in the organization.
-1. Click **{{ ui-key.yc-ui-datasphere.transferring.transfer-selected-projects }}**.
+1. Click **Transfer selected projects**.
 
 Once transferred, the projects will be available in the community you selected.

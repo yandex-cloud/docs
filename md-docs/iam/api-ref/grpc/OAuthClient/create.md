@@ -27,7 +27,8 @@ Creates an oauth client in the specified folder.
     "string"
   ],
   "profile_id": "string",
-  "pkce_required": "bool"
+  "pkce_required": "bool",
+  "initiate_login_uri": "string"
 }
 ```
 
@@ -54,7 +55,7 @@ The maximum string length in characters for each value is 255. Each value must m
 Required field. ID of the folder to create an oauth client in.
 To get the folder ID, use a [yandex.cloud.resourcemanager.v1.FolderService.List](../../../../resource-manager/api-ref/grpc/Folder/list.md#List) request.
 
-The maximum string length in characters is 255. ||
+The maximum string length in characters is 255. Value must match the regular expression ` [a-z][-_0-9a-zA-Z.]* `. ||
 || authentication_methods[] | **string**
 
 List of authentication methods allowed for the oauth client.
@@ -73,6 +74,11 @@ The maximum string length in characters is 32. ||
 || pkce_required | **bool**
 
 Whether PKCE (Proof Key for Code Exchange) is required for the oauth client during the authorization code flow. ||
+|| initiate_login_uri | **string**
+
+URI where third-party initiated login requests are sent to the oauth client.
+
+The maximum string length in characters is 1000. ||
 |#
 
 ## operation.Operation {#yandex.cloud.operation.Operation}

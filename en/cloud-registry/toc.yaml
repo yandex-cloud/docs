@@ -319,6 +319,8 @@ items:
                 href: cli-ref/v1/artifact/upsert.md
           - name: configure-docker
             href: cli-ref/v1/configure-docker.md
+          - name: create-long-token
+            href: cli-ref/v1/create-long-token.md
           - name: migration
             items:
               - name: Overview
@@ -461,6 +463,8 @@ items:
             href: cli-ref/artifact/upsert.md
       - name: configure-docker
         href: cli-ref/configure-docker.md
+      - name: create-long-token
+        href: cli-ref/create-long-token.md
       - name: migration
         items:
           - name: Overview

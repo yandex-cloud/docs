@@ -70,7 +70,7 @@ To get started with {{ certificate-manager-name }}, you need:
     1. In the [management console]({{ link-console-main }}), select the folder.
     1. [Navigate]({{ link-console-main }}/link/certificate-manager) to **{{ ui-key.yacloud.iam.folder.dashboard.label_certificate-manager }}**.
     1. Click **{{ ui-key.yacloud.certificate-manager.button_empty-action }}**.
-    1. In the menu that opens, select **{{ ui-key.yacloud.certificate-manager.action_request }}**.
+    1. In the menu that opens, select **{{ ui-key.yacloud.certificate-manager.managedCertificate_7sBNF }}**.
     1. In the window that opens, enter a name for the certificate.
     1. Optionally, add a description for the certificate.
     1. Optionally, enable deletion protection.

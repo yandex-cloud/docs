@@ -33,27 +33,27 @@ To create a connection to {{ mmy-name }}:
 
 1. In the [management console]({{ link-console-main }}), select the folder where you want to create a connection.
 1. [Navigate]({{ link-console-yq }}) to **{{ ui-key.yacloud.iam.folder.dashboard.label_yq_ru }}**.
-1. In the left-hand panel, select **{{ ui-key.yql.yq-ide-aside.connections.tab-text }}**.
-1. Click ![info](../../_assets/console-icons/plus.svg) **{{ ui-key.yql.yq-connection-form.action_create-new }}**.
+1. In the left-hand panel, select **Connections**.
+1. Click ![info](../../_assets/console-icons/plus.svg) **Create new**.
 1. Specify the connection settings:
 
-   1. Under **{{ ui-key.yql.yq-connection-form.general-parameters.section-title }}**:
+   1. Under **General parameters**:
 
-      * **{{ ui-key.yql.yq-connection-form.connection-name.input-label }}**: {{ mmy-name }} connection name.
-      * **{{ ui-key.yql.yq-connection-form.connection-type.input-label }}**: `{{ ui-key.yql.yq-connection.action_mysql }}`.
+      * **Name**: {{ mmy-name }} connection name.
+      * **Type**: `Managed Service for MySQL`.
 
-   1. Under **{{ ui-key.yql.yq-connection-form.connection-type-parameters.section-title }}**:
+   1. Under **Connection type parameters**:
 
-      * **{{ ui-key.yql.yq-connection-form.cluster.input-label }}**: Select an existing {{ mmy-name }} cluster or create a new one.
-      * **{{ ui-key.yql.yq-connection-form.service-account.input-label }}**: Select an existing {{ mmy-name }} [service account](../../iam/concepts/users/service-accounts.md) or create a new one. Assign it the [`managed-mysql.viewer`](../../managed-mysql/security/index.md#managed-mysql-viewer) role allowing it to connect to {{ mmy-name }} clusters.
+      * **Cluster**: Select an existing {{ mmy-name }} cluster or create a new one.
+      * **Service account**: Select an existing {{ mmy-name }} [service account](../../iam/concepts/users/service-accounts.md) or create a new one. Assign it the [`managed-mysql.viewer`](../../managed-mysql/security/index.md#managed-mysql-viewer) role allowing it to connect to {{ mmy-name }} clusters.
 
         {% include [service accounts role](../../_includes/query/service-accounts-role.md) %}
 
-      * **{{ ui-key.yql.yq-connection-form.database.input-label }}**: Select the database you will use to work with the {{ MY }} cluster.
-      * **{{ ui-key.yql.yq-connection-form.login.input-label }}**: Username for connection to the {{ MY }} database.
-      * **{{ ui-key.yql.yq-connection-form.password.input-label }}**: User password for connection to the {{ MY }} database.
+      * **Database**: Select the database you will use to work with the {{ MY }} cluster.
+      * **Login**: Username for connection to the {{ MY }} database.
+      * **Password**: User password for connection to the {{ MY }} database.
 
-1. Click **{{ ui-key.yql.yq-connection-form.create.button-text }}**.
+1. Click **Create**.
 
 You need a service account to detect {{ mmy-name }} cluster connection endpoints inside {{ yandex-cloud }}. To work with data, set a username and password separately.
 

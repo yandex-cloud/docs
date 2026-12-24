@@ -467,12 +467,12 @@ steps:
 - Консоль управления {#console}
 
   1. Откройте [консоль управления]({{ link-console-main }}).
-  1. [Перейдите]({{ link-console-main }}/link/serverless-integrations) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_serverless-integrations }}**.
-  1. На панели слева нажмите ![image](../../_assets/console-icons/graph-node.svg) **{{ ui-key.yacloud.serverless-workflows.label_service }}**.
-  1. В правом верхнем углу нажмите **{{ ui-key.yacloud.serverless-workflows.button_create-workflow }}**.
-  1. Выберите способ `{{ ui-key.yacloud.serverless-workflows.spec-editor-type_label_text-editor }}`.
+  1. [Перейдите]({{ link-console-main }}/link/serverless-integrations) в сервис **Serverless Integrations**.
+  1. На панели слева нажмите ![image](../../_assets/console-icons/graph-node.svg) **{{ ui-key.yc-ui-ai-studio.ui.services.workflows_6i1cr }}**.
+  1. В правом верхнем углу нажмите **{{ ui-key.yc-ui-ai-studio.ui.workflows.create-workflow_4sUMA }}**.
+  1. Выберите способ `{{ ui-key.yc-ui-ai-studio.ui.workflows.label_yaml-specification_ub3GK }}`.
   1. В редакторе кода вставьте текст подготовленной ранее YaWL-спецификации рабочего процесса.
-  1. Раскройте блок **{{ ui-key.yacloud.serverless-workflows.label_additional-parameters }}**:
+  1. Раскройте блок **{{ ui-key.yc-ui-ai-studio.ui.workflows.label_additional-parameters_9GABa }}**:
 
       1. Введите имя рабочего процесса. Требования к имени:
 
@@ -540,10 +540,10 @@ steps:
 - Консоль управления {#console}
 
   1. В [консоли управления]({{ link-console-main }}) выберите каталог, в котором находится [рабочий процесс]({{ link-docs-ai }}ai-studio/concepts/workflows/workflow).
-  1. [Перейдите]({{ link-console-main }}/link/serverless-integrations) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_serverless-integrations }}**.
-  1. На панели слева нажмите ![image](../../_assets/console-icons/graph-node.svg) **{{ ui-key.yacloud.serverless-workflows.label_service }}**.
+  1. [Перейдите]({{ link-console-main }}/link/serverless-integrations) в сервис **Serverless Integrations**.
+  1. На панели слева нажмите ![image](../../_assets/console-icons/graph-node.svg) **{{ ui-key.yc-ui-ai-studio.ui.services.workflows_6i1cr }}**.
   1. Выберите нужный рабочий процесс.
-  1. Включите опцию **{{ ui-key.yacloud.serverless-workflows.label_public-access }}**.
+  1. Включите опцию **Публичный рабочий процесс**.
   1. Нажмите **{{ ui-key.yacloud.common.save }}**.
 
 - {{ yandex-cloud }} CLI {#cli}
@@ -596,9 +596,9 @@ steps:
 - Консоль управления {#console}
 
   1. В [консоли управления]({{ link-console-main }}) выберите каталог, в котором находится рабочий процесс.
-  1. [Перейдите]({{ link-console-main }}/link/serverless-integrations) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_serverless-integrations }}**.
-  1. На панели слева нажмите ![image](../../_assets/console-icons/graph-node.svg) **{{ ui-key.yacloud.serverless-workflows.label_service }}**.
-  1. Выберите рабочий процесс. Ссылка для запуска будет в поле **{{ ui-key.yacloud.serverless-workflows.label_execution-url }}**.
+  1. [Перейдите]({{ link-console-main }}/link/serverless-integrations) в сервис **Serverless Integrations**.
+  1. На панели слева нажмите ![image](../../_assets/console-icons/graph-node.svg) **{{ ui-key.yc-ui-ai-studio.ui.services.workflows_6i1cr }}**.
+  1. Выберите рабочий процесс. Ссылка для запуска будет в поле **{{ ui-key.yc-ui-ai-studio.ui.workflows.label_execution-url_atb4a }}**.
 
 - {{ yandex-cloud }} CLI {#cli}
 

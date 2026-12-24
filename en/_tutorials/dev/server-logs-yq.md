@@ -81,23 +81,23 @@ To get data from {{ objstorage-name }}, create a [connection](../../query/concep
 - {{ yq-full-name }} UI {#console}
 
   1. [Navigate]({{ link-console-yq }}) to **{{ ui-key.yacloud.iam.folder.dashboard.label_yq_ru }}**.
-  1. Navigate to the **{{ ui-key.yql.yq-ide-aside.connections.tab-text }}** tab.
-  1. Click ![info](../../_assets/console-icons/plus.svg) **{{ ui-key.yql.yq-connection-form.action_create-new }}**.
+  1. Navigate to the **Connections** tab.
+  1. Click ![info](../../_assets/console-icons/plus.svg) **Create new**.
   1. Enter a name for the connection, e.g., `bucket-logs-connection`.
-  1. Select the **{{ ui-key.yql.yq-connection.action_object-storage }}** connection type and specify the **{{ ui-key.yql.yq-connection-form.connection-type-parameters.section-title }}**.
-  1. In the **{{ ui-key.yql.yq-connection-form.bucket-auth.input-label }}** field, select `{{ ui-key.yql.yq-connection-form.private.button-text }}` and set these properties:
+  1. Select the **{{ objstorage-name }}** connection type and specify the **Connection type parameters**.
+  1. In the **Bucket auth** field, select `Private` and set these properties:
 
-      * **{{ ui-key.yql.yq-connection-form.cloud.input-label }}**: Select the cloud and folder where you created your buckets.
-      * **{{ ui-key.yql.yq-connection-form.bucket.input-label }}**: `logs-bucket`.
-      * **{{ ui-key.yql.yq-connection-form.service-account.input-label }}**: `yq-sa`.
+      * **Cloud and Folder**: Select the cloud and folder where you created your buckets.
+      * **Bucket**: `logs-bucket`.
+      * **Service account**: `yq-sa`.
 
-  1. Click **{{ ui-key.yql.yq-connection-form.test.button-text }}**. After a successful test, click **{{ ui-key.yql.yq-connection-form.create.button-text }}**.
-  1. Click **{{ ui-key.yql.yq-binding-form.binding-fields-templates.button.label }}** and select **Object Storage Access Logs** from the drop-down list.
+  1. Click **Check**. After a successful test, click **Create**.
+  1. Click **Automatically fill settings for** and select **Object Storage Access Logs** from the drop-down list.
 
       1. Enter a name for the binding, e.g., `bucket-logs-binding`.
-      1. In the **{{ ui-key.yql.yq-binding-form.binding-path-pattern.title }}** field, specify the path to the statistics within the bucket. If the statistics are stored in the bucket root directory, specify `/`.
-      1. Click **{{ ui-key.yql.yq-binding-form.binding-preview.button-text }}** to verify the settings are correct.
-      1. Click **{{ ui-key.yql.yq-binding-form.binding-create.button-text }}** to complete creating the binding.
+      1. In the **Path** field, specify the path to the statistics within the bucket. If the statistics are stored in the bucket root directory, specify `/`.
+      1. Click **Preview** to verify the settings are correct.
+      1. Click **Create** to complete creating the binding.
 
 {% endlist %}
 
@@ -110,7 +110,7 @@ Use a connection to create SQL queries and get statistics on queries to {{ objst
 - {{ yq-full-name }} UI {#console}
 
   1. [Navigate]({{ link-console-yq }}) to **{{ ui-key.yacloud.iam.folder.dashboard.label_yq_ru }}**.
-  1. Navigate to the **{{ ui-key.yql.yq-ide-aside.connections.tab-text }}** tab.
+  1. Navigate to the **Connections** tab.
   1. Select `bucket-logs-connection`.
   1. In the editor on the right, enter this query:
 
@@ -122,7 +122,7 @@ Use a connection to create SQL queries and get statistics on queries to {{ objst
 
       This query will return 100 records of statistics on queries to {{ objstorage-name }} objects. You can remove the record limit and filter results using `WHERE`.
 
-  1. Click ![image](../../_assets/console-icons/play-fill.svg) **{{ ui-key.yql.yq-query-actions.run-query.button-text }}** and check the results.
+  1. Click ![image](../../_assets/console-icons/play-fill.svg) **Run** and check the results.
 
 {% endlist %}
 

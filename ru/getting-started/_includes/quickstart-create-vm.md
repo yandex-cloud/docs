@@ -16,7 +16,7 @@
    1. В блоке **Диски** задайте размер и тип диска.
    1. Задайте **Имя ВМ**.
    1. Задайте **Логин** администратора ВМ.
-   1. В поле **{{ ui-key.yacloud.compute.instances.create.field_key }}** нажмите кнопку **{{ ui-key.yacloud.compute.instances.create.button_add-ssh-key }}**. В открывшемся окне:
+   1. В поле **{{ ui-key.yacloud.compute.instances.create.field_key }}** нажмите кнопку **{{ ui-key.yacloud.components.ssh-key-select-field.button_add-ssh-key }}**. В открывшемся окне:
       1. Задайте **Имя** SSH-ключа.
       1. В блоке **SSH-ключ** выберите **Сгенерировать ключ**.
       1. Нажмите кнопку **{{ ui-key.yacloud.common.add }}**.

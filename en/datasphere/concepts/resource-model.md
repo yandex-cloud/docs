@@ -42,7 +42,7 @@ Exchanging resources between communities enables different teams of the same org
 
 {{ ml-platform-name }} communities, projects, and resources are only visible inside an [organization](../../organization/). You cannot exchange resources between organizations. You also cannot share a resource in a community that was created in a different availability zone.
 
-You can share the resources of the {{ ml-platform-name }} project in which you have at least the `Editor` role in any organization community where you have the `Developer` role or higher. You can open the access on the **{{ ui-key.yc-ui-datasphere.common.access }}** tab on the resource view page. For more information, see [{#T}](../security/index.md).
+You can share the resources of the {{ ml-platform-name }} project in which you have at least the `Editor` role in any organization community where you have the `Developer` role or higher. You can open the access on the **Access** tab on the resource view page. For more information, see [{#T}](../security/index.md).
 
 ## Relationships between {{ ml-platform-name }} resources and {{ yandex-cloud }} services {#ml-cloud-connection}
 

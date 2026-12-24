@@ -28,7 +28,7 @@ The cost of infrastructure support includes fees for computing resources, OS, st
 Sign up for {{ yandex-cloud }} and create a [billing account](../../billing/concepts/billing-account.md):
 
 1. Navigate to the [management console]({{ link-console-main }}) and log in to {{ yandex-cloud }} or create a new account.
-1. On the **[{{ ui-key.yacloud_billing.billing.label_service }}]({{ link-console-billing }})** page, make sure you have a billing account linked and it has the `ACTIVE` or `TRIAL_ACTIVE` [status](../../billing/concepts/billing-account-statuses.md). If you do not have a billing account, [create one](../../billing/quickstart/index.md).
+1. On the **[{{ ui-key.yacloud.component.navigation-menu.label_billing }}]({{ link-console-billing }})** page, make sure you have a billing account linked and it has the `ACTIVE` or `TRIAL_ACTIVE` [status](../../billing/concepts/billing-account-statuses.md). If you do not have a billing account, [create one](../../billing/quickstart/index.md).
 
 ## Set up your infrastructure {#prepare-infrastructure}
 
@@ -209,7 +209,7 @@ Make sure you have access to `test-folder`. Once you open the folder, create a V
      1. Under **Disks**, specify the size and type of the disk.
      1. Enter the **VM name**.
      1. Set the **Login** of the VM administrator.
-     1. In the **{{ ui-key.yacloud.compute.instances.create.field_key }}** field, click **{{ ui-key.yacloud.compute.instances.create.button_add-ssh-key }}**. In the window that opens:
+     1. In the **{{ ui-key.yacloud.compute.instances.create.field_key }}** field, click **{{ ui-key.yacloud.components.ssh-key-select-field.button_add-ssh-key }}**. In the window that opens:
         1. Enter a **Name** for the SSH key.
         1. Under **SSH key**, select **Enter manually**, then upload or paste the contents of the public SSH key. You need to [create](../../compute/operations/vm-connect/ssh.md#creating-ssh-keys) a key pair for the [SSH](https://en.wikipedia.org/wiki/Secure_Shell) connection to the VM on your own.
         1. Click **{{ ui-key.yacloud.common.add }}**.

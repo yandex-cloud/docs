@@ -28,7 +28,7 @@
 Зарегистрируйтесь в {{ yandex-cloud }} и создайте [платежный аккаунт](../../billing/concepts/billing-account.md):
 
 1. Перейдите в [консоль управления]({{ link-console-main }}), затем войдите в {{ yandex-cloud }} или зарегистрируйтесь.
-1. На странице **[{{ ui-key.yacloud_billing.billing.label_service }}]({{ link-console-billing }})** убедитесь, что у вас подключен платежный аккаунт, и он находится в [статусе](../../billing/concepts/billing-account-statuses.md) `ACTIVE` или `TRIAL_ACTIVE`. Если платежного аккаунта нет, [создайте его](../../billing/quickstart/index.md).
+1. На странице **[{{ ui-key.yacloud.component.navigation-menu.label_billing }}]({{ link-console-billing }})** убедитесь, что у вас подключен платежный аккаунт, и он находится в [статусе](../../billing/concepts/billing-account-statuses.md) `ACTIVE` или `TRIAL_ACTIVE`. Если платежного аккаунта нет, [создайте его](../../billing/quickstart/index.md).
 
 ## Подготовьте инфраструктуру {#prepare-infrastructure}
 
@@ -209,7 +209,7 @@
      1. В блоке **Диски** задайте размер и тип диска.
      1. Задайте **Имя ВМ**.
      1. Задайте **Логин** администратора ВМ.
-     1. В поле **{{ ui-key.yacloud.compute.instances.create.field_key }}** нажмите кнопку **{{ ui-key.yacloud.compute.instances.create.button_add-ssh-key }}**. В открывшемся окне:
+     1. В поле **{{ ui-key.yacloud.compute.instances.create.field_key }}** нажмите кнопку **{{ ui-key.yacloud.components.ssh-key-select-field.button_add-ssh-key }}**. В открывшемся окне:
         1. Задайте **Имя** SSH-ключа.
         1. В блоке **SSH-ключ** выберите **Ввести вручную**, после чего загрузите или вставьте содержимое открытого SSH-ключа. Пару SSH-ключей для подключения к ВМ по [SSH](../../glossary/ssh-keygen.md) необходимо [создать](../../compute/operations/vm-connect/ssh.md#creating-ssh-keys) самостоятельно.
         1. Нажмите кнопку **{{ ui-key.yacloud.common.add }}**.

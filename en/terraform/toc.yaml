@@ -697,6 +697,12 @@ items:
                   - name: organizationmanager_idp_userpool_domain
                     href: resources/organizationmanager_idp_userpool_domain.md
                     title: ''
+                  - name: organizationmanager_idp_userpool_iam_binding
+                    href: resources/organizationmanager_idp_userpool_iam_binding.md
+                    title: ''
+                  - name: organizationmanager_idp_userpool_iam_member
+                    href: resources/organizationmanager_idp_userpool_iam_member.md
+                    title: ''
                   - name: organizationmanager_mfa_enforcement
                     href: resources/organizationmanager_mfa_enforcement.md
                     title: ''

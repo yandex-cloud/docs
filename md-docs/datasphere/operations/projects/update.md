@@ -30,7 +30,7 @@
      {% endnote %}
 
      * **Группа безопасности** — укажите [группу безопасности](../../../vpc/concepts/security-groups.md), если они используются в вашей организации.
-     * **Кластер Yandex Data&nbsp;Processing** — если необходимо, выберите [кластер Yandex Data Processing](../../../data-proc/operations/cluster-create.md).
+     * **Кластер Yandex Data Processing** — если необходимо, выберите [кластер Yandex Data Processing](../../../data-proc/operations/cluster-create.md).
 
    * В блоке **Ограничения** вы можете [задать ограничения](restrictions.md) для проекта.
 

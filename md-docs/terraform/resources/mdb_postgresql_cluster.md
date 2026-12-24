@@ -219,6 +219,46 @@ resource "yandex_vpc_subnet" "foo" {
 }
 ```
 ```terraform
+// Enable the load balancer and limit replication lag on the ALL_REPLICAS_LAG port.
+resource "yandex_mdb_postgresql_cluster" "balanced" {
+  name        = "balanced-postgresql"
+  environment = "PRODUCTION"
+  network_id  = yandex_vpc_network.balancer.id
+
+  config {
+    version = 17
+    resources {
+      resource_preset_id = "s2.micro"
+      disk_type_id       = "network-ssd"
+      disk_size          = 16
+    }
+
+    balancer_config {
+      enabled = true
+
+      port_config {
+        port_type        = "ALL_REPLICAS_LAG"
+        balancing_policy = "LOCALIZED_ROUND_ROBIN"
+        max_lag          = 10
+      }
+    }
+  }
+
+  host {
+    zone      = "ru-central1-a"
+    subnet_id = yandex_vpc_subnet.balancer.id
+  }
+}
+
+resource "yandex_vpc_network" "balancer" {}
+
+resource "yandex_vpc_subnet" "balancer" {
+  zone           = "ru-central1-a"
+  network_id     = yandex_vpc_network.balancer.id
+  v4_cidr_blocks = ["10.10.0.0/24"]
+}
+```
+```terraform
 // A weekly maintenance schedule with separate write-interrupting and other slots.
 resource "yandex_mdb_postgresql_cluster" "scheduled" {
   name        = "scheduled-postgresql"
@@ -298,6 +338,13 @@ resource "yandex_vpc_subnet" "maintenance" {
   - `backup_window_start` [Block]. Time to start the daily backup, in the UTC timezone.
     - `hours` (Number). The hour at which backup will be started (UTC).
     - `minutes` (Number). The minute at which backup will be started.
+  - `balancer_config` [Block]. PostgreSQL load balancer settings. Apply changes to the balancer separately from other cluster settings.
+    - `enabled` (Bool). Whether the load balancer is enabled.
+    - `port_config` [Block]. Subset of ports managed by Terraform. Removing a port from this list leaves its settings unchanged on the server. To disable the replication lag check, set `max_lag = 0` and apply the change before removing the port.
+      - `balancing_policy` (**Required**)(String). Balancing policy. Supported values are `ROUND_ROBIN`, `LEASTCONN` and `LOCALIZED_ROUND_ROBIN`.
+      - `max_lag` (Number). Maximum replication lag in seconds for replica ports. Zero disables the lag check.
+      - `port` (*Read-Only*) (Number). Port number assigned by the service.
+      - `port_type` (**Required**)(String). Type of connections routed to this port. Supported values are `MASTER`, `ALL_REPLICAS`, `CASCADE_REPLICAS` and `ALL_REPLICAS_LAG`. Each port type can be specified only once.
   - `connection_manager` [Block]. Connection Manager integration configuration for the cluster. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: `enabled = false` is rejected.
     - `connections_folder_id` (String). ID of the folder where connections for the cluster are created. Defaults to the cluster's folder if not specified.
     - `enabled` (Bool). Indicates whether Connection Manager integration is enabled for the cluster. Set to `true` to enable the integration. If the block is omitted, the API enables the integration by default for newly created clusters. Disabling the integration is not supported: `enabled = false` is rejected.

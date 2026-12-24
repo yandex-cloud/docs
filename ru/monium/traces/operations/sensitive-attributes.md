@@ -33,7 +33,7 @@ alternate:
 
 - Интерфейс {{ monium-name }} {#console}
 
-  1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![alt](../../../_assets/console-icons/sliders.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.all-panel.menu.category.configure }}** → ![alt](../../../_assets/console-icons/flag.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.project.title }}**.
+  1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![alt](../../../_assets/console-icons/sliders.svg) **{{ ui-key.yacloud.components.AsideNavigation.label_settings_kWbE2 }}** → ![alt](../../../_assets/console-icons/flag.svg) **Настройки проекта**.
   1. Слева вверху нажмите название текущего проекта и выберите нужный проект.
   1. Перейдите на вкладку **Настройка чувствительных данных в трейсах**.
   1. В разделе **Список всех атрибутов** найдите и выберите атрибуты. В списке доступны только атрибуты, которые уже встречаются в спанах проекта.

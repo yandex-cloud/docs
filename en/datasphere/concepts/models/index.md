@@ -12,7 +12,7 @@ In {{ ml-platform-name }}, there are two types of models available:
 * Models trained in projects.
 * [Foundation models](foundation-models.md) tuned based on the *Fine-tuning* method.
 
-Once created, the model is available for the project. Like any other resource, you can publish the model in the community to use it in other projects. To do this, you need at least the `Editor` role in the project and the `Developer` role in the community you want to publish it in. You can open the access on the **{{ ui-key.yc-ui-datasphere.common.access }}** tab on the model view page. The resource available to the community will appear on the community page under **{{ ui-key.yc-ui-datasphere.spaces-page.community-resources }}**.
+Once created, the model is available for the project. Like any other resource, you can publish the model in the community to use it in other projects. To do this, you need at least the `Editor` role in the project and the `Developer` role in the community you want to publish it in. You can open the access on the **Access** tab on the model view page. The resource available to the community will appear on the community page under **Community resources**.
 
 ## Supported variable types {#supported-types}
 

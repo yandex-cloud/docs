@@ -456,7 +456,7 @@ service:
 1. Убедитесь, что метрики поступают в {{ monium-name }}:
 
     1. Откройте [{{ monium-name }}]({{ link-monium }}).
-    1. В левом меню раскройте **Обзор** и выберите **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.explorer.title }}**.
+    1. В левом меню раскройте **Обзор** и выберите **Метрики**.
     1. В поиске укажите `service = "lemp"` — значение метки `service` из заголовка `x-monium-service` в конфигурации OTel Collector. Если вы задали другое значение, укажите его.
 
     В списке появятся метрики `probe_success`, `probe_duration_seconds` и метрики node_exporter.
@@ -473,8 +473,8 @@ blackbox_exporter возвращает бинарный результат пр�
 - Интерфейс {{ monium-name }} {#console}
 
   1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева раскройте раздел ![image](../../_assets/console-icons/shield-exclamation.svg) **Алерты и SLO**.
-  1. Выберите ![image](../../_assets/console-icons/calculator.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.slo.title }}**.
-  1. Нажмите **{{ ui-key.yacloud_monitoring.actions.common.create }}**.
+  1. Выберите ![image](../../_assets/console-icons/calculator.svg) **SLO**.
+  1. Нажмите **Создать**.
   1. Укажите параметры SLO:
   
       * **Название** — например, `SLO HTTP Availability 30d`.
@@ -499,7 +499,7 @@ blackbox_exporter возвращает бинарный результат пр�
         )
       ```
   
-  1. Нажмите **{{ ui-key.yacloud_monitoring.actions.common.create }}**.
+  1. Нажмите **Создать**.
 
 {% endlist %}
 
@@ -508,12 +508,12 @@ Error Budget рассчитывается автоматически сразу 
 
 ## Настройте алерты по Error Budget {#slo-alert}
 
-Создайте два SLO-алерта типа **{{ ui-key.yacloud_monitoring.monitoring-alerts.slo-type.error-budget-key-value }}**, чтобы отслеживать бюджет ошибок:
+Создайте два SLO-алерта типа **Error Budget**, чтобы отслеживать бюджет ошибок:
 
 * По остатку Error Budget — предупреждает о риске исчерпания бюджета ошибок.
 * По скорости расхода Error Budget — показывает фактический расход бюджета за заданное окно.
 
-Метод **{{ ui-key.yacloud_monitoring.monitoring-alerts.slo.alert-type.diff }}** проверяет разницу остатков бюджета в начале и конце окна. Алерт типа **Burn Rate** проверяет отношение доли плохих событий к допустимой доле ошибок. Подробнее о типах алертов и общих настройках в [инструкции по созданию SLO-алерта](../../monium/operations/alert/create-slo-alert.md).
+Метод **Скорость расхода Error Budget** проверяет разницу остатков бюджета в начале и конце окна. Алерт типа **Burn Rate** проверяет отношение доли плохих событий к допустимой доле ошибок. Подробнее о типах алертов и общих настройках в [инструкции по созданию SLO-алерта](../../monium/operations/alert/create-slo-alert.md).
 
 ### Создайте алерт по остатку Error Budget {#alert-budget-remaining}
 
@@ -522,18 +522,18 @@ Error Budget рассчитывается автоматически сразу 
 - Интерфейс {{ monium-name }} {#console}
 
   1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева раскройте раздел ![image](../../_assets/console-icons/shield-exclamation.svg) **Алерты и SLO**.
-  1. Выберите ![image](../../_assets/console-icons/megaphone.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.alerts.title }}**.
-  1. Нажмите **{{ ui-key.yacloud_monitoring.homepage.button_alerts-action }}** → **{{ ui-key.yacloud_monitoring.monitoring-alerts.button.create-slo-title }}**.
+  1. Выберите ![image](../../_assets/console-icons/megaphone.svg) **Алерты**.
+  1. Нажмите **Создать алерт** → **SLO**.
   1. Укажите название алерта и выберите уровень критичности, например `Critical`.
-  1. В поле **{{ ui-key.yacloud_monitoring.monitoring-alerts.label.slo-alert-type }}** выберите **{{ ui-key.yacloud_monitoring.monitoring-alerts.slo-type.error-budget-key-value }}**.
+  1. В поле **Тип** выберите **Error Budget**.
   1. Выберите SLO, созданный на предыдущем шаге.
-  1. В поле **{{ ui-key.yacloud_monitoring.monitoring-alerts.slo.alert-type-key-value }}** выберите **{{ ui-key.yacloud_monitoring.monitoring-alerts.slo.alert-type.absolute }}**.
+  1. В поле **Метод расчета** выберите **Остаток Error Budget**.
   1. Укажите условия срабатывания:
   
-      * **{{ ui-key.yacloud_monitoring.monitoring-alerts.slo.warn-threshold }}** — `50%`.
-      * **{{ ui-key.yacloud_monitoring.monitoring-alerts.slo.alarm-threshold }}** — `20%`.
+      * **{{ ui-key.yacloud.dashboard.monium.statusWarning }}** — `50%`.
+      * **{{ ui-key.yacloud.dashboard.monium.statusAlarm }}** — `20%`.
   
-  1. Нажмите **{{ ui-key.yacloud_monitoring.actions.common.create }}**.
+  1. Нажмите **Создать**.
 
 {% endlist %}
 
@@ -544,19 +544,19 @@ Error Budget рассчитывается автоматически сразу 
 - Интерфейс {{ monium-name }} {#console}
 
   1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева раскройте раздел ![image](../../_assets/console-icons/shield-exclamation.svg) **Алерты и SLO**.
-  1. Выберите ![image](../../_assets/console-icons/megaphone.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.alerts.title }}**.
-  1. Нажмите **{{ ui-key.yacloud_monitoring.homepage.button_alerts-action }}** → **{{ ui-key.yacloud_monitoring.monitoring-alerts.button.create-slo-title }}**.
+  1. Выберите ![image](../../_assets/console-icons/megaphone.svg) **Алерты**.
+  1. Нажмите **Создать алерт** → **SLO**.
   1. Укажите название алерта и выберите уровень критичности, например `Disaster`.
-  1. В поле **{{ ui-key.yacloud_monitoring.monitoring-alerts.label.slo-alert-type }}** выберите **{{ ui-key.yacloud_monitoring.monitoring-alerts.slo-type.error-budget-key-value }}**.
+  1. В поле **Тип** выберите **Error Budget**.
   1. Выберите SLO, созданный на предыдущем шаге.
-  1. В поле **{{ ui-key.yacloud_monitoring.monitoring-alerts.slo.alert-type-key-value }}** выберите **{{ ui-key.yacloud_monitoring.monitoring-alerts.slo.alert-type.diff }}**.
+  1. В поле **Метод расчета** выберите **Скорость расхода Error Budget**.
   1. Укажите условия срабатывания:
   
-      * **{{ ui-key.yacloud_monitoring.monitoring-alerts.slo.warn-threshold }}** — `1%`.
-      * **{{ ui-key.yacloud_monitoring.monitoring-alerts.slo.alarm-threshold }}** — `2%`.
-      * **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.evaluation-window-key-value }}** — `1h`.
+      * **{{ ui-key.yacloud.dashboard.monium.statusWarning }}** — `1%`.
+      * **{{ ui-key.yacloud.dashboard.monium.statusAlarm }}** — `2%`.
+      * **Окно вычисления** — `1h`.
   
-  1. Нажмите **{{ ui-key.yacloud_monitoring.actions.common.create }}**.
+  1. Нажмите **Создать**.
 
 {% endlist %}
 
@@ -590,8 +590,8 @@ blackbox_exporter измеряет время синтетических про�
 - Интерфейс {{ monium-name }} {#console}
 
   1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева раскройте раздел ![image](../../_assets/console-icons/shield-exclamation.svg) **Алерты и SLO**.
-  1. Выберите ![image](../../_assets/console-icons/calculator.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.slo.title }}**.
-  1. Нажмите **{{ ui-key.yacloud_monitoring.actions.common.create }}**.
+  1. Выберите ![image](../../_assets/console-icons/calculator.svg) **SLO**.
+  1. Нажмите **Создать**.
   1. Укажите параметры SLO:
   
       * **Название** — например, `SLO LATENCY HTTP 30d`.
@@ -624,7 +624,7 @@ blackbox_exporter измеряет время синтетических про�
       )
       ```
   
-  1. Нажмите **{{ ui-key.yacloud_monitoring.actions.common.create }}**.
+  1. Нажмите **Создать**.
 
 {% endlist %}
 

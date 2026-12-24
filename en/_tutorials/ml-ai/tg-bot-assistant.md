@@ -72,8 +72,8 @@ To enable the service account to access the model from the notebook, add it to t
 - Management console {#console}
 
   1. {% include [find project](../../_includes/datasphere/ui-find-project.md) %}
-  1. In the **{{ ui-key.yc-ui-datasphere.project-page.tab.members }}** tab, click **{{ ui-key.yc-ui-datasphere.common.add-member }}**.
-  1. Select the `gpt-user` account and click **{{ ui-key.yc-ui-datasphere.common.add }}**.
+  1. In the **Members** tab, click **Add member**.
+  1. Select the `gpt-user` account and click **Add**.
 
 {% endlist %}
 
@@ -107,17 +107,17 @@ To enable the service account to access the model, create an [API key]({{ link-d
 To use the API key, folder ID, and bot access token from the notebook, create [secrets]({{ link-docs }}/datasphere/concepts/secrets) with the relevant values.
 
 1. {% include [find project](../../_includes/datasphere/ui-find-project.md) %}
-1. Under **{{ ui-key.yc-ui-datasphere.project-page.project-resources }}**, select ![secret](../../_assets/console-icons/shield-check.svg) **{{ ui-key.yc-ui-datasphere.resources.secret }}**.
-1. Click **{{ ui-key.yc-ui-datasphere.common.create }}**.
-1. In the **{{ ui-key.yc-ui-datasphere.secret.name }}** field, enter a name for the secret: `api_key`.
-1. In the **{{ ui-key.yc-ui-datasphere.secret.content }}** field, paste the key ID.
-1. Click **{{ ui-key.yc-ui-datasphere.common.create }}**.
+1. Under **Project resources**, select ![secret](../../_assets/console-icons/shield-check.svg) **Secret**.
+1. Click **Create**.
+1. In the **Name** field, enter a name for the secret: `api_key`.
+1. In the **Value** field, paste the key ID.
+1. Click **Create**.
 1. Similarly, create two more secrets: `folder_id` with the folder ID and `tg_token` with the Telegram bot token.
 
 ## Clone the repository {#clone-repo}
 
 1. {% include [find project](../../_includes/datasphere/ui-find-project.md) %}
-1. Click **{{ ui-key.yc-ui-datasphere.project-page.project-card.go-to-jupyter }}** and wait for the loading to complete.
+1. Click **Open project in JupyterLab** and wait for the loading to complete.
 1. On the left-hand panel, under ![folder](../../_assets/datasphere/jupyterlab/folder.svg) **File Browser**, create or select the folder to store the repository clone and navigate to it.
 1. In the top menu, click **Git** and select **Clone a Repository**.
 1. In the window that opens, enter the repository URI, `https://github.com/yandex-cloud-examples/yc-ai-wine-assistant`.

@@ -306,13 +306,13 @@ To associate a server with a backup policy:
 
   1. In the [management console]({{ link-console-main }}), select the folder where you want to associate a server with a backup policy.
   1. [Navigate]({{ link-console-main }}/link/backup) to **{{ ui-key.yacloud.iam.folder.dashboard.label_backup }}**.
-  1. In the left-hand panel, select ![policies](../../_assets/console-icons/calendar.svg) **{{ ui-key.yacloud_billing.backup.label_policies }}**.
+  1. In the left-hand panel, select ![policies](../../_assets/console-icons/calendar.svg) **{{ ui-key.yacloud.backup.label_policies }}**.
   1. Select the policy to associate your server with.
   
       [Create](../../backup/operations/policy-vm/create.md) a new backup policy as needed.
   1. Under **{{ ui-key.yacloud.backup.title_linked-recourses }}**, click ![image](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.backup.button_attach-instance }}**.
   1. In the window that opens, select `{{ ui-key.yacloud.backup.value_bms-recourses }}` in the **{{ ui-key.yacloud.backup.field_add-resource_resource-type }}** field and select the server from the list.
-  1. Click **{{ ui-key.yacloud_billing.backup.button_attach-instance-submit }}**.
+  1. Click **{{ ui-key.yacloud.compute.components.AttachInstanceToPoolDialog.button_attach_pHLyg }}**.
 
 - CLI {#cli}
 

@@ -31,7 +31,7 @@ Before creating a trunk:
 
       If the folder has trunks already, click the **Contact** link in the info section above the trunk list.
 
-      This will open the **{{ ui-key.support-center.ticket.create.title_create-ticket-page }}** form. It has **{{ interconnect-name }}** and the **{{ ui-key.yacloud.interconnect.trunk-connection.TrunkConnectionListScreen.support-form-topic_8nwBe }}** subject preselected for you.
+      This will open the **{{ ui-key.yacloud.interconnect.trunk-connection.TrunkConnectionCreateScreen.ticket-page-title }}** form. It has **{{ interconnect-name }}** and the **{{ ui-key.yacloud.interconnect.trunk-connection.TrunkConnectionListScreen.support-form-topic_8nwBe }}** subject preselected for you.
 
   1. Write a request to allocate a port on the {{ yandex-cloud }} hardware and create a direct trunk. Specify the following:
 
@@ -41,7 +41,7 @@ Before creating a trunk:
       * [Transceiver type](../concepts/transceivers.md) for cross-connection.
       * [Connection capacity](../concepts/capacity.md).
 
-  1. Click **{{ ui-key.support-center.ticket.create.action_create-ticket }}**.
+  1. Click **{{ ui-key.yacloud.interconnect.trunk-connection.TrunkConnectionCreateScreen.create-ticket }}**.
 
   Once the trunk is created, support will communicate to you its ID and allocated port details.
 

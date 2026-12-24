@@ -40,7 +40,11 @@ To improve resource fault tolerance:
 1. Click the resource name.
 1. Navigate to the **{{ ui-key.yacloud.cdn.label_resource-cache }}** tab and click **{{ ui-key.yacloud.common.edit }}**.
 1. Under **{{ ui-key.yacloud.cdn.label_resource-cache-cdn-cache }}**, enable **{{ ui-key.yacloud.cdn.label_resource-cache-cdn-cache-enabled }}**.
-1. Select the setting type: **{{ ui-key.yacloud.cdn.label_resource-cache-cdn-cache-settings-type-source-settings }}** or **{{ ui-key.yacloud.cdn.label_resource-cache-cdn-cache-settings-type-custom-settings }}**. Set the cache lifetime.
+1. Select a caching mode and set the cache lifetime.
+
+    * For `{{ ui-key.yacloud.cdn.resources.label_resource-cache-cdn-cache-settings-type-origin-headers_bQ9is }}`, specify a fallback lifetime. It applies if the origin does not set a cache lifetime in the `Cache-Control` or `Expires` header.
+    * For `{{ ui-key.yacloud.cdn.resources.label_resource-cache-cdn-cache-settings-type-cdn-settings_wWAT7 }}`, specify the default lifetime. It applies regardless of the origin’s caching headers. You can also set a separate lifetime for each HTTP status code.
+
 1. Click **{{ ui-key.yacloud.common.save }}**.
 
 For a step-by-step guide, see [Configuring caching](../../cdn/operations/resources/configure-caching.md).

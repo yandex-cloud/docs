@@ -1824,7 +1824,8 @@
           "connectionFolderId": "string",
           "secretFolderId": "string"
         },
-        "deletionProtectionMode": "string"
+        "deletionProtectionMode": "string",
+        "constraints": "object"
       }
     ]
   },
@@ -3246,6 +3247,7 @@ The number of elements must be greater than 0. ||
 - `DELETION_PROTECTION_MODE_DISABLED`
 - `DELETION_PROTECTION_MODE_ENABLED`
 - `DELETION_PROTECTION_MODE_INHERITED` ||
+|| constraints | **object** (map<**string**, **[SettingConstraint](#yandex.cloud.mdb.clickhouse.v1.SettingConstraint)**>) ||
 |#
 
 ## Permission {#yandex.cloud.mdb.clickhouse.v1.Permission}
@@ -3281,4 +3283,13 @@ The number of elements must be greater than 0. ||
 || connectionId | **string** ||
 || connectionFolderId | **string** ||
 || secretFolderId | **string** ||
+|#
+
+## SettingConstraint {#yandex.cloud.mdb.clickhouse.v1.SettingConstraint}
+
+#|
+||Field | Description ||
+|| min | **string** ||
+|| max | **string** ||
+|| readonly | **boolean** ||
 |#

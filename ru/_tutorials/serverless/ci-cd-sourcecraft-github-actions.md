@@ -165,11 +165,11 @@
 
         Под названием отображается адрес, по которому репозиторий будет доступен.
 
-      * (опционально) В поле **{{ ui-key.sourcecraft.repoSettings.field_description_1274t }}** укажите описание репозитория.
+      * (опционально) В поле **Описание** укажите описание репозитория.
 
-  1. В блоке **{{ ui-key.sourcecraft.repoCreate.section_template_vc5Jc }}** нажмите **{{ ui-key.sourcecraft.repoCreate.button_browse-templates_bP3xB }}**, выберите шаблон [yc-ci-cd-serverless]({{ link-src-main }}/sourcecraft/yc-ci-cd-serverless) и нажмите **{{ ui-key.sourcecraft.repo.button_use-template_ttBnP }}**.
+  1. В блоке **Шаблон репозитория** нажмите **Просмотр шаблонов**, выберите шаблон [yc-ci-cd-serverless]({{ link-src-main }}/sourcecraft/yc-ci-cd-serverless) и нажмите **Использовать шаблон**.
 
-      Чтобы посмотреть содержимое шаблона, нажмите **{{ ui-key.sourcecraft.repoCreate.button_preview-template_2WJAq }}**.
+      Чтобы посмотреть содержимое шаблона, нажмите **Предварительный просмотр**.
 
       В шаблоне содержатся:
       * файл [.sourcecraft/ci.yaml]({{ link-src-main }}/sourcecraft/yc-ci-cd-serverless/browse/.sourcecraft/ci.yaml) с предустановленной конфигурацией CI/CD-процесса, который запускается при создании коммита и выполняет следующее:
@@ -180,7 +180,7 @@
         * Разворачивает контейнер в {{ serverless-containers-name }} из собранного Docker-образа.
       * файлы [Dockerfile]({{ link-src-main }}/sourcecraft/yc-ci-cd-serverless/browse/Dockerfile), [index.html]({{ link-src-main }}/sourcecraft/yc-ci-cd-serverless/browse/index.html) и [docker/nginx/conf.d/default.conf]({{ link-src-main }}/sourcecraft/yc-ci-cd-serverless/browse/docker/nginx/conf.d/default.conf) с конфигурацией контейнера со статическим веб‑приложением на базе [Nginx](https://nginx.org/{{ lang }}/).
 
-  1. Нажмите **{{ ui-key.sourcecraft.repoCreate.button_create-repo_nMrwv }}**.
+  1. Нажмите **Создать репозиторий**.
 
 {% endlist %}
 
@@ -205,7 +205,7 @@
 
         {% include [service-connection-synchronization](../../_includes/sourcecraft/service-connection-synchronization.md) %}
 
-  1. Нажмите **{{ ui-key.sourcecraft.serviceConnections.button_create-connection_uyK29 }}**.
+  1. Нажмите **Создать сервисное подключение**.
 
 {% endlist %}
 
@@ -230,13 +230,13 @@
       YC_DOCKER_REGISTRY_URI: {{ registry }}/<идентификатор_реестра>
       ```
 
-  1. В правом верхнем углу нажмите **{{ ui-key.sourcecraft.repo.action_commit_brj4B }}**.
+  1. В правом верхнем углу нажмите **Сохранить изменения**.
   1. Сделайте коммит:
 
       1. Введите сообщение об изменениях.
-      1. В блоке **{{ ui-key.sourcecraft.repo.field_commit-branch_d1Mzi }}** выберите **{{ ui-key.sourcecraft.repo.field_text_commit-directly-to-the-branch_mBfk8 }} main**.
-      1. В блоке **{{ ui-key.sourcecraft.repo.field_after-commit-action_mKjo4 }}** выберите **{{ ui-key.sourcecraft.repo.option_just-commit_to5sC }}**.
-      1. Нажмите **{{ ui-key.sourcecraft.repo.button_commit_si86H }}**.
+      1. В блоке **Ветка изменений** выберите **Сохранить непосредственно в ветку: main**.
+      1. В блоке **Действие после сохранения изменений** выберите **Просто сохранить**.
+      1. Нажмите **Сохранить изменения**.
 
 {% endlist %}
 

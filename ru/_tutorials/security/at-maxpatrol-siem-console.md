@@ -38,8 +38,8 @@
   1. [Перейдите]({{ link-console-main }}/link/iam) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_iam }}**.
   1. Нажмите кнопку **{{ ui-key.yacloud.iam.folder.service-accounts.button_add }}**.
   1. В поле **{{ ui-key.yacloud.iam.folder.service-account.popup-robot_field_name }}** укажите `maxpatrol-sa`.
-  1. В поле **{{ ui-key.yacloud.iam.folder.service-account.popup-robot_field_roles }}** нажмите кнопку ![plus](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud_billing.iam.folder.service-account.label_add-role }}** и выберите [роль](../../data-streams/security/index.md#yds-writer) `yds.writer` на каталог.
-  1. Нажмите кнопку **{{ ui-key.yacloud_billing.iam.folder.service-account.popup-robot_button_add }}**.
+  1. В поле **{{ ui-key.yacloud.iam.folder.service-account.popup-robot_field_roles }}** нажмите кнопку ![plus](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.iam.folder.service-account.label_add-role }}** и выберите [роль](../../data-streams/security/index.md#yds-writer) `yds.writer` на каталог.
+  1. Нажмите кнопку **{{ ui-key.yacloud.iam.folder.service-account.popup-robot_button_add }}**.
 
   Аналогичным образом создайте сервисный аккаунт `maxpatrol-reader-sa` и назначьте ему [роль](../../data-streams/security/index.md#yds-viewer) `yds.viewer` на каталог.
 

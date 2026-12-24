@@ -40,7 +40,7 @@ LiteLLM Proxy удобен для работы с несколькими мод�
 Зарегистрируйтесь в {{ yandex-cloud }} и создайте [платежный аккаунт](../../billing/concepts/billing-account.md):
 
 1. Перейдите в [консоль управления]({{ link-console-main }}), затем войдите в {{ yandex-cloud }} или зарегистрируйтесь.
-1. На странице [{{ ui-key.yacloud_billing.billing.label_service }}]({{ link-console-billing }}) убедитесь, что у вас подключен платежный аккаунт и он находится в [статусе](../../billing/concepts/billing-account-statuses.md) `ACTIVE` или `TRIAL_ACTIVE`. Если платежного аккаунта нет, [создайте его](../../billing/quickstart/index.md) и [привяжите](../../billing/operations/pin-cloud.md) к нему облако.
+1. На странице [{{ ui-key.yacloud.component.navigation-menu.label_billing }}]({{ link-console-billing }}) убедитесь, что у вас подключен платежный аккаунт и он находится в [статусе](../../billing/concepts/billing-account-statuses.md) `ACTIVE` или `TRIAL_ACTIVE`. Если платежного аккаунта нет, [создайте его](../../billing/quickstart/index.md) и [привяжите](../../billing/operations/pin-cloud.md) к нему облако.
 
 Если у вас есть активный платежный аккаунт, вы можете создать или выбрать [каталог](../../resource-manager/concepts/resources-hierarchy.md#folder), в котором будет работать ваша инфраструктура, на [странице облака]({{ link-console-cloud }}).
 
@@ -384,7 +384,7 @@ LiteLLM Proxy удобен для работы с несколькими мод�
 - Интерфейс {{ monium-name }} {#console}
 
   1. [Перейдите]({{ link-monium }}) в сервис {{ monium-name }}.
-  1. На панели слева выберите ![cube](../../_assets/console-icons/cube.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.llm-monitoring.title }}**.
+  1. На панели слева выберите ![cube](../../_assets/console-icons/cube.svg) **LLM-мониторинг**.
   1. Выберите на шкале времени в верхней части экрана период, когда вы запускали тестовое приложение.
   1. В правом верхнем углу строки запроса нажмите значок ![code](../../_assets/console-icons/code.svg) и введите фильтр:
 
@@ -393,7 +393,7 @@ LiteLLM Proxy удобен для работы с несколькими мод�
       ```
 
       Где `<идентификатор_каталога>` — [идентификатор каталога](../../resource-manager/operations/folder/get-id.md), в котором вы [ранее](#create-api-keys) создали сервисные аккаунты.
-  1. Нажмите кнопку **{{ ui-key.yacloud_monitoring.llm-tracing.search.actions.execute }}**.
+  1. Нажмите кнопку **Выполнить запрос**.
 
 {% endlist %}
 

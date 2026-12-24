@@ -41,8 +41,8 @@ For a full list of metrics, see [this reference](../metrics.md).
 
   1. In the [management console]({{ link-console-main }}), select the folder containing your zone.
   1. [Navigate]({{ link-monium }}) to **{{ ui-key.yacloud.iam.folder.dashboard.label_monium }}**.
-  1. In the left-hand panel, select **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.dashboards.title }}**.
-  1. Navigate to the **{{ ui-key.yacloud_monitoring.dashboard.tab.service-dashboards }}** tab.
+  1. In the left-hand panel, select **Dashboards**.
+  1. Navigate to the **Service dashboards** tab.
   1. In the list of services, click **DNS — Zone overview**.
   1. In the **DNS Zone** field, specify the zone ID.
   1. Select the statistics time interval.

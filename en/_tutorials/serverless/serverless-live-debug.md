@@ -346,7 +346,7 @@ Delete the folder with the resources required for interactive debugging of funct
 
   1. In the [management console]({{ link-console-cloud }}), select `live-debug`. 
   1. To the right of the directory, click ![image](../../_assets/console-icons/ellipsis.svg) → ![image](../../_assets/console-icons/trash-bin.svg) **{{ ui-key.yacloud.components.FolderActions.button_action-delete-folder_mu24C }}**.
-  1. In the **{{ ui-key.yacloud.component.iam-delete-folder-or-cloud-dialog.field_folder-delete-after }}** field, select `{{ ui-key.yacloud_billing.component.iam-delete-folder-or-cloud-dialog.label_delete-now }}`.
+  1. In the **{{ ui-key.yacloud.component.iam-delete-folder-or-cloud-dialog.field_folder-delete-after }}** field, select `{{ ui-key.yacloud_components.cloud.label_delete-now }}`.
   1. Click **{{ ui-key.yacloud.common.delete }}**.
 
 - API {#api}

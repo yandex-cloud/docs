@@ -63,7 +63,7 @@ You can now [manage resource groups](operations/resource-groups.md) using the {{
 * Added the new **{{ ui-key.yacloud.common.monitoring }}** and **{{ ui-key.yacloud.mdb.cluster.switch_network }}** sections with plots for the respective metrics to the ![monitoring.svg](../_assets/console-icons/display-pulse.svg) **{{ ui-key.yacloud.greenplum.cluster.pxf.value_pxf }}** tab in the management console. For more information, see [Cluster and host state monitoring](operations/monitoring.md).
 
 
-* Introduced the **{{ ui-key.yacloud.mdb.forms.additional-field-yandex-query_ru }}** option in the cluster settings. It enables you to run YQL queries from [{{ yq-full-name }}](../query/concepts/index.md) to a {{ mgp-name }} database.
+* Introduced the **Yandex Query access** option in the cluster settings. It enables you to run YQL queries from [{{ yq-full-name }}](../query/concepts/index.md) to a {{ mgp-name }} database.
 
 
 ## June 2024 {#jun-2024}

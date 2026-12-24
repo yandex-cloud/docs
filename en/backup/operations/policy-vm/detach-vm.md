@@ -24,7 +24,7 @@ Currently, you can unlink an [external](../../concepts/vm-connection/external-re
 
   1. In the [management console]({{ link-console-main }}), select a folder where you want to unlink a resource from a backup policy.
   1. [Navigate]({{ link-console-main }}/link/backup) to **{{ ui-key.yacloud.iam.folder.dashboard.label_backup }}**.
-  1. In the left-hand panel, select ![policies](../../../_assets/console-icons/calendar.svg) **{{ ui-key.yacloud_billing.backup.label_policies }}**.
+  1. In the left-hand panel, select ![policies](../../../_assets/console-icons/calendar.svg) **{{ ui-key.yacloud.backup.label_policies }}**.
   1. Select the policy to unlink the resource from.
   1. Depending on which resource you want to unlink from the backup policy, go to one of these tabs under **{{ ui-key.yacloud.backup.title_linked-recourses }}**:
 

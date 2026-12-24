@@ -43,7 +43,7 @@
 
 1. Привяжите аккаунт Яндекс Мессенджер:
 
-   1. В поле ![icon](../../_assets/console-icons/logo-yandex-messenger.svg) **Яндекс Мессенджер** нажмите кнопку **Настроить**.
+   1. В поле ![icon](../../_assets/console-icons/logo-yandex-messenger.svg) **Yandex Telemost** нажмите кнопку **Настроить**.
    1. Во всплывающем окне нажмите кнопку **Перейти к боту**.
 
       Откроется чат с ботом Yandex Cloud Notify в Яндекс Мессенджер.

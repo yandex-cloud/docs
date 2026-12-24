@@ -60,7 +60,7 @@ To create a workload identity federation, the user needs the `iam.workloadIdenti
 
           To get this value, refer to the OIDC provider's documentation or contact their support.
       1. In the **{{ ui-key.yacloud.iam.federations.field_name }}** field, enter a name for the new federation, e.g., `sample-iam-federation`.
-      1. Click **{{ ui-key.yacloud_billing.iam.cloud.create.popup-create-cloud_button_add }}**.
+      1. Click **{{ ui-key.yacloud.common.create }}**.
 
 - CLI {#cli}
 

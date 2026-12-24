@@ -71,7 +71,8 @@ The maximum string length in characters is 50. ||
     "string"
   ],
   "profileId": "string",
-  "pkceRequired": "boolean"
+  "pkceRequired": "boolean",
+  "initiateLoginUri": "string"
 }
 ```
 
@@ -113,4 +114,7 @@ ID of the profile that defines the set of allowed settings for the oauth client.
 || pkceRequired | **boolean**
 
 Whether PKCE (Proof Key for Code Exchange) is required for the oauth client during the authorization code flow. ||
+|| initiateLoginUri | **string**
+
+URI where third-party initiated login requests are sent to the oauth client. ||
 |#

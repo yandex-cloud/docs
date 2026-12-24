@@ -72,10 +72,10 @@ To view detailed information on the state of individual {{ dataproc-name }} host
 
   1. In the [management console]({{ link-console-main }}), select the folder with the cluster for which you want to set up alerts.
   1. [Navigate]({{ link-monitoring }}) to ![image](../../_assets/console-icons/display-pulse.svg) **{{ ui-key.yacloud.iam.folder.dashboard.label_monitoring }}**.
-  1. Under **{{ ui-key.yacloud_monitoring.homepage.title_service-dashboards }}**, select **{{ dataproc-name }}**.
-  1. On the relevant chart with metrics, click ![options](../../_assets/console-icons/ellipsis.svg) and select **{{ ui-key.yacloud_monitoring.dashboard.dash.create-alert }}**.
+  1. Under **Service dashboards**, select **{{ dataproc-name }}**.
+  1. On the relevant chart with metrics, click ![options](../../_assets/console-icons/ellipsis.svg) and select **Create alert**.
   1. If the chart shows multiple metrics, select the data query to generate the metric and click **{{ ui-key.yacloud.common.continue }}**. Learn more about the query language in [this {{ monitoring-full-name }} guide](../../monium/concepts/querying.md).
-  1. Set the `{{ ui-key.yacloud_monitoring.alert.status_alarm }}` and `{{ ui-key.yacloud_monitoring.alert.status_warn }}` thresholds for notifications.
+  1. Set the `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}` and `{{ ui-key.yacloud.dashboard.monium.statusWarning }}` thresholds for notifications.
   1. Click **{{ ui-key.yacloud.common.create }}**.
 
 {% endlist %}

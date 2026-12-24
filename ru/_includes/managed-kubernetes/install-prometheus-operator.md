@@ -42,9 +42,9 @@
 
       1. Откройте [главную страницу]({{ link-monium }}) {{ monium-name }}.
       1. Выберите нужный [проект](../../monium/concepts/glossary.md#project) или [создайте](../../monium/collector/project.md#project-create) новый.
-      1. Слева выберите ![alt](../../_assets/console-icons/box.svg) **Поставка и хранение** → ![alt](../../_assets/console-icons/flame.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.prometheus.title }}**.
+      1. Слева выберите ![alt](../../_assets/console-icons/box.svg) **Поставка и хранение** → ![alt](../../_assets/console-icons/flame.svg) **Prometheus**.
 
-      1. Нажмите кнопку **{{ ui-key.yacloud_monitoring.prometheus.action_create }}**.
+      1. Нажмите кнопку **Создать воркспейс**.
 
    {% endlist %} 
 

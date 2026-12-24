@@ -23,8 +23,8 @@ alternate:
 
 - {{ monium-name }} UI {#console}
 
-  1. On the [{{ monium-name }}]({{ link-monium }}) home page, select ![alt](../../../_assets/console-icons/box.svg) **Delivery and storage** → ![alt](../../../_assets/console-icons/flame.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.prometheus.title }}** on the left.
-  1. Click **{{ ui-key.yacloud_monitoring.prometheus.action_create }}**.
+  1. On the [{{ monium-name }}]({{ link-monium }}) home page, select ![alt](../../../_assets/console-icons/box.svg) **Delivery and storage** → ![alt](../../../_assets/console-icons/flame.svg) **Prometheus** on the left.
+  1. Click **Create workspace**.
   1. On the page that opens, you will see links to endpoints.
      
      Use these endpoints to configure [writing](ingestion/index.md) and [reading](querying/index.md) the workspace metrics in {{ prometheus-name }} format.
@@ -78,7 +78,7 @@ Maximum retention period for [expired metrics](../../concepts/ttl.md) ^1^ | 60 d
 
 ^1^ Metrics getting no new values for 60 days are considered expired and removed. Metrics that keep getting new values are stored indefinitely.
 
-Here is what you can do in **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.prometheus.title }}** > Workspace > **General information**:
+Here is what you can do in **Prometheus** > Workspace > **General information**:
 
 * View the number of written metrics.
 * Go to the page with service [dashboards](../../concepts/visualization/dashboard.md) and view the number of requests, errors, and HTTP status codes per second for various endpoints.

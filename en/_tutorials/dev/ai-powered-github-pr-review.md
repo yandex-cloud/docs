@@ -295,14 +295,14 @@ Create a {{ sw-name }} [workflow]({{ link-docs-ai }}ai-studio/concepts/workflows
     - Management console {#console}
 
       1. In the [management console]({{ link-console-main }}), select the folder where you are deploying your infrastructure.
-      1. [Navigate]({{ link-console-main }}/link/serverless-integrations) to **{{ ui-key.yacloud.iam.folder.dashboard.label_serverless-integrations }}**.
-      1. In the left-hand panel, click ![image](../../_assets/console-icons/graph-node.svg) **{{ ui-key.yacloud.serverless-workflows.label_service }}**.
-      1. In the top-right corner, click **{{ ui-key.yacloud.serverless-workflows.button_create-workflow }}**.
-      1. Select the `{{ ui-key.yacloud.serverless-workflows.spec-editor-type_label_text-editor }}` method.
+      1. [Navigate]({{ link-console-main }}/link/serverless-integrations) to **Serverless Integrations**.
+      1. In the left-hand panel, click ![image](../../_assets/console-icons/graph-node.svg) **{{ ui-key.yc-ui-ai-studio.ui.services.workflows_6i1cr }}**.
+      1. In the top-right corner, click **{{ ui-key.yc-ui-ai-studio.ui.workflows.create-workflow_4sUMA }}**.
+      1. Select the `{{ ui-key.yc-ui-ai-studio.ui.workflows.label_yaml-specification_ub3GK }}` method.
       1. In the code editor, paste the contents of the `yawl-spec.yaml` file you created earlier.
-      1. Expand **{{ ui-key.yacloud.serverless-workflows.label_additional-parameters }}**.
+      1. Expand **{{ ui-key.yc-ui-ai-studio.ui.workflows.label_additional-parameters_9GABa }}**.
       1. In the **{{ ui-key.yacloud.common.name }}** field, enter the workflow name, e.g., `github-ai-review-workflow`.
-      1. In the **{{ ui-key.yacloud.serverless-workflows.label_service-account }}** field, select the `workflow-sa` service account you previously created.
+      1. In the **Service account** field, select the `workflow-sa` service account you previously created.
       1. Optionally, [configure]({{ link-docs-ai }}ai-studio/operations/workflows/workflow/logs-write) logging for workflow runs.
       1. Click **{{ ui-key.yacloud.common.create }}**.
 

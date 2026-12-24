@@ -200,7 +200,7 @@ routes:
   1. [Перейдите]({{ link-monium }}) в сервис **{{ monium-name }}**.
   1. Перейдите в раздел **{{ prometheus-name }}**.
   1. Выберите воркспейс, в который записываются метрики виртуальной машины.
-  1. Откройте вкладку **Метрики** и введите **{{ ui-key.yacloud_monitoring.prometheus.query.label }}** для просмотра:
+  1. Откройте вкладку **Метрики** и введите **Запрос на языке PromQL** для просмотра:
      
      * Системных метрик Linux — `{job="linux_metrics", instance="<имя_ВМ>", __name__="<имя_метрики>"}`.
 
@@ -218,6 +218,6 @@ routes:
 
          Пример: `{job="web_server", instance="my_server:9100", __name__="http_requests_total"}`.
   
-  1. Нажмите кнопку **{{ ui-key.yacloud_monitoring.prometheus.query.action_execute }}**.
+  1. Нажмите кнопку **Выполнить**.
 
 {% endlist %}

@@ -4,6 +4,32 @@
 
 ## Текущая версия {#latest-release}
 
+### Версия 1.58.0 (24.12.26) {#v-1-58-0}
+
+#### Cloud Registry {#v-1-58-0-cloud-registry-name}
+
+* Добавлена команда `yc cloud-registry create-long-token` для получения токена доступа к артефактам через браузерную авторизацию.
+
+#### Managed Service for PostgreSQL {#v-1-58-0-mpg-name}
+
+* Добавлены параметры `--balancer-enabled` и `--balancer-port` в команды для настройки внутреннего балансировщика PostgreSQL:
+  * `yc managed-postgresql cluster create`;
+  * `yc managed-postgresql cluster update`;
+  * `yc managed-postgresql cluster restore`.
+
+#### Yandex Identity Hub {#v-1-58-0-org-name}
+
+* Добавлены команды для управления ролями и назначениями пользователей в приложениях со ссылкой:
+  * `yc organization-manager idp application linked application list-access-bindings`;
+  * `yc organization-manager idp application linked application set-access-bindings`;
+  * `yc organization-manager idp application linked application add-access-bindings`;
+  * `yc organization-manager idp application linked application remove-access-bindings`;
+  * `yc organization-manager idp application linked application list-assignments`;
+  * `yc organization-manager idp application linked application add-assignments`;
+  * `yc organization-manager idp application linked application remove-assignments`.
+
+## Предыдущие релизы {#previous-release}
+
 ### Версия 1.57.0 (23.12.26) {#v-1-57-0}
 
 #### Apache Hive™ Metastore {#v-1-57-0-metastore-name}
@@ -67,8 +93,6 @@
   * `yc organization-manager idp application linked application delete`;
   * `yc organization-manager idp application linked application suspend`;
   * `yc organization-manager idp application linked application reactivate`.
-
-## Предыдущие релизы {#previous-release}
 
 ### Версия 1.56.0 (22.12.26) {#v-1-56-0}
 

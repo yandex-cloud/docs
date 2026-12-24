@@ -3,6 +3,6 @@
 
     {% include [application-labels](application-labels.md) %}
 
-1. Нажмите **{{ ui-key.yacloud_monitoring.querystring.action.execute-query }}** или **{{ ui-key.yacloud_monitoring.querystring.button.apply-and-parse }}**.
+1. Нажмите **Выполнить запрос** или **Выполнить**.
 
     На странице будут отображены данные, соответствующие запросу.

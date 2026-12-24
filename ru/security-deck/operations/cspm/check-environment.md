@@ -26,7 +26,7 @@ alternate:
 - Интерфейс {{ sd-name }} {#cloud-sd}
 
   1. Перейдите в сервис [{{ sd-full-name }}]({{ link-sd-main }}).
-  1. На панели слева выберите ![alt](../../../_assets/console-icons/shield.svg) **{{ ui-key.yacloud_org.security-center.overview.title_security-deck }}** → **{{ ui-key.yacloud_org.ui.label_cspm_amGv8 }}**.
+  1. На панели слева выберите ![alt](../../../_assets/console-icons/shield.svg) **{{ ui-key.yacloud_org.security.label_security-deck_wtaTT }}** → **{{ ui-key.yacloud_org.ui.label_cspm_amGv8 }}**.
   1. В верхней части окна выберите окружение, для которого хотите запустить проверку.
   1. Нажмите кнопку **{{ ui-key.yacloud_org.security.cspm.PageActions.action_title_check_environment_jovUa }}**.
   1. В открывшемся окне нажмите **{{ ui-key.yacloud_org.security.workspaces.TriggeredRunsCheckEnvironmentDialog.action_start-check_w0jM2 }}**.

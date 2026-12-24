@@ -155,27 +155,27 @@ To allow your service account to get authenticated in {{ objstorage-name }}, cre
 ### Edit the project settings {#change-settings}
 
 1. {% include [include](../../_includes/datasphere/ui-find-project.md) %}
-1. Navigate to the **{{ ui-key.yc-ui-datasphere.project-page.tab.settings }}** tab.
-1. Under **{{ ui-key.yc-ui-datasphere.edit-project-page.advanced-settings }}**, click **![pencil](../../_assets/console-icons/pencil-to-line.svg) {{ ui-key.yc-ui-datasphere.common.edit }}**.
+1. Navigate to the **Settings** tab.
+1. Under **Advanced settings**, click **![pencil](../../_assets/console-icons/pencil-to-line.svg) Edit**.
 1. Specify the parameters:
-   * **{{ ui-key.yc-ui-datasphere.project-page.settings.default-folder }}**: `data-folder`.
-   * **{{ ui-key.yc-ui-datasphere.project-page.settings.service-account }}**: `sa-for-project`.
-   * **{{ ui-key.yc-ui-datasphere.project-page.settings.subnet }}**: Subnet of the `{{ region-id }}-a` availability zone in `data-folder`.
+   * **Default folder**: `data-folder`.
+   * **Service account**: `sa-for-project`.
+   * **Subnet**: Subnet of the `{{ region-id }}-a` availability zone in `data-folder`.
 
    {% include [subnet-create](../../_includes/subnet-create.md) %}
 
-   * **{{ ui-key.yc-ui-datasphere.edit-project-page.security-group }}**: Specify a [security group](../../vpc/concepts/security-groups.md), if used in your organization.
-1. Click **{{ ui-key.yc-ui-datasphere.common.save }}**.
+   * **Security group**: Specify a [security group](../../vpc/concepts/security-groups.md), if used in your organization.
+1. Click **Save**.
 
 ## Create secrets {#create-secrets}
 
 Create [secrets](../../datasphere/concepts/secrets.md) to store the ID and secret part of the static access key:
 
-1. Under **{{ ui-key.yc-ui-datasphere.project-page.project-resources }}** on the project page, click ![secret](../../_assets/console-icons/shield-check.svg)**{{ ui-key.yc-ui-datasphere.resources.secret }}**.
-1. Click **{{ ui-key.yc-ui-datasphere.common.create }}**.
-1. In the **{{ ui-key.yc-ui-datasphere.secret.name }}** field, enter a name for the secret. Name the secret with the static key ID as `token`, and the secret with the secret part as `key_value`.
-1. In the **{{ ui-key.yc-ui-datasphere.secret.content }}** field, enter a value to store in encrypted form.
-1. Click **{{ ui-key.yc-ui-datasphere.common.create }}**. You will see a page with detailed info on the secret you created.
+1. Under **Project resources** on the project page, click ![secret](../../_assets/console-icons/shield-check.svg) **Secret**.
+1. Click **Create**.
+1. In the **Name** field, enter a name for the secret. Name the secret with the static key ID as `token`, and the secret with the secret part as `key_value`.
+1. In the **Value** field, enter a value to store in encrypted form.
+1. Click **Create**. You will see a page with detailed info on the secret you created.
 
 ## Prepare notebooks {#set-notebooks}
 

@@ -102,11 +102,11 @@ To configure state indicator alerts for a [cluster](#monitoring-cluster) and [ho
 
   1. In the [management console]({{ link-console-main }}), select the folder with the cluster for which you want to set up alerts.
   1. Navigate to ![image](../../_assets/console-icons/display-pulse.svg) **{{ ui-key.yacloud.iam.folder.dashboard.label_monitoring }}**.
-  1. Under **{{ ui-key.yacloud_monitoring.dashboard.tab.service-dashboards }}**, select **{{ mkf-name }} — Cluster Overview**.
-  1. On the chart of interest, click ![options](../../_assets/console-icons/ellipsis.svg) and select **{{ ui-key.yacloud_monitoring.alert.button_create-alert }}**.
-  1. If the chart displays multiple metrics, select the data query for the relevant metric and click **{{ ui-key.yacloud_monitoring.dialog.confirm.button_continue }}**. Learn more about the query language in [this {{ monitoring-full-name }} guide](../../monium/concepts/querying.md).
-  1. Set the `{{ ui-key.yacloud_monitoring.alert.label_alarm }}` and `{{ ui-key.yacloud_monitoring.alert.label_warning }}` threshold values to trigger the alert.
-  1. Click **{{ ui-key.yacloud_monitoring.alert.button_create-alert }}**.
+  1. Under **Service dashboards**, select **{{ mkf-name }} — Cluster Overview**.
+  1. On the chart of interest, click ![options](../../_assets/console-icons/ellipsis.svg) and select **Create alert**.
+  1. If the chart displays multiple metrics, select the data query for the relevant metric and click **Continue**. Learn more about the query language in [this {{ monitoring-full-name }} guide](../../monium/concepts/querying.md).
+  1. Set the `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}` and `{{ ui-key.yacloud.dashboard.monium.statusWarning }}` threshold values to trigger the alert.
+  1. Click **Create alert**.
 
 {% endlist %}
 
@@ -114,17 +114,17 @@ To configure state indicator alerts for a [cluster](#monitoring-cluster) and [ho
 
 The recommended thresholds for some metrics are as follows:
 
-| Metric                            | Internal metric name                                             | `{{ ui-key.yacloud_monitoring.alert.label_alarm }}`                    | `{{ ui-key.yacloud_monitoring.alert.label_warning }}`                  |
+| Metric                            | Internal metric name                                             | `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}`                    | `{{ ui-key.yacloud.dashboard.monium.statusWarning }}`                  |
 |------------------------------------|---------------------------------------------------------|----------------------------|----------------------------|
 | Number of healthy hosts  | `kafka_is_alive`                                        | `<number_of_hosts> - 2`  | `<number_of_hosts> - 1`  |
 | Partition replication state      | `kafka_server_ReplicaManager_UnderReplicatedPartitions` | —                          | `More than 0`                 |
 | Number of lagging replicas             | `kafka_server_ReplicaManager_UnderMinIsrPartitionCount` | `More than 0`                 | —                          |
 | Storage space used    | `disk.used_bytes`                                       | 90% of the storage size | 80% of the storage size |
 
-For the `disk.used_bytes` metric, the `{{ ui-key.yacloud_monitoring.alert.label_alarm }}` and `{{ ui-key.yacloud_monitoring.alert.label_warning }}` thresholds are only set in bytes. For example, the recommended values for a 100 GB disk are as follows:
+For the `disk.used_bytes` metric, the `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}` and `{{ ui-key.yacloud.dashboard.monium.statusWarning }}` thresholds are only set in bytes. For example, the recommended values for a 100 GB disk are as follows:
 
-* `{{ ui-key.yacloud_monitoring.alert.label_alarm }}`: `96,636,764,160` bytes (90%)
-* `{{ ui-key.yacloud_monitoring.alert.label_warning }}`: `85,899,345,920` bytes (80%)
+* `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}`: `96,636,764,160` bytes (90%)
+* `{{ ui-key.yacloud.dashboard.monium.statusWarning }}`: `85,899,345,920` bytes (80%)
 
 You can check the current storage size in the [cluster details](cluster-list.md#get-cluster). For a complete list of supported metrics, see [this {{ monitoring-name }} guide](../../monium/metrics-ref/managed-kafka-ref.md).
 

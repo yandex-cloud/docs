@@ -1152,6 +1152,7 @@ default:
         v3|string: "1,65\_₸"
   sku|KZT|datalens:
     users:
+      v1|number: 4950
       v1|string: "4\_950\_₸"
   sku|KZT|datasphere:
     docker|number: 0.0065
@@ -1497,6 +1498,11 @@ default:
       vod:
         v1|number: 0.0153
         v1|string: "0,0153\_₸"
+  sku|KZT|vpc:
+    gateway:
+      shared_egress_gateway:
+        v1|number: 1.9764
+        v1|string: "1,9764\_₸"
   sku|KZT|yds:
     events:
       puts|pricingRate:
@@ -2020,6 +2026,11 @@ default:
       vod:
         v1|number: 0.00306
         v1|string: "0,00306\_₽"
+  sku|RUB|vpc:
+    gateway:
+      shared_egress_gateway:
+        v1|number: 0.39528
+        v1|string: "0,39528\_₽"
   sku|RUB|ydb:
     v1:
       serverless:
@@ -2071,6 +2082,21 @@ default:
         v3|number: 1.38
       ram:
         v3|number: 0.369
+  sku|USD|datalens:
+    users:
+      v1|number: 8.1147528
+      v1|string: "8,1147528\_$"
+  sku|USD|storage:
+    bucket:
+      used_space:
+        standard|pricingRate:
+          720|month|number: 0.0194754067
+          720|month|string: "0,0194754067\_$"
+  sku|USD|vpc:
+    gateway:
+      shared_egress_gateway:
+        v1|number: 0.0032399995
+        v1|string: "0,0032399995\_$"
   spark-service-address: 10.248.0.0/13
   specialFqdn: c-c9q***********.rw.mdb.yandexcloud.net
   speechkit-full-name: Yandex SpeechKit
@@ -2229,38 +2255,8 @@ default:
               ingest_all:
                 title: Выгружать из всех баз данных
               title: Источник PostgreSQL
-    datalens:
-      component:
-        access-rights:
-          view:
-            button_access-to-dash: Права на дашборд
-            button_add: Добавить
-            section_main-title: Права доступа
-        aside-header:
-          view:
-            switch_dashboards: Дашборды
-            switch_datasets: Датасеты
-            switch_root: Все объекты
-        iam-access-dialog:
-          action_add-user: Добавить пользователя
-          action_save: Сохранить
-        plugin-with-menu:
-          view:
-            button_duplicate: Дублировать
-      connection:
-        connections-list:
-          modify:
-            button_create-connection: Создать подключение
-      main:
-        service-settings:
-          view:
-            branding-tabs-user-title: Пользователи
-        user-management:
-          view:
-            button_invite-user: Пригласить пользователей
     sourcecraft:
       appsec:
-        paywall-action-billing_e7ueS: Начать бесплатный пробный период
         tab_statistics_ceicR: Статистика
         title_alert-status_8gX2y: Статус проблем
         title_overview-sast_i4bAJ: Оповещения анализа кода
@@ -2294,25 +2290,13 @@ default:
         action_cicd_4jypo: CI/CD
         action_commit_brj4B: Сохранить изменения
         action_edit_ahQT7: Редактировать
-        button_commit_si86H: Сохранить изменения
-        button_use-template_ttBnP: Использовать шаблон
-        field_after-commit-action_mKjo4: Действие после сохранения изменений
-        field_commit-branch_d1Mzi: Ветка изменений
-        field_text_commit-directly-to-the-branch_mBfk8: 'Сохранить непосредственно в ветку:'
-        option_just-commit_to5sC: Просто сохранить
         title_navigation-automations_qSpsZ: Автоматизации
         title_navigation-repository-settings_35xCK: Настройки репозитория
       repoCreate:
-        button_browse-templates_bP3xB: Просмотр шаблонов
-        button_create-repo_nMrwv: Создать репозиторий
-        button_preview-template_2WJAq: Предварительный просмотр
-        section_template_vc5Jc: Шаблон репозитория
         title_create-blank_2CxnQ: Пустой репозиторий
         title_new-repo-details_riAaE: Сведения о новом репозитории
         title_owner-field_7gbCn: Владелец
         title_repo-field_p5MD3: Название
-      repoSettings:
-        field_description_1274t: Описание
       serviceConnections:
         button_add-connection_6Bj7i: Новое сервисное подключение
         button_create-connection_uyK29: Создать сервисное подключение
@@ -2320,45 +2304,6 @@ default:
         section_cloud-settings_tDMfn: Настройки Yandex Cloud
         section_scope_9gXcu: Область применения
         title_oidc-federation_eC6Jw: Федерация cервисных аккаунтов
-    support-center:
-      billing-account:
-        common:
-          action_edit: Изменить
-          title_billing-account: Платёжный аккаунт
-      common:
-        plans: Тарифные планы
-        tickets: Обращения
-      navigation:
-        title_search: Поиск
-      search:
-        common:
-          action_search-in-documentation: Искать в документации
-      tariff-plans:
-        info:
-          action_go: Перейти
-          action_leave-request: Оставить заявку
-          context_response-critical: Критичный
-        tariff-card:
-          title_business: Бизнес
-          title_free: Базовый
-          title_premium: Премиум
-      ticket:
-        create:
-          action_create-ticket: Создать обращение
-          field_service: Сервис
-          field_subject: Тема
-          title_create-ticket-page: Новое обращение
-        details:
-          action_send-comment: Отправить
-      tickets:
-        common:
-          action_create-ticket: Создать обращение
-          label_ticket-type-incident: Средний приоритет
-          label_ticket-type-question: Вопрос
-        filters:
-          action_reset-filters: Сбросить фильтры
-        list:
-          title_ticket_table: Обращения
     yacloud_billing_account:
       billing-account-detail:
         filter_label-labels-all: Все метки
@@ -2385,6 +2330,19 @@ default:
         section_country: Страна
         section_organization: Организация
         section_payment_method: Способ оплаты
+      create-detail-export-dialog:
+        field_detail-type: Детализация
+        field_locale: Язык
+        label_include-resources: Поресурсная
+        locale_value_en-lang: English
+        locale_value_ru-lang: Русский
+      create-periodic-export-dialog:
+        addNewServiceAccount: Создать сервисный аккаунт
+        button_ca-roles-update: Добавить роли
+        field_bucket: Бакет
+        field_date: Загрузить отчёты начиная с
+        field_period: Экспорт данных за предыдущий период
+        field_prefix: Путь внутри бакета
       detail-grpc:
         button_demo-ask-assistant: Спросить AI-ассистента
         button_demo-forecast: Прогноз расходов
@@ -2392,168 +2350,6 @@ default:
         label_demo-prompt-comparison: Сравнить расходы с прошлым месяцем
         label_demo-prompt-consumption: Проанализировать потребление в текущем месяце
         label_demo-prompt-growth: Объяснить изменения расходов
-    yacloud_billing:
-      alb:
-        button_add-modification: Изменить заголовок
-        button_add-upgrade-type: Добавить тип модификации
-        label_backends: Бэкенды
-        label_listener-type: Тип обработчика
-        label_max-timeout: Максимальный таймаут, с
-        label_path: Путь
-      backup:
-        button_attach-instance-submit: Привязать
-        label_instances: Виртуальные машины
-        label_policies: Политики копирования
-      billing:
-        account:
-          acts_batch-download-text_pdf: Скачать документы (PDF)
-          acts_batch-download-text_zip: Скачать документы (ZIP)
-          bind-cloud:
-            button_bind: Привязать
-          budgets:
-            label_amount: Сумма
-            label_expire: Дата окончания
-            label_notify: Уведомить
-          button_billing-payment-action: Перейти на платную версию
-          button_download-action: Скачать
-          create-new:
-            account-type_label_company: Бизнес-аккаунт
-            account-type_label_individual: Личный аккаунт
-            label_title: Создание платежного аккаунта
-            payment-type_label_card: Банковская карта
-            payment-type_label_invoice: Банковский перевод
-          dashboard-grants:
-            action_show-all: Показать все
-            button_activate-grant: Активировать промокод
-            section_grants: Гранты
-          dashboard-info:
-            company_label_edit_ru: Редактировать данные в Яндекс Балансе
-            title_main: Информация об аккаунте
-          dashboard-overview:
-            button_refill: Пополнить баланс
-            popup-refill_button_company-action: Выписать счет
-            popup-refill_button_individual-action: Пополнить баланс
-          dashboard-resources:
-            button_action-rename-account: Переименовать
-            button_bind-cloud: Привязать облако
-            title_section-billable: Привязанные облака и сервисы
-          dashboard:
-            button_go-pay: Перейти на платную версию
-            button_refill: Пополнить счет
-            card_label_threshold-description: Подробнее
-            label_inactivation: Удалить
-            label_rename: Переименовать
-            popup-go-pay_button_cancel: Отменить
-            popup-grant-activation_button_activate: Активировать
-          detail:
-            button_create-periodic-export: Регулярный экспорт
-            button_export: Экспорт детализации
-            column_cloud-name: Облако
-            column_cost: Стоимость потребления
-            column_credit: Скидка
-            column_expense: К оплате
-            column_product: Продукт
-            column_service: Сервис
-            column_unit: Ед. потребления
-            filter_label_aggregation: 'Группировка:'
-            filter_label_all-filters: Фильтры
-            filter_label_label-key: 'Ключ метки:'
-            filter_label-services: 'Сервисы:'
-            label_from: От
-            label_title-usage-short: Потребление за
-            label_to: До
-            label_top-total: К оплате
-            tab_label: По меткам
-            tab_product: По продуктам
-            tab_service: По сервисам
-            value_cost: Потребление
-          exports:
-            button_resume-export: Возобновить
-            field_bucket: Бакет
-            field_detail-type: Детализация
-            field_locale: Язык
-            label_include-resources: Поресурсная
-            label_not-include-resources: Общая
-            locale_value_en-lang: English
-            locale_value_ru-lang: Русский
-          history:
-            column_date: Дата платежа
-            column_description: Описание
-            column_money: Сумма платежа
-            column_status: Статус
-          label_consumption: Потребление
-          offers:
-            label_title: Ценообразование
-            value_grants: Гранты
-          overview:
-            account-data_label_organization: Организация
-            card_label_edit: Изменить банковскую карту
-            company_label_rs: Расчетный счет
-            payment-type_label_card: Банковская карта
-            payment-type_label_invoice: Банковский перевод
-            section_account-data: Общие сведения
-            section_contract: Информация о договоре
-            usage-type_label_paid: Платная версия
-          reconciliation-reports:
-            action_download-with-facsimile: Скачать подписанный акт
-            action_download-without-facsimile: Скачать акт без подписи
-            action_request-report: Заказать акт сверки
-            action_request-report-short: Заказать
-            field_actions: Действия
-            value_completed: Готово
-          switch_acts: Отчётные документы
-          switch_detail: Детализация
-          switch_expences: История расходов
-          switch_exports: Экспорт детализации
-          switch_history: История платежей
-          switch_offers: Резервируемый объём
-          switch_users: Управление доступом
-          tab_acts-title: Закрывающие документы
-          tab_reconciliation-reports-title: Акты сверки
-          user-dialog:
-            button_submit: Добавить
-          users:
-            button_add: Добавить пользователя
-            button_remove-user: Удалить пользователя
-        accounts:
-          button_bind: Привязать
-          column_status: Статус
-        cud:
-          purchase:
-            button_purchase: Зарезервировать потребление
-        label_service: Yandex Cloud Billing
-        title_accounts: Платёжные аккаунты
-      common:
-        monitoring: Мониторинг
-        overview: Обзор
-        resource-acl:
-          button_assign-binding: Изменить роли
-        units:
-          label_time-sec_many: секунд
-      component:
-        bank-card:
-          label_add: Добавить карту
-        iam-delete-folder-or-cloud-dialog:
-          label_delete-now: Удалить сейчас
-        key-values-input:
-          label_key: Ключ
-          label_value: Значение
-        label-set:
-          label_labels: Метки
-      iam:
-        cloud:
-          create:
-            popup-create-cloud_button_add: Создать
-          quotas:
-            label_quota-name-iam:
-              serviceAccounts:
-                count: Количество сервисных аккаунтов
-        folder:
-          dashboard:
-            label_compute: Compute Cloud
-          service-account:
-            label_add-role: Добавить роль
-            popup-robot_button_add: Создать
     yacloud_components:
       acl-filters:
         placeholder:
@@ -2579,7 +2375,6 @@ default:
           label_subject: Пользователь
       baremetal:
         addDiskButton: Добавить
-        allTemplates: Все шаблоны
         amount: Количество
         assemblyDiscountLabel: "Дешевле со\_сборкой"
         cpuTitle: Процессор
@@ -2588,12 +2383,11 @@ default:
         goToAssembly: "Перейти к\_сборке"
         networkLabel: Сеть
         poolFilter: Пул
-        prefillWithTemplate: Предзаполнить шаблоном
         ramLabel: Оперативная память
-        size: Размер
         StockConfigurations: Выбрать из готовых
-        type: Тип
         withReserve: Есть
+      cloud:
+        label_delete-now: Удалить сейчас
       common:
         save: Сохранить
       fileinput:
@@ -2611,6 +2405,8 @@ default:
         product-pricing-type_license: Subscription
         product-pricing-type_payg: PAYG
         related-products_row_vm: Образ ВМ
+      notificationbell:
+        label_title: Уведомления
       notify-subs:
         label_inherited-subscribers: "Подписчики по\_умолчанию"
         label_subscribers-dialog-header: Добавление пользователей
@@ -2696,7 +2492,7 @@ default:
         label_title_appearance: Оформление
         label_title_communications: Уведомления
         label_title_region: Язык и регион
-        label_yandexMessenger: Яндекс Мессенджер
+        label_yandexMessenger: Yandex Telemost
         label_yandexMessenger-link: Перейти к боту
         section_transports: Каналы
         value_theme-system: Системная
@@ -2704,451 +2500,6 @@ default:
         value_radio-generate: Сгенерировать ключ
         value_radio-manual: Ввести вручную
         value_radio-upload: "Загрузить из\_файла"
-    yacloud_monitoring:
-      actions:
-        common:
-          add: Добавить
-          apply: Применить
-          create: Создать
-          deactivate: Деактивировать
-          delete: Удалить
-          duplicate: Дублировать
-          edit: Редактировать
-          save: Сохранить
-      alert-template:
-        field:
-          delay-key-value: Задержка вычисления
-          evaluation-window-key-value: Окно вычисления
-        no-metrics-policy:
-          alarm: Alarm
-          manual: Manual
-          no-data-key-value: No data
-          ok: Ok
-          warn: Warn
-        no-points-policy:
-          alarm: Alarm
-          manual:
-            default: По умолчанию (Manual)
-          no-data-key-value: No data
-          ok: Ok
-          warn: Warn
-        section:
-          type-settings: Настройки алерта
-        threshold-status:
-          alarm: Alarm
-          warn: Warning
-        threshold-type:
-          max: Максимум
-          min: Минимум
-      alert:
-        button_create-alert: Создать алерт
-        label_alarm: Alarm
-        label_evaluation-period: Окно вычисления
-        label_evaluation-type: Функция агрегации
-        label_evaluation-window: Окно вычисления
-        label_warning: Warning
-        status_alarm: Alarm
-        status_error: Error
-        status_no_data: No data
-        status_ok: OK
-        status_warn: Warning
-        title_aggregation-at_all_times: Все значения
-        title_aggregation-last_non_nan: Последнее
-        title_aggregation-max: Максимум
-        title_alerts-config: Настройки алерта
-        title_comparison-eq: Равно
-        title_comparison-gt: Больше
-        title_comparison-gte: Больше или равно
-        title_comparison-lt: Меньше
-        title_comparison-lte: Меньше или равно
-        title_comparison-ne: Не равно
-        title_conditions: Условия срабатывания
-        title_description: Описание
-        title_name: Название
-      aside-navigation:
-        all-panel:
-          menu:
-            category:
-              configure: Настройки
-              explore: Обзор
-        menu-item:
-          alerts:
-            title: Алерты
-          dashboards:
-            title: Дашборды
-          explorer:
-            title: Метрики
-          llm-monitoring:
-            title: LLM-мониторинг
-          logs-analytics:
-            title: Ошибки
-          logs-metrics:
-            title: Метрики по логам
-          logs:
-            title: Логи
-          notification-feed:
-            title: Лента уведомлений
-          notification-methods:
-            title: Способы уведомления
-          project:
-            title: Настройки проекта
-          prometheus:
-            title: Prometheus
-          quotas:
-            title: Квоты
-          shards:
-            title: Шарды
-          slo:
-            title: SLO
-          traces:
-            title: Трейсы
-      channel:
-        button_save: Сохранить
-        field_function_title: Облачная функция
-        field_method: Метод
-        field_name: Имя
-        field_recipients: Получатели
-        field_service-account_title: Сервисный аккаунт
-        status-description_error: Не удалось отправить
-        status-description_resource_exhausted: Ресурс исчерпан
-        status-description_success: Успешно отправлено
-        title_method-email: Email
-        title_method-push: Push-уведомления
-        title_method-sms: SMS
-        type_cloud-function: Cloud Function
-        type_telegram: Telegram
-      component:
-        add-to-dashboard-form:
-          action:
-            add: Добавить
-            add-and-go: Добавить и перейти к дашборду
-            copy-and-go: Копировать и перейти к дашборду
-          dash-picker:
-            new-dashboard: Новый дашборд
-        entities-list:
-          common-filter-placeholder: Поиск по вхождению
-        juggler-modal:
-          form:
-            juggler-links:
-              title: Ссылки
-        parametrizer:
-          add: Добавить параметр
-          dashboard:
-            multivalue-key-value: Множественный выбор
-          default-value: Значение по умолчанию
-          parameters: Параметры
-          save: Сохранить
-          type:
-            custom: Набор значений
-            query: Значение метки
-            text-field: Текстовое поле
-        range-date-picker:
-          preset-last-hour: Последний час
-        share-form:
-          action:
-            copy-key-value: Скопировать
-      context-links:
-        label:
-          type:
-            url: Внешняя ссылка
-        target:
-          dashboard: Дашборд
-      dashboard:
-        dash:
-          create-alert: Создать алерт
-          edit: Редактировать
-          save: Сохранить
-          setup: Редактировать
-        group-widget:
-          settings:
-            collapsed: Состояние секции
-            repeat: Повторить по параметру
-        settings:
-          general:
-            labels:
-              title: Лейблы
-          tab:
-            general: Основные
-            json: JSON
-        tab:
-          project-dashboards: Дашборды проекта
-          service-dashboards: Сервисные дашборды
-        widget-placeholder:
-          add-alert: Алерт
-          add-escalation-policy: Эскалация
-          add-graph: График
-          add-group: Секция
-          add-text: Текст
-          add-title: Заголовок
-        widget-settings:
-          addToSelection: Добавить в выборку
-          display-legend: Показать легенду
-          fix-time: Зафиксировать временной диапазон
-        widget-type:
-          graph: График
-        widget:
-          copy: Копировать на другой дашборд
-          delete-key-value: Удалить
-          share: Поделиться
-          share-screenshot-key-value: Поделиться скриншотом
-      dialog:
-        confirm:
-          button_continue: Продолжить
-      header:
-        action:
-          open-in-mx: Перейти в Метрики
-          settings: Настройки
-        description:
-          field:
-            id: ID
-        title:
-          mx-mode: Метрики
-      homepage:
-        button_alerts-action: Создать алерт
-        button_dashboards-action: Создать дашборд
-        title_service-dashboards: Сервисные дашборды
-      llm-tracing:
-        search:
-          actions:
-            execute: Выполнить запрос
-      logs-errors:
-        labels:
-          title: Метки
-        row-details:
-          go-to-logs: Перейти в логи
-        table:
-          count: Количество
-      logs-metrics:
-        form:
-          block:
-            group-by: Группировать по
-            log-selector: Селектор логов
-          row:
-            aggregate-function-key-value: Функция агрегации
-            window: Окно вычисления
-        view:
-          field:
-            output-metric: Итоговая метрика
-      logs:
-        logs-metrics:
-          create: Создать метрику
-          title: Метрики по логам
-      monitoring-alerts-channels:
-        method:
-          ya-chats: Яндекс Мессенджер
-      monitoring-alerts:
-        action:
-          calculate-alert: Проверить результат
-        aggregate:
-          strategy-type:
-            count: По количеству
-            percentage: По доле
-        button:
-          create-custom-title: Пользовательский
-          create-slo-title: SLO
-        channel-table:
-          notify-statuses: Статус срабатывания
-          repeat: Повторная отправка
-        downsampling:
-          aggregation:
-            avg: Среднее
-            count: Количество
-            default: По умолчанию
-            last: Последнее
-            max: Максимум
-            min: Минимум
-            sum: Сумма
-          fill:
-            empty: Без значения
-            'null': 'Null'
-            previous: Предыдущее значение
-        flap-suppressor:
-          checkbox: Подавление шума
-        header:
-          create-button: Создать
-        label:
-          downsampling-fill: Заполнение
-          edit-notify-methods: Редактировать
-          evaluation-delay: Задержка вычисления
-          group-by-labels: Разложение по меткам
-          query-to-check: Запрос для проверки
-          sent-notify-statuses: Отправляемые статусы
-          severity-level: Уровень алерта
-          slo-alert-type: Тип
-        labels:
-          tokenized-input:
-            copy-button: Скопировать все лейблы
-        list-table:
-          evaluation-stats-single: Статус вычисления алерта
-        slo-type:
-          error-budget-key-value: Error Budget
-        slo:
-          alarm-threshold: Alarm
-          alert-type-key-value: Метод расчета
-          alert-type:
-            absolute: Остаток Error Budget
-            diff: Скорость расхода Error Budget
-          warn-threshold: Warning
-        status:
-          alarm: Alarm
-          warn: Warning
-        threshold-table:
-          evaluation-type: Функция агрегации
-          trigger-condition: Функция сравнения
-        threshold-type:
-          at-all-times: Все значения
-          at-least-one: Хотя бы одно значение
-          avg: Среднее
-          count: Количество
-          last-non-nan: Последнее значение
-          max: Максимум
-          min: Минимум
-          sum: Сумма
-        title:
-          alert-conditions: Условия срабатывания
-          alert-config: Настройки алерта
-          annotations: Аннотации
-          calculation-history-alert: История вычисления алерта
-          evaluation-window-key-value: Окно вычисления
-          main-info: Основная информация
-          no-data: Обработка отсутствия данных
-          notification-channels: Уведомления
-          time-shift: Задержка вычисления
-        type:
-          threshold_2: Пороговый
-      navigation:
-        dialogs:
-          button_save: Сохранить
-          title_save-dashboard: Сохранить дашборд
-      notification-methods:
-        create-button:
-          channel: Канал уведомления
-      project-access:
-        configure-access-button: Настроить доступ
-        modal:
-          save-button: Сохранить
-      project:
-        tab:
-          access:
-            title: Доступы
-          info:
-            title: Общая информация
-      prometheus:
-        action_create: Создать воркспейс
-        alert-manager:
-          config-action:
-            download: Скачать
-            replace: Заменить файл
-          upload-config: Загрузить файл конфигурации
-        approved:
-          tab:
-            info: Общая информация
-            recording-rules: Recording rules
-        common:
-          action_code: Код файла
-          action_destroy: Удалить
-          action_download: Скачать файл
-          action_replace: Заменить файл
-        managing-rule:
-          tabs:
-            alerts: Алерты
-            rules: Правила
-        query:
-          action_execute: Выполнить
-          label: Запрос на языке PromQL
-        recording-rules:
-          action_add-file: Добавить файл
-        tab:
-          alert-manager-key-value: Конфигурация Alert manager
-      querystring:
-        action:
-          add-query: Добавить запрос
-          create-alert-from-all-queries: Создать алерт по всем запросам
-          execute-query: Выполнить запрос
-        button:
-          apply-and-parse: Выполнить
-      quicklinks:
-        action:
-          add-link: Добавить ссылку
-      services:
-        label_mysql: Managed Service for MySQL
-      tooltip:
-        actions:
-          go-to-line: Перейти к линии
-          go-to-window: Перейти к выбранному интервалу
-      traces:
-        trace-id-input:
-          placeholder: Введите trace.id
-        trace-tabs:
-          crit-path: Критический путь
-        traces-search:
-          mode:
-            spans: Поиск по спанам
-            traces: Поиск по трейсам
-      wizard:
-        axes:
-          primary-y: Левая ось Y
-          secondary-y: Правая ось Y
-        button:
-          top-by: Разбивка графика
-        chart:
-          area: Область
-          column: Столбец
-          line: Линия
-          pie: Круговая диаграмма
-          points: Точки
-          tiles: Плитка
-        general:
-          chartsInRow: Количество графиков в ряд
-          repeatByParam: Повторение по параметру
-          repeatSettings: Повторение графиков
-        group-by:
-          execute: Выполнить
-          label-field-title: Разбить по метке
-          limit-field-title: Показать
-          sort-by: Сортировать по
-        legend:
-          copy-as-csv: Копировать CSV
-        one-graph-per-query:
-          label: Один график на запрос
-        select:
-          charts-count:
-            label: Графиков в ряд
-        settings: Настройки
-        settings-select:
-          show-legend: Показать легенду
-        tab:
-          axes: Оси
-          downsampling: Прореживание
-          general: Основные
-          links-key-value: Ссылки
-          links:
-            add-dialog:
-              field:
-                share-timeframe: Передавать временной интервал
-                show-in-new-tab: Открывать в новом окне
-          pivot-table: Сводная таблица
-          table: Исходные данные
-          thresholds: Пороги
-          visualization: Визуализация
-        thresholds:
-          add: Добавить порог
-          show-on-graph: Показывать на графике
-        vis:
-          aggregation-key-value: Агрегация
-          color-scheme: Цветовая схема
-          downsampling:
-            none: Без прореживания
-          interpolate-key-value: Интерполяция
-          normalize: Нормализация
-          scheme-auto: Авто
-          scheme-gradient: Градиентная
-          scheme-hash: По имени линии
-          scheme-standard: Стандартная
-          scheme-thresholds: По порогам
-        wizard:
-          mx:
-            save-as: Добавить на дашборд
     yacloud_org:
       action:
         applications:
@@ -3202,29 +2553,35 @@ default:
           secret_section_title: Секреты приложения
       billing:
         account:
+          acts_batch-download-text_pdf: Скачать документы (PDF)
+          acts_batch-download-text_zip: Скачать документы (ZIP)
+          bind-cloud:
+            button_bind: Привязать
+          budgets:
+            label_amount: Сумма
+            label_expire: Дата окончания
+            label_notify: Уведомить
           button_enable-edm-action: Подключить ЭДО
           dashboard-info:
             contract_label_general: Прямой
             contract_label_offer: Оферта
+            payment-type_label_card: Банковская карта
             section_contract: Информация о договоре
             title_main: Информация об аккаунте
           detail:
             button_download-details: Выгрузить детализацию
             button_move-to-datalens-header: Детализация в DataLens
-            popup-export_button_download: Скачать
           entities:
+            label_section-title: Привязанные облака и сервисы
             label_title: Облака и сервисы
             label_type: Тип
           exports:
             button_force-reexport: Довыгрузка данных
             column_service_account: Сервисный аккаунт
-            field_date: Загрузить отчёты начиная с
-            field_period: Экспорт данных за предыдущий период
-            field_prefix: Путь внутри бакета
-            locale_value_en-lang: English
-            locale_value_ru-lang: Русский
           force-reexport:
             field_range: Период
+          overview:
+            section_account-data: Общие сведения
           proposals_page:
             type_Error: Ошибка применения
           proposals:
@@ -3236,6 +2593,7 @@ default:
             tariff_activating-title: Применяется
             tariff_available-title: Доступно
             tariff_blocked-title: Доступно через обращение в поддержку
+          switch_offers: Резервируемый объём
           switch_overview: Аккаунт
           switch_proposals: Предложения
         accounts:
@@ -3246,11 +2604,8 @@ default:
         budget:
           create:
             button_add-limit: Добавить порог
-        exports:
-          ServiceAccountAddField:
-            addNewServiceAccount: Создать сервисный аккаунт
-        providers:
-          button_ca-roles-update: Добавить роли
+      bot:
+        bind_button: Привязать аккаунт
       center-layout:
         Layout:
           organization-description_kvoUz: Пользователи и приложения
@@ -3486,7 +2841,7 @@ default:
             field_description: Описание
       kspm:
         TopClustersByErrorsWidget:
-          table_clusters: Топ кластеров с алертами
+          table_clusters: Топ кластеров
       mfa-policy-audiences:
         action_add-users: Добавить пользователей
         delete_action: Удалить из политики
@@ -3532,6 +2887,8 @@ default:
         apps:
           AppAssignmentsPage:
             action_add-assignments: Добавить пользователей
+          AppAttributesPage:
+            action_add_group_attribute_cGM1b: Добавить групповой атрибут
           AppCreateForm:
             create-app-submit_myxPn: Создать приложение
             field-description_kzkNB: Описание
@@ -3548,7 +2905,6 @@ default:
             section-security_vCS1Q: Безопасность OAuth/OIDC
           AppPageLayout:
             action_add_attribute: Добавить атрибут
-            action_add_group_attribute: Добавить атрибут группы
             assignments_kKzJS: Пользователи и группы
             attributes_to71e: Атрибуты
             overview_b5LJQ: Обзор
@@ -3653,7 +3009,6 @@ default:
           ChangeLimitsBlock:
             change_limit_action: Изменить лимит
           layout:
-            bind_account_action: Привязать аккаунт
             change_account_action: Изменить аккаунт
           LoggedUsersBlock:
             title: Пользователи, выполнившие вход во внешние приложения
@@ -3696,8 +3051,7 @@ default:
             action_save-password_gaB2s: Сохранить пароль
         osLogin:
           OsLoginSettingsForm:
-            title_cloud-shell-management_rvdiy: Cloud Shell
-            title_user-cloud-shell-settings_6Qvi5: Отключить CloudShell в организации
+            title_user-cloud-shell-settings_6Qvi5: Включить Cloud Shell в организации
         security-settings:
           acr_any-except-sms_6NWqb: Любые, кроме SMS
           acr_any-mfa_j6PdY: Любые методы
@@ -3710,7 +3064,7 @@ default:
             action-activate: Активировать
             action-deactivate: Деактивировать
           AuthPolicyForm:
-            section_title_scope_b9vbe: Условия
+            section_title_scope_b9vbe: Область применения
           i18n:
             ts:
               sspr_two-any_16pJs: Последовательный ввод двух любых аутентификаторов
@@ -3733,7 +3087,6 @@ default:
             required_mfa_6P4xN: >-
               Требовать включения второго фактора аутентификации для
               пользователей с аккаунтом на Яндексе
-            title_enable-ai-assistant_3mN2P: Включить AI-ассистента в организации
             title_hide-users-list_9eW2W: >-
               Запретить пользователям просматривать список членов организации и
               информацию о них
@@ -3748,11 +3101,11 @@ default:
             login-requirement_reauth_j8x8i: Повторная аутентификация
             login-requirement_skip-mfa: Не запрашивать MFA
             login-requirement_step-up: Требовать усиленную проверку (Step-up)
-            section_title: Результат
+            section_title: Результат политики
           ScopeCardBlock:
             exclude_label_4Mn7B: Исключать
             include_label_8Kp2A: Включать
-            selected_resources_qvwZX: Выбранных
+            selected_resources_hY9n6: Выбранные
           SecuritySettingsPageLayout:
             tab_auth_policies: Политики аутентификации
             tab_mfa_policies_m8oE3: Политики MFA
@@ -3837,7 +3190,7 @@ default:
         users:
           action:
             add-federated-users: Добавить федеративных пользователей
-            add-userpool-user: Создать нового пользователя
+            add-userpool-user: Создать локального пользователя
             invite-users: Пригласить пользователей с аккаунтом на Яндексе
           dropdown:
             button-text: Добавить пользователя
@@ -3876,13 +3229,10 @@ default:
         label_alerts: Алерты
         label_comp: Соответствие требованиям
         label_dspm: Контроль данных
-        label_settings: Параметры Security Deck
         label_siem: SIEM
         label_ycdr: YCDR
         onboarding:
           label_select-default-folder: Выберите каталог по умолчанию
-        overview:
-          title_security-deck: Security Deck
         settings:
           general:
             section_default-storage_label: Хранилище по умолчанию
@@ -3914,7 +3264,7 @@ default:
             send: Отправить
           i18n:
             ts:
-              action-add-tags_kUsL6: Добавить теги
+              action-manage-tags_ouEcR: Управлять тегами
         comp:
           CompSetPage:
             urn_off_checking_button: Выключить проверку
@@ -4080,11 +3430,12 @@ default:
             section-title_mode: Эффект
             title_audit: Отключить режим блокировки для правила
             title_ignore: Игнорировать правило
+        label_alert-sinks_eZxkH: Приёмники
+        label_security-deck_wtaTT: Security Deck
         rules:
           create_rule_pcNF6: Создать правило
         settings:
           SettingsPageLayout:
-            alertSinkLabel_gvxBa: Приёмники алертов
             connectorsLabel_2NoP9: Коннекторы
             workspacesLabel_kZyU1: Окружения
         siem:
@@ -4240,7 +3591,7 @@ default:
             empty_view_action_kcXZL: Настроить окружение
           WorkspacePageLayout:
             acl_tab: Права доступа
-            edit_action: Параметры окружения
+            configure_action_1wHyN: Настроить окружение
             operations_tab: Операции
             overview_tab: Дашборд
           WorkspaceParticipantsForm:
@@ -4280,7 +3631,6 @@ default:
             label_ticket-type-v2-high-problem: Проблема
           label_search-placeholder: Опишите проблему или задайте вопрос
       ui:
-        label_access-analyzer_4bfVo: Access Analyzer
         label_cspm_amGv8: Контроль облачной конфигурации
       user:
         title_groups: Группы
@@ -4620,6 +3970,7 @@ default:
         button_add-sni-match: Добавить обработчик SNI
         button_add-target: Добавить целевой ресурс
         button_add-targets: Добавить целевые ресурсы
+        button_add-upgrade-type: Добавить тип модификации
         button_backend-group-create: Создать группу бэкендов
         button_http-router-create: Создать HTTP-роутер
         button_load-balancer-create: Создать L7-балансировщик
@@ -4750,16 +4101,9 @@ default:
         section_external-address-specs: Публичный IP-адрес
         section_internal-address-specs: Внутренний IP-адрес
         section_logs-settings: Настройки логов
-      app:
-        ai-assistant:
-          Chat:
-            default_chat-name_s9XxP: Новый чат
-          ChatHeaderMenu:
-            user-instructions-menu-item_e5Fg6: Пользовательские инструкции
       audit-trails:
         button_create-encryption-key: Создать ключ
         button_create-trail: Создать трейл
-        button_process-in-yq: Обработать в YQ
         label_bucket: Бакет
         label_control-plane-collection-new: Сбор логов с управляющего слоя
         label_data-plane-collection-new: Сбор логов со слоя данных
@@ -4815,6 +4159,7 @@ default:
           value_overwrite-all: Перезаписать все файлы в директории
           value_overwrite-none: Не перезаписывать файлы
           value_overwrite-older: Перезаписать только существующие файлы
+        group_recover-target_compute: Виртуальные машины
         label_backups: Резервные копии
         label_baremetal-instances: Серверы BareMetal
         label_connected-resources: Подключённые ресурсы
@@ -4902,12 +4247,6 @@ default:
         actions_add-partition: Добавить раздел
         addAdditionalSubnet: Добавить дополнительную подсеть
         extend:
-          RequestClusterDialog:
-            actionSubmit: Отправить заявку
-            fieldRam: Количество RAM
-            fieldStorage: Хранилище
-            fieldTask: Опишите вашу техническую задачу
-            fieldVcpu: Ядра vCPU
           StacklandListPage:
             leaveRequest: Оставить заявку
           VirtualizationListPage:
@@ -5007,16 +4346,12 @@ default:
         button_add-domain: Добавить доменное имя
         button_deactivate-shielding: Выключить
         button_origins-group-create: Создать группу источников
-        button_resource-activate-raw-logs: Включить
         button_resource-content-prefetch-cache: Предзагрузить контент
         button_resource-content-purge-cache: Очистить кеш
         button_resource-create: Создать ресурс
-        button_resource-deactivate-raw-logs: Выключить
         button_resource-locations-empty-action: Добавить правило
         button_wizard-create: Создать и продолжить
-        column_location-rule-pattern: Регулярное выражение
         column_name: Название
-        colunm_location-weight: Вес правила
         field_access: Доступ конечных пользователей к контенту
         field_address-acl: Доступ по IP-адресам
         field_address-acl_excepted-values: Список IP-адресов
@@ -5038,6 +4373,7 @@ default:
         label_bucket-key-prefix: Префикс
         label_cache-hit-ratio: Снижение нагрузки на источники
         label_certificate-type: Тип сертификата
+        label_cname: Основное доменное имя
         label_content-query-type: Запрос контента
         label_copy-config: Копирование конфигурации
         label_custom-host-header: Значение заголовка
@@ -5058,18 +4394,16 @@ default:
         label_personal-domain: Доменное имя
         label_protocol: Протокол для источников
         label_redirect: Переадресация клиентов
+        label_regexp: Регулярное выражение
         label_resource-cache: Кеширование
         label_resource-cache-browser-cache: Браузер
         label_resource-cache-browser-cache-enabled: Кеширование в браузере
         label_resource-cache-cdn-cache: CDN
         label_resource-cache-cdn-cache-enabled: Кеширование в CDN
-        label_resource-cache-cdn-cache-settings-type-custom-settings: Свои настройки
-        label_resource-cache-cdn-cache-settings-type-source-settings: Как у источника
         label_resource-content: Контент
         label_resource-content-compress-true: Сжимать файлы
         label_resource-content-gzip-on: gzip-сжатие
         label_resource-content-optimize-true: Сегментировать
-        label_resource-content-prefetch-cache-paths: Пути к файлам
         label_resource-content-purging-cache-paths: Пути к файлам
         label_resource-content-purging-cache-type: Тип очистки
         label_resource-content-purging-cache-type-full: Полная
@@ -5090,24 +4424,20 @@ default:
         label_responses-miss: Ответы с запросами к источникам
         label_responses2xx: Ответы с кодами 2xx
         label_rule-condition-section: Условие применения
-        label_section-additional: Дополнительно
-        label_section-content: Контент
-        label_section-domain: Доменные имена для раздачи контента
-        label_section-origins-list: Источники
-        label_section-security: Безопасность
         label_shielding: Экранирование источников
         label_shielding-location: Локация
         label_shielding-section: Настройки экранирования источников
         label_shielding-settings-title: Настройки экранирования
         label_source-type: Тип источника
-        label_status-active: Основной
-        label_status-backup: Резервный
         label_tls-profile: Профиль безопасности TLS
         label_use-bucket-site: Использовать сайт бакета
+        label_weight-rule: Вес правила
         md_value_certificate-le: Let's Encrypt^®^
         resources:
           FollowRedirectsField:
             option_use-custom-host-from-origin_iirxa: От основного источника
+          label_resource-cache-cdn-cache-settings-type-cdn-settings_wWAT7: Задать в CDN
+          label_resource-cache-cdn-cache-settings-type-origin-headers_bQ9is: По заголовкам источника
           QueriesField:
             button_add-query-param_x8JXA: Добавить query-параметр
           QueryParamsOptions:
@@ -5130,22 +4460,15 @@ default:
         value_active: Основной
         value_backup: Резервный
         value_certificate-custom: Сертификат из Certificate Manager
-        value_certificate-no: Не использовать
         value_do-not-use: Не использовать
         value_host-header-custom: Свое значение
-        value_host-header-default: Основное доменное имя
         value_host-header-resend: Как у клиента
-        value_protocol-match: Как у клиента
         value_query-type-group-origin: Из группы источников
         value_query-type-one-origin: Из одного источника
         value_redirect-http-to-https: С HTTP на HTTPS
-        value_redirect-https-to-http: С HTTPS на HTTP
         value_secure-key-type-disable: Без ограничений
         value_secure-key-type-enable: Только доверенные IP-адреса
-        value_source-type-balancer: L7-балансировщик
-        value_source-type-bucket: Бакет
         value_source-type-url: Сервер
-        value_stepper-additional: Дополнительно
         value_stepper-main-settings: Основные настройки
         value_tls-profile-compatible: Безопасный (TLSv1.2+)
         value_tls-profile-legacy: Устаревший (TLSv1.0+)
@@ -5253,8 +4576,8 @@ default:
             action_add-host-item: Создать хост
             action_submit: Создать хосты
         PerformanceDiagnostics:
-          ClusterDiagnosticsTabs:
-            label_query-groups_w3anM: Группы запросов
+          DiagnosticsModeSelect:
+            label_query-groups: Группы запросов
         RestoreCluster:
           RestorePatternsField:
             action_add-pattern_o12PG: Добавить
@@ -5409,6 +4732,7 @@ default:
         folder: Каталог
         id: Идентификатор
         label_access-rights: Права доступа
+        label_additionally: Дополнительно
         label_author: Автор
         label_auto: Автоматически
         label_filters: Фильтры
@@ -5419,10 +4743,13 @@ default:
         label_key: Ключ
         label_list: Список
         label_load-more: Загрузить еще
+        label_not-selected: Не выбрано
+        label_seconds_many: секунд
         label_status: Статус
         label_subnet: Подсеть
         label_tcp: TCP
         label_udp: UDP
+        label_zone: Зона доступности
         labels: Метки
         logs: Логи
         metadata: Метаданные
@@ -5570,11 +4897,12 @@ default:
           label_enter-keyboard-key: Enter
           label_labels: Метки
           label_labels_1qrKA: Метки
+          label_labels_5xABf: Метки
           label_labels_kbb4Z: Метки
         maintenance-alert:
           button_reschedule: Перенести
           value_next-available-window: На следующее окно
-          value_specific-time: Выбрать дату (UTC)
+          value_specific-time: Выбрать дату
         mdb:
           settings:
             button_reset: Сбросить
@@ -5588,7 +4916,6 @@ default:
           label_managed-kubernetes: Managed Service for Kubernetes
           label_managed-postgresql: Managed Service for PostgreSQL
           label_monitoring: Monitoring
-          label_notifications: Уведомления
           label_serverless-containers: Serverless Containers
           label_serverless-functions: Cloud Functions
           label_vpc: Virtual Private Cloud
@@ -5604,8 +4931,6 @@ default:
         service-account-field:
           label_sg-auto: Автоматически
           label_sg-from-list: Из списка
-        service-account-select:
-          label_no-service-account: Не выбрано
         symmetric-key-select:
           button_create-key: Создать ключ
           button_create-key-new: Создать
@@ -5633,6 +4958,8 @@ default:
             value_reason-wont-fix: Не планирую применять рекомендации
         FolderActions:
           button_action-delete-folder_mu24C: Удалить каталог
+        ssh-key-select-field:
+          button_add-ssh-key: Добавить ключ
         Terraform:
           button:
             TerraformButton:
@@ -5852,7 +5179,7 @@ default:
             label_public-ipv4: Публичный IPv4-адрес
             label_ssh-connect-card-title: Подключиться с помощью SSH-клиента
             label_title: Обзор
-            popup-confirm_button_remove-one-to-one-nat: Удалить
+            popup-confirm_button_remove-one-to-one-nat: Отвязать
             section_monitoring: Мониторинг
             section_network: Сеть
           popup-confirm_button_password-reset: Сгенерировать пароль
@@ -5879,7 +5206,6 @@ default:
             value_source-none: Пустой
             value_source-snapshot: Снимок
           create:
-            button_add-ssh-key: Добавить ключ
             button_create: Создать ВМ
             button_create-subnetwork-new: Создать подсеть
             button_net_empty-create: Создать сеть
@@ -6093,6 +5419,12 @@ default:
         label_infrastructure-map_1jB82: Карта инфраструктуры
         label_notifications_uWDue: Уведомления
         label_quotas_gAtoT: Квоты
+        monium:
+          statusAlarm: Alarm
+          statusError: Error
+          statusNoData: No data
+          statusOk: OK
+          statusWarning: Warning
         TogglCloudTreeButton:
           tooltip__pin_panel: Закрепить дерево каталогов
       data-catalog:
@@ -6497,10 +5829,9 @@ default:
         section_resource-segment: Segment
       iam:
         cloud:
-          change-org:
-            popup-change-org_label_org: Организация
           edit:
             popup-edit-cloud_button_save: Сохранить
+            popup-edit-cloud_label_organization: Организация
           folders-create:
             button_create: Создать
             field_default-net: Создать сеть по умолчанию
@@ -6538,7 +5869,6 @@ default:
             label_cdn: Cloud CDN
             label_certificate-manager: Certificate Manager
             label_cloud-apps: Cloud Apps
-            label_cloud-desktop: Cloud Desktop
             label_cloud-registry: Cloud Registry
             label_cns: Cloud Notification Service
             label_compute: Compute Cloud
@@ -6575,12 +5905,10 @@ default:
             label_mdb: Managed Databases
             label_message-queue: Message Queue
             label_metadata-hub: Yandex MetaData Hub
-            label_monitoring: Monitoring
             label_monium: Monium
             label_postbox: Cloud Postbox
             label_serverless-containers: Serverless Containers
             label_serverless-functions: Cloud Functions
-            label_serverless-integrations: Serverless Integrations
             label_smartcaptcha_ru: Yandex SmartCaptcha
             label_smartwebsecurity: Smart Web Security
             label_storage: Object Storage
@@ -6614,7 +5942,7 @@ default:
               field_key-algorithm: Алгоритм шифрования
               field_key-description: Описание
               field_key-expires-at: Срок действия
-              field_key-scope: Область действия
+              field_key-scope: Область действия ключа
               label_id: Идентификатор
               label_id-title: Идентификатор ключа
               label_secret-key-title: Ваш секретный ключ
@@ -6680,7 +6008,6 @@ default:
         access:
           button_filter-create-sa: Создать сервисный аккаунт
           label_service-accounts: ServiceAccounts
-          label_title: Управление доступом
           popup-add-sa_field_name: Имя
           popup-add-sa_field_namespace: Пространство имен
         baremetal-node-groups:
@@ -6715,7 +6042,6 @@ default:
           overview:
             label_health: Состояние
             label_status: Статус
-            label_title: Обзор
             section_master: Конфигурация мастера
             section_network: Сетевые настройки
           switch_cluster-overview: Управление кластером
@@ -6723,8 +6049,6 @@ default:
           switch_k8s-resources: Ресурсы Kubernetes
           switch_marketplace: Marketplace
           switch_network: Services и Ingresses
-          switch_nodes-manager: Управление узлами
-          switch_operations: Операции
         Cluster:
           CommonInfo:
             access-section-title_fW4Au: Доступ
@@ -6761,13 +6085,11 @@ default:
             field_master-type: Тип мастера
             field_master-version: Версия Kubernetes
             field_network: Облачная сеть
-            field_network-policy: Сalico CNI
             field_node-service-account: Сервисный аккаунт для узлов
             field_release-channel: Релизный канал
             field_service-account: Сервисный аккаунт для ресурсов
             field_service-cidr: CIDR сервисов
             field_subnetwork: Подсеть
-            field_tunnel-mode: Сilium CNI
             label_logging-enabled: Запись логов
             label_master-computing-resources: Вычислительные ресурсы
             label_master-preset-group-cpu-optimized: CPU optimized
@@ -6783,6 +6105,8 @@ default:
             section_maintenance: Настройки окна обновлений
             switch_auto: Автоматически
             switch_none: Без адреса
+            title_cni-calico: Calico
+            title_cni-cilium: Cilium
             value_maintenance-anytime: В любое время
             value_maintenance-daily: Ежедневно
             value_maintenance-disabled: Отключено
@@ -7188,6 +6512,8 @@ default:
           value_type-monthly_8xt6g: По месяцам
           value_type-weekly_69MML: По дням недели
         cluster:
+          alerts:
+            action_save: Сохранить
           backups:
             action_delete-backup: Удалить
             button_create: Создать резервную копию
@@ -7405,7 +6731,6 @@ default:
           additional-field-metrika: Доступ из Метрики и AppMetrica
           additional-field-serverless: Доступ из Serverless
           additional-field-websql-service: Доступ из WebSQL
-          additional-field-yandex-query_ru: Доступ из Yandex Query
           backup-retain-period: Срок хранения автоматических резервных копий, дней
           backup-window-start: Начало резервного копирования (UTC)
           base_field_description: Описание
@@ -7884,7 +7209,7 @@ default:
             label_failed-sa: Назначение для неуспешного результата
             label_gce_http_endpoint: Доступ к метаданным с использованием формата Google Compute Engine
             label_lockbox-env-key: Переменная окружения
-            label_lockbox-secret: Секреты Lockbox
+            label_lockbox-secret: Секреты Yandex Lockbox
             label_lockbox-secret-id: Идентификатор секрета
             label_lockbox-secret-key: Ключ секрета
             label_lockbox-version-id: Идентификатор версии
@@ -7973,7 +7298,7 @@ default:
             field_type: Тип
             field_ymq-cutoff: Время ожидания, с
             label_any-budget: Все бюджеты
-            label_billing-budget: Бюджет
+            label_billing-budget: Уведомления о потреблении
             label_container: Контейнер
             label_container-registry: Container Registry
             label_data-streams: Data Streams
@@ -7984,13 +7309,13 @@ default:
             label_ymq: Message Queue
             section_base: Базовые параметры
             section_batch-settings: Настройки группирования сообщений
-            section_billing-budget: Настройки бюджета
+            section_billing-budget: Настройки уведомлений о потреблении
             section_container: Настройки контейнера
             section_container-registry: Настройки Container Registry
             section_data-streams: Настройки Data Streams
-            section_dlq: Настройки Dead Letter Queue
+            section_dlq: Dead Letter Queue
             section_function: Настройки функции
-            section_function-retry: Настройки повторных запросов
+            section_function-retry: Повторные запросы
             section_gateway-broadcast: Настройки API-шлюза
             section_mail-attachments: Настройки сохранения вложений
             section_storage: Настройки Object Storage
@@ -8004,17 +7329,6 @@ default:
       serverless-mdb-proxy:
         list:
           button_create: Создать подключение
-      serverless-workflows:
-        button_create-workflow: Создать рабочий процесс
-        label_additional-parameters: Дополнительные параметры
-        label_execution-url: Ссылка для запуска
-        label_public-access: Публичный рабочий процесс
-        label_run-workflow: Запустить
-        label_service: Workflows
-        label_service-account: Сервисный аккаунт
-        label_timeline: Шкала времени
-        label_workflow-executions: Запуски
-        spec-editor-type_label_text-editor: YaML-спецификация
       shared:
         iam:
           action_assign-roles_8vkmR: Назначить роли
@@ -8181,7 +7495,7 @@ default:
         ProxyServerForm:
           add-rule_fnmLk: Добавить правило
           discard-rules-title_xn6cP: Правила отбрасывания логов
-          swith-enable-logging_e42nT: Логировать запросы
+          moniumWriteLogs: Запись логов
         ProxyServerFormCreate:
           createServer_sycVk: Создать сервер
         ProxyServers:
@@ -8359,7 +7673,7 @@ default:
             label_add-cors-settings: Добавить правило
           encryption:
             button_save: Сохранить
-            field_key: Ключ KMS
+            field_key: Настроить шифрование ключом KMS
           https:
             button_action-configure: Настроить
             button_empty-action: Настроить
@@ -8496,7 +7810,7 @@ default:
             field_force-cloud-console-access_5bS8y: Доступ из консоли управления
             field_label-strict-mode_2ttnd: Строгий режим
           BucketVersioningFormSection:
-            label_versioning-disabled_ngMWc: Хранить историю изменений объектов
+            label_versioning-enable_tuh2H: Версионирование бакета
           Service_onnectionsField:
             field_lable-service-connections_iGyHa: Сервисные подключения VPC
         switch_buckets: Бакеты
@@ -8598,8 +7912,6 @@ default:
               label_profile-table-row-limit_c8X7A: Ограничение на количество строк в таблице
               label_profile-table-size-limit_wgTaU: Ограничение на размер таблицы
               label_query-combiner-enabled_mUDtA: Включить объединение запросов
-      vdi:
-        label_desktops: Рабочие столы
       vpc:
         add-static-route:
           button_add: Добавить
@@ -8616,9 +7928,9 @@ default:
           label_dns-spec-title: Настройки DNS
           label_title: Публичные IP-адреса
           popup-confirm_button_disable-protection: Выключить
-          popup-confirm_button_dynamic: Изменить
+          popup-confirm_button_dynamic: Сделать динамическим
           popup-confirm_button_enable-protection: Включить
-          popup-confirm_button_static: Изменить
+          popup-confirm_button_static: Сделать статическим
           popup-create_button_create: Зарезервировать
           popup-create_field_advanced: Дополнительно
           popup-create_field_deletion-protection_jVSCP: Защита от удаления
@@ -8637,6 +7949,7 @@ default:
             button_create_route-table: Создать таблицу маршрутизации
             button_create_subnetwork: Создать подсеть
             column_route-table_network: Сеть
+            column_route-table_static-routes: Статические маршруты
             column_subnetwork_route-table-id: Таблица маршрутизации
             section_subnetworks: Подсети
           security-groups:
@@ -8712,8 +8025,6 @@ default:
             button_create: Создать таблицу маршрутизации
           edit:
             button_edit: Сохранить
-        route-tables:
-          column_static-routes: Статические маршруты
         subnet-used-addresses:
           label_resource-type-vpc_virtualGateway: Шлюз
         subnet:
@@ -10185,253 +9496,21 @@ default:
         LabelSet:
           button_add-label_7L5iz: Добавить метку
       ui:
-        add-description_dYQ89: Добавить описание
-        field_logging_qiiYa: Запись логов
-    yc-ui-datasphere:
-      alias:
-        private: Приватный
-        public: Публичный
-      common:
-        access: Доступ
-        activate: Активировать
-        add: Добавить
-        add-link: Добавить ссылку
-        add-member: Добавить участника
-        add-to-project: Добавить в проект
-        alias: Алиас
-        billing: Биллинг
-        bucket: Бакет
-        build: Собрать
-        clear-cache: Очистить кеш
-        clone: Клонировать
-        communication: Общение
-        copy-link: Копировать ссылку
-        create: Создать
-        create-community: Создать сообщество
-        create-resource: Создать ресурс
-        custom: Другое
-        datasets: Датасеты
-        deactivate: Деактивировать
-        delete: Удалить
-        description: Описание
-        dimension: Размерность тензора
-        docker: Docker-образ
-        edit: Редактировать
-        endpoint: Эндпоинт
-        execute: Выполнить
-        factory-reset: Сбросить проект
-        folder: Каталог
-        general: Общие настройки
-        id: ID
-        input: Входные значения
-        link: Привязать
-        manage-labels: Управление метками
-        member:
-          remove: Удалить
-        members: Участники
-        model: Модель
-        models: Модели
-        more: Еще
-        name: Имя
-        other: Другое
-        overview: Обзор
-        placeholder:
-          key: Ключ
-          value: Значение
-        port: Порт
-        prefix: Префикс
-        projects: Проекты
-        resize: Изменить размер
-        resources: Ресурсы
-        response: Ответ
-        restrictions: Ограничения
-        resume: Продолжить
-        save: Сохранить
-        select: Выбрать
-        settings-key-value: Настройки
-        shared-with-project-resources: Доступные
-        spaces: Сообщества
-        spark-connector: Коннектор Spark
-        submit: Подтвердить
-        suspend: Приостановить
-        timeout: Таймаут
-        type: Тип
-      data-proc:
-        available-clusters: Доступные кластеры
-        create-template: Создать шаблон
-        running: Running
-        template-name: Имя шаблона
-      docker:
-        build-path: Точка монтирования хранилища проекта
-        credentials-switcher-label: Данные для аутентификации
-        disk-size:
-          label: Размер диска, ГБ
-        docker-template: Шаблон Docker-образа
-        dockerfile: Файл Docker
-        location:
-          datasphere:
-            title: DataSphere
-        repository: Имя образа
-        tag: Тег
-      edit-project-page:
-        add-description: Добавить описание
-        advanced-settings: Расширенные настройки
-        balance: Баланс проекта
-        dataproc-cluster: Кластер Yandex Data&nbsp;Processing
-        dedicated-vm-inactivity-timeout: Остановить простаивающую ВМ через
-        name: Имя
-        security-group: Группа безопасности
-      external-ide:
-        external-ide-vm-configuration: Конфигурация ВМ для удаленного подключения
-      filestore:
-        create-filestore: Создать файловое хранилище
-        mount-path-key-value: Имя при подключении
-      import-ipynb:
-        open-in-dataSphere: Запустить в Yandex DataSphere
-      invite-link:
-        reset-invitation-link: Пересоздать ссылку для приглашения
-        reset-link: Пересоздать ссылку
-      main-page:
-        recent-projects: Недавние проекты
-      new-alias:
-        add-new: Добавить
-        field:
-          label-acl: Список управления доступом (ACL)
-          label-metadata: Метаданные
-          label-nodes: Ноды и распределение нагрузки
-      new-node:
-        add-acl: Добавить ACL
-        additional-disk:
-          title: Дополнительный диск
-        endpoint-form-label:
-          idle-timeout: Idle timeout
-          port: Порт
-          type: Тип
-        healthcheck-form-label:
-          fails-threshold: Неудачные проверки
-          interval: Интервал
-          passes-threshold: Пройденные проверки
-          path: Путь
-          timeout: Таймаут
-          type: Тип
-        kdi-form-label:
-          image-path: Путь к образу
-          password-secret: Секрет с паролем
-          user-name: Имя пользователя
-        node-form-label:
-          Description: Описание
-          maintenance-limit: Лимит на обслуживание
-          name: Имя
-          type: Тип
-        source: Хранилище Docker-образов
-        telemetry-form-label:
-          http-path: HTTP-адрес
-          port: Порт
-          prometheus: Prometheus
-          yandex-monitoring: Yandex Monitoring
-        title:
-          acl: Список управления доступом (ACL)
-          docker-image: Образ Docker
-          endpoint: Эндпоинт
-          folder: Каталог
-          healthcheck: Проверка
-          provisioning: Обеспечение
-          runtime-options: Настройки Docker-образа
-          telemetry: Телеметрия
-        ycr: Yandex Container Registry
-      new-s3-page:
-        access-key-id: Идентификатор статического ключа доступа
-        mode: Режим работы
-        mount-name: Имя раздела при подключении
-        static-access-key: Статический ключ доступа
-      node-page:
-        instance-spec: Конфигурация инстанса
-        provisioning:
-          distribution-by-zones: Распределение по зонам
-        request:
-          create-test-request: Создать тестовый запрос
-          curl: cURL
-          server-response: Ответ сервера
-        tab:
-          request: Запрос
-      open-project:
-        create-connector: Создать коннектор
-        select-configuration: Конфигурации ВМ ноутбука
-        with-dataproc-cluster: Для кластера Yandex Data&nbsp;Processing
-      project-page:
-        change-project-disk-size: Изменить размер хранилища
-        debugging-tools-key-value: Решение проблем
-        debugging-tools:
-          clear-all-output:
-            title: Очистить вывод
-          reset-jupyter-workspace:
-            title: Сбросить рабочее пространство JupyterLab
-        executions: Запущенные операции
-        launch-history: История запусков
-        project-card:
-          create-resource: Создать ресурс
-          go-to-jupyter: Открыть проект в JupyterLab
-        project-disk: Хранилище проекта
-        project-jobs: DataSphere Jobs
-        project-resources: Ресурсы проекта
-        settings:
-          default-folder: Каталог по умолчанию
-          limits: Ограничения
-          service-account: Сервисный аккаунт
-          subnet: Подсеть
-        stop-ide-executions: Остановить JupyterLab и ВМ
-        stop-ide-title: Остановить JupyterLab и ВМ
-        tab:
-          members: Участники
-          overview: Обзор
-          settings: Настройки
-      projects:
-        create-project: Создать проект
-      resources:
-        dataProc: Yandex Data&nbsp;Processing
-        dataset: Датасет
-        docker: Docker-образ
-        filestore: Файловое хранилище
-        node: Нода
-        s3: Коннектор S3
-        secret: Секрет
-      restrictions:
-        CHANGING_DISK_SIZE: Изменение размера хранилища проекта
-        DATAPROC_TEMPLATES: Шаблоны Yandex Data&nbsp;Processing
-        DEDICATED_INSTANCE_COUNT: Максимальное количество ВМ в проекте
-        JUPYTER_TOKEN: Подключение внешних IDE
-        NODES_AND_ALIASES: Развертывание эксплуатации моделей
-        project-mode: Режим работы проектов
-      s3-page:
-        mode-read: Только чтение
-        mode-read-write: Чтение и запись
-      secret:
-        content: Значение
-        name: Имя
-      spaces-page:
-        community-resources: Ресурсы сообщества
-        configurations: Конфигурации вычислительных ресурсов
-        data-processing-sa:
-          title: Кластеры Spark
-        ssa:
-          add-service-account:
-            button: Добавить сервисный аккаунт
-          settings:
-            title: Сервисный агент
-      spark-connector:
-        create-cluster-in-dataproc: Создать кластер в Yandex Data&nbsp;Processing
-        create-temporary-cluster:
-          title: Создать временный кластер
-        dataproc-cluster: Кластер Yandex Data&nbsp;Processing
-        s3-settings: Настройки S3
-        select-cluster:
-          title: Выберите кластер
-        spark-settings: Настройки Spark
-        use-default-settings:
-          title: Использовать настройки по умолчанию
-      transferring:
-        title: Перенос проектов
-        transfer-selected-projects: Перенести выбранные проекты
+        action_add-description_jKfVT: Добавить описание
+        label_serverless-integrations_5BcVu: Serverless Integrations
+        logging:
+          label_write-logs_bqk7g: Запись логов
+        pages:
+          label_run-workflow_vv9bC: Запустить
+          label_runs_eFnyP: Запуски
+        services:
+          workflows_6i1cr: Workflows
+        workflows:
+          create-workflow_4sUMA: Создать рабочий процесс
+          label_additional-parameters_9GABa: Дополнительные параметры
+          label_execution-url_atb4a: Ссылка для запуска
+          label_timeline_3ycx8: Шкала времени
+          label_yaml-specification_ub3GK: YaML-спецификация
     yc-ui-talkanalytics:
       assistants:
         applying_T3ZVB: Использование
@@ -10472,71 +9551,6 @@ default:
         create-space_FvLT9: Создать пространство
       team:
         add-from-organization_2PoId: Добавить из организации
-    yql:
-      yq-audit-trails:
-        audit-trails-type-toggle:
-          option-analytical: Аналитический
-          option-streaming: Потоковый
-        audit-trails:
-          title: Audit trails
-      yq-binding-form:
-        binding-create:
-          button-text: Создать
-        binding-fields-templates:
-          button:
-            label: Автоматически заполнить настройки для
-        binding-fields:
-          title: Колонки
-        binding-format:
-          title: Формат
-        binding-path-pattern:
-          title: Путь
-        binding-preview:
-          button-text: Предпросмотр
-        connection-bucket:
-          title: Бакет
-        connection-type:
-          title: Тип
-        connection:
-          title: Соединение
-        title_infer-columns: Автоопределить колонки
-      yq-connection-form:
-        action_create-new: Создать
-        bucket-auth:
-          input-label: Аутентификация бакета
-        bucket:
-          input-label: Бакет
-        cloud:
-          input-label: Облако и каталог
-        connection-name:
-          input-label: Имя
-        connection-type-parameters:
-          section-title: Параметры типа соединения
-        connection-type:
-          input-label: Тип
-        create:
-          button-text: Создать
-        private:
-          button-text: Приватный
-        service-account:
-          input-label: Сервисный аккаунт
-        test:
-          button-text: Проверить
-      yq-connection:
-        action_datastreams: Data Streams
-        action_object-storage: Object Storage
-      yq-ide-aside:
-        connections:
-          tab-text: Соединения
-      yq-navigation:
-        tutorial:
-          menu-text: Учебник
-      yq-query-actions:
-        run-query:
-          button-text: Выполнить
-      yq-tutorial:
-        create-connection:
-          button-label: Создать соединение
   unified-agent-full-name: Yandex Unified Agent
   unified-agent-short-name: Unified Agent
   v100-broadwell: Intel Broadwell with NVIDIA® Tesla® V100

@@ -67,7 +67,7 @@ This feature is at the [Preview](../../overview/concepts/launch-stages.md) stage
   1. In the [management console]({{ link-console-main }}), select the folder containing the cluster.
   1. [Navigate]({{ link-console-main }}/link/managed-clickhouse) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
   1. Click the name of the right cluster, then go **Administration** → **{{ ui-key.yacloud.common.performance }}**.
-  1. Navigate to the **{{ ui-key.yacloud.clickhouse.PerformanceDiagnostics.ClusterDiagnosticsTabs.label_query-groups_w3anM }}** tab.
+  1. Navigate to the **{{ ui-key.yacloud.clickhouse.PerformanceDiagnostics.DiagnosticsModeSelect.label_query-groups }}** tab.
 
       The page displays unique queries for the selected time period.
   

@@ -22,7 +22,7 @@ alternate:
 - Интерфейс {{ sd-name }} {#cloud-sd}
 
   1. Перейдите в сервис [{{ sd-full-name }}]({{ link-sd-main }}).
-  1. На панели слева выберите ![alt](../../../_assets/console-icons/shield.svg) **{{ ui-key.yacloud_org.security-center.overview.title_security-deck }}** → ![file-text](../../../_assets/console-icons/file-text.svg) **{{ ui-key.yacloud_org.app.security.control_rules_rWmUV }}**.
+  1. На панели слева выберите ![alt](../../../_assets/console-icons/shield.svg) **{{ ui-key.yacloud_org.security.label_security-deck_wtaTT }}** → ![file-text](../../../_assets/console-icons/file-text.svg) **{{ ui-key.yacloud_org.app.security.control_rules_rWmUV }}**.
   1. В верхней части окна выберите [окружение](*workspace), в котором хотите изменить режим правила.
   1. На открывшейся странице **{{ ui-key.yacloud_org.security.controls.ControlsPage.security_control_r4yn7 }}** перейдите на вкладку **{{ k8s }}®**. В появившемся списке найдите правило типа `Admission`, режим которого вы хотите изменить. При необходимости воспользуйтесь фильтром в верхней части списка.
   1. В строке с нужным правилом нажмите **{{ ui-key.yacloud_org.security.kspm.ControlModeSelect.label_mode_rDqYa }} : {{ ui-key.yacloud_org.security.kspm.ControlModeSelect.value_audit_jtY6w }}** ![chevron-down](../../../_assets/console-icons/chevron-down.svg) и выберите `{{ ui-key.yacloud_org.security.kspm.ControlModeSelect.action_enable_enforce_bdsK9 }}`.

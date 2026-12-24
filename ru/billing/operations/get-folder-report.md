@@ -18,18 +18,18 @@ alternate:
 
   1. {% include [move-to-billing-step](../_includes/move-to-billing-step.md) %}
   1. Выберите аккаунт, для которого хотите получить детализацию.
-  1. На панели слева выберите ![image](../../_assets/console-icons/square-chart-column.svg) **{{ ui-key.yacloud_billing.billing.account.switch_detail }}**.
+  1. На панели слева выберите ![image](../../_assets/console-icons/square-chart-column.svg) **{{ ui-key.yacloud_billing_account.create-detail-export-dialog.field_detail-type }}**.
   1. Справа вверху нажмите ![image](../../_assets/console-icons/arrow-down-to-square.svg) **{{ ui-key.yacloud_org.billing.account.detail.button_download-details }}**.
   1. В открывшемся окне выберите:
      * Тип экспорта — `Разовый`.
      * Формат выгрузки — `CSV`, `XLSX` или `PDF`.
      * Диапазон дат, за который хотите получить детализацию.
-     * Язык отображения названий продуктов — `{{ ui-key.yacloud_org.billing.account.exports.locale_value_ru-lang }}` или `{{ ui-key.yacloud_org.billing.account.exports.locale_value_en-lang }}`.
-     * Тип детализации — `{{ ui-key.yacloud_billing.billing.account.exports.label_not-include-resources }}` или `{{ ui-key.yacloud_billing.billing.account.exports.label_include-resources }}`.
+     * Язык отображения названий продуктов — `Русский` или `English`.
+     * Тип детализации — `Общая` или `{{ ui-key.yacloud_billing_account.create-detail-export-dialog.label_include-resources }}`.
 
      {% include [detalization-availability](../../_includes/billing/detalization-availability.md) %}
 
-  1. Нажмите кнопку **{{ ui-key.yacloud_org.billing.account.detail.popup-export_button_download }}**.
+  1. Нажмите кнопку **Скачать**.
 
 {% endlist %}
 
@@ -79,15 +79,15 @@ alternate:
    
       {% list tabs %}
 
-       - Раздел {{ ui-key.yacloud_billing.billing.account.switch_detail }}
+       - Раздел {{ ui-key.yacloud_billing_account.create-detail-export-dialog.field_detail-type }}
   
-         1. На панели слева выберите ![image](../../_assets/console-icons/square-chart-column.svg) **{{ ui-key.yacloud_billing.billing.account.switch_detail }}**.
+         1. На панели слева выберите ![image](../../_assets/console-icons/square-chart-column.svg) **{{ ui-key.yacloud_billing_account.create-detail-export-dialog.field_detail-type }}**.
          1. Справа вверху нажмите ![image](../../_assets/console-icons/arrow-down-to-square.svg) **{{ ui-key.yacloud_org.billing.account.detail.button_download-details }}**.
          1. В открывшемся окне выберите тип экспорта — `Регулярный`.
 
-      - Раздел {{ ui-key.yacloud_billing.billing.account.switch_exports }}
+      - Раздел Экспорт детализации
 
-          1. На панели слева выберите ![image](../../_assets/console-icons/arrow-up-from-square.svg) **{{ ui-key.yacloud_billing.billing.account.switch_exports }}**.
+          1. На панели слева выберите ![image](../../_assets/console-icons/arrow-up-from-square.svg) **Экспорт детализации**.
           1. Нажмите **Создать экспорт**.
           1. В открывшемся окне выберите тип экспорта — `Регулярный`.
 
@@ -102,11 +102,11 @@ alternate:
           - Существующий аккаунт
   
               1. В поле **{{ ui-key.yacloud_org.billing.account.exports.column_service_account }}** укажите сервисный аккаунт.
-              1. При появлении сообщения о недостающих ролях нажмите кнопку **{{ ui-key.yacloud_org.billing.providers.button_ca-roles-update }}** и дождитесь сообщения об их добавлении.
+              1. При появлении сообщения о недостающих ролях нажмите кнопку **{{ ui-key.yacloud_billing_account.create-periodic-export-dialog.button_ca-roles-update }}** и дождитесь сообщения об их добавлении.
 
           - Новый аккаунт
 
-              1. В поле **{{ ui-key.yacloud_org.billing.account.exports.column_service_account }}** нажмите **{{ ui-key.yacloud_org.billing.exports.ServiceAccountAddField.addNewServiceAccount  }}**.
+              1. В поле **{{ ui-key.yacloud_org.billing.account.exports.column_service_account }}** нажмите **{{ ui-key.yacloud_billing_account.create-periodic-export-dialog.addNewServiceAccount }}**.
               1. Введите имя сервисного аккаунта.
               1. Нажмите **{{ ui-key.yacloud_org.common.save }}**.
           
@@ -119,14 +119,14 @@ alternate:
       {% endnote %}
 
      * Название папки для файла детализации. Последний символ должен быть `/`.
-     * Язык отображения названий продуктов – `{{ ui-key.yacloud_org.billing.account.exports.locale_value_ru-lang }}` или `{{ ui-key.yacloud_org.billing.account.exports.locale_value_en-lang }}`.
-     * Тип детализации — `{{ ui-key.yacloud_billing.billing.account.exports.label_not-include-resources }}` или `{{ ui-key.yacloud_billing.billing.account.exports.label_include-resources }}`.
+     * Язык отображения названий продуктов – `Русский` или `English`.
+     * Тип детализации — `Общая` или `{{ ui-key.yacloud_billing_account.create-detail-export-dialog.label_include-resources }}`.
 
-        Выбирая тип `{{ ui-key.yacloud_billing.billing.account.exports.label_include-resources }}` для регулярного экспорта детализации, вы сможете просматривать в [поле `resource_id`](#format) ресурсы сервисов {{ datalens-full-name }}, {{ tracker-full-name }} и {{ ml-platform-name }}, например [идентификаторы сообществ {{ ml-platform-name }}](../../datasphere/concepts/community.md).
+        Выбирая тип `{{ ui-key.yacloud_billing_account.create-detail-export-dialog.label_include-resources }}` для регулярного экспорта детализации, вы сможете просматривать в [поле `resource_id`](#format) ресурсы сервисов {{ datalens-full-name }}, {{ tracker-full-name }} и {{ ml-platform-name }}, например [идентификаторы сообществ {{ ml-platform-name }}](../../datasphere/concepts/community.md).
 
         {% include [detalization-availability](../../_includes/billing/detalization-availability.md) %}
 
-  1. (Опционально) Чтобы добавить данные за предыдущий период, включите опцию **{{ ui-key.yacloud_org.billing.account.exports.field_period }}**. В появившемся поле **{{ ui-key.yacloud_org.billing.account.exports.field_date }}** выберите дату, с которой вы хотите получить детализацию. Данные доступны с момента создания платежного аккаунта.
+  1. (Опционально) Чтобы добавить данные за предыдущий период, включите опцию **{{ ui-key.yacloud_billing_account.create-periodic-export-dialog.field_period }}**. В появившемся поле **{{ ui-key.yacloud_billing_account.create-periodic-export-dialog.field_date }}** выберите дату, с которой вы хотите получить детализацию. Данные доступны с момента создания платежного аккаунта.
 
   1. Нажмите кнопку **{{ ui-key.yacloud.common.create }}**.
 
@@ -142,7 +142,7 @@ alternate:
 
   1. {% include [move-to-billing-step](../_includes/move-to-billing-step.md) %}
   1. Выберите аккаунт, для которого хотите прекратить регулярный экспорт.
-  1. На панели слева выберите ![image](../../_assets/console-icons/arrow-up-from-square.svg) **{{ ui-key.yacloud_billing.billing.account.switch_exports }}**.
+  1. На панели слева выберите ![image](../../_assets/console-icons/arrow-up-from-square.svg) **Экспорт детализации**.
   1. Напротив регулярного экспорта нажмите ![image](../../_assets/console-icons/ellipsis.svg) и выберите **Удалить**.
 
 {% endlist %}
@@ -157,8 +157,8 @@ alternate:
 
   1. {% include [move-to-billing-step](../_includes/move-to-billing-step.md) %}
   1. Выберите аккаунт, для которого хотите возобновить экспорт.
-  1. На панели слева выберите ![image](../../_assets/console-icons/arrow-up-from-square.svg) **{{ ui-key.yacloud_billing.billing.account.switch_exports }}**.
-  1. Напротив регулярного экспорта нажмите ![image](../../_assets/console-icons/ellipsis.svg) и выберите **{{ ui-key.yacloud_billing.billing.account.exports.button_resume-export }}**.
+  1. На панели слева выберите ![image](../../_assets/console-icons/arrow-up-from-square.svg) **Экспорт детализации**.
+  1. Напротив регулярного экспорта нажмите ![image](../../_assets/console-icons/ellipsis.svg) и выберите **Возобновить**.
 
 {% endlist %}
 
@@ -172,7 +172,7 @@ alternate:
 
   1. {% include [move-to-billing-step](../_includes/move-to-billing-step.md) %}
   1. Выберите аккаунт, у которого хотите посмотреть детализацию.
-  1. На панели слева выберите ![image](../../_assets/console-icons/arrow-up-from-square.svg) **{{ ui-key.yacloud_billing.billing.account.switch_exports }}**.
+  1. На панели слева выберите ![image](../../_assets/console-icons/arrow-up-from-square.svg) **Экспорт детализации**.
   1. Выберите файл с детализацией.
 
 {% endlist %}
@@ -187,7 +187,7 @@ alternate:
 
   1. {% include [move-to-billing-step](../_includes/move-to-billing-step.md) %}
   1. Выберите аккаунт, для которого хотите довыгрузить данные в регулярный экспорт.
-  1. На панели слева выберите ![image](../../_assets/console-icons/arrow-up-from-square.svg) **{{ ui-key.yacloud_billing.billing.account.switch_exports }}**.
+  1. На панели слева выберите ![image](../../_assets/console-icons/arrow-up-from-square.svg) **Экспорт детализации**.
   1. Напротив нужного регулярного экспорта нажмите ![image](../../_assets/console-icons/ellipsis.svg) и выберите ![image](../../_assets/console-icons/circle-plus.svg) **{{ ui-key.yacloud_org.billing.account.exports.button_force-reexport }}**.
   1. В поле **{{ ui-key.yacloud_org.billing.account.force-reexport.field_range }}** укажите необходимый диапазон дат и нажмите **{{ ui-key.yacloud.common.create }}**.
   1. Дождитесь сообщения о применении довыгрузки к регулярному экспорту.

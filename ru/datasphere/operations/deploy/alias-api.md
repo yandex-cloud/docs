@@ -23,17 +23,17 @@ alternate:
   Тип запроса в [алиас](../../concepts/deploy/index.md#alias) зависит от вашей [ноды](../../concepts/deploy/index.md#node). Вы можете отправить тестовый запрос в интерфейсе, если в ответе ожидаете получить простые данные, например числа или строковые переменные.
   
   1. {% include [find project](../../../_includes/datasphere/ui-find-project.md) %}
-  1. В блоке **{{ ui-key.yc-ui-datasphere.project-page.project-resources }}** выберите **{{ ui-key.yc-ui-datasphere.common.alias }}**.
+  1. В блоке **Ресурсы проекта** выберите **Алиас**.
   1. Выберите алиас, к которому нужно отправить запрос.
-  1. Перейдите на вкладку **{{ ui-key.yc-ui-datasphere.node-page.tab.request }}**.
-  1. В блоке **{{ ui-key.yc-ui-datasphere.node-page.request.create-test-request }}**:
+  1. Перейдите на вкладку **Запрос**.
+  1. В блоке **Создать тестовый запрос**:
      * В поле **Method** выберите тип запроса.
-     * В поле **{{ ui-key.yc-ui-datasphere.common.input }}** введите входные переменные запроса в формате `{"a":2,"b":3}` и нажмите кнопку **{{ ui-key.yc-ui-datasphere.common.execute }}**.
-  1. Посмотрите результат обработки запроса в блоке **{{ ui-key.yc-ui-datasphere.common.response }}**.
+     * В поле **Входные значения** введите входные переменные запроса в формате `{"a":2,"b":3}` и нажмите кнопку **Выполнить**.
+  1. Посмотрите результат обработки запроса в блоке **Ответ**.
   
   {% note info %}
   
-  В блоке **{{ ui-key.yc-ui-datasphere.node-page.request.curl }}** приведены примеры запросов в алиас для утилит cURL и gRPCurl.
+  В блоке **cURL** приведены примеры запросов в алиас для утилит cURL и gRPCurl.
   
   {% endnote %}
 

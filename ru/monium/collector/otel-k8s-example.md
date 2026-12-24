@@ -160,20 +160,20 @@ alternate:
 
 - Интерфейс {{ monium-name }} {#console}
 
-  1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![alt](../../_assets/console-icons/box.svg) **Поставка и хранение** → ![alt](../../_assets/console-icons/layers.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.shards.title }}**.
+  1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![alt](../../_assets/console-icons/box.svg) **Поставка и хранение** → ![alt](../../_assets/console-icons/layers.svg) **Шарды**.
   1. В списке выберите шард с названием сервиса, который работает внутри интернет-магазина. Например, `cart` или `product-catalog`.
 
      Имя шарда формируется как `<имя_проекта>_<имя_кластера>_<имя_сервиса>`, например `folder__{{ folder-id-example }}_default_cart`.
   
-  1. Чтобы посмотреть отдельный тип данных, слева наведите указатель на ![alt](../../_assets/console-icons/compass.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.all-panel.menu.category.explore }}** и выберите раздел с нужным типом данных:
+  1. Чтобы посмотреть отдельный тип данных, слева наведите указатель на ![alt](../../_assets/console-icons/compass.svg) **Обзор** и выберите раздел с нужным типом данных:
 
-     * **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.explorer.title }}**.
+     * **Метрики**.
        
        В строке запроса последовательно выберите:
              * `project=folder__<идентификатор_каталога>`; 
              * `cluster=default`, 
              * `service=cart` 
-             * и нажмите **{{ ui-key.yacloud_monitoring.querystring.action.execute-query }}**.
+             * и нажмите **Выполнить запрос**.
 
        {% cut "Пример графика с метриками" %}
        
@@ -183,9 +183,9 @@ alternate:
 
        Подробнее о [работе с метриками](../metrics/metric-explorer.md).
 
-     * **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.logs.title }}**.
+     * **Логи**.
      
-       В строке запроса последовательно выберите `project`, `cluster`, `service` и нажмите **{{ ui-key.yacloud_monitoring.querystring.action.execute-query }}**.
+       В строке запроса последовательно выберите `project`, `cluster`, `service` и нажмите **Выполнить запрос**.
 
        {% cut "Пример страницы с логами" %}
        
@@ -195,7 +195,7 @@ alternate:
 
        Подробнее о [работе с логами](../logs/quickstart-resources.md).
      
-     * **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.traces.title }}**.
+     * **Трейсы**.
 
        В строке запроса последовательно выберите `project` и `service` и нажмите **Выполнить**.
 

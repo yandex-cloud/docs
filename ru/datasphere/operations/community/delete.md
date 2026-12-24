@@ -17,7 +17,7 @@ alternate:
 
 1. {% include [ui-find-community](../../../_includes/datasphere/ui-find-community.md) %}
 1. Выберите сообщество, которое нужно удалить.
-1. В правом верхнем углу нажмите кнопку **{{ ui-key.yc-ui-datasphere.common.more }}** и в выпадающем списке выберите **{{ ui-key.yc-ui-datasphere.common.delete }}**.
-1. В открывшемся окне нажмите кнопку **{{ ui-key.yc-ui-datasphere.common.submit }}**.
+1. В правом верхнем углу нажмите кнопку **Еще** и в выпадающем списке выберите **Удалить**.
+1. В открывшемся окне нажмите кнопку **Подтвердить**.
 
 {% include [deletion-time](../../../_includes/datasphere/deletion-time.md) %}

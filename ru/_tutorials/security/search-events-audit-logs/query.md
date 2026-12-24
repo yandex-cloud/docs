@@ -181,7 +181,7 @@
     1. В [консоли управления]({{ link-console-main }}) выберите каталог `example-folder`.
     1. [Перейдите]({{ link-console-main }}/link/audit-trails) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_audit-trails }}**.
     1. Выберите трейл `logsyq`.
-    1. Справа сверху нажмите ![cube](../../../_assets/console-icons/cube.svg) **{{ ui-key.yacloud.audit-trails.button_process-in-yq }}**.
+    1. Справа сверху нажмите ![cube](../../../_assets/console-icons/cube.svg) **Обработать в YQ**.
     1. Создайте соединение:
         * выберите **{{ ui-key.yacloud.common.resource-acl.label_service-account }}** `bucket-yq-sa`;
         * для остальных параметров оставьте значения по умолчанию.
@@ -204,7 +204,7 @@
     1. В [консоли управления]({{ link-console-main }}) выберите каталог с трейлом.
     1. [Перейдите]({{ link-console-main }}/link/audit-trails) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_audit-trails }}**.
     1. Выберите трейл, для которого настроено [соединение с {{ yq-short-name }}](#trail-yq).
-    1. Нажмите **{{ ui-key.yacloud.audit-trails.button_process-in-yq }}**, чтобы перейти на страницу выполнения аналитического запроса.
+    1. Нажмите **Обработать в YQ**, чтобы перейти на страницу выполнения аналитического запроса.
 
 {% endlist %}
 

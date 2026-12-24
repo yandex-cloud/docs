@@ -117,7 +117,7 @@
 - Интерфейс Security Deck {#cloud-sd}
 
   1. Перейдите в сервис [Yandex Security Deck](https://center.yandex.cloud/security/).
-  1. На панели слева выберите ![sliders](../../../_assets/console-icons/sliders.svg) **Параметры Security Deck** и перейдите на вкладку **Коннекторы**.
+  1. На панели слева выберите ![sliders](../../../_assets/console-icons/sliders.svg) **Алерты** и перейдите на вкладку **Коннекторы**.
 
       {% note tip %}
 

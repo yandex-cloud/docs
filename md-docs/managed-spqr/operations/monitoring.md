@@ -81,7 +81,7 @@
 - Консоль управления {#console}
 
     1. В [консоли управления](https://console.yandex.cloud) выберите каталог с кластером, для которого нужно настроить алерты.
-    1. [Перейдите](https://monium.yandex.cloud) в сервис ![image](../../_assets/console-icons/display-pulse.svg) **Monitoring**.
+    1. [Перейдите](https://monium.yandex.cloud) в сервис ![image](../../_assets/console-icons/display-pulse.svg) **Monium**.
     1. В блоке **Сервисные дашборды** выберите:
         * **Managed Service for Sharded PostgreSQL — Cluster Overview** для настройки алертов кластера;
         * **Managed Service for Sharded PostgreSQL — Host Overview** для настройки алертов хостов.

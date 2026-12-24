@@ -36,7 +36,7 @@ The default job data lifetime is 14 days. After that, all stored info will be de
 datasphere project job set-data-ttl --id <job_ID> --days <lifetime_in_days>
 ```
 
-Also, you can clear stored data by clicking **{{ ui-key.yc-ui-datasphere.common.clear-cache }}** in the project jobs tab.
+Also, you can clear stored data by clicking **Clear cache** in the project jobs tab.
 
 ## Job configuration file {#config}
 

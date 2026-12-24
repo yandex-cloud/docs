@@ -20,7 +20,7 @@ If you no longer need the [NAT gateway](../concepts/gateways.md), you can [delet
   1. In the [management console]({{ link-console-main }}), select the folder containing the NAT gateway you want to dissociate.
   1. [Navigate]({{ link-console-main }}/link/vpc) to **{{ ui-key.yacloud.iam.folder.dashboard.label_vpc }}**.
   1. In the left-hand panel, select ![image](../../_assets/console-icons/route.svg) **{{ ui-key.yacloud.vpc.network.switch_route-table }}**.
-  1. In the list that opens, find the route table with the NAT gateway listed in its **{{ ui-key.yacloud.vpc.route-tables.column_static-routes }}** column.
+  1. In the list that opens, find the route table with the NAT gateway listed in its **{{ ui-key.yacloud.vpc.network.overview.column_route-table_static-routes }}** column.
   1. In the table row, click ![image](../../_assets/console-icons/ellipsis.svg) and select **{{ ui-key.yacloud.common.edit }}**.
   1. In the window that opens, click ![image](../../_assets/console-icons/xmark.svg) in the row with the NAT gateway name.
   1. Click **{{ ui-key.yacloud.common.save }}**.

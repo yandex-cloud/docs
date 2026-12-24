@@ -62,9 +62,9 @@ alternate:
 
   1. [Configure your project](../../operations/projects/update.md). To do this, add or modify the following fields on the project edit page as appropriate:
 
-     * **{{ ui-key.yc-ui-datasphere.project-page.settings.default-folder }}** hosting the deployed {{ mpg-short-name }} cluster.
-     * **{{ ui-key.yc-ui-datasphere.project-page.settings.service-account }}** with the `managed-postgresql.editor` [role](../../../managed-postgresql/security/index.md#required-roles) or higher.
-     * **{{ ui-key.yc-ui-datasphere.project-page.settings.subnet }}** where the database host resides. The subnet must be in the same [availability zone](../../../overview/concepts/geo-scope.md) where you created the community.
+     * **Default folder** hosting the deployed {{ mpg-short-name }} cluster.
+     * **Service account** with the `managed-postgresql.editor` [role](../../../managed-postgresql/security/index.md#required-roles) or higher.
+     * **Subnet** where the database host resides. The subnet must be in the same [availability zone](../../../overview/concepts/geo-scope.md) where you created the community.
 
        {% note info %}
 

@@ -6,7 +6,7 @@ alternate:
 ---
 # Connecting to an S3 storage
 
-You can manage your S3 object storage connection by using the **{{ ui-key.yc-ui-datasphere.resources.s3 }}** resource on your project page in the {{ ml-platform-name }} interface.
+You can manage your S3 object storage connection by using the **S3 Connector** resource on your project page in the {{ ml-platform-name }} interface.
 
 To connect to an object storage from the notebook code, follow [this guide](connect-to-s3.md).
 
@@ -23,16 +23,16 @@ Get an access key from your S3 storage provider. To do this in [{{ objstorage-fu
 ## Creating an S3 connector {#create}
 
 1. {% include [find project](../../../_includes/datasphere/ui-find-project.md) %}
-1. Optionally, in the top-right corner, click **{{ ui-key.yc-ui-datasphere.common.create-resource }}**. In the pop-up window, select **{{ ui-key.yc-ui-datasphere.resources.secret }}** and [create a secret](secrets.md#create) with the secret part of the static access key for your service account. You can also create a secret when creating your S3 connection.
-1. In the top-right corner, click **{{ ui-key.yc-ui-datasphere.common.create-resource }}**. In the pop-up window, select **{{ ui-key.yc-ui-datasphere.resources.s3 }}**.
+1. Optionally, in the top-right corner, click **Create resource**. In the pop-up window, select **Secret** and [create a secret](secrets.md#create) with the secret part of the static access key for your service account. You can also create a secret when creating your S3 connection.
+1. In the top-right corner, click **Create resource**. In the pop-up window, select **S3 Connector**.
 1. Fill in the fields as follows:
-   * **{{ ui-key.yc-ui-datasphere.common.name }}**: Name of the new connector. Follow these naming requirements:
+   * **Name**: Name of the new connector. Follow these naming requirements:
 
      {% include [name-format](../../../_includes/name-format-2.md) %}
 
-   * **{{ ui-key.yc-ui-datasphere.common.description }}**: Description of the new connector. This is an optional parameter.
-   * **{{ ui-key.yc-ui-datasphere.common.endpoint }}**: Storage host. For {{ objstorage-name }}, set it to `https://{{ s3-storage-host }}/`.
-   * **{{ ui-key.yc-ui-datasphere.common.bucket }}**: Name of the storage bucket.
+   * **Description**: Description of the new connector. This is an optional parameter.
+   * **Endpoint**: Storage host. For {{ objstorage-name }}, set it to `https://{{ s3-storage-host }}/`.
+   * **Bucket**: Name of the storage bucket.
 
      {% note warning %}
 
@@ -40,20 +40,20 @@ Get an access key from your S3 storage provider. To do this in [{{ objstorage-fu
 
      {% endnote %}
 
-   * **{{ ui-key.yc-ui-datasphere.new-s3-page.mount-name }}**: Name of the volume for mounting the bucket into the project file system. Make sure to follow these naming requirements:
+   * **Mount name**: Name of the volume for mounting the bucket into the project file system. Make sure to follow these naming requirements:
 
      {% include [name-format](../../../_includes/name-format.md) %}
 
-   * **{{ ui-key.yc-ui-datasphere.new-s3-page.access-key-id }}**: ID of the static access key used to connect to the storage.
-   * **{{ ui-key.yc-ui-datasphere.new-s3-page.static-access-key }}**: In the list, select a [secret](../../concepts/secrets.md) that contains the secret part of the static access key or create a new secret.
-   * **{{ ui-key.yc-ui-datasphere.new-s3-page.mode }}**: Object storage access mode, **{{ ui-key.yc-ui-datasphere.s3-page.mode-read }}** or **{{ ui-key.yc-ui-datasphere.s3-page.mode-read-write }}**.
-1. Click **{{ ui-key.yc-ui-datasphere.common.create }}**.
+   * **Static access key ID**: ID of the static access key used to connect to the storage.
+   * **Static access key**: In the list, select a [secret](../../concepts/secrets.md) that contains the secret part of the static access key or create a new secret.
+   * **Mode**: Object storage access mode, **Read only** or **Read and write**.
+1. Click **Create**.
 
 {% include [s3-connectors-nat-gateway](../../../_includes/datasphere/s3-connectors-nat-gateway.md) %}
 
 ## Attaching an S3 storage to a project {#mount}
 
-Go to the S3 connector page and click **{{ ui-key.yc-ui-datasphere.common.activate }}**. Once activated, the bucket will be available in the `/s3/` folder of the {{ jlab }}Lab file browser, and you will be able to view it as a file system.
+Go to the S3 connector page and click **Activate**. Once activated, the bucket will be available in the `/s3/` folder of the {{ jlab }}Lab file browser, and you will be able to view it as a file system.
 
 ## Using an S3 storage in a project {#usage}
 
@@ -61,9 +61,9 @@ You can access files in the connected bucket from your project code. Select the 
 
 ## Detaching an S3 storage {#unmount}
 
-1. On the project page, under **{{ ui-key.yc-ui-datasphere.project-page.project-resources }}**, click **{{ ui-key.yc-ui-datasphere.resources.s3 }}**.
+1. On the project page, under **Project resources**, click **S3 Connector**.
 1. Select the connector and go to the resource page.
-1. Click **{{ ui-key.yc-ui-datasphere.common.deactivate }}** in the top-right corner of the page.
+1. Click **Deactivate** in the top-right corner of the page.
 
 You can re-attach the S3 storage to your project whenever you need it.
 
@@ -72,21 +72,21 @@ You can re-attach the S3 storage to your project whenever you need it.
 {% include [zones](../../../_includes/datasphere/zones.md) %}
 
 1. {% include [find project](../../../_includes/datasphere/ui-find-project.md) %}
-1. Under **{{ ui-key.yc-ui-datasphere.project-page.project-resources }}**, click ![dataset](../../../_assets/console-icons/bucket.svg) **{{ ui-key.yc-ui-datasphere.resources.s3 }}**.
+1. Under **Project resources**, click ![dataset](../../../_assets/console-icons/bucket.svg) **S3 Connector**.
 1. Select the S3 connector from the list.
-1. Go to the **{{ ui-key.yc-ui-datasphere.common.access }}** tab.
+1. Go to the **Access** tab.
 1. Enable the visibility option next to the name of the community you want to share the S3 connector with.
 
-To make an S3 connector available for use in a different project, the project admin needs to [add](../projects/use-shared-resource.md) that connector on the **{{ ui-key.yc-ui-datasphere.common.shared-with-project-resources }}** tab.
+To make an S3 connector available for use in a different project, the project admin needs to [add](../projects/use-shared-resource.md) that connector on the **Shared** tab.
 
 ## Deleting an S3 connector {#delete}
 
 You can only delete a [deactivated](#unmount) connector that is not available to any community.
 
 1. {% include [find project](../../../_includes/datasphere/ui-find-project.md) %}
-1. Under **{{ ui-key.yc-ui-datasphere.project-page.project-resources }}**, click ![secret](../../../_assets/console-icons/bucket.svg) **{{ ui-key.yc-ui-datasphere.resources.s3 }}**.
-1. Next to the S3 storage, click ![options](../../../_assets/console-icons/ellipsis.svg) and select **{{ ui-key.yc-ui-datasphere.common.delete }}**.
-1. Click **{{ ui-key.yc-ui-datasphere.common.submit }}**.
+1. Under **Project resources**, click ![secret](../../../_assets/console-icons/bucket.svg) **S3 Connector**.
+1. Next to the S3 storage, click ![options](../../../_assets/console-icons/ellipsis.svg) and select **Delete**.
+1. Click **Confirm**.
 
 You will see a message saying that the secret has been deleted.
 

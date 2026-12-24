@@ -20,10 +20,10 @@ alternate:
 - Консоль управления {#console}
 
   1. Откройте [главную страницу поддержки]({{ link-console-support }}) в {{ support-center-name }}.
-  1. Нажмите **{{ ui-key.support-center.tickets.common.action_create-ticket }}**.
-  1. Выберите формат обращения **{{ ui-key.support-center.tickets.common.label_ticket-type-question }}**.
-  1. В поле **{{ ui-key.support-center.ticket.create.field_service }}** укажите сервис `{{ yandex-siem-full-name }}`.
-  1. В поле **{{ ui-key.support-center.ticket.create.field_subject }}** введите тему, например: `Запрос на подключение к {{ yandex-siem-full-name }}`.
+  1. Нажмите **Создать обращение**.
+  1. Выберите формат обращения **Вопрос**.
+  1. В поле **Сервис** укажите сервис `{{ yandex-siem-full-name }}`.
+  1. В поле **Тема** введите тему, например: `Запрос на подключение к {{ yandex-siem-full-name }}`.
   1. Нажмите **{{ ui-key.yacloud.common.continue }}** и укажите, что хотите получить доступ к {{ yandex-siem-full-name }}.
   1. Отправьте обращение и сохраните его идентификатор — он понадобится, чтобы дополнить заявку данными об инфраструктуре.
 
@@ -156,7 +156,7 @@ alternate:
 - Консоль управления {#console}
 
   1. Откройте [главную страницу поддержки]({{ link-console-support }}) в {{ support-center-name }}.
-  1. В списке обращений выберите созданную заявку. Чтобы найти ее, укажите сохраненный идентификатор в поле **{{ ui-key.support-center.navigation.title_search }}**.
+  1. В списке обращений выберите созданную заявку. Чтобы найти ее, укажите сохраненный идентификатор в поле **Поиск**.
   1. Добавьте в заявку:
      * [идентификатор облака](../../resource-manager/operations/cloud/get-id.md);
      * [идентификатор организации](../../organization/operations/organization-get-id.md);
@@ -167,7 +167,7 @@ alternate:
      * [идентификатор федерации](#get-federation-id), если используется федеративная аутентификация;
      * почтовые домены, если используются учетные записи Яндекс 360 или другие корпоративные аккаунты;
      * до пяти адресов электронной почты для получения алертов.
-  1. Нажмите **{{ ui-key.support-center.ticket.details.action_send-comment }}**.
+  1. Нажмите **Отправить**.
 
 {% endlist %}
 

@@ -101,7 +101,7 @@ To add a CPU usage percentage chart to a dashboard:
 
 1. [Install and run](./installation.md) {{ unified-agent-short-name }}.
 1. Open the dashboard you need or [create](../../../operations/dashboard/create.md) a new one.
-1. In the upper-right corner, click ![square-plus](../../../../_assets/console-icons/square-plus.svg) and select ![chart-column](../../../../_assets/console-icons/chart-column.svg) **{{ ui-key.yacloud_monitoring.dashboard.widget-type.graph }}** to add a new widget to the dashboard.
+1. In the upper-right corner, click ![square-plus](../../../../_assets/console-icons/square-plus.svg) and select ![chart-column](../../../../_assets/console-icons/chart-column.svg) **Chart** to add a new widget to the dashboard.
 1. In the new widget, create three requests in text mode (the ![code](../../../../_assets/console-icons/code.svg) icon):
 
     1. `UsefulTime` request:
@@ -127,5 +127,5 @@ To add a CPU usage percentage chart to a dashboard:
         ```text
         100 * UsefulTime / (IdleTime + UsefulTime)
         ```
-1. Click **{{ ui-key.yacloud_monitoring.querystring.action.execute-query }}** and make sure you can see the chart with CPU usage.
+1. Click **Execute query** and make sure you can see the chart with CPU usage.
 1. In the upper-right corner, click ![floppy-disk.svg](../../../../_assets/console-icons/floppy-disk.svg) to save your widget.

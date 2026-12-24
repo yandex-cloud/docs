@@ -36,7 +36,7 @@ The infrastructure support cost for fine-tuning a model includes:
 
 - Management console {#console}
 
-   1. In the [management console]({{ link-console-main }}), select a cloud and click ![create](../../_assets/console-icons/plus.svg)**{{ ui-key.yacloud.component.console-dashboard.button_action-create-folder }}**.
+   1. In the [management console]({{ link-console-main }}), select a cloud and click ![create](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.component.console-dashboard.button_action-create-folder }}**.
    1. Name your folder, e.g., `data-folder`.
    1. Click **{{ ui-key.yacloud.iam.cloud.folders-create.button_create }}**.
 
@@ -66,8 +66,8 @@ To enable the service account to access the model from the notebook, add it to t
 - Management console {#console}
 
   1. {% include [find project](../../_includes/datasphere/ui-find-project.md) %}
-  1. In the **{{ ui-key.yc-ui-datasphere.project-page.tab.members }}** tab, click **{{ ui-key.yc-ui-datasphere.common.add-member }}**.
-  1. Select the `gpt-user` account and click **{{ ui-key.yc-ui-datasphere.common.add }}**.
+  1. In the **Members** tab, click **Add member**.
+  1. Select the `gpt-user` account and click **Add**.
 
 {% endlist %}
 
@@ -94,11 +94,11 @@ To enable the service account to access the model, create an [API key]({{ link-d
 To get the API key and folder ID from the notebook, create [secrets]({{ link-docs }}/datasphere/concepts/secrets) with the key and folder IDs.
 
 1. {% include [find project](../../_includes/datasphere/ui-find-project.md) %}
-1. Under **{{ ui-key.yc-ui-datasphere.project-page.project-resources }}**, click ![secret](../../_assets/console-icons/shield-check.svg)**{{ ui-key.yc-ui-datasphere.resources.secret }}**.
-1. Click **{{ ui-key.yc-ui-datasphere.common.create }}**.
-1. In the **{{ ui-key.yc-ui-datasphere.secret.name }}** field, enter a name for the secret: `API_KEY`.
-1. In the **{{ ui-key.yc-ui-datasphere.secret.content }}** field, paste the key ID.
-1. Click **{{ ui-key.yc-ui-datasphere.common.create }}**.
+1. Under **Project resources**, click ![secret](../../_assets/console-icons/shield-check.svg) **Secret**.
+1. Click **Create**.
+1. In the **Name** field, enter a name for the secret: `API_KEY`.
+1. In the **Value** field, paste the key ID.
+1. Click **Create**.
 1. Create another secret named `FOLDER_ID` and containing the folder ID.
 
 ## Fine-tune the model {#fine-tuning}

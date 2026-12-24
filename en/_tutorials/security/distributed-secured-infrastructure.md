@@ -331,7 +331,7 @@ To restrict external traffic, web app VMs will not have external IP addresses.
 
       To add a new key, do the following:
 
-      1. Click **{{ ui-key.yacloud.compute.instances.create.button_add-ssh-key }}**.
+      1. Click **{{ ui-key.yacloud.components.ssh-key-select-field.button_add-ssh-key }}**.
       1. Enter a name for the SSH key.
       1. Select one of the following:
 
@@ -418,7 +418,7 @@ Backend groups contain settings for traffic balancing and target [health checks]
   1. Specify the backend group name: `backend-group-1`.
   1. Leave `HTTP` as the group type.
   1. To ensure the same backend resource handles requests from a single user session, activate **{{ ui-key.yacloud.alb.label_session-affinity }}**.
-  1. Under **{{ ui-key.yacloud_billing.alb.label_backends }}**:
+  1. Under **{{ ui-key.yacloud.alb.label_backends }}**:
 
       * Specify the backend name: `backend-1`.
       * Leave `Target group` as the backend type.
@@ -428,7 +428,7 @@ Backend groups contain settings for traffic balancing and target [health checks]
   1. Under **HTTP health check**:
 
       * Specify the same port as above, i.e., `8000`.
-      * Do not change the **{{ ui-key.yacloud_billing.alb.label_path }}** value as the test service does not have a dedicated endpoint for health checks.
+      * Do not change the **{{ ui-key.yacloud.alb.label_path }}** value as the test service does not have a dedicated endpoint for health checks.
 
   1. Click **{{ ui-key.yacloud.alb.button_wizard-create-tg }}**. The wizard will take you to the HTTP router setup page.
 
@@ -482,7 +482,7 @@ A load balancer distributes incoming requests across target group VMs according 
       * Specify the listener name: `alb-listener`.
       * Under **{{ ui-key.yacloud.alb.section_common-address-specs }}**, specify the following:
 
-          * **{{ ui-key.yacloud_billing.alb.label_listener-type }}**: `HTTP`.
+          * **{{ ui-key.yacloud.alb.label_listener-type }}**: `HTTP`.
           * **{{ ui-key.yacloud.alb.label_protocol }}**: `HTTP`.
           * **{{ ui-key.yacloud.alb.label_http-router }}**: Select the router you created earlier.
 

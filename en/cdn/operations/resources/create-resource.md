@@ -26,25 +26,29 @@ To create a [resource](../../concepts/resource.md):
 
       {% endnote %}
 
-      * Under **{{ ui-key.yacloud.cdn.label_section-content }}**:
-        * Enable or disable **{{ ui-key.yacloud.cdn.label_access }}**.
+      * Under **{{ ui-key.yacloud.cdn.label_resource-content }}**:
+        * Turn the **{{ ui-key.yacloud.cdn.label_access }}** option on or off.
         * In the **{{ ui-key.yacloud.cdn.label_content-query-type }}** field, select `{{ ui-key.yacloud.cdn.value_query-type-one-origin }}` or `{{ ui-key.yacloud.cdn.value_query-type-group-origin }}`:
-          * When requesting `{{ ui-key.yacloud.cdn.value_query-type-one-origin }}` content, select the **{{ ui-key.yacloud.cdn.label_source-type }}**: `{{ ui-key.yacloud.cdn.value_source-type-url }}`, `{{ ui-key.yacloud.cdn.value_source-type-bucket }}`, or `{{ ui-key.yacloud.cdn.value_source-type-balancer }}`, and specify the [origin](../../concepts/origins.md).
+          * When requesting `{{ ui-key.yacloud.cdn.value_query-type-one-origin }}` content, select the **{{ ui-key.yacloud.cdn.label_source-type }}**: `{{ ui-key.yacloud.cdn.value_source-type-url }}`, `{{ ui-key.yacloud.cdn.label_bucket }}`, or `{{ ui-key.yacloud.cdn.label_balancer }}`, and specify the [origin](../../concepts/origins.md).
           * When requesting content `{{ ui-key.yacloud.cdn.value_query-type-group-origin }}`, select an [origin group](../../concepts/origins.md#groups) or create a new one:
             1. Click **{{ ui-key.yacloud.common.create }}**.
             1. Specify **{{ ui-key.yacloud.cdn.field_group-name }}**.
-            1. Configure **{{ ui-key.yacloud.cdn.label_section-origins-list }}**:
-                * Specify the **{{ ui-key.yacloud.cdn.label_source-type }}**: `{{ ui-key.yacloud.cdn.value_source-type-url }}`, `{{ ui-key.yacloud.cdn.value_source-type-bucket }}`, or `{{ ui-key.yacloud.cdn.value_source-type-balancer }}`.
+            1. Configure origins:
+                * Specify the **{{ ui-key.yacloud.cdn.label_source-type }}**: `{{ ui-key.yacloud.cdn.value_source-type-url }}`, `{{ ui-key.yacloud.cdn.label_bucket }}`, or `{{ ui-key.yacloud.cdn.label_balancer }}`.
 
                   {% include [bucket-website-hosting-tip](../../../_includes/cdn/bucket-website-hosting-tip.md) %}
 
                 * Specify an origin.
-                * Select the **{{ ui-key.yacloud.cdn.field_origin-state }}**: `{{ ui-key.yacloud.cdn.label_status-active }}` or `{{ ui-key.yacloud.cdn.label_status-backup }}`.
+                * Select the **{{ ui-key.yacloud.cdn.field_origin-state }}**: `{{ ui-key.yacloud.cdn.value_active }}` or `{{ ui-key.yacloud.cdn.value_backup }}`.
             1. Add other origins if needed.
             1. Click **{{ ui-key.yacloud.common.create }}**. In the **{{ ui-key.yacloud.cdn.label_origins-group }}** field, you will see the name of the created origin group.
 
           For details, see [{#T}](../../concepts/origins.md).
         * In the **{{ ui-key.yacloud.cdn.label_protocol }}** field, select a protocol for the origins.
+        * In the **{{ ui-key.yacloud.cdn.label_host-header }}** field, select `{{ ui-key.yacloud.cdn.label_cname }}`, `{{ ui-key.yacloud.cdn.value_host-header-resend }}`, or `{{ ui-key.yacloud.cdn.value_host-header-custom }}`. If you select the last option, fill in the **{{ ui-key.yacloud.cdn.label_custom-host-header }}** field.
+
+          [Learn more about the `Host` header in CDN server requests to origins](../../concepts/servers-to-origins-host.md).
+
         * In the **{{ ui-key.yacloud.cdn.label_personal-domain }}** field, specify the primary domain name you will use in your website links to CDN-hosted content, e.g., `cdn.example.com`.
 
           You can add multiple **Domain names**. Names may include characters other than [ASCII](https://{{ lang }}.wikipedia.org/wiki/ASCII), e.g., Cyrillic or [Punycode](https://{{ lang }}.wikipedia.org/wiki/Punycode). The first name is considered the primary domain name.
@@ -60,20 +64,14 @@ To create a [resource](../../concepts/resource.md):
           1. Enter a label in `key: value` format.
           1. Press **Enter**.
 
-      * Under **{{ ui-key.yacloud.cdn.label_section-additional }}**:
-        * In the **{{ ui-key.yacloud.cdn.label_redirect }}** field, select `{{ ui-key.yacloud.cdn.value_do-not-use }}` or `{{ ui-key.yacloud.cdn.value_redirect-https-to-http }}`.
-
-          To enable redirecting clients from HTTP to HTTPS, create a CDN resource without a redirect and get a [TLS certificate](../../concepts/clients-to-servers-tls.md) for your domain name. Next, in the CDN resource settings, [select](configure-basics.md) the `{{ ui-key.yacloud.cdn.value_redirect-http-to-https }}` client redirect method.
+      * Under **{{ ui-key.yacloud.cdn.label_additional }}**:
         * In the **{{ ui-key.yacloud.cdn.label_certificate-type }}** field, select one of the options:
-          * `{{ ui-key.yacloud.cdn.value_certificate-no }}`: Resource will only be available over HTTP.
+          * `{{ ui-key.yacloud.cdn.value_do-not-use }}`: Resource will only be available over HTTP.
           * `{{ ui-key.yacloud.cdn.value_certificate-custom }}`: Select a certificate. The resource will be available over HTTP and HTTPS.
 
           {% include [certificate-usage](../../../_includes/cdn/certificate-usage.md) %}
 
           [Learn more about configuring TLS certificates for HTTPS connections](../../concepts/clients-to-servers-tls.md).
-        * In the **{{ ui-key.yacloud.cdn.label_host-header }}** field, select the value (`{{ ui-key.yacloud.cdn.value_host-header-default }}` or `{{ ui-key.yacloud.cdn.value_host-header-resend }}`) or opt for `{{ ui-key.yacloud.cdn.value_host-header-custom }}` and enter the **{{ ui-key.yacloud.cdn.label_custom-host-header }}**. 
-      
-          [Learn more about the `Host` header in CDN server requests to origins](../../concepts/servers-to-origins-host.md).
         * Optionally, to enable [request redirection](../../concepts/http-rewrite.md) on a CDN resource, do the following:
           1. Enable **{{ ui-key.yacloud.cdn.field_rewrite-rule-redirect }}**.
           1. In the **{{ ui-key.yacloud.cdn.field_rewrite-rule-body }}** field, set a rule, e.g., `/(.*) /new-folder/$1`.
@@ -84,6 +82,13 @@ To create a [resource](../../concepts/resource.md):
 
               {% include [rewrite-flag-list](../../../_includes/cdn/rewrite-flag-list.md) %}
 
+      * Under **{{ ui-key.yacloud.cdn.label_resource-security }}**:
+
+        * In the **{{ ui-key.yacloud.cdn.label_tls-profile }}** field, select the [TLS security profile](../../concepts/clients-to-servers-tls.md#tls-profiles).
+        * In the **{{ ui-key.yacloud.cdn.label_redirect }}** field, select `{{ ui-key.yacloud.cdn.value_do-not-use }}` or `{{ ui-key.yacloud.cdn.value_redirect-http-to-https }}`.
+
+          To redirect clients from HTTP to HTTPS, select a [TLS certificate](../../concepts/clients-to-servers-tls.md) for the resource domain name. If you do not have a certificate yet, create the resource without redirection. Once you get the certificate, [add it to the resource](configure-basics.md) and enable redirection.
+
         * Optionally, to restrict access to resource content with [secure tokens](../../concepts/secure-tokens.md), enable **{{ ui-key.yacloud.cdn.field_secure-key-enabled }}**:
 
           {% include [enable-secure-token](../../../_includes/cdn/enable-secure-token.md) %}
@@ -92,9 +97,6 @@ To create a [resource](../../concepts/resource.md):
 
         * {% include [enable-ip-policy](../../../_includes/cdn/enable-ip-policy.md) %}
 
-      * Under **{{ ui-key.yacloud.cdn.label_section-security }}**:
-
-        * In the **{{ ui-key.yacloud.cdn.label_tls-profile }}** field, select the [TLS security profile](../../concepts/clients-to-servers-tls.md#tls-profiles).
         * Optionally, to configure a [country-based access policy](../../concepts/geo-acl.md):
 
           1. Enable **Country-based access**.
@@ -110,9 +112,11 @@ To create a [resource](../../concepts/resource.md):
 
       * Under **{{ ui-key.yacloud.cdn.label_resource-cache-cdn-cache }}**:
         * Enable **{{ ui-key.yacloud.cdn.label_resource-cache-cdn-cache-enabled }}**.
-        * Select the setting type: `{{ ui-key.yacloud.cdn.label_resource-cache-cdn-cache-settings-type-source-settings }}` or `{{ ui-key.yacloud.cdn.label_resource-cache-cdn-cache-settings-type-custom-settings }}`.
-        * Select the cache lifetime from the list.
-        * Optionally, for the `{{ ui-key.yacloud.cdn.label_resource-cache-cdn-cache-settings-type-custom-settings }}` setting type, set the cache lifetime for the required HTTP response codes.
+        * Select a caching mode and set the cache lifetime.
+
+          * For `{{ ui-key.yacloud.cdn.resources.label_resource-cache-cdn-cache-settings-type-origin-headers_bQ9is }}`, specify a fallback lifetime. It applies if the origin does not set a cache lifetime in the `Cache-Control` or `Expires` header.
+          * For `{{ ui-key.yacloud.cdn.resources.label_resource-cache-cdn-cache-settings-type-cdn-settings_wWAT7 }}`, specify the default lifetime. It applies regardless of the origin’s caching headers. You can also set a separate lifetime for each HTTP status code.
+
       * Under **{{ ui-key.yacloud.cdn.label_resource-cache-browser-cache }}**:
         * Enable **{{ ui-key.yacloud.cdn.label_resource-cache-browser-cache-enabled }}**.
         * Select the cache lifetime from the list.
@@ -178,8 +182,8 @@ To create a [resource](../../concepts/resource.md):
 
           [Learn more about setting up an HTTP response](configure-response.md).
 
-  1. Click **Create and continue**.
-  1. Optionally, under **Advanced**, do the following:
+  1. Click **{{ ui-key.yacloud.cdn.button_wizard-create }}**.
+  1. In the **{{ ui-key.yacloud.common.label_additionally }}** step, you can configure log export and origin shielding.
 
       {% include [setup-later](../../../_includes/cdn/setup-later.md) %}
 

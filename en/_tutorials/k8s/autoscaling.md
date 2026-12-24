@@ -55,7 +55,7 @@ While running, the total number of [group nodes](../../managed-kubernetes/concep
    * **{{ ui-key.yacloud.k8s.clusters.create.field_master-type }}**: `{{ ui-key.yacloud.k8s.clusters.create.option_master-type-highly-available }}`.
    * **{{ ui-key.yacloud.k8s.clusters.create.field_network }}**: `k8s-network`.
    * **{{ ui-key.yacloud.mdb.forms.field_security-group }}**: Select the previously created security groups containing the rules for service traffic and {{ k8s }} API access.
-   * **{{ ui-key.yacloud.k8s.clusters.create.field_tunnel-mode }}**: `{{ ui-key.yacloud.common.enabled }}`.
+   * **{{ ui-key.yacloud.k8s.clusters.create.title_cni-cilium }}**: `{{ ui-key.yacloud.common.enabled }}`.
 1. [Create two node groups](../../managed-kubernetes/operations/node-group/node-group-create.md) with the following settings in the `{{ region-id }}-a` and `{{ region-id }}-b` availability zones:
    * Under **{{ ui-key.yacloud.k8s.node-groups.create.section_scale }}**:
      * **{{ ui-key.yacloud.k8s.node-groups.create.field_scale-type }}**: `{{ ui-key.yacloud.k8s.node-groups.create.value_scale-auto }}`.

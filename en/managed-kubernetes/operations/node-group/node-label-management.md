@@ -184,7 +184,7 @@ You can add {{ k8s }} labels to all {{ managed-k8s-name }} nodes in a [node grou
      1. In the [management console]({{ link-console-main }}), select the folder where you created the {{ managed-k8s-name }} cluster.
      1. [Navigate]({{ link-console-main }}/link/managed-kubernetes) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-kubernetes }}**.
      1. Select the {{ managed-k8s-name }} cluster where you created the node group.
-     1. Navigate to the **{{ ui-key.yacloud.k8s.cluster.switch_nodes-manager }}** tab, then to **{{ ui-key.yacloud.k8s.nodes.label_nodes }}**.
+     1. Navigate to the **{{ ui-key.yacloud.k8s.cluster.switch_k8s-resources }}** tab, then to **{{ ui-key.yacloud.k8s.Cluster.K8sManagementNext.menu_nodes }}**.
      1. Select one of the {{ managed-k8s-name }} nodes.
      1. The **{{ ui-key.yacloud.k8s.node.overview.label_labels }}** tab lists the system and user {{ k8s }} node labels.
 

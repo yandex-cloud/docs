@@ -27,7 +27,7 @@ To view usage details:
 
   1. {% include [move-to-billing-step](../_includes/move-to-billing-step.md) %}
   1. Select the account you want the details for.
-  1. In the left-hand panel, select ![image](../../_assets/console-icons/square-chart-column.svg) **{{ ui-key.yacloud_billing.billing.account.switch_detail }}**.
+  1. In the left-hand panel, select ![image](../../_assets/console-icons/square-chart-column.svg) **{{ ui-key.yacloud_billing_account.create-detail-export-dialog.field_detail-type }}**.
   1. Select the detail depth.
 
 - Management console {#console}
@@ -46,7 +46,7 @@ Depending on the selected detail depth, you will be able to view different data:
 
 {% note info %}
 
-By default, usage details show the cost of consumed resources. Details in consumption units are available on the **{{ ui-key.yacloud_billing.billing.account.detail.tab_product }}** tab.
+By default, usage details show the cost of consumed resources. Details in consumption units are available on the **By product** tab.
 
 {% endnote %}
 
@@ -58,7 +58,7 @@ By default, usage details show the cost of consumed resources. Details in consum
   
   By default, the displayed information covers all clouds, workspaces, and additional agreements associated with your billing account. To cover only some of them, select the clouds, services, and additional agreements you want displayed in the **{{ ui-key.yacloud_billing_account.billing-account-detail.value_empty_service_instances }}** list.
   
-  Linked workspaces are displayed in [**{{ billing-name }}**]({{ link-console-billing }}) on the ![image](../../_assets/console-icons/flag.svg) **{{ ui-key.yacloud_org.billing.account.switch_overview }}** page under **{{ ui-key.yacloud_billing.billing.account.dashboard-resources.title_section-billable }}**.
+  Linked workspaces are displayed in [**{{ billing-name }}**]({{ link-console-billing }}) on the ![image](../../_assets/console-icons/flag.svg) **{{ ui-key.yacloud_org.billing.account.switch_overview }}** page under **{{ ui-key.yacloud_org.billing.account.entities.label_section-title }}**.
 
   To get usage details for specific products or [labels](../../resource-manager/concepts/labels.md), click **{{ ui-key.yacloud_billing_account.billing-account-detail.filter_label-products-all }}** or **{{ ui-key.yacloud_billing_account.billing-account-detail.filter_label-labels-all }}** and enter the values.
 
@@ -148,8 +148,8 @@ The number of details and their values depend on the selected detail depth, char
 
 You can choose how to display costs:
 
-* **{{ ui-key.yacloud_billing.billing.account.detail.value_cost }}**: Shows the cost of consumed services before discounts. For resources within a committed volume, this value reflects the base cost.
-* **{{ ui-key.yacloud_billing.billing.account.detail.label_top-total }}**: Shows the cost of consumed services after discounts. The discount for committed volume of services is applied as soon as you start consuming the resources.
+* **Consumption**: Shows the cost of consumed services before discounts. For resources within a committed volume, this value reflects the base cost.
+* **Due and payable**: Shows the cost of consumed services after discounts. The discount for committed volume of services is applied as soon as you start consuming the resources.
 
 There are two types of charts:
 
@@ -173,12 +173,12 @@ The number of columns in the table depends on the selected detail depth. See a d
 
 Name | Description
 ----- | -----
-{{ ui-key.yacloud_billing.billing.account.detail.column_cloud-name }} | Name of the cloud the resources were consumed in. <br/>Shown only if you select details by cloud.
-{{ ui-key.yacloud_billing.billing.account.detail.column_service }} | Name of the service the resources were consumed in. <br/>Shown only if you select details by service/product.
-{{ ui-key.yacloud_billing.billing.account.detail.column_product }} | Product name. <br/>Shown only if you select details by product.
-{{ ui-key.yacloud_billing.billing.account.detail.column_unit }} | Units and amount of resources consumed. <br/>Shown only if you select details by product.
-{{ ui-key.yacloud_billing.billing.account.detail.column_cost }} | Cost of consumed resources before discount.
-{{ ui-key.yacloud_billing.billing.account.detail.column_credit }} | Discount amount in the contract currency (excluding VAT or other taxes and fees). The discount for a committed volume of services is applied and displayed as soon as you start consuming the resources.
-{{ ui-key.yacloud_billing.billing.account.detail.column_expense }} | Total cost of consumed resources after discount.
+Cloud | Name of the cloud the resources were consumed in. <br/>Shown only if you select details by cloud.
+Service | Name of the service the resources were consumed in. <br/>Shown only if you select details by service/product.
+Product | Product name. <br/>Shown only if you select details by product.
+Unit | Units and amount of resources consumed. <br/>Shown only if you select details by product.
+Consumption cost | Cost of consumed resources before discount.
+Discount | Discount amount in the contract currency (excluding VAT or other taxes and fees). The discount for a committed volume of services is applied and displayed as soon as you start consuming the resources.
+Due and payable | Total cost of consumed resources after discount.
 
  

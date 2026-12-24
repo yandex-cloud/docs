@@ -12,7 +12,7 @@ Spark-сессия создается до запуска первой ячей�
 
 ## Ошибка записи данных в S3 {#s3-load-data}
 
-Если при записи данных в S3 возникла ошибка `Could not find any valid local directory for s3ablock-0001`, то в настройках коннектора Spark в блоке **{{ ui-key.yc-ui-datasphere.spark-connector.spark-settings }}** добавьте один из параметров:
+Если при записи данных в S3 возникла ошибка `Could not find any valid local directory for s3ablock-0001`, то в настройках коннектора Spark в блоке **Настройки Spark** добавьте один из параметров:
 
 Параметр | Описание
 ---|---

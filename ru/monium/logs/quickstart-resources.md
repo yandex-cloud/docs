@@ -22,7 +22,7 @@ alternate:
    
    Список сервисов, которые поддерживают передачу логов в {{ monium-name }}, приведен в разделе [{#T}](../../overview/concepts/monitoring-logging-tools.md).
 
-1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![alt](../../_assets/console-icons/compass.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.all-panel.menu.category.explore }}** → **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.logs.title }}**.
+1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![alt](../../_assets/console-icons/compass.svg) **Обзор** → **Логи**.
 1. Вверху на шкале времени задайте промежуток поиска данных.
 1. В строке поиска выберите метки запроса:
 
@@ -32,8 +32,8 @@ alternate:
 
    Составление запросов описано в разделах [{#T}](../concepts/data-model.md) и [{#T}](../concepts/querying.md).
 
-1. Чтобы сразу просмотреть логи другого ресурса, нажмите **{{ ui-key.yacloud_monitoring.querystring.action.add-query }}** и укажите параметры нужного ресурса {{ yandex-cloud }}.
-1. Нажмите **{{ ui-key.yacloud_monitoring.querystring.action.execute-query }}**.
+1. Чтобы сразу просмотреть логи другого ресурса, нажмите **Добавить запрос** и укажите параметры нужного ресурса {{ yandex-cloud }}.
+1. Нажмите **Выполнить запрос**.
 
 Работа с логами описана в разделе [{#T}](logs-explorer.md).
 

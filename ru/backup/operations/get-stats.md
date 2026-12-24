@@ -22,7 +22,7 @@ alternate:
   1. На панели сверху выберите [проект](../../monium/concepts/glossary.md#project), соответствующий [каталогу](../../resource-manager/concepts/resources-hierarchy.md#folder) с защищаемыми ресурсами.
 
       Идентификатор проекта имеет вид `folder__<идентификатор_каталога>`.
-  1. На панели слева выберите ![layout-cells-large](../../_assets/console-icons/layout-cells-large.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.dashboards.title }}** и перейдите на вкладку **{{ ui-key.yacloud_monitoring.dashboard.tab.service-dashboards }}**.
+  1. На панели слева выберите ![layout-cells-large](../../_assets/console-icons/layout-cells-large.svg) **Дашборды** и перейдите на вкладку **Сервисные дашборды**.
   1. В открывшемся списке выберите сервисный дашборд **{{ backup-name }}**.
   1. В поле **Resource name** выберите защищаемый ресурс, для которого вы хотите посмотреть статистику.
 

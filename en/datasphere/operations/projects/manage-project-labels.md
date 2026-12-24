@@ -14,7 +14,7 @@ Labels can be used to provide [usage details](../community/billing-details.md) f
 
 1. {% include [include](../../../_includes/datasphere/ui-find-project.md) %}
 
-1. In the top-right corner, click **{{ ui-key.yc-ui-datasphere.common.more }}** and select **{{ ui-key.yc-ui-datasphere.common.manage-labels }}** from the drop-down list.
+1. In the top-right corner, click **More** and select **Manage labels** from the drop-down list.
 1. Click **Add label**.
 1. Enter the key and value, and press **Enter**.
 1. Click **{{ ui-key.yacloud.common.save }}**.
@@ -23,6 +23,6 @@ Labels can be used to provide [usage details](../community/billing-details.md) f
 
 1. {% include [include](../../../_includes/datasphere/ui-find-project.md) %}
 
-1. In the top-right corner, click **{{ ui-key.yc-ui-datasphere.common.more }}** and select **{{ ui-key.yc-ui-datasphere.common.manage-labels }}** from the drop-down list.
+1. In the top-right corner, click **More** and select **Manage labels** from the drop-down list.
 1. Click ![image](../../../_assets/console-icons/xmark.svg) to the right of the label.
 1. Click **{{ ui-key.yacloud.common.save }}**.

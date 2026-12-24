@@ -20,8 +20,8 @@ To create an [origin group](../../concepts/origins.md):
   1. In the left-hand panel, select ![image](../../../_assets/console-icons/folder-tree.svg) **{{ ui-key.yacloud.cdn.label_origins-groups-list }}**.
   1. Click **{{ ui-key.yacloud.cdn.button_origins-group-create }}**.
   1. Enter a name for the origin group.
-  1. Configure **{{ ui-key.yacloud.cdn.label_section-origins-list }}**:
-     * Specify the **{{ ui-key.yacloud.cdn.label_source-type }}**: `{{ ui-key.yacloud.cdn.value_source-type-url }}`, `{{ ui-key.yacloud.cdn.value_source-type-bucket }}`, or `{{ ui-key.yacloud.cdn.value_source-type-balancer }}`. For more on types, see [{#T}](../../concepts/origins.md).
+  1. Configure origins:
+     * Specify the **{{ ui-key.yacloud.cdn.label_source-type }}**: `{{ ui-key.yacloud.cdn.value_source-type-url }}`, `{{ ui-key.yacloud.cdn.label_bucket }}`, or `{{ ui-key.yacloud.cdn.label_balancer }}`. For more on types, see [{#T}](../../concepts/origins.md).
 
        {% include [bucket-website-hosting-tip](../../../_includes/cdn/bucket-website-hosting-tip.md) %}
 

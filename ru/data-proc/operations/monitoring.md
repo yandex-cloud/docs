@@ -73,21 +73,18 @@ alternate:
 
       Метрики кластера передаются в проект {{ monium-name }} `folder__<идентификатор_каталога>`, автоматически созданный для [каталога](../../resource-manager/concepts/resources-hierarchy.md#folder), в котором расположен этот кластер.
 
-  1. На панели слева выберите ![layout-cells-large](../../_assets/console-icons/layout-cells-large.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.dashboards.title }}** и перейдите на вкладку **{{ ui-key.yacloud_monitoring.dashboard.tab.service-dashboards }}**.
-  1. В открывшемся списке выберите:
-
-      * **{{ dataproc-name }} — Cluster Overview** для настройки алертов кластера;
-      * **{{ dataproc-name }} — Host Overview** для настройки алертов хостов.
-
-  1. В параметрах дашборда выберите нужный кластер и, при необходимости, хосты.
+  1. На панели слева выберите ![layout-cells-large](../../_assets/console-icons/layout-cells-large.svg) **Дашборды** и перейдите на вкладку **Сервисные дашборды**.
+  1. Откройте дашборд **Yandex Data Proc** и в поле **Cluster ID** выберите идентификатор кластера.
   1. На нужном графике нажмите ![rectangle-pulse](../../_assets/console-icons/rectangle-pulse.svg) **Перейти в Метрики**.
-  1. На панели нужного запроса справа вверху нажмите ![options](../../_assets/console-icons/ellipsis.svg) и выберите **Создать алерт по запросу** или **{{ ui-key.yacloud_monitoring.querystring.action.create-alert-from-all-queries }}**.
+  1. На панели нужного запроса справа вверху нажмите ![options](../../_assets/console-icons/ellipsis.svg) и выберите **Создать алерт по запросу** или **Создать алерт по всем запросам**.
   1. Укажите название алерта.
-  1. В блоке **Условия срабатывания** выберите запрос для проверки, функции агрегации и сравнения. Задайте пороги `{{ ui-key.yacloud_monitoring.alert-template.threshold-status.warn }}` и `{{ ui-key.yacloud_monitoring.alert-template.threshold-status.alarm }}`, окно и задержку вычисления. Подробнее о параметрах в разделе [{#T}](../../monium/operations/alert/create-alert.md).
+  1. В блоке **Условия срабатывания** выберите запрос для проверки, функции агрегации и сравнения. Задайте пороги `{{ ui-key.yacloud.dashboard.monium.statusWarning }}` и `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}`, окно и задержку вычисления. Подробнее о параметрах в разделе [{#T}](../../monium/operations/alert/create-alert.md).
   1. Чтобы получать уведомления, добавьте [канал уведомлений](../../monium/operations/alert/create-channel.md).
-  1. Нажмите кнопку **{{ ui-key.yacloud_monitoring.actions.common.create }}**.
+  1. Нажмите кнопку **Создать**.
 
 {% endlist %}
+
+Чтобы отслеживать метрики отдельного хоста, [откройте графики мониторинга его виртуальной машины](#monitoring-hosts).
 
 {% include [other-indicators](../../_includes/mdb/other-indicators.md) %}
 

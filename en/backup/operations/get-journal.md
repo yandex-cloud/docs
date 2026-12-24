@@ -15,7 +15,7 @@ alternate:
 
   1. In the [management console]({{ link-console-main }}), select the folder where {{ backup-name }} is connected.
   1. [Navigate]({{ link-console-main }}/link/backup) to **{{ ui-key.yacloud.iam.folder.dashboard.label_backup }}**.
-  1. In the left-hand panel, select ![image](../../_assets/console-icons/server.svg) **{{ ui-key.yacloud.backup.label_connected-resources }}** and go to the **{{ ui-key.yacloud_billing.backup.label_instances }}** tab.
+  1. In the left-hand panel, select ![image](../../_assets/console-icons/server.svg) **{{ ui-key.yacloud.backup.label_connected-resources }}** and go to the **{{ ui-key.yacloud.backup.group_recover-target_compute }}** tab.
   1. Click ![image](../../_assets/console-icons/ellipsis.svg) next to the VM you need and select `{{ ui-key.yacloud.backup.label_navigate-to-journal-action }}`.
 
       To open the backup log, you can also hover over the last operation status and follow the link in the pop-up window.

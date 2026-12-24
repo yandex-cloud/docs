@@ -121,14 +121,14 @@ alternate:
 
   1. Откройте главную страницу [{{ monium-name }}]({{ link-monium }}).
   1. Вверху выберите проект каталога с нужным трансфером.
-  1. На панели слева выберите ![image](../../_assets/console-icons/layout-cells-large.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.dashboards.title }}** и перейдите на вкладку **{{ ui-key.yacloud_monitoring.dashboard.tab.service-dashboards }}**.
+  1. На панели слева выберите ![image](../../_assets/console-icons/layout-cells-large.svg) **Дашборды** и перейдите на вкладку **Сервисные дашборды**.
   1. Откройте дашборд **{{ ui-key.yacloud.iam.folder.dashboard.value_data-transfer }}** и в его параметрах выберите нужный трансфер.
-  1. На нужном графике нажмите на значок ![options](../../_assets/console-icons/ellipsis.svg) и выберите пункт **{{ ui-key.yacloud_monitoring.dashboard.dash.create-alert }}**.
+  1. На нужном графике нажмите на значок ![options](../../_assets/console-icons/ellipsis.svg) и выберите пункт **Создать алерт**.
   1. Если на графике несколько показателей, выберите запрос данных для формирования метрики. Подробнее о языке запросов в [документации {{ monium-full-name }}](../../monium/concepts/querying.md).
-  1. Укажите **{{ ui-key.yacloud_monitoring.alert.title_name }}** алерта.
-  1. Выберите функцию сравнения, функцию агрегации и окно вычисления. Задайте значения порогов `{{ ui-key.yacloud_monitoring.alert-template.threshold-status.alarm }}` и `{{ ui-key.yacloud_monitoring.alert-template.threshold-status.warn }}` для срабатывания алерта.
+  1. Укажите **Название** алерта.
+  1. Выберите функцию сравнения, функцию агрегации и окно вычисления. Задайте значения порогов `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}` и `{{ ui-key.yacloud.dashboard.monium.statusWarning }}` для срабатывания алерта.
   1. Добавьте [канал уведомлений](../../monium/concepts/alerting/notification-channel.md). Если канала нет, [создайте его](../../monium/operations/alert/create-channel.md).
-  1. Нажмите кнопку **{{ ui-key.yacloud_monitoring.actions.common.create }}**.
+  1. Нажмите кнопку **Создать**.
 
   Подробнее о создании алерта в [документации {{ monium-full-name }}](../../monium/operations/alert/create-alert.md).
 
@@ -159,14 +159,14 @@ alternate:
 
 * Настройки алерта:
 
-    * **{{ ui-key.yacloud_monitoring.monitoring-alerts.threshold-table.trigger-condition }}** — `{{ ui-key.yacloud_monitoring.alert.title_comparison-lte }}`.
-    * **{{ ui-key.yacloud_monitoring.alert-template.threshold-status.alarm }}** — `0`.
-    * **{{ ui-key.yacloud_monitoring.alert-template.threshold-status.warn }}** — `-`.
+    * **Функция сравнения** — `Меньше или равно`.
+    * **{{ ui-key.yacloud.dashboard.monium.statusAlarm }}** — `0`.
+    * **{{ ui-key.yacloud.dashboard.monium.statusWarning }}** — `-`.
 
-      Можно дополнительно задать условие срабатывания `{{ ui-key.yacloud_monitoring.alert-template.threshold-status.warn }}` для ситуаций, когда число реплицируемых операций ниже ожидаемого значения.
+      Можно дополнительно задать условие срабатывания `{{ ui-key.yacloud.dashboard.monium.statusWarning }}` для ситуаций, когда число реплицируемых операций ниже ожидаемого значения.
 
-    * **{{ ui-key.yacloud_monitoring.alert.label_evaluation-period }}** — `5 минут`. Если в базе-источнике изменения происходят реже одного раза в 5 минут, увеличьте окно вычисления до максимально допустимого интервала между двумя DML-операциями с данными в источнике.
-    * **{{ ui-key.yacloud_monitoring.alert.label_evaluation-type }}** — `{{ ui-key.yacloud_monitoring.alert-template.threshold-type.max }}`.
+    * **Окно вычисления** — `5 минут`. Если в базе-источнике изменения происходят реже одного раза в 5 минут, увеличьте окно вычисления до максимально допустимого интервала между двумя DML-операциями с данными в источнике.
+    * **Функция агрегации** — `Максимум`.
 
 ### Число событий приемника {#target-change-items}
 
@@ -187,14 +187,14 @@ alternate:
 
 * Настройки алерта:
 
-    * **{{ ui-key.yacloud_monitoring.monitoring-alerts.threshold-table.trigger-condition }}** — `{{ ui-key.yacloud_monitoring.alert.title_comparison-lte }}`.
-    * **{{ ui-key.yacloud_monitoring.alert-template.threshold-status.alarm }}** — `0`.
-    * **{{ ui-key.yacloud_monitoring.alert-template.threshold-status.warn }}** — `-`.
+    * **Функция сравнения** — `Меньше или равно`.
+    * **{{ ui-key.yacloud.dashboard.monium.statusAlarm }}** — `0`.
+    * **{{ ui-key.yacloud.dashboard.monium.statusWarning }}** — `-`.
 
-      Можно дополнительно задать условие срабатывания `{{ ui-key.yacloud_monitoring.alert-template.threshold-status.warn }}` для ситуаций, когда число реплицируемых операций ниже ожидаемого значения.
+      Можно дополнительно задать условие срабатывания `{{ ui-key.yacloud.dashboard.monium.statusWarning }}` для ситуаций, когда число реплицируемых операций ниже ожидаемого значения.
 
-    * **{{ ui-key.yacloud_monitoring.alert.label_evaluation-period }}** — `5 минут`. Если в базе-источнике изменения происходят реже одного раза в 5 минут, увеличьте окно вычисления до максимально допустимого интервала между двумя DML-операциями с данными в источнике.
-    * **{{ ui-key.yacloud_monitoring.alert.label_evaluation-type }}** — `{{ ui-key.yacloud_monitoring.alert-template.threshold-type.max }}`.
+    * **Окно вычисления** — `5 минут`. Если в базе-источнике изменения происходят реже одного раза в 5 минут, увеличьте окно вычисления до максимально допустимого интервала между двумя DML-операциями с данными в источнике.
+    * **Функция агрегации** — `Максимум`.
 
 ### Максимальная задержка передачи данных {#row-max-lag}
 
@@ -214,11 +214,11 @@ alternate:
 
 * Настройки алерта:
 
-    * **{{ ui-key.yacloud_monitoring.monitoring-alerts.threshold-table.trigger-condition }}** — `{{ ui-key.yacloud_monitoring.alert.title_comparison-gte }}`.
-    *  **{{ ui-key.yacloud_monitoring.alert-template.threshold-status.alarm }}** — `15`. Если база-приемник медленная, или реплицируются сразу большие блоки данных, задайте максимально возможное значение.
-    * **{{ ui-key.yacloud_monitoring.alert-template.threshold-status.warn }}** — `-`.
-    * **{{ ui-key.yacloud_monitoring.alert.label_evaluation-period }}** — `1 минута`.
-    * **{{ ui-key.yacloud_monitoring.alert.label_evaluation-type }}** — `{{ ui-key.yacloud_monitoring.alert-template.threshold-type.min }}`.
+    * **Функция сравнения** — `Больше или равно`.
+    *  **{{ ui-key.yacloud.dashboard.monium.statusAlarm }}** — `15`. Если база-приемник медленная, или реплицируются сразу большие блоки данных, задайте максимально возможное значение.
+    * **{{ ui-key.yacloud.dashboard.monium.statusWarning }}** — `-`.
+    * **Окно вычисления** — `1 минута`.
+    * **Функция агрегации** — `Минимум`.
 
 ### Чтение {#reading}
 
@@ -238,11 +238,11 @@ alternate:
 
 * Настройки алерта:
 
-    * **{{ ui-key.yacloud_monitoring.monitoring-alerts.threshold-table.trigger-condition }}** — `{{ ui-key.yacloud_monitoring.alert.title_comparison-eq }}`.
-    * **{{ ui-key.yacloud_monitoring.alert-template.threshold-status.alarm }}** — `0`.
-    * **{{ ui-key.yacloud_monitoring.alert-template.threshold-status.warn }}** — `-`.
-    * **{{ ui-key.yacloud_monitoring.alert.label_evaluation-period }}** — `15 минут`. Если в базе-источнике изменения происходят реже одного раза в 15 минут, увеличьте окно вычисления до максимально допустимого интервала между двумя DML-операциями с данными в источнике.
-    * **{{ ui-key.yacloud_monitoring.alert.label_evaluation-type }}** — `{{ ui-key.yacloud_monitoring.alert-template.threshold-type.max }}`.
+    * **Функция сравнения** — `Равно`.
+    * **{{ ui-key.yacloud.dashboard.monium.statusAlarm }}** — `0`.
+    * **{{ ui-key.yacloud.dashboard.monium.statusWarning }}** — `-`.
+    * **Окно вычисления** — `15 минут`. Если в базе-источнике изменения происходят реже одного раза в 15 минут, увеличьте окно вычисления до максимально допустимого интервала между двумя DML-операциями с данными в источнике.
+    * **Функция агрегации** — `Максимум`.
 
 ## Особенности работы с алертами {#alert-specifics}
 

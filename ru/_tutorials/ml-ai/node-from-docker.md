@@ -44,7 +44,7 @@
 
 - Консоль управления {#console}
 
-   1. В [консоли управления]({{ link-console-main }}) выберите облако и нажмите кнопку ![create](../../_assets/console-icons/plus.svg)**{{ ui-key.yacloud.component.console-dashboard.button_action-create-folder }}**.
+   1. В [консоли управления]({{ link-console-main }}) выберите облако и нажмите кнопку ![create](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.component.console-dashboard.button_action-create-folder }}**.
    1. Введите имя каталога, например `data-folder`.
    1. Нажмите кнопку **{{ ui-key.yacloud.iam.cloud.folders-create.button_create }}**.
 
@@ -227,35 +227,35 @@
 1. Выберите сообщество с привязанным платежным аккаунтом.
 1. [Создайте проект](../../datasphere/operations/projects/create.md) `Node from Docker`.
 1. [В настройках проекта](../../datasphere/operations/projects/update.md) укажите:
-   *  **{{ ui-key.yc-ui-datasphere.project-page.settings.default-folder }}** — `data-folder`.
-   *  **{{ ui-key.yc-ui-datasphere.project-page.settings.service-account }}** — `sa-for-datasphere`.
+   *  **Каталог по умолчанию** — `data-folder`.
+   *  **Сервисный аккаунт** — `sa-for-datasphere`.
 1. [Создайте секрет](../../datasphere/operations/data/secrets.md) `iam-secret`, содержащий IAM-токен вашего пользовательского аккаунта.
 1. Создайте секрет `key-for-sa`, хранящий полное содержимое файла с авторизованным ключом для сервисного аккаунта `sa-for-datasphere`.
-1. Создайте ноду. Для этого на странице проекта в правом верхнем углу нажмите кнопку **{{ ui-key.yc-ui-datasphere.project-page.project-card.create-resource }}**. Во всплывающем окне выберите **{{ ui-key.yc-ui-datasphere.resources.node }}**. Укажите настройки ноды:
-   1. В поле **{{ ui-key.yc-ui-datasphere.new-node.node-form-label.name }}** введите имя ноды — `triton`.
-   1. В блоке **{{ ui-key.yc-ui-datasphere.new-node.node-form-label.type }}**:
-      * **{{ ui-key.yc-ui-datasphere.new-node.node-form-label.type }}** — выберите **{{ ui-key.yc-ui-datasphere.common.docker }}**.
-      * **{{ ui-key.yc-ui-datasphere.new-node.source }}** — выберите **{{ ui-key.yc-ui-datasphere.new-node.ycr }}**.
-      * **{{ ui-key.yc-ui-datasphere.new-node.kdi-form-label.image-path }}** — задайте путь к образу {{ container-registry-name }} вида `{{ registry }}/<идентификатор_реестра>/<имя_образа>:<тег>`. Его можно получить в консоли управления, скопировав полное значение на странице репозитория. Также вы можете заполнить поле вручную. Идентификатор реестра можно получить в CLI, выполнив команду `yc container registry list`.      
-      * **{{ ui-key.yc-ui-datasphere.new-node.kdi-form-label.password-secret }}** — выберите `key-for-sa`.
-   1. В блоке **{{ ui-key.yc-ui-datasphere.new-node.title.endpoint }}**:
-      * **{{ ui-key.yc-ui-datasphere.new-node.endpoint-form-label.type }}** — выберите протокол **HTTP**.
-      * **{{ ui-key.yc-ui-datasphere.new-node.endpoint-form-label.port }}** — 8000.
-   1. Включите опцию **{{ ui-key.yc-ui-datasphere.new-node.title.telemetry }}** и укажите:
-      * **{{ ui-key.yc-ui-datasphere.new-node.node-form-label.type }}** — выберите **{{ ui-key.yc-ui-datasphere.new-node.telemetry-form-label.prometheus }}**.
-      * **{{ ui-key.yc-ui-datasphere.new-node.telemetry-form-label.http-path }}** — `/metrics`.
-      * **{{ ui-key.yc-ui-datasphere.new-node.telemetry-form-label.port }}** — 8000.
-   1. Включите опцию **{{ ui-key.yc-ui-datasphere.new-node.title.healthcheck }}** и укажите:
-      * **{{ ui-key.yc-ui-datasphere.new-node.healthcheck-form-label.type }}** — выберите **HTTP**.
-      * **{{ ui-key.yc-ui-datasphere.new-node.healthcheck-form-label.path }}** — `/v2/health/ready`.
-      * **{{ ui-key.yc-ui-datasphere.common.port }}** — 8000.
-      * **{{ ui-key.yc-ui-datasphere.new-node.healthcheck-form-label.timeout }}** — 1.
-      * **{{ ui-key.yc-ui-datasphere.new-node.healthcheck-form-label.interval }}** — 20.
-      * **{{ ui-key.yc-ui-datasphere.new-node.healthcheck-form-label.fails-threshold }}** — 3.
-      * **{{ ui-key.yc-ui-datasphere.new-node.healthcheck-form-label.passes-threshold }}** — 3.
-   1. В блоке **{{ ui-key.yc-ui-datasphere.new-node.title.folder }}** выберите каталог `data-folder`.
-   1. В блоке **{{ ui-key.yc-ui-datasphere.new-node.title.provisioning }}** выберите [конфигурацию](../../datasphere/concepts/configurations.md) `g1.1`.
-   1. Нажмите кнопку **{{ ui-key.yc-ui-datasphere.common.create }}**.
+1. Создайте ноду. Для этого на странице проекта в правом верхнем углу нажмите кнопку **Создать ресурс**. Во всплывающем окне выберите **Нода**. Укажите настройки ноды:
+   1. В поле **Имя** введите имя ноды — `triton`.
+   1. В блоке **Тип**:
+      * **Тип** — выберите **Docker-образ**.
+      * **Хранилище Docker-образов** — выберите **{{ container-registry-full-name }}**.
+      * **Путь к образу** — задайте путь к образу {{ container-registry-name }} вида `{{ registry }}/<идентификатор_реестра>/<имя_образа>:<тег>`. Его можно получить в консоли управления, скопировав полное значение на странице репозитория. Также вы можете заполнить поле вручную. Идентификатор реестра можно получить в CLI, выполнив команду `yc container registry list`.      
+      * **Секрет с паролем** — выберите `key-for-sa`.
+   1. В блоке **Эндпоинт**:
+      * **Тип** — выберите протокол **HTTP**.
+      * **Порт** — 8000.
+   1. Включите опцию **Телеметрия** и укажите:
+      * **Тип** — выберите **{{ prometheus-name }}**.
+      * **HTTP-адрес** — `/metrics`.
+      * **Порт** — 8000.
+   1. Включите опцию **Проверка** и укажите:
+      * **Тип** — выберите **HTTP**.
+      * **Путь** — `/v2/health/ready`.
+      * **Порт** — 8000.
+      * **Таймаут** — 1.
+      * **Интервал** — 20.
+      * **Неудачные проверки** — 3.
+      * **Пройденные проверки** — 3.
+   1. В блоке **Каталог** выберите каталог `data-folder`.
+   1. В блоке **Обеспечение** выберите [конфигурацию](../../datasphere/concepts/configurations.md) `g1.1`.
+   1. Нажмите кнопку **Создать**.
 
 ## Проверьте работу развернутого сервиса {#check-node}
 

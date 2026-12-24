@@ -13,10 +13,10 @@ alternate:
 
 1. {% include [ui-find-community](../../../_includes/datasphere/ui-find-community.md) %}
 1. Select the community to add a user to.
-1. Go to the **{{ ui-key.yc-ui-datasphere.common.members }}** tab and click **{{ ui-key.yc-ui-datasphere.common.add-member }}**.
-1. Select one or more users from the list and click **{{ ui-key.yc-ui-datasphere.common.add }}**.
+1. Go to the **Members** tab and click **Add member**.
+1. Select one or more users from the list and click **Add**.
 
-   If the user you need is not on the list, click **{{ ui-key.yc-ui-datasphere.common.copy-link }}** and send them the copied link in any convenient way.
+   If the user you need is not on the list, click **Copy link** and send them the copied link in any convenient way.
 
    Once the user accepts the invitation or follows the link, they become a member of the community.
 

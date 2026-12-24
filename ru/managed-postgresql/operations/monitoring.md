@@ -166,17 +166,17 @@ alternate:
   1. На панели сверху выберите [проект](../../monium/concepts/glossary.md#project), в который поступают метрики кластера.
 
       Метрики кластера передаются в проект {{ monium-name }} `folder__<идентификатор_каталога>`, автоматически созданный для [каталога](../../resource-manager/concepts/resources-hierarchy.md#folder), в котором расположен этот кластер.
-  1. На панели слева выберите ![layout-cells-large](../../_assets/console-icons/layout-cells-large.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.dashboards.title }}** и перейдите на вкладку **{{ ui-key.yacloud_monitoring.dashboard.tab.service-dashboards }}**.
+  1. На панели слева выберите ![layout-cells-large](../../_assets/console-icons/layout-cells-large.svg) **Дашборды** и перейдите на вкладку **Сервисные дашборды**.
   1. В открывшемся списке выберите:
 
       * **{{ mpg-name }} — Cluster Overview** для настройки алертов кластера;
       * **{{ mpg-name }} — Host Overview** для настройки алертов хостов.
   1. В параметрах дашборда выберите нужный кластер и, при необходимости, хосты.
   1. На нужном графике нажмите ![rectangle-pulse](../../_assets/console-icons/rectangle-pulse.svg) **Перейти в Метрики**.
-  1. На панели нужного запроса справа вверху нажмите ![options](../../_assets/console-icons/ellipsis.svg) и выберите **Создать алерт по запросу** или **{{ ui-key.yacloud_monitoring.querystring.action.create-alert-from-all-queries }}**.
-  1. Укажите название алерта. В блоке **Условия срабатывания** выберите запрос для проверки и задайте значения порогов `{{ ui-key.yacloud_monitoring.alert-template.threshold-status.alarm }}` и `{{ ui-key.yacloud_monitoring.alert-template.threshold-status.warn }}`.
+  1. На панели нужного запроса справа вверху нажмите ![options](../../_assets/console-icons/ellipsis.svg) и выберите **Создать алерт по запросу** или **Создать алерт по всем запросам**.
+  1. Укажите название алерта. В блоке **Условия срабатывания** выберите запрос для проверки и задайте значения порогов `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}` и `{{ ui-key.yacloud.dashboard.monium.statusWarning }}`.
   1. Чтобы получать уведомления, добавьте [канал уведомлений](../../monium/operations/alert/create-channel.md).
-  1. Нажмите кнопку **{{ ui-key.yacloud_monitoring.actions.common.create }}**.
+  1. Нажмите кнопку **Создать**.
 
 {% endlist %}
 
@@ -185,17 +185,17 @@ alternate:
 Рекомендуемые значения порогов для некоторых метрик:
 
 #|
-|| Метрика | Обозначение | `{{ ui-key.yacloud_monitoring.alert-template.threshold-status.alarm }}` | `{{ ui-key.yacloud_monitoring.alert-template.threshold-status.warn }}` ||
+|| Метрика | Обозначение | `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}` | `{{ ui-key.yacloud.dashboard.monium.statusWarning }}` ||
 || Задержка репликации | `postgres-replication_lag` | `60` | `5` ||
 || Количество работоспособных хостов | `postgres-is_alive` | `<количество_хостов> - 2` | `<количество_хостов> - 1` ||
 || Среднее время выполнения запросов | `pooler-avg_query_time` | — | `2000` ||
 || Размер использованного хранилища | `disk.used_bytes` | 90% от размера хранилища | 80% от размера хранилища ||
 |#
 
-Для метрики `disk.used_bytes` значения порогов `{{ ui-key.yacloud_monitoring.alert-template.threshold-status.alarm }}` и `{{ ui-key.yacloud_monitoring.alert-template.threshold-status.warn }}` задаются только в байтах. Например, рекомендуемые значения для диска размером в 100 ГБ:
+Для метрики `disk.used_bytes` значения порогов `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}` и `{{ ui-key.yacloud.dashboard.monium.statusWarning }}` задаются только в байтах. Например, рекомендуемые значения для диска размером в 100 ГБ:
 
-* `{{ ui-key.yacloud_monitoring.alert-template.threshold-status.alarm }}` — `96636764160` байтов (90%).
-* `{{ ui-key.yacloud_monitoring.alert-template.threshold-status.warn }}` — `85899345920` байтов (80%).
+* `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}` — `96636764160` байтов (90%).
+* `{{ ui-key.yacloud.dashboard.monium.statusWarning }}` — `85899345920` байтов (80%).
 
 Текущий размер хранилища можно посмотреть в [детальной информации о кластере](cluster-list.md#get-cluster). Полный список поддерживаемых метрик вы найдете в [документации {{ monium-name }}](../../monium/metrics-ref/managed-postgresql-ref.md).
 

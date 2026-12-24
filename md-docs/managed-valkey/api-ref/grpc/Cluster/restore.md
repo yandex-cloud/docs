@@ -1084,15 +1084,17 @@ When enabled, at least one of the thresholds must have a non-zero
 || min_shards | **int64**
 
 Minimum number of shards the cluster can scale down to.
+Zero means unspecified; the API requires a positive value when autoscaling is enabled.
 
-The minimum value is 1. ||
+The minimum value is 0. ||
 || max_shards | **int64**
 
 Maximum number of shards the cluster can scale up to.
 Must be greater than or equal to `min_shards` and must not exceed
 the maximum number of shards allowed for the cluster.
+Zero means unspecified; the API requires a positive value when autoscaling is enabled.
 
-The minimum value is 1. ||
+The minimum value is 0. ||
 || cpu_threshold | **[ShardAutoscalingThreshold](#yandex.cloud.mdb.redis.v1.ShardAutoscalingThreshold)**
 
 CPU utilization threshold. ||

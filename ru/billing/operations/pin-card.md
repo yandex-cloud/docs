@@ -6,7 +6,7 @@ alternate:
 ---
 # Удалить или привязать другую карту к платежному аккаунту
 
-Владелец платежного аккаунта с типом **{{ ui-key.yacloud_billing.billing.account.create-new.account-type_label_individual }}** или **{{ ui-key.yacloud_billing.billing.account.create-new.account-type_label_company }}** может привязывать к нему различные банковские карты.
+Владелец платежного аккаунта с типом **Личный аккаунт** или **Бизнес-аккаунт** может привязывать к нему различные банковские карты.
 Одновременно к платежному аккаунту может быть привязана только одна карта, но вы можете изменить ее в настройках платежного аккаунта. 
 Средства за потребленные ресурсы списываются только с той карты, которая указана на странице платежного аккаунта.
 
@@ -28,9 +28,9 @@ alternate:
 
   1. {% include [move-to-billing-step](../_includes/move-to-billing-step.md) %}
   1. Выберите платежный аккаунт.
-  1. Нажмите ссылку **{{ ui-key.yacloud_billing.billing.account.overview.card_label_edit }}** в блоке **{{ ui-key.yacloud_billing.billing.account.create-new.payment-type_label_card }}**.
+  1. Нажмите ссылку **Изменить банковскую карту** в блоке **{{ ui-key.yacloud_org.billing.account.dashboard-info.payment-type_label_card }}**.
   1. Укажите данные карты: 16-значный номер, срок действия и код CVV (с обратной стороны карты).
-  1. Нажмите кнопку **{{ ui-key.yacloud_billing.billing.account.bind-cloud.button_bind }}**.
+  1. Нажмите кнопку **Привязать**.
 
   {% include [yandex-account](../_includes/payment-card-validation.md) %}
 

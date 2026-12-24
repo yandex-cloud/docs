@@ -41,7 +41,7 @@ alternate:
 
   1. Откройте [{{ monium-name }}]({{ link-monium }}).
   1. На панели сверху выберите [проект каталога](*monium-folder-project), в котором находится зона.
-  1. На панели слева выберите ![layout-cells-large](../../_assets/console-icons/layout-cells-large.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.dashboards.title }}** и перейдите на вкладку **{{ ui-key.yacloud_monitoring.dashboard.tab.service-dashboards }}**.
+  1. На панели слева выберите ![layout-cells-large](../../_assets/console-icons/layout-cells-large.svg) **Дашборды** и перейдите на вкладку **Сервисные дашборды**.
   1. В открывшемся списке выберите **DNS — Zone overview**.
   1. В поле **DNS Zone** укажите [идентификатор нужной зоны](zone-get-info.md).
   1. Выберите временной промежуток, за который хотите посмотреть статистику.

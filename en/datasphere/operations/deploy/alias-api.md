@@ -23,17 +23,17 @@ All users logged into {{ yandex-cloud }} can send requests to a public alias. To
   The type of a request to an [alias](../../concepts/deploy/index.md#alias) depends on your [node](../../concepts/deploy/index.md#node). You can send a test request in the interface if you expect the response to contain simple data, such as numbers or string variables.
   
   1. {% include [find project](../../../_includes/datasphere/ui-find-project.md) %}
-  1. Under **{{ ui-key.yc-ui-datasphere.project-page.project-resources }}**, select **{{ ui-key.yc-ui-datasphere.common.alias }}**.
+  1. Under **Project resources**, select **Alias**.
   1. Select the alias to send the request to.
-  1. Go to the **{{ ui-key.yc-ui-datasphere.node-page.tab.request }}** tab.
-  1. Under **{{ ui-key.yc-ui-datasphere.node-page.request.create-test-request }}**:
+  1. Go to the **Request** tab.
+  1. Under **Create test request**:
      * In the **Method** field, select the request type.
-     * In the **{{ ui-key.yc-ui-datasphere.common.input }}** field, enter the request input variables in `{"a":2,"b":3}` format and click **{{ ui-key.yc-ui-datasphere.common.execute }}**.
-  1. View the request processing results under **{{ ui-key.yc-ui-datasphere.common.response }}**.
+     * In the **Input** field, enter the request input variables in `{"a":2,"b":3}` format and click **Execute**.
+  1. View the request processing results under **Response**.
   
   {% note info %}
   
-  The **{{ ui-key.yc-ui-datasphere.node-page.request.curl }}** section contains examples of requests to an alias for `cURL` and `gRPCurl`.
+  The **cURL** section contains examples of requests to an alias for `cURL` and `gRPCurl`.
   
   {% endnote %}
 

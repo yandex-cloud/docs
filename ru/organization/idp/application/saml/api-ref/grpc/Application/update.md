@@ -37,11 +37,18 @@ Updates the specified SAML application.
         "response_url": "string",
         "protocol_binding": "ProtocolBinding"
       }
-    ]
+    ],
+    "sign_on_url": "string"
   },
   "security_settings": {
     "signature_mode": "SignatureMode",
-    "signature_certificate_id": "string"
+    "signature_certificate_id": "string",
+    "response_encryption": {
+      "require_response_encryption": "bool",
+      "encryption_certificate_id": "string",
+      "data_encryption_algorithm": "DataEncryptionAlgorithm",
+      "key_encryption_algorithm": "KeyEncryptionAlgorithm"
+    }
   },
   "attribute_mapping": {
     "name_id": {
@@ -59,7 +66,9 @@ Updates the specified SAML application.
     "group_distribution_type": "GroupDistributionType",
     "group_attribute_name": "string",
     "group_attribute_value": "GroupAttributeValue"
-  }
+  },
+  "visible_in_my_apps": "bool",
+  "display_name": "string"
 }
 ```
 
@@ -102,6 +111,15 @@ New attribute mapping configuration for the SAML application. ||
 || group_claims_settings | **[GroupClaimsSettings](#yandex.cloud.organizationmanager.v1.idp.application.saml.GroupClaimsSettings)**
 
 New group claims settings for the SAML application. ||
+|| visible_in_my_apps | **bool**
+
+Whether the application is visible to assigned users in the My Applications portal.
+Default value: false. ||
+|| display_name | **string**
+
+Convenient name of the application.
+
+The maximum string length in characters is 256. ||
 |#
 
 ## ServiceProvider {#yandex.cloud.organizationmanager.v1.idp.application.saml.ServiceProvider}
@@ -125,6 +143,11 @@ The number of elements must be in the range 1-100. ||
 Single Logout Service URLs.
 
 The number of elements must be in the range 0-100. ||
+|| sign_on_url | **string**
+
+SP-initiated sign-on URL.
+
+The maximum string length in characters is 8000. ||
 |#
 
 ## AssertionConsumerServiceURL {#yandex.cloud.organizationmanager.v1.idp.application.saml.AssertionConsumerServiceURL}
@@ -183,6 +206,38 @@ Signature mode for SAML messages.
 || signature_certificate_id | **string**
 
 ID of the signature certificate to use. ||
+|| response_encryption | **[ResponseEncryption](#yandex.cloud.organizationmanager.v1.idp.application.saml.ResponseEncryption)**
+
+Settings for encrypting responses. ||
+|#
+
+## ResponseEncryption {#yandex.cloud.organizationmanager.v1.idp.application.saml.ResponseEncryption}
+
+Settings for encrypting assertions in SAML responses.
+
+#|
+||Field | Description ||
+|| require_response_encryption | **bool**
+
+Whether to encrypt assertions in SAML responses. Disabled by default. ||
+|| encryption_certificate_id | **string**
+
+ID of the service provider certificate uploaded for this application with type ENCRYPT_RESPONSE.
+Required when encryption is enabled. ||
+|| data_encryption_algorithm | enum **DataEncryptionAlgorithm**
+
+Algorithm for encrypting SAML assertions.
+Defaults to AES_128_CBC.
+
+- `AES_128_CBC`: AES in CBC mode with a 128-bit key.
+- `AES_256_CBC`: AES in CBC mode with a 256-bit key. ||
+|| key_encryption_algorithm | enum **KeyEncryptionAlgorithm**
+
+Algorithm for encrypting the data encryption key.
+Defaults to RSA_OAEP_SHA1.
+
+- `RSA_OAEP_SHA1`: RSA-OAEP with SHA-1.
+- `RSA_OAEP_SHA256`: RSA-OAEP with SHA-256. ||
 |#
 
 ## AttributeMappingSpec {#yandex.cloud.organizationmanager.v1.idp.application.saml.AttributeMappingSpec}

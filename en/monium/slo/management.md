@@ -12,7 +12,7 @@ To work with SLO:
 
 - {{ monium-name }} UI {#console}
 
-  On the [{{ monium-name }}]({{ link-monium }}) home page, select ![alt](../../_assets/console-icons/shield-exclamation.svg) **Alerts and SLOs** → ![alt](../../_assets/console-icons/calculator.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.slo.title }}** on the left.
+  On the [{{ monium-name }}]({{ link-monium }}) home page, select ![alt](../../_assets/console-icons/shield-exclamation.svg) **Alerts and SLOs** → ![alt](../../_assets/console-icons/calculator.svg) **SLO** on the left.
 
 {% endlist %}
 

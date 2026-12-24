@@ -307,14 +307,14 @@ To view detailed information on the state of individual {{ mch-name }} hosts:
 
   1. In the [management console]({{ link-console-main }}), select the folder with the cluster for which you want to set up alerts.
   1. [Navigate]({{ link-console-main }}/link/monitoring) to ![image](../../_assets/console-icons/display-pulse.svg) **{{ ui-key.yacloud.iam.folder.dashboard.label_monitoring }}**.
-  1. Under **{{ ui-key.yacloud_monitoring.dashboard.tab.service-dashboards }}**, select:
+  1. Under **Service dashboards**, select:
       * **{{ mch-name }} — Cluster Overview** to set up cluster alerts.
       * **{{ mch-name }} — ZooKeeper** to set up ZooKeeper host alerts.
       * **{{ mch-name }} — Host Overview** to set up host alerts.
-  1. On the chart of interest with metrics, click ![options](../../_assets/console-icons/ellipsis.svg) and select **{{ ui-key.yacloud_monitoring.alert.button_create-alert }}**.
-  1. If the chart displays multiple metrics, select the data query for the relevant metric and click **{{ ui-key.yacloud_monitoring.dialog.confirm.button_continue }}**. Learn more about the query language in [this {{ monitoring-full-name }} guide](../../monium/concepts/querying.md).
-  1. Set the `{{ ui-key.yacloud_monitoring.monitoring-alerts.status.alarm }}` and `{{ ui-key.yacloud_monitoring.monitoring-alerts.status.warn }}` alert thresholds.
-  1. Click **{{ ui-key.yacloud_monitoring.alert.button_create-alert }}**.
+  1. On the chart of interest with metrics, click ![options](../../_assets/console-icons/ellipsis.svg) and select **Create alert**.
+  1. If the chart displays multiple metrics, select the data query for the relevant metric and click **Continue**. Learn more about the query language in [this {{ monitoring-full-name }} guide](../../monium/concepts/querying.md).
+  1. Set the `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}` and `{{ ui-key.yacloud.dashboard.monium.statusWarning }}` alert thresholds.
+  1. Click **Create alert**.
 
 {% endlist %}
 
@@ -322,7 +322,7 @@ To view detailed information on the state of individual {{ mch-name }} hosts:
 
 Recommended threshold values for selected metrics:
 
-| Metric                                      | Internal metric name                                        | `{{ ui-key.yacloud_monitoring.monitoring-alerts.status.alarm }}`                      | `{{ ui-key.yacloud_monitoring.monitoring-alerts.status.warn }}`                    |
+| Metric                                      | Internal metric name                                        | `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}`                      | `{{ ui-key.yacloud.dashboard.monium.statusWarning }}`                    |
 |----------------------------------------------|:--------------------------------------------------:|:----------------------------:|:----------------------------:|
 | Maximum number of data parts per partition   | `ch_system_async_metrics_MaxPartCountForPartition` | `2500`                        | `1500`                        |
 | Number of failed queries | `ch_system_events_FailedQuery_rate`                | 20% of the total number of queries | 10% of the total number of queries |
@@ -331,10 +331,10 @@ Recommended threshold values for selected metrics:
 
 To determine the thresholds for the `ch_system_events_FailedQuery_rate` metric, use `Total queries` for the [cluster](#monitoring-cluster).
 
-For the `disk.used_bytes` metric, the `{{ ui-key.yacloud_monitoring.monitoring-alerts.status.alarm }}` and `{{ ui-key.yacloud_monitoring.monitoring-alerts.status.warn }}` thresholds are only set in bytes. For example, the recommended values for a 100 GB disk are as follows:
+For the `disk.used_bytes` metric, the `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}` and `{{ ui-key.yacloud.dashboard.monium.statusWarning }}` thresholds are only set in bytes. For example, the recommended values for a 100 GB disk are as follows:
 
-* `{{ ui-key.yacloud_monitoring.monitoring-alerts.status.alarm }}`: `102,005,473,280` bytes (95%)
-* `{{ ui-key.yacloud_monitoring.monitoring-alerts.status.warn }}`: `85,899,345,920` bytes (75%)
+* `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}`: `102,005,473,280` bytes (95%)
+* `{{ ui-key.yacloud.dashboard.monium.statusWarning }}`: `85,899,345,920` bytes (75%)
 
 You can check the current storage size in the [cluster details](cluster-list.md#get-cluster). For a complete list of supported metrics, see [this {{ monitoring-name }} guide](../../monium/metrics-ref/managed-clickhouse-ref.md).
 

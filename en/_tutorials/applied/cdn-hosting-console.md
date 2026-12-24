@@ -162,9 +162,9 @@ If you no longer need the resources you created, [delete them](#clear-out).
   1. Click **{{ ui-key.yacloud.cdn.button_resource-create }}**.
   1. Configure the basic CDN resource settings:
       
-      * Under **{{ ui-key.yacloud.cdn.label_section-content }}**:
+      * Under **{{ ui-key.yacloud.cdn.label_resource-content }}**:
         
-        * Enable **{{ ui-key.yacloud.cdn.label_access }}**.
+        * Turn on **{{ ui-key.yacloud.cdn.label_access }}**.
         * In the **{{ ui-key.yacloud.cdn.label_content-query-type }}** field, select `{{ ui-key.yacloud.cdn.value_query-type-one-origin }}`.
         * In the **{{ ui-key.yacloud.cdn.label_source-type }}** field, select `{{ ui-key.yacloud.cdn.label_bucket }}`.
         * In the **{{ ui-key.yacloud.cdn.label_bucket }}** field, select the bucket you need from the list.
@@ -179,7 +179,7 @@ If you no longer need the resources you created, [delete them](#clear-out).
 
           {% endnote %}
 
-      * Under **{{ ui-key.yacloud.cdn.label_section-additional }}**:
+      * Under **{{ ui-key.yacloud.cdn.label_additional }}**:
         
         * In the **{{ ui-key.yacloud.cdn.label_certificate-type }}** field, specify `{{ ui-key.yacloud.cdn.value_certificate-custom }}` and select a [certificate](#add-certificate) for the `cdn.example.com` domain name.
 
@@ -188,7 +188,9 @@ If you no longer need the resources you created, [delete them](#clear-out).
         * In the **{{ ui-key.yacloud.cdn.label_redirect }}** field, select `{{ ui-key.yacloud.cdn.value_redirect-http-to-https }}`.
   
   1. Click **{{ ui-key.yacloud.common.continue }}**.
-  1. Keep the default settings for **{{ ui-key.yacloud.cdn.label_resource-cache }}**, **{{ ui-key.yacloud.cdn.label_resource-http-headers }}**, and **{{ ui-key.yacloud.cdn.label_section-additional }}** and click **{{ ui-key.yacloud.cdn.button_wizard-create }}**.
+  1. In the **{{ ui-key.yacloud.cdn.label_resource-cache }}** step, keep the default settings and click **{{ ui-key.yacloud.common.continue }}**.
+  1. In the **{{ ui-key.yacloud.cdn.label_resource-http-headers }}** step, keep the default settings and click **{{ ui-key.yacloud.cdn.button_wizard-create }}**.
+  1. In the **{{ ui-key.yacloud.common.label_additionally }}** step, keep the default settings and click **{{ ui-key.yacloud.common.continue }}**.
 
 - {{ yandex-cloud }} CLI {#cli}
 

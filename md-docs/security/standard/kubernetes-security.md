@@ -228,7 +228,7 @@
   Чтобы узнать список доступных версий для группы узлов Kubernetes:
   1. В [консоли управления](https://console.yandex.cloud) выберите нужный [каталог](../../resource-manager/concepts/resources-hierarchy.md#folder).
   1. [Перейдите](https://console.yandex.cloud/link/managed-kubernetes) в сервис **Managed Service for&nbsp;Kubernetes**.
-  1. Нажмите на имя нужного кластера Kubernetes и перейдите на вкладку **Управление узлами**.
+  1. Нажмите на имя нужного кластера Kubernetes и перейдите на вкладку **Ресурсы Kubernetes**.
   1. Выберите нужную группу узлов Kubernetes в списке и нажмите кнопку **Редактировать** в правом верхнем углу.
   1. Получите список доступных версий в поле **Версия Kubernetes**.
 

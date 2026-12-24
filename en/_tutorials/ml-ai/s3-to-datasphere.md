@@ -244,16 +244,16 @@ You can perform advanced connection setup if required. To do this, type `y` at t
 
 To connect to your bucket from {{ ml-platform-name }}, you need an [S3 connector](../../datasphere/concepts/s3-connector.md):
 1. {% include [find project](../../_includes/datasphere/ui-find-project.md) %}
-1. In the top-right corner, click **{{ ui-key.yc-ui-datasphere.common.create-resource }}**. In the pop-up window, select **{{ ui-key.yc-ui-datasphere.resources.s3 }}**.
+1. In the top-right corner, click **Create resource**. In the pop-up window, select **S3 Connector**.
 1. Fill out the fields as follows:
-   * **{{ ui-key.yc-ui-datasphere.common.name }}**: Name of the new connector, e.g., `s3-datasphere-connect`.
-   * **{{ ui-key.yc-ui-datasphere.common.endpoint }}**: {{ objstorage-name }} host, which is `https://{{ s3-storage-host }}/`.
-   * **{{ ui-key.yc-ui-datasphere.common.bucket }}**: Name of your bucket.
-   * **{{ ui-key.yc-ui-datasphere.new-s3-page.mount-name }}**: Name of the volume for mounting the bucket into the project file system.
-   * **{{ ui-key.yc-ui-datasphere.new-s3-page.access-key-id }}**: ID of the access key used to connect to the storage.
-   * In the **{{ ui-key.yc-ui-datasphere.new-s3-page.static-access-key }}** field, click **{{ ui-key.yc-ui-datasphere.common.create }}**. In the window that opens, enter the secret name and secret key used to connect to the storage.
-1. Click **{{ ui-key.yc-ui-datasphere.common.create }}**.
-1. Navigate to the S3 connector page and click **{{ ui-key.yc-ui-datasphere.common.activate }}**. Once activated, the bucket will be listed on the **S3 Mounts** ![S3 Mounts](../../_assets/console-icons/bucket.svg) tab in the {{ jlab }}Lab interface, and you will be able to view it as a file system.
+   * **Name**: Name of the new connector, e.g., `s3-datasphere-connect`.
+   * **Endpoint**: {{ objstorage-name }} host, which is `https://{{ s3-storage-host }}/`.
+   * **Bucket**: Name of your bucket.
+   * **Mount name**: Name of the volume for mounting the bucket into the project file system.
+   * **Static access key ID**: ID of the access key used to connect to the storage.
+   * In the **Static access key** field, click **Create**. In the window that opens, enter the secret name and secret key used to connect to the storage.
+1. Click **Create**.
+1. Navigate to the S3 connector page and click **Activate**. Once activated, the bucket will be listed on the **S3 Mounts** ![S3 Mounts](../../_assets/console-icons/bucket.svg) tab in the {{ jlab }}Lab interface, and you will be able to view it as a file system.
 
 ## Train your model {#train-model}
 

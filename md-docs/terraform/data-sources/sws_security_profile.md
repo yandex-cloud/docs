@@ -337,7 +337,7 @@ data "yandex_sws_security_profile" "by-name" {
         - `verified` [Block]. Matches if the bot is verified or not.
           - `match` (*Read-Only*) (Bool). Boolean value to match against.
   - `smart_protection` [Block]. Smart Protection rule, see [Smart Protection rules](../../smartwebsecurity/concepts/rules.md#smart-protection-rules).
-    - `condition` [Block]. The condition for matching the rule.
+    - `condition` [Block]. Conditions for selecting requests for Smart Protection analysis. If omitted or empty, all requests match. All configured conditions must match (AND); IP ranges in one `ip_ranges_match` check are alternatives (OR). A match does not by itself block requests or send them to SmartCaptcha.
       - `authority` [Block]. Match authority (Host header).
         - `authorities` [Block]. List of authorities. OR semantics implied.
           - `defined` (*Read-Only*) (Bool). Matches if the field is defined.
@@ -614,7 +614,7 @@ data "yandex_sws_security_profile" "by-name" {
       - `verified_bot` [Block]. Match verified bot.
         - `verified` [Block]. Matches if the bot is verified or not.
           - `match` (*Read-Only*) (Bool). Boolean value to match against.
-    - `mode` (*Read-Only*) (String). Mode of protection.
+    - `mode` (*Read-Only*) (String). Mode of protection. Supported values: `FULL` (ML and behavioral analysis with SmartCaptcha or other browser checks for suspicious requests) and `API` (the same analysis without SmartCaptcha or JS Challenge). Blocking policies still apply in `API` mode, but requests that would be challenged in `FULL` mode may be allowed.
   - `waf` [Block]. Web Application Firewall (WAF) rule, see [WAF rules](../../smartwebsecurity/concepts/rules.md#waf-rules).
     - `condition` [Block]. The condition for matching the rule.
       - `authority` [Block]. Match authority (Host header).

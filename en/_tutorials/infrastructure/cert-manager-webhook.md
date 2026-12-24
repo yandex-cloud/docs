@@ -125,7 +125,9 @@ The certificate manager with the ACME webhook for {{ dns-full-name }} supports [
   1. In the [management console]({{ link-console-main }}), select the folder where you created the required {{ managed-k8s-name }} cluster.
   1. [Navigate]({{ link-console-main }}/link/managed-kubernetes) to **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-kubernetes }}**.
   1. Select the `kubernetes-cluster-wh` cluster.
-  1. Navigate to the **{{ ui-key.yacloud.k8s.cluster.switch_nodes-manager }}** tab and click **{{ ui-key.yacloud.k8s.cluster.node-groups.button_create }}**.
+  1. Go to the **{{ ui-key.yacloud.k8s.cluster.switch_cluster-overview }}** tab.
+  1. Select the **{{ ui-key.yacloud.k8s.nodes.label_node-groups }}** section.
+  1. Click **{{ ui-key.yacloud.k8s.cluster.node-groups.button_create }}**.
   1. Enter a name and description for the {{ managed-k8s-name }} node group.
   1. In the **{{ ui-key.yacloud.k8s.node-groups.create.field_node-version }}** field, select the {{ k8s }} version for the {{ managed-k8s-name }} nodes.
   1. Under **{{ ui-key.yacloud.k8s.node-groups.create.section_scale }}**, select its type:

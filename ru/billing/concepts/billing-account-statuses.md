@@ -54,7 +54,7 @@ alternate:
 - {{ billing-interface }} {#billing}
 
   1. {% include [move-to-billing-step](../../billing/_includes/move-to-billing-step.md) %}
-  1. Статус платежного аккаунта отображается в блоке **{{ ui-key.yacloud_billing.billing.title_accounts }}** в столбце **{{ ui-key.yacloud_billing.billing.accounts.column_status }}**.
+  1. Статус платежного аккаунта отображается в блоке **Платёжные аккаунты** в столбце **Статус**.
   
   ![billing-account-statuses](../../_assets/billing/concepts/billing-account-statuses/billing-account-statuses.png)
 

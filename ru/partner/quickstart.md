@@ -83,7 +83,7 @@ alternate:
 
 * тип платежного аккаунта: [Бизнес-аккаунт](../billing/concepts/billing-account.md#ba-types);
 * бизнес-аккаунт оформлен на юридическое лицо, резидента РФ;
-* способ оплаты — **{{ ui-key.yacloud_billing.billing.account.create-new.payment-type_label_invoice }}**.
+* способ оплаты — **Банковский перевод**.
 
 1. Нажмите кнопку **Создать платежный аккаунт**.
 

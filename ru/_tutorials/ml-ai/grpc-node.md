@@ -43,7 +43,7 @@
 
 - Консоль управления {#console}
 
-   1. В [консоли управления]({{ link-console-main }}) выберите облако и нажмите кнопку ![create](../../_assets/console-icons/plus.svg)**{{ ui-key.yacloud.component.console-dashboard.button_action-create-folder }}**.
+   1. В [консоли управления]({{ link-console-main }}) выберите облако и нажмите кнопку ![create](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.component.console-dashboard.button_action-create-folder }}**.
    1. Введите имя каталога, например `data-folder`.
    1. Нажмите кнопку **{{ ui-key.yacloud.iam.cloud.folders-create.button_create }}**.
 
@@ -186,35 +186,35 @@
 1. Выберите сообщество с привязанным платежным аккаунтом.
 1. [Создайте проект](../../datasphere/operations/projects/create.md) `Node from Docker`.
 1. [В настройках проекта](../../datasphere/operations/projects/update.md) укажите:
-   *  **{{ ui-key.yc-ui-datasphere.project-page.settings.default-folder }}** — `data-folder`.
-   *  **{{ ui-key.yc-ui-datasphere.project-page.settings.service-account }}** — `sa-for-datasphere`.
+   *  **Каталог по умолчанию** — `data-folder`.
+   *  **Сервисный аккаунт** — `sa-for-datasphere`.
 1. [Создайте секрет](../../datasphere/operations/data/secrets.md) `api-key-for-sa`, хранящий значение секретного ключа API для сервисного аккаунта `sa-for-datasphere`.
-1. Создайте ноду. Для этого на странице проекта в правом верхнем углу нажмите кнопку **{{ ui-key.yc-ui-datasphere.project-page.project-card.create-resource }}**. Во всплывающем окне выберите **{{ ui-key.yc-ui-datasphere.resources.node }}**. Укажите настройки ноды:
-   1. В поле **{{ ui-key.yc-ui-datasphere.new-node.node-form-label.name }}** введите имя ноды — `grpc`.
-   1. В блоке **{{ ui-key.yc-ui-datasphere.new-node.title.docker-image }}**:
-      * **{{ ui-key.yc-ui-datasphere.new-node.node-form-label.type }}** — выберите **{{ ui-key.yc-ui-datasphere.common.docker }}**.
-      * **{{ ui-key.yc-ui-datasphere.new-node.source }}** — выберите **{{ ui-key.yc-ui-datasphere.common.other }}**.
-      * **{{ ui-key.yc-ui-datasphere.new-node.kdi-form-label.image-path }}** — задайте путь к образу {{ cloud-registry-name }} вида `{{ cloud-registry }}/<идентификатор_реестра>/<имя_образа>:<тег>`. Идентификатор реестра можно получить в CLI, выполнив команду `yc cloud-registry registry list`.
-      * **{{ ui-key.yc-ui-datasphere.new-node.kdi-form-label.user-name }}** — `api_key`.
-      * **{{ ui-key.yc-ui-datasphere.new-node.kdi-form-label.password-secret }}** — выберите `api-key-for-sa`.
-   1. В блоке **{{ ui-key.yc-ui-datasphere.new-node.title.endpoint }}**:
-      * **{{ ui-key.yc-ui-datasphere.new-node.endpoint-form-label.type }}** — выберите протокол **gRPC**.
-      * **{{ ui-key.yc-ui-datasphere.new-node.endpoint-form-label.port }}** — 9875.
-   1. Включите опцию **{{ ui-key.yc-ui-datasphere.new-node.title.telemetry }}** и укажите:
-      * **{{ ui-key.yc-ui-datasphere.new-node.node-form-label.type }}** — выберите **{{ ui-key.yc-ui-datasphere.new-node.telemetry-form-label.prometheus }}**.
-      * **{{ ui-key.yc-ui-datasphere.new-node.telemetry-form-label.http-path }}** — `/`.
-      * **{{ ui-key.yc-ui-datasphere.new-node.telemetry-form-label.port }}** — 9875.
-   1. Включите опцию **{{ ui-key.yc-ui-datasphere.new-node.title.healthcheck }}** и укажите:
-      * **{{ ui-key.yc-ui-datasphere.new-node.healthcheck-form-label.type }}** — выберите **gRPC**.
-      * **{{ ui-key.yc-ui-datasphere.new-node.healthcheck-form-label.path }}** — `echo.v1.Echo`.
-      * **{{ ui-key.yc-ui-datasphere.common.port }}** — 9875.
-      * **{{ ui-key.yc-ui-datasphere.new-node.healthcheck-form-label.timeout }}** — 1.
-      * **{{ ui-key.yc-ui-datasphere.new-node.healthcheck-form-label.interval }}** — 15.
-      * **{{ ui-key.yc-ui-datasphere.new-node.healthcheck-form-label.fails-threshold }}** — 3.
-      * **{{ ui-key.yc-ui-datasphere.new-node.healthcheck-form-label.passes-threshold }}** — 3.
-   1. В блоке **{{ ui-key.yc-ui-datasphere.new-node.title.folder }}** выберите каталог `data-folder`.
-   1. В блоке **{{ ui-key.yc-ui-datasphere.new-node.title.provisioning }}** выберите [конфигурацию](../../datasphere/concepts/configurations.md) `g1.1`.
-   1. Нажмите кнопку **{{ ui-key.yc-ui-datasphere.common.create }}**.
+1. Создайте ноду. Для этого на странице проекта в правом верхнем углу нажмите кнопку **Создать ресурс**. Во всплывающем окне выберите **Нода**. Укажите настройки ноды:
+   1. В поле **Имя** введите имя ноды — `grpc`.
+   1. В блоке **Образ Docker**:
+      * **Тип** — выберите **Docker-образ**.
+      * **Хранилище Docker-образов** — выберите **Другое**.
+      * **Путь к образу** — задайте путь к образу {{ cloud-registry-name }} вида `{{ cloud-registry }}/<идентификатор_реестра>/<имя_образа>:<тег>`. Идентификатор реестра можно получить в CLI, выполнив команду `yc cloud-registry registry list`.
+      * **Имя пользователя** — `api_key`.
+      * **Секрет с паролем** — выберите `api-key-for-sa`.
+   1. В блоке **Эндпоинт**:
+      * **Тип** — выберите протокол **gRPC**.
+      * **Порт** — 9875.
+   1. Включите опцию **Телеметрия** и укажите:
+      * **Тип** — выберите **{{ prometheus-name }}**.
+      * **HTTP-адрес** — `/`.
+      * **Порт** — 9875.
+   1. Включите опцию **Проверка** и укажите:
+      * **Тип** — выберите **gRPC**.
+      * **Путь** — `echo.v1.Echo`.
+      * **Порт** — 9875.
+      * **Таймаут** — 1.
+      * **Интервал** — 15.
+      * **Неудачные проверки** — 3.
+      * **Пройденные проверки** — 3.
+   1. В блоке **Каталог** выберите каталог `data-folder`.
+   1. В блоке **Обеспечение** выберите [конфигурацию](../../datasphere/concepts/configurations.md) `g1.1`.
+   1. Нажмите кнопку **Создать**.
 
 ## Проверьте работу развернутого сервиса {#check-node}
 
@@ -223,9 +223,9 @@
 - gRPCurl
 
   1. {% include [find project](../../_includes/datasphere/ui-find-project.md) %}
-  1. В списке ресурсов выберите **{{ ui-key.yc-ui-datasphere.resources.node }}**.
+  1. В списке ресурсов выберите **Нода**.
   1. Нажмите на созданную ноду `grpc`.
-  1. Перейдите на вкладку **{{ ui-key.yc-ui-datasphere.node-page.tab.request }}**.
+  1. Перейдите на вкладку **Запрос**.
   1. В поле **Path** введите `echo.v1.Echo/Reflect`.
   1. В поле входные значения введите `{"message": "Hello, world!"}`.
   1. Выполните полученную команду в терминале, подставив значение IAM-токена.

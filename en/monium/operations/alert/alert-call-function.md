@@ -135,13 +135,13 @@ To send POST requests when an alert triggers:
 
 - {{ monium-name }} UI {#console}
 
-  1. On the [{{ monium-name }}]({{ link-monium }}) home page, select ![alt](../../../_assets/console-icons/shield-exclamation.svg) **Alerts and SLOs** → ![alt](../../../_assets/console-icons/bell.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.notification-methods.title }}** on the left.
+  1. On the [{{ monium-name }}]({{ link-monium }}) home page, select ![alt](../../../_assets/console-icons/shield-exclamation.svg) **Alerts and SLOs** → ![alt](../../../_assets/console-icons/bell.svg) **Notification methods** on the left.
   1. At the top right, click **Create** → **Notification channel**.
   1. Enter a name for your notification channel, e.g., `channel-function`.
-  1. From the **{{ ui-key.yacloud_monitoring.channel.field_method }}** list, select ![image](../../../_assets/console-icons/code.svg) **{{ sf-name }}**.
-  1. Select `alert-webhook` from the **{{ ui-key.yacloud_monitoring.channel.field_function_title }}** list.
-  1. From the **{{ ui-key.yacloud_monitoring.channel.field_service-account_title }}** list, select the `sa-alert-webhook` account.
-  1. Click **{{ ui-key.yacloud_monitoring.actions.common.create }}**.
+  1. From the **Method** list, select ![image](../../../_assets/console-icons/code.svg) **{{ sf-name }}**.
+  1. Select `alert-webhook` from the **Cloud function** list.
+  1. From the **Service account** list, select the `sa-alert-webhook` account.
+  1. Click **Create**.
 
 {% endlist %}
 
@@ -151,12 +151,12 @@ To send POST requests when an alert triggers:
 
 - {{ monium-name }} UI {#console}
 
-  1. On the [{{ monium-name }}]({{ link-monium }}) home page, select ![alt](../../../_assets/console-icons/shield-exclamation.svg) **Alerts and SLOs** → ![alt](../../../_assets/console-icons/megaphone.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.alerts.title }}** on the left.
+  1. On the [{{ monium-name }}]({{ link-monium }}) home page, select ![alt](../../../_assets/console-icons/shield-exclamation.svg) **Alerts and SLOs** → ![alt](../../../_assets/console-icons/megaphone.svg) **Alerts** on the left.
   1. Click **{{ ui-key.yacloud.common.create }}**.
   1. Enter a name for the alert, e.g., `alert-function`.
   1. Enter the [query](../../concepts/alerting/alert.md#queries) to use for selecting which metrics to track.
   1. Configure the [trigger conditions](../../concepts/alerting/alert.md#condition).
-  1. Under **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.notification-channels }}**, click **{{ ui-key.yacloud_monitoring.monitoring-alerts.label.edit-notify-methods }}** and then **{{ ui-key.yacloud_monitoring.actions.common.add }}**.
+  1. Under **Notifications**, click **Edit** and then **Add**.
   1. Select `channel-function`.
   1. Click **{{ ui-key.yacloud.common.add }}**.
   1. Click **{{ ui-key.yacloud.common.create }}**.

@@ -17,7 +17,7 @@ You can only delete the communities in which you have the `datasphere.communitie
 
 1. {% include [ui-find-community](../../../_includes/datasphere/ui-find-community.md) %}
 1. Select the community you want to delete.
-1. In the top-right corner, click **{{ ui-key.yc-ui-datasphere.common.more }}** and select **{{ ui-key.yc-ui-datasphere.common.delete }}** from the drop-down list.
-1. In the window that opens, click **{{ ui-key.yc-ui-datasphere.common.submit }}**.
+1. In the top-right corner, click **More** and select **Delete** from the drop-down list.
+1. In the window that opens, click **Confirm**.
 
 {% include [deletion-time](../../../_includes/datasphere/deletion-time.md) %}

@@ -18,7 +18,7 @@ alternate:
 Порядок создания алерта-выражения аналогичен [созданию обычного алерта](../operations/alert/create-alert.md), при этом:
 
 * Вместо запроса задается выражение.
-* В условиях срабатывания доступны только два параметра: **{{ ui-key.yacloud_monitoring.alert-template.field.evaluation-window-key-value }}** и **{{ ui-key.yacloud_monitoring.alert-template.field.delay-key-value }}**.
+* В условиях срабатывания доступны только два параметра: **Окно вычисления** и **Задержка вычисления**.
 
 {% note info %}
 

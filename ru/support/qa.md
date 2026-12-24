@@ -46,7 +46,7 @@ alternate:
 
 Ссылку на нужное вам обращение можно также найти в:
 * письмах от службы поддержки {{ yandex-cloud }}, которые отправляются на почту, указанную в вашем аккаунте Яндекса.
-* уведомлениях от {{ yandex-cloud }}. В консоли управления {{ yandex-cloud }} нажмите ![image](../_assets/console-icons/bell.svg)**{{ ui-key.yacloud.component.navigation-menu.label_notifications }}** на панели слева. Для быстрого перехода к нужному обращению нажмите на ссылку в уведомлении.
+* уведомлениях от {{ yandex-cloud }}. В консоли управления {{ yandex-cloud }} нажмите ![image](../_assets/console-icons/bell.svg)**{{ ui-key.yacloud_components.notificationbell.label_title }}** на панели слева. Для быстрого перехода к нужному обращению нажмите на ссылку в уведомлении.
 * SMS-сообщениях и сообщениях в Telegram-боте, если эти способы получения уведомлений у вас доступны и [настроены](../console/operations/update.md#notifications).
 
 Подробнее о способах получения уведомлений в разделе [Способы получения уведомлений](../support/notify.md#notification-settings).

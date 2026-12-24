@@ -29,7 +29,7 @@ You can [configure](../../concepts/server-custom-configurations.md#custom) your 
 
       Instead of creating a custom configuration from scratch, you can use a {{ baremetal-full-name }} configuration [template](../../concepts/server-custom-configurations.md#templates) to customize the hardware specifications of the rented server.
 
-      To create a custom configuration from a template, select a suitable template under **{{ ui-key.yacloud_components.baremetal.prefillWithTemplate }}** using the ![chevron-left](../../../_assets/console-icons/chevron-left.svg) and ![chevron-right](../../../_assets/console-icons/chevron-right.svg) navigation buttons. To quickly find a suitable one, click **{{ ui-key.yacloud_components.baremetal.allTemplates }}** and pick a template from the list that opens using the filter if needed.
+      To create a custom configuration from a template, select a suitable template under **Prefill with template** using the ![chevron-left](../../../_assets/console-icons/chevron-left.svg) and ![chevron-right](../../../_assets/console-icons/chevron-right.svg) navigation buttons. To quickly find a suitable one, click **All templates** and pick a template from the list that opens using the filter if needed.
 
       {% endnote %}
 
@@ -39,8 +39,8 @@ You can [configure](../../concepts/server-custom-configurations.md#custom) your 
       1. Under **{{ ui-key.yacloud_components.baremetal.ramLabel }}**, specify the type and amount of RAM available on the server.
       1. Under **{{ ui-key.yacloud_components.baremetal.disks }}**, add to the server a [disk](../../concepts/disks/disk-types.md) group of suitable specification:
 
-          1. In the **{{ ui-key.yacloud_components.baremetal.type }}** field, select disk type.
-          1. In the **{{ ui-key.yacloud_components.baremetal.size }}** field that appears, select disk size.
+          1. In the **Type** field, select disk type.
+          1. In the **Disk size** field that appears, select disk size.
           1. In the **{{ ui-key.yacloud_components.baremetal.amount }}** field that appears, select the number of disks in the group.
 
           There must be at least one group consisting of at least two disks on the server.

@@ -18,17 +18,17 @@ You can get a CSV file with your general or per-resource spending details. You c
 
   1. {% include [move-to-billing-step](../_includes/move-to-billing-step.md) %}
   1. Select the account you want the details for.
-  1. In the left-hand panel, select ![image](../../_assets/console-icons/square-chart-column.svg) **{{ ui-key.yacloud_billing.billing.account.switch_detail }}**.
+  1. In the left-hand panel, select ![image](../../_assets/console-icons/square-chart-column.svg) **{{ ui-key.yacloud_billing_account.create-detail-export-dialog.field_detail-type }}**.
   1. At the top right, click **More** and select **{{ ui-key.yacloud_org.billing.account.detail.button_download-details }}**.
   1. In the window that opens, select:
      * Export file format: `CSV` or `PDF`.
      * Time period you want the details for.
-     * Display language for product names: `{{ ui-key.yacloud_org.billing.account.exports.locale_value_ru-lang }}` or `{{ ui-key.yacloud_org.billing.account.exports.locale_value_en-lang }}`.
-     * Detailed view type: `{{ ui-key.yacloud_billing.billing.account.exports.label_not-include-resources }}` or `{{ ui-key.yacloud_billing.billing.account.exports.label_include-resources }}`.
+     * Display language for product names: `Русский` or `English`.
+     * Detailed view type: `General` or `{{ ui-key.yacloud_billing_account.create-detail-export-dialog.label_include-resources }}`.
 
      {% include [detalization-availability](../../_includes/billing/detalization-availability.md) %}
 
-  1. Click **{{ ui-key.yacloud_org.billing.account.detail.popup-export_button_download }}**.
+  1. Click **Download**.
 
 {% endlist %}
 
@@ -78,15 +78,15 @@ You can get a CSV file with your general or per-resource spending details. You c
    
       {% list tabs %}
 
-       - {{ ui-key.yacloud_billing.billing.account.switch_detail }} section
+       - {{ ui-key.yacloud_billing_account.create-detail-export-dialog.field_detail-type }} section
   
-         1. In the left-hand panel, select ![image](../../_assets/console-icons/square-chart-column.svg) **{{ ui-key.yacloud_billing.billing.account.switch_detail }}**.
-         1. At the top right, click **More** and select **{{ ui-key.yacloud_org.billing.account.detail.button_create-periodic-export }}**.
+         1. In the left-hand panel, select ![image](../../_assets/console-icons/square-chart-column.svg) **{{ ui-key.yacloud_billing_account.create-detail-export-dialog.field_detail-type }}**.
+         1. At the top right, click **More** and select **Periodic export**.
 
-      - {{ ui-key.yacloud_billing.billing.account.switch_exports }} section
+      - Export details section
 
-          1. In the left-hand panel, select ![image](../../_assets/console-icons/arrow-up-from-square.svg) **{{ ui-key.yacloud_billing.billing.account.switch_exports }}**.
-          1. Click **{{ ui-key.yacloud_billing.billing.account.exports.button_create-periodic-export }}**.
+          1. In the left-hand panel, select ![image](../../_assets/console-icons/arrow-up-from-square.svg) **Export details**.
+          1. Click **Create periodic export**.
 
       {% endlist %}
 
@@ -99,11 +99,11 @@ You can get a CSV file with your general or per-resource spending details. You c
           - Existing account
   
               1. In the **{{ ui-key.yacloud_org.billing.account.exports.column_service_account }}** field, specify the service account.
-              1. When you see a message about missing roles, click **{{ ui-key.yacloud_org.billing.providers.button_ca-roles-update }}** and wait for a message saying they were successfully added.
+              1. When you see a message about missing roles, click **{{ ui-key.yacloud_billing_account.create-periodic-export-dialog.button_ca-roles-update }}** and wait for a message saying they were successfully added.
 
           - New account
 
-              1. In the **{{ ui-key.yacloud_org.billing.account.exports.column_service_account }}** field, click **{{ ui-key.yacloud_org.billing.exports.ServiceAccountAddField.addNewServiceAccount }}**.
+              1. In the **{{ ui-key.yacloud_org.billing.account.exports.column_service_account }}** field, click **{{ ui-key.yacloud_billing_account.create-periodic-export-dialog.addNewServiceAccount }}**.
               1. Enter a name for the service account.
               1. Click **{{ ui-key.yacloud_org.common.save }}**.
           
@@ -116,14 +116,14 @@ You can get a CSV file with your general or per-resource spending details. You c
       {% endnote %}
 
      * Name of the details file folder. The name must end with `/`.
-     * Display language for product names: `{{ ui-key.yacloud_org.billing.account.exports.locale_value_ru-lang }}` or `{{ ui-key.yacloud_org.billing.account.exports.locale_value_en-lang }}`.
-     * Detailed view type: `{{ ui-key.yacloud_billing.billing.account.exports.label_not-include-resources }}` or `{{ ui-key.yacloud_billing.billing.account.exports.label_include-resources }}`.
+     * Display language for product names: `Русский` or `English`.
+     * Detailed view type: `General` or `{{ ui-key.yacloud_billing_account.create-detail-export-dialog.label_include-resources }}`.
 
-        If you select `{{ ui-key.yacloud_billing.billing.account.exports.label_include-resources }}` for a regular export of details, the [`resource_id`](#format) field will allow you to view the {{ datalens-full-name }}, {{ tracker-full-name }}, and {{ ml-platform-name }} resources (e.g., [{{ ml-platform-name }} community IDs](../../datasphere/concepts/community.md)).
+        If you select `{{ ui-key.yacloud_billing_account.create-detail-export-dialog.label_include-resources }}` for a regular export of details, the [`resource_id`](#format) field will allow you to view the {{ datalens-full-name }}, {{ tracker-full-name }}, and {{ ml-platform-name }} resources (e.g., [{{ ml-platform-name }} community IDs](../../datasphere/concepts/community.md)).
 
         {% include [detalization-availability](../../_includes/billing/detalization-availability.md) %}
 
-  1. Optionally, to add data for a previous period, enable **{{ ui-key.yacloud_org.billing.account.exports.field_period }}**. In the **{{ ui-key.yacloud_org.billing.account.exports.field_date }}** field that appears, select the desired detailed report start date. You can get data starting from the billing account creation date.
+  1. Optionally, to add data for a previous period, enable **{{ ui-key.yacloud_billing_account.create-periodic-export-dialog.field_period }}**. In the **{{ ui-key.yacloud_billing_account.create-periodic-export-dialog.field_date }}** field that appears, select the desired detailed report start date. You can get data starting from the billing account creation date.
 
   1. Click **{{ ui-key.yacloud.common.create }}**.
 
@@ -139,7 +139,7 @@ You can get a CSV file with your general or per-resource spending details. You c
 
   1. {% include [move-to-billing-step](../_includes/move-to-billing-step.md) %}
   1. Select the account you want to stop a regular export for.
-  1. In the left-hand panel, select ![image](../../_assets/console-icons/arrow-up-from-square.svg) **{{ ui-key.yacloud_billing.billing.account.switch_exports }}**.
+  1. In the left-hand panel, select ![image](../../_assets/console-icons/arrow-up-from-square.svg) **Export details**.
   1. Click ![image](../../_assets/console-icons/ellipsis.svg) next to the regular export and select **Delete**.
 
 {% endlist %}
@@ -154,8 +154,8 @@ You can resume a `Failed` export. Resolve the error and resume the export:
 
   1. {% include [move-to-billing-step](../_includes/move-to-billing-step.md) %}
   1. Select the account you want to resume an export for.
-  1. In the left-hand panel, select ![image](../../_assets/console-icons/arrow-up-from-square.svg) **{{ ui-key.yacloud_billing.billing.account.switch_exports }}**.
-  1. Click ![image](../../_assets/console-icons/ellipsis.svg) next to the regular export and select **{{ ui-key.yacloud_billing.billing.account.exports.button_resume-export }}**.
+  1. In the left-hand panel, select ![image](../../_assets/console-icons/arrow-up-from-square.svg) **Export details**.
+  1. Click ![image](../../_assets/console-icons/ellipsis.svg) next to the regular export and select **Resume**.
 
 {% endlist %}
 
@@ -169,7 +169,7 @@ You can view all your regular exports and their info: bucket, prefix, type of de
 
   1. {% include [move-to-billing-step](../_includes/move-to-billing-step.md) %}
   1. Select the account you want to view details for.
-  1. In the left-hand panel, select ![image](../../_assets/console-icons/arrow-up-from-square.svg) **{{ ui-key.yacloud_billing.billing.account.switch_exports }}**.
+  1. In the left-hand panel, select ![image](../../_assets/console-icons/arrow-up-from-square.svg) **Export details**.
   1. Select the details file.
 
 {% endlist %}
@@ -184,7 +184,7 @@ To upload data for past periods not included in a previously created export, do 
 
   1. {% include [move-to-billing-step](../_includes/move-to-billing-step.md) %}
   1. Select the account for which you want to upload additional data to a regular export.
-  1. In the left-hand panel, select ![image](../../_assets/console-icons/arrow-up-from-square.svg) **{{ ui-key.yacloud_billing.billing.account.switch_exports }}**.
+  1. In the left-hand panel, select ![image](../../_assets/console-icons/arrow-up-from-square.svg) **Export details**.
   1. Click ![image](../../_assets/console-icons/ellipsis.svg) next to the regular export and select ![image](../../_assets/console-icons/circle-plus.svg) **{{ ui-key.yacloud_org.billing.account.exports.button_force-reexport }}**.
   1. In the **{{ ui-key.yacloud_org.billing.account.force-reexport.field_range }}** field, specify the date range and click **{{ ui-key.yacloud.common.create }}**.
   1. Wait until you see the message confirming that the additional upload has been applied to the regular export.

@@ -17,8 +17,8 @@ alternate:
 - Консоль управления {#console}
 
   1. [Перейдите]({{ link-monium }}) на главную страницу сервиса {{ monium-name }}.
-  1. На панели слева выберите ![alt](../../_assets/console-icons/layout-cells-large.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.dashboards.title }}**.
-  1. Перейдите на вкладку **{{ ui-key.yacloud_monitoring.dashboard.tab.service-dashboards }}**.
+  1. На панели слева выберите ![alt](../../_assets/console-icons/layout-cells-large.svg) **Дашборды**.
+  1. Перейдите на вкладку **Сервисные дашборды**.
   1. В списке дашбордов выберите `Interconnect — Direct Trunk Connection Overview`.
   1. В левом верхнем углу в поле **Resource ID** выберите идентификатор нужного транка.
 
@@ -35,8 +35,8 @@ alternate:
 - Консоль управления {#console}
 
   1. [Перейдите]({{ link-monium }}) на главную страницу сервиса {{ monium-name }}.
-  1. На панели слева выберите ![alt](../../_assets/console-icons/layout-cells-large.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.dashboards.title }}**.
-  1. Перейдите на вкладку **{{ ui-key.yacloud_monitoring.dashboard.tab.service-dashboards }}**.
+  1. На панели слева выберите ![alt](../../_assets/console-icons/layout-cells-large.svg) **Дашборды**.
+  1. Перейдите на вкладку **Сервисные дашборды**.
   1. В списке дашбордов выберите `Interconnect — Private/Public Connection Overview`.
   1. В левом верхнем углу в поле **Resource ID** выберите идентификатор нужного приватного или публичного соединения.
 

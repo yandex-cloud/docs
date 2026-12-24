@@ -26,10 +26,10 @@ alternate:
 
      Это может быть проект, автоматически созданный для [каталога](../../resource-manager/concepts/resources-hierarchy.md#folder) (`folder__<идентификатор_каталога>`), или другой доступный проект.
   1. [Создайте канал уведомлений](../../monium/operations/alert/create-channel.md), если его нет. Для обоих алертов можно использовать один канал.
-  1. На панели слева выберите ![shield-exclamation](../../_assets/console-icons/shield-exclamation.svg) **Алерты и SLO** → ![megaphone](../../_assets/console-icons/megaphone.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.alerts.title }}**.
-  1. Справа сверху нажмите кнопку **{{ ui-key.yacloud_monitoring.actions.common.create }}** ![chevron-down](../../_assets/console-icons/chevron-down.svg) и выберите **{{ ui-key.yacloud_monitoring.monitoring-alerts.button.create-custom-title }}**.
-  1. В блоке **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.main-info }}** задайте название алерта и при необходимости добавьте описание.
-  1. В блоке **{{ ui-key.yacloud_monitoring.alert-template.section.type-settings }}** последовательно задайте параметры запроса:
+  1. На панели слева выберите ![shield-exclamation](../../_assets/console-icons/shield-exclamation.svg) **Алерты и SLO** → ![megaphone](../../_assets/console-icons/megaphone.svg) **Алерты**.
+  1. Справа сверху нажмите кнопку **Создать** ![chevron-down](../../_assets/console-icons/chevron-down.svg) и выберите **Пользовательский**.
+  1. В блоке **Основная информация** задайте название алерта и при необходимости добавьте описание.
+  1. В блоке **Настройки алерта** последовательно задайте параметры запроса:
 
      * `project = folder__<идентификатор_каталога>` — укажите идентификатор каталога, в котором находятся сертификаты.
 
@@ -43,22 +43,22 @@ alternate:
 
        1. В запросе укажите `name = certificate.days_until_expiration`.
        1. Используйте функцию `series_min()`, чтобы получить наименьшее число оставшихся дней среди отслеживаемых сертификатов. Если отслеживаете один сертификат, пропустите этот шаг.
-       1. В блоке **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.alert-conditions }}** задайте **{{ ui-key.yacloud_monitoring.monitoring-alerts.threshold-table.trigger-condition }}** — **{{ ui-key.yacloud_monitoring.alert.title_comparison-lte }}** и пороги: **{{ ui-key.yacloud_monitoring.monitoring-alerts.status.warn }}** = `14`, **{{ ui-key.yacloud_monitoring.monitoring-alerts.status.alarm }}** = `4`.
+       1. В блоке **Условия срабатывания** задайте **Функция сравнения** — **Меньше или равно** и пороги: **{{ ui-key.yacloud.dashboard.monium.statusWarning }}** = `14`, **{{ ui-key.yacloud.dashboard.monium.statusAlarm }}** = `4`.
 
    1. Для настройки алерта о неработоспособности сертификата: {#inoperable}
 
        1. В запросе укажите `name = certificate.is_out_of_order`.
        1. Используйте функцию `series_sum()`, чтобы получить количество неработоспособных сертификатов. Если отслеживаете один сертификат, пропустите этот шаг.
-       1. В блоке **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.alert-conditions }}** задайте **{{ ui-key.yacloud_monitoring.monitoring-alerts.threshold-table.trigger-condition }}** — **{{ ui-key.yacloud_monitoring.alert.title_comparison-gt }}** и порог **{{ ui-key.yacloud_monitoring.monitoring-alerts.status.alarm }}** = `0`.
+       1. В блоке **Условия срабатывания** задайте **Функция сравнения** — **Больше** и порог **{{ ui-key.yacloud.dashboard.monium.statusAlarm }}** = `0`.
 
-  1. Выберите функцию агрегации **{{ ui-key.yacloud_monitoring.alert.title_aggregation-last_non_nan }}**, чтобы проверять последнее доступное значение метрики в окне вычисления. При необходимости измените **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.evaluation-window-key-value }}** и **{{ ui-key.yacloud_monitoring.alert-template.field.delay-key-value }}**.
+  1. Выберите функцию агрегации **Последнее**, чтобы проверять последнее доступное значение метрики в окне вычисления. При необходимости измените **Окно вычисления** и **Задержка вычисления**.
 
      
      Подробнее в разделе [{#T}](../../monium/concepts/alerting/alert.md#condition).
 
 
-  1. В блоке **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.notification-channels }}** выберите подготовленный канал уведомлений. В поле **{{ ui-key.yacloud_monitoring.monitoring-alerts.label.sent-notify-statuses }}** укажите `Warning` и `Alarm` для алерта об истечении срока действия или `Alarm` для алерта о неработоспособности.
-  1. Нажмите **{{ ui-key.yacloud_monitoring.actions.common.create }}**.
+  1. В блоке **Уведомления** выберите подготовленный канал уведомлений. В поле **Отправляемые статусы** укажите `Warning` и `Alarm` для алерта об истечении срока действия или `Alarm` для алерта о неработоспособности.
+  1. Нажмите **Создать**.
 
 {% endlist %}
 

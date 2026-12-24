@@ -2140,6 +2140,8 @@
 
  - [configure-docker](cli-ref/cloud-registry/cli-ref/v1/configure-docker.md)
 
+ - [create-long-token](cli-ref/cloud-registry/cli-ref/v1/create-long-token.md)
+
 ##### migration
 
  - [Overview](cli-ref/cloud-registry/cli-ref/v1/migration/index.md)
@@ -2279,6 +2281,8 @@
  - [upsert](cli-ref/cloud-registry/cli-ref/artifact/upsert.md)
 
  - [configure-docker](cli-ref/cloud-registry/cli-ref/configure-docker.md)
+
+ - [create-long-token](cli-ref/cloud-registry/cli-ref/create-long-token.md)
 
 #### migration
 
@@ -9824,6 +9828,10 @@
 
  - [Overview](cli-ref/organization-manager/cli-ref/v0/idp/application/linked/application/index.md)
 
+ - [add-access-bindings](cli-ref/organization-manager/cli-ref/v0/idp/application/linked/application/add-access-bindings.md)
+
+ - [add-assignments](cli-ref/organization-manager/cli-ref/v0/idp/application/linked/application/add-assignments.md)
+
  - [create](cli-ref/organization-manager/cli-ref/v0/idp/application/linked/application/create.md)
 
  - [delete](cli-ref/organization-manager/cli-ref/v0/idp/application/linked/application/delete.md)
@@ -9832,7 +9840,17 @@
 
  - [list](cli-ref/organization-manager/cli-ref/v0/idp/application/linked/application/list.md)
 
+ - [list-access-bindings](cli-ref/organization-manager/cli-ref/v0/idp/application/linked/application/list-access-bindings.md)
+
+ - [list-assignments](cli-ref/organization-manager/cli-ref/v0/idp/application/linked/application/list-assignments.md)
+
  - [reactivate](cli-ref/organization-manager/cli-ref/v0/idp/application/linked/application/reactivate.md)
+
+ - [remove-access-bindings](cli-ref/organization-manager/cli-ref/v0/idp/application/linked/application/remove-access-bindings.md)
+
+ - [remove-assignments](cli-ref/organization-manager/cli-ref/v0/idp/application/linked/application/remove-assignments.md)
+
+ - [set-access-bindings](cli-ref/organization-manager/cli-ref/v0/idp/application/linked/application/set-access-bindings.md)
 
  - [suspend](cli-ref/organization-manager/cli-ref/v0/idp/application/linked/application/suspend.md)
 
@@ -10282,6 +10300,10 @@
 
  - [Overview](cli-ref/organization-manager/cli-ref/idp/application/linked/application/index.md)
 
+ - [add-access-bindings](cli-ref/organization-manager/cli-ref/idp/application/linked/application/add-access-bindings.md)
+
+ - [add-assignments](cli-ref/organization-manager/cli-ref/idp/application/linked/application/add-assignments.md)
+
  - [create](cli-ref/organization-manager/cli-ref/idp/application/linked/application/create.md)
 
  - [delete](cli-ref/organization-manager/cli-ref/idp/application/linked/application/delete.md)
@@ -10290,7 +10312,17 @@
 
  - [list](cli-ref/organization-manager/cli-ref/idp/application/linked/application/list.md)
 
+ - [list-access-bindings](cli-ref/organization-manager/cli-ref/idp/application/linked/application/list-access-bindings.md)
+
+ - [list-assignments](cli-ref/organization-manager/cli-ref/idp/application/linked/application/list-assignments.md)
+
  - [reactivate](cli-ref/organization-manager/cli-ref/idp/application/linked/application/reactivate.md)
+
+ - [remove-access-bindings](cli-ref/organization-manager/cli-ref/idp/application/linked/application/remove-access-bindings.md)
+
+ - [remove-assignments](cli-ref/organization-manager/cli-ref/idp/application/linked/application/remove-assignments.md)
+
+ - [set-access-bindings](cli-ref/organization-manager/cli-ref/idp/application/linked/application/set-access-bindings.md)
 
  - [suspend](cli-ref/organization-manager/cli-ref/idp/application/linked/application/suspend.md)
 

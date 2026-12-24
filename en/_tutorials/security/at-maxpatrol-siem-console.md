@@ -38,8 +38,8 @@ Create a service account in the same folder where you will be creating the trail
   1. [Navigate]({{ link-console-main }}/link/iam) to **{{ ui-key.yacloud.iam.folder.dashboard.label_iam }}**.
   1. Click **{{ ui-key.yacloud.iam.folder.service-accounts.button_add }}**.
   1. In the **{{ ui-key.yacloud.iam.folder.service-account.popup-robot_field_name }}** field, specify `maxpatrol-sa`.
-  1. In the **{{ ui-key.yacloud.iam.folder.service-account.popup-robot_field_roles }}** field, click ![plus](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud_billing.iam.folder.service-account.label_add-role }}** and select the `yds.writer` [role](../../data-streams/security/index.md#yds-writer) for the folder.
-  1. Click **{{ ui-key.yacloud_billing.iam.folder.service-account.popup-robot_button_add }}**.
+  1. In the **{{ ui-key.yacloud.iam.folder.service-account.popup-robot_field_roles }}** field, click ![plus](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.iam.folder.service-account.label_add-role }}** and select the `yds.writer` [role](../../data-streams/security/index.md#yds-writer) for the folder.
+  1. Click **{{ ui-key.yacloud.iam.folder.service-account.popup-robot_button_add }}**.
 
   Repeat these steps to create the `maxpatrol-reader-sa` service account and assign it the `yds.viewer` [role](../../data-streams/security/index.md#yds-viewer) for the folder.
 

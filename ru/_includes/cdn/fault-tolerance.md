@@ -41,7 +41,11 @@
 1. Нажмите на имя нужного ресурса.
 1. Перейдите на вкладку **{{ ui-key.yacloud.cdn.label_resource-cache }}** и нажмите **{{ ui-key.yacloud.common.edit }}**.
 1. В блоке **{{ ui-key.yacloud.cdn.label_resource-cache-cdn-cache }}** включите опцию **{{ ui-key.yacloud.cdn.label_resource-cache-cdn-cache-enabled }}**.
-1. Выберите тип настроек: **{{ ui-key.yacloud.cdn.label_resource-cache-cdn-cache-settings-type-source-settings }}** или **{{ ui-key.yacloud.cdn.label_resource-cache-cdn-cache-settings-type-custom-settings }}**. Задайте время жизни кеша.
+1. Выберите режим кеширования и задайте время жизни кеша.
+
+    * Если выбрали `{{ ui-key.yacloud.cdn.resources.label_resource-cache-cdn-cache-settings-type-origin-headers_bQ9is }}`, укажите резервный срок. Он применяется, если источник не задал срок кеширования в заголовках `Cache-Control` или `Expires`.
+    * Если выбрали `{{ ui-key.yacloud.cdn.resources.label_resource-cache-cdn-cache-settings-type-cdn-settings_wWAT7 }}`, укажите срок по умолчанию. Он не зависит от заголовков ответа источника. При необходимости задайте отдельные сроки для разных HTTP-кодов ответа.
+
 1. Нажмите **{{ ui-key.yacloud.common.save }}**.
 
 Подробные шаги приведены в [инструкции по настройке кеширования](../../cdn/operations/resources/configure-caching.md).

@@ -20,7 +20,7 @@ You can only use a [certificate](../../concepts/managed-certificate.md) from {{ 
   1. In the [management console]({{ link-console-main }}), select the [folder](../../../resource-manager/concepts/resources-hierarchy.md#folder) to add your certificate to.
   1. [Navigate]({{ link-console-main }}/link/certificate-manager) to **{{ ui-key.yacloud.iam.folder.dashboard.label_certificate-manager }}**.
   1. Click **{{ ui-key.yacloud.certificate-manager.button_empty-action }}**.
-  1. In the menu that opens, select **{{ ui-key.yacloud.certificate-manager.action_request }}**.
+  1. In the menu that opens, select **{{ ui-key.yacloud.certificate-manager.managedCertificate_7sBNF }}**.
   1. In the window that opens, enter a name for your certificate in the **{{ ui-key.yacloud.certificate-manager.metadata.field_name }}** field.
   1. Optionally, in the **Description** field, describe the certificate.
   1. In the **{{ ui-key.yacloud.certificate-manager.request.field_domains }}** field, list the domains to issue a certificate for.

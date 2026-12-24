@@ -36,13 +36,13 @@ FROM
 To set up writing data to {{ yds-full-name }}:
 
 1. [Navigate]({{ link-console-yq }}) to **{{ ui-key.yacloud.iam.folder.dashboard.label_yq_ru }}**.
-1. In the left-hand panel, select **{{ ui-key.yql.yq-ide-aside.connections.tab-text }}**.
-1. Click **{{ ui-key.yql.yq-connection-form.action_create-new }}**.
-1. In the window that opens, specify the {{ yds-full-name }} connection name in the **{{ ui-key.yql.yq-connection-form.connection-name.input-label }}** field.
-1. In the **{{ ui-key.yql.yq-connection-form.connection-type.input-label }}** field, select `{{ ui-key.yql.yq-connection.action_datastreams }}`.
-1. In the **{{ ui-key.yql.yq-connection-form.database.input-label }}** field, select the {{ ydb-full-name }} database where you created the {{ yds-full-name }} stream.
-1. In the **{{ ui-key.yql.yq-connection-form.service-account.input-label }}** field, select the service account you intend to use to write data, or create a new one and assign it the [`yds.writer`](../../data-streams/security/index.md#yds-writer) role.
-1. Click **{{ ui-key.yql.yq-connection-form.create.button-text }}**.
+1. In the left-hand panel, select **Connections**.
+1. Click **Create new**.
+1. In the window that opens, specify the {{ yds-full-name }} connection name in the **Name** field.
+1. In the **Type** field, select `{{ yds-name }}`.
+1. In the **Database** field, select the {{ ydb-full-name }} database where you created the {{ yds-full-name }} stream.
+1. In the **Service account** field, select the service account you intend to use to write data, or create a new one and assign it the [`yds.writer`](../../data-streams/security/index.md#yds-writer) role.
+1. Click **Create**.
 
 ## Data model {#data-model}
 

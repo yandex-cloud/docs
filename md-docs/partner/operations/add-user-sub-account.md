@@ -40,7 +40,7 @@
 
      - Локальный пользователь
 
-        Для создания [локального пользователя](../../iam/concepts/users/accounts.md#local) в [пуле](../../organization/concepts/user-pools.md) в выпадающем списке выберите **Создать нового пользователя**.
+        Для создания [локального пользователя](../../iam/concepts/users/accounts.md#local) в [пуле](../../organization/concepts/user-pools.md) в выпадающем списке выберите **Создать локального пользователя**.
 
      {% endlist %}
 

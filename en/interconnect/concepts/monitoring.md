@@ -17,8 +17,8 @@ To check the status of a [trunk’s](trunk.md) physical port using {{ monium-nam
 - Management console {#console}
 
   1. [Navigate to]({{ link-monium }}) the {{ monium-name }} home page.
-  1. In the left-hand panel, select ![alt](../../_assets/console-icons/layout-cells-large.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.dashboards.title }}**.
-  1. Navigate to the **{{ ui-key.yacloud_monitoring.dashboard.tab.service-dashboards }}** tab.
+  1. In the left-hand panel, select ![alt](../../_assets/console-icons/layout-cells-large.svg) **Dashboards**.
+  1. Navigate to the **Service dashboards** tab.
   1. In the dashboard list, select `Interconnect — Direct Trunk Connection Overview`.
   1. In the top-left corner, in the **Resource ID** field, select the trunk ID.
 
@@ -35,8 +35,8 @@ To check BGP connectivity status for a [private](priv-con.md) or [public](pub-co
 - Management console {#console}
 
   1. [Navigate to]({{ link-monium }}) the {{ monium-name }} home page.
-  1. In the left-hand panel, select ![alt](../../_assets/console-icons/layout-cells-large.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.dashboards.title }}**.
-  1. Navigate to the **{{ ui-key.yacloud_monitoring.dashboard.tab.service-dashboards }}** tab.
+  1. In the left-hand panel, select ![alt](../../_assets/console-icons/layout-cells-large.svg) **Dashboards**.
+  1. Navigate to the **Service dashboards** tab.
   1. In the dashboard list, select `Interconnect — Private/Public Connection Overview`.
   1. In the top-left corner, in the **Resource ID** field, select the ID of the private or public connection.
 

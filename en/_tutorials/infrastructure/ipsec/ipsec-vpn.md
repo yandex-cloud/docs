@@ -132,7 +132,7 @@ At this stage, you will reserve two static IP addresses for IPsec gateways and c
     * In the **{{ ui-key.yacloud.compute.instances.create.field_user }}** field, specify `ipsec`.
     * In the **{{ ui-key.yacloud.compute.instances.create.field_key }}** field:
 
-        * Click **{{ ui-key.yacloud.compute.instances.create.button_add-ssh-key }}**.
+        * Click **{{ ui-key.yacloud.components.ssh-key-select-field.button_add-ssh-key }}**.
         * Specify the SSH key name.
         * Upload the [previously created](#create-ssh-keys) public SSH key or paste its contents into the appropriate field.
         * Click **{{ ui-key.yacloud.common.add }}**.
@@ -385,7 +385,7 @@ Create a VM you will use as a remote IPsec gateway.
 
         If there are no saved SSH keys in your profile, or you want to add a new key:
 
-        * Click **{{ ui-key.yacloud.compute.instances.create.button_add-ssh-key }}**.
+        * Click **{{ ui-key.yacloud.components.ssh-key-select-field.button_add-ssh-key }}**.
         * Specify the SSH key name.
         * Upload the [previously created](#create-ssh-keys) public SSH key or paste its contents into the appropriate field.
         * Click **{{ ui-key.yacloud.common.add }}**.

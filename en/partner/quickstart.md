@@ -83,7 +83,7 @@ The billing account requirements are as follows: {#restrictions}
 
 * Billing account type: [Business account](../billing/concepts/billing-account.md#ba-types).
 * A business account issued to a business residing in the Russian Federation.
-* Payment method: **{{ ui-key.yacloud_billing.billing.account.create-new.payment-type_label_invoice }}**.
+* Payment method: **Bank transfer**.
 
 1. Click **Create billing account**.
 

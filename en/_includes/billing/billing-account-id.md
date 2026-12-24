@@ -4,7 +4,7 @@
 
   1. {% include [move-to-billing-step](../../billing/_includes/move-to-billing-step.md) %}
   1. Select the account whose ID you want to find out.
-  1. Billing account ID is displayed on your account page under **{{ ui-key.yacloud_org.billing.account.dashboard-info.title_main }}** → **{{ ui-key.yacloud_billing.billing.account.overview.section_account-data }}**.
+  1. Billing account ID is displayed on your account page under **{{ ui-key.yacloud_org.billing.account.dashboard-info.title_main }}** → **{{ ui-key.yacloud_org.billing.account.overview.section_account-data }}**.
 
 
 

@@ -111,7 +111,7 @@
 
     1. Если вы планируете использовать маппинг групп, добавьте атрибут для передачи групп:
 
-        1. Нажмите ![plus](../../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud_org.organization.apps.AppPageLayout.action_add_group_attribute }}**.
+        1. Нажмите ![plus](../../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud_org.organization.apps.AppAttributesPage.action_add_group_attribute_cGM1b }}**.
         1. В поле **{{ ui-key.yacloud_org.organization.apps.GroupAttributeFormDialog.field_attribute_name_rPYTn }}** введите `http://schemas.xmlsoap.org/claims/Group`.
         1. В поле **{{ ui-key.yacloud_org.organization.apps.GroupAttributeFormDialog.field_group_attribute_value_oxrpu }}** выберите **{{ ui-key.yacloud_org.organization.apps.field_group_assigned_amGdu }}**.
         1. В поле **Значение** укажите `GroupClaims.name`.

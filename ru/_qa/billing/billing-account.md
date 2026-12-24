@@ -25,7 +25,7 @@
 #### Я создал новый платежный бизнес-аккаунт, а он заблокирован. Почему? {#blocked-account}
 
 Скорее всего, ранее вы уже создавали платежный бизнес-аккаунт, для которого был активирован пробный период. В рамках пробного периода вашему платежному аккаунту выдается стартовый грант. Так как стартовый грант может быть выдан только на один платежный аккаунт, то при повторной регистрации вы не можете использовать пробный период и новый платежный аккаунт создается в статусе `SUSPENDED`.
-Чтобы разблокировать новый платежный аккаунт, [активируйте платную версию](../../billing/operations/activate-commercial.md) и [пополните баланс лицевого счета](../../billing/operations/pay-the-bill.md) на минимальную сумму (минимальная сумма указана в окне **{{ ui-key.yacloud_billing.billing.account.dashboard.button_refill }}**).
+Чтобы разблокировать новый платежный аккаунт, [активируйте платную версию](../../billing/operations/activate-commercial.md) и [пополните баланс лицевого счета](../../billing/operations/pay-the-bill.md) на минимальную сумму (минимальная сумма указана в окне **Пополнить счет**).
 
 #### Как разблокировать платежный аккаунт, если он был заблокирован из-за подозрительной активности? {#verification-payment}
 
@@ -37,7 +37,7 @@
 
 #### Почему после создания платежного аккаунта я не получил письмо с описанием дальнейших действий? {#account-notification}
 
-Если вы выбрали способ оплаты **{{ ui-key.yacloud_billing.billing.account.create-new.payment-type_label_invoice }}** или если плательщик — нерезидент РФ и РК, вы получите письмо с описанием дальнейших действий на почту, указанную в аккаунте Яндекса или Яндекс 360. Вы также можете получить такое письмо в случае выбора способа оплаты **{{ ui-key.yacloud_billing.billing.account.create-new.payment-type_label_card }}**, если после создания платежного аккаунта потребуется его верификация. После проверки документов и данных ваш платежный аккаунт может быть активирован, и вы сможете начать пользоваться {{ yandex-cloud }}.
+Если вы выбрали способ оплаты **Банковский перевод** или если плательщик — нерезидент РФ и РК, вы получите письмо с описанием дальнейших действий на почту, указанную в аккаунте Яндекса или Яндекс 360. Вы также можете получить такое письмо в случае выбора способа оплаты **{{ ui-key.yacloud_org.billing.account.dashboard-info.payment-type_label_card }}**, если после создания платежного аккаунта потребуется его верификация. После проверки документов и данных ваш платежный аккаунт может быть активирован, и вы сможете начать пользоваться {{ yandex-cloud }}.
 Если вы так и не получили письмо, отправьте запрос на электронную почту [{{ billing-docs-email }}](mailto:{{ billing-docs-email }}).
 
 {% include [change-payment-docs](../../billing/_includes/change-payment-docs.md) %}
@@ -58,7 +58,7 @@
 
 Если страница подтверждения 3-D Secure не открывается, проверьте расширения браузера, которые могут блокировать ее содержимое. Если не получается привязать карту в мобильном приложении, попробуйте [привязать ее в сервисе {{ billing-name }}](../../billing/operations/pin-card.md).
 
-Можно попробовать другую карту или, для юридического лица, создать платежный аккаунт со способом оплаты **{{ ui-key.yacloud_billing.billing.account.create-new.payment-type_label_invoice }}**. Если ошибка `Couldn't link card` сохраняется, передайте в поддержку [сведения об ошибке оплаты](../../billing/qa/payment.md#card-payment-failed).
+Можно попробовать другую карту или, для юридического лица, создать платежный аккаунт со способом оплаты **Банковский перевод**. Если ошибка `Couldn't link card` сохраняется, передайте в поддержку [сведения об ошибке оплаты](../../billing/qa/payment.md#card-payment-failed).
 
 #### Что произойдет, если не привязать банковскую карту при создании платежного аккаунта? {#no-linked-card}
 
@@ -132,10 +132,10 @@
    1. {% include [move-to-billing-step](../../billing/_includes/move-to-billing-step.md) %}
    1. Выберите платежный аккаунт.
    1. Перейдите на страницу ![image](../../_assets/console-icons/flag.svg) **{{ ui-key.yacloud_org.billing.account.switch_overview }}**.
-   1. Нажмите ссылку **{{ ui-key.yacloud_billing.billing.account.dashboard-info.company_label_edit_ru }}**. 
+   1. Нажмите ссылку **Редактировать данные в Яндекс Балансе**. 
       Вы будете перенаправлены в сервис [Яндекс Баланс](https://balance.yandex.ru/).
    1. Выберите плательщика и нажмите кнопку **{{ ui-key.yacloud.common.edit }}**.
-   1. В разделе **Платежные реквизиты** заполните поле **{{ ui-key.yacloud_billing.billing.account.overview.company_label_rs }}**.
+   1. В разделе **Платежные реквизиты** заполните поле **Расчетный счет**.
 
 {% endlist %}
 
@@ -154,7 +154,7 @@
 #### Как перестать пользоваться платформой и удалить платежный аккаунт? {#delete-account}
 
 
-Удалите все [облака](../../resource-manager/concepts/resources-hierarchy.md#cloud), [каталоги](../../resource-manager/concepts/resources-hierarchy.md#folder) и ресурсы в них, [погасите существующую задолженность](../../billing/concepts/billing-threshold.md#arrears) и выберите **{{ ui-key.yacloud_billing.billing.account.dashboard.label_inactivation }}** на странице платежного аккаунта в сервисе [**{{ billing-name }}**]({{ link-console-billing }}). Подробнее в разделе [{#T}](../../billing/operations/delete-account.md).
+Удалите все [облака](../../resource-manager/concepts/resources-hierarchy.md#cloud), [каталоги](../../resource-manager/concepts/resources-hierarchy.md#folder) и ресурсы в них, [погасите существующую задолженность](../../billing/concepts/billing-threshold.md#arrears) и выберите **Удалить** на странице платежного аккаунта в сервисе [**{{ billing-name }}**]({{ link-console-billing }}). Подробнее в разделе [{#T}](../../billing/operations/delete-account.md).
 
 
 

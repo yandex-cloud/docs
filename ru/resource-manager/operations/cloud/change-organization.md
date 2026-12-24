@@ -31,7 +31,7 @@ alternate:
 
   1. В [консоли управления]({{ link-console-main }}) на панели сверху нажмите ![image](../../../_assets/console-icons/layout-side-content-left.svg) или ![image](../../../_assets/console-icons/chevron-down.svg) и выберите нужное облако.
   1. На панели сверху рядом нажмите ![image](../../../_assets/console-icons/ellipsis.svg) и выберите **{{ ui-key.yacloud.common.edit }}**.
-  1. В открывшемся окне в поле **{{ ui-key.yacloud.iam.cloud.change-org.popup-change-org_label_org }}** выберите новую организацию.
+  1. В открывшемся окне в поле **{{ ui-key.yacloud.iam.cloud.edit.popup-edit-cloud_label_organization }}** выберите новую организацию.
   1. Нажмите **{{ ui-key.yacloud.iam.cloud.edit.popup-edit-cloud_button_save }}**.
 
 - API {#api}

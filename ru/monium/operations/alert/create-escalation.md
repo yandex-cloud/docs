@@ -28,7 +28,7 @@ alternate:
 
 - Интерфейс {{ monium-name }} {#console}
 
-  1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![alt](../../../_assets/console-icons/shield-exclamation.svg) **Алерты и SLO** → ![alt](../../../_assets/console-icons/bell.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.notification-methods.title }}**.
+  1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![alt](../../../_assets/console-icons/shield-exclamation.svg) **Алерты и SLO** → ![alt](../../../_assets/console-icons/bell.svg) **Способы уведомления**.
   1. Вверху справа нажмите **Создать** → **Политику эскалации**.
   1. Укажите **Имя** и **Описание** (опционально).
   
@@ -94,7 +94,7 @@ alternate:
         Количество шагов эскалации не ограничено.
 
   1. Перетаскивайте шаги, чтобы выстроить нужный порядок эскалации.
-  1. Нажмите **{{ ui-key.yacloud_monitoring.actions.common.create }}**.
+  1. Нажмите **Создать**.
 
 {% endlist %}
 
@@ -106,7 +106,7 @@ alternate:
 
 - Интерфейс {{ monium-name }} {#console}
 
-  1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![alt](../../../_assets/console-icons/shield-exclamation.svg) **Алерты и SLO** → ![alt](../../../_assets/console-icons/megaphone.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.alerts.title }}**.
+  1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![alt](../../../_assets/console-icons/shield-exclamation.svg) **Алерты и SLO** → ![alt](../../../_assets/console-icons/megaphone.svg) **Алерты**.
   1. Откройте для редактирования или [создайте алерт](create-alert.md).
   1. Добавьте метод отправки уведомлений и выберите в списке политику эскалаций.
 
@@ -123,7 +123,7 @@ alternate:
 - Интерфейс {{ monium-name }} {#console}
 
   * Добавьте виджет на [дашборд](../dashboard/add-widget.md#escalation).
-  * Перейдите в раздел ![alt](../../../_assets/console-icons/shield-exclamation.svg) **Алерты и SLO** → ![alt](../../../_assets/console-icons/triangle-thunderbolt.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.notification-feed.title }}**.
+  * Перейдите в раздел ![alt](../../../_assets/console-icons/shield-exclamation.svg) **Алерты и SLO** → ![alt](../../../_assets/console-icons/triangle-thunderbolt.svg) **Лента уведомлений**.
 
 {% endlist %}
 
@@ -133,10 +133,10 @@ alternate:
 
 - Интерфейс {{ monium-name }} {#console}
 
-  1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![alt](../../../_assets/console-icons/shield-exclamation.svg) **Алерты и SLO** → ![alt](../../../_assets/console-icons/bell.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.notification-methods.title }}**.
+  1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![alt](../../../_assets/console-icons/shield-exclamation.svg) **Алерты и SLO** → ![alt](../../../_assets/console-icons/bell.svg) **Способы уведомления**.
   1. Напротив политики эскалации нажмите ![image](../../../_assets/console-icons/ellipsis.svg) и выберите **{{ ui-key.yacloud.common.edit }}**.
   1. Укажите новые параметры политики.
-  1. Нажмите **{{ ui-key.yacloud_monitoring.actions.common.save }}**.
+  1. Нажмите **Сохранить**.
 
 {% endlist %}
 

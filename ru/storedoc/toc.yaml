@@ -5,6 +5,8 @@ items:
     href: quickstart.md
   - name: Пошаговые инструкции
     items:
+      - name: Проведение учений
+        href: operations/zonal-shift.md
       - name: Все инструкции
         href: operations/index.md
       - name: Кластеры
@@ -98,6 +100,8 @@ items:
         href: tutorials/migration-from-kafka.md
   - name: Концепции
     items:
+      - name: Учения с отключением зоны доступности
+        href: concepts/zonal-shift.md
       - name: Взаимосвязь ресурсов сервиса
         href: concepts/index.md
       - name: Классы хостов
@@ -602,6 +606,8 @@ items:
                 href: api-ref/grpc/Cluster/restartHosts.md
               - name: StepdownHosts
                 href: api-ref/grpc/Cluster/stepdownHosts.md
+              - name: PromoteHosts
+                href: api-ref/grpc/Cluster/promoteHosts.md
               - name: ListAccessBindings
                 href: api-ref/grpc/Cluster/listAccessBindings.md
               - name: SetAccessBindings
@@ -774,6 +780,8 @@ items:
                 href: api-ref/Cluster/restartHosts.md
               - name: StepdownHosts
                 href: api-ref/Cluster/stepdownHosts.md
+              - name: PromoteHosts
+                href: api-ref/Cluster/promoteHosts.md
               - name: ListAccessBindings
                 href: api-ref/Cluster/listAccessBindings.md
               - name: SetAccessBindings

@@ -185,7 +185,7 @@
    - Консоль управления {#console}
 
      1. В [консоли управления]({{ link-console-main }}) выберите каталог, в котором будет создана прерываемая ВМ.
-     1. [Перейдите]({{ link-console-main }}/link/compute) в сервис **{{ ui-key.yacloud_billing.iam.folder.dashboard.label_compute }}**.
+     1. [Перейдите]({{ link-console-main }}/link/compute) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_compute }}**.
      1. Выберите виртуальную машину `my-rds-vm`.
      1. Нажмите ![image](../../_assets/console-icons/ellipsis.svg) и выберите пункт **{{ ui-key.yacloud.compute.instances.button_action-restart }}**.
    

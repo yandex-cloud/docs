@@ -1,1 +1,1 @@
-Чтобы запустить проект, нажмите кнопку **{{ ui-key.yc-ui-datasphere.project-page.project-card.go-to-jupyter }}**.
+Чтобы запустить проект, нажмите кнопку **Открыть проект в JupyterLab**.

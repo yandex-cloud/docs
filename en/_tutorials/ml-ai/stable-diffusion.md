@@ -28,11 +28,11 @@ The cost of using the model includes a fee for running code cells (see [{{ ml-pl
 ### Create a project {#create-project}
 
 1. Open the {{ ml-platform-name }} [home page]({{ link-datasphere-main }}).
-1. In the left-hand panel, select ![image](../../_assets/console-icons/circles-concentric.svg) **{{ ui-key.yc-ui-datasphere.common.spaces }}**.
+1. In the left-hand panel, select ![image](../../_assets/console-icons/circles-concentric.svg) **Communities**.
 1. Select the community where you want to create a project.
-1. On the community page, click ![image](../../_assets/console-icons/folder-plus.svg) **{{ ui-key.yc-ui-datasphere.projects.create-project }}**.
+1. On the community page, click ![image](../../_assets/console-icons/folder-plus.svg) **Create project**.
 1. In the window that opens, enter `Stable Diffusion` as your project name and add a description (optional).
-1. Click **{{ ui-key.yc-ui-datasphere.common.create }}**.
+1. Click **Create**.
 
 ### Create a notebook and install the libraries {#install-libraries}
 

@@ -31,13 +31,13 @@
 
   1. Перейдите на главную страницу [{{ monium-name }}]({{ link-monium }}).
   1. В верхней панели нажмите название текущего проекта и выберите проект каталога с трейлом.
-  1. На панели слева выберите ![alt](../../_assets/console-icons/shield-exclamation.svg) **Алерты и SLO** → ![alt](../../_assets/console-icons/bell.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.notification-methods.title }}**.
-  1. В правом верхнем углу нажмите кнопку **{{ ui-key.yacloud_monitoring.actions.common.create }}** и выберите **{{ ui-key.yacloud_monitoring.notification-methods.create-button.channel }}**.
+  1. На панели слева выберите ![alt](../../_assets/console-icons/shield-exclamation.svg) **Алерты и SLO** → ![alt](../../_assets/console-icons/bell.svg) **Способы уведомления**.
+  1. В правом верхнем углу нажмите кнопку **Создать** и выберите **Канал уведомления**.
   1. Укажите параметры канала:
-     * В поле **{{ ui-key.yacloud_monitoring.channel.field_name }}** укажите `alerts-channel`.
-     * В поле **{{ ui-key.yacloud_monitoring.channel.field_method }}** выберите метод уведомлений и заполните его параметры.
+     * В поле **Имя** укажите `alerts-channel`.
+     * В поле **Метод** выберите метод уведомлений и заполните его параметры.
      * В поле **По умолчанию для уровней** оставьте все уровни невыбранными: далее вы подключите канал к конкретным алертам.
-  1. Нажмите кнопку **{{ ui-key.yacloud_monitoring.actions.common.save }}**.
+  1. Нажмите кнопку **Сохранить**.
 
 {% endlist %}
 
@@ -59,10 +59,10 @@
 
   1. Перейдите на главную страницу [{{ monium-name }}]({{ link-monium }}).
   1. В верхней панели нажмите название текущего проекта и выберите проект каталога с трейлом.
-  1. На панели слева выберите ![alt](../../_assets/console-icons/shield-exclamation.svg) **Алерты и SLO** → ![alt](../../_assets/console-icons/megaphone.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.alerts.title }}**.
-  1. В правом верхнем углу нажмите кнопку **{{ ui-key.yacloud_monitoring.monitoring-alerts.header.create-button }}** и выберите **{{ ui-key.yacloud_monitoring.monitoring-alerts.button.create-custom-title }}**.
-  1. В поле **{{ ui-key.yacloud_monitoring.alert.title_name }}** укажите `deactivating-trail-alert`.
-  1. В блоке **{{ ui-key.yacloud_monitoring.alert.title_alerts-config }}** задайте метки запроса `A`:
+  1. На панели слева выберите ![alt](../../_assets/console-icons/shield-exclamation.svg) **Алерты и SLO** → ![alt](../../_assets/console-icons/megaphone.svg) **Алерты**.
+  1. В правом верхнем углу нажмите кнопку **Создать** и выберите **Пользовательский**.
+  1. В поле **Название** укажите `deactivating-trail-alert`.
+  1. В блоке **Настройки алерта** задайте метки запроса `A`:
 
      * `project = folder__<идентификатор_каталога>` — проект каталога с трейлом.
      * `cluster = default`.
@@ -74,17 +74,17 @@
   1. В блоке **Условия срабатывания** задайте параметры:
 
      * **Запрос для проверки** — `A`.
-     * **Функция агрегации** — **{{ ui-key.yacloud_monitoring.monitoring-alerts.threshold-type.last-non-nan }}**.
-     * **{{ ui-key.yacloud_monitoring.monitoring-alerts.threshold-table.trigger-condition }}** — **{{ ui-key.yacloud_monitoring.alert.title_comparison-ne }}**.
-     * **{{ ui-key.yacloud_monitoring.alert.label_warning }}** — очистите поле: в примере используется только порог `Alarm`.
-     * **{{ ui-key.yacloud_monitoring.alert.label_alarm }}** — `0`.
-     * **{{ ui-key.yacloud_monitoring.alert.label_evaluation-window }}** — `5m`.
+     * **Функция агрегации** — **Последнее значение**.
+     * **Функция сравнения** — **Не равно**.
+     * **{{ ui-key.yacloud.dashboard.monium.statusWarning }}** — очистите поле: в примере используется только порог `Alarm`.
+     * **{{ ui-key.yacloud.dashboard.monium.statusAlarm }}** — `0`.
+     * **Окно вычисления** — `5m`.
 
   1. В блоке **Обработка отсутствия данных** для параметров **Отсутствие точек в окне вычисления** и **Отсутствие метрик по селектору** выберите `No data`. Это позволит отличать отсутствие данных от нулевого значения метрики.
 
-  1. В блоке **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.notification-channels }}** нажмите **{{ ui-key.yacloud_monitoring.actions.common.edit }}**. Добавьте канал `alerts-channel`, [созданный ранее](#create-channel), и выберите статусы срабатывания: `Alarm`, `No data` и `OK`.
-  1. Нажмите **{{ ui-key.yacloud_monitoring.monitoring-alerts.action.calculate-alert }}**. Убедитесь, что запрос возвращает нужные метрики и статус алерта соответствует их значениям.
-  1. Нажмите кнопку **{{ ui-key.yacloud_monitoring.actions.common.create }}**.
+  1. В блоке **Уведомления** нажмите **Редактировать**. Добавьте канал `alerts-channel`, [созданный ранее](#create-channel), и выберите статусы срабатывания: `Alarm`, `No data` и `OK`.
+  1. Нажмите **Проверить результат**. Убедитесь, что запрос возвращает нужные метрики и статус алерта соответствует их значениям.
+  1. Нажмите кнопку **Создать**.
 
 {% endlist %}
 
@@ -96,7 +96,7 @@
 
 Нулевая частота доставки также возможна, если новых событий нет. Используйте этот алерт для трейлов с регулярным потоком событий. При срабатывании сравните [частоту обработки и доставки событий](#create-missing-events-chart) и проверьте [лог диагностики](../../audit-trails/concepts/diagnostics.md).
 
-Для параметра **{{ ui-key.yacloud_monitoring.alert.label_evaluation-window }}** задайте интервал, превышающий обычные паузы между доставками, например `15m`. Выберите его по графику доставки событий: частота зависит от активности ресурсов в области сбора трейла.
+Для параметра **Окно вычисления** задайте интервал, превышающий обычные паузы между доставками, например `15m`. Выберите его по графику доставки событий: частота зависит от активности ресурсов в области сбора трейла.
 
 {% list tabs group=instructions %}
 
@@ -104,10 +104,10 @@
 
   1. Перейдите на главную страницу [{{ monium-name }}]({{ link-monium }}).
   1. В верхней панели нажмите название текущего проекта и выберите проект каталога с трейлом.
-  1. На панели слева выберите ![alt](../../_assets/console-icons/shield-exclamation.svg) **Алерты и SLO** → ![alt](../../_assets/console-icons/megaphone.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.alerts.title }}**.
-  1. В правом верхнем углу нажмите кнопку **{{ ui-key.yacloud_monitoring.monitoring-alerts.header.create-button }}** и выберите **{{ ui-key.yacloud_monitoring.monitoring-alerts.button.create-custom-title }}**.
-  1. В поле **{{ ui-key.yacloud_monitoring.alert.title_name }}** укажите `stopping-logs-alert`.
-  1. В блоке **{{ ui-key.yacloud_monitoring.alert.title_alerts-config }}** задайте метки запроса `A`:
+  1. На панели слева выберите ![alt](../../_assets/console-icons/shield-exclamation.svg) **Алерты и SLO** → ![alt](../../_assets/console-icons/megaphone.svg) **Алерты**.
+  1. В правом верхнем углу нажмите кнопку **Создать** и выберите **Пользовательский**.
+  1. В поле **Название** укажите `stopping-logs-alert`.
+  1. В блоке **Настройки алерта** задайте метки запроса `A`:
 
      * `project = folder__<идентификатор_каталога>` — проект каталога с трейлом.
      * `cluster = default`.
@@ -118,17 +118,17 @@
   1. В блоке **Условия срабатывания** задайте параметры:
 
      * **Запрос для проверки** — `A`.
-     * **Функция агрегации** — **{{ ui-key.yacloud_monitoring.monitoring-alerts.threshold-type.at-all-times }}**.
-     * **{{ ui-key.yacloud_monitoring.monitoring-alerts.threshold-table.trigger-condition }}** — **{{ ui-key.yacloud_monitoring.alert.title_comparison-eq }}**.
-     * **{{ ui-key.yacloud_monitoring.alert.label_warning }}** — очистите поле: в примере используется только порог `Alarm`.
-     * **{{ ui-key.yacloud_monitoring.alert.label_alarm }}** — `0`.
-     * **{{ ui-key.yacloud_monitoring.alert.label_evaluation-window }}** — `<окно_вычисления>`.
+     * **Функция агрегации** — **Все значения**.
+     * **Функция сравнения** — **Равно**.
+     * **{{ ui-key.yacloud.dashboard.monium.statusWarning }}** — очистите поле: в примере используется только порог `Alarm`.
+     * **{{ ui-key.yacloud.dashboard.monium.statusAlarm }}** — `0`.
+     * **Окно вычисления** — `<окно_вычисления>`.
 
   1. В блоке **Обработка отсутствия данных** для параметров **Отсутствие точек в окне вычисления** и **Отсутствие метрик по селектору** выберите `No data`. Это позволит отличать отсутствие данных от нулевого значения метрики.
 
-  1. В блоке **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.notification-channels }}** нажмите **{{ ui-key.yacloud_monitoring.actions.common.edit }}**. Добавьте канал `alerts-channel`, [созданный ранее](#create-channel), и выберите статусы срабатывания: `Alarm`, `No data` и `OK`.
-  1. Нажмите **{{ ui-key.yacloud_monitoring.monitoring-alerts.action.calculate-alert }}**. Убедитесь, что запрос возвращает нужные метрики и статус алерта соответствует их значениям.
-  1. Нажмите кнопку **{{ ui-key.yacloud_monitoring.actions.common.create }}**.
+  1. В блоке **Уведомления** нажмите **Редактировать**. Добавьте канал `alerts-channel`, [созданный ранее](#create-channel), и выберите статусы срабатывания: `Alarm`, `No data` и `OK`.
+  1. Нажмите **Проверить результат**. Убедитесь, что запрос возвращает нужные метрики и статус алерта соответствует их значениям.
+  1. Нажмите кнопку **Создать**.
 
 {% endlist %}
 
@@ -144,10 +144,10 @@
 
   1. Перейдите на главную страницу [{{ monium-name }}]({{ link-monium }}).
   1. В верхней панели нажмите название текущего проекта и выберите проект каталога с трейлом.
-  1. На панели слева выберите ![alt](../../_assets/console-icons/shield-exclamation.svg) **Алерты и SLO** → ![alt](../../_assets/console-icons/megaphone.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.alerts.title }}**.
-  1. В правом верхнем углу нажмите кнопку **{{ ui-key.yacloud_monitoring.monitoring-alerts.header.create-button }}** и выберите **{{ ui-key.yacloud_monitoring.monitoring-alerts.button.create-custom-title }}**.
-  1. В поле **{{ ui-key.yacloud_monitoring.alert.title_name }}** укажите `number-trails-alert`.
-  1. В блоке **{{ ui-key.yacloud_monitoring.alert.title_alerts-config }}** задайте метки запроса `A`:
+  1. На панели слева выберите ![alt](../../_assets/console-icons/shield-exclamation.svg) **Алерты и SLO** → ![alt](../../_assets/console-icons/megaphone.svg) **Алерты**.
+  1. В правом верхнем углу нажмите кнопку **Создать** и выберите **Пользовательский**.
+  1. В поле **Название** укажите `number-trails-alert`.
+  1. В блоке **Настройки алерта** задайте метки запроса `A`:
 
      * `project = folder__<идентификатор_каталога>` — проект каталога с трейлом.
      * `cluster = default`.
@@ -157,17 +157,17 @@
   1. В блоке **Условия срабатывания** задайте параметры:
 
      * **Запрос для проверки** — `A`.
-     * **Функция агрегации** — **{{ ui-key.yacloud_monitoring.monitoring-alerts.threshold-type.last-non-nan }}**.
-     * **{{ ui-key.yacloud_monitoring.monitoring-alerts.threshold-table.trigger-condition }}** — **{{ ui-key.yacloud_monitoring.alert.title_comparison-ne }}**.
-     * **{{ ui-key.yacloud_monitoring.alert.label_warning }}** — очистите поле: в примере используется только порог `Alarm`.
-     * **{{ ui-key.yacloud_monitoring.alert.label_alarm }}** — `<текущее_количество_трейлов>`.
-     * **{{ ui-key.yacloud_monitoring.alert.label_evaluation-window }}** — `5m`.
+     * **Функция агрегации** — **Последнее значение**.
+     * **Функция сравнения** — **Не равно**.
+     * **{{ ui-key.yacloud.dashboard.monium.statusWarning }}** — очистите поле: в примере используется только порог `Alarm`.
+     * **{{ ui-key.yacloud.dashboard.monium.statusAlarm }}** — `<текущее_количество_трейлов>`.
+     * **Окно вычисления** — `5m`.
 
   1. В блоке **Обработка отсутствия данных** для параметров **Отсутствие точек в окне вычисления** и **Отсутствие метрик по селектору** выберите `No data`. Это позволит отличать отсутствие данных от нулевого значения метрики.
 
-  1. В блоке **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.notification-channels }}** нажмите **{{ ui-key.yacloud_monitoring.actions.common.edit }}**. Добавьте канал `alerts-channel`, [созданный ранее](#create-channel), и выберите статусы срабатывания: `Alarm`, `No data` и `OK`.
-  1. Нажмите **{{ ui-key.yacloud_monitoring.monitoring-alerts.action.calculate-alert }}**. Убедитесь, что запрос возвращает нужные метрики и статус алерта соответствует их значениям.
-  1. Нажмите кнопку **{{ ui-key.yacloud_monitoring.actions.common.create }}**.
+  1. В блоке **Уведомления** нажмите **Редактировать**. Добавьте канал `alerts-channel`, [созданный ранее](#create-channel), и выберите статусы срабатывания: `Alarm`, `No data` и `OK`.
+  1. Нажмите **Проверить результат**. Убедитесь, что запрос возвращает нужные метрики и статус алерта соответствует их значениям.
+  1. Нажмите кнопку **Создать**.
 
 {% endlist %}
 
@@ -181,32 +181,32 @@
 
   1. Перейдите на главную страницу [{{ monium-name }}]({{ link-monium }}).
   1. В верхней панели нажмите название текущего проекта и выберите проект каталога с трейлом.
-  1. На панели слева выберите ![alt](../../_assets/console-icons/shield-exclamation.svg) **Алерты и SLO** → ![alt](../../_assets/console-icons/megaphone.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.alerts.title }}**.
-  1. В правом верхнем углу нажмите кнопку **{{ ui-key.yacloud_monitoring.monitoring-alerts.header.create-button }}** и выберите **{{ ui-key.yacloud_monitoring.monitoring-alerts.button.create-custom-title }}**.
-  1. В поле **{{ ui-key.yacloud_monitoring.alert.title_name }}** укажите `trail-quota-alert`.
-  1. В блоке **{{ ui-key.yacloud_monitoring.alert.title_alerts-config }}** задайте метки запроса `A`:
+  1. На панели слева выберите ![alt](../../_assets/console-icons/shield-exclamation.svg) **Алерты и SLO** → ![alt](../../_assets/console-icons/megaphone.svg) **Алерты**.
+  1. В правом верхнем углу нажмите кнопку **Создать** и выберите **Пользовательский**.
+  1. В поле **Название** укажите `trail-quota-alert`.
+  1. В блоке **Настройки алерта** задайте метки запроса `A`:
 
      * `project = folder__<идентификатор_каталога>` — проект каталога с трейлом.
      * `cluster = default`.
      * `service = __audit-trails__`.
      * `name = quota.trails_count.usage`.
 
-  1. Нажмите **{{ ui-key.yacloud_monitoring.querystring.action.add-query }}** и создайте запрос `B` с теми же метками, но с `name = quota.trails_count.limit`.
+  1. Нажмите **Добавить запрос** и создайте запрос `B` с теми же метками, но с `name = quota.trails_count.limit`.
   1. Добавьте запрос `C`, переключите его в текстовый режим ![code](../../_assets/console-icons/code.svg) и введите `100 * A / B` — процент использования квоты.
   1. В блоке **Условия срабатывания** задайте параметры:
 
      * **Запрос для проверки** — `C`.
-     * **Функция агрегации** — **{{ ui-key.yacloud_monitoring.monitoring-alerts.threshold-type.last-non-nan }}**.
-     * **{{ ui-key.yacloud_monitoring.monitoring-alerts.threshold-table.trigger-condition }}** — **{{ ui-key.yacloud_monitoring.alert.title_comparison-gt }}**.
-     * **{{ ui-key.yacloud_monitoring.alert.label_warning }}** — очистите поле: в примере используется только порог `Alarm`.
-     * **{{ ui-key.yacloud_monitoring.alert.label_alarm }}** — `80`.
-     * **{{ ui-key.yacloud_monitoring.alert.label_evaluation-window }}** — `5m`.
+     * **Функция агрегации** — **Последнее значение**.
+     * **Функция сравнения** — **Больше**.
+     * **{{ ui-key.yacloud.dashboard.monium.statusWarning }}** — очистите поле: в примере используется только порог `Alarm`.
+     * **{{ ui-key.yacloud.dashboard.monium.statusAlarm }}** — `80`.
+     * **Окно вычисления** — `5m`.
 
   1. В блоке **Обработка отсутствия данных** для параметров **Отсутствие точек в окне вычисления** и **Отсутствие метрик по селектору** выберите `No data`. Это позволит отличать отсутствие данных от нулевого значения метрики.
 
-  1. В блоке **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.notification-channels }}** нажмите **{{ ui-key.yacloud_monitoring.actions.common.edit }}**. Добавьте канал `alerts-channel`, [созданный ранее](#create-channel), и выберите статусы срабатывания: `Alarm`, `No data` и `OK`.
-  1. Нажмите **{{ ui-key.yacloud_monitoring.monitoring-alerts.action.calculate-alert }}**. Убедитесь, что запрос возвращает нужные метрики и статус алерта соответствует их значениям.
-  1. Нажмите кнопку **{{ ui-key.yacloud_monitoring.actions.common.create }}**.
+  1. В блоке **Уведомления** нажмите **Редактировать**. Добавьте канал `alerts-channel`, [созданный ранее](#create-channel), и выберите статусы срабатывания: `Alarm`, `No data` и `OK`.
+  1. Нажмите **Проверить результат**. Убедитесь, что запрос возвращает нужные метрики и статус алерта соответствует их значениям.
+  1. Нажмите кнопку **Создать**.
 
 {% endlist %}
 
@@ -227,10 +227,10 @@
 
   1. Перейдите на главную страницу [{{ monium-name }}]({{ link-monium }}).
   1. В верхней панели нажмите название текущего проекта и выберите проект каталога с трейлом.
-  1. На панели слева выберите ![image](../../_assets/console-icons/layout-cells-large.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.dashboards.title }}**.
-  1. Нажмите **{{ ui-key.yacloud_monitoring.actions.common.create }}**.
-  1. Справа вверху нажмите ![image](../../_assets/console-icons/floppy-disk.svg) **{{ ui-key.yacloud_monitoring.navigation.dialogs.title_save-dashboard }}**.
-  1. В открывшемся окне введите название дашборда, например `missing-events`, и нажмите **{{ ui-key.yacloud_monitoring.actions.common.save }}**.
+  1. На панели слева выберите ![image](../../_assets/console-icons/layout-cells-large.svg) **Дашборды**.
+  1. Нажмите **Создать**.
+  1. Справа вверху нажмите ![image](../../_assets/console-icons/floppy-disk.svg) **Сохранить дашборд**.
+  1. В открывшемся окне введите название дашборда, например `missing-events`, и нажмите **Сохранить**.
 
 {% endlist %}
 
@@ -249,9 +249,9 @@
 
     - Интерфейс {{ monium-name }} {#monium}
 
-      1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![alt](../../_assets/console-icons/layout-cells-large.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.dashboards.title }}**.
+      1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![alt](../../_assets/console-icons/layout-cells-large.svg) **Дашборды**.
       1. В левом верхнем углу выберите проект каталога, в котором находится трейл.
-      1. Перейдите на вкладку **{{ ui-key.yacloud_monitoring.dashboard.tab.service-dashboards }}**.
+      1. Перейдите на вкладку **Сервисные дашборды**.
       1. В списке выберите дашборд **Audit Trails Trail Overview** сервиса `audit-trails`.
       1. Вверху в поле **Trail** выберите нужный трейл.
 
@@ -275,10 +275,10 @@
     - Интерфейс {{ monium-name }} {#monium}
 
       1. В разделе **Event Delivery** найдите график **Processed versus delivered events**.
-      1. Справа от названия графика нажмите ![horizontal-ellipsis](../../_assets/horizontal-ellipsis.svg) → **{{ ui-key.yacloud_monitoring.dashboard.widget.copy }}**.
+      1. Справа от названия графика нажмите ![horizontal-ellipsis](../../_assets/horizontal-ellipsis.svg) → **Копировать на другой дашборд**.
       1. Укажите название, например `Processed versus delivered events — <имя_трейла>`.
       1. Выберите проект и дашборд, который вы [создали ранее](#create-dashboard).
-      1. Нажмите **{{ ui-key.yacloud_monitoring.component.add-to-dashboard-form.action.copy-and-go }}**.
+      1. Нажмите **Копировать и перейти к дашборду**.
 
           Откроется ваш дашборд с новым графиком.
 
@@ -367,7 +367,7 @@
 
     1. Перейдите на главную страницу [{{ monium-name }}]({{ link-monium }}).
     1. В верхней панели выберите проект, в котором вы создали дашборд.
-    1. На панели слева выберите ![image](../../_assets/console-icons/layout-cells-large.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.dashboards.title }}**.
+    1. На панели слева выберите ![image](../../_assets/console-icons/layout-cells-large.svg) **Дашборды**.
     1. Напротив названия нужного дашборда нажмите ![image](../../_assets/console-icons/ellipsis.svg) → **{{ ui-key.yacloud.common.delete }}**.
     1. Подтвердите удаление.
 

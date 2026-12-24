@@ -34,9 +34,9 @@ To create an alert to get notified about available agent versions:
 
   1. Go to [{{ monium-name }}]({{ link-monium }}).
   1. In the left-hand panel, select ![shield-exclamation](../../_assets/console-icons/shield-exclamation.svg) **Alerts and SLOs**, then ![megaphone](../../_assets/console-icons/megaphone.svg) **Alerts**.
-  1. At the top right, click **{{ ui-key.yacloud.common.create }}** ![chevron-down](../../_assets/console-icons/chevron-down.svg) and select `{{ ui-key.yacloud_monitoring.monitoring-alerts.button.create-custom-title }}`.
-  1. In the **{{ ui-key.yacloud_monitoring.alert.title_name }}** field, specify `agent_available_new_version`.
-  1. Under **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.alert-config }}**:
+  1. At the top right, click **{{ ui-key.yacloud.common.create }}** ![chevron-down](../../_assets/console-icons/chevron-down.svg) and select `Custom`.
+  1. In the **Name** field, specify `agent_available_new_version`.
+  1. Under **Alert configuration**:
       1. Click ![image](../../_assets/console-icons/code.svg) to enable code mode.
       1. Enter a query in the query language:
 
@@ -53,12 +53,12 @@ To create an alert to get notified about available agent versions:
           * `name`: Metric name.
           * `resource_name`: VM name. To select all VMs, specify `"*"` instead of the VM name.
 
-  1. Under **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.alert-conditions }}**, specify the following:
-      * **{{ ui-key.yacloud_monitoring.monitoring-alerts.threshold-table.trigger-condition }}**: `{{ ui-key.yacloud_monitoring.alert.title_comparison-ne }}`.
-      * **{{ ui-key.yacloud_monitoring.alert.status_warn }}**: Delete the value.
-      * **{{ ui-key.yacloud_monitoring.alert.status_alarm }}**: `0`.
+  1. Under **Alert conditions**, specify the following:
+      * **Comparison function**: `Not equals to`.
+      * **{{ ui-key.yacloud.dashboard.monium.statusWarning }}**: Delete the value.
+      * **{{ ui-key.yacloud.dashboard.monium.statusAlarm }}**: `0`.
 
-  1. Under **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.notification-channels }}**, add the notification channels of interest.
+  1. Under **Notifications**, add the notification channels of interest.
   1. Click **{{ ui-key.yacloud.common.create }}**.
 
 {% endlist %}
@@ -74,9 +74,9 @@ To create an alert to get notified about the agent's unavailability:
 
   1. Go to [{{ monium-name }}]({{ link-monium }}).
   1. In the left-hand panel, select ![shield-exclamation](../../_assets/console-icons/shield-exclamation.svg) **Alerts and SLOs**, then ![megaphone](../../_assets/console-icons/megaphone.svg) **Alerts**.
-  1. At the top right, click **{{ ui-key.yacloud.common.create }}** ![chevron-down](../../_assets/console-icons/chevron-down.svg) and select `{{ ui-key.yacloud_monitoring.monitoring-alerts.button.create-custom-title }}`.
-  1. In the **{{ ui-key.yacloud_monitoring.alert.title_name }}** field, specify `agent_status_offline`.
-  1. Under **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.alert-config }}**:
+  1. At the top right, click **{{ ui-key.yacloud.common.create }}** ![chevron-down](../../_assets/console-icons/chevron-down.svg) and select `Custom`.
+  1. In the **Name** field, specify `agent_status_offline`.
+  1. Under **Alert configuration**:
       1. Click ![image](../../_assets/console-icons/code.svg) to enable code mode.
       1. Enter a query in the query language:
 
@@ -93,12 +93,12 @@ To create an alert to get notified about the agent's unavailability:
           * `name`: Metric name.
           * `resource_name`: VM name. To select all VMs, specify `"*"` instead of the VM name.
 
-  1. Under **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.alert-conditions }}**, specify the following:
-      * **{{ ui-key.yacloud_monitoring.monitoring-alerts.threshold-table.trigger-condition }}**: `{{ ui-key.yacloud_monitoring.alert.title_comparison-eq }}`.
-      * **{{ ui-key.yacloud_monitoring.alert.status_warn }}**: Delete the value.
-      * **{{ ui-key.yacloud_monitoring.alert.status_alarm }}**: `0`.
+  1. Under **Alert conditions**, specify the following:
+      * **Comparison function**: `Equals to`.
+      * **{{ ui-key.yacloud.dashboard.monium.statusWarning }}**: Delete the value.
+      * **{{ ui-key.yacloud.dashboard.monium.statusAlarm }}**: `0`.
 
-  1. Under **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.notification-channels }}**, add the notification channels of interest.
+  1. Under **Notifications**, add the notification channels of interest.
   1. Click **{{ ui-key.yacloud.common.create }}**.
 
 {% endlist %}
@@ -114,9 +114,9 @@ To create an alert to get notified about failed backup operations:
 
   1. Go to [{{ monium-name }}]({{ link-monium }}).
   1. In the left-hand panel, select ![shield-exclamation](../../_assets/console-icons/shield-exclamation.svg) **Alerts and SLOs**, then ![megaphone](../../_assets/console-icons/megaphone.svg) **Alerts**.
-  1. At the top right, click **{{ ui-key.yacloud.common.create }}** ![chevron-down](../../_assets/console-icons/chevron-down.svg) and select `{{ ui-key.yacloud_monitoring.monitoring-alerts.button.create-custom-title }}`.
-  1. In the **{{ ui-key.yacloud_monitoring.alert.title_name }}** field, specify `agent_operation_failure`.
-  1. Under **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.alert-config }}**:
+  1. At the top right, click **{{ ui-key.yacloud.common.create }}** ![chevron-down](../../_assets/console-icons/chevron-down.svg) and select `Custom`.
+  1. In the **Name** field, specify `agent_operation_failure`.
+  1. Under **Alert configuration**:
       1. Click ![image](../../_assets/console-icons/code.svg) to enable code mode.
       1. Enter a query in the query language:
 
@@ -134,12 +134,12 @@ To create an alert to get notified about failed backup operations:
           * `action`: Action type.
           * `resource_name`: VM name. To select all VMs, specify `"*"` instead of the VM name.
 
-  1. Under **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.alert-conditions }}**, specify the following:
-      * **{{ ui-key.yacloud_monitoring.monitoring-alerts.threshold-table.trigger-condition }}**: `{{ ui-key.yacloud_monitoring.alert.title_comparison-gt }}`.
-      * **{{ ui-key.yacloud_monitoring.alert.status_warn }}**: Delete the value.
-      * **{{ ui-key.yacloud_monitoring.alert.status_alarm }}**: `0`.
+  1. Under **Alert conditions**, specify the following:
+      * **Comparison function**: `Greater than`.
+      * **{{ ui-key.yacloud.dashboard.monium.statusWarning }}**: Delete the value.
+      * **{{ ui-key.yacloud.dashboard.monium.statusAlarm }}**: `0`.
 
-  1. Under **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.notification-channels }}**, add the notification channels of interest.
+  1. Under **Notifications**, add the notification channels of interest.
   1. Click **{{ ui-key.yacloud.common.create }}**.
 
 {% endlist %}

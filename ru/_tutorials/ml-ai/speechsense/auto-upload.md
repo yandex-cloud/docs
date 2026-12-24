@@ -712,10 +712,10 @@
 - Консоль управления {#console}
 
   1. В [консоли управления]({{ link-console-main }}) выберите нужный каталог.
-  1. [Перейдите]({{ link-console-main }}/link/serverless-integrations) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_serverless-integrations }}**.
-  1. На панели слева выберите ![GraphNode](../../../_assets/console-icons/graph-node.svg) **{{ ui-key.yacloud.serverless-workflows.label_service }}**.
+  1. [Перейдите]({{ link-console-main }}/link/serverless-integrations) в сервис **{{ ui-key.yc-ui-ai-studio.ui.label_serverless-integrations_5BcVu }}**.
+  1. На панели слева выберите ![GraphNode](../../../_assets/console-icons/graph-node.svg) **{{ ui-key.yc-ui-ai-studio.ui.services.workflows_6i1cr }}**.
   1. Нажмите на имя рабочего процесса. По умолчанию это `wf-speechsense-upload`.
-  1. Перейдите на вкладку **{{ ui-key.yacloud.serverless-workflows.label_workflow-executions }}**.
+  1. Перейдите на вкладку **{{ ui-key.yc-ui-ai-studio.ui.pages.label_runs_eFnyP }}**.
   1. Убедитесь, что рабочий процесс находится в статусе `Выполнен`.
 
 {% endlist %}
@@ -756,8 +756,8 @@
 1. Удалите рабочий процесс {{ sw-name }}:
 
     1. В [консоли управления]({{ link-console-main }}) выберите каталог, в котором хотите удалить рабочий процесс.
-    1. [Перейдите]({{ link-console-main }}/link/serverless-integrations) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_serverless-integrations }}**.
-    1. На панели слева выберите ![GraphNode](../../../_assets/console-icons/graph-node.svg) **{{ ui-key.yacloud.serverless-workflows.label_service }}**.
+    1. [Перейдите]({{ link-console-main }}/link/serverless-integrations) в сервис **{{ ui-key.yc-ui-ai-studio.ui.label_serverless-integrations_5BcVu }}**.
+    1. На панели слева выберите ![GraphNode](../../../_assets/console-icons/graph-node.svg) **{{ ui-key.yc-ui-ai-studio.ui.services.workflows_6i1cr }}**.
     1. В строке с рабочим процессом `wf-speechsense-upload` нажмите ![image](../../../_assets/console-icons/ellipsis.svg) и выберите ![image](../../../_assets/console-icons/trash-bin.svg) **{{ ui-key.yacloud.common.delete }}**.
     1. В открывшемся окне нажмите **{{ ui-key.yacloud.common.delete }}**.
 

@@ -91,15 +91,15 @@ To use {{ datalens-full-name }} and {{ ml-platform-full-name }} within the {{ ya
 ### 1.2. Connect {{ ml-platform-short-name }} {#datasphere-connection}
 
 1. Open the {{ ml-platform-name }} [home page]({{ link-datasphere-main }}).
-1. In the left-hand panel, select ![image](../../_assets/console-icons/circles-concentric.svg) **{{ ui-key.yc-ui-datasphere.common.spaces }}**.
+1. In the left-hand panel, select ![image](../../_assets/console-icons/circles-concentric.svg) **Communities**.
 1. Select the community where you want to create a project.
-1. On the community page, click ![image](../../_assets/console-icons/folder-plus.svg) **{{ ui-key.yc-ui-datasphere.projects.create-project }}**.
+1. On the community page, click ![image](../../_assets/console-icons/folder-plus.svg) **Create project**.
 1. In the window that opens, enter a name for the project. You can also add a description as needed. The naming requirements are as follows:
 
    {% include [name-format](../../_includes/name-format.md) %}
 
-1. Click **{{ ui-key.yc-ui-datasphere.common.create }}**.
-1. Click **{{ ui-key.yc-ui-datasphere.project-page.project-card.go-to-jupyter }}**.
+1. Click **Create**.
+1. Click **Open project in JupyterLab**.
 
 This is the {{ jlab }}Lab development environment, and you are going to use it to complete the next steps.
 

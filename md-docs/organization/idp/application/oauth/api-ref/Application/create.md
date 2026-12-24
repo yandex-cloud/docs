@@ -27,7 +27,10 @@ POST https://organization-manager.api.cloud.yandex.net/organization-manager/v1/i
       "string"
     ]
   },
-  "labels": "object"
+  "labels": "object",
+  "visibleInMyApps": "boolean",
+  "targetLinkUri": "string",
+  "displayName": "string"
 }
 ```
 
@@ -62,6 +65,20 @@ Connection to the OAuth client with specified scopes ||
 Resource labels as key:value pairs.
 
 The maximum string length in characters for each value is 63. The string length in characters for each key must be 1-63. Each key must match the regular expression ` [a-z][-_0-9a-z]* `. Each value must match the regular expression ` [-_0-9a-z]* `. No more than 64 per resource. ||
+|| visibleInMyApps | **boolean**
+
+Whether the application is visible to assigned users in the My Applications portal.
+Default value: false. ||
+|| targetLinkUri | **string**
+
+Optional URL used by SP to redirect the user to after successful authentication.
+
+The maximum string length in characters is 8000. ||
+|| displayName | **string**
+
+Convenient name of the application.
+
+The maximum string length in characters is 256. ||
 |#
 
 ## GroupClaimsSettings {#yandex.cloud.organizationmanager.v1.idp.application.oauth.GroupClaimsSettings}

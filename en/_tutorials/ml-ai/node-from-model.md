@@ -42,7 +42,7 @@ In our example, both the {{ yandex-cloud }} infrastructure and the deployed serv
 
 - Management console {#console}
 
-   1. In the [management console]({{ link-console-main }}), select a cloud and click ![create](../../_assets/console-icons/plus.svg)**{{ ui-key.yacloud.component.console-dashboard.button_action-create-folder }}**.
+   1. In the [management console]({{ link-console-main }}), select a cloud and click ![create](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.component.console-dashboard.button_action-create-folder }}**.
    1. Name your folder, e.g., `data-folder`.
    1. Click **{{ ui-key.yacloud.iam.cloud.folders-create.button_create }}**.
 
@@ -101,14 +101,14 @@ The `fast-neural-style-mosaic-onnx` model is one of the style transfer models de
 ## Create a node {#create-node}
 
 1. {% include [find project](../../_includes/datasphere/ui-find-project.md) %}
-1. In the top-right corner, click **{{ ui-key.yc-ui-datasphere.project-page.project-card.create-resource }}**. In the pop-up window, select **{{ ui-key.yc-ui-datasphere.resources.node }}**.
-1. Enter a name for the node in the **{{ ui-key.yc-ui-datasphere.new-node.node-form-label.name }}** field.
-1. Under **{{ ui-key.yc-ui-datasphere.new-node.node-form-label.type }}**, specify the resource type: **{{ ui-key.yc-ui-datasphere.common.model }}**.
-1. In the **{{ ui-key.yc-ui-datasphere.common.models }}** field, select `onnx-model`.
-1. Under **{{ ui-key.yc-ui-datasphere.new-node.title.folder }}**, select `data-folder`.
-1. Under **{{ ui-key.yc-ui-datasphere.new-node.title.provisioning }}**, select the [configuration](../../datasphere/concepts/configurations.md) of [instance](../../datasphere/concepts/deploy/index.md) computing resources, [availability zone](../../overview/concepts/geo-scope.md), and the ID of the [subnet](../../vpc/concepts/network.md#subnet) to host the instance.
-1. Under **{{ ui-key.yc-ui-datasphere.new-node.title.acl }}**, click ![Add](../../_assets/console-icons/plus.svg) **{{ ui-key.yc-ui-datasphere.new-node.add-acl }}** and specify the [IDs of the folders](../../resource-manager/operations/folder/get-id.md) to allow connections to the node from. The folder ID of the user creating the node is specified by default.
-1. Click **{{ ui-key.yc-ui-datasphere.common.create }}**.
+1. In the top-right corner, click **Create resource**. In the pop-up window, select **Node**.
+1. Enter a name for the node in the **Name** field.
+1. Under **Type**, specify the resource type: **Model**.
+1. In the **Models** field, select `onnx-model`.
+1. Under **Folder**, select `data-folder`.
+1. Under **Provisioning**, select the [configuration](../../datasphere/concepts/configurations.md) of [instance](../../datasphere/concepts/deploy/index.md) computing resources, [availability zone](../../overview/concepts/geo-scope.md), and the ID of the [subnet](../../vpc/concepts/network.md#subnet) to host the instance.
+1. Under **Access control list (ACL)**, click ![Add](../../_assets/console-icons/plus.svg) **Add ACL** and specify the [IDs of the folders](../../resource-manager/operations/folder/get-id.md) to allow connections to the node from. The folder ID of the user creating the node is specified by default.
+1. Click **Create**.
 
 ## Run a health check for the service you deployed {#check-node}
 

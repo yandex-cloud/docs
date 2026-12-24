@@ -38,7 +38,7 @@ If there is no suitable cluster, prepare the infrastructure:
    * In the **{{ ui-key.yacloud.k8s.clusters.create.field_service-account }}** and **{{ ui-key.yacloud.k8s.clusters.create.field_node-service-account }}** fields, select the new service account.
    * In the **{{ ui-key.yacloud.k8s.clusters.create.section_main-cluster }}** section, select `{{ ui-key.yacloud.k8s.clusters.create.switch_auto }}` in the **{{ ui-key.yacloud.k8s.clusters.create.field_address-type }}** field to connect to the master over the internet.
    * In the **{{ ui-key.yacloud.mdb.forms.field_security-group }}** field, specify the security groups you prepared.
-   * In the **{{ ui-key.yacloud.k8s.clusters.create.section_allocation }}** section, enable **{{ ui-key.yacloud.k8s.clusters.create.field_tunnel-mode }}** to use tunnel mode.
+   * In the **{{ ui-key.yacloud.k8s.clusters.create.section_allocation }}** section, enable **{{ ui-key.yacloud.k8s.clusters.create.title_cni-cilium }}** to use tunnel mode.
 
 In **{{ ui-key.yacloud.k8s.cluster.switch_cluster-overview }}** → **{{ ui-key.yacloud.common.overview }}**, in the **Network settings** section, view the cluster CIDR, and service CIDRs. You will need these to set up routing.
 

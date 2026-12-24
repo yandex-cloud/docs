@@ -26,8 +26,8 @@ ORDER BY tip_amount DESC    -- Sort results by `tip_amount` in descending order.
 LIMIT 10                    -- Retrieve only 10 rows.
 ```
 
-Check the example in the right-hand section and click ![run](../../_assets/console-icons/play-fill.svg) **{{ ui-key.yql.yq-query-actions.run-query.button-text }}**.
-The query result will appear in the **{{ ui-key.yql.yq-query-results.result.tab-text }}** tab as a table or chart.
+Check the example in the right-hand section and click ![run](../../_assets/console-icons/play-fill.svg) **Run**.
+The query result will appear in the **Result** tab as a table or chart.
 
 #### Useful links {#see-also}
 

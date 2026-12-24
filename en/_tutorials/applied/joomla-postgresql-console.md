@@ -203,7 +203,7 @@ Create a new Let's Encrypt® [certificate](../../certificate-manager/concepts/ma
 
       1. In the [management console]({{ link-console-main }}), select the folder where you are deploying your infrastructure.
       1. [Navigate]({{ link-console-main }}/link/certificate-manager) to **{{ ui-key.yacloud.iam.folder.dashboard.label_certificate-manager }}**.
-      1. Click **{{ ui-key.yacloud.certificate-manager.button_empty-action }}** and select `{{ ui-key.yacloud.certificate-manager.action_request }}`.
+      1. Click **{{ ui-key.yacloud.certificate-manager.button_empty-action }}** and select `{{ ui-key.yacloud.certificate-manager.managedCertificate_7sBNF }}`.
       1. In the window that opens:
 
          1. In the **{{ ui-key.yacloud.certificate-manager.metadata.field_name }}** field, specify `joomla-cert`.

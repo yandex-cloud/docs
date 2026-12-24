@@ -17,8 +17,8 @@ A _composite alert_ figures out its status based on the statuses of other alerts
 
 - {{ monium-name }} UI {#console}
 
-  1. On the [{{ monium-name }}]({{ link-monium }}) home page, select ![alt](../../../_assets/console-icons/shield-exclamation.svg) **Alerts and SLOs** → ![alt](../../../_assets/console-icons/megaphone.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.alerts.title }}** on the left.
-  1. In the top-right corner, click **{{ ui-key.yacloud_monitoring.homepage.button_alerts-action }}** → **Composite**.
+  1. On the [{{ monium-name }}]({{ link-monium }}) home page, select ![alt](../../../_assets/console-icons/shield-exclamation.svg) **Alerts and SLOs** → ![alt](../../../_assets/console-icons/megaphone.svg) **Alerts** on the left.
+  1. In the top-right corner, click **Create alert** → **Composite**.
   1. Specify the main alert parameters:
 
       {% include [alert-basic-parameters](../../../_includes/monium/alert-basic-parameters.md) %}
@@ -62,6 +62,6 @@ A _composite alert_ figures out its status based on the statuses of other alerts
 
       {% include [alert-check-result](../../../_includes/monium/alert-check-result.md) %}
 
-  1. Click **{{ ui-key.yacloud_monitoring.actions.common.create }}**. The alert will appear in the list.
+  1. Click **Create**. The alert will appear in the list.
 
 {% endlist %}

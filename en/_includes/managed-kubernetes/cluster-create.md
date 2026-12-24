@@ -77,8 +77,8 @@
 
      {% include [calico-cilium-mutual-exclusion](calico-cilium-mutual-exclusion.md) %}
 
-     * **{{ ui-key.yacloud.k8s.clusters.create.field_network-policy }}** to use Calico.
-     * **{{ ui-key.yacloud.k8s.clusters.create.field_tunnel-mode }}** to use Cilium.
+     * **{{ ui-key.yacloud.k8s.clusters.create.title_cni-calico }}** to use Calico.
+     * **{{ ui-key.yacloud.k8s.clusters.create.title_cni-cilium }}** to use Cilium.
 
    * Specify the **{{ ui-key.yacloud.k8s.clusters.create.field_cluster-cidr }}**, which is a range of IP addresses to allocate [pod](../../managed-kubernetes/concepts/index.md#pod) IP addresses from.
 

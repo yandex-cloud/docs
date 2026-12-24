@@ -94,7 +94,7 @@ alternate:
 
 1. Узнайте публичный IPv4-адрес прокси-сервера. В [консоли управления]({{ link-console-main }}/link/smartwebsecurity) выберите каталог с прокси-сервером, откройте раздел **{{ ui-key.yacloud.smart-web-security.label_domain-protection }}** и выберите прокси-сервер. На вкладке **{{ ui-key.yacloud.common.overview }}** скопируйте значение поля **{{ ui-key.yacloud.smart-web-security.proxy-servers.publicIpColumn_dPwQF }}**.
 1. Откройте [{{ monium-name }}]({{ link-monium }}) и на панели сверху выберите [проект каталога](*monium-folder-project) с прокси-сервером.
-1. На панели слева выберите ![compass](../../_assets/console-icons/compass.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.all-panel.menu.category.explore }}** → ![rectangle-pulse](../../_assets/console-icons/rectangle-pulse.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.explorer.title }}**.
+1. На панели слева выберите ![compass](../../_assets/console-icons/compass.svg) **Обзор** → ![rectangle-pulse](../../_assets/console-icons/rectangle-pulse.svg) **Метрики**.
 1. Вверху на шкале времени задайте период просмотра.
 1. В строке запроса нажмите ![code](../../_assets/console-icons/code.svg), чтобы переключиться в текстовый режим, и введите:
 
@@ -103,11 +103,11 @@ alternate:
     ```
 
     Замените `<идентификатор_каталога>` на [идентификатор каталога](../../resource-manager/operations/folder/get-id.md) с прокси-сервером, а `<ip_адрес_прокси_сервера>` — на адрес из первого шага.
-1. Нажмите **{{ ui-key.yacloud_monitoring.querystring.button.apply-and-parse }}**.
+1. Нажмите **Выполнить**.
 
 График покажет, сколько байт клиентского трафика отбрасывается в секунду. Функция `non_negative_derivative` рассчитывает, на сколько увеличивается накопительный счетчик за секунду.
 
-Чтобы посмотреть входящий или пропущенный трафик, замените `drop_client_bytes` в метке `name` на `client_bytes` или `forward_client_bytes` соответственно. Для сравнения на одном графике добавьте отдельные запросы кнопкой **{{ ui-key.yacloud_monitoring.querystring.action.add-query }}**. Полный список метрик приведен в [справочнике](../metrics.md#network-protection-metrics).
+Чтобы посмотреть входящий или пропущенный трафик, замените `drop_client_bytes` в метке `name` на `client_bytes` или `forward_client_bytes` соответственно. Для сравнения на одном графике добавьте отдельные запросы кнопкой **Добавить запрос**. Полный список метрик приведен в [справочнике](../metrics.md#network-protection-metrics).
 
 #### Полезные ссылки {#see-also}
 

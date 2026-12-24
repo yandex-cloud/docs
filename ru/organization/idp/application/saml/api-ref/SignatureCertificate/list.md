@@ -32,6 +32,17 @@ apiPlayground:
             A filter expression that filters resources listed in the response.
             The maximum string length in characters is 1000.
           type: string
+        type:
+          description: |-
+            **enum** (SignatureCertificateType)
+            Type of certificates to list.
+            - `SIGN_RESPONSE`: Sign SAML responses.
+            - `ENCRYPT_RESPONSE`: Encrypt assertions in SAML responses.
+          type: string
+          enum:
+            - SIGNATURE_CERTIFICATE_TYPE_UNSPECIFIED
+            - SIGN_RESPONSE
+            - ENCRYPT_RESPONSE
       required:
         - applicationId
       additionalProperties: false
@@ -79,6 +90,12 @@ The maximum string length in characters is 2000. ||
 A filter expression that filters resources listed in the response.
 
 The maximum string length in characters is 1000. ||
+|| type | **enum** (SignatureCertificateType)
+
+Type of certificates to list.
+
+- `SIGN_RESPONSE`: Sign SAML responses.
+- `ENCRYPT_RESPONSE`: Encrypt assertions in SAML responses. ||
 |#
 
 ## Response {#yandex.cloud.organizationmanager.v1.idp.application.saml.ListSignatureCertificatesResponse}

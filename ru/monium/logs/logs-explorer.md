@@ -31,7 +31,7 @@ alternate:
 
 - Интерфейс {{ monium-name }} {#console}
 
-  1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![alt](../../_assets/console-icons/compass.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.all-panel.menu.category.explore }}** → **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.logs.title }}**.
+  1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![alt](../../_assets/console-icons/compass.svg) **Обзор** → **Логи**.
   1. Вверху задайте промежуток поиска данных одним из способов:
      * выберите варианты интервалов: `5m`, `30m` и так далее — будут показаны данные за последние 5, 30 минут;
      * введите интервал времени вручную;
@@ -70,7 +70,7 @@ alternate:
      {project = "folder__{{ folder-id-example }}", service = "default", resource_type = "alb.loadBalancer", level = "ERROR"}
      ```
 
-  1. Нажмите **{{ ui-key.yacloud_monitoring.querystring.action.execute-query }}**.
+  1. Нажмите **Выполнить запрос**.
 
 {% endlist %}
 

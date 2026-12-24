@@ -23,13 +23,13 @@ To get notifications about a triggered alert:
 
 1. In the [management console]({{ link-console-main }}), select the folder you want to create a notification channel in.
 1. [Navigate]({{ link-console-main }}/link/monitoring) to **{{ ui-key.yacloud.iam.folder.dashboard.label_monitoring }}**.
-1. In the left-hand panel, select **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.channels.title }}**.
-1. In the top-right corner, click **{{ ui-key.yacloud_monitoring.channel.button_new-channel }}**.
+1. In the left-hand panel, select **Notification channels**.
+1. In the top-right corner, click **Create channel**.
 1. Specify the channel settings:
-    * In the **{{ ui-key.yacloud_monitoring.channel.field_name }}** field, specify `alerts-channel`.
-    * In the **{{ ui-key.yacloud_monitoring.channel.field_method }}** field, specify the notification method.
-    * In the **{{ ui-key.yacloud_monitoring.channel.field_recipients }}** field, list notification recipients.
-1. Click **{{ ui-key.yacloud_monitoring.channel.button_create }}**. 
+    * In the **Name** field, specify `alerts-channel`.
+    * In the **Method** field, specify the notification method.
+    * In the **Recipients** field, list notification recipients.
+1. Click **Create**. 
 
 The channel will appear in the list.
 
@@ -45,19 +45,19 @@ The alert will send a notification that the trail is being deactivated.
 
 1. In the [management console]({{ link-console-main }}), select the folder you want to create an alert in.
 1. [Navigate]({{ link-console-main }}/link/monitoring) to **{{ ui-key.yacloud.iam.folder.dashboard.label_monitoring }}**.
-1. In the left-hand panel, select **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.alerts.title }}**.
-1. In the top-right corner, click **{{ ui-key.yacloud_monitoring.alert.button_create-alert }}**.
-1. In the **{{ ui-key.yacloud_monitoring.alert.title_name }}** field, specify `deactivating-trail-alert`. 
-1. Under **{{ ui-key.yacloud_monitoring.alert.section_metrics }}**, click ![image](../../_assets/console-icons/plus.svg) to the right of the folder name and specify:
+1. In the left-hand panel, select **Alerts**.
+1. In the top-right corner, click **Create alert**.
+1. In the **Name** field, specify `deactivating-trail-alert`. 
+1. Under **Metrics**, click ![image](../../_assets/console-icons/plus.svg) to the right of the folder name and specify:
     1. `service = Audit Trails`. 
     1. `name = trail.status`.
     1. `status != ACTIVE`.
     1. `trail = <trail_name>`.
-1. Under **{{ ui-key.yacloud_monitoring.alert.section_alert-conditions }}**, specify the following:
-    1. **{{ ui-key.yacloud_monitoring.alert.label_trigger-condition }}**: `{{ ui-key.yacloud_monitoring.alert.title_comparison-ne }}`.
-    1. **{{ ui-key.yacloud_monitoring.alert.label_alarm }}**: `0`.
-1. Under **{{ ui-key.yacloud_monitoring.alert.section_notifications }}**, click **{{ ui-key.yacloud_monitoring.alert.button_add-channel }}** and select the [previously created](#create-channel) notification channel.
-1. Click **{{ ui-key.yacloud_monitoring.alert.button_create-alert }}**. 
+1. Under **Alert parameters**, specify the following:
+    1. **Condition**: `Not equals to`.
+    1. **{{ ui-key.yacloud.dashboard.monium.statusAlarm }}**: `0`.
+1. Under **Notification channels**, click **Add channel** and select the [previously created](#create-channel) notification channel.
+1. Click **Create alert**. 
 
 The alert is created.
 
@@ -65,23 +65,23 @@ The alert is created.
 
 The alert will send notification that the trail has stopped uploading audit logs to its destination object, for example, due to a lack of free space in the bucket.
 
-The **{{ ui-key.yacloud_monitoring.alert.label_evaluation-window }}** parameter is trail-specific. The type and number of resources within the audit trail logging section will define the frequency for uploading audit logs to the destination object. 
+The **Evaluation window** parameter is trail-specific. The type and number of resources within the audit trail logging section will define the frequency for uploading audit logs to the destination object. 
 
 1. In the [management console]({{ link-console-main }}), select the folder you want to create an alert in.
 1. [Navigate]({{ link-console-main }}/link/monitoring) to **{{ ui-key.yacloud.iam.folder.dashboard.label_monitoring }}**.
-1. In the left-hand panel, select **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.alerts.title }}**.
-1. In the top-right corner, click **{{ ui-key.yacloud_monitoring.alert.button_create-alert }}**.
-1. In the **{{ ui-key.yacloud_monitoring.alert.title_name }}** field, specify `stopping-logs-alert`. 
-1. Under **{{ ui-key.yacloud_monitoring.alert.section_metrics }}**, click ![image](../../_assets/console-icons/plus.svg) to the right of the folder name and specify:
+1. In the left-hand panel, select **Alerts**.
+1. In the top-right corner, click **Create alert**.
+1. In the **Name** field, specify `stopping-logs-alert`. 
+1. Under **Metrics**, click ![image](../../_assets/console-icons/plus.svg) to the right of the folder name and specify:
     1. `service = Audit Trails`. 
     1. `name = trail.delivered_events_count`.
     1. `trail = <trail_name>`.
-1. Under **{{ ui-key.yacloud_monitoring.alert.section_alert-conditions }}**, specify the following:
-    1. **{{ ui-key.yacloud_monitoring.alert.label_trigger-condition }}**: `{{ ui-key.yacloud_monitoring.alert.title_comparison-eq }}`.
-    1. **{{ ui-key.yacloud_monitoring.alert.label_alarm }}**: `0`.
-    1. **{{ ui-key.yacloud_monitoring.alert.label_evaluation-window }}**: `<trail_value>`.
-1. Under **{{ ui-key.yacloud_monitoring.alert.section_notifications }}**, click **{{ ui-key.yacloud_monitoring.alert.button_add-channel }}** and select the [previously created](#create-channel) notification channel.
-1. Click **{{ ui-key.yacloud_monitoring.alert.button_create-alert }}**. 
+1. Under **Alert parameters**, specify the following:
+    1. **Condition**: `Equals to`.
+    1. **{{ ui-key.yacloud.dashboard.monium.statusAlarm }}**: `0`.
+    1. **Evaluation window**: `<trail_value>`.
+1. Under **Notification channels**, click **Add channel** and select the [previously created](#create-channel) notification channel.
+1. Click **Create alert**. 
 
 The alert is created.
 
@@ -91,17 +91,17 @@ The alert will send a notification that the number of trails in a cloud has chan
 
 1. In the [management console]({{ link-console-main }}), select the folder you want to create an alert in.
 1. [Navigate]({{ link-console-main }}/link/monitoring) to **{{ ui-key.yacloud.iam.folder.dashboard.label_monitoring }}**.
-1. In the left-hand panel, select **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.alerts.title }}**.
-1. In the top-right corner, click **{{ ui-key.yacloud_monitoring.alert.button_create-alert }}**.
-1. In the **{{ ui-key.yacloud_monitoring.alert.title_name }}** field, specify `number-trails-alert`. 
-1. Under **{{ ui-key.yacloud_monitoring.alert.section_metrics }}**, click ![image](../../_assets/console-icons/plus.svg) to the right of the folder name and specify:
+1. In the left-hand panel, select **Alerts**.
+1. In the top-right corner, click **Create alert**.
+1. In the **Name** field, specify `number-trails-alert`. 
+1. Under **Metrics**, click ![image](../../_assets/console-icons/plus.svg) to the right of the folder name and specify:
     1. `service = Audit Trails`. 
     1. `name = quota.trails_count.usage`.
-1. Under **{{ ui-key.yacloud_monitoring.alert.section_alert-conditions }}**, specify the following:
-    1. **{{ ui-key.yacloud_monitoring.alert.label_trigger-condition }}**: `{{ ui-key.yacloud_monitoring.alert.title_comparison-ne }}`.
-    1. **{{ ui-key.yacloud_monitoring.alert.label_alarm }}**: `<number_of_trails>`.
-1. Under **{{ ui-key.yacloud_monitoring.alert.section_notifications }}**, click **{{ ui-key.yacloud_monitoring.alert.button_add-channel }}** and select the [previously created](#create-channel) notification channel.
-1. Click **{{ ui-key.yacloud_monitoring.alert.button_create-alert }}**.
+1. Under **Alert parameters**, specify the following:
+    1. **Condition**: `Not equals to`.
+    1. **{{ ui-key.yacloud.dashboard.monium.statusAlarm }}**: `<number_of_trails>`.
+1. Under **Notification channels**, click **Add channel** and select the [previously created](#create-channel) notification channel.
+1. Click **Create alert**.
 
 #### Nearing cloud trail quota {#trail-quota}
 
@@ -109,17 +109,17 @@ The alert will send a notification that the number of trails used per cloud cons
    
 1. In the [management console]({{ link-console-main }}), select the folder you want to create an alert in.
 1. [Navigate]({{ link-console-main }}/link/monitoring) to **{{ ui-key.yacloud.iam.folder.dashboard.label_monitoring }}**.
-1. In the left-hand panel, select **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.alerts.title }}**.
-1. In the top-right corner, click **{{ ui-key.yacloud_monitoring.alert.button_create-alert }}**.
-1. In the **{{ ui-key.yacloud_monitoring.alert.title_name }}** field, specify `trail-quota-alert`. 
-1. Under **{{ ui-key.yacloud_monitoring.alert.section_metrics }}**, click ![image](../../_assets/console-icons/plus.svg) to the right of the folder name and specify:
+1. In the left-hand panel, select **Alerts**.
+1. In the top-right corner, click **Create alert**.
+1. In the **Name** field, specify `trail-quota-alert`. 
+1. Under **Metrics**, click ![image](../../_assets/console-icons/plus.svg) to the right of the folder name and specify:
     1. `service = Audit Trails`. 
     1. `name = quota.trails_count.usage`.
-1. Under **{{ ui-key.yacloud_monitoring.alert.section_alert-conditions }}**, specify the following:
-    1. **{{ ui-key.yacloud_monitoring.alert.label_trigger-condition }}**: `{{ ui-key.yacloud_monitoring.alert.title_comparison-gt }}`.
-    1. **{{ ui-key.yacloud_monitoring.alert.label_alarm }}**: `<number_equal_to_80%_of_quota>`.
-1. Under **{{ ui-key.yacloud_monitoring.alert.section_notifications }}**, click **{{ ui-key.yacloud_monitoring.alert.button_add-channel }}** and select the [previously created](#create-channel) notification channel.
-1. Click **{{ ui-key.yacloud_monitoring.alert.button_create-alert }}**.
+1. Under **Alert parameters**, specify the following:
+    1. **Condition**: `Greater than`.
+    1. **{{ ui-key.yacloud.dashboard.monium.statusAlarm }}**: `<number_equal_to_80%_of_quota>`.
+1. Under **Notification channels**, click **Add channel** and select the [previously created](#create-channel) notification channel.
+1. Click **Create alert**.
 
 ## Set up the dashboard {#setup-dashboard}
 
@@ -135,10 +135,10 @@ To monitor not just the trail status but the trail storage status as well, creat
 
   1. In the [management console]({{ link-console-main }}), select the folder the trails are in.
   1. [Navigate]({{ link-console-main }}/link/monitoring) to **{{ ui-key.yacloud.iam.folder.dashboard.label_monitoring }}**.
-  1. Open the **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.dashboards.title }}** tab.
-  1. Click **{{ ui-key.yacloud_monitoring.actions.common.create }}**.
-  1. Click **{{ ui-key.yacloud_monitoring.actions.common.save }}** at the top right.
-  1. In the window that opens, enter a name for the dashboard, e.g., `missing-events`, and click **{{ ui-key.yacloud_monitoring.actions.common.save }}**.
+  1. Open the **Dashboards** tab.
+  1. Click **Create**.
+  1. Click **Save** at the top right.
+  1. In the window that opens, enter a name for the dashboard, e.g., `missing-events`, and click **Save**.
 
 {% endlist %}
 
@@ -175,10 +175,10 @@ Copy a ready-to-use chart for missed event monitoring to your dashboard:
     - {{ monitoring-short-name }} UI {#console}
 
       1. Find the **Processed versus delivered events** chart.
-      1. To the right of the chart name, click ![horizontal-ellipsis](../../_assets/horizontal-ellipsis.svg) → **{{ ui-key.yacloud_monitoring.dashboard.widget.copy }}**.
+      1. To the right of the chart name, click ![horizontal-ellipsis](../../_assets/horizontal-ellipsis.svg) → **Copy to another dashboard**.
       1. Specify a name, e.g., `Processed versus delivered events — <trail_name>`.
       1. Select a cloud and folder, then specify the dashboard [you created earlier](#create-dashboard).
-      1. Click **{{ ui-key.yacloud_monitoring.component.add-to-dashboard-form.action.copy-and-go }}**.
+      1. Click **Copy and edit**.
 
           This will open your dashboard with a new chart.
 

@@ -31,7 +31,7 @@ To link or re-link a cloud to a billing account:
    1. Select the billing account you want to link the cloud to.
    1. Proceed to linking your cloud or service using one of the following methods:
 
-       * Click ![alt text](../../_assets/console-icons/link.svg) **{{ ui-key.yacloud_billing.billing.account.bind-cloud.button_bind }}** under **{{ ui-key.yacloud_billing.billing.account.dashboard-resources.title_section-billable }}** in the ![image](../../_assets/console-icons/flag.svg) **{{ ui-key.yacloud_org.billing.account.switch_overview }}** section.
+       * Click ![alt text](../../_assets/console-icons/link.svg) **Link** under **{{ ui-key.yacloud_org.billing.account.entities.label_section-title }}** in the ![image](../../_assets/console-icons/flag.svg) **{{ ui-key.yacloud_org.billing.account.switch_overview }}** section.
 
          {% cut "Steps in the UI" %}
 
@@ -39,7 +39,7 @@ To link or re-link a cloud to a billing account:
 
          {% endcut %}
 
-       * In the left-hand panel, select ![image](../../_assets/console-icons/cloud.svg) **{{ ui-key.yacloud_org.billing.account.entities.label_title }}**. In the top-right corner of the page, click ![image](../../_assets/console-icons/link.svg) **{{ ui-key.yacloud_billing.billing.account.bind-cloud.button_bind }}**.
+       * In the left-hand panel, select ![image](../../_assets/console-icons/cloud.svg) **{{ ui-key.yacloud_org.billing.account.entities.label_title }}**. In the top-right corner of the page, click ![image](../../_assets/console-icons/link.svg) **Link**.
 
          {% cut "Steps in the UI" %}
 
@@ -48,7 +48,7 @@ To link or re-link a cloud to a billing account:
          {% endcut %}
 
      1. In the **{{ ui-key.yacloud_org.billing.account.entities.label_type }}** field, pick the entity type you need from the list and select the resource to link to the billing account.
-     1. Click **{{ ui-key.yacloud_billing.billing.account.bind-cloud.button_bind }}**; the cloud or service you added will appear in the list.
+     1. Click **Link**; the cloud or service you added will appear in the list.
      1. If you are re-linking the cloud, pay any outstanding charges on the old billing account.
 
          ![image](../../_assets/billing/pin-cloud-billable-entities-window.png)
@@ -104,7 +104,7 @@ To check the cloud's or service's link to a billing account, use one of these me
     1. {% include [move-to-billing-step](../_includes/move-to-billing-step.md) %}
     1. Select the billing account the new cloud or service was linked to.
   
-        Under **{{ ui-key.yacloud_billing.billing.account.dashboard-resources.title_section-billable }}**, you can see the type and number of your linked resources.
+        Under **{{ ui-key.yacloud_org.billing.account.entities.label_section-title }}**, you can see the type and number of your linked resources.
 
     1. For detailed information about the linked resources, click a resource or ![alt text](../../_assets/console-icons/chevron-right.svg) **{{ ui-key.yacloud.common.action_show-all }}**.
 

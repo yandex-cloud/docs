@@ -143,7 +143,7 @@ https://c-{{ cluster-id }}.rw.{{ dns-zone }}/
 
 - Интерфейс {{ cloud-center }} {#cloud-center}
 
-    1. В правом верхнем углу страницы нажмите ![circles-3-plus](../../../_assets/console-icons/circles-3-plus.svg) **{{ ui-key.yacloud_org.organization.apps.AppPageLayout.action_add_group_attribute }}** и в открывшемся окне:
+    1. В правом верхнем углу страницы нажмите ![circles-3-plus](../../../_assets/console-icons/circles-3-plus.svg) **{{ ui-key.yacloud_org.organization.apps.AppAttributesPage.action_add_group_attribute_cGM1b }}** и в открывшемся окне:
     1. В поле **{{ ui-key.yacloud_org.organization.apps.GroupAttributeFormDialog.field_attribute_name_rPYTn }}** оставьте значение `groups` — это имя должно совпадать со значением, которое вы указали в поле **{{ ui-key.yacloud.opensearch.auth.field_roles-key }}** при настройке кластера.
     1. В поле **{{ ui-key.yacloud_org.organization.apps.GroupAttributeFormDialog.field_group_attribute_value_oxrpu }}** выберите `{{ ui-key.yacloud_org.organization.apps.field_group_assigned_amGdu }}`.
     1. В поле **Значение** укажите `GroupClaims.name`.

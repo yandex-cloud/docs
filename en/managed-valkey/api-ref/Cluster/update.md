@@ -224,12 +224,12 @@ apiPlayground:
             type: string
           clientOutputBufferLimitPubsub:
             description: |-
-              **[ClientOutputBufferLimit](#yandex.cloud.mdb.redis.v1.config.RedisConfig.ClientOutputBufferLimit)**
+              **[ClientOutputBufferLimit](#yandex.cloud.mdb.redis.v1.config.RedisConfig5_0.ClientOutputBufferLimit)**
               Valkey connection output buffers limits for pubsub operations.
             $ref: '#/definitions/ClientOutputBufferLimit'
           clientOutputBufferLimitNormal:
             description: |-
-              **[ClientOutputBufferLimit](#yandex.cloud.mdb.redis.v1.config.RedisConfig.ClientOutputBufferLimit)**
+              **[ClientOutputBufferLimit](#yandex.cloud.mdb.redis.v1.config.RedisConfig5_0.ClientOutputBufferLimit)**
               Valkey connection output buffers limits for clients.
             $ref: '#/definitions/ClientOutputBufferLimit'
       RedisConfig6_0:
@@ -308,12 +308,12 @@ apiPlayground:
             type: string
           clientOutputBufferLimitPubsub:
             description: |-
-              **[ClientOutputBufferLimit](#yandex.cloud.mdb.redis.v1.config.RedisConfig.ClientOutputBufferLimit)**
+              **[ClientOutputBufferLimit](#yandex.cloud.mdb.redis.v1.config.RedisConfig5_0.ClientOutputBufferLimit)**
               Valkey connection output buffers limits for pubsub operations.
             $ref: '#/definitions/ClientOutputBufferLimit'
           clientOutputBufferLimitNormal:
             description: |-
-              **[ClientOutputBufferLimit](#yandex.cloud.mdb.redis.v1.config.RedisConfig.ClientOutputBufferLimit)**
+              **[ClientOutputBufferLimit](#yandex.cloud.mdb.redis.v1.config.RedisConfig5_0.ClientOutputBufferLimit)**
               Valkey connection output buffers limits for clients.
             $ref: '#/definitions/ClientOutputBufferLimit'
       RedisConfig6_2:
@@ -392,12 +392,12 @@ apiPlayground:
             type: string
           clientOutputBufferLimitPubsub:
             description: |-
-              **[ClientOutputBufferLimit](#yandex.cloud.mdb.redis.v1.config.RedisConfig.ClientOutputBufferLimit)**
+              **[ClientOutputBufferLimit](#yandex.cloud.mdb.redis.v1.config.RedisConfig5_0.ClientOutputBufferLimit)**
               Valkey connection output buffers limits for pubsub operations.
             $ref: '#/definitions/ClientOutputBufferLimit'
           clientOutputBufferLimitNormal:
             description: |-
-              **[ClientOutputBufferLimit](#yandex.cloud.mdb.redis.v1.config.RedisConfig.ClientOutputBufferLimit)**
+              **[ClientOutputBufferLimit](#yandex.cloud.mdb.redis.v1.config.RedisConfig5_0.ClientOutputBufferLimit)**
               Valkey connection output buffers limits for clients.
             $ref: '#/definitions/ClientOutputBufferLimit'
           maxmemoryPercent:
@@ -483,12 +483,12 @@ apiPlayground:
             type: string
           clientOutputBufferLimitPubsub:
             description: |-
-              **[ClientOutputBufferLimit](#yandex.cloud.mdb.redis.v1.config.RedisConfig.ClientOutputBufferLimit)**
+              **[ClientOutputBufferLimit](#yandex.cloud.mdb.redis.v1.config.RedisConfig5_0.ClientOutputBufferLimit)**
               Valkey connection output buffers limits for pubsub operations.
             $ref: '#/definitions/ClientOutputBufferLimit'
           clientOutputBufferLimitNormal:
             description: |-
-              **[ClientOutputBufferLimit](#yandex.cloud.mdb.redis.v1.config.RedisConfig.ClientOutputBufferLimit)**
+              **[ClientOutputBufferLimit](#yandex.cloud.mdb.redis.v1.config.RedisConfig5_0.ClientOutputBufferLimit)**
               Valkey connection output buffers limits for clients.
             $ref: '#/definitions/ClientOutputBufferLimit'
           maxmemoryPercent:
@@ -639,12 +639,12 @@ apiPlayground:
             type: string
           clientOutputBufferLimitPubsub:
             description: |-
-              **[ClientOutputBufferLimit](#yandex.cloud.mdb.redis.v1.config.RedisConfig.ClientOutputBufferLimit)**
+              **[ClientOutputBufferLimit](#yandex.cloud.mdb.redis.v1.config.RedisConfig5_0.ClientOutputBufferLimit)**
               Valkey connection output buffers limits for pubsub operations.
             $ref: '#/definitions/ClientOutputBufferLimit'
           clientOutputBufferLimitNormal:
             description: |-
-              **[ClientOutputBufferLimit](#yandex.cloud.mdb.redis.v1.config.RedisConfig.ClientOutputBufferLimit)**
+              **[ClientOutputBufferLimit](#yandex.cloud.mdb.redis.v1.config.RedisConfig5_0.ClientOutputBufferLimit)**
               Valkey connection output buffers limits for clients.
             $ref: '#/definitions/ClientOutputBufferLimit'
           maxmemoryPercent:
@@ -919,7 +919,8 @@ apiPlayground:
             description: |-
               **string** (int64)
               Minimum number of shards the cluster can scale down to.
-              The minimum value is 1.
+              Zero means unspecified; the API requires a positive value when autoscaling is enabled.
+              The minimum value is 0.
             type: string
             format: int64
           maxShards:
@@ -928,7 +929,8 @@ apiPlayground:
               Maximum number of shards the cluster can scale up to.
               Must be greater than or equal to [minShards](#yandex.cloud.mdb.redis.v1.ShardAutoscalingSettings) and must not exceed
               the maximum number of shards allowed for the cluster.
-              The minimum value is 1.
+              Zero means unspecified; the API requires a positive value when autoscaling is enabled.
+              The minimum value is 0.
             type: string
             format: int64
           cpuThreshold:
@@ -2275,15 +2277,17 @@ When enabled, at least one of the thresholds must have a non-zero
 || minShards | **string** (int64)
 
 Minimum number of shards the cluster can scale down to.
+Zero means unspecified; the API requires a positive value when autoscaling is enabled.
 
-The minimum value is 1. ||
+The minimum value is 0. ||
 || maxShards | **string** (int64)
 
 Maximum number of shards the cluster can scale up to.
 Must be greater than or equal to `minShards` and must not exceed
 the maximum number of shards allowed for the cluster.
+Zero means unspecified; the API requires a positive value when autoscaling is enabled.
 
-The minimum value is 1. ||
+The minimum value is 0. ||
 || cpuThreshold | **[ShardAutoscalingThreshold](#yandex.cloud.mdb.redis.v1.ShardAutoscalingThreshold)**
 
 CPU utilization threshold. ||

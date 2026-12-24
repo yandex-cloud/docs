@@ -72,7 +72,7 @@ You can store data in any format. {{ objstorage-full-name }} saves data in its o
 
 
 
-Use the feedback form in the [support center]({{ link-console-support }}).
+Use the feedback form in the [Cloud Center]({{ link-console-support }}).
 
 
 

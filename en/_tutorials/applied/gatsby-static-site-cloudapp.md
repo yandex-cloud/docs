@@ -223,9 +223,9 @@ To shut down the resources you created and stop paying for them:
 1. Delete the {{ src-full-name }} service connection:
 
    1. Open the {{ src-name }} [home page]({{ link-src-main }}).
-   1. On the ![image](../../_assets/console-icons/house.svg) **{{ ui-key.sourcecraft.lib.home_t2KmK }}** tab, under ![image](../../_assets/console-icons/layout-tabs.svg) **{{ ui-key.sourcecraft.orgCommon.link_your-craftspace_bHYz8 }}**, navigate to ![image](../../_assets/console-icons/archive.svg) **{{ ui-key.sourcecraft.lib.repositories_vLJYc }}**.
+   1. On the ![image](../../_assets/console-icons/house.svg) **Home** tab, under ![image](../../_assets/console-icons/layout-tabs.svg) **Your craftspace**, navigate to ![image](../../_assets/console-icons/archive.svg) **Repositories**.
    1. Select the repository created from the `cloudapp-gatsby` template.
-   1. Under ![image](../../_assets/console-icons/gear.svg) **{{ ui-key.sourcecraft.repo.title_navigation-repository-settings_35xCK }}**, navigate to ![image](../../_assets/console-icons/cloud-nut-hex.svg) **{{ ui-key.sourcecraft.mainApp.route_service-connections_2PPgz }}** and select the service connection you need.
+   1. Under ![image](../../_assets/console-icons/gear.svg) **Repository settings**, navigate to ![image](../../_assets/console-icons/cloud-nut-hex.svg) **Service connections** and select the service connection you need.
    1. In the top-right corner, click ![image](../../_assets/console-icons/trash-bin.svg) **{{ ui-key.yacloud.common.delete }}** and confirm the deletion.
 
 1. [Delete]({{ link-src-docs }}/sourcecraft/operations/repo-delete) the repository created from the template in {{ src-full-name }}.

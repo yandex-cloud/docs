@@ -16,7 +16,7 @@ alternate:
 * Доменное имя веб-приложения, например `example.com`, и доступ к управлению DNS-записями домена.
 * IP-адрес и порт каждого целевого ресурса — сервера, на котором работает веб-приложение.
 * Для HTTPS-соединения между пользователями и прокси-сервером — TLS-сертификат для домена. Если сертификата еще нет, запросите управляемый сертификат при добавлении домена. Для загрузки пользовательского сертификата подготовьте сертификат и приватный ключ в формате PEM. Поддерживаются сертификаты с ключами RSA-2048 и RSA-4096.
-* Для HTTPS-соединения между прокси-сервером и целевым ресурсом — доверенный корневой сертификат в формате PEM. С его помощью прокси-сервер проверяет цепочку сертификатов целевого ресурса.
+* Собственный корневой сертификат в формате PEM, если он нужен для проверки цепочки сертификатов целевого ресурса при подключении по HTTPS. Домен с таким сертификатом в настройках целевого ресурса [нельзя подключить к приложению SolidWall WAF](../concepts/solidwall-waf.md#requirements).
 
 {% list tabs group=instructions %}
 
@@ -113,7 +113,7 @@ alternate:
 
           * В поле **{{ ui-key.yacloud.smart-web-security.DomainForm.TargetResourcesSection.protocol_q33c8 }}** выберите протокол подключения: `HTTPS` или `HTTP`.
           * (Опционально) Если вы выбрали `HTTPS`, в поле **{{ ui-key.yacloud.smart-web-security.DomainForm.TargetResourcesSection.sni_mHMUX }}** укажите доменное имя целевого ресурса, например `origin.example.com`. По имени в расширении [SNI](https://ru.wikipedia.org/wiki/Server_Name_Indication) сервер выбирает TLS-сертификат для нужного домена.
-          * Если вы выбрали `HTTPS`, в поле **{{ ui-key.yacloud.smart-web-security.DomainForm.TargetResourcesSection.rootCertificate_n2T65 }}** добавьте доверенный корневой сертификат в формате PEM.
+          * Если для HTTPS-соединения с целевым ресурсом нужен собственный корневой сертификат, добавьте его в формате PEM в поле **{{ ui-key.yacloud.smart-web-security.DomainForm.TargetResourcesSection.rootCertificate_n2T65 }}**. Домен с заполненным полем нельзя подключить к приложению SolidWall WAF.
           * В поле **{{ ui-key.yacloud.smart-web-security.DomainForm.TargetResourcesSection.httpVersion_dssVc }}** выберите `HTTP/2` или `HTTP/1.1`.
 
   1. Нажмите **{{ ui-key.yacloud.smart-web-security.CreateDomain.createDomain_b2Ykj }}**.

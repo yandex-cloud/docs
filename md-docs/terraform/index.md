@@ -476,6 +476,10 @@ Yandex Cloud предоставляет провайдер, набор моду�
 
  - [organizationmanager_idp_userpool_domain](resources/organizationmanager_idp_userpool_domain.md)
 
+ - [organizationmanager_idp_userpool_iam_binding](resources/organizationmanager_idp_userpool_iam_binding.md)
+
+ - [organizationmanager_idp_userpool_iam_member](resources/organizationmanager_idp_userpool_iam_member.md)
+
  - [organizationmanager_mfa_enforcement](resources/organizationmanager_mfa_enforcement.md)
 
  - [organizationmanager_mfa_enforcement_audience](resources/organizationmanager_mfa_enforcement_audience.md)

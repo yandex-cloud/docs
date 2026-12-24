@@ -32,13 +32,13 @@ To set up a location rule:
       * **{{ ui-key.yacloud.common.name }}**.
 
         The rule name may contain lowercase Latin letters, numbers, underscores, hyphens, and spaces, and may be up to 50 characters long.
-      * **{{ ui-key.yacloud.cdn.colunm_location-weight }}**: Rule triggering priority. The lower a rule’s weight, the higher its priority in the user resource configuration. If multiple rules have the same weight, they will be applied in a random order.
+      * **{{ ui-key.yacloud.cdn.label_weight-rule }}**: Rule triggering priority. The lower a rule’s weight, the higher its priority in the user resource configuration. If multiple rules have the same weight, they will be applied in a random order.
 
         <br>
 
         {% include [location-rules-weight-example](../../../_includes/cdn/location-rules-weight-example.md) %}
 
-  1. Under **{{ ui-key.yacloud.cdn.label_rule-condition-section }}**, set **{{ ui-key.yacloud.cdn.column_location-rule-pattern }}**, i.e., the URI path pattern against which requests are checked. If there is a match, the settings specific to that location rule will apply.
+  1. Under **{{ ui-key.yacloud.cdn.label_rule-condition-section }}**, set **{{ ui-key.yacloud.cdn.label_regexp }}**, i.e., the URI path pattern against which requests are checked. If there is a match, the settings specific to that location rule will apply.
 
       {% include [location-rules-pattern-tip](../../../_includes/cdn/location-rules-pattern-tip.md) %}
 

@@ -68,7 +68,7 @@ You can also use this method to send metrics from {{ yandex-cloud }} VMs without
 
 #### How can I see a list of metrics? {#metrics-list}
 
-To do this, open **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.explorer.title }}** and select the service you need.
+To do this, open **Metrics** and select the service you need.
 
 To get a complete list of metrics for a specific cloud and folder, follow [this API request guide](../../monium/operations/metric/list.md).
 

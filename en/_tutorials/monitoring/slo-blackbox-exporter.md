@@ -455,7 +455,7 @@ The `probe_type` label can have the `http`, `tcp`, and `icmp` values. You can us
 1. Make sure {{ monium-name }} receives the metrics:
 
     * Open [{{ monium-name }}]({{ link-monium }}).
-    * In the left-hand menu, expand **Overview** and select **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.explorer.title }}**.
+    * In the left-hand menu, expand **Overview** and select **Metrics**.
     * In the search field, specify `service = "lemp"`, which is a value of the `service` label from the `x-monium-service` header in the OTel Collector configuration. If you have set another value, specify it.
 
     The list will show the `probe_success` and `probe_duration_seconds` metrics as well as node_exporter metrics.
@@ -472,8 +472,8 @@ Blackbox_exporter returns a binary check result: `probe_success` equals `1` if t
 - {{ monium-name }} UI {#console}
 
   1. On the [{{ monium-name }}]({{ link-monium }}) home page, expand the ![image](../../_assets/console-icons/shield-exclamation.svg) **Alerts and SLOs** section on the left.
-  1. Select ![image](../../_assets/console-icons/calculator.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.slo.title }}**.
-  1. Click **{{ ui-key.yacloud_monitoring.actions.common.create }}**.
+  1. Select ![image](../../_assets/console-icons/calculator.svg) **SLO**.
+  1. Click **Create**.
   1. Specify the SLO parameters:
   
       * **Name**, e.g., `SLO HTTP Availability 30d`.
@@ -498,7 +498,7 @@ Blackbox_exporter returns a binary check result: `probe_success` equals `1` if t
       )
       ```
   
-  1. Click **{{ ui-key.yacloud_monitoring.actions.common.create }}**.
+  1. Click **Create**.
 
 {% endlist %}
 
@@ -507,12 +507,12 @@ The error budget is calculated automatically once the SLO is created.
 
 ## Configure error budget alerts {#slo-alert}
 
-Create two **{{ ui-key.yacloud_monitoring.monitoring-alerts.slo-type.error-budget-key-value }}** SLO alerts to monitor the error budget:
+Create two **Error Budget** SLO alerts to monitor the error budget:
 
 * Error budget remaining: Warns when the error budget is at risk of being exhausted.
 * Error budget burn rate: Shows the actual rate of error budget consumption over a specified time window.
 
-**{{ ui-key.yacloud_monitoring.monitoring-alerts.slo.alert-type.diff }}** checks the difference between the remaining budget at the beginning and end of the evaluation window. **Burn rate** alerts check the ratio of the bad events share to the allowed error share. For more on alert types and general settings, see [this guide on creating an SLO alert](../../monium/operations/alert/create-slo-alert.md).
+**Error Budget Exhaustion Rate** checks the difference between the remaining budget at the beginning and end of the evaluation window. **Burn rate** alerts check the ratio of the bad events share to the allowed error share. For more on alert types and general settings, see [this guide on creating an SLO alert](../../monium/operations/alert/create-slo-alert.md).
 
 ### Create an alert for error budget remaining {#alert-budget-remaining}
 
@@ -521,18 +521,18 @@ Create two **{{ ui-key.yacloud_monitoring.monitoring-alerts.slo-type.error-budge
 - {{ monium-name }} UI {#console}
 
   1. On the [{{ monium-name }}]({{ link-monium }}) home page, expand the ![image](../../_assets/console-icons/shield-exclamation.svg) **Alerts and SLOs** section on the left.
-  1. Select ![image](../../_assets/console-icons/megaphone.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.alerts.title }}**.
-  1. Click **{{ ui-key.yacloud_monitoring.homepage.button_alerts-action }}** → **{{ ui-key.yacloud_monitoring.monitoring-alerts.button.create-slo-title }}**.
+  1. Select ![image](../../_assets/console-icons/megaphone.svg) **Alerts**.
+  1. Click **Create alert** → **SLO**.
   1. Specify a name for the alert and select its severity level, e.g., `Critical`.
-  1. In the **{{ ui-key.yacloud_monitoring.monitoring-alerts.label.slo-alert-type }}** field, select **{{ ui-key.yacloud_monitoring.monitoring-alerts.slo-type.error-budget-key-value }}**.
+  1. In the **Type** field, select **Error Budget**.
   1. Select the SLO you created in the previous step.
-  1. In the **{{ ui-key.yacloud_monitoring.monitoring-alerts.slo.alert-type-key-value }}** field, select **{{ ui-key.yacloud_monitoring.monitoring-alerts.slo.alert-type.absolute }}**.
+  1. In the **Calculation method** field, select **Error Budget Remaining**.
   1. Set the trigger conditions:
   
-      * **{{ ui-key.yacloud_monitoring.monitoring-alerts.slo.warn-threshold }}**: `50%`.
-      * **{{ ui-key.yacloud_monitoring.monitoring-alerts.slo.alarm-threshold }}**: `20%`.
+      * **{{ ui-key.yacloud.dashboard.monium.statusWarning }}**: `50%`.
+      * **{{ ui-key.yacloud.dashboard.monium.statusAlarm }}**: `20%`.
   
-  1. Click **{{ ui-key.yacloud_monitoring.actions.common.create }}**.
+  1. Click **Create**.
 
 {% endlist %}
 
@@ -543,19 +543,19 @@ Create two **{{ ui-key.yacloud_monitoring.monitoring-alerts.slo-type.error-budge
 - {{ monium-name }} UI {#console}
 
   1. On the [{{ monium-name }}]({{ link-monium }}) home page, expand the ![image](../../_assets/console-icons/shield-exclamation.svg) **Alerts and SLOs** section on the left.
-  1. Select ![image](../../_assets/console-icons/megaphone.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.alerts.title }}**.
-  1. Click **{{ ui-key.yacloud_monitoring.homepage.button_alerts-action }}** → **{{ ui-key.yacloud_monitoring.monitoring-alerts.button.create-slo-title }}**.
+  1. Select ![image](../../_assets/console-icons/megaphone.svg) **Alerts**.
+  1. Click **Create alert** → **SLO**.
   1. Specify a name for the alert and select its severity level, e.g., `Disaster`.
-  1. In the **{{ ui-key.yacloud_monitoring.monitoring-alerts.label.slo-alert-type }}** field, select **{{ ui-key.yacloud_monitoring.monitoring-alerts.slo-type.error-budget-key-value }}**.
+  1. In the **Type** field, select **Error Budget**.
   1. Select the SLO you created in the previous step.
-  1. In the **{{ ui-key.yacloud_monitoring.monitoring-alerts.slo.alert-type-key-value }}** field, select **{{ ui-key.yacloud_monitoring.monitoring-alerts.slo.alert-type.diff }}**.
+  1. In the **Calculation method** field, select **Error Budget Exhaustion Rate**.
   1. Set the trigger conditions:
   
-      * **{{ ui-key.yacloud_monitoring.monitoring-alerts.slo.warn-threshold }}**: `1%`.
-      * **{{ ui-key.yacloud_monitoring.monitoring-alerts.slo.alarm-threshold }}**: `2%`.
-      * **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.evaluation-window-key-value }}**: `1h`.
+      * **{{ ui-key.yacloud.dashboard.monium.statusWarning }}**: `1%`.
+      * **{{ ui-key.yacloud.dashboard.monium.statusAlarm }}**: `2%`.
+      * **Evaluation window**: `1h`.
   
-  1. Click **{{ ui-key.yacloud_monitoring.actions.common.create }}**.
+  1. Click **Create**.
 
 {% endlist %}
 
@@ -589,8 +589,8 @@ For visualization, add the phase metrics on your dashboard as a stacked chart. B
 - {{ monium-name }} UI {#console}
 
   1. On the [{{ monium-name }}]({{ link-monium }}) home page, expand the ![image](../../_assets/console-icons/shield-exclamation.svg) **Alerts and SLOs** section on the left.
-  1. Select ![image](../../_assets/console-icons/calculator.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.slo.title }}**.
-  1. Click **{{ ui-key.yacloud_monitoring.actions.common.create }}**.
+  1. Select ![image](../../_assets/console-icons/calculator.svg) **SLO**.
+  1. Click **Create**.
   1. Specify the SLO parameters:
   
       * **Name**, e.g., `SLO LATENCY HTTP 30d`.
@@ -623,7 +623,7 @@ For visualization, add the phase metrics on your dashboard as a stacked chart. B
       )
       ```
   
-  1. Click **{{ ui-key.yacloud_monitoring.actions.common.create }}**.
+  1. Click **Create**.
 
 {% endlist %}
 

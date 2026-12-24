@@ -79,14 +79,14 @@ alternate:
 - Консоль управления {#console}
 
     1. В [консоли управления]({{ link-console-main }}) выберите каталог с кластером, для которого нужно настроить алерты.
-    1. [Перейдите]({{ link-monium }}) в сервис ![image](../../_assets/console-icons/display-pulse.svg) **{{ ui-key.yacloud.iam.folder.dashboard.label_monitoring }}**.
-    1. В блоке **{{ ui-key.yacloud_monitoring.homepage.title_service-dashboards }}** выберите:
+    1. [Перейдите]({{ link-monium }}) в сервис ![image](../../_assets/console-icons/display-pulse.svg) **{{ ui-key.yacloud.iam.folder.dashboard.label_monium }}**.
+    1. В блоке **Сервисные дашборды** выберите:
         * **{{ mspqr-name }} — Cluster Overview** для настройки алертов кластера;
         * **{{ mspqr-name }} — Host Overview** для настройки алертов хостов.
-    1. На нужном графике нажмите на значок ![options](../../_assets/console-icons/ellipsis.svg) и выберите пункт **{{ ui-key.yacloud_monitoring.alert.button_create-alert }}**.
+    1. На нужном графике нажмите на значок ![options](../../_assets/console-icons/ellipsis.svg) и выберите пункт **Создать алерт**.
     1. Если на графике несколько показателей, выберите запрос данных для формирования метрики и нажмите **{{ ui-key.yacloud.common.continue }}**. Подробнее о языке запросов читайте в [документации {{ monium-full-name }}](../../monium/concepts/querying.md).
-    1. Задайте значения порогов `{{ ui-key.yacloud_monitoring.alert-template.threshold-status.alarm }}` и `{{ ui-key.yacloud_monitoring.alert-template.threshold-status.warn }}` для срабатывания алерта.
-    1. Нажмите кнопку **{{ ui-key.yacloud_monitoring.alert.button_create-alert }}**.
+    1. Задайте значения порогов `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}` и `{{ ui-key.yacloud.dashboard.monium.statusWarning }}` для срабатывания алерта.
+    1. Нажмите кнопку **Создать алерт**.
 
 {% endlist %}
 
@@ -94,7 +94,7 @@ alternate:
 
 Рекомендуемые значения порогов для некоторых метрик:
 
-| Метрика                                         |   Обозначение   | `{{ ui-key.yacloud_monitoring.alert-template.threshold-status.alarm }}` | `{{ ui-key.yacloud_monitoring.alert-template.threshold-status.warn }}` |
+| Метрика                                         |   Обозначение   | `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}` | `{{ ui-key.yacloud.dashboard.monium.statusWarning }}` |
 |-------------------------------------------------|:---------------:|:-----------------------------------------------------------------------:|:----------------------------------------------------------------------:|
 | Количество работоспособных хостов-роутеров      | `spqr-is-alive` |                   `<количество_хостов-роутеров> - 2`                    |                   `<количество_хостов-роутеров> - 1`                   |
 | Количество работоспособных хостов-координаторов | `etcd-is-alive` |                 `<количество_хостов-координаторов> - 2`                 |                `<количество_хостов-координаторов> - 1`                 |

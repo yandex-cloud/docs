@@ -4,7 +4,7 @@ Select a payment method:
 
   - Wire transfer {#transfer}
 
-      Enter the payment amount and click **{{ ui-key.yacloud_billing.billing.account.dashboard-overview.popup-refill_button_company-action }}**.
+      Enter the payment amount and click **Issue receipt**.
 
       The system will generate a payment invoice. Print the invoice and use it to make a payment in a bank or using a banking client system.
 
@@ -24,7 +24,7 @@ Select a payment method:
 
   - Credit or debit card {#card}
 
-    Enter the payment amount and click **{{ ui-key.yacloud_billing.billing.account.dashboard-overview.button_refill }}**. Then enter your card details and click **Pay**.
+    Enter the payment amount and click **Top up account**. Then enter your card details and click **Pay**.
 
     {% include [payment-card-types](../../_includes/billing/payment-card-types-business.md) %}
 
@@ -34,7 +34,7 @@ Select a payment method:
 
     {% include [payment-sbp-info](../../_includes/billing/payment-sbp-info.md) %}
 
-    Enter the payment amount and click **{{ ui-key.yacloud_billing.billing.account.dashboard-overview.button_refill }}**. Select the SBP top-up method and click **Pay via FPS**.
+    Enter the payment amount and click **Top up account**. Select the SBP top-up method and click **Pay via FPS**.
       
     Scan the QR code using your bank’s app and confirm the payment.
       

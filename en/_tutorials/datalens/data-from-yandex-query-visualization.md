@@ -42,9 +42,9 @@ To create a {{ datalens-short-name }} connection to {{ yq-full-name }}, you will
 
    ![select-yq](../../_assets/datalens/yandex-query-visualization/select-yq.png)
 
-1. In the left-hand panel, select ![study](../../_assets/console-icons/graduation-cap.svg) **{{ ui-key.yql.yq-navigation.tutorial.menu-text }}**.
-1. Click **{{ ui-key.yql.yq-tutorial.create-connection.button-label }}**. In the **Create connection** section, all the parameter fields are pre-filled. Just enter an optional description and click **{{ ui-key.yql.yq-connection-form.create.button-text }}**. You will see the screen for creating a data [binding](../../query/concepts/glossary.md#binding).
-1. Enter the optional data binding description and click **{{ ui-key.yql.yq-binding-form.binding-create.button-text }}**. This will create the resources required for this tutorial.
+1. In the left-hand panel, select ![study](../../_assets/console-icons/graduation-cap.svg) **Tutorial**.
+1. Click **Create connection**. In the **Create connection** section, all the parameter fields are pre-filled. Just enter an optional description and click **Create**. You will see the screen for creating a data [binding](../../query/concepts/glossary.md#binding).
+1. Enter the optional data binding description and click **Create**. This will create the resources required for this tutorial.
 
 ## Create a connection in {{ datalens-full-name }} {#create_connection_lens}
 

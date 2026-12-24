@@ -76,7 +76,7 @@ If you are having problems configuring {{ sws-name }}:
     1. In the left-hand panel, select ![domain-protection-icon](../_assets/smartwebsecurity/domain-protection-icon.svg) **{{ ui-key.yacloud.smart-web-security.label_domain-protection }}**.
     1. Click **{{ ui-key.yacloud.smart-web-security.ProxyServers.createProxyServer_jatYQ }}**.
     1. Enter a name for the proxy server, e.g., `test-proxy`.
-    1. Optionally, enable **{{ ui-key.yacloud.smart-web-security.ProxyServerForm.swith-enable-logging_e42nT }}** and select a [log group](../logging/migration-to-monium.md) in {{ cloud-logging-name }} or [create a new one](../logging/migration-to-monium.md).
+    1. Optionally, enable **{{ ui-key.yacloud.smart-web-security.ProxyServerForm.moniumWriteLogs }}** and select a [log group](../logging/migration-to-monium.md) in {{ cloud-logging-name }} or [create a new one](../logging/migration-to-monium.md).
 
        To reduce the volume of logs, set up a discard rule:
 

@@ -33,10 +33,10 @@ Use the `ch_s3_disk_parts_size` metric in {{ monitoring-full-name }}. It shows t
 
 For `disk.used_bytes`, use notification thresholds. Their recommended values are as follows:
 
-* `{{ ui-key.yacloud_monitoring.alert.status_alarm }}`: 95% of disk space
-* `{{ ui-key.yacloud_monitoring.alert.status_warn }}`: 80% of disk space
+* `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}`: 95% of disk space
+* `{{ ui-key.yacloud.dashboard.monium.statusWarning }}`: 80% of disk space
 
 Thresholds are set in bytes only. For example, the recommended values for a 100 GB disk are as follows:
 
-* `{{ ui-key.yacloud_monitoring.alert.status_alarm }}`: `102,005,473,280` bytes (95%)
-* `{{ ui-key.yacloud_monitoring.alert.status_warn }}`: `85,899,345,920` bytes (80%)
+* `{{ ui-key.yacloud.dashboard.monium.statusAlarm }}`: `102,005,473,280` bytes (95%)
+* `{{ ui-key.yacloud.dashboard.monium.statusWarning }}`: `85,899,345,920` bytes (80%)

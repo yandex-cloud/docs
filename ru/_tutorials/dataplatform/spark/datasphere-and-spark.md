@@ -31,7 +31,7 @@
 
 - Консоль управления {#console}
 
-   1. В [консоли управления]({{ link-console-main }}) выберите облако и нажмите ![create](../../../_assets/console-icons/plus.svg)**{{ ui-key.yacloud.component.console-dashboard.button_action-create-folder }}**.
+   1. В [консоли управления]({{ link-console-main }}) выберите облако и нажмите ![create](../../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.component.console-dashboard.button_action-create-folder }}**.
    1. Введите имя каталога, например `data-folder`.
    1. Отключите опцию **{{ ui-key.yacloud.iam.cloud.folders-create.field_default-net }}**, чтобы не создавать сеть по умолчанию — на следующем шаге вы создадите сеть вручную.
    1. Нажмите **{{ ui-key.yacloud.iam.cloud.folders-create.button_create }}**.
@@ -121,28 +121,28 @@
 
 ### Измените настройки проекта {#change-settings}
 
-1. Перейдите на вкладку **{{ ui-key.yc-ui-datasphere.project-page.tab.settings }}**.
-1. В блоке **{{ ui-key.yc-ui-datasphere.edit-project-page.advanced-settings }}** нажмите кнопку ![pencil](../../../_assets/console-icons/pencil-to-line.svg) **{{ ui-key.yc-ui-datasphere.common.edit }}**.
+1. Перейдите на вкладку **Настройки**.
+1. В блоке **Расширенные настройки** нажмите кнопку ![pencil](../../../_assets/console-icons/pencil-to-line.svg) **Редактировать**.
 1. Укажите параметры:
-   * **{{ ui-key.yc-ui-datasphere.project-page.settings.default-folder }}** — `data-folder`.
-   * **{{ ui-key.yc-ui-datasphere.project-page.settings.service-account }}** — `sa-for-spark`.
-   * **{{ ui-key.yc-ui-datasphere.project-page.settings.subnet }}** — подсеть `data-network-{{ region-id }}-a`.
+   * **Каталог по умолчанию** — `data-folder`.
+   * **Сервисный аккаунт** — `sa-for-spark`.
+   * **Подсеть** — подсеть `data-network-{{ region-id }}-a`.
 
      {% include [subnet-create](../../../_includes/subnet-create.md) %}
 
    * [Группы безопасности](../../../vpc/concepts/security-groups.md), если они используются в вашей организации.
 
-1. Нажмите **{{ ui-key.yc-ui-datasphere.common.save }}**.
+1. Нажмите **Сохранить**.
 
 ### Измените настройки сообщества {#change-settings-community}
 
 Чтобы настроить подключение к кластерам {{ SPRK }}:
 
 1. Выберите сообщество, в котором вы [создали проект](#create-project).
-1. Перейдите на вкладку **{{ ui-key.yc-ui-datasphere.common.settings-key-value }}**.
-1. В блоке **{{ ui-key.yc-ui-datasphere.spaces-page.data-processing-sa.title }}** нажмите **{{ ui-key.yc-ui-datasphere.spaces-page.ssa.add-service-account.button }}**.
-1. В открывшемся окне выберите [созданный ранее](#create-sa) сервисный аккаунт и нажмите **{{ ui-key.yc-ui-datasphere.common.add }}**.
-1. В блоке **{{ ui-key.yc-ui-datasphere.spaces-page.data-processing-sa.title }}** нажмите **{{ ui-key.yc-ui-datasphere.spaces-page.ssa.add-service-account.button }}** и выберите созданный ранее сервисный аккаунт.
+1. Перейдите на вкладку **Настройки**.
+1. В блоке **Кластеры Spark** нажмите **Добавить сервисный аккаунт**.
+1. В открывшемся окне выберите [созданный ранее](#create-sa) сервисный аккаунт и нажмите **Добавить**.
+1. В блоке **Кластеры Spark** нажмите **Добавить сервисный аккаунт** и выберите созданный ранее сервисный аккаунт.
 
 ## Создайте кластер {{ msp-name }} и коннектор Spark {#create-spark}
 
@@ -154,26 +154,26 @@
     * **{{ ui-key.yacloud.mdb.forms.network_field_subnetwork }}** — `data-network-{{ region-id }}-a`.
 
 1. Перейдите в [рабочее пространство {{ ml-platform-name }}]({{ link-datasphere-main }}).
-1. На панели слева выберите ![image](../../../_assets/console-icons/circles-concentric.svg) **{{ ui-key.yc-ui-datasphere.common.spaces }}**.
+1. На панели слева выберите ![image](../../../_assets/console-icons/circles-concentric.svg) **Сообщества**.
 1. Откройте сообщество, в котором вы [создали проект](#create-project), и выберите нужный проект.
-1. В блоке **{{ ui-key.yc-ui-datasphere.project-page.project-resources }}** нажмите ![spark-connector](../../../_assets/console-icons/route.svg) **{{ ui-key.yc-ui-datasphere.common.spark-connector }}**.
-1. Нажмите **{{ ui-key.yc-ui-datasphere.open-project.create-connector }}**.
-1. В поле **{{ ui-key.yc-ui-datasphere.common.name }}** задайте имя коннектора. Формат имени:
+1. В блоке **Ресурсы проекта** нажмите ![spark-connector](../../../_assets/console-icons/route.svg) **Коннектор Spark**.
+1. Нажмите **Создать коннектор**.
+1. В поле **Имя** задайте имя коннектора. Формат имени:
 
    {% include [name-format](../../../_includes/name-format-2.md) %}
 
-1. В блоке **{{ ui-key.yc-ui-datasphere.spark-connector.dataproc-cluster }}**:
+1. В блоке **Кластер {{ dataproc-full-name }}**:
 
-   1. Нажмите на плитку **{{ ui-key.yc-ui-datasphere.spark-connector.select-cluster.title }}**.
+   1. Нажмите на плитку **Выберите кластер**.
    1. Выберите из списка созданный ранее кластер {{ msp-name }}.
 
-1. (Опционально) Чтобы использовать бакет {{ objstorage-name }} в вычислениях, в блоке **{{ ui-key.yc-ui-datasphere.spark-connector.s3-settings }}** укажите идентификатор [статического ключа доступа](../../../iam/operations/authentication/manage-access-keys.md#create-access-key) и [секрет](../../../datasphere/concepts/secrets.md), в котором хранится секретная часть статического ключа.
-1. В блоке **{{ ui-key.yc-ui-datasphere.spark-connector.spark-settings }}** укажите параметры задания SparkConnect:
+1. (Опционально) Чтобы использовать бакет {{ objstorage-name }} в вычислениях, в блоке **Настройки S3** укажите идентификатор [статического ключа доступа](../../../iam/operations/authentication/manage-access-keys.md#create-access-key) и [секрет](../../../datasphere/concepts/secrets.md), в котором хранится секретная часть статического ключа.
+1. В блоке **Настройки Spark** укажите параметры задания SparkConnect:
 
-    * Чтобы использовать стандартные настройки кластера {{ SPRK }} при выполнении вычислений, выберите опцию **{{ ui-key.yc-ui-datasphere.spark-connector.use-default-settings.title }}**.
-    * Чтобы вручную дополнить или изменить параметры задания, укажите один или несколько параметров *{{ ui-key.yc-ui-datasphere.common.placeholder.key }}* и *{{ ui-key.yc-ui-datasphere.common.placeholder.value }}*.
+    * Чтобы использовать стандартные настройки кластера {{ SPRK }} при выполнении вычислений, выберите опцию **Использовать настройки по умолчанию**.
+    * Чтобы вручную дополнить или изменить параметры задания, укажите один или несколько параметров *Ключ* и *Значение*.
 
-1. Нажмите **{{ ui-key.yc-ui-datasphere.common.create }}**. Откроется страница с информацией о созданном коннекторе.
+1. Нажмите **Создать**. Откроется страница с информацией о созданном коннекторе.
 
 ## Запустите вычисления {#run-code}
 
@@ -186,9 +186,9 @@
    ```
 
 1. Выберите в меню **Run** → **Run Selected Cells** или используйте сочетание клавиш **Shift** + **Enter**.
-1. В открывшемся окне **{{ ui-key.yc-ui-datasphere.open-project.select-configuration }}** перейдите на вкладку **{{ ui-key.yc-ui-datasphere.open-project.with-dataproc-cluster }}**.
+1. В открывшемся окне **Конфигурации ВМ ноутбука** перейдите на вкладку **Для кластера {{ dataproc-full-name }}**.
 1. Выберите необходимую конфигурацию и коннектор.
-1. Нажмите **{{ ui-key.yc-ui-datasphere.common.select }}**.
+1. Нажмите **Выбрать**.
 
    В ноутбуке через переменную `spark` станет доступна [локальная сессия PySpark](https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/api/pyspark.sql.SparkSession.html). В кластере {{ SPRK }} будет создано и запущено [задание](../../../managed-spark/concepts/index.md#job) SparkConnect для выполнения кода ячеек ноутбука.
 

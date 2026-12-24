@@ -41,7 +41,7 @@ You can select a [computing resource configuration](../concepts/configurations.m
 
 #### If I delete a running cell, will computations stop? {#delete-cell}
 
-No, they will not. Computations will continue even if you delete a cell from the notebook. Before deleting a cell, make sure to stop it. If you have deleted a running cell, stop running calculations. To do this, select **File ⟶ Stop IDE executions** in {{ jlab }}Lab or click **{{ ui-key.yc-ui-datasphere.project-page.stop-ide-executions }}** in the **{{ ui-key.yc-ui-datasphere.project-page.executions }}** widget on the project page.
+No, they will not. Computations will continue even if you delete a cell from the notebook. Before deleting a cell, make sure to stop it. If you have deleted a running cell, stop running calculations. To do this, select **File ⟶ Stop IDE executions** in {{ jlab }}Lab or click **Stop JupyterLab and VM** in the **Running executions** widget on the project page.
 
 #### How do I clear a cell's outputs? {#clear-outputs}
 
@@ -132,4 +132,4 @@ ERROR: Could not install packages due to an OSError: [Errno 16] Device or resour
 This is a system message related to resources. To fix this error:
 
 1. Restart the kernel by selecting **Kernel** ⟶ **Restart Kernel**.
-1. Stop computations by selecting **File** ⟶ **Stop IDE executions** in {{ jlab }}Lab or clicking **{{ ui-key.yc-ui-datasphere.project-page.stop-ide-executions }}** in the **{{ ui-key.yc-ui-datasphere.project-page.executions }}** widget on the project page.
+1. Stop computations by selecting **File** ⟶ **Stop IDE executions** in {{ jlab }}Lab or clicking **Stop JupyterLab and VM** in the **Running executions** widget on the project page.

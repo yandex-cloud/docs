@@ -70,12 +70,12 @@ The alert comes with the `severity: critical` label, which is used to route noti
 
 - {{ monium-name }} UI {#console}
 
-  1. On the [{{ monium-name }}]({{ link-monium }}) home page, select ![alt](../../../_assets/console-icons/box.svg) **Delivery and storage** → ![alt](../../../_assets/console-icons/flame.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.prometheus.title }}** on the left.
+  1. On the [{{ monium-name }}]({{ link-monium }}) home page, select ![alt](../../../_assets/console-icons/box.svg) **Delivery and storage** → ![alt](../../../_assets/console-icons/flame.svg) **Prometheus** on the left.
   1. Select or create a workspace.
-  1. Navigate to the **{{ ui-key.yacloud_monitoring.prometheus.managing-rule.tabs.rules }}** tab.
-  1. If you have not uploaded any files yet, click **{{ ui-key.yacloud_monitoring.prometheus.recording-rules.action_add-file }}** and select a `.yml` file with rules.
-  1. To add another file, click **{{ ui-key.yacloud_monitoring.prometheus.recording-rules.action_add-file }}**.
-  1. To replace the existing file, click **![options](../../../_assets/horizontal-ellipsis.svg)** > **{{ ui-key.yacloud_monitoring.prometheus.common.action_replace }}** to its right.
+  1. Navigate to the **{{ ui-key.yacloud_org.security.controls.ControlExceptionForm.ExceptionRulesSection.section-title }}** tab.
+  1. If you have not uploaded any files yet, click **Add file** and select a `.yml` file with rules.
+  1. To add another file, click **Add file**.
+  1. To replace the existing file, click **![options](../../../_assets/horizontal-ellipsis.svg)** > **Replace file** to its right.
 
 - API {#api}
 
@@ -127,7 +127,7 @@ The alert comes with the `severity: critical` label, which is used to route noti
 
 Once you create the alerting rules, they will start to be computed to generate the `ALERTS` and `ALERTS_FOR_STATE` metrics. Set up Alert Manager to send notifications.
 
-You can monitor alert statuses in the [management console]({{ link-monitoring }}), on a separate tab: **{{ prometheus-name }}** → **{{ ui-key.yacloud_monitoring.prometheus.managing-rule.tabs.alerts }}**.
+You can monitor alert statuses in the [management console]({{ link-monitoring }}), on a separate tab: **{{ prometheus-name }}** → **Alerts**.
 
 For file operations and rule computation, see [this article](./recording-rules.md).
 
@@ -186,12 +186,12 @@ For setting up dynamic notification routing, see [this Prometheus guide](https:/
 
 - {{ monium-name }} UI {#console}
 
-  1. On the [{{ monium-name }}]({{ link-monium }}) home page, select ![alt](../../../_assets/console-icons/box.svg) **Delivery and storage** → ![alt](../../../_assets/console-icons/flame.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.prometheus.title }}** on the left.
+  1. On the [{{ monium-name }}]({{ link-monium }}) home page, select ![alt](../../../_assets/console-icons/box.svg) **Delivery and storage** → ![alt](../../../_assets/console-icons/flame.svg) **Prometheus** on the left.
   1. Select or create a workspace.
-  1. Navigate to the **{{ ui-key.yacloud_monitoring.prometheus.tab.alert-manager-key-value }}** tab.
-  1. If you have no uploaded configuration files yet, click **{{ ui-key.yacloud_monitoring.prometheus.alert-manager.upload-config }}** and select a `.yml` file.
-  1. To download a file, click **{{ ui-key.yacloud_monitoring.prometheus.alert-manager.config-action.download }}**.
-  1. To replace a file, click **{{ ui-key.yacloud_monitoring.prometheus.alert-manager.config-action.replace }}**.
+  1. Navigate to the **Alert manager configuration** tab.
+  1. If you have no uploaded configuration files yet, click **Upload a configuration file** and select a `.yml` file.
+  1. To download a file, click **Download**.
+  1. To replace a file, click **Replace file**.
 
 - API {#api}
 
@@ -257,7 +257,7 @@ For setting up dynamic notification routing, see [this Prometheus guide](https:/
 
 ## Viewing alerts {#view-alerts}
 
-You can monitor the status of alerts in the [management console]({{ link-console-main }}). The **{{ ui-key.yacloud_monitoring.prometheus.managing-rule.tabs.rules }}** tab only displays alert rules. The **{{ ui-key.yacloud_monitoring.prometheus.managing-rule.tabs.alerts }}** tab displays all alerts and their statuses.
+You can monitor the status of alerts in the [management console]({{ link-console-main }}). The **{{ ui-key.yacloud_org.security.controls.ControlExceptionForm.ExceptionRulesSection.section-title }}** tab only displays alert rules. The **Alerts** tab displays all alerts and their statuses.
 
 To view alerts:
 
@@ -265,9 +265,9 @@ To view alerts:
 
 - {{ monium-name }} UI {#console}
 
-  1. On the [{{ monium-name }}]({{ link-monium }}) home page, select ![alt](../../../_assets/console-icons/box.svg) **Delivery and storage** → ![alt](../../../_assets/console-icons/flame.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.prometheus.title }}** on the left.
+  1. On the [{{ monium-name }}]({{ link-monium }}) home page, select ![alt](../../../_assets/console-icons/box.svg) **Delivery and storage** → ![alt](../../../_assets/console-icons/flame.svg) **Prometheus** on the left.
   1. Select or [create a workspace](index.md#access).
-  1. Go to the **{{ ui-key.yacloud_monitoring.prometheus.managing-rule.tabs.alerts }}** tab and view the list of alert rules.
+  1. Go to the **Alerts** tab and view the list of alert rules.
   1. Optionally, set up alert filtering by name and status.
 
   List of alert statuses:

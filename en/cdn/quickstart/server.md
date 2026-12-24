@@ -59,12 +59,16 @@ Learn more about creating a website based on a {{ compute-name }} VM instance [h
 1. [Navigate]({{ link-console-main }}/link/cdn) to **{{ ui-key.yacloud.iam.folder.dashboard.label_cdn }}**.
 1. In the ![image](../../_assets/console-icons/nodes-right.svg) **{{ ui-key.yacloud.cdn.label_resources-list }}** tab, click **{{ ui-key.yacloud.cdn.button_resource-create }}**.
 1. Under **{{ ui-key.yacloud.cdn.value_stepper-main-settings }}**, configure the basic CDN resource settings:
-    * Under **{{ ui-key.yacloud.cdn.label_section-content }}**:
-        * Enable **{{ ui-key.yacloud.cdn.label_access }}**.
+    * Under **{{ ui-key.yacloud.cdn.label_resource-content }}**:
+        * Turn on **{{ ui-key.yacloud.cdn.label_access }}**.
         * In the **{{ ui-key.yacloud.cdn.label_content-query-type }}** field, select `{{ ui-key.yacloud.cdn.value_query-type-one-origin }}`.
         * In the **{{ ui-key.yacloud.cdn.label_source-type }}** field, select `{{ ui-key.yacloud.cdn.value_source-type-url }}`.
         * In the **{{ ui-key.yacloud.cdn.field_origin }}** field, specify the [public IP address](../../vpc/concepts/address.md#public-addresses) of your VM instance or {{ baremetal-name }} server with a web server.
         * In the **{{ ui-key.yacloud.cdn.label_protocol }}** field, select `{{ ui-key.yacloud.common.label_http }}`.
+        * In the **{{ ui-key.yacloud.cdn.label_host-header }}** field, select `{{ ui-key.yacloud.cdn.label_cname }}`.
+
+            The **{{ ui-key.yacloud.cdn.label_host-header }}** field value must match the name of the virtual host configured on the origin server.
+
         * In the **{{ ui-key.yacloud.cdn.label_personal-domain }}** field, specify the primary domain name you will use in your website links to CDN-hosted content, e.g., `cdn.example.com`.
 
             {% note alert %}
@@ -73,15 +77,14 @@ Learn more about creating a website based on a {{ compute-name }} VM instance [h
 
             {% endnote %}
 
-    * Under **{{ ui-key.yacloud.cdn.label_section-additional }}**:
-        * In the **{{ ui-key.yacloud.cdn.label_redirect }}** field, select `{{ ui-key.yacloud.cdn.value_do-not-use }}`.
-        * In the **{{ ui-key.yacloud.cdn.label_certificate-type }}** field, select `{{ ui-key.yacloud.cdn.value_certificate-no }}`.
-        * In the **{{ ui-key.yacloud.cdn.label_host-header }}** field, select `{{ ui-key.yacloud.cdn.value_host-header-default }}`.
+    * Under **{{ ui-key.yacloud.cdn.label_additional }}**, in the **{{ ui-key.yacloud.cdn.label_certificate-type }}** field, select `{{ ui-key.yacloud.cdn.value_do-not-use }}`.
 
-            The **{{ ui-key.yacloud.cdn.label_host-header }}** field value must match the name of the virtual host configured on the origin server.
+    * Under **{{ ui-key.yacloud.cdn.label_resource-security }}**, in the **{{ ui-key.yacloud.cdn.label_redirect }}** field, select `{{ ui-key.yacloud.cdn.value_do-not-use }}`.
 
 1. Click **{{ ui-key.yacloud.common.continue }}**.
-1. Under **{{ ui-key.yacloud.cdn.label_resource-cache }}**, **{{ ui-key.yacloud.cdn.label_resource-http-headers }}**, and **Advanced**, leave the default settings, then click **Continue**. You can configure these settings later, if required.
+1. In the **{{ ui-key.yacloud.cdn.label_resource-cache }}** step, keep the default settings and click **{{ ui-key.yacloud.common.continue }}**.
+1. In the **{{ ui-key.yacloud.cdn.label_resource-http-headers }}** step, keep the default settings and click **{{ ui-key.yacloud.cdn.button_wizard-create }}**.
+1. In the **{{ ui-key.yacloud.common.label_additionally }}** step, keep the default settings and click **{{ ui-key.yacloud.common.continue }}**. You can change these settings later.
    
 {% include [create-resource-time](../../_includes/cdn/create-resource-time.md) %}
 

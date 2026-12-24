@@ -199,7 +199,7 @@
    1. В поле **{{ ui-key.yacloud.iam.federations.field_audiences }}** введите получателя токена, указанного при создании пода, например `ycaud`.
    1. В поле **{{ ui-key.yacloud.iam.federations.field_jwks }}** введите ссылку на файл `cluster-jwks.json` в бакете.
    1. В поле **{{ ui-key.yacloud.iam.federations.field_name }}** введите имя федерации, например `test-iam-federation`.
-   1. Нажмите кнопку **{{ ui-key.yacloud_billing.iam.cloud.create.popup-create-cloud_button_add }}**.
+   1. Нажмите кнопку **{{ ui-key.yacloud.common.create }}**.
 
 {% endlist %}
 

@@ -39,7 +39,7 @@ alternate:
         {% include [sg-common-warning](../../_includes/managed-kubernetes/security-groups/sg-common-warning.md) %}
 
      1. [Создайте кластер {{ managed-k8s-name }}](kubernetes-cluster/kubernetes-cluster-create.md) и [группу узлов](node-group/node-group-create.md) любой подходящей конфигурации. При создании укажите сеть, подсеть и группы безопасности, подготовленные заранее. Также в кластере задействуйте контроллер сетевых политик Calico:
-        * В консоли управления, выбрав опцию **{{ ui-key.yacloud.k8s.clusters.create.field_network-policy }}**.
+        * В консоли управления, выбрав опцию **{{ ui-key.yacloud.k8s.clusters.create.title_cni-calico }}**.
         * С помощью CLI, указав флаг `--enable-network-policy`.
         * С помощью метода [create](../managed-kubernetes/api-ref/Cluster/create.md) для ресурса [Cluster](../managed-kubernetes/api-ref/Cluster).
 

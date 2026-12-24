@@ -133,7 +133,7 @@
       1. Нажмите кнопку **{{ ui-key.yacloud.ydb.forms.button_create-database }}**.
       1. Дождитесь запуска базы данных. В процессе создания база будет иметь статус `Provisioning`, а когда станет готова к использованию, статус изменится на `Running`.
       1. Выберите созданную БД.
-      1. На вкладке **{{ ui-key.yacloud_billing.common.overview }}** в блоке **{{ ui-key.yacloud.ydb.overview.section_connection }}** найдите поле **{{ ui-key.yacloud.ydb.overview.label_endpoint }}** и сохраните его значение. Оно понадобится позднее при создании функций.
+      1. На вкладке **{{ ui-key.yacloud.common.overview }}** в блоке **{{ ui-key.yacloud.ydb.overview.section_connection }}** найдите поле **{{ ui-key.yacloud.ydb.overview.label_endpoint }}** и сохраните его значение. Оно понадобится позднее при создании функций.
   1. Создайте таблицу с именем `Tasks`:
 
       1. Чтобы открыть корневую директорию базы, перейдите на вкладку **{{ ui-key.yacloud.ydb.database.switch_browse }}**.

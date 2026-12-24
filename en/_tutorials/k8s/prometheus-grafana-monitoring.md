@@ -63,8 +63,8 @@ If you no longer need the resources you created, [delete them](#clear-out).
    - Management console {#console}
 
       1. Open the {{ monitoring-name }} [home page]({{ link-monitoring }}).
-      1. In the left-hand panel, select **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.prometheus.title }}**.
-      1. Click **{{ ui-key.yacloud_monitoring.prometheus.action_create }}**.
+      1. In the left-hand panel, select **Prometheus**.
+      1. Click **Create workspace**.
 
    {% endlist %}
 

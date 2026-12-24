@@ -30,7 +30,7 @@ alternate:
         {project="folder__<идентификатор_каталога>", service="__managed-trino__", resource_id="<идентификатор_кластера>"}
         ```
 
-    1. Нажмите **{{ ui-key.yacloud_monitoring.querystring.action.execute-query }}**.
+    1. Нажмите **Выполнить запрос**.
 
 {% endlist %}
 

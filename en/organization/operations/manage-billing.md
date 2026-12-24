@@ -26,12 +26,12 @@ By default, an {{ org-full-name }} [organization](../concepts/organization.md) h
   1. In the left-hand panel, select ![credit-card](../../_assets/console-icons/credit-card.svg) **{{ ui-key.yacloud_org.pages.organization-billing }}**.
   1. To link a billing account for the first time:
   
-      1. In the top-right corner, click **{{ ui-key.yacloud_org.organization.billing.layout.bind_account_action }}** and in the window that opens:
+      1. In the top-right corner, click **{{ ui-key.yacloud_org.bot.bind_button }}** and in the window that opens:
 
           1. Select the billing account you need from the list.
 
               If you do not have a billing account or would like to create a new one, click **{{ ui-key.yacloud_org.billing.accounts.dialog_button_create }}** and follow [this guide](../../billing/operations/create-new-account.md) to create a new billing account.
-          1. Click **{{ ui-key.yacloud_billing.billing.account.bind-cloud.button_bind }}**.
+          1. Click **Link**.
 
   1. To change a billing account linked to {{ org-full-name }}:
 
@@ -40,7 +40,7 @@ By default, an {{ org-full-name }} [organization](../concepts/organization.md) h
           1. Select the billing account you need from the list.
 
               If you want to create a new billing account, click **{{ ui-key.yacloud_org.billing.accounts.dialog_button_create }}** and follow [this guide](../../billing/operations/create-new-account.md) to create a new billing account.
-          1. Click **{{ ui-key.yacloud_billing.billing.account.bind-cloud.button_bind }}**.
+          1. Click **Link**.
 
 {% endlist %}
 

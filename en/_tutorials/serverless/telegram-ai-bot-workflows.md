@@ -467,12 +467,12 @@ Where:
 - Management console {#console}
 
   1. Open the [management console]({{ link-console-main }}).
-  1. [Navigate]({{ link-console-main }}/link/serverless-integrations) to **{{ ui-key.yacloud.iam.folder.dashboard.label_serverless-integrations }}**.
-  1. In the left-hand panel, click ![image](../../_assets/console-icons/graph-node.svg) **{{ ui-key.yacloud.serverless-workflows.label_service }}**.
-  1. In the top-right corner, click **{{ ui-key.yacloud.serverless-workflows.button_create-workflow }}**.
-  1. Select the `{{ ui-key.yacloud.serverless-workflows.spec-editor-type_label_text-editor }}` method.
+  1. [Navigate]({{ link-console-main }}/link/serverless-integrations) to **Serverless Integrations**.
+  1. In the left-hand panel, click ![image](../../_assets/console-icons/graph-node.svg) **{{ ui-key.yc-ui-ai-studio.ui.services.workflows_6i1cr }}**.
+  1. In the top-right corner, click **{{ ui-key.yc-ui-ai-studio.ui.workflows.create-workflow_4sUMA }}**.
+  1. Select the `{{ ui-key.yc-ui-ai-studio.ui.workflows.label_yaml-specification_ub3GK }}` method.
   1. In the code editor, paste the text of the previously prepared YaWL workflow specification.
-  1. Expand **{{ ui-key.yacloud.serverless-workflows.label_additional-parameters }}**:
+  1. Expand **{{ ui-key.yc-ui-ai-studio.ui.workflows.label_additional-parameters_9GABa }}**:
 
       1. Enter a name for the workflow. The naming requirements are as follows:
 
@@ -540,10 +540,10 @@ Make the workflow public so it can be executed via a link without authentication
 - Management console {#console}
 
   1. In the [management console]({{ link-console-main }}), select the folder containing your [workflow]({{ link-docs-ai }}ai-studio/concepts/workflows/workflow).
-  1. [Navigate]({{ link-console-main }}/link/serverless-integrations) to **{{ ui-key.yacloud.iam.folder.dashboard.label_serverless-integrations }}**.
-  1. In the left-hand panel, click ![image](../../_assets/console-icons/graph-node.svg) **{{ ui-key.yacloud.serverless-workflows.label_service }}**.
+  1. [Navigate]({{ link-console-main }}/link/serverless-integrations) to **Serverless Integrations**.
+  1. In the left-hand panel, click ![image](../../_assets/console-icons/graph-node.svg) **{{ ui-key.yc-ui-ai-studio.ui.services.workflows_6i1cr }}**.
   1. Select the workflow.
-  1. Enable **{{ ui-key.yacloud.serverless-workflows.label_public-access }}**.
+  1. Enable **Public workflow**.
   1. Click **{{ ui-key.yacloud.common.save }}**.
 
 - {{ yandex-cloud }} CLI {#cli}
@@ -596,9 +596,9 @@ Set up a webhook for your bot for it to send workflow execution requests via a l
 - Management console {#console}
 
   1. In the [management console]({{ link-console-main }}), select the folder containing your workflow.
-  1. [Navigate]({{ link-console-main }}/link/serverless-integrations) to **{{ ui-key.yacloud.iam.folder.dashboard.label_serverless-integrations }}**.
-  1. In the left-hand panel, click ![image](../../_assets/console-icons/graph-node.svg) **{{ ui-key.yacloud.serverless-workflows.label_service }}**.
-  1. Select a workflow. The execution link will appear in the **{{ ui-key.yacloud.serverless-workflows.label_execution-url }}** field.
+  1. [Navigate]({{ link-console-main }}/link/serverless-integrations) to **Serverless Integrations**.
+  1. In the left-hand panel, click ![image](../../_assets/console-icons/graph-node.svg) **{{ ui-key.yc-ui-ai-studio.ui.services.workflows_6i1cr }}**.
+  1. Select a workflow. The execution link will appear in the **{{ ui-key.yc-ui-ai-studio.ui.workflows.label_execution-url_atb4a }}** field.
 
 - {{ yandex-cloud }} CLI {#cli}
 

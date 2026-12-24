@@ -15,7 +15,7 @@ alternate:
 
 1. Перейдите в [консоль управления]({{ link-console-main }}), затем войдите в {{ yandex-cloud }} или зарегистрируйтесь, если вы еще не зарегистрированы.
 
-1. На странице **[{{ ui-key.yacloud_billing.billing.label_service }}]({{ link-console-billing }})** убедитесь, что у вас подключен платежный аккаунт, и он находится в [статусе](../../billing/concepts/billing-account-statuses.md) `ACTIVE` или `TRIAL_ACTIVE`. Если платежного аккаунта нет, [создайте его](../../billing/quickstart/index.md) и [привяжите](../../billing/operations/pin-cloud.md) к нему облако.
+1. На странице **[{{ ui-key.yacloud.component.navigation-menu.label_billing }}]({{ link-console-billing }})** убедитесь, что у вас подключен платежный аккаунт, и он находится в [статусе](../../billing/concepts/billing-account-statuses.md) `ACTIVE` или `TRIAL_ACTIVE`. Если платежного аккаунта нет, [создайте его](../../billing/quickstart/index.md) и [привяжите](../../billing/operations/pin-cloud.md) к нему облако.
 
 1. В [консоли управления]({{ link-console-main }}) на панели слева выберите ![{{ cloud-shell-name }}](../../_assets/console-icons/cloud-shell.svg) **{{ ui-key.yacloud.cloud-shell.label_service }}**.
 
@@ -62,7 +62,7 @@ alternate:
 
 Ошибка с кодом `403` может возникать, если нет активного платежного аккаунта или у пользователя нет прав на его просмотр.
 
-На странице [{{ ui-key.yacloud_billing.billing.label_service }}]({{ link-console-billing }}) проверьте наличие платежного аккаунта и его [статус](../../billing/concepts/billing-account-statuses.md). Для работы с {{ cloud-shell-name }} нужен аккаунт в статусе `ACTIVE` или `TRIAL_ACTIVE`. Если платежного аккаунта нет, [создайте его](../../billing/quickstart/index.md) и [привяжите](../../billing/operations/pin-cloud.md) к нему облако, затем повторите попытку создания сессии.
+На странице [{{ ui-key.yacloud.component.navigation-menu.label_billing }}]({{ link-console-billing }}) проверьте наличие платежного аккаунта и его [статус](../../billing/concepts/billing-account-statuses.md). Для работы с {{ cloud-shell-name }} нужен аккаунт в статусе `ACTIVE` или `TRIAL_ACTIVE`. Если платежного аккаунта нет, [создайте его](../../billing/quickstart/index.md) и [привяжите](../../billing/operations/pin-cloud.md) к нему облако, затем повторите попытку создания сессии.
 
 Если платежный аккаунт есть и активен, попросите его администратора [назначить](../../billing/security/index.md#set-role) вам роль `billing.accounts.viewer` непосредственно на платежный аккаунт и повторите попытку создания сессии.
 

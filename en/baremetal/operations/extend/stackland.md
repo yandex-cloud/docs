@@ -37,7 +37,7 @@ If you add previously provisioned servers to the cluster, {{ baremetal-extend-st
   1. Click **{{ ui-key.yacloud.baremetal.extend.StacklandListPage.leaveRequest }}**.
   1. Describe how you plan to use {{ stackland-name }}.
   1. Select the {{ stackland-name }} components you intend to deploy.
-  1. Fill in your contact details and click **{{ ui-key.yacloud.baremetal.extend.RequestClusterDialog.actionSubmit }}**.
+  1. Fill in your contact details and click **Send**.
 
   A {{ yandex-cloud }} specialist will contact you using the information you provided to finalize the requirements and access provision steps.
 

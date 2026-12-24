@@ -193,7 +193,7 @@ The infrastructure support cost includes:
    1. In the **{{ ui-key.yacloud.iam.federations.field_audiences }}** field, enter the token recipient you specified when creating the pod, e.g., `ycaud`.
    1. In the **{{ ui-key.yacloud.iam.federations.field_jwks }}** field, enter a link to the `cluster-jwks.json` file in the bucket.
    1. In the **{{ ui-key.yacloud.iam.federations.field_name }}** field, enter a name for the federation, e.g., `test-iam-federation`.
-   1. Click **{{ ui-key.yacloud_billing.iam.cloud.create.popup-create-cloud_button_add }}**.
+   1. Click **{{ ui-key.yacloud.common.create }}**.
 
 {% endlist %}
 

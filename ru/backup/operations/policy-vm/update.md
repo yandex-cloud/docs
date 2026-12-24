@@ -208,7 +208,7 @@ alternate:
 
             Если ресурса, который вы хотите привязать к политике, нет в списке, убедитесь, что он подключен к {{ backup-name }}.
         
-        * Нажмите кнопку **{{ ui-key.yacloud_billing.backup.button_attach-instance-submit }}**.
+        * Нажмите кнопку **{{ ui-key.yacloud.compute.components.AttachInstanceToPoolDialog.button_attach_pHLyg }}**.
      
      * Чтобы отвязать ресурс от политики:
 

@@ -39,7 +39,7 @@ alternate:
 
   1. [Перейдите]({{ link-monium }}) в **{{ ui-key.yacloud.iam.folder.dashboard.label_monium }}**.
   1. На панели сверху выберите [проект](../../../monium/concepts/glossary.md#project) каталога, в котором находится бакет: `folder__<идентификатор_каталога>`.
-  1. На панели слева выберите ![compass](../../../_assets/console-icons/compass.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.all-panel.menu.category.explore }}** → ![rectangle-pulse](../../../_assets/console-icons/rectangle-pulse.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.explorer.title }}**.
+  1. На панели слева выберите ![compass](../../../_assets/console-icons/compass.svg) **Обзор** → ![rectangle-pulse](../../../_assets/console-icons/rectangle-pulse.svg) **Метрики**.
   1. Вверху на шкале времени задайте промежуток поиска данных.
   1. В строке запроса укажите метки:
 
@@ -53,6 +53,6 @@ alternate:
       * `resource_type = bucket`.
       * `resource_id = <имя_бакета>`.
 
-  1. Нажмите **{{ ui-key.yacloud_monitoring.querystring.button.apply-and-parse }}**.
+  1. Нажмите **Выполнить**.
 
 {% endlist %}

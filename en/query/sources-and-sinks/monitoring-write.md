@@ -33,15 +33,15 @@ During [stream processing](../concepts/stream-processing.md), {{ yq-full-name }}
 To set up sending metrics to {{ monitoring-name }}:
 
 1. [Navigate]({{ link-console-yq }}) to **{{ ui-key.yacloud.iam.folder.dashboard.label_yq_ru }}**.
-1. In the left-hand panel, select **{{ ui-key.yql.yq-ide-aside.connections.tab-text }}**.
-1. Click **{{ ui-key.yql.yq-connection-form.action_create-new }}**.
-1. In the window that opens, specify the {{ monitoring-name }} connection name in the **{{ ui-key.yql.yq-connection-form.connection-name.input-label }}** field.
-1. In the **{{ ui-key.yql.yq-connection-form.connection-type.input-label }}** field, select `{{ ui-key.yql.yq-connection.action_monitoring }}`.
-1. In the **{{ ui-key.yql.yq-connection-form.service-account.input-label }}** field, select the service account you will use to write metrics, or create a new one and assign the [`monitoring.editor`](../../iam/roles-reference.md#monitoring-editor) role to it.
+1. In the left-hand panel, select **Connections**.
+1. Click **Create new**.
+1. In the window that opens, specify the {{ monitoring-name }} connection name in the **Name** field.
+1. In the **Type** field, select `{{ monitoring-name }}`.
+1. In the **Service account** field, select the service account you will use to write metrics, or create a new one and assign the [`monitoring.editor`](../../iam/roles-reference.md#monitoring-editor) role to it.
 
    {% include [service accounts role](../../_includes/query/service-accounts-role.md) %}
 
-1. Click **{{ ui-key.yql.yq-connection-form.create.button-text }}**.
+1. Click **Create**.
 
 ## Data model {#data-model}
 

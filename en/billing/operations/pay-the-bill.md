@@ -40,18 +40,18 @@ To top up your personal account:
 
   1. {% include [move-to-billing-step](../_includes/move-to-billing-step.md) %}
   1. Select a billing account.
-  1. Click **{{ ui-key.yacloud_billing.billing.account.dashboard-overview.button_refill }}**.
-  1. In the window that opens, enter the payment amount and click **{{ ui-key.yacloud_billing.billing.account.dashboard-overview.button_refill }}**.
+  1. Click **Top up account**.
+  1. In the window that opens, enter the payment amount and click **Top up account**.
   1. {% include [individual_payment_methods](../_includes/individual-payment-methods.md) %}
 
 - Management console {#console}
 
   1. Open the [management console]({{ link-console-main }}).
   1. In the top-right corner, click ![credit-card](../../_assets/console-icons/credit-card.svg).
-  1. In the widget that opens, click **{{ ui-key.yacloud_billing.billing.account.dashboard-overview.button_refill }}**.
+  1. In the widget that opens, click **Top up account**.
 
       {% include [hide-private-data](../_includes/billing-widget-hide-private-data.md) %}
-  1. In the window that opens, enter the payment amount and click **{{ ui-key.yacloud_billing.billing.account.dashboard-overview.button_refill }}**.
+  1. In the window that opens, enter the payment amount and click **Top up account**.
   1. {% include [individual_payment_methods](../_includes/individual-payment-methods.md) %}
 
 {% endlist %}
@@ -71,14 +71,14 @@ To top up your personal account:
 
   1. {% include [move-to-billing-step](../_includes/move-to-billing-step.md) %}
   1. Select a billing account.
-  1. Click **{{ ui-key.yacloud_billing.billing.account.dashboard-overview.button_refill }}**. This button is only available after [switching to paid consumption](activate-commercial.md).
+  1. Click **Top up account**. This button is only available after [switching to paid consumption](activate-commercial.md).
   1. {% include [business_payment_methods](../_includes/business-payment-methods.md) %}
   
 - Management console {#console}
 
   1. Open the [management console]({{ link-console-main }}).
   1. In the top-right corner, click ![credit-card](../../_assets/console-icons/credit-card.svg).
-  1. In the widget that opens, click **{{ ui-key.yacloud_billing.billing.account.dashboard-overview.button_refill }}**. This button is only available after [switching to paid consumption](activate-commercial.md).
+  1. In the widget that opens, click **Top up account**. This button is only available after [switching to paid consumption](activate-commercial.md).
 
       {% include [hide-private-data](../_includes/billing-widget-hide-private-data.md) %}
   1. {% include [business_payment_methods](../_includes/business-payment-methods.md) %}

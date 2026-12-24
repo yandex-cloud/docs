@@ -21,11 +21,11 @@ Metrics are described in our service guides, such as:
 * [{{ mmy-full-name }}](../../managed-mysql/operations/monitoring.md).
 * [{{ mrd-full-name }}](../../managed-valkey/operations/monitoring.md).
 
-You can see the most important metrics on a service dashboard. If you need a list of all service metrics, navigate to **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.explorer.title }}**. To export a full list of metrics, follow this [guide](../../monium/operations/metric/list.md).
+You can see the most important metrics on a service dashboard. If you need a list of all service metrics, navigate to **Metrics**. To export a full list of metrics, follow this [guide](../../monium/operations/metric/list.md).
 
 #### How can I configure chart measurement units? {#graph-units}
 
-You can set up measurement units in the **{{ ui-key.yacloud_monitoring.wizard.tab.axes }}** chart configuration tab. There you can select the measurement unit type, specify the number format, choose a linear or logarithmic scale, and set the maximum and minimum values.
+You can set up measurement units in the **Axes** chart configuration tab. There you can select the measurement unit type, specify the number format, choose a linear or logarithmic scale, and set the maximum and minimum values.
 
 #### How the maximum (peak) values are displayed on a chart? {#graph-peaks}
 
@@ -35,10 +35,10 @@ The opposite is also true; if you expand the time scale, peaks are averaged out 
 
 #### The chart is missing or looks cut off. Why? {#graph-lost}
 
-The data may lie beyond the chart scale. Check the chart scale and its maximum and minimum values in the **{{ ui-key.yacloud_monitoring.wizard.tab.axes }}** tab.
+The data may lie beyond the chart scale. Check the chart scale and its maximum and minimum values in the **Axes** tab.
 
 #### Does query language contain function descriptions? {#function-description}
 
 You can find function descriptions in the [Reference](../../monium/concepts/querying-functions.md).
 
-You can test the functions in the **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.explorer.title }}** section.
+You can test the functions in the **Metrics** section.

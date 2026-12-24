@@ -135,13 +135,13 @@ alternate:
 
 - Интерфейс {{ monium-name }} {#console}
 
-  1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![alt](../../../_assets/console-icons/shield-exclamation.svg) **Алерты и SLO** → ![alt](../../../_assets/console-icons/bell.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.notification-methods.title }}**.
+  1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![alt](../../../_assets/console-icons/shield-exclamation.svg) **Алерты и SLO** → ![alt](../../../_assets/console-icons/bell.svg) **Способы уведомления**.
   1. Вверху справа нажмите **Создать** → **Канал уведомления**.
   1. Введите имя канала уведомлений, например `channel-function`.
-  1. В списке **{{ ui-key.yacloud_monitoring.channel.field_method }}** выберите ![image](../../../_assets/console-icons/code.svg)  **{{ sf-name }}**.
-  1. В списке **{{ ui-key.yacloud_monitoring.channel.field_function_title }}** выберите функцию `alert-webhook`.
-  1. В списке **{{ ui-key.yacloud_monitoring.channel.field_service-account_title }}** выберите аккаунт `sa-alert-webhook`.
-  1. Нажмите **{{ ui-key.yacloud_monitoring.actions.common.create }}**.
+  1. В списке **Метод** выберите ![image](../../../_assets/console-icons/code.svg)  **{{ sf-name }}**.
+  1. В списке **Облачная функция** выберите функцию `alert-webhook`.
+  1. В списке **Сервисный аккаунт** выберите аккаунт `sa-alert-webhook`.
+  1. Нажмите **Создать**.
 
 {% endlist %}
 
@@ -151,12 +151,12 @@ alternate:
 
 - Интерфейс {{ monium-name }} {#console}
 
-  1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![alt](../../../_assets/console-icons/shield-exclamation.svg) **Алерты и SLO** → ![alt](../../../_assets/console-icons/megaphone.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.alerts.title }}**.
+  1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![alt](../../../_assets/console-icons/shield-exclamation.svg) **Алерты и SLO** → ![alt](../../../_assets/console-icons/megaphone.svg) **Алерты**.
   1. Нажмите кнопку **{{ ui-key.yacloud.common.create }}**.
   1. Введите имя алерта, например `alert-function`.
   1. Введите [запрос](../../concepts/alerting/alert.md#queries), по которому будут выбираться метрики для отслеживания.
   1. Настройте [условия срабатывания](../../concepts/alerting/alert.md#condition).
-  1. В блоке **{{ ui-key.yacloud_monitoring.monitoring-alerts.title.notification-channels }}** нажмите **{{ ui-key.yacloud_monitoring.monitoring-alerts.label.edit-notify-methods }}** и затем кнопку **{{ ui-key.yacloud_monitoring.actions.common.add }}**.
+  1. В блоке **Уведомления** нажмите **Редактировать** и затем кнопку **Добавить**.
   1. Выберите канал `channel-function`.
   1. Нажмите кнопку **{{ ui-key.yacloud.common.add }}**.
   1. Нажмите кнопку **{{ ui-key.yacloud.common.create }}**.

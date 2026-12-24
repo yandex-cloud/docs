@@ -5,7 +5,7 @@
 - Интерфейс {{ sd-name }} {#cloud-sd}
 
   1. Перейдите в сервис [{{ sd-full-name }}]({{ link-sd-main }}).
-  1. На панели слева выберите ![alt](../../_assets/console-icons/shield.svg) **{{ ui-key.yacloud_org.security-center.overview.title_security-deck }}** → ![Database-Magnifier](../../_assets/console-icons/database-magnifier.svg) **{{ ui-key.yacloud_org.security-center.label_dspm }}**.
+  1. На панели слева выберите ![alt](../../_assets/console-icons/shield.svg) **{{ ui-key.yacloud_org.security.label_security-deck_wtaTT }}** → ![Database-Magnifier](../../_assets/console-icons/database-magnifier.svg) **{{ ui-key.yacloud_org.security-center.label_dspm }}**.
   1. Если открылось окно настройки {{ sd-name }}, значит, каталог хранения данных модуля DSPM не настроен. В блоке **{{ ui-key.yacloud_org.security-center.onboarding.label_select-default-folder }}** выберите каталог, в котором по умолчанию будут сохраняться данные модуля, и внизу страницы нажмите **{{ ui-key.yacloud.common.save }}**.
   1. Если открылся интерфейс модуля **{{ ui-key.yacloud_org.security-center.dspm.label_dspm }}**, значит, каталог хранения данных модуля уже настроен, и вы можете продолжить работу.
 

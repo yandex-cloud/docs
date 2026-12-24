@@ -38,13 +38,13 @@ alternate:
 
 - Интерфейс {{ monium-name }} {#console}
 
-  1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![alt](../../_assets/console-icons/sliders.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.all-panel.menu.category.configure }}** → ![alt](../../_assets/console-icons/flag.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.project.title }}**.
+  1. На главной странице [{{ monium-name }}]({{ link-monium }}) слева выберите ![alt](../../_assets/console-icons/sliders.svg) **{{ ui-key.yacloud.components.AsideNavigation.label_settings_kWbE2 }}** → ![alt](../../_assets/console-icons/flag.svg) **Настройки проекта**.
   1. Слева вверху нажмите название текущего проекта и выберите нужный проект.
-  1. На вкладке **{{ ui-key.yacloud_monitoring.project.tab.info.title }}** посмотрите информацию о проекте.
+  1. На вкладке **Общая информация** посмотрите информацию о проекте.
 
 {% endlist %}
 
-На вкладке **{{ ui-key.yacloud_monitoring.project.tab.access.title }}** можно [назначить роли](#project-access) на проект или его отдельные ресурсы.
+На вкладке **Доступы** можно [назначить роли](#project-access) на проект или его отдельные ресурсы.
 
 На вкладке **Ключи приложений** можно [создать ключ](../security/application-keys.md#create) для записи телеметрии из приложений и агентов в проект.
 
@@ -63,14 +63,14 @@ alternate:
 
 - Интерфейс {{ monium-name }} {#console}
 
-  1. Откройте [настройки проекта](#project-settings) и перейдите на вкладку **{{ ui-key.yacloud_monitoring.project.tab.access.title }}**.
-  1. Нажмите **{{ ui-key.yacloud_monitoring.project-access.configure-access-button }}**.
+  1. Откройте [настройки проекта](#project-settings) и перейдите на вкладку **Доступы**.
+  1. Нажмите **Настроить доступ**.
   1. Выберите пользователя, сервисный аккаунт или группу и укажите [роль](../security/index.md#roles-list).
-  1. Для ролей `monium.metrics.reader`, `monium.metrics.writer` и `monium.traces.reader` можно выбрать [отдельный ресурс](../security/index.md#granular-access). Для этого рядом с ролью нажмите ![Настройки роли](../../_assets/console-icons/gear.svg), выберите тип ресурса и укажите его имя. Нажмите **{{ ui-key.yacloud_monitoring.actions.common.apply }}**.
+  1. Для ролей `monium.metrics.reader`, `monium.metrics.writer` и `monium.traces.reader` можно выбрать [отдельный ресурс](../security/index.md#granular-access). Для этого рядом с ролью нажмите ![Настройки роли](../../_assets/console-icons/gear.svg), выберите тип ресурса и укажите его имя. Нажмите **Применить**.
 
      ![Выбор сервиса __compute__ для роли monium.metrics.reader в окне выдачи доступа](../../_assets/monium/project-access.png)
 
-  1. Нажмите **{{ ui-key.yacloud_monitoring.project-access.modal.save-button }}**.
+  1. Нажмите **Сохранить**.
   1. В списке назначений наведите указатель на роль и проверьте ее область действия в подсказке.
 
 {% endlist %}

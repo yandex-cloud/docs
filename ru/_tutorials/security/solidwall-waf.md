@@ -32,6 +32,12 @@ description: 'Подключите веб-приложение к SolidWall WAF 
 
 ## Подготовьте ресурсы и проверьте доступ {#before-you-begin}
 
+{% note info %}
+
+Если для HTTPS-соединения с целевым ресурсом нужен собственный корневой сертификат, домен пока [нельзя подключить к приложению SolidWall WAF](../../smartwebsecurity/concepts/solidwall-waf.md#requirements).
+
+{% endnote %}
+
 1. Убедитесь, что у вашей учетной записи есть роли:
 
     * [smart-web-security.editor](../../smartwebsecurity/security/index.md#smart-web-security-editor) на каталог с ресурсами SolidWall WAF.
@@ -46,6 +52,7 @@ description: 'Подключите веб-приложение к SolidWall WAF 
 
     * Указан один целевой ресурс (IP-адрес и порт); домены обслуживают один бэкенд с общей бизнес-логикой.
     * Соединение с целевым ресурсом использует `HTTP/1.1`; HTTP/2 не поддерживается.
+    * Для HTTPS-соединения с целевым ресурсом поле **{{ ui-key.yacloud.smart-web-security.DomainForm.TargetResourcesSection.rootCertificate_n2T65 }}** пустое.
     * Подключен профиль безопасности с правилом Smart Protection.
     * Подключение к целевому ресурсу — в статусе **{{ ui-key.yacloud.smart-web-security.target-state.healthy_4tpQh }}**.
 

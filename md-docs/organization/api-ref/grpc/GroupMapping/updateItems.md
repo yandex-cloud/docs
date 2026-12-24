@@ -55,8 +55,12 @@ Message describes the user's request to change (add or remove) a single group ma
 
 #|
 ||Field | Description ||
-|| item | **[GroupMappingItem](#yandex.cloud.organizationmanager.v1.GroupMappingItem)** ||
+|| item | **[GroupMappingItem](#yandex.cloud.organizationmanager.v1.GroupMappingItem)**
+
+Group mapping item to add or remove. ||
 || action | enum **Action**
+
+Action to apply to the item.
 
 - `ADD`: Group mapping item is to be added
 - `REMOVE`: Group mapping item is to be removed ||

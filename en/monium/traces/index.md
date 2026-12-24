@@ -54,16 +54,16 @@ If you are just getting started with tracing, use [this data delivery setup guid
 
 - {{ monium-name }} UI {#console}
 
-  1. On the [{{ monium-name }}]({{ link-monium }}) home page, select ![alt](../../_assets/console-icons/compass.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.all-panel.menu.category.explore }}** → ![alt](../../_assets/console-icons/hierarchy.svg) **{{ ui-key.yacloud_monitoring.aside-navigation.menu-item.traces.title }}** on the left.
+  1. On the [{{ monium-name }}]({{ link-monium }}) home page, select ![alt](../../_assets/console-icons/compass.svg) **Explore** → ![alt](../../_assets/console-icons/hierarchy.svg) **Traces** on the left.
   1. At the top, set the search interval using the timeline, a preset interval, or by entering the time value directly.
-  1. Select **{{ ui-key.yacloud_monitoring.traces.traces-search.mode.traces }}** or **{{ ui-key.yacloud_monitoring.traces.traces-search.mode.spans }}**.
+  1. Select **Search by traces** or **Search by spans**.
   1. Enter a date search [query](../concepts/querying.md).
 
      By default, the search will take place in the current project: `folder__<folder_ID>`, you can choose another one.
 
   1. Click **Execute**.
 
-  1. To open a separate trace, specify its ID in the **{{ ui-key.yacloud_monitoring.traces.trace-id-input.placeholder }}** field at the top right.
+  1. To open a separate trace, specify its ID in the **Enter trace.id** field at the top right.
 
 {% endlist %}
 

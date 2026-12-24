@@ -28,10 +28,10 @@ You cannot unlink a community from a billing account, but you can replace one ac
 Users with the `Editor` or `Admin` role in the community can change the billing account used to pay for community projects and resources.
 
 1. {% include [ui-find-community](../../../_includes/datasphere/ui-find-community.md) %}
-1. Select the community and open the **{{ ui-key.yc-ui-datasphere.project-page.tab.settings }}** tab.
-1. Under **{{ ui-key.yc-ui-datasphere.common.billing }}**, click **![pencil](../../../_assets/console-icons/pencil.svg) {{ ui-key.yc-ui-datasphere.common.edit }}**.
+1. Select the community and open the **Settings** tab.
+1. Under **Billing**, click **![pencil](../../../_assets/console-icons/pencil.svg) Edit**.
 1. Select an existing billing account or create a new one by following the prompts in the interface.
-1. Click **{{ ui-key.yc-ui-datasphere.common.link }}**.
+1. Click **Link**.
 
 ### Who pays for shared resources {#who-pays}
 
