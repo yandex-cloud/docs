@@ -2,10 +2,10 @@
 
 Библиотека образов [Docker Hub](https://hub.docker.com/) ограничивает анонимный режим работы. Если при сборке Docker-образа базовый образ не скачивается или скачивается очень медленно, измените IP-адрес вашего проекта. Для этого:
 
-* [Создайте подсеть](../../vpc/operations/subnet-create).
-* [Создайте NAT-шлюз для доступа в интернет](../../vpc/operations/create-nat-gateway).
-* [Создайте сервисный аккаунт](../../iam/operations/sa/create) с ролью `vpc.user`.
-* [В настройках проекта](../../datasphere/operations/projects/update) добавьте подсеть и сервисный аккаунт.
+* [Создайте подсеть](../../vpc/operations/subnet-create.md).
+* [Создайте NAT-шлюз для доступа в интернет](../../vpc/operations/create-nat-gateway.md).
+* [Создайте сервисный аккаунт](../../iam/operations/sa/create.md) с ролью `vpc.user`.
+* [В настройках проекта](../../datasphere/operations/projects/update.md) добавьте подсеть и сервисный аккаунт.
 
 Вы также можете использовать базовые образы из других библиотек.
 
