@@ -50,7 +50,7 @@ alternate:
 
 * **Messages in flight, count** — количество сообщений, которые приняты получателями, но не удалены из очереди (у которых не истек [таймаут видимости](../concepts/visibility-timeout.md)).
 
-* **ReceiveMessages requests** — общее количество запросов [ReceiveMessage](../api-ref/message/ReceiveMessage) и количество запросов с пустым ответом.
+* **ReceiveMessages requests** — общее количество запросов [ReceiveMessage](../api-ref/message/ReceiveMessage.md) и количество запросов с пустым ответом.
 
   Пустой ответ на запрос означает, что за указанное время ожидания (атрибут `WaitTimeSeconds`) не появилось сообщений, доступных для чтения.
     
@@ -76,7 +76,7 @@ alternate:
 
 Секция **Delete messages stats** содержит графики с информацией об удалении сообщений:
     
-* **Deleted messages, count** — количество сообщений, удаленных из очереди за единицу времени с помощью методов [DeleteMessage](../api-ref/message/DeleteMessage) или [DeleteMessageBatch](../api-ref/message/DeleteMessageBatch).
+* **Deleted messages, count** — количество сообщений, удаленных из очереди за единицу времени с помощью методов [DeleteMessage](../api-ref/message/DeleteMessage.md) или [DeleteMessageBatch](../api-ref/message/DeleteMessageBatch.md).
 * **DeleteMessage duration** — время выполнения запросов `DeleteMessage`.
 
   {% include [ymq-monitoring-query-duration.md](../../_includes/message-queue/ymq-monitoring-query-duration.md) %}
@@ -87,7 +87,7 @@ alternate:
 
 * **DeleteMessage errors** — количество ошибок выполнения запросов `DeleteMessage` и `DeleteMessageBatch`.
 
-* **Purged messages, count** — количество сообщений, удаленных из очереди за единицу времени с помощью метода очистки очереди [PurgeQueue](../api-ref/queue/PurgeQueue).
+* **Purged messages, count** — количество сообщений, удаленных из очереди за единицу времени с помощью метода очистки очереди [PurgeQueue](../api-ref/queue/PurgeQueue.md).
 
 ## Общие метрики очереди {#queue}
 

@@ -77,7 +77,7 @@ blocks:
 
 {% note info %}
 
-Использование {{ captcha-name }} не тарифицируется, если сервис работает в [ограниченном режиме](concepts/restricted-mode).
+Использование {{ captcha-name }} не тарифицируется, если сервис работает в [ограниченном режиме](concepts/restricted-mode.md).
 
 {% endnote %}
 

@@ -218,7 +218,7 @@ alternate:
 
 - API {#api}
 
-  Воспользуйтесь методами [create](../../../functions/functions/api-ref/Function/create) и [createVersion](../../../functions/functions/api-ref/Function/createVersion) для ресурса [Function](../../../functions/functions/api-ref/Function/).
+  Воспользуйтесь методами [create](../../../functions/functions/api-ref/Function/create.md) и [createVersion](../../../functions/functions/api-ref/Function/createVersion.md) для ресурса [Function](../../../functions/functions/api-ref/Function/).
 
 {% endlist %}
 

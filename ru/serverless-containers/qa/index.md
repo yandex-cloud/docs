@@ -51,7 +51,7 @@ ERROR: Could not install packages due to an OSError: [Errno 28] No space left on
 
 {% endcut %}
 
-Максимальный объем хранилища ограничен [лимитами {{ serverless-containers-name }}](../concepts/limits#serverless-containers-limits). Лимиты — технические ограничения, обусловленные особенностями архитектуры {{ yandex-cloud }}. Изменить лимиты невозможно.
+Максимальный объем хранилища ограничен [лимитами {{ serverless-containers-name }}](../concepts/limits.md#serverless-containers-limits). Лимиты — технические ограничения, обусловленные особенностями архитектуры {{ yandex-cloud }}. Изменить лимиты невозможно.
 
 Если для приложения необходимо больше места, создайте виртуальную машину [{{ compute-name }}](/services/compute) и разверните приложение на ней.
 
@@ -66,7 +66,7 @@ ERROR: Could not install packages due to an OSError: [Errno 28] No space left on
 Вы также можете использовать API-шлюз для вызова контейнера через собственный домен. Подробнее:
 
 * [Подключение домена к API-шлюзу](../../api-gateway/operations/api-gw-domains.md)
-* [Вызов контейнера с помощью API-шлюза](../../api-gateway/concepts/extensions/containers)
+* [Вызов контейнера с помощью API-шлюза](../../api-gateway/concepts/extensions/containers.md)
 
 {% endnote %}
 

@@ -15,7 +15,7 @@ alternate:
 
 Создание отказоустойчивой дисковой разметки требует опыта и понимания технологий [RAID](../../concepts/disks/raid.md) и/или [LVM](https://ru.wikipedia.org/wiki/LVM), поэтому рекомендуется использовать установку ОС из публичного образа {{ marketplace-short-name }}, а приведенный в этой инструкции способ установки использовать только при необходимости внесения существенных изменений, недоступных при установке из {{ marketplace-short-name }}.
 
-Например, установка из своего ISO-образа может потребоваться, если нужная ОС недоступна в {{ marketplace-short-name }}, либо если требуется нестандартная конфигурация разметки дисков, режим [UEFI](../../concepts/server-advanced-settings#install-os-uefi)/[SecureBoot](https://ru.wikipedia.org/wiki/Secure_Boot), шифрование корневой системы или другие настройки, недоступные при установке из образа {{ marketplace-short-name }}.
+Например, установка из своего ISO-образа может потребоваться, если нужная ОС недоступна в {{ marketplace-short-name }}, либо если требуется нестандартная конфигурация разметки дисков, режим [UEFI](../../concepts/server-advanced-settings.md#install-os-uefi)/[SecureBoot](https://ru.wikipedia.org/wiki/Secure_Boot), шифрование корневой системы или другие настройки, недоступные при установке из образа {{ marketplace-short-name }}.
 
 {% note warning %}
 

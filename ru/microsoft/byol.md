@@ -44,7 +44,7 @@ alternate:
 
 ### Импортируйте нужный образ {#how-to-import}
 
-Вы можете импортировать образ, используя [REST API {{ compute-name }}](../compute/api-ref/Image/create). 
+Вы можете импортировать образ, используя [REST API {{ compute-name }}](../compute/api-ref/Image/create.md). 
 
 1. Выполните запрос вида:
 

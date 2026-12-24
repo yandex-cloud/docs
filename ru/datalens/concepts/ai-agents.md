@@ -73,7 +73,7 @@ alternate:
 Если подходящий доступ уже настроен, используй его.
 ```
 
-Для доступа к Public API в {{ yandex-cloud }} используются [IAM-токен](../../iam/concepts/authorization/iam-token) и идентификатор организации. Агент может использовать настроенную авторизацию через [{{ yandex-cloud }} CLI](../../cli/quickstart.md) или другой поддерживаемый способ. Подробности настройки приведены в [разделе об авторизации MCP-сервера](https://github.com/datalens-tech/datalens-mcp#authorization) и [инструкциях навыка SDK](https://github.com/datalens-tech/datalens-skills/blob/main/skills/datalens-sdk/SKILL.md).
+Для доступа к Public API в {{ yandex-cloud }} используются [IAM-токен](../../iam/concepts/authorization/iam-token.md) и идентификатор организации. Агент может использовать настроенную авторизацию через [{{ yandex-cloud }} CLI](../../cli/quickstart.md) или другой поддерживаемый способ. Подробности настройки приведены в [разделе об авторизации MCP-сервера](https://github.com/datalens-tech/datalens-mcp#authorization) и [инструкциях навыка SDK](https://github.com/datalens-tech/datalens-skills/blob/main/skills/datalens-sdk/SKILL.md).
 
 
 ### Примеры задач {#examples}

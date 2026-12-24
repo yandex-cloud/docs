@@ -19,8 +19,8 @@ alternate:
 
 Для аутентификации требуется:
 
-1. [Создать сервисный аккаунт](../../iam/operations/sa/create).
-1. [Назначить сервисному аккаунту роли](../../iam/operations/sa/assign-role-for-sa):
+1. [Создать сервисный аккаунт](../../iam/operations/sa/create.md).
+1. [Назначить сервисному аккаунту роли](../../iam/operations/sa/assign-role-for-sa.md):
    * Для чтения из потока данных: `ydb.kafkaApi.client` и `ydb.viewer`.
    * Для записи в поток данных: `ydb.kafkaApi.client` и `ydb.editor`.
 1. [Создать API-ключ](../../iam/operations/authentication/manage-api-keys.md) c областью действия `yc.ydb.topics.manage`.
@@ -36,7 +36,7 @@ alternate:
 
     Например, если эндпоинт — `{{ ydb.ep-serverless }}/?database={{ ydb.path-serverless }}`, то путь базы данных — `{{ ydb.path-serverless }}`.
 
-* `<api-key>` — [API-ключ](../../iam/concepts/authorization/api-key).
+* `<api-key>` — [API-ключ](../../iam/concepts/authorization/api-key.md).
 
 Эти параметры будут использоваться для аутентификации при чтении и записи сообщений:
 

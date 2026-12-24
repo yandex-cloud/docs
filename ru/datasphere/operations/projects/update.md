@@ -27,7 +27,7 @@ alternate:
    * В блоке **Расширенные настройки**:
 
      * **Каталог по умолчанию** — укажите [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder) по умолчанию для работы c ресурсами {{ yandex-cloud }}.
-     * **Сервисный аккаунт** — укажите [сервисный аккаунт](../../../iam/concepts/users/service-accounts.md), от имени которого {{ ml-platform-name }} будет создавать кластеры {{ dataproc-name }} и выполнять другие действия в сервисах {{ yandex-cloud }}. Сервисный аккаунт должен иметь необходимые [роли](../../../iam/concepts/access-control/roles).
+     * **Сервисный аккаунт** — укажите [сервисный аккаунт](../../../iam/concepts/users/service-accounts.md), от имени которого {{ ml-platform-name }} будет создавать кластеры {{ dataproc-name }} и выполнять другие действия в сервисах {{ yandex-cloud }}. Сервисный аккаунт должен иметь необходимые [роли](../../../iam/concepts/access-control/roles.md).
      * **Подсеть** — укажите [подсеть](../../../vpc/concepts/network.md#subnet), если она нужна для связи с другими сервисами {{ yandex-cloud }}. Подсеть должна находиться в [зоне доступности](../../../overview/concepts/geo-scope.md), в которой создано сообщество. Вместе с подсетью обязательно укажите сервисный аккаунт с ролью `vpc.user`. Чтобы доступ в интернет и к репозиториям pip в проекте сохранился, указанная подсеть должна иметь настроенный [NAT-шлюз](../../../vpc/concepts/gateways.md), а сервисный аккаунт — роль `vpc.gateways.user`.
 
      {% include [subnet-create](../../../_includes/subnet-create.md) %}
