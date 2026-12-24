@@ -254,7 +254,7 @@ To further debug and diagnose cluster problems, use 'kubectl cluster-info dump'.
 
 1. Разрешите подключение кластера и ВМ к NTP-серверу.
    
-   [Создайте](../../vpc/operations/security-group-add-rule.md) правила в [группе безопасности кластера и групп узлов](../../managed-kubernetes/operations/connect/security-groups#rules-internal-cluster) и группе безопасности `vm-security-group`:
+   [Создайте](../../vpc/operations/security-group-add-rule.md) правила в [группе безопасности кластера и групп узлов](../../managed-kubernetes/operations/connect/security-groups.md#rules-internal-cluster) и группе безопасности `vm-security-group`:
 
    * **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-port-range }}** — `123`. Если вместо порта `123` вы используете на NTP-сервере другой порт, укажите его.
    * **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-protocol }}** — `{{ ui-key.yacloud.common.label_udp }}`.

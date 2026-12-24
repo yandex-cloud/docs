@@ -2,7 +2,7 @@
 
 {% include [move-groups-api](../../_includes/iam/wlif-instructions-intro.md) %}
 
-В этом руководстве для примера показано, как получить значение [секрета](../../lockbox/concepts/secret) [{{ lockbox-full-name }}](../../lockbox/) со стороны {{ k8s }} от имени сервисного аккаунта в {{ yandex-cloud }}. Аналогичным образом можно выполнить любое действие через {{ yandex-cloud }} [CLI](../../cli/quickstart.md), [API](../../api-design-guide/index.yaml) или [{{ TF }}]({{ tf-provider-link }}).
+В этом руководстве для примера показано, как получить значение [секрета](../../lockbox/concepts/secret.md) [{{ lockbox-full-name }}](../../lockbox/) со стороны {{ k8s }} от имени сервисного аккаунта в {{ yandex-cloud }}. Аналогичным образом можно выполнить любое действие через {{ yandex-cloud }} [CLI](../../cli/quickstart.md), [API](../../api-design-guide/index.yaml) или [{{ TF }}]({{ tf-provider-link }}).
 
 {% note info %}
 
