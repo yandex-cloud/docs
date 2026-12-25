@@ -42,7 +42,7 @@ alternate:
 
   {% endnote %}
 
-* Числа выполненных криптографических операций ([encrypt](api-ref/SymmetricCrypto/encrypt), [decrypt](api-ref/SymmetricCrypto/decrypt), [reEncrypt](api-ref/SymmetricCrypto/reEncrypt), [generateDataKey](api-ref/SymmetricCrypto/generateDataKey)).
+* Числа выполненных криптографических операций ([encrypt](api-ref/SymmetricCrypto/encrypt.md), [decrypt](api-ref/SymmetricCrypto/decrypt.md), [reEncrypt](api-ref/SymmetricCrypto/reEncrypt.md), [generateDataKey](api-ref/SymmetricCrypto/generateDataKey.md)).
 
 
 ## Цены для региона Россия {#prices}

@@ -64,9 +64,9 @@ _Региональный_ тип автоматического масштаб�
 
 ## Ручное удаление и остановка ВМ {#manual-stop-delete}
 
-Чтобы сохранить работоспособность сервиса, вы можете удалять ВМ в отключенной зоне с помощью метода REST API [DeleteInstances](../../instancegroup/api-ref/InstanceGroup/deleteInstances.md) для ресурса [InstanceGroup](../../instancegroup/api-ref/InstanceGroup/index.md) или вызова gRPC API [InstanceGroupService/DeleteInstances](../../instancegroup/api-ref/grpc/InstanceGroup/deleteInstances). 
+Чтобы сохранить работоспособность сервиса, вы можете удалять ВМ в отключенной зоне с помощью метода REST API [DeleteInstances](../../instancegroup/api-ref/InstanceGroup/deleteInstances.md) для ресурса [InstanceGroup](../../instancegroup/api-ref/InstanceGroup/index.md) или вызова gRPC API [InstanceGroupService/DeleteInstances](../../instancegroup/api-ref/grpc/InstanceGroup/deleteInstances.md). 
 
-Также вы можете останавливать ВМ в отключенной зоне с помощью метода REST API [StopInstances](../../instancegroup/api-ref/InstanceGroup/stopInstances) для ресурса [InstanceGroup](../../instancegroup/api-ref/InstanceGroup/index.md) или вызова gRPC API [InstanceGroupService/StopInstances](../../instancegroup/api-ref/grpc/InstanceGroup/stopInstances). 
+Также вы можете останавливать ВМ в отключенной зоне с помощью метода REST API [StopInstances](../../instancegroup/api-ref/InstanceGroup/stopInstances.md) для ресурса [InstanceGroup](../../instancegroup/api-ref/InstanceGroup/index.md) или вызова gRPC API [InstanceGroupService/StopInstances](../../instancegroup/api-ref/grpc/InstanceGroup/stopInstances.md). 
 
 Когда зона снова будет включена, группа ВМ запустит остановленные ВМ и создаст недостающие. При этом, если в методе `DeleteInstances` был выставлен параметр `createAnother`, создание ВМ не будет выполнено до включения зоны.
 

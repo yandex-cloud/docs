@@ -104,7 +104,7 @@ API-ключи в качестве способа аутентификации �
 * [{{ translate-full-name }}]({{ link-docs-ai }}translate/api-ref/)
 * [{{ vision-full-name }}]({{ link-docs-ai }}vision/ocr/api-ref/)
 * {{ yds-full-name }} — [Kafka API](../../../data-streams/kafkaapi/index.md)
-* {{ ydb-full-name }} — только в режиме совместимости с {{ PG }}. Для других режимов работы используйте соответствующий [способ аутентификации](../../../ydb/operations/connection#auth).
+* {{ ydb-full-name }} — только в режиме совместимости с {{ PG }}. Для других режимов работы используйте соответствующий [способ аутентификации](../../../ydb/operations/connection.md#auth).
 * [{{ cloud-registry-full-name }}](../../../cloud-registry/)
 
 ## Примеры использования {#examples}
