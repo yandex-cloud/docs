@@ -147,7 +147,7 @@ If your [bucket](../../concepts/bucket.md) already has a configured [ACL](../../
   ```
 
   Where:
-  * `--name`: Bucket name.
+  * `--bucket`: Bucket name.
   * `--acl`: Predefined ACL. For the list of values, see [{#T}](../../concepts/acl.md#predefined-acls).
 
   _Setting up individual permissions_
@@ -169,8 +169,9 @@ If your [bucket](../../concepts/bucket.md) already has a configured [ACL](../../
       * The possible types of ACL permissions are as follows:
 
         * `--grant-read`: Permission to access the list of objects in the bucket, read various bucket settings (lifecycle, CORS, and static hosting), and read all objects in the bucket.
-        * `--grant-write`: Permission to write, overwrite, and delete objects in the bucket. It can only be used together with `--grant-read`.
         * `--grant-full-control`: Full access to the bucket and objects in it.
+
+        This command does not grant the write permission. To grant it, use the [yc storage bucket update](#yc-storage-bucket-update) command with `permission=permission-write`.
 
         Learn more about permissions in [{#T}](../../concepts/acl.md#permissions-types).
 
@@ -180,13 +181,13 @@ If your [bucket](../../concepts/bucket.md) already has a configured [ACL](../../
         * `uri=http://acs.amazonaws.com/groups/global/AuthenticatedUsers`: [Public group](../../concepts/acl.md#public-groups) that includes all authenticated {{ yandex-cloud }} users.
         * `uri=http://acs.amazonaws.com/groups/global/AllUsers`: Public group that includes all internet users.
 
-      To configure multiple permissions, specify the relevant settings, permission type, and permission grantee multiple times. For example, to grant a write permission for a bucket, run this command:
+      To configure multiple permissions, specify the relevant settings, permission type, and permission grantee multiple times. For example, to grant read permission to one grantee and full access to another, run this command:
 
       ```bash
       yc storage s3api put-bucket-acl \
         --bucket <bucket_name> \
-        --grant-read id=<grantee_ID> \
-        --grant-write id=<grantee_ID>
+        --grant-read id=<first_grantee_ID> \
+        --grant-full-control id=<second_grantee_ID>
       ```
 
 - AWS CLI {#aws-cli}

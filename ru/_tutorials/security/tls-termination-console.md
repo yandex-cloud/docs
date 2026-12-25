@@ -284,7 +284,7 @@
         yc alb load-balancer update-listener mysite-alb \
           --listener-name listener-https \
           --enable-tls \
-          --certificate-name mysite-cert \
+          --certificate-id <идентификатор_сертификата> \
           --require-client-certificate \
           --client-certificates-trusted-ca-file <путь_к_PEM-файлу_корневого_сертификата> \
           --http-router-name mysite-router
@@ -293,7 +293,7 @@
         Где:
 
         * `--listener-name` — имя обработчика L7-балансировщика, [созданного ранее](#create-l7-balancer);
-        * `--certificate-name` — имя TLS-сертификата сайта, [импортированного ранее](#import-certificate);
+        * `--certificate-id` — идентификатор TLS-сертификата сайта, [импортированного ранее](#import-certificate), его можно узнать командой `yc certificate-manager certificate list`;
         * `--require-client-certificate` — параметр, который включает проверку клиентского сертификата;
         * `--client-certificates-trusted-ca-file` — путь к PEM-файлу корневого сертификата для проверки клиентских сертификатов;
         * `--http-router-name` — имя HTTP-роутера, [созданного ранее](#create-http-router).

@@ -108,7 +108,7 @@ alternate:
        {{ TF }} создаст все требуемые ресурсы. Проверить появление ресурсов можно с помощью команды [CLI](../../cli/):
 
        ```bash
-       yc kms asymmetric-key list-access-bindings <идентификатор_ключа>
+       yc kms asymmetric-encryption-key list-access-bindings <идентификатор_ключа>
        ```
 
 - API {#api}
@@ -251,7 +251,7 @@ alternate:
        {{ TF }} создаст все требуемые ресурсы. Проверить появление ресурсов можно с помощью команды [CLI](../../cli/):
 
        ```bash
-       yc kms asymmetric-key list-access-bindings <идентификатор_ключа>
+       yc kms asymmetric-encryption-key list-access-bindings <идентификатор_ключа>
        ```
 
 - API {#api}
