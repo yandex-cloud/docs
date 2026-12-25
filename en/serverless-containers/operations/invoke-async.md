@@ -118,7 +118,7 @@ alternate:
   You can check the container update and settings using the [management console]({{ link-console-main }}) or this [CLI](../../cli/quickstart.md) command:
 
   ```bash
-  yc serverless serverless-container revision get <container_revision_ID>
+  yc serverless container revision get <container_revision_ID>
   ```
 
 - API {#api}
