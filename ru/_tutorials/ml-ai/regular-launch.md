@@ -268,6 +268,6 @@
 
 Чтобы перестать платить за созданные ресурсы:
 
-* [Удалите](../../functions/operations/function/function-delete) функцию;
-* [Удалите](../../functions/operations/trigger/trigger-delete) триггер;
-* [Удалите](../../datasphere/operations/projects/delete) проект.
+* [Удалите](../../functions/operations/function/function-delete.md) функцию;
+* [Удалите](../../functions/operations/trigger/trigger-delete.md) триггер;
+* [Удалите](../../datasphere/operations/projects/delete.md) проект.

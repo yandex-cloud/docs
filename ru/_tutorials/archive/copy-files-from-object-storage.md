@@ -45,7 +45,7 @@
 
     {% include [sa-roles](../../_includes/data-processing/sa-roles.md) %}
 
-1. У сервисного аккаунта должен быть доступ к нужному бакету. Для этого выдайте сервисному аккаунту права в [ACL бакета](../../storage/concepts/acl), либо роль `storage.viewer` или `storage.editor`.
+1. У сервисного аккаунта должен быть доступ к нужному бакету. Для этого выдайте сервисному аккаунту права в [ACL бакета](../../storage/concepts/acl.md), либо роль `storage.viewer` или `storage.editor`.
 
     Подробнее про эти роли смотрите в [документации {{ objstorage-name }}](../../storage/security/index.md).
 

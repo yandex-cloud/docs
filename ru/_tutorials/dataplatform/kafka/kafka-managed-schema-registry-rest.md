@@ -166,7 +166,7 @@
 
 1. Создайте схему формата данных для ключа сообщения {{ KF }}.
 
-    [Имя субъекта для схемы](../../../managed-kafka/concepts/managed-schema-registry#subjects) должно состоять из имени топика, в котором будет использоваться эта схема (`messages`) и суффикса `-key`.
+    [Имя субъекта для схемы](../../../managed-kafka/concepts/managed-schema-registry.md#subjects) должно состоять из имени топика, в котором будет использоваться эта схема (`messages`) и суффикса `-key`.
 
     Воспользуйтесь методом [POST /subjects/(subject)/versions](https://docs.confluent.io/platform/{{ mkf.kp-api-version }}/schema-registry/develop/api.html#post--subjects-(string-%20subject)-versions) REST API для {{ mkf-msr }} и выполните запрос:
 
@@ -216,7 +216,7 @@
 
 1. Создайте схему формата данных для значения сообщения {{ KF }}.
 
-    [Имя субъекта для схемы](../../../managed-kafka/concepts/managed-schema-registry#subjects) должно состоять из имени топика, в котором будет использоваться эта схема (`messages`) и суффикса `-value`.
+    [Имя субъекта для схемы](../../../managed-kafka/concepts/managed-schema-registry.md#subjects) должно состоять из имени топика, в котором будет использоваться эта схема (`messages`) и суффикса `-value`.
 
     Воспользуйтесь методом [POST /subjects/(subject)/versions](https://docs.confluent.io/platform/{{ mkf.kp-api-version }}/schema-registry/develop/api.html#post--subjects-(string-%20subject)-versions) REST API для {{ mkf-msr }} и выполните запрос:
 

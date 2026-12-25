@@ -82,7 +82,7 @@
         * Пароль для доступа к кластеру {{ mrd-name }}.
         * (Опционально) Параметры виртуальной машины:
 
-            * Идентификатор публичного [образа](../../compute/operations/images-with-pre-installed-software/get-list) виртуальной машины. Например, для [Ubuntu 20.04 LTS](/marketplace/products/yc/ubuntu-20-04-lts).
+            * Идентификатор публичного [образа](../../compute/operations/images-with-pre-installed-software/get-list.md) виртуальной машины. Например, для [Ubuntu 20.04 LTS](/marketplace/products/yc/ubuntu-20-04-lts).
             * Логин и абсолютный путь к [публичной части SSH-ключа](../../compute/operations/vm-connect/ssh.md#creating-ssh-keys), которые будут использоваться для доступа к виртуальной машине. По умолчанию в образе [Ubuntu 20.04 LTS](/marketplace/products/yc/ubuntu-20-04-lts) указанный логин игнорируется, вместо него создается пользователь с логином `ubuntu`. Используйте его для подключения к виртуальной машине.
 
     1. Проверьте корректность файлов конфигурации {{ TF }} с помощью команды:
