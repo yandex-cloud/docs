@@ -45,6 +45,7 @@ config:
     nodePlacementStrategy: NETWORK_SIMPLEX
 ---
 flowchart BT
+    managed-spqr.maintenanceTask.editor --> managed-spqr.operator
     vpc.publicAdmin
     managed-spqr.viewer --> managed-spqr.restorer
     managed-spqr.restorer --> managed-spqr.editor
@@ -106,6 +107,22 @@ flowchart BT
 * просматривать информацию об операциях с ресурсами сервиса Managed Service for Sharded PostgreSQL.
 
 Включает разрешения, предоставляемые ролью `managed-spqr.viewer`.
+
+#### managed-spqr.operator {#managed-spqr-operator}
+
+Роль `managed-spqr.operator` позволяет запускать и останавливать кластеры Sharded PostgreSQL, а также просматривать и изменять задания на их техническое обслуживание.
+
+Пользователи с этой ролью могут:
+
+* просматривать информацию о [кластерах Sharded PostgreSQL](concepts/index.md) и назначенных [правах доступа](../iam/concepts/access-control/index.md) к ним;
+* запускать и останавливать кластеры Sharded PostgreSQL;
+* просматривать и изменять задания на [техническое обслуживание](concepts/maintenance.md) кластеров;
+* просматривать информацию о [хостах](concepts/instance-types.md) кластеров;
+* просматривать информацию о [резервных копиях](concepts/backup.md) кластеров;
+* просматривать информацию о [базах данных](operations/databases.md#list-db);
+* просматривать информацию о [квотах](concepts/limits.md) и [операциях с кластерами](operations/cluster-list.md#get-operations).
+
+Включает разрешения, предоставляемые ролью `managed-spqr.maintenanceTask.editor`.
 
 #### managed-spqr.editor {#managed-spqr-editor}
 

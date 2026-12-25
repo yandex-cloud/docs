@@ -399,20 +399,20 @@
             action: Creating cluster
             started_at: "2026-01-29T00:58:00.630246Z"
             hosts:
-              - fqdn: rc1b-adf7j2fj********.mdb.yandexcloud.net
+              - fqdn: rc1a-adf7j2fj********.mdb.yandexcloud.net
                 action: Reserving resources
                 started_at: "2026-01-29T00:58:05.346173Z"
-              - fqdn: rc1b-adf7j2fj********.mdb.yandexcloud.net
+              - fqdn: rc1f-adf7j2fj********.mdb.yandexcloud.net
                 action: Creating host
                 started_at: "2026-01-29T00:58:11.919280Z"
           - cluster_id: c9qiom6ca92e********
             action: Installing software
             started_at: "2026-01-29T00:58:56.969708Z"
             hosts:
-              - fqdn: rc1b-adf7j2fj********.mdb.yandexcloud.net
+              - fqdn: rc1f-adf7j2fj********.yandexcloud.net
                 action: Launching host
                 started_at: "2026-01-29T00:59:22.489609Z"
-              - fqdn: rc1b-adf7j2fj********.mdb.yandexcloud.net
+              - fqdn: rc1f-adf7j2fj********.mdb.yandexcloud.net
                 action: Updating database software
                 started_at: "2026-01-29T00:59:22.866599Z"
           - cluster_id: c9qiom6ca92e********
@@ -422,7 +422,7 @@
             action: Infrastructure integration
             started_at: "2026-01-29T01:03:33.564786Z"
             hosts:
-              - fqdn: rc1b-adf7j2fj********.mdb.yandexcloud.net
+              - fqdn: rc1f-adf7j2fj********.mdb.yandexcloud.net
                 action: Creating DNS records
                 started_at: "2026-01-29T01:03:33.806317Z"
     response:

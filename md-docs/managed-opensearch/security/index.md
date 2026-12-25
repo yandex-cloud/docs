@@ -47,6 +47,7 @@ config:
     nodePlacementStrategy: NETWORK_SIMPLEX
 ---
 flowchart BT
+    managed-opensearch.maintenanceTask.editor --> managed-opensearch.operator
     mdb.viewer --> mdb.restorer
     managed-opensearch.viewer --> managed-opensearch.restorer
     managed-opensearch.restorer["`managed-opensearch.
@@ -114,6 +115,19 @@ flowchart BT
 #### managed-opensearch.user {#managed-opensearch-user}
 
 Роль `managed-opensearch.user` позволяет использовать [кластеры OpenSearch](../concepts/index.md).
+
+#### managed-opensearch.operator {#managed-opensearch-operator}
+
+Роль `managed-opensearch.operator` позволяет запускать и останавливать кластеры OpenSearch, а также просматривать и изменять задания на их техническое обслуживание.
+
+Пользователи с этой ролью могут:
+
+* просматривать информацию о [кластерах OpenSearch](../concepts/index.md) и назначенных [правах доступа](../../iam/concepts/access-control/index.md) к ним;
+* [запускать и останавливать кластеры OpenSearch](../operations/cluster-stop.md);
+* просматривать и изменять задания на [техническое обслуживание](../concepts/maintenance.md) кластеров;
+* просматривать информацию о [квотах](../concepts/limits.md) и [операциях с кластерами](../operations/cluster-list.md#get-operations).
+
+Включает разрешения, предоставляемые ролью `managed-opensearch.maintenanceTask.editor`.
 
 #### managed-opensearch.editor {#managed-opensearch-editor}
 

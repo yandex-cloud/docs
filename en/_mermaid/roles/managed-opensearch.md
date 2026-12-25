@@ -7,6 +7,7 @@ config:
     nodePlacementStrategy: NETWORK_SIMPLEX
 ---
 flowchart BT
+    managed-opensearch.maintenanceTask.editor --> managed-opensearch.operator
     mdb.viewer --> mdb.restorer
     managed-opensearch.viewer --> managed-opensearch.restorer
     managed-opensearch.restorer["`managed-opensearch.

@@ -120,6 +120,8 @@ alternate:
       * `--host` — параметры хоста:
         
         * `zone-id` — [зона доступности](../../overview/concepts/geo-scope.md).
+
+          {% include [list-zones-yc](../../_includes/list-zones-yc.md) %}
         
                 
         * `subnet-id` — идентификатор [подсети](../../vpc/concepts/network.md#subnet).

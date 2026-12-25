@@ -13,8 +13,11 @@ flowchart BT
     security-deck.alertSinks.viewer["security-deck.<br>alertSinks.viewer"] --> security-deck.viewer
     security-deck.alertSinks.auditor["security-deck.<br>alertSinks.auditor"] --> security-deck.alertSinks.viewer["security-deck.<br>alertSinks.viewer"]
     security-deck.alertSinks.auditor["security-deck.<br>alertSinks.auditor"] --> security-deck.auditor
+    soar.viewer --> soar.editor
 
+    soar.viewer --> security-deck.viewer
     security-deck.auditor --> security-deck.viewer
+    soar.editor --> security-deck.editor
     security-deck.viewer --> security-deck.editor
     security-deck.editor --> security-deck.admin
 ```

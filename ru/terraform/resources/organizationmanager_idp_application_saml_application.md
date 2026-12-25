@@ -83,6 +83,9 @@ resource "yandex_organizationmanager_idp_application_saml_application" "example_
   - `group_attribute_name` (String). Name of the SAML attribute that contains group information.
   - `group_attribute_value` (String). Source of the group value provided to the application.
   - `group_distribution_type` (String). Distribution type for group claims.
+  - `mapping` [Block]. Mapping of groups to SAML attribute values.
+    - `group_id` (**Required**)(String). ID of the group. Subject IDs cannot contain whitespace or colons.
+    - `output_values` (Set Of String). Values provided to the application for the group.
 - `id` (String). ID of the SAML application to return.
 - `identity_provider_metadata` [Block]. Identity provider metadata for the SAML application.
   - `issuer` (*Read-Only*) (String). Identity provider issuer identifier.

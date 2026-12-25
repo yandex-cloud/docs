@@ -107,7 +107,7 @@ host {
 }
 host {
   type      = "CLICKHOUSE"
-  zone      = "ru-central1-b"
+  zone      = "ru-central1-d"
   subnet_id = "..."
 }
 ```
@@ -124,7 +124,7 @@ hosts = {
   }
   "h2" = {
     type      = "CLICKHOUSE"
-    zone      = "ru-central1-b"
+    zone      = "ru-central1-d"
     subnet_id = "..."
   }
 }
@@ -505,7 +505,7 @@ resource "yandex_mdb_clickhouse_cluster" "main" {
   }
   host {
     type       = "CLICKHOUSE"
-    zone       = "ru-central1-b"
+    zone       = "ru-central1-d"
     subnet_id  = yandex_vpc_subnet.b.id
     shard_name = "shard2"
   }
@@ -516,12 +516,12 @@ resource "yandex_mdb_clickhouse_cluster" "main" {
   }
   host {
     type      = "ZOOKEEPER"
-    zone      = "ru-central1-b"
+    zone      = "ru-central1-d"
     subnet_id = yandex_vpc_subnet.b.id
   }
   host {
     type      = "ZOOKEEPER"
-    zone      = "ru-central1-d"
+    zone      = "ru-central1-f"
     subnet_id = yandex_vpc_subnet.d.id
   }
 
@@ -622,7 +622,7 @@ resource "yandex_mdb_clickhouse_cluster_v2" "main" {
     }
     "c2" = {
       type       = "CLICKHOUSE"
-      zone       = "ru-central1-b"
+      zone       = "ru-central1-d"
       subnet_id  = yandex_vpc_subnet.b.id
       shard_name = "shard2"
     }
@@ -633,12 +633,12 @@ resource "yandex_mdb_clickhouse_cluster_v2" "main" {
     }
     "k2" = {
       type      = "ZOOKEEPER"
-      zone      = "ru-central1-b"
+      zone      = "ru-central1-d"
       subnet_id = yandex_vpc_subnet.b.id
     }
     "k3" = {
       type      = "ZOOKEEPER"
-      zone      = "ru-central1-d"
+      zone      = "ru-central1-f"
       subnet_id = yandex_vpc_subnet.d.id
     }
   }

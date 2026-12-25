@@ -6,6 +6,14 @@
 В кластере Managed Service for Kubernetes вы можете [перенести высокодоступный мастер](#transfer-a-master), а также [группу узлов и рабочую нагрузку в подах](#transfer-a-node-group) из одной зоны доступности в другую.
 
 
+{% note tip %}
+
+Чтобы восстановить кластер в статусе `STOPPED` с базовым мастером в зоне `ru-central1-b`, [укажите для мастера подсеть в другой зоне доступности](../operations/kubernetes-cluster/restore-zonal-cluster.md). Managed Service for Kubernetes автоматически восстановит его из резервной копии и затем перенесет мастер в выбранную зону.
+
+{% endnote %}
+
+
+
 ## Необходимые платные ресурсы {#paid-resources}
 
 * Мастер Managed Service for Kubernetes ([тарифы Managed Service for Kubernetes](../pricing.md)).
@@ -30,7 +38,6 @@
 В кластерах с Cilium после переноса мастера могут стать недоступны вебхуки. Способ устранения проблемы описан в разделе [Восстановите доступность вебхуков Cilium](#cilium-webhooks).
 
 {% endnote %}
-
 
 
 ### Создайте подсеть в новой зоне доступности {#create-subnet}

@@ -39,8 +39,8 @@ alternate:
   +----------------------------+----------------------+--------+------------+--------------+----------+---------------+-----------+
   |           NAME             |      CLUSTER ID      |  TYPE  | SHARD NAME |     ROLE     |  HEALTH  |    ZONE ID    | PUBLIC IP |
   +----------------------------+----------------------+--------+------------+--------------+----------+---------------+-----------+
-  | rc1b...{{ dns-zone }} | c9qp71dk1q1w******** | MONGOD | rs01       | PRIMARY      | ALIVE    | {{ region-id }}-b | false     |
-  | rc1a...{{ dns-zone }} | c9qp71dk1q1w******** | MONGOD | rs01       | SECONDARY    | ALIVE    | {{ region-id }}-a | false     |
+  | rc1f...{{ dns-zone }} | c9qp71dk1q1w******** | MONGOD | rs01       | PRIMARY      | ALIVE    | ******        | false     |
+  | rc1a...{{ dns-zone }} | c9qp71dk1q1w******** | MONGOD | rs01       | SECONDARY    | ALIVE    | ******        | false     |
   +----------------------------+----------------------+--------+------------+--------------+----------+---------------+-----------+
   ```
 
@@ -159,10 +159,10 @@ alternate:
      +----------------------+-----------+-----------------------+---------------+------------------+
      |          ID          |   NAME    |       NETWORK ID      |       ZONE    |      RANGE       |
      +----------------------+-----------+-----------------------+---------------+------------------+
-     | b0cl69a2b4c6******** | default-d | enp6rq72rndgr******** | {{ region-id }}-d | [172.16.0.0/20]  |
-     | e2lkj9qwe762******** | default-b | enp6rq72rndgr******** | {{ region-id }}-b | [10.10.0.0/16]   |
-     | e9b0ph42bn96******** | a-2       | enp6rq72rndgr******** | {{ region-id }}-a | [172.16.32.0/20] |
-     | e9b9v22r88io******** | default-a | enp6rq72rndgr******** | {{ region-id }}-a | [172.16.16.0/20] |
+     | b0cl69a2b4c6******** | default-3 | enp6rq72rndgr******** | ******        | [172.16.0.0/20]  |
+     | e2lkj9qwe762******** | default-2 | enp6rq72rndgr******** | ******        | [10.10.0.0/16]   |
+     | e9b0ph42bn96******** | a-2       | enp6rq72rndgr******** | ******        | [172.16.32.0/20] |
+     | e9b9v22r88io******** | default-1 | enp6rq72rndgr******** | ******        | [172.16.16.0/20] |
      +----------------------+-----------+-----------------------+---------------+------------------+
      ```
 
@@ -198,6 +198,8 @@ alternate:
 
           * `type` — тип хоста: `mongod`, `mongoinfra`, `mongos` или `mongocfg`. По умолчанию хост имеет тип `mongod`.
           * `zone-id` — [зона доступности](../../overview/concepts/geo-scope.md).
+
+            {% include [list-zones-yc](../../_includes/list-zones-yc.md) %}
 
           
           * `subnet-id` — [идентификатор подсети](../../vpc/concepts/network.md#subnet). Его необходимо указать, если в [зоне доступности](../../overview/concepts/geo-scope.md) больше одной подсети, в противном случае {{ mmg-name }} автоматически выберет единственную подсеть.
@@ -281,6 +283,9 @@ alternate:
 
        * `role` — тип реплики: `PRIMARY` или `SECONDARY`.
        * `zone_id` — зона доступности.
+
+          {% include [list-zones-yc](../../_includes/list-zones-yc.md) %}
+
        * `subnet_id` — идентификатор подсети в выбранной зоне доступности.
        * `assign_public_ip` — публичный доступ к хосту: `true` или `false`.
        * `shard_name` — имя шарда в шардированном кластере.

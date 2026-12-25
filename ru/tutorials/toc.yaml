@@ -1572,6 +1572,10 @@ items:
               Реализация защищенной высокодоступной сетевой инфраструктуры с
               выделением DMZ на основе Смарт-Софт NGFW
             href: routing/high-accessible-dmz-ting.md
+          - name: >-
+              Реализация защищенной высокодоступной сетевой инфраструктуры с
+              выделением DMZ на основе Ideco NGFW Novum
+            href: routing/high-accessible-dmz-ideco.md
           - name: Создание и настройка шлюза UserGate в режиме межсетевого экрана
             href: routing/usergate-firewall.md
       - name: '{{ baremetal-name }}'
@@ -1951,8 +1955,6 @@ items:
             href: ml-ai/s3-to-datasphere.md
           - name: Создание сервера MLFlow для логирования экспериментов и артефактов
             href: ml-ai/mlflow-datasphere.md
-          - name: Дообучение моделей в {{ ml-platform-name }}
-            href: ml-ai/models-fine-tuning.md
       - name: Эксплуатация {{ ml-platform-name }}
         items:
           - name: Развертывание сервиса в {{ ml-platform-name }} из модели ONNX

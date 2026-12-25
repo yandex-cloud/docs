@@ -1,4 +1,4 @@
- {% list tabs group=instructions %}
+{% list tabs group=instructions %}
 
 - Интерфейс {{ cloud-center }} {#cloud-center}
 
@@ -17,5 +17,42 @@
 
       1. В списке пользователей и групп в строке с нужным пользователем или группой нажмите значок ![ellipsis](../../_assets/console-icons/ellipsis.svg) и выберите ![trash-bin](../../_assets/console-icons/trash-bin.svg) **{{ ui-key.yacloud_org.organization.apps.AssignmentsTable.action_remove }}**.
       1. Подтвердите действие.
+
+- CLI {#cli}
+
+  {% include [cli-install](../../_includes/cli-install.md) %}
+
+  {% include [default-catalogue](../../_includes/default-catalogue.md) %}
+
+  Используйте CLI [версии 1.58.0](../../cli/release-notes.md#v-1-58-0) или выше.
+
+  1. Посмотрите описание команды для добавления пользователя или группы:
+
+     ```bash
+     yc organization-manager idp application linked application add-assignments --help
+     ```
+
+  1. Чтобы добавить пользователя или группу, выполните команду:
+
+     ```bash
+     yc organization-manager idp application linked application add-assignments \
+       --id <идентификатор_приложения> \
+       --subject-id <идентификатор_пользователя_или_группы>
+     ```
+
+     В параметре `--id` укажите [идентификатор приложения-ссылки](../../organization/operations/applications/linked-get.md), в параметре `--subject-id` — идентификатор пользователя или группы. Чтобы удалить пользователя или группу из приложения, замените `add-assignments` на `remove-assignments`.
+
+  1. Проверьте список пользователей и групп приложения:
+
+     ```bash
+     yc organization-manager idp application linked application list-assignments \
+       <идентификатор_приложения>
+     ```
+
+- API {#api}
+
+    Чтобы получить список пользователей и групп приложения, воспользуйтесь методом REST API [listAssignments](../../organization/idp/application/linked/api-ref/Application/listAssignments.md) для ресурса [Application](../../organization/idp/application/linked/api-ref/Application/index.md) или вызовом gRPC API [ApplicationService/ListAssignments](../../organization/idp/application/linked/api-ref/grpc/Application/listAssignments.md).
+
+    Чтобы изменить список, воспользуйтесь методом REST API [updateAssignments](../../organization/idp/application/linked/api-ref/Application/updateAssignments.md) для ресурса [Application](../../organization/idp/application/linked/api-ref/Application/index.md) или вызовом gRPC API [ApplicationService/UpdateAssignments](../../organization/idp/application/linked/api-ref/grpc/Application/updateAssignments.md).
 
 {% endlist %}

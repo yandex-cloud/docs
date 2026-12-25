@@ -7,6 +7,7 @@ config:
     nodePlacementStrategy: NETWORK_SIMPLEX
 ---
 flowchart BT
+  managed-redis.maintenanceTask.editor --> managed-redis.operator
   managed-redis.clusters.connector["`managed-redis.
   clusters.connector`"]
   managed-redis.auditor --> managed-redis.maintenanceTask.viewer["`managed-redis.

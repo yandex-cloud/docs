@@ -4,6 +4,20 @@
 
 ## Текущая версия {#latest-release}
 
+### Версия 1.59.0 (25.12.26) {#v-1-59-0}
+
+#### Managed Service for Trino {#v-1-59-0-mtr-name}
+
+* Добавлены настройки автомасштабирования воркеров `cpu-utilization-target`, `query-memory-utilization-target`, `scale-down-stabilization-window`, `scale-to-zero-idle-timeout` и `drain-timeout` в параметр `--worker` команд для управления кластерами:
+  * `yc managed-trino cluster create`;
+  * `yc managed-trino cluster update`.
+
+#### Yandex Identity Hub {#v-1-59-0-org-name}
+
+* Исправлен выбор субъекта при назначении ролей для OAuth и SAML-приложений и пулов пользователей. Команда `set-access-bindings` теперь предупреждает о замене всех назначений.
+
+## Предыдущие релизы {#previous-release}
+
 ### Версия 1.58.0 (24.12.26) {#v-1-58-0}
 
 #### Cloud Registry {#v-1-58-0-cloud-registry-name}
@@ -27,8 +41,6 @@
   * `yc organization-manager idp application linked application list-assignments`;
   * `yc organization-manager idp application linked application add-assignments`;
   * `yc organization-manager idp application linked application remove-assignments`.
-
-## Предыдущие релизы {#previous-release}
 
 ### Версия 1.57.0 (23.12.26) {#v-1-57-0}
 

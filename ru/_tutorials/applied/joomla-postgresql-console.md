@@ -36,15 +36,15 @@
       1. В поле **{{ ui-key.yacloud.vpc.networks.create.field_name }}** укажите `joomla-network`.
       1. В поле **{{ ui-key.yacloud.vpc.networks.create.field_advanced }}** отключите опцию **{{ ui-key.yacloud.vpc.networks.create.field_is-default }}**.
       1. Нажмите **{{ ui-key.yacloud.vpc.networks.button_create }}**.
-  1. Создайте подсеть в [зоне доступности](../../overview/concepts/geo-scope.md) `{{ region-id }}-b`:
+  1. Создайте подсеть в [зоне доступности](../../overview/concepts/geo-scope.md) `{{ region-id }}-d`:
 
       1. В открывшемся окне со списком сетей выберите вновь созданную сеть `joomla-network`.
       1. На панели сверху нажмите ![subnets](../../_assets/console-icons/nodes-right.svg) **{{ ui-key.yacloud.vpc.network.overview.button_create_subnetwork }}**.
-      1. В поле **{{ ui-key.yacloud.vpc.subnetworks.create.field_name }}** укажите `joomla-subnet-b`.
-      1. В поле **{{ ui-key.yacloud.vpc.subnetworks.create.field_zone }}** выберите зону доступности `{{ region-id }}-b`.
+      1. В поле **{{ ui-key.yacloud.vpc.subnetworks.create.field_name }}** укажите `joomla-subnet-d`.
+      1. В поле **{{ ui-key.yacloud.vpc.subnetworks.create.field_zone }}** выберите зону доступности `{{ region-id }}-d`.
       1. В поле **{{ ui-key.yacloud.vpc.subnetworks.create.field_ip }}** укажите `192.168.1.0/24`.
       1. Нажмите **{{ ui-key.yacloud.vpc.subnetworks.create.button_create }}**.
-  1. Аналогичным образом создайте подсети `joomla-subnet-a` и `joomla-subnet-d` соответственно в зонах доступности `{{ region-id }}-a` и `{{ region-id }}-d`. Для этих подсетей в поле **{{ ui-key.yacloud.vpc.subnetworks.create.field_ip }}** укажите `192.168.2.0/24` и `192.168.3.0/24`.
+  1. Аналогичным образом создайте подсети `joomla-subnet-a` и `joomla-subnet-f` соответственно в зонах доступности `{{ region-id }}-a` и `{{ region-id }}-f`. Для этих подсетей в поле **{{ ui-key.yacloud.vpc.subnetworks.create.field_ip }}** укажите `192.168.2.0/24` и `192.168.3.0/24`.
 
 {% endlist %}
 
@@ -95,7 +95,7 @@
    1. В [консоли управления]({{ link-console-main }}) выберите каталог, в котором вы создаете инфраструктуру.
    1. [Перейдите]({{ link-console-main }}/link/vpc) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_vpc }}**.
    1. На панели слева выберите ![image](../../_assets/console-icons/map-pin.svg) **{{ ui-key.yacloud.vpc.switch_addresses }}** и нажмите кнопку **{{ ui-key.yacloud.vpc.addresses.button_create }}**.
-   1. В открывшемся окне в поле **{{ ui-key.yacloud.vpc.addresses.popup-create_field_zone }}** выберите `{{ region-id }}-b` и нажмите **{{ ui-key.yacloud.vpc.addresses.popup-create_button_create }}**.
+   1. В открывшемся окне в поле **{{ ui-key.yacloud.vpc.addresses.popup-create_field_zone }}** выберите `{{ region-id }}-d` и нажмите **{{ ui-key.yacloud.vpc.addresses.popup-create_button_create }}**.
 
 {% endlist %}
 
@@ -107,10 +107,10 @@
 
   1. В [консоли управления]({{ link-console-main }}) на странице каталога, в котором вы создаете инфраструктуру, нажмите кнопку ![plus](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.iam.folder.dashboard.button_add }}** и выберите ![cpu](../../_assets/console-icons/cpu.svg) `{{ ui-key.yacloud.iam.folder.dashboard.value_compute }}`.
   1. В блоке **{{ ui-key.yacloud.compute.instances.create.section_image }}** в поле **{{ ui-key.yacloud.compute.instances.create.placeholder_search_marketplace-product }}** введите `Ubuntu 24.04` и выберите публичный образ [Ubuntu 24.04 LTS](/marketplace/products/yc/ubuntu-24-04-lts).
-  1. В блоке **{{ ui-key.yacloud.k8s.node-groups.create.section_allocation-policy }}** выберите зону доступности `{{ region-id }}-b`.
+  1. В блоке **{{ ui-key.yacloud.k8s.node-groups.create.section_allocation-policy }}** выберите зону доступности `{{ region-id }}-d`.
   1. В блоке **{{ ui-key.yacloud.compute.instances.create.section_network }}**:
 
-      * В поле **{{ ui-key.yacloud.component.compute.network-select.field_subnetwork }}** выберите сеть `joomla-network` и подсеть `joomla-subnet-b`.
+      * В поле **{{ ui-key.yacloud.component.compute.network-select.field_subnetwork }}** выберите сеть `joomla-network` и подсеть `joomla-subnet-d`.
       * В поле **{{ ui-key.yacloud.component.compute.network-select.field_external }}** выберите `{{ ui-key.yacloud.component.compute.network-select.switch_list }}` и в появившемся поле выберите зарезервированный ранее публичный IP-адрес.
       * В поле **{{ ui-key.yacloud.component.compute.network-select.field_security-groups }}** выберите созданную ранее группу безопасности `joomla-sg`.
 
@@ -272,5 +272,5 @@ ns1.{{ dns-ns-host-sld }}.
 1. [Удалите](../../dns/operations/resource-record-delete.md) DNS-записи, затем [удалите](../../dns/operations/zone-delete.md) DNS-зону `joomla-zone`.
 1. [Удалите](../../certificate-manager/operations/managed/cert-delete.md) TLS-сертификат `joomla-cert`.
 1. [Удалите](../../vpc/operations/security-group-delete.md) группы безопасности `joomla-sg` и `postgresql-sg`.
-1. [Удалите](../../vpc/operations/subnet-delete.md) подсети `joomla-subnet-a`, `joomla-subnet-b` и `joomla-subnet-d`.
+1. [Удалите](../../vpc/operations/subnet-delete.md) подсети `joomla-subnet-a`, `joomla-subnet-d` и `joomla-subnet-f`.
 1. [Удалите](../../vpc/operations/network-delete.md) облачную сеть `joomla-network`.

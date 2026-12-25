@@ -57,6 +57,16 @@ Possible property names:
 
 - `max-count`: The maximum number of worker instances (auto-scale policy).
 
+- `cpu-utilization-target`: Target average CPU utilization of workers, in percent (auto-scale policy). An empty value resets the setting to its default.
+
+- `query-memory-utilization-target`: Target utilization of the worker query memory pool, in percent (auto-scale policy). An empty value resets the setting to its default.
+
+- `scale-down-stabilization-window`: How long the load must stay low before the number of workers is reduced, for example 10m (auto-scale policy). An empty value resets the setting to its default.
+
+- `scale-to-zero-idle-timeout`: How long the last worker stays after the last query, for example 30m. Applies only when min-count is 0 (auto-scale policy). An empty value resets the setting to its default.
+
+- `drain-timeout`: How long a worker selected for removal is given to finish its tasks, for example 20m (auto-scale policy). An empty value resets the setting to its default.
+
 - `resource-preset-id`: ID of the preset for computational resources available to the component (CPU, memory etc.). ||
 || `--retry-policy-enabled` | Enable retry policy. ||
 || `--retry-policy` | `string`

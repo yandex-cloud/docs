@@ -67,6 +67,10 @@ The diagram below shows available service roles and their permission inheritance
 
 {% include [managed-greenplum.user](../../_roles/managed-greenplum/user.md) %}
 
+#### managed-greenplum.operator {#managed-greenplum-operator}
+
+{% include [managed-greenplum.operator](../../_roles/managed-greenplum/operator.md) %}
+
 #### managed-greenplum.editor {#managed-greenplum-editor}
 
 {% include [managed-greenplum.editor](../../_roles/managed-greenplum/editor.md) %}

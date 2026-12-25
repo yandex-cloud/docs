@@ -45,6 +45,7 @@ config:
     nodePlacementStrategy: NETWORK_SIMPLEX
 ---
 flowchart BT
+    managed-mongodb.maintenanceTask.editor --> managed-mongodb.operator
     managed-mongodb.clusters.connector["`managed-mongodb.
     clusters.connector`"]
     managed-mongodb.viewer --> managed-mongodb.switcher
@@ -144,6 +145,26 @@ flowchart BT
 * просматривать информацию об операциях с ресурсами сервиса Yandex StoreDoc.
 
 Включает разрешения, предоставляемые ролью `managed-mongodb.viewer`.
+
+#### managed-mongodb.operator {#managed-mongodb-operator}
+
+Роль `managed-mongodb.operator` позволяет запускать и останавливать кластеры Yandex StoreDoc, а также просматривать и изменять задания на их техническое обслуживание.
+
+Пользователи с этой ролью могут:
+
+* просматривать информацию о [кластерах Yandex StoreDoc](../concepts/index.md) и назначенных [правах доступа](../../iam/concepts/access-control/index.md) к ним;
+* [запускать и останавливать кластеры Yandex StoreDoc](../operations/cluster-stop.md);
+* просматривать и изменять задания на [техническое обслуживание](../concepts/maintenance.md) кластеров;
+* просматривать информацию о [хостах](../concepts/instance-types.md) кластеров;
+* просматривать информацию о [резервных копиях](../concepts/backup.md) кластеров;
+* просматривать информацию о [базах данных](../operations/databases.md#list-db);
+* просматривать информацию о [шардах](../concepts/sharding.md);
+* просматривать информацию об алертах;
+* [перезапускать хосты](../operations/hosts.md#restart) кластеров;
+* [переключать мастер-хост](../operations/stepdown.md);
+* просматривать информацию о [квотах](../concepts/limits.md) и [операциях с кластерами](../operations/cluster-list.md#get-operations).
+
+Включает разрешения, предоставляемые ролью `managed-mongodb.maintenanceTask.editor`.
 
 #### managed-mongodb.editor {#managed-mongodb-editor}
 

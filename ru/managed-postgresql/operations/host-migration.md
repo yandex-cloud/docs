@@ -48,6 +48,8 @@ alternate:
 
       Имя кластера можно получить со [списком кластеров в каталоге](cluster-list.md#list-clusters). В параметре `zone-id` укажите зону, куда вы переносите хосты.
 
+      {% include [list-zones-yc](../../_includes/list-zones-yc.md) %}
+
      
    - {{ TF }} {#tf}
 
@@ -65,6 +67,8 @@ alternate:
          ```
 
          В параметре `zone` укажите зону, куда вы переносите хосты.
+
+         {% include [list-zones-yc](../../_includes/list-zones-yc.md) %}
 
       1. Проверьте корректность настроек.
 

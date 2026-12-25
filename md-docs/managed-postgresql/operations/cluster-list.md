@@ -386,10 +386,10 @@
             action: Preparing metadata
             started_at: "2025-12-29T01:00:12.962815Z"
             hosts:
-              - fqdn: rc1b-3mrj18nj********.mdb.yandexcloud.net
+              - fqdn: rc1d-3mrj18nj********.mdb.yandexcloud.net
                 action: Preparing host
                 started_at: "2025-12-29T01:00:14.133616Z"
-              - fqdn: rc1d-qsor0ftm********.mdb.yandexcloud.net
+              - fqdn: rc1f-qsor0ftm********.mdb.yandexcloud.net
                 action: Preparing host
                 started_at: "2025-12-29T01:00:14.355756Z"
           - cluster_id: c9qheabu83os********
@@ -399,32 +399,32 @@
             action: Creating cluster
             started_at: "2025-12-29T01:00:29.106594Z"
             hosts:
-              - fqdn: rc1b-3mrj18nj********.mdb.yandexcloud.net
+              - fqdn: rc1d-3mrj18nj********.mdb.yandexcloud.net
                 action: Reserving resources
                 started_at: "2025-12-29T01:00:31.926872Z"
-              - fqdn: rc1d-qsor0ftm********.mdb.yandexcloud.net
+              - fqdn: rc1f-qsor0ftm********.mdb.yandexcloud.net
                 action: Reserving resources
                 started_at: "2025-12-29T01:00:40.139058Z"
-              - fqdn: rc1b-3mrj18nj********.mdb.yandexcloud.net
+              - fqdn: rc1d-3mrj18nj********.mdb.yandexcloud.net
                 action: Creating host
                 started_at: "2025-12-29T01:00:46.710067Z"
-              - fqdn: rc1d-qsor0ftm********.mdb.yandexcloud.net
+              - fqdn: rc1f-qsor0ftm********.mdb.yandexcloud.net
                 action: Creating host
                 started_at: "2025-12-29T01:00:48.757701Z"
           - cluster_id: c9qheabu83os********
             action: Installing software
             started_at: "2025-12-29T01:01:48.454943Z"
             hosts:
-              - fqdn: rc1b-3mrj18nj********.mdb.yandexcloud.net
+              - fqdn: rc1d-3mrj18nj********.mdb.yandexcloud.net
                 action: Launching host
                 started_at: "2025-12-29T01:02:08.738499Z"
-              - fqdn: rc1d-qsor0ftm********.mdb.yandexcloud.net
+              - fqdn: rc1f-qsor0ftm********.mdb.yandexcloud.net
                 action: Launching host
                 started_at: "2025-12-29T01:02:18.973229Z"
-              - fqdn: rc1b-3mrj18nj********.mdb.yandexcloud.net
+              - fqdn: rc1d-3mrj18nj********.mdb.yandexcloud.net
                 action: Updating database software
                 started_at: "2025-12-29T01:02:19.329133Z"
-              - fqdn: rc1d-qsor0ftm********.mdb.yandexcloud.net
+              - fqdn: rc1f-qsor0ftm********.mdb.yandexcloud.net
                 action: Updating database software
                 started_at: "2025-12-29T01:02:19.557436Z"
           - cluster_id: c9qheabu83os********
@@ -434,10 +434,10 @@
             action: Infrastructure integration
             started_at: "2025-12-29T01:10:33.044048Z"
             hosts:
-              - fqdn: rc1b-3mrj18nj********.mdb.yandexcloud.net
+              - fqdn: rc1d-3mrj18nj********.mdb.yandexcloud.net
                 action: Creating DNS records
                 started_at: "2025-12-29T01:10:33.306624Z"
-              - fqdn: rc1d-qsor0ftm********.mdb.yandexcloud.net
+              - fqdn: rc1f-qsor0ftm********.mdb.yandexcloud.net
                 action: Creating DNS records
                 started_at: "2025-12-29T01:10:33.595051Z"
     response:

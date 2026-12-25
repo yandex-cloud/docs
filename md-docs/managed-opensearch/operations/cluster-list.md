@@ -395,10 +395,10 @@
               - fqdn: rc1a-r74k9d6q********.mdb.yandexcloud.net
                 action: Reserving resources
                 started_at: "2025-12-29T02:30:18.033652Z"
-              - fqdn: rc1b-dpb2qtc7********.mdb.yandexcloud.net
+              - fqdn: rc1d-dpb2qtc7********.mdb.yandexcloud.net
                 action: Reserving resources
                 started_at: "2025-12-29T02:30:21.229073Z"
-              - fqdn: rc1d-h86ujdc3********.mdb.yandexcloud.net
+              - fqdn: rc1f-h86ujdc3********.mdb.yandexcloud.net
                 action: Reserving resources
                 started_at: "2025-12-29T02:30:25.193509Z"
               - fqdn: rc1a-fohc5nvj********.mdb.yandexcloud.net
@@ -407,10 +407,10 @@
               - fqdn: rc1a-r74k9d6q********.mdb.yandexcloud.net
                 action: Creating host
                 started_at: "2025-12-29T02:30:38.915704Z"
-              - fqdn: rc1b-dpb2qtc7********.mdb.yandexcloud.net
+              - fqdn: rc1d-dpb2qtc7********.mdb.yandexcloud.net
                 action: Creating host
                 started_at: "2025-12-29T02:30:40.253821Z"
-              - fqdn: rc1d-h86ujdc3********.mdb.yandexcloud.net
+              - fqdn: rc1f-h86ujdc3********.mdb.yandexcloud.net
                 action: Creating host
                 started_at: "2025-12-29T02:30:41.492932Z"
               - fqdn: rc1a-fohc5nvj********.mdb.yandexcloud.net
@@ -420,7 +420,7 @@
             action: Installing software
             started_at: "2025-12-29T02:33:15.769930Z"
             hosts:
-              - fqdn: rc1d-h86ujdc3********.mdb.yandexcloud.net
+              - fqdn: rc1f-h86ujdc3********.mdb.yandexcloud.net
                 action: Launching host
                 started_at: "2025-12-29T02:33:15.962886Z"
               - fqdn: rc1a-fohc5nvj********.mdb.yandexcloud.net
@@ -429,16 +429,16 @@
               - fqdn: rc1a-r74k9d6q********.mdb.yandexcloud.net
                 action: Launching host
                 started_at: "2025-12-29T02:33:16.397641Z"
-              - fqdn: rc1b-dpb2qtc7********.mdb.yandexcloud.net
+              - fqdn: rc1d-dpb2qtc7********.mdb.yandexcloud.net
                 action: Launching host
                 started_at: "2025-12-29T02:33:26.602596Z"
               - fqdn: rc1a-r74k9d6q********.mdb.yandexcloud.net
                 action: Updating database software
                 started_at: "2025-12-29T02:33:26.955555Z"
-              - fqdn: rc1b-dpb2qtc7********.mdb.yandexcloud.net
+              - fqdn: rc1d-dpb2qtc7********.mdb.yandexcloud.net
                 action: Updating database software
                 started_at: "2025-12-29T02:33:27.164688Z"
-              - fqdn: rc1d-h86ujdc3********.mdb.yandexcloud.net
+              - fqdn: rc1f-h86ujdc3********.mdb.yandexcloud.net
                 action: Updating database software
                 started_at: "2025-12-29T02:33:27.372229Z"
               - fqdn: rc1a-fohc5nvj********.mdb.yandexcloud.net
@@ -454,10 +454,10 @@
               - fqdn: rc1a-r74k9d6q********.mdb.yandexcloud.net
                 action: Creating DNS records
                 started_at: "2025-12-29T02:41:15.073269Z"
-              - fqdn: rc1b-dpb2qtc7********.mdb.yandexcloud.net
+              - fqdn: rc1d-dpb2qtc7********.mdb.yandexcloud.net
                 action: Creating DNS records
                 started_at: "2025-12-29T02:41:15.328852Z"
-              - fqdn: rc1d-h86ujdc3********.mdb.yandexcloud.net
+              - fqdn: rc1f-h86ujdc3********.mdb.yandexcloud.net
                 action: Creating DNS records
                 started_at: "2025-12-29T02:41:15.578930Z"
               - fqdn: rc1a-fohc5nvj********.mdb.yandexcloud.net
@@ -466,10 +466,10 @@
               - fqdn: rc1a-r74k9d6q********.mdb.yandexcloud.net
                 action: Updating database software
                 started_at: "2025-12-29T02:41:24.297788Z"
-              - fqdn: rc1b-dpb2qtc7********.mdb.yandexcloud.net
+              - fqdn: rc1d-dpb2qtc7********.mdb.yandexcloud.net
                 action: Updating database software
                 started_at: "2025-12-29T02:41:24.514965Z"
-              - fqdn: rc1d-h86ujdc3********.mdb.yandexcloud.net
+              - fqdn: rc1f-h86ujdc3********.mdb.yandexcloud.net
                 action: Updating database software
                 started_at: "2025-12-29T02:41:24.724648Z"
     response:

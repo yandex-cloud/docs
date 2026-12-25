@@ -127,8 +127,8 @@
    * Два [сервисных аккаунта](../../iam/concepts/users/service-accounts.md):
      * Сервисный аккаунт для управления группой ВМ с ролью `editor`.
      * Сервисный аккаунт для скачивания Docker-образа на ВМ с [ролью](../../iam/concepts/access-control/roles.md) `container-registry.images.puller`.
-   * Группа ВМ из четырех ВМ на базе Container Optimized Image в зонах доступности `ru-central1-b` и `ru-central1-d`.
-   * Кластер Managed Service for PostgreSQL с двумя хостами в зонах доступности `ru-central1-b` и `ru-central1-d`.
+   * Группа ВМ из четырех ВМ на базе Container Optimized Image в зонах доступности `ru-central1-d` и `ru-central1-f`.
+   * Кластер Managed Service for PostgreSQL с двумя хостами в зонах доступности `ru-central1-d` и `ru-central1-f`.
    * Сетевой балансировщик нагрузки для распределения трафика по ВМ группы.
 
    {% endcut %}
@@ -285,15 +285,15 @@ Instance Groups несколько раз опрашивает ВМ прежде
   1. На панели слева выберите ![image](../../_assets/compute/vm-group-pic.svg) **Группы виртуальных машин**.
   1. Выберите группу `todo-ig`.
   1. Нажмите кнопку ![pencil](../../_assets/console-icons/pencil.svg) **Редактировать**.
-  1. В блоке **Распределение** снимите галочку с зоны доступности `ru-central1-b`.
+  1. В блоке **Распределение** снимите галочку с зоны доступности `ru-central1-f`.
   1. Нажмите кнопку **Сохранить**.
 
 {% endlist %}
 
 Реакция тестового стенда:
 
-1. Instance Groups выводит из балансировки ВМ в зоне доступности `ru-central1-b`.
-1. Выведенные ВМ удаляются, одновременно с этим создаются ВМ в зоне `ru-central1-d`.
+1. Instance Groups выводит из балансировки ВМ в зоне доступности `ru-central1-d`.
+1. Выведенные ВМ удаляются, одновременно с этим создаются ВМ в зоне `ru-central1-f`.
 1. Instance Groups добавляет созданные ВМ в балансировку.
 
 Количество одновременно создаваемых и удаляемых ВМ определяется [политикой развертывания](../../compute/concepts/instance-groups/policies/deploy-policy.md).

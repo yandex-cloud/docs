@@ -62,6 +62,10 @@ alternate:
 
 {% include [managed-mysql.switcher](../../_roles/managed-mysql/switcher.md) %}
 
+#### managed-mysql.operator {#managed-mysql-operator}
+
+{% include [managed-mysql.operator](../../_roles/managed-mysql/operator.md) %}
+
 #### managed-mysql.editor {#managed-mysql-editor}
 
 {% include [managed-mysql.editor](../../_roles/managed-mysql/editor.md) %}

@@ -54,4 +54,5 @@ _Подсеть_ — это диапазон IP-адресов в облачно
 
 * [Архитектура и защита базового интернет-сервиса](../tutorials/web-service.md)
 * [Маршрутизация через NAT-инстанс](../tutorials/nat-instance/index.md)
+* [Реализация защищенной высокодоступной сетевой инфраструктуры с выделением DMZ на основе Ideco NGFW Novum](../tutorials/high-accessible-dmz-ideco.md)
 * [Настройки DHCP для работы с корпоративным DNS-сервером](../tutorials/dhcp-options.md)

@@ -36,15 +36,15 @@ alternate:
       1. В поле **{{ ui-key.yacloud_org.organization.apps.OauthAppEditForm.field-description_fcXBi }}** измените описание приложения.
       1. {% include [app-update-change-icon-console](../../../_includes/organization/app-update-change-icon-console.md) %}
       1. В поле **{{ ui-key.yacloud_org.organization.apps.OauthAppEditForm.field-labels_kc4MN }}** добавьте новые [метки](../../../resource-manager/concepts/labels.md) с помощью кнопки **{{ ui-key.yacloud.component.label-set.button_add-label }}**. Чтобы удалить существующую метку, используйте значок ![xmark](../../../_assets/console-icons/xmark.svg).
-      1. В блоке **{{ ui-key.yacloud_org.application.overview.oauth_service_section_title }}** включите или отключите опцию **Видимость приложения**, чтобы, соответственно, отобразить или скрыть приложение у пользователей на портале «Мой аккаунт».
+      1. В блоке **{{ ui-key.yacloud_org.application.overview.oauth_service_section_title }}** включите или отключите опцию **Видимость приложения**, чтобы, соответственно, отобразить или скрыть приложение у пользователей на портале [Мой аккаунт](../../concepts/my-account.md).
 
           Если видимость приложения включена:
 
-          1. В поле **Initiate login URI** задайте или измените точку входа в приложение, которая будет открываться у пользователей при переходе по ссылке из раздела «{{ ui-key.yacloud_org.center-layout.MyAccountLayout.apps_kv3qN }}» на портале «Мой аккаунт».
+          1. В поле **Initiate login URI** задайте или измените точку входа в приложение, которая будет открываться у пользователей при переходе по ссылке из раздела «{{ ui-key.yacloud_org.center-layout.MyAccountLayout.apps_kv3qN }}» на портале [Мой аккаунт](../../concepts/my-account.md).
 
               {% include [app-no-initiale-login-url](../../../_includes/organization/app-no-initiale-login-url.md) %}
 
-          1. В поле **Отображаемое название** задайте или измените название, которое будет отображаться для приложения у пользователей на портале «Мой аккаунт».
+          1. В поле **Отображаемое название** задайте или измените название, которое будет отображаться для приложения у пользователей на портале [Мой аккаунт](../../concepts/my-account.md).
 
               {% include [app-no-display-name](../../../_includes/organization/app-no-display-name.md) %}
 
@@ -69,6 +69,9 @@ alternate:
        --id <идентификатор_приложения> \
        --new-name <имя_приложения> \
        --description <описание_приложения> \
+       --visible-in-my-apps=true \
+       --display-name "<название_приложения>" \
+       --target-link-uri "<целевой_адрес>" \
        --client-id <идентификатор_OAuth-клиента> \
        --authorized-scopes <атрибут>[,<атрибут>] \
        --group-distribution-type all-groups \
@@ -84,6 +87,9 @@ alternate:
        {% include [group-name-format](../../../_includes/organization/group-name-format.md) %}
 
      * `--description` — новое описание OIDC-приложения.
+     * `--visible-in-my-apps` — видимость приложения на портале [Мой аккаунт](../../concepts/my-account.md). Чтобы показать приложение добавленным пользователям, укажите `true` и [задайте адрес входа в настройках OAuth-клиента](#update-sp). Чтобы скрыть приложение, укажите `false`.
+     * `--display-name` — название приложения на портале. Необязательный параметр.
+     * `--target-link-uri` — адрес, на который поставщик услуг может перенаправить пользователя после успешного входа. Необязательный параметр.
      * `--client-id` — идентификатор нового OAuth-клиента.
      * `--authorized-scopes` — новый набор атрибутов пользователей, которые будут доступны поставщику услуг. Укажите один или несколько атрибутов через запятую в формате `<атрибут1>,<атрибут2>`. Возможные атрибуты:
        * `openid` — идентификатор пользователя. Обязательный атрибут.
@@ -142,6 +148,9 @@ alternate:
       organization_id = "<идентификатор_организации>"
       name            = "<новое_имя_приложения>"
       description     = "<новое_описание_приложения>"
+      visible_in_my_apps = true
+      display_name       = "<название_приложения>"
+      target_link_uri    = "<целевой_адрес>"
       
       client_grant = {
         client_id         = "<идентификатор_OAuth-клиента>"
@@ -169,6 +178,9 @@ alternate:
       {% include [group-name-format](../../../_includes/organization/group-name-format.md) %}
 
     * `description` — новое описание OIDC-приложения. Необязательный параметр.
+    * `visible_in_my_apps` — видимость приложения на портале [Мой аккаунт](../../concepts/my-account.md). Чтобы показать приложение добавленным пользователям, укажите `true` и [задайте адрес входа в настройках OAuth-клиента](#update-sp). Чтобы скрыть приложение, укажите `false`.
+    * `display_name` — название приложения на портале. Необязательный параметр.
+    * `target_link_uri` — адрес, на который поставщик услуг может перенаправить пользователя после успешного входа. Необязательный параметр.
     * `client_grant` — параметры подключения к OAuth-клиенту:
       * `client_id` — идентификатор OAuth-клиента. Обязательный параметр.
       * `authorized_scopes` — новый набор атрибутов пользователей, которые будут доступны поставщику услуг. Укажите один или несколько атрибутов в квадратных скобках. Возможные атрибуты:
@@ -204,6 +216,8 @@ alternate:
 - API {#api}
 
     Воспользуйтесь методом REST API [update](../../idp/application/oauth/api-ref/Application/update.md) для ресурса [Application](../../idp/application/oauth/api-ref/Application/index.md) или вызовом gRPC API [ApplicationService/Update](../../idp/application/oauth/api-ref/grpc/Application/update.md).
+
+
 
 {% endlist %}
 
@@ -242,6 +256,7 @@ alternate:
         --new-name <новое_имя_OAuth-клиента> \
         --redirect-uris <адрес>[,<адрес>] \
         --post-logout-redirect-uris <адрес>[,<адрес>] \
+        --initiate-login-uri <адрес_входа> \
         --scopes <атрибут>[,<атрибут>]
       ```
 
@@ -265,6 +280,7 @@ alternate:
 
       * `--redirect-uris` — укажите полученный у поставщика услуг новый адрес Redirect URI или несколько адресов в формате `<адрес1>,<адрес2>`.
       * `--post-logout-redirect-uris` — укажите полученный у поставщика услуг новый адрес Post Logout Redirect URI или несколько адресов в формате `<адрес1>,<адрес2>`. Необязательный параметр.
+      * `--initiate-login-uri` — адрес, по которому пользователь начинает вход в приложение с портала [Мой аккаунт](../../concepts/my-account.md). Без этого адреса приложение не отображается на портале.
 
       Результат:
 
@@ -284,6 +300,7 @@ alternate:
       name                      = "<новое_имя_OAuth-клиента>"
       redirect_uris             = ["<адрес1>", "<адрес2>"]
       post_logout_redirect_uris = ["<адрес1>", "<адрес2>"]
+      initiate_login_uri        = "<адрес_входа>"
       scopes                    = ["<атрибут1>", "<атрибут2>"]
     }
     ```
@@ -294,6 +311,7 @@ alternate:
     * `name` — новое имя OAuth-клиента. Необязательный параметр.
     * `redirect_uris` — новый список адресов Redirect URI. Укажите один или несколько адресов в квадратных скобках. Необязательный параметр.
     * `post_logout_redirect_uris` — новый список адресов Post Logout Redirect URI. Укажите один или несколько адресов в квадратных скобках. Необязательный параметр.
+    * `initiate_login_uri` — адрес, по которому пользователь начинает вход в приложение с портала [Мой аккаунт](../../concepts/my-account.md). Без этого адреса приложение не отображается на портале.
     * `scopes` — новый набор атрибутов пользователей, которые будут доступны поставщику услуг. Укажите один или несколько атрибутов в квадратных скобках. Возможные атрибуты:
       * `openid` — идентификатор пользователя. Обязательный атрибут.
       * `profile` — дополнительная информация о пользователе, такая как имя, фамилия, аватар.
@@ -318,10 +336,11 @@ alternate:
 
     Воспользуйтесь методом REST API [update](../../../iam/api-ref/OAuthClient/update.md) для ресурса [OAuthClient](../../../iam/api-ref/OAuthClient/index.md) или вызовом gRPC API [OAuthClientService/Update](../../../iam/api-ref/grpc/OAuthClient/update.md).
 
-    Укажите идентификатор OAuth-клиента в параметре пути `oauthClientId` для REST API или в поле `oauth_client_id` для gRPC API. Чтобы изменить адреса перенаправления, передайте в теле запроса:
+    Укажите идентификатор OAuth-клиента в параметре пути `oauthClientId` для REST API или в поле `oauth_client_id` для gRPC API. Чтобы изменить адрес входа и адреса перенаправления, передайте в теле запроса:
 
     * `redirectUris` — новый список [адресов Redirect URI](../../concepts/applications/oidc.md#oidc-redirect-uri). В gRPC API — `redirect_uris`. Необязательный параметр.
     * `postLogoutRedirectUris` — новый список [адресов Post Logout Redirect URI](../../concepts/applications/oidc.md#oidc-post-logout-redirect-uri). В gRPC API — `post_logout_redirect_uris`. Необязательный параметр.
+    * `initiateLoginUri` — адрес, по которому пользователь начинает вход в приложение с портала [Мой аккаунт](../../concepts/my-account.md). Без этого адреса приложение не отображается на портале. В gRPC API — `initiate_login_uri`.
 
     В поле `updateMask` перечислите изменяемые поля, чтобы сохранить остальные настройки OAuth-клиента. В gRPC API используйте поле `update_mask`.
 

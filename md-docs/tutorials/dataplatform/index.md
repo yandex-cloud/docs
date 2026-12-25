@@ -53,7 +53,7 @@
 * [Поставка данных из Yandex Managed Service for PostgreSQL в Yandex Managed Service for Apache Kafka® с помощью Debezium](debezium-mpg.md)
 * [Поставка данных из Yandex Managed Service for PostgreSQL в Yandex Managed Service for YDB с помощью Yandex Data Transfer](mpg-ydb-replication.md)
 * [Поставка данных из Yandex Managed Service for YDB в Yandex Managed Service for Apache Kafka® с помощью Yandex Data Transfer](ydb-mkf-replication.md)
-* [Обработка потока изменений Debezium](debezium-yq.md)
+* [Обработка потока изменений Debezium в Yandex Query](debezium-yq.md)
 * [Синхронизация данных из стороннего кластера MySQL® в Yandex Managed Service for MySQL® с помощью Yandex Data Transfer](sync-mysql.md)
 * [Миграция базы данных из Managed Service for PostgreSQL](outbound-replication.md)
 * [Логическая репликация PostgreSQL](mpg-replication-overview.md)

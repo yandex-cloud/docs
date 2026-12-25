@@ -119,8 +119,8 @@
    * Два [сервисных аккаунта](../../iam/concepts/users/service-accounts.md):
      * Сервисный аккаунт для управления группой ВМ с ролью `editor`.
      * Сервисный аккаунт для скачивания Docker-образа на ВМ с [ролью](../../iam/concepts/access-control/roles.md) `container-registry.images.puller`.
-   * Группа ВМ из четырех ВМ на базе {{ coi }} в зонах доступности `{{ region-id }}-b` и `{{ region-id }}-d`.
-   * Кластер {{ mpg-name }} с двумя хостами в зонах доступности `{{ region-id }}-b` и `{{ region-id }}-d`.
+   * Группа ВМ из четырех ВМ на базе {{ coi }} в зонах доступности `{{ region-id }}-d` и `{{ region-id }}-f`.
+   * Кластер {{ mpg-name }} с двумя хостами в зонах доступности `{{ region-id }}-d` и `{{ region-id }}-f`.
    * Сетевой балансировщик нагрузки для распределения трафика по ВМ группы.
 
    {% endcut %}
@@ -277,15 +277,15 @@ fail_random_host.sh <идентификатор_группы_ВМ>
   1. На панели слева выберите ![image](../../_assets/compute/vm-group-pic.svg) **{{ ui-key.yacloud.compute.instance-groups_hx3kX }}**.
   1. Выберите группу `todo-ig`.
   1. Нажмите кнопку ![pencil](../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.common.edit }}**.
-  1. В блоке **{{ ui-key.yacloud.compute.groups.create.section_allocation }}** снимите галочку с зоны доступности `{{ region-id }}-b`.
+  1. В блоке **{{ ui-key.yacloud.compute.groups.create.section_allocation }}** снимите галочку с зоны доступности `{{ region-id }}-f`.
   1. Нажмите кнопку **{{ ui-key.yacloud.compute.groups.create.button_edit }}**.
 
 {% endlist %}
 
 Реакция тестового стенда:
 
-1. {{ ig-name }} выводит из балансировки ВМ в зоне доступности `{{ region-id }}-b`.
-1. Выведенные ВМ удаляются, одновременно с этим создаются ВМ в зоне `{{ region-id }}-d`.
+1. {{ ig-name }} выводит из балансировки ВМ в зоне доступности `{{ region-id }}-d`.
+1. Выведенные ВМ удаляются, одновременно с этим создаются ВМ в зоне `{{ region-id }}-f`.
 1. {{ ig-name }} добавляет созданные ВМ в балансировку.
 
 Количество одновременно создаваемых и удаляемых ВМ определяется [политикой развертывания](../../compute/concepts/instance-groups/policies/deploy-policy.md).

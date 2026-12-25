@@ -58,6 +58,10 @@ alternate:
 
 {% include [managed-clickhouse.user](../_roles/managed-clickhouse/user.md) %}
 
+#### managed-clickhouse.operator {#managed-clickhouse-operator}
+
+{% include [managed-clickhouse.operator](../_roles/managed-clickhouse/operator.md) %}
+
 #### managed-clickhouse.editor {#managed-clickhouse-editor}
 
 {% include [managed-clickhouse.editor](../_roles/managed-clickhouse/editor.md) %}

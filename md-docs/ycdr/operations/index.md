@@ -19,3 +19,13 @@
 * [Работа с шаблонами запросов](queries/work-with-templates.md)
 * [Работа со схемой базы и датасетами](queries/work-with-schema-datasets.md)
 * [История запросов](queries/query-history.md)
+
+## Алерты {#alerts}
+
+* [Работа с алертами](alerts/index.md)
+* [Просмотр алертов](alerts/view.md)
+* [Работа с алертами](alerts/work.md)
+* [Экспорт алертов](alerts/download.md)
+* [Управление тегами алертов](alerts/tags.md)
+* [Управление подпиской](alerts/notification.md)
+* [Управлять плейбуками](alerts/manage-playbooks.md)

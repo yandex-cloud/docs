@@ -7,6 +7,7 @@ config:
     nodePlacementStrategy: NETWORK_SIMPLEX
 ---
 flowchart BT
+    managed-mysql.maintenanceTask.editor --> managed-mysql.operator
     managed-mysql.clusters.connector["`managed-mysql.
     clusters.connector`"]
     managed-mysql.user --> managed-mysql.editor

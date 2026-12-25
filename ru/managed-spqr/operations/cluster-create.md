@@ -206,7 +206,9 @@ alternate:
           * `infra` — хост `INFRA` в кластере со стандартным шардированием.
         
         * `zone-id` — [зона доступности](../../overview/concepts/geo-scope.md).
-        
+
+          {% include [list-zones-yc](../../_includes/list-zones-yc.md) %}
+
         
         * `subnet-id` — идентификатор [подсети](../../vpc/concepts/network.md#subnet).
         * `assign-public-ip` — доступность хоста из интернета по публичному IP-адресу: `true` или `false`.
@@ -456,6 +458,9 @@ alternate:
           * `INFRA` — хост `INFRA` в кластере со стандартным шардированием.
         
         * `zone` — [зона доступности](../../overview/concepts/geo-scope.md).
+
+          {% include [list-zones-yc](../../_includes/list-zones-yc.md) %}
+
         * `subnet_id` — идентификатор [подсети](../../vpc/concepts/network.md#subnet).
         * `assign_public_ip` — доступность хоста из интернета по публичному IP-адресу: `true` или `false`.
       
@@ -1251,14 +1256,14 @@ alternate:
   * Три хоста `router` класса `{{ host-class }}` по одному в каждой зоне доступности:
     
     * в зоне доступности `{{ region-id }}-a` в подсети с идентификатором `e9bhbia2scnk********`;
-    * в зоне доступности `{{ region-id }}-b` в подсети с идентификатором `e2lfqbm5nt9r********`;
-    * в зоне доступности `{{ region-id }}-d` в подсети с идентификатором `fl8beqmjckv8********`.
+    * в зоне доступности `{{ region-id }}-d` в подсети с идентификатором `e2lfqbm5nt9r********`;
+    * в зоне доступности `{{ region-id }}-f` в подсети с идентификатором `fl8beqmjckv8********`.
   
   * Три хоста `coordinator` класса `{{ host-class }}` по одному в каждой зоне доступности:
     
     * в зоне доступности `{{ region-id }}-a` в подсети с идентификатором `e9bhbia2scnk********`;
-    * в зоне доступности `{{ region-id }}-b` в подсети с идентификатором `e2lfqbm5nt9r********`;
-    * в зоне доступности `{{ region-id }}-d` в подсети с идентификатором `fl8beqmjckv8********`.
+    * в зоне доступности `{{ region-id }}-d` в подсети с идентификатором `e2lfqbm5nt9r********`;
+    * в зоне доступности `{{ region-id }}-f` в подсети с идентификатором `fl8beqmjckv8********`.
 
   * Хранилище на сетевых SSD-дисках (`{{ disk-type-example }}`) размером `10` ГБ для каждого хоста `router`.
   * Хранилище на сетевых SSD-дисках (`{{ disk-type-example }}`) размером `10` ГБ для каждого хоста `coordinator`.
@@ -1278,11 +1283,11 @@ alternate:
      --network-name {{ network-name }} \
      --security-group-ids enpjfvd3f34c******** \
      --host type=router,zone-id={{ region-id }}-a,subnet-id=e9bhbia2scnk******** \
-     --host type=router,zone-id={{ region-id }}-b,subnet-id=e2lfqbm5nt9r******** \
-     --host type=router,zone-id={{ region-id }}-d,subnet-id=fl8beqmjckv8******** \
+     --host type=router,zone-id={{ region-id }}-d,subnet-id=e2lfqbm5nt9r******** \
+     --host type=router,zone-id={{ region-id }}-f,subnet-id=fl8beqmjckv8******** \
      --host type=coordinator,zone-id={{ region-id }}-a,subnet-id=e9bhbia2scnk******** \
-     --host type=coordinator,zone-id={{ region-id }}-b,subnet-id=e2lfqbm5nt9r******** \
-     --host type=coordinator,zone-id={{ region-id }}-d,subnet-id=fl8beqmjckv8******** \
+     --host type=coordinator,zone-id={{ region-id }}-d,subnet-id=e2lfqbm5nt9r******** \
+     --host type=coordinator,zone-id={{ region-id }}-f,subnet-id=fl8beqmjckv8******** \
      --router-resource-preset {{ host-class }} \
      --router-disk-size 10 \
      --router-disk-type {{ disk-type-example }} \
@@ -1310,14 +1315,14 @@ alternate:
   * Три хоста `ROUTER` класса `{{ host-class }}` по одному в каждой зоне доступности:
     
     * в зоне доступности `{{ region-id }}-a` в подсети `spqr-network-{{ region-id }}-a` с диапазоном IP-адресов `10.128.0.0/24`;
-    * в зоне доступности `{{ region-id }}-b` в подсети `spqr-network-{{ region-id }}-b` с диапазоном IP-адресов `10.128.1.0/24`;
-    * в зоне доступности `{{ region-id }}-d` в подсети `spqr-network-{{ region-id }}-d` с диапазоном IP-адресов `10.128.2.0/24`.
+    * в зоне доступности `{{ region-id }}-d` в подсети `spqr-network-{{ region-id }}-d` с диапазоном IP-адресов `10.128.1.0/24`;
+    * в зоне доступности `{{ region-id }}-f` в подсети `spqr-network-{{ region-id }}-f` с диапазоном IP-адресов `10.128.2.0/24`.
   
   * Три хоста `COORDINATOR` класса `{{ host-class }}` по одному в каждой зоне доступности:
     
     * в зоне доступности `{{ region-id }}-a` в подсети `spqr-network-{{ region-id }}-a` с диапазоном IP-адресов `10.128.0.0/24`;
-    * в зоне доступности `{{ region-id }}-b` в подсети `spqr-network-{{ region-id }}-b` с диапазоном IP-адресов `10.128.1.0/24`;
-    * в зоне доступности `{{ region-id }}-d` в подсети `spqr-network-{{ region-id }}-d` с диапазоном IP-адресов `10.128.2.0/24`.
+    * в зоне доступности `{{ region-id }}-d` в подсети `spqr-network-{{ region-id }}-d` с диапазоном IP-адресов `10.128.1.0/24`;
+    * в зоне доступности `{{ region-id }}-f` в подсети `spqr-network-{{ region-id }}-f` с диапазоном IP-адресов `10.128.2.0/24`.
   
   * Хранилище на сетевых SSD-дисках (`{{ disk-type-example }}`) размером `10` ГБ для каждого хоста `ROUTER`.
   * Хранилище на сетевых SSD-дисках (`{{ disk-type-example }}`) размером `10` ГБ для каждого хоста `COORDINATOR`.
@@ -1341,18 +1346,18 @@ alternate:
     v4_cidr_blocks = ["10.128.0.0/24"]
   }
 
-  resource "yandex_vpc_subnet" "subnet_b" {
-    description    = "Subnet in the {{ region-id }}-b availability zone"
-    name           = "spqr-network-{{ region-id }}-b"
-    zone           = "{{ region-id }}-b"
-    network_id     = yandex_vpc_network.spqr_network.id
-    v4_cidr_blocks = ["10.128.1.0/24"]
-  }
-
   resource "yandex_vpc_subnet" "subnet_d" {
     description    = "Subnet in the {{ region-id }}-d availability zone"
     name           = "spqr-network-{{ region-id }}-d"
     zone           = "{{ region-id }}-d"
+    network_id     = yandex_vpc_network.spqr_network.id
+    v4_cidr_blocks = ["10.128.1.0/24"]
+  }
+
+  resource "yandex_vpc_subnet" "subnet_f" {
+    description    = "Subnet in the {{ region-id }}-f availability zone"
+    name           = "spqr-network-{{ region-id }}-f"
+    zone           = "{{ region-id }}-f"
     network_id     = yandex_vpc_network.spqr_network.id
     v4_cidr_blocks = ["10.128.2.0/24"]
   }
@@ -1413,14 +1418,14 @@ alternate:
 
       router2 = {
         type      = "ROUTER"
-        zone      = "{{ region-id }}-b"
-        subnet_id = yandex_vpc_subnet.subnet_b.id
+        zone      = "{{ region-id }}-d"
+        subnet_id = yandex_vpc_subnet.subnet_d.id
       }
     
       router3 = {
         type      = "ROUTER"
-        zone      = "{{ region-id }}-d"
-        subnet_id = yandex_vpc_subnet.subnet_d.id
+        zone      = "{{ region-id }}-f"
+        subnet_id = yandex_vpc_subnet.subnet_f.id
       }
 
       coordinator1 = {
@@ -1431,14 +1436,14 @@ alternate:
 
       coordinator2 = {
         type      = "COORDINATOR"
-        zone      = "{{ region-id }}-b"
-        subnet_id = yandex_vpc_subnet.subnet_b.id
+        zone      = "{{ region-id }}-d"
+        subnet_id = yandex_vpc_subnet.subnet_d.id
       }
     
       coordinator3 = {
         type      = "COORDINATOR"
-        zone      = "{{ region-id }}-d"
-        subnet_id = yandex_vpc_subnet.subnet_d.id
+        zone      = "{{ region-id }}-f"
+        subnet_id = yandex_vpc_subnet.subnet_f.id
       }
     } 
   }

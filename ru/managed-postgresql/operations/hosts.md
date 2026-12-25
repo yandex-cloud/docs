@@ -40,8 +40,8 @@ alternate:
   +----------------------------+----------------------+---------+--------+--------------------+
   |            NAME            |      CLUSTER ID      |  ROLE   | HEALTH |      ZONE ID       |
   +----------------------------+----------------------+---------+--------+--------------------+
-  | rc1b***{{ dns-zone }} | c9qp71dk1dfg******** | MASTER  | ALIVE  | {{ region-id }}-b      |
-  | rc1a***{{ dns-zone }} | c9qp71dk1dfg******** | REPLICA | ALIVE  | {{ region-id }}-a      |
+  | rc1f...{{ dns-zone }} | c9qp71dk1dfg******** | MASTER  | ALIVE  | ******             |
+  | rc1a...{{ dns-zone }} | c9qp71dk1dfg******** | REPLICA | ALIVE  | ******             |
   +----------------------------+----------------------+---------+--------+--------------------+
   ```
 
@@ -149,10 +149,10 @@ alternate:
      +----------------------+-----------+----------------------+---------------+-------------------+
      |          ID          |   NAME    |      NETWORK ID      |      ZONE     |      RANGE        |
      +----------------------+-----------+----------------------+---------------+-------------------+
-     | b0cl69q1w2e3******** | default-d | enp6rq71w2e3******** | {{ region-id }}-d | [172.16.**.**/20] |
-     | e2lkj9q1w2e3******** | default-b | enp6rq71w2e3******** | {{ region-id }}-b | [10.10.**.**/16]  |
-     | e9b0phq1w2e3******** | a-2       | enp6rq71w2e3******** | {{ region-id }}-a | [172.16.**.**/20] |
-     | e9b9v2q1w2e3******** | default-a | enp6rq71w2e3******** | {{ region-id }}-a | [172.16.**.**/20] |
+     | b0cl69q1w2e3******** | default-3 | enp6rq71w2e3******** | ******        | [172.16.**.**/20] |
+     | e2lkj9q1w2e3******** | default-2 | enp6rq71w2e3******** | ******        | [10.10.**.**/16]  |
+     | e9b0phq1w2e3******** | a-2       | enp6rq71w2e3******** | ******        | [172.16.**.**/20] |
+     | e9b9v2q1w2e3******** | default-1 | enp6rq71w2e3******** | ******        | [172.16.**.**/20] |
      +----------------------+-----------+----------------------+---------------+-------------------+
      ```
 
@@ -187,7 +187,9 @@ alternate:
        
        * `zone-id` — [зона доступности](../../overview/concepts/geo-scope.md).
 
-              
+         {% include [list-zones-yc](../../_includes/list-zones-yc.md) %}
+
+       
        * `subnet-id` — идентификатор [подсети](../../vpc/concepts/network.md#subnet).
        * `assign-public-ip` — доступность хоста из интернета по публичному IP-адресу: `true` или `false`.
        
@@ -229,6 +231,9 @@ alternate:
 
      * `name` — имя хоста.
      * `zone` — зона доступности.
+
+       {% include [list-zones-yc](../../_includes/list-zones-yc.md) %}
+
      * `subnet_id` — идентификатор подсети.
      * `replication_source_name` — источник репликации: атрибут `name` соответствующего блока `host`.
      * `assign_public_ip` — [публичный доступ к хосту](../concepts/network.md#public-access-to-a-host): `true` или `false`.

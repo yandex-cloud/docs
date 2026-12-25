@@ -56,6 +56,10 @@ The diagram below shows available service roles and their permission inheritance
 
 {% include [managed-opensearch.user](../../_roles/managed-opensearch/user.md) %}
 
+#### managed-opensearch.operator {#managed-opensearch-operator}
+
+{% include [managed-opensearch.operator](../../_roles/managed-opensearch/operator.md) %}
+
 #### managed-opensearch.editor {#managed-opensearch-editor}
 
 {% include [opensearch.editor](../../_roles/managed-opensearch/editor.md) %}

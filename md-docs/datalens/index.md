@@ -1556,7 +1556,9 @@
 
 ## История изменений
 
- - [Ноябрь 2026](release-notes/index.md)
+ - [Декабрь 2026](release-notes/index.md)
+
+ - [Ноябрь 2026](release-notes/2611.md)
 
  - [Октябрь 2026](release-notes/2610.md)
 
@@ -1566,11 +1568,11 @@
 
  - [Июль 2026](release-notes/2607.md)
 
- - [Июнь 2026](release-notes/2606.md)
-
  - [Обзорные видео обновлений](release-notes/videos.md)
 
 ### Архив
+
+ - [Июнь 2026](release-notes/2606.md)
 
  - [Май 2026](release-notes/2605.md)
 

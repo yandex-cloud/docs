@@ -44,6 +44,9 @@ output "my_saml_app.status" {
   - `group_attribute_name` (*Read-Only*) (String). Name of the SAML attribute that contains group information.
   - `group_attribute_value` (*Read-Only*) (String). Source of the group value provided to the application.
   - `group_distribution_type` (*Read-Only*) (String). Distribution type for group claims.
+  - `mapping` [Block]. Mapping of groups to SAML attribute values.
+    - `group_id` (*Read-Only*) (String). ID of the group. Subject IDs cannot contain whitespace or colons.
+    - `output_values` (*Read-Only*) (Set Of String). Values provided to the application for the group.
 - `id` (String). ID of the SAML application to return.
 - `identity_provider_metadata` [Block]. Identity provider metadata for the SAML application.
   - `issuer` (*Read-Only*) (String). Identity provider issuer identifier.

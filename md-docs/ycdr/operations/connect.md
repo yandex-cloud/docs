@@ -19,7 +19,7 @@
 
 ## Создайте приемник алертов {#create-alert-sink}
 
-[Приемник алертов](../../security-deck/concepts/workspace.md#alert-sinks) — это ресурс, в который YCDR будет направлять сгенерированные [алерты](../../security-deck/concepts/alerts.md). Разместите его в отдельном каталоге.
+[Приемник алертов](../concepts/alerts.md#alert-sinks) — это ресурс, в который YCDR будет направлять сгенерированные [алерты](../concepts/alerts.md). Разместите его в отдельном каталоге.
 
 {% note info %}
 

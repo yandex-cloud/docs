@@ -11,6 +11,11 @@ alternate:
 
 На этой странице собраны видео с обзором новых возможностей {{ datalens-full-name }} по кварталам.
 
+## III квартал 2026 {#q2-26}
+
+* [YouTube](https://youtu.be/k5lvqvjirpY)
+* [VK Видео](https://vkvideo.ru/video-200452713_456240527)
+
 ## II квартал 2026 {#q2-26}
 
 * [YouTube](https://youtu.be/lg48V4dGnLo)

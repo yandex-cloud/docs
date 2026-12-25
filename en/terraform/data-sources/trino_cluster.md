@@ -77,6 +77,12 @@ data "yandex_trino_cluster" "tirno_cluster_by_id" {
   - `auto_scale` [Block]. A scaling policy that dynamically adjusts the number of worker instances based on the cluster's workload.
     - `max_count` (*Read-Only*) (Number). The maximum number of worker instances.
     - `min_count` (*Read-Only*) (Number). The minimum number of worker instances.
+    - `scaling_config` [Block]. Autoscaling settings. Settings that are not specified use the service defaults.
+      - `cpu_utilization_target` (*Read-Only*) (Number). Target average CPU utilization of workers, in percent.
+      - `drain_timeout` (*Read-Only*) (String). How long a worker selected for removal is given to finish its tasks.
+      - `query_memory_utilization_target` (*Read-Only*) (Number). Target utilization of the worker query memory pool, in percent.
+      - `scale_down_stabilization_window` (*Read-Only*) (String). How long the load must stay low before the number of workers is reduced.
+      - `scale_to_zero_idle_timeout` (*Read-Only*) (String). How long the last worker stays after the last query. Applies only when `min_count` is 0. The last worker never stops earlier than `scale_down_stabilization_window` allows.
   - `fixed_scale` [Block]. A fixed scaling policy that specifies a fixed number of worker instances.
     - `count` (*Read-Only*) (Number). Specifies the number of worker instances.
   - `resource_preset_id` (*Read-Only*) (String). The identifier of the preset for computational resources available to an instance (CPU, memory etc.).

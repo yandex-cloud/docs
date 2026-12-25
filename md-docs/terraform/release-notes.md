@@ -1,5 +1,20 @@
 [Документация Yandex Cloud](../index.md) > [Terraform в Yandex Cloud](index.md) > Справочник Terraform > История изменений (англ.)
 
+## 0.272.0 (December 25, 2026)
+
+##### FEATURES:
+* trino: add `scaling_config` to `worker.auto_scale` in `yandex_trino_cluster` resource and data source
+
+##### ENHANCEMENTS:
+* organizationmanager: add `group_claims_settings.mapping` to `yandex_organizationmanager_idp_application_saml_application` resource
+* organizationmanager: add `group_claims_settings.mapping.output_values` to `yandex_organizationmanager_idp_application_saml_application` data source
+* organizationmanager: add `group_claims_settings.mapping.group_id` to `yandex_organizationmanager_idp_application_saml_application` data source
+* organizationmanager: add `group_claims_settings.mapping.group_id` to `yandex_organizationmanager_idp_application_saml_application` resource
+* organizationmanager: add `group_claims_settings.mapping.output_values` to `yandex_organizationmanager_idp_application_saml_application` resource
+* organizationmanager: add `group_claims_settings.mapping` to `yandex_organizationmanager_idp_application_saml_application` data source
+
+
+
 ## 0.271.0 (December 24, 2026)
 
 ##### FEATURES:

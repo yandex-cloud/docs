@@ -270,6 +270,8 @@ alternate:
         * `type` — тип хоста: `clickhouse`.
         * `zone-id` — зона доступности.
 
+          {% include [list-zones-yc](../../_includes/list-zones-yc.md) %}
+
         
         * `subnet-id` — идентификатор подсети. Его необходимо указывать, если в выбранной зоне доступности создано две и более подсетей.
         * `assign-public-ip` — доступность хоста из интернета по публичному IP-адресу: `true` или `false`.
@@ -585,6 +587,9 @@ alternate:
 
           * `type` — тип хоста: `CLICKHOUSE`.
           * `zone` — [зона доступности](../../overview/concepts/geo-scope.md).
+
+            {% include [list-zones-yc](../../_includes/list-zones-yc.md) %}
+
           * `subnet_id` — идентификатор [подсети](../../vpc/concepts/network.md#subnet).
           * `assign_public_ip` — публичный доступ к хосту {{ CH }}: `true` или `false`.
 
@@ -1410,6 +1415,8 @@ alternate:
         * `type` — тип хоста: `clickhouse` или `zookeeper`.
         * `zone-id` — зона доступности.
 
+          {% include [list-zones-yc](../../_includes/list-zones-yc.md) %}
+
         
         * `subnet-id` — идентификатор подсети. Его необходимо указывать, если в выбранной зоне доступности создано две и более подсетей.
         * `assign-public-ip` — доступность хоста из интернета по публичному IP-адресу: `true` или `false`. Эта настройка имеет смысл только для хостов типа `CLICKHOUSE`.
@@ -1713,6 +1720,9 @@ alternate:
 
           * `type` — тип хоста: `CLICKHOUSE` или `ZOOKEEPER`.
           * `zone` — [зона доступности](../../overview/concepts/geo-scope.md).
+
+            {% include [list-zones-yc](../../_includes/list-zones-yc.md) %}
+
           * `subnet_id` — идентификатор [подсети](../../vpc/concepts/network.md#subnet).
           * `assign_public_ip` — публичный доступ к хосту {{ CH }}: `true` или `false`. Эта настройка имеет смысл только для хостов типа `CLICKHOUSE`.
 
@@ -2537,8 +2547,8 @@ alternate:
   * Три хоста {{ CH }} класса `{{ host-class }}`, размещенные в разных шардах и разных подсетях:
 
       * в шарде `shard1`, в подсети с идентификатором `e9bhbia2scnk********` в зоне доступности `{{ region-id }}-a`;
-      * в шарде `shard2`, в подсети с идентификатором `e2lfqbm5nt9r********` в зоне доступности `{{ region-id }}-b`;
-      * в шарде `shard3`, в подсети с идентификатором `fl8beqmjckv8********` в зоне доступности `{{ region-id }}-d`.
+      * в шарде `shard2`, в подсети с идентификатором `e2lfqbm5nt9r********` в зоне доступности `{{ region-id }}-d`;
+      * в шарде `shard3`, в подсети с идентификатором `fl8beqmjckv8********` в зоне доступности `{{ region-id }}-f`.
 
   * Хранилище на сетевых SSD-дисках (`{{ disk-type-example }}`) размером 20 ГБ.
   * Один пользователь `user1` с паролем `user1user1`.
@@ -2558,8 +2568,8 @@ alternate:
     --shard name=shard2,weight=1 \
     --shard name=shard3,weight=1 \
     --host type=clickhouse,zone-id={{ region-id }}-a,subnet-id=e9bhbia2scnk********,shard-name=shard1 \
-    --host type=clickhouse,zone-id={{ region-id }}-b,subnet-id=e2lfqbm5nt9r********,shard-name=shard2 \
-    --host type=clickhouse,zone-id={{ region-id }}-d,subnet-id=fl8beqmjckv8********,shard-name=shard3 \
+    --host type=clickhouse,zone-id={{ region-id }}-d,subnet-id=e2lfqbm5nt9r********,shard-name=shard2 \
+    --host type=clickhouse,zone-id={{ region-id }}-f,subnet-id=fl8beqmjckv8********,shard-name=shard3 \
     --clickhouse-resource-preset {{ host-class }} \
     --clickhouse-disk-type {{ disk-type-example }} \
     --clickhouse-disk-size 20 \
@@ -2584,8 +2594,8 @@ alternate:
   * Три хоста {{ CH }} класса `{{ host-class }}`, размещенные в разных шардах и в новых подсетях, принадлежащих сети `cluster-net`:
 
       * в шарде `shard1`, в подсети `cluster-subnet-{{ region-id }}-a` (диапазон `172.16.1.0/24`, зона доступности `{{ region-id }}-a`).
-      * в шарде `shard2`, в подсети `cluster-subnet-{{ region-id }}-b` (диапазон `172.16.2.0/24`, зона доступности `{{ region-id }}-b`).
-      * в шарде `shard3`, в подсети `cluster-subnet-{{ region-id }}-d` (диапазон `172.16.3.0/24`, зона доступности `{{ region-id }}-d`).
+      * в шарде `shard2`, в подсети `cluster-subnet-{{ region-id }}-d` (диапазон `172.16.2.0/24`, зона доступности `{{ region-id }}-d`).
+      * в шарде `shard3`, в подсети `cluster-subnet-{{ region-id }}-f` (диапазон `172.16.3.0/24`, зона доступности `{{ region-id }}-f`).
 
   * Новая [группа безопасности по умолчанию](connect/index.md#configuring-security-groups) `cluster-sg` в сети `cluster-net`, разрешающая подключение к любому хосту кластера из любой сети (в том числе из интернета) по портам `8443` и `9440`.
   * Хранилище на сетевых SSD-дисках (`{{ disk-type-example }}`) размером 20 ГБ для каждого хоста {{ CH }}.
@@ -2631,14 +2641,14 @@ alternate:
   * Три хоста {{ CH }} класса `{{ host-class }}`, размещенные в подсетях в трех разных зонах доступности:
 
     * в подсети с идентификатором `e9bhbia2scnk********` в зоне доступности `{{ region-id }}-a`;
-    * в подсети с идентификатором `e2lfqbm5nt9r********` в зоне доступности `{{ region-id }}-b`;
-    * в подсети с идентификатором `fl8beqmjckv8********` в зоне доступности `{{ region-id }}-d`.
+    * в подсети с идентификатором `e2lfqbm5nt9r********` в зоне доступности `{{ region-id }}-d`;
+    * в подсети с идентификатором `fl8beqmjckv8********` в зоне доступности `{{ region-id }}-f`.
 
   * Три хоста {{ ZK }} класса `{{ zk-host-class }}`, размещенные в подсетях в трех разных зонах доступности:
 
     * в подсети с идентификатором `e9bhbia2scnk********` в зоне доступности `{{ region-id }}-a`;
-    * в подсети с идентификатором `e2lfqbm5nt9r********` в зоне доступности `{{ region-id }}-b`;
-    * в подсети с идентификатором `fl8beqmjckv8********` в зоне доступности `{{ region-id }}-d`.
+    * в подсети с идентификатором `e2lfqbm5nt9r********` в зоне доступности `{{ region-id }}-d`;
+    * в подсети с идентификатором `fl8beqmjckv8********` в зоне доступности `{{ region-id }}-f`.
 
   * Хранилище на сетевых SSD-дисках (`{{ disk-type-example }}`) размером 32 ГБ для каждого {{ CH }}-хоста кластера.
   * Хранилище на сетевых SSD-дисках (`{{ disk-type-example }}`) размером 10 ГБ для каждого {{ ZK }}-хоста кластера.
@@ -2656,11 +2666,11 @@ alternate:
     --environment=production \
     --network-name {{ network-name }} \
     --host type=clickhouse,zone-id={{ region-id }}-a,subnet-id=e9bhbia2scnk******** \
-    --host type=clickhouse,zone-id={{ region-id }}-b,subnet-id=e2lfqbm5nt9r******** \
-    --host type=clickhouse,zone-id={{ region-id }}-d,subnet-id=fl8beqmjckv8******** \
+    --host type=clickhouse,zone-id={{ region-id }}-d,subnet-id=e2lfqbm5nt9r******** \
+    --host type=clickhouse,zone-id={{ region-id }}-f,subnet-id=fl8beqmjckv8******** \
     --host type=zookeeper,zone-id={{ region-id }}-a,subnet-id=e9bhbia2scnk******** \
-    --host type=zookeeper,zone-id={{ region-id }}-b,subnet-id=e2lfqbm5nt9r******** \
-    --host type=zookeeper,zone-id={{ region-id }}-d,subnet-id=fl8beqmjckv8******** \
+    --host type=zookeeper,zone-id={{ region-id }}-d,subnet-id=e2lfqbm5nt9r******** \
+    --host type=zookeeper,zone-id={{ region-id }}-f,subnet-id=fl8beqmjckv8******** \
     --clickhouse-resource-preset {{ host-class }} \
     --clickhouse-disk-size 32 \
     --clickhouse-disk-type {{ disk-type-example }} \
@@ -2691,8 +2701,8 @@ alternate:
     По одному хосту {{ CH }} и {{ ZK }} будет размещено в новых подсетях:
 
     * `cluster-subnet-{{ region-id }}-a`: `172.16.1.0/24`, зона доступности `{{ region-id }}-a`.
-    * `cluster-subnet-{{ region-id }}-b`: `172.16.2.0/24`, зона доступности `{{ region-id }}-b`.
-    * `cluster-subnet-{{ region-id }}-d`: `172.16.3.0/24`, зона доступности `{{ region-id }}-d`.
+    * `cluster-subnet-{{ region-id }}-d`: `172.16.2.0/24`, зона доступности `{{ region-id }}-d`.
+    * `cluster-subnet-{{ region-id }}-f`: `172.16.3.0/24`, зона доступности `{{ region-id }}-f`.
 
     Эти подсети будут принадлежать сети `cluster-net`.
 

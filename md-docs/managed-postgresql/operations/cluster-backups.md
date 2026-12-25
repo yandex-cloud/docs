@@ -126,6 +126,8 @@
 
           * `zone-id` — [зона доступности](../../overview/concepts/geo-scope.md).
 
+            Список зон доступности можно получить командой `yc compute zone list`.
+
           
           * `subnet-name` — [имя подсети](../../vpc/concepts/network.md#subnet). Необходимо указывать, если в выбранной зоне доступности создано две или больше подсетей.
           * `assign-public-ip` — флаг, который указывается, если требуется [публичный доступ к хосту](../concepts/network.md#public-access-to-a-host): `true` или `false`.

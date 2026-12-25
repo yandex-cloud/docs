@@ -10,7 +10,6 @@
 * [Запуск вычислений в Yandex DataSphere с помощью API](batch-code-execution.md)
 * [Использование данных из Yandex Object Storage для обучения модели в Yandex DataSphere](s3-to-datasphere.md)
 * [Создание сервера MLFlow для логирования экспериментов и артефактов](mlflow-datasphere.md)
-* [Дообучение моделей в DataSphere Notebooks](models-fine-tuning.md)
 
 ## Эксплуатация в Yandex DataSphere {#datasphere-deployment}
 

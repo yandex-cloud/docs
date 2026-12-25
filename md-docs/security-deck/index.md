@@ -40,6 +40,8 @@
 
  - [Управлять подпиской](operations/alerts/notification.md)
 
+ - [Управлять плейбуками](operations/alerts/manage-playbooks.md)
+
 ### Контроль данных (DSPM)
 
  - [Обзор](operations/dspm/index.md)
@@ -154,7 +156,11 @@
 
  - [Окружения Security Deck](concepts/workspace.md)
 
- - [Алерты в Security Deck](concepts/alerts.md)
+### Алерты в Security Deck
+
+ - [Обзор](concepts/alerts.md)
+
+ - [Плейбуки](concepts/playbook.md)
 
 ### Интерфейс соответствия требованиям
 

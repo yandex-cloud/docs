@@ -147,6 +147,12 @@ alternate:
 * включить события используемых облачных сервисов;
 * в качестве назначения указать ранее созданный поток {{ yds-name }}.
 
+## Создайте приемник алертов {#create-alert-sink}
+
+[Приемник алертов](../concepts/alerts.md#alert-sinks) — это ресурс, в который {{ yandex-siem-full-name }} будет направлять сгенерированные [алерты](../concepts/alerts.md). Разместите его в отдельном каталоге.
+
+{% include [connect-create-alert-sink](../../_includes/security-deck/connect-create-alert-sink.md) %}
+
 ## Передайте данные в заявку {#provide-data}
 
 После завершения настройки добавьте данные в созданную [заявку](#create-ticket):

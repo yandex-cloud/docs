@@ -23,6 +23,7 @@ alternate:
 | [yandex_organizationmanager_group_mapping]({{ tf-provider-resources-link }}/organizationmanager_group_mapping) | Настройка [сопоставления групп пользователей](./concepts/add-federation.md#group-mapping) |
 | [yandex_organizationmanager_group_mapping_item]({{ tf-provider-resources-link }}/organizationmanager_group_mapping_item) | Элемент [сопоставления групп пользователей](./concepts/add-federation.md#group-mapping) |
 | [yandex_organizationmanager_group_membership]({{ tf-provider-resources-link }}/organizationmanager_group_membership) | Участник [группы пользователей](./concepts/groups.md) |
+| [yandex_organizationmanager_idp_application_linked_application]({{ tf-provider-resources-link }}/organizationmanager_idp_application_linked_application) | [Приложение-ссылка](./concepts/applications/linked.md) |
 | [yandex_organizationmanager_idp_application_oauth_application]({{ tf-provider-resources-link }}/organizationmanager_idp_application_oauth_application) | [OIDC-приложение](./concepts/applications/oidc.md) |
 | [yandex_organizationmanager_idp_application_oauth_application_assignment]({{ tf-provider-resources-link }}/organizationmanager_idp_application_oauth_application_assignment) | Назначение пользователя или группы пользователей [OIDC-приложению](./concepts/applications/oidc.md) |
 | [yandex_organizationmanager_idp_application_saml_application]({{ tf-provider-resources-link }}/organizationmanager_idp_application_saml_application) | [SAML-приложение](./concepts/applications/saml.md) |
@@ -50,6 +51,7 @@ alternate:
 | **Источник данных {{ TF }}** | **Описание** |
 | --- | --- |
 | [yandex_organizationmanager_group]({{ tf-provider-datasources-link }}/organizationmanager_group) | Информация о [группе пользователей](./concepts/groups.md) |
+| [yandex_organizationmanager_idp_application_linked_application]({{ tf-provider-datasources-link }}/organizationmanager_idp_application_linked_application) | Информация о [приложении-ссылке](./concepts/applications/linked.md) |
 | [yandex_organizationmanager_idp_application_oauth_application]({{ tf-provider-datasources-link }}/organizationmanager_idp_application_oauth_application) | Информация о [OIDC-приложении](./concepts/applications/oidc.md) |
 | [yandex_organizationmanager_idp_application_saml_application]({{ tf-provider-datasources-link }}/organizationmanager_idp_application_saml_application) | Информация о [SAML-приложении](./concepts/applications/saml.md) |
 | [yandex_organizationmanager_idp_application_saml_signature_certificate]({{ tf-provider-datasources-link }}/organizationmanager_idp_application_saml_signature_certificate) | Информация о [сертификате ключа проверки электронной подписи](./concepts/applications/saml.md#saml-certificate) SAML-приложения |

@@ -40,6 +40,8 @@ items:
             href: operations/alerts/tags.md
           - name: Управлять подпиской
             href: operations/alerts/notification.md
+          - name: Управлять плейбуками
+            href: operations/alerts/manage-playbooks.md
       - name: Контроль данных ({{ dspm-name }})
         items:
           - name: Обзор
@@ -157,7 +159,11 @@ items:
       - name: Окружения {{ sd-name }}
         href: concepts/workspace.md
       - name: '{{ alerts-name }} в {{ sd-name }}'
-        href: concepts/alerts.md
+        items:
+          - name: Обзор
+            href: concepts/alerts.md
+          - name: Плейбуки
+            href: concepts/playbook.md
       - name: Интерфейс соответствия требованиям
         items:
           - name: Обзор

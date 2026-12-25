@@ -447,6 +447,8 @@ alternate:
 
           * `zone-id` — [зона доступности](../../overview/concepts/geo-scope.md).
 
+            {% include [list-zones-yc](../../_includes/list-zones-yc.md) %}
+
           
           * `subnet-name` — [имя подсети](../../vpc/concepts/network.md#subnet). Необходимо указывать, если в выбранной зоне доступности создано две или больше подсетей.
           * `assign-public-ip` — флаг, который указывается, если для хоста нужен [публичный доступ](../concepts/network.md#public-access-to-host): `true` или `false`.

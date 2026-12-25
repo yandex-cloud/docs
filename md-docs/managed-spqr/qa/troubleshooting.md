@@ -56,7 +56,7 @@ COMMIT;
 Пример ошибки:
 
 ```bash
-failed to get connection to any shard host within: host {rc1d-cofs7cre********.mdb.yandexcloud.net:6432 rc1d}: dial tcp 10.151.25.35:6432: i/o timeout, host {rc1b-49796b52********.mdb.yandexcloud.net:6432 rc1b}: dial tcp 10.149.25.23:6432: i/o timeout, host {rc1a-kdm7v4qm********.mdb.yandexcloud.net:6432 rc1a}: dial tcp 10.148.25.15:6432: i/o timeout
+failed to get connection to any shard host within: host {rc1f-cofs7cre********.mdb.yandexcloud.net:6432 rc1f}: dial tcp 10.151.25.35:6432: i/o timeout, host {rc1d-49796b52********.mdb.yandexcloud.net:6432 rc1d}: dial tcp 10.149.25.23:6432: i/o timeout, host {rc1a-kdm7v4qm********.mdb.yandexcloud.net:6432 rc1a}: dial tcp 10.148.25.15:6432: i/o timeout
 ```
 
 Ошибка появляется, если [роутер](../concepts/index.md#router) не может подключиться к хостам [шарда](../concepts/index.md#shard).

@@ -21,6 +21,7 @@ Terraform распространяется под лицензией [Business S
 | [yandex_organizationmanager_group_mapping](../terraform/resources/organizationmanager_group_mapping.md) | Настройка [сопоставления групп пользователей](concepts/add-federation.md#group-mapping) |
 | [yandex_organizationmanager_group_mapping_item](../terraform/resources/organizationmanager_group_mapping_item.md) | Элемент [сопоставления групп пользователей](concepts/add-federation.md#group-mapping) |
 | [yandex_organizationmanager_group_membership](../terraform/resources/organizationmanager_group_membership.md) | Участник [группы пользователей](concepts/groups.md) |
+| [yandex_organizationmanager_idp_application_linked_application](../terraform/resources/organizationmanager_idp_application_linked_application.md) | [Приложение-ссылка](concepts/applications/linked.md) |
 | [yandex_organizationmanager_idp_application_oauth_application](../terraform/resources/organizationmanager_idp_application_oauth_application.md) | [OIDC-приложение](concepts/applications/oidc.md) |
 | [yandex_organizationmanager_idp_application_oauth_application_assignment](../terraform/resources/organizationmanager_idp_application_oauth_application_assignment.md) | Назначение пользователя или группы пользователей [OIDC-приложению](concepts/applications/oidc.md) |
 | [yandex_organizationmanager_idp_application_saml_application](../terraform/resources/organizationmanager_idp_application_saml_application.md) | [SAML-приложение](concepts/applications/saml.md) |
@@ -48,6 +49,7 @@ Terraform распространяется под лицензией [Business S
 | **Источник данных Terraform** | **Описание** |
 | --- | --- |
 | [yandex_organizationmanager_group](../terraform/data-sources/organizationmanager_group.md) | Информация о [группе пользователей](concepts/groups.md) |
+| [yandex_organizationmanager_idp_application_linked_application](../terraform/data-sources/organizationmanager_idp_application_linked_application.md) | Информация о [приложении-ссылке](concepts/applications/linked.md) |
 | [yandex_organizationmanager_idp_application_oauth_application](../terraform/data-sources/organizationmanager_idp_application_oauth_application.md) | Информация о [OIDC-приложении](concepts/applications/oidc.md) |
 | [yandex_organizationmanager_idp_application_saml_application](../terraform/data-sources/organizationmanager_idp_application_saml_application.md) | Информация о [SAML-приложении](concepts/applications/saml.md) |
 | [yandex_organizationmanager_idp_application_saml_signature_certificate](../terraform/data-sources/organizationmanager_idp_application_saml_signature_certificate.md) | Информация о [сертификате ключа проверки электронной подписи](concepts/applications/saml.md#saml-certificate) SAML-приложения |

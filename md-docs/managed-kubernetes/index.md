@@ -146,6 +146,8 @@
 
  - [Изменение кластера Kubernetes](operations/kubernetes-cluster/kubernetes-cluster-update.md)
 
+ - [Восстановление кластера с базовым мастером из резервной копии](operations/kubernetes-cluster/restore-zonal-cluster.md)
+
  - [Управление доступом к кластеру Kubernetes](operations/kubernetes-cluster/kubernetes-cluster-access.md)
 
  - [Поддержка федерации сервисных аккаунтов IAM в кластере Kubernetes](operations/kubernetes-cluster/kubernetes-cluster-wlif-integration.md)

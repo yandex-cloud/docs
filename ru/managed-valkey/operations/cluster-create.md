@@ -255,6 +255,8 @@ alternate:
          
          * `zone-id` — [зона доступности](../../overview/concepts/geo-scope.md).
 
+           {% include [list-zones-yc](../../_includes/list-zones-yc.md) %}
+
          
          * `subnet-id` — [идентификатор подсети](../../vpc/concepts/network.md#subnet). Необходимо указывать, если в выбранной зоне доступности создано две или больше подсетей.
          * `assign-public-ip` — доступность хоста из интернета по публичному IP-адресу: `true` или `false`.
@@ -421,6 +423,9 @@ alternate:
            Для каждого хоста доступны следующие параметры:
 
            * `zone_id` — [зона доступности](../../overview/concepts/geo-scope.md).
+            
+              {% include [list-zones-yc](../../_includes/list-zones-yc.md) %}
+
            * `subnet_id` — [идентификатор подсети](../../vpc/concepts/network.md#subnet) в выбранной зоне доступности.
            * `assign_public_ip` — публичный доступ к хосту: `true` или `false`.
            * `replica_priority` — приоритет назначения хоста мастером при [выходе из строя основного мастера](../concepts/replication.md#master-failover).
@@ -1255,8 +1260,8 @@ alternate:
     * Три подсети в сети `mynet`, по одной в каждой зоне доступности:
       
       * `subnet-a` с диапазоном `10.1.0.0/24`;
-      * `subnet-b` с диапазоном `10.2.0.0/24`;
-      * `subnet-d` с диапазоном `10.3.0.0/24`.
+      * `subnet-d` с диапазоном `10.2.0.0/24`;
+      * `subnet-f` с диапазоном `10.3.0.0/24`.
     
     * Три хоста класса `{{ mrd-host-class }}`, по одному в каждой подсети.
     * Новая группа безопасности `redis-sg`, разрешающая подключения через порты `{{ port-mrd }}` и `{{ port-mrd-sentinel }}` ([{{ VLK }} Sentinel](./connect/index.md)) с любых адресов подсетей.
@@ -1294,14 +1299,14 @@ alternate:
         }
 
         "host2" = {
-          zone       = "{{ region-id }}-b"
-          subnet_id  = yandex_vpc_subnet.subnet-b.id
+          zone       = "{{ region-id }}-d"
+          subnet_id  = yandex_vpc_subnet.subnet-d.id
           shard_name = "shard2"
         }
 
         "host3" = {
-          zone       = "{{ region-id }}-d"
-          subnet_id  = yandex_vpc_subnet.subnet-d.id
+          zone       = "{{ region-id }}-f"
+          subnet_id  = yandex_vpc_subnet.subnet-f.id
           shard_name = "shard3"
         }
       }
@@ -1316,16 +1321,16 @@ alternate:
       v4_cidr_blocks = ["10.1.0.0/24"]
     }
 
-    resource "yandex_vpc_subnet" "subnet-b" {
-      name           = "subnet-b"
-      zone           = "{{ region-id }}-b"
+    resource "yandex_vpc_subnet" "subnet-d" {
+      name           = "subnet-d"
+      zone           = "{{ region-id }}-d"
       network_id     = yandex_vpc_network.mynet.id
       v4_cidr_blocks = ["10.2.0.0/24"]
     }
 
-    resource "yandex_vpc_subnet" "subnet-d" {
-      name           = "subnet-d"
-      zone           = "{{ region-id }}-d"
+    resource "yandex_vpc_subnet" "subnet-f" {
+      name           = "subnet-f"
+      zone           = "{{ region-id }}-f"
       network_id     = yandex_vpc_network.mynet.id
       v4_cidr_blocks = ["10.3.0.0/24"]
     }

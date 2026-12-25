@@ -43,9 +43,9 @@
         * **Имя** — `subnet-a`.
         * **Зона доступности** — `ru-central1-a`.
         * **CIDR** — `192.168.0.0/24`.
-     1. Подсеть в зоне доступности `ru-central1-b`:
-        * **Имя** — `subnet-b`.
-        * **Зона доступности** — `ru-central1-b`.
+     1. Подсеть в зоне доступности `ru-central1-f`:
+        * **Имя** — `subnet-f`.
+        * **Зона доступности** — `ru-central1-f`.
         * **CIDR** — `192.168.1.0/24`.
   1. В сети `network-1` [создайте группы безопасности](../../../vpc/operations/security-group-create.md):
      1. С именем `bitrix-sg-vm` для ВМ в облаке. [Задайте правила](../../../vpc/operations/security-group-add-rule.md) для этой [группы безопасности](../../../vpc/concepts/security-groups.md) в соответствии с таблицей:

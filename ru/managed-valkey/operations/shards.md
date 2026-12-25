@@ -242,7 +242,10 @@ alternate:
      Где:
 
      * `zone_id` — [зона доступности](../../overview/concepts/geo-scope.md).
-     * `subnet_id` — [идентификатор подсети](../../vpc/concepts/network.md#subnet) в выбранной зоне доступности.
+ 
+       {% include [list-zones-yc](../../_includes/list-zones-yc.md) %}
+ 
+      * `subnet_id` — [идентификатор подсети](../../vpc/concepts/network.md#subnet) в выбранной зоне доступности.
      * `assign_public_ip` — публичный доступ к хосту: `true` или `false`.
      * `replica_priority` — приоритет назначения хоста мастером при [выходе из строя основного мастера](../concepts/replication.md#master-failover).
      * `shard_name` — имя шарда, в котором будет расположен хост.

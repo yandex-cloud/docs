@@ -140,6 +140,27 @@
 * включить события используемых облачных сервисов;
 * в качестве назначения указать ранее созданный поток Data Streams.
 
+## Создайте приемник алертов {#create-alert-sink}
+
+[Приемник алертов](../concepts/alerts.md#alert-sinks) — это ресурс, в который Yandex SIEM будет направлять сгенерированные [алерты](../concepts/alerts.md). Разместите его в отдельном каталоге.
+
+{% note info %}
+
+Для создания приемника алертов у вас должна быть роль [security-deck.admin](../../security-deck/security/index.md#security-deck-admin) или одна из ролей [resource-manager.admin](../../iam/roles-reference.md#resource-manager-admin), [resource-manager.editor](../../iam/roles-reference.md#resource-manager-editor) на каталог или облако.
+
+{% endnote %}
+
+1. [Создайте](../../resource-manager/operations/folder/create.md) отдельный каталог в выбранном облаке.
+1. [Назначьте](../../iam/operations/roles/grant.md) роль `editor` на этот каталог только аналитикам центра мониторинга и реагирования на инциденты информационной безопасности ([SOC](../../security/standarts.md#incident-resp), Security Operations Center) и сотрудникам службы безопасности.
+1. Перейдите на вкладку [Security](https://center.yandex.cloud/security/).
+1. На панели слева выберите ![alerts](../../_assets/security-deck/alerts.svg) **Алерты** → ![list-check](../../_assets/security-deck/alert-sinks.svg) **Приёмники**.
+1. Чтобы создать приемник алертов, нажмите **Создать приёмник**.
+1. В открывшемся окне:
+   * Введите имя приемника и при необходимости описание.
+   * В поле **Каталог** выберите созданный ранее каталог.
+   * Нажмите **Создать приёмник**.
+1. Сохраните идентификатор созданного приемника — он понадобится на следующем шаге.
+
 ## Передайте данные в заявку {#provide-data}
 
 После завершения настройки добавьте данные в созданную [заявку](#create-ticket):

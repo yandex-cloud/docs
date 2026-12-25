@@ -57,8 +57,8 @@ ZooKeeper — это сервис, который обеспечивает ко�
   +----------------------------+--------------+---------+--------+---------------+
   |            NAME            |  CLUSTER ID  |  ROLE   | HEALTH |    ZONE ID    |
   +----------------------------+--------------+---------+--------+---------------+
-  | rc1f...mdb.yandexcloud.net | c9qp71dk1... | MASTER  | ALIVE  | ****** |
-  | rc1a...mdb.yandexcloud.net | c9qp71dk1... | REPLICA | ALIVE  | ****** |
+  | rc1a...mdb.yandexcloud.net | c9qp71dk1... | MASTER  | ALIVE  | ******        |
+  | rc1f...mdb.yandexcloud.net | c9qp71dk1... | REPLICA | ALIVE  | ******        |
   +----------------------------+--------------+---------+--------+---------------+
   ```
 
@@ -176,9 +176,9 @@ ZooKeeper — это сервис, который обеспечивает ко�
 
      ```bash
      yc managed-clickhouse cluster add-zookeeper <имя_кластера> \
-        --host zone-id=ru-central1-d,subnet-name=default-d \
+        --host zone-id=ru-central1-f,subnet-name=default-f \
         --host zone-id=ru-central1-a,subnet-name=default-a \
-        --host zone-id=ru-central1-b,subnet-name=default-b
+        --host zone-id=ru-central1-d,subnet-name=default-d
      ```
 
      Если в сети, в которой расположен кластер, ровно 3 подсети, по одной в каждой зоне доступности, то явно указывать подсети для хостов необязательно: Managed Service for ClickHouse® автоматически распределит хосты по этим подсетям.
@@ -222,18 +222,18 @@ ZooKeeper — это сервис, который обеспечивает ко�
        v4_cidr_blocks = [ "<диапазон_адресов_подсети_в_зоне_ru-central1-a>" ]
      }
 
-     resource "yandex_vpc_subnet" "<имя_подсети_в_зоне_ru-central1-b>" {
-       name           = "<имя_подсети_в_зоне_ru-central1-b>"
-       zone           = "ru-central1-b"
-       network_id     = yandex_vpc_network.<имя_сети>.id
-       v4_cidr_blocks = [ "<диапазон_адресов_подсети_в_зоне_ru-central1-b>" ]
-     }
-
      resource "yandex_vpc_subnet" "<имя_подсети_в_зоне_ru-central1-d>" {
        name           = "<имя_подсети_в_зоне_ru-central1-d>"
        zone           = "ru-central1-d"
        network_id     = yandex_vpc_network.<имя_сети>.id
        v4_cidr_blocks = [ "<диапазон_адресов_подсети_в_зоне_ru-central1-d>" ]
+     }
+
+     resource "yandex_vpc_subnet" "<имя_подсети_в_зоне_ru-central1-f>" {
+       name           = "<имя_подсети_в_зоне_ru-central1-f>"
+       zone           = "ru-central1-f"
+       network_id     = yandex_vpc_network.<имя_сети>.id
+       v4_cidr_blocks = [ "<диапазон_адресов_подсети_в_зоне_ru-central1-f>" ]
      }
      ```
       
@@ -272,13 +272,13 @@ ZooKeeper — это сервис, который обеспечивает ко�
          }
          <имя_хоста_2> = {
            type      = "ZOOKEEPER"
-           zone      = "ru-central1-b"
-           subnet_id = yandex_vpc_subnet.<имя_подсети_в_зоне_ru-central1-b>.id
+           zone      = "ru-central1-d"
+           subnet_id = yandex_vpc_subnet.<имя_подсети_в_зоне_ru-central1-d>.id
          }
          <имя_хоста_3> = {
            type      = "ZOOKEEPER"
-           zone      = "ru-central1-d"
-           subnet_id = yandex_vpc_subnet.<имя_подсети_в_зоне_ru-central1-d>.id
+           zone      = "ru-central1-f"
+           subnet_id = yandex_vpc_subnet.<имя_подсети_в_зоне_ru-central1-f>.id
          }
        }
      }
@@ -532,8 +532,8 @@ ZooKeeper — это сервис, который обеспечивает ко�
      +-----------+--------------------------------+-------+----------+
      |    ID     |            ZONE IDS            | CORES |  MEMORY  |
      +-----------+--------------------------------+-------+----------+
-     | s1.micro  | ru-central1-a, ru-central1-b,  |     2 | 8.0 GB   |
-     |           | ru-central1-d                  |       |          |
+     | s1.micro  | ******, ******,                |     2 | 8.0 GB   |
+     |           | ******                         |       |          |
      | ...                                                           |
      +-----------+--------------------------------+-------+----------+
      ```

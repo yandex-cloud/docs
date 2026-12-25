@@ -45,6 +45,7 @@ config:
     nodePlacementStrategy: NETWORK_SIMPLEX
 ---
 flowchart BT
+  managed-redis.maintenanceTask.editor --> managed-redis.operator
   managed-redis.clusters.connector["`managed-redis.
   clusters.connector`"]
   managed-redis.auditor --> managed-redis.maintenanceTask.viewer["`managed-redis.
@@ -140,6 +141,24 @@ flowchart BT
 * просматривать информацию об операциях с ресурсами сервиса Yandex Managed Service for Valkey™.
 
 Включает разрешения, предоставляемые ролью `managed-redis.viewer`.
+
+#### managed-redis.operator {#managed-redis-operator}
+
+Роль `managed-redis.operator` позволяет запускать и останавливать кластеры Valkey™, а также просматривать и изменять задания на их техническое обслуживание.
+
+Пользователи с этой ролью могут:
+
+* просматривать информацию о [кластерах Valkey™](../concepts/index.md) и назначенных [правах доступа](../../iam/concepts/access-control/index.md) к ним;
+* [запускать и останавливать кластеры Valkey™](../operations/cluster-stop.md);
+* просматривать и изменять задания на [техническое обслуживание](../concepts/maintenance.md) кластеров;
+* просматривать информацию о [хостах](../concepts/instance-types.md) кластеров;
+* просматривать информацию о [резервных копиях](../concepts/backup.md) кластеров;
+* просматривать информацию о [шардах](../concepts/sharding.md);
+* просматривать информацию об алертах;
+* [переключать мастер-хост](../operations/failover.md);
+* просматривать информацию о [квотах](../concepts/limits.md) и [операциях с кластерами](../operations/cluster-list.md#get-operations).
+
+Включает разрешения, предоставляемые ролью `managed-redis.maintenanceTask.editor`.
 
 #### managed-redis.editor {#managed-redis-editor}
 

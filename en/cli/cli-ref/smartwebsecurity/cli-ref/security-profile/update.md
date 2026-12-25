@@ -646,9 +646,9 @@ List of list IDs to match against. OR semantics implied.
 >> - smart-protection (structure)\
 Smart Protection rule, see documentation.
 >>> - mode (structure)\
-Mode of protection.
+Mode of protection. Supported values: 'FULL' (ML and behavioral analysis with SmartCaptcha or other browser checks for suspicious requests) and 'API' (the same analysis without SmartCaptcha or JS Challenge). Blocking policies still apply in 'API' mode, but requests that would be challenged in 'FULL' mode may be allowed.
 >>> - condition (structure)\
-The condition for matching the rule.
+Conditions for selecting requests for Smart Protection analysis. If omitted or empty, all requests match. All configured conditions must match (AND); IP ranges in one 'ip_ranges_match' check are alternatives (OR). A match does not by itself block requests or send them to SmartCaptcha.
 >>>> - authority (structure)\
 Match authority (Host header).
 >>>>> - authorities ([]structure)\

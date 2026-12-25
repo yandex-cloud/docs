@@ -1101,10 +1101,10 @@ alternate:
 
     По одному хосту будет размещено в подсетях сети `default`:
     * `subnet-a`: `10.5.0.0/24`, зона доступности `{{ region-id }}-a`.
-    * `subnet-b`: `10.6.0.0/24`, зона доступности `{{ region-id }}-b`.
-    * `subnet-d`: `10.7.0.0/24`, зона доступности `{{ region-id }}-d`.
+    * `subnet-d`: `10.6.0.0/24`, зона доступности `{{ region-id }}-d`.
+    * `subnet-f`: `10.7.0.0/24`, зона доступности `{{ region-id }}-f`.
 
-    Хосту в подсети `subnet-b` будет присвоен приоритет резервного копирования. Резервные копии будут создаваться из данных с этого хоста, если он не выбран хостом-мастером.
+    Хосту в подсети `subnet-d` будет присвоен приоритет резервного копирования. Резервные копии будут создаваться из данных с этого хоста, если он не выбран хостом-мастером.
 
   * С хранилищем на сетевых SSD-дисках (`{{ disk-type-example }}`) объемом 32 ГБ.
   * С одним пользователем (`user1`), с паролем `user1user1`.
@@ -1124,12 +1124,12 @@ alternate:
        --host zone-id={{ region-id }}-a,`
               `subnet-name=subnet-a,`
               `assign-public-ip=true \
-       --host zone-id={{ region-id }}-b,`
-              `subnet-name=subnet-b,`
-              `backup-priority=10,`
-              `assign-public-ip=true \
        --host zone-id={{ region-id }}-d,`
               `subnet-name=subnet-d,`
+              `backup-priority=10,`
+              `assign-public-ip=true \
+       --host zone-id={{ region-id }}-f,`
+              `subnet-name=subnet-f,`
               `assign-public-ip=true \
        --resource-preset {{ host-class }} \
        --disk-type {{ disk-type-example }} \
@@ -1163,12 +1163,12 @@ alternate:
 
       По одному хосту будет размещено в новых подсетях:
        * `mysubnet-a`: `10.5.0.0/24`, зона доступности `{{ region-id }}-a`.
-       * `mysubnet-b`: `10.6.0.0/24`, зона доступности `{{ region-id }}-b`.
-       * `mysubnet-d`: `10.7.0.0/24`, зона доступности `{{ region-id }}-d`.
+       * `mysubnet-d`: `10.6.0.0/24`, зона доступности `{{ region-id }}-d`.
+       * `mysubnet-f`: `10.7.0.0/24`, зона доступности `{{ region-id }}-f`.
 
       Эти подсети будут принадлежать сети `mynet`.
 
-      Хосту в подсети `mysubnet-b` будет присвоен приоритет резервного копирования. Резервные копии будут создаваться из данных с этого хоста, если он не выбран хостом-мастером.
+      Хосту в подсети `mysubnet-d` будет присвоен приоритет резервного копирования. Резервные копии будут создаваться из данных с этого хоста, если он не выбран хостом-мастером.
 
     * В новой группе безопасности `mysql-sg`, разрешающей подключение к кластеру {{ mmy-name }} из интернета через порт `{{ port-mmy }}`.
     * С хранилищем на сетевых SSD-дисках (`{{ disk-type-example }}`) объемом 32 ГБ.
@@ -1198,15 +1198,15 @@ alternate:
     }
 
     host {
-      zone             = "{{ region-id }}-b"
-      subnet_id        = yandex_vpc_subnet.mysubnet-b.id
+      zone             = "{{ region-id }}-d"
+      subnet_id        = yandex_vpc_subnet.mysubnet-d.id
       assign_public_ip = true
       backup_priority  = 10
     }
 
     host {
-      zone             = "{{ region-id }}-d"
-      subnet_id        = yandex_vpc_subnet.mysubnet-d.id
+      zone             = "{{ region-id }}-f"
+      subnet_id        = yandex_vpc_subnet.mysubnet-f.id
       assign_public_ip = true
     }
   }
@@ -1249,16 +1249,16 @@ alternate:
     v4_cidr_blocks   = ["10.5.0.0/24"]
   }
 
-  resource "yandex_vpc_subnet" "mysubnet-b" {
-    name             = "mysubnet-b"
-    zone             = "{{ region-id }}-b"
+  resource "yandex_vpc_subnet" "mysubnet-d" {
+    name             = "mysubnet-d"
+    zone             = "{{ region-id }}-d"
     network_id       = yandex_vpc_network.mynet.id
     v4_cidr_blocks   = ["10.6.0.0/24"]
   }
 
-  resource "yandex_vpc_subnet" "mysubnet-d" {
-    name             = "mysubnet-d"
-    zone             = "{{ region-id }}-d"
+  resource "yandex_vpc_subnet" "mysubnet-f" {
+    name             = "mysubnet-f"
+    zone             = "{{ region-id }}-f"
     network_id       = yandex_vpc_network.mynet.id
     v4_cidr_blocks   = ["10.7.0.0/24"]
   }

@@ -23,6 +23,16 @@ alternate:
 * [{#T}](queries/work-with-schema-datasets.md)
 * [{#T}](queries/query-history.md)
 
+## Алерты {#alerts}
+
+* [{#T}](alerts/index.md)
+* [{#T}](alerts/view.md)
+* [{#T}](alerts/work.md)
+* [{#T}](alerts/download.md)
+* [{#T}](alerts/tags.md)
+* [{#T}](alerts/notification.md)
+* [{#T}](alerts/manage-playbooks.md)
+
 ## Мониторинг {#monitoring}
 
 * [{#T}](monitoring.md)

@@ -7,6 +7,7 @@ config:
     nodePlacementStrategy: NETWORK_SIMPLEX
 ---
 flowchart BT
+    managed-spqr.maintenanceTask.editor --> managed-spqr.operator
     vpc.publicAdmin
     managed-spqr.viewer --> managed-spqr.restorer
     managed-spqr.restorer --> managed-spqr.editor

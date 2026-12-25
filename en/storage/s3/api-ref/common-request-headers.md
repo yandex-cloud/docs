@@ -46,7 +46,7 @@ If `X-Amz-Date` is set, {{ objstorage-name }} ignores the `Date` header. ||
 `100-continue` expected code.
 
 When uploading data to {{ objstorage-name }}, an app can use the following logic:
-- Send a request without a body, but with the `Expect: 100-continue.
+- Send a request without a body, but with the `Expect: 100-continue` header.
 - Send a request with a body after getting the `100-continue` response. This request must not have the `Expect` header. ||
 || `Expires` | Response expiration date, which is compliant with [RFC 2616](https://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.21). ||
 || `Host` |

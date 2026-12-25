@@ -44,8 +44,8 @@
   +----------------------------+--------------+---------+--------+---------------+
   |            NAME            |  CLUSTER ID  |  ROLE   | HEALTH |    ZONE ID    |
   +----------------------------+--------------+---------+--------+---------------+
-  | rc1f...mdb.yandexcloud.net | c9qp71dk1... | MASTER  | ALIVE  | ****** |
-  | rc1a...mdb.yandexcloud.net | c9qp71dk1... | REPLICA | ALIVE  | ****** |
+  | rc1a...mdb.yandexcloud.net | c9qp71dk1... | MASTER  | ALIVE  | ******        |
+  | rc1f...mdb.yandexcloud.net | c9qp71dk1... | REPLICA | ALIVE  | ******        |
   +----------------------------+--------------+---------+--------+---------------+
   ```
 

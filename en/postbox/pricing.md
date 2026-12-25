@@ -52,7 +52,13 @@ blocks:
 
 
 
-{{ postbox-name }} cost depends on the number of sent emails per month. All emails accepted for sending are charged, regardless of whether they have been actually delivered. If one email is sent to multiple recipients, the number of outbound emails is the same as the number of such recipients.
+{{ postbox-name }} charges you for sending emails, provisioning dedicated IP addresses, and using them.
+
+The cost of sending emails depends on how many emails you send per month. All emails accepted for sending are charged, regardless of whether they have been actually delivered. If one email is sent to multiple recipients, the number of outbound emails is the same as the number of such recipients.
+
+You pay a provisioning fee each time you connect a dedicated IP address. For example, if you connect an address, disconnect it, and then reconnect it, you pay the provisioning fee twice.
+
+You also pay a separate usage fee for each dedicated IP address.
 
 {% note info %}
 

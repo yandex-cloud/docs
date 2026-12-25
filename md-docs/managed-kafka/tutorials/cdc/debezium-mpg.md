@@ -51,7 +51,7 @@
 1. [Создайте виртуальную машину](../../../compute/operations/vm-create/create-linux-vm.md) с [Ubuntu 20.04](https://yandex.cloud/ru/marketplace/products/yc/ubuntu-20-04-lts) и публичным IP-адресом.
 
 
-1. Если вы используете группы безопасности, настройте их так, чтобы к кластерам можно было подключаться из интернета и созданной виртуальной машины, а к ней — из интернета по [SSH](../../../glossary/ssh-keygen.md):
+1. Если вы используете группы безопасности, настройте их так, чтобы к кластерам можно было подключаться из интернета и созданной виртуальной машины, а к ней — по [SSH](../../../glossary/ssh-keygen.md) с доверенных IP-адресов:
 
     * [Настройка групп безопасности кластера Managed Service for Apache Kafka®](../../operations/connect/index.md#configuring-security-groups).
     * [Настройка групп безопасности кластера Managed Service for PostgreSQL](../../../managed-postgresql/operations/connect/index.md#configuring-security-groups).
@@ -63,10 +63,10 @@
 
         ```bash
         sudo apt update && \
-            sudo apt install kafkacat openjdk-17-jre postgresql-client --yes
+        sudo apt install kafkacat openjdk-17-jre postgresql-client wget curl openssl --yes
         ```
 
-        Убедитесь, что можете с ее помощью [подключиться к кластеру-источнику Managed Service for Apache Kafka® через SSL](../../operations/connect/clients.md#bash-zsh).
+        Убедитесь, что можете с ее помощью [подключиться к кластеру-приемнику Managed Service for Apache Kafka® через SSL](../../operations/connect/clients.md#bash-zsh).
 
     1. Создайте директорию для Apache Kafka®:
 
@@ -74,16 +74,23 @@
         sudo mkdir -p /opt/kafka/
         ```
 
-    1. Скачайте и распакуйте в эту директорию архив с исполняемыми файлами Apache Kafka®. Например, для загрузки и распаковки Apache Kafka® версии 3.0 выполните команду:
+    1. Скачайте и распакуйте в эту директорию архив с исполняемыми файлами Apache Kafka®. Например, для загрузки и распаковки Apache Kafka® версии 4.4.0 выполните команду:
 
         ```bash
-        wget https://archive.apache.org/dist/kafka/3.0.0/kafka_2.13-3.0.0.tgz && \
-        sudo tar xf kafka_2.13-3.0.0.tgz --strip 1 --directory /opt/kafka/
+        wget https://archive.apache.org/dist/kafka/4.4.0/kafka_2.13-4.4.0.tgz && \
+        sudo tar xf kafka_2.13-4.4.0.tgz --strip 1 --directory /opt/kafka/
         ```
 
         Актуальную версию Apache Kafka® уточняйте на [странице загрузок проекта](https://kafka.apache.org/community/downloads/).
 
-    1. Установите на виртуальную машину сертификаты и убедитесь в доступности кластеров:
+   1. Установите сертификаты на виртуальную машину и убедитесь в доступности кластеров:
+
+      ```bash
+      sudo mkdir -p /usr/local/share/ca-certificates/Yandex/ && \
+      sudo wget "https://storage.yandexcloud.net/cloud-certs/CA.pem" \
+        --output-document /usr/local/share/ca-certificates/Yandex/YandexInternalRootCA.crt && \
+      sudo chmod 0655 /usr/local/share/ca-certificates/Yandex/YandexInternalRootCA.crt
+      ```
 
         * [Managed Service for Apache Kafka®](../../operations/connect/clients.md) (используйте утилиту `kafkacat`).
         * [Managed Service for PostgreSQL](../../../managed-postgresql/operations/connect/index.md#get-ssl-cert) (используйте утилиту `psql`).
@@ -96,72 +103,78 @@
     
     1. Чтобы коннектор Debezium мог подключаться к хостам-брокерам Managed Service for Apache Kafka®, добавьте SSL-сертификат в защищенное хранилище сертификатов Java (Java Key Store):
 
-        {% list tabs group=operating_system %}
+      Введите и запомните пароль хранилища длиной не менее шести символов. При вводе пароль не отображается:
 
-        - Linux (Bash) {#linux}
+      ```bash
+      read -s -p "Пароль хранилища: " STORE_PASSWORD; echo
+      ```
 
-          ```bash
-          awk '/-----BEGIN CERTIFICATE-----/ {n++} n {print > "YandexCA-" n ".crt"}' \
-            < /usr/local/share/ca-certificates/Yandex/YandexInternalRootCA.crt
+    {% list tabs group=operating_system %}
 
-          for cert in YandexCA-*.crt; do
-            alias=$(
-              openssl x509 -noout -text -in "${cert}" |
-              perl -ne 'next unless /Subject:/; s/.*(CN=|CN = )//; print'
-            )
+    - Linux (Bash) {#linux}
 
-            year=$(openssl x509 -noout -enddate -in "${cert}" | awk '{print $(NF-1)}')
+        ```bash
+        awk '/-----BEGIN CERTIFICATE-----/ {n++} n {print > "YandexCA-" n ".crt"}' \
+        < /usr/local/share/ca-certificates/Yandex/YandexInternalRootCA.crt
 
-            echo "Importing ${alias}-${year}"
+        for cert in YandexCA-*.crt; do
+        alias=$(
+            openssl x509 -noout -text -in "${cert}" |
+            perl -ne 'next unless /Subject:/; s/.*(CN=|CN = )//; print'
+        )
 
-            keytool -importcert \
-                    -alias "${alias}-${year}" \
-                    -file "${cert}" \
-                    -keystore /etc/debezium/keystore.jks \
-                    -storepass <пароль_защищенного_хранилища> \
-                    -noprompt
+        year=$(openssl x509 -noout -enddate -in "${cert}" | awk '{print $(NF-1)}')
 
-            rm "${cert}"
-          done
+        echo "Importing ${alias}-${year}"
 
-          chmod 0655 /etc/debezium/keystore.jks
-          ```
+        sudo keytool -importcert \
+                -alias "${alias}-${year}" \
+                -file "${cert}" \
+                -keystore /etc/debezium/keystore.jks \
+                -storepass "$STORE_PASSWORD" \
+                -noprompt
 
-        - macOS (Zsh) {#macos}
-     
-          ```bash     
-          split -p "-----BEGIN CERTIFICATE-----" \
-            /usr/local/share/ca-certificates/Yandex/YandexInternalRootCA.crt \
-            YandexCA-
+        rm "${cert}"
+        done
 
-          for cert in YandexCA-*.crt; do
-            alias=$(
-              openssl x509 -noout -text -in "${cert}" |
-              perl -ne 'next unless /Subject:/; s/.*(CN=|CN = )//; print'
-            )
+        sudo chmod 0600 /etc/debezium/keystore.jks
+        ```
 
-            year=$(openssl x509 -noout -enddate -in "${cert}" | awk '{print $(NF-1)}')
+    - macOS (Zsh) {#macos}
+    
+        ```bash     
+        split -p "-----BEGIN CERTIFICATE-----" \
+        /usr/local/share/ca-certificates/Yandex/YandexInternalRootCA.crt \
+        YandexCA-
 
-            echo "Importing ${alias}-${year}"
+        for cert in YandexCA-*.crt; do
+        alias=$(
+            openssl x509 -noout -text -in "${cert}" |
+            perl -ne 'next unless /Subject:/; s/.*(CN=|CN = )//; print'
+        )
 
-            keytool -importcert \
-                    -alias "${alias}-${year}" \
-                    -file "${cert}" \
-                    -keystore /etc/debezium/keystore.jks \
-                    -storepass <пароль_защищенного_хранилища> \
-                    -noprompt
+        year=$(openssl x509 -noout -enddate -in "${cert}" | awk '{print $(NF-1)}')
 
-            rm "${cert}"
-          done
+        echo "Importing ${alias}-${year}"
 
-          chmod 0655 /etc/debezium/keystore.jks
-          ```
+        keytool -importcert \
+                -alias "${alias}-${year}" \
+                -file "${cert}" \
+                -keystore /etc/debezium/keystore.jks \
+                -storepass <пароль_защищенного_хранилища> \
+                -noprompt
 
-        {% endlist %}
+        rm "${cert}"
+        done
+
+        chmod 0600 /etc/debezium/keystore.jks
+        ```
+
+    {% endlist %}
         
-        Где `-storepass` — пароль хранилища сертификатов. Пароль должен содержать не менее 6 символов.
+    Где `-storepass` — пароль хранилища сертификатов. Пароль должен содержать не менее 6 символов.
 
-## Подготовка кластера-источника {#prepare-source}
+## Подготовьте кластер-источник {#prepare-source}
 
 1. [Назначьте пользователю](../../../managed-postgresql/operations/grant.md) `user1` роль `mdb_replication`.
 
@@ -208,10 +221,10 @@
 
 1. Скачайте и распакуйте актуальный [Debezium-коннектор](https://debezium.io/releases/) в директорию `/etc/debezium/plugins/`.
 
-    Актуальную версию коннектора уточняйте на [странице проекта](https://debezium.io/releases/). Ниже приведены команды для версии `1.9.4.Final`.
+    Актуальную версию коннектора уточняйте на [странице проекта](https://debezium.io/releases/). Ниже приведены команды для версии `3.7.0.Final`.
 
     ```bash
-    VERSION="1.9.4.Final"
+    VERSION="3.7.0.Final"
     wget https://repo1.maven.org/maven2/io/debezium/debezium-connector-postgres/${VERSION}/debezium-connector-postgres-${VERSION}-plugin.tar.gz && \
     sudo tar -xzvf debezium-connector-postgres-${VERSION}-plugin.tar.gz -C /etc/debezium/plugins/
     ```
@@ -229,14 +242,16 @@
     database.dbname=db1
     
     # Для Debezium 2.0+ используйте topic.prefix вместо database.server.name
-    database.server.name=mpg
+    database.sslmode=verify-full
+    database.sslrootcert=/usr/local/share/ca-certificates/Yandex/YandexInternalRootCA.crt
+    topic.prefix=mpg
     table.include.list=public.measurements
     publication.name=mpg_publication
     slot.name=debezium_slot
     heartbeat.interval.ms=15000
-    
+
     # Для Debezium 2.0+ используйте topic.heartbeat.prefix вместо heartbeat.topics.prefix
-    heartbeat.topics.prefix=debezium-heartbeat
+    topic.heartbeat.prefix=debezium-heartbeat
     snapshot.mode=always
     ```
 
@@ -249,12 +264,19 @@
 
     * `database.user` — имя пользователя PostgreSQL.
     * `database.dbname` — имя базы данных PostgreSQL.
-    * `database.server.name` — имя сервера баз данных, которое [Debezium будет использовать](#prepare-target) при выборе топика для отправки сообщений.
+    * `database.sslmode=verify-full` и `database.sslrootcert` — проверка сертификата и имени хоста PostgreSQL с помощью указанного сертификата. Файл должен быть доступен процессу коннектора.
+    * `topic.prefix` — префикс, который [Debezium использует](#prepare-target) для имен топиков. Не изменяйте его для работающего коннектора.
     * `table.include.list` — имена таблиц, для которых Debezium должен отслеживать изменения. Укажите полные имена, включающие в себя имя схемы (по умолчанию `public`). [Debezium будет использовать](#prepare-target) значения настроек из этого поля при выборе топика для отправки сообщений.
     * `publication.name` — имя публикации, [созданной на кластере-источнике](#prepare-source).
-    * `slot.name` — имя слота репликации, который будет создан Debezium при работе с публикацией.
-    * `heartbeat.interval.ms` и `heartbeat.topics.prefix` — настройки heartbeat, [необходимые для работы](https://debezium.io/documentation/reference/connectors/postgresql.html#postgresql-wal-disk-space) Debezium.
-    * `snapshot.mode` — [тип создания снапшота](https://debezium.io/documentation/reference/stable/connectors/postgresql.html#postgresql-connector-snapshot-mode-options) при запуске коннектора. Для корректной работы коннектора рекомендуется использовать значение параметра `always`.
+    * `slot.name` — имя слота репликации, который будет использовать Debezium.
+    * `heartbeat.interval.ms` и `topic.heartbeat.prefix` — настройки heartbeat, [необходимые для работы](https://debezium.io/documentation/reference/connectors/postgresql.html#postgresql-wal-disk-space) Debezium.
+    * `snapshot.mode` — [тип создания снапшота](https://debezium.io/documentation/reference/stable/connectors/postgresql.html#postgresql-connector-snapshot-mode-options). При `always` снимок создается при каждом запуске коннектора, и потребитель может повторно получить события снимка. Выбирайте режим с учетом требований к загрузке и восстановлению.
+
+    Файл содержит пароль. Ограничьте доступ к нему:
+
+    ```bash
+    sudo chmod 0600 /etc/debezium/mdb-connector.conf
+    ```
       
 ## Подготовьте кластер-приемник {#prepare-target}
 
@@ -262,11 +284,11 @@
 
     * **Имя** — `mpg.public.measurements`.
 
-        Имена топиков для данных [конструируются](https://debezium.io/documentation/reference/connectors/postgresql.html#postgresql-topic-names) по принципу `<имя_сервера>.<имя_схемы>.<имя_таблицы>`.
+        Имена топиков для данных [конструируются](https://debezium.io/documentation/reference/connectors/postgresql.html#postgresql-topic-names) по принципу `<префикс_топиков>.<имя_схемы>.<имя_таблицы>`.
 
         Согласно [файлу настроек коннектора Debezium](#setup-debezium):
 
-        * Имя сервера `mpg` указано в параметре `database.server.name`.
+        * Префикс топиков `mpg` указан в параметре `topic.prefix`.
         * Имя схемы `public` указано вместе с именем таблицы `measurements` в параметре `table.include.list`.
 
     Если необходимо отслеживать изменения в нескольких таблицах, создайте для каждой из них отдельный топик.
@@ -275,12 +297,12 @@
 
     * **Имя** — `debezium-heartbeat.mpg`.
 
-        Имена служебных топиков [конструируются](https://debezium.io/documentation/reference/connectors/postgresql.html#postgresql-property-heartbeat-topics-prefix) по принципу `<префикс_для_heartbeat>.<имя_сервера>`.
+        Имена служебных топиков [конструируются](https://debezium.io/documentation/reference/connectors/postgresql.html#postgresql-property-heartbeat-topics-prefix) по принципу `<префикс_для_heartbeat>.<префикс_топиков>`.
 
         Согласно [файлу настроек коннектора Debezium](#setup-debezium):
 
-        * Префикс `debezium-heartbeat` указан в параметре `heartbeat.topics.prefix`.
-        * Имя сервера `mpg` указано в параметре `database.server.name`.
+        * Префикс `debezium-heartbeat` указан в параметре `topic.heartbeat.prefix`.
+        * Префикс топиков `mpg` указан в параметре `topic.prefix`.
 
     * **Политика очистки лога** — `Compact`.
 
@@ -313,12 +335,19 @@
     producer.sasl.jaas.config=org.apache.kafka.common.security.scram.ScramLoginModule required username="debezium" password="<пароль_пользователя_debezium>";
 
     # Worker properties
+    listeners=http://127.0.0.1:8083
     plugin.path=/etc/debezium/plugins/
     key.converter=org.apache.kafka.connect.json.JsonConverter
     value.converter=org.apache.kafka.connect.json.JsonConverter
     key.converter.schemas.enable=true
     value.converter.schemas.enable=true
     offset.storage.file.filename=/etc/debezium/worker.offset
+    ```
+
+    Файл содержит пароли. Ограничьте доступ к нему:
+
+    ```bash
+    sudo chmod 0600 /etc/debezium/worker.conf
     ```
 
 1. В отдельном терминале запустите коннектор:
@@ -328,6 +357,14 @@
         /etc/debezium/worker.conf \
         /etc/debezium/mdb-connector.conf
     ```
+
+    На виртуальной машине проверьте состояние коннектора и его задачи:
+
+    ```bash
+    curl -fsS http://127.0.0.1:8083/connectors/debezium-mpg/status
+    ```
+
+    Оба статуса должны быть `RUNNING`. Если задача завершилась с ошибкой, изучите журнал воркера. Сам статус не подтверждает доставку данных.
 
 ## Проверьте работоспособность Debezium {#verify-debezium}
 
@@ -342,12 +379,13 @@
     ```bash
     kafkacat \
         -C \
+        -o beginning \
         -b <FQDN_хоста-брокера_1>:9091,...,<FQDN_хоста-брокера_N>:9091 \
         -t mpg.public.measurements \
         -X security.protocol=SASL_SSL \
         -X sasl.mechanisms=SCRAM-SHA-512 \
         -X sasl.username=debezium \
-        -X sasl.password=<пароль> \
+        -X sasl.password="<пароль>" \
         -X ssl.ca.location=/usr/local/share/ca-certificates/Yandex/YandexInternalRootCA.crt \
         -Z \
         -K:

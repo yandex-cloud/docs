@@ -2000,6 +2000,10 @@ For more information, see [{#T}](../managed-spark/security.md).
 
 {% include [managed-clickhouse.user](../_roles/managed-clickhouse/user.md) %}
 
+#### managed-clickhouse.operator {#managed-clickhouse-operator}
+
+{% include [managed-clickhouse.operator](../_roles/managed-clickhouse/operator.md) %}
+
 #### managed-clickhouse.editor {#managed-clickhouse-editor}
 
 {% include [managed-clickhouse.editor](../_roles/managed-clickhouse/editor.md) %}
@@ -2061,6 +2065,10 @@ For more information, see [{#T}](../managed-gitlab/security/index.md).
 #### managed-greenplum.user {#managed-greenplum-user}
 
 {% include [managed-greenplum.user](../_roles/managed-greenplum/user.md) %}
+
+#### managed-greenplum.operator {#managed-greenplum-operator}
+
+{% include [managed-greenplum.operator](../_roles/managed-greenplum/operator.md) %}
 
 #### managed-greenplum.editor {#managed-greenplum-editor}
 
@@ -2148,6 +2156,10 @@ For more information, see [{#T}](../managed-kubernetes/security/index.md).
 
 {% include [managed-mysql.switcher](../_roles/managed-mysql/switcher.md) %}
 
+#### managed-mysql.operator {#managed-mysql-operator}
+
+{% include [managed-mysql.operator](../_roles/managed-mysql/operator.md) %}
+
 #### managed-mysql.editor {#managed-mysql-editor}
 
 {% include [managed-mysql.editor](../_roles/managed-mysql/editor.md) %}
@@ -2184,6 +2196,10 @@ For more information, see [{#T}](../managed-mysql/security/index.md).
 #### managed-opensearch.user {#managed-opensearch-user}
 
 {% include [managed-opensearch.user](../_roles/managed-opensearch/user.md) %}
+
+#### managed-opensearch.operator {#managed-opensearch-operator}
+
+{% include [managed-opensearch.operator](../_roles/managed-opensearch/operator.md) %}
 
 #### managed-opensearch.editor {#managed-opensearch-editor}
 
@@ -2230,6 +2246,10 @@ For more information, see [{#T}](../managed-opensearch/security/index.md).
 
 {% include [managed-postgresql.switcher](../_roles/managed-postgresql/switcher.md) %}
 
+#### managed-postgresql.operator {#managed-postgresql-operator}
+
+{% include [managed-postgresql.operator](../_roles/managed-postgresql/operator.md) %}
+
 #### managed-postgresql.editor {#managed-postgresql-editor}
 
 {% include [managed-postgresql.editor](../_roles/managed-postgresql/editor.md) %}
@@ -2262,6 +2282,10 @@ For more information, see [{#T}](../managed-postgresql/security/index.md).
 #### managed-spqr.restorer {#managed-spqr-restorer}
 
 {% include [managed-spqr.restorer](../_roles/managed-spqr/restorer.md) %}
+
+#### managed-spqr.operator {#managed-spqr-operator}
+
+{% include [managed-spqr.operator](../_roles/managed-spqr/operator.md) %}
 
 #### managed-spqr.editor {#managed-spqr-editor}
 
@@ -2307,6 +2331,10 @@ For more information, see [{#T}](../managed-spqr/security.md).
 #### managed-redis.switcher {#managed-redis-switcher}
 
 {% include [managed-redis.switcher](../_roles/managed-redis/switcher.md) %}
+
+#### managed-redis.operator {#managed-redis-operator}
+
+{% include [managed-redis.operator](../_roles/managed-redis/operator.md) %}
 
 #### managed-redis.editor {#managed-redis-editor}
 
@@ -2462,6 +2490,10 @@ For more information, see [{#T}](../ydb/security/index.md).
 #### managed-mongodb.switcher {#managed-mongodb-switcher}
 
 {% include [managed-mongodb.switcher](../_roles/managed-mongodb/switcher.md) %}
+
+#### managed-mongodb.operator {#managed-mongodb-operator}
+
+{% include [managed-mongodb.operator](../_roles/managed-mongodb/operator.md) %}
 
 #### managed-mongodb.editor {#managed-mongodb-editor}
 
@@ -2935,6 +2967,7 @@ Learn more in [Access management in {{ atr-name }}](../security-deck/security/ac
 #### security-deck.alertSinks.admin {#security-deck-alertSinks-admin}
 
 {% include [security-deck.alertSinks.admin](../_roles/security-deck/alertSinks/admin.md) %}
+
 
 For more information, see [Access management in Alerts](../security-deck/security/alerts-roles.md).
 

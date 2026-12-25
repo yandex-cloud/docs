@@ -169,6 +169,10 @@ items:
             href: tutorials/high-accessible-dmz-ting.md
           - name: >-
               Реализация защищенной высокодоступной сетевой инфраструктуры с
+              выделением DMZ на основе Ideco NGFW Novum
+            href: tutorials/high-accessible-dmz-ideco.md
+          - name: >-
+              Реализация защищенной высокодоступной сетевой инфраструктуры с
               выделением DMZ на основе UserGate NGFW
             href: tutorials/high-accessible-dmz-usergate.md
           - name: Создание и настройка шлюза UserGate в режиме межсетевого экрана

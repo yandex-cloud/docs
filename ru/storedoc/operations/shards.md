@@ -94,6 +94,9 @@ alternate:
       
       * `type` — тип (`MONGOINFRA`).
       * `zone-id` — [зона доступности](../../overview/concepts/geo-scope.md).
+
+        {% include [list-zones-yc](../../_includes/list-zones-yc.md) %}
+
       * `subnet-name` — [имя подсети](../../vpc/concepts/network.md#subnet).
     
     * `--mongoinfra` — параметры хостов `MONGOINFRA`:
@@ -137,6 +140,9 @@ alternate:
       
       * `type` — тип (`MONGOS` или `MONGOCFG`).
       * `zone-id` — [зона доступности](../../overview/concepts/geo-scope.md).
+
+        {% include [list-zones-yc](../../_includes/list-zones-yc.md) %}
+
       * `subnet-name` — [имя подсети](../../vpc/concepts/network.md#subnet).
     
     * `--mongos` — параметры хостов `MONGOS`:
@@ -478,6 +484,9 @@ alternate:
   * `--host` — параметры хоста:
     
     * `zone-id` — [зона доступности](../../overview/concepts/geo-scope.md).
+
+      {% include [list-zones-yc](../../_includes/list-zones-yc.md) %}
+
     * `subnet-name` — [имя подсети](../../vpc/concepts/network.md#subnet).
 
 - {{ TF }} {#tf}
@@ -501,6 +510,7 @@ alternate:
        }
      }
      ```
+     {% include [list-zones-yc](../../_includes/list-zones-yc.md) %}
 
   1. Проверьте корректность настроек.
 

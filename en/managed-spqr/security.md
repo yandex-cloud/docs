@@ -54,6 +54,10 @@ The diagram below shows available service roles and their permission inheritance
 
 {% include [managed-spqr.restorer](../_roles/managed-spqr/restorer.md) %}
 
+#### managed-spqr.operator {#managed-spqr-operator}
+
+{% include [managed-spqr.operator](../_roles/managed-spqr/operator.md) %}
+
 #### managed-spqr.editor {#managed-spqr-editor}
 
 {% include [managed-spqr.editor](../_roles/managed-spqr/editor.md) %}

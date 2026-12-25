@@ -244,7 +244,6 @@ default:
       broadcom: >-
         https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum
       cloudberry: https://cloudberry.apache.org/docs
-  gpt-lite: YandexGPT Lite
   gpt-pro: YandexGPT Pro
   grafana-name: Grafana
   graph-update: 15 секунд
@@ -581,7 +580,6 @@ default:
   ml-platform-short-name: DataSphere
   ml-project-size: 10 ГБ
   ml-sdk-full-name: Yandex AI Studio SDK
-  ml-sdk-name: AI SDK
   mmg-backup-retention: 7
   mmg-backup-retention-max: 60
   mmg-backup-retention-min: 7
@@ -3229,6 +3227,7 @@ default:
         label_alerts: Алерты
         label_comp: Соответствие требованиям
         label_dspm: Контроль данных
+        label_playbooks: Плейбуки
         label_siem: SIEM
         label_ycdr: YCDR
         onboarding:
@@ -3432,6 +3431,25 @@ default:
             title_ignore: Игнорировать правило
         label_alert-sinks_eZxkH: Приёмники
         label_security-deck_wtaTT: Security Deck
+        playbooks:
+          PlaybookListFilters:
+            search_placeholder_8dFfn: Поиск по названию
+            status_placeholder_fsbu2: Статус
+          playbooks:
+            caption_created_at_orPPq: Создано
+            caption_filter_f1VPF: Фильтр алертов
+            caption_modified_at_tBseq: Обновлён
+            caption_status_mKr5Z: Статус
+            caption_title_2JuMx: Название плейбука
+            caption_vendor_2etdj: Экспертиза
+            caption_version_cSAea: Версия
+            label_expertise_vendor_hztLH: Яндекс
+          PlaybookTriggerStatusLabel:
+            status_active_9omVM: Активен
+            status_inactive_oBHYK: Неактивен
+          usePlaybookActions:
+            action_disable_arRPQ: Выключить
+            action_enable_ew96K: Включить
         rules:
           create_rule_pcNF6: Создать правило
         settings:
@@ -5518,6 +5536,8 @@ default:
         label_endpoint-status-UPDATING: Обновляется
         label_endpoints: Эндпоинты
         label_monitoring: Мониторинг
+        label_source: Источник
+        label_target: Приёмник
         switch_all: Все
         switch_my: Мои
       dataproc:
@@ -6477,6 +6497,10 @@ default:
             label_title_k7mN2: Имя базы данных
           DiskAutoscaling:
             label_max-disk-size_Dl2pS: Максимальный размер хранилища
+          DiskSize:
+            label_title_Rs8pQ: Размер диска
+          DiskType:
+            label_title_qrfB2: Тип диска
           Environment:
             label_title_mK9nQ: Окружение
           Name:
@@ -6493,13 +6517,17 @@ default:
             label_title_c4P8n: Подсеть
           UserName:
             label_title_7mNp4: Имя пользователя
+          Version:
+            label_title_k4Wm8: Версия
           Zone:
             label_title_qQ3Vg: Зона доступности
         label_common-section-title_54GvX: Общая информация о кластере
         label_database-section-title_e6jDp: Настройки базы данных
         label_disk-autoscaling-section-title_4Dmtk: Увеличивать размер
+        label_hosts_74Z2c: Хосты
         label_network-section-title_skKcG: Сетевые настройки
         label_resource-section-title_rMryC: Ресурсы кластера
+        label_storage-section-title_izrvk: Хранилище
       mdb:
         AuthMethodColumn:
           value_iam_boWet: IAM

@@ -1,4 +1,4 @@
-`provider.tf`
+{% cut "provider.tf" %}
 
 ```hcl
 terraform {
@@ -14,3 +14,5 @@ provider "yandex" {
   folder_id = "{{ tf-folder-id }}"
 }
 ```
+
+{% endcut %}

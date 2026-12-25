@@ -94,6 +94,8 @@ alternate:
 
           
           * `zone-id` — [зона доступности](../../overview/concepts/geo-scope.md).
+
+            {% include [list-zones-yc](../../_includes/list-zones-yc.md) %}
           * `subnet-name` — [имя подсети](../../vpc/concepts/network.md#subnet).
 
 

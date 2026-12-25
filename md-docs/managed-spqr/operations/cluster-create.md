@@ -227,7 +227,9 @@
           * `infra` — хост `INFRA` в кластере со стандартным шардированием.
         
         * `zone-id` — [зона доступности](../../overview/concepts/geo-scope.md).
-        
+
+          Список зон доступности можно получить командой `yc compute zone list`.
+
         
         * `subnet-id` — идентификатор [подсети](../../vpc/concepts/network.md#subnet).
         * `assign-public-ip` — доступность хоста из интернета по публичному IP-адресу: `true` или `false`.
@@ -494,6 +496,9 @@
           * `INFRA` — хост `INFRA` в кластере со стандартным шардированием.
         
         * `zone` — [зона доступности](../../overview/concepts/geo-scope.md).
+
+          Список зон доступности можно получить командой `yc compute zone list`.
+
         * `subnet_id` — идентификатор [подсети](../../vpc/concepts/network.md#subnet).
         * `assign_public_ip` — доступность хоста из интернета по публичному IP-адресу: `true` или `false`.
       
@@ -1390,14 +1395,14 @@
   * Три хоста `router` класса `s2.micro` по одному в каждой зоне доступности:
     
     * в зоне доступности `ru-central1-a` в подсети с идентификатором `e9bhbia2scnk********`;
-    * в зоне доступности `ru-central1-b` в подсети с идентификатором `e2lfqbm5nt9r********`;
-    * в зоне доступности `ru-central1-d` в подсети с идентификатором `fl8beqmjckv8********`.
+    * в зоне доступности `ru-central1-d` в подсети с идентификатором `e2lfqbm5nt9r********`;
+    * в зоне доступности `ru-central1-f` в подсети с идентификатором `fl8beqmjckv8********`.
   
   * Три хоста `coordinator` класса `s2.micro` по одному в каждой зоне доступности:
     
     * в зоне доступности `ru-central1-a` в подсети с идентификатором `e9bhbia2scnk********`;
-    * в зоне доступности `ru-central1-b` в подсети с идентификатором `e2lfqbm5nt9r********`;
-    * в зоне доступности `ru-central1-d` в подсети с идентификатором `fl8beqmjckv8********`.
+    * в зоне доступности `ru-central1-d` в подсети с идентификатором `e2lfqbm5nt9r********`;
+    * в зоне доступности `ru-central1-f` в подсети с идентификатором `fl8beqmjckv8********`.
 
   * Хранилище на сетевых SSD-дисках (`network-ssd`) размером `10` ГБ для каждого хоста `router`.
   * Хранилище на сетевых SSD-дисках (`network-ssd`) размером `10` ГБ для каждого хоста `coordinator`.
@@ -1417,11 +1422,11 @@
      --network-name default \
      --security-group-ids enpjfvd3f34c******** \
      --host type=router,zone-id=ru-central1-a,subnet-id=e9bhbia2scnk******** \
-     --host type=router,zone-id=ru-central1-b,subnet-id=e2lfqbm5nt9r******** \
-     --host type=router,zone-id=ru-central1-d,subnet-id=fl8beqmjckv8******** \
+     --host type=router,zone-id=ru-central1-d,subnet-id=e2lfqbm5nt9r******** \
+     --host type=router,zone-id=ru-central1-f,subnet-id=fl8beqmjckv8******** \
      --host type=coordinator,zone-id=ru-central1-a,subnet-id=e9bhbia2scnk******** \
-     --host type=coordinator,zone-id=ru-central1-b,subnet-id=e2lfqbm5nt9r******** \
-     --host type=coordinator,zone-id=ru-central1-d,subnet-id=fl8beqmjckv8******** \
+     --host type=coordinator,zone-id=ru-central1-d,subnet-id=e2lfqbm5nt9r******** \
+     --host type=coordinator,zone-id=ru-central1-f,subnet-id=fl8beqmjckv8******** \
      --router-resource-preset s2.micro \
      --router-disk-size 10 \
      --router-disk-type network-ssd \
@@ -1449,14 +1454,14 @@
   * Три хоста `ROUTER` класса `s2.micro` по одному в каждой зоне доступности:
     
     * в зоне доступности `ru-central1-a` в подсети `spqr-network-ru-central1-a` с диапазоном IP-адресов `10.128.0.0/24`;
-    * в зоне доступности `ru-central1-b` в подсети `spqr-network-ru-central1-b` с диапазоном IP-адресов `10.128.1.0/24`;
-    * в зоне доступности `ru-central1-d` в подсети `spqr-network-ru-central1-d` с диапазоном IP-адресов `10.128.2.0/24`.
+    * в зоне доступности `ru-central1-d` в подсети `spqr-network-ru-central1-d` с диапазоном IP-адресов `10.128.1.0/24`;
+    * в зоне доступности `ru-central1-f` в подсети `spqr-network-ru-central1-f` с диапазоном IP-адресов `10.128.2.0/24`.
   
   * Три хоста `COORDINATOR` класса `s2.micro` по одному в каждой зоне доступности:
     
     * в зоне доступности `ru-central1-a` в подсети `spqr-network-ru-central1-a` с диапазоном IP-адресов `10.128.0.0/24`;
-    * в зоне доступности `ru-central1-b` в подсети `spqr-network-ru-central1-b` с диапазоном IP-адресов `10.128.1.0/24`;
-    * в зоне доступности `ru-central1-d` в подсети `spqr-network-ru-central1-d` с диапазоном IP-адресов `10.128.2.0/24`.
+    * в зоне доступности `ru-central1-d` в подсети `spqr-network-ru-central1-d` с диапазоном IP-адресов `10.128.1.0/24`;
+    * в зоне доступности `ru-central1-f` в подсети `spqr-network-ru-central1-f` с диапазоном IP-адресов `10.128.2.0/24`.
   
   * Хранилище на сетевых SSD-дисках (`network-ssd`) размером `10` ГБ для каждого хоста `ROUTER`.
   * Хранилище на сетевых SSD-дисках (`network-ssd`) размером `10` ГБ для каждого хоста `COORDINATOR`.
@@ -1480,18 +1485,18 @@
     v4_cidr_blocks = ["10.128.0.0/24"]
   }
 
-  resource "yandex_vpc_subnet" "subnet_b" {
-    description    = "Subnet in the ru-central1-b availability zone"
-    name           = "spqr-network-ru-central1-b"
-    zone           = "ru-central1-b"
-    network_id     = yandex_vpc_network.spqr_network.id
-    v4_cidr_blocks = ["10.128.1.0/24"]
-  }
-
   resource "yandex_vpc_subnet" "subnet_d" {
     description    = "Subnet in the ru-central1-d availability zone"
     name           = "spqr-network-ru-central1-d"
     zone           = "ru-central1-d"
+    network_id     = yandex_vpc_network.spqr_network.id
+    v4_cidr_blocks = ["10.128.1.0/24"]
+  }
+
+  resource "yandex_vpc_subnet" "subnet_f" {
+    description    = "Subnet in the ru-central1-f availability zone"
+    name           = "spqr-network-ru-central1-f"
+    zone           = "ru-central1-f"
     network_id     = yandex_vpc_network.spqr_network.id
     v4_cidr_blocks = ["10.128.2.0/24"]
   }
@@ -1552,14 +1557,14 @@
 
       router2 = {
         type      = "ROUTER"
-        zone      = "ru-central1-b"
-        subnet_id = yandex_vpc_subnet.subnet_b.id
+        zone      = "ru-central1-d"
+        subnet_id = yandex_vpc_subnet.subnet_d.id
       }
     
       router3 = {
         type      = "ROUTER"
-        zone      = "ru-central1-d"
-        subnet_id = yandex_vpc_subnet.subnet_d.id
+        zone      = "ru-central1-f"
+        subnet_id = yandex_vpc_subnet.subnet_f.id
       }
 
       coordinator1 = {
@@ -1570,14 +1575,14 @@
 
       coordinator2 = {
         type      = "COORDINATOR"
-        zone      = "ru-central1-b"
-        subnet_id = yandex_vpc_subnet.subnet_b.id
+        zone      = "ru-central1-d"
+        subnet_id = yandex_vpc_subnet.subnet_d.id
       }
     
       coordinator3 = {
         type      = "COORDINATOR"
-        zone      = "ru-central1-d"
-        subnet_id = yandex_vpc_subnet.subnet_d.id
+        zone      = "ru-central1-f"
+        subnet_id = yandex_vpc_subnet.subnet_f.id
       }
     } 
   }

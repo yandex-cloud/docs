@@ -32,3 +32,11 @@ alternate:
 #### security-deck.alertSinks.admin {#security-deck-alertSinks-admin}
 
 {% include [security-deck.alertSinks.admin](../../_roles/security-deck/alertSinks/admin.md) %}
+
+#### soar.viewer {#soar-viewer}
+
+{% include [soar.viewer](../../_roles/soar/viewer.md) %}
+
+#### soar.editor {#soar-editor}
+
+{% include [soar.editor](../../_roles/soar/editor.md) %}

@@ -106,6 +106,7 @@ default via 192.168.10.1 dev eth0 proto dhcp src 192.168.10.5 metric 100
 * [Организация сетевой связности между облачными и удаленными ресурсами с помощью IPsec-шлюзов](../tutorials/ipsec/index.md)
 * [Создание и настройка шлюза UserGate в режиме межсетевого экрана](../tutorials/usergate-firewall.md)
 * [Реализация защищенной высокодоступной сетевой инфраструктуры с выделением DMZ на основе Check Point NGFW](../tutorials/high-accessible-dmz.md)
+* [Реализация защищенной высокодоступной сетевой инфраструктуры с выделением DMZ на основе Ideco NGFW Novum](../tutorials/high-accessible-dmz-ideco.md)
 * [Организация доступа через Cloud Interconnect к облачным сетям, размещенным за NGFW](../tutorials/cic-with-ngfw.md)
 
 [*internal-ip]: #### {#internal-ip}

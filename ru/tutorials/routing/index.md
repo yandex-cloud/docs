@@ -22,6 +22,7 @@ alternate:
 * [Реализация защищенной высокодоступной сетевой инфраструктуры с выделением DMZ на основе Check Point NGFW](high-accessible-dmz.md)
 * [Реализация защищенной высокодоступной сетевой инфраструктуры с выделением DMZ на основе UserGate NGFW](high-accessible-dmz-usergate.md)
 * [Реализация защищенной высокодоступной сетевой инфраструктуры с выделением DMZ на основе Смарт-Софт NGFW](high-accessible-dmz-ting.md)
+* [Реализация защищенной высокодоступной сетевой инфраструктуры с выделением DMZ на основе Ideco NGFW Novum](high-accessible-dmz-ideco.md)
 * [Создание и настройка шлюза UserGate в режиме межсетевого экрана](usergate-firewall.md)
 
 ## {{ baremetal-name }} {#sec-baremetal}

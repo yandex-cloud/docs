@@ -45,6 +45,7 @@ config:
     nodePlacementStrategy: NETWORK_SIMPLEX
 ---
 flowchart BT
+    managed-postgresql.maintenanceTask.editor --> managed-postgresql.operator
     managed-postgresql.clusters.connector["`managed-postgresql.
     clusters.connector`"]
     managed-postgresql.viewer --> managed-postgresql.restorer["`managed-postgresql.
@@ -147,6 +148,25 @@ flowchart BT
 * просматривать информацию об операциях с ресурсами сервиса Managed Service for PostgreSQL.
 
 Включает разрешения, предоставляемые ролью `managed-postgresql.viewer`.
+
+#### managed-postgresql.operator {#managed-postgresql-operator}
+
+Роль `managed-postgresql.operator` позволяет запускать и останавливать кластеры PostgreSQL, а также просматривать и изменять задания на их техническое обслуживание.
+
+Пользователи с этой ролью могут:
+
+* просматривать информацию о [кластерах PostgreSQL](../concepts/index.md) и назначенных [правах доступа](../../iam/concepts/access-control/index.md) к ним;
+* [запускать и останавливать кластеры PostgreSQL](../operations/cluster-stop.md);
+* просматривать и изменять задания на [техническое обслуживание](../concepts/maintenance.md) кластеров;
+* просматривать информацию о [хостах](../concepts/instance-types.md) кластеров;
+* просматривать информацию о [резервных копиях](../concepts/backup.md) кластеров;
+* просматривать информацию о [базах данных](../operations/databases.md#list-db);
+* просматривать информацию об алертах;
+* просматривать результаты [диагностики производительности](../operations/performance-diagnostics.md);
+* [переключать мастер-хост](../operations/update.md#start-manual-failover);
+* просматривать информацию о [квотах](../concepts/limits.md) и [операциях с кластерами](../operations/cluster-list.md#get-operations).
+
+Включает разрешения, предоставляемые ролью `managed-postgresql.maintenanceTask.editor`.
 
 #### managed-postgresql.editor {#managed-postgresql-editor}
 

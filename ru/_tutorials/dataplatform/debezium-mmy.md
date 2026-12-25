@@ -37,7 +37,7 @@
 1. [Создайте виртуальную машину](../../compute/operations/vm-create/create-linux-vm.md) с [Ubuntu 20.04](/marketplace/products/yc/ubuntu-20-04-lts) и публичным IP-адресом.
 
 
-1. Если вы используете группы безопасности, настройте их так, чтобы к кластерам можно было подключаться из интернета и созданной виртуальной машины, а к ней — из интернета по [SSH](../../glossary/ssh-keygen.md):
+1. Если вы используете группы безопасности, настройте их так, чтобы к кластерам можно было подключаться с созданной виртуальной машины, а к ней — по [SSH](../../glossary/ssh-keygen.md) с доверенных IP-адресов:
 
     * [Настройка групп безопасности кластера {{ mkf-name }}](../../managed-kafka/operations/connect/index.md#configuring-security-groups).
     * [Настройка групп безопасности кластера {{ mmy-name }}](../../managed-mysql/operations/connect/index.md#configure-security-groups).
@@ -49,10 +49,10 @@
 
         ```bash
         sudo apt update && \
-            sudo apt install kafkacat openjdk-17-jre mysql-client --yes
+        sudo apt install kafkacat openjdk-17-jre mysql-client wget curl openssl --yes
         ```
 
-        Убедитесь, что можете с ее помощью [подключиться к кластеру-источнику {{ mkf-name }} через SSL](../../managed-kafka/operations/connect/clients.md#bash-zsh).
+        Убедитесь, что можете с ее помощью [подключиться к кластеру-приемнику {{ mkf-name }} через SSL](../../managed-kafka/operations/connect/clients.md#bash-zsh).
 
     1. Создайте директорию для {{ KF }}:
 
@@ -60,18 +60,25 @@
         sudo mkdir -p /opt/kafka/
         ```
 
-    1. Скачайте и распакуйте в эту директорию архив с исполняемыми файлами {{ KF }}. Например, для загрузки и распаковки {{ KF }} версии 3.0 выполните команду:
+    1. Скачайте и распакуйте в эту директорию архив с исполняемыми файлами {{ KF }}. Например, для загрузки и распаковки {{ KF }} версии 4.4.0 выполните команду:
 
         ```bash
-        wget https://archive.apache.org/dist/kafka/3.0.0/kafka_2.13-3.0.0.tgz && \
-        sudo tar xf kafka_2.13-3.0.0.tgz --strip 1 --directory /opt/kafka/
+        wget https://archive.apache.org/dist/kafka/4.4.0/kafka_2.13-4.4.0.tgz && \
+        sudo tar xf kafka_2.13-4.4.0.tgz --strip 1 --directory /opt/kafka/
         ```
 
         Актуальную версию {{ KF }} уточняйте на [странице загрузок проекта](https://kafka.apache.org/community/downloads/).
 
-    1. Установите на виртуальную машину сертификаты и убедитесь в доступности кластеров:
+   1. Установите сертификаты на виртуальную машину и убедитесь в доступности кластеров:
 
-        * [{{ mkf-name }}](../../managed-kafka/operations/connect/clients.md) (используйте утилиту `kafkacat`).
+      ```bash
+      sudo mkdir -p /usr/local/share/ca-certificates/Yandex/ && \
+      sudo wget "https://storage.yandexcloud.net/cloud-certs/CA.pem" \
+        --output-document /usr/local/share/ca-certificates/Yandex/YandexInternalRootCA.crt && \
+      sudo chmod 0655 /usr/local/share/ca-certificates/Yandex/YandexInternalRootCA.crt
+      ```
+
+        * [{{ mkf-name }}](../../managed-kafka/operations/connect/clients.md) (используйте утилиту `kafkacat` после создания пользователя и топика в разделе [Подготовьте кластер-приемник](#prepare-target)).
         * [{{ mmy-name }}](../../managed-mysql/operations/connect/index.md#get-ssl-cert) (используйте утилиту `mysql`).
 
     1. Создайте директорию, в которой будут храниться файлы, необходимые для работы коннектора Debezium:
@@ -82,70 +89,79 @@
     
     1. Чтобы коннектор Debezium мог подключаться к хостам-брокерам {{ mkf-name }}, добавьте SSL-сертификат в защищенное хранилище сертификатов Java (Java Key Store):
 
-        {% list tabs group=operating_system %}
+      Введите и запомните пароль хранилища длиной не менее шести символов. При вводе пароль не отображается:
 
-        - Linux (Bash) {#linux}
+      ```bash
+      read -s -p "Пароль хранилища: " STORE_PASSWORD; echo
+      ```
 
-          ```bash
-          awk '/-----BEGIN CERTIFICATE-----/ {n++} n {print > "YandexCA-" n ".crt"}' \
-            < /usr/local/share/ca-certificates/Yandex/{{ crt-local-file }}
+    {% list tabs group=operating_system %}
 
-          for cert in YandexCA-*.crt; do
-            alias=$(
-              openssl x509 -noout -text -in "${cert}" |
-              perl -ne 'next unless /Subject:/; s/.*(CN=|CN = )//; print'
-            )
+    - Linux (Bash) {#linux}
 
-            year=$(openssl x509 -noout -enddate -in "${cert}" | awk '{print $(NF-1)}')
+        ```bash
+        awk '/-----BEGIN CERTIFICATE-----/ {n++} n {print > "YandexCA-" n ".crt"}' \
+        < /usr/local/share/ca-certificates/Yandex/{{ crt-local-file }}
 
-            echo "Importing ${alias}-${year}"
+        for cert in YandexCA-*.crt; do
+        alias=$(
+            openssl x509 -noout -text -in "${cert}" |
+            perl -ne 'next unless /Subject:/; s/.*(CN=|CN = )//; print'
+        )
 
-            keytool -importcert \
-                    -alias "${alias}-${year}" \
-                    -file "${cert}" \
-                    -keystore /etc/debezium/keystore.jks \
-                    -storepass <пароль_защищенного_хранилища> \
-                    -noprompt
+        year=$(openssl x509 -noout -enddate -in "${cert}" | awk '{print $(NF-1)}')
 
+        echo "Importing ${alias}-${year}"
+
+        if sudo keytool -importcert \
+            -alias "${alias}-${year}" \
+            -file "${cert}" \
+            -keystore /etc/debezium/keystore.jks \
+            -storepass "$STORE_PASSWORD" \
+            -noprompt; then
             rm "${cert}"
-          done
+        else
+            echo "Не удалось импортировать ${cert}. Проверьте ошибку."
+            break
+        fi
+        done
 
-          chmod 0655 /etc/debezium/keystore.jks
-          ```
+        sudo chmod 0600 /etc/debezium/keystore.jks
+        ```
 
-        - macOS (Zsh) {#macos}
-     
-          ```bash     
-          split -p "-----BEGIN CERTIFICATE-----" \
-            /usr/local/share/ca-certificates/Yandex/{{ crt-local-file }} \
-            YandexCA-
+    - macOS (Zsh) {#macos}
+    
+        ```bash     
+        split -p "-----BEGIN CERTIFICATE-----" \
+        /usr/local/share/ca-certificates/Yandex/{{ crt-local-file }} \
+        YandexCA-
 
-          for cert in YandexCA-*.crt; do
-            alias=$(
-              openssl x509 -noout -text -in "${cert}" |
-              perl -ne 'next unless /Subject:/; s/.*(CN=|CN = )//; print'
-            )
+        for cert in YandexCA-*.crt; do
+        alias=$(
+            openssl x509 -noout -text -in "${cert}" |
+            perl -ne 'next unless /Subject:/; s/.*(CN=|CN = )//; print'
+        )
 
-            year=$(openssl x509 -noout -enddate -in "${cert}" | awk '{print $(NF-1)}')
+        year=$(openssl x509 -noout -enddate -in "${cert}" | awk '{print $(NF-1)}')
 
-            echo "Importing ${alias}-${year}"
+        echo "Importing ${alias}-${year}"
 
-            keytool -importcert \
-                    -alias "${alias}-${year}" \
-                    -file "${cert}" \
-                    -keystore /etc/debezium/keystore.jks \
-                    -storepass <пароль_защищенного_хранилища> \
-                    -noprompt
+        keytool -importcert \
+                -alias "${alias}-${year}" \
+                -file "${cert}" \
+                -keystore /etc/debezium/keystore.jks \
+                -storepass "$STORE_PASSWORD" \
+                -noprompt
 
-            rm "${cert}"
-          done
+        rm "${cert}"
+        done
 
-          chmod 0655 /etc/debezium/keystore.jks
-          ```
+        chmod 0600 /etc/debezium/keystore.jks
+        ```
 
-        {% endlist %}
+    {% endlist %}
 
-        Где `-storepass` — пароль хранилища сертификатов. Пароль должен содержать не менее 6 символов.
+    Где `-storepass` — пароль хранилища сертификатов. Пароль должен содержать не менее 6 символов.
 
 ## Подготовка кластера-источника {#prepare-source}
 
@@ -186,50 +202,53 @@
 
 1. Скачайте и распакуйте актуальный [Debezium-коннектор](https://debezium.io/releases/) в директорию `/etc/debezium/plugins/`.
 
-    Актуальную версию коннектора уточняйте на [странице проекта](https://debezium.io/releases/). Ниже приведены команды для версии `1.9.4.Final`.
+    Актуальную версию коннектора уточняйте на [странице проекта](https://debezium.io/releases/). Ниже приведены команды для версии `3.7.0.Final`.
 
     ```bash
-    VERSION="1.9.4.Final"
+    VERSION="3.7.0.Final"
     wget https://repo1.maven.org/maven2/io/debezium/debezium-connector-mysql/${VERSION}/debezium-connector-mysql-${VERSION}-plugin.tar.gz && \
     sudo tar -xzvf debezium-connector-mysql-${VERSION}-plugin.tar.gz -C /etc/debezium/plugins/
     ```
 
-1. Создайте файл `/etc/debezium/mdb-connector.conf` с настройками коннектора Debezium для подключения к кластеру-источнику:
+1. Создайте файл `/etc/debezium/mdb-connector.properties` с настройками коннектора Debezium для подключения к кластеру-источнику:
 
-    ```init
+    ```ini
     name=debezium-mmy
     connector.class=io.debezium.connector.mysql.MySqlConnector
+    tasks.max=1
     database.hostname=c-<идентификатор_кластера>.rw.{{ dns-zone }}
     database.port=3306
     database.user=user1
     database.password=<пароль_пользователя_user1>
-    database.dbname=db1
-    database.server.name=mmy
-    database.ssl.mode=required_identity
+    database.server.id=<уникальный_идентификатор_реплики>
+    database.include.list=db1
     table.include.list=db1.measurements
+    topic.prefix=mmy
+    database.ssl.mode=verify_identity
+    database.ssl.truststore=/etc/debezium/keystore.jks
+    database.ssl.truststore.password=<пароль_JKS>
     heartbeat.interval.ms=15000
-    heartbeat.topics.prefix=__debezium-heartbeat
+    topic.heartbeat.prefix=__debezium-heartbeat
 
-    snapshot.mode=never
+    snapshot.mode=no_data
+    snapshot.locking.mode=none
     include.schema.changes=false
-    database.history.kafka.topic=dbhistory.mmy
-    database.history.kafka.bootstrap.servers=<FQDN_хоста-брокера_1>:9091,...,<FQDN_хоста-брокера_N>:9091
+    schema.history.internal.kafka.topic=dbhistory.mmy
+    schema.history.internal.kafka.bootstrap.servers=<FQDN_хоста-брокера_1>:9091,...,<FQDN_хоста-брокера_N>:9091
 
     # Producer settings
-    database.history.producer.security.protocol=SSL
-    database.history.producer.ssl.truststore.location=/etc/debezium/keystore.jks
-    database.history.producer.ssl.truststore.password=<пароль_JKS>
-    database.history.producer.sasl.mechanism=SCRAM-SHA-512
-    database.history.producer.security.protocol=SASL_SSL
-    database.history.producer.sasl.jaas.config=org.apache.kafka.common.security.scram.ScramLoginModule required username="debezium" password="<пароль_пользователя_debezium>";
+    schema.history.internal.producer.security.protocol=SASL_SSL
+    schema.history.internal.producer.ssl.truststore.location=/etc/debezium/keystore.jks
+    schema.history.internal.producer.ssl.truststore.password=<пароль_JKS>
+    schema.history.internal.producer.sasl.mechanism=SCRAM-SHA-512
+    schema.history.internal.producer.sasl.jaas.config=org.apache.kafka.common.security.scram.ScramLoginModule required username="debezium" password="<пароль_пользователя_debezium>";
 
     # Consumer settings
-    database.history.consumer.security.protocol=SSL
-    database.history.consumer.ssl.truststore.location=/etc/debezium/keystore.jks
-    database.history.consumer.ssl.truststore.password=<пароль_JKS>
-    database.history.consumer.sasl.mechanism=SCRAM-SHA-512
-    database.history.consumer.security.protocol=SASL_SSL
-    database.history.consumer.sasl.jaas.config=org.apache.kafka.common.security.scram.ScramLoginModule required username="debezium" password="<пароль_пользователя_debezium>";
+    schema.history.internal.consumer.security.protocol=SASL_SSL
+    schema.history.internal.consumer.ssl.truststore.location=/etc/debezium/keystore.jks
+    schema.history.internal.consumer.ssl.truststore.password=<пароль_JKS>
+    schema.history.internal.consumer.sasl.mechanism=SCRAM-SHA-512
+    schema.history.internal.consumer.sasl.jaas.config=org.apache.kafka.common.security.scram.ScramLoginModule required username="debezium" password="<пароль_пользователя_debezium>";
     ```
 
     Где:
@@ -239,12 +258,24 @@
 
         Идентификатор кластера можно получить со [списком кластеров в каталоге](../../managed-mysql/operations/cluster-list.md#list-clusters).
 
-    * `database.user` — имя пользователя {{ MY }}.
-    * `database.dbname` — имя базы данных {{ MY }}.
-    * `database.server.name` — имя сервера баз данных, которое [Debezium будет использовать](#prepare-target) при выборе топика для отправки сообщений.
+    * `database.user` и `database.password` — имя и пароль пользователя {{ MY }}.
+    * `database.server.id` — уникальный идентификатор реплики в формате `server_id` {{ MY }}. Задайте целое число, которое не совпадает с идентификаторами других реплик кластера.
+    * `database.include.list` — имя базы данных {{ MY }}, изменения в которой должен отслеживать коннектор.
+    * `topic.prefix` — префикс, который [Debezium будет использовать](#prepare-target) при формировании имен топиков для отправки сообщений.
     * `table.include.list` — имена таблиц, для которых Debezium должен отслеживать изменения. Укажите полные имена, включающие в себя имя базы данных (`db1`). [Debezium будет использовать](#prepare-target) значения настроек из этого поля при выборе топика для отправки сообщений.
-    * `heartbeat.interval.ms` и `heartbeat.topics.prefix` — настройки heartbeat, [необходимые для работы](https://debezium.io/documentation/reference/connectors/mysql.html#mysql-property-heartbeat-interval-ms) Debezium.
-    * `database.history.kafka.topic` — имя служебного топика, используемого коннектором для отправки уведомлений об изменениях в схеме данных кластера-источника.
+    * `database.ssl.mode` — режим проверки TLS-соединения с кластером-источником. Значение `verify_identity` проверяет сертификат и имя хоста сервера.
+    * `database.ssl.truststore` и `database.ssl.truststore.password` — путь к JKS-хранилищу сертификатов и пароль к нему. Java-клиенту требуется отдельное хранилище: успешное подключение утилиты `mysql` с PEM-сертификатом не гарантирует доверия JDBC.
+    * `heartbeat.interval.ms` и `topic.heartbeat.prefix` — настройки heartbeat, [необходимые для работы](https://debezium.io/documentation/reference/connectors/mysql.html#mysql-property-heartbeat-interval-ms) Debezium.
+    * `snapshot.mode` — режим начального снимка. Значение `no_data` снимает схему данных, но не генерирует события для существующих строк: после запуска коннектор читает только новые изменения из binlog.
+    * `snapshot.locking.mode` — режим блокировки таблиц при снимке. Значение `none` не требует привилегий `RELOAD` и `FLUSH_TABLES`, но во время снимка нельзя изменять схему данных.
+    * `schema.history.internal.kafka.topic` — имя служебного топика, используемого коннектором для отправки уведомлений об изменениях в схеме данных кластера-источника.
+
+
+    Файл содержит пароли. Ограничьте к нему доступ:
+
+    ```bash
+    sudo chmod 0600 /etc/debezium/mdb-connector.properties
+    ```
 
 ## Подготовьте кластер-приемник {#prepare-target}
 
@@ -252,39 +283,78 @@
 
     * **{{ ui-key.yacloud.common.name }}** — `mmy.db1.measurements`.
 
-        Имена топиков для данных [конструируются](https://debezium.io/documentation/reference/connectors/mysql.html#mysql-topic-names) по принципу `<имя_сервера>.<имя_БД>.<имя_таблицы>`.
+        Имена топиков для данных [конструируются](https://debezium.io/documentation/reference/connectors/mysql.html#mysql-topic-names) по принципу `<префикс_топиков>.<имя_БД>.<имя_таблицы>`.
 
         Согласно [файлу настроек коннектора Debezium](#setup-debezium):
 
-        * Имя сервера `mmy` указано в параметре `database.server.name`.
+        * Префикс топиков `mmy` указан в параметре `topic.prefix`.
         * Имя базы данных `db1` указано вместе с именем таблицы `measurements` в параметре `table.include.list`.
 
     Если необходимо отслеживать изменения в нескольких таблицах, создайте для каждой из них отдельный топик.
 
 1. Создайте служебный топик для отслеживания состояния коннектора:
-
     * **{{ ui-key.yacloud.common.name }}** — `__debezium-heartbeat.mmy`.
 
-        Имена служебных топиков [конструируются](https://debezium.io/documentation/reference/connectors/mysql.html#mysql-property-heartbeat-topics-prefix) по принципу `<префикс_для_heartbeat>.<имя_сервера>`.
+        Имена служебных топиков [конструируются](https://debezium.io/documentation/reference/connectors/mysql.html#mysql-property-heartbeat-topics-prefix) по принципу `<префикс_для_heartbeat>.<префикс_топиков>`.
 
         Согласно [файлу настроек коннектора Debezium](#setup-debezium):
-
-        * Префикс `__debezium-heartbeat` указан в параметре `heartbeat.topics.prefix`.
-        * Имя сервера `mmy` указано в параметре `database.server.name`.
+        * Префикс `__debezium-heartbeat` указан в параметре `topic.heartbeat.prefix`.
+        * Префикс топиков `mmy` указан в параметре `topic.prefix`.
 
     * **{{ ui-key.yacloud.kafka.label_topic-cleanup-policy }}** — `Compact`.
 
-    Если необходимо получать данные из нескольких кластеров-источников, создайте для каждого из них отдельный служебный топик.
+    Чтобы создать топик с именем, начинающимся с `_`, используйте Kafka Admin API:
+
+    1. [Создайте пользователя](../../managed-kafka/operations/cluster-accounts.md#create-account) для управления топиком и назначьте ему роль `ACCESS_ROLE_TOPIC_ADMIN` на префикс `__debezium-heartbeat*`.
+
+    1. Создайте на виртуальной машине файл `/etc/debezium/heartbeat-admin.properties` с настройками этого пользователя:
+
+        ```ini
+        security.protocol=SASL_SSL
+        sasl.mechanism=SCRAM-SHA-512
+        ssl.truststore.location=/etc/debezium/keystore.jks
+        ssl.truststore.password=<пароль_JKS>
+        sasl.jaas.config=org.apache.kafka.common.security.scram.ScramLoginModule required username="<имя_администратора>" password="<пароль_администратора>";
+        ```
+
+        Ограничьте доступ к файлу:
+
+        ```bash
+        sudo chmod 0600 /etc/debezium/heartbeat-admin.properties
+        ```
+
+    1. Создайте топик, указав FQDN брокеров:
+
+        ```bash
+        sudo /opt/kafka/bin/kafka-topics.sh \
+            --bootstrap-server <FQDN_хоста-брокера_1>:9091,...,<FQDN_хоста-брокера_N>:9091 \
+            --command-config /etc/debezium/heartbeat-admin.properties \
+            --create \
+            --topic __debezium-heartbeat.mmy \
+            --partitions 1 \
+            --replication-factor 1 \
+            --config cleanup.policy=compact
+        ```
+
 
 1. Создайте служебный топик для отслеживания изменений в схеме формата данных:
 
     * **{{ ui-key.yacloud.common.name }}** — `dbhistory.mmy`.
     * **{{ ui-key.yacloud.kafka.label_topic-cleanup-policy }}** — `Delete`.
     * **{{ ui-key.yacloud.kafka.label_partitions }}** — `1`.
+    * Неограниченное хранение по времени и размеру: `retention.ms=-1` и `retention.bytes=-1`.
+
+    История схем необходима для восстановления коннектора. Следите за заполнением диска и проверьте эффективные параметры топика.
 
 1. [Создайте пользователя](../../managed-kafka/operations/cluster-accounts.md#create-account) с именем `debezium`.
 
 1. [Выдайте пользователю `debezium` права](../../managed-kafka/operations/cluster-accounts.md#grant-permission) `ACCESS_ROLE_CONSUMER` и `ACCESS_ROLE_PRODUCER` на созданные топики.
+
+    {% note warning %}
+
+    Если вы создали heartbeat-топик через отдельного пользователя с ролью `TOPIC_ADMIN`, выдайте права пользователю `debezium` на этот топик после его создания.
+
+    {% endnote %}
 
 ## Запустите коннектор Debezium {#run-connector}
 
@@ -309,6 +379,7 @@
     producer.sasl.jaas.config=org.apache.kafka.common.security.scram.ScramLoginModule required username="debezium" password="<пароль_пользователя_debezium>";
 
     # Worker properties
+    listeners=http://127.0.0.1:8083
     plugin.path=/etc/debezium/plugins/
     key.converter=org.apache.kafka.connect.json.JsonConverter
     value.converter=org.apache.kafka.connect.json.JsonConverter
@@ -317,6 +388,14 @@
     offset.storage.file.filename=/etc/debezium/worker.offset
     ```
 
+    Файл содержит пароли. Ограничьте доступ к нему:
+
+    ```bash
+    sudo chmod 0600 /etc/debezium/worker.conf
+    ```
+
+    В примере REST API слушает только локальный интерфейс ВМ. Если на ВМ работает другой standalone-воркер, используйте отдельные REST-порт и файл offsets; не перезаписывайте его конфигурацию.
+
 1. В отдельном терминале запустите коннектор:
 
     ```bash
@@ -324,6 +403,14 @@
         /etc/debezium/worker.conf \
         /etc/debezium/mdb-connector.properties
     ```
+
+    На виртуальной машине проверьте состояние коннектора и его задачи:
+
+    ```bash
+    curl -s http://127.0.0.1:8083/connectors/debezium-mmy/status
+    ```
+
+    Оба статуса должны быть `RUNNING`. При ошибке изучите журнал воркера. Статус сам по себе не подтверждает доставку данных.
 
 ## Проверьте работоспособность Debezium {#verify-debezium}
 
@@ -335,15 +422,23 @@
         -b <FQDN_хоста-брокера_1>:9091,...,<FQDN_хоста-брокера_N>:9091 \
         -t mmy.db1.measurements \
         -X security.protocol=SASL_SSL \
-        -X sasl.mechanisms=SCRAM-SHA-512 \
+        -X sasl.mechanism=SCRAM-SHA-512 \
         -X sasl.username=debezium \
-        -X sasl.password=<пароль> \
+        -X sasl.password="<пароль_пользователя_debezium>" \
         -X ssl.ca.location=/usr/local/share/ca-certificates/Yandex/{{ crt-local-file }} \
         -Z \
         -K:
     ```
 
-    Будет выведена схема формата данных таблицы `db1.measurements` и данные о добавленных в нее ранее строках.
+    Будет выведена схема формата данных таблицы `db1.measurements` и данные о добавленных в нее ранее строках после изменений в таблице.
+
+1. [Подключитесь к кластеру-источнику](../../managed-mysql/operations/connect/index.md) и добавьте еще одну строку в таблицу `measurements`:
+
+    ```sql
+    INSERT INTO measurements VALUES ('iv7b74th678t********', '2020-06-08 17:45:00', 53.70987913, 36.62549834, 378.0, 20.5, 5.3, 20, NULL);
+    ```
+
+1. Убедитесь, что в терминале с запущенной утилитой `kafkacat` отобразились сведения о добавленной строке.
 
     {% cut "Пример фрагмента сообщения" %}
 
@@ -355,45 +450,40 @@
     "payload": {
         "before": null,
         "after": {
-            "device_id": "iv9a94th6rzt********",
-            "datetime": 1591378020000000,
-            "latitude": 55.70329,
-            "longitude": 37.65472,
-            "altitude": 427.5,
-            "speed": 0.0,
-            "battery_voltage": 23.5,
-            "cabin_temperature": 17.0,
+            "device_id": "iv7b74th678t********",
+            "datetime": 1591629900000000,
+            "latitude": 53.70987913,
+            "longitude": 36.62549834,
+            "altitude": 378.0,
+            "speed": 20.5,
+            "battery_voltage": 5.3,
+            "cabin_temperature": 20.0,
             "fuel_level": null
         },
         "source": {
-            "version": "1.8.1.Final",
+            "version": "3.7.0.Final",
             "connector": "mysql",
             "name": "mmy",
             "ts_ms": 1628245046882,
-            "snapshot": "true",
+            "snapshot": "false",
             "db": "db1",
-            "sequence": "[null,\"4328525512\"]",
+            "sequence": null,
             "table": "measurements",
-            "txId": 8861,
-            "lsn": 4328525328,
-            "xmin": null
+            "server_id": 1234567890,
+            "gtid": null,
+            "file": "binlog.000001",
+            "pos": 12345,
+            "row": 0,
+            "thread": 1234
         },
-        "op": "r",
+        "op": "c",
         "ts_ms": 1628245046893,
         "transaction": null
       }
     }
     ```
-
+    
     {% endcut %}
-
-1. [Подключитесь к кластеру-источнику](../../managed-mysql/operations/connect/index.md) и добавьте еще одну строку в таблицу `measurements`:
-
-    ```sql
-    INSERT INTO measurements VALUES ('iv7b74th678t********', '2020-06-08 17:45:00', 53.70987913, 36.62549834, 378.0, 20.5, 5.3, 20, NULL);
-    ```
-
-1. Убедитесь, что в терминале с запущенной утилитой `kafkacat` отобразились сведения о добавленной строке.
 
 ## Удалите созданные ресурсы {#clear-out}
 

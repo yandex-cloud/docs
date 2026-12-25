@@ -7,6 +7,7 @@ config:
     nodePlacementStrategy: NETWORK_SIMPLEX
 ---
 flowchart BT
+    managed-mongodb.maintenanceTask.editor --> managed-mongodb.operator
     managed-mongodb.clusters.connector["`managed-mongodb.
     clusters.connector`"]
     managed-mongodb.viewer --> managed-mongodb.switcher

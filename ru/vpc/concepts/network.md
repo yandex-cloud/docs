@@ -64,4 +64,5 @@ _Подсеть_ — это диапазон IP-адресов в облачно
 
 * [{#T}](../tutorials/web-service.md)
 * [{#T}](../tutorials/nat-instance/index.md)
+* [{#T}](../tutorials/high-accessible-dmz-ideco.md)
 * [{#T}](../tutorials/dhcp-options.md)

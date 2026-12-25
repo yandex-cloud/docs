@@ -23,6 +23,50 @@ alternate:
 
   {% include [app-set-access-bindings-ui](../../../_includes/organization/app-set-access-bindings-ui.md) %}
 
+- CLI {#cli}
+
+  {% include [cli-install](../../../_includes/cli-install.md) %}
+
+  {% include [default-catalogue](../../../_includes/default-catalogue.md) %}
+
+  Используйте CLI [версии 1.58.0](../../../cli/release-notes.md#v-1-58-0) или выше.
+
+  1. Посмотрите описание команды для назначения роли:
+
+     ```bash
+     yc organization-manager idp application linked application add-access-bindings --help
+     ```
+
+  1. Назначьте роль на приложение-ссылку:
+
+     ```bash
+     yc organization-manager idp application linked application add-access-bindings \
+       --id <идентификатор_приложения> \
+       --role <идентификатор_роли> \
+       --subject <тип_субъекта>:<идентификатор_субъекта>
+     ```
+
+     Где:
+
+     * `--id` — [идентификатор приложения-ссылки](./linked-get.md).
+     * `--role` — идентификатор [роли](../../security/index.md#roles-list).
+     * `--subject` — тип и идентификатор субъекта, например `userAccount:<идентификатор_пользователя>`.
+
+     Чтобы отозвать роль, замените `add-access-bindings` на `remove-access-bindings`.
+
+  1. Проверьте список назначенных ролей:
+
+     ```bash
+     yc organization-manager idp application linked application list-access-bindings \
+       <идентификатор_приложения>
+     ```
+
+- API {#api}
+
+    Чтобы посмотреть назначенные роли, воспользуйтесь методом REST API [listAccessBindings](../../idp/application/linked/api-ref/Application/listAccessBindings.md) для ресурса [Application](../../idp/application/linked/api-ref/Application/index.md) или вызовом gRPC API [ApplicationService/ListAccessBindings](../../idp/application/linked/api-ref/grpc/Application/listAccessBindings.md).
+
+    Чтобы назначить или отозвать роль, воспользуйтесь методом REST API [updateAccessBindings](../../idp/application/linked/api-ref/Application/updateAccessBindings.md) для ресурса [Application](../../idp/application/linked/api-ref/Application/index.md) или вызовом gRPC API [ApplicationService/UpdateAccessBindings](../../idp/application/linked/api-ref/grpc/Application/updateAccessBindings.md).
+
 {% endlist %}
 
 

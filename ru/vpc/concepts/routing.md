@@ -111,6 +111,7 @@ default via 192.168.10.1 dev eth0 proto dhcp src 192.168.10.5 metric 100
 * [{#T}](../tutorials/ipsec/index.md)
 * [{#T}](../tutorials/usergate-firewall.md)
 * [{#T}](../tutorials/high-accessible-dmz.md)
+* [{#T}](../tutorials/high-accessible-dmz-ideco.md)
 * [{#T}](../tutorials/cic-with-ngfw.md)
 
 [*internal-ip]: {% include notitle [internal-ip](../../_popups/compute/vm-routing.md#internal-ip) %}

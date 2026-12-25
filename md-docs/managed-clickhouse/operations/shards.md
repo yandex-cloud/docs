@@ -96,6 +96,8 @@
 
           
           * `zone-id` — [зона доступности](../../overview/concepts/geo-scope.md).
+
+            Список зон доступности можно получить командой `yc compute zone list`.
           * `subnet-name` — [имя подсети](../../vpc/concepts/network.md#subnet).
 
 

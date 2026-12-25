@@ -18,6 +18,7 @@
 * [Скачать алерты](alerts/download.md)
 * [Управлять тегами алертов](alerts/tags.md)
 * [Управлять подпиской](alerts/notification.md)
+* [Управлять плейбуками](alerts/manage-playbooks.md)
 
 ## Модуль контроля данных (DSPM) {#dspm}
 

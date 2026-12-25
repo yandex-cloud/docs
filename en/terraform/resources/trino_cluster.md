@@ -135,6 +135,36 @@ resource "yandex_trino_cluster" "trino" {
   }
 }
 ```
+```terraform
+//
+// Create a new Trino cluster with worker autoscaling.
+//
+resource "yandex_trino_cluster" "trino_autoscaling" {
+  name               = "trino-with-autoscaling"
+  service_account_id = yandex_iam_service_account.trino.id
+  subnet_ids         = [yandex_vpc_subnet.a.id]
+
+  coordinator = {
+    resource_preset_id = "c8-m32"
+  }
+
+  worker = {
+    auto_scale = {
+      min_count = 0
+      max_count = 8
+
+      scaling_config = {
+        cpu_utilization_target          = 70
+        query_memory_utilization_target = 80
+        scale_down_stabilization_window = "10m"
+        scale_to_zero_idle_timeout      = "30m"
+        drain_timeout                   = "20m"
+      }
+    }
+    resource_preset_id = "c4-m16"
+  }
+}
+```
 
 ## Arguments & Attributes Reference
 
@@ -185,6 +215,12 @@ resource "yandex_trino_cluster" "trino" {
   - `auto_scale` [Block]. A scaling policy that dynamically adjusts the number of worker instances based on the cluster's workload.
     - `max_count` (**Required**)(Number). The maximum number of worker instances.
     - `min_count` (**Required**)(Number). The minimum number of worker instances.
+    - `scaling_config` [Block]. Autoscaling settings. Settings that are not specified use the service defaults. Remove the block to reset all settings to the defaults.
+      - `cpu_utilization_target` (Number). Target average CPU utilization of workers, in percent. Allowed values: from 10 to 100.
+      - `drain_timeout` (String). How long a worker selected for removal is given to finish its tasks, for example `20m`. Allowed values: from 1 minute to 24 hours.
+      - `query_memory_utilization_target` (Number). Target utilization of the worker query memory pool, in percent. Allowed values: from 30 to 100.
+      - `scale_down_stabilization_window` (String). How long the load must stay low before the number of workers is reduced, for example `10m`. Allowed values: from 1 minute to 1 hour.
+      - `scale_to_zero_idle_timeout` (String). How long the last worker stays after the last query, for example `30m`. Applies only when `min_count` is 0. The last worker never stops earlier than `scale_down_stabilization_window` allows. Allowed values: from 1 minute to 24 hours.
   - `fixed_scale` [Block]. A fixed scaling policy that specifies a fixed number of worker instances.
     - `count` (**Required**)(Number). Specifies the number of worker instances.
   - `resource_preset_id` (**Required**)(String). The identifier of the preset for computational resources available to an instance (CPU, memory etc.).

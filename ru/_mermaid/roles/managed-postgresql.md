@@ -7,6 +7,7 @@ config:
     nodePlacementStrategy: NETWORK_SIMPLEX
 ---
 flowchart BT
+    managed-postgresql.maintenanceTask.editor --> managed-postgresql.operator
     managed-postgresql.clusters.connector["`managed-postgresql.
     clusters.connector`"]
     managed-postgresql.viewer --> managed-postgresql.restorer["`managed-postgresql.

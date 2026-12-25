@@ -62,6 +62,10 @@ alternate:
 
 {% include [managed-postgresql.switcher](../../_roles/managed-postgresql/switcher.md) %}
 
+#### managed-postgresql.operator {#managed-postgresql-operator}
+
+{% include [managed-postgresql.operator](../../_roles/managed-postgresql/operator.md) %}
+
 #### managed-postgresql.editor {#managed-postgresql-editor}
 
 {% include [managed-postgresql.editor](../../_roles/managed-postgresql/editor.md) %}

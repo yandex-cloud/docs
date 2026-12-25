@@ -5670,6 +5670,20 @@
 
 Роль `managed-clickhouse.user` позволяет использовать [кластеры ClickHouse®](../managed-clickhouse/concepts/index.md).
 
+#### managed-clickhouse.operator {#managed-clickhouse-operator}
+
+Роль `managed-clickhouse.operator` позволяет запускать и останавливать кластеры ClickHouse®, а также просматривать и изменять задания на их техническое обслуживание.
+
+Пользователи с этой ролью могут:
+
+* просматривать информацию о [кластерах ClickHouse®](../managed-clickhouse/concepts/index.md) и назначенных [правах доступа](concepts/access-control/index.md) к ним;
+* [запускать и останавливать кластеры ClickHouse®](../managed-clickhouse/operations/cluster-stop.md);
+* просматривать и изменять задания на [техническое обслуживание](../managed-clickhouse/concepts/maintenance.md) кластеров;
+* просматривать результаты [диагностики производительности](../managed-clickhouse/operations/performance-diagnostics.md);
+* просматривать информацию о [квотах](../managed-clickhouse/concepts/limits.md) и [операциях с кластерами](../managed-clickhouse/operations/cluster-list.md#get-operations).
+
+Включает разрешения, предоставляемые ролью `managed-clickhouse.maintenanceTask.editor`.
+
 #### managed-clickhouse.editor {#managed-clickhouse-editor}
 
 Роль `managed-clickhouse.editor` позволяет управлять кластерами ClickHouse®.
@@ -5809,6 +5823,21 @@
 #### managed-greenplum.user {#managed-greenplum-user}
 
 Роль `managed-greenplum.user` позволяет использовать [кластеры Yandex MPP Analytics for PostgreSQL](../managed-greenplum/concepts/index.md).
+
+#### managed-greenplum.operator {#managed-greenplum-operator}
+
+Роль `managed-greenplum.operator` позволяет запускать и останавливать кластеры Yandex MPP Analytics for PostgreSQL, управлять заданиями на техническое обслуживание, а также запросами и сессиями в командном центре.
+
+Пользователи с этой ролью могут:
+
+* просматривать информацию о [кластерах Yandex MPP Analytics for PostgreSQL](../managed-greenplum/concepts/index.md), запускать и останавливать кластеры;
+* просматривать информацию о назначенных [правах доступа](concepts/access-control/index.md) к кластерам;
+* просматривать информацию о заданиях на [техническое обслуживание](../managed-greenplum/concepts/maintenance.md) кластеров и изменять такие задания;
+* просматривать информацию о [хостах](../managed-greenplum/concepts/instance-types.md) и [резервных копиях](../managed-greenplum/concepts/backup.md) кластеров;
+* просматривать данные [командного центра](../managed-greenplum/operations/command-center.md), прерывать запросы и сессии, в том числе несколько сессий одновременно, и переносить запросы между [ресурсными группами](../managed-greenplum/concepts/resource-groups.md);
+* просматривать информацию о [квотах](../managed-greenplum/concepts/limits.md#quotas) и операциях с ресурсами сервиса Yandex MPP Analytics for PostgreSQL.
+
+Включает разрешения, предоставляемые ролью `managed-greenplum.maintenanceTask.editor`.
 
 #### managed-greenplum.editor {#managed-greenplum-editor}
 
@@ -6011,6 +6040,25 @@
 
 Включает разрешения, предоставляемые ролью `managed-mysql.viewer`.
 
+#### managed-mysql.operator {#managed-mysql-operator}
+
+Роль `managed-mysql.operator` позволяет запускать и останавливать кластеры MySQL®, а также просматривать и изменять задания на их техническое обслуживание.
+
+Пользователи с этой ролью могут:
+
+* просматривать информацию о [кластерах MySQL®](../managed-mysql/concepts/index.md) и назначенных [правах доступа](concepts/access-control/index.md) к ним;
+* [запускать и останавливать кластеры MySQL®](../managed-mysql/operations/cluster-stop.md);
+* просматривать и изменять задания на [техническое обслуживание](../managed-mysql/concepts/maintenance.md) кластеров;
+* просматривать информацию о [хостах](../managed-mysql/concepts/instance-types.md) кластеров;
+* просматривать информацию о [резервных копиях](../managed-mysql/concepts/backup.md) кластеров;
+* просматривать информацию о [базах данных](../managed-mysql/operations/databases.md#list-db);
+* просматривать информацию об алертах;
+* просматривать результаты [диагностики производительности](../managed-mysql/operations/performance-diagnostics.md);
+* [переключать мастер-хост](../managed-mysql/operations/update.md#start-manual-failover);
+* просматривать информацию о [квотах](../managed-mysql/concepts/limits.md) и [операциях с кластерами](../managed-mysql/operations/cluster-list.md#get-operations).
+
+Включает разрешения, предоставляемые ролью `managed-mysql.maintenanceTask.editor`.
+
 #### managed-mysql.editor {#managed-mysql-editor}
 
 Роль `managed-mysql.editor` позволяет управлять кластерами MySQL®.
@@ -6108,6 +6156,19 @@
 #### managed-opensearch.user {#managed-opensearch-user}
 
 Роль `managed-opensearch.user` позволяет использовать [кластеры OpenSearch](../managed-opensearch/concepts/index.md).
+
+#### managed-opensearch.operator {#managed-opensearch-operator}
+
+Роль `managed-opensearch.operator` позволяет запускать и останавливать кластеры OpenSearch, а также просматривать и изменять задания на их техническое обслуживание.
+
+Пользователи с этой ролью могут:
+
+* просматривать информацию о [кластерах OpenSearch](../managed-opensearch/concepts/index.md) и назначенных [правах доступа](concepts/access-control/index.md) к ним;
+* [запускать и останавливать кластеры OpenSearch](../managed-opensearch/operations/cluster-stop.md);
+* просматривать и изменять задания на [техническое обслуживание](../managed-opensearch/concepts/maintenance.md) кластеров;
+* просматривать информацию о [квотах](../managed-opensearch/concepts/limits.md) и [операциях с кластерами](../managed-opensearch/operations/cluster-list.md#get-operations).
+
+Включает разрешения, предоставляемые ролью `managed-opensearch.maintenanceTask.editor`.
 
 #### managed-opensearch.editor {#managed-opensearch-editor}
 
@@ -6230,6 +6291,25 @@
 
 Включает разрешения, предоставляемые ролью `managed-postgresql.viewer`.
 
+#### managed-postgresql.operator {#managed-postgresql-operator}
+
+Роль `managed-postgresql.operator` позволяет запускать и останавливать кластеры PostgreSQL, а также просматривать и изменять задания на их техническое обслуживание.
+
+Пользователи с этой ролью могут:
+
+* просматривать информацию о [кластерах PostgreSQL](../managed-postgresql/concepts/index.md) и назначенных [правах доступа](concepts/access-control/index.md) к ним;
+* [запускать и останавливать кластеры PostgreSQL](../managed-postgresql/operations/cluster-stop.md);
+* просматривать и изменять задания на [техническое обслуживание](../managed-postgresql/concepts/maintenance.md) кластеров;
+* просматривать информацию о [хостах](../managed-postgresql/concepts/instance-types.md) кластеров;
+* просматривать информацию о [резервных копиях](../managed-postgresql/concepts/backup.md) кластеров;
+* просматривать информацию о [базах данных](../managed-postgresql/operations/databases.md#list-db);
+* просматривать информацию об алертах;
+* просматривать результаты [диагностики производительности](../managed-postgresql/operations/performance-diagnostics.md);
+* [переключать мастер-хост](../managed-postgresql/operations/update.md#start-manual-failover);
+* просматривать информацию о [квотах](../managed-postgresql/concepts/limits.md) и [операциях с кластерами](../managed-postgresql/operations/cluster-list.md#get-operations).
+
+Включает разрешения, предоставляемые ролью `managed-postgresql.maintenanceTask.editor`.
+
 #### managed-postgresql.editor {#managed-postgresql-editor}
 
 Роль `managed-postgresql.editor` позволяет управлять кластерами PostgreSQL.
@@ -6330,6 +6410,22 @@
 * просматривать информацию об операциях с ресурсами сервиса Managed Service for Sharded PostgreSQL.
 
 Включает разрешения, предоставляемые ролью `managed-spqr.viewer`.
+
+#### managed-spqr.operator {#managed-spqr-operator}
+
+Роль `managed-spqr.operator` позволяет запускать и останавливать кластеры Sharded PostgreSQL, а также просматривать и изменять задания на их техническое обслуживание.
+
+Пользователи с этой ролью могут:
+
+* просматривать информацию о [кластерах Sharded PostgreSQL](../managed-spqr/concepts/index.md) и назначенных [правах доступа](concepts/access-control/index.md) к ним;
+* запускать и останавливать кластеры Sharded PostgreSQL;
+* просматривать и изменять задания на [техническое обслуживание](../managed-spqr/concepts/maintenance.md) кластеров;
+* просматривать информацию о [хостах](../managed-spqr/concepts/instance-types.md) кластеров;
+* просматривать информацию о [резервных копиях](../managed-spqr/concepts/backup.md) кластеров;
+* просматривать информацию о [базах данных](../managed-spqr/operations/databases.md#list-db);
+* просматривать информацию о [квотах](../managed-spqr/concepts/limits.md) и [операциях с кластерами](../managed-spqr/operations/cluster-list.md#get-operations).
+
+Включает разрешения, предоставляемые ролью `managed-spqr.maintenanceTask.editor`.
 
 #### managed-spqr.editor {#managed-spqr-editor}
 
@@ -6450,6 +6546,24 @@
 * просматривать информацию об операциях с ресурсами сервиса Yandex Managed Service for Valkey™.
 
 Включает разрешения, предоставляемые ролью `managed-redis.viewer`.
+
+#### managed-redis.operator {#managed-redis-operator}
+
+Роль `managed-redis.operator` позволяет запускать и останавливать кластеры Valkey™, а также просматривать и изменять задания на их техническое обслуживание.
+
+Пользователи с этой ролью могут:
+
+* просматривать информацию о [кластерах Valkey™](../managed-valkey/concepts/index.md) и назначенных [правах доступа](concepts/access-control/index.md) к ним;
+* [запускать и останавливать кластеры Valkey™](../managed-valkey/operations/cluster-stop.md);
+* просматривать и изменять задания на [техническое обслуживание](../managed-valkey/concepts/maintenance.md) кластеров;
+* просматривать информацию о [хостах](../managed-valkey/concepts/instance-types.md) кластеров;
+* просматривать информацию о [резервных копиях](../managed-valkey/concepts/backup.md) кластеров;
+* просматривать информацию о [шардах](../managed-valkey/concepts/sharding.md);
+* просматривать информацию об алертах;
+* [переключать мастер-хост](../managed-valkey/operations/failover.md);
+* просматривать информацию о [квотах](../managed-valkey/concepts/limits.md) и [операциях с кластерами](../managed-valkey/operations/cluster-list.md#get-operations).
+
+Включает разрешения, предоставляемые ролью `managed-redis.maintenanceTask.editor`.
 
 #### managed-redis.editor {#managed-redis-editor}
 
@@ -6892,6 +7006,26 @@
 
 Включает разрешения, предоставляемые ролью `managed-mongodb.viewer`.
 
+#### managed-mongodb.operator {#managed-mongodb-operator}
+
+Роль `managed-mongodb.operator` позволяет запускать и останавливать кластеры Yandex StoreDoc, а также просматривать и изменять задания на их техническое обслуживание.
+
+Пользователи с этой ролью могут:
+
+* просматривать информацию о [кластерах Yandex StoreDoc](../storedoc/concepts/index.md) и назначенных [правах доступа](concepts/access-control/index.md) к ним;
+* [запускать и останавливать кластеры Yandex StoreDoc](../storedoc/operations/cluster-stop.md);
+* просматривать и изменять задания на [техническое обслуживание](../storedoc/concepts/maintenance.md) кластеров;
+* просматривать информацию о [хостах](../storedoc/concepts/instance-types.md) кластеров;
+* просматривать информацию о [резервных копиях](../storedoc/concepts/backup.md) кластеров;
+* просматривать информацию о [базах данных](../storedoc/operations/databases.md#list-db);
+* просматривать информацию о [шардах](../storedoc/concepts/sharding.md);
+* просматривать информацию об алертах;
+* [перезапускать хосты](../storedoc/operations/hosts.md#restart) кластеров;
+* [переключать мастер-хост](../storedoc/operations/stepdown.md);
+* просматривать информацию о [квотах](../storedoc/concepts/limits.md) и [операциях с кластерами](../storedoc/operations/cluster-list.md#get-operations).
+
+Включает разрешения, предоставляемые ролью `managed-mongodb.maintenanceTask.editor`.
+
 #### managed-mongodb.editor {#managed-mongodb-editor}
 
 Роль `managed-mongodb.editor` позволяет управлять кластерами Yandex StoreDoc.
@@ -7088,9 +7222,13 @@
 
 Роль `monium.metrics.reader` позволяет читать [метрики](../monium/metrics/quickstart.md), их значения и [метки](../resource-manager/concepts/labels.md).
 
+Роль можно назначить на весь проект Monium или на [отдельный кластер, сервис или шард](../monium/security/index.md#granular-access).
+
 #### monium.metrics.writer {#monium-metrics-writer}
 
 Роль `monium.metrics.writer` позволяет записывать [метрики](../monium/metrics/quickstart.md).
+
+Роль можно назначить на весь проект Monium или на [отдельный кластер, сервис или шард](../monium/security/index.md#granular-access).
 
 #### monium.logs.reader {#monium-logs-reader}
 
@@ -7103,6 +7241,8 @@
 #### monium.traces.reader {#monium-traces-reader}
 
 Роль `monium.traces.reader` позволяет просматривать данные [распределенных трассировок](../monium/traces/index.md).
+
+Роль можно назначить на весь проект Monium или на [отдельный кластер, сервис или шард](../monium/security/index.md#granular-access).
 
 #### monium.traces.sensitiveAttributesReader {#monium-traces-sensitiveattributesreader}
 
@@ -8101,6 +8241,16 @@
 * просматривать список комментариев к алертам, а также создавать, изменять и удалять комментарии.
 
 Включает разрешения, предоставляемые ролью `security-deck.alertSinks.editor`.
+
+#### soar.viewer {#soar-viewer}
+
+Роль `soar.viewer` позволяет просматривать полный список [плейбуков](../security-deck/concepts/playbook.md) в Yandex Security Deck.
+
+#### soar.editor {#soar-editor}
+
+Роль `soar.editor` позволяет просматривать полный список [плейбуков](../security-deck/concepts/playbook.md), а также включать и выключать плейбуки в Yandex Security Deck.
+
+Включает разрешения, предоставляемые ролью `soar.viewer`.
 
 Подробнее в [Управление доступом в модуле Алерты](../security-deck/security/alerts-roles.md).
 

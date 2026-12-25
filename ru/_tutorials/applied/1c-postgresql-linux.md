@@ -83,7 +83,7 @@
   1. [Зарезервируйте](../../vpc/operations/get-static-ip.md) публичный IP-адрес для вашего VPN-сервера.
   1. На странице [каталога](../../resource-manager/concepts/resources-hierarchy.md#folder) в [консоли управления]({{ link-console-main }}) нажмите кнопку ![plus](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.iam.folder.dashboard.button_add }}** и выберите `{{ ui-key.yacloud.iam.folder.dashboard.value_compute }}`.
   1. В блоке **{{ ui-key.yacloud.compute.instances.create.section_image }}** в поле **{{ ui-key.yacloud.compute.instances.create.placeholder_search_marketplace-product }}** введите `OpenVPN Access Server` и выберите публичный образ [OpenVPN Access Server](/marketplace/products/yc/openvpn-access-server).
-  1. В блоке **{{ ui-key.yacloud.k8s.node-groups.create.section_allocation-policy }}** выберите [зону доступности](../../overview/concepts/geo-scope.md), например: `{{ region-id }}-b`.
+  1. В блоке **{{ ui-key.yacloud.k8s.node-groups.create.section_allocation-policy }}** выберите [зону доступности](../../overview/concepts/geo-scope.md).
   1. В блоке **{{ ui-key.yacloud.compute.instances.create.section_storages }}** выберите [тип диска](../../compute/concepts/disk.md#disks-types) `{{ ui-key.yacloud.compute.value_disk-type-network-hdd_cw9XD }}` и задайте размер `20 {{ ui-key.yacloud.common.units.label_gigabyte }}`.
   1. В блоке **{{ ui-key.yacloud.compute.instances.create.section_platform }}** перейдите на вкладку `{{ ui-key.yacloud.component.compute.resources.label_tab-custom }}` и укажите необходимую [платформу](../../compute/concepts/vm-platforms.md), количество vCPU и объем RAM:
 
@@ -447,7 +447,7 @@
 1. Правой кнопкой мыши нажмите элемент **Информационные базы** внутри блока элементов **Local cluster** и в открывшемся контекстном меню выберите **Создать** → **Информационная база**. В открывшемся окне укажите:
     * **Имя** — `1c-database`.
     * **Защищенное соединение** — `постоянно`.
-    * **Сервер баз данных** — адрес вашего хоста БД и порт. Например, `rc1b-cfazv1db********.{{ dns-zone }} port=6432`.
+    * **Сервер баз данных** — адрес вашего хоста БД и порт. Например, `rc1f-cfazv1db********.{{ dns-zone }} port=6432`.
 
         Чтобы узнать адрес хоста:
 
@@ -459,7 +459,7 @@
           * [Перейдите]({{ link-console-main }}/link/managed-postgresql) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-postgresql }}**.
           * В открывшемся окне выберите созданный ранее кластер `1c-pg`.
           * Перейдите на вкладку **{{ ui-key.yacloud.postgresql.cluster.switch_hosts }}**.
-          * В поле **{{ ui-key.yacloud.mdb.cluster.hosts.host_column_name }}** подведите курсор к имени хоста (вида `rc1b-cfazv1db********`) и скопируйте полное доменное имя базы данных, нажав появившийся значок ![copy](../../_assets/copy.svg). К имени хоста добавится полное доменное имя, в результате в поле **Сервер баз данных** должно быть указано имя вида `rc1c-cfazv1db********.{{ dns-zone }} port=6432`.
+          * В поле **{{ ui-key.yacloud.mdb.cluster.hosts.host_column_name }}** подведите курсор к имени хоста (вида `rc1f-cfazv1db********`) и скопируйте полное доменное имя базы данных, нажав появившийся значок ![copy](../../_assets/copy.svg). К имени хоста добавится полное доменное имя, в результате в поле **Сервер баз данных** должно быть указано имя вида `rc1f-cfazv1db********.{{ dns-zone }} port=6432`.
 
         {% endlist %}
 

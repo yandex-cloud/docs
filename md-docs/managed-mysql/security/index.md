@@ -45,6 +45,7 @@ config:
     nodePlacementStrategy: NETWORK_SIMPLEX
 ---
 flowchart BT
+    managed-mysql.maintenanceTask.editor --> managed-mysql.operator
     managed-mysql.clusters.connector["`managed-mysql.
     clusters.connector`"]
     managed-mysql.user --> managed-mysql.editor
@@ -141,6 +142,25 @@ flowchart BT
 * просматривать информацию об операциях с ресурсами сервиса Managed Service for MySQL®.
 
 Включает разрешения, предоставляемые ролью `managed-mysql.viewer`.
+
+#### managed-mysql.operator {#managed-mysql-operator}
+
+Роль `managed-mysql.operator` позволяет запускать и останавливать кластеры MySQL®, а также просматривать и изменять задания на их техническое обслуживание.
+
+Пользователи с этой ролью могут:
+
+* просматривать информацию о [кластерах MySQL®](../concepts/index.md) и назначенных [правах доступа](../../iam/concepts/access-control/index.md) к ним;
+* [запускать и останавливать кластеры MySQL®](../operations/cluster-stop.md);
+* просматривать и изменять задания на [техническое обслуживание](../concepts/maintenance.md) кластеров;
+* просматривать информацию о [хостах](../concepts/instance-types.md) кластеров;
+* просматривать информацию о [резервных копиях](../concepts/backup.md) кластеров;
+* просматривать информацию о [базах данных](../operations/databases.md#list-db);
+* просматривать информацию об алертах;
+* просматривать результаты [диагностики производительности](../operations/performance-diagnostics.md);
+* [переключать мастер-хост](../operations/update.md#start-manual-failover);
+* просматривать информацию о [квотах](../concepts/limits.md) и [операциях с кластерами](../operations/cluster-list.md#get-operations).
+
+Включает разрешения, предоставляемые ролью `managed-mysql.maintenanceTask.editor`.
 
 #### managed-mysql.editor {#managed-mysql-editor}
 

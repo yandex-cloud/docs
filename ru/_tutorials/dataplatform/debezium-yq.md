@@ -1,4 +1,4 @@
-# Обработка потока изменений Debezium
+# Обработка потока изменений Debezium в {{ yq-full-name }}
 
 {% include [retired-scenario](../../_includes/query/retired-scenario.md) %}
 
@@ -26,7 +26,7 @@
 
 ## Создайте поток данных {{ yds-name }} {#create-yds-stream}
 
-[Создайте поток данных](../../data-streams/operations/manage-streams.md#create-data-stream) c именем `debezium`.
+[Создайте поток данных](../../data-streams/operations/manage-streams.md#create-data-stream) с именем `debezium`.
 
 ## Настройте реквизиты подключения к потоку {#credentials}
 
@@ -56,7 +56,7 @@
 1. Создайте соединение с именем `yds-connection` и типом `{{ yds-name }}`.
 1. На странице создания привязки:
     * Введите имя привязки `debezium`.
-    * Укажите поток данных `cdebezium`.
+    * Укажите поток данных `debezium`.
     * Добавьте колонку `data` с типом `JSON`.
 1. Нажмите кнопку **Создать**.
 

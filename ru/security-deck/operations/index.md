@@ -25,6 +25,7 @@ alternate:
 * [{#T}](./alerts/download.md)
 * [{#T}](./alerts/tags.md)
 * [{#T}](./alerts/notification.md)
+* [{#T}](./alerts/manage-playbooks.md)
 
 ## Модуль контроля данных ({{ dspm-name }}) {#dspm}
 

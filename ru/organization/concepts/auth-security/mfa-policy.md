@@ -26,6 +26,8 @@ alternate:
 
     {% include [mfa-create-policy-step6-ss1](../../../_includes/organization/mfa-create-policy-step6-ss1.md) %}
 
+Чтобы локальный пользователь мог зарегистрировать аутентификатор FIDO2 для [беспарольного входа](./passwordless.md), на пользователя должна распространяться активная политика MFA.
+
 Кроме указанных требований, политика MFA также включает в себя настройки [самостоятельного сброса пароля](../sspr.md) пользователями. При этом опция самостоятельного сброса пароля для политик MFA по умолчанию отключена.
 
 [Создать](../../operations/mfa/create-policy.md) политику MFA можно в интерфейсе [{{ org-full-name }}]({{ link-org-cloud-center }}) в {{ cloud-center }}, а также с помощью {{ yandex-cloud }} [CLI](../../../cli/index.yaml), [API](../../../api-design-guide/index.yaml) и [{{ TF }}](../../../terraform/index.yaml).

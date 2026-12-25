@@ -1408,10 +1408,10 @@
 
     По одному хосту будет размещено в подсетях сети `default`:
     * `subnet-a`: `10.5.0.0/24`, зона доступности `ru-central1-a`.
-    * `subnet-b`: `10.6.0.0/24`, зона доступности `ru-central1-b`.
-    * `subnet-d`: `10.7.0.0/24`, зона доступности `ru-central1-d`.
+    * `subnet-d`: `10.6.0.0/24`, зона доступности `ru-central1-d`.
+    * `subnet-f`: `10.7.0.0/24`, зона доступности `ru-central1-f`.
 
-    Хосту в подсети `subnet-b` будет присвоен приоритет резервного копирования. Резервные копии будут создаваться из данных с этого хоста, если он не выбран хостом-мастером.
+    Хосту в подсети `subnet-d` будет присвоен приоритет резервного копирования. Резервные копии будут создаваться из данных с этого хоста, если он не выбран хостом-мастером.
 
   * С хранилищем на сетевых SSD-дисках (`network-ssd`) объемом 32 ГБ.
   * С одним пользователем (`user1`), с паролем `user1user1`.
@@ -1431,12 +1431,12 @@
        --host zone-id=ru-central1-a,`
               `subnet-name=subnet-a,`
               `assign-public-ip=true \
-       --host zone-id=ru-central1-b,`
-              `subnet-name=subnet-b,`
-              `backup-priority=10,`
-              `assign-public-ip=true \
        --host zone-id=ru-central1-d,`
               `subnet-name=subnet-d,`
+              `backup-priority=10,`
+              `assign-public-ip=true \
+       --host zone-id=ru-central1-f,`
+              `subnet-name=subnet-f,`
               `assign-public-ip=true \
        --resource-preset s2.micro \
        --disk-type network-ssd \
@@ -1470,12 +1470,12 @@
 
       По одному хосту будет размещено в новых подсетях:
        * `mysubnet-a`: `10.5.0.0/24`, зона доступности `ru-central1-a`.
-       * `mysubnet-b`: `10.6.0.0/24`, зона доступности `ru-central1-b`.
-       * `mysubnet-d`: `10.7.0.0/24`, зона доступности `ru-central1-d`.
+       * `mysubnet-d`: `10.6.0.0/24`, зона доступности `ru-central1-d`.
+       * `mysubnet-f`: `10.7.0.0/24`, зона доступности `ru-central1-f`.
 
       Эти подсети будут принадлежать сети `mynet`.
 
-      Хосту в подсети `mysubnet-b` будет присвоен приоритет резервного копирования. Резервные копии будут создаваться из данных с этого хоста, если он не выбран хостом-мастером.
+      Хосту в подсети `mysubnet-d` будет присвоен приоритет резервного копирования. Резервные копии будут создаваться из данных с этого хоста, если он не выбран хостом-мастером.
 
     * В новой группе безопасности `mysql-sg`, разрешающей подключение к кластеру Managed Service for MySQL® из интернета через порт `3306`.
     * С хранилищем на сетевых SSD-дисках (`network-ssd`) объемом 32 ГБ.
@@ -1505,15 +1505,15 @@
     }
 
     host {
-      zone             = "ru-central1-b"
-      subnet_id        = yandex_vpc_subnet.mysubnet-b.id
+      zone             = "ru-central1-d"
+      subnet_id        = yandex_vpc_subnet.mysubnet-d.id
       assign_public_ip = true
       backup_priority  = 10
     }
 
     host {
-      zone             = "ru-central1-d"
-      subnet_id        = yandex_vpc_subnet.mysubnet-d.id
+      zone             = "ru-central1-f"
+      subnet_id        = yandex_vpc_subnet.mysubnet-f.id
       assign_public_ip = true
     }
   }
@@ -1556,16 +1556,16 @@
     v4_cidr_blocks   = ["10.5.0.0/24"]
   }
 
-  resource "yandex_vpc_subnet" "mysubnet-b" {
-    name             = "mysubnet-b"
-    zone             = "ru-central1-b"
+  resource "yandex_vpc_subnet" "mysubnet-d" {
+    name             = "mysubnet-d"
+    zone             = "ru-central1-d"
     network_id       = yandex_vpc_network.mynet.id
     v4_cidr_blocks   = ["10.6.0.0/24"]
   }
 
-  resource "yandex_vpc_subnet" "mysubnet-d" {
-    name             = "mysubnet-d"
-    zone             = "ru-central1-d"
+  resource "yandex_vpc_subnet" "mysubnet-f" {
+    name             = "mysubnet-f"
+    zone             = "ru-central1-f"
     network_id       = yandex_vpc_network.mynet.id
     v4_cidr_blocks   = ["10.7.0.0/24"]
   }

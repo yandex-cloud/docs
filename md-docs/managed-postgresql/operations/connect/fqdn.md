@@ -146,10 +146,10 @@ h-<краткое_имя_хоста>-pg-<идентификатор_катало
 
     В этом примере перечисляются все хосты кластера.
 
-    Хосты имеют идентификаторы `rc1a-be***.mdb.yandexcloud.net`, `rc1b-5r***.mdb.yandexcloud.net` и `rc1d-t4***.mdb.yandexcloud.net`:
+    Хосты имеют идентификаторы `rc1a-be***.mdb.yandexcloud.net`, `rc1d-5r...mdb.yandexcloud.net` и `rc1f-t4***.mdb.yandexcloud.net`:
 
     ```bash
-    psql "host=rc1a-be***.mdb.yandexcloud.net,rc1b-5r***.mdb.yandexcloud.net,rc1d-t4***.mdb.yandexcloud.net \
+    psql "host=rc1a-be***.mdb.yandexcloud.net,rc1d-5r***.mdb.yandexcloud.net,rc1f-t4...mdb.yandexcloud.net \
           port=6432 \
           sslmode=verify-full \
           dbname=<имя_БД> \
@@ -183,10 +183,10 @@ h-<краткое_имя_хоста>-pg-<идентификатор_катало
 
     В этом примере перечисляются все хосты кластера.
 
-    Хосты имеют идентификаторы `rc1a-be***.mdb.yandexcloud.net`, `rc1b-5r***.mdb.yandexcloud.net` и `rc1d-t4***.mdb.yandexcloud.net`:
+    Хосты имеют идентификаторы `rc1a-be***.mdb.yandexcloud.net`, `rc1d-5r...mdb.yandexcloud.net` и `rc1f-t4...mdb.yandexcloud.net`:
 
     ```bash
-    psql "host=rc1a-be***.mdb.yandexcloud.net,rc1b-5r***.mdb.yandexcloud.net,rc1d-t4***.mdb.yandexcloud.net \
+    psql "host=rc1a-be***.mdb.yandexcloud.net,rc1d-5r...mdb.yandexcloud.net,rc1f-t4...mdb.yandexcloud.net \
           port=6432 \
           sslmode=verify-full \
           dbname=<имя_БД> \

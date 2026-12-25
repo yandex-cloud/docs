@@ -78,6 +78,7 @@
         --name <имя_OAuth-клиента> \
         --redirect-uris <адрес>[,<адрес>] \
         --post-logout-redirect-uris <адрес>[,<адрес>] \
+        --initiate-login-uri <адрес_входа> \
         --scopes <атрибут>[,<атрибут>] \
         --profile-id <тип_OAuth-клиента>
       ```
@@ -87,6 +88,7 @@
       * `--name` — имя OAuth-клиента.
       * `--redirect-uris` — полученный у поставщика услуг [адрес Redirect URI](../../concepts/applications/oidc.md#oidc-redirect-uri) или несколько адресов через запятую. Необязательный параметр.
       * `--post-logout-redirect-uris` — полученный у поставщика услуг [адрес Post Logout Redirect URI](../../concepts/applications/oidc.md#oidc-post-logout-redirect-uri) или несколько адресов через запятую. Необязательный параметр.
+      * `--initiate-login-uri` — адрес, по которому пользователь начинает вход в приложение с портала [Мой аккаунт](../../concepts/my-account.md). Без этого адреса приложение не отображается на портале.
       * `--scopes` — набор атрибутов пользователей, которые будут доступны поставщику услуг. Укажите один или несколько атрибутов через запятую в формате `<атрибут1>,<атрибут2>`. Возможные атрибуты:
 
           * `openid` — идентификатор пользователя. Обязательный атрибут.
@@ -157,6 +159,9 @@
         --organization-id <идентификатор_организации> \
         --name <имя_приложения> \
         --description <описание_приложения> \
+        --visible-in-my-apps=true \
+        --display-name "<название_приложения>" \
+        --target-link-uri "<целевой_адрес>" \
         --client-id <идентификатор_OAuth-клиента> \
         --authorized-scopes <атрибут>[,<атрибут>] \
         --group-distribution-type all-groups \
@@ -174,6 +179,9 @@
           * первый символ — буква, последний — не дефис.
 
       * `--description` — описание OIDC-приложения. Необязательный параметр.
+      * `--visible-in-my-apps` — видимость приложения на портале [Мой аккаунт](../../concepts/my-account.md). Чтобы показать приложение добавленным пользователям, укажите `true` и [задайте адрес входа в настройках OAuth-клиента](#setup-idp). Чтобы скрыть приложение, укажите `false`.
+      * `--display-name` — название приложения на портале. Необязательный параметр.
+      * `--target-link-uri` — адрес, на который поставщик услуг может перенаправить пользователя после успешного входа. Необязательный параметр.
       * `--client-id` — идентификатор OAuth-клиента, полученный на втором шаге. Обязательный параметр.
       * `--authorized-scopes` — укажите те же атрибуты, которые были указаны при создании OAuth-клиента.
       * `--group-distribution-type` — если при создании OAuth-клиента вы указали атрибут `groups`, укажите, какие группы пользователей будут переданы поставщику услуг. Возможные значения:
@@ -229,6 +237,7 @@
        folder_id                 = "<идентификатор_каталога>"
        redirect_uris             = ["<адрес1>", "<адрес2>"]
        post_logout_redirect_uris = ["<адрес1>", "<адрес2>"]
+       initiate_login_uri        = "<адрес_входа>"
        scopes                    = ["<атрибут1>", "<атрибут2>"]
      }
      ```
@@ -239,6 +248,7 @@
      * `folder_id` — идентификатор каталога, в котором будет создан OAuth-клиент.
      * `redirect_uris` — список полученных у поставщика услуг [адресов Redirect URI](../../concepts/applications/oidc.md#oidc-redirect-uri). Необязательный параметр.
      * `post_logout_redirect_uris` — список полученных у поставщика услуг [адресов Post Logout Redirect URI](../../concepts/applications/oidc.md#oidc-post-logout-redirect-uri). Необязательный параметр.
+     * `initiate_login_uri` — адрес, по которому пользователь начинает вход в приложение с портала [Мой аккаунт](../../concepts/my-account.md). Без этого адреса приложение не отображается на портале.
      * `scopes` — набор атрибутов пользователей, которые будут доступны поставщику услуг. Укажите один или несколько атрибутов в квадратных скобках. Возможные атрибуты:
        * `openid` — идентификатор пользователя. Обязательный атрибут.
        * `profile` — дополнительная информация о пользователе, такая как имя, фамилия, аватар.
@@ -268,6 +278,9 @@
        organization_id = "<идентификатор_организации>"
        name            = "<имя_приложения>"
        description     = "<описание_приложения>"
+       visible_in_my_apps = true
+       display_name       = "<название_приложения>"
+       target_link_uri    = "<целевой_адрес>"
        
        client_grant = {
          client_id         = "<идентификатор_OAuth-клиента>"
@@ -296,6 +309,9 @@
        * первый символ — буква, последний — не дефис.
 
      * `description` — описание OIDC-приложения. Необязательный параметр.
+     * `visible_in_my_apps` — видимость приложения на портале [Мой аккаунт](../../concepts/my-account.md). Чтобы показать приложение добавленным пользователям, укажите `true` и [задайте адрес входа в настройках OAuth-клиента](#setup-idp). Чтобы скрыть приложение, укажите `false`.
+     * `display_name` — название приложения на портале. Необязательный параметр.
+     * `target_link_uri` — адрес, на который поставщик услуг может перенаправить пользователя после успешного входа. Необязательный параметр.
      * `client_grant` — параметры подключения к OAuth-клиенту:
        * `client_id` — идентификатор OAuth-клиента. Обязательный параметр.
        * `authorized_scopes` — укажите те же атрибуты, которые были указаны при создании OAuth-клиента.
@@ -352,13 +368,16 @@
 
     1. Чтобы создать OAuth-клиент, воспользуйтесь методом REST API [create](../../../iam/api-ref/OAuthClient/create.md) для ресурса [OAuthClient](../../../iam/api-ref/OAuthClient/index.md) или вызовом gRPC API [OAuthClientService/Create](../../../iam/api-ref/grpc/OAuthClient/create.md).
 
-        Чтобы задать адреса перенаправления при создании OAuth-клиента, передайте в теле запроса:
+        Чтобы задать адрес входа и адреса перенаправления при создании OAuth-клиента, передайте в теле запроса:
 
         * `redirectUris` — список полученных у поставщика услуг [адресов Redirect URI](../../concepts/applications/oidc.md#oidc-redirect-uri). В gRPC API — `redirect_uris`. Необязательный параметр.
         * `postLogoutRedirectUris` — список полученных у поставщика услуг [адресов Post Logout Redirect URI](../../concepts/applications/oidc.md#oidc-post-logout-redirect-uri). В gRPC API — `post_logout_redirect_uris`. Необязательный параметр.
+        * `initiateLoginUri` — адрес, по которому пользователь начинает вход в приложение с портала [Мой аккаунт](../../concepts/my-account.md). Без этого адреса приложение не отображается на портале. В gRPC API — `initiate_login_uri`.
 
     1. Чтобы создать секрет OAuth-клиента, воспользуйтесь методом REST API [create](../../../iam/api-ref/OAuthClientSecret/create.md) для ресурса [OAuthClientSecret](../../../iam/api-ref/OAuthClientSecret/index.md) или вызовом gRPC API [OAuthClientSecretService/Create](../../../iam/api-ref/grpc/OAuthClientSecret/create.md).
     1. Чтобы создать OIDC-приложение, воспользуйтесь методом REST API [create](../../idp/application/oauth/api-ref/Application/create.md) для ресурса [Application](../../idp/application/oauth/api-ref/Application/index.md) или вызовом gRPC API [ApplicationService/Create](../../idp/application/oauth/api-ref/grpc/Application/create.md).
+
+
 
 {% endlist %}
 
@@ -534,6 +553,7 @@
         --id <идентификатор_OAuth-клиента> \
         --redirect-uris <адрес>[,<адрес>] \
         --post-logout-redirect-uris <адрес>[,<адрес>] \
+        --initiate-login-uri <адрес_входа> \
         --auth-methods <способ_передачи_секрета> \
         --pkce-required
       ```
@@ -543,6 +563,7 @@
       * `--id` — идентификатор OAuth-клиента.
       * `--redirect-uris` — укажите полученный у поставщика услуг адрес Redirect URI или несколько адресов в формате `<адрес1>,<адрес2>`.
       * `--post-logout-redirect-uris` — укажите полученный у поставщика услуг адрес Post Logout Redirect URI или несколько адресов в формате `<адрес1>,<адрес2>`. Необязательный параметр.
+      * `--initiate-login-uri` — адрес, по которому пользователь начинает вход в приложение с портала [Мой аккаунт](../../concepts/my-account.md). Без этого адреса приложение не отображается на портале.
       * `--auth-methods` — [способы передачи секрета](../../concepts/applications/oidc.md#secret-delivery) приложения. Параметр доступен только для OAuth-клиентов типа `Web Application`. Возможные значения:
 
           * `client_secret_basic` — секрет приложения передается в HTTP-заголовке `Authorization: Basic`.
@@ -599,17 +620,16 @@
   
   Чтобы управлять инфраструктурой с помощью Terraform от имени сервисного аккаунта или пользовательских аккаунтов: аккаунта на Яндексе, федеративного аккаунта и локального пользователя, [аутентифицируйтесь](../../../terraform/authentication.md) соответствующим способом.
 
-  1. В конфигурационном файле Terraform для ресурса `yandex_iam_oauth_client` укажите параметры перенаправления:
+  1. В конфигурационном файле Terraform для ресурса `yandex_iam_oauth_client` укажите адрес входа и адреса перенаправления:
 
      ```hcl
      resource "yandex_iam_oauth_client" "example_oauth_client" {
-       name          = "<имя_OAuth-клиента>"
-       folder_id     = "<идентификатор_каталога>"
-
-       ...
-
+       name                      = "<имя_OAuth-клиента>"
+       folder_id                 = "<идентификатор_каталога>"
+       scopes                    = ["<атрибут1>", "<атрибут2>"]
        redirect_uris             = ["<адрес1>", "<адрес2>"]
        post_logout_redirect_uris = ["<адрес1>", "<адрес2>"]
+       initiate_login_uri        = "<адрес_входа>"
      }
      ```
 
@@ -617,8 +637,10 @@
 
      * `name` — имя OAuth-клиента.
      * `folder_id` — идентификатор каталога, в котором будет создан OAuth-клиент.
+     * `scopes` — сохраните набор атрибутов, который указали при создании OAuth-клиента.
      * `redirect_uris` — укажите полученный у поставщика услуг адрес Redirect URI или несколько адресов в квадратных скобках.
      * `post_logout_redirect_uris` — укажите полученный у поставщика услуг адрес Post Logout Redirect URI или несколько адресов в квадратных скобках. Необязательный параметр.
+     * `initiate_login_uri` — адрес, по которому пользователь начинает вход в приложение с портала [Мой аккаунт](../../concepts/my-account.md). Без этого адреса приложение не отображается на портале.
 
      Подробнее о параметрах ресурса `yandex_iam_oauth_client` читайте в [документации провайдера](../../../terraform/resources/iam_oauth_client.md).
 
@@ -666,6 +688,7 @@
 
     * `redirectUris` — список полученных у поставщика услуг [адресов Redirect URI](../../concepts/applications/oidc.md#oidc-redirect-uri). В gRPC API — `redirect_uris`.
     * `postLogoutRedirectUris` — список полученных у поставщика услуг [адресов Post Logout Redirect URI](../../concepts/applications/oidc.md#oidc-post-logout-redirect-uri). В gRPC API — `post_logout_redirect_uris`. Необязательный параметр.
+    * `initiateLoginUri` — адрес, по которому пользователь начинает вход в приложение с портала [Мой аккаунт](../../concepts/my-account.md). Без этого адреса приложение не отображается на портале. В gRPC API — `initiate_login_uri`.
 
     В поле `updateMask` перечислите изменяемые поля, чтобы сохранить остальные настройки OAuth-клиента. В gRPC API используйте поле `update_mask`.
 

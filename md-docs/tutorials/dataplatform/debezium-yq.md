@@ -1,6 +1,6 @@
 [Документация Yandex Cloud](../../index.md) > [Практические руководства](../index.md) > [Построение Data Platform](index.md) > Yandex Query > Обработка потока изменений Debezium
 
-# Обработка потока изменений Debezium
+# Обработка потока изменений Debezium в Yandex Query
 
 {% note warning %}
 
@@ -38,7 +38,7 @@
 
 ## Создайте поток данных Data Streams {#create-yds-stream}
 
-[Создайте поток данных](../../data-streams/operations/manage-streams.md#create-data-stream) c именем `debezium`.
+[Создайте поток данных](../../data-streams/operations/manage-streams.md#create-data-stream) с именем `debezium`.
 
 ## Настройте реквизиты подключения к потоку {#credentials}
 
@@ -110,7 +110,7 @@
 1. Создайте соединение с именем `yds-connection` и типом `Data Streams`.
 1. На странице создания привязки:
     * Введите имя привязки `debezium`.
-    * Укажите поток данных `cdebezium`.
+    * Укажите поток данных `debezium`.
     * Добавьте колонку `data` с типом `JSON`.
 1. Нажмите кнопку **Создать**.
 

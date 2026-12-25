@@ -350,6 +350,8 @@
         * `type` — тип хоста: `clickhouse`.
         * `zone-id` — зона доступности.
 
+          Список зон доступности можно получить командой `yc compute zone list`.
+
         
         * `subnet-id` — идентификатор подсети. Его необходимо указывать, если в выбранной зоне доступности создано две и более подсетей.
         * `assign-public-ip` — доступность хоста из интернета по публичному IP-адресу: `true` или `false`.
@@ -718,6 +720,9 @@
 
           * `type` — тип хоста: `CLICKHOUSE`.
           * `zone` — [зона доступности](../../overview/concepts/geo-scope.md).
+
+            Список зон доступности можно получить командой `yc compute zone list`.
+
           * `subnet_id` — идентификатор [подсети](../../vpc/concepts/network.md#subnet).
           * `assign_public_ip` — публичный доступ к хосту ClickHouse®: `true` или `false`.
 
@@ -1908,6 +1913,8 @@
         * `type` — тип хоста: `clickhouse` или `zookeeper`.
         * `zone-id` — зона доступности.
 
+          Список зон доступности можно получить командой `yc compute zone list`.
+
         
         * `subnet-id` — идентификатор подсети. Его необходимо указывать, если в выбранной зоне доступности создано две и более подсетей.
         * `assign-public-ip` — доступность хоста из интернета по публичному IP-адресу: `true` или `false`. Эта настройка имеет смысл только для хостов типа `CLICKHOUSE`.
@@ -2280,6 +2287,9 @@
 
           * `type` — тип хоста: `CLICKHOUSE` или `ZOOKEEPER`.
           * `zone` — [зона доступности](../../overview/concepts/geo-scope.md).
+
+            Список зон доступности можно получить командой `yc compute zone list`.
+
           * `subnet_id` — идентификатор [подсети](../../vpc/concepts/network.md#subnet).
           * `assign_public_ip` — публичный доступ к хосту ClickHouse®: `true` или `false`. Эта настройка имеет смысл только для хостов типа `CLICKHOUSE`.
 
@@ -3431,7 +3441,7 @@
 
   1. Конфигурационный файл с описанием настроек провайдера:
 
-      `provider.tf`
+      {% cut "provider.tf" %}
       
       ```hcl
       terraform {
@@ -3447,6 +3457,8 @@
         folder_id = "b1gia87mbaom********"
       }
       ```
+      
+      {% endcut %}
 
   1. Конфигурационный файл с описанием облачной сети и подсети:
 
@@ -3572,8 +3584,8 @@
   * Три хоста ClickHouse® класса `s2.micro`, размещенные в разных шардах и разных подсетях:
 
       * в шарде `shard1`, в подсети с идентификатором `e9bhbia2scnk********` в зоне доступности `ru-central1-a`;
-      * в шарде `shard2`, в подсети с идентификатором `e2lfqbm5nt9r********` в зоне доступности `ru-central1-b`;
-      * в шарде `shard3`, в подсети с идентификатором `fl8beqmjckv8********` в зоне доступности `ru-central1-d`.
+      * в шарде `shard2`, в подсети с идентификатором `e2lfqbm5nt9r********` в зоне доступности `ru-central1-d`;
+      * в шарде `shard3`, в подсети с идентификатором `fl8beqmjckv8********` в зоне доступности `ru-central1-f`.
 
   * Хранилище на сетевых SSD-дисках (`network-ssd`) размером 20 ГБ.
   * Один пользователь `user1` с паролем `user1user1`.
@@ -3593,8 +3605,8 @@
     --shard name=shard2,weight=1 \
     --shard name=shard3,weight=1 \
     --host type=clickhouse,zone-id=ru-central1-a,subnet-id=e9bhbia2scnk********,shard-name=shard1 \
-    --host type=clickhouse,zone-id=ru-central1-b,subnet-id=e2lfqbm5nt9r********,shard-name=shard2 \
-    --host type=clickhouse,zone-id=ru-central1-d,subnet-id=fl8beqmjckv8********,shard-name=shard3 \
+    --host type=clickhouse,zone-id=ru-central1-d,subnet-id=e2lfqbm5nt9r********,shard-name=shard2 \
+    --host type=clickhouse,zone-id=ru-central1-f,subnet-id=fl8beqmjckv8********,shard-name=shard3 \
     --clickhouse-resource-preset s2.micro \
     --clickhouse-disk-type network-ssd \
     --clickhouse-disk-size 20 \
@@ -3619,8 +3631,8 @@
   * Три хоста ClickHouse® класса `s2.micro`, размещенные в разных шардах и в новых подсетях, принадлежащих сети `cluster-net`:
 
       * в шарде `shard1`, в подсети `cluster-subnet-ru-central1-a` (диапазон `172.16.1.0/24`, зона доступности `ru-central1-a`).
-      * в шарде `shard2`, в подсети `cluster-subnet-ru-central1-b` (диапазон `172.16.2.0/24`, зона доступности `ru-central1-b`).
-      * в шарде `shard3`, в подсети `cluster-subnet-ru-central1-d` (диапазон `172.16.3.0/24`, зона доступности `ru-central1-d`).
+      * в шарде `shard2`, в подсети `cluster-subnet-ru-central1-d` (диапазон `172.16.2.0/24`, зона доступности `ru-central1-d`).
+      * в шарде `shard3`, в подсети `cluster-subnet-ru-central1-f` (диапазон `172.16.3.0/24`, зона доступности `ru-central1-f`).
 
   * Новая [группа безопасности по умолчанию](connect/index.md#configuring-security-groups) `cluster-sg` в сети `cluster-net`, разрешающая подключение к любому хосту кластера из любой сети (в том числе из интернета) по портам `8443` и `9440`.
   * Хранилище на сетевых SSD-дисках (`network-ssd`) размером 20 ГБ для каждого хоста ClickHouse®.
@@ -3632,7 +3644,7 @@
 
   1. Конфигурационный файл с описанием настроек провайдера:
 
-      `provider.tf`
+      {% cut "provider.tf" %}
       
       ```hcl
       terraform {
@@ -3648,6 +3660,8 @@
         folder_id = "b1gia87mbaom********"
       }
       ```
+      
+      {% endcut %}
 
   1. Конфигурационный файл с описанием облачной сети и подсетей:
 
@@ -3814,14 +3828,14 @@
   * Три хоста ClickHouse® класса `s2.micro`, размещенные в подсетях в трех разных зонах доступности:
 
     * в подсети с идентификатором `e9bhbia2scnk********` в зоне доступности `ru-central1-a`;
-    * в подсети с идентификатором `e2lfqbm5nt9r********` в зоне доступности `ru-central1-b`;
-    * в подсети с идентификатором `fl8beqmjckv8********` в зоне доступности `ru-central1-d`.
+    * в подсети с идентификатором `e2lfqbm5nt9r********` в зоне доступности `ru-central1-d`;
+    * в подсети с идентификатором `fl8beqmjckv8********` в зоне доступности `ru-central1-f`.
 
   * Три хоста ZooKeeper класса `b2.medium`, размещенные в подсетях в трех разных зонах доступности:
 
     * в подсети с идентификатором `e9bhbia2scnk********` в зоне доступности `ru-central1-a`;
-    * в подсети с идентификатором `e2lfqbm5nt9r********` в зоне доступности `ru-central1-b`;
-    * в подсети с идентификатором `fl8beqmjckv8********` в зоне доступности `ru-central1-d`.
+    * в подсети с идентификатором `e2lfqbm5nt9r********` в зоне доступности `ru-central1-d`;
+    * в подсети с идентификатором `fl8beqmjckv8********` в зоне доступности `ru-central1-f`.
 
   * Хранилище на сетевых SSD-дисках (`network-ssd`) размером 32 ГБ для каждого ClickHouse®-хоста кластера.
   * Хранилище на сетевых SSD-дисках (`network-ssd`) размером 10 ГБ для каждого ZooKeeper-хоста кластера.
@@ -3839,11 +3853,11 @@
     --environment=production \
     --network-name default \
     --host type=clickhouse,zone-id=ru-central1-a,subnet-id=e9bhbia2scnk******** \
-    --host type=clickhouse,zone-id=ru-central1-b,subnet-id=e2lfqbm5nt9r******** \
-    --host type=clickhouse,zone-id=ru-central1-d,subnet-id=fl8beqmjckv8******** \
+    --host type=clickhouse,zone-id=ru-central1-d,subnet-id=e2lfqbm5nt9r******** \
+    --host type=clickhouse,zone-id=ru-central1-f,subnet-id=fl8beqmjckv8******** \
     --host type=zookeeper,zone-id=ru-central1-a,subnet-id=e9bhbia2scnk******** \
-    --host type=zookeeper,zone-id=ru-central1-b,subnet-id=e2lfqbm5nt9r******** \
-    --host type=zookeeper,zone-id=ru-central1-d,subnet-id=fl8beqmjckv8******** \
+    --host type=zookeeper,zone-id=ru-central1-d,subnet-id=e2lfqbm5nt9r******** \
+    --host type=zookeeper,zone-id=ru-central1-f,subnet-id=fl8beqmjckv8******** \
     --clickhouse-resource-preset s2.micro \
     --clickhouse-disk-size 32 \
     --clickhouse-disk-type network-ssd \
@@ -3874,8 +3888,8 @@
     По одному хосту ClickHouse® и ZooKeeper будет размещено в новых подсетях:
 
     * `cluster-subnet-ru-central1-a`: `172.16.1.0/24`, зона доступности `ru-central1-a`.
-    * `cluster-subnet-ru-central1-b`: `172.16.2.0/24`, зона доступности `ru-central1-b`.
-    * `cluster-subnet-ru-central1-d`: `172.16.3.0/24`, зона доступности `ru-central1-d`.
+    * `cluster-subnet-ru-central1-d`: `172.16.2.0/24`, зона доступности `ru-central1-d`.
+    * `cluster-subnet-ru-central1-f`: `172.16.3.0/24`, зона доступности `ru-central1-f`.
 
     Эти подсети будут принадлежать сети `cluster-net`.
 
@@ -3890,7 +3904,7 @@
 
   1. Конфигурационный файл с описанием настроек провайдера:
 
-      `provider.tf`
+      {% cut "provider.tf" %}
       
       ```hcl
       terraform {
@@ -3906,6 +3920,8 @@
         folder_id = "b1gia87mbaom********"
       }
       ```
+      
+      {% endcut %}
 
   1. Конфигурационный файл с описанием облачной сети и подсетей:
 

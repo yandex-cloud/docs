@@ -141,6 +141,8 @@ items:
             href: operations/kubernetes-cluster/kubernetes-cluster-create.md
           - name: Изменение кластера {{ k8s }}
             href: operations/kubernetes-cluster/kubernetes-cluster-update.md
+          - name: Восстановление кластера с базовым мастером из резервной копии
+            href: operations/kubernetes-cluster/restore-zonal-cluster.md
           - name: Управление доступом к кластеру {{ k8s }}
             href: operations/kubernetes-cluster/kubernetes-cluster-access.md
           - name: >-

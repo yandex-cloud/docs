@@ -5,6 +5,7 @@ config:
     defaultRenderer: elk
 ---
 flowchart BT
+    managed-clickhouse.maintenanceTask.editor --> managed-clickhouse.operator
     mdb.viewer --> mdb.admin
     mdb.viewer --> mdb.restorer
     managed-clickhouse.clusters.connector["`managed-clickhouse.

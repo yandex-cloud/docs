@@ -332,6 +332,9 @@ alternate:
         
         * `type` — тип хоста: `mongod`, `mongoinfra`, `mongos` или `mongocfg`. По умолчанию хост имеет тип `mongod`.
         * `zone-id` — [зона доступности](../../overview/concepts/geo-scope.md).
+
+          {% include [list-zones-yc](../../_includes/list-zones-yc.md) %}
+
         * `subnet-id` — [идентификатор подсети](../../vpc/concepts/network.md#subnet). Указывается, если в выбранной зоне доступности создано больше одной подсети.
         * `assign-public-ip` — доступность хоста из интернета по публичному IP-адресу: `true` или `false`.
         * `hidden` — скрытие хоста: `true` или `false`. Если хост скрыт, он будет доступен для чтения только для прямых подключений (например, чтобы делать с него резервные копии, не добавляя нагрузку на кластер).
@@ -699,6 +702,9 @@ alternate:
      * `host` — параметры хоста:
        
        * `zone_id` — зона доступности.
+
+          {% include [list-zones-yc](../../_includes/list-zones-yc.md) %}
+
        * `subnet_id` — идентификатор подсети в выбранной зоне доступности.
        * `assign_public_ip` — публичный доступ к хосту: `true` или `false`.
        * `host_parameters` — дополнительные параметры хоста:

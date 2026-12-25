@@ -1270,6 +1270,8 @@
 
  - [Реализация защищенной высокодоступной сетевой инфраструктуры с выделением DMZ на основе Смарт-Софт NGFW](routing/high-accessible-dmz-ting.md)
 
+ - [Реализация защищенной высокодоступной сетевой инфраструктуры с выделением DMZ на основе Ideco NGFW Novum](routing/high-accessible-dmz-ideco.md)
+
  - [Создание и настройка шлюза UserGate в режиме межсетевого экрана](routing/usergate-firewall.md)
 
 ### BareMetal
@@ -1567,8 +1569,6 @@
  - [Использование данных из Object Storage для обучения модели в DataSphere](ml-ai/s3-to-datasphere.md)
 
  - [Создание сервера MLFlow для логирования экспериментов и артефактов](ml-ai/mlflow-datasphere.md)
-
- - [Дообучение моделей в DataSphere](ml-ai/models-fine-tuning.md)
 
 ### Эксплуатация DataSphere
 

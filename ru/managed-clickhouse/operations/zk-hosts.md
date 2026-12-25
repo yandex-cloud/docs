@@ -82,9 +82,9 @@ alternate:
 
      ```bash
      {{ yc-mdb-ch }} cluster add-zookeeper <имя_кластера> \
-        --host zone-id={{ region-id }}-d,subnet-name=default-d \
+        --host zone-id={{ region-id }}-f,subnet-name=default-f \
         --host zone-id={{ region-id }}-a,subnet-name=default-a \
-        --host zone-id={{ region-id }}-b,subnet-name=default-b
+        --host zone-id={{ region-id }}-d,subnet-name=default-d
      ```
 
      Если в сети, в которой расположен кластер, ровно 3 подсети, по одной в каждой зоне доступности, то явно указывать подсети для хостов необязательно: {{ mch-name }} автоматически распределит хосты по этим подсетям.
@@ -124,18 +124,18 @@ alternate:
        v4_cidr_blocks = [ "<диапазон_адресов_подсети_в_зоне_{{ region-id }}-a>" ]
      }
 
-     resource "yandex_vpc_subnet" "<имя_подсети_в_зоне_{{ region-id }}-b>" {
-       name           = "<имя_подсети_в_зоне_{{ region-id }}-b>"
-       zone           = "{{ region-id }}-b"
-       network_id     = yandex_vpc_network.<имя_сети>.id
-       v4_cidr_blocks = [ "<диапазон_адресов_подсети_в_зоне_{{ region-id }}-b>" ]
-     }
-
      resource "yandex_vpc_subnet" "<имя_подсети_в_зоне_{{ region-id }}-d>" {
        name           = "<имя_подсети_в_зоне_{{ region-id }}-d>"
        zone           = "{{ region-id }}-d"
        network_id     = yandex_vpc_network.<имя_сети>.id
        v4_cidr_blocks = [ "<диапазон_адресов_подсети_в_зоне_{{ region-id }}-d>" ]
+     }
+
+     resource "yandex_vpc_subnet" "<имя_подсети_в_зоне_{{ region-id }}-f>" {
+       name           = "<имя_подсети_в_зоне_{{ region-id }}-f>"
+       zone           = "{{ region-id }}-f"
+       network_id     = yandex_vpc_network.<имя_сети>.id
+       v4_cidr_blocks = [ "<диапазон_адресов_подсети_в_зоне_{{ region-id }}-f>" ]
      }
      ```
       
@@ -174,13 +174,13 @@ alternate:
          }
          <имя_хоста_2> = {
            type      = "ZOOKEEPER"
-           zone      = "{{ region-id }}-b"
-           subnet_id = yandex_vpc_subnet.<имя_подсети_в_зоне_{{ region-id }}-b>.id
+           zone      = "{{ region-id }}-d"
+           subnet_id = yandex_vpc_subnet.<имя_подсети_в_зоне_{{ region-id }}-d>.id
          }
          <имя_хоста_3> = {
            type      = "ZOOKEEPER"
-           zone      = "{{ region-id }}-d"
-           subnet_id = yandex_vpc_subnet.<имя_подсети_в_зоне_{{ region-id }}-d>.id
+           zone      = "{{ region-id }}-f"
+           subnet_id = yandex_vpc_subnet.<имя_подсети_в_зоне_{{ region-id }}-f>.id
          }
        }
      }
@@ -252,8 +252,8 @@ alternate:
      +-----------+--------------------------------+-------+----------+
      |    ID     |            ZONE IDS            | CORES |  MEMORY  |
      +-----------+--------------------------------+-------+----------+
-     | s1.micro  | {{ region-id }}-a, {{ region-id }}-b,  |     2 | 8.0 GB   |
-     |           | {{ region-id }}-d                  |       |          |
+     | s1.micro  | ******, ******,                |     2 | 8.0 GB   |
+     |           | ******                         |       |          |
      | ...                                                           |
      +-----------+--------------------------------+-------+----------+
      ```

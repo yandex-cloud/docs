@@ -19,8 +19,11 @@ flowchart BT
     security-deck.alertSinks.viewer["security-deck.<br>alertSinks.viewer"] --> security-deck.viewer
     security-deck.alertSinks.auditor["security-deck.<br>alertSinks.auditor"] --> security-deck.alertSinks.viewer["security-deck.<br>alertSinks.viewer"]
     security-deck.alertSinks.auditor["security-deck.<br>alertSinks.auditor"] --> security-deck.auditor
+    soar.viewer --> soar.editor
 
+    soar.viewer --> security-deck.viewer
     security-deck.auditor --> security-deck.viewer
+    soar.editor --> security-deck.editor
     security-deck.viewer --> security-deck.editor
     security-deck.editor --> security-deck.admin
 ```
@@ -71,3 +74,13 @@ flowchart BT
 * просматривать список комментариев к алертам, а также создавать, изменять и удалять комментарии.
 
 Включает разрешения, предоставляемые ролью `security-deck.alertSinks.editor`.
+
+#### soar.viewer {#soar-viewer}
+
+Роль `soar.viewer` позволяет просматривать полный список [плейбуков](../concepts/playbook.md) в Yandex Security Deck.
+
+#### soar.editor {#soar-editor}
+
+Роль `soar.editor` позволяет просматривать полный список [плейбуков](../concepts/playbook.md), а также включать и выключать плейбуки в Yandex Security Deck.
+
+Включает разрешения, предоставляемые ролью `soar.viewer`.

@@ -49,11 +49,11 @@ alternate:
 
           Если видимость приложения включена:
 
-          1. В поле **Sign On URL** задайте или измените точку входа в приложение, которая будет открываться у пользователей при переходе по ссылке из раздела «{{ ui-key.yacloud_org.center-layout.MyAccountLayout.apps_kv3qN }}» на портале «Мой аккаунт».
+          1. В поле **Sign On URL** задайте или измените точку входа в приложение, которая будет открываться у пользователей при переходе по ссылке из раздела «{{ ui-key.yacloud_org.center-layout.MyAccountLayout.apps_kv3qN }}» на портале [Мой аккаунт](../../concepts/my-account.md).
 
               {% include [app-no-sign-on-url](../../../_includes/organization/app-no-sign-on-url.md) %}
 
-          1. В поле **Отображаемое название** задайте или измените название, которое будет отображаться для приложения у пользователей на портале «Мой аккаунт».
+          1. В поле **Отображаемое название** задайте или измените название, которое будет отображаться для приложения у пользователей на портале [Мой аккаунт](../../concepts/my-account.md).
 
               {% include [app-no-display-name](../../../_includes/organization/app-no-display-name.md) %}
 
@@ -97,6 +97,8 @@ alternate:
        --id <идентификатор_приложения> \
        --new-name <имя_приложения> \
        --description <описание_приложения> \
+       --visible-in-my-apps=true \
+       --display-name "<название_приложения>" \
        --labels <ключ>=<значение>[,<ключ>=<значение>]
      ```
 
@@ -108,6 +110,8 @@ alternate:
        {% include [group-name-format](../../../_includes/organization/group-name-format.md) %}
 
      * `--description` — новое описание SAML-приложения.
+     * `--visible-in-my-apps` — видимость приложения на портале [Мой аккаунт](../../concepts/my-account.md). Чтобы показать приложение добавленным пользователям, укажите `true` и [задайте адрес входа в настройках поставщика услуг](#update-sp). Чтобы скрыть приложение, укажите `false`.
+     * `--display-name` — название приложения на портале. Необязательный параметр.
      * `--labels` — новый список [меток](../../../resource-manager/concepts/labels.md). Можно указать одну или несколько меток через запятую в формате `<ключ1>=<значение1>,<ключ2>=<значение2>`.
 
      Результат:
@@ -134,6 +138,8 @@ alternate:
        organization_id = "<идентификатор_организации>"
        name            = "<новое_имя_приложения>"
        description     = "<новое_описание_приложения>"
+       visible_in_my_apps = true
+       display_name       = "<название_приложения>"
        labels          = {
          "<ключ>" = "<значение>"
        }
@@ -147,6 +153,8 @@ alternate:
        {% include [group-name-format](../../../_includes/organization/group-name-format.md) %}
 
      * `description` — новое описание SAML-приложения.
+     * `visible_in_my_apps` — видимость приложения на портале [Мой аккаунт](../../concepts/my-account.md). Чтобы показать приложение добавленным пользователям, укажите `true` и [задайте адрес входа в настройках поставщика услуг](#update-sp). Чтобы скрыть приложение, укажите `false`.
+     * `display_name` — название приложения на портале. Необязательный параметр.
      * `labels` — новые [метки](../../../resource-manager/concepts/labels.md).
 
      Подробнее о параметрах ресурса `yandex_organizationmanager_idp_application_saml_application` читайте в [документации провайдера]({{ tf-provider-resources-link }}/organizationmanager_idp_application_saml_application).
@@ -159,7 +167,9 @@ alternate:
 
 - API {#api}
 
-  Воспользуйтесь методом REST API [Application.Update](../../idp/application/saml/api-ref/Application/update.md) для ресурса [Application](../../idp/application/saml/api-ref/Application/index.md) или вызовом gRPC API [ApplicationService/Update](../../idp/application/saml/api-ref/grpc/Application/update.md).
+    Воспользуйтесь методом REST API [update](../../idp/application/saml/api-ref/Application/update.md) для ресурса [Application](../../idp/application/saml/api-ref/Application/index.md) или вызовом gRPC API [ApplicationService/Update](../../idp/application/saml/api-ref/grpc/Application/update.md).
+
+    Чтобы показать приложение добавленным пользователям на портале [Мой аккаунт](../../concepts/my-account.md), передайте `true` в поле `visibleInMyApps` и [задайте адрес входа в настройках поставщика услуг](#update-sp). Название приложения на портале укажите в поле `displayName`. В gRPC API используйте поля `visible_in_my_apps` и `display_name`. В поле `updateMask` (`update_mask` в gRPC API) перечислите только изменяемые поля.
 
 {% endlist %}
 
@@ -194,6 +204,7 @@ alternate:
        --id <идентификатор_приложения> \
        --entity-id <идентификатор_поставщика_услуг> \
        --acs-url <url> \
+       --sign-on-url <адрес_входа> \
        --signature-mode <режим_подписи>
      ```
 
@@ -202,6 +213,7 @@ alternate:
      * `--id` — идентификатор SAML-приложения. Обязательный параметр.
      * `--entity-id` — уникальный идентификатор поставщика услуг (Service Provider). Значение должно совпадать на стороне поставщика услуг и на стороне {{ org-full-name }}.
      * `--acs-url` — URL-адрес, на который {{ org-full-name }} будет отправлять SAML-ответ. Чтобы указать несколько адресов, повторите параметр: `--acs-url <url_1> --acs-url <url_2>`. ACS URL должен соответствовать схеме `https`. Использовать протокол без шифрования допускается только в целях тестирования на локальном хосте (значения `http://127.0.0.1` и `http://localhost`).
+     * `--sign-on-url` — адрес, по которому пользователь начинает вход в приложение с портала [Мой аккаунт](../../concepts/my-account.md). Без этого адреса приложение не отображается на портале.
      * `--signature-mode` — элементы SAML-ответа, которые будут подписываться электронной подписью. Возможные значения:
        * `assertions` — только передаваемые атрибуты пользователя;
        * `response` — весь SAML-ответ целиком;
@@ -228,7 +240,7 @@ alternate:
 
   {% include [terraform-install](../../../_includes/terraform-install.md) %}
 
-  1. Опишите в конфигурационном файле новые параметры конфигурации поставщика услуг:
+  1. В описании SAML-приложения измените параметры поставщика услуг. Сохраните остальные настройки приложения, в том числе `visible_in_my_apps` и `display_name`:
 
      ```hcl
      resource "yandex_organizationmanager_idp_application_saml_application" "saml_app" {
@@ -236,6 +248,7 @@ alternate:
        name            = "<имя_приложения>"
 
        service_provider = {
+         sign_on_url = "<адрес_входа>"
          entity_id = "<идентификатор_поставщика_услуг>"
          acs_urls = [
            {
@@ -254,6 +267,7 @@ alternate:
 
      * `entity_id` — новый уникальный идентификатор поставщика услуг (Service Provider). Значение должно совпадать на стороне поставщика услуг и на стороне {{ org-full-name }}.
      * `acs_urls` — новые URL-адреса, на которые {{ org-full-name }} будет отправлять SAML-ответ. ACS URL должен соответствовать схеме `https`. Использовать протокол без шифрования допускается только в целях тестирования на локальном хосте (значения `http://127.0.0.1` и `http://localhost`).
+     * `sign_on_url` — адрес, по которому пользователь начинает вход в приложение с портала [Мой аккаунт](../../concepts/my-account.md). Без этого адреса приложение не отображается на портале.
      * `signature_mode` — новые элементы SAML-ответа, которые будут подписываться электронной подписью. Возможные значения:
        * `ASSERTIONS` — только передаваемые атрибуты пользователя;
        * `RESPONSE` — весь SAML-ответ целиком;
@@ -269,7 +283,9 @@ alternate:
 
 - API {#api}
 
-  Воспользуйтесь методом REST API [Application.Update](../../idp/application/saml/api-ref/Application/update.md) для ресурса [Application](../../idp/application/saml/api-ref/Application/index.md) или вызовом gRPC API [ApplicationService/Update](../../idp/application/saml/api-ref/grpc/Application/update.md).
+    Воспользуйтесь методом REST API [update](../../idp/application/saml/api-ref/Application/update.md) для ресурса [Application](../../idp/application/saml/api-ref/Application/index.md) или вызовом gRPC API [ApplicationService/Update](../../idp/application/saml/api-ref/grpc/Application/update.md).
+
+    В поле `serviceProvider.signOnUrl` (`service_provider.sign_on_url` в gRPC API) укажите адрес входа в приложение с портала [Мой аккаунт](../../concepts/my-account.md). В поле `updateMask` (`update_mask` в gRPC API) перечислите только изменяемые поля.
 
 {% endlist %}
 

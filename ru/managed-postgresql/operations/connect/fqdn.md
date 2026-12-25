@@ -149,10 +149,10 @@ h-<краткое_имя_хоста>-pg-<идентификатор_катало
 
     В этом примере перечисляются все хосты кластера.
 
-    Хосты имеют идентификаторы `rc1a-be***.{{ dns-zone }}`, `rc1b-5r***.{{ dns-zone }}` и `rc1d-t4***.{{ dns-zone }}`:
+    Хосты имеют идентификаторы `rc1a-be***.{{ dns-zone }}`, `rc1d-5r...{{ dns-zone }}` и `rc1f-t4***.{{ dns-zone }}`:
 
     ```bash
-    psql "host=rc1a-be***.{{ dns-zone }},rc1b-5r***.{{ dns-zone }},rc1d-t4***.{{ dns-zone }} \
+    psql "host=rc1a-be***.{{ dns-zone }},rc1d-5r***.{{ dns-zone }},rc1f-t4...{{ dns-zone }} \
           port={{ port-mpg }} \
           sslmode=verify-full \
           dbname=<имя_БД> \
@@ -186,10 +186,10 @@ h-<краткое_имя_хоста>-pg-<идентификатор_катало
 
     В этом примере перечисляются все хосты кластера.
 
-    Хосты имеют идентификаторы `rc1a-be***.{{ dns-zone }}`, `rc1b-5r***.{{ dns-zone }}` и `rc1d-t4***.{{ dns-zone }}`:
+    Хосты имеют идентификаторы `rc1a-be***.{{ dns-zone }}`, `rc1d-5r...{{ dns-zone }}` и `rc1f-t4...{{ dns-zone }}`:
 
     ```bash
-    psql "host=rc1a-be***.{{ dns-zone }},rc1b-5r***.{{ dns-zone }},rc1d-t4***.{{ dns-zone }} \
+    psql "host=rc1a-be***.{{ dns-zone }},rc1d-5r...{{ dns-zone }},rc1f-t4...{{ dns-zone }} \
           port={{ port-mpg }} \
           sslmode=verify-full \
           dbname=<имя_БД> \

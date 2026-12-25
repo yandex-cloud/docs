@@ -253,6 +253,9 @@
                 * `network-ssd-nonreplicated`.
 
         * `--zone-id` — [зона доступности](../../overview/concepts/geo-scope.md).
+
+          Список зон доступности можно получить командой `yc compute zone list`.
+
         * `--subnet-id` — [идентификатор подсети](../../vpc/concepts/network.md#subnet). Необходимо указывать, если в выбранной зоне доступности создано 2 и больше подсетей.
         * `--assign-public-ip` — флаг, который указывается, если для хостов нужен [публичный доступ](../concepts/network.md#public-access-to-a-host): `true` или `false`.
         * `--security-group-ids` — список идентификаторов [групп безопасности](../../vpc/concepts/security-groups.md).

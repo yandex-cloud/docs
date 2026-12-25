@@ -79,6 +79,12 @@ alternate:
 
 ## Посмотреть подробную информацию об алерте {#detailed-info}
 
+{% note tip %}
+
+{% include [alert-create-an-exception-tip](../../../_includes/security-deck/alert-create-an-exception-tip.md) %}
+
+{% endnote %}
+
 {% list tabs group=instructions %}
 
 - Интерфейс {{ sd-name }} {#cloud-sd}
@@ -86,7 +92,7 @@ alternate:
   1. Перейдите в сервис [{{ sd-full-name }}]({{ link-sd-main }}).
   1. На панели слева выберите ![alerts](../../../_assets/security-deck/alerts.svg) **{{ ui-key.yacloud_org.security-center.label_alerts }}** → ![alt](../../../_assets/console-icons/list-check.svg) **Очередь алертов**.
   1. В верхней части окна выберите [окружение](../../concepts/workspace.md).
-  1. Чтобы посмотреть дополнительную информацию об алерте, нажмите на строку таблицы с его именем. Открывшееся окно с подробными сведениями содержит следующие вкладки с информацией:
+  1. Чтобы посмотреть дополнительную информацию об алерте, нажмите на строку таблицы с его именем. Открывшееся окно с подробными сведениями содержит следующие вкладки:
 
       {% list tabs %}
 
@@ -105,6 +111,8 @@ alternate:
 
         Вкладка **{{ ui-key.yacloud_org.security-center.alerts.title_alert_recommendations }}** содержит рекомендации для устранения угрозы.
 
+        В алертах модулей [{{ cspm-name }}](../../concepts/cspm.md), [{{ kspm-name }}](../../concepts/kspm.md) и [{{ td-full-name }} ({{ td-name }})](../../concepts/threat-detector.md) доступны расширенные экспертные рекомендации ([плейбуки](../../concepts/playbook.md)), которые помогают быстрее анализировать алерты, оценивать риски и устранять нарушения безопасности.
+
       - {{ ui-key.yacloud_org.security-center.alerts.title_alert_comments }}
 
         Вкладка **{{ ui-key.yacloud_org.security-center.alerts.title_alert_comments }}** содержит обсуждение алерта.
@@ -114,12 +122,6 @@ alternate:
         Вкладка **{{ ui-key.yacloud_org.security-center.alerts.title_alert_history }}** содержит информацию об изменениях, происходивших с алертом.
 
       {% endlist %}
-
-      {% note tip %}
-
-      На странице алертов от модулей {{ cspm-name }} и {{ kspm-name }} вы можете [создать исключение](./work.md#create-exception).
-
-      {% endnote %}
 
 - API {#api}
 

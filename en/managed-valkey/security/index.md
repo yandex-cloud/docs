@@ -62,6 +62,10 @@ The diagram below shows available service roles and their permission inheritance
 
 {% include [managed-redis.switcher](../../_roles/managed-redis/switcher.md) %}
 
+#### managed-redis.operator {#managed-redis-operator}
+
+{% include [managed-redis.operator](../../_roles/managed-redis/operator.md) %}
+
 #### managed-redis.editor {#managed-redis-editor}
 
 {% include [managed-redis.editor](../../_roles/managed-redis/editor.md) %}

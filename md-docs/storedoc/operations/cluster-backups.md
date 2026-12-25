@@ -241,7 +241,12 @@
         * `type` — тип хоста в шардированном кластере: `mongod`, `mongoinfra`, `mongos` или `mongocfg`.
         * `shard-name` — имя шарда в шардированном кластере.
         * `zone-id` — [зона доступности](../../overview/concepts/geo-scope.md).
+      
+          Список зон доступности можно получить командой `yc compute zone list`.
+      
+        
         * `subnet-id` — [идентификатор подсети](../../vpc/concepts/network.md#subnet).
+        
         * `hidden` — скрытие хоста: `true` или `false`.
         * `secondary-delay-secs` — время отставания хоста от мастера. Может указываться только для скрытого хоста.
       
@@ -883,7 +888,12 @@
         * `type` — тип хоста в шардированном кластере: `mongod`, `mongoinfra`, `mongos` или `mongocfg`.
         * `shard-name` — имя шарда в шардированном кластере.
         * `zone-id` — [зона доступности](../../overview/concepts/geo-scope.md).
+      
+          Список зон доступности можно получить командой `yc compute zone list`.
+      
+        
         * `subnet-id` — [идентификатор подсети](../../vpc/concepts/network.md#subnet).
+        
         * `hidden` — скрытие хоста: `true` или `false`.
         * `secondary-delay-secs` — время отставания хоста от мастера. Может указываться только для скрытого хоста.
       

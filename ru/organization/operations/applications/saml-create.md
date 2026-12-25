@@ -56,6 +56,8 @@ alternate:
        --organization-id <идентификатор_организации> \
        --name <имя_приложения> \
        --description <описание_приложения> \
+       --visible-in-my-apps=true \
+       --display-name "<название_приложения>" \
        --labels <ключ>=<значение>[,<ключ>=<значение>]
      ```
 
@@ -67,6 +69,8 @@ alternate:
        {% include [group-name-format](../../../_includes/organization/group-name-format.md) %}
 
      * `--description` — описание SAML-приложения. Необязательный параметр.
+     * `--visible-in-my-apps` — видимость приложения на портале [Мой аккаунт](../../concepts/my-account.md). Чтобы показать приложение добавленным пользователям, укажите `true` и [задайте адрес входа в настройках поставщика услуг](#setup-idp). Чтобы скрыть приложение, укажите `false`.
+     * `--display-name` — название приложения на портале. Необязательный параметр.
      * `--labels` — список [меток](../../../resource-manager/concepts/labels.md). Необязательный параметр. Можно указать одну или несколько меток через запятую в формате `<ключ1>=<значение1>,<ключ2>=<значение2>`.
 
      Результат:
@@ -104,6 +108,8 @@ alternate:
        organization_id = "<идентификатор_организации>"
        name            = "<имя_приложения>"
        description     = "<описание_приложения>"
+       visible_in_my_apps = true
+       display_name       = "<название_приложения>"
        labels          = {
          "<ключ>" = "<значение>"
        }
@@ -118,6 +124,8 @@ alternate:
          {% include [group-name-format](../../../_includes/organization/group-name-format.md) %}
 
      * `description` — описание SAML-приложения. Необязательный параметр.
+     * `visible_in_my_apps` — видимость приложения на портале [Мой аккаунт](../../concepts/my-account.md). Чтобы показать приложение добавленным пользователям, укажите `true` и [задайте адрес входа в настройках поставщика услуг](#setup-idp). Чтобы скрыть приложение, укажите `false`.
+     * `display_name` — название приложения на портале. Необязательный параметр.
      * `labels` — список [меток](../../../resource-manager/concepts/labels.md). Необязательный параметр.
 
      Подробнее о параметрах ресурса `yandex_organizationmanager_idp_application_saml_application` читайте в [документации провайдера]({{ tf-provider-resources-link }}/organizationmanager_idp_application_saml_application).
@@ -132,7 +140,9 @@ alternate:
 
 - API {#api}
 
-  Воспользуйтесь методом REST API [Application.Create](../../idp/application/saml/api-ref/Application/create.md) для ресурса [Application](../../idp/application/saml/api-ref/Application/index.md) или вызовом gRPC API [ApplicationService/Create](../../idp/application/saml/api-ref/grpc/Application/create.md).
+    Воспользуйтесь методом REST API [create](../../idp/application/saml/api-ref/Application/create.md) для ресурса [Application](../../idp/application/saml/api-ref/Application/index.md) или вызовом gRPC API [ApplicationService/Create](../../idp/application/saml/api-ref/grpc/Application/create.md).
+
+
 
 {% endlist %}
 
@@ -208,6 +218,7 @@ alternate:
        --id <идентификатор_приложения> \
        --entity-id <идентификатор_поставщика_услуг> \
        --acs-url <url> \
+       --sign-on-url <адрес_входа> \
        --signature-mode <режим_подписи>
      ```
 
@@ -216,6 +227,7 @@ alternate:
      * `--id` — идентификатор SAML-приложения. Обязательный параметр.
      * `--entity-id` — уникальный идентификатор поставщика услуг (Service Provider). Значение должно совпадать на стороне поставщика услуг и на стороне {{ org-full-name }}.
      * `--acs-url` — URL-адрес, на который {{ org-full-name }} будет отправлять SAML-ответ. Чтобы указать несколько адресов, повторите параметр: `--acs-url <url_1> --acs-url <url_2>`. ACS URL должен соответствовать схеме `https`. Использовать протокол без шифрования допускается только в целях тестирования на локальном хосте (значения `http://127.0.0.1` и `http://localhost`).
+     * `--sign-on-url` — адрес, по которому пользователь начинает вход в приложение с портала [Мой аккаунт](../../concepts/my-account.md). Без этого адреса приложение не отображается на портале.
      * `--signature-mode` — элементы SAML-ответа, которые будут подписываться электронной подписью. Возможные значения:
        * `assertions` — только передаваемые атрибуты пользователя;
        * `response` — весь SAML-ответ целиком;
@@ -242,7 +254,7 @@ alternate:
 
   {% include [terraform-install](../../../_includes/terraform-install.md) %}
 
-  1. Опишите в конфигурационном файле параметры настройки SAML-приложения:
+  1. В конфигурационном файле дополните описание SAML-приложения. Сохраните ранее заданные параметры, в том числе `visible_in_my_apps` и `display_name`:
 
      ```hcl
      resource "yandex_organizationmanager_idp_application_saml_application" "saml_app" {
@@ -250,15 +262,17 @@ alternate:
        name            = "<имя_приложения>"
 
        service_provider = {
+         sign_on_url = "<адрес_входа>"
          entity_id = "<идентификатор_поставщика_услуг>"
          acs_urls  = [
            {
              url = "URL"
            }
          ]
-         security_settings = {
-           signature_mode = "RESPONSE_AND_ASSERTIONS"
-         }
+       }
+
+       security_settings = {
+         signature_mode = "RESPONSE_AND_ASSERTIONS"
        }
      }
      ```
@@ -268,10 +282,11 @@ alternate:
      * `organization_id` — [идентификатор организации](../organization-get-id.md), в которой нужно создать SAML-приложение. Обязательный параметр.
      * `entity_id` — уникальный идентификатор поставщика услуг (Service Provider). Значение должно совпадать на стороне поставщика услуг и на стороне {{ org-full-name }}.
      * `acs_urls` — список URL-адресов, на которые {{ org-full-name }} будет отправлять SAML-ответ. ACS URL должен соответствовать схеме `https`. Использовать протокол без шифрования допускается только в целях тестирования на локальном хосте (значения `http://127.0.0.1` и `http://localhost`).
+     * `sign_on_url` — адрес, по которому пользователь начинает вход в приложение с портала [Мой аккаунт](../../concepts/my-account.md). Без этого адреса приложение не отображается на портале.
      * `signature_mode` — элементы SAML-ответа, которые будут подписываться электронной подписью. Возможные значения:
-       * `ASSERTION_ONLY` — только передаваемые атрибуты пользователя;
-       * `RESPONSE_ONLY` — весь SAML-ответ целиком;
-       * `RESPONSE_AND_ASSERTION` — целиком весь SAML-ответ и (отдельно) передаваемые атрибуты.
+       * `ASSERTIONS` — только передаваемые атрибуты пользователя;
+       * `RESPONSE` — весь SAML-ответ целиком;
+       * `RESPONSE_AND_ASSERTIONS` — весь SAML-ответ и отдельно передаваемые атрибуты.
 
      Подробнее о параметрах ресурса `yandex_organizationmanager_idp_application_saml_application` читайте в [документации провайдера]({{ tf-provider-resources-link }}/organizationmanager_idp_application_saml_application).
 
@@ -283,7 +298,9 @@ alternate:
 
 - API {#api}
 
-  Воспользуйтесь методом REST API [Application.Update](../../idp/application/saml/api-ref/Application/update.md) для ресурса [Application](../../idp/application/saml/api-ref/Application/index.md) или вызовом gRPC API [ApplicationService/Update](../../idp/application/saml/api-ref/grpc/Application/update.md).
+    Воспользуйтесь методом REST API [update](../../idp/application/saml/api-ref/Application/update.md) для ресурса [Application](../../idp/application/saml/api-ref/Application/index.md) или вызовом gRPC API [ApplicationService/Update](../../idp/application/saml/api-ref/grpc/Application/update.md).
+
+
 
 {% endlist %}
 

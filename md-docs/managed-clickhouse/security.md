@@ -43,6 +43,7 @@ config:
     defaultRenderer: elk
 ---
 flowchart BT
+    managed-clickhouse.maintenanceTask.editor --> managed-clickhouse.operator
     mdb.viewer --> mdb.admin
     mdb.viewer --> mdb.restorer
     managed-clickhouse.clusters.connector["`managed-clickhouse.
@@ -112,6 +113,20 @@ flowchart BT
 #### managed-clickhouse.user {#managed-clickhouse-user}
 
 Роль `managed-clickhouse.user` позволяет использовать [кластеры ClickHouse®](concepts/index.md).
+
+#### managed-clickhouse.operator {#managed-clickhouse-operator}
+
+Роль `managed-clickhouse.operator` позволяет запускать и останавливать кластеры ClickHouse®, а также просматривать и изменять задания на их техническое обслуживание.
+
+Пользователи с этой ролью могут:
+
+* просматривать информацию о [кластерах ClickHouse®](concepts/index.md) и назначенных [правах доступа](../iam/concepts/access-control/index.md) к ним;
+* [запускать и останавливать кластеры ClickHouse®](operations/cluster-stop.md);
+* просматривать и изменять задания на [техническое обслуживание](concepts/maintenance.md) кластеров;
+* просматривать результаты [диагностики производительности](operations/performance-diagnostics.md);
+* просматривать информацию о [квотах](concepts/limits.md) и [операциях с кластерами](operations/cluster-list.md#get-operations).
+
+Включает разрешения, предоставляемые ролью `managed-clickhouse.maintenanceTask.editor`.
 
 #### managed-clickhouse.editor {#managed-clickhouse-editor}
 

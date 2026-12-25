@@ -1017,7 +1017,7 @@ alternate:
             name             = "dashboard-group"
             assign_public_ip = true
             hosts_count      = 1
-            zone_ids         = ["ru-central1-a"]
+            zone_ids         = ["{{ region-id }}-a"]
             subnet_ids       = [yandex_vpc_subnet.mysubnet.id]
             resources {
               resource_preset_id = "s2.micro"

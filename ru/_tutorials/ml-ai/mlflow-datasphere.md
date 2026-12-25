@@ -50,7 +50,7 @@
 
 ### Создайте сервисный аккаунт для {{ objstorage-name }} {#create-sa}
 
-Для доступа к бакету в {{ objstorage-name }} вам понадобится [сервисный аккаунт](../../iam/concepts/users/service-accounts.md) с ролями `storage.viewer` и `storage.uploader`.
+Для доступа к бакету в {{ objstorage-name }} вам понадобится [сервисный аккаунт](../../iam/concepts/users/service-accounts.md) с ролями `storage.viewer` и `storage.uploader`. Чтобы использовать подсеть с NAT-шлюзом, сервисному аккаунту также понадобятся роли `vpc.user` и `vpc.gateways.user`.
 
 {% list tabs group=instructions %}
 
@@ -60,10 +60,39 @@
    1. [Перейдите]({{ link-console-main }}/link/iam) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_iam }}**.
    1. Нажмите кнопку **{{ ui-key.yacloud.iam.folder.service-accounts.button_add }}**.
    1. Введите имя сервисного аккаунта, например, `datasphere-sa`.
-   1. Нажмите **{{ ui-key.yacloud.iam.folder.service-account.label_add-role }}** и назначьте сервисному аккаунту роли `storage.viewer` и `storage.uploader`.
+   1. Нажмите **{{ ui-key.yacloud.iam.folder.service-account.label_add-role }}** и назначьте сервисному аккаунту роли `storage.viewer`, `storage.uploader`, `vpc.user` и `vpc.gateways.user`.
    1. Нажмите кнопку **{{ ui-key.yacloud.iam.folder.service-account.popup-robot_button_add }}**.
 
 {% endlist %}
+
+### Создайте подсеть с NAT-шлюзом {#create-subnet}
+
+Чтобы виртуальная машина и проект {{ ml-platform-name }} могли обращаться друг к другу по внутренним IP-адресам, а проект сохранял доступ в интернет, создайте подсеть с [NAT-шлюзом](../../vpc/concepts/gateways.md).
+
+{% list tabs group=instructions %}
+
+- Консоль управления {#console}
+
+   1. В [консоли управления]({{ link-console-main }}) выберите каталог `data-folder`.
+   1. [Перейдите]({{ link-console-main }}/link/vpc) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_vpc }}**.
+   1. [Создайте облачную сеть](../../vpc/operations/network-create.md) и [подсеть](../../vpc/operations/subnet-create.md).
+   1. [Создайте NAT-шлюз](../../vpc/operations/create-nat-gateway.md) и привяжите его к подсети с помощью [таблицы маршрутизации](../../vpc/operations/static-route-create.md).
+   1. В [группе безопасности](../../vpc/concepts/security-groups.md) по умолчанию для созданной сети [добавьте правило](../../vpc/operations/security-group-add-rule.md) для входящего трафика:
+
+        * **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-port-range }}** — `8000`.
+        * **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-protocol }}** — `{{ ui-key.yacloud.common.label_tcp }}`.
+        * **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-source }}** — `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-destination-cidr }}`.
+        * **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-cidr-blocks }}** — `0.0.0.0/0`.
+
+{% endlist %}
+
+### Измените настройки проекта {#project-settings}
+
+1. {% include [find project](../../_includes/datasphere/ui-find-project.md) %}
+1. На вкладке **Настройки** в блоке **Расширенные настройки** нажмите ![pencil](../../_assets/console-icons/pencil-to-line.svg) **Редактировать**.
+1. В поле **Подсеть** выберите созданную подсеть.
+1. В поле **Сервисный аккаунт** выберите сервисный аккаунт `datasphere-sa`.
+1. Нажмите **Сохранить**.
 
 ## Создайте статический ключ доступа {#create-static-key}
 
@@ -175,7 +204,7 @@
   1. В [консоли управления]({{ link-console-main }}) выберите каталог, в котором нужно создать кластер БД.
   1. [Перейдите]({{ link-console-main }}/link/managed-postgresql) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-postgresql }}**.
   1. Нажмите кнопку **{{ ui-key.yacloud.mdb.clusters.button_create }}**.
-  1. Введите имя кластера, например `mlflow-bd`.
+  1. Введите имя кластера, например `mlflow-db`.
   1. В блоке **{{ ui-key.yacloud.mdb.forms.section_resource }}** выберите конфигурацию `s3-c2-m8`.
   1. В блоке **{{ ui-key.yacloud.mdb.forms.section_disk }}** выберите `250 ГБ`.
   1. В блоке **{{ ui-key.yacloud.mdb.forms.section_database }}** введите имя пользователя и пароль. Они понадобятся для подключения.
@@ -237,7 +266,7 @@
    ```bash
    conda install -c conda-forge mlflow
    conda install -c anaconda boto3
-   pip install psycopg2-binary
+   pip install "psycopg[binary]"
    pip install pandas
    ```
 
@@ -278,11 +307,19 @@
      aws_secret_access_key=<секретный_ключ>
      ```
 
+1. Скачайте корневой сертификат {{ yandex-cloud }}, который нужен для подключения к кластеру БД:
+
+   ```bash
+   mkdir -p ~/.postgresql
+   curl https://storage.yandexcloud.net/cloud-certs/CA.pem -o ~/.postgresql/root.crt
+   chmod 600 ~/.postgresql/root.crt
+   ```
+
 1. Запустите MLFlow Tracking Server, подставив данные вашего кластера:
 
    ```bash
-   mlflow server --backend-store-uri postgresql://<имя_пользователя>:<пароль>@<хост>:6432/db1?sslmode=verify-full --default-artifact-root s3://mlflow-bucket/artifacts -h 0.0.0.0 -p 8000
-   ```   
+   mlflow server --backend-store-uri postgresql://<имя_пользователя>:<пароль>@<хост>:6432/db1?sslmode=verify-full --default-artifact-root s3://mlflow-bucket/artifacts -h 0.0.0.0 -p 8000 --allowed-hosts <публичный_IP-адрес_виртуальной_машины>:8000,<внутренний_IP-адрес_виртуальной_машины>:8000
+   ```
 
    Проверить подключение к MLFlow можно по ссылке `http://<публичный_IP-адрес_виртуальной_машины>:8000`.
 
@@ -317,7 +354,7 @@
    StandardOutput=file:/home/<имя_пользователя_ВМ>/mlflow_logs/stdout.log
    StandardError=file:/home/<имя_пользователя_ВМ>/mlflow_errors/stderr.log
    User=<имя_пользователя_ВМ>
-   ExecStart=/bin/bash -c 'PATH=/home/<имя_пользователя_ВМ>/anaconda3/envs/mlflow_env/bin/:$PATH exec mlflow server --backend-store-uri postgresql://<имя_пользователя_БД>:<пароль>@<хост>:6432/db1?sslmode=verify-full --default-artifact-root s3://mlflow-bucket/artifacts -h 0.0.0.0 -p 8000'
+   ExecStart=/bin/bash -c 'PATH=/home/<имя_пользователя_ВМ>/anaconda3/envs/mlflow/bin/:$PATH exec mlflow server --backend-store-uri postgresql://<имя_пользователя_БД>:<пароль>@<хост>:6432/db1?sslmode=verify-full --default-artifact-root s3://mlflow-bucket/artifacts -h 0.0.0.0 -p 8000 --allowed-hosts <публичный_IP-адрес_виртуальной_машины>:8000,<внутренний_IP-адрес_виртуальной_машины>:8000'
 
    [Install]
    WantedBy=multi-user.target
@@ -358,7 +395,7 @@
 1. Установите необходимые модули:
 
     ```python
-    %pip install mlflow
+    %pip install -U mlflow typing_extensions
     ```
 
 1. Импортируйте необходимые библиотеки:

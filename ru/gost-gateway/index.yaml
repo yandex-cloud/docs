@@ -8,7 +8,7 @@ meta:
   title: '{{ gost-gateway-name }}'
   description: >-
     Узнайте, как {{ gost-gateway-name }} защищает трафик между вашей площадкой и
-    облаком с помощью шифрования по ГОСТ.
+    облаком с помощью шифрования по требованиям регуляторов.
   alternate:
     - href: ru/gost-gateway/index.yaml
       type: application/yaml

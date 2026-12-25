@@ -8,9 +8,9 @@
         * **{{ ui-key.yacloud.vpc.subnetworks.create.field_name }}** — `subnet-a`.
         * **{{ ui-key.yacloud.vpc.subnetworks.create.field_zone }}** — `{{ region-id }}-a`.
         * **{{ ui-key.yacloud.vpc.subnetworks.create.field_ip }}** — `192.168.0.0/24`.
-     1. Подсеть в зоне доступности `{{ region-id }}-b`:
-        * **{{ ui-key.yacloud.vpc.subnetworks.create.field_name }}** — `subnet-b`.
-        * **{{ ui-key.yacloud.vpc.subnetworks.create.field_zone }}** — `{{ region-id }}-b`.
+     1. Подсеть в зоне доступности `{{ region-id }}-f`:
+        * **{{ ui-key.yacloud.vpc.subnetworks.create.field_name }}** — `subnet-f`.
+        * **{{ ui-key.yacloud.vpc.subnetworks.create.field_zone }}** — `{{ region-id }}-f`.
         * **{{ ui-key.yacloud.vpc.subnetworks.create.field_ip }}** — `192.168.1.0/24`.
   1. В сети `network-1` [создайте группы безопасности](../../vpc/operations/security-group-create.md):
      1. С именем `bitrix-sg-vm` для ВМ в облаке. [Задайте правила](../../vpc/operations/security-group-add-rule.md) для этой [группы безопасности](../../vpc/concepts/security-groups.md) в соответствии с таблицей:

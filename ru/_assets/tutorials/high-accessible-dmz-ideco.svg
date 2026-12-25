@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="532" viewBox="0 0 960 532" role="img" aria-labelledby="title description">
+  <title id="title">Сегментация сети с помощью Ideco NGFW Novum</title>
+  <desc id="description">У каждого экрана три интерфейса. Порт port_1 подключен к сети mgmt, port_2 — к public, port_3 — к dmz. Экраны размещены в разных зонах доступности.</desc>
+  <defs>
+    <g id="shield">
+      <path d="M0 -16L14 -11V-1Q14 10 0 17Q-14 10 -14 -1V-11Z" fill="#5282ff"/>
+      <path d="M-7 0L-2 5L7 -5" fill="none" stroke="white" stroke-width="2"/>
+    </g>
+    <g id="vm" stroke-width="2" stroke="#5282ff" stroke-linejoin="round" fill="none">
+      <path d="M0 -15L14 -7V8L0 16L-14 8V-7ZM-14 -7L0 1L14 -7M0 1V16"/>
+    </g>
+    <g id="lb" fill="none" stroke="#5282ff" stroke-width="2">
+      <path d="M-13 0H-1V-11H12M-1 0V11H12M-1 0H12"/>
+      <g fill="white">
+        <circle cx="-13" r="4"/>
+        <circle cx="12" cy="-11" r="4"/>
+        <circle cx="12" r="4"/>
+        <circle cx="12" cy="11" r="4"/>
+      </g>
+    </g>
+    <g id="firewall">
+      <rect x="-106" y="6" width="212" height="520" rx="18" fill="white" stroke="#5282ff" stroke-width="2"/>
+      <use href="#shield" x="-39" y="38"/>
+      <text y="75">Ideco NGFW Novum</text>
+      <g fill="#f3f7ff" stroke="#b3c9ff" stroke-width="2">
+        <rect x="-90" y="95" width="180" height="72" rx="10"/>
+        <rect x="-90" y="241" width="180" height="72" rx="10"/>
+        <rect x="-90" y="387" width="180" height="72" rx="10"/>
+      </g>
+      <g font-weight="bold">
+        <text y="124">port_1 · mgmt</text>
+        <text y="270">port_2 · public</text>
+        <text y="416">port_3 · dmz</text>
+      </g>
+    </g>
+    <g id="link" stroke="#4E496B" stroke-width="2" fill="white">
+      <path d="M0 0H64"/>
+      <circle r="5"/>
+      <circle cx="64" r="5"/>
+    </g>
+  </defs>
+  <g font-family="Arial, sans-serif" font-size="17" text-anchor="middle" fill="#232342">
+    <g fill="#f3f7ff" stroke="#b3c9ff" stroke-width="2">
+      <rect x="268" y="6" width="424" height="174" rx="18"/>
+      <rect x="268" y="196" width="424" height="130" rx="18"/>
+      <rect x="268" y="342" width="424" height="184" rx="18"/>
+    </g>
+    <use href="#firewall" x="114"/>
+    <use href="#firewall" x="846"/>
+    <g font-size="23" font-weight="bold">
+      <text x="137" y="46">fw-1</text>
+      <text x="869" y="46">fw-2</text>
+    </g>
+    <g fill="#4E496B">
+      <text x="114" y="496">Зона доступности 1</text>
+      <text x="846" y="496">Зона доступности 2</text>
+    </g>
+    <text x="114" y="150">192.168.1.10</text>
+    <text x="114" y="296">172.16.1.10</text>
+    <text x="114" y="442">10.160.1.10</text>
+    <text x="846" y="150">192.168.2.10</text>
+    <text x="846" y="296">172.16.2.10</text>
+    <text x="846" y="442">10.160.2.10</text>
+    <g font-weight="bold" font-size="20">
+      <text x="480" y="38">Сеть управления · mgmt</text>
+      <text x="480" y="226">Сеть public</text>
+      <text x="480" y="372">Сеть dmz</text>
+    </g>
+    <g fill="white" stroke="#b3c9ff" stroke-width="2">
+      <rect x="288" y="54" width="184" height="108" rx="10"/>
+      <rect x="488" y="54" width="184" height="108" rx="10"/>
+      <rect x="288" y="240" width="384" height="72" rx="10"/>
+      <rect x="288" y="386" width="384" height="70" rx="10"/>
+      <rect x="288" y="472" width="184" height="40" rx="10"/>
+      <rect x="488" y="472" width="184" height="40" rx="10"/>
+    </g>
+    <use href="#vm" x="380" y="81"/>
+    <text x="380" y="122" font-weight="bold">jump-vm</text>
+    <text x="380" y="146">WireGuard</text>
+    <text x="580" y="90" fill="#5282ff" font-size="26" font-weight="bold">{ƒ}</text>
+    <text x="580" y="122" font-weight="bold">route-switcher</text>
+    <text x="580" y="146">Функция</text>
+    <use href="#lb" x="332" y="276"/>
+    <text x="504" y="269" font-weight="bold">Внешний балансировщик</text>
+    <text x="504" y="294">TCP 80 → 8080</text>
+    <use href="#lb" x="332" y="421"/>
+    <text x="504" y="415" font-weight="bold">Внутренний балансировщик</text>
+    <text x="504" y="440">10.160.1.100:8080</text>
+    <path d="M380 456V472M580 456V472" stroke="#4E496B" stroke-width="2"/>
+    <text x="380" y="498">Nginx</text>
+    <text x="580" y="498">Nginx</text>
+    <use href="#link" x="204" y="131"/>
+    <use href="#link" x="204" y="277"/>
+    <use href="#link" x="204" y="423"/>
+    <use href="#link" x="692" y="131"/>
+    <use href="#link" x="692" y="277"/>
+    <use href="#link" x="692" y="423"/>
+  </g>
+</svg>

@@ -55,8 +55,10 @@
       * `--host` — настройки хоста. Параметр задается для каждого хоста отдельно и имеет следующую структуру:
 
         * `zone-id` — [зона доступности](../../overview/concepts/geo-scope.md).
-        * `subnet-id` — идентификатор [подсети](../../vpc/concepts/network.md#subnet).
 
+          Список зон доступности можно получить командой `yc compute zone list`.
+
+        * `subnet-id` — идентификатор [подсети](../../vpc/concepts/network.md#subnet).
 
       * `--allow-degradation-to-read-only` — переход кластера в режим read-only на время изменения сервиса координации. Обязательный параметр.
 
@@ -101,20 +103,20 @@
           ...
           <имя_хоста_1> = {
             type      = "KEEPER"
-            zone      = "ru-central1-a"
-            subnet_id = yandex_vpc_subnet.<имя_подсети_в_зоне_ru-central1-a>.id
+            zone      = "<зона_доступности_1>"
+            subnet_id = yandex_vpc_subnet.<имя_подсети_в_зоне__доступности_1>.id
           }
 
           <имя_хоста_2> = {
             type      = "KEEPER"
-            zone      = "ru-central1-b"
-            subnet_id = yandex_vpc_subnet.<имя_подсети_в_зоне_ru-central1-b>.id
+            zone      = "<зона_доступности_2>"
+            subnet_id = yandex_vpc_subnet.<имя_подсети_в_зоне__доступности_2>.id
           }
 
           <имя_хоста_3> = {
             type      = "KEEPER"
-            zone      = "ru-central1-d"
-            subnet_id = yandex_vpc_subnet.<имя_подсети_в_зоне_ru-central1-d>.id
+            zone      = "<зона_доступности_3>"
+            subnet_id = yandex_vpc_subnet.<имя_подсети_в_зоне__доступности_3>.id
           }
         }
       }

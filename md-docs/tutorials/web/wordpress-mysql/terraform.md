@@ -127,13 +127,13 @@ Terraform распространяется под лицензией [Business S
           }
         
           host {
-            zone             = "ru-central1-b"
+            zone             = "ru-central1-d"
             subnet_id        = yandex_vpc_subnet.subnet-2.id
             assign_public_ip = false
           }
         
           host {
-            zone             = "ru-central1-d"
+            zone             = "ru-central1-f"
             subnet_id        = yandex_vpc_subnet.subnet-3.id
             assign_public_ip = false
           }
@@ -208,14 +208,14 @@ Terraform распространяется под лицензией [Business S
         
         resource "yandex_vpc_subnet" "subnet-2" {
           name           = "subnet2"
-          zone           = "ru-central1-b"
+          zone           = "ru-central1-d"
           network_id     = yandex_vpc_network.network-1.id
           v4_cidr_blocks = ["192.168.2.0/24"]
         }
         
         resource "yandex_vpc_subnet" "subnet-3" {
           name           = "subnet3"
-          zone           = "ru-central1-d"
+          zone           = "ru-central1-f"
           network_id     = yandex_vpc_network.network-1.id
           v4_cidr_blocks = ["192.168.3.0/24"]
         }
@@ -577,16 +577,14 @@ Terraform распространяется под лицензией [Business S
        yc managed-mysql host list --cluster-name <имя_кластера_MySQL®>
        ```
 
-       
        ```text
-       +------------------------+----------------------+---------+--------+-------------------+-----------+
-       |           NAME         |      CLUSTER ID      |  ROLE   | HEALTH |      ZONE ID      | PUBLIC IP |
-       +------------------------+----------------------+---------+--------+-------------------+-----------+
-       | rc1a-...mdb.yandexcloud.net | c9quhb1l32unm1sdn0in | MASTER  | ALIVE  | ru-central1-a | false     |
-       | rc1b-...mdb.yandexcloud.net | c9quhb1l32unm1sdn0in | REPLICA | ALIVE  | ru-central1-b | false     |
-       +------------------------+----------------------+---------+--------+-------------------+-----------+
+       +---------------------------+----------------------+---------+--------+-------------------+-----------+
+       |           NAME            |      CLUSTER ID      |  ROLE   | HEALTH |      ZONE ID      | PUBLIC IP |
+       +---------------------------+----------------------+---------+--------+-------------------+-----------+
+       | rc1a...mdb.yandexcloud.net | c9quhb1l32un******** | MASTER  | ALIVE  | ******            | false     |
+       | rc1f...mdb.yandexcloud.net | c9quhb1l32un******** | REPLICA | ALIVE  | ******            | false     |
+       +---------------------------+----------------------+---------+--------+-------------------+-----------+
        ```
-
 
      {% endlist %}
 

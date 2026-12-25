@@ -29,6 +29,52 @@
   1. Нажмите кнопку ![image](../../../_assets/console-icons/plus.svg) **Добавить роль** и выберите роль. При необходимости добавьте другие роли.
   1. Нажмите кнопку **Сохранить**.
 
+- CLI {#cli}
+
+  Если у вас еще нет интерфейса командной строки Yandex Cloud (CLI), [установите и инициализируйте его](../../../cli/quickstart.md#install).
+
+  По умолчанию используется каталог, указанный при [создании](../../../cli/operations/profile/profile-create.md) профиля CLI. Чтобы изменить каталог по умолчанию, используйте команду `yc config set folder-id <идентификатор_каталога>`. Также для любой команды вы можете указать другой каталог с помощью параметров `--folder-name` или `--folder-id`.
+  
+  Если вы обращаетесь к ресурсу по имени, поиск будет выполнен в каталоге по умолчанию. Если вы обращаетесь к ресурсу по идентификатору, поиск будет выполнен глобально — во всех каталогах с учетом прав доступа.
+
+  Используйте CLI [версии 1.58.0](../../../cli/release-notes.md#v-1-58-0) или выше.
+
+  1. Посмотрите описание команды для назначения роли:
+
+     ```bash
+     yc organization-manager idp application linked application add-access-bindings --help
+     ```
+
+  1. Назначьте роль на приложение-ссылку:
+
+     ```bash
+     yc organization-manager idp application linked application add-access-bindings \
+       --id <идентификатор_приложения> \
+       --role <идентификатор_роли> \
+       --subject <тип_субъекта>:<идентификатор_субъекта>
+     ```
+
+     Где:
+
+     * `--id` — [идентификатор приложения-ссылки](linked-get.md).
+     * `--role` — идентификатор [роли](../../security/index.md#roles-list).
+     * `--subject` — тип и идентификатор субъекта, например `userAccount:<идентификатор_пользователя>`.
+
+     Чтобы отозвать роль, замените `add-access-bindings` на `remove-access-bindings`.
+
+  1. Проверьте список назначенных ролей:
+
+     ```bash
+     yc organization-manager idp application linked application list-access-bindings \
+       <идентификатор_приложения>
+     ```
+
+- API {#api}
+
+    Чтобы посмотреть назначенные роли, воспользуйтесь методом REST API [listAccessBindings](../../idp/application/linked/api-ref/Application/listAccessBindings.md) для ресурса [Application](../../idp/application/linked/api-ref/Application/index.md) или вызовом gRPC API [ApplicationService/ListAccessBindings](../../idp/application/linked/api-ref/grpc/Application/listAccessBindings.md).
+
+    Чтобы назначить или отозвать роль, воспользуйтесь методом REST API [updateAccessBindings](../../idp/application/linked/api-ref/Application/updateAccessBindings.md) для ресурса [Application](../../idp/application/linked/api-ref/Application/index.md) или вызовом gRPC API [ApplicationService/UpdateAccessBindings](../../idp/application/linked/api-ref/grpc/Application/updateAccessBindings.md).
+
 {% endlist %}
 
 

@@ -1430,9 +1430,13 @@
 
 Роль `monium.metrics.reader` позволяет читать [метрики](../monium/metrics/quickstart.md), их значения и [метки](../resource-manager/concepts/labels.md).
 
+Роль можно назначить на весь проект Monium или на [отдельный кластер, сервис или шард](../monium/security/index.md#granular-access).
+
 #### monium.metrics.writer {#monium-metrics-writer}
 
 Роль `monium.metrics.writer` позволяет записывать [метрики](../monium/metrics/quickstart.md).
+
+Роль можно назначить на весь проект Monium или на [отдельный кластер, сервис или шард](../monium/security/index.md#granular-access).
 
 #### monium.mutes.editor {#monium-mutes-editor}
 
@@ -1489,6 +1493,8 @@
 #### monium.traces.reader {#monium-traces-reader}
 
 Роль `monium.traces.reader` позволяет просматривать данные [распределенных трассировок](../monium/traces/index.md).
+
+Роль можно назначить на весь проект Monium или на [отдельный кластер, сервис или шард](../monium/security/index.md#granular-access).
 
 #### monium.traces.writer {#monium-traces-writer}
 

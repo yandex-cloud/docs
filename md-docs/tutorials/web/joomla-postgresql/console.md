@@ -52,15 +52,15 @@
       1. В поле **Имя** укажите `joomla-network`.
       1. В поле **Дополнительно** отключите опцию **Создать подсети**.
       1. Нажмите **Создать сеть**.
-  1. Создайте подсеть в [зоне доступности](../../../overview/concepts/geo-scope.md) `ru-central1-b`:
+  1. Создайте подсеть в [зоне доступности](../../../overview/concepts/geo-scope.md) `ru-central1-d`:
 
       1. В открывшемся окне со списком сетей выберите вновь созданную сеть `joomla-network`.
       1. На панели сверху нажмите ![subnets](../../../_assets/console-icons/nodes-right.svg) **Создать подсеть**.
-      1. В поле **Имя** укажите `joomla-subnet-b`.
-      1. В поле **Зона доступности** выберите зону доступности `ru-central1-b`.
+      1. В поле **Имя** укажите `joomla-subnet-d`.
+      1. В поле **Зона доступности** выберите зону доступности `ru-central1-d`.
       1. В поле **CIDR** укажите `192.168.1.0/24`.
       1. Нажмите **Создать подсеть**.
-  1. Аналогичным образом создайте подсети `joomla-subnet-a` и `joomla-subnet-d` соответственно в зонах доступности `ru-central1-a` и `ru-central1-d`. Для этих подсетей в поле **CIDR** укажите `192.168.2.0/24` и `192.168.3.0/24`.
+  1. Аналогичным образом создайте подсети `joomla-subnet-a` и `joomla-subnet-f` соответственно в зонах доступности `ru-central1-a` и `ru-central1-f`. Для этих подсетей в поле **CIDR** укажите `192.168.2.0/24` и `192.168.3.0/24`.
 
 {% endlist %}
 
@@ -111,7 +111,7 @@
    1. В [консоли управления](https://console.yandex.cloud) выберите каталог, в котором вы создаете инфраструктуру.
    1. [Перейдите](https://console.yandex.cloud/link/vpc) в сервис **Virtual Private Cloud**.
    1. На панели слева выберите ![image](../../../_assets/console-icons/map-pin.svg) **Публичные IP-адреса** и нажмите кнопку **Зарезервировать публичный IP-адрес**.
-   1. В открывшемся окне в поле **Зона доступности** выберите `ru-central1-b` и нажмите **Зарезервировать**.
+   1. В открывшемся окне в поле **Зона доступности** выберите `ru-central1-d` и нажмите **Зарезервировать**.
 
 {% endlist %}
 
@@ -123,10 +123,10 @@
 
   1. В [консоли управления](https://console.yandex.cloud) на странице каталога, в котором вы создаете инфраструктуру, нажмите кнопку ![plus](../../../_assets/console-icons/plus.svg) **Создать ресурс** и выберите ![cpu](../../../_assets/console-icons/cpu.svg) `Виртуальная машина`.
   1. В блоке **Образ загрузочного диска** в поле **Поиск продукта** введите `Ubuntu 24.04` и выберите публичный образ [Ubuntu 24.04 LTS](https://yandex.cloud/ru/marketplace/products/yc/ubuntu-24-04-lts).
-  1. В блоке **Расположение** выберите зону доступности `ru-central1-b`.
+  1. В блоке **Расположение** выберите зону доступности `ru-central1-d`.
   1. В блоке **Сетевые настройки**:
 
-      * В поле **Подсеть** выберите сеть `joomla-network` и подсеть `joomla-subnet-b`.
+      * В поле **Подсеть** выберите сеть `joomla-network` и подсеть `joomla-subnet-d`.
       * В поле **Публичный IP-адрес** выберите `Список` и в появившемся поле выберите зарезервированный ранее публичный IP-адрес.
       * В поле **Группы безопасности** выберите созданную ранее группу безопасности `joomla-sg`.
 
@@ -514,7 +514,7 @@ ns1.yandexcloud.net.
 1. [Удалите](../../../dns/operations/resource-record-delete.md) DNS-записи, затем [удалите](../../../dns/operations/zone-delete.md) DNS-зону `joomla-zone`.
 1. [Удалите](../../../certificate-manager/operations/managed/cert-delete.md) TLS-сертификат `joomla-cert`.
 1. [Удалите](../../../vpc/operations/security-group-delete.md) группы безопасности `joomla-sg` и `postgresql-sg`.
-1. [Удалите](../../../vpc/operations/subnet-delete.md) подсети `joomla-subnet-a`, `joomla-subnet-b` и `joomla-subnet-d`.
+1. [Удалите](../../../vpc/operations/subnet-delete.md) подсети `joomla-subnet-a`, `joomla-subnet-d` и `joomla-subnet-f`.
 1. [Удалите](../../../vpc/operations/network-delete.md) облачную сеть `joomla-network`.
 
 #### Полезные ссылки {#see-also}

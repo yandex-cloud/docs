@@ -58,7 +58,7 @@ flowchart BT
     mdb.maintenanceTask.viewer --> mdb.maintenanceTask.editor
     managed-greenplum.maintenanceTask.editor --> mdb.maintenanceTask.editor
     managed-greenplum.maintenanceTask.editor["`managed-greenplum.
-    maintenanceTask.editor`"] --> managed-greenplum.editor
+    maintenanceTask.editor`"] --> managed-greenplum.operator --> managed-greenplum.editor
     managed-greenplum.auditor["`managed-greenplum.
     auditor`"] --> managed-greenplum.maintenanceTask.viewer["`managed-greenplum.
     maintenanceTask.viewer`"]

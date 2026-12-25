@@ -62,6 +62,10 @@ The diagram below shows available service roles and their permission inheritance
 
 {% include [managed-mongodb.switcher](../../_roles/managed-mongodb/switcher.md) %}
 
+#### managed-mongodb.operator {#managed-mongodb-operator}
+
+{% include [managed-mongodb.operator](../../_roles/managed-mongodb/operator.md) %}
+
 #### managed-mongodb.editor {#managed-mongodb-editor}
 
 {% include [managed-mongodb.editor](../../_roles/managed-mongodb/editor.md) %}

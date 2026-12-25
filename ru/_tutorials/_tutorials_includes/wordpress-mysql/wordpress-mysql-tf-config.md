@@ -66,13 +66,13 @@ resource "yandex_mdb_mysql_cluster" "wp-cluster" {
   }
 
   host {
-    zone             = "{{ region-id }}-b"
+    zone             = "{{ region-id }}-d"
     subnet_id        = yandex_vpc_subnet.subnet-2.id
     assign_public_ip = false
   }
 
   host {
-    zone             = "{{ region-id }}-d"
+    zone             = "{{ region-id }}-f"
     subnet_id        = yandex_vpc_subnet.subnet-3.id
     assign_public_ip = false
   }
@@ -147,14 +147,14 @@ resource "yandex_vpc_subnet" "subnet-1" {
 
 resource "yandex_vpc_subnet" "subnet-2" {
   name           = "subnet2"
-  zone           = "{{ region-id }}-b"
+  zone           = "{{ region-id }}-d"
   network_id     = yandex_vpc_network.network-1.id
   v4_cidr_blocks = ["192.168.2.0/24"]
 }
 
 resource "yandex_vpc_subnet" "subnet-3" {
   name           = "subnet3"
-  zone           = "{{ region-id }}-d"
+  zone           = "{{ region-id }}-f"
   network_id     = yandex_vpc_network.network-1.id
   v4_cidr_blocks = ["192.168.3.0/24"]
 }

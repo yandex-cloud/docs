@@ -238,7 +238,7 @@ curl \
     В результатах будут выведены шарды индекса `log-000001` и адреса хостов, на которых располагаются шарды:
 
     ```bash
-    log-000001 0 r STARTED 1 5.2kb 10.2.0.35 rc1b-lgio8pjp********.mdb.yandexcloud.net
+    log-000001 0 r STARTED 1 5.2kb 10.2.0.35 rc1f-lgio8pjp********.mdb.yandexcloud.net
     log-000001 0 p STARTED 1 5.2kb 10.1.0.4  rc1a-g36ksm4q********.mdb.yandexcloud.net 
     ```
 
@@ -256,7 +256,7 @@ curl \
 
     ```bash
     node                                       attr       value
-    rc1b-lgio8pjp********.mdb.yandexcloud.net  groupname  hot
+    rc1f-lgio8pjp********.mdb.yandexcloud.net  groupname  hot
     rc1a-g36ksm4q********.mdb.yandexcloud.net  groupname  hot
     ...
     ```
@@ -276,7 +276,7 @@ curl \
     В результатах будут выведены шарды индекса `log-000001` и новые адреса хостов, на которых располагаются шарды:
 
     ```bash
-    log-000001 0 r STARTED 1 5.2kb 10.2.0.22 rc1b-is77nbdv********.mdb.yandexcloud.net
+    log-000001 0 r STARTED 1 5.2kb 10.2.0.22 rc1f-lgio8pjp********.mdb.yandexcloud.net
     log-000001 0 p STARTED 1 5.2kb 10.1.0.25 rc1a-qocaisq1********.mdb.yandexcloud.net
     ```
 
@@ -294,7 +294,7 @@ curl \
 
     ```bash
     node                                       attr       value
-    rc1b-is77nbdv********.mdb.yandexcloud.net  groupname  cold
+    rc1f-lgio8pjp********.mdb.yandexcloud.net  groupname  cold
     rc1a-qocaisq1********.mdb.yandexcloud.net  groupname  cold
     ...
     ```
@@ -314,8 +314,8 @@ curl \
     В результатах будут выведены шарды индекса `log-000001` и адреса хостов, на которых располагаются шарды:
 
     ```bash
-    log-000001 0 r STARTED 1 4.8kb 10.2.0.22 rc1b-is77nbdv********.mdb.yandexcloud.net
-    log-000001 0 p STARTED 1 4.8kb 10.1.0.25 rc1a-qocaisq1********.mdb.yandexcloud.net 
+    log-000001 0 r STARTED 1 4.8kb 10.2.0.22 rc1a-qocaisq1********.mdb.yandexcloud.net
+    log-000001 0 p STARTED 1 4.8kb 10.1.0.25 rc1f-lgio8pjp********.mdb.yandexcloud.net 
     ```
 
     При этом размер шардов будет меньшим, так как данные были переупакованы новым кодеком с большей степенью сжатия.
