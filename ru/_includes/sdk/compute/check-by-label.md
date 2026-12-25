@@ -1,1 +1,1 @@
-Вы можете проверить, что ВМ была создана, в [консоли управления]({{ link-console-main }}). У созданной ВМ должна быть [метка](../../../resource-manager/concepts/labels) `yc-sdk:yes`.
+Вы можете проверить, что ВМ была создана, в [консоли управления]({{ link-console-main }}). У созданной ВМ должна быть [метка](../../../resource-manager/concepts/labels.md) `yc-sdk:yes`.
