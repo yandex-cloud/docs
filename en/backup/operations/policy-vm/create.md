@@ -97,7 +97,7 @@ You cannot create backup policies with some advanced settings in the {{ yandex-c
 
       Save the configuration to a `.json` file.
 
-      The example describes a configuration for a backup policy that will create [incremental](../../concepts/backup.md#types) [backups](../../concepts/backup.md) for a [backed up resource](../../concepts/index.md#protected-resources) every Monday at 00:05 (UTC+0). Only the last 10 backups will be stored.
+      The example describes a configuration for a backup policy that will create [incremental](../../concepts/backup.md#types) [backups](../../concepts/backup.md) for a [backed up resource](../../concepts/index.md#protected-resources) every Monday at 00:05 local time of the resource. Only the last 10 backups will be stored.
 
       The full specification is described in [{#T}](../../concepts/policy.md#specification).
 

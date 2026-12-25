@@ -70,7 +70,7 @@ alternate:
 
       {% endcut %}
 
-      The example presents a backup policy configuration that will create [incremental](../../concepts/backup.md#types) [backups](../../concepts/backup.md) of the [resource](../../concepts/index.md#protected-resources) every Monday at 00:05 (UTC+0). Only the last 10 backups will be stored.
+      The example presents a backup policy configuration that will create [incremental](../../concepts/backup.md#types) [backups](../../concepts/backup.md) of the [resource](../../concepts/index.md#protected-resources) every Monday at 00:05 local time of the resource. Only the last 10 backups will be stored.
 
       The full specification is described in [{#T}](../../concepts/policy.md#specification).
 

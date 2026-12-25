@@ -35,7 +35,7 @@ The backup policy specifies:
 
 * Schedule type and settings:
 
-    * `{{ ui-key.yacloud.backup.policy-form.value_schedule-type-fixed }}`: Backup frequency in hours, days, weeks, or months. Use [UTC±00:00](https://{{ lang }}.wikipedia.org/wiki/UTC±00:00) time.
+    * `{{ ui-key.yacloud.backup.policy-form.value_schedule-type-fixed }}`: Backup frequency in hours, days, weeks, or months. The start time follows the local time of the protected resource; the `next_backup_time` value is stored and shown in the API and CLI in [UTC±00:00](https://{{ lang }}.wikipedia.org/wiki/UTC±00:00).
     * `{{ ui-key.yacloud.backup.policy-form.value_schedule-type-interval }}`: Interval, in hours or days, between the end of the previous backup and the start of the new one.
 
 * [Backup retention](#retention) settings.
