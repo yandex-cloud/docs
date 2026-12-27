@@ -94,7 +94,7 @@
 1. Создайте файл `hpa.yaml` с манифестом {{ k8s-hpa }} `test-hpa`:
 
    ```yaml
-   apiVersion: autoscaling/v2beta2
+   apiVersion: autoscaling/v2
    kind: HorizontalPodAutoscaler
    metadata:
      name: test-hpa
