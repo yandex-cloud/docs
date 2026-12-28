@@ -13,4 +13,4 @@
 
     {% endcut %}
 
-1. [Загрузите](../../../storage/operations/objects/upload) файл `text.txt` в бакет для исходных данных.
+1. [Загрузите](../../../storage/operations/objects/upload.md) файл `text.txt` в бакет для исходных данных.

@@ -50,7 +50,7 @@
 
 **Телеметрия и слепые зоны**
 
-{{ cloud-logging-name }} получает журнал запросов и stdout/stderr по [модели логов](../../../../serverless-containers/concepts/logs); запросы связываются через `X-Request-Id`. [{{ at-name }}](../../../../serverless-containers/at-ref) показывает опубликованные операции управления, но не каждый invoke и не прикладное решение.
+{{ cloud-logging-name }} получает журнал запросов и stdout/stderr по [модели логов](../../../../serverless-containers/concepts/logs.md); запросы связываются через `X-Request-Id`. [{{ at-name }}](../../../../serverless-containers/at-ref.md) показывает опубликованные операции управления, но не каждый invoke и не прикладное решение.
 
 {#profile-serverless-containers-checks}
 
