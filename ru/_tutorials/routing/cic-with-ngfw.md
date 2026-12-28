@@ -38,7 +38,7 @@
 
 ## Необходимые условия {#necessary-conditions}
 
-1. Используйте [модуль `route-switcher`](https://github.com/yandex-cloud-examples/yc-route-switcher) для переключения трафика в {{ vpc-short-name }} `interconnect`, `dmz`, `app` в случае отказа основного NGFW на резервный. Модуль `route-switcher` используется в практических руководствах на основе [UserGate NGFW](../../tutorials/routing/high-accessible-dmz-usergate) или [Check Point NGFW](../../tutorials/routing/high-accessible-dmz).
+1. Используйте [модуль `route-switcher`](https://github.com/yandex-cloud-examples/yc-route-switcher) для переключения трафика в {{ vpc-short-name }} `interconnect`, `dmz`, `app` в случае отказа основного NGFW на резервный. Модуль `route-switcher` используется в практических руководствах на основе [UserGate NGFW](../../tutorials/routing/high-accessible-dmz-usergate.md) или [Check Point NGFW](../../tutorials/routing/high-accessible-dmz.md).
 1. В настроенных таблицах маршрутизации не должно быть пересекающихся префиксов с сетями, используемыми в вашей инфраструктуре.
 1. Маршруты, которые вы анонсируете из своей инфраструктуры через {{ interconnect-name }}, не должны пересекаться с адресным пространством подсетей в {{ vpc-short-name }} `interconnect`, `dmz` и `app`.
 1. IP-префиксы, добавляемые в виртуальный маршрутизатор (в примере это `A.A.A.0/24`, `B.B.B.0/24`, `C.C.0.0/16` и `D.D.0.0/16`), не должны пересекаться.

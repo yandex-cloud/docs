@@ -52,7 +52,7 @@
     * **{{ ui-key.yacloud.ydb.table.form.field_type }}** — [{{ ui-key.yacloud.ydb.table.form.label_document-table }}](../../../ydb/operations/schema.md#create-table).
     * **{{ ui-key.yacloud.ydb.table.form.label_columns }}** — одна колонка с именем `task_id` типа `String`. Установите атрибут [{{ ui-key.yacloud.ydb.table.form.column_shard }}](../../../ydb/operations/schema.md#create-table).
 
-1. [Создайте бакет](../../../storage/operations/buckets/create) с ограниченным доступом в {{ objstorage-full-name }}.
+1. [Создайте бакет](../../../storage/operations/buckets/create.md) с ограниченным доступом в {{ objstorage-full-name }}.
 
 
 ## Создайте API-функцию {#create-api-function}

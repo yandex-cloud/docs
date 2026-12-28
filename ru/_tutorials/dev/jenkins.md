@@ -258,7 +258,7 @@ Packer позволяет создавать образы дисков ВМ с �
    git clone https://github.com/<логин_на_GitHub>/yc-marketplace-vm-image-packer.git
    ```
 
-1. Внесите изменения в шаблоны Packer, находящиеся в директории `packer`. Документацию шаблонов Packer можно найти на [сайте](http://packer.io/docs/templates/index.html) разработчика. В параметрах `image_family` и `source_image_family` указываются [семейства образов](../../compute/concepts/image#family), которые будет собирать Jenkins.
+1. Внесите изменения в шаблоны Packer, находящиеся в директории `packer`. Документацию шаблонов Packer можно найти на [сайте](http://packer.io/docs/templates/index.html) разработчика. В параметрах `image_family` и `source_image_family` указываются [семейства образов](../../compute/concepts/image.md#family), которые будет собирать Jenkins.
 1. Внесите изменения в файл описания Pipeline для Jenkins `Jenkinsfile`, расположенный в корневой директории репозитория. Документация Pipeline на [сайте](https://jenkins.io/doc/book/pipeline/syntax/) разработчика.
 1. Загрузите изменения на GitHub:
 

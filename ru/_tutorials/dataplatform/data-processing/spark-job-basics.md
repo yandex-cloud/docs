@@ -89,7 +89,7 @@
 
     Подробнее о том, как собрать приложение для Spark, написанное на языке Scala, смотрите в разделе [{#T}](../../../data-proc/tutorials/run-spark-job.md#spark-submit).
 
-1. [Создайте задание Spark](../../../data-proc/operations/jobs-spark#create) с параметрами:
+1. [Создайте задание Spark](../../../data-proc/operations/jobs-spark.md#create) с параметрами:
 
     * **{{ ui-key.yacloud.dataproc.jobs.field_main-jar }}**: `s3a://<имя_бакета_для_исходных_данных>/spark-app_2.12-0.1.0-SNAPSHOT.jar`
     * **{{ ui-key.yacloud.dataproc.jobs.field_main-class }}**: `com.yandex.cloud.dataproc.scala.Main`

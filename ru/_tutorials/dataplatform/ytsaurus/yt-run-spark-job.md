@@ -26,7 +26,7 @@
 
 - Вручную {#manual}
 
-    1. [Создайте сервисный аккаунт](../../../iam/operations/sa/create) `ytsaurus-sa` с ролью `managed-ytsaurus.editor`.
+    1. [Создайте сервисный аккаунт](../../../iam/operations/sa/create.md) `ytsaurus-sa` с ролью `managed-ytsaurus.editor`.
 
     1. [Создайте сеть](../../../vpc/operations/network-create.md) с именем `ytsaurus-network`. При создании выключите опцию **{{ ui-key.yacloud.vpc.networks.create.field_is-default }}**.
     1. В сети `ytsaurus-network` [создайте подсеть](../../../vpc/operations/subnet-create.md) со следующими параметрами:

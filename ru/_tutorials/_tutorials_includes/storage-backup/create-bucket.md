@@ -27,6 +27,6 @@
 
 - API {#api}
 
-  Воспользуйтесь методом REST API [create](../../../storage/api-ref/Bucket/create) для ресурса [Bucket](../../../storage/api-ref/Bucket/), вызовом gRPC API [BucketService/Create](../../../storage/api-ref/grpc/Bucket/create) или методом S3 API [create](../../../storage/s3/api-ref/bucket/create).
+  Воспользуйтесь методом REST API [create](../../../storage/api-ref/Bucket/create.md) для ресурса [Bucket](../../../storage/api-ref/Bucket/), вызовом gRPC API [BucketService/Create](../../../storage/api-ref/grpc/Bucket/create.md) или методом S3 API [create](../../../storage/s3/api-ref/bucket/create.md).
 
 {% endlist %}
