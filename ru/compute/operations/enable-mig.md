@@ -45,7 +45,7 @@ _MIG (Multi-Instance GPU)_ — технология NVIDIA, которая по�
 
         {% note tip %}
 
-        Убедитесь, что в облаке достаточно [квот](../concepts/limits#compute-quotas) на суммарное количество GPU нужной платформы, объем RAM, количество vCPU и объем SSD-дисков для создания ВМ. Для этого используйте сервис [{{ quota-manager-full-name }}](../../quota-manager/).
+        Убедитесь, что в облаке достаточно [квот](../concepts/limits.md#compute-quotas) на суммарное количество GPU нужной платформы, объем RAM, количество vCPU и объем SSD-дисков для создания ВМ. Для этого используйте сервис [{{ quota-manager-full-name }}](../../quota-manager/).
 
         {% endnote %}
 

@@ -15,7 +15,7 @@ alternate:
 
 В случае использования [аппаратного модуля безопасности (HSM)](hsm.md) ключи шифрования генерируются внутри модуля HSM, используя встроенный в HSM надежный генератор энтропии.
 
-Криптоматериал, содержащийся в версиях ключей, недоступен в открытом виде вне сервиса {{ kms-short-name }}. Шифрование и расшифрование в {{ kms-short-name }} выполняются с помощью криптографических операций [encrypt](../api-ref/SymmetricCrypto/encrypt) и [decrypt](../api-ref/SymmetricCrypto/decrypt).
+Криптоматериал, содержащийся в версиях ключей, недоступен в открытом виде вне сервиса {{ kms-short-name }}. Шифрование и расшифрование в {{ kms-short-name }} выполняются с помощью криптографических операций [encrypt](../api-ref/SymmetricCrypto/encrypt.md) и [decrypt](../api-ref/SymmetricCrypto/decrypt.md).
 
 ## Операция Encrypt {#encryption}
 
@@ -39,7 +39,7 @@ Encrypt-операция подходит для шифрования данны
 
 ## AAD-контекст {#add-context}
 
-Additional Authenticated Data (AAD) – дополнительные данные, передаваемые на вход операций [encrypt](../api-ref/SymmetricCrypto/encrypt) и [decrypt](../api-ref/SymmetricCrypto/decrypt). Для успешного расшифрования необходимо передать такой же AAD-контекст, что был передан для шифрования. 
+Additional Authenticated Data (AAD) – дополнительные данные, передаваемые на вход операций [encrypt](../api-ref/SymmetricCrypto/encrypt.md) и [decrypt](../api-ref/SymmetricCrypto/decrypt.md). Для успешного расшифрования необходимо передать такой же AAD-контекст, что был передан для шифрования. 
 
 AAD-контекст тесно связан с шифруемыми данными (без знания AAD-контекста невозможно расшифровать шифртекст), но не повышает криптостойкость шифртекста и не является его частью. Задача AAD-контекста – защита от [confused deputy](https://en.wikipedia.org/wiki/Confused_deputy_problem) атак с помощью дополнительной проверки данных при расшифровании.
 

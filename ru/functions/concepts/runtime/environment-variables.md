@@ -34,7 +34,7 @@ alternate:
 
 ## Сертификат для доступа к управляемым базам данных {#mdb-certificate}
 
-В окружении доступен [SSL-сертификат](../../../glossary/ssl-certificate) для доступа к управляемым базам данных из вашего кода. Сертификат хранится в файле `/usr/local/share/ca-certificates/yandex-internal-ca.crt`.
+В окружении доступен [SSL-сертификат](../../../glossary/ssl-certificate.md) для доступа к управляемым базам данных из вашего кода. Сертификат хранится в файле `/usr/local/share/ca-certificates/yandex-internal-ca.crt`.
 
 ## Доверенные корневые сертификаты {#trusted-certificates}
 

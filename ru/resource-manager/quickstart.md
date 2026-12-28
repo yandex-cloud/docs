@@ -35,4 +35,4 @@ alternate:
 
 * [Назначьте роли на каталог](operations/folder/set-access-bindings.md).
 * [Назначьте роли на облако](operations/cloud/set-access-bindings.md).
-* [Создайте новое облако](operations/cloud/create).
+* [Создайте новое облако](operations/cloud/create.md).

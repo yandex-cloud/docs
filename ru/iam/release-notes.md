@@ -1108,7 +1108,7 @@ alternate:
 
 * [Добавлена](../iam/at-ref.md#data-plane-events) отправка события уровня сервисов `CreateIamToken` при создании IAM-токена.
 * Расширена область действия [API-ключей с ограниченным сроком](./concepts/authorization/api-key.md#supported-services) для работы с [{{ ydb-full-name }}](../ydb/) в режиме совместимости с {{ PG }}, [{{ postbox-full-name }}](../postbox/) и [{{ serverless-containers-full-name }}](../serverless-containers/). {{ tag-con }} {{ tag-cli }} {{ tag-tf }} {{ tag-api }}
-* Добавлено отображение даты и времени последней аутентификации сервисного аккаунта. Информация доступна в поле `last_authenticated_at` с помощью команды `yc iam user-account get` [{{ yandex-cloud }} CLI](../cli/cli-ref/iam/cli-ref/user-account/get). {{ tag-cli }}
+* Добавлено отображение даты и времени последней аутентификации сервисного аккаунта. Информация доступна в поле `last_authenticated_at` с помощью команды `yc iam user-account get` [{{ yandex-cloud }} CLI](../cli/cli-ref/iam/cli-ref/user-account/get.md). {{ tag-cli }}
 
 ## III квартал 2024 {#q3-2024}
 

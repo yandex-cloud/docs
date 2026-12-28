@@ -21,7 +21,7 @@ alternate:
   1. [Перейдите]({{ link-console-main }}/link/functions) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_serverless-functions }}**.
   1. Выберите функцию.
   1. Перейдите на вкладку **{{ ui-key.yacloud.serverless-functions.item.switch_editor }}**.
-  1. В блоке **{{ ui-key.yacloud.serverless-functions.item.editor.label_title-params }}** выберите или создайте новый [сервисный аккаунт](../../../iam/concepts/users/service-accounts) с ролью:
+  1. В блоке **{{ ui-key.yacloud.serverless-functions.item.editor.label_title-params }}** выберите или создайте новый [сервисный аккаунт](../../../iam/concepts/users/service-accounts.md) с ролью:
      * [`storage.viewer`](../../../storage/security/index.md#storage-viewer), чтобы только читать данные из смонтированного [бакета](../../../storage/concepts/bucket.md).
      * [`storage.uploader`](../../../storage/security/index.md#storage-uploader), чтобы читать данные из смонтированного бакета и записывать их в него.
   1. Раскройте секцию **{{ ui-key.yacloud.serverless-functions.item.editor.label_title-additional-parameters }}**.
