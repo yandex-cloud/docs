@@ -175,11 +175,17 @@
    }
    ```
 
-1. Отправьте тестовые запросы, подставив идентификатор модели:
+1. Создайте HTTP-клиент Triton для подключения к API нод {{ ml-platform-name }}. Укажите адрес `node-api.datasphere.yandexcloud.net` и включите HTTPS параметром `ssl=True`.
 
    ```python
    import tritonclient.http as httpclient
 
+   triton_client = httpclient.InferenceServerClient(url="node-api.datasphere.yandexcloud.net", ssl=True)
+   ```
+
+1. Отправьте тестовые запросы, подставив идентификатор модели:
+
+   ```python
    model="<идентификатор_модели_в_DataSphere>"
 
    # request model config with model ready status
