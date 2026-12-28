@@ -106,18 +106,10 @@ alternate:
 
 - AWS SDK для Python {#python}
 
-  Используйте следующий код:
+  [Создайте клиент](../../tools/sdk-python.md#aws-sdk) и вызовите метод `delete_topic`.
 
   ```python
-  @staticmethod
-    def delete_topic(topic):
-
-        try:
-            topic.delete()
-            logger.info("Deleted topic %s.", topic.arn)
-        except ClientError:
-            logger.exception("Couldn't delete topic %s.", topic.arn)
-            raise
+  client.delete_topic(TopicArn="<ARN_топика>")
   ```
 
 {% endlist %}

@@ -52,15 +52,14 @@ alternate:
 
 - AWS SDK для Python {#python}
 
-  Чтобы изменить подписку, используйте следующий код:
+  [Создайте клиент](../../tools/sdk-python.md#aws-sdk) и вызовите метод `set_subscription_attributes`.
 
   ```python
-  try:
-    response = sns.set_subscription_attributes(
-      SubscriptionArn='<subscription_arn>',
-      AttributeName='<attribute_name>',
-      AttributeValue='<new_value>'
-    )
+  client.set_subscription_attributes(
+      SubscriptionArn="<ARN_подписки>",
+      AttributeName="<имя_атрибута>",
+      AttributeValue="<значение_атрибута>",
+  )
   ```
 
 {% endlist %}
@@ -91,12 +90,10 @@ alternate:
 
 - AWS SDK для Python {#python}
 
-  Используйте следующий код:
+  [Создайте клиент](../../tools/sdk-python.md#aws-sdk) и вызовите метод `unsubscribe`.
 
   ```python
-  try:
-    response = sns.unsubscribe(
-      SubscriptionArn='<ARN_подписки>'
+  client.unsubscribe(SubscriptionArn="<ARN_подписки>")
   ```
 
 {% endlist %}
