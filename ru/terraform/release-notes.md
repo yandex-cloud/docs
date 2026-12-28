@@ -1239,7 +1239,10 @@ alternate:
 ##### BUG FIXES:
 * serverless: fixed in-place specification updates for yandex_serverless_workflow
 * opensearch: fixed xor check for `disk_size` and `disk_size_gb`
-* fix: opensearch sweeper## 0.217.0 (July 16, 2026)
+* fix: opensearch sweeper
+
+## 0.217.0 (July 16, 2026)
+
 ##### FEATURES:
 * postgresql: add write-only `password_wo` and `password_wo_version` attributes to set password without storing it in state
 * smartwebsecurity: add MatchList into piblic terraform + update public terraform for SecurityProfile, ARL, WAF
@@ -1247,7 +1250,10 @@ alternate:
 * trino: add `managed_cluster_id` option to `metastore` in `yandex_trino_catalog` resource and data source
 ##### BUG FIXES:
 * storage: yandex_storage_bucket_iam_binding is now removed from state when the bucket is deleted outside terraform, instead of failing refresh
-* iam: destroying a yandex_*_iam_binding or yandex_*_iam_member no longer emits a bogus warning about missing bindings## 0.216.0 (July 13, 2026)
+* iam: destroying a yandex_*_iam_binding or yandex_*_iam_member no longer emits a bogus warning about missing bindings
+
+## 0.216.0 (July 13, 2026)
+
 ##### FEATURES:
 * yandex_mdb_mongodb: support autocompact config settings
 * compute: added new data source and resource yandex_compute_reserved_instance_pool
@@ -1255,7 +1261,10 @@ alternate:
 ##### ENHANCEMENTS:
 * compute: added `reserved_instance_pool_id` option to instance`
 ##### WARNING:
-* mdb_clickhouse: mdb_clickhouse_cluster v1 deprecation## 0.215.0 (July 9, 2026)
+* mdb_clickhouse: mdb_clickhouse_cluster v1 deprecation
+
+## 0.215.0 (July 9, 2026)
+
 ##### FEATURES:
 * yandex_mdb_mongodb_user: support creating IAM users via new `auth_type` attribute (`PASSWORD` or `IAM`)
 * mongodb: add tri-state `deletion_protection` attribute (`true`/`false`/`null`) to yandex_mdb_mongodb_database and yandex_mdb_mongodb_user
@@ -1263,7 +1272,10 @@ alternate:
 * mongodb: add yandex_mdb_mongodb_backup_retention_policy resource and datasource
 * valkey: add yandex_mdb_redis_backup_retention_policy resource and datasource
 * mysql: add yandex_mdb_mysql_backup_retention_policy resource and datasource
-* postgresql: add yandex_mdb_postgresql_backup_retention_policy resource and datasource## 0.214.0 (July 6, 2026)
+* postgresql: add yandex_mdb_postgresql_backup_retention_policy resource and datasource
+
+## 0.214.0 (July 6, 2026)
+
 ##### FEATURES:
 * serverless: added new data source yandex_serverless_workflow
 * serverless: added new resource yandex_serverless_workflow_iam_binding
@@ -1271,33 +1283,54 @@ alternate:
 * cloudregistry: add `yandex_cloudregistry_folder` resource and data source
 ##### BUG FIXES:
 * crypto: managed certificate `challenge_count` parameter now does not make certificate creation to fail if mispredicted
-* iam: yandex_*_iam_binding resources are now removed from state when the parent resource is deleted outside terraform, instead of failing refresh## 0.213.0 (June 29, 2026)
+* iam: yandex_*_iam_binding resources are now removed from state when the parent resource is deleted outside terraform, instead of failing refresh
+
+## 0.213.0 (June 29, 2026)
+
 ##### FEATURES:
 * mdb_clickhouse: SSD cache dictionaries support
 ##### WARNING:
-* loadtesting: `yandex_loadtesting_agent` resource and data source have been removed because the Yandex Cloud Load Testing service is shut down## 0.212.0 (June 25, 2026)
+* loadtesting: `yandex_loadtesting_agent` resource and data source have been removed because the Yandex Cloud Load Testing service is shut down
+
+## 0.212.0 (June 25, 2026)
+
 ##### FEATURES:
 * mysql: add yandex_mdb_mysql_user_v2 resource and datasource
 * datatransfer: add collapse_inherit_table to pg_source `yandex_datatransfer_endpoint` and skip_utc_conversion to `yandex_datatransfer_transfer`
 ##### BUG FIXES:
-* postgresql: yandex_mdb_postgresql_cluster_v2 now keeps a cluster in state on failed create/restore, so it stays managed by terraform instead of being orphan## 0.211.0 (June 22, 2026)
+* postgresql: yandex_mdb_postgresql_cluster_v2 now keeps a cluster in state on failed create/restore, so it stays managed by terraform instead of being orphan
+
+## 0.211.0 (June 22, 2026)
+
 ##### FEATURES:
 * yandex_storage_bucket: support INTELLIGENT_TIERING storage class
 * kubernetes: ForceNew is set to false for yandex_kubernetes_node_group.node_taints (updates on node group taints do not recreate node groups)
 ##### ENHANCEMENTS:
-* opensearch: update docs## 0.210.0 (June 18, 2026)
+* opensearch: update docs
+
+## 0.210.0 (June 18, 2026)
+
 ##### FEATURES:
 * trino: add `user_s3` option to `exchange_manager` in trino_cluster resource
 ##### BUG FIXES:
 * postgresql: fix `yandex_mdb_postgresql_cluster` resetting host `priority` to 0 when it is not set in config
 * postgresql: fix `yandex_mdb_postgresql_cluster_v2` resetting host `priority` to 0 when it is not set in config
 ##### ENHANCEMENTS:
-* vpc: added `service_name` and `dns_records` parameters in `yandex_vpc_private_endpoint` resource and data source.## 0.209.0 (June 15, 2026)
+* vpc: added `service_name` and `dns_records` parameters in `yandex_vpc_private_endpoint` resource and data source.
+
+## 0.209.0 (June 15, 2026)
+
 ##### FEATURES:
 * redis: add databases parameter to yandex_mdb_redis_user resource
-* opensearch: add server flags compliance_enabled,log_request_body,log_search_queries,log_data_modifications,log_index_metadata_access,log_monitoring_checks,log_index_maintenance,log_backup_operations## 0.208.0 (June 8, 2026)
+* opensearch: add server flags compliance_enabled,log_request_body,log_search_queries,log_data_modifications,log_index_metadata_access,log_monitoring_checks,log_index_maintenance,log_backup_operations
+
+## 0.208.0 (June 8, 2026)
+
 ##### FEATURES:
-* mdb_clickhouse: add host recreation option## 0.207.0 (June 4, 2026)
+* mdb_clickhouse: add host recreation option
+
+## 0.207.0 (June 4, 2026)
+
 ##### FEATURES:
 * mdb_clickhouse: support external dictionaries management
 * mdb_postgresql: add `connection_manager` configuration block to the `yandex_mdb_postgresql_cluster` resource and datasource (SDKv2)
@@ -1309,29 +1342,44 @@ alternate:
 * postgresql: possibility to create cluster with replication_source via yandex_mdb_postgresql_cluster_v2
 * mysql: possibility to create cluster with replication_source via yandex_mdb_mysql_cluster_v2
 ##### BUG FIXES:
-* mdb_clickhouse: fix cloud_storage.move_factor causing inconsistent state on create when unset## 0.206.0 (May 28, 2026)
+* mdb_clickhouse: fix cloud_storage.move_factor causing inconsistent state on create when unset
+
+## 0.206.0 (May 28, 2026)
+
 ##### FEATURES:
 * opensearch: add `disk_size_gb` for `resources`
 * dns: add new resource and data-source `yandex_dns_inbound_endpoint` and new resource `yandex_dns_inbound_endpoint_iam_binding`
-* opensearch: add `disk_size_gb_limit` for `disk_size_autoscaling`## 0.205.0 (May 25, 2026)
+* opensearch: add `disk_size_gb_limit` for `disk_size_autoscaling`
+
+## 0.205.0 (May 25, 2026)
+
 ##### FEATURES:
 * opensearch: add `WARM` and `INGEST` nodegroups roles support
 ##### BUG FIXES:
 * mdb_clickhouse: fix connection_manager known after apply in terraform plan
-* mdb_clickhouse: allow passing variables to shard and hosts properties## 0.204.0 (May 18, 2026)
+* mdb_clickhouse: allow passing variables to shard and hosts properties
+
+## 0.204.0 (May 18, 2026)
+
 ##### FEATURES:
 * compute: add `aws_v2_http_endpoint` and `aws_v2_http_token` options to yandex_compute_instance
 ##### BUG FIXES:
 * clickhouse: fix deprecated version in `yandex_mdb_clickhouse_cluster_*` tests
 ##### ENHANCEMENTS:
-* postgresql: remove 13 and 13-1c postgresql versions support## 0.203.0 (May 14, 2026)
+* postgresql: remove 13 and 13-1c postgresql versions support
+
+## 0.203.0 (May 14, 2026)
+
 ##### FEATURES:
 * alb: add `external_address` support in `Target`
 * smartwebsecurity: Request condition (param/header/cookie/body matchers) in ycp_smartwebsecurity_waf_waf_profile exclusion rules
 ##### BUG FIXES:
 * mdb_clickhouse: fix creation of resource `mdb_clickhouse_cluster_v2` with cloud_storage enabled with default params
 ##### ENHANCEMENTS:
-* dns: fix documentation for `yandex_dns_firewall`## 0.202.0 (May 7, 2026)
+* dns: fix documentation for `yandex_dns_firewall`
+
+## 0.202.0 (May 7, 2026)
+
 ##### FEATURES:
 * mdb_clickhouse: add performance diagnostics settings enabled and processes_refresh_interval
 * alb: add `preserve_http1_header_casing` support in `HTTPHandler`
@@ -1341,7 +1389,10 @@ alternate:
 * redis: fix pending changes after apply by reading user-set values (UserConfig) instead of EffectiveConfig
 * mdb_clickhouse: fix creation of resource `mdb_clickhouse_user` with empty permissions
 ##### ENHANCEMENTS:
-* SmartWebSecurity: migration from TF 1.0 to TF 2.0## 0.201.0 (April 23, 2026)
+* SmartWebSecurity: migration from TF 1.0 to TF 2.0
+
+## 0.201.0 (April 23, 2026)
+
 ##### FEATURES:
 * dns: add new resource and data-source `yandex_dns_firewall` and new resource `yandex_dns_firewall_iam_binding`
 * mdb_clickhouse: support cluster restore from backup
@@ -1350,22 +1401,37 @@ alternate:
 * organizationmanager: add `organizationmanager_mfa_enforcement_excluded_audience` resource
 ##### ENHANCEMENTS:
 * vpc: added optional address parameter for internal addresses to yandex_vpc_address
-* kafka: Add an option for setting managed kafka `transactional.id.expiration.ms` parameter## 0.200.0 (April 20, 2026)
+* kafka: Add an option for setting managed kafka `transactional.id.expiration.ms` parameter
+
+## 0.200.0 (April 20, 2026)
+
 ##### BUG FIXES:
-* mdb_clickhouse: fix creation of resource `mdb_clickhouse_cluster_v2` with `default_database`## 0.199.0 (April 16, 2026)
+* mdb_clickhouse: fix creation of resource `mdb_clickhouse_cluster_v2` with `default_database`
+
+## 0.199.0 (April 16, 2026)
+
 ##### ENHANCEMENTS:
-* mysql: Disable disk shrinking during autoscaling in MySQL cluster## 0.198.0 (April 13, 2026)
+* mysql: Disable disk shrinking during autoscaling in MySQL cluster
+
+## 0.198.0 (April 13, 2026)
+
 ##### FEATURES:
 * CloudOrganization: added new password policy to userpool - password blacklist policy
 * lockbox_secret_version_entry: added new data source to retrieve a single secret entry by key
-* Kafka: Terraform Provider: add iceberg sink connector## 0.197.0 (April 9, 2026)
+* Kafka: Terraform Provider: add iceberg sink connector
+
+## 0.197.0 (April 9, 2026)
+
 ##### FEATURES:
 * function_trigger: added `workflow` invocation target support for Workflows
 * ClickHouse: Terraform Provider: add cluster extension management
 ##### BUG FIXES:
 * serverless: fix bug with batch_cutoff in triggers
 * postgresql: fix generating update mask for config_spec.disk_size_autoscaling.* parameters
-* mdb_clickhouse: fixed a bug with adding zookeeper/keeper hosts## 0.196.0 (April 2, 2026)
+* mdb_clickhouse: fixed a bug with adding zookeeper/keeper hosts
+
+## 0.196.0 (April 2, 2026)
+
 ##### FEATURES:
 * mysql: add yandex_mdb_mysql_database_v2 resource and datasource
 * metastore: add warehouse_config support to yandex_metastore_cluster resource and data source
@@ -1374,16 +1440,28 @@ alternate:
 * mdb_clickhouse: prevent "new element appeared" error for implicitly created shards
 * CDN: fix resource options disable_proxy_force_ranges and proxy_cache_methods_set
 * opensearch: fix subnets compare in special envirionment
-* crypto: fixed plugin crash when trying to create certificate using YC Certificate Manager with incorrect params## 0.195.0 (March 30, 2026)
+* crypto: fixed plugin crash when trying to create certificate using YC Certificate Manager with incorrect params
+
+## 0.195.0 (March 30, 2026)
+
 ##### FEATURES:
-* datacatalog: new yandex_datacatalog_catalog resource and data-source were added## 0.194.0 (March 26, 2026)
+* datacatalog: new yandex_datacatalog_catalog resource and data-source were added
+
+## 0.194.0 (March 26, 2026)
+
 ##### WARNING:
-* mdb_kafka: deprecate Kafka 3.6 version, use 3.9 instead## 0.193.0 (March 19, 2026)
+* mdb_kafka: deprecate Kafka 3.6 version, use 3.9 instead
+
+## 0.193.0 (March 19, 2026)
+
 ##### BUG FIXES:
 * mdb_clickhouse: fixed false positive conflict validation for ClickHouse resources
 * mdb_clickhouse: set computed to false for compression level setting
 * mdb_clickhouse: fixed a bug where you could not set resources for KEEPER hosts
-* mdb_clickhouse: handle null/empty set equivalence for security_group_ids## 0.192.0 (March 16, 2026)
+* mdb_clickhouse: handle null/empty set equivalence for security_group_ids
+
+## 0.192.0 (March 16, 2026)
+
 ##### FEATURES:
 * opensearch: add server config "search_max_buckets"
 * vpc: added internal addresses to `yandex_vpc_address` resource and datasource
@@ -1394,12 +1472,18 @@ alternate:
 * mysql: fix permissions management via yandex_mdb_mysql_user
 ##### ENHANCEMENTS:
 * cloud_desktops: support `labels` and `description` for cloud desktop resources
-* mdb_clickhouse: when creating zookeeper/keeper, set the convert_tables_to_replica parameter to true by default## 0.191.0 (March 5, 2026)
+* mdb_clickhouse: when creating zookeeper/keeper, set the convert_tables_to_replica parameter to true by default
+
+## 0.191.0 (March 5, 2026)
+
 ##### FEATURES:
 * kubernetes: add "node_template.reserved_instance_pool_id" and "variables" attributes in "yandex_kubernetes_node_group"
 ##### BUG FIXES:
 * organizationmanager: fix update_mask and field deletion for idp userpool
-* postgresql: make folder_id in yandex_mdb_postgresql_cluster datasource optional, to resolve cluster by name and folder## 0.190.0 (February 26, 2026)
+* postgresql: make folder_id in yandex_mdb_postgresql_cluster datasource optional, to resolve cluster by name and folder
+
+## 0.190.0 (February 26, 2026)
+
 ##### FEATURES:
 * DNS: Added a human-readable description to dns recordset resource.
 * compute: add `kms_key_id` option to local_disks
@@ -1408,9 +1492,15 @@ alternate:
 * postgresql: deprecate pool_discard field, add new field pooler_pool_discard instead
 * opensearch: fix migration from schema version 0
 ##### WARNING:
-* sharded_postgresql: `console_password` for `yandex_mdb_sharded_postgresql_cluster` config is now deprecated## 0.189.0 (February 23, 2026)
+* sharded_postgresql: `console_password` for `yandex_mdb_sharded_postgresql_cluster` config is now deprecated
+
+## 0.189.0 (February 23, 2026)
+
 ##### FEATURES:
-* kubernetes: add "workload_identity_federation" attribute to k8s node-group resource and data-source## 0.188.0 (February 19, 2026)
+* kubernetes: add "workload_identity_federation" attribute to k8s node-group resource and data-source
+
+## 0.188.0 (February 19, 2026)
+
 ##### FEATURES:
 * datalens: add yandex_datalens_connection resource and data source
 * opensearch: add server configs max_clause_count,fielddata_cache_size,reindex_remote_whitelist
@@ -1419,7 +1509,10 @@ alternate:
 * CDN: Fix host options (Issue #365)
 ##### ENHANCEMENTS:
 * kafka: add support for version 4 in `getSuffixVersion`
-* spark: fixed acc test## 0.187.0 (February 16, 2026)
+* spark: fixed acc test
+
+## 0.187.0 (February 16, 2026)
+
 ##### FEATURES:
 * airflow: add `yandex_airflow_cluster_iam_binding` resource
 * clickhouse: add `yandex_mdb_clickhouse_cluster_iam_binding` resource
@@ -1438,29 +1531,47 @@ alternate:
 * mdb_clickhouse: added support for disk size autoscaling
 ##### BUG FIXES:
 * CDN: Fix query params (Issue #368)
-* mdb_clickhouse: allow adding zookeeper hosts with zookeeper.resources in same apply## 0.186.0 (February 12, 2026)
+* mdb_clickhouse: allow adding zookeeper hosts with zookeeper.resources in same apply
+
+## 0.186.0 (February 12, 2026)
+
 ##### ENHANCEMENTS:
-* mdb_clickhouse: add ConfigValidators to prevent conflicting `clickhouse.resources` and `shards[*].resources` configuration## 0.185.0 (February 9, 2026)
+* mdb_clickhouse: add ConfigValidators to prevent conflicting `clickhouse.resources` and `shards[*].resources` configuration
+
+## 0.185.0 (February 9, 2026)
+
 ##### FEATURES:
 * general: update docs format
 * general: add id field for iam_member and iam_binding resources
 ##### BUG FIXES:
 * general: add timeouts update for resources with unimplemented update
 ##### WARNING:
-* mdb: remove sqlserver resources and docs## 0.184.0 (February 5, 2026)
+* mdb: remove sqlserver resources and docs
+
+## 0.184.0 (February 5, 2026)
+
 ##### ENHANCEMENTS:
 * mdb_clickhouse: add support for batch shard operations in cluster management
-* mdb_clickhouse: add `query_metric_log_enabled`, `query_metric_log_retention_size`, and `query_metric_log_retention_time` options## 0.183.0 (February 2, 2026)
+* mdb_clickhouse: add `query_metric_log_enabled`, `query_metric_log_retention_size`, and `query_metric_log_retention_time` options
+
+## 0.183.0 (February 2, 2026)
+
 ##### FEATURES:
 * connection_manager: add lockbox_secret_spec block into yandex_connectionmanager_connection
 ##### BUG FIXES:
 * serverless: fix timer trigger creation
 * opensearch: fix operation status while errors
-* postgresql: fix yandex_mdb_postgresql_user changes on pgaudit management## 0.182.0 (January 29, 2026)
+* postgresql: fix yandex_mdb_postgresql_user changes on pgaudit management
+
+## 0.182.0 (January 29, 2026)
+
 ##### FEATURES:
 * datatransfer: add `yandex_datatransfer_transfer` resource and data-source
 ##### BUG FIXES:
-* mdb_clickhouse: fix import state for user by setting `generate_password` to false## 0.181.0 (January 26, 2026)
+* mdb_clickhouse: fix import state for user by setting `generate_password` to false
+
+## 0.181.0 (January 26, 2026)
+
 ##### FEATURES:
 * mdb_kafka: add `message_timestamp_type` support for Kafka topic configuration
 * mdb_clickhouse: add `mdb_clickhouse_cluster_v2` data source
@@ -1468,14 +1579,20 @@ alternate:
 * clickhouse: fix deprecated version in `yandex_mdb_clickhouse_cluster_v2`
 ##### ENHANCEMENTS:
 * general: add yc tools initialization service call
-* mdb_clickhouse: fix table reference format in `select_from_information_schema_requires_grant` and `select_from_system_db_requires_grant` descriptions## 0.180.0 (January 22, 2026)
+* mdb_clickhouse: fix table reference format in `select_from_information_schema_requires_grant` and `select_from_system_db_requires_grant` descriptions
+
+## 0.180.0 (January 22, 2026)
+
 ##### FEATURES:
 * trino: add `private_access` field to trino_cluster resource
 * CloudOrganization: added new userpool domain resource
 * postgresql: user_password_encryption management via terraform
 ##### ENHANCEMENTS:
 * mdb_clickhouse: fix description for `log_processors_profiles` attribute to reference correct system table
-* mdb_clickhouse: ensure consistent ordering of shard names in cluster configuration## 0.179.0 (January 19, 2026)
+* mdb_clickhouse: ensure consistent ordering of shard names in cluster configuration
+
+## 0.179.0 (January 19, 2026)
+
 ##### FEATURES:
 * mdb: add `mdb_clickhouse_cluster_v2` resource
 * CloudOrganization: new resources for idp SAML and OAuth application assignments
@@ -1485,7 +1602,10 @@ alternate:
 * datatransfer: fix endpoint recreation on rename
 * yandex_vpc_security_group_rule: fixed update of cidr block properties
 ##### ENHANCEMENTS:
-* ytsaurus: add `changelogs` option in `storage.ssd` for dynamic table changelogs configuration## 0.178.0 (January 15, 2026)
+* ytsaurus: add `changelogs` option in `storage.ssd` for dynamic table changelogs configuration
+
+## 0.178.0 (January 15, 2026)
+
 ##### FEATURES:
 * yandex_storage_bucket: parameter disabled_statickey_auth is added.
 * trino_catalog: add Greenplum/Cloudberry connector support
@@ -1497,15 +1617,24 @@ alternate:
 * postgresql: fix yandex_mdb_postgresql_user plan/apply with more then 100 permissions (add owner permissions)
 * yandex_vpc_security_group_rule: fixed update of `description` and `labels` fields
 ##### ENHANCEMENTS:
-* postgresql: manage access to cluster by yandex_query via terraform## 0.177.0 (December 18, 2025)
+* postgresql: manage access to cluster by yandex_query via terraform
+
+## 0.177.0 (December 18, 2025)
+
 ##### FEATURES:
 * trino: add resource groups and query properties configuration to cluster
 ##### BUG FIXES:
-* CloudOrganization: fixed sensitive fields for idp_user## 0.176.0 (December 15, 2025)
+* CloudOrganization: fixed sensitive fields for idp_user
+
+## 0.176.0 (December 15, 2025)
+
 ##### BUG FIXES:
 * mysql: cluster `access` and `performance_diagnostics` fields fix
 ##### ENHANCEMENTS:
-* mdb_kafka: add support for Kafka 4## 0.175.0 (December 12, 2025)
+* mdb_kafka: add support for Kafka 4
+
+## 0.175.0 (December 12, 2025)
+
 ##### FEATURES:
 * OrganizationManager: added idp saml signature certificate resource and datasource
 * trino_catalog: add MySQL connector support
@@ -1525,14 +1654,20 @@ alternate:
 * CloudOrganization: fixed examples in Idp Saml Applications docs
 ##### WARNING:
 * mdb_greenplum: deprecate `6_22` config version, use `6` instead
-* iam: deprecate `scope`, use `scopes` instead## 0.174.0 (December 4, 2025)
+* iam: deprecate `scope`, use `scopes` instead
+
+## 0.174.0 (December 4, 2025)
+
 ##### FEATURES:
 * clickhouse: added field `engine` to yandex_mdb_clickhouse_database resources.
 * mdb_kafka: add disk_encryption_key_id field support for kafka clusters
 ##### ENHANCEMENTS:
 * CloudOrganization: updated password quality policy fields in idp.userpool
 * mongodb: support resetting settings to default via update mask
-* mdb_mysql: add link to API proto specifications in `mysql_config` description## 0.173.0 (December 1, 2025)
+* mdb_mysql: add link to API proto specifications in `mysql_config` description
+
+## 0.173.0 (December 1, 2025)
+
 ##### FEATURES:
 * OrganizationManager: added idp saml application resource and datasource
 * OrganizationManager: added idp oauth application resource and datasource
@@ -1540,17 +1675,26 @@ alternate:
 ##### ENHANCEMENTS:
 * mdb_kafka: add `patch_version` read-only attribute
 * iam: add `labels` option to `yandex_iam_service_account` resource
-* audittrails: add `codec` option for YDS trails## 0.172.0 (November 25, 2025)
+* audittrails: add `codec` option for YDS trails
+
+## 0.172.0 (November 25, 2025)
+
 ##### FEATURES:
 * cloud_desktops: add cloud_desktops to terraform
 ##### BUG FIXES:
-* postgresql: fix infinite changes on plan/apply after shared_preload_libraries deletion## 0.171.0 (November 17, 2025)
+* postgresql: fix infinite changes on plan/apply after shared_preload_libraries deletion
+
+## 0.171.0 (November 17, 2025)
+
 ##### BUG FIXES:
 * mysql: user permission REFERENCES added
 ##### ENHANCEMENTS:
 * connectionmanager: add `storedoc` option
 ##### WARNING:
-* kubernetes: deprecate `1.30` version, use `1.31` instead## 0.170.0 (November 13, 2025)
+* kubernetes: deprecate `1.30` version, use `1.31` instead
+
+## 0.170.0 (November 13, 2025)
+
 ##### FEATURES:
 * airflow: dag-processor configuring has been added for airflow 3.0+
 * CDN: cdn_resource "stale" option
@@ -1570,7 +1714,10 @@ alternate:
 * kafka: fix cluster recreation during ZooKeeper to KRaft migration - cluster now updates in-place and change default Kafka version in tests from 3.5 to 3.6 and fix HA test configuration for Kafka 3.6 KRaft-combine mode - use 3 zones instead of 2
 ##### ENHANCEMENTS:
 * airflow: health has been removed from provider
-* trino: extend acceptance tests for catalog## 0.169.0 (October 30, 2025)
+* trino: extend acceptance tests for catalog
+
+## 0.169.0 (October 30, 2025)
+
 ##### FEATURES:
 * OrganizationManager: new user and userpool datasources and resources
 * CDN: cdn_resource.options edge_cache_settings by codes
@@ -1587,10 +1734,16 @@ alternate:
 * IAM: fix length validation for field external_subject_id for resource yandex_iam_workload_identity_federated_credential
 * postgresql: possibility to manage pgaudit settings for users via terraform
 * postgresql: error on an attempt to change name for existing user with yandex_mdb_postgresql_user
-* postgresql: possibility to reset deletion_protection to default via yandex_mdb_postgresql_user## 0.167.0 (October 20, 2025)
+* postgresql: possibility to reset deletion_protection to default via yandex_mdb_postgresql_user
+
+## 0.167.0 (October 20, 2025)
+
 ##### FEATURES:
 * valkey: Add valkey-modules
-* trino: added TLS configuration to cluster resource and datasource## 0.166.0 (October 16, 2025)
+* trino: added TLS configuration to cluster resource and datasource
+
+## 0.166.0 (October 16, 2025)
+
 ##### FEATURES:
 * opensearch: add disk_size_autoscaling option
 * mysql: add 8.4 mysql version support
@@ -1602,11 +1755,20 @@ alternate:
 * opensearch: avoid unnecessary update auth settings request during cluster creation
 * dataproc: fixed acceptance tests
 ##### WARNING:
-* CDN: fixed 'inconsistent final plan' by migrating origin_group_id to string. Call `terraform refresh` to migrate state## 0.165.0 (October 13, 2025)
+* CDN: fixed 'inconsistent final plan' by migrating origin_group_id to string. Call `terraform refresh` to migrate state
+
+## 0.165.0 (October 13, 2025)
+
 ##### BUG FIXES:
-* loadbalancer: move yandex_lb_target_group to generated framework realisation## 0.164.0 (October 10, 2025)
+* loadbalancer: move yandex_lb_target_group to generated framework realisation
+
+## 0.164.0 (October 10, 2025)
+
 ##### BUG FIXES:
-* loadbalancer: revert lb_target_group resource to SDKv2 version## 0.163.0 (October 9, 2025)
+* loadbalancer: revert lb_target_group resource to SDKv2 version
+
+## 0.163.0 (October 9, 2025)
+
 ##### FEATURES:
 * postgresql: add pg 18 support
 * greenplum: add support for Greenplum 6.28 and deprecate 6.25
@@ -1614,17 +1776,26 @@ alternate:
 * vpc: reverted fix for empty rules handling in yandex_security_group because it breaks JSON configuration and migration to terraform-plugin-framework
 * loadbalancer: fix yandex_lb_target_group.target type
 * all: in generated datasources return warning when resource not found
-* postgresql: fix 16-1c, 17-1c and 18 pg version support in yandex_mdb_postgresql_cluster_v2## 0.162.0 (October 6, 2025)
+* postgresql: fix 16-1c, 17-1c and 18 pg version support in yandex_mdb_postgresql_cluster_v2
+
+## 0.162.0 (October 6, 2025)
+
 ##### FEATURES:
 * CDN: added provider_type for resource and origin group configuration
 ##### ENHANCEMENTS:
-* general: move resources to terraform-plugin-framework: yandex_container_registry, yandex_container_repository, yandex_iam_workload_identity_oidc_federation, yandex_iam_workload_identity_federated_credential, yandex_iam_service_account, yandex_kms_asymmetric_encryption_key, yandex_kms_asymmetric_signature_key, yandex_kms_symmetric_key, yandex_lb_target_group, yandex_organizationmanager_group, yandex_organizationmanager_user_ssh_key, yandex_compute_disk_placement_group, yandex_compute_filesystem, yandex_compute_gpu_cluster, yandex_logging_group, yandex_serverless_eventrouter_bus## 0.161.0 (October 2, 2025)
+* general: move resources to terraform-plugin-framework: yandex_container_registry, yandex_container_repository, yandex_iam_workload_identity_oidc_federation, yandex_iam_workload_identity_federated_credential, yandex_iam_service_account, yandex_kms_asymmetric_encryption_key, yandex_kms_asymmetric_signature_key, yandex_kms_symmetric_key, yandex_lb_target_group, yandex_organizationmanager_group, yandex_organizationmanager_user_ssh_key, yandex_compute_disk_placement_group, yandex_compute_filesystem, yandex_compute_gpu_cluster, yandex_logging_group, yandex_serverless_eventrouter_bus
+
+## 0.161.0 (October 2, 2025)
+
 ##### FEATURES:
 * iam: add yandex_iam_oauth_client resource and datasource
 ##### BUG FIXES:
 * ydb_database_dedicated: fixed error: `Invalid address to set in : scale_policy`
 * postgresql: avoid changes detected with "PASSWORD_ENCRYPTION_MD5" -> null for pg clusters with version < 17
-* yandex_sws_waf_profile: add missing field `id` to `rule_set`## 0.160.0 (September 26, 2025)
+* yandex_sws_waf_profile: add missing field `id` to `rule_set`
+
+## 0.160.0 (September 26, 2025)
+
 ##### FEATURES:
 * mysql: add `authentication_plugins` `MYSQL_NO_LOGIN` and `MDB_IAMPROXY_AUTH`
 * kubernetes: add "workload_identity_federation" attribute to k8s cluster resource and data-source
@@ -1634,9 +1805,15 @@ alternate:
 * CDN: Fix wrong output for resource.provider_cname
 * CDN: Fix yandex_cdn_origin_group misbehavior when domain not resolved (Issue #374)
 ##### ENHANCEMENTS:
-* iam: move all iam_binding and iam_member resource to new framework## 0.159.0 (September 15, 2025)
+* iam: move all iam_binding and iam_member resource to new framework
+
+## 0.159.0 (September 15, 2025)
+
 ##### FEATURES:
-* ydb_table: add support for column-oriented tables## 0.158.0 (September 8, 2025)
+* ydb_table: add support for column-oriented tables
+
+## 0.158.0 (September 8, 2025)
+
 ##### FEATURES:
 * serverless: added `async_invocation` block to `yandex_serverless_container` resource and data source
 
