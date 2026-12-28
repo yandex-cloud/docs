@@ -454,7 +454,7 @@ See descriptions of all modes in the [documentation for PgBouncer](https://pgbou
 - `STATEMENT`: Statement pooling mode. ||
 || pool_discard | **[google.protobuf.BoolValue](https://developers.google.com/protocol-buffers/docs/reference/csharp/class/google/protobuf/well-known-types/bool-value)**
 
-Setting `server_reset_query_always` parameter in PgBouncer. ||
+Whether to reset the server connection session state (`DISCARD ALL`) when the connection is returned to the pool. If not set, the session state is reset (default Odyssey behavior). ||
 |#
 
 ## Resources {#yandex.cloud.mdb.postgresql.v1.Resources}

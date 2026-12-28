@@ -50,6 +50,24 @@ Odyssey supports three modes of connection management:
 
 You can [change](../operations/update.md#change-additional-settings) the connection pooler mode after the cluster is created.
 
+## Connection state reset on return to the pool {#pool-discard}
+
+The `poolDiscard` setting determines whether the server connection session state is reset when the connection is returned to the pool after the client disconnects.
+
+{% note info %}
+
+In the Terraform provider, this field is named `pooler_pool_discard` and accepts the string values `true`, `false`, or `unspecified` (the latter corresponds to an unset value in the API).
+
+{% endnote %}
+
+If the setting is not explicitly specified, the default Odyssey behavior applies: `DISCARD ALL` is executed when a connection is returned to the pool. This:
+
+* releases [advisory locks](https://www.postgresql.org/docs/current/explicit-locking.html#ADVISORY-LOCKS), including those acquired with `pg_advisory_lock()`;
+* removes session prepared statements;
+* resets session-level settings (`SET`, `LISTEN`, etc.).
+
+The connection itself is not closed and is handed over to the next client. If the cleanup is disabled (`pooler_pool_discard = false`), the session state is preserved and passed to the client that gets this connection from the pool.
+
 {% note info %}
 
 TTL of the longest active session/transaction is set in the cluster-level [Session duration timeout](./settings-list.md#setting-session-duration-timeout) DB setting.

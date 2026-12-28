@@ -20108,7 +20108,7 @@ apiPlayground:
           poolDiscard:
             description: |-
               **boolean**
-              Setting `server_reset_query_always` parameter in PgBouncer.
+              Whether to reset the server connection session state (`DISCARD ALL`) when the connection is returned to the pool. If not set, the session state is reset (default Odyssey behavior).
             type: boolean
       Resources:
         type: object
@@ -45749,7 +45749,7 @@ See descriptions of all modes in the [documentation for PgBouncer](https://pgbou
 - `STATEMENT`: Statement pooling mode. ||
 || poolDiscard | **boolean**
 
-Setting `server_reset_query_always` parameter in PgBouncer. ||
+Whether to reset the server connection session state (`DISCARD ALL`) when the connection is returned to the pool. If not set, the session state is reset (default Odyssey behavior). ||
 |#
 
 ## Resources {#yandex.cloud.mdb.postgresql.v1.Resources}
@@ -72399,7 +72399,7 @@ See descriptions of all modes in the [documentation for PgBouncer](https://pgbou
 - `STATEMENT`: Statement pooling mode. ||
 || poolDiscard | **boolean**
 
-Setting `server_reset_query_always` parameter in PgBouncer. ||
+Whether to reset the server connection session state (`DISCARD ALL`) when the connection is returned to the pool. If not set, the session state is reset (default Odyssey behavior). ||
 |#
 
 ## Resources {#yandex.cloud.mdb.postgresql.v1.Resources2}
