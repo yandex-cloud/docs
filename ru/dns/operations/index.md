@@ -18,6 +18,7 @@ alternate:
 - [{#T}](zone-move-folder.md)
 - [{#T}](zone-delegate.md)
 - [{#T}](operation-logs.md)
+- [{#T}](monitoring.md)
 - [{#T}](zone-delete.md)
 
 ## Получение информации о зоне DNS {#zone-info}
