@@ -717,7 +717,7 @@ alternate:
   Чтобы удалить хост из кластера {{ mmg-name }}, выполните команду:
 
   ```bash
-  {{ yc-mdb-mg }} host delete <имя_хоста>
+  {{ yc-mdb-mg }} host delete <имя_хоста> \
        --cluster-name <имя_кластера>
   ```
 
@@ -843,7 +843,7 @@ alternate:
   Чтобы запустить принудительную ресинхронизацию хоста, выполните команду:
 
   ```bash
-  {{ yc-mdb-mg }} hosts resetup <имя_хоста>
+  {{ yc-mdb-mg }} hosts resetup <имя_хоста> \
      --cluster-name <имя_кластера>
   ```
 

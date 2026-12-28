@@ -55,7 +55,7 @@ alternate:
   Чтобы получить список пользователей кластера, выполните команду:
 
   ```bash
-  {{ yc-mdb-ch }} user list
+  {{ yc-mdb-ch }} user list \
      --cluster-name=<имя_кластера>
   ```
 
