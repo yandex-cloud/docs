@@ -1,64 +1,62 @@
 #### Квоты {#quotas}
 
-При изменении квот по умолчанию индивидуальные квоты облака сохраняются.
-
 #|
 || Вид ограничения | Значение по умолчанию ||
-|| Количество [профилей безопасности](../smartwebsecurity/concepts/profiles.md) в [облаке](../resource-manager/concepts/resources-hierarchy.md#cloud)
+|| {{ ui-key.yacloud_quotas.quotas.smart-web-security.securityProfiles.count }}
 `smart-web-security.securityProfiles.count` | 20 ||
-|| Количество [профилей ARL](../smartwebsecurity/concepts/arl.md) в облаке
+|| {{ ui-key.yacloud_quotas.quotas.smart-web-security.advancedRateLimiterProfiles.count }}
 `smart-web-security.advancedRateLimiterProfiles.count` | 15 ||
-|| Количество [профилей WAF](../smartwebsecurity/concepts/waf.md) в облаке
+|| {{ ui-key.yacloud_quotas.quotas.smart-web-security.wafProfiles.count }}
 `smart-web-security.wafProfiles.count` | 20 ||
-|| Количество [профилей SolidWall WAF](../smartwebsecurity/concepts/solidwall-waf.md#resources) в облаке
+|| Количество [профилей SolidWall WAF](../smartwebsecurity/concepts/solidwall-waf.md#resources)
 `smart-web-security.solidWafProfiles.count` | 1 ||
-|| Суммарное количество [правил профилей безопасности](../smartwebsecurity/concepts/rules.md) в облаке
+|| {{ ui-key.yacloud_quotas.quotas.smart-web-security.securityProfileRules.count }}
 `smart-web-security.securityProfileRules.count` | 250 ||
-|| Суммарное количество [правил-исключений WAF](../smartwebsecurity/concepts/waf.md#exclusion-rules) в облаке
+|| {{ ui-key.yacloud_quotas.quotas.smart-web-security.wafProfileExclusionRules.count }}
 `smart-web-security.wafProfileExclusionRules.count` | 250 ||
-|| Суммарное количество [правил в профилях ARL](../smartwebsecurity/concepts/rules.md#arl-rules) в облаке
+|| {{ ui-key.yacloud_quotas.quotas.smart-web-security.advancedRateLimiterProfileRules.count }}
 `smart-web-security.advancedRateLimiterProfileRules.count` | 250 ||
-|| Суммарное количество [условий](../smartwebsecurity/concepts/conditions.md) для сопоставления IP-адресов в облаке
+|| {{ ui-key.yacloud_quotas.quotas.smart-web-security.ipMatchers.count }}
 `smart-web-security.ipMatchers.count` | 2 500 ||
-|| Количество списков IP-адресов в облаке
+|| {{ ui-key.yacloud_quotas.quotas.smart-web-security.ipMatchLists.count }}
 `smart-web-security.ipMatchLists.count` | 20 ||
-|| Количество списков ASN в облаке
+|| {{ ui-key.yacloud_quotas.quotas.smart-web-security.asnMatchLists.count }}
 `smart-web-security.asnMatchLists.count` | 20 ||
-|| Количество строковых списков в облаке
+|| {{ ui-key.yacloud_quotas.quotas.smart-web-security.strMatchLists.count }}
 `smart-web-security.strMatchLists.count` | 20 ||
-|| Количество списков регулярных выражений в облаке
+|| {{ ui-key.yacloud_quotas.quotas.smart-web-security.regExpMatchLists.count }}
 `smart-web-security.regExpMatchLists.count` | 2 ||
-|| Количество уникальных списков IP-адресов в одном профиле
+|| {{ ui-key.yacloud_quotas.quotas.smart-web-security.uniqueIPMatchListsPerProfile.count }}
 `smart-web-security.uniqueIPMatchListsPerProfile.count` | 40 ||
-|| Суммарное количество списков IP-адресов в одном профиле (с учетом повторений)
+|| {{ ui-key.yacloud_quotas.quotas.smart-web-security.ipMatchListsPerProfile.count }}
 `smart-web-security.ipMatchListsPerProfile.count` | 100 ||
-|| Количество уникальных списков ASN в одном профиле
+|| {{ ui-key.yacloud_quotas.quotas.smart-web-security.uniqueAsnMatchListsPerProfile.count }}
 `smart-web-security.uniqueAsnMatchListsPerProfile.count` | 40 ||
-|| Суммарное количество списков ASN в одном профиле (с учетом повторений)
+|| {{ ui-key.yacloud_quotas.quotas.smart-web-security.asnMatchListsPerProfile.count }}
 `smart-web-security.asnMatchListsPerProfile.count` | 100 ||
-|| Количество уникальных строковых списков в одном профиле
+|| {{ ui-key.yacloud_quotas.quotas.smart-web-security.uniqueStrMatchListsPerProfile.count }}
 `smart-web-security.uniqueStrMatchListsPerProfile.count` | 40 ||
-|| Суммарное количество строковых списков в одном профиле (с учетом повторений)
+|| {{ ui-key.yacloud_quotas.quotas.smart-web-security.strMatchListsPerProfile.count }}
 `smart-web-security.strMatchListsPerProfile.count` | 100 ||
-|| Количество уникальных списков регулярных выражений в одном профиле
+|| {{ ui-key.yacloud_quotas.quotas.smart-web-security.uniqueRegExpMatchListsPerProfile.count }}
 `smart-web-security.uniqueRegExpMatchListsPerProfile.count` | 10 ||
-|| Суммарное количество списков регулярных выражений в одном профиле (с учетом повторений)
+|| {{ ui-key.yacloud_quotas.quotas.smart-web-security.regExpMatchListsPerProfile.count }}
 `smart-web-security.regExpMatchListsPerProfile.count` | 10 ||
-|| Количество элементов в списке IP-адресов
+|| {{ ui-key.yacloud_quotas.quotas.smart-web-security.ipMatchListItems.count }}
 `smart-web-security.ipMatchListItems.count` | 10 000 ||
-|| Количество элементов в списке ASN
+|| {{ ui-key.yacloud_quotas.quotas.smart-web-security.asnMatchListItems.count }}
 `smart-web-security.asnMatchListItems.count` | 200 ||
-|| Количество элементов в строковом списке
+|| {{ ui-key.yacloud_quotas.quotas.smart-web-security.strMatchListItems.count }}
 `smart-web-security.strMatchListItems.count` | 100 ||
-|| Количество элементов в списке регулярных выражений
+|| {{ ui-key.yacloud_quotas.quotas.smart-web-security.regExpMatchListItems.count }}
 `smart-web-security.regExpMatchListItems.count` | 10 ||
-|| Суммарное количество [прокси-серверов](../smartwebsecurity/concepts/domain-protect.md#proxy) в облаке
+|| {{ ui-key.yacloud_quotas.quotas.smart-web-security.loadBalancers.count }}
 `smart-web-security.loadBalancers.count` | 8 ||
-|| Суммарное количество [доменов](../smartwebsecurity/concepts/domain-protect.md#domain) на всех [прокси-серверах](../smartwebsecurity/concepts/domain-protect.md#proxy) в облаке
+|| {{ ui-key.yacloud_quotas.quotas.smart-web-security.loadBalancerDomains.count }}
 `smart-web-security.loadBalancerDomains.count` | 60 ||
-|| Количество [доменов](../smartwebsecurity/concepts/domain-protect.md#domain) на одном [прокси-сервере](../smartwebsecurity/concepts/domain-protect.md#proxy)
+|| {{ ui-key.yacloud_quotas.quotas.smart-web-security.loadBalancerDomainsPerBalancer.count }}
 `smart-web-security.loadBalancerDomainsPerBalancer.count` | 30 ||
-|| Суммарное количество [шаблонов ответа](../smartwebsecurity/concepts/response-templates.md) в облаке
+|| {{ ui-key.yacloud_quotas.quotas.smart-web-security.customPages.count }}
 `smart-web-security.customPages.count` | 20 ||
 |#
 

@@ -16,7 +16,7 @@
       ```bash
       aws sqs create-queue \
         --queue-name <имя_очереди> \
-        --endpoint <эндпоинт>
+        --endpoint <эндпоинт> \
         --tags <метки>
       ```
 
@@ -49,7 +49,7 @@
       ```bash
       aws sqs tag-queue \
         --queue-url <URL_очереди> \
-        --endpoint <эндпоинт>
+        --endpoint <эндпоинт> \
         --tags <метки>
       ```
 
@@ -72,7 +72,7 @@
       ```bash
       aws sqs untag-queue \
         --queue-url <URL_очереди> \
-        --endpoint <эндпоинт>
+        --endpoint <эндпоинт> \
         --tag-keys <ключи меток>
       ```
 

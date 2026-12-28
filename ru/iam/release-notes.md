@@ -9,6 +9,184 @@ alternate:
 
 # История изменений в {{ iam-full-name }}
 
+## Декабрь 2026 {#december-2026}
+
+
+### Изменения в сервисе {{ iam-name }} {#iam-december-2026}
+
+* Для OAuth-клиентов добавлена возможность настройки [адреса входа по инициативе третьей стороны](../organization/operations/applications/oidc-create.md#create-app).
+
+
+### Новые роли {#roles-december-2026}
+
+{% cut "{{ metastore-full-name }}" %}
+
+#### managed-metastore.operator {#managed-metastore-operator}
+
+{% include [managed-metastore.operator](../_roles/managed-metastore/operator.md) %}
+
+{% endcut %}
+
+{% cut "{{ baremetal-full-name }}" %}
+
+#### baremetal.user {#baremetal-user}
+
+{% include [baremetal.user](../_roles/baremetal/user.md) %}
+
+{% endcut %}
+
+{% cut "{{ interconnect-full-name }}" %}
+
+#### cic.user {#cic-user}
+
+{% include [cic.user](../_roles/cic/user.md) %}
+
+{% endcut %}
+
+{% cut "{{ cloud-registry-full-name }}" %}
+
+#### cloud-registry.registries.migrationRunner {#cloud-registry-registries-migrationrunner}
+
+{% include [cloud-registry.registries.migrationRunner](../_roles/cloud-registry/registries/migrationRunner.md) %}
+
+#### cloud-registry.registries.migrationViewer {#cloud-registry-registries-migrationviewer}
+
+{% include [cloud-registry.registries.migrationViewer](../_roles/cloud-registry/registries/migrationViewer.md) %}
+
+{% endcut %}
+
+{% cut "{{ cr-full-name }}" %}
+
+#### cloud-router.policyEditor {#cloud-router-policyeditor}
+
+{% include [cloud-router.policyEditor](../_roles/cloud-router/policyEditor.md) %}
+
+{% endcut %}
+
+{% cut "{{ iam-full-name }}" %}
+
+#### iam.serviceAccounts.operator {#iam-serviceaccounts-operator}
+
+{% include [iam.serviceAccounts.operator](../_roles/iam/serviceAccounts/operator.md) %}
+
+{% endcut %}
+
+{% cut "{{ maf-full-name }}" %}
+
+#### managed-airflow.operator {#managed-airflow-operator}
+
+{% include [managed-airflow.operator](../_roles/managed-airflow/operator.md) %}
+
+{% endcut %}
+
+{% cut "{{ mkf-full-name }}" %}
+
+#### managed-kafka.operator {#managed-kafka-operator}
+
+{% include [managed-kafka.operator](../_roles/managed-kafka/operator.md) %}
+
+{% endcut %}
+
+{% cut "{{ msp-full-name }}" %}
+
+#### managed-spark.operator {#managed-spark-operator}
+
+{% include [managed-spark.operator](../_roles/managed-spark/operator.md) %}
+
+{% endcut %}
+
+{% cut "{{ mch-full-name }}" %}
+
+#### managed-clickhouse.operator {#managed-clickhouse-operator}
+
+{% include [managed-clickhouse.operator](../_roles/managed-clickhouse/operator.md) %}
+
+{% endcut %}
+
+{% cut "{{ mmy-full-name }}" %}
+
+#### managed-mysql.operator {#managed-mysql-operator}
+
+{% include [managed-mysql.operator](../_roles/managed-mysql/operator.md) %}
+
+{% endcut %}
+
+{% cut "{{ mos-full-name }}" %}
+
+#### managed-opensearch.operator {#managed-opensearch-operator}
+
+{% include [managed-opensearch.operator](../_roles/managed-opensearch/operator.md) %}
+
+{% endcut %}
+
+{% cut "{{ mpg-full-name }}" %}
+
+#### managed-postgresql.operator {#managed-postgresql-operator}
+
+{% include [managed-postgresql.operator](../_roles/managed-postgresql/operator.md) %}
+
+{% endcut %}
+
+{% cut "{{ mspqr-full-name }}" %}
+
+#### managed-spqr.operator {#managed-spqr-operator}
+
+{% include [managed-spqr.operator](../_roles/managed-spqr/operator.md) %}
+
+{% endcut %}
+
+{% cut "{{ mtr-full-name }}" %}
+
+#### managed-trino.operator {#managed-trino-operator}
+
+{% include [managed-trino.operator](../_roles/managed-trino/operator.md) %}
+
+{% endcut %}
+
+{% cut "{{ mrd-full-name }}" %}
+
+#### managed-redis.operator {#managed-redis-operator}
+
+{% include [managed-redis.operator](../_roles/managed-redis/operator.md) %}
+
+{% endcut %}
+
+{% cut "{{ monium-full-name }}" %}
+
+#### monium.traces.sensitiveAttributesReader {#monium-traces-sensitiveattributesreader}
+
+{% include [monium.traces.sensitiveAttributesReader](../_roles/monium/traces/sensitiveAttributesReader.md) %}
+
+{% endcut %}
+
+{% cut "{{ mgp-full-name }}" %}
+
+#### managed-greenplum.operator {#managed-greenplum-operator}
+
+{% include [managed-greenplum.operator](../_roles/managed-greenplum/operator.md) %}
+
+{% endcut %}
+
+{% cut "{{ sd-full-name }}" %}
+
+#### soar.viewer {#soar-viewer}
+
+{% include [soar.viewer](../_roles/soar/viewer.md) %}
+
+#### soar.editor {#soar-editor}
+
+{% include [soar.editor](../_roles/soar/editor.md) %}
+
+{% endcut %}
+
+{% cut "{{ mmg-full-name }}" %}
+
+#### managed-mongodb.operator {#managed-mongodb-operator}
+
+{% include [managed-mongodb.operator](../_roles/managed-mongodb/operator.md) %}
+
+{% endcut %}
+
 ## Ноябрь 2026 {#november-2026}
 
 ### Новые роли {#roles-november-2026}

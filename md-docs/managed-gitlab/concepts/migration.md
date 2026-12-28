@@ -2,7 +2,7 @@
 
 # Порядок предоставления услуги по миграции из GitLab в Managed Service for GitLab
 
-В ходе миграции из пользовательской инсталляции GitLab в сервис Managed Service for GitLab можно перенести такие сущности, как проекты, пользователи, [группы пользователей](https://docs.gitlab.com/ee/user/group/), настроенные права доступа, пайплайны. Также можно перенастроить [кастомизированное доменное имя](https://docs.gitlab.com/ee/user/project/pages/custom_domains_ssl_tls_certification/) на новый [инстанс GitLab](index.md#instance). В результате вы перенесете все необходимые данные и настройки в облако.
+В ходе миграции из пользовательской инсталляции GitLab в сервис Managed Service for GitLab можно перенести проекты, пользователей, [группы пользователей](https://docs.gitlab.com/ee/user/group/), права доступа и пайплайны. Чтобы сохранить привычный адрес GitLab, [подключите свой домен](../operations/instance/custom-domain.md) к новому [инстансу GitLab](index.md#instance).
 
 Услуга по миграции из резервной копии доступна только для _пользовательской инсталляции_ — GitLab, установленного на сервер или локальный компьютер (self-managed GitLab). Проекты из GitLab.com можно перенести с помощью [самостоятельного экспорта и импорта](../operations/instance/migration.md#self-migration).
 

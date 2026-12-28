@@ -5,7 +5,7 @@ In this tutorial, you will set up a [CI/CD process]({{ link-src-docs }}/sourcecr
 
 {% include [service-connection-role-warning](../../_includes/sourcecraft/service-connection-role-warning.md) %}
 
-To set up CI/CD to deploy an application to {{ serverless-containers-name }} from a{{ src-name }} repository using GitHub Actions:
+To set up CI/CD to deploy an application to {{ serverless-containers-name }} from a {{ src-name }} repository using GitHub Actions:
 1. [Create a service account](#create-sa).
 1. [Create a registry](#create-registry).
 1. [Create a repository](#create-repository-sc).
@@ -49,7 +49,7 @@ You will use this [service account](../../iam/concepts/users/service-accounts.md
 
       ```bash
       yc iam service-account create \
-        --name github-action
+        --name github-action \
         --folder-name <folder_name>
       ```
 
@@ -120,17 +120,19 @@ The registry in {{ container-registry-name }} will house the application’s Doc
 
 - CLI {#cli}
 
-  Create a registry named `github-action`:
+  Create a registry named `github-action` in the same folder as the service account:
 
   ```bash
-  yc container registry create --name github-action
+  yc container registry create \
+    --name github-action \
+    --folder-name <folder_name>
   ```
 
   Result:
 
   ```text
   id: crpd50616s9a********
-  folder_id: b1g88tflru0e********
+  folder_id: b0g12ga82bcv********
   name: github-action
   status: ACTIVE
   created_at: "2025-10-03T10:34:06.601Z"
@@ -155,23 +157,24 @@ The repository will be created from the [yc-ci-cd-serverless]({{ link-src-main }
 - {{ src-name }} UI {#src}
 
   1. Open the [service home page]({{ link-src-main }}).
-  1. In the left-hand panel, click ![image](../../_assets/console-icons/plus.svg) **Create repository**.
-  1. In the window that opens, select **Blank repository**.
-  1. Under **Your new repository details**:
-      * In the **Owner** field, select the [organization]({{ link-src-docs }}/sourcecraft/concepts/#org) in which you created the {{ yandex-cloud }} service account.
-      * In the **Name** field, specify a name for the repository. 
+  1. {% include [open-create-repo](../../_includes/sourcecraft/open-create-repo.md) %}
+  1. Go to the ![image](../../_assets/console-icons/archive.svg) **{{ ui-key.sourcecraft.repoCreate.title_create-blank_2CxnQ }}** tab.
+  1. Under **{{ ui-key.sourcecraft.repoCreate.title_new-repo-details_riAaE }}**:
+      * In the **{{ ui-key.sourcecraft.repoCreate.title_owner-field_7gbCn }}** field, select the [organization]({{ link-src-docs }}/sourcecraft/concepts/#org) in which you created the {{ yandex-cloud }} service account.
+      * In the **{{ ui-key.sourcecraft.repoCreate.title_repo-field_p5MD3 }}** field, specify a name for the repository.
 
         The name must be unique within the organization and can include the following [ASCII characters](https://ru.wikipedia.org/wiki/ASCII): lowercase and uppercase Latin letters, numbers, commas, hyphens, and underscores.
 
         The repository’s address is displayed below its name.
 
-      * Optionally, in the **Description** field, enter a description for the repository.
+      * Optionally, in the **{{ ui-key.sourcecraft.repoSettings.field_description_1274t }}** field, enter a description for the repository.
 
-  1. Under **Repository template**, click **Browse templates**, select the [yc-ci-cd-serverless]({{ link-src-main }}/sourcecraft/yc-ci-cd-serverless) template, and click **Use template**.
+  1. Under **{{ ui-key.sourcecraft.repoCreate.section_template_vc5Jc }}**, click **{{ ui-key.sourcecraft.repoCreate.button_browse-templates_bP3xB }}**. On the **{{ ui-key.sourcecraft.repoCreate.title_system-templates_8rLGu }}** tab, select [yc-ci-cd-serverless]({{ link-src-main }}/sourcecraft/yc-ci-cd-serverless) and click **{{ ui-key.sourcecraft.repo.button_use-template_ttBnP }}**.
 
-      To view the template contents, click **Preview**.
+      To view the template contents, click **{{ ui-key.sourcecraft.repoCreate.button_preview-template_2WJAq }}**.
 
       The template contains:
+
       * [.sourcecraft/ci.yaml]({{ link-src-main }}/sourcecraft/yc-ci-cd-serverless/browse/.sourcecraft/ci.yaml) file with a pre-installed configuration of the CI/CD process that runs when a commit is created and does the following:
         * Obtains a {{ yandex-cloud }} IAM token using a service connection named `default-service-connection`.
         * Installs [Docker Buildx](https://github.com/docker/buildx) in the [worker]({{ link-src-docs }}/sourcecraft/concepts/ci-cd#workers) environment using the [Docker Setup Buildx](https://github.com/marketplace/actions/docker-setup-buildx) GitHub Action.
@@ -180,7 +183,13 @@ The repository will be created from the [yc-ci-cd-serverless]({{ link-src-main }
         * Deploys a container in {{ serverless-containers-name }} from the built Docker image.
       * [Dockerfile]({{ link-src-main }}/sourcecraft/yc-ci-cd-serverless/browse/Dockerfile), [index.html]({{ link-src-main }}/sourcecraft/yc-ci-cd-serverless/browse/index.html), and [docker/nginx/conf.d/default.conf]({{ link-src-main }}/sourcecraft/yc-ci-cd-serverless/browse/docker/nginx/conf.d/default.conf) with the configuration of a container with a static web app based on [Nginx](https://nginx.org/{{ lang }}/).
 
-  1. Click **Create repository**.
+  1. Under **{{ ui-key.sourcecraft.repoCreate.title_visibility_gvkRA }}**, select who can access the repository:
+
+      * **{{ ui-key.sourcecraft.lib.visibility_public_jKYXV }}** — anyone can view the repository without signing in. Only invited users can make changes.
+      * **{{ ui-key.sourcecraft.lib.visibility_internal_mAn8y }}** — only members of the organization that owns the repository can access it.
+      * **{{ ui-key.sourcecraft.lib.visibility_private_cAVRE }}** — only invited users can access the repository.
+
+  1. Click **{{ ui-key.sourcecraft.repoCreate.button_create-repo_nMrwv }}**.
 
 {% endlist %}
 
@@ -190,21 +199,19 @@ The repository will be created from the [yc-ci-cd-serverless]({{ link-src-main }
 
 - {{ src-name }} UI {#src}
 
-  1. Open the {{ src-name }} [home page]({{ link-src-main }}).
-  1. Navigate to the ![image](../../_assets/console-icons/briefcase.svg) **Organizations** tab.
-  1. Select the organization where you created the {{ yandex-cloud }} service account.
-  1. On the organization page, under ![image](../../_assets/console-icons/gear.svg) **Settings**, go to the ![image](../../_assets/console-icons/cloud-nut-hex.svg) **Service connections** section.
-  1. Click **New service connection**.
-  1. Under **Basic information**, specify the service connection name: `default-service-connection`.
-  1. Under **Scope**, select the repository you created earlier.
-  1. Under **{{ yandex-cloud }} settings**, select:
+  1. {% include [select-organization](../../_includes/sourcecraft/select-organization.md) %}
+  1. In the left-hand panel, select ![image](../../_assets/console-icons/sliders.svg) **{{ ui-key.sourcecraft.orgCommon.title_organization-settings_w5Ur9 }}** → ![image](../../_assets/console-icons/cloud-nut-hex.svg) **{{ ui-key.sourcecraft.mainApp.route_service-connections_2PPgz }}**.
+  1. Click ![plus](../../_assets/console-icons/plus.svg) **{{ ui-key.sourcecraft.serviceConnections.button_add-connection_6Bj7i }}**.
+  1. Under **{{ ui-key.sourcecraft.serviceConnections.section_basic_wmaiy }}**, enter `default-service-connection` in the **{{ ui-key.sourcecraft.serviceConnections.field_name_sYZ26 }}** field.
+  1. Under **{{ ui-key.sourcecraft.serviceConnections.section_scope_9gXcu }}**, select the repository you created earlier.
+  1. Under **{{ ui-key.sourcecraft.serviceConnections.section_cloud-settings_tDMfn }}**, select:
 
-      * Folder where you previously deployed the cloud infrastructure and assigned a role to the service account.
-      * `github-action` service account.
+      * The folder where you created the service account and registry.
+      * The `github-action` service account.
 
         {% include [service-connection-synchronization](../../_includes/sourcecraft/service-connection-synchronization.md) %}
 
-  1. Click **Create service connection**.
+  1. Click **{{ ui-key.sourcecraft.serviceConnections.button_create-connection_uyK29 }}**.
 
 {% endlist %}
 
@@ -218,24 +225,26 @@ The repository will be created from the [yc-ci-cd-serverless]({{ link-src-main }
 
 - {{ src-name }} UI {#src}
 
-  1. Open the {{ src-name }} [home page]({{ link-src-main }}).
-  1. On the ![image](../../_assets/console-icons/house.svg) **Home** tab, under ![image](../../_assets/console-icons/layout-tabs.svg) **Your craftspace**, navigate to ![image](../../_assets/console-icons/archive.svg) **Repositories**.
+  1. {% include [select-organization](../../_includes/sourcecraft/select-organization.md) %}
+  1. In the left-hand panel, select ![image](../../_assets/console-icons/archive.svg) **{{ ui-key.sourcecraft.lib.repositories_vLJYc }}**.
   1. Select the repository you created earlier.
-  1. Select `.sourcecraft/ci.yaml`.
-  1. In the top-right corner, click ![image](../../_assets/console-icons/pencil.svg) **Edit**.
+  1. On the repository page, go to ![image](../../_assets/console-icons/code.svg) **{{ ui-key.sourcecraft.repo.code_raqgr }}** → ![image](../../_assets/console-icons/code-trunk.svg) **{{ ui-key.sourcecraft.repo.branches_pLA5W }}**.
+  1. Select the branch labeled **{{ ui-key.sourcecraft.repo.default-branch-label_dCMkT }}**.
+  1. Open `.sourcecraft/ci.yaml`.
+  1. In the top-right corner, click ![image](../../_assets/console-icons/pencil.svg) **{{ ui-key.sourcecraft.repo.action_edit_ahQT7 }}**.
   1. In the `YC_DOCKER_REGISTRY_URI` parameter, specify the ID of the registry you [previously](#create-registry) created:
 
       ```yaml
       YC_DOCKER_REGISTRY_URI: {{ registry }}/<registry_ID>
       ```
 
-  1. In the top-right corner, click **Commit changes**.
+  1. In the top-right corner, click **{{ ui-key.sourcecraft.repo.action_commit_brj4B }}**.
   1. Make a commit:
 
-      1. Enter a commit message.
-      1. Under **Commit branch**, select **Commit directly to the branch: main**.
-      1. Under **After commit action**, select **Just commit**.
-      1. Click **Commit changes**.
+      1. In the **{{ ui-key.sourcecraft.repo.field_commit-message_sfUsG }}** field, describe your changes.
+      1. Under **{{ ui-key.sourcecraft.repo.field_commit-branch_d1Mzi }}**, select **{{ ui-key.sourcecraft.repo.field_text_commit-directly-to-the-branch_mBfk8 }}** `<branch_name>`. Make sure this is the branch where you opened the file.
+      1. If **{{ ui-key.sourcecraft.repo.field_after-commit-action_mKjo4 }}** is available, select **{{ ui-key.sourcecraft.repo.option_just-commit_to5sC }}**.
+      1. Click **{{ ui-key.sourcecraft.repo.button_commit_si86H }}**.
 
 {% endlist %}
 
@@ -247,11 +256,11 @@ After saving the changes, `demo-service-connection-workflow` will start.
 
 - {{ src-name }} UI {#src}
 
-  1. Open the {{ src-name }} [home page]({{ link-src-main }}).
-  1. On the ![image](../../_assets/console-icons/house.svg) **Home** tab, under ![image](../../_assets/console-icons/layout-tabs.svg) **Your craftspace**, navigate to ![image](../../_assets/console-icons/archive.svg) **Repositories**.
+  1. {% include [select-organization](../../_includes/sourcecraft/select-organization.md) %}
+  1. In the left-hand panel, select ![image](../../_assets/console-icons/archive.svg) **{{ ui-key.sourcecraft.lib.repositories_vLJYc }}**.
   1. Select the repository you created earlier.
-  1. Under ![image](../../_assets/console-icons/code.svg) **Code** on the repository page, go to ![image](../../_assets/console-icons/arrows-3-rotate-right.svg) **CI/CD**.
-  1. In the list of automation executions, you will see a new execution. Wait for the status to change to ![image](../../_assets/console-icons/circle-check.svg) **Success**.
+  1. On the repository page, go to ![image](../../_assets/console-icons/terminal-line.svg) **{{ ui-key.sourcecraft.repo.title_navigation-automations_qSpsZ }}** → ![image](../../_assets/console-icons/arrows-3-rotate-right.svg) **{{ ui-key.sourcecraft.repo.action_cicd_4jypo }}**.
+  1. In the list of automation executions, you will see a new execution. Wait for the status to change to ![image](../../_assets/console-icons/circle-check.svg) **{{ ui-key.sourcecraft.cicd.value_succeeded_3Dd8C }}**.
 
 {% endlist %}
 
@@ -273,10 +282,11 @@ After saving the changes, `demo-service-connection-workflow` will start.
 
   ```bash
   yc serverless container revision list \
-    --container-name demo-serverless-container1
+    --container-name demo-serverless-container1 \
+    --folder-name <folder_name>
   ```
 
-  Where `--container-name` is the container name specified in `.sourcecraft/ci.yaml`.
+  Set `--container-name` to the container name from `.sourcecraft/ci.yaml` and `--folder-name` to the name of the folder you selected when creating the service connection.
 
   Result:
 
@@ -290,7 +300,7 @@ After saving the changes, `demo-service-connection-workflow` will start.
 
 - API {#api}
 
-  Use the [listRevisions](../../serverless-containers/containers/api-ref/Container/listRevisions.md) REST API method for the [Container](../../serverless-containers/containers/api-ref/Container/index.md) resource or the [RegistryService/CreateRegistryRequest](../../serverless-containers/containers/api-ref/grpc/Container/listRevisions.md) gRPC API call.
+  Use the [listRevisions](../../serverless-containers/containers/api-ref/Container/listRevisions.md) REST API method for the [Container](../../serverless-containers/containers/api-ref/Container/index.md) resource or the [ContainerService/ListRevisions](../../serverless-containers/containers/api-ref/grpc/Container/listRevisions.md) gRPC API call.
 
 {% endlist %}
 

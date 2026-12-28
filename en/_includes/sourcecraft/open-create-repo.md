@@ -1,0 +1,1 @@
+At the top of the left-hand panel, click ![image](../../_assets/console-icons/plus.svg) **{{ ui-key.sourcecraft.lib.create_sQVYw }}** ![image](../../_assets/console-icons/chevron-right.svg) and select ![image](../../_assets/console-icons/archive.svg) **{{ ui-key.sourcecraft.lib.repository_7N1xt }}**.

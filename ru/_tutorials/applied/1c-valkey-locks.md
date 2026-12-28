@@ -39,7 +39,7 @@
 
      * **{{ ui-key.yacloud.mdb.forms.base_field_name }}** — `1c-locks`.
      
-     * **{{ ui-key.yacloud.mdb.forms.base_field_version }}** — `Valkey 9.1`.
+     * **{{ ui-key.yacloud.mdb.forms.base_field_version }}** — `9.1 Compatible`.
 
      * Включите опцию **{{ ui-key.yacloud.redis.field_announce-hostnames }}**.
 

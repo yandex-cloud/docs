@@ -13,71 +13,71 @@
 * Обратитесь в [техническую поддержку](https://center.yandex.cloud/support) и расскажите, какие потребляемые квоты нужно увеличить и на сколько.
 
 
-Чтобы ваш запрос был рассмотрен, у вас должна быть [роль](../../iam/roles-reference.md#quota-manager-requestoperator) `quota-manager.requestOperator` или выше (`editor` или `admin`).
+Чтобы запросить увеличение квот, вам нужна [роль](../../iam/roles-reference.md#quota-manager-requestoperator) `quota-manager.requestOperator` или выше (`editor` или `admin`) на соответствующее облако или организацию.
 
 Управлять квотами позволяет сервис [Cloud Quota Manager](../../quota-manager/quickstart.md).
 
-#### Квоты {#quotas}
+Квоты устанавливаются на облако, если не указано иное.
 
-При изменении квот по умолчанию индивидуальные квоты облака сохраняются.
+#### Квоты {#quotas}
 
 #|
 || Вид ограничения | Значение по умолчанию ||
-|| Количество [профилей безопасности](profiles.md) в [облаке](../../resource-manager/concepts/resources-hierarchy.md#cloud)
+|| Количество [профилей безопасности](profiles.md)
 `smart-web-security.securityProfiles.count` | 20 ||
-|| Количество [профилей ARL](arl.md) в облаке
+|| Количество [профилей ARL](arl.md)
 `smart-web-security.advancedRateLimiterProfiles.count` | 15 ||
-|| Количество [профилей WAF](waf.md) в облаке
+|| Количество [профилей WAF](waf.md)
 `smart-web-security.wafProfiles.count` | 20 ||
-|| Количество [профилей SolidWall WAF](solidwall-waf.md#resources) в облаке
+|| Количество [профилей SolidWall WAF](solidwall-waf.md#resources)
 `smart-web-security.solidWafProfiles.count` | 1 ||
-|| Суммарное количество [правил профилей безопасности](rules.md) в облаке
+|| Суммарное количество [правил профилей безопасности](rules.md)
 `smart-web-security.securityProfileRules.count` | 250 ||
-|| Суммарное количество [правил-исключений WAF](waf.md#exclusion-rules) в облаке
+|| Суммарное количество [правил-исключений WAF](waf.md#exclusion-rules)
 `smart-web-security.wafProfileExclusionRules.count` | 250 ||
-|| Суммарное количество [правил в профилях ARL](rules.md#arl-rules) в облаке
+|| Суммарное количество [правил в профилях ARL](rules.md#arl-rules)
 `smart-web-security.advancedRateLimiterProfileRules.count` | 250 ||
-|| Суммарное количество [условий](conditions.md) для сопоставления IP-адресов в облаке
+|| Суммарное количество [условий](conditions.md) для сопоставления IP-адресов
 `smart-web-security.ipMatchers.count` | 2 500 ||
-|| Количество списков IP-адресов в облаке
+|| Количество [списков IP-адресов](lists.md#user-rules)
 `smart-web-security.ipMatchLists.count` | 20 ||
-|| Количество списков ASN в облаке
+|| Количество [списков ASN](lists.md#user-rules)
 `smart-web-security.asnMatchLists.count` | 20 ||
-|| Количество строковых списков в облаке
+|| Количество [строковых списков](lists.md#user-rules)
 `smart-web-security.strMatchLists.count` | 20 ||
-|| Количество списков регулярных выражений в облаке
+|| Количество [списков регулярных выражений](lists.md#user-rules)
 `smart-web-security.regExpMatchLists.count` | 2 ||
-|| Количество уникальных списков IP-адресов в одном профиле
+|| Количество уникальных [списков IP-адресов](lists.md#user-rules) в одном профиле
 `smart-web-security.uniqueIPMatchListsPerProfile.count` | 40 ||
-|| Суммарное количество списков IP-адресов в одном профиле (с учетом повторений)
+|| Суммарное количество [списков IP-адресов](lists.md#user-rules) в одном профиле (с учетом повторений)
 `smart-web-security.ipMatchListsPerProfile.count` | 100 ||
-|| Количество уникальных списков ASN в одном профиле
+|| Количество уникальных [списков ASN](lists.md#user-rules) в одном профиле
 `smart-web-security.uniqueAsnMatchListsPerProfile.count` | 40 ||
-|| Суммарное количество списков ASN в одном профиле (с учетом повторений)
+|| Суммарное количество [списков ASN](lists.md#user-rules) в одном профиле (с учетом повторений)
 `smart-web-security.asnMatchListsPerProfile.count` | 100 ||
-|| Количество уникальных строковых списков в одном профиле
+|| Количество уникальных [строковых списков](lists.md#user-rules) в одном профиле
 `smart-web-security.uniqueStrMatchListsPerProfile.count` | 40 ||
-|| Суммарное количество строковых списков в одном профиле (с учетом повторений)
+|| Суммарное количество [строковых списков](lists.md#user-rules) в одном профиле (с учетом повторений)
 `smart-web-security.strMatchListsPerProfile.count` | 100 ||
-|| Количество уникальных списков регулярных выражений в одном профиле
+|| Количество уникальных [списков регулярных выражений](lists.md#user-rules) в одном профиле
 `smart-web-security.uniqueRegExpMatchListsPerProfile.count` | 10 ||
-|| Суммарное количество списков регулярных выражений в одном профиле (с учетом повторений)
+|| Суммарное количество [списков регулярных выражений](lists.md#user-rules) в одном профиле (с учетом повторений)
 `smart-web-security.regExpMatchListsPerProfile.count` | 10 ||
-|| Количество элементов в списке IP-адресов
+|| Количество [элементов](lists.md#list-item-types) в списке IP-адресов
 `smart-web-security.ipMatchListItems.count` | 10 000 ||
-|| Количество элементов в списке ASN
+|| Количество [элементов](lists.md#list-item-types) в списке ASN
 `smart-web-security.asnMatchListItems.count` | 200 ||
-|| Количество элементов в строковом списке
+|| Количество [элементов](lists.md#list-item-types) в строковом списке
 `smart-web-security.strMatchListItems.count` | 100 ||
-|| Количество элементов в списке регулярных выражений
+|| Количество [элементов](lists.md#list-item-types) в списке регулярных выражений
 `smart-web-security.regExpMatchListItems.count` | 10 ||
-|| Суммарное количество [прокси-серверов](domain-protect.md#proxy) в облаке
+|| Суммарное количество [прокси-серверов](domain-protect.md#proxy)
 `smart-web-security.loadBalancers.count` | 8 ||
-|| Суммарное количество [доменов](domain-protect.md#domain) на всех [прокси-серверах](domain-protect.md#proxy) в облаке
+|| Суммарное количество [доменов](domain-protect.md#domain) на всех [прокси-серверах](domain-protect.md#proxy)
 `smart-web-security.loadBalancerDomains.count` | 60 ||
 || Количество [доменов](domain-protect.md#domain) на одном [прокси-сервере](domain-protect.md#proxy)
 `smart-web-security.loadBalancerDomainsPerBalancer.count` | 30 ||
-|| Суммарное количество [шаблонов ответа](response-templates.md) в облаке
+|| Суммарное количество [шаблонов ответа](response-templates.md)
 `smart-web-security.customPages.count` | 20 ||
 |#
 

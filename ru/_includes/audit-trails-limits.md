@@ -2,6 +2,6 @@
 
 #|
 || Вид ограничения | Значение ||
-|| Максимальное количество трейлов на одно облако
+|| {{ ui-key.yacloud_quotas.quotas.audit-trails.trails.count }}
 `audit-trails.trails.count` | 3 ||
 |#

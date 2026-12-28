@@ -4,7 +4,7 @@
 || Вид ограничения | Значение ||
 || Максимальное количество получателей, указанных в одном письме
 `postbox.recipients_per_email.count` | 200 ||
-|| Максимальный размер письма вместе с вложениями 
+|| {{ ui-key.yacloud_quotas.quotas.postbox.email.size }}
 `postbox.email.size` | 30 МБ ||
 || Максимальное количество [адресов](../../postbox/concepts/glossary.md#address) 
 `postbox.identities.count` | 10 ||
@@ -12,10 +12,10 @@
 `postbox.send.rate` | 1 письмо в секунду ||
 || Максимальная частота вызовов метода [SendBulkEmail](../../postbox/operations/send-bulk-email.md) в одном облаке
 `postbox.send_bulk.rate` | 1 запрос в секунду ||
-|| Максимальное количество писем, которое можно отправить за интервал времени, равный 24 часам 
-`postbox.emails_sent.count` | 200 ||
-|| Максимальное количество [конфигураций](../../postbox/concepts/glossary.md#configuration) 
-`postbox.configuration_sets.count` | 10 ||
+|| {{ ui-key.yacloud_quotas.quotas.postbox.emailsSent.count }}
+`postbox.emailsSent.count` | 200 ||
+|| {{ ui-key.yacloud_quotas.quotas.postbox.configurationSets.count }}
+`postbox.configurationSets.count` | 10 ||
 |#
 
 #### Лимиты {#postbox-limits}

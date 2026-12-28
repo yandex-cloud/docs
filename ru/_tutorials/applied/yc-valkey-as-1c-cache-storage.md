@@ -81,7 +81,7 @@
 
     1. [Создайте кластер](../../managed-valkey/operations/cluster-create.md) {{ mrd-name }} в следующей конфигурации:
 
-        * **{{ ui-key.yacloud.mdb.forms.base_field_version }}** — `9.1`.
+        * **{{ ui-key.yacloud.mdb.forms.base_field_version }}** — `9.1 Compatible`.
         * **{{ ui-key.yacloud.mdb.forms.section_host }}** — не менее двух хостов, чтобы в кластере работала [репликация](../../managed-valkey/concepts/replication.md).
         * **{{ ui-key.yacloud.redis.field_persistence-mode }}** — `{{ ui-key.yacloud.redis.persistence-mode-on-replicas }}`.
         * **{{ ui-key.yacloud.mdb.forms.section_network }}** — сеть `network-1c` и группа безопасности `valkey-sg`.

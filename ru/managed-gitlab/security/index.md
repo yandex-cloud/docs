@@ -74,6 +74,13 @@ alternate:
 
 Чтобы создать инстанс {{ mgl-name }}, нужна роль [vpc.user](../../vpc/security/index.md#vpc-user) и роль `gitlab.editor` или выше.
 
+Чтобы [подключить свой домен и сертификат](../operations/instance/custom-domain.md), дополнительно нужны следующие права:
+
+* Пользователю — роль [iam.serviceAccounts.user](../../iam/security/index.md#iam-serviceAccounts-user) на выбранный сервисный аккаунт и право просматривать список сертификатов в каталоге, например роль [certificate-manager.viewer](../../certificate-manager/security/index.md#certificate-manager-viewer) на каталог.
+* Сервисному аккаунту — роль [certificate-manager.certificates.downloader](../../certificate-manager/security/index.md#certificate-manager-certificates-downloader) на выбранный сертификат. Эта роль позволяет получить сертификат и его приватный ключ. Назначайте ее только на нужный сертификат.
+
+Чтобы выдать роль сервисному аккаунту из формы настройки инстанса, пользователю нужны [права на назначение ролей](../../certificate-manager/security/index.md#choosing-roles) на сертификат.
+
 Вы всегда можете назначить роль, которая дает более широкие разрешения. Например, назначить `gitlab.admin` вместо `gitlab.editor`.
 
 

@@ -25,15 +25,21 @@
       {% include [sg-notes](sg-notes.md) %}
 
    1. Выберите размер [диска](../../compute/concepts/disk.md). После создания инстанса размер его диска [можно увеличить](../../managed-gitlab/operations/instance/instance-update.md).
-   1. Укажите [доменное имя инстанса](../../compute/concepts/network.md#hostname) — для него будут автоматически созданы нужные DNS-записи в домене `.gitlab.yandexcloud.net`.
+   1. Настройте [домен и сертификат](../../managed-gitlab/concepts/domains-and-certificates.md) инстанса:
+
+      * Для стандартного домена в поле **{{ ui-key.yacloud.gitlab.field_certificate }}** оставьте значение `{{ ui-key.yacloud.gitlab.field_certificate-placeholder }}`. В поле **{{ ui-key.yacloud.gitlab.field_domain-prefix }}** введите только первую часть имени. Например, для `my-instance.gitlab.yandexcloud.net` укажите `my-instance`.
+
+      * Чтобы [подключить свой домен](../../managed-gitlab/operations/instance/custom-domain.md#configure), выберите сертификат и сервисный аккаунт с ролью [certificate-manager.certificates.downloader](../../certificate-manager/security/index.md#certificate-manager-certificates-downloader) на этот сертификат в {{ certificate-manager-name }}. Укажите внешний домен из сертификата. В поле **{{ ui-key.yacloud.gitlab.field_internal-domain }}** введите первую часть стандартного имени инстанса. Если вы используете [{{ GL }} Pages](../../managed-gitlab/concepts/domains-and-certificates.md#pages), укажите также домен сайтов.
+
+      К первой части стандартного имени в обоих случаях применяются одни и те же требования:
 
       {% include [domain-name-format](domain-name-format.md) %}
 
-   1. Задайте срок хранения автоматических резервных копий (в днях).
    1. (Опционально) Включите [правила ревью кода](../../managed-gitlab/concepts/approval-rules.md). Для этого выберите подходящую конфигурацию правил ревью.
 
       {% include [note-approval-rules-pricing](note-approval-rules-pricing.md) %}
 
+1. В блоке **{{ ui-key.yacloud.gitlab.label_backup-section }}** задайте срок хранения автоматических резервных копий в днях и выберите время начала резервного копирования.
 1. В блоке **{{ ui-key.yacloud.gitlab.label_admin-section }}** укажите:
    * **{{ ui-key.yacloud.gitlab.field_admin-email }}** — адрес электронной почты администратора инстанса {{ GL }}. На этот адрес придет письмо со ссылкой для создания пароля.
    * **{{ ui-key.yacloud.gitlab.field_admin-login }}** — логин администратора.
@@ -43,4 +49,4 @@
 
 1. (Опционально) В блоке **{{ ui-key.yacloud.gitlab.label_additional-section }}** включите удаление образов без тегов. Настройка влияет на свободное место на диске инстанса.
 1. Нажмите кнопку **{{ ui-key.yacloud.common.create }}**.
-1. Дождитесь, когда инстанс будет готов к работе: его статус на панели {{ mgl-name }} сменится на **Running**. Это может занять некоторое время.
+1. Дождитесь успешного завершения операции и перехода инстанса в статус **Running**.

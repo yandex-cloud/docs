@@ -2,9 +2,9 @@
 
 #|
 || Type of limitation | Value ||
-|| Maximum number of secrets per cloud
-`lockbox.secrets.count`| 10,000 ||
-|| Maximum number of versions per secret
+|| {{ ui-key.yacloud_quotas.quotas.lockbox.secrets.count }}
+`lockbox.secrets.count` | 10,000 ||
+|| {{ ui-key.yacloud_quotas.quotas.lockbox.versions.count }}
 `lockbox.versions.count` | 1,000 ||
 |#
 

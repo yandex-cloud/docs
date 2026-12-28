@@ -16,7 +16,7 @@
   1. [Перейдите](https://console.yandex.cloud/link/managed-kubernetes) в сервис **Managed Service for&nbsp;Kubernetes**.
   1. Выберите кластер Managed Service for Kubernetes.
   1. На вкладке **Ресурсы Kubernetes** выберите раздел ![image](../../../_assets/console-icons/layers.svg) **Пространства имён**.
-  1. Нажмите кнопку **Создать пространство имен**.
+  1. Нажмите кнопку **Создать пространство имён**.
   1. В открывшемся окне введите **Имя** пространства имен.
 
      {% note info %}

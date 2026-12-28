@@ -47,6 +47,10 @@
 
 {% endlist %}
 
+   
+   <iframe width="560" height="315" src="https://runtime.strm.yandex.ru/player/video/vplvusv3egdkllgl53ze?autoplay=0&mute=0" allow="autoplay; fullscreen; accelerometer; gyroscope; picture-in-picture; encrypted-media" frameborder="0" scrolling="no"></iframe>
+
+
 ## Посмотреть подробную информацию о правилах контроля безопасности {#detailed-info}
 
 Чтобы посмотреть [подробную информацию](../../concepts/cspm.md#detailed-info) о конкретном правиле контроля безопасности модуля CSPM:
@@ -92,6 +96,11 @@
      {% endlist %}
 
 {% endlist %}
+
+   
+   <iframe width="560" height="315" src="https://runtime.strm.yandex.ru/player/video/vplv7vi3xxomqigu5ri6?autoplay=0&mute=0" allow="autoplay; fullscreen; accelerometer; gyroscope; picture-in-picture; encrypted-media" frameborder="0" scrolling="no"></iframe>
+
+
 
 #### Полезные ссылки {#see-also}
 

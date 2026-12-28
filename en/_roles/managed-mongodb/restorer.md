@@ -1,4 +1,6 @@
 
+This role is deprecated. Use the `storedoc.restorer` role instead.
+
 The `managed-mongodb.restorer` role enables restoring {{ SD }} clusters from backups and viewing info on {{ SD }} clusters, hosts, shards, databases, users, cluster logs, quotas, and resource operations.
 
 Users with this role can:

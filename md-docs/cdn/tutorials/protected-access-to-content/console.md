@@ -11,6 +11,7 @@
 1. [Подготовьте бакет-источник для CDN-ресурса](#setup-bucket-origin).
 1. [Создайте CDN-ресурс](#setup-cdn-resource).
 1. [Создайте ресурсную запись CNAME для CDN-ресурса](#create-cdn-cname-record).
+1. [Включите экранирование источников для CDN-ресурса](#enable-shielding).
 1. [Опубликуйте сайт на веб-сервере](#publish-website).
 1. [Проверьте работу защищенного доступа к файлам](#check).
 
@@ -35,7 +36,7 @@
 * плата за вычислительные ресурсы и диски [ВМ](../../../compute/concepts/vm.md) ([тарифы Yandex Compute Cloud](../../../compute/pricing.md));
 * плата за использование [публичной DNS-зоны](../../../dns/concepts/dns-zone.md#public-zones) и публичные DNS-запросы ([тарифы Yandex Cloud DNS](../../../dns/pricing.md));
 * плата за [хранение данных](../../../storage/concepts/bucket.md) в Object Storage, [операции](../../../storage/operations/index.md) с ними и исходящий трафик ([тарифы Object Storage](../../../storage/pricing.md));
-* плата за исходящий трафик с [CDN-серверов](../../concepts/index.md) ([тарифы Cloud CDN](../../pricing.md)).
+* плата за экранирование источников и исходящий трафик с [CDN-серверов](../../concepts/index.md) ([тарифы Cloud CDN](../../pricing.md)).
 
 
 ### Создайте облачную сеть и подсеть {#create-network}
@@ -48,10 +49,10 @@
   1. [Перейдите](https://console.yandex.cloud/link/vpc) в сервис **Virtual Private Cloud**.
   1. Нажмите **Создать сеть**.
   1. В поле **Имя** укажите `webserver-network`.
-  1. В поле **Дополнительно** отключите опцию **Создать подсети**.
+  1. Отключите опцию **Создать подсети**.
   1. Нажмите **Создать сеть**.
   1. На панели слева выберите ![subnets](../../../_assets/console-icons/nodes-right.svg) **Подсети**.
-  1. Справа сверху нажмите **Создать подсеть**.
+  1. На панели сверху нажмите **Создать подсеть**.
   1. В поле **Имя** укажите `webserver-subnet-ru-central1-e`.
   1. В поле **Зона доступности** выберите зону доступности `ru-central1-e`.
   1. В поле **Сеть** выберите облачную сеть `webserver-network`.
@@ -127,12 +128,12 @@
   1. В поле **Сеть** выберите созданную ранее сеть `webserver-network`.
   1. В блоке **Правила** [создайте](../../../vpc/operations/security-group-add-rule.md) следующие правила для управления трафиком:
 
-      | Направление<br/>трафика | Описание | Диапазон портов | Протокол | Источник /<br/>Назначение | IPv4 CIDR |
+      | Направление<br/>трафика | Диапазон портов | Протокол | Источник /<br/>Назначение | IPv4 CIDR | Описание |
       | --- | --- | --- | --- | --- | --- |
-      | Входящий | `http`           | `80` | `TCP` | `Диапазон адресов` | `0.0.0.0/0` |
-      | Входящий | `https`            | `443`   | `TCP`  | `Диапазон адресов` | `0.0.0.0/0` |
-      | Входящий | `ssh`            | `22`   | `TCP`  | `Диапазон адресов` | `0.0.0.0/0` |
-      | Исходящий | `any`           | `Весь` | `Любой` | `Диапазон адресов` | `0.0.0.0/0` |
+      | Входящий | `80` | `TCP` | `Диапазон адресов` | `0.0.0.0/0` | `http`           |
+      | Входящий | `443`   | `TCP`  | `Диапазон адресов` | `0.0.0.0/0` | `https`            |
+      | Входящий | `22`   | `TCP`  | `Диапазон адресов` | `0.0.0.0/0` | `ssh`            |
+      | Исходящий | `Весь` | `Любой` | `Диапазон адресов` | `0.0.0.0/0` | `any`           |
 
   1. Нажмите **Создать**.
 
@@ -235,7 +236,8 @@
 
 - Консоль управления {#console}
 
-  1. На странице [каталога](../../../resource-manager/concepts/resources-hierarchy.md#folder) в [консоли управления](https://console.yandex.cloud) нажмите кнопку **Создать ресурс** и выберите `Виртуальная машина`.
+  1. На странице [каталога](../../../resource-manager/concepts/resources-hierarchy.md#folder) в [консоли управления](https://console.yandex.cloud) нажмите кнопку ![plus](../../../_assets/console-icons/plus.svg) **Создать ресурс** и выберите `Виртуальная машина`.
+  1. В блоке **Общая информация** задайте имя ВМ: `mywebserver`.
   1. В блоке **Образ загрузочного диска** в поле **Поиск продукта** введите `LAMP` и выберите образ [LAMP](https://yandex.cloud/ru/marketplace/products/yc/lamp).
   1. В блоке **Расположение** выберите [зону доступности](../../../overview/concepts/geo-scope.md) `ru-central1-e`.
   1. В блоке **Сетевые настройки**:
@@ -264,8 +266,7 @@
         1. Нажмите кнопку **Добавить**.
         
         SSH-ключ будет добавлен в ваш профиль пользователя организации. Если в организации [отключена](../../../organization/operations/os-login-access.md) возможность добавления пользователями SSH-ключей в свои профили, добавленный открытый SSH-ключ будет сохранен только в профиле пользователя внутри создаваемого ресурса.
-
-  1. В блоке **Общая информация** задайте имя ВМ: `mywebserver`.
+  1. Отключите опцию **Резервное копирование**.
   1. Нажмите кнопку **Создать ВМ**.
 
 - Yandex Cloud CLI {#cli}
@@ -277,7 +278,7 @@
     --name mywebserver \
     --zone ru-central1-e \
     --network-interface subnet-name=webserver-subnet-ru-central1-e,nat-ip-version=ipv4,security-group-ids=<идентификатор_группы_безопасности> \
-    --create-boot-disk image-folder-id=standard-images,image-id=fd8jtn9i7e9ha5q25niu \
+    --create-boot-disk image-folder-id=standard-images,image-family=lamp \
     --ssh-key ~/.ssh/id_ed25519.pub
   ```
 
@@ -429,11 +430,11 @@
       Результат:
 
       ```text
-      +--------+--------------+------+---------------+-----+
-      | ACTION |     NAME     | TYPE |     DATA      | TTL |
-      +--------+--------------+------+---------------+-----+
-      | +      | example.com. | A    | 51.250.**.*** | 600 |
-      +--------+--------------+------+---------------+-----+
+      +--------+--------------+------+---------------+-----+-------------+
+      | ACTION |     NAME     | TYPE |     DATA      | TTL | DESCRIPTION |
+      +--------+--------------+------+---------------+-----+-------------+
+      | +      | example.com. | A    | 51.250.**.*** | 600 |             |
+      +--------+--------------+------+---------------+-----+-------------+
       ```
 
       Подробнее о команде `yc dns zone add-records` читайте в [справочнике CLI](../../../cli/cli-ref/dns/cli-ref/zone/add-records.md).
@@ -458,8 +459,8 @@
       1. В [консоли управления](https://console.yandex.cloud) выберите каталог, в котором вы будете создавать ресурсы.
       1. [Перейдите](https://console.yandex.cloud/link/certificate-manager) в сервис **Certificate Manager**.
       1. Нажмите **Добавить сертификат** и выберите **Управляемый сертификат**.
-      1. Введите имя сертификата `mymanagedcert`.
-      1. В поле **Провайдер** выберите **Let's Encrypt**.
+      1. В открывшемся окне в поле **Имя** укажите `mymanagedcert`.
+      1. В поле **Провайдер** выберите `Let's Encrypt`.
       1. В поле **Домены** укажите имя вашего домена, например `example.com`.
 
           В этом же поле укажите с новой строки имя поддомена, который будет использоваться для CDN-ресурса, например `cdn.example.com`.
@@ -482,7 +483,7 @@
       * `<имя_поддомена>` — имя поддомена, который будет использоваться CDN-ресурсом. Например: `cdn.example.com`.
 
       Результат:
-      ```bash
+      ```text
       id: fpqbs12t6ion********
       folder_id: b1gt6g8ht345********
       created_at: "2023-12-24T14:36:39.299844798Z"
@@ -534,7 +535,7 @@
 
             Результат:
 
-            ```bash
+            ```text
             id: fpq2gpi42teg********
             folder_id: b1gt6g8ht345********
             created_at: "2023-12-24T18:13:45.960Z"
@@ -608,12 +609,12 @@
             Результат:
 
             ```text
-            +--------+----------------------------------+-------+------------------------------------------+-----+
-            | ACTION |              NAME                | TYPE  |                   DATA                   | TTL |
-            +--------+----------------------------------+-------+------------------------------------------+-----+
-            | +      | _acme-challenge.cdn.example.com. | CNAME | fpq2gpi42teg********.cm.yandexcloud.net. | 600 |
-            | +      | _acme-challenge.example.com.     | CNAME | fpq2gpi42teg********.cm.yandexcloud.net. | 600 |
-            +--------+----------------------------------+-------+------------------------------------------+-----+
+            +--------+----------------------------------+-------+------------------------------------------+-----+-------------+
+            | ACTION |              NAME                | TYPE  |                   DATA                   | TTL | DESCRIPTION |
+            +--------+----------------------------------+-------+------------------------------------------+-----+-------------+
+            | +      | _acme-challenge.cdn.example.com. | CNAME | fpq2gpi42teg********.cm.yandexcloud.net. | 600 |             |
+            | +      | _acme-challenge.example.com.     | CNAME | fpq2gpi42teg********.cm.yandexcloud.net. | 600 |             |
+            +--------+----------------------------------+-------+------------------------------------------+-----+-------------+
             ```
 
             Подробнее о команде `yc dns zone add-records` читайте в [справочнике CLI](../../../cli/cli-ref/dns/cli-ref/zone/add-records.md).
@@ -665,7 +666,13 @@
 
 ## Подготовьте бакет-источник для CDN-ресурса {#setup-bucket-origin}
 
-1. Создайте бакет Object Storage, который будет использоваться в качестве [источника](../../concepts/origins.md) для CDN-ресурса. [Имя бакета](../../../storage/concepts/bucket.md#naming) должно быть уникальным.
+{% note warning %}
+
+Для [хостинга статического сайта](../../../storage/operations/hosting/setup.md) требуется публичный доступ на чтение объектов и их списка. Создайте отдельный пустой бакет. Загружайте файлы только после применения политики доступа. Не открывайте публичный доступ к отдельным объектам через [ACL](../../../storage/operations/objects/edit-acl.md).
+
+{% endnote %}
+
+1. Создайте бакет Object Storage, который будет использоваться в качестве [источника](../../concepts/origins.md) для CDN-ресурса. Выберите уникальное [имя бакета](../../../storage/concepts/bucket.md#naming) без точек.
 
     {% list tabs group=instructions %}
 
@@ -679,7 +686,7 @@
       1. В полях **Чтение объектов** и **Чтение списка объектов** выберите `Для всех`.
       1. Нажмите **Создать бакет**.
       1. На странице со списком бакетов выберите созданный бакет.
-      1. На панели слева выберите **Настройки**.
+      1. Перейдите на вкладку **Настройки**.
       1. На вкладке **Веб-сайт**:
          * Выберите режим `Хостинг`.
          * В поле **Главная страница** укажите `index.html`.
@@ -705,13 +712,13 @@
           ```text
           name: cdn-source-bucket
           folder_id: b1gt6g8ht345********
+          resource_id: b1gmosap9kno********
           anonymous_access_flags:
-            read: false
-            list: false
+            read: true
+            list: true
           default_storage_class: STANDARD
           versioning: VERSIONING_DISABLED
           max_size: "1073741824"
-          acl: {}
           created_at: "2023-12-22T18:11:23.028836Z"
           ```
 
@@ -736,6 +743,7 @@
           acl: {}
           created_at: "2023-12-23T09:56:58.249721Z"
           website_settings:
+            index: index.html
             redirect_all_requests: {}
           ```
 
@@ -745,7 +753,7 @@
 
       Если у вас еще нет интерфейса командной строки AWS CLI, [установите и сконфигурируйте его](../../../storage/tools/aws-cli.md).
 
-      [Назначьте](../../../iam/operations/sa/assign-role-for-sa.md) сервисному аккаунту, через который работает AWS CLI, [роль](../../../storage/security/index.md#storage-editor) `storage.editor`.
+      [Назначьте](../../../iam/operations/sa/assign-role-for-sa.md) сервисному аккаунту, через который работает AWS CLI, [роль](../../../storage/security/index.md#storage-admin) `storage.admin`.
 
       1. Создайте бакет:
 
@@ -780,11 +788,68 @@
 
       Чтобы создать бакет, воспользуйтесь методом REST API [create](../../../storage/api-ref/Bucket/create.md) для ресурса [Bucket](../../../storage/api-ref/Bucket/index.md), вызовом gRPC API [BucketService/Create](../../../storage/api-ref/grpc/Bucket/create.md) или методом S3 API [create](../../../storage/s3/api-ref/bucket/create.md).
 
-      Чтобы включить в бакете хостинг статического сайта, воспользуйтесь методом REST API [update](../../../storage/api-ref/Bucket/update.md) для ресурса [Bucket](../../../storage/api-ref/Bucket/index.md), вызовом gRPC API [BucketService/Update](../../../storage/api-ref/grpc/Bucket/update.md) или методом S3 API [upload](../../../storage/s3/api-ref/hosting/upload.md).
+      Чтобы включить в бакете хостинг статического сайта, воспользуйтесь методом REST API [update](../../../storage/api-ref/Bucket/update.md) для ресурса [Bucket](../../../storage/api-ref/Bucket/index.md), вызовом gRPC API [BucketService/Update](../../../storage/api-ref/grpc/Bucket/update.md) или методом S3 API [PutBucketWebsite](../../../storage/s3/api-ref/hosting/upload.md).
 
     {% endlist %}
 
-1. Загрузите в бакет [подготовленные](#prepare-files) файлы:
+1. Настройте [политику доступа](../../../storage/concepts/policy.md) для пустого бакета. Разрешите экранирующим серверам Yandex Cloud CDN читать объекты и их список. Сохраните доступ к бакету из консоли управления.
+
+    Для настройки политики через CLI или API подготовьте файл `policy.json`. В примере замените `<имя_бакета>` именем созданного бакета, а `<идентификатор_субъекта>` — идентификатором [пользователя](../../../organization/operations/users-get.md) или [сервисного аккаунта](../../../iam/operations/sa/get-id.md), от имени которого будете работать с файлами. Для AWS CLI укажите идентификатор сервисного аккаунта, которому принадлежит статический ключ доступа.
+
+    {% cut "Пример файла policy.json для CLI и API" %}
+
+    ```json
+    {
+      "Version": "2012-10-17",
+      "Id": "cdn-access-policy",
+      "Statement": [
+        {
+          "Sid": "allow-cdn-shielding",
+          "Effect": "Allow",
+          "Principal": "*",
+          "Action": ["s3:ListBucket", "s3:GetObject"],
+          "Resource": [
+            "arn:aws:s3:::<имя_бакета>",
+            "arn:aws:s3:::<имя_бакета>/*"
+          ],
+          "Condition": {
+            "IpAddress": {
+              "yc:originip": ["188.72.110.0/24", "188.72.111.0/24"]
+            }
+          }
+        },
+        {
+          "Sid": "allow-file-management",
+          "Effect": "Allow",
+          "Principal": {
+            "CanonicalUser": "<идентификатор_субъекта>"
+          },
+          "Action": ["s3:PutObject", "s3:GetObject", "s3:DeleteObject"],
+          "Resource": [
+            "arn:aws:s3:::<имя_бакета>/index.html",
+            "arn:aws:s3:::<имя_бакета>/content.jpg"
+          ]
+        },
+        {
+          "Sid": "allow-console-access",
+          "Effect": "Allow",
+          "Principal": "*",
+          "Action": "*",
+          "Resource": [
+            "arn:aws:s3:::<имя_бакета>",
+            "arn:aws:s3:::<имя_бакета>/*"
+          ],
+          "Condition": {
+            "Bool": {
+              "aws:PrincipalIsAWSService": "true"
+            }
+          }
+        }
+      ]
+    }
+    ```
+
+    {% endcut %}
 
     {% list tabs group=instructions %}
 
@@ -793,10 +858,86 @@
       1. В [консоли управления](https://console.yandex.cloud) выберите каталог, в котором вы будете создавать ресурсы.
       1. [Перейдите](https://console.yandex.cloud/link/storage) в сервис **Object Storage**.
       1. Выберите созданный ранее бакет.
-      1. В правом верхнем углу страницы нажмите ![image](../../../_assets/console-icons/arrow-up-from-line.svg) **Загрузить** и выберите созданные файлы `index.html` и `content.jpg`.
+      1. Перейдите на вкладку **Безопасность**, затем на вкладку **Политика доступа**.
+      1. Нажмите кнопку **Настроить доступ** и настройте политику.
+
+          1. Задайте идентификатор политики доступа `cdn-access-policy`.
+          1. Настройте правило для доступа к бакету из Cloud CDN.
+
+              1. Задайте идентификатор правила `allow-cdn-shielding`.
+              1. В поле **Результат** разрешите действия. Оставьте правило включенным для всех пользователей.
+              1. В поле **Действие** выберите `ListBucket` для чтения списка объектов и `GetObject` для скачивания объектов.
+              1. В поле **Ресурс** оставьте все объекты в бакете, например `cdn-source-bucket/*`.
+
+                  Нажмите кнопку **Добавить ресурс** и укажите имя бакета без пути, например `cdn-source-bucket`. Это нужно для действия `ListBucket`.
+              1. Нажмите кнопку **Добавить условие** и задайте условие для IP-адресов экранирующих серверов Cloud CDN.
+
+                  1. В поле **Ключ** выберите `originip`.
+                  1. В поле **Оператор** выберите `IpAddress`.
+                  1. В поле **Значение** укажите подсеть `188.72.110.0/24`.
+                  1. Нажмите кнопку **Добавить значение** и в появившемся поле укажите подсеть `188.72.111.0/24`.
+
+          1. Нажмите кнопку **Добавить правило для доступа из консоли**, чтобы не потерять доступ к бакету из консоли управления.
+          1. Нажмите кнопку **Сохранить**.
+
+    - Yandex Cloud CLI {#cli}
+
+      Примените политику из файла `policy.json`. В параметре `--name` укажите имя бакета.
+
+      ```bash
+      yc storage bucket update \
+        --name <имя_бакета> \
+        --policy-from-file policy.json
+      ```
+
+      Подробнее о команде `yc storage bucket update` читайте в [справочнике CLI](../../../cli/cli-ref/storage/cli-ref/bucket/update.md).
+
+    - AWS CLI {#aws-cli}
+
+      Примените политику из файла `policy.json`. В параметре `--bucket` укажите имя бакета.
+
+      ```bash
+      aws s3api put-bucket-policy \
+        --endpoint-url https://storage.yandexcloud.net \
+        --bucket <имя_бакета> \
+        --policy file://policy.json
+      ```
+
+    - API {#api}
+
+      Чтобы настроить политику доступа для бакета, воспользуйтесь методом REST API [update](../../../storage/api-ref/Bucket/update.md) для ресурса [Bucket](../../../storage/api-ref/Bucket/index.md), вызовом gRPC API [BucketService/Update](../../../storage/api-ref/grpc/Bucket/update.md) или методом S3 API [PutBucketPolicy](../../../storage/s3/api-ref/policy/put.md).
+
+    {% endlist %}
+
+1. [Убедитесь](../../../storage/operations/buckets/policy.md#view-policy), что политика применена. Загрузите в бакет [подготовленные](#prepare-files) файлы. Если вы используете CLI или API, выполните запросы от имени субъекта из правила `allow-file-management`.
+
+    {% list tabs group=instructions %}
+
+    - Консоль управления {#console}
+
+      1. В [консоли управления](https://console.yandex.cloud) выберите каталог, в котором вы будете создавать ресурсы.
+      1. [Перейдите](https://console.yandex.cloud/link/storage) в сервис **Object Storage**.
+      1. Выберите созданный ранее бакет.
+      1. Нажмите кнопку ![image](../../../_assets/console-icons/arrow-up-from-line.svg) **Загрузить** и выберите созданные файлы `index.html` и `content.jpg`.
       1. В открывшемся окне подтвердите загрузку объектов.
 
-    - AWS CLI {#cli}
+    - Yandex Cloud CLI {#cli}
+
+      1. Загрузите в бакет файл `index.html`:
+
+          ```bash
+          yc storage s3 cp ./index.html s3://<имя_бакета>/index.html
+          ```
+
+          Где `<имя_бакета>` — имя созданного ранее бакета. Например: `cdn-source-bucket`.
+
+      1. Загрузите в бакет файл `content.jpg`:
+
+          ```bash
+          yc storage s3 cp ./content.jpg s3://<имя_бакета>/content.jpg
+          ```
+
+    - AWS CLI {#aws-cli}
 
       1. Загрузите в бакет файл `index.html`:
 
@@ -809,7 +950,7 @@
 
           Результат:
 
-          ```txt
+          ```text
           upload: ./index.html to s3://cdn-source-bucket/index.html
           ```
 
@@ -822,7 +963,7 @@
 
           Результат:
 
-          ```txt
+          ```text
           upload: ./content.jpg to s3://cdn-source-bucket/content.jpg
           ```
 
@@ -831,7 +972,6 @@
       Чтобы загрузить файлы в бакет, воспользуйтесь методом S3 API [upload](../../../storage/s3/api-ref/object/upload.md).
 
     {% endlist %}
-
 
 ## Создайте CDN-ресурс {#setup-cdn-resource}
 
@@ -844,19 +984,19 @@
   1. Нажмите **Создать ресурс**.
   1. Задайте основные настройки CDN-ресурса:
       * В блоке **Контент**:
+
         * Включите **Доступ к контенту**.
         * В поле **Запрос контента** выберите `Из одного источника`.
         * В поле **Тип источника** выберите `Сервер`.
         * В поле **Доменное имя источника** укажите `<имя_бакета>.website.yandexcloud.net`, где `<имя_бакета>` — имя созданного ранее бакета, используемого CDN-ресурсом в качестве источника.
         * В поле **Протокол для источников** выберите `Как у клиента`.
-        * В поле **Заголовок Host** выберите `Свое значение` и в появившемся поле **Значение заголовка** укажите `<имя_бакета>.website.yandexcloud.net`, где `<имя_бакета>` — имя созданного ранее бакета, использующегося CDN-ресурсом в качестве источника.
-        * В поле **Доменное имя** укажите доменное имя, которое вы присвоите вашему CDN-ресурсу: например `cdn.example.com`.
+        * В поле **Заголовок Host** выберите `Свое значение` и в поле **Значение заголовка** укажите `<имя_бакета>.website.yandexcloud.net`.
+        * В поле **Доменное имя** укажите доменное имя CDN-ресурса, например `cdn.example.com`.
+      * В блоке **Дополнительно**:
 
-      * В блоке **Дополнительно** в поле **Тип сертификата** выберите `Сертификат из Certificate Manager` и в появившемся списке выберите созданный ранее сертификат `mymanagedcert`.
-
+        * В поле **Тип сертификата** выберите `Сертификат из Certificate Manager` и в появившемся списке выберите созданный ранее сертификат `mymanagedcert`.
       * В блоке **Безопасность**:
 
-        * В поле **Переадресация клиентов** выберите `Не использовать`.
         * Включите опцию **Доступ по защищённому токену**:
           1. В появившемся поле **Секретный ключ** укажите секретный ключ — произвольную строку длиной от 6 до 32 символов. Он будет передан в конфигурацию CDN-ресурса и будет использоваться для формирования и проверки подписанных ссылок.
           1. В поле **Ограничение доступа по IP-адресу** выберите `Только доверенные IP-адреса`.
@@ -897,7 +1037,7 @@
       options:
         edge_cache_settings:
           enabled: true
-          default_value: "345600"
+          default_value: "86400"
         query_params_options:
           ignore_query_string:
             enabled: true
@@ -906,15 +1046,15 @@
           host:
             enabled: true
             value: cdn-source-bucket.website.yandexcloud.net
-        stale:
-          enabled: true
-          value:
-            - error
-            - updating
+        custom_server_name: {}
+        ignore_cookie:
+          enabled: false
         secure_key:
           enabled: true
           key: sdh********
           type: ENABLE_IP_SIGNING
+        tls:
+          profile: PROFILE_COMPATIBLE
       origin_group_id: "310699"
       origin_group_name: Origins for cdn.example.com (211929)
       origin_protocol: MATCH
@@ -927,6 +1067,12 @@
       provider_type: ourcdn
       provider_cname: d88c6ee6********.topology.gslb.yccdn.ru
       ```
+
+      {% note warning %}
+
+      Команда выводит значение секретного ключа (`secure_key.key`) открытым текстом.
+
+      {% endnote %}
 
       Сохраните значение CNAME провайдера (значение поля `provider_cname`) — оно понадобится позднее.
 
@@ -988,11 +1134,11 @@
       Результат:
 
       ```text
-      +--------+------------------+-------+-------------------------------------------+-----+
-      | ACTION |       NAME       | TYPE  |           DATA                            | TTL |
-      +--------+------------------+-------+-------------------------------------------+-----+
-      | +      | cdn.example.com. | CNAME | e1b83ae3********.topology.gslb.yccdn.ru | 600 |
-      +--------+------------------+-------+-------------------------------------------+-----+
+      +--------+------------------+-------+-------------------------------------------+-----+-------------+
+      | ACTION |       NAME       | TYPE  |           DATA                            | TTL | DESCRIPTION |
+      +--------+------------------+-------+-------------------------------------------+-----+-------------+
+      | +      | cdn.example.com. | CNAME | e1b83ae3********.topology.gslb.yccdn.ru   | 600 |             |
+      +--------+------------------+-------+-------------------------------------------+-----+-------------+
       ```
 
       Подробнее о команде `yc dns zone add-records` читайте в [справочнике CLI](../../../cli/cli-ref/dns/cli-ref/zone/add-records.md).
@@ -1002,6 +1148,37 @@
   Чтобы получить значение CNAME-записи для CDN-ресурса, воспользуйтесь методом REST API [getProviderCName](../../api-ref/Resource/getProviderCName.md) для ресурса [Resource](../../api-ref/Resource/index.md) или вызовом gRPC API [ResourceService/GetProviderCName](../../api-ref/grpc/Resource/getProviderCName.md).
 
   Чтобы создать ресурсную запись CNAME в зоне DNS, воспользуйтесь методом REST API [updateRecordSets](../../../dns/api-ref/DnsZone/updateRecordSets.md) для ресурса [DnsZone](../../../dns/api-ref/DnsZone/index.md) или вызовом gRPC API [DnsZoneService/UpdateRecordSets](../../../dns/api-ref/grpc/DnsZone/updateRecordSets.md).
+
+{% endlist %}
+
+## Включите экранирование источников для CDN-ресурса {#enable-shielding}
+
+Чтобы сервис Cloud CDN обращался к бакету-источнику только с экранирующих серверов, включите для CDN-ресурса [экранирование источников](../../concepts/origins-shielding.md):
+
+{% note warning %}
+
+Экранирование источников — платная функция. В день включения экранирования источников списывается [плата](../../pricing.md) за полный месяц. Далее плата взимается первого числа каждого следующего месяца.
+
+{% endnote %}
+
+{% list tabs group=instructions %}
+
+- Консоль управления {#console}
+
+  1. В [консоли управления](https://console.yandex.cloud) выберите каталог, в котором вы создали ресурсы.
+  1. [Перейдите](https://console.yandex.cloud/link/cdn) в сервис **Cloud CDN** и выберите ваш CDN-ресурс.
+  1. Перейдите на вкладку **Экранирование источников**.
+  1. Нажмите кнопку ![image](../../../_assets/console-icons/power.svg) **Включить** и в открывшемся окне:
+
+      1. В поле **Локация** выберите необходимую локацию.
+      1. Нажмите кнопку **Включить**.
+  1. Дождитесь, когда статус экранирования изменится с `Not activated` на `Active`.
+  1. Очистите кеш:
+
+      1. Перейдите на вкладку **Контент**.
+      1. Нажмите кнопку ![broom-motion](../../../_assets/console-icons/broom-motion.svg) **Очистить кеш**.
+      1. В поле **Тип очистки** выберите `Полная`.
+      1. Нажмите кнопку **Очистить кеш**.
 
 {% endlist %}
 
@@ -1064,7 +1241,7 @@
 
     Узнать IP-адрес ВМ можно в [консоли управления](https://console.yandex.cloud) на странице ВМ в блоке **Сеть** или с помощью команды CLI `yc compute instance get mywebserver`.
 
-    При первом подключении к ВМ появится предупреждение о неизвестном хосте:
+    При первом подключении к ВМ (уже при выполнении первой команды `scp`) появится предупреждение о неизвестном хосте:
 
     ```text
     The authenticity of host '51.250.**.*** (51.250.**.***)' can't be established.
@@ -1232,6 +1409,12 @@
     * `$path` — [ключ объекта](../../../storage/concepts/object.md#key) в бакете-[источнике](../../concepts/origins.md), например `/content.jpg`. Обязательно со знаком `/`.
        Сайт будет генерировать подписанную ссылку для доступа к этому объекту через CDN-ресурс.
 
+    {% note info %}
+
+    Активация созданного CDN-ресурса может занять 15–20 минут: до ее завершения подписанные ссылки могут не работать.
+
+    {% endnote %}
+
 
 ## Проверьте работу защищенного доступа к файлам {#check}
 
@@ -1240,13 +1423,33 @@
 1. Откройте в браузере созданный сайт, например `https://example.com`.
 1. Пройдите по сгенерированной ссылке.
 
-    Если все работает правильно, у вас должно открыться изображение на защищенном CDN-ресурсе.
+    Убедитесь, что открылось изображение на защищенном CDN-ресурсе.
 
     {% note info %}
 
     Подключенный VPN может мешать правильной работе генератора подписанных ссылок. Для корректной работы сайта отключите VPN.
 
     {% endnote %}
+
+1. Проверьте, что этот же файл нельзя скачать напрямую из бакета в обход Cloud CDN. На компьютере с обычным подключением к интернету выполните запросы без авторизации. Вместо `cdn-source-bucket` укажите имя своего бакета, вместо `content.jpg` — ключ объекта из подписанной ссылки без начального `/` и параметров запроса.
+
+    ```bash
+    bucket='cdn-source-bucket'
+    key='content.jpg'
+    for url in \
+      "https://$bucket.website.yandexcloud.net/$key" \
+      "https://website.yandexcloud.net/$bucket/$key" \
+      "https://storage.yandexcloud.net/$bucket/$key"
+    do
+      curl -q -sS -L -o /dev/null -w '%{http_code} %{url_effective}\n' "$url"
+    done
+    ```
+
+    Для обоих [адресов сайта](../../../storage/concepts/hosting.md#bucket-url) и для S3 API ожидается код `403 Forbidden`. Если файл доступен, проверьте [политику бакета](../../../storage/operations/buckets/policy.md) и [ACL объекта](../../../storage/operations/objects/edit-acl.md). Код `404 Not Found` или ошибка подключения не подтверждают защиту файла. Проверьте адрес и ключ объекта и повторите запросы.
+
+1. Убедитесь, что доступ к контенту по ссылке без подписи или с измененной подписью запрещен. Для этого откройте в браузере ссылку на файл без параметров `md5` и `expires` (например, `https://cdn.example.com/content.jpg`) или измените в полученной ссылке несколько символов в значении параметра `md5`.
+
+    Доступ к контенту окажется запрещен.
 
 1. Откройте полученную ссылку на другом устройстве, выходящем в интернет с другого IP-адреса. Например, на смартфоне.
 
@@ -1266,7 +1469,9 @@
 Чтобы перестать платить за созданные ресурсы:
 
 1. [Удалите](../../operations/resources/delete-resource.md) CDN-ресурс, затем [удалите](../../operations/origin-groups/delete-group.md) группу источников.
-1. [Удалите](../../../storage/operations/objects/delete.md) созданные в бакете объекты, затем [удалите](../../../storage/operations/buckets/delete.md) сам бакет.
+1. [Удалите](../../../storage/operations/objects/delete.md) объекты из бакета. Оставьте политику доступа включенной, пока в бакете есть файлы.
+1. Убедитесь, что бакет пуст. [Закройте публичный доступ](../../../storage/operations/buckets/bucket-availability.md#close-public-access) к бакету. Если вы использовали `--acl public-read`, [удалите публичное разрешение из ACL бакета](../../../storage/operations/buckets/edit-acl.md).
+1. В консоли управления [удалите политику доступа](../../../storage/operations/buckets/policy.md#delete-policy), затем [удалите бакет](../../../storage/operations/buckets/delete.md).
 1. [Удалите](../../../compute/operations/vm-control/vm-delete.md) созданную виртуальную машину.
 1. [Удалите](../../../dns/operations/zone-delete.md) созданную доменную зону.
 1. [Удалите](../../../certificate-manager/operations/managed/cert-delete.md) созданный TLS-сертификат.

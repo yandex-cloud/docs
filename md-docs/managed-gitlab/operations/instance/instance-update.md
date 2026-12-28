@@ -2,13 +2,15 @@
 
 # Изменение настроек инстанса
 
-После создания [инстанса GitLab](../../concepts/index.md#instance) вы самостоятельно можете изменить общие и дополнительные настройки инстанса.
+После создания [инстанса GitLab](../../concepts/index.md#instance) можно изменить его общие и дополнительные настройки. В консоли управления вы также можете [подключить свой домен](custom-domain.md#configure-existing), [заменить TLS-сертификат](../../concepts/domains-and-certificates.md#renewal) или [вернуться на стандартный домен](custom-domain.md#restore-default).
 
 ## Изменить общие и дополнительные настройки инстанса {#change-settings}
 
 {% note warning %}
 
 При изменении [типа инстанса](../../concepts/index.md#config) или размера диска инстанс GitLab будет временно недоступен.
+
+При смене домена или сертификата инстанс также может быть временно недоступен. Managed Service for GitLab перезапускает [управляемые раннеры](../../concepts/index.md#managed-runners).
 
 {% endnote %}
 
@@ -18,7 +20,7 @@
 
   1. В [консоли управления](https://console.yandex.cloud) выберите каталог, в котором находится [инстанс GitLab](../../concepts/index.md#instance).
   1. [Перейдите](https://console.yandex.cloud/link/managed-gitlab) в сервис **Managed Service for&nbsp;GitLab**.
-  1. Выберите инстанс и нажмите кнопку ![image](../../../_assets/console-icons/pencil.svg) **Редактировать**. В открывшемся окне:
+  1. Выберите инстанс и нажмите кнопку ![image](../../../_assets/console-icons/pencil.svg) **Редактировать**. В открывшейся форме измените только нужные параметры:
 
       1. В верхней части страницы:
 
@@ -47,7 +49,7 @@
               Если у вас возникли проблемы с настройкой группы безопасности, обратитесь в [техническую поддержку](https://center.yandex.cloud/support).
 
           * Задайте размер диска. Размер диска можно увеличить или оставить прежним. Уменьшить размер диска нельзя.
-          * Измените срок хранения автоматических резервных копий (в днях).
+          * Чтобы [подключить свой домен или заменить сертификат](custom-domain.md#configure-existing), в поле **Сертификат из Certificate Manager** выберите нужный сертификат. Укажите сервисный аккаунт с ролью [certificate-manager.certificates.downloader](../../../certificate-manager/security/index.md#certificate-manager-certificates-downloader) на этот сертификат в Certificate Manager. Введите имя своего домена. Если включен [GitLab Pages](../../concepts/domains-and-certificates.md#pages), укажите также домен сайтов.
           * Выберите подходящую [конфигурацию](../../concepts/approval-rules.md#packages) правил ревью кода.
 
               {% note warning %}
@@ -57,6 +59,7 @@
               {% endnote %}
 
           * Укажите [токен GitLab](../approval-rules.md#gitlab-token) для активации правил ревью кода.
+      1. В блоке **Резервное копирование** измените срок хранения автоматических резервных копий в днях и время начала резервного копирования.
       1. (Опционально) В блоке **Интеграция с SourceCraft** включите или отключите опцию **Включить интеграцию с SourceCraft**. Подробнее об [интеграции с Sourcecraft Security](../../concepts/sourcecraft-security.md) и ее [настройке](../sourcecraft-security.md).
 
           {% note warning %}
@@ -67,6 +70,7 @@
 
       1. В блоке **Дополнительные настройки** включите или отключите удаление образов без тегов. Настройка влияет на свободное место на диске инстанса.
       1. Нажмите кнопку **Сохранить**.
+  1. Дождитесь успешного завершения операции и перехода инстанса в статус **Running**. Если вы подключили или сменили домен, [настройте DNS](custom-domain.md#dns). После замены сертификата [проверьте подключение](custom-domain.md#check).
 
 - CLI {#cli}
 
@@ -89,6 +93,7 @@
         --new-name <новое_имя_инстанса> \
         --resource-preset-id <класс_хостов> \
         --disk-size <размер_диска_ГБ> \
+        --backup-retain-period-days <срок_хранения_в_днях> \
         --deletion-protection \
         --approval-rules <конфигурация_правил_ревью_кода>
       ```
@@ -109,6 +114,7 @@
           * `s2.large` — 16 vCPU, 64 ГБ RAM.
 
       * `--disk-size` — размер диска в ГБ.
+      * `--backup-retain-period-days` — срок хранения [автоматических резервных копий](../../concepts/backup.md#storage) в днях. Необязательный параметр.
       * `--deletion-protection` — защита инстанса от случайного удаления пользователем.
 
           {% note info %}

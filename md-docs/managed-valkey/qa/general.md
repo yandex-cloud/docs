@@ -156,7 +156,7 @@ Yandex Managed Service for Valkey™ доступен всем зарегист�
 
 #### Какую версию Valkey™ использует Yandex Managed Service for Valkey™? {#dbms-version}
 
-Yandex Managed Service for Valkey™ поддерживает Valkey™ версии 7.2, 8.0, 8.1 или 9.0.
+Yandex Managed Service for Valkey™ поддерживает Valkey™ версии 7.2, 8.0, 8.1, 9.0, 9.1 или 9.2.
 
 #### Что происходит, когда выпускается новая версия СУБД? {#new-version}
 

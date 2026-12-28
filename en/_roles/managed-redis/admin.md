@@ -1,4 +1,6 @@
 
+This role is deprecated. Use the `managed-valkey.admin` role instead.
+
 The `managed-redis.admin` role enables managing {{ VLK }} clusters and access to them.
 
 Users with this role can:

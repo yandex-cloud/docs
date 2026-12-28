@@ -20,7 +20,7 @@
 * [Сформируйте запрос на увеличение](https://console.yandex.cloud/cloud?section=quotas).
 * Обратитесь в [техническую поддержку](https://center.yandex.cloud/support) и расскажите, какие квоты нужно увеличить и до каких значений.
 
-Чтобы ваш запрос был рассмотрен, у вас должна быть [роль](../../iam/roles-reference.md#quota-manager-requestoperator) `quota-manager.requestOperator` или выше (`editor` или `admin`).
+Чтобы запросить увеличение квот, вам нужна [роль](../../iam/roles-reference.md#quota-manager-requestoperator) `quota-manager.requestOperator` или выше (`editor` или `admin`) на соответствующее облако или организацию.
 
 ## Квоты и лимиты по умолчанию для сервисов Yandex Cloud {#quotas-limits-default}
 
@@ -72,13 +72,13 @@
 
 #|
 || Вид ограничения | Значение ||
-|| Максимальное количество балансировщиков в одном облаке
+|| Количество [балансировщиков](../../application-load-balancer/concepts/application-load-balancer.md)
 `apploadbalancer.loadBalancers.count` | 4 ||
-|| Максимальное количество HTTP-роутеров в одном облаке
+|| Количество [HTTP-роутеров](../../application-load-balancer/concepts/http-router.md)
 `apploadbalancer.httpRouters.count` | 16 ||
-|| Максимальное количество групп бэкендов в одном облаке
+|| Количество [групп бэкендов](../../application-load-balancer/concepts/backend-group.md)
 `apploadbalancer.backendGroups.count` | 32 ||
-|| Максимальное количество целевых групп в одном облаке
+|| Количество [целевых групп](../../application-load-balancer/concepts/target-group.md)
 `apploadbalancer.targetGroups.count` | 32 ||
 |#
 
@@ -101,7 +101,7 @@
 
 #|
 || Вид ограничения | Значение ||
-|| Максимальное количество трейлов на одно облако
+|| Количество [трейлов](../../audit-trails/concepts/trail.md)
 `audit-trails.trails.count` | 3 ||
 |#
 
@@ -189,6 +189,7 @@
 || GLM 5.4 | 2 000 000 ||
 || DeepSeek V4.1 Flash | 4 000 000 ||
 || Qwen3.6 35B | 2 000 000 ||
+|| Qwen4 35B A3B | 2 000 000 ||
 |#
 
 {% note info %}
@@ -587,7 +588,7 @@ ZIP-архив через S3 бакет | 128 МБ
 || Вид ограничения | Значение ||
 || Максимальное количество получателей, указанных в одном письме
 `postbox.recipients_per_email.count` | 200 ||
-|| Максимальный размер письма вместе с вложениями 
+|| Максимальный размер письма вместе с [вложениями](../../postbox/concepts/restrictions.md)
 `postbox.email.size` | 30 МБ ||
 || Максимальное количество [адресов](../../postbox/concepts/glossary.md#address) 
 `postbox.identities.count` | 10 ||
@@ -595,10 +596,10 @@ ZIP-архив через S3 бакет | 128 МБ
 `postbox.send.rate` | 1 письмо в секунду ||
 || Максимальная частота вызовов метода [SendBulkEmail](../../postbox/operations/send-bulk-email.md) в одном облаке
 `postbox.send_bulk.rate` | 1 запрос в секунду ||
-|| Максимальное количество писем, которое можно отправить за интервал времени, равный 24 часам 
-`postbox.emails_sent.count` | 200 ||
-|| Максимальное количество [конфигураций](../../postbox/concepts/glossary.md#configuration) 
-`postbox.configuration_sets.count` | 10 ||
+|| Максимальное количество писем, которое можно [отправить](../../postbox/operations/send-email.md#send-email) за интервал времени, равный 24 часам
+`postbox.emailsSent.count` | 200 ||
+|| Максимальное количество [конфигураций](../../postbox/concepts/glossary.md#configuration)
+`postbox.configurationSets.count` | 10 ||
 |#
 
 #### Лимиты {#postbox-limits}
@@ -1327,10 +1328,10 @@ gt4.1 ^1^ | 0
 || Вид ограничения | Значение ||
 || Количество [симметричных ключей](../../kms/concepts/key.md)
 `kms.keys.count` | 100 ||
-|| Количество асимметричных ключей [шифрования](../../kms/concepts/asymmetric-encryption-key.md)
+|| Количество [асимметричных ключей шифрования](../../kms/concepts/asymmetric-encryption-key.md)
 `kms.asymmetricEncryptionKeys.count` | 100 ||
-|| Количество асимметричных ключей [подписи](../../kms/concepts/asymmetric-signature-key.md)
-`kms.asymmetricSignatureKeys.count`| 100 ||
+|| Количество [асимметричных ключей подписи](../../kms/concepts/asymmetric-signature-key.md)
+`kms.asymmetricSignatureKeys.count` | 100 ||
 |#
 
 
@@ -1348,9 +1349,9 @@ gt4.1 ^1^ | 0
 
 #|
 || Вид ограничения | Значение ||
-|| Максимальное количество секретов на облако
-`lockbox.secrets.count`| 10 000 ||
-|| Максимальное количество версий одного секрета
+|| Количество [секретов](../../lockbox/concepts/secret.md#secret)
+`lockbox.secrets.count` | 10 000 ||
+|| Количество [версий](../../lockbox/concepts/secret.md#version) одного секрета
 `lockbox.versions.count` | 1 000 ||
 |#
 
@@ -2383,65 +2384,63 @@ gt4.1 ^1^ | 0
 
 #### Квоты {#quotas}
 
-При изменении квот по умолчанию индивидуальные квоты облака сохраняются.
-
 #|
 || Вид ограничения | Значение по умолчанию ||
-|| Количество [профилей безопасности](../../smartwebsecurity/concepts/profiles.md) в [облаке](../../resource-manager/concepts/resources-hierarchy.md#cloud)
+|| Количество [профилей безопасности](../../smartwebsecurity/concepts/profiles.md)
 `smart-web-security.securityProfiles.count` | 20 ||
-|| Количество [профилей ARL](../../smartwebsecurity/concepts/arl.md) в облаке
+|| Количество [профилей ARL](../../smartwebsecurity/concepts/arl.md)
 `smart-web-security.advancedRateLimiterProfiles.count` | 15 ||
-|| Количество [профилей WAF](../../smartwebsecurity/concepts/waf.md) в облаке
+|| Количество [профилей WAF](../../smartwebsecurity/concepts/waf.md)
 `smart-web-security.wafProfiles.count` | 20 ||
-|| Количество [профилей SolidWall WAF](../../smartwebsecurity/concepts/solidwall-waf.md#resources) в облаке
+|| Количество [профилей SolidWall WAF](../../smartwebsecurity/concepts/solidwall-waf.md#resources)
 `smart-web-security.solidWafProfiles.count` | 1 ||
-|| Суммарное количество [правил профилей безопасности](../../smartwebsecurity/concepts/rules.md) в облаке
+|| Суммарное количество [правил профилей безопасности](../../smartwebsecurity/concepts/rules.md)
 `smart-web-security.securityProfileRules.count` | 250 ||
-|| Суммарное количество [правил-исключений WAF](../../smartwebsecurity/concepts/waf.md#exclusion-rules) в облаке
+|| Суммарное количество [правил-исключений WAF](../../smartwebsecurity/concepts/waf.md#exclusion-rules)
 `smart-web-security.wafProfileExclusionRules.count` | 250 ||
-|| Суммарное количество [правил в профилях ARL](../../smartwebsecurity/concepts/rules.md#arl-rules) в облаке
+|| Суммарное количество [правил в профилях ARL](../../smartwebsecurity/concepts/rules.md#arl-rules)
 `smart-web-security.advancedRateLimiterProfileRules.count` | 250 ||
-|| Суммарное количество [условий](../../smartwebsecurity/concepts/conditions.md) для сопоставления IP-адресов в облаке
+|| Суммарное количество [условий](../../smartwebsecurity/concepts/conditions.md) для сопоставления IP-адресов
 `smart-web-security.ipMatchers.count` | 2 500 ||
-|| Количество списков IP-адресов в облаке
+|| Количество [списков IP-адресов](../../smartwebsecurity/concepts/lists.md#user-rules)
 `smart-web-security.ipMatchLists.count` | 20 ||
-|| Количество списков ASN в облаке
+|| Количество [списков ASN](../../smartwebsecurity/concepts/lists.md#user-rules)
 `smart-web-security.asnMatchLists.count` | 20 ||
-|| Количество строковых списков в облаке
+|| Количество [строковых списков](../../smartwebsecurity/concepts/lists.md#user-rules)
 `smart-web-security.strMatchLists.count` | 20 ||
-|| Количество списков регулярных выражений в облаке
+|| Количество [списков регулярных выражений](../../smartwebsecurity/concepts/lists.md#user-rules)
 `smart-web-security.regExpMatchLists.count` | 2 ||
-|| Количество уникальных списков IP-адресов в одном профиле
+|| Количество уникальных [списков IP-адресов](../../smartwebsecurity/concepts/lists.md#user-rules) в одном профиле
 `smart-web-security.uniqueIPMatchListsPerProfile.count` | 40 ||
-|| Суммарное количество списков IP-адресов в одном профиле (с учетом повторений)
+|| Суммарное количество [списков IP-адресов](../../smartwebsecurity/concepts/lists.md#user-rules) в одном профиле (с учетом повторений)
 `smart-web-security.ipMatchListsPerProfile.count` | 100 ||
-|| Количество уникальных списков ASN в одном профиле
+|| Количество уникальных [списков ASN](../../smartwebsecurity/concepts/lists.md#user-rules) в одном профиле
 `smart-web-security.uniqueAsnMatchListsPerProfile.count` | 40 ||
-|| Суммарное количество списков ASN в одном профиле (с учетом повторений)
+|| Суммарное количество [списков ASN](../../smartwebsecurity/concepts/lists.md#user-rules) в одном профиле (с учетом повторений)
 `smart-web-security.asnMatchListsPerProfile.count` | 100 ||
-|| Количество уникальных строковых списков в одном профиле
+|| Количество уникальных [строковых списков](../../smartwebsecurity/concepts/lists.md#user-rules) в одном профиле
 `smart-web-security.uniqueStrMatchListsPerProfile.count` | 40 ||
-|| Суммарное количество строковых списков в одном профиле (с учетом повторений)
+|| Суммарное количество [строковых списков](../../smartwebsecurity/concepts/lists.md#user-rules) в одном профиле (с учетом повторений)
 `smart-web-security.strMatchListsPerProfile.count` | 100 ||
-|| Количество уникальных списков регулярных выражений в одном профиле
+|| Количество уникальных [списков регулярных выражений](../../smartwebsecurity/concepts/lists.md#user-rules) в одном профиле
 `smart-web-security.uniqueRegExpMatchListsPerProfile.count` | 10 ||
-|| Суммарное количество списков регулярных выражений в одном профиле (с учетом повторений)
+|| Суммарное количество [списков регулярных выражений](../../smartwebsecurity/concepts/lists.md#user-rules) в одном профиле (с учетом повторений)
 `smart-web-security.regExpMatchListsPerProfile.count` | 10 ||
-|| Количество элементов в списке IP-адресов
+|| Количество [элементов](../../smartwebsecurity/concepts/lists.md#list-item-types) в списке IP-адресов
 `smart-web-security.ipMatchListItems.count` | 10 000 ||
-|| Количество элементов в списке ASN
+|| Количество [элементов](../../smartwebsecurity/concepts/lists.md#list-item-types) в списке ASN
 `smart-web-security.asnMatchListItems.count` | 200 ||
-|| Количество элементов в строковом списке
+|| Количество [элементов](../../smartwebsecurity/concepts/lists.md#list-item-types) в строковом списке
 `smart-web-security.strMatchListItems.count` | 100 ||
-|| Количество элементов в списке регулярных выражений
+|| Количество [элементов](../../smartwebsecurity/concepts/lists.md#list-item-types) в списке регулярных выражений
 `smart-web-security.regExpMatchListItems.count` | 10 ||
-|| Суммарное количество [прокси-серверов](../../smartwebsecurity/concepts/domain-protect.md#proxy) в облаке
+|| Суммарное количество [прокси-серверов](../../smartwebsecurity/concepts/domain-protect.md#proxy)
 `smart-web-security.loadBalancers.count` | 8 ||
-|| Суммарное количество [доменов](../../smartwebsecurity/concepts/domain-protect.md#domain) на всех [прокси-серверах](../../smartwebsecurity/concepts/domain-protect.md#proxy) в облаке
+|| Суммарное количество [доменов](../../smartwebsecurity/concepts/domain-protect.md#domain) на всех [прокси-серверах](../../smartwebsecurity/concepts/domain-protect.md#proxy)
 `smart-web-security.loadBalancerDomains.count` | 60 ||
 || Количество [доменов](../../smartwebsecurity/concepts/domain-protect.md#domain) на одном [прокси-сервере](../../smartwebsecurity/concepts/domain-protect.md#proxy)
 `smart-web-security.loadBalancerDomainsPerBalancer.count` | 30 ||
-|| Суммарное количество [шаблонов ответа](../../smartwebsecurity/concepts/response-templates.md) в облаке
+|| Суммарное количество [шаблонов ответа](../../smartwebsecurity/concepts/response-templates.md)
 `smart-web-security.customPages.count` | 20 ||
 |#
 

@@ -73,7 +73,7 @@ Learn more about quotas and how to increase them [here](../concepts/limits.md).
 
 #|
 || **Code** | **Enhanced code** | **Text** | **Cause** | **What to do** ||
-|| `550` | `5.4.5` | `Daily sending quota exceeded.` | The `postbox.emails_sent.count` quota has been used up. | Wait for a quota reset or request an increase. ||
+|| `550` | `5.4.5` | `Daily sending quota exceeded.` | The `postbox.emailsSent.count` quota has been used up. | Wait for a quota reset or request an increase. ||
 || `552` | `5.5.3` | `Maximum limit of <N> recipients reached` | The `RCPT TO` command adds a recipient beyond the `postbox.recipients_per_email.count` quota. Only this command is rejected; previously accepted recipients remain in the transaction. | Do not proceed with the transaction: if you send the `DATA` command after this response, the email will be accepted and delivered to the first `<N>` recipients. Reset the transaction using the `RSET` command and split the delivery into multiple emails with fewer recipients. ||
 || `552` | `5.3.4` | `message is too big (message size quota exceeded)` | The `postbox.email.size` quota has been exceeded. | Reduce message size: email body or attachments. ||
 || `552` | `5.3.4` | `Maximum message size exceeded` | Message size exceeds the server's technical limit. | Reduce message size. ||

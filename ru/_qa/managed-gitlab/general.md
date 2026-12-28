@@ -129,8 +129,37 @@ sysctl -w net.ipv4.tcp_rmem='4096 6250000 26214400'
 sysctl -w net.ipv4.tcp_wmem='4096 6250000 26214400'
 ```
 
-#### Что делать, если SSL-сертификат просрочен? {#ssl-certificate-expired}
 
-Обычно SSL-сертификат на инстансах {{ mgl-name }} перевыпускается автоматически. Если этого не произошло, [перезапустите](../../managed-gitlab/operations/instance/instance-stop.md) инстанс.
+#### Можно ли подключить свой домен к работающему инстансу? {#custom-domain}
 
-Если перезапуск не решил проблему, обратитесь в [техническую поддержку]({{ link-console-support }}).
+Да. В [настройках инстанса](../../managed-gitlab/operations/instance/custom-domain.md#configure-existing) выберите сертификат и сервисный аккаунт с ролью [certificate-manager.certificates.downloader](../../certificate-manager/security/index.md#certificate-manager-certificates-downloader) на этот сертификат в {{ certificate-manager-name }}. Укажите свой домен и сохраните изменения.
+
+После успешного завершения операции [создайте запись CNAME](../../managed-gitlab/operations/instance/custom-domain.md#dns) для своего домена, например `git.example.com`. В качестве значения укажите стандартное имя инстанса, например `my-instance.gitlab.yandexcloud.net.`.
+
+
+#### Почему не удается указать свой домен в настройках инстанса? {#domain-mismatch}
+
+Укажите имя без `https://`, порта, пути и точки в конце. Проверьте список **{{ ui-key.yacloud.gitlab.context_certificate-domains }}** под полем ввода. Сертификат для `example.com` сам по себе не подходит для `git.example.com`. Выберите сертификат, в котором указан поддомен `git.example.com` или маска `*.example.com`. Подробнее о [требованиях к сертификату](../../managed-gitlab/concepts/domains-and-certificates.md#certificate).
+
+
+#### Что делать, если сервисному аккаунту не хватает прав на сертификат? {#certificate-access}
+
+Назначьте сервисному аккаунту роль [certificate-manager.certificates.downloader](../../certificate-manager/security/index.md#certificate-manager-certificates-downloader) на выбранный сертификат в {{ certificate-manager-name }}. Для этого в форме создания или изменения инстанса нажмите **{{ ui-key.yacloud.shared.iam.action_assign-roles_8vkmR }}**. Если у вас нет [прав на назначение ролей](../../certificate-manager/security/index.md#choosing-roles), обратитесь к администратору сертификата.
+
+
+#### Почему при переходе из консоли управления браузер предупреждает о сертификате? {#domain-link}
+
+Если вы подключили свой домен, например `git.example.com`, откройте `https://git.example.com`. В поле **{{ ui-key.yacloud.gitlab.field_domain }}** на странице инстанса остается ссылка на стандартное имя в зоне `.gitlab.yandexcloud.net`. Сертификат для вашего домена не подходит для этого имени.
+
+Если на стандартное имя ведет ссылка из письма для создания пароля администратора, [запросите новую ссылку](../../managed-gitlab/operations/instance/instance-create.md#activate) на странице входа в {{ GL }} на своем домене.
+
+Если предупреждение появляется и по вашему адресу, [проверьте запись CNAME](../../managed-gitlab/operations/instance/custom-domain.md#dns), срок действия сертификата и [список доменов в нем](../../managed-gitlab/concepts/domains-and-certificates.md#certificate).
+
+
+#### Что делать, если TLS-сертификат просрочен? {#ssl-certificate-expired}
+
+Для стандартного домена `.gitlab.yandexcloud.net` сертификат продлевается автоматически. Если этого не произошло, [проверьте правила группы безопасности](../../managed-gitlab/operations/configure-security-group.md) для {{ lets-encrypt }} и [перезапустите инстанс](../../managed-gitlab/operations/instance/instance-stop.md).
+
+Для своего домена проверьте срок действия сертификата в {{ certificate-manager-name }} и [обновите его](../../managed-gitlab/concepts/domains-and-certificates.md#renewal). Если вы добавили сертификат с другим идентификатором, [выберите его в настройках инстанса](../../managed-gitlab/operations/instance/custom-domain.md#configure-existing). Убедитесь, что сервисному аккаунту назначена роль [certificate-manager.certificates.downloader](../../certificate-manager/security/index.md#certificate-manager-certificates-downloader) на действующий сертификат в {{ certificate-manager-name }}.
+
+Если проблема сохраняется, обратитесь в [техническую поддержку]({{ link-console-support }}).

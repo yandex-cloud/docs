@@ -26,7 +26,7 @@ alternate:
 * [Сформируйте запрос на увеличение]({{ link-console-quotas }}).
 * Обратитесь в [техническую поддержку]({{ link-console-support }}) и расскажите, какие квоты нужно увеличить и до каких значений.
 
-Чтобы ваш запрос был рассмотрен, у вас должна быть [роль](../../iam/roles-reference.md#quota-manager-requestoperator) `quota-manager.requestOperator` или выше (`editor` или `admin`).
+Чтобы запросить увеличение квот, вам нужна [роль](../../iam/roles-reference.md#quota-manager-requestoperator) `quota-manager.requestOperator` или выше (`editor` или `admin`) на соответствующее облако или организацию.
 
 ## Квоты и лимиты по умолчанию для сервисов {{ yandex-cloud }} {#quotas-limits-default}
 

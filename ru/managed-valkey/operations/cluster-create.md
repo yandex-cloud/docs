@@ -76,7 +76,7 @@ alternate:
        * `PRODUCTION` — для стабильных версий ваших приложений.
        * `PRESTABLE` — для тестирования. Prestable-окружение аналогично Production-окружению и на него также распространяется SLA, но при этом на нем раньше появляются новые функциональные возможности, улучшения и исправления ошибок. В Prestable-окружении вы можете протестировать совместимость новых версий с вашим приложением.
      
-     * Выберите версию СУБД.
+     * Выберите версию СУБД. {{ yandex-cloud }} предоставляет реализации, совместимые с версиями {{ VLK }}. Подробнее в [политике поддержки версий {{ VLK }}](../concepts/update-policy.md).
 
        {% note tip %}
 
@@ -250,7 +250,7 @@ alternate:
       Где:
       
       * `--environment` — окружение: `prestable` или `production`.
-      * `--redis-version` — версия {{ VLK }}: {{ versions.cli.str }}.
+      * `--redis-version` — версия СУБД, совместимая с {{ VLK }}: {{ versions.cli.str }}. Подробнее в [политике поддержки версий {{ VLK }}](../concepts/update-policy.md).
       * `--host` — параметры хоста:
          
          * `zone-id` — [зона доступности](../../overview/concepts/geo-scope.md).
@@ -417,7 +417,7 @@ alternate:
 
            {% include [persistence-modes](../../_includes/mdb/mvk/persistence-modes.md) %}
 
-       * `version` — версия {{ VLK }}: {{ versions.tf.str }}.
+       * `version` — версия СУБД, совместимая с {{ VLK }}: {{ versions.tf.str }}. Подробнее в [политике поддержки версий {{ VLK }}](../concepts/update-policy.md).
        * `hosts` — список хостов и их параметров в формате `"<имя_хоста>" = { <настройки_хоста> }`. Имя хоста должно быть уникальным в кластере.
 
            Для каждого хоста доступны следующие параметры:
@@ -598,7 +598,7 @@ alternate:
         * `environment` — окружение: `PRESTABLE` или `PRODUCTION`.
         * `configSpec` — настройки кластера:
 
-            * `version` — версия {{ VLK }}: {{ versions.cli.str }}.
+            * `version` — версия СУБД, совместимая с {{ VLK }}: {{ versions.cli.str }}. Подробнее в [политике поддержки версий {{ VLK }}](../concepts/update-policy.md).
             * `resources` — ресурсы кластера:
 
                 * `resourcePresetId` — [класс хостов](../concepts/instance-types.md);
@@ -809,7 +809,7 @@ alternate:
         * `environment` — окружение: `PRESTABLE` или `PRODUCTION`.
         * `config_spec` — настройки кластера:
 
-            * `version` — версия {{ VLK }}: {{ versions.cli.str }}.
+            * `version` — версия СУБД, совместимая с {{ VLK }}: {{ versions.cli.str }}. Подробнее в [политике поддержки версий {{ VLK }}](../concepts/update-policy.md).
             * `resources` — ресурсы кластера:
 
                 * `resource_preset_id` — [класс хостов](../concepts/instance-types.md);

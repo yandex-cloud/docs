@@ -894,7 +894,7 @@
   Чтобы удалить хост из кластера Yandex StoreDoc, выполните команду:
 
   ```bash
-  yc managed-mongodb host delete <имя_хоста>
+  yc managed-mongodb host delete <имя_хоста> \
        --cluster-name <имя_кластера>
   ```
 
@@ -1081,7 +1081,7 @@
   Чтобы запустить принудительную ресинхронизацию хоста, выполните команду:
 
   ```bash
-  yc managed-mongodb hosts resetup <имя_хоста>
+  yc managed-mongodb hosts resetup <имя_хоста> \
      --cluster-name <имя_кластера>
   ```
 

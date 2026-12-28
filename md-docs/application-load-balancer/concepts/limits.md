@@ -13,21 +13,23 @@
 * Обратитесь в [техническую поддержку](https://center.yandex.cloud/support) и расскажите, какие потребляемые квоты нужно увеличить и на сколько.
 
 
-Чтобы ваш запрос был рассмотрен, у вас должна быть [роль](../../iam/roles-reference.md#quota-manager-requestoperator) `quota-manager.requestOperator` или выше (`editor` или `admin`).
+Чтобы запросить увеличение квот, вам нужна [роль](../../iam/roles-reference.md#quota-manager-requestoperator) `quota-manager.requestOperator` или выше (`editor` или `admin`) на соответствующее облако или организацию.
 
 Управлять квотами позволяет сервис [Cloud Quota Manager](../../quota-manager/quickstart.md).
+
+Квоты устанавливаются на облако, если не указано иное.
 
 #### Квоты {#quotas}
 
 #|
 || Вид ограничения | Значение ||
-|| Максимальное количество балансировщиков в одном облаке
+|| Количество [балансировщиков](application-load-balancer.md)
 `apploadbalancer.loadBalancers.count` | 4 ||
-|| Максимальное количество HTTP-роутеров в одном облаке
+|| Количество [HTTP-роутеров](http-router.md)
 `apploadbalancer.httpRouters.count` | 16 ||
-|| Максимальное количество групп бэкендов в одном облаке
+|| Количество [групп бэкендов](backend-group.md)
 `apploadbalancer.backendGroups.count` | 32 ||
-|| Максимальное количество целевых групп в одном облаке
+|| Количество [целевых групп](target-group.md)
 `apploadbalancer.targetGroups.count` | 32 ||
 |#
 

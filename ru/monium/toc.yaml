@@ -311,6 +311,8 @@ items:
         href: concepts/visualization/notebooks.md
       - name: Ссылки
         href: concepts/visualization/context-links.md
+      - name: Горячие клавиши
+        href: visualization/hotkeys.md
       - name: Работа с дашбордами
         items:
           - name: Посмотреть сервисные дашборды

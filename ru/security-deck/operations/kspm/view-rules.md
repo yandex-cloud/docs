@@ -55,3 +55,6 @@ alternate:
   1. {% include [kspm-view-detailed-info](../../../_includes/security-deck/kspm-view-detailed-info.md) %}
 
 {% endlist %}
+
+   
+   <iframe width="560" height="315" src="https://runtime.strm.yandex.ru/player/video/vplvmct5yt4z3y3tgcq2?autoplay=0&mute=0" allow="autoplay; fullscreen; accelerometer; gyroscope; picture-in-picture; encrypted-media" frameborder="0" scrolling="no"></iframe>

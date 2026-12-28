@@ -1,44 +1,57 @@
 # Создание тестовых виртуальных машин через {{ GL }} CI
 
 
-С помощью {{ yandex-cloud }} вы можете автоматизировать рутинные действия, например, запускать определенный скрипт после каждого коммита в ветку `master` репозитория Git. В примере ниже после каждого коммита создается и тестируется [ВМ](../../compute/concepts/vm.md).
+В этом руководстве вы настроите непрерывную интеграцию ([Continuous Integration](/blog/posts/2022/10/ci-cd), CI) в {{ GL }}. При каждой отправке изменений в основную ветку проекта {{ GL }} CI будет создавать [виртуальную машину](../../compute/concepts/vm.md) (ВМ) из [снимка диска](../../compute/concepts/snapshot.md) и проверять, как приложение на ней отвечает на HTTP-запрос.
 
-Чтобы настроить непрерывную интеграцию ([Continuous Integration](/blog/posts/2022/10/ci-cd), CI) для [снимков дисков](../../compute/concepts/snapshot.md) ВМ:
-1. [Создайте ВМ для тестового приложения](#create-vm) — создайте новую ВМ, снимок диска которой будет использоваться для создания новых ВМ с помощью CI.
-1. [Подготовьте ВМ с тестовым приложением](#configure-vm) — установите на ВМ веб-сервер и набор компонентов для работы тестового приложения. Напишите тестовое приложение, которое будет переворачивать слова в переданном на сервер тексте.
-1. [Проверьте работу приложения](#test-app) — проверьте настройки сервера и работу приложения с помощью пробного запроса.
-1. [Создайте снимок диска ВМ](#create-snapshot) — создайте снимок диска ВМ из которого CI будет создавать новые ВМ.
-1. [Создайте ВМ с {{ GL }}](#create-gitlab-vm) — создайте ВМ с [{{ GL }}](https://about.gitlab.com/), где в репозитории будут храниться настройки CI и скрипт функционального тестирования.
-1. [Настройте {{ GL }}](#configure-gitlab) — создайте репозиторий для файлов и получите необходимые для конфигурации параметры.
-1. [Настройте раннер](#configure-runner) — инструмент для выполнения задач.
-1. [Настройте CI](#configure-ci) — задайте конфигурацию CI, указав необходимые параметры для команд и тестирования.
-1. [Проверьте работу приложения на ВМ, созданной с помощью CI](#test-new-vm) — убедитесь, что создающиеся с помощью CI и снимка ВМ создаются, а тестовое приложение работает.
+Чтобы настроить и проверить CI:
 
-Если созданные ВМ больше не нужны, [удалите их](#clear-out).
+1. [Подготовьтесь к работе](#before-you-begin).
+1. [Создайте ВМ для тестового приложения](#create-vm).
+1. [Подготовьте ВМ с тестовым приложением](#configure-vm).
+1. [Проверьте работу тестового приложения](#test-app).
+1. [Создайте снимок диска ВМ](#create-snapshot).
+1. [Создайте ВМ с {{ GL }}](#create-gitlab-vm).
+1. [Настройте {{ GL }}](#configure-gitlab).
+1. [Настройте раннер](#configure-runner).
+1. [Настройте CI](#configure-ci).
+1. [Проверьте работу приложения на ВМ, созданной с помощью CI](#test-new-vm).
+
+После проверки [удалите созданные ресурсы](#clear-out), чтобы за них не начислялась плата.
+
 
 ## Подготовьте облако к работе {#before-you-begin}
 
 {% include [before-you-begin](../_tutorials_includes/before-you-begin.md) %}
 
-Перед тем, как создавать ВМ:
-1. Перейдите в [консоль управления]({{ link-console-main }}) {{ yandex-cloud }} и выберите [каталог](../../resource-manager/concepts/resources-hierarchy.md#folder), в котором будете выполнять операции.
-1. Убедитесь, что в выбранном каталоге есть [сеть](../../vpc/concepts/network.md#network) с [подсетью](../../vpc/concepts/network.md#subnet), к которой можно подключить ВМ. Для этого на странице каталога [перейдите]({{ link-console-main }}/link/vpc) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_vpc }}**. Если в списке есть сеть — нажмите на нее, чтобы увидеть список подсетей. Если ни одной подсети или сети нет, [создайте их](../../vpc/quickstart.md).
+Подготовьте инфраструктуру:
+1. Выберите отдельный [каталог](../../resource-manager/concepts/resources-hierarchy.md#folder) для тестирования и [узнайте его идентификатор](../../resource-manager/operations/folder/get-id.md). Он понадобится для настройки CI.
+1. В этом каталоге выберите или [создайте](../../vpc/quickstart.md) облачную сеть с подсетью. Все ВМ в примере будут подключены к этой подсети. [Узнайте идентификатор подсети](../../vpc/operations/subnet-get-info.md) и ее [зону доступности](../../overview/concepts/geo-scope.md).
+1. [Создайте](../../vpc/operations/security-group-create.md) в сети две группы безопасности. В обеих группах разрешите исходящий трафик и входящие подключения по SSH на TCP-порт `22` с публичного IP-адреса вашего компьютера. Добавьте правила для входящего трафика:
+
+   * `ci-app-sg` — разрешите подключения на TCP-порт `80` с IP-адреса вашего компьютера и из диапазона адресов выбранной подсети. [Узнайте идентификатор группы](../../vpc/operations/security-group-get-info.md) для настройки CI.
+   * `ci-gitlab-sg` — разрешите подключения из интернета на TCP-порты `80` и `443`. Они нужны для выпуска и продления TLS-сертификата Let's Encrypt.
+
+1. [Создайте сервисный аккаунт](../../iam/operations/sa/create.md) `ci-runner` и [назначьте](../../iam/operations/sa/assign-role-for-sa.md) ему [роли](../../compute/security/index.md#choosing-roles) `compute.editor` и `vpc.publicAdmin` на тестовый каталог. Они позволят раннеру создавать ВМ с публичными IP-адресами из снимков дисков.
+1. Подготовьте доменное имя для {{ GL }}, например `gitlab.example.com`. Вам понадобится доступ к управлению DNS-записями домена.
+
 
 ### Необходимые платные ресурсы {#paid-resources}
 
-* Виртуальные машины: вычислительные ресурсы и хранилище, а также хранение снимков дисков ([тарифы {{ compute-full-name }}](../../compute/pricing.md)).
+* Виртуальные машины, диски и хранение снимков дисков ([тарифы {{ compute-full-name }}](../../compute/pricing.md)).
 * Публичные IP-адреса ВМ и исходящий трафик из {{ yandex-cloud }} в интернет ([тарифы {{ vpc-full-name }}](../../vpc/pricing.md)).
+* Публичная зона DNS и запросы к ней, если вы используете {{ dns-full-name }} ([тарифы {{ dns-name }}](../../dns/pricing.md)).
+
+Каждый запуск задания `build` создает новую ВМ. Она продолжает работать и после завершения теста.
+
 
 ## Создайте виртуальную машину для тестового приложения {#create-vm}
 
-Создайте ВМ, на которой будут установлены тестовое приложение, набор необходимых для его работы компонентов и веб-сервер:
-
-1. В [консоли управления]({{ link-console-main }}) выберите [каталог](../../resource-manager/concepts/resources-hierarchy.md#folder), в котором будет создана ВМ.
+1. Перейдите в [консоль управления]({{ link-console-main }}) и выберите [подготовленный каталог](#before-you-begin).
 1. [Перейдите]({{ link-console-main }}/link/compute) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_compute }}**.
 1. На панели слева выберите ![image](../../_assets/console-icons/server.svg) **{{ ui-key.yacloud.compute.instances_jsoza }}**.
 1. Нажмите кнопку **{{ ui-key.yacloud.compute.instances.button_create }}**.
-1. В блоке **{{ ui-key.yacloud.compute.instances.create.section_image }}** выберите публичный образ [Ubuntu 18.04](/marketplace/products/yc/ubuntu-18-04-lts).
-1. В блоке **{{ ui-key.yacloud.k8s.node-groups.create.section_allocation-policy }}** выберите [зону доступности](../../overview/concepts/geo-scope.md), в которой будет находиться ВМ.
+1. В блоке **{{ ui-key.yacloud.compute.instances.create.section_image }}** выберите публичный образ [Ubuntu 24.04 LTS](/marketplace/products/yc/ubuntu-24-04-lts).
+1. В блоке **{{ ui-key.yacloud.k8s.node-groups.create.section_allocation-policy }}** выберите зону доступности подготовленной подсети.
 1. В блоке **{{ ui-key.yacloud.compute.instances.create.section_platform }}** перейдите на вкладку **{{ ui-key.yacloud.component.compute.resources.label_tab-custom }}** и укажите параметры:
 
     * **{{ ui-key.yacloud.component.compute.resources.field_platform }}** — `Intel Ice Lake`.
@@ -46,7 +59,12 @@
     * **{{ ui-key.yacloud.component.compute.resources.field_core-fraction }}** — `20%`.
     * **{{ ui-key.yacloud.component.compute.resources.field_memory }}** — `1 {{ ui-key.yacloud.common.units.label_gigabyte }}`.
 
-1. В блоке **{{ ui-key.yacloud.compute.instances.create.section_network }}** выберите, к какой подсети необходимо подключить ВМ при создании.
+1. В блоке **{{ ui-key.yacloud.compute.instances.create.section_network }}** укажите параметры:
+
+   * **{{ ui-key.yacloud.component.compute.network-select.field_subnetwork }}** — подготовленная подсеть.
+   * **{{ ui-key.yacloud.component.compute.network-select.field_external }}** — `{{ ui-key.yacloud.component.compute.network-select.switch_auto }}`.
+   * **{{ ui-key.yacloud.component.compute.network-select.field_security-groups }}** — `ci-app-sg`.
+
 1. В блоке **{{ ui-key.yacloud.compute.instances.create.section_access }}** выберите **{{ ui-key.yacloud.compute.instance.access-method.label_oslogin-control-ssh-option-title }}** и укажите данные для доступа к ВМ:
 
     * В поле **{{ ui-key.yacloud.compute.instances.create.field_user }}** введите имя пользователя, который будет создан на виртуальной машине, например `yc-user`.
@@ -59,74 +77,60 @@
 
     * {% include [access-ssh-key](../../_includes/compute/create/access-ssh-key.md) %}
 
-1. В блоке **{{ ui-key.yacloud.compute.instances.create.section_base }}** задайте имя ВМ: `ci-tutorial-test-app`.
+1. В блоке **{{ ui-key.yacloud.compute.instances.create.section_base }}** задайте имя ВМ `ci-tutorial-test-app`.
 1. Нажмите кнопку **{{ ui-key.yacloud.compute.instances.create.button_create }}**.
 
-Создание ВМ может занять несколько минут. Когда ВМ перейдет в статус `RUNNING`, вы можете перейти к ее настройке.
+Дождитесь, пока ВМ перейдет в статус `RUNNING`.
 
-При создании ВМ назначаются [IP-адрес и имя хоста (FQDN)](../../vpc/concepts/address.md). Эти данные можно использовать для доступа по SSH.
 
 ## Подготовьте виртуальную машину с тестовым приложением {#configure-vm}
 
-На созданную ВМ нужно установить набор необходимых для работы тестового приложения компонентов и веб-сервер для обработки запросов. Само приложение будет написано на языке Python 2.
-1. В блоке **{{ ui-key.yacloud.compute.instance.overview.section_network }}** на странице ВМ в [консоли управления]({{ link-console-main }}) найдите публичный IP-адрес ВМ.
-1. [Подключитесь](../../compute/operations/vm-connect/ssh.md#vm-connect) к ВМ по протоколу SSH. Для этого можно использовать утилиту `ssh` в Linux и macOS и программу [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/) для Windows.
+Приложение на Python 3 и Flask будет переворачивать каждое слово в строке. Веб-сервер Nginx передаст запросы к приложению через uWSGI.
+
+1. В блоке **{{ ui-key.yacloud.compute.instance.overview.section_network }}** на странице ВМ `ci-tutorial-test-app` найдите публичный IP-адрес.
+1. [Подключитесь](../../compute/operations/vm-connect/ssh.md#vm-connect) к ВМ по SSH:
 
    ```bash
-   ssh <логин>@<публичный_IP-адрес_ВМ>
+   ssh <логин>@<публичный_ip-адрес_вм>
    ```
 
-1. Выполните команду `apt update`, чтобы обновить списки доступных для установки пакетов.
-1. Установите необходимые пакеты: JSON-процессор jq, Git-клиент, менеджер пакетов PIP, систему управления виртуальными средами virtualenv, набор заголовочных файлов для Python C API и веб-сервер Nginx:
+1. Обновите список пакетов:
 
    ```bash
-   sudo apt-get --yes install jq git python-pip virtualenv python-dev nginx-full
+   sudo apt update
    ```
 
-1. Создайте директорию, в которой будет находиться приложение. Также сделайте пользователя, от имени которого вы подключились к ВМ, владельцем директории:
+1. Установите Nginx и пакеты для создания виртуального окружения и сборки uWSGI:
 
    ```bash
-   sudo mkdir /srv/test-app
-   sudo chown -R $USER /srv/test-app
+   sudo apt-get install -y nginx python3-venv python3-dev build-essential
    ```
 
-1. Перейдите в директорию и создайте в ней виртуальное окружение `virtualenv`:
+1. Создайте директорию для приложения и назначьте себя ее владельцем:
+
+   ```bash
+   sudo install -d -o "$USER" /srv/test-app
+   ```
+
+1. Перейдите в директорию приложения:
 
    ```bash
    cd /srv/test-app
-   virtualenv test-venv
    ```
 
-1. Запустите виртуальное окружение:
+1. Создайте виртуальное окружение:
 
    ```bash
-   . test-venv/bin/activate
+   python3 -m venv test-venv
    ```
 
-1. Установите в виртуальное окружение фреймворк Flask и веб-сервер uWSGI:
+1. Установите Flask и uWSGI в виртуальное окружение:
 
    ```bash
-   pip install flask uwsgi
+   test-venv/bin/python -m pip install flask uwsgi
    ```
 
-1. Деактивируйте виртуальное окружение:
-
-   ```bash
-   deactivate
-   ```
-
-1. Создайте в директории `/srv/test-app` файл `api.py`:
-
-   ```bash
-   touch api.py
-   ```
-
-1. Откройте файл `api.py` любым текстовым редактором и скопируйте в него код на языке Python, который:
-   * Принимает на вход текстовую строку в параметре `text`.
-   * Записывает каждое слово из переданной строки наоборот.
-   * Возвращает ответ:
-     * В формате JSON, если клиентское приложение может принимать JSON.
-     * Обычный текст, если клиентское приложение не может принять JSON.
+1. В директории `/srv/test-app` создайте файл `api.py` с кодом приложения:
 
    ```python
    # api.py
@@ -135,7 +139,7 @@
 
    app = Flask(__name__)
 
-   @app.route("/")
+   @app.route("/test/")
    def index():
        text = request.args.get('text')
        json_type = 'application/json'
@@ -153,13 +157,7 @@
        return res
    ```
 
-1. Создайте в директории `/srv/test-app` файл `wsgi.py`:
-
-   ```bash
-   touch wsgi.py
-   ```
-
-1. Откройте файл `wsgi.py` любым текстовым редактором и скопируйте в него код, запускающий тестовое приложение:
+1. В той же директории создайте файл `wsgi.py`, чтобы uWSGI мог загрузить приложение:
 
    ```python
    # wsgi.py
@@ -169,36 +167,26 @@
        app.run()
    ```
 
-1. Создайте в директории `/srv/test-app` файл `test-app.ini`:
-
-   ```bash
-   touch test-app.ini
-   ```
-
-1. Откройте файл `test-app.ini` любым текстовым редактором и скопируйте в него конфигурацию сервера uWSGI:
+1. В той же директории создайте файл `test-app.ini` с настройками uWSGI:
 
    ```ini
    #test-app.ini
    [uwsgi]
    module = wsgi:app
+   virtualenv = /srv/test-app/test-venv
+   need-app = true
 
    master = true
    processes = 1
 
-   socket = test-app.sock
+   socket = /run/test-app/test-app.sock
    chmod-socket = 660
    vacuum = true
 
    die-on-term = true
    ```
 
-1. Назначьте пользователя `www-data` владельцем директории `/srv/test-app` и файлов в ней:
-
-   ```bash
-   sudo chown -R www-data:www-data /srv/test-app
-   ```
-
-1. Подготовьте сервис для запуска вашего uWSGI-сервера. Для этого приведите файл `/etc/systemd/system/test-app.service` к следующему виду:
+1. С правами суперпользователя создайте файл `/etc/systemd/system/test-app.service` для запуска uWSGI от имени пользователя `www-data`:
 
    ```ini
    #/etc/systemd/system/test-app.service
@@ -210,6 +198,7 @@
    User=www-data
    Group=www-data
    WorkingDirectory=/srv/test-app
+   RuntimeDirectory=test-app
    Environment="PATH=/srv/test-app/test-venv/bin"
    ExecStart=/srv/test-app/test-venv/bin/uwsgi --ini test-app.ini
 
@@ -217,20 +206,16 @@
    WantedBy=multi-user.target
    ```
 
-1. Укажите настройки нового виртуального сервера в конфигурации Nginx, приведя файл `/etc/nginx/sites-available/test-app.conf` к следующему виду:
+1. С правами суперпользователя создайте файл `/etc/nginx/sites-available/test-app.conf` с конфигурацией Nginx:
 
    ```nginx
    #/etc/nginx/sites-available/test-app.conf
    server {
-       #server_name test-app.yandex www.test-app.yandex;
-
        listen 80;
 
        location /test/ {
            include uwsgi_params;
-           uwsgi_param SCRIPT_NAME /test;
-           uwsgi_modifier1 30;
-           uwsgi_pass unix:/srv/test-app/test-app.sock;
+           uwsgi_pass unix:/run/test-app/test-app.sock;
        }
    }
    ```
@@ -247,53 +232,62 @@
    sudo unlink /etc/nginx/sites-enabled/default
    ```
 
-1. Добавьте сервис в список автозапуска системы:
+1. Запустите сервис и включите его автозапуск:
 
    ```bash
-   sudo systemctl enable test-app.service
+   sudo systemctl enable --now test-app.service
    ```
+
+1. Проверьте конфигурацию Nginx и примените ее, если ошибок нет:
+
+   ```bash
+   sudo nginx -t && sudo systemctl reload nginx
+   ```
+
 
 ## Проверьте работу тестового приложения {#test-app}
 
-Чтобы убедиться, что тестовое приложение работает, а веб-сервер настроен верно, выполните простой запрос.
-1. В строке браузера введите URL для проверки работы веб-сервера и приложения:
+Откройте в браузере адрес `http://<публичный_ip-адрес_вм>/test/?text=hello_world`. Приложение должно вернуть `dlrow_olleh`. Если ответ отличается, проверьте настройки приложения и Nginx перед созданием снимка.
 
-   ```http
-   http://<публичный_IP-адрес_ВМ>/test/?text=hello_world
-   ```
 
-1. Если все выполнено верно, на экране отобразится текст с перевернутыми словами из параметра `text`.
+## Создайте снимок диска виртуальной машины {#create-snapshot}
 
-## Подготовьте снимок диска виртуальной машины {#create-snapshot}
+Из снимка загрузочного диска ВМ `ci-tutorial-test-app` раннер будет создавать ВМ с настроенным приложением.
 
-Чтоб легко переносить созданное приложение и конфигурацию веб-сервера на создаваемые с помощью CI ВМ, нужно сделать снимок диска тестовой ВМ.
 1. В [консоли управления]({{ link-console-main }}) {{ yandex-cloud }} выберите каталог, в котором создана ВМ.
 1. [Перейдите]({{ link-console-main }}/link/compute) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_compute }}**.
 1. Найдите ВМ `ci-tutorial-test-app` и выберите ее.
 1. Нажмите значок ![ellipsis](../../_assets/console-icons/ellipsis.svg), выберите ![stop](../../_assets/console-icons/stop.svg) **{{ ui-key.yacloud.common.stop }}** и в открывшемся окне подтвердите остановку ВМ.
 1. После остановки ВМ выберите вкладку **{{ ui-key.yacloud.compute.storage_uisyT }}**, затем вкладку **{{ ui-key.yacloud.compute.disks_ddfdb }}**.
 1. В строке с диском нажмите значок ![ellipsis](../../_assets/console-icons/ellipsis.svg) и выберите **{{ ui-key.yacloud.compute.disks.button_action-snapshot }}**.
-1. В открывшемся окне введите имя снимка: `test-app-snap`.
+1. В открывшемся окне введите имя снимка `test-app-snap`.
 1. Нажмите кнопку **{{ ui-key.yacloud.common.create }}**.
+1. Дождитесь, пока снимок перейдет в статус `READY`.
+
 
 ## Создайте виртуальную машину с {{ GL }} {#create-gitlab-vm}
 
-Один из способов настроить CI в {{ yandex-cloud }} — воспользоваться публичным образом с предустановленной системой {{ GL }}. В {{ GL }} входит набор инструментов для управления репозиториями Git и средства для настройки CI.
+На этой ВМ вы развернете {{ GL }} и установите {{ GLR }}. [Раннер]({{ gl.docs }}/ci/runners/) будет выполнять задания CI от имени системного пользователя `gitlab-runner`.
 
-1. В [консоли управления]({{ link-console-main }}) выберите [каталог](../../resource-manager/concepts/resources-hierarchy.md#folder), в котором будет создана ВМ.
+1. В [консоли управления]({{ link-console-main }}) выберите тот же каталог, в котором создали снимок.
 1. [Перейдите]({{ link-console-main }}/link/compute) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_compute }}**.
 1. На панели слева выберите ![image](../../_assets/console-icons/server.svg) **{{ ui-key.yacloud.compute.instances_jsoza }}**.
 1. Нажмите кнопку **{{ ui-key.yacloud.compute.instances.button_create }}**.
 1. В блоке **{{ ui-key.yacloud.compute.instances.create.section_image }}** перейдите на вкладку **{{ ui-key.yacloud.compute.instances.create.image_value_marketplace }}**, нажмите кнопку **{{ ui-key.yacloud.compute.instances.create.button_show-all-marketplace-products }}** и выберите образ [{{ GL }}](/marketplace/products/yc/gitlab).
-1. В блоке **{{ ui-key.yacloud.k8s.node-groups.create.section_allocation-policy }}** выберите [зону доступности](../../overview/concepts/geo-scope.md), в которой будет находиться ВМ.
+1. В блоке **{{ ui-key.yacloud.k8s.node-groups.create.section_allocation-policy }}** выберите зону доступности подготовленной подсети.
 1. В блоке **{{ ui-key.yacloud.compute.instances.create.section_platform }}** перейдите на вкладку **{{ ui-key.yacloud.component.compute.resources.label_tab-custom }}** и укажите параметры:
 
     * **{{ ui-key.yacloud.component.compute.resources.field_platform }}** — `Intel Ice Lake`.
-    * **{{ ui-key.yacloud.component.compute.resources.field_cores }}** — `2`.
+    * **{{ ui-key.yacloud.component.compute.resources.field_cores }}** — `8`.
     * **{{ ui-key.yacloud.component.compute.resources.field_core-fraction }}** — `100%`.
-    * **{{ ui-key.yacloud.component.compute.resources.field_memory }}** — `2 {{ ui-key.yacloud.common.units.label_gigabyte }}`.
+    * **{{ ui-key.yacloud.component.compute.resources.field_memory }}** — `16 {{ ui-key.yacloud.common.units.label_gigabyte }}`.
 
-1. В блоке **{{ ui-key.yacloud.compute.instances.create.section_network }}** выберите, к какой подсети необходимо подключить ВМ при создании.
+1. В блоке **{{ ui-key.yacloud.compute.instances.create.section_network }}** укажите параметры:
+
+   * **{{ ui-key.yacloud.component.compute.network-select.field_subnetwork }}** — та же подсеть, что и у ВМ `ci-tutorial-test-app`.
+   * **{{ ui-key.yacloud.component.compute.network-select.field_external }}** — `{{ ui-key.yacloud.component.compute.network-select.switch_auto }}`.
+   * **{{ ui-key.yacloud.component.compute.network-select.field_security-groups }}** — `ci-gitlab-sg`.
+
 1. В блоке **{{ ui-key.yacloud.compute.instances.create.section_access }}** выберите **{{ ui-key.yacloud.compute.instance.access-method.label_oslogin-control-ssh-option-title }}** и укажите данные для доступа к ВМ:
 
     * В поле **{{ ui-key.yacloud.compute.instances.create.field_user }}** введите имя пользователя, который будет создан на виртуальной машине, например `yc-user`.
@@ -306,158 +300,176 @@
 
     * {% include [access-ssh-key](../../_includes/compute/create/access-ssh-key.md) %}
 
-1. В блоке **{{ ui-key.yacloud.compute.instances.create.section_base }}** задайте имя ВМ: `ci-tutorial-gitlab`.
+1. В блоке **{{ ui-key.yacloud.compute.instances.create.section_base }}** задайте имя ВМ `ci-tutorial-gitlab`.
+1. В блоке **{{ ui-key.yacloud.compute.instances.create.section_additional }}** в поле **{{ ui-key.yacloud.compute.instances.create.field_service-account }}** выберите `ci-runner`. Для этого вам нужна роль [iam.serviceAccounts.user](../../iam/security/index.md#iam-serviceAccounts-user) на сервисный аккаунт или другая роль с разрешением на его использование.
 1. Нажмите кнопку **{{ ui-key.yacloud.compute.instances.create.button_create }}**.
+1. Дождитесь, пока ВМ перейдет в статус `RUNNING`, и скопируйте ее публичный IP-адрес.
 
-Создание ВМ может занять несколько минут. Когда ВМ перейдет в статус `RUNNING`, вы можете перейти к ее настройке.
-
-При создании ВМ назначаются [IP-адрес и имя хоста (FQDN)](../../vpc/concepts/address.md). Эти данные можно использовать для доступа по SSH.
 
 ## Настройте {{ GL }} {#configure-gitlab}
+### Настройте доступ по HTTPS {#https}
 
-Чтобы настроить {{ GL }} и подготовить процесс CI, создайте новый проект и введите параметры для аутентификации в CI:
-1. [Перейдите]({{ link-console-main }}/link/compute) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_compute }}**. 
-1. Выберите созданную ВМ и скопируйте ее публичный IP-адрес.
-1. [Подключитесь](../../compute/operations/vm-connect/ssh.md#vm-connect) к ВМ по протоколу SSH.
-1. Получите пароль администратора {{ GL }} с помощью команды ВМ:
+1. Создайте A-запись для доменного имени {{ GL }} у своего DNS-провайдера. Укажите в ней публичный IP-адрес ВМ `ci-tutorial-gitlab`. Если используете {{ dns-name }}, следуйте [инструкции](../../dns/operations/resource-record-create.md). Дождитесь, пока доменное имя начнет разрешаться в этот IP-адрес.
+1. [Подключитесь](../../compute/operations/vm-connect/ssh.md#vm-connect) к ВМ `ci-tutorial-gitlab` по SSH. Дождитесь окончания первоначальной настройки {{ GL }}.
+1. Откройте файл `/etc/gitlab/gitlab.rb` с правами суперпользователя. Укажите в параметре `external_url` адрес своего сервера с протоколом HTTPS. Замените `gitlab.example.com` своим доменным именем здесь и далее.
+
+   ```ruby
+   external_url 'https://gitlab.example.com'
+   letsencrypt['enable'] = true
+   ```
+
+1. Чтобы {{ GL }} [получил TLS-сертификат Let's Encrypt]({{ gl.docs }}/omnibus/settings/ssl/#enable-the-lets-encrypt-integration), примените настройки:
+
+   ```bash
+   sudo gitlab-ctl reconfigure
+   ```
+
+1. Получите начальный пароль администратора из строки `Password`:
 
    ```bash
    sudo cat /etc/gitlab/initial_root_password
    ```
 
-1. Скопируйте пароль из строки `Password` (исключая пробелы) в буфер обмена или отдельный файл.
-1. Откройте в браузере ссылку `http://<публичный_IP-адрес_ВМ>`. Откроется веб-интерфейс {{ GL }}.
-1. Войдите в систему с учетной записью администратора:
-   * **Username or email** — `root`.
-   * **Password** — пароль, скопированный ранее.
+   Если файл уже удален, [сбросьте пароль администратора]({{ gl.docs }}/security/reset_user_password/#reset-the-root-password).
 
-   Если вы не можете войти, [сбросьте пароль учетной записи администратора](https://docs.gitlab.com/ee/security/reset_user_password.html#reset-your-root-password).
-1. [Смените пароль учетной записи администратора](https://docs.gitlab.com/ee/user/profile/#change-your-password).
-1. Повторно войдите в систему с учетной записью администратора, используя новый пароль.
-1. Выберите **Create a project**.
-1. Задайте имя проекта: `gitlab-test`.
-1. Нажмите кнопку **Create project**.
-1. Получите OAuth-токен в сервисе Яндекс OAuth. Для этого перейдите по [ссылке]({{ link-cloud-oauth }}) и нажмите **Разрешить**.
-1. Откройте в браузере ссылку вида `http://<публичный_IP-адрес_ВМ>/root`.
-1. Выберите проект `gitlab-test`.
-1. На открывшемся экране выберите слева вкладку **Settings**, а во всплывающем меню — **CI/CD**.
-1. В разделе **Variables** нажмите кнопку **Expand**.
-1. Создайте новую переменную:
-   * В качестве имени переменной укажите `YC_OAUTH`.
-   * В качестве значения переменной укажите полученный OAuth-токен.
-   * Нажмите кнопку **Save variables**.
-1. В разделе **Runners** нажмите кнопку **Expand**.
-1. В разделе **Set up a specific Runner automatically** указан **адрес сервера** для подключения и **токен** для регистрации сервера в проекте. Используйте эти значения при регистрации раннера.
+1. Откройте в браузере `https://gitlab.example.com`, войдите с логином `root` и полученным паролем. [Смените пароль]({{ gl.docs }}/user/profile/user_passwords/#change-your-password) и войдите повторно.
+
+
+### Создайте проект и раннер {#create-runner}
+
+{% note warning %}
+
+Раннер с исполнителем `shell` выполняет команды из репозитория прямо на ВМ. Задания могут использовать [права сервисного аккаунта ВМ](../../compute/operations/vm-connect/auth-inside-vm.md). Предоставляйте доступ к проекту только доверенным пользователям.
+
+{% endnote %}
+
+1. На верхней панели нажмите ![plus](../../_assets/console-icons/plus.svg) **Create new** и выберите **New project/repository** → **Create blank project**.
+1. В поле **Project name** введите `gitlab-test`. Выберите пространство имен для проекта, укажите видимость `Private` и включите **Initialize repository with a README**.
+1. Нажмите **Create project**.
+1. В меню проекта слева выберите ![gear](../../_assets/console-icons/gear.svg) **Settings** → **CI/CD**.
+1. В блоке **Runners** нажмите **Expand**, затем **Create project runner**.
+1. Выберите `Linux`. В блоке **Tags** оставьте поле **Tags** пустым и включите **Run untagged jobs**. Это позволит раннеру выполнять задания без тегов из примера ниже.
+1. Нажмите **Create runner**. Скопируйте токен аутентификации раннера с префиксом `glrt-`. Он [отображается ограниченное время]({{ gl.docs }}/ci/runners/runners_scope/#create-a-project-runner-with-a-runner-authentication-token).
+
 
 ## Настройте раннер {#configure-runner}
 
-Раннер — это инструмент для выполнения задач, которые создает пользователь. Раннер необходимо установить на ВМ и зарегистрировать его в {{ GL }}. Чтобы раннер мог выполнять задачи, подготовьте дополнительные компоненты: установите {{ yandex-cloud }} CLI и создайте тест для проверки созданной ВМ.
+Выполните следующие действия в сеансе SSH на ВМ `ci-tutorial-gitlab`:
 
-1. [Подключитесь](../../compute/operations/vm-connect/ssh.md#vm-connect) к ВМ с {{ GL }} по SSH:
+1. Скачайте скрипт для подключения [репозитория {{ GLR }}]({{ gl.docs }}/runner/install/linux-repository/):
 
    ```bash
-   ssh <логин>@<публичный_IP-адрес_ВМ_с_{{ GL }}>
+   curl -fsSL https://packages.gitlab.com/install/repositories/runner/gitlab-runner/script.deb.sh -o runner-repo.sh
    ```
 
-1. Добавьте новый репозиторий в менеджер пакетов:
+1. Проверьте содержимое скрипта и запустите его:
 
    ```bash
-   curl --location https://packages.gitlab.com/install/repositories/runner/gitlab-runner/script.deb.sh | sudo bash
+   sudo bash runner-repo.sh
    ```
 
-1. Установите раннер, который будет выполнять скрипты вашего CI:
+1. Установите {{ GLR }} и пакет `python3-pytest` для запуска теста:
 
    ```bash
-   sudo apt-get -y install gitlab-runner
+   sudo apt-get install -y gitlab-runner python3-pytest
+   ```
+
+1. Выполните команду, вставьте скопированный токен раннера и нажмите **Enter**. Ввод не отображается на экране.
+
+   ```bash
+   read -rs -p 'Runner token: ' RUNNER_TOKEN
    ```
 
 1. Зарегистрируйте раннер:
-   * На шаге `Please enter the gitlab-ci coordinator URL` укажите IP-адрес сервера {{ GL }}.
-   * На шаге `Please enter the gitlab-ci token for this runner` укажите токен раннера.
-   * На шаге `Please enter the gitlab-ci description for this runner` введите описание `gitlab test runner`.
-   * На шаге `Please enter the gitlab-ci tags for this runner` не вводите ничего, нажмите **Enter**.
-   * На шаге `Please enter the executor` укажите `shell`.
 
    ```bash
-   sudo gitlab-runner register
-   Runtime platform                                    arch=amd64 os=linux pid=8197 revision=3afdaba6 version=11.5.0
-   Running in system-mode.
-
-   Please enter the gitlab-ci coordinator URL (e.g. https://gitlab.com/):
-   http://<IP-адрес_CI_{{ GL }}>/
-   Please enter the gitlab-ci token for this runner:
-   <токен_раннера>
-   Please enter the gitlab-ci description for this runner:
-   [ci-tutorial-gitlab]: gitlab test runner
-   Please enter the gitlab-ci tags for this runner (comma separated):
-
-   Registering runner... succeeded                     runner=wZqzyy9s
-   Please enter the executor: virtualbox, docker+machine, docker-ssh+machine, kubernetes, docker, docker-ssh, shell, ssh, parallels:
-   shell
-   Runner registered successfully. Feel free to start it, but if it's running already the config should be automatically reloaded!
+   sudo gitlab-runner register --non-interactive \
+     --url "https://gitlab.example.com" \
+     --token "$RUNNER_TOKEN" \
+     --executor shell \
+     --description "gitlab test runner"
    ```
 
-1. Чтобы скрипт CI мог создавать ВМ, установите {{ yandex-cloud }} CLI:
+   Где:
+
+   * `--non-interactive` — регистрация без дополнительных вопросов.
+   * `--url` — адрес вашего сервера {{ GL }}.
+   * `--token` — токен аутентификации раннера.
+   * `--executor` — исполнитель заданий на ВМ.
+   * `--description` — описание раннера.
+
+1. Удалите токен из переменной:
 
    ```bash
-   curl https://{{ s3-storage-host-cli }}{{ yc-install-path }} --output install.sh
+   unset RUNNER_TOKEN
+   ```
+
+1. Скачайте скрипт установки {{ yandex-cloud }} CLI:
+
+   ```bash
+   curl -fsSL https://{{ s3-storage-host-cli }}{{ yc-install-path }} -o install.sh
+   ```
+
+1. Установите CLI в директорию `/opt/yc`:
+
+   ```bash
    sudo bash install.sh -n -i /opt/yc
    ```
 
-1. Для проведения функционального тестирования установите пакет `pytest`:
+1. Создайте для пользователя `gitlab-runner` отдельный профиль CLI. Для аутентификации CLI [использует сервисный аккаунт](../../cli/operations/authentication/service-account.md#vm-auth-as-sa), привязанный к ВМ.
 
    ```bash
-   sudo apt-get install python-pytest
+   sudo -u gitlab-runner -H /opt/yc/bin/yc config profile create ci-runner
    ```
 
-1. Создайте файл `test.py` со скриптом для функционального тестирования:
-   1. Откройте главную страницу репозитория `gitlab-test`.
-   1. Нажмите кнопку **+** и выберите пункт **New file**.
-   1. В открывшемся окне дайте файлу имя `test.py`.
-   1. В тело файла скопируйте следующий код:
+1. В проекте {{ GL }} на странице ![gear](../../_assets/console-icons/gear.svg) **Settings** → **CI/CD** в блоке **Runners** убедитесь, что раннер перешел в статус `online`.
 
-      ```python
-      # test.py
-      import pytest
-      import json
-      import socket as s
 
-      @pytest.fixture
-      def hostname(request):
-          with open("instance-creation.out", "r") as fd:
-              fqdn = json.loads(fd.read()).get("fqdn")
+### Добавьте функциональный тест {#add-test}
 
-          return fqdn
+1. Откройте корневую директорию репозитория `gitlab-test`. В строке навигации нажмите ![plus](../../_assets/console-icons/plus.svg) и выберите **New file**.
+1. Задайте имя файла `test.py` и вставьте код теста:
 
-      @pytest.fixture
-      def socket(request):
-          _socket = s.socket(s.AF_INET, s.SOCK_STREAM)
-          def socket_teardown():
-              _socket.close()
-          request.addfinalizer(socket_teardown)
-          return _socket
+   ```python
+   import json
+   import time
+   from urllib.error import URLError
+   from urllib.request import urlopen
 
-      def test_server_connect(socket, hostname):
-          socket.connect((hostname, 80))
-          assert socket
-      ```
 
-   1. Напишите любое сообщение коммита и нажмите кнопку **Commit changes**.
+   def test_reverse_words():
+       with open("instance-creation.out", encoding="utf-8") as file:
+           hostname = json.load(file)["fqdn"]
+
+       url = f"http://{hostname}/test/?text=hello_world"
+       deadline = time.monotonic() + 120
+       while True:
+           try:
+               with urlopen(url, timeout=5) as response:
+                   assert response.status == 200
+                   assert response.read().decode("utf-8") == "dlrow_olleh"
+                   return
+           except (URLError, TimeoutError):
+               if time.monotonic() >= deadline:
+                   raise
+               time.sleep(5)
+   ```
+
+   Тест получает [внутренний FQDN](../../compute/concepts/network.md#hostname) новой ВМ из файла `instance-creation.out` и отправляет HTTP-запрос. Пока ВМ загружается, тест повторяет запрос через каждые пять секунд в течение двух минут. Для успешного прохождения теста приложение должно вернуть код `200` и строку `dlrow_olleh`.
+
+1. Нажмите **Commit changes**. Укажите сообщение коммита, выберите основную ветку проекта и еще раз нажмите **Commit changes**.
+
 
 ## Настройте CI {#configure-ci}
 
-Для CI необходимо задать конфигурацию.
-1. Откройте главную страницу репозитория `gitlab-test`:
-
-   ```http
-   http://<публичный_IP-адрес_ВМ_c_{{ GL }}>/root/gitlab-test
-   ```
-
-1. Нажмите кнопку **Set up CI/CD**. Откроется экран добавления нового файла.
-1. {{ GL }} автоматически даст файлу имя `.gitlab-ci.yml` — не изменяйте его. Скопируйте в файл следующую конфигурацию:
+1. В корневой директории репозитория `gitlab-test` нажмите ![plus](../../_assets/console-icons/plus.svg) и выберите **New file**.
+1. Задайте имя файла `.gitlab-ci.yml` и вставьте конфигурацию:
 
    ```yaml
-   #.gitlab-ci.yml
+   workflow:
+     rules:
+       - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+
    stages:
      - build
      - test
@@ -466,63 +478,71 @@
      stage: build
      variables:
        snapshot_name: test-app-snap
-       folder_id: <идентификатор_каталога>
-       subnet_name: <имя_подсети>
+       folder_id: "<идентификатор_каталога>"
+       subnet_id: "<идентификатор_подсети>"
+       zone: "<зона_доступности>"
+       security_group_id: "<идентификатор_группы_безопасности>"
      script:
-       - export instance_name="ci-tutorial-test-app-$(date +%s)"
-       - export PATH="/opt/yc/bin:${PATH}"
-       - yc config set token $YC_OAUTH
-       - yc compute instance create
+       - export instance_name="ci-tutorial-test-app-$CI_JOB_ID"
+       - >-
+         /opt/yc/bin/yc compute instance create
+         --profile ci-runner
+         --endpoint {{ api-host }}:443
          --format json
-         --name $instance_name
-         --folder-id $folder_id
-         --zone {{ region-id }}-d
-         --network-interface subnet-name=$subnet_name,nat-ip-version=ipv4
-         --create-boot-disk name=$instance_name-boot,type=network-ssd,size=15,snapshot-name=$snapshot_name,auto-delete=true
-         --memory 1
-         --cores 1
-         --hostname $instance_name > instance-creation.out
-       - sleep 30
+         --name "$instance_name"
+         --folder-id "$folder_id"
+         --zone "$zone"
+         --platform standard-v3
+         --network-interface "subnet-id=$subnet_id,nat-ip-version=ipv4,security-group-ids=$security_group_id"
+         --create-boot-disk "name=$instance_name-boot,type=network-ssd,snapshot-name=$snapshot_name,auto-delete=true"
+         --memory 2
+         --cores 2
+         --hostname "$instance_name" > instance-creation.out
      artifacts:
-       when: on_success
        paths:
-       - instance-creation.out
-       expire_in: 10 mins
+         - instance-creation.out
+       expire_in: 1 hour
 
    test_external:
      stage: test
      script:
-       - py.test test.py > pytest-external.out
+       - python3 -m pytest test.py --junitxml=report.xml
      artifacts:
-       paths:
-       - pytest-external.out
+       reports:
+         junit: report.xml
        expire_in: 1 hour
    ```
 
-1. В поле `snapshot_name` укажите имя снимка первой ВМ.
-   В поле `folder_id` укажите идентификатор каталога, в котором создаются ВМ.
-   В поле `subnet_name` укажите имя подсети, к которой будут подключаться ВМ — имя можно получить в консоли управления, открыв нужный каталог и перейдя на страницу сервиса {{ vpc-name }}.
-1. Нажмите кнопку **Commit changes**.
+1. В блоке `variables` укажите параметры снимка, каталога и сети:
+
+   * `snapshot_name` — имя [снимка загрузочного диска](#create-snapshot). Если вы использовали имя `test-app-snap`, оставьте значение без изменений.
+   * `folder_id` — [идентификатор каталога](#before-you-begin) со снимком.
+   * `subnet_id` — идентификатор подсети, к которой подключена ВМ с раннером.
+   * `zone` — зона доступности этой подсети.
+   * `security_group_id` — идентификатор группы безопасности `ci-app-sg`. Она разрешает раннеру подключаться к приложению на TCP-порт `80`.
+
+1. Нажмите **Commit changes**. Укажите сообщение коммита и подтвердите изменения в основной ветке проекта.
+
+После коммита {{ GL }} запустит два задания:
+
+1. `build` создаст ВМ с двумя vCPU и 2 ГБ оперативной памяти. Размер загрузочного диска CLI определит по снимку. Информацию о ВМ задание сохранит в артефакте `instance-creation.out`.
+1. `test_external` скачает артефакт, проверит ответ приложения и передаст отчет о тестировании в {{ GL }}.
+
 
 ## Проверьте работу приложения на виртуальной машине, созданной с помощью CI {#test-new-vm}
 
-После коммита необходимо убедиться в том, что CI отработал корректно. В нужной директории должна появиться новая ВМ, на которой развернуты тестовое приложение и веб-сервер.
+1. В меню проекта {{ GL }} выберите **Build** → **Pipelines**. Откройте пайплайн для последнего коммита и убедитесь, что оба задания завершились со статусом `Passed`.
+1. В [консоли управления]({{ link-console-main }}) выберите тестовый каталог и [перейдите]({{ link-console-main }}/link/compute) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_compute }}**.
+1. Откройте ВМ с именем вида `ci-tutorial-test-app-12345`, где `12345` — идентификатор задания `build`. Скопируйте публичный IP-адрес ВМ.
+1. Откройте в браузере адрес `http://<публичный_ip-адрес_вм>/test/?text=hello_world`. Убедитесь, что приложение вернуло `dlrow_olleh`.
 
-Чтобы проверить созданную ВМ:
-1. Откройте консоль управления {{ yandex-cloud }}.
-1. В каталоге, где создавались ВМ, [перейдите]({{ link-console-main }}/link/compute) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_compute }}**.
-1. Если все было настроено верно, в списке ВМ должна появиться новая ВМ с именем вида `ci-tutorial-test-app-1543910277`.
-1. Выберите созданную ВМ и скопируйте публичный IP-адрес созданной ВМ.
-1. В браузере откройте ссылку вида:
 
-   ```http
-   http://<публичный_IP-адрес_созданной_ВМ>/test/?text=hello_world
-   ```
+## Удалите созданные ресурсы {#clear-out}
 
-1. Созданное на предыдущих шагах приложение должно работать и на созданной ВМ: возвращать перевернутые слова из параметра `text`.
+Если ресурсы больше не нужны:
 
-### Удалите созданные ресурсы {#clear-out}
-
-Если вам больше не нужны ВМ и образы:
-* [Удалите созданные ВМ](../../compute/operations/vm-control/vm-delete.md).
-* [Удалите созданные образы](../../compute/operations/image-control/delete.md).
+1. Удалите A-запись для {{ GL }} у своего DNS-провайдера. Если используете {{ dns-name }}, следуйте [инструкции](../../dns/operations/resource-record-delete.md).
+1. [Удалите ВМ](../../compute/operations/vm-control/vm-delete.md) `ci-tutorial-gitlab`, `ci-tutorial-test-app` и все ВМ, созданные заданиями `build`, вместе с их загрузочными дисками. Проверьте, остались ли ВМ после неудачных запусков пайплайна.
+1. [Удалите снимок диска](../../compute/operations/snapshot-control/delete.md) `test-app-snap`.
+1. [Удалите сервисный аккаунт](../../iam/operations/sa/delete.md) `ci-runner`.
+1. [Удалите группы безопасности](../../vpc/operations/security-group-delete.md) `ci-app-sg` и `ci-gitlab-sg`. Если вы создали для тестирования отдельную сеть, удалите ее [подсети](../../vpc/operations/subnet-delete.md), а затем [сеть](../../vpc/operations/network-delete.md).

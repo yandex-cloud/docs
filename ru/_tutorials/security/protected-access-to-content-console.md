@@ -9,6 +9,7 @@
 1. [Подготовьте бакет-источник для CDN-ресурса](#setup-bucket-origin).
 1. [Создайте CDN-ресурс](#setup-cdn-resource).
 1. [Создайте ресурсную запись CNAME для CDN-ресурса](#create-cdn-cname-record).
+1. [Включите экранирование источников для CDN-ресурса](#enable-shielding).
 1. [Опубликуйте сайт на веб-сервере](#publish-website).
 1. [Проверьте работу защищенного доступа к файлам](#check).
 
@@ -34,10 +35,10 @@
   1. [Перейдите]({{ link-console-main }}/link/vpc) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_vpc }}**.
   1. Нажмите **{{ ui-key.yacloud.vpc.networks.button_create }}**.
   1. В поле **{{ ui-key.yacloud.vpc.networks.create.field_name }}** укажите `webserver-network`.
-  1. В поле **{{ ui-key.yacloud.vpc.networks.create.field_advanced }}** отключите опцию **{{ ui-key.yacloud.vpc.networks.create.field_is-default }}**.
+  1. Отключите опцию **{{ ui-key.yacloud.vpc.networks.create.field_is-default }}**.
   1. Нажмите **{{ ui-key.yacloud.vpc.networks.button_create }}**.
   1. На панели слева выберите ![subnets](../../_assets/console-icons/nodes-right.svg) **{{ ui-key.yacloud.vpc.switch_networks }}**.
-  1. Справа сверху нажмите **{{ ui-key.yacloud.vpc.subnetworks.button_action-create }}**.
+  1. На панели сверху нажмите **{{ ui-key.yacloud.vpc.subnetworks.button_action-create }}**.
   1. В поле **{{ ui-key.yacloud.vpc.subnetworks.create.field_name }}** укажите `webserver-subnet-{{ region-id }}-e`.
   1. В поле **{{ ui-key.yacloud.vpc.subnetworks.create.field_zone }}** выберите зону доступности `{{ region-id }}-e`.
   1. В поле **{{ ui-key.yacloud.vpc.subnetworks.create.field_network }}** выберите облачную сеть `webserver-network`.
@@ -113,12 +114,12 @@
   1. В поле **{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-network }}** выберите созданную ранее сеть `webserver-network`.
   1. В блоке **{{ ui-key.yacloud.vpc.network.security-groups.label_section-rules }}** [создайте](../../vpc/operations/security-group-add-rule.md) следующие правила для управления трафиком:
 
-      | Направление<br/>трафика | {{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-description }} | {{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-port-range }} | {{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-protocol }} | {{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-source }} /<br/>{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-destination }} | {{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-cidr-blocks }} |
+      | Направление<br/>трафика | {{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-port-range }} | {{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-protocol }} | {{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-source }} /<br/>{{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-destination }} | {{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-cidr-blocks }} | {{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-description }} |
       | --- | --- | --- | --- | --- | --- |
-      | Входящий | `http`           | `80` | `TCP` | `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-destination-cidr }}` | `0.0.0.0/0` |
-      | Входящий | `https`            | `443`   | `TCP`  | `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-destination-cidr }}` | `0.0.0.0/0` |
-      | Входящий | `ssh`            | `22`   | `TCP`  | `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-destination-cidr }}` | `0.0.0.0/0` |
-      | Исходящий | `any`           | `Весь` | `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_any }}` | `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-destination-cidr }}` | `0.0.0.0/0` |
+      | Входящий | `80` | `TCP` | `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-destination-cidr }}` | `0.0.0.0/0` | `http`           |
+      | Входящий | `443`   | `TCP`  | `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-destination-cidr }}` | `0.0.0.0/0` | `https`            |
+      | Входящий | `22`   | `TCP`  | `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-destination-cidr }}` | `0.0.0.0/0` | `ssh`            |
+      | Исходящий | `Весь` | `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_any }}` | `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-destination-cidr }}` | `0.0.0.0/0` | `any`           |
 
   1. Нажмите **{{ ui-key.yacloud.common.create }}**.
 
@@ -213,7 +214,8 @@
 
 - Консоль управления {#console}
 
-  1. На странице [каталога](../../resource-manager/concepts/resources-hierarchy.md#folder) в [консоли управления]({{ link-console-main }}) нажмите кнопку **{{ ui-key.yacloud.iam.folder.dashboard.button_add }}** и выберите `{{ ui-key.yacloud.iam.folder.dashboard.value_compute }}`.
+  1. На странице [каталога](../../resource-manager/concepts/resources-hierarchy.md#folder) в [консоли управления]({{ link-console-main }}) нажмите кнопку ![plus](../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud.iam.folder.dashboard.button_add }}** и выберите `{{ ui-key.yacloud.iam.folder.dashboard.value_compute }}`.
+  1. В блоке **{{ ui-key.yacloud.compute.instances.create.section_base }}** задайте имя ВМ: `mywebserver`.
   1. В блоке **{{ ui-key.yacloud.compute.instances.create.section_image }}** в поле **{{ ui-key.yacloud.compute.instances.create.placeholder_search_marketplace-product }}** введите `LAMP` и выберите образ [LAMP](/marketplace/products/yc/lamp).
   1. В блоке **{{ ui-key.yacloud.k8s.node-groups.create.section_allocation-policy }}** выберите [зону доступности](../../overview/concepts/geo-scope.md) `{{ region-id }}-e`.
   1. В блоке **{{ ui-key.yacloud.compute.instances.create.section_network }}**:
@@ -226,8 +228,7 @@
 
       * В поле **{{ ui-key.yacloud.compute.instances.create.field_user }}** введите имя пользователя: `yc-user`.
       * {% include [access-ssh-key](../../_includes/compute/create/access-ssh-key.md) %}
-
-  1. В блоке **{{ ui-key.yacloud.compute.instances.create.section_base }}** задайте имя ВМ: `mywebserver`.
+  1. Отключите опцию **{{ ui-key.yacloud.compute.components.BackupSection.section_backup_1MXwy }}**.
   1. Нажмите кнопку **{{ ui-key.yacloud.compute.instances.create.button_create }}**.
 
 - {{ yandex-cloud }} CLI {#cli}
@@ -239,7 +240,7 @@
     --name mywebserver \
     --zone {{ region-id }}-e \
     --network-interface subnet-name=webserver-subnet-{{ region-id }}-e,nat-ip-version=ipv4,security-group-ids=<идентификатор_группы_безопасности> \
-    --create-boot-disk image-folder-id=standard-images,image-id=fd8jtn9i7e9ha5q25niu \
+    --create-boot-disk image-folder-id=standard-images,image-family=lamp \
     --ssh-key ~/.ssh/id_ed25519.pub
   ```
 
@@ -391,11 +392,11 @@
       Результат:
 
       ```text
-      +--------+--------------+------+---------------+-----+
-      | ACTION |     NAME     | TYPE |     DATA      | TTL |
-      +--------+--------------+------+---------------+-----+
-      | +      | example.com. | A    | 51.250.**.*** | 600 |
-      +--------+--------------+------+---------------+-----+
+      +--------+--------------+------+---------------+-----+-------------+
+      | ACTION |     NAME     | TYPE |     DATA      | TTL | DESCRIPTION |
+      +--------+--------------+------+---------------+-----+-------------+
+      | +      | example.com. | A    | 51.250.**.*** | 600 |             |
+      +--------+--------------+------+---------------+-----+-------------+
       ```
 
       Подробнее о команде `yc dns zone add-records` читайте в [справочнике CLI](../../cli/cli-ref/dns/cli-ref/zone/add-records.md).
@@ -420,8 +421,8 @@
       1. В [консоли управления]({{ link-console-main }}) выберите каталог, в котором вы будете создавать ресурсы.
       1. [Перейдите]({{ link-console-main }}/link/certificate-manager) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_certificate-manager }}**.
       1. Нажмите **{{ ui-key.yacloud.certificate-manager.button_empty-action }}** и выберите **Управляемый сертификат**.
-      1. Введите имя сертификата `mymanagedcert`.
-      1. В поле **Провайдер** выберите **Let's Encrypt**.
+      1. В открывшемся окне в поле **{{ ui-key.yacloud.certificate-manager.metadata.field_name }}** укажите `mymanagedcert`.
+      1. В поле **{{ ui-key.yacloud.certificate-manager.overview.general_label_internal-certificate-provider }}** выберите `Let's Encrypt`.
       1. В поле **{{ ui-key.yacloud.certificate-manager.request.field_domains }}** укажите имя вашего домена, например `example.com`.
 
           В этом же поле укажите с новой строки имя поддомена, который будет использоваться для CDN-ресурса, например `cdn.example.com`.
@@ -444,7 +445,7 @@
       * `<имя_поддомена>` — имя поддомена, который будет использоваться CDN-ресурсом. Например: `cdn.example.com`.
 
       Результат:
-      ```bash
+      ```text
       id: fpqbs12t6ion********
       folder_id: b1gt6g8ht345********
       created_at: "2023-12-24T14:36:39.299844798Z"
@@ -496,7 +497,7 @@
 
             Результат:
 
-            ```bash
+            ```text
             id: fpq2gpi42teg********
             folder_id: b1gt6g8ht345********
             created_at: "2023-12-24T18:13:45.960Z"
@@ -570,12 +571,12 @@
             Результат:
 
             ```text
-            +--------+----------------------------------+-------+------------------------------------------+-----+
-            | ACTION |              NAME                | TYPE  |                   DATA                   | TTL |
-            +--------+----------------------------------+-------+------------------------------------------+-----+
-            | +      | _acme-challenge.cdn.example.com. | CNAME | fpq2gpi42teg********.cm.yandexcloud.net. | 600 |
-            | +      | _acme-challenge.example.com.     | CNAME | fpq2gpi42teg********.cm.yandexcloud.net. | 600 |
-            +--------+----------------------------------+-------+------------------------------------------+-----+
+            +--------+----------------------------------+-------+------------------------------------------+-----+-------------+
+            | ACTION |              NAME                | TYPE  |                   DATA                   | TTL | DESCRIPTION |
+            +--------+----------------------------------+-------+------------------------------------------+-----+-------------+
+            | +      | _acme-challenge.cdn.example.com. | CNAME | fpq2gpi42teg********.cm.yandexcloud.net. | 600 |             |
+            | +      | _acme-challenge.example.com.     | CNAME | fpq2gpi42teg********.cm.yandexcloud.net. | 600 |             |
+            +--------+----------------------------------+-------+------------------------------------------+-----+-------------+
             ```
 
             Подробнее о команде `yc dns zone add-records` читайте в [справочнике CLI](../../cli/cli-ref/dns/cli-ref/zone/add-records.md).
@@ -627,7 +628,13 @@
 
 ## Подготовьте бакет-источник для CDN-ресурса {#setup-bucket-origin}
 
-1. Создайте бакет {{ objstorage-name }}, который будет использоваться в качестве [источника](../../cdn/concepts/origins.md) для CDN-ресурса. [Имя бакета](../../storage/concepts/bucket.md#naming) должно быть уникальным.
+{% note warning %}
+
+Для [хостинга статического сайта](../../storage/operations/hosting/setup.md) требуется публичный доступ на чтение объектов и их списка. Создайте отдельный пустой бакет. Загружайте файлы только после применения политики доступа. Не открывайте публичный доступ к отдельным объектам через [ACL](../../storage/operations/objects/edit-acl.md).
+
+{% endnote %}
+
+1. Создайте бакет {{ objstorage-name }}, который будет использоваться в качестве [источника](../../cdn/concepts/origins.md) для CDN-ресурса. Выберите уникальное [имя бакета](../../storage/concepts/bucket.md#naming) без точек.
 
     {% list tabs group=instructions %}
 
@@ -641,7 +648,7 @@
       1. В полях **{{ ui-key.yacloud.storage.bucket.settings.field_access-read }}** и **{{ ui-key.yacloud.storage.bucket.settings.field_access-list }}** выберите `{{ ui-key.yacloud.storage.bucket.settings.access_value_public }}`.
       1. Нажмите **{{ ui-key.yacloud.storage.buckets.create.button_create }}**.
       1. На странице со списком бакетов выберите созданный бакет.
-      1. На панели слева выберите **{{ ui-key.yacloud.storage.bucket.switch_settings }}**.
+      1. Перейдите на вкладку **{{ ui-key.yacloud.storage.bucket.switch_settings }}**.
       1. На вкладке **{{ ui-key.yacloud.storage.bucket.switch_website }}**:
          * Выберите режим `{{ ui-key.yacloud.storage.bucket.website.switch_hosting }}`.
          * В поле **{{ ui-key.yacloud.storage.bucket.website.field_index }}** укажите `index.html`.
@@ -667,13 +674,13 @@
           ```text
           name: cdn-source-bucket
           folder_id: b1gt6g8ht345********
+          resource_id: b1gmosap9kno********
           anonymous_access_flags:
-            read: false
-            list: false
+            read: true
+            list: true
           default_storage_class: STANDARD
           versioning: VERSIONING_DISABLED
           max_size: "1073741824"
-          acl: {}
           created_at: "2023-12-22T18:11:23.028836Z"
           ```
 
@@ -698,6 +705,7 @@
           acl: {}
           created_at: "2023-12-23T09:56:58.249721Z"
           website_settings:
+            index: index.html
             redirect_all_requests: {}
           ```
 
@@ -707,7 +715,7 @@
 
       Если у вас еще нет интерфейса командной строки AWS CLI, [установите и сконфигурируйте его](../../storage/tools/aws-cli.md).
 
-      [Назначьте](../../iam/operations/sa/assign-role-for-sa.md) сервисному аккаунту, через который работает AWS CLI, [роль](../../storage/security/index.md#storage-editor) `storage.editor`.
+      [Назначьте](../../iam/operations/sa/assign-role-for-sa.md) сервисному аккаунту, через который работает AWS CLI, [роль](../../storage/security/index.md#storage-admin) `storage.admin`.
 
       1. Создайте бакет:
 
@@ -731,7 +739,7 @@
       1. Включите в бакете хостинг статического сайта:
 
           ```bash
-          aws --endpoint-url https://storage.yandexcloud.net \
+          aws --endpoint-url https://{{ s3-storage-host }} \
             s3 website "s3://<имя_бакета>" \
             --index-document index.html
           ```
@@ -742,11 +750,68 @@
 
       Чтобы создать бакет, воспользуйтесь методом REST API [create](../../storage/api-ref/Bucket/create.md) для ресурса [Bucket](../../storage/api-ref/Bucket/index.md), вызовом gRPC API [BucketService/Create](../../storage/api-ref/grpc/Bucket/create.md) или методом S3 API [create](../../storage/s3/api-ref/bucket/create.md).
 
-      Чтобы включить в бакете хостинг статического сайта, воспользуйтесь методом REST API [update](../../storage/api-ref/Bucket/update.md) для ресурса [Bucket](../../storage/api-ref/Bucket/index.md), вызовом gRPC API [BucketService/Update](../../storage/api-ref/grpc/Bucket/update.md) или методом S3 API [upload](../../storage/s3/api-ref/hosting/upload.md).
+      Чтобы включить в бакете хостинг статического сайта, воспользуйтесь методом REST API [update](../../storage/api-ref/Bucket/update.md) для ресурса [Bucket](../../storage/api-ref/Bucket/index.md), вызовом gRPC API [BucketService/Update](../../storage/api-ref/grpc/Bucket/update.md) или методом S3 API [PutBucketWebsite](../../storage/s3/api-ref/hosting/upload.md).
 
     {% endlist %}
 
-1. Загрузите в бакет [подготовленные](#prepare-files) файлы:
+1. Настройте [политику доступа](../../storage/concepts/policy.md) для пустого бакета. Разрешите экранирующим серверам {{ cdn-full-name }} читать объекты и их список. Сохраните доступ к бакету из консоли управления.
+
+    Для настройки политики через CLI или API подготовьте файл `policy.json`. В примере замените `<имя_бакета>` именем созданного бакета, а `<идентификатор_субъекта>` — идентификатором [пользователя](../../organization/operations/users-get.md) или [сервисного аккаунта](../../iam/operations/sa/get-id.md), от имени которого будете работать с файлами. Для AWS CLI укажите идентификатор сервисного аккаунта, которому принадлежит статический ключ доступа.
+
+    {% cut "Пример файла policy.json для CLI и API" %}
+
+    ```json
+    {
+      "Version": "2012-10-17",
+      "Id": "cdn-access-policy",
+      "Statement": [
+        {
+          "Sid": "allow-cdn-shielding",
+          "Effect": "Allow",
+          "Principal": "*",
+          "Action": ["s3:ListBucket", "s3:GetObject"],
+          "Resource": [
+            "arn:aws:s3:::<имя_бакета>",
+            "arn:aws:s3:::<имя_бакета>/*"
+          ],
+          "Condition": {
+            "IpAddress": {
+              "yc:originip": ["188.72.110.0/24", "188.72.111.0/24"]
+            }
+          }
+        },
+        {
+          "Sid": "allow-file-management",
+          "Effect": "Allow",
+          "Principal": {
+            "CanonicalUser": "<идентификатор_субъекта>"
+          },
+          "Action": ["s3:PutObject", "s3:GetObject", "s3:DeleteObject"],
+          "Resource": [
+            "arn:aws:s3:::<имя_бакета>/index.html",
+            "arn:aws:s3:::<имя_бакета>/content.jpg"
+          ]
+        },
+        {
+          "Sid": "allow-console-access",
+          "Effect": "Allow",
+          "Principal": "*",
+          "Action": "*",
+          "Resource": [
+            "arn:aws:s3:::<имя_бакета>",
+            "arn:aws:s3:::<имя_бакета>/*"
+          ],
+          "Condition": {
+            "Bool": {
+              "aws:PrincipalIsAWSService": "true"
+            }
+          }
+        }
+      ]
+    }
+    ```
+
+    {% endcut %}
 
     {% list tabs group=instructions %}
 
@@ -755,10 +820,86 @@
       1. В [консоли управления]({{ link-console-main }}) выберите каталог, в котором вы будете создавать ресурсы.
       1. [Перейдите]({{ link-console-main }}/link/storage) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_storage }}**.
       1. Выберите созданный ранее бакет.
-      1. В правом верхнем углу страницы нажмите ![image](../../_assets/console-icons/arrow-up-from-line.svg) **{{ ui-key.yacloud.storage.bucket.button_upload }}** и выберите созданные файлы `index.html` и `content.jpg`.
+      1. Перейдите на вкладку **{{ ui-key.yacloud.storage.bucket.switch_security }}**, затем на вкладку **{{ ui-key.yacloud.storage.bucket.switch_policy }}**.
+      1. Нажмите кнопку **{{ ui-key.yacloud.storage.bucket.policy.button_policy-edit }}** и настройте политику.
+
+          1. Задайте идентификатор политики доступа `cdn-access-policy`.
+          1. Настройте правило для доступа к бакету из {{ cdn-name }}.
+
+              1. Задайте идентификатор правила `allow-cdn-shielding`.
+              1. В поле **{{ ui-key.yacloud.storage.bucket.policy.field_effect }}** разрешите действия. Оставьте правило включенным для всех пользователей.
+              1. В поле **{{ ui-key.yacloud.storage.bucket.policy.field_action }}** выберите `ListBucket` для чтения списка объектов и `GetObject` для скачивания объектов.
+              1. В поле **{{ ui-key.yacloud.storage.bucket.policy.field_resource }}** оставьте все объекты в бакете, например `cdn-source-bucket/*`.
+
+                  Нажмите кнопку **{{ ui-key.yacloud.storage.bucket.policy.button_add-resource }}** и укажите имя бакета без пути, например `cdn-source-bucket`. Это нужно для действия `ListBucket`.
+              1. Нажмите кнопку **{{ ui-key.yacloud.storage.bucket.policy.button_add-condition }}** и задайте условие для IP-адресов экранирующих серверов {{ cdn-name }}.
+
+                  1. В поле **{{ ui-key.yacloud.storage.bucket.policy.field_key }}** выберите `originip`.
+                  1. В поле **{{ ui-key.yacloud.storage.bucket.policy.field_operator }}** выберите `IpAddress`.
+                  1. В поле **{{ ui-key.yacloud.storage.bucket.policy.field_value }}** укажите подсеть `188.72.110.0/24`.
+                  1. Нажмите кнопку **{{ ui-key.yacloud.storage.bucket.policy.button_add-value }}** и в появившемся поле укажите подсеть `188.72.111.0/24`.
+
+          1. Нажмите кнопку **{{ ui-key.yacloud.storage.bucket.policy.button_add-console-rule }}**, чтобы не потерять доступ к бакету из консоли управления.
+          1. Нажмите кнопку **{{ ui-key.yacloud.common.save }}**.
+
+    - {{ yandex-cloud }} CLI {#cli}
+
+      Примените политику из файла `policy.json`. В параметре `--name` укажите имя бакета.
+
+      ```bash
+      yc storage bucket update \
+        --name <имя_бакета> \
+        --policy-from-file policy.json
+      ```
+
+      Подробнее о команде `yc storage bucket update` читайте в [справочнике CLI](../../cli/cli-ref/storage/cli-ref/bucket/update.md).
+
+    - AWS CLI {#aws-cli}
+
+      Примените политику из файла `policy.json`. В параметре `--bucket` укажите имя бакета.
+
+      ```bash
+      aws s3api put-bucket-policy \
+        --endpoint-url https://{{ s3-storage-host }} \
+        --bucket <имя_бакета> \
+        --policy file://policy.json
+      ```
+
+    - API {#api}
+
+      Чтобы настроить политику доступа для бакета, воспользуйтесь методом REST API [update](../../storage/api-ref/Bucket/update.md) для ресурса [Bucket](../../storage/api-ref/Bucket/index.md), вызовом gRPC API [BucketService/Update](../../storage/api-ref/grpc/Bucket/update.md) или методом S3 API [PutBucketPolicy](../../storage/s3/api-ref/policy/put.md).
+
+    {% endlist %}
+
+1. [Убедитесь](../../storage/operations/buckets/policy.md#view-policy), что политика применена. Загрузите в бакет [подготовленные](#prepare-files) файлы. Если вы используете CLI или API, выполните запросы от имени субъекта из правила `allow-file-management`.
+
+    {% list tabs group=instructions %}
+
+    - Консоль управления {#console}
+
+      1. В [консоли управления]({{ link-console-main }}) выберите каталог, в котором вы будете создавать ресурсы.
+      1. [Перейдите]({{ link-console-main }}/link/storage) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_storage }}**.
+      1. Выберите созданный ранее бакет.
+      1. Нажмите кнопку ![image](../../_assets/console-icons/arrow-up-from-line.svg) **{{ ui-key.yacloud.storage.bucket.button_upload }}** и выберите созданные файлы `index.html` и `content.jpg`.
       1. В открывшемся окне подтвердите загрузку объектов.
 
-    - AWS CLI {#cli}
+    - {{ yandex-cloud }} CLI {#cli}
+
+      1. Загрузите в бакет файл `index.html`:
+
+          ```bash
+          yc storage s3 cp ./index.html s3://<имя_бакета>/index.html
+          ```
+
+          Где `<имя_бакета>` — имя созданного ранее бакета. Например: `cdn-source-bucket`.
+
+      1. Загрузите в бакет файл `content.jpg`:
+
+          ```bash
+          yc storage s3 cp ./content.jpg s3://<имя_бакета>/content.jpg
+          ```
+
+    - AWS CLI {#aws-cli}
 
       1. Загрузите в бакет файл `index.html`:
 
@@ -771,7 +912,7 @@
 
           Результат:
 
-          ```txt
+          ```text
           upload: ./index.html to s3://cdn-source-bucket/index.html
           ```
 
@@ -784,7 +925,7 @@
 
           Результат:
 
-          ```txt
+          ```text
           upload: ./content.jpg to s3://cdn-source-bucket/content.jpg
           ```
 
@@ -793,7 +934,6 @@
       Чтобы загрузить файлы в бакет, воспользуйтесь методом S3 API [upload](../../storage/s3/api-ref/object/upload.md).
 
     {% endlist %}
-
 
 ## Создайте CDN-ресурс {#setup-cdn-resource}
 
@@ -806,19 +946,19 @@
   1. Нажмите **{{ ui-key.yacloud.cdn.button_resource-create }}**.
   1. Задайте основные настройки CDN-ресурса:
       * В блоке **{{ ui-key.yacloud.cdn.label_resource-content }}**:
+
         * Включите **{{ ui-key.yacloud.cdn.label_access }}**.
         * В поле **{{ ui-key.yacloud.cdn.label_content-query-type }}** выберите `{{ ui-key.yacloud.cdn.value_query-type-one-origin }}`.
         * В поле **{{ ui-key.yacloud.cdn.label_source-type }}** выберите `{{ ui-key.yacloud.cdn.value_source-type-url }}`.
         * В поле **{{ ui-key.yacloud.cdn.field_origin }}** укажите `<имя_бакета>.{{ s3-web-host }}`, где `<имя_бакета>` — имя созданного ранее бакета, используемого CDN-ресурсом в качестве источника.
         * В поле **{{ ui-key.yacloud.cdn.label_protocol }}** выберите `{{ ui-key.yacloud.cdn.value_host-header-resend }}`.
-        * В поле **{{ ui-key.yacloud.cdn.label_host-header }}** выберите `{{ ui-key.yacloud.cdn.value_host-header-custom }}` и в появившемся поле **{{ ui-key.yacloud.cdn.label_custom-host-header }}** укажите `<имя_бакета>.{{ s3-web-host }}`, где `<имя_бакета>` — имя созданного ранее бакета, использующегося CDN-ресурсом в качестве источника.
-        * В поле **{{ ui-key.yacloud.cdn.label_personal-domain }}** укажите доменное имя, которое вы присвоите вашему CDN-ресурсу: например `cdn.example.com`.
+        * В поле **{{ ui-key.yacloud.cdn.label_host-header }}** выберите `{{ ui-key.yacloud.cdn.value_host-header-custom }}` и в поле **{{ ui-key.yacloud.cdn.label_custom-host-header }}** укажите `<имя_бакета>.{{ s3-web-host }}`.
+        * В поле **{{ ui-key.yacloud.cdn.label_personal-domain }}** укажите доменное имя CDN-ресурса, например `cdn.example.com`.
+      * В блоке **{{ ui-key.yacloud.cdn.label_additional }}**:
 
-      * В блоке **{{ ui-key.yacloud.cdn.label_additional }}** в поле **{{ ui-key.yacloud.cdn.label_certificate-type }}** выберите `{{ ui-key.yacloud.cdn.value_certificate-custom }}` и в появившемся списке выберите созданный ранее сертификат `mymanagedcert`.
-
+        * В поле **{{ ui-key.yacloud.cdn.label_certificate-type }}** выберите `{{ ui-key.yacloud.cdn.value_certificate-custom }}` и в появившемся списке выберите созданный ранее сертификат `mymanagedcert`.
       * В блоке **{{ ui-key.yacloud.cdn.label_resource-security }}**:
 
-        * В поле **{{ ui-key.yacloud.cdn.label_redirect }}** выберите `{{ ui-key.yacloud.cdn.value_do-not-use }}`.
         * Включите опцию **{{ ui-key.yacloud.cdn.field_secure-key-enabled }}**:
           1. В появившемся поле **{{ ui-key.yacloud.cdn.field_secure-key }}** укажите секретный ключ — произвольную строку длиной от 6 до 32 символов. Он будет передан в конфигурацию CDN-ресурса и будет использоваться для формирования и проверки подписанных ссылок.
           1. В поле **{{ ui-key.yacloud.cdn.field_secure-key-type }}** выберите `{{ ui-key.yacloud.cdn.value_secure-key-type-enable }}`.
@@ -859,7 +999,7 @@
       options:
         edge_cache_settings:
           enabled: true
-          default_value: "345600"
+          default_value: "86400"
         query_params_options:
           ignore_query_string:
             enabled: true
@@ -868,15 +1008,15 @@
           host:
             enabled: true
             value: cdn-source-bucket.{{ s3-web-host }}
-        stale:
-          enabled: true
-          value:
-            - error
-            - updating
+        custom_server_name: {}
+        ignore_cookie:
+          enabled: false
         secure_key:
           enabled: true
           key: sdh********
           type: ENABLE_IP_SIGNING
+        tls:
+          profile: PROFILE_COMPATIBLE
       origin_group_id: "310699"
       origin_group_name: Origins for cdn.example.com (211929)
       origin_protocol: MATCH
@@ -889,6 +1029,12 @@
       provider_type: ourcdn
       provider_cname: d88c6ee6********.topology.gslb.yccdn.ru
       ```
+
+      {% note warning %}
+
+      Команда выводит значение секретного ключа (`secure_key.key`) открытым текстом.
+
+      {% endnote %}
 
       Сохраните значение CNAME провайдера (значение поля `provider_cname`) — оно понадобится позднее.
 
@@ -942,11 +1088,11 @@
       Результат:
 
       ```text
-      +--------+------------------+-------+-------------------------------------------+-----+
-      | ACTION |       NAME       | TYPE  |           DATA                            | TTL |
-      +--------+------------------+-------+-------------------------------------------+-----+
-      | +      | cdn.example.com. | CNAME | {{ cname-example-yc }} | 600 |
-      +--------+------------------+-------+-------------------------------------------+-----+
+      +--------+------------------+-------+-------------------------------------------+-----+-------------+
+      | ACTION |       NAME       | TYPE  |           DATA                            | TTL | DESCRIPTION |
+      +--------+------------------+-------+-------------------------------------------+-----+-------------+
+      | +      | cdn.example.com. | CNAME | {{ cname-example-yc }}   | 600 |             |
+      +--------+------------------+-------+-------------------------------------------+-----+-------------+
       ```
 
       Подробнее о команде `yc dns zone add-records` читайте в [справочнике CLI](../../cli/cli-ref/dns/cli-ref/zone/add-records.md).
@@ -958,6 +1104,10 @@
   Чтобы создать ресурсную запись CNAME в зоне DNS, воспользуйтесь методом REST API [updateRecordSets](../../dns/api-ref/DnsZone/updateRecordSets.md) для ресурса [DnsZone](../../dns/api-ref/DnsZone/index.md) или вызовом gRPC API [DnsZoneService/UpdateRecordSets](../../dns/api-ref/grpc/DnsZone/updateRecordSets.md).
 
 {% endlist %}
+
+## Включите экранирование источников для CDN-ресурса {#enable-shielding}
+
+{% include [enable-shielding](../_tutorials_includes/protected-access-to-content/enable-shielding.md) %}
 
 
 ## Опубликуйте сайт на веб-сервере {#publish-website}
@@ -975,7 +1125,9 @@
 Чтобы перестать платить за созданные ресурсы:
 
 1. [Удалите](../../cdn/operations/resources/delete-resource.md) CDN-ресурс, затем [удалите](../../cdn/operations/origin-groups/delete-group.md) группу источников.
-1. [Удалите](../../storage/operations/objects/delete.md) созданные в бакете объекты, затем [удалите](../../storage/operations/buckets/delete.md) сам бакет.
+1. [Удалите](../../storage/operations/objects/delete.md) объекты из бакета. Оставьте политику доступа включенной, пока в бакете есть файлы.
+1. Убедитесь, что бакет пуст. [Закройте публичный доступ](../../storage/operations/buckets/bucket-availability.md#close-public-access) к бакету. Если вы использовали `--acl public-read`, [удалите публичное разрешение из ACL бакета](../../storage/operations/buckets/edit-acl.md).
+1. В консоли управления [удалите политику доступа](../../storage/operations/buckets/policy.md#delete-policy), затем [удалите бакет](../../storage/operations/buckets/delete.md).
 1. [Удалите](../../compute/operations/vm-control/vm-delete.md) созданную виртуальную машину.
 1. [Удалите](../../dns/operations/zone-delete.md) созданную доменную зону.
 1. [Удалите](../../certificate-manager/operations/managed/cert-delete.md) созданный TLS-сертификат.

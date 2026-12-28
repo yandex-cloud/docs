@@ -234,7 +234,7 @@
 
       ```bash
       curl \
-        --user admin:<пароль>
+        --user admin:<пароль> \
         --cacert ~/.opensearch/root.crt \
         -X POST 'https://<FQDN_хоста_с_ролью_DATA>:9200/_nodes/reload_secure_settings'
       ```

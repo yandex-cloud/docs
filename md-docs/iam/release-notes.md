@@ -2,6 +2,388 @@
 
 # История изменений в Yandex Identity and Access Management
 
+## Декабрь 2026 {#december-2026}
+
+
+### Изменения в сервисе Identity and Access Management {#iam-december-2026}
+
+* Для OAuth-клиентов добавлена возможность настройки [адреса входа по инициативе третьей стороны](../organization/operations/applications/oidc-create.md#create-app).
+
+
+### Новые роли {#roles-december-2026}
+
+{% cut "Apache Hive™ Metastore" %}
+
+#### managed-metastore.operator {#managed-metastore-operator}
+
+Роль `managed-metastore.operator` позволяет запускать и останавливать кластеры Apache Hive™ Metastore, а также просматривать и изменять задания на их техническое обслуживание.
+
+Пользователи с этой ролью могут:
+
+* просматривать информацию о [кластерах Apache Hive™ Metastore](../metadata-hub/concepts/metastore.md) и назначенных [правах доступа](concepts/access-control/index.md) к ним;
+* запускать и останавливать кластеры Apache Hive™ Metastore;
+* просматривать информацию о заданиях на техническое обслуживание кластеров Apache Hive™ Metastore и изменять такие задания;
+* просматривать информацию о квотах Apache Hive™ Metastore и сервисов управляемых баз данных Yandex Cloud.
+
+Включает разрешения, предоставляемые ролью `managed-metastore.maintenanceTask.editor`.
+
+Роль не предоставляет разрешений на создание, изменение и удаление кластеров, изменение прав доступа к ним, просмотр логов кластеров, импорт и экспорт данных.
+
+Роль можно назначить на отдельный кластер, каталог, облако или организацию. При назначении роли на кластер разрешения действуют в пределах этого кластера.
+
+{% endcut %}
+
+{% cut "Yandex BareMetal" %}
+
+#### baremetal.user {#baremetal-user}
+
+Роль `baremetal.user` позволяет использовать [виртуальные сегменты сети (VRF)](../baremetal/concepts/private-network.md#vrf-segment) и просматривать информацию о ресурсах Yandex BareMetal.
+
+Например, с этой ролью можно использовать VRF при создании [пиринга](../cloud-router/operations/peering-bms-onprem-create.md). Для создания самого пиринга нужны права в Cloud Router.
+
+Пользователи с этой ролью могут просматривать информацию:
+
+* о [серверах](../baremetal/concepts/servers.md) и их [конфигурациях](../baremetal/concepts/server-configurations.md);
+* о [приватных подсетях](../baremetal/concepts/private-network.md#private-subnet) и VRF;
+* о загруженных образах операционных систем серверов;
+* о [квотах](../baremetal/concepts/limits.md#baremetal-quotas) сервиса BareMetal;
+* о [каталоге](../resource-manager/concepts/resources-hierarchy.md#folder).
+
+Включает разрешения, предоставляемые ролью `baremetal.viewer`.
+
+{% endcut %}
+
+{% cut "Yandex Cloud Interconnect" %}
+
+#### cic.user {#cic-user}
+
+Роль `cic.user` позволяет использовать [приватные соединения](../interconnect/concepts/priv-con.md).
+
+Включает разрешения, предоставляемые ролью `cic.viewer`.
+
+{% endcut %}
+
+{% cut "Yandex Cloud Registry" %}
+
+#### cloud-registry.registries.migrationRunner {#cloud-registry-registries-migrationrunner}
+
+Роль `cloud-registry.registries.migrationRunner` позволяет запускать задания [миграции](../container-registry/tutorials/container-registry-migration.md) с Container Registry на Cloud Registry, а также просматривать информацию о статусе таких заданий.
+
+#### cloud-registry.registries.migrationViewer {#cloud-registry-registries-migrationviewer}
+
+Роль `cloud-registry.registries.migrationViewer` позволяет просматривать информацию о статусе заданий [миграции](../container-registry/tutorials/container-registry-migration.md) с Container Registry на Cloud Registry.
+
+{% endcut %}
+
+{% cut "Yandex Cloud Router" %}
+
+#### cloud-router.policyEditor {#cloud-router-policyeditor}
+
+Роль `cloud-router.policyEditor` позволяет управлять маршрутными политиками, наборами IP-префиксов и наборами значений атрибута BGP community в Cloud Router.
+
+Пользователи с этой ролью могут:
+
+* просматривать, создавать, изменять и удалять маршрутные политики, наборы IP-префиксов и наборы значений атрибута BGP community, а также перемещать эти ресурсы между [каталогами](../resource-manager/concepts/resources-hierarchy.md#folder);
+* просматривать информацию о [виртуальных маршрутизаторах](../cloud-router/concepts/routing-instance.md), связанных с ними ресурсах и пирингах;
+* просматривать информацию о [квотах](../cloud-router/concepts/limits.md) сервиса Cloud Router, [облаке](../resource-manager/concepts/resources-hierarchy.md#cloud) и каталоге.
+
+Включает разрешения, предоставляемые ролью `cloud-router.viewer`.
+
+{% endcut %}
+
+{% cut "Yandex Identity and Access Management" %}
+
+#### iam.serviceAccounts.operator {#iam-serviceaccounts-operator}
+
+Роль `iam.serviceAccounts.operator` позволяет просматривать список сервисных аккаунтов и информацию о них, а также блокировать и разблокировать сервисные аккаунты.
+
+Пользователи с этой ролью могут:
+* просматривать список [сервисных аккаунтов](concepts/users/accounts.md#sa) и информацию о них;
+* [блокировать и разблокировать](operations/sa/suspend-reactivate.md) сервисные аккаунты.
+
+{% endcut %}
+
+{% cut "Yandex Managed Service for Apache Airflow™" %}
+
+#### managed-airflow.operator {#managed-airflow-operator}
+
+Роль `managed-airflow.operator` позволяет запускать и останавливать кластеры Apache Airflow™, а также просматривать и изменять задания на их техническое обслуживание.
+
+Пользователи с этой ролью могут:
+
+* просматривать информацию о [кластерах Apache Airflow™](../managed-airflow/concepts/index.md#cluster) и назначенных [правах доступа](concepts/access-control/index.md) к ним;
+* запускать и останавливать кластеры Apache Airflow™;
+* просматривать информацию о заданиях на [техническое обслуживание](../managed-airflow/concepts/maintenance.md) кластеров Apache Airflow™ и изменять такие задания;
+* просматривать информацию о [квотах](../managed-airflow/concepts/limits.md#quotas) сервиса Managed Service for Apache Airflow™.
+
+Включает разрешения, предоставляемые ролью `managed-airflow.maintenanceTask.editor`.
+
+Роль не предоставляет разрешений на создание, изменение и удаление кластеров, изменение прав доступа к ним, а также на использование веб-интерфейса и API Apache Airflow™.
+
+Роль можно назначить на отдельный кластер, каталог, облако или организацию. При назначении роли на кластер разрешения действуют в пределах этого кластера.
+
+{% endcut %}
+
+{% cut "Yandex Managed Service for Apache Kafka®" %}
+
+#### managed-kafka.operator {#managed-kafka-operator}
+
+Роль `managed-kafka.operator` позволяет запускать и останавливать кластеры Apache Kafka®, а также просматривать и изменять задания на их техническое обслуживание.
+
+Пользователи с этой ролью могут:
+
+* просматривать информацию о [кластерах Apache Kafka®](../managed-kafka/concepts/index.md) и назначенных [правах доступа](concepts/access-control/index.md) к ним;
+* запускать и останавливать кластеры Apache Kafka®;
+* просматривать информацию о заданиях на [техническое обслуживание](../managed-kafka/concepts/maintenance.md) кластеров Apache Kafka® и изменять такие задания;
+* просматривать информацию о [квотах](../managed-kafka/concepts/limits.md#mkf-quotas) сервиса Managed Service for Apache Kafka®;
+* просматривать информацию об операциях с ресурсами сервиса Managed Service for Apache Kafka®.
+
+Включает разрешения, предоставляемые ролью `managed-kafka.maintenanceTask.editor`.
+
+Роль не предоставляет разрешений на создание, изменение и удаление кластеров, изменение прав доступа к ним, просмотр пользователей, коннекторов и логов кластеров, а также на использование Kafka UI. Не включает разрешения ролей `managed-kafka.user` и `managed-kafka.interfaceUser`.
+
+Роль можно назначить на отдельный кластер, каталог, облако или организацию. При назначении роли на кластер разрешения действуют в пределах этого кластера.
+
+{% endcut %}
+
+{% cut "Yandex Managed Service for Apache Spark™" %}
+
+#### managed-spark.operator {#managed-spark-operator}
+
+Роль `managed-spark.operator` позволяет запускать и останавливать кластеры Apache Spark™, а также просматривать и изменять задания на их техническое обслуживание.
+
+Пользователи с этой ролью могут:
+
+* просматривать информацию о [кластерах Apache Spark™](../managed-spark/concepts/index.md) и назначенных [правах доступа](concepts/access-control/index.md) к ним;
+* запускать и останавливать кластеры Apache Spark™;
+* просматривать информацию о заданиях на [техническое обслуживание](../managed-spark/concepts/maintenance.md) кластеров Apache Spark™ и изменять такие задания;
+* просматривать информацию о [квотах](../managed-spark/concepts/limits.md#quotas) сервиса Managed Service for Apache Spark™;
+* просматривать информацию об [окружениях](../managed-spark/operations/environment-create.md), если эти ресурсы входят в область действия роли.
+
+Включает разрешения, предоставляемые ролью `managed-spark.maintenanceTask.editor`.
+
+Роль не предоставляет разрешений на создание, изменение и удаление кластеров, изменение прав доступа к ним, просмотр, создание и отмену заданий Apache Spark™, а также на использование веб-интерфейса Apache Spark™.
+
+Роль можно назначить на отдельный кластер, каталог, облако или организацию. При назначении роли на кластер разрешения действуют в пределах этого кластера.
+
+{% endcut %}
+
+{% cut "Yandex Managed Service for ClickHouse®" %}
+
+#### managed-clickhouse.operator {#managed-clickhouse-operator}
+
+Роль `managed-clickhouse.operator` позволяет запускать и останавливать кластеры ClickHouse®, а также просматривать и изменять задания на их техническое обслуживание.
+
+Пользователи с этой ролью могут:
+
+* просматривать информацию о [кластерах ClickHouse®](../managed-clickhouse/concepts/index.md) и назначенных [правах доступа](concepts/access-control/index.md) к ним;
+* [запускать и останавливать кластеры ClickHouse®](../managed-clickhouse/operations/cluster-stop.md);
+* просматривать и изменять задания на [техническое обслуживание](../managed-clickhouse/concepts/maintenance.md) кластеров;
+* просматривать результаты [диагностики производительности](../managed-clickhouse/operations/performance-diagnostics.md);
+* просматривать информацию о [квотах](../managed-clickhouse/concepts/limits.md) и [операциях с кластерами](../managed-clickhouse/operations/cluster-list.md#get-operations).
+
+Включает разрешения, предоставляемые ролью `managed-clickhouse.maintenanceTask.editor`.
+
+{% endcut %}
+
+{% cut "Yandex Managed Service for MySQL®" %}
+
+#### managed-mysql.operator {#managed-mysql-operator}
+
+Роль `managed-mysql.operator` позволяет запускать и останавливать кластеры MySQL®, а также просматривать и изменять задания на их техническое обслуживание.
+
+Пользователи с этой ролью могут:
+
+* просматривать информацию о [кластерах MySQL®](../managed-mysql/concepts/index.md) и назначенных [правах доступа](concepts/access-control/index.md) к ним;
+* [запускать и останавливать кластеры MySQL®](../managed-mysql/operations/cluster-stop.md);
+* просматривать и изменять задания на [техническое обслуживание](../managed-mysql/concepts/maintenance.md) кластеров;
+* просматривать информацию о [хостах](../managed-mysql/concepts/instance-types.md) кластеров;
+* просматривать информацию о [резервных копиях](../managed-mysql/concepts/backup.md) кластеров;
+* просматривать информацию о [базах данных](../managed-mysql/operations/databases.md#list-db);
+* просматривать информацию об алертах;
+* просматривать результаты [диагностики производительности](../managed-mysql/operations/performance-diagnostics.md);
+* [переключать мастер-хост](../managed-mysql/operations/update.md#start-manual-failover);
+* просматривать информацию о [квотах](../managed-mysql/concepts/limits.md) и [операциях с кластерами](../managed-mysql/operations/cluster-list.md#get-operations).
+
+Включает разрешения, предоставляемые ролью `managed-mysql.maintenanceTask.editor`.
+
+{% endcut %}
+
+{% cut "Yandex Managed Service for OpenSearch" %}
+
+#### managed-opensearch.operator {#managed-opensearch-operator}
+
+Роль `managed-opensearch.operator` позволяет запускать и останавливать кластеры OpenSearch, а также просматривать и изменять задания на их техническое обслуживание.
+
+Пользователи с этой ролью могут:
+
+* просматривать информацию о [кластерах OpenSearch](../managed-opensearch/concepts/index.md) и назначенных [правах доступа](concepts/access-control/index.md) к ним;
+* [запускать и останавливать кластеры OpenSearch](../managed-opensearch/operations/cluster-stop.md);
+* просматривать и изменять задания на [техническое обслуживание](../managed-opensearch/concepts/maintenance.md) кластеров;
+* просматривать информацию о [квотах](../managed-opensearch/concepts/limits.md) и [операциях с кластерами](../managed-opensearch/operations/cluster-list.md#get-operations).
+
+Включает разрешения, предоставляемые ролью `managed-opensearch.maintenanceTask.editor`.
+
+{% endcut %}
+
+{% cut "Yandex Managed Service for PostgreSQL" %}
+
+#### managed-postgresql.operator {#managed-postgresql-operator}
+
+Роль `managed-postgresql.operator` позволяет запускать и останавливать кластеры PostgreSQL, а также просматривать и изменять задания на их техническое обслуживание.
+
+Пользователи с этой ролью могут:
+
+* просматривать информацию о [кластерах PostgreSQL](../managed-postgresql/concepts/index.md) и назначенных [правах доступа](concepts/access-control/index.md) к ним;
+* [запускать и останавливать кластеры PostgreSQL](../managed-postgresql/operations/cluster-stop.md);
+* просматривать и изменять задания на [техническое обслуживание](../managed-postgresql/concepts/maintenance.md) кластеров;
+* просматривать информацию о [хостах](../managed-postgresql/concepts/instance-types.md) кластеров;
+* просматривать информацию о [резервных копиях](../managed-postgresql/concepts/backup.md) кластеров;
+* просматривать информацию о [базах данных](../managed-postgresql/operations/databases.md#list-db);
+* просматривать информацию об алертах;
+* просматривать результаты [диагностики производительности](../managed-postgresql/operations/performance-diagnostics.md);
+* [переключать мастер-хост](../managed-postgresql/operations/update.md#start-manual-failover);
+* просматривать информацию о [квотах](../managed-postgresql/concepts/limits.md) и [операциях с кластерами](../managed-postgresql/operations/cluster-list.md#get-operations).
+
+Включает разрешения, предоставляемые ролью `managed-postgresql.maintenanceTask.editor`.
+
+{% endcut %}
+
+{% cut "Yandex Managed Service for Sharded PostgreSQL" %}
+
+#### managed-spqr.operator {#managed-spqr-operator}
+
+Роль `managed-spqr.operator` позволяет запускать и останавливать кластеры Sharded PostgreSQL, а также просматривать и изменять задания на их техническое обслуживание.
+
+Пользователи с этой ролью могут:
+
+* просматривать информацию о [кластерах Sharded PostgreSQL](../managed-spqr/concepts/index.md) и назначенных [правах доступа](concepts/access-control/index.md) к ним;
+* запускать и останавливать кластеры Sharded PostgreSQL;
+* просматривать и изменять задания на [техническое обслуживание](../managed-spqr/concepts/maintenance.md) кластеров;
+* просматривать информацию о [хостах](../managed-spqr/concepts/instance-types.md) кластеров;
+* просматривать информацию о [резервных копиях](../managed-spqr/concepts/backup.md) кластеров;
+* просматривать информацию о [базах данных](../managed-spqr/operations/databases.md#list-db);
+* просматривать информацию о [квотах](../managed-spqr/concepts/limits.md) и [операциях с кластерами](../managed-spqr/operations/cluster-list.md#get-operations).
+
+Включает разрешения, предоставляемые ролью `managed-spqr.maintenanceTask.editor`.
+
+{% endcut %}
+
+{% cut "Yandex Managed Service for Trino" %}
+
+#### managed-trino.operator {#managed-trino-operator}
+
+Роль `managed-trino.operator` позволяет запускать и останавливать кластеры Trino, а также просматривать и изменять задания на их техническое обслуживание.
+
+Пользователи с этой ролью могут:
+
+* просматривать информацию о [кластерах Trino](../managed-trino/concepts/index.md) и назначенных [правах доступа](concepts/access-control/index.md) к ним;
+* запускать и останавливать кластеры Trino;
+* просматривать информацию о заданиях на [техническое обслуживание](../managed-trino/concepts/maintenance.md) кластеров Trino и изменять такие задания;
+* просматривать информацию о [квотах](../managed-trino/concepts/limits.md#quotas) сервиса Managed Service for Trino;
+* просматривать информацию об окружениях и шлюзах Trino, если эти ресурсы входят в область действия роли.
+
+Включает разрешения, предоставляемые ролью `managed-trino.maintenanceTask.editor`.
+
+Роль не предоставляет разрешений на создание, изменение и удаление кластеров, изменение прав доступа к ним, выполнение запросов к API Trino и использование веб-интерфейса Trino.
+
+Роль можно назначить на отдельный кластер, каталог, облако или организацию. При назначении роли на кластер разрешения действуют в пределах этого кластера.
+
+{% endcut %}
+
+{% cut "Yandex Managed Service for Valkey™" %}
+
+#### managed-redis.operator {#managed-redis-operator}
+
+Роль устарела (Deprecated). Используйте роль `managed-valkey.operator`.
+
+Роль `managed-redis.operator` позволяет запускать и останавливать кластеры Valkey™, а также просматривать и изменять задания на их техническое обслуживание.
+
+Пользователи с этой ролью могут:
+
+* просматривать информацию о [кластерах Valkey™](../managed-valkey/concepts/index.md) и назначенных [правах доступа](concepts/access-control/index.md) к ним;
+* [запускать и останавливать кластеры Valkey™](../managed-valkey/operations/cluster-stop.md);
+* просматривать и изменять задания на [техническое обслуживание](../managed-valkey/concepts/maintenance.md) кластеров;
+* просматривать информацию о [хостах](../managed-valkey/concepts/instance-types.md) кластеров;
+* просматривать информацию о [резервных копиях](../managed-valkey/concepts/backup.md) кластеров;
+* просматривать информацию о [шардах](../managed-valkey/concepts/sharding.md);
+* просматривать информацию об алертах;
+* [переключать мастер-хост](../managed-valkey/operations/failover.md);
+* просматривать информацию о [квотах](../managed-valkey/concepts/limits.md) и [операциях с кластерами](../managed-valkey/operations/cluster-list.md#get-operations).
+
+Включает разрешения, предоставляемые ролью `managed-redis.maintenanceTask.editor`.
+
+{% endcut %}
+
+{% cut "Yandex Monium" %}
+
+#### monium.traces.sensitiveAttributesReader {#monium-traces-sensitiveattributesreader}
+
+Роль `monium.traces.sensitiveAttributesReader` позволяет просматривать значения [чувствительных атрибутов спанов](../monium/traces/operations/sensitive-attributes.md) и использовать эти атрибуты при поиске [распределенных трассировок](../monium/traces/index.md).
+
+Для поиска и просмотра трейсов дополнительно нужна роль `monium.traces.reader` или другая роль, которая включает ее разрешения.
+
+{% endcut %}
+
+{% cut "Yandex MPP Analytics for PostgreSQL" %}
+
+#### managed-greenplum.operator {#managed-greenplum-operator}
+
+Роль `managed-greenplum.operator` позволяет запускать и останавливать кластеры Yandex MPP Analytics for PostgreSQL, управлять заданиями на техническое обслуживание, а также запросами и сессиями в командном центре.
+
+Пользователи с этой ролью могут:
+
+* просматривать информацию о [кластерах Yandex MPP Analytics for PostgreSQL](../managed-greenplum/concepts/index.md), запускать и останавливать кластеры;
+* просматривать информацию о назначенных [правах доступа](concepts/access-control/index.md) к кластерам;
+* просматривать информацию о заданиях на [техническое обслуживание](../managed-greenplum/concepts/maintenance.md) кластеров и изменять такие задания;
+* просматривать информацию о [хостах](../managed-greenplum/concepts/instance-types.md) и [резервных копиях](../managed-greenplum/concepts/backup.md) кластеров;
+* просматривать данные [командного центра](../managed-greenplum/operations/command-center.md), прерывать запросы и сессии, в том числе несколько сессий одновременно, и переносить запросы между [ресурсными группами](../managed-greenplum/concepts/resource-groups.md);
+* просматривать информацию о [квотах](../managed-greenplum/concepts/limits.md#quotas) и операциях с ресурсами сервиса Yandex MPP Analytics for PostgreSQL.
+
+Включает разрешения, предоставляемые ролью `managed-greenplum.maintenanceTask.editor`.
+
+{% endcut %}
+
+{% cut "Yandex Security Deck" %}
+
+#### soar.viewer {#soar-viewer}
+
+Роль `soar.viewer` позволяет просматривать полный список [плейбуков](../security-deck/concepts/playbook.md) в Yandex Security Deck.
+
+#### soar.editor {#soar-editor}
+
+Роль `soar.editor` позволяет просматривать полный список [плейбуков](../security-deck/concepts/playbook.md), а также включать и выключать плейбуки в Yandex Security Deck.
+
+Включает разрешения, предоставляемые ролью `soar.viewer`.
+
+{% endcut %}
+
+{% cut "Yandex StoreDoc" %}
+
+#### managed-mongodb.operator {#managed-mongodb-operator}
+
+Роль устарела (Deprecated). Используйте роль `storedoc.operator`.
+
+Роль `managed-mongodb.operator` позволяет запускать и останавливать кластеры Yandex StoreDoc, а также просматривать и изменять задания на их техническое обслуживание.
+
+Пользователи с этой ролью могут:
+
+* просматривать информацию о [кластерах Yandex StoreDoc](../storedoc/concepts/index.md) и назначенных [правах доступа](concepts/access-control/index.md) к ним;
+* [запускать и останавливать кластеры Yandex StoreDoc](../storedoc/operations/cluster-stop.md);
+* просматривать и изменять задания на [техническое обслуживание](../storedoc/concepts/maintenance.md) кластеров;
+* просматривать информацию о [хостах](../storedoc/concepts/instance-types.md) кластеров;
+* просматривать информацию о [резервных копиях](../storedoc/concepts/backup.md) кластеров;
+* просматривать информацию о [базах данных](../storedoc/operations/databases.md#list-db);
+* просматривать информацию о [шардах](../storedoc/concepts/sharding.md);
+* просматривать информацию об алертах;
+* [перезапускать хосты](../storedoc/operations/hosts.md#restart) кластеров;
+* [переключать мастер-хост](../storedoc/operations/stepdown.md);
+* просматривать информацию о [квотах](../storedoc/concepts/limits.md) и [операциях с кластерами](../storedoc/operations/cluster-list.md#get-operations).
+
+Включает разрешения, предоставляемые ролью `managed-mongodb.maintenanceTask.editor`.
+
+{% endcut %}
+
 ## Ноябрь 2026 {#november-2026}
 
 ### Новые роли {#roles-november-2026}
@@ -444,6 +826,8 @@
 
 #### managed-mongodb.clusters.connector {#managed-mongodb-clusters-connector}
 
+Роль устарела (Deprecated). Используйте роль `storedoc.clusters.connector`.
+
 Роль `managed-mongodb.clusters.connector` позволяет [пользователям](concepts/users/accounts.md) Yandex Cloud подключаться к базам данных в [кластерах Yandex StoreDoc](../storedoc/concepts/index.md) с помощью механизмов сервиса [Yandex Identity and Access Management](index.md).
 
 {% endcut %}
@@ -633,6 +1017,8 @@
 {% cut "Yandex Managed Service for Valkey™" %}
 
 #### managed-redis.clusters.connector {#managed-redis-clusters-connector}
+
+Роль устарела (Deprecated). Используйте роль `managed-valkey.clusters.connector`.
 
 Роль `managed-redis.clusters.connector` позволяет [пользователям](concepts/users/accounts.md) Yandex Cloud подключаться к базам данных в [кластерах Valkey™](../managed-valkey/concepts/index.md) с помощью механизмов сервиса [Yandex Identity and Access Management](index.md).
 
@@ -1104,17 +1490,23 @@
 
 #### managed-redis.maintenanceTask.editor {#managed-redis-maintenancetask-editor}
 
+Роль устарела (Deprecated). Используйте роль `managed-valkey.maintenanceTask.editor`.
+
 Роль `managed-redis.maintenanceTask.editor` позволяет просматривать информацию о заданиях на [техническое обслуживание](../managed-valkey/concepts/maintenance.md) кластеров Valkey™ и изменять такие задания, просматривать информацию о [кластерах](../managed-valkey/concepts/index.md) Valkey™ и назначенных [правах доступа](concepts/access-control/index.md) к ним, о [хостах](../managed-valkey/concepts/instance-types.md) и [резервных копиях](../managed-valkey/concepts/backup.md) кластеров, а также о [квотах](../managed-valkey/concepts/limits.md#mrd-quotas) и операциях с ресурсами сервиса Yandex Managed Service for Valkey™.
 
 Включает разрешения, предоставляемые ролью `managed-redis.maintenanceTask.viewer`.
 
 #### managed-redis.maintenanceTask.viewer {#managed-redis-maintenancetask-viewer}
 
+Роль устарела (Deprecated). Используйте роль `managed-valkey.maintenanceTask.viewer`.
+
 Роль `managed-redis.maintenanceTask.viewer` позволяет просматривать информацию о заданиях на [техническое обслуживание](../managed-valkey/concepts/maintenance.md) кластеров Valkey™, а также о таких [кластерах](../managed-valkey/concepts/index.md) и назначенных [правах доступа](concepts/access-control/index.md) к ним, о [хостах](../managed-valkey/concepts/instance-types.md) и [резервных копиях](../managed-valkey/concepts/backup.md) кластеров, о [квотах](../managed-valkey/concepts/limits.md#mrd-quotas) и операциях с ресурсами сервиса Yandex Managed Service for Valkey™.
 
 Включает разрешения, предоставляемые ролью `managed-redis.auditor`.
 
 #### managed-redis.switcher {#managed-redis-switcher}
+
+Роль устарела (Deprecated). Используйте роль `managed-valkey.switcher`.
 
 Роль `managed-redis.switcher` позволяет переназначать хост-мастер в кластерах Valkey™, просматривать информацию о хостах и кластерах Valkey™, логи их работы, а также данные о квотах и операциях с ресурсами сервиса.
 
@@ -1135,6 +1527,8 @@
 
 #### managed-redis.user {#managed-redis-user}
 
+Роль устарела (Deprecated). Используйте роль `managed-valkey.user`.
+
 Роль `managed-redis.user` позволяет использовать [кластеры Valkey™](../managed-valkey/concepts/index.md).
 
 {% endcut %}
@@ -1143,17 +1537,23 @@
 
 #### managed-mongodb.maintenanceTask.editor {#managed-mongodb-maintenancetask-editor}
 
+Роль устарела (Deprecated). Используйте роль `storedoc.maintenanceTask.editor`.
+
 Роль `managed-mongodb.maintenanceTask.editor` позволяет просматривать информацию о заданиях на [техническое обслуживание](../storedoc/concepts/maintenance.md) кластеров Yandex StoreDoc и изменять такие задания, просматривать информацию о [кластерах Yandex StoreDoc](../storedoc/concepts/index.md) и назначенных [правах доступа](concepts/access-control/index.md) к ним, о [хостах](../storedoc/concepts/instance-types.md) и [резервных копиях](../storedoc/concepts/backup.md) кластеров, а также о [квотах](../storedoc/concepts/limits.md#mmg-quotas) и операциях с ресурсами сервиса.
 
 Включает разрешения, предоставляемые ролью `managed-mongodb.maintenanceTask.viewer`.
 
 #### managed-mongodb.maintenanceTask.viewer {#managed-mongodb-maintenancetask-viewer}
 
+Роль устарела (Deprecated). Используйте роль `storedoc.maintenanceTask.viewer`.
+
 Роль `managed-mongodb.maintenanceTask.viewer` позволяет просматривать информацию о заданиях на [техническое обслуживание](../storedoc/concepts/maintenance.md) кластеров Yandex StoreDoc, а также о таких [кластерах](../storedoc/concepts/index.md) и назначенных [правах доступа](concepts/access-control/index.md) к ним, о [хостах](../storedoc/concepts/instance-types.md) и [резервных копиях](../storedoc/concepts/backup.md) кластеров, о [квотах](../storedoc/concepts/limits.md#mmg-quotas) и операциях с ресурсами сервиса.
 
 Включает разрешения, предоставляемые ролью `managed-mongodb.auditor`.
 
 #### managed-mongodb.switcher {#managed-mongodb-switcher}
+
+Роль устарела (Deprecated). Используйте роль `storedoc.switcher`.
 
 Роль `managed-mongodb.switcher` позволяет переназначать хост-мастер в кластерах Yandex StoreDoc, просматривать информацию о кластерах, хостах, шардах, базах данных и пользователях Yandex StoreDoc, логи работы кластеров, а также данные о квотах и операциях с ресурсами сервиса.
 
@@ -1175,6 +1575,8 @@
 Включает разрешения, предоставляемые ролью `managed-mongodb.viewer`.
 
 #### managed-mongodb.user {#managed-mongodb-user}
+
+Роль устарела (Deprecated). Используйте роль `storedoc.user`.
 
 Роль `managed-mongodb.user` позволяет использовать [кластеры Yandex StoreDoc](../storedoc/concepts/index.md).
 
@@ -1815,6 +2217,8 @@
 
 #### managed-redis.restorer {#managed-redis-restorer}
 
+Роль устарела (Deprecated). Используйте роль `managed-valkey.restorer`.
+
 Роль `managed-redis.restorer` позволяет восстанавливать кластеры Valkey™ из резервных копий, а также просматривать информацию о хостах и кластерах Valkey™, логи их работы, данные о квотах и операциях с ресурсами сервиса.
 
 Пользователи с этой ролью могут:
@@ -1856,6 +2260,8 @@
 {% cut "Yandex StoreDoc" %}
 
 #### managed-mongodb.restorer {#managed-mongodb-restorer}
+
+Роль устарела (Deprecated). Используйте роль `storedoc.restorer`.
 
 Роль `managed-mongodb.restorer` позволяет восстанавливать кластеры Yandex StoreDoc из резервных копий, просматривать информацию о кластерах, хостах, шардах, базах данных и пользователях Yandex StoreDoc, логи работы кластеров, а также данные о квотах и операциях с ресурсами сервиса.
 

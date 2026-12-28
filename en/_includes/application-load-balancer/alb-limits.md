@@ -2,13 +2,13 @@
 
 #|
 || Type of limitation | Value ||
-|| Maximum number of load balancers per cloud
+|| {{ ui-key.yacloud_quotas.quotas.apploadbalancer.loadBalancers.count }}
 `apploadbalancer.loadBalancers.count` | 4 ||
-|| Maximum number of HTTP routers per cloud
+|| {{ ui-key.yacloud_quotas.quotas.apploadbalancer.httpRouters.count }}
 `apploadbalancer.httpRouters.count` | 16 ||
-|| Maximum number of backend groups per cloud
+|| {{ ui-key.yacloud_quotas.quotas.apploadbalancer.backendGroups.count }}
 `apploadbalancer.backendGroups.count` | 32 ||
-|| Maximum number of target groups per cloud
+|| {{ ui-key.yacloud_quotas.quotas.apploadbalancer.targetGroups.count }}
 `apploadbalancer.targetGroups.count` | 32 ||
 |#
 

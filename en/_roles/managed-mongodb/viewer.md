@@ -1,4 +1,6 @@
 
+This role is deprecated. Use the `storedoc.viewer` role instead.
+
 The `managed-mongodb.viewer` role enables viewing info on {{ SD }} clusters, hosts, shards, databases, users, cluster logs, quotas, and resource operations.
 
 Users with this role can:

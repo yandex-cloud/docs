@@ -1,4 +1,6 @@
 
+This role is deprecated. Use the `storedoc.operator` role instead.
+
 The `managed-mongodb.operator` role allows you to start and stop {{ SD }} clusters and view and modify their maintenance tasks.
 
 Users with this role can:

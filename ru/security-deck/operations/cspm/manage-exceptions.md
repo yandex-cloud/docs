@@ -39,6 +39,10 @@ alternate:
 
 {% endlist %}
 
+   
+   <iframe width="560" height="315" src="https://runtime.strm.yandex.ru/player/video/vplvgjwufp47zu7k54xu?autoplay=0&mute=0" allow="autoplay; fullscreen; accelerometer; gyroscope; picture-in-picture; encrypted-media" frameborder="0" scrolling="no"></iframe>
+
+
 ## Создать исключение {#create-exception}
 
 Чтобы создать новое исключение для правил контроля безопасности модуля {{ cspm-name }}:
@@ -80,6 +84,10 @@ alternate:
 После завершения очередной проверки инфраструктуры созданное исключение отобразится на странице **{{ ui-key.yacloud_org.security.controls.ControlsPage.security_control_r4yn7 }}** на вкладке **{{ ui-key.yacloud_org.security.controls.ControlsPage.exceptions_kw1u7 }}** в блоке **{{ ui-key.yacloud_org.security.controls.ExceptionOverview.header_caption_cspm_9dTJt }}**. Периодичность возобновления проверок — 8 часов.
 
 Исключение также можно создать на странице алерта. Подробнее в разделе [{#T}](../alerts/work.md#create-exception).
+
+   
+   <iframe width="560" height="315" src="https://runtime.strm.yandex.ru/player/video/vplvcxeyytygeednlmrm?autoplay=0&mute=0" allow="autoplay; fullscreen; accelerometer; gyroscope; picture-in-picture; encrypted-media" frameborder="0" scrolling="no"></iframe>
+
 
 ## Удалить исключение {#delete-exception}
 

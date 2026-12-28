@@ -18,6 +18,8 @@
 
  - [Изменение настроек инстанса](operations/instance/instance-update.md)
 
+ - [Использовать свой домен и сертификат](operations/instance/custom-domain.md)
+
  - [Управление резервными копиями](operations/instance/instance-backups.md)
 
  - [Миграция из пользовательской инсталляции GitLab](operations/instance/migration.md)
@@ -71,6 +73,8 @@
 ## Концепции
 
  - [Взаимосвязь ресурсов сервиса](concepts/index.md)
+
+ - [Домены и TLS-сертификаты](concepts/domains-and-certificates.md)
 
  - [Преимущества сервиса перед пользовательской инсталляцией GitLab](concepts/managed-gitlab-vs-custom-installation.md)
 

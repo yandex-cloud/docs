@@ -13,7 +13,7 @@
 * Обратитесь в [техническую поддержку](https://center.yandex.cloud/support) и расскажите, какие потребляемые квоты нужно увеличить и на сколько.
 
 
-Чтобы ваш запрос был рассмотрен, у вас должна быть [роль](../../iam/roles-reference.md#quota-manager-requestoperator) `quota-manager.requestOperator` или выше (`editor` или `admin`).
+Чтобы запросить увеличение квот, вам нужна [роль](../../iam/roles-reference.md#quota-manager-requestoperator) `quota-manager.requestOperator` или выше (`editor` или `admin`) на соответствующее облако или организацию.
 
 Управлять квотами позволяет сервис [Cloud Quota Manager](../../quota-manager/quickstart.md).
 
@@ -23,7 +23,7 @@
 || Вид ограничения | Значение ||
 || Максимальное количество получателей, указанных в одном письме
 `postbox.recipients_per_email.count` | 200 ||
-|| Максимальный размер письма вместе с вложениями 
+|| Максимальный размер письма вместе с [вложениями](restrictions.md)
 `postbox.email.size` | 30 МБ ||
 || Максимальное количество [адресов](glossary.md#address) 
 `postbox.identities.count` | 10 ||
@@ -31,10 +31,10 @@
 `postbox.send.rate` | 1 письмо в секунду ||
 || Максимальная частота вызовов метода [SendBulkEmail](../operations/send-bulk-email.md) в одном облаке
 `postbox.send_bulk.rate` | 1 запрос в секунду ||
-|| Максимальное количество писем, которое можно отправить за интервал времени, равный 24 часам 
-`postbox.emails_sent.count` | 200 ||
-|| Максимальное количество [конфигураций](glossary.md#configuration) 
-`postbox.configuration_sets.count` | 10 ||
+|| Максимальное количество писем, которое можно [отправить](../operations/send-email.md#send-email) за интервал времени, равный 24 часам
+`postbox.emailsSent.count` | 200 ||
+|| Максимальное количество [конфигураций](glossary.md#configuration)
+`postbox.configurationSets.count` | 10 ||
 |#
 
 #### Лимиты {#postbox-limits}

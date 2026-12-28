@@ -79,6 +79,7 @@ alternate:
 * Инстанс {{ mgl-name }}: вычислительные ресурсы, объем хранимых данных и резервных копий ([тарифы {{ mgl-full-name }}](../managed-gitlab/pricing.md)).
 * Виртуальные машины: вычислительные ресурсы и хранилище ([тарифы {{ compute-full-name }}](../compute/pricing.md)).
 * Публичные IP-адреса ВМ и исходящий трафик из {{ yandex-cloud }} в интернет ([тарифы {{ vpc-full-name }}](../vpc/pricing.md)).
+* Для управляемого раннера — [NAT-шлюз и исходящий через него трафик](../vpc/pricing.md#nat-gateways).
 
 ## Создайте инфраструктуру {#deploy}
 
@@ -100,7 +101,8 @@ alternate:
   1. В сети `net-gitlab` [создайте группу безопасности](../vpc/operations/security-group-create.md) с именем `gitlab-sg` для работы [инстанса {{ mgl-name }}](../managed-gitlab/concepts/index.md#instance) и ВМ. Настройте правила в этой группе безопасности [по инструкции](../managed-gitlab/operations/configure-security-group.md).
   1. [Создайте](../iam/operations/sa/create.md) сервисный аккаунт `gitlab-sa` и [назначьте](../iam/operations/sa/assign-role-for-sa.md) ему [роли](../iam/concepts/access-control/roles.md) `compute.admin`, `vpc.admin` и `iam.serviceAccounts.user`.
   1. [Создайте и активируйте инстанс {{ GL }}](../managed-gitlab/operations/instance/instance-create.md) любой подходящей конфигурации. При создании инстанса укажите созданные ранее подсеть и группу безопасности.
-  1. [Создайте ВМ из публичного образа Ubuntu 24.04 LTS OSLogin](../compute/operations/images-with-pre-installed-software/create.md) с именем `vm-mlops` в зоне доступности `{{ region-id }}-a` и созданной ранее подсети. При создании ВМ укажите созданную ранее группу безопасности.
+  1. [Создайте ВМ из публичного образа Ubuntu 24.04 LTS OSLogin](../compute/operations/images-with-pre-installed-software/create.md) с именем `vm-mlops` в зоне доступности `{{ region-id }}-a` и созданной ранее подсети. Назначьте ВМ публичный IP-адрес и выберите группу безопасности `gitlab-sg`.
+  1. В группе `gitlab-sg` [разрешите](../vpc/operations/security-group-add-rule.md) входящий трафик по TCP на порт `22` с публичного IP-адреса вашего компьютера и на порты `22` и `2222` с публичного IP-адреса ВМ `vm-mlops`. Для подключения к {{ GL }} по SSH и загрузки пакетов разрешите исходящий трафик по TCP на порты `22`, `2222` и `80` к `0.0.0.0/0`.
 
 - {{ TF }} {#tf}
 
@@ -115,7 +117,7 @@ alternate:
 
         * [сеть](../vpc/concepts/network.md#network);
         * [подсеть](../vpc/concepts/network.md#subnet);
-        * [группа безопасности](../vpc/concepts/security-groups.md) и правила, необходимые для работы инстанса {{ mgl-name }};
+        * правила [группы безопасности по умолчанию](../vpc/concepts/security-groups.md#default-security-group) для инстанса {{ mgl-name }} и ВМ;
         * инстанс {{ mgl-name }};
         * ВМ с образом [Ubuntu 24.04 LTS OSLogin](/marketplace/products/yc/ubuntu-2404-lts-oslogin);
         * сервисный аккаунт.
@@ -126,7 +128,8 @@ alternate:
         * `instance_login` — логин администратора инстанса {{ GL }};
         * `instance_email` — адрес электронной почты администратора;
         * `instance_domain` — доменное имя инстанса в формате `<имя>.gitlab.yandexcloud.net`.
-        * `vm_username` и `vm_public_key` — логин и абсолютный путь к [публичному ключу](../compute/operations/vm-connect/ssh.md#creating-ssh-keys), которые будут использоваться для доступа к ВМ.
+        * `vm_username` — логин для подключения к ВМ по SSH. Оставьте значение `ubuntu`.
+        * `vm_public_key` — абсолютный путь к [публичному SSH-ключу](../compute/operations/vm-connect/ssh.md#creating-ssh-keys).
         * `sa_folder_id` — идентификатор каталога, в котором создается сервисный аккаунт.
 
     1. Проверьте корректность файлов конфигурации {{ TF }} с помощью команды:
@@ -143,6 +146,8 @@ alternate:
 
         {% include [explore-resources](../_includes/mdb/terraform/explore-resources.md) %}
 
+    1. Когда статус инстанса {{ GL }} изменится на **Running**, [активируйте инстанс](../managed-gitlab/operations/instance/instance-create.md#activate). Ссылка для активации придет на адрес, указанный в параметре `instance_email`.
+
 {% endlist %}
 
 ## Создайте проект и настройте окружение {#project}
@@ -153,10 +158,12 @@ alternate:
    * **Git Repository URL** — `https://github.com/yandex-cloud-examples/yc-ml-ops-managed-gitlab.git`
    * **Project name** — `gitlab-mlflow`.
 
-1. Разверните [раннер](../managed-gitlab/concepts/index.md#runners) для созданного проекта {{ GL }} с помощью [инструкции](../managed-gitlab/tutorials/install-gitlab-runner.md). При развертывании укажите [созданные ранее](#deploy) компоненты инфраструктуры:
+1. Разверните [раннер](../managed-gitlab/concepts/index.md#runners) для созданного проекта {{ GL }} с помощью [инструкции](../managed-gitlab/tutorials/install-gitlab-runner.md). При создании раннера в {{ GL }} установите чекбокс **Run untagged jobs**. Задания проекта не содержат тегов.
 
-   * Если вы устанавливаете раннер на ВМ вручную, при создании ВМ выберите подсеть `subnet-gitlab-a` и группу безопасности `gitlab-sg`.
-   * При создании раннера с помощью Консоли управления укажите сервисный аккаунт `gitlab-sa` и группу безопасности `gitlab-sg`.
+   * Если вы устанавливаете раннер вручную, создайте ВМ с публичным IP-адресом в подсети `subnet-gitlab-a`. Перед регистрацией раннера [установите Docker Engine](https://docs.docker.com/engine/install/ubuntu/) на эту ВМ. При регистрации для этого проекта выберите исполнителя (`executor`) `docker` и укажите образ по умолчанию `python:3.10.14-slim`.
+   * Если вы создаете раннер в консоли управления, [настройте NAT-шлюз](../vpc/operations/create-nat-gateway.md) для подсети `subnet-gitlab-a`, чтобы воркеры могли загружать образы и пакеты. Укажите сервисный аккаунт `gitlab-sa`.
+
+   Для ВМ с раннером или его воркеров выберите группу безопасности `gitlab-sg`, если [создали инфраструктуру](#deploy) вручную. Если использовали {{ TF }}, оставьте группу безопасности по умолчанию сети `net-gitlab`.
 
 ### Настройте переменные окружения {#variables}
 
@@ -172,7 +179,7 @@ alternate:
 1. В разделе **Variables** нажмите кнопку **Expand**.
 1. Добавьте переменные окружения:
       * `MLFLOW_TRACKING_TOKEN` — созданный токен.
-      * `MLFLOW_TRACKING_URI` — `https://<адрес_инстанса_{{ GL }}>.gitlab.yandexcloud.net/api/v4/projects/4/ml/mlflow`.
+      * `MLFLOW_TRACKING_URI` — `https://<домен_инстанса>/api/v4/projects/<идентификатор_проекта>/ml/mlflow`. Укажите полное доменное имя инстанса, например `my-instance.gitlab.yandexcloud.net`. Чтобы скопировать идентификатор проекта, на главной странице проекта `gitlab-mlflow` в правом верхнем углу откройте меню ![image](../_assets/console-icons/ellipsis-vertical.svg) **Actions** и выберите **Copy project ID**.
       * `REPO_TOKEN` — созданный токен.
 
       Для добавления переменной:
@@ -186,7 +193,8 @@ alternate:
 1. [Добавьте](https://docs.gitlab.com/user/ssh/) SSH-ключ для безопасного доступа к {{ GL }}.
 1. [Склонируйте](https://docs.gitlab.com/topics/git/clone/) репозиторий проекта `gitlab-mlflow` с помощью SSH.
 
-1. Перейдите в директорию с репозиторием и создайте ветку `mlops-experiment-1`:
+1. Перейдите в директорию с репозиторием. Если вы впервые работаете с Git на этой ВМ, [укажите имя и адрес электронной почты автора коммитов]({{ gl.docs }}/topics/git/how_to_install_git/#configure-git).
+1. Создайте ветку `mlops-experiment-1`:
 
    ```bash
    git checkout -b mlops-experiment-1
@@ -198,7 +206,7 @@ alternate:
    ```bash
    git add -A
    git commit -m "Change model parameter"
-   git push
+   git push -u origin mlops-experiment-1
    ```
 
 1. Откройте проект {{ GL }} `gitlab-mlflow` и [создайте мерж-реквест]({{ gl.docs }}/user/project/merge_requests/creating_merge_requests/) из созданной ветки. Автоматически будет создан сценарий обучения и тестирования измененной модели.
@@ -208,7 +216,7 @@ alternate:
     1. В выпадающем списке выберите пункт **Pipelines**.
     1. Нажмите кнопку ![image](../_assets/console-icons/play-fill.svg) в колонке **Actions** и выберите **trigger_train**.
 
-    Дождитесь завершения работы сценария.
+    Откройте дочерний пайплайн и дождитесь успешного завершения заданий `train-candidate` и `publish-metrics-comment`. Убедитесь, что в мерж-реквесте появился комментарий с метриками.
 
 1. Создайте реестр версий модели:
    1. На панели слева выберите пункт **Deploy**.
@@ -224,6 +232,8 @@ alternate:
    1. Нажмите кнопку **Promote run** для регистрации версии модели. Выберите в поле **Model** модель `loan-prediction-demo` из выпадающего списка, укажите в поле **Version** версию `0.0.1` и нажмите кнопку **Promote**. В реестр версий будет добавлена новая версия и все артефакты ее обучения.
 
 ## Удалите созданные ресурсы {#clear-out}
+
+Сначала [удалите ВМ с раннером](../compute/operations/vm-control/vm-delete.md) или [управляемый раннер](../managed-gitlab/operations/runner.md#delete). Если вы настроили NAT-шлюз, [отвяжите от подсети и удалите таблицу маршрутизации](../vpc/operations/delete-route-table.md), затем [удалите шлюз](../vpc/operations/delete-nat-gateway.md). Эти ресурсы не входят в конфигурацию {{ TF }} из примера.
 
 Некоторые ресурсы платные. Чтобы за них не списывалась плата, удалите ресурсы, которые вы больше не будете использовать:
 

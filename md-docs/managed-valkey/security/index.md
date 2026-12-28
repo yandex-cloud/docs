@@ -77,13 +77,19 @@ flowchart BT
 
 #### managed-redis.clusters.connector {#managed-redis-clusters-connector}
 
+Роль устарела (Deprecated). Используйте роль `managed-valkey.clusters.connector`.
+
 Роль `managed-redis.clusters.connector` позволяет [пользователям](../../iam/concepts/users/accounts.md) Yandex Cloud подключаться к базам данных в [кластерах Valkey™](../concepts/index.md) с помощью механизмов сервиса [Yandex Identity and Access Management](../../iam/index.md).
 
 #### managed-redis.auditor {#managed-redis-auditor}
 
+Роль устарела (Deprecated). Используйте роль `managed-valkey.auditor`.
+
 Роль `managed-redis.auditor` позволяет просматривать информацию о [кластерах](../concepts/index.md) Valkey™ и назначенных [правах доступа](../../iam/concepts/access-control/index.md) к ним, о [хостах](../concepts/instance-types.md) и [резервных копиях](../concepts/backup.md) кластеров, а также о [квотах](../concepts/limits.md#mrd-quotas) и операциях с ресурсами сервиса Yandex Managed Service for Valkey™.
 
 #### managed-redis.viewer {#managed-redis-viewer}
+
+Роль устарела (Deprecated). Используйте роль `managed-valkey.viewer`.
 
 Роль `managed-redis.viewer` позволяет просматривать информацию о хостах и кластерах Valkey™, логи их работы, а также данные о квотах и операциях с ресурсами сервиса.
 
@@ -103,6 +109,8 @@ flowchart BT
 
 #### managed-redis.restorer {#managed-redis-restorer}
 
+Роль устарела (Deprecated). Используйте роль `managed-valkey.restorer`.
+
 Роль `managed-redis.restorer` позволяет восстанавливать кластеры Valkey™ из резервных копий, а также просматривать информацию о хостах и кластерах Valkey™, логи их работы, данные о квотах и операциях с ресурсами сервиса.
 
 Пользователи с этой ролью могут:
@@ -121,9 +129,13 @@ flowchart BT
 
 #### managed-redis.user {#managed-redis-user}
 
+Роль устарела (Deprecated). Используйте роль `managed-valkey.user`.
+
 Роль `managed-redis.user` позволяет использовать [кластеры Valkey™](../concepts/index.md).
 
 #### managed-redis.switcher {#managed-redis-switcher}
+
+Роль устарела (Deprecated). Используйте роль `managed-valkey.switcher`.
 
 Роль `managed-redis.switcher` позволяет переназначать хост-мастер в кластерах Valkey™, просматривать информацию о хостах и кластерах Valkey™, логи их работы, а также данные о квотах и операциях с ресурсами сервиса.
 
@@ -144,6 +156,8 @@ flowchart BT
 
 #### managed-redis.operator {#managed-redis-operator}
 
+Роль устарела (Deprecated). Используйте роль `managed-valkey.operator`.
+
 Роль `managed-redis.operator` позволяет запускать и останавливать кластеры Valkey™, а также просматривать и изменять задания на их техническое обслуживание.
 
 Пользователи с этой ролью могут:
@@ -161,6 +175,8 @@ flowchart BT
 Включает разрешения, предоставляемые ролью `managed-redis.maintenanceTask.editor`.
 
 #### managed-redis.editor {#managed-redis-editor}
+
+Роль устарела (Deprecated). Используйте роль `managed-valkey.editor`.
 
 Роль `managed-redis.editor` позволяет управлять кластерами Valkey™.
 
@@ -184,6 +200,8 @@ flowchart BT
 
 #### managed-redis.admin {#managed-redis-admin}
 
+Роль устарела (Deprecated). Используйте роль `managed-valkey.admin`.
+
 Роль `managed-redis.admin` позволяет управлять кластерами Valkey™ и доступом к ним.
 
 Пользователи с этой ролью могут:
@@ -206,11 +224,15 @@ flowchart BT
 
 #### managed-redis.maintenanceTask.viewer {#managed-redis-maintenanceTask-viewer}
 
+Роль устарела (Deprecated). Используйте роль `managed-valkey.maintenanceTask.viewer`.
+
 Роль `managed-redis.maintenanceTask.viewer` позволяет просматривать информацию о заданиях на [техническое обслуживание](../concepts/maintenance.md) кластеров Valkey™, а также о таких [кластерах](../concepts/index.md) и назначенных [правах доступа](../../iam/concepts/access-control/index.md) к ним, о [хостах](../concepts/instance-types.md) и [резервных копиях](../concepts/backup.md) кластеров, о [квотах](../concepts/limits.md#mrd-quotas) и операциях с ресурсами сервиса Yandex Managed Service for Valkey™.
 
 Включает разрешения, предоставляемые ролью `managed-redis.auditor`.
 
 #### managed-redis.maintenanceTask.editor {#managed-redis-maintenanceTask-editor}
+
+Роль устарела (Deprecated). Используйте роль `managed-valkey.maintenanceTask.editor`.
 
 Роль `managed-redis.maintenanceTask.editor` позволяет просматривать информацию о заданиях на [техническое обслуживание](../concepts/maintenance.md) кластеров Valkey™ и изменять такие задания, просматривать информацию о [кластерах](../concepts/index.md) Valkey™ и назначенных [правах доступа](../../iam/concepts/access-control/index.md) к ним, о [хостах](../concepts/instance-types.md) и [резервных копиях](../concepts/backup.md) кластеров, а также о [квотах](../concepts/limits.md#mrd-quotas) и операциях с ресурсами сервиса Yandex Managed Service for Valkey™.
 

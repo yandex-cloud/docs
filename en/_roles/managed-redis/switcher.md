@@ -1,4 +1,6 @@
 
+This role is deprecated. Use the `managed-valkey.switcher` role instead.
+
 The `managed-redis.switcher` enables re-assigning the master host in {{ VLK }} clusters and viewing info on {{ VLK }} hosts, clusters and their logs, as well as on quotas and resource operations.
 
 Users with this role can:

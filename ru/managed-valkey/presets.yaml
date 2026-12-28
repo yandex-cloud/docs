@@ -3,11 +3,15 @@ default:
     cli:
       latest: 9.0-valkey
       previous: 8.1-valkey
-      str: '`7.2-valkey`, `8.0-valkey`, `8.1-valkey` или `9.0-valkey`'
+      str: >-
+        `7.2-valkey`, `8.0-valkey`, `8.1-valkey`, `9.0-valkey`, `9.1-valkey` или
+        `9.2-valkey`
     console:
       latest: '9.0'
       previous: '8.1'
-      str: 7.2, 8.0, 8.1 или 9.0
+      str: 7.2, 8.0, 8.1, 9.0, 9.1 или 9.2
     tf:
       latest: 9.0-valkey
-      str: '`7.2-valkey`, `8.0-valkey`, `8.1-valkey` или `9.0-valkey`'
+      str: >-
+        `7.2-valkey`, `8.0-valkey`, `8.1-valkey`, `9.0-valkey`, `9.1-valkey` или
+        `9.2-valkey`

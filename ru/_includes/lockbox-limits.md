@@ -2,9 +2,9 @@
 
 #|
 || Вид ограничения | Значение ||
-|| Максимальное количество секретов на облако
-`lockbox.secrets.count`| 10 000 ||
-|| Максимальное количество версий одного секрета
+|| {{ ui-key.yacloud_quotas.quotas.lockbox.secrets.count }}
+`lockbox.secrets.count` | 10 000 ||
+|| {{ ui-key.yacloud_quotas.quotas.lockbox.versions.count }}
 `lockbox.versions.count` | 1 000 ||
 |#
 

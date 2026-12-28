@@ -2,12 +2,12 @@
 
 #|
 || Type of limit | Value ||
-|| Number of [symmetric keys](../../kms/concepts/key.md)
+|| {{ ui-key.yacloud_quotas.quotas.kms.keys.count }}
 `kms.keys.count` | 100 ||
-|| Number of asymmetric [encryption](../../kms/concepts/asymmetric-encryption-key.md) keys
+|| {{ ui-key.yacloud_quotas.quotas.kms.asymmetricEncryptionKeys.count }}
 `kms.asymmetricEncryptionKeys.count` | 100 ||
-|| Number of asymmetric [signature](../../kms/concepts/asymmetric-signature-key.md) keys
-`kms.asymmetricSignatureKeys.count`| 100 ||
+|| {{ ui-key.yacloud_quotas.quotas.kms.asymmetricSignatureKeys.count }}
+`kms.asymmetricSignatureKeys.count` | 100 ||
 |#
 
 

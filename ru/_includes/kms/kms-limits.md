@@ -2,12 +2,12 @@
 
 #|
 || Вид ограничения | Значение ||
-|| Количество [симметричных ключей](../../kms/concepts/key.md)
+|| {{ ui-key.yacloud_quotas.quotas.kms.keys.count }}
 `kms.keys.count` | 100 ||
-|| Количество асимметричных ключей [шифрования](../../kms/concepts/asymmetric-encryption-key.md)
+|| {{ ui-key.yacloud_quotas.quotas.kms.asymmetricEncryptionKeys.count }}
 `kms.asymmetricEncryptionKeys.count` | 100 ||
-|| Количество асимметричных ключей [подписи](../../kms/concepts/asymmetric-signature-key.md)
-`kms.asymmetricSignatureKeys.count`| 100 ||
+|| {{ ui-key.yacloud_quotas.quotas.kms.asymmetricSignatureKeys.count }}
+`kms.asymmetricSignatureKeys.count` | 100 ||
 |#
 
 

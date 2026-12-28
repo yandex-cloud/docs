@@ -7,6 +7,6 @@
    * **{{ ui-key.yacloud.storage.bucket.cors.field_allowed-headers }}** — разрешенные заголовки в запросе к объекту, разделенные запятыми. Каждый заголовок записывается в отдельное поле `AllowedHeader` конфигурации CORS. Пример: `X-Request-Id, X-Request-With`.
    * **{{ ui-key.yacloud.storage.bucket.cors.field_expose-headers }}** — заголовки, разрешенные к показу в JavaScript-приложении в браузере, разделенные запятыми. Каждый заголовок записывается в отдельное поле `ExposeHeader` конфигурации CORS. Пример: `X-Amz-Request-Id`.
    * **{{ ui-key.yacloud.storage.bucket.cors.field_max-age-seconds }}** — время в секундах, в течение которого браузер сохраняет в кеше результат запроса к объекту методом `OPTIONS`.
-1. Нажмите **{{ ui-key.yacloud.storage.bucket.cors.button_save }}**.
+1. Нажмите **{{ ui-key.yacloud.common.save }}**.
 
 Вы можете добавить одновременно несколько правил. Чтобы добавить новое правило, нажмите **{{ ui-key.yacloud.storage.bucket.cors.label_add-cors-settings }}** и повторите предыдущие шаги.

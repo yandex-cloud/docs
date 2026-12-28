@@ -15,4 +15,6 @@ alternate:
 
 {% include [increase-quotas.md](../../_includes/increase-quotas.md) %}
 
+Квоты устанавливаются на облако, если не указано иное.
+
 {% include [audit-trails.md](../../_includes/audit-trails-limits.md) %}

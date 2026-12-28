@@ -4,61 +4,61 @@ Custom quotas for a cloud remain in effect when default quotas change.
 
 #|
 || Type of limit | Default value ||
-|| Number of [security profiles](../smartwebsecurity/concepts/profiles.md) per [cloud](../resource-manager/concepts/resources-hierarchy.md#cloud)
+|| {{ ui-key.yacloud_quotas.quotas.smart-web-security.securityProfiles.count }}
 `smart-web-security.securityProfiles.count` | 20 ||
-|| Number of [ARL profiles](../smartwebsecurity/concepts/arl.md) per cloud
+|| {{ ui-key.yacloud_quotas.quotas.smart-web-security.advancedRateLimiterProfiles.count }}
 `smart-web-security.advancedRateLimiterProfiles.count` | 15 ||
-|| Number of [WAF profiles](../smartwebsecurity/concepts/waf.md) per cloud
+|| {{ ui-key.yacloud_quotas.quotas.smart-web-security.wafProfiles.count }}
 `smart-web-security.wafProfiles.count` | 20 ||
-|| Number of [SolidWall WAF profiles](../smartwebsecurity/concepts/solidwall-waf.md#resources) per cloud
+|| Number of [SolidWall WAF profiles](../smartwebsecurity/concepts/solidwall-waf.md#resources)
 `smart-web-security.solidWafProfiles.count` | 1 ||
-|| Total number of [security profile rules](../smartwebsecurity/concepts/rules.md) per cloud
+|| {{ ui-key.yacloud_quotas.quotas.smart-web-security.securityProfileRules.count }}
 `smart-web-security.securityProfileRules.count` | 250 ||
-|| Total number of [WAF exclusion rules](../smartwebsecurity/concepts/waf.md#exclusion-rules) per cloud
+|| {{ ui-key.yacloud_quotas.quotas.smart-web-security.wafProfileExclusionRules.count }}
 `smart-web-security.wafProfileExclusionRules.count` | 250 ||
-|| Total number of [ARL profile rules](../smartwebsecurity/concepts/rules.md#arl-rules) per cloud
+|| {{ ui-key.yacloud_quotas.quotas.smart-web-security.advancedRateLimiterProfileRules.count }}
 `smart-web-security.advancedRateLimiterProfileRules.count` | 250 ||
-|| Total number of IP address mapping [conditions](../smartwebsecurity/concepts/conditions.md) per cloud
+|| {{ ui-key.yacloud_quotas.quotas.smart-web-security.ipMatchers.count }}
 `smart-web-security.ipMatchers.count` | 2,500 ||
-|| Number of IP address lists per cloud
+|| {{ ui-key.yacloud_quotas.quotas.smart-web-security.ipMatchLists.count }}
 `smart-web-security.ipMatchLists.count` | 20 ||
-|| Number of ASN lists per cloud
+|| {{ ui-key.yacloud_quotas.quotas.smart-web-security.asnMatchLists.count }}
 `smart-web-security.asnMatchLists.count` | 20 ||
-|| Number of string lists per cloud
+|| {{ ui-key.yacloud_quotas.quotas.smart-web-security.strMatchLists.count }}
 `smart-web-security.strMatchLists.count` | 20 ||
-|| Number of regular expression lists per cloud
+|| {{ ui-key.yacloud_quotas.quotas.smart-web-security.regExpMatchLists.count }}
 `smart-web-security.regExpMatchLists.count` | 2 ||
-|| Number of unique IP address lists per profile
+|| {{ ui-key.yacloud_quotas.quotas.smart-web-security.uniqueIPMatchListsPerProfile.count }}
 `smart-web-security.uniqueIPMatchListsPerProfile.count` | 40 ||
-|| Total number of IP address lists per profile (including repetitions)
+|| {{ ui-key.yacloud_quotas.quotas.smart-web-security.ipMatchListsPerProfile.count }}
 `smart-web-security.ipMatchListsPerProfile.count` | 100 ||
-|| Number of unique ASN lists per profile
+|| {{ ui-key.yacloud_quotas.quotas.smart-web-security.uniqueAsnMatchListsPerProfile.count }}
 `smart-web-security.uniqueAsnMatchListsPerProfile.count` | 40 ||
-|| Total number of ASN lists per profile (including repetitions)
+|| {{ ui-key.yacloud_quotas.quotas.smart-web-security.asnMatchListsPerProfile.count }}
 `smart-web-security.asnMatchListsPerProfile.count` | 100 ||
-|| Number of unique string lists per profile
+|| {{ ui-key.yacloud_quotas.quotas.smart-web-security.uniqueStrMatchListsPerProfile.count }}
 `smart-web-security.uniqueStrMatchListsPerProfile.count` | 40 ||
-|| Total number of string lists per profile (including repetitions)
+|| {{ ui-key.yacloud_quotas.quotas.smart-web-security.strMatchListsPerProfile.count }}
 `smart-web-security.strMatchListsPerProfile.count` | 100 ||
-|| Number of unique regular expression lists per profile
+|| {{ ui-key.yacloud_quotas.quotas.smart-web-security.uniqueRegExpMatchListsPerProfile.count }}
 `smart-web-security.uniqueRegExpMatchListsPerProfile.count` | 10 ||
-|| Total number of regular expression lists per profile (including repetitions)
+|| {{ ui-key.yacloud_quotas.quotas.smart-web-security.regExpMatchListsPerProfile.count }}
 `smart-web-security.regExpMatchListsPerProfile.count` | 10 ||
-|| Number of items per IP address list
+|| {{ ui-key.yacloud_quotas.quotas.smart-web-security.ipMatchListItems.count }}
 `smart-web-security.ipMatchListItems.count` | 10,000 ||
-|| Number of items per ASN list
+|| {{ ui-key.yacloud_quotas.quotas.smart-web-security.asnMatchListItems.count }}
 `smart-web-security.asnMatchListItems.count` | 200 ||
-|| Number of items per string list
+|| {{ ui-key.yacloud_quotas.quotas.smart-web-security.strMatchListItems.count }}
 `smart-web-security.strMatchListItems.count` | 100 ||
-|| Number of items per regular expression list
+|| {{ ui-key.yacloud_quotas.quotas.smart-web-security.regExpMatchListItems.count }}
 `smart-web-security.regExpMatchListItems.count` | 10 ||
-|| Total number of [proxy servers](../smartwebsecurity/concepts/domain-protect.md#proxy) per cloud
+|| {{ ui-key.yacloud_quotas.quotas.smart-web-security.loadBalancers.count }}
 `smart-web-security.loadBalancers.count` | 8 ||
-|| Total number of [domains](../smartwebsecurity/concepts/domain-protect.md#domain) across all [proxy servers](../smartwebsecurity/concepts/domain-protect.md#proxy) in a cloud
+|| {{ ui-key.yacloud_quotas.quotas.smart-web-security.loadBalancerDomains.count }}
 `smart-web-security.loadBalancerDomains.count` | 60 ||
-|| Number of [domains](../smartwebsecurity/concepts/domain-protect.md#domain) per [proxy server](../smartwebsecurity/concepts/domain-protect.md#proxy)
+|| {{ ui-key.yacloud_quotas.quotas.smart-web-security.loadBalancerDomainsPerBalancer.count }}
 `smart-web-security.loadBalancerDomainsPerBalancer.count` | 30 ||
-|| Total number of [response templates](../smartwebsecurity/concepts/response-templates.md) per cloud
+|| {{ ui-key.yacloud_quotas.quotas.smart-web-security.customPages.count }}
 `smart-web-security.customPages.count` | 20 ||
 |#
 

@@ -318,6 +318,8 @@ Monium платформа для сбора, хранения и анализа 
 
  - [Ссылки](concepts/visualization/context-links.md)
 
+ - [Горячие клавиши](visualization/hotkeys.md)
+
 ### Работа с дашбордами
 
  - [Посмотреть сервисные дашборды](operations/dashboard/service-dashboards.md)

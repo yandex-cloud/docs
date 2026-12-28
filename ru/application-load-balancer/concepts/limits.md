@@ -16,5 +16,7 @@ alternate:
 
 {% include [increase-quotas.md](../../_includes/increase-quotas.md) %}
 
+Квоты устанавливаются на облако, если не указано иное.
+
 {% include [alb-limits](../../_includes/application-load-balancer/alb-limits.md) %}
 

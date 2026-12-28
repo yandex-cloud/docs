@@ -87,26 +87,34 @@ The repository will be created from the [yc-cloud-functions-template]({{ link-sr
 - {{ src-name }} UI {#src}
 
   1. Open the [service home page]({{ link-src-main }}).
-  1. In the left-hand panel, click ![image](../../_assets/console-icons/plus.svg) **Create repository**.
-  1. In the window that opens, select **Blank repository**.
-  1. Under **Your new repository details**:
-      * In the **Owner** field, select the [organization]({{ link-src-docs }}/sourcecraft/concepts/#org) in which you created the {{ yandex-cloud }} service account.
-      * In the **Name** field, specify a name for the repository. 
+  1. {% include [open-create-repo](../../_includes/sourcecraft/open-create-repo.md) %}
+  1. Go to the ![image](../../_assets/console-icons/archive.svg) **{{ ui-key.sourcecraft.repoCreate.title_create-blank_2CxnQ }}** tab.
+  1. Under **{{ ui-key.sourcecraft.repoCreate.title_new-repo-details_riAaE }}**:
+      * In the **{{ ui-key.sourcecraft.repoCreate.title_owner-field_7gbCn }}** field, select the [organization]({{ link-src-docs }}/sourcecraft/concepts/#org) in which you created the {{ yandex-cloud }} service account.
+      * In the **{{ ui-key.sourcecraft.repoCreate.title_repo-field_p5MD3 }}** field, specify a name for the repository.
 
         The name must be unique within the organization and can include the following [ASCII characters](https://en.wikipedia.org/wiki/ASCII): lowercase and uppercase Latin letters, numbers, commas, hyphens, and underscores.
 
         The repository’s address is displayed below its name.
 
-      * Optionally, in the **Description** field, enter a description for the repository.
+      * Optionally, in the **{{ ui-key.sourcecraft.repoSettings.field_description_1274t }}** field, enter a description for the repository.
 
-  1. Under **Repository template**, click **Browse templates**. Select [yc-cloud-functions-template]({{ link-src-main }}/sourcecraft/yc-cloud-functions-template) and click **Use template**.
+  1. Under **{{ ui-key.sourcecraft.repoCreate.section_template_vc5Jc }}**, click **{{ ui-key.sourcecraft.repoCreate.button_browse-templates_bP3xB }}**. On the **{{ ui-key.sourcecraft.repoCreate.title_system-templates_8rLGu }}** tab, select [yc-cloud-functions-template]({{ link-src-main }}/sourcecraft/yc-cloud-functions-template) and click **{{ ui-key.sourcecraft.repo.button_use-template_ttBnP }}**.
 
-      To view the template contents, click **Preview**.
+      To view the template contents, click **{{ ui-key.sourcecraft.repoCreate.button_preview-template_2WJAq }}**.
 
       The template contains:
+
       * [.sourcecraft/ci.yaml]({{ link-src-main }}/sourcecraft/yc-cloud-functions-template/browse/.sourcecraft/ci.yaml) file with a pre-installed configuration of a CI/CD process you can run [manually]({{ link-src-docs }}/sourcecraft/operations/run-workflow-manually) to publish your function to a specific [runtime](../../functions/concepts/runtime/index.md#runtimes) or automatically for the `nodejs22` runtime when creating a commit to the repository main branch.
       * Directories with function code examples for different programming languages and frameworks.
-  1. Click **Create repository**.
+
+  1. Under **{{ ui-key.sourcecraft.repoCreate.title_visibility_gvkRA }}**, select who can access the repository:
+
+      * **{{ ui-key.sourcecraft.lib.visibility_public_jKYXV }}** — anyone can view the repository without signing in. Only invited users can make changes.
+      * **{{ ui-key.sourcecraft.lib.visibility_internal_mAn8y }}** — only members of the organization that owns the repository can access it.
+      * **{{ ui-key.sourcecraft.lib.visibility_private_cAVRE }}** — only invited users can access the repository.
+
+  1. Click **{{ ui-key.sourcecraft.repoCreate.button_create-repo_nMrwv }}**.
 
 {% endlist %}
 
@@ -116,21 +124,19 @@ The repository will be created from the [yc-cloud-functions-template]({{ link-sr
 
 - {{ src-name }} UI {#src}
 
-  1. Open the {{ src-name }} [home page]({{ link-src-main }}).
-  1. Navigate to the ![image](../../_assets/console-icons/briefcase.svg) **Organizations** tab.
-  1. Select the organization where you created the {{ yandex-cloud }} service account.
-  1. On the organization page, under ![image](../../_assets/console-icons/gear.svg) **Settings**, go to the ![image](../../_assets/console-icons/cloud-nut-hex.svg) **Service connections** section.
-  1. Click **New service connection**.
-  1. In the window that opens:
-      * Under **Basic information**, give the connection a name, e.g., `default-service-connection`, and, optionally, provide a description.
-      * Under **Scope**, select the repositories and branches the service connection will be available to, e.g., the repository you created earlier.
-      * Under **{{ yandex-cloud }} settings**, select:
-        * Folder for which you have assigned a role to the service account.
-        * Service account you created earlier.
+  1. {% include [select-organization](../../_includes/sourcecraft/select-organization.md) %}
+  1. In the left-hand panel, select ![image](../../_assets/console-icons/sliders.svg) **{{ ui-key.sourcecraft.orgCommon.title_organization-settings_w5Ur9 }}** → ![image](../../_assets/console-icons/cloud-nut-hex.svg) **{{ ui-key.sourcecraft.mainApp.route_service-connections_2PPgz }}**.
+  1. Click ![plus](../../_assets/console-icons/plus.svg) **{{ ui-key.sourcecraft.serviceConnections.button_add-connection_6Bj7i }}**.
+  1. Under **{{ ui-key.sourcecraft.serviceConnections.section_basic_wmaiy }}**, enter `functions-deploy` in the **{{ ui-key.sourcecraft.serviceConnections.field_name_sYZ26 }}** field.
+  1. Under **{{ ui-key.sourcecraft.serviceConnections.section_scope_9gXcu }}**, select the repository you created earlier.
+  1. Under **{{ ui-key.sourcecraft.serviceConnections.section_cloud-settings_tDMfn }}**, select:
+
+      * The folder where you assigned the role to the service account.
+      * The `functions-cicd-sa` service account.
 
         {% include [service-connection-synchronization](../../_includes/sourcecraft/service-connection-synchronization.md) %}
 
-  1. Click **Create service connection**.
+  1. Click **{{ ui-key.sourcecraft.serviceConnections.button_create-connection_uyK29 }}**.
 
 {% endlist %}
 
@@ -144,28 +150,36 @@ The repository will be created from the [yc-cloud-functions-template]({{ link-sr
 
 - {{ src-name }} UI {#src}
 
-  1. Open the {{ src-name }} [home page]({{ link-src-main }}).
-  1. On the ![image](../../_assets/console-icons/house.svg) **Home** tab, under ![image](../../_assets/console-icons/layout-tabs.svg) **Your craftspace**, navigate to ![image](../../_assets/console-icons/archive.svg) **Repositories**.
+  1. {% include [select-organization](../../_includes/sourcecraft/select-organization.md) %}
+  1. In the left-hand panel, select ![image](../../_assets/console-icons/archive.svg) **{{ ui-key.sourcecraft.lib.repositories_vLJYc }}**.
   1. Select the repository you created earlier.
-  1. Select `.sourcecraft/ci.yaml`.
-  1. In the top-right corner, click ![image](../../_assets/console-icons/pencil.svg) **Edit**.
-  1. In the `deploy-nodejs-function` [workflow]({{ link-src-docs }}/sourcecraft/concepts/ci-cd#workflows), edit the settings of your new function:
+  1. On the repository page, go to ![image](../../_assets/console-icons/code.svg) **{{ ui-key.sourcecraft.repo.code_raqgr }}** → ![image](../../_assets/console-icons/code-trunk.svg) **{{ ui-key.sourcecraft.repo.branches_pLA5W }}**.
+  1. Select the branch labeled **{{ ui-key.sourcecraft.repo.default-branch-label_dCMkT }}**. The template triggers the workflow automatically on pushes to `main` and `master`.
+  1. Open `.sourcecraft/ci.yaml`.
+  1. In the top-right corner, click ![image](../../_assets/console-icons/pencil.svg) **{{ ui-key.sourcecraft.repo.action_edit_ahQT7 }}**.
+  1. In `tokens.SERVICE_CONNECTION_WITH_TOKEN`, change `service_connection` from `default-service-connection` to `functions-deploy`, the name of the [service connection you created](#create-service-connection).
+
+      If your default branch has a name other than `main` or `master`, add its name to the `filter.branches` list under `on.push`.
+
+  1. In the `deploy-nodejs-function` [workflow]({{ link-src-docs }}/sourcecraft/concepts/ci-cd#workflows), check the function settings:
+
       * `YC_FUNCTION_NAME`: Function name, e.g., `test-function-nodejs`.
       * `YC_FUNCTION_RUNTIME`: [Runtime](../../functions/concepts/runtime/index.md#runtimes), e.g., `nodejs22`.
       * `YC_FUNCTION_ENTRYPOINT`: Function entry point, e.g., `index.handler`. Specify it based on your runtime as described in [this guide](../../functions/quickstart/create-function/index.md).
       * `SOURCE_PATH`: Repository path to the function code, e.g., `./nodejs`.
 
       You can also specify more settings:
+
       * `ENVIRONMENT`: Environment variables for the function, e.g., `MY_ENV=SOURCECRAFT`. This is an equivalent of the `--environment` parameter in the [yc serverless function version create](../../cli/cli-ref/serverless/cli-ref/function/version/create.md) {{ yandex-cloud }} CLI command.
       * `PUBLIC`: This setting makes the function publicly available when takes the `true` value. This is an equivalent of the [yc serverless function allow-unauthenticated-invoke](../../cli/cli-ref/serverless/cli-ref/function/allow-unauthenticated-invoke.md) {{ yandex-cloud }} CLI command.
 
-  1. In the top-right corner, click **Commit changes**.
+  1. In the top-right corner, click **{{ ui-key.sourcecraft.repo.action_commit_brj4B }}**.
   1. Make a commit:
 
-      1. Enter a commit message.
-      1. Under **Commit branch**, select **Commit directly to the branch: main**.
-      1. Under **After commit action**, select **Just commit**.
-      1. Click **Commit changes**.
+      1. In the **{{ ui-key.sourcecraft.repo.field_commit-message_sfUsG }}** field, describe your changes.
+      1. Under **{{ ui-key.sourcecraft.repo.field_commit-branch_d1Mzi }}**, select **{{ ui-key.sourcecraft.repo.field_text_commit-directly-to-the-branch_mBfk8 }}** `<branch_name>`. Make sure this is the branch where you opened the file.
+      1. If **{{ ui-key.sourcecraft.repo.field_after-commit-action_mKjo4 }}** is available, select **{{ ui-key.sourcecraft.repo.option_just-commit_to5sC }}**.
+      1. Click **{{ ui-key.sourcecraft.repo.button_commit_si86H }}**.
 
 {% endlist %}
 
@@ -207,7 +221,7 @@ on:
 tokens:
   # Token name (can be any).
   <token_name>:
-    service_connection: default-service-connection
+    service_connection: functions-deploy
     # Requested access scope:
     # org: All repositories
     # repo: Specific repository
@@ -288,11 +302,11 @@ workflows:
 
 - {{ src-name }} UI {#src}
 
-  1. Open the {{ src-name }} [home page]({{ link-src-main }}).
-  1. On the ![image](../../_assets/console-icons/house.svg) **Home** tab, under ![image](../../_assets/console-icons/layout-tabs.svg) **Your craftspace**, navigate to ![image](../../_assets/console-icons/archive.svg) **Repositories**.
+  1. {% include [select-organization](../../_includes/sourcecraft/select-organization.md) %}
+  1. In the left-hand panel, select ![image](../../_assets/console-icons/archive.svg) **{{ ui-key.sourcecraft.lib.repositories_vLJYc }}**.
   1. Select the repository you created earlier.
-  1. Under ![image](../../_assets/console-icons/code.svg) **Code** on the repository page, go to ![image](../../_assets/console-icons/arrows-3-rotate-right.svg) **CI/CD**.
-  1. In the automation executions list, you will see a new execution with the ![image](../../_assets/console-icons/circle.svg) **Queued** status. Wait for the status to change to ![image](../../_assets/console-icons/circle-check.svg) **Success**.
+  1. On the repository page, go to ![image](../../_assets/console-icons/terminal-line.svg) **{{ ui-key.sourcecraft.repo.title_navigation-automations_qSpsZ }}** → ![image](../../_assets/console-icons/arrows-3-rotate-right.svg) **{{ ui-key.sourcecraft.repo.action_cicd_4jypo }}**.
+  1. In the automation executions list, you will see a new execution with the ![image](../../_assets/console-icons/circle.svg) **{{ ui-key.sourcecraft.cicd.value_status-created_9AAET }}** status. Wait for the status to change to ![image](../../_assets/console-icons/circle-check.svg) **{{ ui-key.sourcecraft.cicd.value_succeeded_3Dd8C }}**.
 
 {% endlist %}
 
@@ -338,10 +352,10 @@ Make sure in {{ sf-name }} there is now a function with the name you specified i
 
 - CLI {#cli}
 
-  1. Get a list of functions in the folder specified in `.sourcecraft/ci.yaml`:
+  1. List the functions in the folder you selected when [creating the service connection](#create-service-connection):
 
       ```bash
-      yc serverless function list
+      yc serverless function list --folder-id <folder_id>
       ```
 
       Result:
@@ -350,7 +364,7 @@ Make sure in {{ sf-name }} there is now a function with the name you specified i
       +----------------------+----------------------+----------------------+--------+
       |          ID          |         NAME         |      FOLDER ID       | STATUS |
       +----------------------+----------------------+----------------------+--------+
-      | b097d9ous3ge******** | test-function-nodejs | aoek49ghmknn******** | ACTIVE |
+      | b097d9ous3ge******** | test-function-nodejs | b1g86q4m5vej******** | ACTIVE |
       +----------------------+----------------------+----------------------+--------+
       ```
 

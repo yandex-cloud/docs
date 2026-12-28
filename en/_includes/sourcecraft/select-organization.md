@@ -1,0 +1,1 @@
+Open the [{{ src-name }} dashboard]({{ link-src-main }}/me/dashboard). To switch organizations, click ![image](../../_assets/console-icons/chevron-down.svg) to the right of the organization name at the top of the page and select the organization you need.

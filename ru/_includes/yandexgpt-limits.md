@@ -54,6 +54,7 @@
 || GLM 5.4 | 2 000 000 ||
 || DeepSeek V4.1 Flash | 4 000 000 ||
 || Qwen3.6 35B | 2 000 000 ||
+|| Qwen4 35B A3B | 2 000 000 ||
 |#
 
 {% note info %}

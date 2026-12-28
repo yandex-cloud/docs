@@ -70,6 +70,10 @@
 
 {% endlist %}
 
+   
+   <iframe width="560" height="315" src="https://runtime.strm.yandex.ru/player/video/vplvyplmbyux73hihha4?autoplay=0&mute=0" allow="autoplay; fullscreen; accelerometer; gyroscope; picture-in-picture; encrypted-media" frameborder="0" scrolling="no"></iframe>
+
+
 ## Посмотреть подробную информацию об алерте {#detailed-info}
 
 {% note tip %}
@@ -121,3 +125,6 @@
   Чтобы посмотреть подробную информацию об алерте, воспользуйтесь методом REST API [Alert.Get](../../api-ref/Alert/get.md) для ресурса [Alert](../../api-ref/Alert/index.md) или вызовом gRPC API [AlertService/Get](../../api-ref/grpc/Alert/get.md).
 
 {% endlist %}
+
+   
+   <iframe width="560" height="315" src="https://runtime.strm.yandex.ru/player/video/vplv44swef22cbojj2ib?autoplay=0&mute=0" allow="autoplay; fullscreen; accelerometer; gyroscope; picture-in-picture; encrypted-media" frameborder="0" scrolling="no"></iframe>

@@ -75,13 +75,19 @@ flowchart BT
 
 #### managed-mongodb.clusters.connector {#managed-mongodb-clusters-connector}
 
+Роль устарела (Deprecated). Используйте роль `storedoc.clusters.connector`.
+
 Роль `managed-mongodb.clusters.connector` позволяет [пользователям](../../iam/concepts/users/accounts.md) Yandex Cloud подключаться к базам данных в [кластерах Yandex StoreDoc](../concepts/index.md) с помощью механизмов сервиса [Yandex Identity and Access Management](../../iam/index.md).
 
 #### managed-mongodb.auditor {#managed-mongodb-auditor}
 
+Роль устарела (Deprecated). Используйте роль `storedoc.auditor`.
+
 Роль `managed-mongodb.auditor` позволяет просматривать информацию о [кластерах Yandex StoreDoc](../concepts/index.md) и назначенных [правах доступа](../../iam/concepts/access-control/index.md) к ним, о [хостах](../concepts/instance-types.md) и [резервных копиях](../concepts/backup.md) кластеров, а также о [квотах](../concepts/limits.md#mmg-quotas) и операциях с ресурсами сервиса.
 
 #### managed-mongodb.viewer {#managed-mongodb-viewer}
+
+Роль устарела (Deprecated). Используйте роль `storedoc.viewer`.
 
 Роль `managed-mongodb.viewer` позволяет просматривать информацию о кластерах, хостах, шардах, базах данных и пользователях Yandex StoreDoc, логи работы кластеров, а также данные о квотах и операциях с ресурсами сервиса.
 
@@ -103,6 +109,8 @@ flowchart BT
 
 #### managed-mongodb.restorer {#managed-mongodb-restorer}
 
+Роль устарела (Deprecated). Используйте роль `storedoc.restorer`.
+
 Роль `managed-mongodb.restorer` позволяет восстанавливать кластеры Yandex StoreDoc из резервных копий, просматривать информацию о кластерах, хостах, шардах, базах данных и пользователях Yandex StoreDoc, логи работы кластеров, а также данные о квотах и операциях с ресурсами сервиса.
 
 Пользователи с этой ролью могут:
@@ -123,9 +131,13 @@ flowchart BT
 
 #### managed-mongodb.user {#managed-mongodb-user}
 
+Роль устарела (Deprecated). Используйте роль `storedoc.user`.
+
 Роль `managed-mongodb.user` позволяет использовать [кластеры Yandex StoreDoc](../concepts/index.md).
 
 #### managed-mongodb.switcher {#managed-mongodb-switcher}
+
+Роль устарела (Deprecated). Используйте роль `storedoc.switcher`.
 
 Роль `managed-mongodb.switcher` позволяет переназначать хост-мастер в кластерах Yandex StoreDoc, просматривать информацию о кластерах, хостах, шардах, базах данных и пользователях Yandex StoreDoc, логи работы кластеров, а также данные о квотах и операциях с ресурсами сервиса.
 
@@ -148,6 +160,8 @@ flowchart BT
 
 #### managed-mongodb.operator {#managed-mongodb-operator}
 
+Роль устарела (Deprecated). Используйте роль `storedoc.operator`.
+
 Роль `managed-mongodb.operator` позволяет запускать и останавливать кластеры Yandex StoreDoc, а также просматривать и изменять задания на их техническое обслуживание.
 
 Пользователи с этой ролью могут:
@@ -167,6 +181,8 @@ flowchart BT
 Включает разрешения, предоставляемые ролью `managed-mongodb.maintenanceTask.editor`.
 
 #### managed-mongodb.editor {#managed-mongodb-editor}
+
+Роль устарела (Deprecated). Используйте роль `storedoc.editor`.
 
 Роль `managed-mongodb.editor` позволяет управлять кластерами Yandex StoreDoc.
 
@@ -192,6 +208,8 @@ flowchart BT
 
 #### managed-mongodb.admin {#managed-mongodb-admin}
 
+Роль устарела (Deprecated). Используйте роль `storedoc.admin`.
+
 Роль `managed-mongodb.admin` позволяет управлять кластерами Yandex StoreDoc и доступом к ним.
 
 Пользователи с этой ролью могут:
@@ -216,11 +234,15 @@ flowchart BT
 
 #### managed-mongodb.maintenanceTask.viewer {#managed-mongodb-maintenanceTask-viewer}
 
+Роль устарела (Deprecated). Используйте роль `storedoc.maintenanceTask.viewer`.
+
 Роль `managed-mongodb.maintenanceTask.viewer` позволяет просматривать информацию о заданиях на [техническое обслуживание](../concepts/maintenance.md) кластеров Yandex StoreDoc, а также о таких [кластерах](../concepts/index.md) и назначенных [правах доступа](../../iam/concepts/access-control/index.md) к ним, о [хостах](../concepts/instance-types.md) и [резервных копиях](../concepts/backup.md) кластеров, о [квотах](../concepts/limits.md#mmg-quotas) и операциях с ресурсами сервиса.
 
 Включает разрешения, предоставляемые ролью `managed-mongodb.auditor`.
 
 #### managed-mongodb.maintenanceTask.editor {#managed-mongodb-maintenanceTask-editor}
+
+Роль устарела (Deprecated). Используйте роль `storedoc.maintenanceTask.editor`.
 
 Роль `managed-mongodb.maintenanceTask.editor` позволяет просматривать информацию о заданиях на [техническое обслуживание](../concepts/maintenance.md) кластеров Yandex StoreDoc и изменять такие задания, просматривать информацию о [кластерах Yandex StoreDoc](../concepts/index.md) и назначенных [правах доступа](../../iam/concepts/access-control/index.md) к ним, о [хостах](../concepts/instance-types.md) и [резервных копиях](../concepts/backup.md) кластеров, а также о [квотах](../concepts/limits.md#mmg-quotas) и операциях с ресурсами сервиса.
 

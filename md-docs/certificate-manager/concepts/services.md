@@ -9,6 +9,7 @@
 * [Yandex API Gateway](#api-gw).
 * [Yandex Cloud CDN](#cdn).
 * [Yandex Smart Web Security](#sws).
+* [Yandex Managed Service for GitLab](#managed-gitlab).
 
 Также вы можете хранить приватный ключ пользовательского сертификата в виде секрета [Yandex Lockbox](#lockbox) с помощью Terraform.
 
@@ -44,6 +45,12 @@ Yandex Cloud CDN позволяет организовать доставку к
 Yandex Smart Web Security позволяет защитить инфраструктуру от информационных угроз на прикладном уровне L7 модели [OSI](https://ru.wikipedia.org/wiki/Сетевая_модель_OSI). Например, [DDoS-атак](../../glossary/ddos.md), ботов, SQL-инъекций.
 
 Для подключения [домена](../../smartwebsecurity/concepts/domain-protect.md#domain) к [прокси-серверу](../../smartwebsecurity/concepts/domain-protect.md#proxy) по протоколу HTTPS можно использовать сертификат из Certificate Manager.
+
+
+## Yandex Managed Service for GitLab {#managed-gitlab}
+
+При создании или изменении инстанса Managed Service for GitLab можно [подключить свой домен и сертификат](../../managed-gitlab/operations/instance/custom-domain.md). Выберите сертификат из каталога инстанса и назначьте сервисному аккаунту роль [certificate-manager.certificates.downloader](../security/index.md#certificate-manager-certificates-downloader) на этот сертификат. Если вы используете GitLab Pages, сертификат должен подходить и для домена сайтов.
+
 
 ## Yandex Lockbox {#lockbox}
 

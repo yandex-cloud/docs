@@ -13,7 +13,7 @@
         * ограничьте максимальный и минимальный размер;
         * задайте регулярное выражение, которому будет удовлетворять или не удовлетворять путь.
   При необходимости добавьте еще группу ресурсов. Вы можете добавить несколько групп ресурсов, каждую со своими фильтрами.
-1. В блоке **{{ ui-key.yacloud_org.security.dspm.search-categories_section_title_cPyLn }}** укажите, в каких данных будет выполняться поиск. Можно выбрать данные и **{{ ui-key.yacloud_components.security.dspm.card_title_text }}**, и **{{ ui-key.yacloud_components.security.dspm.card_title_image }}**. Включите опцию `{{ ui-key.yacloud_components.security.dspm.card_field_title }}`, чтобы модуль искал все чувствительные данные, или выберите конкретный тип данных:
+1. В блоке **{{ ui-key.yacloud_org.security.dspm.search-categories_section_title_cPyLn }}** укажите, в каких данных будет выполняться поиск. Можно выбрать данные и **{{ ui-key.yacloud_components.security.dspm.card_title_text }}**, и **{{ ui-key.yacloud_components.security.dspm.card_title_image }}**. Включите опцию `{{ ui-key.yacloud_components.security.dspm.card_field_title }}`, чтобы модуль искал все чувствительные данные, или выберите конкретную [категорию данных](../../security-deck/concepts/dspm.md#data-categories):
 
    {% include [scan-data-types](scan-data-types.md) %}
 

@@ -243,7 +243,7 @@
        --preemptible \
        --public-ip \
        --template-labels <ключ_облачной_метки=значение_облачной_метки> \
-       --node-labels <ключ_k8s-метки=значение_k8s-метки>
+       --node-labels <ключ_k8s-метки=значение_k8s-метки> \
        --version <версия_Kubernetes_на_узлах_группы> \
        --node-name <шаблон_имени_узлов> \
        --node-taints <taint-политики> \

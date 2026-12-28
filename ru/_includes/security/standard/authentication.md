@@ -1529,7 +1529,7 @@ yc compute instance update <ID_виртуальной_машины> \
       export ORG_ID=<ID_организации>
       yc organization-manager organization list-access-bindings \
         --id=${ORG_ID} \
-        --format=json | jq -r '.[] | select(.role_id=="admin" or .role_id=="editor" or .role_id=="organization-manager.organizations.owner" or .role_id=="organization-manager.admin" or .role_id=="resource-manager.clouds.owner" or role_id=="resource-manager.clouds.editor")'
+        --format=json | jq -r '.[] | select(.role_id=="admin" or .role_id=="editor" or .role_id=="organization-manager.organizations.owner" or .role_id=="organization-manager.admin" or .role_id=="resource-manager.clouds.owner" or .role_id=="resource-manager.clouds.editor")'
       ```
 
       {% endcut %}
@@ -1568,7 +1568,7 @@ yc compute instance update <ID_виртуальной_машины> \
       ```bash
       export ORG_ID=<ID_организации>
       for CLOUD_ID in $(yc resource-manager cloud list --organization-id=${ORG_ID} --format=json | jq -r '.[].id');
-      do yc resource-manager cloud list-access-bindings --id=$CLOUD_ID --format=json | jq -r '.[] | select(.role_id=="admin" or .role_id=="editor" or .role_id=="resource-manager.clouds.owner" or role_id=="resource-manager.clouds.editor")' && echo $CLOUD_ID
+      do yc resource-manager cloud list-access-bindings --id=$CLOUD_ID --format=json | jq -r '.[] | select(.role_id=="admin" or .role_id=="editor" or .role_id=="resource-manager.clouds.owner" or .role_id=="resource-manager.clouds.editor")' && echo $CLOUD_ID
       done
       ```
 

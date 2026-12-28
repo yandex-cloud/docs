@@ -13,17 +13,19 @@
 * Обратитесь в [техническую поддержку](https://center.yandex.cloud/support) и расскажите, какие потребляемые квоты нужно увеличить и на сколько.
 
 
-Чтобы ваш запрос был рассмотрен, у вас должна быть [роль](../../iam/roles-reference.md#quota-manager-requestoperator) `quota-manager.requestOperator` или выше (`editor` или `admin`).
+Чтобы запросить увеличение квот, вам нужна [роль](../../iam/roles-reference.md#quota-manager-requestoperator) `quota-manager.requestOperator` или выше (`editor` или `admin`) на соответствующее облако или организацию.
 
 Управлять квотами позволяет сервис [Cloud Quota Manager](../../quota-manager/quickstart.md).
+
+Квоты устанавливаются на облако, если не указано иное.
 
 #### Квоты {#quotas}
 
 #|
 || Вид ограничения | Значение ||
-|| Максимальное количество секретов на облако
-`lockbox.secrets.count`| 10 000 ||
-|| Максимальное количество версий одного секрета
+|| Количество [секретов](secret.md#secret)
+`lockbox.secrets.count` | 10 000 ||
+|| Количество [версий](secret.md#version) одного секрета
 `lockbox.versions.count` | 1 000 ||
 |#
 

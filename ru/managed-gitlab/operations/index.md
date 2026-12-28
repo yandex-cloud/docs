@@ -14,6 +14,7 @@ alternate:
 * [Настройка групп безопасности и ограничение доступа к инстансу](configure-security-group.md)
 * [Остановка и запуск инстанса](instance/instance-stop.md)
 * [{#T}](instance/instance-update.md)
+* [{#T}](instance/custom-domain.md)
 * [{#T}](instance/instance-backups.md)
 * [{#T}](instance/migration.md)
 * [{#T}](instance/zone-migration.md)

@@ -1,4 +1,6 @@
 
+This role is deprecated. Use the `managed-valkey.viewer` role instead.
+
 The `managed-redis.viewer` role enables viewing info on {{ VLK }} hosts, clusters and their logs, as well as on quotas and resource operations.
 
 Users with this role can:

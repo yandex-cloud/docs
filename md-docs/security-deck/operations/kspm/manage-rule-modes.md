@@ -26,6 +26,10 @@
 
 {% endlist %}
 
+   
+   <iframe width="560" height="315" src="https://runtime.strm.yandex.ru/player/video/vplvz3gc4mfehbpjmi4m?autoplay=0&mute=0" allow="autoplay; fullscreen; accelerometer; gyroscope; picture-in-picture; encrypted-media" frameborder="0" scrolling="no"></iframe>
+
+
 ## Включить режим Аудит {#enable-audit}
 
 Чтобы включить для правила режим работы `Аудит` (если ранее для этого правила был включен режим `Блокировка`):

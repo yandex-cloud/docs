@@ -6482,13 +6482,19 @@
 
 #### managed-redis.clusters.connector {#managed-redis-clusters-connector}
 
+Роль устарела (Deprecated). Используйте роль `managed-valkey.clusters.connector`.
+
 Роль `managed-redis.clusters.connector` позволяет [пользователям](concepts/users/accounts.md) Yandex Cloud подключаться к базам данных в [кластерах Valkey™](../managed-valkey/concepts/index.md) с помощью механизмов сервиса [Yandex Identity and Access Management](index.md).
 
 #### managed-redis.auditor {#managed-redis-auditor}
 
+Роль устарела (Deprecated). Используйте роль `managed-valkey.auditor`.
+
 Роль `managed-redis.auditor` позволяет просматривать информацию о [кластерах](../managed-valkey/concepts/index.md) Valkey™ и назначенных [правах доступа](concepts/access-control/index.md) к ним, о [хостах](../managed-valkey/concepts/instance-types.md) и [резервных копиях](../managed-valkey/concepts/backup.md) кластеров, а также о [квотах](../managed-valkey/concepts/limits.md#mrd-quotas) и операциях с ресурсами сервиса Yandex Managed Service for Valkey™.
 
 #### managed-redis.viewer {#managed-redis-viewer}
+
+Роль устарела (Deprecated). Используйте роль `managed-valkey.viewer`.
 
 Роль `managed-redis.viewer` позволяет просматривать информацию о хостах и кластерах Valkey™, логи их работы, а также данные о квотах и операциях с ресурсами сервиса.
 
@@ -6508,6 +6514,8 @@
 
 #### managed-redis.restorer {#managed-redis-restorer}
 
+Роль устарела (Deprecated). Используйте роль `managed-valkey.restorer`.
+
 Роль `managed-redis.restorer` позволяет восстанавливать кластеры Valkey™ из резервных копий, а также просматривать информацию о хостах и кластерах Valkey™, логи их работы, данные о квотах и операциях с ресурсами сервиса.
 
 Пользователи с этой ролью могут:
@@ -6526,9 +6534,13 @@
 
 #### managed-redis.user {#managed-redis-user}
 
+Роль устарела (Deprecated). Используйте роль `managed-valkey.user`.
+
 Роль `managed-redis.user` позволяет использовать [кластеры Valkey™](../managed-valkey/concepts/index.md).
 
 #### managed-redis.switcher {#managed-redis-switcher}
+
+Роль устарела (Deprecated). Используйте роль `managed-valkey.switcher`.
 
 Роль `managed-redis.switcher` позволяет переназначать хост-мастер в кластерах Valkey™, просматривать информацию о хостах и кластерах Valkey™, логи их работы, а также данные о квотах и операциях с ресурсами сервиса.
 
@@ -6549,6 +6561,8 @@
 
 #### managed-redis.operator {#managed-redis-operator}
 
+Роль устарела (Deprecated). Используйте роль `managed-valkey.operator`.
+
 Роль `managed-redis.operator` позволяет запускать и останавливать кластеры Valkey™, а также просматривать и изменять задания на их техническое обслуживание.
 
 Пользователи с этой ролью могут:
@@ -6566,6 +6580,8 @@
 Включает разрешения, предоставляемые ролью `managed-redis.maintenanceTask.editor`.
 
 #### managed-redis.editor {#managed-redis-editor}
+
+Роль устарела (Deprecated). Используйте роль `managed-valkey.editor`.
 
 Роль `managed-redis.editor` позволяет управлять кластерами Valkey™.
 
@@ -6589,6 +6605,8 @@
 
 #### managed-redis.admin {#managed-redis-admin}
 
+Роль устарела (Deprecated). Используйте роль `managed-valkey.admin`.
+
 Роль `managed-redis.admin` позволяет управлять кластерами Valkey™ и доступом к ним.
 
 Пользователи с этой ролью могут:
@@ -6611,11 +6629,15 @@
 
 #### managed-redis.maintenanceTask.viewer {#managed-redis-maintenanceTask-viewer}
 
+Роль устарела (Deprecated). Используйте роль `managed-valkey.maintenanceTask.viewer`.
+
 Роль `managed-redis.maintenanceTask.viewer` позволяет просматривать информацию о заданиях на [техническое обслуживание](../managed-valkey/concepts/maintenance.md) кластеров Valkey™, а также о таких [кластерах](../managed-valkey/concepts/index.md) и назначенных [правах доступа](concepts/access-control/index.md) к ним, о [хостах](../managed-valkey/concepts/instance-types.md) и [резервных копиях](../managed-valkey/concepts/backup.md) кластеров, о [квотах](../managed-valkey/concepts/limits.md#mrd-quotas) и операциях с ресурсами сервиса Yandex Managed Service for Valkey™.
 
 Включает разрешения, предоставляемые ролью `managed-redis.auditor`.
 
 #### managed-redis.maintenanceTask.editor {#managed-redis-maintenanceTask-editor}
+
+Роль устарела (Deprecated). Используйте роль `managed-valkey.maintenanceTask.editor`.
 
 Роль `managed-redis.maintenanceTask.editor` позволяет просматривать информацию о заданиях на [техническое обслуживание](../managed-valkey/concepts/maintenance.md) кластеров Valkey™ и изменять такие задания, просматривать информацию о [кластерах](../managed-valkey/concepts/index.md) Valkey™ и назначенных [правах доступа](concepts/access-control/index.md) к ним, о [хостах](../managed-valkey/concepts/instance-types.md) и [резервных копиях](../managed-valkey/concepts/backup.md) кластеров, а также о [квотах](../managed-valkey/concepts/limits.md#mrd-quotas) и операциях с ресурсами сервиса Yandex Managed Service for Valkey™.
 
@@ -6935,13 +6957,19 @@
 
 #### managed-mongodb.clusters.connector {#managed-mongodb-clusters-connector}
 
+Роль устарела (Deprecated). Используйте роль `storedoc.clusters.connector`.
+
 Роль `managed-mongodb.clusters.connector` позволяет [пользователям](concepts/users/accounts.md) Yandex Cloud подключаться к базам данных в [кластерах Yandex StoreDoc](../storedoc/concepts/index.md) с помощью механизмов сервиса [Yandex Identity and Access Management](index.md).
 
 #### managed-mongodb.auditor {#managed-mongodb-auditor}
 
+Роль устарела (Deprecated). Используйте роль `storedoc.auditor`.
+
 Роль `managed-mongodb.auditor` позволяет просматривать информацию о [кластерах Yandex StoreDoc](../storedoc/concepts/index.md) и назначенных [правах доступа](concepts/access-control/index.md) к ним, о [хостах](../storedoc/concepts/instance-types.md) и [резервных копиях](../storedoc/concepts/backup.md) кластеров, а также о [квотах](../storedoc/concepts/limits.md#mmg-quotas) и операциях с ресурсами сервиса.
 
 #### managed-mongodb.viewer {#managed-mongodb-viewer}
+
+Роль устарела (Deprecated). Используйте роль `storedoc.viewer`.
 
 Роль `managed-mongodb.viewer` позволяет просматривать информацию о кластерах, хостах, шардах, базах данных и пользователях Yandex StoreDoc, логи работы кластеров, а также данные о квотах и операциях с ресурсами сервиса.
 
@@ -6963,6 +6991,8 @@
 
 #### managed-mongodb.restorer {#managed-mongodb-restorer}
 
+Роль устарела (Deprecated). Используйте роль `storedoc.restorer`.
+
 Роль `managed-mongodb.restorer` позволяет восстанавливать кластеры Yandex StoreDoc из резервных копий, просматривать информацию о кластерах, хостах, шардах, базах данных и пользователях Yandex StoreDoc, логи работы кластеров, а также данные о квотах и операциях с ресурсами сервиса.
 
 Пользователи с этой ролью могут:
@@ -6983,9 +7013,13 @@
 
 #### managed-mongodb.user {#managed-mongodb-user}
 
+Роль устарела (Deprecated). Используйте роль `storedoc.user`.
+
 Роль `managed-mongodb.user` позволяет использовать [кластеры Yandex StoreDoc](../storedoc/concepts/index.md).
 
 #### managed-mongodb.switcher {#managed-mongodb-switcher}
+
+Роль устарела (Deprecated). Используйте роль `storedoc.switcher`.
 
 Роль `managed-mongodb.switcher` позволяет переназначать хост-мастер в кластерах Yandex StoreDoc, просматривать информацию о кластерах, хостах, шардах, базах данных и пользователях Yandex StoreDoc, логи работы кластеров, а также данные о квотах и операциях с ресурсами сервиса.
 
@@ -7008,6 +7042,8 @@
 
 #### managed-mongodb.operator {#managed-mongodb-operator}
 
+Роль устарела (Deprecated). Используйте роль `storedoc.operator`.
+
 Роль `managed-mongodb.operator` позволяет запускать и останавливать кластеры Yandex StoreDoc, а также просматривать и изменять задания на их техническое обслуживание.
 
 Пользователи с этой ролью могут:
@@ -7027,6 +7063,8 @@
 Включает разрешения, предоставляемые ролью `managed-mongodb.maintenanceTask.editor`.
 
 #### managed-mongodb.editor {#managed-mongodb-editor}
+
+Роль устарела (Deprecated). Используйте роль `storedoc.editor`.
 
 Роль `managed-mongodb.editor` позволяет управлять кластерами Yandex StoreDoc.
 
@@ -7052,6 +7090,8 @@
 
 #### managed-mongodb.admin {#managed-mongodb-admin}
 
+Роль устарела (Deprecated). Используйте роль `storedoc.admin`.
+
 Роль `managed-mongodb.admin` позволяет управлять кластерами Yandex StoreDoc и доступом к ним.
 
 Пользователи с этой ролью могут:
@@ -7076,11 +7116,15 @@
 
 #### managed-mongodb.maintenanceTask.viewer {#managed-mongodb-maintenanceTask-viewer}
 
+Роль устарела (Deprecated). Используйте роль `storedoc.maintenanceTask.viewer`.
+
 Роль `managed-mongodb.maintenanceTask.viewer` позволяет просматривать информацию о заданиях на [техническое обслуживание](../storedoc/concepts/maintenance.md) кластеров Yandex StoreDoc, а также о таких [кластерах](../storedoc/concepts/index.md) и назначенных [правах доступа](concepts/access-control/index.md) к ним, о [хостах](../storedoc/concepts/instance-types.md) и [резервных копиях](../storedoc/concepts/backup.md) кластеров, о [квотах](../storedoc/concepts/limits.md#mmg-quotas) и операциях с ресурсами сервиса.
 
 Включает разрешения, предоставляемые ролью `managed-mongodb.auditor`.
 
 #### managed-mongodb.maintenanceTask.editor {#managed-mongodb-maintenanceTask-editor}
+
+Роль устарела (Deprecated). Используйте роль `storedoc.maintenanceTask.editor`.
 
 Роль `managed-mongodb.maintenanceTask.editor` позволяет просматривать информацию о заданиях на [техническое обслуживание](../storedoc/concepts/maintenance.md) кластеров Yandex StoreDoc и изменять такие задания, просматривать информацию о [кластерах Yandex StoreDoc](../storedoc/concepts/index.md) и назначенных [правах доступа](concepts/access-control/index.md) к ним, о [хостах](../storedoc/concepts/instance-types.md) и [резервных копиях](../storedoc/concepts/backup.md) кластеров, а также о [квотах](../storedoc/concepts/limits.md#mmg-quotas) и операциях с ресурсами сервиса.
 

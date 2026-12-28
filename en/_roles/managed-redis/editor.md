@@ -1,4 +1,6 @@
 
+This role is deprecated. Use the `managed-valkey.editor` role instead.
+
 The `managed-redis.editor` role enables managing {{ VLK }} clusters.
 
 Users with this role can:

@@ -367,7 +367,7 @@
      curl \
        --request POST \
        --header "Authorization: Bearer $IAM_TOKEN" \
-       --url 'https://mdb.api.cloud.yandex.net/managed-clickhouse/v1/clusters/<идентификатор_кластера>/extensions'
+       --url 'https://mdb.api.cloud.yandex.net/managed-clickhouse/v1/clusters/<идентификатор_кластера>/extensions' \
        --data '{
                  "extensionSpec": {
                    "name": "<имя_расширения>"
@@ -455,7 +455,7 @@
      curl \
        --request PATCH \
        --header "Authorization: Bearer $IAM_TOKEN" \
-       --url 'https://mdb.api.cloud.yandex.net/managed-clickhouse/v1/clusters/<идентификатор_кластера>/extensions/<имя_расширения>'
+       --url 'https://mdb.api.cloud.yandex.net/managed-clickhouse/v1/clusters/<идентификатор_кластера>/extensions/<имя_расширения>' \
        --data '{
                  "extensionSpec": {
                    "name": "<имя_расширения>"
@@ -614,7 +614,7 @@
      curl \
        --request POST \
        --header "Authorization: Bearer $IAM_TOKEN" \
-       --url 'https://mdb.api.cloud.yandex.net/managed-clickhouse/v1/clusters/<идентификатор_кластера>/extensions:batchSet'
+       --url 'https://mdb.api.cloud.yandex.net/managed-clickhouse/v1/clusters/<идентификатор_кластера>/extensions:batchSet' \
        --data '{
                  "extensionSpec": [
                    {

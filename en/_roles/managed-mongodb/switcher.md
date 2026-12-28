@@ -1,4 +1,6 @@
 
+This role is deprecated. Use the `storedoc.switcher` role instead.
+
 The `managed-mongodb.switcher` role enables re-assigning the master host in {{ SD }} clusters and viewing info on {{ SD }} clusters, hosts, shards, databases, users, cluster logs, quotas, and resource operations.
 
 Users with this role can:

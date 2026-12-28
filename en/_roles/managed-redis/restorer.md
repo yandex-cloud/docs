@@ -1,4 +1,6 @@
 
+This role is deprecated. Use the `managed-valkey.restorer` role instead.
+
 The `managed-redis.restorer` role enables restoring {{ VLK }} clusters from backups, viewing info on {{ VLK }} hosts, clusters, and their logs, as well as on quotas and resource operations.
 
 Users with this role can:

@@ -50,7 +50,7 @@ Managed Service for ClickHouse® позволяет управлять поль�
   Чтобы получить список пользователей кластера, выполните команду:
 
   ```bash
-  yc managed-clickhouse user list
+  yc managed-clickhouse user list \
      --cluster-name=<имя_кластера>
   ```
 

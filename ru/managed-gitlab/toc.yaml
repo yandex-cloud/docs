@@ -17,6 +17,8 @@ items:
         href: operations/instance/instance-stop.md
       - name: Изменение настроек инстанса
         href: operations/instance/instance-update.md
+      - name: Использовать свой домен и сертификат
+        href: operations/instance/custom-domain.md
       - name: Управление резервными копиями
         href: operations/instance/instance-backups.md
       - name: Миграция из пользовательской инсталляции {{ GL }}
@@ -77,6 +79,8 @@ items:
     items:
       - name: Взаимосвязь ресурсов сервиса
         href: concepts/index.md
+      - name: Домены и TLS-сертификаты
+        href: concepts/domains-and-certificates.md
       - name: Преимущества сервиса перед пользовательской инсталляцией {{ GL }}
         href: concepts/managed-gitlab-vs-custom-installation.md
       - name: Порядок миграции из пользовательской инсталляции {{ GL }}

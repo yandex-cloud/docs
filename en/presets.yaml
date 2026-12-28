@@ -1800,25 +1800,60 @@ default:
         action_start_7MWxe: Launch now
         action_start-workflow_njaSz: New launch
         title_cicd_qoXmk: CI/CD
+        value_status-created_9AAET: Queued
         value_succeeded_3Dd8C: Success
       lib:
+        create_sQVYw: Create
         home_t2KmK: Home
         organizations_5CjkW: Organizations
+        repositories_vLJYc: Repositories
+        repository_7N1xt: Repository
         settings_cwUYS: Settings
         value_role-org-admin_sTd3t: Organization admin
         value_role-org-owner_f9UaR: Organization owner
+        visibility_internal_mAn8y: Internal
+        visibility_private_cAVRE: Private
+        visibility_public_jKYXV: Public
       mainApp:
         route_repositories_hzdYT: Repositories
         route_security_4Dbxc: Security
         route_security-overview_dQuX9: Overview
         route_service-connections_2PPgz: Service connections
+      orgCommon:
+        title_organization-settings_w5Ur9: Organization settings
       repo:
         action_cicd_4jypo: CI/CD
         action_commit_brj4B: Commit changes
         action_edit_ahQT7: Edit
+        branches_pLA5W: Branches
+        button_commit_si86H: Commit changes
+        button_use-template_ttBnP: Use template
+        code_raqgr: Code
+        default-branch-label_dCMkT: Default
+        field_after-commit-action_mKjo4: After commit action
+        field_commit-branch_d1Mzi: Commit branch
+        field_commit-message_sfUsG: Commit message
+        field_text_commit-directly-to-the-branch_mBfk8: 'Commit directly to the branch:'
+        option_just-commit_to5sC: Just commit
+        title_navigation-automations_qSpsZ: Automations
+        title_navigation-repository-settings_35xCK: Repository settings
+      repoCreate:
+        button_browse-templates_bP3xB: Browse templates
+        button_create-repo_nMrwv: Create repository
+        button_preview-template_2WJAq: Preview
+        section_template_vc5Jc: Repository template
+        title_create-blank_2CxnQ: Blank repository
+        title_new-repo-details_riAaE: Your new repository details
+        title_owner-field_7gbCn: Owner
+        title_repo-field_p5MD3: Name
+        title_system-templates_8rLGu: System templates
+        title_visibility_gvkRA: Visibility
+      repoSettings:
+        field_description_1274t: Description
       serviceConnections:
         button_add-connection_6Bj7i: New service connection
         button_create-connection_uyK29: Create service connection
+        field_name_sYZ26: Name
         section_basic_wmaiy: Basic information
         section_cloud-settings_tDMfn: Yandex Cloud settings
         section_scope_9gXcu: Scope
@@ -3144,6 +3179,28 @@ default:
         support: Support
     yacloud_quotas:
       quotas:
+        apploadbalancer:
+          backendGroups:
+            count: >-
+              Number of [backend
+              groups](https://yandex.cloud/en/docs/application-load-balancer/concepts/backend-group)
+          httpRouters:
+            count: >-
+              Number of [HTTP
+              routers](https://yandex.cloud/en/docs/application-load-balancer/concepts/http-router)
+          loadBalancers:
+            count: >-
+              Number of [load
+              balancers](https://yandex.cloud/en/docs/application-load-balancer/concepts/application-load-balancer)
+          targetGroups:
+            count: >-
+              Number of [target
+              groups](https://yandex.cloud/en/docs/application-load-balancer/concepts/target-group)
+        audit-trails:
+          trails:
+            count: >-
+              Number of [audit
+              trails](https://yandex.cloud/en/docs/audit-trails/concepts/trail)
         compute:
           disks:
             count: Number of disks
@@ -3178,6 +3235,29 @@ default:
             count: Number of service accounts linked to the federation
           serviceAccounts:
             count: Number of service accounts
+        kms:
+          asymmetricEncryptionKeys:
+            count: >-
+              Number of [asymmetric encryption
+              keys](https://yandex.cloud/en/docs/kms/concepts/asymmetric-encryption-key)
+          asymmetricSignatureKeys:
+            count: >-
+              Number of [asymmetric signature
+              keys](https://yandex.cloud/en/docs/kms/concepts/asymmetric-signature-key)
+          keys:
+            count: >-
+              Number of [symmetric
+              keys](https://yandex.cloud/en/docs/kms/concepts/key)
+        lockbox:
+          secrets:
+            count: >-
+              Number of
+              [secrets](https://yandex.cloud/en/docs/lockbox/concepts/secret#secret)
+          versions:
+            count: >-
+              Number of
+              [versions](https://yandex.cloud/en/docs/lockbox/concepts/secret#version)
+              per secret
         mdb:
           cpu:
             count: Number of vCPUs
@@ -3196,9 +3276,149 @@ default:
             count: Number of users in all federations in an organization
           linkedApplications:
             count: Number of linked applications in organization
+        postbox:
+          configurationSets:
+            count: >-
+              Maximum number of
+              [configurations](https://yandex.cloud/en/docs/postbox/concepts/glossary#configuration)
+          email:
+            size: >-
+              Maximum size of an email with
+              [attachments](https://yandex.cloud/en/docs/postbox/concepts/restrictions)
+          emailsSent:
+            count: >-
+              Maximum number of emails that can be
+              [sent](https://yandex.cloud/en/docs/postbox/operations/send-email#send-email)
+              within a 24-hour time interval
         serverless:
           triggers:
             count: Number of triggers
+        smart-web-security:
+          advancedRateLimiterProfileRules:
+            count: >-
+              Total number of [ARL profile
+              rules](https://yandex.cloud/en/docs/smartwebsecurity/concepts/rules#arl-rules)
+          advancedRateLimiterProfiles:
+            count: >-
+              Number of [ARL
+              profiles](https://yandex.cloud/en/docs/smartwebsecurity/concepts/arl)
+          asnMatchListItems:
+            count: >-
+              Number of
+              [items](https://yandex.cloud/en/docs/smartwebsecurity/concepts/lists#user-rules)
+              per ASN list
+          asnMatchLists:
+            count: >-
+              Number of [ASN
+              lists](https://yandex.cloud/en/docs/smartwebsecurity/concepts/lists#user-rules)
+          asnMatchListsPerProfile:
+            count: >-
+              Total number of [ASN
+              lists](https://yandex.cloud/en/docs/smartwebsecurity/concepts/lists#user-rules)
+              per profile (including repetitions)
+          customPages:
+            count: >-
+              Total number of [response
+              templates](https://yandex.cloud/en/docs/smartwebsecurity/concepts/response-templates)
+          ipMatchers:
+            count: >-
+              Total number of IP address mapping
+              [conditions](https://yandex.cloud/en/docs/smartwebsecurity/concepts/conditions)
+          ipMatchListItems:
+            count: >-
+              Number of
+              [items](https://yandex.cloud/en/docs/smartwebsecurity/concepts/lists#user-rules)
+              per IP address list
+          ipMatchLists:
+            count: >-
+              Number of [IP address
+              lists](https://yandex.cloud/en/docs/smartwebsecurity/concepts/lists#user-rules)
+          ipMatchListsPerProfile:
+            count: >-
+              Total number of [IP address
+              lists](https://yandex.cloud/en/docs/smartwebsecurity/concepts/lists#user-rules)
+              per profile (including repetitions)
+          loadBalancerDomains:
+            count: >-
+              Total number of
+              [domains](https://yandex.cloud/en/docs/smartwebsecurity/concepts/domain-protect#domain)
+              across all [proxy
+              servers](https://yandex.cloud/en/docs/smartwebsecurity/concepts/domain-protect#proxy)
+          loadBalancerDomainsPerBalancer:
+            count: >-
+              Number of
+              [domains](https://yandex.cloud/en/docs/smartwebsecurity/concepts/domain-protect#domain)
+              per [proxy
+              server](https://yandex.cloud/en/docs/smartwebsecurity/concepts/domain-protect#proxy)
+          loadBalancers:
+            count: >-
+              Total number of [proxy
+              servers](https://yandex.cloud/en/docs/smartwebsecurity/concepts/domain-protect#proxy)
+          regExpMatchListItems:
+            count: >-
+              Number of
+              [items](https://yandex.cloud/en/docs/smartwebsecurity/concepts/lists#user-rules)
+              per regular expression list
+          regExpMatchLists:
+            count: >-
+              Number of [regular expression
+              lists](https://yandex.cloud/en/docs/smartwebsecurity/concepts/lists#user-rules)
+          regExpMatchListsPerProfile:
+            count: >-
+              Total number of [regular expression
+              lists](https://yandex.cloud/en/docs/smartwebsecurity/concepts/lists#user-rules)
+              per profile (including repetitions)
+          securityProfileRules:
+            count: >-
+              Total number of
+              [rules](https://yandex.cloud/en/docs/smartwebsecurity/concepts/rules)
+              across all security profiles
+          securityProfiles:
+            count: >-
+              Number of [security
+              profiles](https://yandex.cloud/en/docs/smartwebsecurity/concepts/profiles)
+          strMatchListItems:
+            count: >-
+              Number of
+              [items](https://yandex.cloud/en/docs/smartwebsecurity/concepts/lists#user-rules)
+              per string list
+          strMatchLists:
+            count: >-
+              Number of [string
+              lists](https://yandex.cloud/en/docs/smartwebsecurity/concepts/lists#user-rules)
+          strMatchListsPerProfile:
+            count: >-
+              Total number of [string
+              lists](https://yandex.cloud/en/docs/smartwebsecurity/concepts/lists#user-rules)
+              per profile (including repetitions)
+          uniqueAsnMatchListsPerProfile:
+            count: >-
+              Number of unique [ASN
+              lists](https://yandex.cloud/en/docs/smartwebsecurity/concepts/lists#user-rules)
+              per profile
+          uniqueIPMatchListsPerProfile:
+            count: >-
+              Number of unique [IP address
+              lists](https://yandex.cloud/en/docs/smartwebsecurity/concepts/lists#user-rules)
+              per profile
+          uniqueRegExpMatchListsPerProfile:
+            count: >-
+              Number of unique [regular expression
+              lists](https://yandex.cloud/en/docs/smartwebsecurity/concepts/lists#user-rules)
+              per profile
+          uniqueStrMatchListsPerProfile:
+            count: >-
+              Number of unique [string
+              lists](https://yandex.cloud/en/docs/smartwebsecurity/concepts/lists#user-rules)
+              per profile
+          wafProfileExclusionRules:
+            count: >-
+              Total number of [WAF exclusion
+              rules](https://yandex.cloud/en/docs/smartwebsecurity/concepts/waf#exclusion-rules)
+          wafProfiles:
+            count: >-
+              Number of [WAF
+              profiles](https://yandex.cloud/en/docs/smartwebsecurity/concepts/waf)
         storage:
           volume:
             size-key-value: Storage volume
@@ -4481,7 +4701,7 @@ default:
           label_title: Disks
           popup_detach-disk_button_detach: Detach
         field_additional_vt356: Additional
-        field_disk-autodelete_qZn4x: Delete along with the virtual machine
+        field_disk-autodelete_qZn4x: Delete disk with the VM
         file-storages_pNPw1: File storages
         group:
           edit:
@@ -5229,7 +5449,7 @@ default:
         label_pxf-sources: Data sources (PXF)
         label_user-auth: User authentication
         label-analyze-timeout: ANALYZE timeout
-        label-start-time: Start time (UTC)
+        label-start-time: Start time
         label-vacuum-timeout: VACUUM timeout
         LoggingSection:
           commandCenter_e9fKV: Command Center logs
@@ -5420,8 +5640,8 @@ default:
         vlan-id_2wghK: VLAN ID
       k8s:
         access:
-          button_filter-create-sa: Create service account
-          label_service-accounts: ServiceAccounts
+          button_filter-create-sa: Create ServiceAccount
+          label_service-accounts: Service Accounts
           popup-add-sa_field_name: Name
           popup-add-sa_field_namespace: Namespace
         baremetal-node-groups:
@@ -5458,14 +5678,14 @@ default:
             section_master: Master configuration
           switch_access: Access management
           switch_cluster-overview: Cluster management
-          switch_configuration: ConfigMaps and Secrets
-          switch_custom-resources: Custom resources
+          switch_configuration: Config Maps and Secrets
+          switch_custom-resources: CRD
           switch_events: Events
           switch_k8s-resources: Kubernetes resources
           switch_marketplace: Marketplace
           switch_namespaces: Namespaces
           switch_network: Services and Ingresses
-          switch_storage: Persistent volumes
+          switch_storage: Storage
           switch_workloads: Workload
         Cluster:
           CommonInfo:
@@ -5486,7 +5706,7 @@ default:
             field_node-service-account: Service account for nodes
             field_release-channel: Release channel
             field_service-account: Service account for resources
-            field_service-cidr: CIDR services
+            field_service-cidr: Service CIDR
             field_subnetwork: Subnet
             label_logging-enabled: Write logs
             label_master-computing-resources: Computing resources
@@ -5510,10 +5730,10 @@ default:
             value_maintenance-disabled: Disable
             value_maintenance-weekly: Custom
         configuration:
-          label_config-maps: ConfigMaps
+          label_config-maps: Config Maps
           label_secrets: Secrets
         custom-resources:
-          label_tab-resources: Resources
+          label_tab-resources: Custom Resources
         IAMService:
           ClusterIAMSection:
             iam-issuer_iKJcv: Issuer URL
@@ -5591,18 +5811,18 @@ default:
         storage:
           button_action-add-default: Use as default
           button_action-remove-default: Don't use as default
-          label_pv: PersistentVolumes
-          label_pvc: PersistentVolumeClaims
-          label_storage-classes: StorageClasses
+          label_pv: Persistent Volumes
+          label_pvc: Persistent Volume Claims
+          label_storage-classes: Storage Classes
         switch_operations: Operations
         workloads:
-          label_cron-jobs: CronJobs
-          label_daemon-sets: DaemonSets
+          label_cron-jobs: Cron Jobs
+          label_daemon-sets: Daemon Sets
           label_deployments: Deployments
           label_hpa: HPA
           label_jobs: Jobs
           label_pods: Pods
-          label_stateful-sets: StatefulSets
+          label_stateful-sets: Stateful Sets
           label_tab-logs: Logs
           label_tab-monitoring: Monitoring
           label_tab-yaml: YAML
@@ -6135,7 +6355,7 @@ default:
           additional-field-serverless: Serverless access
           additional-field-websql-service: WebSQL access
           backup-retain-period: Retention period for automatic backups, days
-          backup-window-start: Backup start time (UTC)
+          backup-window-start: Backup start time
           base_field_description: Description
           base_field_environment: Environment
           base_field_fcv: Compatibility version
@@ -6178,7 +6398,7 @@ default:
           field_assign-public-ip: Public access
           field_cluster-mode: Cluster sharding
           field_copy_schema: Copy the data schema
-          field_date: Date and time of recovery (UTC)
+          field_date: Recovery date and time
           field_diagnostics-enabled: Statistics sampling
           field_diagnostics-sessions-interval: Sessions sampling interval
           field_diagnostics-statements-interval: Statements sampling interval
@@ -7033,7 +7253,6 @@ default:
           button_upload: Upload
           cors:
             button_action-edit: Configure
-            button_save: Save
             field_allowed-headers: Allowed Headers
             field_allowed-methods: Allowed Methods
             field_allowed-origins: Allowed Origins

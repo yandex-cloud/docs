@@ -25,7 +25,7 @@
   Чтобы получить список баз данных в кластере, выполните команду:
 
   ```bash
-  yc managed-mongodb database list
+  yc managed-mongodb database list \
      --cluster-name <имя_кластера>
   ```
 
@@ -602,7 +602,7 @@
   Чтобы удалить базу данных, выполните команду:
 
   ```bash
-  yc managed-mongodb database delete <имя_БД>
+  yc managed-mongodb database delete <имя_БД> \
      --cluster-name <имя_кластера>
   ```
 

@@ -16,4 +16,6 @@ alternate:
 
 {% include [increase-quotas.md](../../_includes/increase-quotas.md) %}
 
+Unless otherwise specified, quotas apply per cloud.
+
 {% include [sws-limits](../../_includes/sws-limits.md) %}

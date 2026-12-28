@@ -27,8 +27,8 @@
 ### Необходимые платные ресурсы {#paid-resources}
 
 В стоимость поддержки инфраструктуры входит:
-* Плата за хранение созданных Docker-образов ([тарифы Container Registry](../../container-registry/pricing.md).
-* Плата за количество вызовов контейнера, вычислительные ресурсы, выделенные для выполнения приложения, и исходящий трафик ([тарифы Serverless Containers](../../serverless-containers/pricing.md).
+* Плата за хранение созданных Docker-образов ([тарифы Container Registry](../../container-registry/pricing.md)).
+* Плата за количество вызовов контейнера, вычислительные ресурсы, выделенные для выполнения приложения, и исходящий трафик ([тарифы Serverless Containers](../../serverless-containers/pricing.md)).
 
 ## Создайте сервисный аккаунт {#create-sa}
 
@@ -57,7 +57,7 @@
 
       ```bash
       yc iam service-account create \
-        --name github-action
+        --name github-action \
         --folder-name <имя_каталога>
       ```
 
@@ -128,17 +128,19 @@
 
 - CLI {#cli}
 
-  Создайте реестр `github-action`:
+  Создайте реестр `github-action` в том же каталоге, что и сервисный аккаунт:
 
   ```bash
-  yc container registry create --name github-action
+  yc container registry create \
+    --name github-action \
+    --folder-name <имя_каталога>
   ```
 
   Результат:
 
   ```text
   id: crpd50616s9a********
-  folder_id: b1g88tflru0e********
+  folder_id: b0g12ga82bcv********
   name: github-action
   status: ACTIVE
   created_at: "2025-10-03T10:34:06.601Z"
@@ -167,7 +169,7 @@
   1. Перейдите на вкладку ![image](../../_assets/console-icons/archive.svg) **Пустой репозиторий**.
   1. В блоке **Сведения о новом репозитории**:
       * В поле **Владелец** выберите [организацию](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/#org), в которой вы создали сервисный аккаунт в Yandex Cloud.
-      * В поле **Название** укажите название репозитория. 
+      * В поле **Название** укажите название репозитория.
 
         Название должно быть уникальным в пределах организации и может содержать следующие [ASCII-символы](https://ru.wikipedia.org/wiki/ASCII): строчные и заглавные буквы латинского алфавита, цифры, запятые, дефисы и подчеркивания.
 
@@ -175,11 +177,12 @@
 
       * (опционально) В поле **Описание** укажите описание репозитория.
 
-  1. В блоке **Шаблон репозитория** нажмите **Просмотр шаблонов**, выберите шаблон [yc-ci-cd-serverless](https://sourcecraft.dev/sourcecraft/yc-ci-cd-serverless) и нажмите **Использовать шаблон**.
+  1. В блоке **Шаблон репозитория** нажмите **Просмотр шаблонов**. На вкладке **Системные шаблоны** выберите шаблон [yc-ci-cd-serverless](https://sourcecraft.dev/sourcecraft/yc-ci-cd-serverless) и нажмите **Использовать шаблон**.
 
       Чтобы посмотреть содержимое шаблона, нажмите **Предварительный просмотр**.
 
       В шаблоне содержатся:
+
       * файл [.sourcecraft/ci.yaml](https://sourcecraft.dev/sourcecraft/yc-ci-cd-serverless/browse/.sourcecraft/ci.yaml) с предустановленной конфигурацией CI/CD-процесса, который запускается при создании коммита и выполняет следующее:
         * Получает IAM-токен Yandex Cloud с помощью сервисного подключения с именем `default-service-connection`.
         * Устанавливает в окружение [процессора](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/ci-cd#workers) утилиту [Docker Buildx](https://github.com/docker/buildx) с помощью GitHub Action [Docker Setup Buildx](https://github.com/marketplace/actions/docker-setup-buildx).
@@ -187,6 +190,12 @@
         * Собирает Docker-образ из `Dockerfile`, размещенного в корне репозитория, и отправляет образ в Container Registry с помощью GitHub Action [Build and push Docker images](https://github.com/marketplace/actions/build-and-push-docker-images).
         * Разворачивает контейнер в Serverless Containers из собранного Docker-образа.
       * файлы [Dockerfile](https://sourcecraft.dev/sourcecraft/yc-ci-cd-serverless/browse/Dockerfile), [index.html](https://sourcecraft.dev/sourcecraft/yc-ci-cd-serverless/browse/index.html) и [docker/nginx/conf.d/default.conf](https://sourcecraft.dev/sourcecraft/yc-ci-cd-serverless/browse/docker/nginx/conf.d/default.conf) с конфигурацией контейнера со статическим веб‑приложением на базе [Nginx](https://nginx.org/ru/).
+
+  1. В поле **Видимость** выберите тип доступа к репозиторию:
+
+      * **Публичный** — доступ к просмотру репозитория будут иметь все пользователи интернета без аутентификации. Доступ к изменению репозитория будут иметь только приглашенные пользователи.
+      * **Внутренний** — доступ к просмотру и изменению репозитория будут иметь только пользователи организации, в которой создан репозиторий.
+      * **Приватный** — доступ к просмотру и изменению репозитория будут иметь только приглашенные пользователи.
 
   1. Нажмите **Создать репозиторий**.
 
@@ -198,17 +207,14 @@
 
 - Интерфейс Sourcecraft {#src}
 
-  1. Откройте [главную страницу](https://sourcecraft.dev) Sourcecraft.
-  1. Внизу левой панели нажмите **Учётная запись** ![image](../../_assets/console-icons/chevron-right.svg). Если меню свернуто, нажмите на свой аватар.
-  1. Выберите ![image](../../_assets/console-icons/briefcase.svg) **Организации**.
-  1. Выберите организацию, в которой вы создали сервисный аккаунт в Yandex Cloud.
-  1. На странице организации в разделе ![image](../../_assets/console-icons/sliders.svg) **Настройки организации** перейдите в секцию ![image](../../_assets/console-icons/cloud-nut-hex.svg) **Сервисные подключения**.
-  1. Нажмите **Новое сервисное подключение**.
-  1. В блоке **Базовая информация** укажите имя сервисного подключения `default-service-connection`.
+  1. Откройте [дашборд Sourcecraft](https://sourcecraft.dev/me/dashboard). Чтобы сменить организацию, нажмите ![image](../../_assets/console-icons/chevron-down.svg) справа от ее названия вверху страницы и выберите нужную организацию.
+  1. На панели слева выберите ![image](../../_assets/console-icons/sliders.svg) **Настройки организации** → ![image](../../_assets/console-icons/cloud-nut-hex.svg) **Сервисные подключения**.
+  1. Нажмите ![plus](../../_assets/console-icons/plus.svg) **Новое сервисное подключение**.
+  1. В блоке **Базовая информация** в поле **Имя** укажите `default-service-connection`.
   1. В блоке **Область применения** выберите созданный ранее репозиторий.
   1. В блоке **Настройки Yandex Cloud** выберите:
 
-      * Каталог, в котором ранее вы развернули облачную инфраструктуру и назначили роль сервисному аккаунту.
+      * Каталог, в котором вы создали сервисный аккаунт и реестр.
       * Сервисный аккаунт `github-action`.
 
         {% note tip %}
@@ -229,7 +235,7 @@
 
 {% note info %}
 
-Вы также можете создать сервисное подключение на уровне репозитория. В этом случае оно будет доступно только для этого репозитория. Подробнее в разделе [{#T}](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/service-connections#create-service-connection).
+Вы также можете создать сервисное подключение на уровне репозитория. В этом случае оно будет доступно только для этого репозитория. Подробнее в разделе [Создать сервисное подключение](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/service-connections#create-service-connection).
 
 {% endnote %}
 
@@ -242,7 +248,9 @@
   1. Откройте [дашборд Sourcecraft](https://sourcecraft.dev/me/dashboard). Чтобы сменить организацию, нажмите ![image](../../_assets/console-icons/chevron-down.svg) справа от ее названия вверху страницы и выберите нужную организацию.
   1. На панели слева выберите ![image](../../_assets/console-icons/archive.svg) **Репозитории**.
   1. Выберите созданный ранее репозиторий.
-  1. Выберите файл `.sourcecraft/ci.yaml`.
+  1. На странице репозитория в разделе ![image](../../_assets/console-icons/code.svg) **Код** перейдите в секцию ![image](../../_assets/console-icons/code-trunk.svg) **Ветки**.
+  1. Выберите ветку с меткой **По умолчанию**.
+  1. Откройте файл `.sourcecraft/ci.yaml`.
   1. В правом верхнем углу нажмите ![image](../../_assets/console-icons/pencil.svg) **Редактировать**.
   1. В параметре `YC_DOCKER_REGISTRY_URI` укажите идентификатор созданного [ранее](#create-registry) реестра:
 
@@ -253,9 +261,9 @@
   1. В правом верхнем углу нажмите **Сохранить изменения**.
   1. Сделайте коммит:
 
-      1. Введите сообщение об изменениях.
-      1. В блоке **Ветка изменений** выберите **Сохранить непосредственно в ветку: main**.
-      1. В блоке **Действие после сохранения изменений** выберите **Просто сохранить**.
+      1. В поле **Сообщение коммита** опишите изменения.
+      1. В блоке **Ветка коммита** выберите **Сохранить непосредственно в ветку:** `<имя_ветки>`. Убедитесь, что указана ветка, в которой вы открыли файл.
+      1. Если доступен блок **Действие после сохранения изменений**, выберите **Просто сохранить**.
       1. Нажмите **Сохранить изменения**.
 
 {% endlist %}
@@ -294,10 +302,11 @@
 
   ```bash
   yc serverless container revision list \
-    --container-name demo-serverless-container1
+    --container-name demo-serverless-container1 \
+    --folder-name <имя_каталога>
   ```
 
-  Где `--container-name` — имя контейнера, указанное в `.sourcecraft/ci.yaml`.
+  Укажите в `--container-name` имя контейнера из `.sourcecraft/ci.yaml`, а в `--folder-name` — имя каталога, выбранного при создании сервисного подключения.
 
   Результат:
 
@@ -311,7 +320,7 @@
 
 - API {#api}
 
-  Воспользуйтесь методом REST API [listRevisions](../../serverless-containers/containers/api-ref/Container/listRevisions.md) для ресурса [Container](../../serverless-containers/containers/api-ref/Container/index.md) или вызовом gRPC API [RegistryService/CreateRegistryRequest](../../serverless-containers/containers/api-ref/grpc/Container/listRevisions.md).
+  Воспользуйтесь методом REST API [listRevisions](../../serverless-containers/containers/api-ref/Container/listRevisions.md) для ресурса [Container](../../serverless-containers/containers/api-ref/Container/index.md) или вызовом gRPC API [ContainerService/ListRevisions](../../serverless-containers/containers/api-ref/grpc/Container/listRevisions.md).
 
 {% endlist %}
 

@@ -194,6 +194,159 @@ items:
                 items:
                   - href: sdk/CloudVideoPlayerSDKUI/VideoView.md
                     name: VideoView
+          - name: Android
+            items:
+              - name: Начало работы
+                href: sdk/android/getting-started.md
+              - name: Управление воспроизведением и события
+                href: sdk/android/playback-and-events.md
+              - name: Выбор качества видео, аудиодорожки и субтитров
+                href: sdk/android/track-selection.md
+              - name: Интерфейс плеера и оформление субтитров
+                href: sdk/android/player-ui-and-subtitles.md
+              - name: Фоновое воспроизведение
+                href: sdk/android/background-playback.md
+              - name: Режим «Картинка в картинке»
+                href: sdk/android/pip-integration.md
+              - name: Телеметрия плеера
+                href: sdk/android/analytics-and-tracking.md
+              - name: Обработка ошибок
+                href: sdk/android/error-handling.md
+              - name: Справочник API
+                items:
+                  - name: Обзор
+                    href: sdk/android/api/index.md
+                  - name: Создание плеера
+                    items:
+                      - name: AudioConfig
+                        href: sdk/android/api/cloud-video-player-api/AudioConfig.md
+                      - name: CloudVideoPlayer
+                        href: >-
+                          sdk/android/api/cloud-video-player-api/CloudVideoPlayer.md
+                      - name: CloudVideoPlayerFactory
+                        href: >-
+                          sdk/android/api/cloud-video-player-api/CloudVideoPlayerFactory.md
+                      - name: CloudVideoPlayerUtil
+                        href: >-
+                          sdk/android/api/cloud-video-player/CloudVideoPlayerUtil.md
+                      - name: Credentials
+                        href: sdk/android/api/cloud-video-player-api/Credentials.md
+                      - name: DeviceInfoConfig
+                        href: >-
+                          sdk/android/api/cloud-video-player-api/DeviceInfoConfig.md
+                      - name: DrmConfig
+                        href: sdk/android/api/cloud-video-player-api/DrmConfig.md
+                      - name: PlayerInitConfig
+                        href: >-
+                          sdk/android/api/cloud-video-player-api/PlayerInitConfig.md
+                  - name: Воспроизведение
+                    items:
+                      - name: PlaybackConfig
+                        href: >-
+                          sdk/android/api/cloud-video-player-api/PlaybackConfig.md
+                      - name: PlayerState
+                        href: sdk/android/api/cloud-video-player-api/PlayerState.md
+                      - name: PositionRange
+                        href: >-
+                          sdk/android/api/cloud-video-player-api/PositionRange.md
+                      - name: RepeatMode
+                        href: sdk/android/api/cloud-video-player-api/RepeatMode.md
+                      - name: VideoData
+                        href: sdk/android/api/cloud-video-player-api/VideoData.md
+                      - name: VideoSize
+                        href: sdk/android/api/cloud-video-player-api/VideoSize.md
+                      - name: VideoType
+                        href: sdk/android/api/cloud-video-player-api/VideoType.md
+                  - name: События плеера
+                    items:
+                      - name: PlayerListener
+                        href: >-
+                          sdk/android/api/cloud-video-player-api/PlayerListener.md
+                      - name: PlayerStateListener
+                        href: >-
+                          sdk/android/api/cloud-video-player-api/PlayerStateListener.md
+                  - name: Дорожки и качество
+                    items:
+                      - name: Format
+                        href: sdk/android/api/cloud-video-player-api/Format.md
+                      - name: TrackType
+                        href: sdk/android/api/cloud-video-player-api/TrackType.md
+                      - name: TrackVariant
+                        href: sdk/android/api/cloud-video-player-api/TrackVariant.md
+                  - name: Субтитры
+                    items:
+                      - name: CaptionStyleCompat
+                        href: >-
+                          sdk/android/api/cloud-video-player-ui/CaptionStyleCompat.md
+                      - name: Cue
+                        href: sdk/android/api/cloud-video-player-api/Cue.md
+                      - name: CueGroup
+                        href: sdk/android/api/cloud-video-player-api/CueGroup.md
+                      - name: SubtitleView
+                        href: sdk/android/api/cloud-video-player-ui/SubtitleView.md
+                  - name: Интерфейс плеера
+                    items:
+                      - name: CloudPlayerDebugView
+                        href: >-
+                          sdk/android/api/cloud-video-player-debug-ui/CloudPlayerDebugView.md
+                      - name: CloudVideoPlayerAspectRatioFrameLayout
+                        href: >-
+                          sdk/android/api/cloud-video-player-ui/CloudVideoPlayerAspectRatioFrameLayout.md
+                      - name: CloudVideoPlayerSkinView
+                        href: >-
+                          sdk/android/api/cloud-video-player-ui/CloudVideoPlayerSkinView.md
+                      - name: CloudVideoPlayerView
+                        href: >-
+                          sdk/android/api/cloud-video-player-ui/CloudVideoPlayerView.md
+                      - name: DoubleClickListener
+                        href: >-
+                          sdk/android/api/cloud-video-player-ui/DoubleClickListener.md
+                  - name: Фоновое воспроизведение и режим «Картинка в картинке»
+                    items:
+                      - name: CloudMedia
+                        href: >-
+                          sdk/android/api/cloud-video-player-mediasession/CloudMedia.md
+                      - name: CloudMediaConfig
+                        href: >-
+                          sdk/android/api/cloud-video-player-mediasession/CloudMediaConfig.md
+                      - name: CloudPlayerBackgroundManager
+                        href: >-
+                          sdk/android/api/cloud-video-player-mediasession/CloudPlayerBackgroundManager.md
+                  - name: Телеметрия
+                    items:
+                      - name: TrackingConfig
+                        href: >-
+                          sdk/android/api/cloud-video-player-api/TrackingConfig.md
+                      - name: TrackingUrlParams
+                        href: >-
+                          sdk/android/api/cloud-video-player-api/TrackingUrlParams.md
+                  - name: Ошибки
+                    items:
+                      - name: PlaybackException.AccessException
+                        href: >-
+                          sdk/android/api/cloud-video-player-api/AccessException.md
+                      - name: PlaybackException.ConfigException
+                        href: >-
+                          sdk/android/api/cloud-video-player-api/ConfigException.md
+                      - name: PlaybackException.DrmException
+                        href: sdk/android/api/cloud-video-player-api/DrmException.md
+                      - name: PlaybackException.Exception
+                        href: sdk/android/api/cloud-video-player-api/Exception.md
+                      - name: PlaybackException.MediaException
+                        href: >-
+                          sdk/android/api/cloud-video-player-api/MediaException.md
+                      - name: PlaybackException.NetworkMediaException
+                        href: >-
+                          sdk/android/api/cloud-video-player-api/NetworkMediaException.md
+                      - name: PlaybackException
+                        href: >-
+                          sdk/android/api/cloud-video-player-api/PlaybackException.md
+                      - name: PlaybackException.PreparingException
+                        href: >-
+                          sdk/android/api/cloud-video-player-api/PreparingException.md
+                      - name: PlaybackException.UnsupportedEnvironmentException
+                        href: >-
+                          sdk/android/api/cloud-video-player-api/UnsupportedEnvironmentException.md
           - name: Flutter
             items:
               - name: Начало работы

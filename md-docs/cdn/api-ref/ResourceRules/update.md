@@ -222,6 +222,19 @@ Value must be greater than 0. ||
           "string"
         ]
       }
+    },
+    "compress": {
+      "enabled": "boolean",
+      "gzip": {
+        "mimeTypes": [
+          "string"
+        ]
+      },
+      "brotli": {
+        "mimeTypes": [
+          "string"
+        ]
+      }
     }
   },
   // Includes only one of the fields `weight`
@@ -398,6 +411,17 @@ Configuration for serving a static HTTP response instead of fetching from origin
 || imageResizer | **[ImageResizerOption](#yandex.cloud.cdn.v1.ResourceOptions.ImageResizerOption)**
 
 Image processing settings for the resource. Enabling image processing requires origin shielding. ||
+|| compress | **[CompressOption](#yandex.cloud.cdn.v1.ResourceOptions.CompressOption)**
+
+On-the-fly compression, replaces compression_options.gzip_on and compression_options.brotli_compression.
+
+A resource rule that sets compress replaces the resource's compress as a whole: a codec the rule
+doesn't set is off in the rule's location, and a codec it sets uses the rule's mime_types
+instead of the resource's, with the same meaning of mime_types.
+A rule without compress takes it from the resource.
+
+compression_options.fetch_compressed of the resource or the rule takes precedence over compress.
+It can't be enabled together with compress in the same options. ||
 |#
 
 ## BoolOption {#yandex.cloud.cdn.v1.ResourceOptions.BoolOption}
@@ -531,6 +555,7 @@ Includes only one of the fields `fetchCompressed`, `gzipOn`, `brotliCompression`
 || gzipOn | **[BoolOption](#yandex.cloud.cdn.v1.ResourceOptions.BoolOption)**
 
 Using [BoolOption](#yandex.cloud.cdn.v1.ResourceOptions.BoolOption). GZip compression at CDN servers reduces file size by 70% and can be as high as 90%.
+Deprecated: use ResourceOptions.compress.
 
 Includes only one of the fields `fetchCompressed`, `gzipOn`, `brotliCompression`. ||
 || brotliCompression | **[StringsListOption](#yandex.cloud.cdn.v1.ResourceOptions.StringsListOption)**
@@ -538,6 +563,7 @@ Includes only one of the fields `fetchCompressed`, `gzipOn`, `brotliCompression`
 The option allows to compress content with brotli on the CDN's end.
 Compression is performed on the Origin Shielding. If a pre-cache server doesn't active for a resource, compression does not occur even if the option is enabled.
 Specify the content-type for each type of content you wish to have compressed. CDN servers will request only uncompressed content from the origin.
+Deprecated: use ResourceOptions.compress.
 
 Includes only one of the fields `fetchCompressed`, `gzipOn`, `brotliCompression`. ||
 |#
@@ -790,6 +816,36 @@ Replaces the signing keys. Omit to keep them or supply an empty list to clear th
 || values[] | **string**
 
 Up to four signing keys of at most 256 bytes each. ||
+|#
+
+## CompressOption {#yandex.cloud.cdn.v1.ResourceOptions.CompressOption}
+
+On-the-fly compression on CDN servers, with its own list of MIME types for every codec.
+A codec is enabled if its field is set. A type listed under several codecs is compressed with
+the one the client accepts; Brotli is preferred over GZip.
+
+#|
+||Field | Description ||
+|| enabled | **boolean**
+
+Turns on-the-fly compression on or off. If false, nothing is compressed even if gzip or brotli is set.
+If true, at least one of gzip and brotli must be set. ||
+|| gzip | **[CodecOption](#yandex.cloud.cdn.v1.ResourceOptions.CompressOption.CodecOption)**
+
+GZip compression settings. Leave unset to keep GZip off. ||
+|| brotli | **[CodecOption](#yandex.cloud.cdn.v1.ResourceOptions.CompressOption.CodecOption)**
+
+Brotli compression settings. Leave unset to keep Brotli off. ||
+|#
+
+## CodecOption {#yandex.cloud.cdn.v1.ResourceOptions.CompressOption.CodecOption}
+
+#|
+||Field | Description ||
+|| mimeTypes[] | **string**
+
+MIME types the codec compresses. Leave empty to let the CDN choose them.
+text/html is always compressed while the codec is enabled. ||
 |#
 
 ## Response {#yandex.cloud.operation.Operation}

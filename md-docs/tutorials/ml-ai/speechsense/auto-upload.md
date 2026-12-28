@@ -546,7 +546,7 @@ Workflows находится на стадии [Preview](../../../overview/conce
     ```bash
     aws s3api put-object \
       --endpoint-url=https://storage.yandexcloud.net \
-      --bucket <имя_бакета>
+      --bucket <имя_бакета> \
       --key <имя_папки>/
     ```
 

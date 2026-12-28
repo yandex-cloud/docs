@@ -38,6 +38,7 @@ alternate:
 
 #### Полезные ссылки {#see-also}
 
+* [Горячие клавиши](hotkeys.md)
 * [Модель данных](../concepts/data-model.md)
 * [Язык запросов](../concepts/querying.md)
 * [Строка запроса](../concepts/visualization/query-string.md)

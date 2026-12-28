@@ -1,4 +1,6 @@
 
+This role is deprecated. Use the `managed-valkey.operator` role instead.
+
 The `managed-redis.operator` role allows you to start and stop {{ VLK }} clusters and view and modify their maintenance tasks.
 
 Users with this role can:

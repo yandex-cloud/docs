@@ -15,7 +15,7 @@ RAG (Retrieval-Augmented Generation) — это подход, при котор�
 1. Yandex Managed Service for Valkey™ с помощью модуля `Search` выполняет векторный поиск и возвращает результат MCP-инструменту, который передает его языковой модели.
 1. Языковая модель анализирует найденные данные и отвечает пользователю.
 
-Для работы с примером необходима Unix-подобная среда, а также кластер Yandex Managed Service for Valkey™ версии `9.0` или выше.
+Для работы с примером необходима Unix-подобная среда, а также кластер Yandex Managed Service for Valkey™ версии `9.0 Compatible` или выше.
 
 Исходный код примера RAG-системы хранится в [репозитории](https://sourcecraft.dev/valkey/webinar-260624-rag-example) Sourcecraft.
 
@@ -67,7 +67,7 @@ RAG (Retrieval-Augmented Generation) — это подход, при котор�
 
   1. [Создайте кластер Yandex Managed Service for Valkey™](../../managed-valkey/operations/cluster-create.md) любой подходящей конфигурации со следующими настройками:
 
-      * **Версия** — `9.0` или выше.
+      * **Версия** — `9.0 Compatible` или выше.
       * **Сеть** — `demo-network`.
       * **Группа безопасности** — `valkey-sg`.
       * **Поддержка TLS** — включена.

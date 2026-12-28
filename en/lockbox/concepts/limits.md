@@ -15,4 +15,6 @@ alternate:
 
 {% include [increase-quotas.md](../../_includes/increase-quotas.md) %}
 
+Unless otherwise specified, quotas apply per cloud.
+
 {% include [lockbox-limits.md](../../_includes/lockbox-limits.md) %}

@@ -110,6 +110,10 @@ alternate:
 
 Исключение также можно создать на странице алерта. Подробнее в разделе [{#T}](../alerts/work.md#create-exception).
 
+   
+   <iframe width="560" height="315" src="https://runtime.strm.yandex.ru/player/video/vplvdasaig3vyz54wvi5?autoplay=0&mute=0" allow="autoplay; fullscreen; accelerometer; gyroscope; picture-in-picture; encrypted-media" frameborder="0" scrolling="no"></iframe>
+
+
 ## Удалить исключение {#delete-exception}
 
 Чтобы удалить исключение для правил контроля {{ k8s }}:

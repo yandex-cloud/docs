@@ -1038,7 +1038,7 @@ default:
   security-group: enp6saqnq4ie********
   security-name: Security
   security-standard-ai-current-version: 1.0.0
-  security-standard-current-version: 1.4.4
+  security-standard-current-version: 1.4.5
   serial-ssh-host: serialssh.cloud.yandex.net
   serverless-containers-full-name: Yandex Serverless Containers
   serverless-containers-host: containers.yandexcloud.net
@@ -2278,6 +2278,9 @@ default:
         repository_7N1xt: Репозиторий
         value_role-org-admin_sTd3t: Администратор организации
         value_role-org-owner_f9UaR: Владелец организации
+        visibility_internal_mAn8y: Внутренний
+        visibility_private_cAVRE: Приватный
+        visibility_public_jKYXV: Публичный
       mainApp:
         route_security_4Dbxc: Безопасность
         route_security-overview_dQuX9: Обзор
@@ -2288,16 +2291,35 @@ default:
         action_cicd_4jypo: CI/CD
         action_commit_brj4B: Сохранить изменения
         action_edit_ahQT7: Редактировать
+        branches_pLA5W: Ветки
+        button_commit_si86H: Сохранить изменения
+        button_use-template_ttBnP: Использовать шаблон
+        code_raqgr: Код
+        default-branch-label_dCMkT: По умолчанию
+        field_after-commit-action_mKjo4: Действие после сохранения изменений
+        field_commit-branch_d1Mzi: Ветка коммита
+        field_commit-message_sfUsG: Сообщение коммита
+        field_text_commit-directly-to-the-branch_mBfk8: 'Сохранить непосредственно в ветку:'
+        option_just-commit_to5sC: Просто сохранить
         title_navigation-automations_qSpsZ: Автоматизации
         title_navigation-repository-settings_35xCK: Настройки репозитория
       repoCreate:
+        button_browse-templates_bP3xB: Просмотр шаблонов
+        button_create-repo_nMrwv: Создать репозиторий
+        button_preview-template_2WJAq: Предварительный просмотр
+        section_template_vc5Jc: Шаблон репозитория
         title_create-blank_2CxnQ: Пустой репозиторий
         title_new-repo-details_riAaE: Сведения о новом репозитории
         title_owner-field_7gbCn: Владелец
         title_repo-field_p5MD3: Название
+        title_system-templates_8rLGu: Системные шаблоны
+        title_visibility_gvkRA: Видимость
+      repoSettings:
+        field_description_1274t: Описание
       serviceConnections:
         button_add-connection_6Bj7i: Новое сервисное подключение
         button_create-connection_uyK29: Создать сервисное подключение
+        field_name_sYZ26: Имя
         section_basic_wmaiy: Базовая информация
         section_cloud-settings_tDMfn: Настройки Yandex Cloud
         section_scope_9gXcu: Область применения
@@ -3715,6 +3737,28 @@ default:
         support: Поддержка
     yacloud_quotas:
       quotas:
+        apploadbalancer:
+          backendGroups:
+            count: >-
+              Количество [групп
+              бэкендов](https://yandex.cloud/ru/docs/application-load-balancer/concepts/backend-group)
+          httpRouters:
+            count: >-
+              Количество
+              [HTTP-роутеров](https://yandex.cloud/ru/docs/application-load-balancer/concepts/http-router)
+          loadBalancers:
+            count: >-
+              Количество
+              [балансировщиков](https://yandex.cloud/ru/docs/application-load-balancer/concepts/application-load-balancer)
+          targetGroups:
+            count: >-
+              Количество [целевых
+              групп](https://yandex.cloud/ru/docs/application-load-balancer/concepts/target-group)
+        audit-trails:
+          trails:
+            count: >-
+              Количество
+              [трейлов](https://yandex.cloud/ru/docs/audit-trails/concepts/trail)
         compute:
           disks:
             count: Количество дисков
@@ -3750,6 +3794,29 @@ default:
             count: Количество сервисных аккаунтов, привязанных к федерациям
           serviceAccounts:
             count: Количество сервисных аккаунтов
+        kms:
+          asymmetricEncryptionKeys:
+            count: >-
+              Количество [асимметричных ключей
+              шифрования](https://yandex.cloud/ru/docs/kms/concepts/asymmetric-encryption-key)
+          asymmetricSignatureKeys:
+            count: >-
+              Количество [асимметричных ключей
+              подписи](https://yandex.cloud/ru/docs/kms/concepts/asymmetric-signature-key)
+          keys:
+            count: >-
+              Количество [симметричных
+              ключей](https://yandex.cloud/ru/docs/kms/concepts/key)
+        lockbox:
+          secrets:
+            count: >-
+              Количество
+              [секретов](https://yandex.cloud/ru/docs/lockbox/concepts/secret#secret)
+          versions:
+            count: >-
+              Количество
+              [версий](https://yandex.cloud/ru/docs/lockbox/concepts/secret#version)
+              одного секрета
         mdb:
           cpu:
             count: Количество vCPU
@@ -3768,9 +3835,149 @@ default:
             count: Количество пользователей во всех федерациях в организации
           linkedApplications:
             count: Количество приложений-ссылок в организации
+        postbox:
+          configurationSets:
+            count: >-
+              Максимальное количество
+              [конфигураций](https://yandex.cloud/ru/docs/postbox/concepts/glossary#configuration)
+          email:
+            size: >-
+              Максимальный размер письма вместе с
+              [вложениями](https://yandex.cloud/ru/docs/postbox/concepts/restrictions)
+          emailsSent:
+            count: >-
+              Максимальное количество писем, которое можно
+              [отправить](https://yandex.cloud/ru/docs/postbox/operations/send-email#send-email)
+              за интервал времени, равный 24 часам
         serverless:
           triggers:
             count: Количество триггеров
+        smart-web-security:
+          advancedRateLimiterProfileRules:
+            count: >-
+              Суммарное количество [правил в профилях
+              ARL](https://yandex.cloud/ru/docs/smartwebsecurity/concepts/rules#arl-rules)
+          advancedRateLimiterProfiles:
+            count: >-
+              Количество [профилей
+              ARL](https://yandex.cloud/ru/docs/smartwebsecurity/concepts/arl)
+          asnMatchListItems:
+            count: >-
+              Количество
+              [элементов](https://yandex.cloud/ru/docs/smartwebsecurity/concepts/lists#list-item-types)
+              в списке ASN
+          asnMatchLists:
+            count: >-
+              Количество [списков
+              ASN](https://yandex.cloud/ru/docs/smartwebsecurity/concepts/lists#user-rules)
+          asnMatchListsPerProfile:
+            count: >-
+              Суммарное количество [списков
+              ASN](https://yandex.cloud/ru/docs/smartwebsecurity/concepts/lists#user-rules)
+              в одном профиле (с учетом повторений)
+          customPages:
+            count: >-
+              Суммарное количество [шаблонов
+              ответа](https://yandex.cloud/ru/docs/smartwebsecurity/concepts/response-templates)
+          ipMatchers:
+            count: >-
+              Суммарное количество
+              [условий](https://yandex.cloud/ru/docs/smartwebsecurity/concepts/conditions)
+              для сопоставления IP-адресов
+          ipMatchListItems:
+            count: >-
+              Количество
+              [элементов](https://yandex.cloud/ru/docs/smartwebsecurity/concepts/lists#list-item-types)
+              в списке IP-адресов
+          ipMatchLists:
+            count: >-
+              Количество [списков
+              IP-адресов](https://yandex.cloud/ru/docs/smartwebsecurity/concepts/lists#user-rules)
+          ipMatchListsPerProfile:
+            count: >-
+              Суммарное количество [списков
+              IP-адресов](https://yandex.cloud/ru/docs/smartwebsecurity/concepts/lists#user-rules)
+              в одном профиле (с учетом повторений)
+          loadBalancerDomains:
+            count: >-
+              Суммарное количество
+              [доменов](https://yandex.cloud/ru/docs/smartwebsecurity/concepts/domain-protect#domain)
+              на всех
+              [прокси-серверах](https://yandex.cloud/ru/docs/smartwebsecurity/concepts/domain-protect#proxy)
+          loadBalancerDomainsPerBalancer:
+            count: >-
+              Количество
+              [доменов](https://yandex.cloud/ru/docs/smartwebsecurity/concepts/domain-protect#domain)
+              на одном
+              [прокси-сервере](https://yandex.cloud/ru/docs/smartwebsecurity/concepts/domain-protect#proxy)
+          loadBalancers:
+            count: >-
+              Суммарное количество
+              [прокси-серверов](https://yandex.cloud/ru/docs/smartwebsecurity/concepts/domain-protect#proxy)
+          regExpMatchListItems:
+            count: >-
+              Количество
+              [элементов](https://yandex.cloud/ru/docs/smartwebsecurity/concepts/lists#list-item-types)
+              в списке регулярных выражений
+          regExpMatchLists:
+            count: >-
+              Количество [списков регулярных
+              выражений](https://yandex.cloud/ru/docs/smartwebsecurity/concepts/lists#user-rules)
+          regExpMatchListsPerProfile:
+            count: >-
+              Суммарное количество [списков регулярных
+              выражений](https://yandex.cloud/ru/docs/smartwebsecurity/concepts/lists#user-rules)
+              в одном профиле (с учетом повторений)
+          securityProfileRules:
+            count: >-
+              Суммарное количество [правил профилей
+              безопасности](https://yandex.cloud/ru/docs/smartwebsecurity/concepts/rules)
+          securityProfiles:
+            count: >-
+              Количество [профилей
+              безопасности](https://yandex.cloud/ru/docs/smartwebsecurity/concepts/profiles)
+          strMatchListItems:
+            count: >-
+              Количество
+              [элементов](https://yandex.cloud/ru/docs/smartwebsecurity/concepts/lists#list-item-types)
+              в строковом списке
+          strMatchLists:
+            count: >-
+              Количество [строковых
+              списков](https://yandex.cloud/ru/docs/smartwebsecurity/concepts/lists#user-rules)
+          strMatchListsPerProfile:
+            count: >-
+              Суммарное количество [строковых
+              списков](https://yandex.cloud/ru/docs/smartwebsecurity/concepts/lists#user-rules)
+              в одном профиле (с учетом повторений)
+          uniqueAsnMatchListsPerProfile:
+            count: >-
+              Количество уникальных [списков
+              ASN](https://yandex.cloud/ru/docs/smartwebsecurity/concepts/lists#user-rules)
+              в одном профиле
+          uniqueIPMatchListsPerProfile:
+            count: >-
+              Количество уникальных [списков
+              IP-адресов](https://yandex.cloud/ru/docs/smartwebsecurity/concepts/lists#user-rules)
+              в одном профиле
+          uniqueRegExpMatchListsPerProfile:
+            count: >-
+              Количество уникальных [списков регулярных
+              выражений](https://yandex.cloud/ru/docs/smartwebsecurity/concepts/lists#user-rules)
+              в одном профиле
+          uniqueStrMatchListsPerProfile:
+            count: >-
+              Количество уникальных [строковых
+              списков](https://yandex.cloud/ru/docs/smartwebsecurity/concepts/lists#user-rules)
+              в одном профиле
+          wafProfileExclusionRules:
+            count: >-
+              Суммарное количество [правил-исключений
+              WAF](https://yandex.cloud/ru/docs/smartwebsecurity/concepts/waf#exclusion-rules)
+          wafProfiles:
+            count: >-
+              Количество [профилей
+              WAF](https://yandex.cloud/ru/docs/smartwebsecurity/concepts/waf)
         storage:
           volume:
             size-key-value: Объём хранилища
@@ -4525,6 +4732,7 @@ default:
           challenge_label_http-content: Содержимое
           challenge_label_http-url: Ссылка для размещения файла
           challenge_label_value: Значение
+          general_label_internal-certificate-provider: Провайдер
           general_label_not-after: Дата окончания
           general_label_validation: Validation
           section_challenges: Проверка прав на домены
@@ -5068,7 +5276,7 @@ default:
           label_title: Диски
           popup_detach-disk_button_detach: Отсоединить
         field_additional_vt356: Дополнительно
-        field_disk-autodelete_qZn4x: Удалять вместе с виртуальной машиной
+        field_disk-autodelete_qZn4x: Удалять диск вместе с ВМ
         file-storages_pNPw1: Файловые хранилища
         group:
           edit:
@@ -5617,25 +5825,35 @@ default:
             SourceCraftIntegrationSection:
               field_enable: Включить интеграцию с SourceCraft
               section_title: Интеграция с SourceCraft
+        context_certificate-domains: Домены сертификата
         field_admin-email: Электронная почта
         field_admin-login: Логин
         field_approval-rules: Правила ревью кода
         field_approval-rules-token: Gitlab токен
         field_capacity-per-instance: Количество параллельных задач на воркер
+        field_certificate: Сертификат из Certificate Manager
+        field_certificate-placeholder: Не выбран
         field_copy-object-storage: Перенести данные из Object Storage
         field_copy-omniauth-config: Перенести параметры OmniAuth
         field_domain: Домен
+        field_domain-prefix: Домен
+        field_external-url: Внешний домен из сертификата
         field_idle-time-minutes: Лимит простоя воркера, в минутах
+        field_internal-domain: Внутренний домен
         field_max-use-count: Максимум задач на воркер
         field_max-workers: Максимум воркеров
+        field_pages-domain-custom: Домен GitLab Pages
+        field_pages-enabled: GitLab Pages
         field_sourcecraft-integration: Интеграция с SourceCraft
         field_task-minInstances: Минимум воркеров
         label_additional-section: Дополнительные настройки
         label_admin-section: Данные администратора
         label_autoscale-section: Настройки масштабирования
+        label_backup-section: Резервное копирование
         label_configuration-section: Конфигурация
         label_instances-title: Список инстансов
         label_restore-section: Настройки восстановления
+        label_service-account: Сервисный аккаунт
         runners_popup-confirm_button_delete: Удалить
         switch_instances: Инстансы
         title_backups: Резервные копии
@@ -5832,7 +6050,7 @@ default:
         label_pxf-sources: Источники данных (PXF)
         label_user-auth: Аутентификация пользователей
         label-analyze-timeout: Таймаут ANALYZE
-        label-start-time: Время старта (UTC)
+        label-start-time: Время старта
         label-vacuum-timeout: Таймаут VACUUM
         LoggingSection:
           commandCenter_e9fKV: Логи командного центра
@@ -6026,10 +6244,10 @@ default:
         vlan-id_2wghK: VLAN ID
       k8s:
         access:
-          button_filter-create-sa: Создать сервисный аккаунт
-          label_service-accounts: ServiceAccounts
+          button_filter-create-sa: Создать ServiceAccount
+          label_service-accounts: Service Accounts
           popup-add-sa_field_name: Имя
-          popup-add-sa_field_namespace: Пространство имен
+          popup-add-sa_field_namespace: Пространство имён
         baremetal-node-groups:
           create:
             field_node-count: Количество узлов в группе
@@ -6065,7 +6283,7 @@ default:
             section_master: Конфигурация мастера
             section_network: Сетевые настройки
           switch_cluster-overview: Управление кластером
-          switch_custom-resources: Пользовательские ресурсы
+          switch_custom-resources: CRD
           switch_k8s-resources: Ресурсы Kubernetes
           switch_marketplace: Marketplace
           switch_network: Services и Ingresses
@@ -6132,7 +6350,7 @@ default:
             value_maintenance-disabled: Отключено
             value_maintenance-weekly: В выбранные дни
         custom-resources:
-          label_tab-resources: Ресурсы
+          label_tab-resources: Custom Resources
         IAMService:
           ClusterIAMSection:
             iam-issuer_iKJcv: URL эмитента
@@ -6141,7 +6359,7 @@ default:
         MaintenanceSection:
           maintenance-window-field-with-none-option_tx5Wn: Частота обновлений / Отключение
         namespaces:
-          button_filter-create: Создать пространство имен
+          button_filter-create: Создать пространство имён
           popup-add_field_name: Имя
         network:
           label_ingress: Ingresses
@@ -6760,7 +6978,7 @@ default:
           additional-field-serverless: Доступ из Serverless
           additional-field-websql-service: Доступ из WebSQL
           backup-retain-period: Срок хранения автоматических резервных копий, дней
-          backup-window-start: Начало резервного копирования (UTC)
+          backup-window-start: Начало резервного копирования
           base_field_description: Описание
           base_field_environment: Окружение
           base_field_fcv: Версия совместимости
@@ -6803,7 +7021,7 @@ default:
           field_assign-public-ip: Публичный доступ
           field_cluster-mode: Шардирование кластера
           field_copy_schema: Копировать схему данных
-          field_date: Дата и время восстановления (UTC)
+          field_date: Дата и время восстановления
           field_diagnostics-enabled: Сбор статистики
           field_diagnostics-sessions-interval: Интервал сбора сессий
           field_diagnostics-statements-interval: Интервал сбора запросов
@@ -7691,7 +7909,6 @@ default:
           button_upload: Загрузить
           cors:
             button_action-edit: Настроить
-            button_save: Сохранить
             field_allowed-headers: Allowed Headers
             field_allowed-methods: Allowed Methods
             field_allowed-origins: Allowed Origins
@@ -7734,6 +7951,7 @@ default:
             value_expired-object-delete-marker: Маркер удаления без нетекущих версий
           menu_version-history: История версий
           policy:
+            button_add-condition: Добавить условие
             button_add-console-rule: Добавить правило для доступа из консоли
             button_add-resource: Добавить ресурс
             button_add-value: Добавить значение

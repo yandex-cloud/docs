@@ -4,7 +4,7 @@
 || Type of limit | Value ||
 || Maximum number of recipients per email
 `postbox.recipients_per_email.count` | 200 ||
-|| Maximum size of an email with attachments 
+|| {{ ui-key.yacloud_quotas.quotas.postbox.email.size }}
 `postbox.email.size` | 30 MB ||
 || Maximum number of [addresses](../../postbox/concepts/glossary.md#address) 
 `postbox.identities.count` | 10 ||
@@ -12,10 +12,10 @@
 `postbox.send.rate` | 1 email per second ||
 || Maximum frequency of calling the [SendBulkEmail](../../postbox/operations/send-bulk-email.md) method per cloud
 `postbox.send_bulk.rate` | 1 request per second ||
-|| Maximum number of emails that can be sent within a 24-hour time interval 
-`postbox.emails_sent.count` | 200 ||
-|| Maximum number of [configurations](../../postbox/concepts/glossary.md#configuration) 
-`postbox.configuration_sets.count` | 10 ||
+|| {{ ui-key.yacloud_quotas.quotas.postbox.emailsSent.count }}
+`postbox.emailsSent.count` | 200 ||
+|| {{ ui-key.yacloud_quotas.quotas.postbox.configurationSets.count }}
+`postbox.configurationSets.count` | 10 ||
 |#
 
 #### Limits {#postbox-limits}

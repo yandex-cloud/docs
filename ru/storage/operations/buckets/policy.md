@@ -83,7 +83,7 @@ alternate:
 
   1. При необходимости добавьте другие правила и настройте их.
   1. (Опционально) Чтобы разрешить доступ к бакету через консоль управления, нажмите кнопку **{{ ui-key.yacloud.storage.bucket.policy.button_add-console-rule }}**. Подробнее в разделе [{#T}](../../concepts/policy.md#console-access).
-  1. Нажмите кнопку **{{ ui-key.yacloud.common.save }}** и подтвердите удаление.
+  1. Нажмите кнопку **{{ ui-key.yacloud.common.save }}**.
 
 - {{ yandex-cloud }} CLI {#cli}
 

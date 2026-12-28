@@ -2,13 +2,13 @@
 
 #|
 || Вид ограничения | Значение ||
-|| Максимальное количество балансировщиков в одном облаке
+|| {{ ui-key.yacloud_quotas.quotas.apploadbalancer.loadBalancers.count }}
 `apploadbalancer.loadBalancers.count` | 4 ||
-|| Максимальное количество HTTP-роутеров в одном облаке
+|| {{ ui-key.yacloud_quotas.quotas.apploadbalancer.httpRouters.count }}
 `apploadbalancer.httpRouters.count` | 16 ||
-|| Максимальное количество групп бэкендов в одном облаке
+|| {{ ui-key.yacloud_quotas.quotas.apploadbalancer.backendGroups.count }}
 `apploadbalancer.backendGroups.count` | 32 ||
-|| Максимальное количество целевых групп в одном облаке
+|| {{ ui-key.yacloud_quotas.quotas.apploadbalancer.targetGroups.count }}
 `apploadbalancer.targetGroups.count` | 32 ||
 |#
 

@@ -34,7 +34,15 @@
 
 * [Что делать, если при работе воркера возникает ошибка `EOF fatal`?](#eof-fatal-error)
 
-* [Что делать, если SSL-сертификат просрочен?](#ssl-certificate-expired)
+* [Можно ли подключить свой домен к работающему инстансу?](#custom-domain)
+
+* [Почему не удается указать свой домен в настройках инстанса?](#domain-mismatch)
+
+* [Что делать, если сервисному аккаунту не хватает прав на сертификат?](#certificate-access)
+
+* [Почему при переходе из консоли управления браузер предупреждает о сертификате?](#domain-link)
+
+* [Что делать, если TLS-сертификат просрочен?](#ssl-certificate-expired)
 
 #### В чем преимущества Managed Service for GitLab перед пользовательской инсталляцией GitLab Community Edition? {#advantages}
 
@@ -167,8 +175,37 @@ sysctl -w net.ipv4.tcp_rmem='4096 6250000 26214400'
 sysctl -w net.ipv4.tcp_wmem='4096 6250000 26214400'
 ```
 
-#### Что делать, если SSL-сертификат просрочен? {#ssl-certificate-expired}
 
-Обычно SSL-сертификат на инстансах Managed Service for GitLab перевыпускается автоматически. Если этого не произошло, [перезапустите](../operations/instance/instance-stop.md) инстанс.
+#### Можно ли подключить свой домен к работающему инстансу? {#custom-domain}
 
-Если перезапуск не решил проблему, обратитесь в [техническую поддержку](https://center.yandex.cloud/support).
+Да. В [настройках инстанса](../operations/instance/custom-domain.md#configure-existing) выберите сертификат и сервисный аккаунт с ролью [certificate-manager.certificates.downloader](../../certificate-manager/security/index.md#certificate-manager-certificates-downloader) на этот сертификат в Certificate Manager. Укажите свой домен и сохраните изменения.
+
+После успешного завершения операции [создайте запись CNAME](../operations/instance/custom-domain.md#dns) для своего домена, например `git.example.com`. В качестве значения укажите стандартное имя инстанса, например `my-instance.gitlab.yandexcloud.net.`.
+
+
+#### Почему не удается указать свой домен в настройках инстанса? {#domain-mismatch}
+
+Укажите имя без `https://`, порта, пути и точки в конце. Проверьте список **Домены сертификата** под полем ввода. Сертификат для `example.com` сам по себе не подходит для `git.example.com`. Выберите сертификат, в котором указан поддомен `git.example.com` или маска `*.example.com`. Подробнее о [требованиях к сертификату](../concepts/domains-and-certificates.md#certificate).
+
+
+#### Что делать, если сервисному аккаунту не хватает прав на сертификат? {#certificate-access}
+
+Назначьте сервисному аккаунту роль [certificate-manager.certificates.downloader](../../certificate-manager/security/index.md#certificate-manager-certificates-downloader) на выбранный сертификат в Certificate Manager. Для этого в форме создания или изменения инстанса нажмите **Назначить роли**. Если у вас нет [прав на назначение ролей](../../certificate-manager/security/index.md#choosing-roles), обратитесь к администратору сертификата.
+
+
+#### Почему при переходе из консоли управления браузер предупреждает о сертификате? {#domain-link}
+
+Если вы подключили свой домен, например `git.example.com`, откройте `https://git.example.com`. В поле **Домен** на странице инстанса остается ссылка на стандартное имя в зоне `.gitlab.yandexcloud.net`. Сертификат для вашего домена не подходит для этого имени.
+
+Если на стандартное имя ведет ссылка из письма для создания пароля администратора, [запросите новую ссылку](../operations/instance/instance-create.md#activate) на странице входа в GitLab на своем домене.
+
+Если предупреждение появляется и по вашему адресу, [проверьте запись CNAME](../operations/instance/custom-domain.md#dns), срок действия сертификата и [список доменов в нем](../concepts/domains-and-certificates.md#certificate).
+
+
+#### Что делать, если TLS-сертификат просрочен? {#ssl-certificate-expired}
+
+Для стандартного домена `.gitlab.yandexcloud.net` сертификат продлевается автоматически. Если этого не произошло, [проверьте правила группы безопасности](../operations/configure-security-group.md) для Let's Encrypt® и [перезапустите инстанс](../operations/instance/instance-stop.md).
+
+Для своего домена проверьте срок действия сертификата в Certificate Manager и [обновите его](../concepts/domains-and-certificates.md#renewal). Если вы добавили сертификат с другим идентификатором, [выберите его в настройках инстанса](../operations/instance/custom-domain.md#configure-existing). Убедитесь, что сервисному аккаунту назначена роль [certificate-manager.certificates.downloader](../../certificate-manager/security/index.md#certificate-manager-certificates-downloader) на действующий сертификат в Certificate Manager.
+
+Если проблема сохраняется, обратитесь в [техническую поддержку](https://center.yandex.cloud/support).

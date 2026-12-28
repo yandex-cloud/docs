@@ -63,7 +63,7 @@ alternate:
 
      {% include [sa-scan-roles-warning](../../../_includes/security-deck/sa-scan-roles-warning.md) %}
 
-  1. В блоке **{{ ui-key.yacloud_org.dspm.scans.section_search-categories_title }}** отдельно для текста и для изображений выберите [категории данных](../../concepts/dspm.md#data-source), которые необходимо искать при сканировании:
+  1. В блоке **{{ ui-key.yacloud_org.dspm.scans.section_search-categories_title }}** отдельно для текста и для изображений выберите [категории данных](../../concepts/dspm.md#data-categories), которые необходимо искать при сканировании:
 
       {% include [scan-data-types](../../../_includes/security-deck/scan-data-types.md) %}
 

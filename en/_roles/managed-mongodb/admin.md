@@ -1,4 +1,6 @@
 
+This role is deprecated. Use the `storedoc.admin` role instead.
+
 The `managed-mongodb.admin` role enables managing {{ SD }} clusters and access to them.
 
 Users with this role can:

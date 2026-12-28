@@ -7,6 +7,6 @@ To create a rule:
    * **{{ ui-key.yacloud.storage.bucket.cors.field_allowed-headers }}**: Comma-separated list of headers allowed in the object request. Each header is written in a separate `AllowedHeader` field in the CORS configuration, e.g., `X-Request-Id, X-Request-With`.
    * `expose_headers`: Comma-separated list of headers that can be displayed in a JavaScript app in the browser. Each header is written in a separate `ExposeHeader` field in the CORS configuration, e.g., `X-Amz-Request-Id`.
    * **{{ ui-key.yacloud.storage.bucket.cors.field_max-age-seconds }}**: Time, in seconds, for the browser to cache the result of an object request using the `OPTIONS` method.
-1. Click **{{ ui-key.yacloud.storage.bucket.cors.button_save }}**.
+1. Click **{{ ui-key.yacloud.common.save }}**.
 
 You can add multiple rules at once. To add a new rule, click **{{ ui-key.yacloud.storage.bucket.cors.label_add-cors-settings }}** and repeat the above steps.

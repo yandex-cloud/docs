@@ -1,4 +1,6 @@
 
+This role is deprecated. Use the `storedoc.editor` role instead.
+
 The `managed-mongodb.editor` role enables managing {{ SD }} clusters.
 
 Users with this role can:

@@ -15,7 +15,7 @@ alternate:
 
 * для каких IP-адресов доступен инстанс, в том числе доступен ли он из интернета;
 * по какому протоколу можно работать с Git-репозиториями в инстансе {{ GL }}: [SSH](../../glossary/ssh-keygen.md) или HTTPS;
-* какой сертификат можно использовать при работе по HTTPS: [сертификат Let's Encrypt]({{ gl.docs }}/omnibus/settings/ssl/#enable-the-lets-encrypt-integration) (по умолчанию) или собственный сертификат (через запрос в [техническую поддержку]({{ link-console-support }}));
+* сможет ли {{ lets-encrypt }} проверить права на [стандартный домен](../concepts/domains-and-certificates.md) по протоколу HTTP при выпуске и продлении сертификата;
 * выделен ли доступ к [{{ GL }} Container Registry]({{ gl.docs }}/ee/user/packages/container_registry/).
 
 {% note warning %}
@@ -53,9 +53,9 @@ alternate:
 * {{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-source }} — `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-destination-cidr }}`.
 * {{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-cidr-blocks }} — задайте диапазоны адресов подсетей внутри {{ yandex-cloud }} или публичные IP-адреса компьютеров в интернете, чтобы открыть доступ для подсетей и компьютеров.
 ||
-|| Для использования сертификата Let's Encrypt.
+|| Для проверки прав на стандартный домен по протоколу HTTP при выпуске и продлении сертификата {{ lets-encrypt }}.
 
-Такой сертификат [используется по умолчанию]({{ gl.docs }}/omnibus/settings/ssl/#enable-the-lets-encrypt-integration) при работе с Git-репозиториями по протоколу HTTPS. Если вы не указываете это правило, то для работы по протоколу HTTPS добавьте собственный сертификат. Для его настройки обратитесь в [техническую поддержку]({{ link-console-support }}). |
+При создании инстанса {{ mgl-name }} сначала настраивает стандартный домен, даже если вы [выбрали свой сертификат](instance/custom-domain.md). Для работы с уже установленным сертификатом из {{ certificate-manager-name }} эта проверка не нужна. Сохраните отдельное правило для проверок сетевого балансировщика на том же порте. |
 * {{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-port-range }} — `{{ port-http }}`.
 * {{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-protocol }} — `{{ ui-key.yacloud.common.label_tcp }}`.
 * {{ ui-key.yacloud.vpc.network.security-groups.forms.field_sg-rule-source }} — `{{ ui-key.yacloud.vpc.network.security-groups.forms.value_sg-rule-destination-cidr }}`.
