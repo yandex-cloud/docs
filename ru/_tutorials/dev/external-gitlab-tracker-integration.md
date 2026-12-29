@@ -28,25 +28,27 @@
     * Вычислительные ресурсы и хранилище ([тарифы {{ compute-full-name }}](../../compute/pricing.md)).
     * Публичный IP-адрес ВМ ([тарифы {{ vpc-full-name }}](../../vpc/pricing.md#prices-public-ip)).
 * Исходящий трафик из {{ yandex-cloud }} в интернет ([тарифы {{ vpc-full-name }}](../../vpc/pricing.md#prices-traffic)).
-* Яндекс Трекер ([тарифы Яндекс Трекера](https://yandex.ru/support/tracker/{{ lang }}/pricing)).
+* {{ tracker-full-name }} ([тарифы](https://yandex.ru/support/tracker/{{ lang }}/enable-tracker#step-2)).
 
 ## Подключите {{ tracker-full-name }} {#enable-tracker}
 
-[Подключите {{ tracker-name }}](https://yandex.ru/support/tracker/{{ lang }}/enable-tracker) к вашей [организации {{ yandex-cloud }}](../../organization/concepts/organization.md).
+[Подключите {{ tracker-name }}](https://yandex.ru/support/tracker/{{ lang }}/enable-tracker) к вашей организации, если еще не сделали этого.
 
 ## Создайте инстанс {{ GL }} {#create-gitlab}
 
-Создайте [инстанс {{ mgl-name }}](../../managed-gitlab/concepts/index.md#instance) или [виртуальную машину](../../compute/concepts/vm.md) с [образом](../../compute/concepts/image.md) {{ GL }}.
+Создайте [инстанс {{ mgl-name }}](../../managed-gitlab/concepts/index.md#instance) или [виртуальную машину](../../compute/concepts/vm.md) с [образом](../../compute/concepts/image.md) {{ GL }}. Для работы хука инстансу {{ GL }} нужен исходящий доступ к `api.tracker.yandex.net` по HTTPS.
 
 {% list tabs group=gl_installation %}
 
 - Инстанс {{ mgl-name }} {#instance-mgl}
 
-    Создайте инстанс {{ mgl-name }} [согласно инструкции](../../managed-gitlab/quickstart.md#instance-create).
+    [Создайте инстанс](../../managed-gitlab/quickstart.md#instance-create) {{ mgl-name }} и [активируйте его](../../managed-gitlab/quickstart.md#configure-mgl).
 
 - ВМ с образом {{ GL }} {#gl-image-vm}
 
-    Запустите {{ GL }} на ВМ с [публичным IP-адресом](../../vpc/concepts/address.md#public-addresses).
+    Запустите {{ GL }} на ВМ с [публичным IP-адресом](../../vpc/concepts/address.md#public-addresses). Для подключения по SSH разрешите входящий трафик на TCP-порт `{{ port-ssh }}` с публичного IP-адреса вашего компьютера.
+
+    Для входа по HTTPS вам понадобится доменное имя с доступом к настройкам DNS. Для выпуска и продления сертификата Let's Encrypt разрешите входящие подключения из интернета на TCP-порты `{{ port-http }}` и `{{ port-https }}`.
 
     {% include [create-gitlab](../../_includes/managed-gitlab/create.md) %}
 
@@ -54,44 +56,50 @@
 
 ## (Опционально) Создайте проект {{ GL }} {#create-project}
 
-Чтобы настроить интеграцию для отдельного проекта {{ GL }}, создайте его.
+Для [проверки интеграции](#check-result) понадобится проект с репозиторием. Если у вас уже есть такой проект, создавать новый не нужно.
 
 {% list tabs group=gl_installation %}
 
 - Инстанс {{ mgl-name }} {#instance-mgl}
 
     1. Авторизуйтесь в веб-интерфейсе [инстанса {{ mgl-name }}](../../managed-gitlab/concepts/index.md#instance).
-    1. Нажмите кнопку **Create a project**.
+    1. На верхней панели нажмите ![image](../../_assets/console-icons/plus.svg) **Create new** и выберите **New project/repository**.
     1. Нажмите кнопку **Create blank project**.
     1. Заполните поля:
         * **Project name** — укажите имя проекта.
-        * **Project URL** — выберите пользователя-администратора в поле рядом с FQDN инстанса {{ mgl-name }}.
-
-        Остальные поля оставьте без изменений.
+        * **Project URL** — выберите пространство имен для проекта.
+    1. Убедитесь, что включена опция **Initialize repository with a README**.
     1. Нажмите кнопку **Create project**.
 
 - ВМ с образом {{ GL }} {#gl-image-vm}
 
     1. [Перейдите]({{ link-console-main }}/link/compute) в сервис {{ compute-full-name }}.
     1. Выберите созданную [ВМ](../../compute/concepts/vm.md) и скопируйте ее [публичный IP-адрес](../../vpc/concepts/address.md#public-addresses).
-    1. [Подключитесь](../../compute/operations/vm-connect/ssh.md) к ВМ по протоколу SSH.
-    1. Получите пароль администратора {{ GL }} с помощью команды ВМ:
+    1. [Настройте доступ по HTTPS](../../tutorials/testing/ci-for-snapshots.md#https) и войдите в веб-интерфейс {{ GL }} с логином `root`.
 
-        ```bash
-        sudo cat /etc/gitlab/initial_root_password
-        ```
+        {% cut "Как войти по HTTP без доменного имени" %}
 
-    1. Скопируйте пароль из строки `Password` (исключая пробелы) в буфер обмена или отдельный файл.
-    1. Откройте в браузере ссылку `http://<публичный_IP-адрес_ВМ>`. Откроется веб-интерфейс {{ GL }}.
-    1. Войдите в систему с учетной записью администратора:
-        * **Username or email** — `root`.
-        * **Password** — пароль, скопированный ранее.
+        Чтобы не передавать пароль и OAuth-токен по открытому соединению через интернет, используйте локальную переадресацию порта через SSH.
 
-        Если вы не можете войти, [сбросьте пароль учетной записи администратора]({{ gl.docs }}/ee/security/reset_user_password.html#reset-your-root-password).
-    1. [Смените пароль учетной записи администратора]({{ gl.docs }}/ee/user/profile/user_passwords.html#change-your-password).
-    1. Повторно войдите в систему с учетной записью администратора, используя новый пароль.
-    1. Выберите **Create a project**.
-    1. Укажите имя проекта.
+        1. [Подключитесь к ВМ по SSH](../../compute/operations/vm-connect/ssh.md#vm-connect). В команде подключения после `ssh` добавьте параметры `-o ExitOnForwardFailure=yes -L 127.0.0.1:8080:127.0.0.1:80`. Не закрывайте SSH-соединение до конца работы с {{ GL }}.
+        1. Получите начальный пароль администратора из строки `Password`:
+
+            ```bash
+            sudo cat /etc/gitlab/initial_root_password
+            ```
+
+            Если файл уже удален, [сбросьте пароль администратора]({{ gl.docs }}/security/reset_user_password/#reset-the-root-password).
+
+        1. На своем компьютере откройте в браузере `http://127.0.0.1:8080` и войдите с логином `root` и полученным паролем.
+        1. [Смените пароль администратора]({{ gl.docs }}/user/profile/user_passwords/#change-your-password) и войдите повторно.
+
+        {% endcut %}
+
+    1. Если откроются страницы **Create your first project** и **Set up your profile**, нажмите **Skip** на каждой из них.
+    1. На верхней панели нажмите ![image](../../_assets/console-icons/plus.svg) **Create new** и выберите **New project/repository**.
+    1. Нажмите кнопку **Create blank project**.
+    1. Укажите имя проекта и выберите пространство имен в поле **Project URL**.
+    1. Убедитесь, что включена опция **Initialize repository with a README**.
     1. Нажмите кнопку **Create project**.
 
 {% endlist %}
@@ -106,7 +114,8 @@
 
 ## Проверьте результат {#check-result}
 
-1. [Создайте задачу](https://yandex.ru/support/tracker/{{ lang }}/user/create-ticket#create-task) в {{ tracker-name }}.
+1. [Создайте задачу](https://yandex.ru/support/tracker/{{ lang }}/user/create-ticket) в очереди, доступной техническому аккаунту.
+1. В проекте {{ GL }} [измените файл]({{ gl.docs }}/user/project/repository/web_editor/#edit-a-file), например `README.md`, и сохраните изменения в новой ветке.
 1. [Создайте мерж-реквест]({{ gl.docs }}/ee/user/project/merge_requests/creating_merge_requests.html) в {{ GL }} и укажите в его названии или описании [ключ задачи]({{ link-tracker-cloudless }}quick-start/glossary#rus-k).
 1. Убедитесь, что в задаче {{ tracker-name }} в разделе [Связи с внешними приложениями](https://yandex.ru/support/tracker/{{ lang }}/external-links) появилась ссылка на мерж-реквест из {{ GL }}.
 
@@ -116,5 +125,6 @@
 
 Удалите ресурсы, которые вы больше не будете использовать, чтобы за них не списывалась плата:
 
+1. Если вы привязали доменное имя к ВМ, удалите созданную DNS-запись.
 1. [Удалите инстанс {{ mgl-name }}](../../managed-gitlab/operations/instance/instance-delete.md) или [созданную ВМ с образом {{ GL }}](../../compute/operations/vm-control/vm-delete.md).
 1. Если вы зарезервировали публичный статический IP-адрес для ВМ, освободите и [удалите его](../../vpc/operations/address-delete.md).

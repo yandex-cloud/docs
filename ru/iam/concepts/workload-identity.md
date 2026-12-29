@@ -20,19 +20,19 @@ alternate:
 
 Подробнее о протоколе OpenID Connect в [спецификации OIDC](https://openid.net/specs/openid-connect-core-1_0.html).
 
-[Настроить](../operations/wlif/setup-wlif.md) федерацию сервисных аккаунтов можно в [консоли управления]({{ link-console-main }}) или с помощью [{{ yandex-cloud }} CLI](../../cli/quickstart.md).
+[Настроить](../operations/wlif/setup-wlif.md) федерацию сервисных аккаунтов можно в [консоли управления]({{ link-console-main }}), с помощью [{{ yandex-cloud }} CLI](../../cli/quickstart.md), {{ TF }} или API.
 
 Чтобы создать федерацию сервисных аккаунтов, необходима [роль](../security/index.md#iam-workloadIdentityFederations-editor) `iam.workloadIdentityFederations.editor` или выше.
 
 ## Схема работы федерации {#work-scheme}
 
-Федерация сервисных аккаунтов создается в [каталоге](../../resource-manager/concepts/resources-hierarchy.md#folder) и требует настройки обязательных параметров совместимого с OpenID Connect провайдера (OIDC-провайдера):
+Федерация сервисных аккаунтов создается в [каталоге](../../resource-manager/concepts/resources-hierarchy.md#folder) и настраивается с помощью параметров совместимого с OpenID Connect провайдера (OIDC-провайдера):
 
-* `audience` — ресурс, для которого будет предназначен выданный IAM-токен. Передается в формате `StringOrURI`.
+* `issuer` — URL сервера OIDC-провайдера. Обязательный параметр.
+* `jwks-url` — URL, по которому можно получить актуальный открытый ключ, выпущенный OIDC-провайдером и используемый для проверки подписи [JWT](https://ru.wikipedia.org/wiki/JSON_Web_Token). Обязательный параметр.
+* `audiences` — список доверенных значений утверждения `aud`, которое OIDC-провайдер передает в JWT внешнего субъекта. Значения передаются в формате `StringOrURI`. Необязательный параметр.
 
-    Для одной федерации может быть задано как одно, так и целый массив значений `audience`.
-* `issuer` — URL сервера OIDC-провайдера.
-* `jwks-url` — URL, по которому можно получить актуальный открытый ключ, выпущенный OIDC-провайдером и используемый для проверки подписи [JWT](https://ru.wikipedia.org/wiki/JSON_Web_Token).
+    Для одной федерации может быть задано как одно, так и несколько значений `audiences`.
 
 В одном каталоге можно создать несколько федераций сервисных аккаунтов.
 
@@ -70,7 +70,7 @@ _Привязка_ — это связь, настроенная между фе
 * `Идентификатор федерации сервисных аккаунтов` — данные федерации сервисных аккаунтов, для которой добавляется привязка.
 * `subject` — идентификатор, присвоенный OIDC-провайдером внешнему субъекту, выполняющему запрос к API {{ yandex-cloud }}.
 
-Создать привязку можно с помощью [CLI](../../cli/quickstart.md).
+Создать привязку можно в [консоли управления]({{ link-console-main }}), с помощью [CLI](../../cli/quickstart.md), {{ TF }} или API.
 
 Чтобы создать привязку, пользователю необходимы:
 * [роль](../security/index.md#iam-serviceAccounts-federatedCredentialEditor) `iam.serviceAccounts.federatedCredentialEditor` или выше, выданная на сервисный аккаунт, который будет использоваться в привязке.

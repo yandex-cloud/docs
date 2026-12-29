@@ -88,7 +88,7 @@ alternate:
 
         {% endcut %}
 
-       Подробнее о параметрах ресурса `yandex_resourcemanager_cloud_iam_binding` читайте в [документации провайдера]({{ tf-provider-resources-link }}/iam_service_account_iam_binding).
+       Подробнее о параметрах ресурса `yandex_resourcemanager_cloud_iam_binding` читайте в [документации провайдера]({{ tf-provider-resources-link }}/resourcemanager_cloud_iam_binding).
 
     1. Проверьте корректность конфигурационных файлов.
 

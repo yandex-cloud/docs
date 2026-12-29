@@ -54,9 +54,12 @@ _Сервисные агенты_ — это специальные систем
 Yandex Compute Cloud — [Шифрование дисков](../../compute/concepts/encryption.md) | `disk-encryption`
 [Yandex DataSphere](../../datasphere/index.md) | `datasphere`
 Yandex MetaData Hub — [Connection Manager](../../metadata-hub/concepts/connection-manager.md) | `connection-manager`
+Yandex MetaData Hub — [Data Catalog](../../metadata-hub/concepts/data-catalog.md) | `data-catalog`
+Yandex Security Deck | `security-deck`
 Yandex Security Deck — [Контроль данных (DSPM)](../../security-deck/concepts/dspm.md) | `dspm`
 [Yandex WebSQL](../../websql/index.md) | `websql`
 [Yandex Cloud Registry](../../cloud-registry/index.md) | `cloud-registry`
+[Yandex Cloud Backup](../../backup/index.md) | `backup`
 [Sourcecraft](https://sourcecraft.dev/portal/docs/ru) | `src-integration`
 
 В будущем у администраторов облака появится возможность управлять доступами всех сервисов, требующих прав на действия с ресурсами в облаке Yandex Cloud. С помощью [CLI](../../cli/cli-ref/iam/cli-ref/service-control/list.md) вы можете [получить](../operations/service-control/list-get.md#list) актуальный список сервисов, доступом которых можно управлять.

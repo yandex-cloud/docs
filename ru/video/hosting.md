@@ -30,7 +30,7 @@ alternate:
 ## Загрузите видео {#upload-video}
 
 1. На вкладке ![video](../_assets/console-icons/circle-play.svg) **{{ ui-key.yacloud_video.videos.title_videos }}** нажмите кнопку **{{ ui-key.yacloud_video.videos.action_create-video }}**.
-1. На странице загрузки нажмите кнопку **Выбрать файл** и выберите видео, которое вы хотите загрузить.
+1. В открывшемся окне перетащите видео в область загрузки или выберите его с помощью кнопки **Выбрать файл**.
 
     {% include [video-characteristic](../_includes/video/video-characteristic-multiple.md) %}
 

@@ -25,7 +25,7 @@ alternate:
 
 - Логи HTTP-запросов {#request-logs}
 
-  [Включите запись логов балансировщика](../../application-load-balancer/operations/application-load-balancer-manage-logs.md#enable-logs) через CLI, API или {{ TF }}. Управление логированием в интерфейсе {{ alb-name }} пока недоступно.
+  [Включите запись логов балансировщика](../../application-load-balancer/operations/application-load-balancer-manage-logs.md#enable-logs) в консоли управления, через CLI, API или {{ TF }}.
 
   Для сокращения объема логов настройте [правила отбрасывания](../../application-load-balancer/operations/application-load-balancer-manage-logs.md#update-logs).
 

@@ -81,7 +81,7 @@
   id: aje2c4qv19lf********
   name: test-iam-federation
   folder_id: b1gfq9pe6rd2********
-  enabled: true
+  disabled: false
   audiences:
     - https://{{ s3-storage-host }}/mk8s-oidc/v1/clusters/c49i54tk66ob********
   issuer: https://{{ s3-storage-host }}/mk8s-oidc/v1/clusters/c49i54tk66ob********

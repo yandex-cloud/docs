@@ -12,7 +12,7 @@
 1. [Запустите трансляцию](#start-stream).
 1. [Проверьте доступность трансляции](#test).
 
-О том, как работать с сервисом с помощью API, описано на странице [Как начать работать с API Yandex Cloud Video](api-ref/quickstart.md).
+Как работать с сервисом через API, описано на странице [Как начать работать с API Yandex Cloud Video](api-ref/quickstart.md).
 
 ## Подготовьте облако к работе {#before-you-begin}
 
@@ -24,7 +24,7 @@
 
   1. [Войдите](https://passport.yandex.ru/auth) в ваш аккаунт на Яндексе. Если у вас еще нет аккаунта, [создайте](https://yandex.ru/support/passport/authorization/registration.html) его.
   1. Откройте [главную страницу](https://video.yandex.cloud/) Cloud Video.
-  1. На главной странице сервиса подтвердите, что ознакомились с [Условиями использования](https://yandex.ru/legal/cloud_termsofuse/?lang=ru) и принимаете их и нажмите кнопку **Войти**.
+  1. На главной странице сервиса подтвердите, что ознакомились с [Условиями использования](https://yandex.ru/legal/cloud_termsofuse/?lang=ru) и принимаете их, и нажмите кнопку **Войти**.
   1. Создайте [платежный аккаунт](../billing/operations/create-new-account.md).
 
 - Уже использую Yandex Cloud {#already}

@@ -48,7 +48,10 @@ alternate:
   1. В [консоли управления]({{ link-console-main }}) выберите каталог с прокси-сервером.
   1. [Перейдите]({{ link-console-main }}/link/smartwebsecurity) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_smartwebsecurity }}**.
   1. На панели слева выберите ![image](../../_assets/smartwebsecurity/domain-protection-icon.svg) **{{ ui-key.yacloud.smart-web-security.label_domain-protection }}**.
-  1. В строке с нужным прокси-сервером нажмите ![ellipsis](../../_assets/console-icons/ellipsis.svg) и выберите ![pencil](../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.common.edit }}**.
+  1. Откройте страницу прокси-сервера и вверху нажмите ![pencil](../../_assets/console-icons/pencil.svg) **{{ ui-key.yacloud.common.edit }}**.
+
+     Чтобы открыть форму редактирования из списка прокси-серверов, в строке с нужным сервером нажмите ![ellipsis](../../_assets/console-icons/ellipsis.svg) и выберите **{{ ui-key.yacloud.common.edit }}**.
+
   1. Включите **{{ ui-key.yacloud.smart-web-security.ProxyServerForm.moniumWriteLogs }}**.
   1. (Опционально) Чтобы уменьшить объем логов, создайте правило отбрасывания:
 
@@ -124,6 +127,8 @@ alternate:
      Для ввода запроса в текстовом режиме нажмите ![code](../../_assets/console-icons/code.svg) и используйте [язык запросов {{ monium-name }}](../../monium/logs/query.md). Сохраните метки, выбранные по умолчанию.
 
   1. Нажмите **Выполнить запрос**. Чтобы посмотреть содержимое записи, разверните ее.
+
+  Чтобы продолжить работу с логами прокси-сервера в {{ monium-name }}, на вкладке **{{ ui-key.yacloud.common.logs }}** нажмите **{{ ui-key.yacloud.monitoring.button_open-in-monitoring }}** над строкой запроса.
 
 - {{ monium-name }} {#monium}
 

@@ -6,7 +6,7 @@
 
   1. [Войдите]({{ link-passport-login }}) в ваш аккаунт на Яндексе. Если у вас еще нет аккаунта, [создайте](https://yandex.ru/support/passport/authorization/registration.html) его.
   1. Откройте [главную страницу]({{ link-video-main }}) {{ video-name }}.
-  1. На главной странице сервиса подтвердите, что ознакомились с [Условиями использования](https://yandex.ru/legal/cloud_termsofuse/?lang=ru) и принимаете их и нажмите кнопку **Войти**.
+  1. На главной странице сервиса подтвердите, что ознакомились с [Условиями использования](https://yandex.ru/legal/cloud_termsofuse/?lang=ru) и принимаете их, и нажмите кнопку **Войти**.
   1. Создайте [платежный аккаунт](../../billing/operations/create-new-account.md).
 
 - Уже использую {{ yandex-cloud }} {#already}

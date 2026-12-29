@@ -2,7 +2,7 @@
 
 # Изменение сервисного аккаунта
 
-Вы можете изменить имя и описание сервисного аккаунта. Через API Yandex Cloud также можно назначить [метки](../../../resource-manager/concepts/labels.md) на сервисный аккаунт.
+Вы можете изменить имя, описание и [метки](../../../resource-manager/concepts/labels.md) сервисного аккаунта.
 
 Чтобы задать или изменить срок жизни аккаунта, следуйте [инструкции](#update-expires-at). По истечении срока жизни система автоматически [заблокирует](../../concepts/users/service-accounts.md#sa-suspend) аккаунт.
 
@@ -58,16 +58,17 @@
       +----------------------+------------------+-------------------------------+
       ```
 
-  1. Измените параметры сервисного аккаунта, например имя и описание:
+  1. Измените параметры сервисного аккаунта, например имя, описание и метки:
 
       ```bash
       yc iam service-account update my-robot \
         --new-name my-service-account \
-        --description "this is my service account"
+        --description "this is my service account" \
+        --labels team=devops,env=production
       ```
-      
+
       Требования к формату имени:
-      
+
       * длина — от 3 до 63 символов;
       * может содержать строчные буквы латинского алфавита, цифры и дефисы;
       * первый символ — буква, последний — не дефис.
@@ -89,6 +90,7 @@
      resource "yandex_iam_service_account" "sa" {
        name        = "my-robot"
        description = "this is new description"
+       labels      = { team = "devops" }
       }
      ...
      ```
@@ -151,10 +153,23 @@
 
   ```bash
   yc iam service-account update my-robot \
-    --expires-at 2027-01-01T00:00:00Z
+    --expires-at 2028-01-01T00:00:00Z
   ```
 
   Значение параметра `--expires-at` задается в формате [RFC 3339](https://www.rfc-editor.org/rfc/rfc3339). Команда также принимает длительности вроде `2h` или время в формате `HH:MM:SS`.
+
+- Terraform {#tf}
+
+  В конфигурационном файле Terraform для ресурса `yandex_iam_service_account` измените параметр `expires_at`:
+
+  ```hcl
+  resource "yandex_iam_service_account" "sa" {
+    name       = "my-robot"
+    expires_at = "2028-01-01T00:00:00Z"
+  }
+  ```
+
+  Примените изменения командами `terraform plan` и `terraform apply`.
 
 - API {#api}
 
@@ -165,7 +180,7 @@
     --header "Authorization: Bearer <IAM-токен>" \
     --data '{
       "updateMask": "expiresAt",
-      "expiresAt": "2027-01-01T00:00:00Z"
+      "expiresAt": "2028-01-01T00:00:00Z"
     }' \
     https://iam.api.cloud.yandex.net/iam/v1/serviceAccounts/<идентификатор_сервисного_аккаунта>
   ```

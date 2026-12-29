@@ -11,7 +11,7 @@ Yandex Identity and Access Management предоставляет функцио�
 * [Группы пользователей](../../organization/concepts/groups.md), [системные](../concepts/access-control/system-group.md) и [публичные](../concepts/access-control/public-group.md) группы — [роль](../../organization/security/index.md#organization-manager-groups-viewer) `organization-manager.groups.viewer` или выше на организацию.
 * Пользователи с аккаунтом на Яндексе, которые были [приглашены](../../organization/operations/add-account.md#send-invitation) в организацию, но еще не приняли приглашение — [роль](../../organization/security/index.md#organization-manager-users-viewer) `organization-manager.users.viewer` или выше на организацию.
 
-## Получить список субъектов {subject-list}
+## Получить список субъектов {#subject-list}
 
 Чтобы получить список [субъектов](../concepts/subject-details.md#subject-types) организации:
 
@@ -102,9 +102,9 @@ Yandex Identity and Access Management предоставляет функцио�
 
 - API {#api}
 
-  Воспользуйтесь методом REST API [list](../api-ref/SubjectDetails/list.md) для ресурса [SubjectDetails](../api-ref/SubjectDetails/index.md) или вызовом gRPC API [SubjectDetailsService/List](../api-ref/grpc/SubjectDetails/list.md).
+    Воспользуйтесь методом REST API [list](../api-ref/SubjectDetails/list.md) для ресурса [SubjectDetails](../api-ref/SubjectDetails/index.md) или вызовом gRPC API [SubjectDetailsService/List](../api-ref/grpc/SubjectDetails/list.md). В поле `resourceContext` (`resource_context` в gRPC API) укажите тип (`type`) и идентификатор (`id`) организации или каталога, доступ к которому нужно проверить.
 
-  Чтобы получить определенные атрибуты субъектов, передайте их в поле `field_mask`. Чтобы нужным образом отфильтровать результаты, в поле `filter` передайте фильтрующее выражение на языке [Common Expression Language (CEL)](https://cel.dev/). Подробнее читайте в разделе [Получение информации о субъектах в системе управления доступом Yandex Cloud](../concepts/subject-details.md).
+    Чтобы получить определенные атрибуты субъектов, передайте их в поле `field_mask`. Чтобы нужным образом отфильтровать результаты, в поле `filter` передайте фильтрующее выражение на языке [Common Expression Language (CEL)](https://cel.dev/). Подробнее читайте в разделе [Получение информации о субъектах в системе управления доступом Yandex Cloud](../concepts/subject-details.md).
 
 {% endlist %}
 
@@ -228,7 +228,7 @@ Yandex Identity and Access Management предоставляет функцио�
 {% endlist %}
 
 
-## Получить атрибуты отдельных субъектов {subject-details-get}
+## Получить атрибуты отдельных субъектов {#subject-details-get}
 
 Чтобы получить атрибуты отдельных [субъектов](../concepts/subject-details.md#subject-types) организации:
 
@@ -306,9 +306,11 @@ Yandex Identity and Access Management предоставляет функцио�
 
 - API {#api}
 
-  Воспользуйтесь методом REST API [batchGet](../api-ref/SubjectDetails/batchGet.md) для ресурса [SubjectDetails](../api-ref/SubjectDetails/index.md) или вызовом gRPC API [SubjectDetailsService/BatchGet](../api-ref/grpc/SubjectDetails/batchGet.md).
+    Чтобы получить атрибуты одного субъекта, воспользуйтесь методом REST API [get](../api-ref/SubjectDetails/get.md) для ресурса [SubjectDetails](../api-ref/SubjectDetails/index.md) или вызовом gRPC API [SubjectDetailsService/Get](../api-ref/grpc/SubjectDetails/get.md). Укажите идентификатор субъекта в поле `subjectId` (`subject_id` в gRPC API). Список нужных атрибутов передайте в поле `fieldMask` (`field_mask` в gRPC API).
 
-  Чтобы получить определенные атрибуты субъектов, передайте их в поле `field_mask`. Чтобы нужным образом отфильтровать результаты, в поле `filter` передайте фильтрующее выражение на языке [Common Expression Language (CEL)](https://cel.dev/). Подробнее читайте в разделе [Получение информации о субъектах в системе управления доступом Yandex Cloud](../concepts/subject-details.md).
+    Чтобы получить атрибуты нескольких субъектов, воспользуйтесь методом REST API [batchGet](../api-ref/SubjectDetails/batchGet.md) для ресурса [SubjectDetails](../api-ref/SubjectDetails/index.md) или вызовом gRPC API [SubjectDetailsService/BatchGet](../api-ref/grpc/SubjectDetails/batchGet.md).
+
+    Чтобы получить определенные атрибуты субъектов, передайте их в поле `field_mask`. Чтобы нужным образом отфильтровать результаты, в поле `filter` передайте фильтрующее выражение на языке [Common Expression Language (CEL)](https://cel.dev/). Подробнее читайте в разделе [Получение информации о субъектах в системе управления доступом Yandex Cloud](../concepts/subject-details.md).
 
 {% endlist %}
 

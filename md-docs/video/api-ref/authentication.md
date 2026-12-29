@@ -26,4 +26,4 @@ Authorization: Bearer ${IAM_TOKEN}
 
 [Аккаунты в Yandex Cloud](../../iam/concepts/users/accounts.md)
 
-О том, как работать с сервисом с помощью API, описано на странице [Как начать работать с API Yandex Cloud Video](quickstart.md).
+Как работать с сервисом через API, описано на странице [Как начать работать с API Yandex Cloud Video](quickstart.md).

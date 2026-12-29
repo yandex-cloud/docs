@@ -95,6 +95,22 @@
 
 {% endlist %}
 
+
+## Получение IAM-токена сервисного аккаунта через API {#api}
+
+Пользователь с ролью `iam.serviceAccounts.tokenCreator` может получить [IAM-токен](../../concepts/authorization/iam-token.md) сервисного аккаунта с помощью метода REST API [createForServiceAccount](../../api-ref/IamToken/createForServiceAccount.md) для ресурса [IamToken](../../api-ref/IamToken/index.md) или вызова gRPC API [IamTokenService/CreateForServiceAccount](../../api-ref/grpc/IamToken/createForServiceAccount.md):
+
+```bash
+curl \
+  --request POST \
+  --header "Content-Type: application/json" \
+  --header "Authorization: Bearer <iam_токен_пользователя>" \
+  --data '{
+    "serviceAccountId": "<идентификатор_сервисного_аккаунта>"
+  }' \
+  https://iam.api.cloud.yandex.net/iam/v1/tokens:createForServiceAccount
+```
+
 #### Полезные ссылки {#see-also}
 
 * [Имперсонация](../../concepts/access-control/impersonation.md)

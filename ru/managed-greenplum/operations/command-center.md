@@ -201,7 +201,7 @@ alternate:
     1. Перейдите на [страницу каталога]({{ link-console-main }}).
     1. [Перейдите]({{ link-console-main }}/link/managed-greenplum) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-greenplum }}**.
     1. Нажмите на имя нужного кластера и перейдите на вкладку **{{ ui-key.yacloud.greenplum.cluster.perf-diag.section_command-center }}** → **{{ ui-key.yacloud.greenplum.cluster.perf-diag.title_current-state }}**.
-    1. Перейдите на вкладку **{{ ui-key.yacloud.greenplum.cluster.perf-diag.label_filter-entity-session }}**.
+    1. Выберите вкладку **{{ ui-key.yacloud.greenplum.cluster.perf-diag.label_filter-entity-session }}**.
     1. Включите отображение только активных сессий. Для этого выключите все кнопки-статусы, кроме **{{ ui-key.yacloud.greenplum.perf-diag.label_session-status-active }}**.
     1. Отсортируйте сессии по столбцу **{{ ui-key.yacloud.greenplum.cluster.perf-diag.label_field-backend-start }}**.
     1. Найдите долгоживущую сессию с высокими значениями в столбцах **{{ ui-key.yacloud.greenplum.cluster.perf-diag.label_field-cpu-time }}** и **{{ ui-key.yacloud.greenplum.cluster.perf-diag.label_field-peak-memory }}**. Нажмите на номер этой сессии. Откроется страница с информацией о ней.
@@ -263,7 +263,7 @@ alternate:
     1. Перейдите на [страницу каталога]({{ link-console-main }}).
     1. [Перейдите]({{ link-console-main }}/link/managed-greenplum) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-greenplum }}**.
     1. Нажмите на имя нужного кластера и перейдите на вкладку **{{ ui-key.yacloud.greenplum.cluster.perf-diag.section_command-center }}** → **{{ ui-key.yacloud.greenplum.cluster.perf-diag.title_current-state }}**.
-    1. Перейдите на вкладку **{{ ui-key.yacloud.greenplum.cluster.perf-diag.label_filter-entity-session }}**.
+    1. Выберите вкладку **{{ ui-key.yacloud.greenplum.cluster.perf-diag.label_filter-entity-session }}**.
     1. Для отображения дерева блокировок нажмите кнопку ![image](../../_assets/console-icons/branches-down.svg).
     1. Исследуйте дерево блокировок и определите основные блокирующие сессии. 
     1. По каждой блокирующей сессии проверьте:
@@ -400,7 +400,7 @@ alternate:
     1. Перейдите на [страницу каталога]({{ link-console-main }}).
     1. [Перейдите]({{ link-console-main }}/link/managed-greenplum) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-greenplum }}**.
     1. Нажмите на имя нужного кластера и перейдите на вкладку **{{ ui-key.yacloud.greenplum.cluster.perf-diag.section_command-center }}** → **{{ ui-key.yacloud.greenplum.cluster.perf-diag.title_states-history }}**.
-    1. Перейдите на вкладку **{{ ui-key.yacloud.greenplum.cluster.perf-diag.label_filter-entity-query }}**.
+    1. Выберите вкладку **{{ ui-key.yacloud.greenplum.cluster.perf-diag.label_filter-entity-query }}**.
     1. Выберите момент времени, когда наблюдались проблемы по данным мониторинга. Используйте блок **{{ ui-key.yacloud.greenplum.cluster.perf-diag.label_filter-at-time }}** и стрелки **<** **>** для точного задания момента времени.
     1. Отсортируйте запросы по столбцу **{{ ui-key.yacloud.greenplum.cluster.perf-diag.label_field-query-status }}**.
     1. Найдите запросы со статусом `{{ ui-key.yacloud.greenplum.perf-diag.label_query-status-canceled }}` или `{{ ui-key.yacloud.greenplum.perf-diag.label_query-status-error }}`.

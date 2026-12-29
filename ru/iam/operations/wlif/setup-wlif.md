@@ -51,11 +51,11 @@ alternate:
       1. В поле **{{ ui-key.yacloud.iam.federations.field_issuer }}** введите URL OIDC-провайдера.
 
           Чтобы узнать это значение, обратитесь к документации или в службу технической поддержки используемого OIDC-провайдера.
-      1. В поле **{{ ui-key.yacloud.iam.federations.field_audiences }}** введите ресурс, для которого будет предназначен получаемый токен.
+      1. В поле **{{ ui-key.yacloud.iam.federations.field_audiences }}** укажите доверенные значения поля `aud` в JWT внешнего субъекта.
 
-          Чтобы узнать это значение, обратитесь к документации или в службу технической поддержки используемого OIDC-провайдера.
+          Чтобы узнать эти значения, обратитесь к документации или в службу технической поддержки используемого OIDC-провайдера.
 
-          Вы можете задать одновременно несколько ресурсов-получателей IAM-токена.
+          Вы можете задать одновременно несколько значений.
       1. В поле **{{ ui-key.yacloud.iam.federations.field_jwks }}** введите URL, по которому можно получить актуальный открытый ключ, выпущенный OIDC-провайдером и используемый для проверки подписи [JWT](https://ru.wikipedia.org/wiki/JSON_Web_Token).
 
           Чтобы узнать это значение, обратитесь к документации или в службу технической поддержки используемого OIDC-провайдера.
@@ -80,7 +80,7 @@ alternate:
       yc iam workload-identity oidc federation create \
         --name <имя_федерации> \
         --issuer "<URL_OIDC-провайдера>" \
-        --audiences "<ресурс_1>","<ресурс_2>",...,"<ресурс_n>" \
+        --audiences "<аудитория_1>","<аудитория_2>" \
         --jwks-url "<адрес_JWKS>"
       ```
 
@@ -92,9 +92,9 @@ alternate:
       * `--issuer` — URL OIDC-провайдера.
 
           Чтобы узнать это значение, обратитесь к документации или в службу технической поддержки используемого OIDC-провайдера.
-      * `--audiences` — ресурсы, для которых будет предназначен получаемый токен. Вы можете через запятую задать одновременно несколько ресурсов-получателей IAM-токена.
+      * `--audiences` — доверенные значения поля `aud` в JWT внешнего субъекта через запятую.
 
-          Чтобы узнать это значение, обратитесь к документации или в службу технической поддержки используемого OIDC-провайдера.
+          Чтобы узнать эти значения, обратитесь к документации или в службу технической поддержки используемого OIDC-провайдера.
       * `--jwks-url` — URL, по которому можно получить актуальный открытый ключ, выпущенный OIDC-провайдером и используемый для проверки подписи [JWT](https://ru.wikipedia.org/wiki/JSON_Web_Token).
 
           Чтобы узнать это значение, обратитесь к документации или в службу технической поддержки используемого OIDC-провайдера.
@@ -105,7 +105,7 @@ alternate:
       id: aje2c4qv19lf********
       name: sample-iam-federation
       folder_id: b1gfq9pe6rd2********
-      enabled: true
+      disabled: false
       audiences:
         - https://gitlab.example.ru
         - https://gitlab.example.com
@@ -130,7 +130,7 @@ alternate:
       resource "yandex_iam_workload_identity_oidc_federation" "wlif" {
         name        = "<имя_федерации>"
         folder_id   = "<идентификатор_каталога>"
-        audiences   = ["<ресурс_1>","<ресурс_2>",...,"<ресурс_n>"]
+        audiences   = ["<аудитория_1>","<аудитория_2>"]
         issuer      = "<URL_OIDC-провайдера>"
         jwks_url    = "<адрес_JWKS>"
       }
@@ -142,9 +142,9 @@ alternate:
 
           {% include [name-format](../../../_includes/name-format.md) %}
       * `folder_id` — [идентификатор](../../../resource-manager/operations/folder/get-id.md) каталога, в котором создается федерация сервисных аккаунтов.
-      * `audiences` — ресурсы, для которых будет предназначен получаемый токен. Вы можете через запятую задать одновременно несколько ресурсов-получателей IAM-токена.
+      * `audiences` — доверенные значения поля `aud` в JWT внешнего субъекта.
 
-          Чтобы узнать это значение, обратитесь к документации или в службу технической поддержки используемого OIDC-провайдера.
+          Чтобы узнать эти значения, обратитесь к документации или в службу технической поддержки используемого OIDC-провайдера.
       * `issuer` — URL OIDC-провайдера.
 
           Чтобы узнать это значение, обратитесь к документации или в службу технической поддержки используемого OIDC-провайдера.
@@ -323,6 +323,137 @@ Content-Type: application/json
 ```
 
 Где значение поля `access_token` — запрашиваемый IAM-токен сервисного аккаунта, который вы можете использовать для аутентификации при выполнении действий в [API {{ yandex-cloud }}](../../../api-design-guide/index.yaml).
+
+## Измените федерацию сервисных аккаунтов {#update-wlif}
+
+Вы можете изменить параметры федерации сервисных аккаунтов, например отключить или включить ее. В отключенной федерации внешние субъекты не могут обменять JWT на IAM-токены.
+
+{% list tabs group=instructions %}
+
+- CLI {#cli}
+
+  {% include [cli-install](../../../_includes/cli-install.md) %}
+
+  {% include [default-catalogue](../../../_includes/default-catalogue.md) %}
+
+  1. Посмотрите описание команды изменения федерации сервисных аккаунтов:
+
+      ```bash
+      yc iam workload-identity oidc federation update --help
+      ```
+
+  1. Измените федерацию, например отключите ее:
+
+      ```bash
+      yc iam workload-identity oidc federation update <имя_или_идентификатор_федерации> \
+        --disable
+      ```
+
+      Чтобы снова включить федерацию, передайте параметр `--enable`. Другие параметры команды позволяют изменить имя, описание, [метки](../../../resource-manager/concepts/labels.md) и настройки OIDC-провайдера.
+
+- {{ TF }} {#tf}
+
+  1. В конфигурационном файле {{ TF }} для ресурса `yandex_iam_workload_identity_oidc_federation` измените нужные параметры, например отключите федерацию:
+
+      ```hcl
+      disabled = true
+      ```
+
+  1. Примените изменения:
+
+      {% include [terraform-validate-plan-apply](../../../_tutorials/_tutorials_includes/terraform-validate-plan-apply.md) %}
+
+- API {#api}
+
+    Воспользуйтесь методом REST API [update](../../workload/oidc/workload-identity/api-ref/Federation/update.md) для ресурса [Federation](../../workload/oidc/workload-identity/api-ref/Federation/index.md) или вызовом gRPC API [FederationService/Update](../../workload/oidc/workload-identity/api-ref/grpc/Federation/update.md).
+
+    Чтобы изменить только состояние федерации, укажите `disabled` в поле `updateMask` (`update_mask` в gRPC API). В поле `disabled` передайте `true`, чтобы отключить федерацию, или `false`, чтобы включить ее.
+
+{% endlist %}
+
+
+## Удалите привязку {#delete-federated-credential}
+
+Удалите привязку, если доступ внешнего субъекта к сервисному аккаунту больше не нужен.
+
+{% list tabs group=instructions %}
+
+- CLI {#cli}
+
+  {% include [cli-install](../../../_includes/cli-install.md) %}
+
+  {% include [default-catalogue](../../../_includes/default-catalogue.md) %}
+
+  1. Посмотрите описание команды:
+
+      ```bash
+      yc iam workload-identity federated-credential delete --help
+      ```
+
+  1. Получите список привязок сервисного аккаунта:
+
+      ```bash
+      yc iam workload-identity federated-credential list \
+        --service-account-id <идентификатор_сервисного_аккаунта>
+      ```
+
+  1. Удалите привязку, указав ее идентификатор:
+
+      ```bash
+      yc iam workload-identity federated-credential delete <идентификатор_привязки>
+      ```
+
+- {{ TF }} {#tf}
+
+  1. В конфигурационном файле {{ TF }} удалите блок ресурса `yandex_iam_workload_identity_federated_credential` с ненужной привязкой.
+  1. Примените изменения:
+
+      {% include [terraform-validate-plan-apply](../../../_tutorials/_tutorials_includes/terraform-validate-plan-apply.md) %}
+
+- API {#api}
+
+    Воспользуйтесь методом REST API [delete](../../workload/workload-identity/api-ref/FederatedCredential/delete.md) для ресурса [FederatedCredential](../../workload/workload-identity/api-ref/FederatedCredential/index.md) или вызовом gRPC API [FederatedCredentialService/Delete](../../workload/workload-identity/api-ref/grpc/FederatedCredential/delete.md).
+
+{% endlist %}
+
+
+## Удалите федерацию сервисных аккаунтов {#delete-wlif}
+
+Удалите федерацию сервисных аккаунтов, если она больше не нужна.
+
+{% list tabs group=instructions %}
+
+- CLI {#cli}
+
+  {% include [cli-install](../../../_includes/cli-install.md) %}
+
+  {% include [default-catalogue](../../../_includes/default-catalogue.md) %}
+
+  1. Посмотрите описание команды:
+
+      ```bash
+      yc iam workload-identity oidc federation delete --help
+      ```
+
+  1. Удалите федерацию:
+
+      ```bash
+      yc iam workload-identity oidc federation delete <имя_или_идентификатор_федерации>
+      ```
+
+- {{ TF }} {#tf}
+
+  1. В конфигурационном файле {{ TF }} удалите блок ресурса `yandex_iam_workload_identity_oidc_federation` для этой федерации.
+  1. Примените изменения:
+
+      {% include [terraform-validate-plan-apply](../../../_tutorials/_tutorials_includes/terraform-validate-plan-apply.md) %}
+
+- API {#api}
+
+    Воспользуйтесь методом REST API [delete](../../workload/oidc/workload-identity/api-ref/Federation/delete.md) для ресурса [Federation](../../workload/oidc/workload-identity/api-ref/Federation/index.md) или вызовом gRPC API [FederationService/Delete](../../workload/oidc/workload-identity/api-ref/grpc/Federation/delete.md).
+
+{% endlist %}
+
 
 ## Полезные ссылки {#see-also}
 

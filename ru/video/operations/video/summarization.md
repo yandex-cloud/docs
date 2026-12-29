@@ -31,7 +31,7 @@ alternate:
 
       {% endnote %}
 
-  1. Включите опцию **{{ ui-key.yacloud_video.videos.field_summarization }}**.
+  1. В блоке **{{ ui-key.yacloud_video.videos.field_summarization }}** включите опцию **Создать содержание**.
   1. Нажмите кнопку **{{ ui-key.yacloud_video.common.action_accept }}**.
 
 {% endlist %}
@@ -46,7 +46,7 @@ alternate:
   1. Откройте [главную страницу]({{ link-video-main }}) {{ video-name }}.
   1. Выберите канал.
   1. На вкладке ![image](../../../_assets/console-icons/circle-play.svg) **{{ ui-key.yacloud_video.videos.title_videos }}** в строке с нужным видео нажмите значок ![image](../../../_assets/console-icons/ellipsis.svg) и выберите **{{ ui-key.yacloud_video.common.action_edit }}**.
-  1. Выключите опцию **{{ ui-key.yacloud_video.videos.field_summarization }}**.
+  1. В блоке **{{ ui-key.yacloud_video.videos.field_summarization }}** выключите опцию **Создать содержание**.
   1. Нажмите кнопку **{{ ui-key.yacloud_video.common.action_accept }}**.
 
 {% endlist %}

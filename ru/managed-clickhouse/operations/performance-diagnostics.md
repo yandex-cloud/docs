@@ -36,7 +36,7 @@ alternate:
   
   1. В [консоли управления]({{ link-console-main }}) выберите каталог, в котором находится кластер.
   1. [Перейдите]({{ link-console-main }}/link/managed-clickhouse) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-  1. Нажмите на имя нужного кластера, затем перейдите в раздел **Администрирование** → **{{ ui-key.yacloud.common.performance }}**.
+  1. Нажмите на имя нужного кластера, затем перейдите на вкладку **Администрирование** → **{{ ui-key.yacloud.common.performance }}**.
 
       Чтобы посмотреть историю или статистику запросов, выберите нужную вкладку. При этом данные отображаются за выбранный интервал времени.
   
@@ -66,8 +66,8 @@ alternate:
   
   1. В [консоли управления]({{ link-console-main }}) выберите каталог, в котором находится кластер.
   1. [Перейдите]({{ link-console-main }}/link/managed-clickhouse) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
-  1. Нажмите на имя нужного кластера, затем перейдите в раздел **Администрирование** → **{{ ui-key.yacloud.common.performance }}**.
-  1. Перейдите на вкладку **{{ ui-key.yacloud.clickhouse.PerformanceDiagnostics.DiagnosticsModeSelect.label_query-groups }}**.
+  1. Нажмите на имя нужного кластера, затем перейдите на вкладку **Администрирование** → **{{ ui-key.yacloud.common.performance }}**.
+  1. Выберите вкладку **{{ ui-key.yacloud.clickhouse.PerformanceDiagnostics.DiagnosticsModeSelect.label_query-groups }}**.
 
       На странице отображаются уникальные запросы за выбранный интервал времени.
   

@@ -79,36 +79,27 @@
 
     {% endnote %}
 
-1. В предложенном примере для ВМ используется [группа безопасности](../../vpc/concepts/security-groups.md) по умолчанию. [Добавьте](../../vpc/operations/security-group-add-rule.md) в нее следующие правила:
+1. В предложенном примере для ВМ используется [группа безопасности](../../vpc/concepts/security-groups.md) по умолчанию. Для работы процессора нужен только исходящий доступ в интернет. При необходимости [добавьте](../../vpc/operations/security-group-add-rule.md) следующее правило:
 
     <br>
 
     #|
     || **Направление**
     **трафика**
-    | **Описание** 
     | **Диапазон портов**
     | **Протокол**
-    | **Источник** /
-    **Назначение**
-    | **IPv4 CIDR** ||
-    || Входящий
-    | `Доступ к ВМ из`
-    `интернета`
-    | `0-65535`
-    | `Любой`
-    | `Диапазон адресов`
-    | `0.0.0.0/0` ||
+    | **Назначение**
+    | **IPv4 CIDR**
+    | **Описание** ||
     || Исходящий
-    | `Доступ ВМ в`
-    `интернет`
     | `0-65535`
     | `Любой`
     | `Диапазон адресов`
-    | `0.0.0.0/0` ||
+    | `0.0.0.0/0`
+    | `Доступ ВМ в интернет` ||
     |#
 
-1. В каталоге Yandex Cloud, в котором вы хотите разместить ВМ с пользовательским процессором, [создайте](../../iam/operations/sa/create.md) сервисный аккаунт с [ролью](../../compute/security/index.md#compute-editor) `compute.editor` на каталог.
+1. В каталоге Yandex Cloud, в котором вы хотите разместить ВМ с пользовательским процессором, [создайте](../../iam/operations/sa/create.md) сервисный аккаунт с [ролями](../../compute/security/index.md#choosing-roles) `compute.editor` и `vpc.publicAdmin` на каталог. Вторая роль нужна для назначения ВМ публичного IP-адреса.
 
     От имени этого сервисного аккаунта будут создаваться ВМ в Compute Cloud, и осуществляться [сервисное подключение](https://sourcecraft.dev/portal/docs/ru/sourcecraft/concepts/service-connections) Sourcecraft.
 
@@ -118,7 +109,7 @@
 
 В примере показано, как создать новый репозиторий с использованием в качестве основы репозитория [self-hosted-worker](https://sourcecraft.dev/examples/self-hosted-worker). 
 
-Вместо создания нового репозитория вы также можете [сделать](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/fork-work#create-fork) ответвление (fork) от репозитория `self-hosted-worker`.
+В публичной организации вместо создания нового репозитория вы можете [сделать](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/fork-work#create-fork) ответвление (fork) от репозитория `self-hosted-worker`.
 
 {% endnote %}
 
@@ -170,9 +161,9 @@
 
 1. [Получите](https://sourcecraft.dev/portal/docs/ru/sourcecraft/security/pat#create) персональный токен (PAT) с [ролью](https://sourcecraft.dev/portal/docs/ru/sourcecraft/security/#src-repositories-admin) `Администратор репозитория` с доступом к репозиторию, в котором вы хотите использовать пользовательский процессор для CI/CD.
 
-    {% note tip %}
+    {% note warning %}
 
-    Если вы хотите использовать процессор не только для репозитория, из которого он был создан, укажите для персонального токена соответствующие права.
+    В примере токен передается в метаданных ВМ в открытом виде. Используйте отдельный токен с доступом только к нужному репозиторию и удалите его после проверки.
 
     {% endnote %}
 
@@ -187,7 +178,7 @@
 
 [Сервисные подключения](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/service-connections) — это безопасный способ интеграции ваших проектов Sourcecraft с ресурсами Yandex Cloud.
 
-[Создайте](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/service-connections#create-service-connection) сервисное подключение с названием `default-service-connection`, используйте для него [созданный ранее](#infra) сервисный аккаунт с [ролью](../../compute/security/index.md#compute-editor) `compute.editor` на каталог.
+[Создайте](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/service-connections#create-service-connection) сервисное подключение с именем `default-service-connection` и выберите [созданный ранее](#infra) сервисный аккаунт. Имя подключения должно быть уникальным в организации. Если оно занято, укажите другое.
 
 {% note warning %}
 
@@ -214,12 +205,12 @@ CI/CD-процесс [настраивается](https://sourcecraft.dev/portal
 
 {% endnote %}
 
-Откорректируйте конфигурацию CI/CD под свои задачи или воспользуйтесь существующей.
+В блоке `tokens` укажите в параметре `service_connection` имя [созданного подключения](#service-connection). Если подключение доступно для всех репозиториев организации, оставьте `scope: org`. Для одного репозитория укажите `scope: repo`, для отдельной ветки или тега — `scope: ref`.
 
 ### Задайте параметры ВМ {#vm-config}
 
 Конфигурация ВМ для пользовательского процессора задается в блоке переменных `env` в файле `.sourcecraft/ci.yaml`:
-* `COMPUTE_INSTANCE_NAME` — название и имя хоста ВМ, например `self-hosted-worker`.
+* `COMPUTE_INSTANCE_NAME` — название и имя хоста ВМ, например `self-hosted-worker`. Выберите свободное имя в каталоге. Если имя занято, `create-vm` пропустит создание ВМ, а скрипты удаления могут удалить существующую ВМ.
 * `VPC_SUBNET_NAME` — название подсети, созданной ранее, в которой будет размещена ВМ, например `default-ru-central1-d`.
 * `CREATE_BOOT_DISK` — [образ диска](../../compute/concepts/image.md), из которого будет создана ВМ, например `image-folder-id=standard-images,image-family=ubuntu-2204-lts` (Ubuntu 22.04 LTS). Чтобы получить список публичных образов, воспользуйтесь [инструкцией](../../compute/operations/images-with-pre-installed-software/get-list.md).
 * `PLATFORM` — [платформа](../../compute/concepts/vm-platforms.md) ВМ, например `standard-v3`.
@@ -244,7 +235,9 @@ users:
 
 ### Составьте скрипт установки пользовательского процессора и другого ПО на ВМ {#script}
 
-Для установки исполняемого файла пользовательского процессора и другого программного обеспечения, например [Docker](https://www.docker.com/), используется файл с метаданными `metadata.yaml`:
+В своей копии файла `metadata.yaml` найдите скрипт `/usr/local/etc/startup.sh`, который устанавливает пользовательский процессор и [Docker](https://www.docker.com/).
+
+Сразу после `mv` замените строку `chmod 777 -R /home/builder/sourcecraft` двумя командами — `chown` и `chmod`. Ниже показан фрагмент `metadata.yaml` после замены.
 
 ```yaml
   - path: "/usr/local/etc/startup.sh"
@@ -263,7 +256,8 @@ users:
         --output self-hosted-processor
       chmod +x self-hosted-processor
       mv self-hosted-processor /home/builder/sourcecraft
-      chmod 777 -R /home/builder/sourcecraft
+      chown builder:builder /home/builder/sourcecraft
+      chmod 700 /home/builder/sourcecraft
 
       # install docker
       apt install ca-certificates curl software-properties-common apt-transport-https -y
@@ -275,18 +269,18 @@ users:
       usermod -aG docker builder
 ```
 
-При развертывании ВМ в ней создается и выполняется bash-скрипт `/usr/local/etc/startup.sh`, который устанавливает исполняемый файл пользовательского процессора и Docker.
-
-Откорректируйте скрипт установки под свои задачи или воспользуйтесь существующим.
+Команда `chown` назначает владельцем каталога пользователя `builder`, от имени которого запускается процессор. Права `700` позволяют процессору создавать подкаталоги для заданий и закрывают доступ к каталогу для группы и остальных пользователей.
 
 ### Сконфигурируйте пользовательский процессор {#worker-config}
 
-[Конфигурационный файл процессора](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/self-hosted-worker#config-file) `config.yaml` также настраивается в файле с метаданными `metadata.yaml`:
+В блоке `write_files` файла `metadata.yaml` найдите [конфигурационный файл процессора](https://sourcecraft.dev/portal/docs/ru/sourcecraft/operations/self-hosted-worker#config-file) `config.yaml`. Укажите владельца `builder:builder` и права `0600`, чтобы только владелец мог читать и изменять файл с токеном.
 
 ```yaml
 write_files:
   - path: "/home/builder/sourcecraft/config.yaml"
-    permissions: "644"
+    owner: "builder:builder"
+    permissions: "0600"
+    defer: true
     content: |
       executor_type: shell
       self_hosted:
@@ -301,6 +295,8 @@ write_files:
       auth:
         pat: ${PAT}
 ```
+
+Отправьте в репозиторий изменения в файлах `metadata.yaml` и `.sourcecraft/ci.yaml`.
 
 ## Проверьте работу процессора {#check-worker}
 
@@ -317,7 +313,7 @@ write_files:
     * В логах кубика `test-worker` должны отобразиться результаты выполнения команд `uname -a` и `free -h`, запущенных непосредственно на процессоре.
     * В логах кубика `test-docker` должна отобразиться версия утилиты Yandex Cloud CLI, которая будет запущена в Docker-контейнере.
 
-После выполнения задания `test-task` запустится задание `delete` (`delete-vm-async`), в котором будет предпринята попытка удалить ВМ в асинхронном режиме. Результат удаления можно увидеть в [консоли управления](https://console.yandex.cloud) Yandex Cloud по ссылке из лога кубика `delete-vm`.
+После успешного выполнения задания `test-task` запустится задание `delete` (`delete-vm-async`), в котором будет предпринята попытка удалить ВМ в асинхронном режиме. Результат удаления можно увидеть в [консоли управления](https://console.yandex.cloud) Yandex Cloud по ссылке из лога кубика `delete-vm`.
 
 ## Как удалить созданные ресурсы {#clear-out}
 

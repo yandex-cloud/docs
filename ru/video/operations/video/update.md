@@ -40,26 +40,7 @@ alternate:
           {% include [image-characteristic](../../../_includes/video/image-characteristic.md) %}
 
   1. Чтобы изменить [шаблон плеера](../../concepts/player.md#player-presets), в списке **{{ ui-key.yacloud_video.presets.label_style-preset }}** выберите нужный из доступных в канале или создайте новый.
-  1. Включите или выключите [суммаризацию](../../concepts/videos.md#summarization).
-  
-  1. Чтобы добавить [субтитры](../../concepts/videos.md#subtitles), нажмите ![image](../../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud_video.common.action_add }}** и выберите способ добавления субтитров:
-
-      1. Нажмите ![image](../../../_assets/console-icons/xmark.svg) справа от названия файла субтитров, который нужно заменить.
-      1. В поле **{{ ui-key.yacloud_video.videos.label_subtitles }}** нажмите **{{ ui-key.yacloud_video.common.action_add }}**.
-      1. В открывшемся окне выберите язык субтитров.
-      1. Нажмите **Выбрать файл** и выберите файл субтитров.
-      1. Нажмите **{{ ui-key.yacloud_video.common.action_create }}**.
-
-  1. Чтобы удалить субтитры, нажмите значок ![image](../../../_assets/console-icons/ellipsis.svg) и выберите **{{ ui-key.yacloud.common.delete }}**.
-
-  1. Чтобы изменить [нейроперевод](../../concepts/videos.md#stranslation), удалите старые языки и добавьте новые:
-      
-      1. В блоке **{{ ui-key.yacloud_video.videos.label_neuro-translation }}** нажмите ![image](../../../_assets/console-icons/ellipsis.svg) справа от языка нейроперевода.
-      1. Нажмите ![image](../../../_assets/console-icons/trash-bin.svg) **{{ ui-key.yacloud_video.common.action_delete }}**.
-      1. Нажмите **{{ ui-key.yacloud_video.common.action_add }}**.
-      1. В открывшемся окне выберите язык видео.
-      1. Выберите языки для перевода. 
-      1. Нажмите **{{ ui-key.yacloud_video.common.action_create }}**.
+  1. При необходимости настройте [суммаризацию](summarization.md), [субтитры](subtitles.md) и [нейроперевод](translation.md).
 
   1. Нажмите **{{ ui-key.yacloud_video.common.action_accept }}**.
 

@@ -42,9 +42,9 @@ alternate:
 
 ## Логирование {#logging}
 
-Логи балансировщика записываются в [{{ monium-logs-name }}](../../monium/logs/quickstart-resources.md), в [проект каталога](*monium-folder-project) с балансировщиком. [Настроить запись логов](../operations/application-load-balancer-manage-logs.md) можно через CLI, API или {{ TF }}. Управление логированием и просмотр логов в интерфейсе {{ alb-name }} пока недоступны.
+Логи балансировщика записываются в [{{ monium-logs-name }}](../../monium/logs/quickstart-resources.md) в [проект каталога](*monium-folder-project) с балансировщиком. [Настроить запись логов](../operations/application-load-balancer-manage-logs.md) можно в консоли управления, через CLI, API или {{ TF }}.
 
-Как посмотреть логи: [{#T}](../operations/application-load-balancer-get-logs.md).
+[Посмотреть логи](../operations/application-load-balancer-get-logs.md) можно на вкладке **{{ ui-key.yacloud.common.logs }}** балансировщика или в интерфейсе {{ monium-name }}.
 
 Значение заголовка [X-Forwarded-For](https://en.wikipedia.org/wiki/X-Forwarded-For) (XFF) передается в логи в соответствии со стандартом [RFC 7239](https://datatracker.ietf.org/doc/html/rfc7239). Полный список сохраняемых параметров представлен в [справочнике логов](../logs-ref.md). 
 

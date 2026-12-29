@@ -392,7 +392,7 @@ default:
   mdb-lb: DB Proxy
   mdb-versions:
     clickhouse-version:
-      supported: 26.10.17.2, 26.9.42.15, 26.3.75.5 LTS, 25.8.33.6 LTS
+      supported: 26.10.34.15, 26.9.59.12, 26.3.78.119 LTS, 25.8.33.6 LTS
     mysql-version:
       supported: 5.7, 8.0
     postgresql-version:
@@ -458,18 +458,8 @@ default:
         name: cr.yandex/yc-marketplace/yandex-cloud/argo/chart/argo-cd
         tag: 7.3.11-2
     yc_bitrix-env:
-      dockerImages:
-        nginx:
-          repository:
-            name: >-
-              cr.yandex/yc-marketplace/yandex-cloud/bitrix-env/bitrix/bitrix-admin-nginx1792758345542945599461954577338548977721829405833
-        php:
-          repository:
-            name: >-
-              cr.yandex/yc-marketplace/yandex-cloud/bitrix-env/bitrix/bitrix-admin-php1792758345542945599461954577338548977721829405833
       helmChart:
         name: cr.yandex/yc-marketplace/yandex-cloud/bitrix-env/chart/bitrix-env
-        tag: 1.0.8
     yc_cert-manager-webhook-yandex:
       helmChart:
         name: >-
@@ -3226,6 +3216,7 @@ default:
         users: Пользователи
       security-center:
         alert:
+          action_alert_analysis: Анализ алерта
           alert_severity-info: Замечание
           overview_tags: Теги
         alerts:
@@ -3526,6 +3517,11 @@ default:
           template_type_global_qSrVE: Общие
           template_type_local_77J2t: Инстанс
           title_ap766: Сохранить запрос как шаблон
+        subscriptions:
+          SubscriptionForm:
+            sections:
+              FiltersSection:
+                filters_title_ytSAH: Фильтры алертов
         vm:
           EndpointScanForm:
             action_advanced_modules: Продвинутая настройка модулей
@@ -4061,7 +4057,6 @@ default:
         action_download: Скачать
         action_edit: Редактировать
         statistics: Статистика
-        upload: Загрузить
       dashboard:
         action_add-user: Добавить участника
       episodes:
@@ -4135,7 +4130,6 @@ default:
       videos:
         action_create-video: Загрузить видео
         action_generate-subtitles: Сгенерировать
-        action_subtitles_upload_again: Загрузить заново
         field_enable-decode-errors-tolerance: Автоматически обрабатывать ошибки видеофайла
         field_summarization: Суммаризация
         label_access_rights-public: Для всех пользователей
@@ -4145,6 +4139,8 @@ default:
         label_description: Описание
         label_neuro-translation: Нейроперевод
         label_subtitles: Субтитры
+        label_subtitles-languages: Язык субтитров
+        label_subtitles-video-language: Язык видео
         label_title: Название
         label_visibility-status: Публичный доступ
         status_error: Error
@@ -4187,6 +4183,7 @@ default:
         section_workers: Конфигурация воркеров
       alb:
         button_add-backend: Создать бэкенд
+        button_add-discard-rule: Добавить правило
         button_add-healthcheck: Добавить проверку состояния
         button_add-host-id: Добавить хост
         button_add-listener: Добавить обработчик
@@ -4197,6 +4194,7 @@ default:
         button_add-targets: Добавить целевые ресурсы
         button_add-upgrade-type: Добавить тип модификации
         button_backend-group-create: Создать группу бэкендов
+        button_configure-logs: Настроить логи
         button_http-router-create: Создать HTTP-роутер
         button_load-balancer-create: Создать L7-балансировщик
         button_routes-sort: Сортировать
@@ -4225,6 +4223,10 @@ default:
         label_certificate: Сертификаты
         label_detailed-settings: Расширенные настройки
         label_disable-traffic: Прием трафика
+        label_discard-grpc-codes: gRPC-коды
+        label_discard-http-code-intervals: Классы HTTP-кодов
+        label_discard-http-codes: HTTP-коды
+        label_discard-percent: Доля отбрасываемых логов
         label_enable-proxy-protocol: Протокол PROXY
         label_expected-statuses: HTTP-коды
         label_fqmn: FQMN
@@ -4254,6 +4256,7 @@ default:
         label_load-balancers: Балансировщики
         label_load-balancing-mode: Режим балансировки
         label_locality-aware-routing: Локализация трафика
+        label_log-requests: Запись логов
         label_map: Карта балансировки
         label_match-exact: Совпадает с
         label_match-prefix: Начинается с
@@ -4323,6 +4326,7 @@ default:
         section_autoscale-settings: Настройки автомасштабирования
         section_common-address-specs: Приём и обработка трафика
         section_default-sni-match: Основной обработчик
+        section_discard-rules: Правила отбрасывания логов
         section_external-address-specs: Публичный IP-адрес
         section_internal-address-specs: Внутренний IP-адрес
         section_logs-settings: Настройки логов

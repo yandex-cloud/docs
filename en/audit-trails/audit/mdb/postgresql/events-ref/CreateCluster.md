@@ -9493,7 +9493,7 @@ alternate:
         "authMethod": "string"
       }
     ],
-    "clusterAlias": [
+    "clusterAliases": [
       "string"
     ]
   },
@@ -9672,7 +9672,7 @@ A list of messages that carry the error details. ||
 || hosts[] | **[HostDetails](#yandex.cloud.audit.mdb.postgresql.HostDetails)** ||
 || databases[] | **[Database](#yandex.cloud.mdb.postgresql.v1.Database)** ||
 || users[] | **[User](#yandex.cloud.mdb.postgresql.v1.User)** ||
-|| clusterAlias[] | **string** ||
+|| clusterAliases[] | **string** ||
 |#
 
 ## Cluster {#yandex.cloud.mdb.postgresql.v1.Cluster}

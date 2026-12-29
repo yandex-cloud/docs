@@ -42,7 +42,10 @@ alternate:
   1. (Опционально) В блоке **{{ ui-key.yacloud.alb.section_autoscale-settings }}** укажите ограничения на количество [ресурсных единиц](../concepts/application-load-balancer.md#lcu-scaling).
 
      Количество единиц будет меняться автоматически с учетом нагрузки на балансировщик и установленных ограничений. От количества единиц зависит [тарификация балансировщика](../pricing.md).
-  1. В блоке **{{ ui-key.yacloud.alb.section_logs-settings }}** настройка пока недоступна. После создания балансировщика [настройте запись логов в {{ monium-logs-name }}](application-load-balancer-manage-logs.md) через CLI, API или {{ TF }}.
+  1. В блоке **{{ ui-key.yacloud.alb.section_logs-settings }}** задайте параметры записи логов в {{ monium-logs-name }}.
+
+     {% include [console-log-settings](../../_includes/application-load-balancer/console-log-settings.md) %}
+
   1. В блоке **{{ ui-key.yacloud.alb.label_listeners }}** нажмите кнопку **{{ ui-key.yacloud.alb.button_add-listener }}**. Задайте настройки обработчика:
   
      1. Введите имя обработчика.

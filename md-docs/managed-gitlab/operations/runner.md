@@ -19,19 +19,22 @@
 Чтобы создать и настроить GitLab Runner для всего [инстанса GitLab](../concepts/index.md#instance) (требуются права администратора GitLab):
 
 1. Откройте GitLab.
-1. В левом нижнем углу нажмите кнопку **Admin**.
+1. Справа сверху нажмите ![image](../../_assets/console-icons/wrench.svg) **Admin**.
 1. В меню слева выберите **CI/CD** → **Runners**.
-1. Нажмите кнопку **New instance runner** и создайте новый GitLab Runner.
-1. Сохраните значение параметра `Runner authentication token`.
+1. Нажмите **Create instance runner**.
 
-Чтобы создать и настроить GitLab Runner для [проекта](https://docs.gitlab.com/ee/user/project/):
+Чтобы создать и настроить GitLab Runner для [конкретного проекта](https://docs.gitlab.com/user/project/) (требуется роль `Maintainer` или выше):
 
 1. Откройте GitLab.
 1. Выберите проект.
-1. В меню слева выберите **Settings** → **CI/CD**.
-1. В блоке **Runners** нажмите кнопку **Expand**.
-1. Нажмите кнопку **New project runner** и создайте новый GitLab Runner.
-1. Сохраните значение параметра `Runner authentication token`.
+1. В меню слева выберите ![image](../../_assets/console-icons/gear.svg) **Settings** → **CI/CD**.
+1. Раскройте блок **Runners** и нажмите **Create project runner**.
+
+В обоих случаях завершите создание раннера:
+
+1. В блоке **Tags** настройте выбор заданий. Для заданий без тегов установите чекбокс **Run untagged jobs**. Если в заданиях указаны теги, добавьте их в поле **Tags**.
+1. Нажмите **Create runner**.
+1. Скопируйте токен аутентификации раннера с префиксом `glrt-` из команды регистрации.
 
 ## Создать раннер {#create}
 

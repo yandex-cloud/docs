@@ -263,7 +263,7 @@ Remote Desktop Gateway (RDGW) — сервис Windows Server для досту�
         Get-LocalUser | Where-Object SID -like *-500 | Set-LocalUser -Password (ConvertTo-SecureString "<ваш пароль>" -AsPlainText -Force) 
         ```
    
-    1. Создайте ВМ и укажите в качестве источника метаданных созданный скрипт. В качестве параметра `security-group-ids` вставьте идентификатор группы безопасности `my-rdgw-group`:
+    1. Создайте ВМ и укажите в качестве источника метаданных созданный скрипт. В качестве параметра `security-group-ids` вставьте идентификатор группы безопасности `my-rdgw-sg`:
 
        ```
        yc compute instance create `
@@ -273,7 +273,7 @@ Remote Desktop Gateway (RDGW) — сервис Windows Server для досту�
          --cores 2 `
          --platform standard-v3 `
          --zone ru-central1-d `
-         --network-interface subnet-name=rdgw-subnet,ipv4-address=10.1.0.3,nat-ip-version=ipv4,security-group-ids=<id_my-rdgw-group> `
+         --network-interface subnet-name=rdgw-subnet,ipv4-address=10.1.0.3,nat-ip-version=ipv4,security-group-ids=<id_my-rdgw-sg> `
          --create-boot-disk image-folder-id=standard-images,image-family=windows-2022-dc-gvlk `
          --metadata-from-file user-data=setpass
        ```
@@ -390,7 +390,7 @@ Remote Desktop Gateway (RDGW) — сервис Windows Server для досту�
    $Certificate = New-SelfSignedCertificate -CertStoreLocation 'Cert:\LocalMachine\My' -DnsName $ENV:COMPUTERNAME
    ```
    
-1. Экспортируйте созданный сертификат, чтобы в дальнейшем загрузить его в хранилище сертификатов `Trusted Roots Certificate Authorities` на компьютере, подключающемся к ВМ. Это необходимо, чтобы клиент доверял самоподписанному сертификату шлюза RDG:
+1. Экспортируйте созданный сертификат, чтобы в дальнейшем загрузить его в хранилище сертификатов `Trusted Root Certification Authorities` на компьютере, подключающемся к ВМ. Это необходимо, чтобы клиент доверял самоподписанному сертификату шлюза RDGW:
 
    ```powershell
    $Certificate | Export-Certificate -FilePath "C:\REGW.cer"
@@ -398,29 +398,19 @@ Remote Desktop Gateway (RDGW) — сервис Windows Server для досту�
    
    Результат:
 
-   ``` 
-       Directory: RDS:\GatewayServer\RAP
-   
-   Name                   Type      CurrentValue         GP   PermissibleValues PermissibleOperations
-   ----                   ----      ------------         --   ----------------- ---------------------
-   Default-RAP                                           -                      Get-Item, Get-ChildItem, Remove-Item,...
    ```
-
-1. Укажите, какой сертификат нужно использовать шлюзу RDGW. Перезагрузите службу RDG, чтобы применить настройки:
-
-   ```powershell
-   Set-Item -Path 'RDS:\GatewayServer\SSLCertificate\Thumbprint' -Value $Certificate.Thumbprint
-   Get-Service TSGateway | Restart-Service
-   ```
-
-   Результат:
-
-   ``` 
        Directory: C:\
    
    Mode                LastWriteTime         Length Name
    ----                -------------         ------ ----
    -a----         6/9/2021  11:51 AM            796 REGW.cer
+   ```
+   
+1. Укажите, какой сертификат нужно использовать шлюзу RDGW. Перезагрузите службу RDG, чтобы применить настройки:
+
+   ```powershell
+   Set-Item -Path 'RDS:\GatewayServer\SSLCertificate\Thumbprint' -Value $Certificate.Thumbprint
+   Get-Service TSGateway | Restart-Service
    ```
 
 Виртуальная машина-шлюз с настроенной ролью RDGW позволяет локальным учетным записям группы `BUILTIN\Administrators` подключаться к ВМ, у которых напрямую нет доступа в интернет.
@@ -520,7 +510,7 @@ Remote Desktop Gateway (RDGW) — сервис Windows Server для досту�
 
     {% endlist %} 
 
-1. Импортируйте созданный сертификат в папку `Trusted Roots Certificate Authorities` на компьютере, с которого вы будете подключаться к тестовой ВМ.
+1. Скопируйте файл `C:\REGW.cer` с ВМ `my-rds-gw` на компьютер, с которого вы будете подключаться к тестовой ВМ (например, через RDP-подключение к шлюзу или общую папку). Импортируйте созданный сертификат в папку `Trusted Root Certification Authorities` на этом компьютере.
     
    Чтобы подключаться к шлюзу по имени ВМ, в файле `C:\Windows\system32\drivers\etc\hosts` укажите имя и внешний IP-адрес созданного шлюза RDGW. Например:
    

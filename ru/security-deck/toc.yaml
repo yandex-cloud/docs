@@ -40,6 +40,8 @@ items:
             href: operations/alerts/tags.md
           - name: Управлять подпиской
             href: operations/alerts/notification.md
+          - name: Анализ алертов с помощью AI-ассистента
+            href: operations/alerts/ai-analysis.md
           - name: Управлять плейбуками
             href: operations/alerts/manage-playbooks.md
       - name: Контроль данных ({{ dspm-name }})

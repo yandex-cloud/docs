@@ -88,16 +88,6 @@ alternate:
      * **Sync Binlog** — `0`;
      * **Transaction Isolation** — `read committed`.
 
-1. Если вы хотите использовать сервер очередей (модуль Битрикс Push and Pull), создайте секретный ключ для него:
-
-    ```shell
-    docker container run --rm \
-        --name push_server_key_generate alpine:3.21 \
-        sh -c "(cat /dev/urandom | tr -dc A-Za-z0-9 | head -c 128) && echo ''"
-    ```
-
-    Сохраните результат выполнения команды.
-
 1. Если вы планируете использовать продуктовое окружение, подготовьте ресурсы {{ container-registry-name }} для загрузки необходимых Docker-образов:
 
    1. Создайте реестр контейнеров:
@@ -138,8 +128,7 @@ alternate:
 
      Для успешного получения сертификата [зарегистрируйте публичную доменную зону](../../../dns/operations/zone-create-public.md) и делегируйте домен. Для домена в этой зоне будет выдан сертификат с прохождением проверки DNS-01.
 
-   * **Электронная почта для получения уведомлений от Let's Encrypt** – если выбрана опция **Использовать certmanager**, укажите адрес электронной почты для получения уведомлений от издателя Let's Encrypt.
-   * **Имя издателя** — если выбрана опция **Использовать certmanager**, укажите имя ресурса `ClusterIssuer` или `Issuer`, который будет использоваться для автоматического получения SSL/TLS-сертификатов.
+   * **Имя издателя** — если выбрана опция **Использовать certmanager**, укажите имя ресурса `ClusterIssuer`, который будет использоваться для автоматического получения SSL/TLS-сертификатов.
    * **Секрет, содержащий tls.crt и tls.key** — если certmanager не используется, укажите имя секрета, созданного ранее.
    * **Настроить git** — выберите опцию для работы с Git-репозиторием.
 
@@ -149,11 +138,10 @@ alternate:
      * **Ветка** — рабочая ветка Git-репозитория.
      * **Пользователь** — имя пользователя Git-репозитория.
      * **Электронная почта** — электронная почта пользователя Git-репозитория.
-     * **Ключ доступа** — укажите Base64-закодированное содержимое публичного ключа доступа к репозиторию.
+     * **Ключ доступа** — укажите закодированное в Base64 содержимое приватного ключа доступа к репозиторию.
 
    * **Использовать cron для запуска агентов** — выберите опцию для запуска агентов Битрикс по расписанию, заданному в `ConfigMap` `<название_приложения>-<пространство_имен_административного_окружения>-cron`. По умолчанию в `ConfigMap` настроено выполнение заданий агентов раз в минуту и резервное копирование проекта раз в сутки. Также вы можете добавить собственные расписания.
    * **Использовать сервер очередей** — выберите опцию для работы сервера очередей (модуль Битрикс Push and Pull). Ресурс `Deployment` для развертывания сервера запускается в отдельном поде.
-   * **Секретный ключ** — если выбрана опция **Использовать сервер очередей**, укажите секретный ключ, созданный ранее.
    * **Использовать Sphinx** — выберите опцию для использования полнотекстового поиска Sphinx. Ресурс `Deployment` для развертывания Sphinx запускается в отдельном поде.
    * **Использовать встроенный Redis** — оставьте опцию включенной, чтобы развернуть Redis вместе с приложением. В этом случае поля **Хост внешнего Redis** и **Пароль Redis** должны оставаться пустыми.
 
@@ -172,7 +160,7 @@ alternate:
    * **Идентификатор ключа S3**, **Секретный ключ S3** — укажите [полученные ранее](#before-you-begin) идентификатор и секретный ключ статического ключа.
    * **S3-бакет** — укажите имя [созданного ранее](#before-you-begin) бакета {{ objstorage-name }}.
    * **SMTP-сервер**, **SMTP-порт**, **Пользователь почтового ящика**, **Пароль от почтового ящика** — укажите параметры подключения к почтовому серверу.
-   * **Версия PHP** — укажите версию PHP для Битрикс. Доступные версии: `8.2.33`, `8.3.33`, `8.4.25`, `8.5.10`.
+   * **Версия PHP** — укажите версию PHP для Битрикс. Доступные версии: `8.2.37`, `8.3.38`, `8.4.29`, `8.5.14`.
    * **Использовать bitrixsetup.php** — выберите опцию для установки Битрикс с нуля.
    * **Использовать restore.php** — выберите опцию для восстановления Битрикс из резервной копии.
 
@@ -189,7 +177,7 @@ alternate:
 
    ```bash
    helm show values oci://{{ mkt-k8s-key.yc_bitrix-env.helmChart.name }} \
-     --version {{ mkt-k8s-key.yc_bitrix-env.helmChart.tag }}
+     --version 1.0.8+d
    ```
 
 1. {% include [Install and configure kubectl](../../../_includes/managed-kubernetes/kubectl-install.md) %}
@@ -197,7 +185,7 @@ alternate:
 
    ```bash
    helm pull oci://{{ mkt-k8s-key.yc_bitrix-env.helmChart.name }} \
-     --version {{ mkt-k8s-key.yc_bitrix-env.helmChart.tag }} \
+     --version 1.0.8+d \
      --untar && \
    helm install \
      --namespace <пространство_имен_административного_окружения> \
@@ -213,7 +201,7 @@ alternate:
      --set git.repoUrl="<SSH_URL_репозитория>" \
      --set git.name="<имя_пользователя_Git>" \
      --set git.email="<электронная_почта_пользователя_Git>" \
-     --set git.secret="<Base64_ключ_доступа_пользователя_Git>" \
+     --set git.secret="<приватный_ключ_git_в_base64>" \
      --set s3.secret.accessKey="<идентификатор_ключа_бакета>" \
      --set s3.secret.secretKey="<секретный_ключ_бакета>" \
      --set s3.bucket="<имя_бакета>" \
@@ -221,16 +209,12 @@ alternate:
      --set msmtprc.port="<порт_почтового_сервера>" \
      --set msmtprc.user="<имя_пользователя_почтового_сервера>" \
      --set msmtprc.password="<пароль_пользователя_почтового_сервера>" \
-     --set push.key="<секретный_ключ_Push_сервера_Битрикс>" \
      --set certmanager.enabled=false \
      --set tls.existingSecret="<имя_секрета_с_сертификатом>" \
      bitrix ./bitrix-env/
    ```
 
-   При использовании certmanager для выпуска сертификата вместо параметров `tls.existingSecret` и `certmanager.enabled=false` укажите параметры:
-
-   * `certmanager.issuer=<ресурс_Issuer_или_ClusterIssuer>`
-   * `certmanager.email=<электронная_почта_для_уведомлений_от_Lets_Encrypt>`.
+   Чтобы выпустить сертификат с помощью cert-manager, замените параметры `tls.existingSecret` и `certmanager.enabled=false` на `--set certmanager.issuer="<имя_ресурса_clusterissuer>"`.
 
    {% include [Support OCI](../../../_includes/managed-kubernetes/note-helm-experimental-oci.md) %}
 
@@ -243,18 +227,18 @@ alternate:
        git clone <SSH_URL_репозитория> bitrix
        ```
 
-   1. Подготовьте образ приложения Битрикс с PHP. Используйте один и тот же тег `<версия_php>` на всех этапах: чарт определяет по нему путь к конфигурации PHP. Тег должен содержать полную версию в формате `MAJOR.MINOR.PATCH`, например `8.5.10`.
+   1. Подготовьте образ приложения Битрикс с PHP. Используйте один и тот же тег `<версия_php>` на всех этапах: чарт определяет по нему путь к конфигурации PHP. Тег должен содержать полную версию в формате `MAJOR.MINOR.PATCH`, например `8.5.14`.
 
       1. Скачайте образ `bitrix-admin-php`:
 
          ```shell
-         docker pull {{ mkt-k8s-key.yc_bitrix-env.dockerImages.php.repository.name }}:<версия_php>
+         docker pull {{ registry }}/yc-marketplace/yandex-cloud/bitrix-env/bitrix/bitrix-admin-php:<версия_php>
          ```
 
       1. Установите тег в реестре, [созданном ранее](#before-you-begin):
 
          ```shell
-         docker tag {{ mkt-k8s-key.yc_bitrix-env.dockerImages.php.repository.name }}:<версия_php> {{ registry }}/<идентификатор_реестра>/bitrix-env/bitrix/bitrix-admin-php:<версия_php>
+         docker tag {{ registry }}/yc-marketplace/yandex-cloud/bitrix-env/bitrix/bitrix-admin-php:<версия_php> {{ registry }}/<идентификатор_реестра>/bitrix-env/bitrix/bitrix-admin-php:<версия_php>
          ```
 
       1. Создайте в директории с папкой `bitrix` файл `Dockerfile` со следующим содержимым:
@@ -279,7 +263,7 @@ alternate:
          docker push {{ registry }}/<идентификатор_реестра>/bitrix-prod-php:<версия_php>
          ```
 
-   1. Аналогично выполненным шагам из п. 2, подготовьте образ Битрикс с NGINX `bitrix-prod-nginx` на основе базового образа `{{ mkt-k8s-key.yc_bitrix-env.dockerImages.nginx.repository.name }}:<версия_nginx>`.
+   1. Аналогично выполненным шагам из п. 2, подготовьте образ Битрикс с NGINX `bitrix-prod-nginx` на основе базового образа `{{ registry }}/yc-marketplace/yandex-cloud/bitrix-env/bitrix/bitrix-admin-nginx:<версия_nginx>`.
 
    1. Подготовьте файл `.settings.php` с настройками установленного продукта Битрикс. Например, экспортируйте его из контейнера `php` пода Deployment `<имя_релиза>-<пространство_имен_административного_окружения>-main`:
 
@@ -298,11 +282,20 @@ alternate:
         --from-file=.settings.php=./settings.php
       ```
 
+   1. Если вы используете сервер очередей, получите значение `push.key` из секрета административного окружения. Передайте это значение при установке продуктового окружения на следующем шаге.
+
+      ```bash
+      kubectl -n <пространство_имен_административного_окружения> get secret \
+        <имя_релиза>-<пространство_имен_административного_окружения>-configs \
+        -o jsonpath='{.data.push\.key}' | base64 -d
+      echo
+      ```
+
    1. Выполните установку Helm-чарта:
 
        ```bash
        helm pull oci://{{ mkt-k8s-key.yc_bitrix-env.helmChart.name }} \
-         --version {{ mkt-k8s-key.yc_bitrix-env.helmChart.tag }} \
+         --version 1.0.8+d \
          --untar && \
        helm install \
          --namespace <пространство_имен_продуктового_окружения> \
@@ -331,10 +324,7 @@ alternate:
          bitrix ./bitrix-env/
        ```
 
-       При использовании certmanager для выпуска сертификата вместо параметров `tls.existingSecret` и `certmanager.enabled=false` укажите параметры:
-
-       * `certmanager.issuer="<ресурс_Issuer_или_ClusterIssuer>"`
-       * `certmanager.email="<электронная_почта_для_уведомлений_от_Lets_Encrypt>"`.
+       Чтобы выпустить сертификат с помощью cert-manager, замените параметры `tls.existingSecret` и `certmanager.enabled=false` на `--set certmanager.issuer="<имя_ресурса_clusterissuer>"`.
 
        {% include [Support OCI](../../../_includes/managed-kubernetes/note-helm-experimental-oci.md) %}
 

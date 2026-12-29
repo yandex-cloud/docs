@@ -25,29 +25,34 @@
 
 ## Подготовьте инфраструктуру {#infra}
 
-1. [Создайте и активируйте инстанс](../operations/instance/instance-create.md) Managed Service for GitLab.
+1. [Создайте и активируйте инстанс](../operations/instance/instance-create.md) Managed Service for GitLab или используйте свою инсталляцию GitLab.
 1. [Создайте проект GitLab](https://docs.gitlab.com/ee/user/project/).
 
 ## Получите токен GitLab Runner {#gitlab-token}
 
 Токен можно получить при создании GitLab Runner в GitLab. Этот токен указывается при [развертывании GitLab Runner](#deploy-glr) на виртуальной машине Compute Cloud и используется для аутентификации раннера в GitLab.
 
+В [тестовом сценарии](#example) у всех трех заданий нет тегов.
+
 Чтобы создать и настроить GitLab Runner для всего [инстанса GitLab](../concepts/index.md#instance) (требуются права администратора GitLab):
 
 1. Откройте GitLab.
-1. В левом нижнем углу нажмите кнопку **Admin**.
+1. Справа сверху нажмите ![image](../../_assets/console-icons/wrench.svg) **Admin**.
 1. В меню слева выберите **CI/CD** → **Runners**.
-1. Нажмите кнопку **New instance runner** и создайте новый GitLab Runner.
-1. Сохраните значение параметра `Runner authentication token`.
+1. Нажмите **Create instance runner**.
 
-Чтобы создать и настроить GitLab Runner для [проекта](https://docs.gitlab.com/ee/user/project/):
+Чтобы создать и настроить GitLab Runner для [конкретного проекта](https://docs.gitlab.com/user/project/) (требуется роль `Maintainer` или выше):
 
 1. Откройте GitLab.
 1. Выберите проект.
-1. В меню слева выберите **Settings** → **CI/CD**.
-1. В блоке **Runners** нажмите кнопку **Expand**.
-1. Нажмите кнопку **New project runner** и создайте новый GitLab Runner.
-1. Сохраните значение параметра `Runner authentication token`.
+1. В меню слева выберите ![image](../../_assets/console-icons/gear.svg) **Settings** → **CI/CD**.
+1. Раскройте блок **Runners** и нажмите **Create project runner**.
+
+В обоих случаях завершите создание раннера:
+
+1. В блоке **Tags** настройте выбор заданий. Для заданий без тегов установите чекбокс **Run untagged jobs**. Если в заданиях указаны теги, добавьте их в поле **Tags**.
+1. Нажмите **Create runner**.
+1. Скопируйте токен аутентификации раннера с префиксом `glrt-` из команды регистрации.
 
 ## Разверните GitLab Runner {#deploy-glr}
 
@@ -55,7 +60,7 @@
 
 ### Установите GitLab Runner на виртуальную машину вручную {#install}
 
-1. [Создайте ВМ](../../compute/operations/vm-create/create-linux-vm.md) из публичного образа Ubuntu 22.04 LTS.
+1. [Создайте ВМ](../../compute/operations/vm-create/create-linux-vm.md) из публичного образа Ubuntu 22.04 LTS с публичным IP-адресом.
 
 1. [Подключитесь](../../compute/operations/vm-connect/ssh.md#vm-connect) к ВМ по протоколу SSH:
 
@@ -63,16 +68,23 @@
    ssh <логин>@<публичный_IP-адрес_ВМ>
    ```
 
-1. Установите утилиты git и jq:
+1. Установите `git` и `curl`:
 
    ```bash
-   sudo apt-get --yes install git jq
+   sudo apt-get update
+   sudo apt-get --yes install git curl
    ```
 
 1. Добавьте репозиторий с GitLab Runner в менеджер пакетов:
 
    ```bash
-   curl --location https://packages.gitlab.com/install/repositories/runner/gitlab-runner/script.deb.sh | sudo bash
+   curl -fsSL https://packages.gitlab.com/install/repositories/runner/gitlab-runner/script.deb.sh -o runner-repo.sh
+   ```
+
+   Проверьте содержимое скрипта и запустите его:
+
+   ```bash
+   sudo bash runner-repo.sh
    ```
 
 1. Установите GitLab Runner:
@@ -91,9 +103,8 @@
 
    * URL инстанса GitLab в формате `https://<домен>/`;
    * токен GitLab Runner, [полученный ранее](#gitlab-token);
-   * описание GitLab Runner;
-   * теги GitLab Runner и настройки обновлений (`maintenance note`) — не указывайте;
-   * исполнителя (`executor`) — `shell`.
+   * имя GitLab Runner;
+   * исполнителя (`executor`) — `shell`. Используйте его только для доверенных проектов.
 
    Результат:
 
@@ -172,19 +183,18 @@
 - В GitLab
 
     * Если вы создавали GitLab Runner для всего инстанса GitLab:
-        1. В левом нижнем углу нажмите кнопку **Admin**.
+        1. Справа сверху нажмите ![image](../../_assets/console-icons/wrench.svg) **Admin**.
         1. В меню слева выберите **CI/CD** → **Runners**.
-        1. Проверьте, что созданный раннер появился в списке.
+        1. Убедитесь, что у созданного раннера статус `online`.
 
     * Если вы создавали GitLab Runner для проекта:
         1. Откройте проект.
-        1. В меню слева выберите **Settings** → **CI/CD**.
-        1. В блоке **Runners** нажмите кнопку **Expand**.
-        1. Проверьте, что в блоке **Assigned project runners** появился созданный раннер.
+        1. В меню слева выберите ![image](../../_assets/console-icons/gear.svg) **Settings** → **CI/CD** и разверните блок **Runners**.
+        1. Убедитесь, что у созданного раннера статус `online`.
 
 - В Compute Cloud
 
-    Проверьте, что в разделе **Виртуальные машины** появились новые ВМ с префиксом в имени `runner-`.
+    Проверьте, что в разделе **Виртуальные машины** появились новые ВМ с префиксом в имени `runner-`. Если минимальное число воркеров равно `0`, ВМ может появиться только после запуска задания.
 
 {% endlist %}
 
@@ -218,15 +228,15 @@
 
 1. В меню слева выберите раздел **Build** → **Jobs**.
 
-1. Убедитесь, что три задачи имеют статус `Passed`.
+1. Убедитесь, что три задачи имеют статус `Passed`. Откройте каждую задачу и проверьте, что ее выполнил созданный раннер.
 
 ## Удалите созданные ресурсы {#clear-out}
 
 Некоторые ресурсы платные. Удалите ресурсы, которые вы больше не будете использовать, чтобы не платить за них:
 
 * [инстанс GitLab](../operations/instance/instance-delete.md);
-* [ВМ с GitLab Runner](../../compute/operations/vm-control/vm-delete.md);
-* [сервисный аккаунт](../../iam/operations/sa/delete.md).
+* [ВМ с GitLab Runner](../../compute/operations/vm-control/vm-delete.md) или [управляемый раннер](../operations/runner.md#delete) в зависимости от способа установки;
+* [сервисный аккаунт](../../iam/operations/sa/delete.md), если создавали его для раннера.
 
 ### Полезные ссылки {#see-also}
 

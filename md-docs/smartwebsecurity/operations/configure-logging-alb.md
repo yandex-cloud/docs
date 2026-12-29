@@ -24,7 +24,7 @@
 
 Логи поступают в [проект каталога](*monium-folder-project), в котором находится соответствующий ресурс.
 
-Логи профилей безопасности и прокси-серверов доступны в интерфейсах Smart Web Security и Monium, а логи L7-балансировщиков — в интерфейсе Monium. Просмотр логов в интерфейсе Application Load Balancer пока недоступен.
+Логи профилей безопасности и прокси-серверов доступны в интерфейсах Smart Web Security и Monium. [Посмотреть логи L7-балансировщика](../../application-load-balancer/operations/application-load-balancer-get-logs.md) можно на вкладке **Логи** в Application Load Balancer или в интерфейсе Monium.
 
 Анализ логов позволяет настраивать и отслеживать работу Smart Web Security:
 
@@ -53,7 +53,7 @@
 
 - Логи HTTP-запросов {#request-logs}
 
-  [Включите запись логов балансировщика](../../application-load-balancer/operations/application-load-balancer-manage-logs.md#enable-logs) через CLI, API или Terraform. Управление логированием в интерфейсе Application Load Balancer пока недоступно.
+  [Включите запись логов балансировщика](../../application-load-balancer/operations/application-load-balancer-manage-logs.md#enable-logs) в консоли управления, через CLI, API или Terraform.
 
   Для сокращения объема логов настройте [правила отбрасывания](../../application-load-balancer/operations/application-load-balancer-manage-logs.md#update-logs).
 
@@ -86,9 +86,7 @@
 
 - Monium {#monium}
 
-  Для просмотра логов нужна роль [monium.logs.reader](../../monium/security/index.md#monium-logs-reader) на каталог с балансировщиком.
-  
-  1. Откройте [Monium](https://monium.yandex.cloud). Просмотр логов в интерфейсе Application Load Balancer пока недоступен.
+  1. Откройте [Monium](https://monium.yandex.cloud).
   1. На панели слева выберите ![compass](../../_assets/console-icons/compass.svg) **Обзор** → **Логи**.
   1. Задайте период поиска логов.
   1. В строке запроса укажите значения меток:

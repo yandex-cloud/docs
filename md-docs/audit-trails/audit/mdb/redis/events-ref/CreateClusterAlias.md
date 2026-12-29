@@ -88,7 +88,7 @@
   "details": {
     "clusterId": "string",
     "clusterName": "string",
-    "clusterAlias": [
+    "clusterAliases": [
       "string"
     ]
   },
@@ -263,5 +263,5 @@ A list of messages that carry the error details. ||
 ||Field | Description ||
 || clusterId | **string** ||
 || clusterName | **string** ||
-|| clusterAlias[] | **string** ||
+|| clusterAliases[] | **string** ||
 |#

@@ -48,7 +48,7 @@ alternate:
 
       ```
       yc iam create-id-token \
-        --subject-id <идентификатор_сервисного_акканта> \
+        --subject-id <идентификатор_сервисного_аккаунта> \
         --audience <ресурс>
       ```
 

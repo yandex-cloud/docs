@@ -1,22 +1,36 @@
 ---
+title: Настроить запись логов L7-балансировщика {{ alb-full-name }}
+description: Как включить и выключить запись логов L7-балансировщика {{ alb-name }} и настроить правила отбрасывания.
 alternate:
   - href: ru/application-load-balancer/operations/application-load-balancer-manage-logs.md
     type: text/markdown
     title: Markdown version
 ---
+
 # Настроить запись логов L7-балансировщика
 
 Логи L7-балансировщика записываются в [{{ monium-logs-name }}](../../monium/logs/quickstart-resources.md) в [проект каталога](*monium-folder-project) с балансировщиком. Если вы ранее настраивали запись логов в {{ cloud-logging-name }}, идентификатор лог-группы можно оставить в конфигурации: теперь он игнорируется.
 
-{% note info %}
+Для настройки записи логов нужна роль [alb.editor](../security/index.md#alb-editor) на каталог с балансировщиком.
 
-Управление логированием в интерфейсе {{ alb-name }} пока недоступно. Используйте CLI, API или {{ TF }}. [Просматривать логи](application-load-balancer-get-logs.md) можно в интерфейсе {{ monium-name }}.
-
-{% endnote %}
 
 ## Включить запись логов {#enable-logs}
 
 {% list tabs group=instructions %}
+
+- Консоль управления {#console}
+
+  1. В [консоли управления]({{ link-console-main }}) выберите каталог с балансировщиком.
+  1. Откройте сервис [{{ ui-key.yacloud.iam.folder.dashboard.label_application-load-balancer }}]({{ link-console-main }}/link/application-load-balancer).
+  1. Нажмите на имя балансировщика.
+  1. Нажмите ![image](../../_assets/console-icons/ellipsis.svg) и выберите **{{ ui-key.yacloud.common.edit }}**.
+  1. В блоке **{{ ui-key.yacloud.alb.section_logs-settings }}** включите **{{ ui-key.yacloud.alb.label_log-requests }}**.
+
+     Чтобы сократить объем записываемых логов, в блоке **{{ ui-key.yacloud.alb.section_discard-rules }}** нажмите **{{ ui-key.yacloud.alb.button_add-discard-rule }}** и настройте [правило отбрасывания](../concepts/monitoring.md#discard-logs-rules).
+
+     {% include [console-log-discard-rule-fields](../../_includes/application-load-balancer/console-log-discard-rule-fields.md) %}
+
+  1. Нажмите **{{ ui-key.yacloud.common.save }}**.
 
 - CLI {#cli}
 
@@ -115,9 +129,24 @@ alternate:
 
 {% endlist %}
 
+[Посмотрите логи балансировщика](application-load-balancer-get-logs.md) после того, как он обработает запросы.
+
+
 ## Изменить параметры записи логов {#update-logs}
 
 {% list tabs group=instructions %}
+
+- Консоль управления {#console}
+
+  1. В [консоли управления]({{ link-console-main }}) выберите каталог с балансировщиком.
+  1. Откройте сервис [{{ ui-key.yacloud.iam.folder.dashboard.label_application-load-balancer }}]({{ link-console-main }}/link/application-load-balancer).
+  1. Нажмите на имя балансировщика.
+  1. Нажмите ![image](../../_assets/console-icons/ellipsis.svg) и выберите **{{ ui-key.yacloud.common.edit }}**.
+  1. В блоке **{{ ui-key.yacloud.alb.section_discard-rules }}** разверните нужное [правило отбрасывания](../concepts/monitoring.md#discard-logs-rules). Чтобы создать новое правило, нажмите **{{ ui-key.yacloud.alb.button_add-discard-rule }}**.
+
+     {% include [console-log-discard-rule-fields](../../_includes/application-load-balancer/console-log-discard-rule-fields.md) %}
+
+  1. Нажмите **{{ ui-key.yacloud.common.save }}**.
 
 - CLI {#cli}
 
@@ -206,6 +235,15 @@ alternate:
 ## Выключить запись логов {#disable-logging}
 
 {% list tabs group=instructions %}
+
+- Консоль управления {#console}
+
+  1. В [консоли управления]({{ link-console-main }}) выберите каталог с балансировщиком.
+  1. Откройте сервис [{{ ui-key.yacloud.iam.folder.dashboard.label_application-load-balancer }}]({{ link-console-main }}/link/application-load-balancer).
+  1. Нажмите на имя балансировщика.
+  1. Нажмите ![image](../../_assets/console-icons/ellipsis.svg) и выберите **{{ ui-key.yacloud.common.edit }}**.
+  1. В блоке **{{ ui-key.yacloud.alb.section_logs-settings }}** выключите **{{ ui-key.yacloud.alb.label_log-requests }}**.
+  1. Нажмите **{{ ui-key.yacloud.common.save }}**.
 
 - CLI {#cli}
 

@@ -31,7 +31,9 @@ alternate:
 
       1. В блоке **{{ ui-key.yacloud.alb.section_autoscale-settings }}** укажите ограничения на количество [ресурсных единиц](../concepts/application-load-balancer.md#lcu-scaling).
 
-      1. В блоке **{{ ui-key.yacloud.alb.section_logs-settings }}** настройка пока недоступна. При необходимости [настройте запись логов в {{ monium-logs-name }}](application-load-balancer-manage-logs.md) через CLI, API или {{ TF }}.
+      1. В блоке **{{ ui-key.yacloud.alb.section_logs-settings }}** измените параметры записи логов.
+
+          {% include [console-log-settings](../../_includes/application-load-balancer/console-log-settings.md) %}
 
       1. В блоке **{{ ui-key.yacloud.alb.label_listeners }}** измените параметры нужных обработчиков.
 

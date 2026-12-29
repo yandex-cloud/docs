@@ -23,10 +23,9 @@ alternate:
   1. Выберите канал.
   1. На вкладке ![image](../../../_assets/console-icons/circle-play.svg) **{{ ui-key.yacloud_video.videos.title_videos }}** в строке с нужным видео нажмите значок ![image](../../../_assets/console-icons/ellipsis.svg) и выберите **{{ ui-key.yacloud_video.common.action_edit }}**.
   1. В блоке **{{ ui-key.yacloud_video.videos.label_neuro-translation }}** нажмите кнопку **{{ ui-key.yacloud_video.common.action_add }}**.
-  1. В открывшемся окне выберите язык видео.
-  1. Выберите языки для перевода.
-  1. Нажмите **{{ ui-key.yacloud_video.common.action_create }}**.
-  1. Нажмите кнопку **{{ ui-key.yacloud_video.common.action_accept }}**.
+  1. В поле **{{ ui-key.yacloud_video.videos.label_subtitles-video-language }}** укажите исходный язык или оставьте `Автоопределение`.
+  1. В поле **Языки для перевода** выберите хотя бы один язык и нажмите **{{ ui-key.yacloud_video.common.action_accept }}**.
+  1. В форме видео нажмите **{{ ui-key.yacloud_video.common.action_accept }}**. Нейроперевод начнется после сохранения формы.
 
   [Выбрать добавленную аудиодорожку](../player-control.md#audio) можно при просмотре видео в меню плеера.
 
@@ -42,13 +41,9 @@ alternate:
   1. Откройте [главную страницу]({{ link-video-main }}) {{ video-name }}.
   1. Выберите канал.
   1. На вкладке ![image](../../../_assets/console-icons/circle-play.svg) **{{ ui-key.yacloud_video.videos.title_videos }}** в строке с нужным видео нажмите значок ![image](../../../_assets/console-icons/ellipsis.svg) и выберите **{{ ui-key.yacloud_video.common.action_edit }}**.
-  1. В блоке **{{ ui-key.yacloud_video.videos.label_neuro-translation }}** нажмите значок ![image](../../../_assets/console-icons/ellipsis.svg) справа от языка нейроперевода.
-  1. Нажмите кнопку ![image](../../../_assets/console-icons/trash-bin.svg) **{{ ui-key.yacloud_video.common.action_delete }}**.
-  1. Нажмите кнопку **{{ ui-key.yacloud_video.common.action_add }}**.
-  1. В открывшемся окне выберите язык видео.
-  1. Выберите языки для перевода.
-  1. Нажмите **{{ ui-key.yacloud_video.common.action_create }}**.
-  1. Нажмите кнопку **{{ ui-key.yacloud_video.common.action_accept }}**.
+  1. В блоке **{{ ui-key.yacloud_video.videos.label_neuro-translation }}** нажмите **{{ ui-key.yacloud_video.common.action_add }}**.
+  1. Измените список в поле **Языки для перевода**, оставьте хотя бы один язык и нажмите **{{ ui-key.yacloud_video.common.action_accept }}**.
+  1. В форме видео нажмите **{{ ui-key.yacloud_video.common.action_accept }}**.
 
 {% endlist %}
 
@@ -62,8 +57,7 @@ alternate:
   1. Откройте [главную страницу]({{ link-video-main }}) {{ video-name }}.
   1. Выберите канал.
   1. На вкладке ![image](../../../_assets/console-icons/circle-play.svg) **{{ ui-key.yacloud_video.videos.title_videos }}** в строке с нужным видео нажмите значок ![image](../../../_assets/console-icons/ellipsis.svg) и выберите **{{ ui-key.yacloud_video.common.action_edit }}**.
-  1. В блоке **{{ ui-key.yacloud_video.videos.label_neuro-translation }}** нажмите значок ![image](../../../_assets/console-icons/ellipsis.svg) справа от языка нейроперевода.
-  1. Нажмите кнопку ![image](../../../_assets/console-icons/trash-bin.svg) **{{ ui-key.yacloud_video.common.action_delete }}**.
-  1. Нажмите кнопку **{{ ui-key.yacloud_video.common.action_accept }}**.
+  1. В блоке **{{ ui-key.yacloud_video.videos.label_neuro-translation }}** в строке с нужным языком нажмите ![image](../../../_assets/console-icons/trash-bin.svg) **{{ ui-key.yacloud_video.common.action_delete }}**.
+  1. В форме видео нажмите **{{ ui-key.yacloud_video.common.action_accept }}**.
 
 {% endlist %}

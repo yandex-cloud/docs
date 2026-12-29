@@ -172,6 +172,11 @@ apiPlayground:
             **string**
             Service account that will be used to access a Yandex Cloud resources
           type: string
+        logging:
+          description: |-
+            **[LoggingConfig](#yandex.cloud.mdb.greenplum.v1.LoggingConfig)**
+            Logging configuration for the restored cluster.
+          $ref: '#/definitions/LoggingConfig'
         diskEncryptionKeyId:
           description: |-
             **string**
@@ -276,7 +281,7 @@ apiPlayground:
               **boolean**
               Determines whether the host should get a public IP address on creation.
               After a host has been created, this setting cannot be changed.
-              To remove an assigned public IP, or to assign a public IP to a host without one, recreate the host with [assignPublicIp](/docs/managed-greenplum/api-ref/Cluster/get#yandex.cloud.mdb.greenplum.v1.GreenplumConfig) set as needed.
+              To remove an assigned public IP, or to assign a public IP to a host without one, recreate the host with [assignPublicIp](/docs/managed-greenplum/api-ref/Cluster/listMasterHosts#yandex.cloud.mdb.greenplum.v1.Host) set as needed.
               Possible values:
               * `false` - do not assign a public IP to the master host.
               * `true` - assign a public IP to the master host.
@@ -430,6 +435,51 @@ apiPlayground:
               - anytime
           - required:
               - weeklyMaintenanceSchedule
+      LoggingConfig:
+        type: object
+        properties:
+          enabled:
+            description: |-
+              **boolean**
+              Determines whether the Cloud Logging enabled.
+            type: boolean
+          folderId:
+            description: |-
+              **string**
+              ID of the folder that the Cloud Logging belongs to.
+              Value must match the regular expression ` ([a-zA-Z][-a-zA-Z0-9_.]{0,63})? `.
+              Includes only one of the fields `folderId`, `logGroupId`.
+            pattern: ([a-zA-Z][-a-zA-Z0-9_.]{0,63})?
+            type: string
+          logGroupId:
+            description: |-
+              **string**
+              ID of the log group used for the Cloud Logging.
+              Value must match the regular expression ` ([a-zA-Z][-a-zA-Z0-9_.]{0,63})? `.
+              Includes only one of the fields `folderId`, `logGroupId`.
+            deprecated: true
+            pattern: ([a-zA-Z][-a-zA-Z0-9_.]{0,63})?
+            type: string
+          commandCenterEnabled:
+            description: |-
+              **boolean**
+              Determines whether Yandex Command Center logs should be sent to Cloud Logging.
+            type: boolean
+          greenplumEnabled:
+            description: |-
+              **boolean**
+              Determines whether Greenplum® logs should be sent to Cloud Logging.
+            type: boolean
+          poolerEnabled:
+            description: |-
+              **boolean**
+              Determines whether Pooler logs should be sent to Cloud Logging.
+            type: boolean
+        oneOf:
+          - required:
+              - folderId
+          - required:
+              - logGroupId
 alternate:
   - href: ru/managed-greenplum/api-ref/Cluster/restore.md
     type: text/markdown
@@ -536,6 +586,16 @@ POST https://{{ api-host-mdb }}/managed-greenplum/v1/clusters:restore
   "restorePxf": "boolean",
   "restoreHba": "boolean",
   "serviceAccountId": "string",
+  "logging": {
+    "enabled": "boolean",
+    // Includes only one of the fields `folderId`, `logGroupId`
+    "folderId": "string",
+    "logGroupId": "string",
+    // end of the list of possible fields
+    "commandCenterEnabled": "boolean",
+    "greenplumEnabled": "boolean",
+    "poolerEnabled": "boolean"
+  },
   "diskEncryptionKeyId": "string"
 }
 ```
@@ -639,6 +699,9 @@ Restore HBA settings from original cluster ||
 || serviceAccountId | **string**
 
 Service account that will be used to access a Yandex Cloud resources ||
+|| logging | **[LoggingConfig](#yandex.cloud.mdb.greenplum.v1.LoggingConfig)**
+
+Logging configuration for the restored cluster. ||
 || diskEncryptionKeyId | **string**
 
 ID of the key to encrypt cluster disks.
@@ -833,6 +896,38 @@ Required field. Slot duration. ||
 || allowTemporaryUnavailability | **boolean**
 
 Allows maintenance operations that may cause temporary write unavailability. ||
+|#
+
+## LoggingConfig {#yandex.cloud.mdb.greenplum.v1.LoggingConfig}
+
+#|
+||Field | Description ||
+|| enabled | **boolean**
+
+Determines whether the Cloud Logging enabled. ||
+|| folderId | **string**
+
+ID of the folder that the Cloud Logging belongs to.
+
+Value must match the regular expression ` ([a-zA-Z][-a-zA-Z0-9_.]{0,63})? `.
+
+Includes only one of the fields `folderId`, `logGroupId`. ||
+|| logGroupId | **string**
+
+ID of the log group used for the Cloud Logging.
+
+Value must match the regular expression ` ([a-zA-Z][-a-zA-Z0-9_.]{0,63})? `.
+
+Includes only one of the fields `folderId`, `logGroupId`. ||
+|| commandCenterEnabled | **boolean**
+
+Determines whether Yandex Command Center logs should be sent to Cloud Logging. ||
+|| greenplumEnabled | **boolean**
+
+Determines whether Greenplum® logs should be sent to Cloud Logging. ||
+|| poolerEnabled | **boolean**
+
+Determines whether Pooler logs should be sent to Cloud Logging. ||
 |#
 
 ## Response {#yandex.cloud.operation.Operation}

@@ -23,12 +23,14 @@
 
 ## Подготовьте инфраструктуру {#infra}
 
-1. [Создайте и активируйте инстанс](../../managed-gitlab/operations/instance/instance-create.md) {{ mgl-name }}.
+1. [Создайте и активируйте инстанс](../../managed-gitlab/operations/instance/instance-create.md) {{ mgl-name }} или используйте свою инсталляцию {{ GL }}.
 1. [Создайте проект {{ GL }}]({{ gl.docs }}/ee/user/project/).
 
 ## Получите токен {{ GLR }} {#gitlab-token}
 
 Токен можно получить при создании {{ GLR }} в {{ GL }}. Этот токен указывается при [развертывании {{ GLR }}](#deploy-glr) на виртуальной машине {{ compute-name }} и используется для аутентификации раннера в {{ GL }}.
+
+В [тестовом сценарии](#example) у всех трех заданий нет тегов.
 
 {% include [get-token](../../_includes/managed-gitlab/get-token.md) %}
 
@@ -38,7 +40,7 @@
 
 ### Установите {{ GLR }} на виртуальную машину вручную {#install}
 
-1. [Создайте ВМ](../../compute/operations/vm-create/create-linux-vm.md) из публичного образа Ubuntu 22.04 LTS.
+1. [Создайте ВМ](../../compute/operations/vm-create/create-linux-vm.md) из публичного образа Ubuntu 22.04 LTS с публичным IP-адресом.
 
 1. [Подключитесь](../../compute/operations/vm-connect/ssh.md#vm-connect) к ВМ по протоколу SSH:
 
@@ -46,16 +48,23 @@
    ssh <логин>@<публичный_IP-адрес_ВМ>
    ```
 
-1. Установите утилиты git и jq:
+1. Установите `git` и `curl`:
 
    ```bash
-   sudo apt-get --yes install git jq
+   sudo apt-get update
+   sudo apt-get --yes install git curl
    ```
 
 1. Добавьте репозиторий с {{ GLR }} в менеджер пакетов:
 
    ```bash
-   curl --location https://packages.gitlab.com/install/repositories/runner/gitlab-runner/script.deb.sh | sudo bash
+   curl -fsSL https://packages.gitlab.com/install/repositories/runner/gitlab-runner/script.deb.sh -o runner-repo.sh
+   ```
+
+   Проверьте содержимое скрипта и запустите его:
+
+   ```bash
+   sudo bash runner-repo.sh
    ```
 
 1. Установите {{ GLR }}:
@@ -74,9 +83,8 @@
 
    * URL инстанса {{ GL }} в формате `https://<домен>/`;
    * токен {{ GLR }}, [полученный ранее](#gitlab-token);
-   * описание {{ GLR }};
-   * теги {{ GLR }} и настройки обновлений (`maintenance note`) — не указывайте;
-   * исполнителя (`executor`) — `shell`.
+   * имя {{ GLR }};
+   * исполнителя (`executor`) — `shell`. Используйте его только для доверенных проектов.
 
    Результат:
 
@@ -103,19 +111,18 @@
 - В {{ GL }}
 
     * Если вы создавали {{ GLR }} для всего инстанса {{ GL }}:
-        1. В левом нижнем углу нажмите кнопку **Admin**.
+        1. Справа сверху нажмите ![image](../../_assets/console-icons/wrench.svg) **Admin**.
         1. В меню слева выберите **CI/CD** → **Runners**.
-        1. Проверьте, что созданный раннер появился в списке.
+        1. Убедитесь, что у созданного раннера статус `online`.
 
     * Если вы создавали {{ GLR }} для проекта:
         1. Откройте проект.
-        1. В меню слева выберите **Settings** → **CI/CD**.
-        1. В блоке **Runners** нажмите кнопку **Expand**.
-        1. Проверьте, что в блоке **Assigned project runners** появился созданный раннер.
+        1. В меню слева выберите ![image](../../_assets/console-icons/gear.svg) **Settings** → **CI/CD** и разверните блок **Runners**.
+        1. Убедитесь, что у созданного раннера статус `online`.
 
 - В {{ compute-name }}
 
-    Проверьте, что в разделе **{{ ui-key.yacloud.compute.instances.label_title }}** появились новые ВМ с префиксом в имени `runner-`.
+    Проверьте, что в разделе **{{ ui-key.yacloud.compute.instances.label_title }}** появились новые ВМ с префиксом в имени `runner-`. Если минимальное число воркеров равно `0`, ВМ может появиться только после запуска задания.
 
 {% endlist %}
 
@@ -149,15 +156,15 @@
 
 1. В меню слева выберите раздел **Build** → **Jobs**.
 
-1. Убедитесь, что три задачи имеют статус `Passed`.
+1. Убедитесь, что три задачи имеют статус `Passed`. Откройте каждую задачу и проверьте, что ее выполнил созданный раннер.
 
 ## Удалите созданные ресурсы {#clear-out}
 
 Некоторые ресурсы платные. Удалите ресурсы, которые вы больше не будете использовать, чтобы не платить за них:
 
 * [инстанс {{ GL }}](../../managed-gitlab/operations/instance/instance-delete.md);
-* [ВМ с {{ GLR }}](../../compute/operations/vm-control/vm-delete.md);
-* [сервисный аккаунт](../../iam/operations/sa/delete.md).
+* [ВМ с {{ GLR }}](../../compute/operations/vm-control/vm-delete.md) или [управляемый раннер](../../managed-gitlab/operations/runner.md#delete) в зависимости от способа установки;
+* [сервисный аккаунт](../../iam/operations/sa/delete.md), если создавали его для раннера.
 
 ### Полезные ссылки {#see-also}
 

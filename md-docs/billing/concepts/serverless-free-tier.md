@@ -27,15 +27,12 @@ Free tier распространяется на сервисы:
 * [Yandex Cloud Functions](#sf)
 * [Yandex Cloud Logging](#logging)
 * [Yandex Cloud Postbox](#postbox)
-* [Yandex Compute Cloud](#compute)
 * [Yandex Container Registry](#cr)
-* [Yandex Data Processing](#dataproc)
 * [Yandex Data Streams](#yds)
 * [Yandex Data Transfer](#transfer)
 * [Yandex Managed Service for YDB](#ydb)
 * [Yandex Message Queue](#message-queue)
 * [Monium](#monium)
-* [Yandex Monium](#monitoring)
 * [Yandex Object Storage](#objstorage)
 * [Yandex Serverless Containers](#serverless-containers)
 * [Yandex SmartCaptcha](#smartcaptcha)
@@ -100,15 +97,6 @@ Free tier распространяется на сервисы:
 
 Если вы не израсходовали нетарифицируемый объем услуг до конца календарного месяца, остаток обнуляется.
 
-## Yandex Compute Cloud {#compute}
-
-Сервис [Yandex Compute Cloud](../../compute/quickstart/index.md) предоставляет масштабируемые вычислительные мощности для создания виртуальных машин и управления ими. Сервис поддерживает [прерываемые](../../compute/concepts/preemptible-vm.md) виртуальные машины, а также отказоустойчивые [группы виртуальных машин](../../compute/concepts/instance-groups/index.md).
-
-Не тарифицируются:
-* время, которое ВМ была выключена;
-* использование компонента Instance Groups;
-* vCPU и память ВМ, запущенных на выделенном хосте.
-
 ## Yandex Container Registry {#cr}
 
 [Yandex Container Registry](../../container-registry/quickstart/index.md) — сервис для хранения и распространения Docker-образов.
@@ -120,12 +108,6 @@ Free tier распространяется на сервисы:
 После того, как вы израсходуете нетарифицируемый объем услуг, начнет взиматься плата в соответствии с [тарифами](../../container-registry/pricing.md).
 
 Если вы не израсходовали нетарифицируемый объем услуг до конца календарного месяца, остаток обнуляется.
-
-## Yandex Data Processing {#dataproc}
-
-Сервис [Yandex Data Processing](../../data-proc/quickstart.md) помогает разворачивать кластеры Apache Hadoop® и Apache Spark™ в инфраструктуре Yandex Cloud. Вы сами определяете размер кластера, мощность узлов и набор сервисов Apache® (Spark™, HDFS, YARN, Hive, HBase®, Oozie™, Sqoop™, Flume™, Tez®, Zeppelin™).
-
-Не тарифицируются кластеры Apache Hive™ Metastore.
 
 ## Yandex Data Streams {#yds}
 
@@ -184,20 +166,6 @@ Free tier распространяется на сервисы:
 * запись первых 50 000 000 значений метрик через Prometheus Remote API;
 * чтение метрик через Prometheus Remote API;
 * чтение логов и трейсов.
-
-После того, как вы израсходуете нетарифицируемый объем услуг, начнет взиматься плата в соответствии с [тарифами](../../monium/pricing.md).
-
-Если вы не израсходовали нетарифицируемый объем услуг до конца календарного месяца, остаток обнуляется.
-
-## Yandex Monium {#monitoring}
-
-[Yandex Monium](../../monium/quickstart.md) позволяет собирать и хранить метрики, а также отображать их в виде графиков на дашбордах.
-
-Каждый месяц не тарифицируются:
-* запись метрик ресурсов Yandex Cloud, собираемых автоматически;
-* чтение метрик при помощи интерфейса Monium и при помощи консоли Yandex Cloud;
-* запись первых 50 000 000 значений метрик через Prometheus Remote API;
-* чтение значений метрик через Prometheus Remote API.
 
 После того, как вы израсходуете нетарифицируемый объем услуг, начнет взиматься плата в соответствии с [тарифами](../../monium/pricing.md).
 

@@ -37,25 +37,43 @@
 
 - API {#api}
 
-  Выполните http-запрос, указав отзываемый IAM-токен:
+    Воспользуйтесь методом REST API [revoke](../../api-ref/IamToken/revoke.md) для ресурса [IamToken](../../api-ref/IamToken/index.md) или вызовом gRPC API [IamTokenService/Revoke](../../api-ref/grpc/IamToken/revoke.md).
 
-  ```bash
-  curl \
-    --request POST \
-    --header 'Content-Type: application/json' \
-    --header "Authorization: Bearer <IAM-токен>" \
-    --data '{
-        "iamToken": "<IAM-токен>"
-    }' \
-    https://iam.api.cloud.yandex.net/iam/v1/tokens:revoke
-  ```
+    Пример запроса к REST API с помощью `curl`:
 
-  Результат:
+    ```bash
+    curl \
+      --request POST \
+      --header 'Content-Type: application/json' \
+      --header "Authorization: Bearer <IAM-токен>" \
+      --data '{
+          "iamToken": "<IAM-токен>"
+      }' \
+      https://iam.api.cloud.yandex.net/iam/v1/tokens:revoke
+    ```
 
-  ```json
-  {
-    "subjectId": "ajei280a73vc********"
-  }
+    Результат:
+
+    ```json
+    {
+      "subjectId": "ajei280a73vc********"
+    }
+    ```
+
+    Чтобы отправить запрос к gRPC API с помощью [grpcurl](https://github.com/fullstorydev/grpcurl), клонируйте [репозиторий с описаниями API](https://github.com/yandex-cloud/cloudapi) и перейдите в его корневой каталог. Сохраните отзываемый IAM-токен в переменной окружения `IAM_TOKEN` и выполните команду:
+
+    ```bash
+    grpcurl \
+      -import-path . \
+      -import-path third_party/googleapis \
+      -proto yandex/cloud/iam/v1/iam_token_service.proto \
+      -H "Authorization: Bearer ${IAM_TOKEN}" \
+      -d "{\"iamToken\":\"${IAM_TOKEN}\"}" \
+      iam.api.cloud.yandex.net:443 \
+      yandex.cloud.iam.v1.IamTokenService/Revoke
+    ```
+
+    В ответе поле `subjectId` содержит идентификатор субъекта, которому принадлежал отозванный IAM-токен.
 
 {% endlist %}
 

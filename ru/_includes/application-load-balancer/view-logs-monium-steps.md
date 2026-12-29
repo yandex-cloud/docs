@@ -1,6 +1,4 @@
-Для просмотра логов нужна роль [monium.logs.reader](../../monium/security/index.md#monium-logs-reader) на каталог с балансировщиком.
-
-1. Откройте [{{ monium-name }}]({{ link-monium }}). Просмотр логов в интерфейсе {{ alb-name }} пока недоступен.
+1. Откройте [{{ monium-name }}]({{ link-monium }}).
 1. На панели слева выберите ![compass](../../_assets/console-icons/compass.svg) **Обзор** → **Логи**.
 1. Задайте период поиска логов.
 1. В строке запроса укажите значения меток:

@@ -30,7 +30,7 @@
   1. В [консоли управления](https://console.yandex.cloud) выберите каталог, в котором находится кластер.
   1. [Перейдите](https://console.yandex.cloud/link/managed-clickhouse) в сервис **Managed Service for&nbsp;ClickHouse**.
 
-  1. Нажмите на имя нужного кластера, затем перейдите в раздел **Администрирование** → **Мониторинг**.
+  1. Нажмите на имя нужного кластера, затем перейдите на вкладку **Администрирование** → **Мониторинг**.
 
       На открывшейся странице будут отображены графики работы кластера и хостов ClickHouse®.
 
@@ -181,7 +181,7 @@
   
     {% note info %}
 
-    Подробнее об объектах Znode, Ephemeral node и Watch в [документации ZooKeeper](https://zookeeper.apache.org/doc/r3.10.0/). {#zookeeper-objects}
+    Подробнее об объектах Znode, Ephemeral node и Watch в [документации ZooKeeper](https://zookeeper.apache.org/doc/current/zookeeperOver.html). {#zookeeper-objects}
 
     {% endnote %}
 
@@ -211,9 +211,9 @@
   1. В [консоли управления](https://console.yandex.cloud) выберите каталог, в котором находится кластер.
   1. [Перейдите](https://console.yandex.cloud/link/managed-clickhouse) в сервис **Managed Service for&nbsp;ClickHouse**.
 
-  1. Нажмите на имя нужного кластера, затем перейдите в раздел **Администрирование** → **Мониторинг**.
+  1. Нажмите на имя нужного кластера, затем перейдите на вкладку **Администрирование** → **Мониторинг**.
 
-  1. Перейдите на вкладку **Хосты** и выберите хост.
+  1. Выберите вкладку **Хосты** и выберите хост.
     
       Для каждого хоста указан его тип: `CLICKHOUSE`, `KEEPER` или `ZOOKEEPER`.
 

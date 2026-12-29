@@ -94,6 +94,16 @@ Creates a new Greenplum® cluster using the specified backup.
   "restore_pxf": "bool",
   "restore_hba": "bool",
   "service_account_id": "string",
+  "logging": {
+    "enabled": "bool",
+    // Includes only one of the fields `folder_id`, `log_group_id`
+    "folder_id": "string",
+    "log_group_id": "string",
+    // end of the list of possible fields
+    "command_center_enabled": "bool",
+    "greenplum_enabled": "bool",
+    "pooler_enabled": "bool"
+  },
   "disk_encryption_key_id": "google.protobuf.StringValue"
 }
 ```
@@ -190,6 +200,9 @@ Restore HBA settings from original cluster ||
 || service_account_id | **string**
 
 Service account that will be used to access a Yandex Cloud resources ||
+|| logging | **[LoggingConfig](#yandex.cloud.mdb.greenplum.v1.LoggingConfig)**
+
+Logging configuration for the restored cluster. ||
 || disk_encryption_key_id | **[google.protobuf.StringValue](https://developers.google.com/protocol-buffers/docs/reference/csharp/class/google/protobuf/well-known-types/string-value)**
 
 ID of the key to encrypt cluster disks.
@@ -376,6 +389,38 @@ Required field. Slot duration. ||
 || allow_temporary_unavailability | **bool**
 
 Allows maintenance operations that may cause temporary write unavailability. ||
+|#
+
+## LoggingConfig {#yandex.cloud.mdb.greenplum.v1.LoggingConfig}
+
+#|
+||Field | Description ||
+|| enabled | **bool**
+
+Determines whether the Cloud Logging enabled. ||
+|| folder_id | **string**
+
+ID of the folder that the Cloud Logging belongs to.
+
+Value must match the regular expression ` ([a-zA-Z][-a-zA-Z0-9_.]{0,63})? `.
+
+Includes only one of the fields `folder_id`, `log_group_id`. ||
+|| log_group_id | **string**
+
+ID of the log group used for the Cloud Logging.
+
+Value must match the regular expression ` ([a-zA-Z][-a-zA-Z0-9_.]{0,63})? `.
+
+Includes only one of the fields `folder_id`, `log_group_id`. ||
+|| command_center_enabled | **bool**
+
+Determines whether Yandex Command Center logs should be sent to Cloud Logging. ||
+|| greenplum_enabled | **bool**
+
+Determines whether Greenplum® logs should be sent to Cloud Logging. ||
+|| pooler_enabled | **bool**
+
+Determines whether Pooler logs should be sent to Cloud Logging. ||
 |#
 
 ## operation.Operation {#yandex.cloud.operation.Operation}

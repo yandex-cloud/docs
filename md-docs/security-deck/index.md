@@ -40,6 +40,8 @@
 
  - [Управлять подпиской](operations/alerts/notification.md)
 
+ - [Анализ алертов с помощью AI-ассистента](operations/alerts/ai-analysis.md)
+
  - [Управлять плейбуками](operations/alerts/manage-playbooks.md)
 
 ### Контроль данных (DSPM)

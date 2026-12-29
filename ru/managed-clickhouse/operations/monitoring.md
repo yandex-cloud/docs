@@ -28,7 +28,7 @@ alternate:
   1. В [консоли управления]({{ link-console-main }}) выберите каталог, в котором находится кластер.
   1. [Перейдите]({{ link-console-main }}/link/managed-clickhouse) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
 
-  1. Нажмите на имя нужного кластера, затем перейдите в раздел **Администрирование** → **{{ ui-key.yacloud.clickhouse.cluster.switch_monitoring }}**.
+  1. Нажмите на имя нужного кластера, затем перейдите на вкладку **Администрирование** → **{{ ui-key.yacloud.clickhouse.cluster.switch_monitoring }}**.
 
       На открывшейся странице будут отображены графики работы кластера и хостов {{ CH }}.
 
@@ -175,7 +175,7 @@ alternate:
   
     {% note info %}
 
-    Подробнее об объектах Znode, Ephemeral node и Watch в [документации {{ ZK }}](https://zookeeper.apache.org/doc/r3.10.0/). {#zookeeper-objects}
+    Подробнее об объектах Znode, Ephemeral node и Watch в [документации {{ ZK }}](https://zookeeper.apache.org/doc/current/zookeeperOver.html). {#zookeeper-objects}
 
     {% endnote %}
 
@@ -205,9 +205,9 @@ alternate:
   1. В [консоли управления]({{ link-console-main }}) выберите каталог, в котором находится кластер.
   1. [Перейдите]({{ link-console-main }}/link/managed-clickhouse) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_managed-clickhouse }}**.
 
-  1. Нажмите на имя нужного кластера, затем перейдите в раздел **Администрирование** → **{{ ui-key.yacloud.clickhouse.cluster.switch_monitoring }}**.
+  1. Нажмите на имя нужного кластера, затем перейдите на вкладку **Администрирование** → **{{ ui-key.yacloud.clickhouse.cluster.switch_monitoring }}**.
 
-  1. Перейдите на вкладку **Хосты** и выберите хост.
+  1. Выберите вкладку **Хосты** и выберите хост.
     
       Для каждого хоста указан его тип: `CLICKHOUSE`, `KEEPER` или `ZOOKEEPER`.
 

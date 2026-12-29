@@ -1,5 +1,3 @@
-(Опционально) Чтобы добавить [нейроперевод](../../video/concepts/videos.md#stranslation) для видео, в блоке **{{ ui-key.yacloud_video.videos.label_neuro-translation }}** нажмите кнопку **{{ ui-key.yacloud_video.common.action_add }}**:
+(Опционально) Чтобы зрители могли слушать речь на другом языке, [настройте нейроперевод](../../video/operations/video/translation.md#add). Для каждого выбранного языка сервис создаст отдельную аудиодорожку с озвученным переводом.
 
-1. В открывшемся окне выберите язык видео.
-1. Выберите языки для перевода.
-1. Нажмите **{{ ui-key.yacloud_video.common.action_create }}**.
+В блоке **{{ ui-key.yacloud_video.videos.label_neuro-translation }}** нажмите **{{ ui-key.yacloud_video.common.action_add }}**. Укажите язык видео или оставьте `Автоопределение`. В поле **Языки для перевода** выберите хотя бы один язык и нажмите **{{ ui-key.yacloud_video.common.action_accept }}**.

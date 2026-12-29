@@ -100,6 +100,16 @@ POST https://mdb.api.cloud.yandex.net/managed-greenplum/v1/clusters:restore
   "restorePxf": "boolean",
   "restoreHba": "boolean",
   "serviceAccountId": "string",
+  "logging": {
+    "enabled": "boolean",
+    // Includes only one of the fields `folderId`, `logGroupId`
+    "folderId": "string",
+    "logGroupId": "string",
+    // end of the list of possible fields
+    "commandCenterEnabled": "boolean",
+    "greenplumEnabled": "boolean",
+    "poolerEnabled": "boolean"
+  },
   "diskEncryptionKeyId": "string"
 }
 ```
@@ -203,6 +213,9 @@ Restore HBA settings from original cluster ||
 || serviceAccountId | **string**
 
 Service account that will be used to access a Yandex Cloud resources ||
+|| logging | **[LoggingConfig](#yandex.cloud.mdb.greenplum.v1.LoggingConfig)**
+
+Logging configuration for the restored cluster. ||
 || diskEncryptionKeyId | **string**
 
 ID of the key to encrypt cluster disks.
@@ -397,6 +410,38 @@ Required field. Slot duration. ||
 || allowTemporaryUnavailability | **boolean**
 
 Allows maintenance operations that may cause temporary write unavailability. ||
+|#
+
+## LoggingConfig {#yandex.cloud.mdb.greenplum.v1.LoggingConfig}
+
+#|
+||Field | Description ||
+|| enabled | **boolean**
+
+Determines whether the Cloud Logging enabled. ||
+|| folderId | **string**
+
+ID of the folder that the Cloud Logging belongs to.
+
+Value must match the regular expression ` ([a-zA-Z][-a-zA-Z0-9_.]{0,63})? `.
+
+Includes only one of the fields `folderId`, `logGroupId`. ||
+|| logGroupId | **string**
+
+ID of the log group used for the Cloud Logging.
+
+Value must match the regular expression ` ([a-zA-Z][-a-zA-Z0-9_.]{0,63})? `.
+
+Includes only one of the fields `folderId`, `logGroupId`. ||
+|| commandCenterEnabled | **boolean**
+
+Determines whether Yandex Command Center logs should be sent to Cloud Logging. ||
+|| greenplumEnabled | **boolean**
+
+Determines whether Greenplum® logs should be sent to Cloud Logging. ||
+|| poolerEnabled | **boolean**
+
+Determines whether Pooler logs should be sent to Cloud Logging. ||
 |#
 
 ## Response {#yandex.cloud.operation.Operation}

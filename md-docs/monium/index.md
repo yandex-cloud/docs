@@ -444,6 +444,8 @@ Monium платформа для сбора, хранения и анализа 
 
  - [Создание и настройка проекта](collector/project.md)
 
+ - [Удаление и восстановление проекта](operations/delete-project.md)
+
  - [Создание и настройка шарда](collector/shard.md)
 
  - [Часовой пояс пользователя](operations/set-time-zone.md)

@@ -1,1 +1,1 @@
-(Опционально) Чтобы добавить [суммаризацию](../../video/concepts/videos.md#summarization), включите опцию **{{ ui-key.yacloud_video.videos.field_summarization }}**.
+(Опционально) Чтобы [создать краткое содержание видео с таймкодами](../../video/operations/video/summarization.md#enable), в блоке **{{ ui-key.yacloud_video.videos.field_summarization }}** включите опцию **Создать содержание**.

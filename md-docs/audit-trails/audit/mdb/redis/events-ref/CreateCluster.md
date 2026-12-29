@@ -635,7 +635,7 @@
       }
     ],
     "clusterName": "string",
-    "clusterAlias": [
+    "clusterAliases": [
       "string"
     ]
   },
@@ -813,7 +813,7 @@ A list of messages that carry the error details. ||
 || hosts[] | **[HostDetails](#yandex.cloud.audit.mdb.redis.HostDetails)** ||
 || users[] | **[User](#yandex.cloud.mdb.redis.v1.User)** ||
 || clusterName | **string** ||
-|| clusterAlias[] | **string** ||
+|| clusterAliases[] | **string** ||
 |#
 
 ## Cluster {#yandex.cloud.mdb.redis.v1.Cluster}

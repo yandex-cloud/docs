@@ -22,16 +22,15 @@ alternate:
   1. Откройте [главную страницу]({{ link-video-main }}) {{ video-name }}.
   1. Выберите канал.
   1. На вкладке ![image](../../../_assets/console-icons/circle-play.svg) **{{ ui-key.yacloud_video.videos.title_videos }}** в строке с нужным видео нажмите ![image](../../../_assets/console-icons/ellipsis.svg) и выберите ![image](../../../_assets/console-icons/pencil-to-square.svg) **{{ ui-key.yacloud_video.common.action_edit }}**.
-  1. В блоке **{{ ui-key.yacloud_video.videos.label_subtitles }}** нажмите ![image](../../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud_video.common.action_add }}**.
-  1. Выберите способ добавления субтитров:
+  1. В блоке **{{ ui-key.yacloud_video.videos.label_subtitles }}** выберите способ добавления субтитров:
 
-     * ![image](../../../_assets/console-icons/magic-wand.svg) **{{ ui-key.yacloud_video.videos.action_generate-subtitles }}** — чтобы автоматически сгенерировать субтитры на основе анализа видео. В открывшемся окне укажите исходный язык видео и языки, для которых нужно создать субтитры, и нажмите **{{ ui-key.yacloud_video.videos.action_generate-subtitles }}**.
-
-     * ![image](../../../_assets/console-icons/arrow-up-from-line.svg) **{{ ui-key.yacloud_video.common.upload }}** — чтобы загрузить субтитры из файла. В открывшемся окне укажите язык субтитров, выберите файл с субтитрами и дождитесь его загрузки. Нажмите **{{ ui-key.yacloud_video.common.action_create }}**.
+     * Чтобы сгенерировать субтитры, нажмите **{{ ui-key.yacloud_video.videos.action_generate-subtitles }}**. В поле **{{ ui-key.yacloud_video.videos.label_subtitles-video-language }}** укажите исходный язык или оставьте `Автоопределение`. В поле **Языки субтитров** выберите хотя бы один язык и нажмите **{{ ui-key.yacloud_video.common.action_accept }}**.
 
         {% include [max-len-video-subtitle](../../../_includes/video/max-len-video-subtitle.md) %}
-     
-  1. Нажмите **{{ ui-key.yacloud_video.common.action_accept }}**.
+
+     * Чтобы добавить свои субтитры, нажмите **Загрузить файл**. В поле **{{ ui-key.yacloud_video.videos.label_subtitles-languages }}** укажите язык субтитров, выберите файл SRT или VTT размером до 500 МБ и нажмите **{{ ui-key.yacloud_video.common.action_add }}**.
+
+  1. В форме видео нажмите **{{ ui-key.yacloud_video.common.action_accept }}**. Генерация начинается после сохранения формы.
 
 - API {#api}
 
@@ -53,15 +52,15 @@ alternate:
   1. Откройте [главную страницу]({{ link-video-main }}) {{ video-name }}.
   1. Выберите канал.
   1. На вкладке ![image](../../../_assets/console-icons/circle-play.svg) **{{ ui-key.yacloud_video.videos.title_videos }}** в строке с нужным видео нажмите ![image](../../../_assets/console-icons/ellipsis.svg) и выберите ![image](../../../_assets/console-icons/pencil-to-square.svg) **{{ ui-key.yacloud_video.common.action_edit }}**.
-  1. В блоке **{{ ui-key.yacloud_video.videos.label_subtitles }}** выберите способ изменения:
+  1. В блоке **{{ ui-key.yacloud_video.videos.label_subtitles }}** выберите способ изменения субтитров:
 
-     * Чтобы изменить субтитры, загруженные из файла, справа от названия нажмите ![image](../../../_assets/console-icons/ellipsis.svg) и выберите ![image](../../../_assets/console-icons/arrows-rotate-right.svg) **{{ ui-key.yacloud_video.videos.action_subtitles_upload_again }}**. В открывшемся окне укажите язык субтитров, выберите файл с субтитрами и дождитесь его загрузки. Нажмите **{{ ui-key.yacloud_video.common.action_create }}**.
+     * Чтобы заменить субтитры, загруженные из файла, нажмите ![image](../../../_assets/console-icons/trash-bin.svg) **{{ ui-key.yacloud_video.common.action_delete }}** в строке с нужным языком. Нажмите **Загрузить файл**, укажите язык субтитров, выберите новый файл и нажмите **{{ ui-key.yacloud_video.common.action_add }}**.
 
-     * Чтобы изменить сгенерированные субтитры, нажмите ![image](../../../_assets/console-icons/plus.svg) **{{ ui-key.yacloud_video.common.action_add }}** и выберите ![image](../../../_assets/console-icons/magic-wand.svg) **{{ ui-key.yacloud_video.videos.action_generate-subtitles }}**. В открывшемся окне укажите языки, для которых нужно изменить субтитры, и нажмите **{{ ui-key.yacloud_video.videos.action_generate-subtitles }}**.
+     * Чтобы изменить языки сгенерированных субтитров, нажмите **{{ ui-key.yacloud_video.videos.action_generate-subtitles }}**. Измените список в поле **Языки субтитров**, оставьте хотя бы один язык и нажмите **{{ ui-key.yacloud_video.common.action_accept }}**.
 
         {% include [max-len-video-subtitle](../../../_includes/video/max-len-video-subtitle.md) %}
 
-  1. Нажмите **{{ ui-key.yacloud_video.common.action_accept }}**.
+  1. В форме видео нажмите **{{ ui-key.yacloud_video.common.action_accept }}**.
 
 - API {#api}
 
@@ -95,8 +94,8 @@ alternate:
   1. Откройте [главную страницу]({{ link-video-main }}) {{ video-name }}.
   1. Выберите канал.
   1. На вкладке ![image](../../../_assets/console-icons/circle-play.svg) **{{ ui-key.yacloud_video.videos.title_videos }}** в строке с нужным видео нажмите ![image](../../../_assets/console-icons/ellipsis.svg) и выберите ![image](../../../_assets/console-icons/pencil-to-square.svg) **{{ ui-key.yacloud_video.common.action_edit }}**.
-  1. В блоке **{{ ui-key.yacloud_video.videos.label_subtitles }}** справа от названия нужного файла субтитров нажмите ![image](../../../_assets/console-icons/ellipsis.svg) и выберите ![image](../../../_assets/console-icons/trash-bin.svg) **{{ ui-key.yacloud_video.common.action_delete }}**.
-  1. Нажмите **{{ ui-key.yacloud_video.common.action_accept }}**.
+  1. В блоке **{{ ui-key.yacloud_video.videos.label_subtitles }}** в строке с нужным языком нажмите ![image](../../../_assets/console-icons/trash-bin.svg) **{{ ui-key.yacloud_video.common.action_delete }}**.
+  1. В форме видео нажмите **{{ ui-key.yacloud_video.common.action_accept }}**.
 
 - API {#api}
 

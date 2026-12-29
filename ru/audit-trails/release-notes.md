@@ -9,6 +9,110 @@ alternate:
 
 # История изменений в {{ at-full-name }}
 
+## Декабрь 2026 {#dec-2026}
+
+Добавлены новые события для сервисов:
+
+  {% cut "{{ interconnect-full-name }}" %}
+
+  [События уровня конфигурации](./concepts/format.md):
+
+  Событие | Описание
+  --- | ---
+  `CreatePrivateConnection` | Создание [приватного соединения](../interconnect/concepts/priv-con.md)
+  `CreatePublicConnection` | Создание [публичного соединения](../interconnect/concepts/pub-con.md)
+  `CreateTrunkConnection` | Создание [транкового подключения](../interconnect/concepts/trunk.md)
+  `DeletePrivateConnection` | Удаление приватного соединения
+  `DeletePublicConnection` | Удаление публичного соединения
+  `DeleteTrunkConnection` | Удаление транкового подключения
+  `MovePrivateConnection` | Перемещение приватного соединения в другой каталог
+  `MovePublicConnection` | Перемещение публичного соединения в другой каталог
+  `MoveTrunkConnection` | Перемещение транкового подключения в другой каталог
+  `RemovePrivateConnectionStaticRoute` | Удаление [статических маршрутов](../interconnect/operations/priv-con-update.md) из приватного соединения
+  `UpdatePrivateConnection` | Изменение параметров приватного соединения
+  `UpdatePublicConnection` | Изменение параметров публичного соединения
+  `UpdateTrunkConnection` | Изменение параметров транкового подключения
+  `UpsertPrivateConnectionStaticRoute` | Добавление или изменение статических маршрутов приватного соединения
+
+  {% endcut %}
+
+  {% cut "{{ cr-full-name }}" %}
+
+  [События уровня конфигурации](./concepts/format.md):
+
+  Событие | Описание
+  --- | ---
+  `AddRoutingInstancePrivateConnection` | Добавление [приватного соединения](../interconnect/concepts/priv-con.md) в [виртуальный маршрутизатор](../cloud-router/concepts/routing-instance.md)
+  `CreateRoutingInstance` | Создание виртуального маршрутизатора
+  `DeleteRoutingInstance` | Удаление виртуального маршрутизатора
+  `MoveRoutingInstance` | Перемещение виртуального маршрутизатора в другой каталог
+  `MoveRoutingInstancePrefix` | Перемещение [IP-префикса](../cloud-router/concepts/announces.md) виртуального маршрутизатора в другую [зону доступности](../overview/concepts/geo-scope.md)
+  `RemoveRoutingInstancePrefixes` | Удаление IP-префиксов из виртуального маршрутизатора
+  `RemoveRoutingInstancePrivateConnection` | Удаление приватного соединения из виртуального маршрутизатора
+  `UpdateRoutingInstance` | Изменение параметров виртуального маршрутизатора
+  `UpdateRoutingInstanceNetworks` | Изменение списка [облачных сетей](../vpc/concepts/network.md#network) и их IP-префиксов в виртуальном маршрутизаторе
+  `UpdateRoutingInstancePrefixMask` | Изменение маски IP-префикса в виртуальном маршрутизаторе
+  `UpdateRoutingInstancePrivateConnections` | Изменение списка приватных соединений виртуального маршрутизатора
+  `UpsertRoutingInstancePrefixes` | Добавление или изменение IP-префиксов в виртуальном маршрутизаторе
+
+  {% endcut %}
+
+  {% cut "{{ datalens-full-name }}" %}
+
+  [События уровня конфигурации](./concepts/format.md):
+
+  Событие | Описание
+  --- | ---
+  `platform.DeleteJob` | Удаление задачи
+  `platform.ExecuteJob` | Запуск выполнения задачи
+
+  [События уровня сервисов](./concepts/format-data-plane.md):
+
+  Событие | Описание
+  --- | ---
+  `platform.DownloadJobFiles` | Скачивание файлов задачи
+
+  {% endcut %}
+
+  {% cut "{{ org-full-name }}" %}
+
+  [События уровня конфигурации](./concepts/format.md):
+
+  Событие | Описание
+  --- | ---
+  `scim.client.CreateScimIntegration` | Создание интеграции SCIM
+  `scim.client.DeleteScimIntegration` | Удаление интеграции SCIM
+  `scim.client.PauseScimIntegrationSync` | Приостановка синхронизации интеграции SCIM
+  `scim.client.ResumeScimIntegrationSync` | Возобновление синхронизации интеграции SCIM
+  `scim.client.RunIncrementalScimIntegrationSync` | Запуск частичной синхронизации интеграции SCIM
+  `scim.client.StartScimIntegrationSync` | Запуск синхронизации интеграции SCIM
+  `scim.client.StopScimIntegrationSync` | Остановка синхронизации интеграции SCIM
+  `scim.client.UpdateScimIntegration` | Изменение интеграции SCIM
+
+  {% endcut %}
+
+  {% cut "{{ mkf-full-name }}" %}
+
+  [События уровня сервисов](./concepts/format-data-plane.md):
+
+  Событие | Описание
+  --- | ---
+  `GetTopic` | Получение информации о [топике](../managed-kafka/concepts/topics.md#topics) кластера
+  `GetUser` | Получение информации о [пользователе кластера](../managed-kafka/operations/cluster-accounts.md)
+  `ListTopics` | Получение списка топиков кластера
+  `ListUsers` | Получение списка пользователей кластера
+
+  {% endcut %}
+
+  {% cut "{{ src-full-name }}" %}
+
+  [События уровня сервисов](./concepts/format-data-plane.md):
+
+  Событие | Описание
+  --- | ---
+  `QueueCITask` | Постановка [задания CI/CD]({{ link-src-docs }}/sourcecraft/concepts/ci-cd#tasks) в очередь выполнения
+
+  {% endcut %}
 
 ## Ноябрь 2026 {#nov-2026}
 

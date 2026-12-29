@@ -34,15 +34,12 @@ Free tier распространяется на сервисы:
 * [{{ sf-full-name }}](#sf)
 * [{{ cloud-logging-full-name }}](#logging)
 * [{{ postbox-full-name }}](#postbox)
-* [{{ compute-full-name }}](#compute)
 * [{{ container-registry-full-name }}](#cr)
-* [{{ dataproc-full-name }}](#dataproc)
 * [{{ yds-full-name }}](#yds)
 * [{{ data-transfer-full-name }}](#transfer)
 * [{{ ydb-full-name }}](#ydb)
 * [{{ message-queue-full-name }}](#message-queue)
 * [{{ monium-name }}](#monium)
-* [{{ monium-full-name }}](#monitoring)
 * [{{ objstorage-full-name }}](#objstorage)
 * [{{ serverless-containers-full-name }}](#serverless-containers)
 * [{{ captcha-full-name }}](#smartcaptcha)
@@ -99,12 +96,6 @@ Free tier распространяется на сервисы:
 
 {% include [if-not-used-amount.md](../../_includes/pricing/price-formula/if-not-used-amount.md) %}
 
-## {{ compute-full-name }} {#compute}
-
-Сервис [{{ compute-full-name }}](../../compute/quickstart/) предоставляет масштабируемые вычислительные мощности для создания виртуальных машин и управления ими. Сервис поддерживает [прерываемые](../../compute/concepts/preemptible-vm.md) виртуальные машины, а также отказоустойчивые [группы виртуальных машин](../../compute/concepts/instance-groups/index.md).
-
-{% include [not-charged-compute.md](../../_includes/pricing/price-formula/not-charged-compute.md) %}
-
 ## {{ container-registry-full-name }} {#cr}
 
 [{{ container-registry-full-name }}](../../container-registry/quickstart/) — сервис для хранения и распространения Docker-образов.
@@ -114,12 +105,6 @@ Free tier распространяется на сервисы:
 После того, как вы израсходуете нетарифицируемый объем услуг, начнет взиматься плата в соответствии с [тарифами](../../container-registry/pricing.md).
 
 {% include [if-not-used-amount.md](../../_includes/pricing/price-formula/if-not-used-amount.md) %}
-
-## {{ dataproc-full-name }} {#dataproc}
-
-Сервис [{{ dataproc-full-name }}](../../data-proc/quickstart.md) помогает разворачивать кластеры Apache Hadoop® и Apache Spark™ в инфраструктуре {{ yandex-cloud }}. Вы сами определяете размер кластера, мощность узлов и набор сервисов Apache® (Spark™, HDFS, YARN, Hive, HBase®, Oozie™, Sqoop™, Flume™, Tez®, Zeppelin™).
-
-{% include [not-charged-data-processing.md](../../_includes/pricing/price-formula/not-charged-data-processing.md) %}
 
 ## {{ yds-full-name }} {#yds}
 
@@ -166,16 +151,6 @@ Free tier распространяется на сервисы:
 [{{ monium-name }}](../../monium/quickstart.md) — платформа для наблюдения и анализа работы сервисов {{ yandex-cloud }} или вашей инфраструктуры и приложений.
 
 {% include [not-charged-monium.md](../../_includes/pricing/price-formula/not-charged-monium.md) %}
-
-После того, как вы израсходуете нетарифицируемый объем услуг, начнет взиматься плата в соответствии с [тарифами](../../monium/pricing.md).
-
-{% include [if-not-used-amount.md](../../_includes/pricing/price-formula/if-not-used-amount.md) %}
-
-## {{ monium-full-name }} {#monitoring}
-
-[{{ monium-full-name }}](../../monium/quickstart.md) позволяет собирать и хранить метрики, а также отображать их в виде графиков на дашбордах.
-
-{% include [not-charged-monitoring.md](../../_includes/pricing/price-formula/not-charged-monitoring.md) %}
 
 После того, как вы израсходуете нетарифицируемый объем услуг, начнет взиматься плата в соответствии с [тарифами](../../monium/pricing.md).
 

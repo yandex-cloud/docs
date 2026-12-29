@@ -28,19 +28,24 @@ alternate:
 
 ## Доступные методы {#methods}
 
-В {{ iam-name }} доступны два метода для получения информации о субъектах: [List](#list) и [BatchGet](#batch-get). 
+В {{ iam-name }} доступны следующие методы для получения информации о субъектах: [List](#list), [Get](#get) и [BatchGet](#batch-get).
 
-При вызове обоих методов вы можете передать маску субъектов (`field-mask`), которая определяет, какие атрибуты субъектов необходимо получить. Если не указать маску субъектов, по умолчанию возвращаются только атрибуты `sub` и `type`. Доступные атрибуты зависят от [типа субъекта](#subject-types). Подробнее читайте в разделе [{#T}](#attributes).
+При вызове любого метода вы можете передать маску субъектов (`field-mask`), которая определяет, какие атрибуты субъектов необходимо получить. Если не указать маску в запросах `List` и `BatchGet`, по умолчанию возвращаются только атрибуты `sub` и `type`. Доступные атрибуты зависят от [типа субъекта](#subject-types). Подробнее читайте в разделе [{#T}](#attributes).
 
-Также при вызове обоих методов вы можете использовать гибкий [CEL-фильтр](#filter), чтобы максимально конкретизировать список субъектов, информацию по которым вы хотите получить.
+Чтобы ограничить выборку в запросах `List` и `BatchGet`, используйте [фильтр](#filter).
 
 Подробнее об использовании методов получения информации о субъектах читайте в разделе [{#T}](../operations/subject-details.md).
 
 ### List {#list}
 
-Метод `List` предоставляет список и информацию о субъектах организации по ее идентификатору. Вызвать метод `List` можно с помощью [REST API](../api-ref/SubjectDetails/list.md), [gRPC API](../api-ref/grpc/SubjectDetails/list.md) или [команды CLI](../../cli/cli-ref/iam/cli-ref/subject-details/list.md) `yc iam subject-details list`.
+Метод `List` возвращает список субъектов, у которых есть доступ к организации или каталогу. Вызвать метод `List` можно с помощью [REST API](../api-ref/SubjectDetails/list.md), [gRPC API](../api-ref/grpc/SubjectDetails/list.md) или [команды CLI](../../cli/cli-ref/iam/cli-ref/subject-details/list.md) `yc iam subject-details list`.
 
-При вызове метода `List` обязательно передавайте [идентификатор организации](../../organization/operations/organization-get-id.md), в которой будет выполняться поиск субъектов.
+В запросе к API укажите идентификатор [организации](../../organization/operations/organization-get-id.md) или [каталога](../../resource-manager/concepts/resources-hierarchy.md#folder).
+
+
+### Get {#get}
+
+Метод `Get` предоставляет информацию об одном субъекте по его идентификатору. Вызвать метод `Get` можно с помощью [REST API](../api-ref/SubjectDetails/get.md) или [gRPC API](../api-ref/grpc/SubjectDetails/get.md).
 
 ### BatchGet {#batch-get}
 
@@ -52,11 +57,11 @@ alternate:
 
 ## Атрибуты субъектов {#attributes}
 
-С помощью методов `List` и `BatchGet` вы можете получить значения следующих атрибутов субъектов:
+С помощью методов `List`, `Get` и `BatchGet` вы можете получить значения следующих атрибутов субъектов:
 
 {% note info %}
 
-Маска субъектов (`field-mask`), передаваемая в методах `List` и `BatchGet`, должна содержать имена полей без указания имени основного контейнера `subject`. Например: `sub`, `user_account` или `service_account.service_agent.microservice_id`.
+Маска субъектов (`field-mask`), передаваемая в методах `List`, `Get` и `BatchGet`, должна содержать имена полей без указания имени основного контейнера `subject`. Например: `sub`, `user_account` или `service_account.service_agent.microservice_id`.
 
 {% endnote %}
 

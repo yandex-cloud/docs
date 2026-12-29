@@ -1,6 +1,6 @@
 ---
 title: Как управлять API-ключами в {{ iam-full-name }}
-description: Из статьи вы узнаете, как создавать и удалять API-ключи в {{ iam-full-name }} через консоль управления, CLI и API сервиса.
+description: Из статьи вы узнаете, как создавать, изменять и удалять API-ключи в {{ iam-name }}.
 alternate:
   - href: ru/iam/operations/authentication/manage-api-keys.md
     type: text/markdown
@@ -91,7 +91,7 @@ alternate:
 
       Где:
       
-      * `--service-account-name` — имя сервисного аккаунта. Обязательный параметр.
+      * `--service-account-name` — имя сервисного аккаунта. Вместо имени можно передать [идентификатор](../sa/get-id.md) в параметре `--service-account-id`.
       * `--scopes` — [области действия](../../concepts/authorization/api-key.md#scoped-api-keys) ключа. Можно указать одну или несколько областей действия. Необязательный параметр.
 
           Если параметр не задан, API-ключу будут по умолчанию назначены следующие области действия:
@@ -186,7 +186,7 @@ alternate:
 
   Где:
 
-  * `SERVICEACCOUNT_ID` — [идентификатор](../sa/get-id.md) сервисного аккаунта. Обязательный параметр.
+  * `SERVICEACCOUNT_ID` — [идентификатор](../sa/get-id.md) сервисного аккаунта. Если не передать поле `serviceAccountId`, API создаст ключ для субъекта, от имени которого отправлен запрос.
   * `IAM_TOKEN` — [IAM-токен](../../concepts/authorization/iam-token.md). Обязательный параметр.
   * `scopes` — [области действия](../../concepts/authorization/api-key.md#scoped-api-keys) ключа. Можно указать одну или несколько областей действия. Необязательный параметр.
 
@@ -246,7 +246,7 @@ alternate:
 
   Где:
 
-  * `--service-account-name` — [имя](../sa/get-id.md) сервисного аккаунта. Обязательный параметр.
+  * `--service-account-name` — имя сервисного аккаунта. Вместо имени можно передать [идентификатор](../sa/get-id.md) в параметре `--service-account-id`.
   * `--description` — описание API-ключа. Необязательный параметр.
   * `--scopes` — [области действия](../../concepts/authorization/api-key.md#scoped-api-keys) ключа. Необязательный параметр.
 
@@ -287,11 +287,72 @@ alternate:
 
   Где:
 
-  * `SERVICEACCOUNT_ID` — [идентификатор сервисного аккаунта](../sa/get-id.md). Обязательный параметр.
+  * `SERVICEACCOUNT_ID` — [идентификатор сервисного аккаунта](../sa/get-id.md). Если не передать поле `serviceAccountId`, API создаст ключ для субъекта, от имени которого отправлен запрос.
   * `IAM_TOKEN` — [IAM-токен](../../concepts/authorization/iam-token.md). Обязательный параметр.
   * `scopes` — [области действия](../../concepts/authorization/api-key.md#scoped-api-keys) ключа. Необязательный параметр.
 
 {% endlist %}
+
+## Изменить API-ключ {#update-api-key}
+
+Чтобы изменить описание, [области действия](../../concepts/authorization/api-key.md#scoped-api-keys) или срок действия API-ключа:
+
+{% list tabs group=instructions %}
+
+- CLI {#cli}
+
+  {% include [cli-install](../../../_includes/cli-install.md) %}
+
+  {% include [default-catalogue](../../../_includes/default-catalogue.md) %}
+
+  1. Посмотрите описание команды:
+
+      ```bash
+      yc iam api-key update --help
+      ```
+
+  1. {% include [list-api-keys](../../../_includes/iam/list-api-keys.md) %}
+  1. Измените API-ключ, указав его идентификатор:
+
+      ```bash
+      yc iam api-key update <идентификатор_ключа> \
+        --description "<новое_описание>" \
+        --scopes <область_действия_1>,<область_действия_2> \
+        --expires-at <дата_и_время>
+      ```
+
+      Где:
+
+      * `--description` — новое описание API-ключа. Необязательный параметр.
+      * `--scopes` — новые [области действия](../../concepts/authorization/api-key.md#scoped-api-keys) ключа. Можно указать одну или несколько областей действия через запятую. Необязательный параметр.
+      * `--expires-at` — новая дата и время истечения срока действия ключа в формате `YYYY-MM-DDThh:mm:ssZ`. Например: `2027-01-01T21:00:00Z`. Необязательный параметр.
+
+      Укажите хотя бы один параметр.
+
+- {{ TF }} {#tf}
+
+  {% include [terraform-install](../../../_includes/terraform-install.md) %}
+
+  1. В существующем блоке ресурса `yandex_iam_service_account_api_key` измените только нужные параметры. Сохраните настройки хранения ключа, в том числе блок `output_to_lockbox`, если он задан. Пример изменяемых параметров:
+
+      ```hcl
+      description = "<новое_описание>"
+      scopes      = ["<область_действия_1>", "<область_действия_2>"]
+      expires_at  = "2028-01-01T21:00:00Z"
+      ```
+
+  1. Примените изменения:
+
+      {% include [terraform-validate-plan-apply](../../../_tutorials/_tutorials_includes/terraform-validate-plan-apply.md) %}
+
+- API {#api}
+
+    Воспользуйтесь методом REST API [update](../../api-ref/ApiKey/update.md) для ресурса [ApiKey](../../api-ref/ApiKey/index.md) или вызовом gRPC API [ApiKeyService/Update](../../api-ref/grpc/ApiKey/update.md).
+
+    Укажите идентификатор ключа и передайте новые значения полей `description`, `scopes` или `expiresAt` (`expires_at` в gRPC API). В поле `updateMask` (`update_mask` в gRPC API) перечислите только изменяемые поля.
+
+{% endlist %}
+
 
 ## Удалить API-ключ {#delete-api-key}
 

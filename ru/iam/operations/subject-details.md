@@ -18,7 +18,7 @@ alternate:
 * [Группы пользователей](../../organization/concepts/groups.md), [системные](../concepts/access-control/system-group.md) и [публичные](../concepts/access-control/public-group.md) группы — [роль](../../organization/security/index.md#organization-manager-groups-viewer) `organization-manager.groups.viewer` или выше на организацию.
 * Пользователи с аккаунтом на Яндексе, которые были [приглашены](../../organization/operations/add-account.md#send-invitation) в организацию, но еще не приняли приглашение — [роль](../../organization/security/index.md#organization-manager-users-viewer) `organization-manager.users.viewer` или выше на организацию.
 
-## Получить список субъектов {subject-list}
+## Получить список субъектов {#subject-list}
 
 Чтобы получить список [субъектов](../concepts/subject-details.md#subject-types) организации:
 
@@ -91,9 +91,9 @@ alternate:
 
 - API {#api}
 
-  Воспользуйтесь методом REST API [list](../api-ref/SubjectDetails/list.md) для ресурса [SubjectDetails](../api-ref/SubjectDetails/index.md) или вызовом gRPC API [SubjectDetailsService/List](../api-ref/grpc/SubjectDetails/list.md).
+    Воспользуйтесь методом REST API [list](../api-ref/SubjectDetails/list.md) для ресурса [SubjectDetails](../api-ref/SubjectDetails/index.md) или вызовом gRPC API [SubjectDetailsService/List](../api-ref/grpc/SubjectDetails/list.md). В поле `resourceContext` (`resource_context` в gRPC API) укажите тип (`type`) и идентификатор (`id`) организации или каталога, доступ к которому нужно проверить.
 
-  {% include [subject-details-short-api-filter-tip](../../_includes/iam/subject-details-short-api-filter-tip.md) %}
+    {% include [subject-details-short-api-filter-tip](../../_includes/iam/subject-details-short-api-filter-tip.md) %}
 
 {% endlist %}
 
@@ -217,7 +217,7 @@ alternate:
 {% endlist %}
 
 
-## Получить атрибуты отдельных субъектов {subject-details-get}
+## Получить атрибуты отдельных субъектов {#subject-details-get}
 
 Чтобы получить атрибуты отдельных [субъектов](../concepts/subject-details.md#subject-types) организации:
 
@@ -295,9 +295,11 @@ alternate:
 
 - API {#api}
 
-  Воспользуйтесь методом REST API [batchGet](../api-ref/SubjectDetails/batchGet.md) для ресурса [SubjectDetails](../api-ref/SubjectDetails/index.md) или вызовом gRPC API [SubjectDetailsService/BatchGet](../api-ref/grpc/SubjectDetails/batchGet.md).
+    Чтобы получить атрибуты одного субъекта, воспользуйтесь методом REST API [get](../api-ref/SubjectDetails/get.md) для ресурса [SubjectDetails](../api-ref/SubjectDetails/index.md) или вызовом gRPC API [SubjectDetailsService/Get](../api-ref/grpc/SubjectDetails/get.md). Укажите идентификатор субъекта в поле `subjectId` (`subject_id` в gRPC API). Список нужных атрибутов передайте в поле `fieldMask` (`field_mask` в gRPC API).
 
-  {% include [subject-details-short-api-filter-tip](../../_includes/iam/subject-details-short-api-filter-tip.md) %}
+    Чтобы получить атрибуты нескольких субъектов, воспользуйтесь методом REST API [batchGet](../api-ref/SubjectDetails/batchGet.md) для ресурса [SubjectDetails](../api-ref/SubjectDetails/index.md) или вызовом gRPC API [SubjectDetailsService/BatchGet](../api-ref/grpc/SubjectDetails/batchGet.md).
+
+    {% include [subject-details-short-api-filter-tip](../../_includes/iam/subject-details-short-api-filter-tip.md) %}
 
 {% endlist %}
 

@@ -440,6 +440,8 @@ items:
     items:
       - name: Создание и настройка проекта
         href: collector/project.md
+      - name: Удаление и восстановление проекта
+        href: operations/delete-project.md
       - name: Создание и настройка шарда
         href: collector/shard.md
       - name: Часовой пояс пользователя

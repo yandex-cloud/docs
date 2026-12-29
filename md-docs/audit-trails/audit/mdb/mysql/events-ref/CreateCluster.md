@@ -1433,7 +1433,7 @@
         }
       }
     ],
-    "clusterAlias": [
+    "clusterAliases": [
       "string"
     ]
   },
@@ -1614,7 +1614,7 @@ The maximum string length in characters is 50. ||
 || hosts[] | **[HostDetails](#yandex.cloud.audit.mdb.mysql.HostDetails)** ||
 || databases[] | **[Database](#yandex.cloud.mdb.mysql.v1.Database)** ||
 || users[] | **[User](#yandex.cloud.mdb.mysql.v1.User)** ||
-|| clusterAlias[] | **string** ||
+|| clusterAliases[] | **string** ||
 |#
 
 ## Cluster {#yandex.cloud.mdb.mysql.v1.Cluster}
