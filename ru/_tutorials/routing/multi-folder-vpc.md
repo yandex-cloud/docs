@@ -524,7 +524,7 @@
        type     = "network-hdd"
        zone     = "{{ region-id }}-a"
        size     = "20"
-       image_id = yandex_compute_image.vm_image.id
+       image_id = data.yandex_compute_image.vm_image.id
      }
 
      resource "yandex_compute_disk" "boot-disk-2" {
@@ -532,7 +532,7 @@
        type     = "network-hdd"
        zone     = "{{ region-id }}-b"
        size     = "20"
-       image_id = yandex_compute_image.vm_image.id
+       image_id = data.yandex_compute_image.vm_image.id
      }
 
      resource "yandex_compute_disk" "boot-disk-3" {
@@ -540,7 +540,7 @@
        type     = "network-hdd"
        zone     = "{{ region-id }}-d"
        size     = "20"
-       image_id = yandex_compute_image.vm_image.id
+       image_id = data.yandex_compute_image.vm_image.id
      }
 
      resource "yandex_compute_instance" "net_vm" {
@@ -631,7 +631,7 @@
      # Outputs
      # =======
      output "NET-vm" {
-       value = yandex_compute_instance.network_vm.network_interface.0.nat_ip_address
+       value = yandex_compute_instance.net_vm.network_interface.0.nat_ip_address
      }
 
      output "DEV-vm" {
