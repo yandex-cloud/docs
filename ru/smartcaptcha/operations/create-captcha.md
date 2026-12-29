@@ -398,12 +398,12 @@ alternate:
       "light": {
         "text-color-primary": "#1e1f20",
         "base-background-color": "#c7d0d6",
-        "popup-image-container-background-color": "#aab4ba",
+        "popup-image-container-background-color": "#aab4ba"
       },
       "dark": {
         "text-color-primary": "#e6e8eb",
         "base-background-color": "#2b2f34",
-        "popup-image-container-background-color": "#1f2328",
+        "popup-image-container-background-color": "#1f2328"
       }
     }
     ```
@@ -599,8 +599,8 @@ alternate:
       "example.kz"
     ],
     "complexity": "HARD",
-    "styleJson": "styleJson": "{\"text-color-primary\": \"#1e1f20\", \"base-background-color\": \"#c7d0d6\", \"popup-image-container-background-color\": \"#aab4ba\", \"base-checkbox-background-color\": \"#5a7080\", \"base-checkbox-background-color-checked\": \"#5a7080\", \"base-checkbox-border\": \"2px solid #5a7080\", \"base-checkbox-spin-color\": \"#5a7080\", \"popup-textinput-background-color\": \"#c7d0d6\", \"popup-action-button-background-color\": \"#5a7080\", \"popup-action-button-background-color-hover\": \"#485863\" }",
-    "turnOffHostnameCheck": "TRUE",
+    "styleJson": "{\"text-color-primary\": \"#1e1f20\", \"base-background-color\": \"#c7d0d6\", \"popup-image-container-background-color\": \"#aab4ba\", \"base-checkbox-background-color\": \"#5a7080\", \"base-checkbox-background-color-checked\": \"#5a7080\", \"base-checkbox-border\": \"2px solid #5a7080\", \"base-checkbox-spin-color\": \"#5a7080\", \"popup-textinput-background-color\": \"#c7d0d6\", \"popup-action-button-background-color\": \"#5a7080\", \"popup-action-button-background-color-hover\": \"#485863\" }",
+    "turnOffHostnameCheck": true,
     "preCheckType": "SLIDER",
     "challengeType": "IMAGE_TEXT",
     "securityRules": [
@@ -623,8 +623,8 @@ alternate:
         "priority": "12",
         "description": "My second security rule",
         "condition": {
-          "geoIpMatch": {
-            "ipRangesMatch": {
+          "sourceIp": {
+            "geoIpMatch": {
               "locations": [
                 "ru",
                 "kz"
@@ -648,7 +648,7 @@ alternate:
         "description": "Hard variant",
         "complexity": "HARD",
         "preCheckType": "SLIDER",
-        "challengeType": "SILHOUETTES"
+        "challengeType": "KALEIDOSCOPE"
       }
     ]
   }
