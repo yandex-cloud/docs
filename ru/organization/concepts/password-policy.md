@@ -56,6 +56,8 @@ _Парольная политика_ — набор правил, опреде�
 * **{{ ui-key.yacloud_org.organization.userpools.UserpoolPasswordPolicyForm.failed_attempts_interval_wfd7Z }}** в минутах или секундах.
 * **{{ ui-key.yacloud_org.organization.userpools.UserpoolPasswordPolicyForm.lockout_duration_t1CZB }}** в минутах или секундах.
 
+Активную блокировку входа после неудачных попыток ввода пароля можно [посмотреть и снять досрочно](../operations/user-pools/user-block.md).
+
 ## Парольная политика по умолчанию {#default-policy}
 
 При создании пула пользователей ему присваивается следующая парольная политика по умолчанию:

@@ -7,6 +7,10 @@
 * [нерегламентные операции](#irregular-ops) обслуживания кластера;
 * [регламентные операции](#regular-ops) обслуживания баз данных.
 
+
+<iframe width="640" height="360" src="https://runtime.strm.yandex.ru/player/video/vplvc7wxsl4ol5n6wjuw?autoplay=0&mute=0" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" frameborder="0" scrolling="no"></iframe>
+
+
 ## Нерегламентные операции {#irregular-ops}
 
 Нерегламентные операции связаны с обновлением ПО кластера и восстановлением хостов после сбоев. Они могут вызывать изменение настроек кластера и его перезапуск. При этом выполняемые запросы будут прерваны, а незавершенные транзакции отменены.

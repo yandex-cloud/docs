@@ -8,7 +8,9 @@ _Политики авторизации_ (политики) — это меха
 
 ## Взаимосвязь политик авторизации и ролей {#policy-role-interrelation}
 
-Политики авторизации работают по принципу явного запрета (в отличие от [ролей](roles.md), которые работают по принципу явных разрешений). При этом политики и роли взаимосвязаны следующим образом:
+[Роли](roles.md) определяют, какие операции разрешены пользователю. Политика авторизации может явно запретить операцию или задать _обязательство_ (obligation) — требование, которое сервис должен выполнить при обработке запроса.
+
+При проверке прав доступа действуют следующие правила:
 
 * Чтобы операция могла быть выполнена, она должна быть одновременно разрешена ролью и не запрещена политикой авторизации. При этом проверка прав доступа выполняется в следующей последовательности:
 
@@ -38,8 +40,9 @@ _Политики авторизации_ (политики) — это меха
 
 ### Шаблоны без параметров {#fixed}
 
-Следующие шаблоны политик авторизации не содержат параметров и вводят безусловные ограничения на соответствующие действия:
+Чтобы [создать политику авторизации](../../operations/access-policies/assign.md) без параметров, выберите один из следующих шаблонов:
 
+* [aistudio.foundationModels.disableDataLogging](#aistudio-foundationModels-disableDataLogging)
 * [backup.denyActivation](#backup-denyActivation)
 * [backup.denyRemoveProtection](#backup-denyRemoveProtection)
 * [compute.denyMultipleNic](#compute-denyMultipleNic)
@@ -56,6 +59,11 @@ _Политики авторизации_ (политики) — это меха
 * [organization.denyUserListing](#organization-denyUserListing)
 * [resourceManager.denyCloudRemoval](#resourceManager-denyCloudRemoval)
 * [resourceManager.denyFolderRemoval](#resourceManager-denyFolderRemoval)
+
+
+#### aistudio.foundationModels.disableDataLogging {#aistudio-foundationModels-disableDataLogging}
+
+Политика обязывает Yandex AI Studio отключить [логирование запросов к моделям для улучшения качества сервиса](https://aistudio.yandex.ru/docs/ru/ai-studio/concepts/security/data-storage#request-logging). Права пользователей на отправку запросов к моделям не меняются.
 
 #### backup.denyActivation {#backup-denyActivation}
 

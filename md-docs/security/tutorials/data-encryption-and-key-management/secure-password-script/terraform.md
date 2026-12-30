@@ -270,7 +270,7 @@ Terraform распространяется под лицензией [Business S
 
            $YCToken = (Invoke-RestMethod -Headers @{'Metadata-Flavor'='Google'} -Uri "http://169.254.169.254/computeMetadata/v1/instance/service-accounts/default/token").access_token
            if (!$YCToken) {
-              throw "Service Account doesn't connected to VM. Please, add Service account with roles lockbox.payloadViewer and kms.key.encryptorDecryptor to VM and try again."
+              throw "Service Account doesn't connected to VM. Please, add Service account with roles lockbox.payloadViewer and kms.keys.encrypterDecrypter to VM and try again."
            }
 
            # Creating parameters for REST-invokations
@@ -328,7 +328,7 @@ Terraform распространяется под лицензией [Business S
 
    Подробнее о параметрах используемых ресурсов в Terraform смотрите в документации провайдера:
 
-   * [Облачная сеть](../../../../vpc/concepts/network.md) — [yandex_vpc_network](../../../../terraform/resources/vpc_network.md). 
+   * [Облачная сеть](../../../../vpc/concepts/network.md) — [yandex_vpc_network](../../../../terraform/resources/vpc_network.md).
    * [Подсеть](../../../../vpc/concepts/network.md#subnet) — [yandex_vpc_subnet](../../../../terraform/resources/vpc_subnet.md).
    * [Группа безопасности](../../../../vpc/concepts/security-groups.md) — [yandex_vpc_security_group](../../../../terraform/resources/vpc_security_group.md).
    * [Сервисный аккаунт](../../../../iam/concepts/users/service-accounts.md) — [yandex_iam_service_account](../../../../terraform/resources/iam_service_account.md).
@@ -407,7 +407,7 @@ Terraform распространяется под лицензией [Business S
 1. Перейдите на вкладку **Серийная консоль**.
 1. В блоке **Серийная консоль** выберите `COM2` и нажмите кнопку **Подключиться**. В командной строке отобразится приглашение ввода команд:
 
-    ```bash
+    ```text
     Computer is booting, SAC started and initialized.                               
                                                                                     
     Use the "ch -?" command for information about using channels.                   
@@ -420,8 +420,13 @@ Terraform распространяется под лицензией [Business S
 
 1. Просмотрите список открытых каналов:
 
-    ```bash
-    SAC>ch
+    ```text
+    ch
+    ```
+
+    Результат:
+
+    ```text
     Channel List
 
     (Use "ch -?" for information on using channels)
@@ -432,8 +437,13 @@ Terraform распространяется под лицензией [Business S
 
 1. При необходимости создайте новый канал с экземпляром командной оболочки:
 
-    ```bash
-    SAC>cmd
+    ```text
+    cmd
+    ```
+
+    Результат:
+
+    ```text
     The Command Prompt session was successfully launched.
     SAC>
     EVENT:   A new channel has been created.  Use "ch -?" for channel help.
@@ -442,8 +452,13 @@ Terraform распространяется под лицензией [Business S
 
 1. Чтобы перейти на канал, нажмите сочетание клавиш **ESC** + **TAB** или выполните команду:
 
-    ```bash
-    SAC>ch -sn Cmd0001
+    ```text
+    ch -sn Cmd0001
+    ```
+
+    Результат:
+
+    ```text
     Name:                  Cmd0001
     Description:           Command
     Type:                  VT-UTF8
@@ -461,16 +476,18 @@ Terraform распространяется под лицензией [Business S
     * Домен, если вход выполняется под доменной учетной записью. Иначе введите имя хоста либо оставьте пустым.
     * Пароль.
 
-    ```bash
+    Пример:
+
+    ```text
     Please enter login credentials.
     Username: Administrator
     Domain  :
     Password: ***************
     ```
 
-1. Если авторизация прошла успешно, запустится экземпляр интерпретатора командной строки:
+    Если авторизация прошла успешно, запустится экземпляр интерпретатора командной строки:
 
-    ```bash
+    ```text
     C:\Windows\system32>
     ```
 

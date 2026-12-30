@@ -71,10 +71,10 @@
 
 - API {#api}
 
-  Чтобы создать сервисный аккаунт, воспользуйтесь вызовом gRPC API [ServiceAccountService/Create](../../../iam/api-ref/grpc/ServiceAccount/create.md) или методом [create](../../../iam/api-ref/ServiceAccount/create.md) для ресурса `ServiceAccount` REST API.
+  Воспользуйтесь вызовом gRPC API [ServiceAccountService/Create](../../../iam/api-ref/grpc/ServiceAccount/create.md) или методом [create](../../../iam/api-ref/ServiceAccount/create.md) для ресурса `ServiceAccount` REST API.
 
 {% endlist %}
-  
+
 ## Создайте ключ KMS {#create-key}
 
 1. Создайте [ключ шифрования](../../concepts/key.md):
@@ -115,7 +115,7 @@
 
    {% endlist %}
 
-1. Назначьте сервисному аккаунту `win-secret-sa` [роль](../../../iam/concepts/access-control/roles.md) `kms.keys.encrypterDecrypter`:
+1. Назначьте сервисному аккаунту `win-secret-sa` [роль](../../../iam/roles-reference.md#kms-keys-encrypterDecrypter) `kms.keys.encrypterDecrypter`:
 
    {% list tabs group=instructions %}
 
@@ -137,13 +137,11 @@
 
    - API {#api}
 
-     Чтобы назначить сервисному аккаунту роль на каталог, воспользуйтесь методом REST API [setAccessBindings](../../../iam/api-ref/ServiceAccount/setAccessBindings.md) для ресурса [ServiceAccount](../../../iam/api-ref/ServiceAccount/index.md) или вызовом gRPC API [ServiceAccountService/SetAccessBindings](../../../iam/api-ref/grpc/ServiceAccount/setAccessBindings.md).
+     Воспользуйтесь методом REST API [setAccessBindings](../../../iam/api-ref/ServiceAccount/setAccessBindings.md) для ресурса [ServiceAccount](../../../iam/api-ref/ServiceAccount/index.md) или вызовом gRPC API [ServiceAccountService/SetAccessBindings](../../../iam/api-ref/grpc/ServiceAccount/setAccessBindings.md).
 
    {% endlist %}
 
 ## Создайте секрет {#create-secret}
-
-Создайте секрет в сервисе Yandex Lockbox и сохраните в нем логины и пароли пользователей, для которых будут созданы учетные записи в ОС Windows.
 
 {% note warning %}
 
@@ -160,48 +158,51 @@
 
 {% endnote %}
 
-{% list tabs group=instructions %}
+1. Создайте секрет в сервисе Yandex Lockbox и сохраните в нем логины и пароли пользователей, для которых будут созданы учетные записи в ОС Windows:
 
-- Консоль управления {#console}
+   {% list tabs group=instructions %}
 
-  1. [Перейдите](https://console.yandex.cloud/link/lockbox) в сервис **Lockbox**.
-  1. Нажмите кнопку **Создать секрет**.
-  1. В поле **Имя** введите имя секрета: `win-secret`.
-  1. В поле **Ключ KMS** укажите ключ `win-secret-key`.
-  1. В поле **Ключ** введите логин администратора `Administrator`.
-  1. В поле **Значение** введите пароль для администратора.
-  1. При желании добавьте еще пользователей. Для этого нажмите кнопку **Добавить ключ/значение** и введите логин и пароль для следующего пользователя.
-  1. Нажмите кнопку **Создать**.
+   - Консоль управления {#console}
 
-- CLI {#cli}
+     1. [Перейдите](https://console.yandex.cloud/link/lockbox) в сервис **Lockbox**.
+     1. Нажмите кнопку **Создать секрет**.
+     1. В поле **Имя** введите имя секрета: `win-secret`.
+     1. В поле **Тип секрета** выберите **Пользовательский**.
+     1. В поле **Ключ** введите логин администратора `Administrator`.
+     1. В поле **Значение** введите пароль для администратора.
+     1. В поле **Ключ KMS** укажите ключ `win-secret-key`.
+     1. (Опционально) Добавьте других пользователей. Для этого нажмите кнопку **Добавить ключ/значение** и введите логин и пароль для следующего пользователя.
+     1. Нажмите кнопку **Создать**.
 
-  1. Выполните команду:
+   - CLI {#cli}
 
-      ```bash
-      yc lockbox secret create \
-        --name win-secret \
-        --kms-key-id <идентификатор_ключа> \
-        --payload "[{'key': 'Administrator', 'text_value': '<пароль_администратора>'},{'key': 'user1', 'text_value': '<пароль_пользователя>'}]" \
-        --cloud-id <идентификатор_облака> \
-        --folder-id <идентификатор_каталога>
-      ```
+     1. Выполните команду:
 
-      Где:
+         ```bash
+         yc lockbox secret create \
+           --name win-secret \
+           --kms-key-id <идентификатор_ключа> \
+           --payload "[{'key': 'Administrator', 'text_value': '<пароль_администратора>'},{'key': 'user1', 'text_value': '<пароль_пользователя>'}]" \
+           --cloud-id <идентификатор_облака> \
+           --folder-id <идентификатор_каталога>
+         ```
 
-      * `--name` — имя секрета. Обязательный параметр.
-      * `--kms-key-id` — идентификатор ключа KMS.
-      * `--description` — описание секрета. Необязательный параметр.
-      * `--payload` — содержимое секрета в виде массива формата YAML или JSON.
-      * `--cloud-id` — [идентификатор облака](../../../resource-manager/operations/cloud/get-id.md), в котором будет создан секрет.
-      * `--folder-id` — [идентификатор каталога](../../../resource-manager/operations/folder/get-id.md), в котором будет создан секрет.
+         Где:
 
-- API {#api}
+         * `--name` — имя секрета. Обязательный параметр.
+         * `--kms-key-id` — идентификатор ключа KMS.
+         * `--description` — описание секрета. Необязательный параметр.
+         * `--payload` — содержимое секрета в виде массива формата YAML или JSON.
+         * `--cloud-id` — [идентификатор облака](../../../resource-manager/operations/cloud/get-id.md), в котором будет создан секрет.
+         * `--folder-id` — [идентификатор каталога](../../../resource-manager/operations/folder/get-id.md), в котором будет создан секрет.
 
-  Чтобы создать секрет, воспользуйтесь методом REST API [create](../../../lockbox/api-ref/Secret/create.md) для ресурса [Secret](../../../lockbox/api-ref/Secret/index.md) или вызовом gRPC API [SecretService/Create](../../../lockbox/api-ref/grpc/Secret/create.md).
+   - API {#api}
 
-{% endlist %}
+     Воспользуйтесь методом REST API [create](../../../lockbox/api-ref/Secret/create.md) для ресурса [Secret](../../../lockbox/api-ref/Secret/index.md) или вызовом gRPC API [SecretService/Create](../../../lockbox/api-ref/grpc/Secret/create.md).
 
-1. Назначьте сервисному аккаунту `win-secret-sa` [роль](../../../iam/concepts/access-control/roles.md) `lockbox.payloadViewer`:
+   {% endlist %}
+
+1. Назначьте сервисному аккаунту `win-secret-sa` [роль](../../../iam/roles-reference.md#lockbox-payloadViewer) `lockbox.payloadViewer`:
 
    {% list tabs group=instructions %}
 
@@ -223,7 +224,7 @@
 
    - API {#api}
 
-   Чтобы назначить сервисному аккаунту роль на каталог, воспользуйтесь методом REST API [setAccessBindings](../../../iam/api-ref/ServiceAccount/setAccessBindings.md) для ресурса [ServiceAccount](../../../iam/api-ref/ServiceAccount/index.md) или вызовом gRPC API [ServiceAccountService/SetAccessBindings](../../../iam/api-ref/grpc/ServiceAccount/setAccessBindings.md).
+   Воспользуйтесь методом REST API [setAccessBindings](../../../iam/api-ref/ServiceAccount/setAccessBindings.md) для ресурса [ServiceAccount](../../../iam/api-ref/ServiceAccount/index.md) или вызовом gRPC API [ServiceAccountService/SetAccessBindings](../../../iam/api-ref/grpc/ServiceAccount/setAccessBindings.md).
 
    {% endlist %}
 
@@ -300,11 +301,12 @@
 
    - Консоль управления {#console}
 
-     1. В [консоли управления](https://console.yandex.cloud) откройте [каталог](../../../resource-manager/concepts/resources-hierarchy.md#folder), в котором будет создана ВМ.
-     1. Справа сверху нажмите кнопку **Создать ресурс** и выберите `Виртуальная машина`.
+     1. [Перейдите](https://console.yandex.cloud/link/compute) в сервис **Compute Cloud**.
+     1. Нажмите кнопку **Создать виртуальную машину**.
+     1. В блоке **Общая информация** задайте имя ВМ, например, `win-test`.
      1. В блоке **Образ загрузочного диска** выберите [образ](../../../compute/concepts/image.md) с ОС Windows.
      1. В блоке **Расположение** выберите [зону доступности](../../../overview/concepts/geo-scope.md), в которой будет находиться ВМ.
-     1. В блоке **Общая информация** задайте имя ВМ, например, `win-test`.
+     1. В блоке **Сетевые настройки** в поле **Подсеть** выберите [облачную сеть](../../../vpc/concepts/network.md#network) и [подсеть](../../../vpc/concepts/network.md#subnet), в которой будет создана ВМ.
      1. В блоке **Дополнительно** укажите данные для доступа на ВМ:
          * Выберите [сервисный аккаунт](../../../iam/concepts/users/service-accounts.md) `win-secret-sa`.
          * Разрешите доступ к [серийной консоли](../../../compute/concepts/serial-console.md).
@@ -321,11 +323,12 @@
      yc compute instance create \
        --name win-test \
        --hostname windows10 \
-       --zone ru-central1-a \
+       --zone <зона_доступности> \
        --create-boot-disk image-id=<идентификатор_образа> \
        --cores 2 \
        --core-fraction 100 \
        --memory 4 \
+       --metadata serial-port-enable=1 \
        --metadata-from-file user-data=init.ps1  \
        --network-interface subnet-name=<имя_подсети>,nat-ip-version=ipv4 \
        --service-account-name win-secret-sa \
@@ -334,6 +337,7 @@
 
      Где:
 
+     * `--zone` — [зона доступности](../../../overview/concepts/geo-scope.md).
      * `image_id` — идентификатор образа с ОС Windows.
      * `subnet_name` — имя подсети, в которой вы хотите разместить ВМ.
 
@@ -346,6 +350,10 @@
      Подробнее в разделе [Особенности передачи переменных окружения в метаданных через CLI](../../../compute/concepts/metadata/sending-metadata.md#environment-variables).
      
      {% endnote %}
+
+   - API {#api}
+
+     Воспользуйтесь методом REST API [create](../../../compute/api-ref/Instance/create.md) для ресурса [Instance](../../../compute/api-ref/Instance/index.md) или вызовом gRPC API [InstanceService/Create](../../../compute/api-ref/grpc/Instance/create.md).
 
    {% endlist %}
 
@@ -360,7 +368,7 @@
 1. Перейдите на вкладку **Серийная консоль**.
 1. В блоке **Серийная консоль** выберите `COM2` и нажмите кнопку **Подключиться**. В командной строке отобразится приглашение ввода команд:
 
-    ```bash
+    ```text
     Computer is booting, SAC started and initialized.                               
                                                                                     
     Use the "ch -?" command for information about using channels.                   
@@ -373,8 +381,13 @@
 
 1. Просмотрите список открытых каналов:
 
-    ```bash
-    SAC>ch
+    ```text
+    ch
+    ```
+
+    Результат:
+
+    ```text
     Channel List
 
     (Use "ch -?" for information on using channels)
@@ -385,8 +398,13 @@
 
 1. При необходимости создайте новый канал с экземпляром командной оболочки:
 
-    ```bash
-    SAC>cmd
+    ```text
+    cmd
+    ```
+
+    Результат:
+
+    ```text
     The Command Prompt session was successfully launched.
     SAC>
     EVENT:   A new channel has been created.  Use "ch -?" for channel help.
@@ -395,8 +413,13 @@
 
 1. Чтобы перейти на канал, нажмите сочетание клавиш **ESC** + **TAB** или выполните команду:
 
-    ```bash
-    SAC>ch -sn Cmd0001
+    ```text
+    ch -sn Cmd0001
+    ```
+
+    Результат:
+
+    ```text
     Name:                  Cmd0001
     Description:           Command
     Type:                  VT-UTF8
@@ -414,16 +437,18 @@
     * Домен, если вход выполняется под доменной учетной записью. Иначе введите имя хоста либо оставьте пустым.
     * Пароль.
 
-    ```bash
+    Пример:
+
+    ```text
     Please enter login credentials.
     Username: Administrator
     Domain  :
     Password: ***************
     ```
 
-1. Если авторизация прошла успешно, запустится экземпляр интерпретатора командной строки:
+    Если авторизация прошла успешно, запустится экземпляр интерпретатора командной строки:
 
-    ```bash
+    ```text
     C:\Windows\system32>
     ```
 

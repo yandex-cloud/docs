@@ -1,0 +1,1 @@
+![image](../../_assets/console-icons/gear.svg) **{{ ui-key.yacloud_org.security.subscriptions.hooks.action_configure_channels }}**, чтобы настроить, куда направлять уведомления. Выбор каналов доступен, только если вы [настроили](../../console/operations/update.md#notifications) их в консоли управления.

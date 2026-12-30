@@ -17,20 +17,47 @@ alternate:
 URL( address, text )
 ```
 
+```
+URL( address, text, target )
+```
+
 #### Description {#description}
-Wraps `text` into a hyperlink to URL `address`. When you click on the link, the page opens in a new browser tab.
+Turns `text` into a link to `address`. The optional `target` argument controls where the link opens.
+
+- `"_blank"` (`NEW_TAB`) opens the link in a new tab.
+- `"_self"` (`THIS_TAB`) opens the link in the current tab.
+- `"_auto"` (`AUTO_TAB`, the default) always opens links from embedded dashboards and charts in a new tab. Elsewhere, relative links and links to the same host open in the current tab. Links to other hosts open in a new tab.
+
+You can use a string field or expression to set `target` for each row. An invalid string literal causes a formula validation error. If a field or expression returns an invalid value, the link is hidden for that row.
 
 **Argument types:**
 - `address` — `String`
 - `text` — `Markup | String`
+- `target` — `String`
 
 
 **Return type**: `Markup`
 
-#### Example {#examples}
+#### Examples {#examples}
 
 ```
 URL('https://yandex.ru/search/?text=buy+a+' + [Product Name], [Product Name])
+```
+
+```
+URL('https://example.com/report', 'Report')
+```
+
+```
+URL('https://example.com/report', 'Report', NEW_TAB)
+```
+
+```
+URL('https://example.com/report', 'Report', '_blank')
+```
+
+```
+URL([Address], [Title], [Target])
 ```
 
 

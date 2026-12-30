@@ -71,7 +71,7 @@
 
            $YCToken = (Invoke-RestMethod -Headers @{'Metadata-Flavor'='Google'} -Uri "http://169.254.169.254/computeMetadata/v1/instance/service-accounts/default/token").access_token
            if (!$YCToken) {
-              throw "Service Account doesn't connected to VM. Please, add Service account with roles lockbox.payloadViewer and kms.key.encryptorDecryptor to VM and try again."
+              throw "Service Account doesn't connected to VM. Please, add Service account with roles lockbox.payloadViewer and kms.keys.encrypterDecrypter to VM and try again."
            }
 
            # Creating parameters for REST-invokations
@@ -129,7 +129,7 @@
 
    Подробнее о параметрах используемых ресурсов в {{ TF }} смотрите в документации провайдера:
 
-   * [Облачная сеть](../../vpc/concepts/network.md) — [yandex_vpc_network]({{ tf-provider-resources-link }}/vpc_network). 
+   * [Облачная сеть](../../vpc/concepts/network.md) — [yandex_vpc_network]({{ tf-provider-resources-link }}/vpc_network).
    * [Подсеть](../../vpc/concepts/network.md#subnet) — [yandex_vpc_subnet]({{ tf-provider-resources-link }}/vpc_subnet).
    * [Группа безопасности](../../vpc/concepts/security-groups.md) — [yandex_vpc_security_group]({{ tf-provider-resources-link }}/vpc_security_group).
    * [Сервисный аккаунт](../../iam/concepts/users/service-accounts.md) — [yandex_iam_service_account]({{ tf-provider-resources-link }}/iam_service_account).

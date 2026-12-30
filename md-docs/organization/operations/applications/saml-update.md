@@ -343,6 +343,10 @@
 
        security_settings = {
          signature_mode = "RESPONSE_AND_ASSERTIONS"
+         response_encryption = {
+           require_response_encryption = true
+           encryption_certificate_id  = "<идентификатор_сертификата>"
+         }
        }
      }
      ```
@@ -355,7 +359,12 @@
      * `signature_mode` — новые элементы SAML-ответа, которые будут подписываться электронной подписью. Возможные значения:
        * `ASSERTIONS` — только передаваемые атрибуты пользователя;
        * `RESPONSE` — весь SAML-ответ целиком;
-       * `RESPONSE_AND_ASSERTIONS` — целиком весь SAML-ответ и (отдельно) передаваемые атрибуты.
+       * `RESPONSE_AND_ASSERTIONS` — целиком весь SAML-ответ и (отдельно) передаваемые атрибуты пользователя.
+     * `response_encryption` — настройки [шифрования утверждений в SAML-ответах](../../concepts/applications/saml.md#saml-idp-setup). Для шифрования Yandex Identity Hub использует открытый ключ из сертификата поставщика услуг. Параметры шифрования:
+       * `require_response_encryption` — включает шифрование SAML-ответов. По умолчанию шифрование отключено.
+       * `encryption_certificate_id` — идентификатор сертификата поставщика услуг, загруженного для приложения с типом `ENCRYPT_RESPONSE`. Обязателен при включенном шифровании.
+       * `data_encryption_algorithm` — алгоритм шифрования данных. Необязательный параметр, по умолчанию `AES_128_CBC`.
+       * `key_encryption_algorithm` — алгоритм шифрования ключа шифрования данных. Необязательный параметр, по умолчанию `RSA_OAEP_SHA1`.
 
      Подробнее о параметрах ресурса `yandex_organizationmanager_idp_application_saml_application` читайте в [документации провайдера](../../../terraform/resources/organizationmanager_idp_application_saml_application.md).
 
@@ -396,6 +405,11 @@
     Воспользуйтесь методом REST API [update](../../idp/application/saml/api-ref/Application/update.md) для ресурса [Application](../../idp/application/saml/api-ref/Application/index.md) или вызовом gRPC API [ApplicationService/Update](../../idp/application/saml/api-ref/grpc/Application/update.md).
 
     В поле `serviceProvider.signOnUrl` (`service_provider.sign_on_url` в gRPC API) укажите адрес входа в приложение с портала [Мой аккаунт](../../concepts/my-account.md). В поле `updateMask` (`update_mask` в gRPC API) перечислите только изменяемые поля.
+
+    Чтобы включить шифрование утверждений в SAML-ответах:
+
+    1. Загрузите сертификат поставщика услуг с помощью метода REST API [upload](../../idp/application/saml/api-ref/SignatureCertificate/upload.md) для ресурса [SignatureCertificate](../../idp/application/saml/api-ref/SignatureCertificate/index.md) или вызова gRPC API [SignatureCertificateService/Upload](../../idp/application/saml/api-ref/grpc/SignatureCertificate/upload.md). Передайте идентификатор приложения в поле `applicationId` (`application_id` в gRPC API), содержимое файла сертификата в поле `content` и значение `ENCRYPT_RESPONSE` в поле `type`.
+    1. После загрузки обновите приложение. В объекте `securitySettings.responseEncryption` укажите `requireResponseEncryption: true` и передайте идентификатор загруженного сертификата в поле `encryptionCertificateId`. В gRPC API используйте объект `security_settings.response_encryption` и поля `require_response_encryption` и `encryption_certificate_id`.
 
 {% endlist %}
 

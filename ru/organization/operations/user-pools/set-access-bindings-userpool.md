@@ -26,8 +26,6 @@ alternate:
 
 - CLI {#cli}
 
-  {% include [set-access-bindings-cli](../../../_includes/iam/set-access-bindings-cli.md) %}
-
   {% include [cli-install](../../../_includes/cli-install.md) %}
 
   {% include [default-catalogue](../../../_includes/default-catalogue.md) %}
@@ -35,7 +33,7 @@ alternate:
    1. Посмотрите описание команды CLI для назначения ролей на [пул пользователей](../../concepts/user-pools.md):
 
       ```bash
-      yc organization-manager idp userpool set-access-bindings --help
+      yc organization-manager idp userpool update-access-bindings --help
       ```
 
    1. Получите список пулов пользователей и их идентификаторы:
@@ -47,19 +45,20 @@ alternate:
       Где `--organization-id` — [идентификатор организации](../organization-get-id.md), в которой нужно получить список пулов пользователей.
 
    1. Получите идентификатор [пользователя](../../../organization/operations/users-get.md), [сервисного аккаунта](../../../iam/operations/sa/get-id.md) или группы, которым нужно предоставить доступ к пулу пользователей.
-   1. С помощью команды `yc organization-manager idp userpool set-access-bindings` назначьте роли:
+   1. Назначьте субъекту роль на пул пользователей:
 
       ```bash
-      yc organization-manager idp userpool set-access-bindings \
+      yc organization-manager idp userpool update-access-bindings \
         --id <идентификатор_пула> \
-        --access-binding role=<роль>,subject=<тип_субъекта>:<идентификатор_субъекта>
+        --role <идентификатор_роли> \
+        --subject <тип_субъекта>:<идентификатор_субъекта>
       ```
 
       Где:
 
       * `--id` — идентификатор пула пользователей, к которому нужно предоставить доступ.
-      * `role` — идентификатор роли, которую нужно назначить.
-      * `subject` — обозначение [субъекта](../../../iam/concepts/access-control/index.md#subject), которому назначается роль.
+      * `--role` — идентификатор роли, которую нужно назначить.
+      * `--subject` — обозначение [субъекта](../../../iam/concepts/access-control/index.md#subject), которому назначается роль.
 
           {% cut "Обозначения субъектов" %}
 
@@ -67,32 +66,70 @@ alternate:
 
           {% endcut %}
 
-      Для каждой роли передайте отдельный параметр `--access-binding`. Пример:
+      Чтобы назначить еще одну роль, повторите команду с другим значением параметра `--role`.
+
+   1. Проверьте список назначенных ролей:
 
       ```bash
-      yc organization-manager idp userpool set-access-bindings \
-        --id <идентификатор_пула> \
-        --access-binding role=<роль1>,service-account-id=<идентификатор_сервисного_аккаунта> \
-        --access-binding role=<роль2>,service-account-id=<идентификатор_сервисного_аккаунта> \
-        --access-binding role=<роль3>,service-account-id=<идентификатор_сервисного_аккаунта>
+      yc organization-manager idp userpool list-access-bindings <идентификатор_пула>
+      ```
+
+- {{ TF }} {#tf}
+
+  {% include [terraform-definition](../../../_tutorials/_tutorials_includes/terraform-definition.md) %}
+
+  {% include [terraform-install](../../../_includes/terraform-install.md) %}
+
+  1. Опишите в конфигурационном файле параметры назначения роли на пул пользователей:
+
+      ```hcl
+      resource "yandex_organizationmanager_idp_userpool_iam_member" "userpool-access" {
+        userpool_id = "<идентификатор_пула_пользователей>"
+        role        = "<идентификатор_роли>"
+        member      = "<тип_субъекта>:<идентификатор_субъекта>"
+      }
+      ```
+
+      Где:
+
+      * `userpool_id` — идентификатор пула пользователей, к которому нужно предоставить доступ.
+      * `role` — идентификатор назначаемой [роли](../../security/index.md#roles-list). В одном ресурсе `yandex_organizationmanager_idp_userpool_iam_member` можно назначить одну роль одному субъекту.
+      * `member` — обозначение [субъекта](../../../iam/concepts/access-control/index.md#subject), которому назначается роль.
+
+          {% cut "Обозначения субъектов" %}
+
+          {% include [subjects-designations-terraform](../../../_includes/iam/subjects-designations-terraform.md) %}
+
+          {% endcut %}
+
+      Подробнее о параметрах ресурса `yandex_organizationmanager_idp_userpool_iam_member` читайте в [документации провайдера]({{ tf-provider-resources-link }}/organizationmanager_idp_userpool_iam_member).
+
+  1. Создайте ресурсы:
+
+      {% include [terraform-validate-plan-apply](../../../_tutorials/_tutorials_includes/terraform-validate-plan-apply.md) %}
+
+      Назначенные роли можно проверить в [интерфейсе {{ cloud-center }}]({{ link-org-cloud-center }}) или с помощью команды [CLI](../../../cli/):
+
+      ```bash
+      yc organization-manager idp userpool list-access-bindings <идентификатор_пула_пользователей>
       ```
 
 - API {#api}
 
-  {% include [set-access-bindings-api](../../../_includes/iam/set-access-bindings-api.md) %}
+    Чтобы назначить или отозвать роль, воспользуйтесь методом REST API [updateAccessBindings](../../idp/api-ref/Userpool/updateAccessBindings.md) для ресурса [Userpool](../../idp/api-ref/Userpool/index.md) или вызовом gRPC API [UserpoolService/UpdateAccessBindings](../../idp/api-ref/grpc/Userpool/updateAccessBindings.md).
 
-  Воспользуйтесь методом REST API [Userpool.SetAccessBindings](../../idp/api-ref/Userpool/setAccessBindings.md) для ресурса [Userpool](../../idp/api-ref/Userpool/index.md) или вызовом gRPC API [UserpoolService/SetAccessBindings](../../idp/api-ref/grpc/Userpool/setAccessBindings.md).
+    Укажите идентификатор пула пользователей в параметре пути `resourceId` (`resource_id` в gRPC API). Для каждого изменения добавьте элемент в массив `accessBindingDeltas` (`access_binding_deltas` в gRPC API).
 
-  Передайте в запросе:
+    В поле `action` укажите `ADD`, чтобы назначить роль, или `REMOVE`, чтобы отозвать ее. В объекте `accessBinding` (`access_binding` в gRPC API) передайте:
 
-  * Роль в параметре `accessBindings[].roleId`.
-  * Идентификатор [субъекта](../../../iam/concepts/access-control/index.md#subject), которому назначается роль на пул пользователей, в параметре `accessBindings[].subject.id`.
-  * Тип субъекта, которому назначается роль на пул пользователей, в параметре `accessBindings[].subject.type`.
+    * `roleId` (`role_id` в gRPC API) — идентификатор роли.
+    * `subject.id` — идентификатор [субъекта](../../../iam/concepts/access-control/index.md#subject).
+    * `subject.type` — тип субъекта.
 
-      {% cut "Обозначения субъектов" %}
+        {% cut "Обозначения субъектов" %}
 
-      {% include [subjects-designations-api](../../../_includes/iam/subjects-designations-api.md) %}
+        {% include [subjects-designations-api](../../../_includes/iam/subjects-designations-api.md) %}
 
-      {% endcut %}
+        {% endcut %}
 
 {% endlist %}

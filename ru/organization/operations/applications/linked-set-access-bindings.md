@@ -37,7 +37,16 @@ alternate:
      yc organization-manager idp application linked application add-access-bindings --help
      ```
 
-  1. Назначьте роль на приложение-ссылку:
+  1. [Узнайте идентификатор приложения-ссылки](./linked-get.md) и посмотрите, какие роли уже назначены на приложение:
+
+     ```bash
+     yc organization-manager idp application linked application list-access-bindings \
+       <идентификатор_приложения>
+     ```
+
+  1. Выберите команду в зависимости от задачи.
+
+     Чтобы назначить роль на приложение-ссылку, выполните команду:
 
      ```bash
      yc organization-manager idp application linked application add-access-bindings \
@@ -46,15 +55,22 @@ alternate:
        --subject <тип_субъекта>:<идентификатор_субъекта>
      ```
 
-     Где:
+     Чтобы отозвать роль, укажите роль и субъекта из полученного списка:
+
+     ```bash
+     yc organization-manager idp application linked application remove-access-bindings \
+       --id <идентификатор_приложения> \
+       --role <идентификатор_роли> \
+       --subject <тип_субъекта>:<идентификатор_субъекта>
+     ```
+
+     В обеих командах:
 
      * `--id` — [идентификатор приложения-ссылки](./linked-get.md).
      * `--role` — идентификатор [роли](../../security/index.md#roles-list).
      * `--subject` — тип и идентификатор субъекта, например `userAccount:<идентификатор_пользователя>`.
 
-     Чтобы отозвать роль, замените `add-access-bindings` на `remove-access-bindings`.
-
-  1. Проверьте список назначенных ролей:
+  1. Проверьте, что роль назначена или отозвана у нужного субъекта:
 
      ```bash
      yc organization-manager idp application linked application list-access-bindings \

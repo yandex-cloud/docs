@@ -61,14 +61,14 @@
 
        1. В [консоли управления](https://console.yandex.cloud) выберите каталог, в котором будет создана облачная сеть.
        1. [Перейдите](https://console.yandex.cloud/link/vpc) в сервис **Virtual Private Cloud**.
-       1. Нажмите кнопку **Создать сеть**
-       1. Задайте имя сети: `ya-network`.
-       1. Нажмите кнопку **Создать сеть**.
+       1. Нажмите **Создать сеть**.
+       1. Укажите имя сети — `ya-network`.
+       1. Нажмите  **Создать сеть**.
 
     - Bash {#bash}
-      
+
       Если у вас еще нет интерфейса командной строки Yandex Cloud (CLI), [установите и инициализируйте его](../../cli/quickstart.md#install).
-  
+
       По умолчанию используется каталог, указанный при [создании](../../cli/operations/profile/profile-create.md) профиля CLI. Чтобы изменить каталог по умолчанию, используйте команду `yc config set folder-id <идентификатор_каталога>`. Также для любой команды вы можете указать другой каталог с помощью параметров `--folder-name` или `--folder-id`.
       
       Если вы обращаетесь к ресурсу по имени, поиск будет выполнен в каталоге по умолчанию. Если вы обращаетесь к ресурсу по идентификатору, поиск будет выполнен глобально — во всех каталогах с учетом прав доступа.
@@ -79,7 +79,7 @@
 
     - PowerShell {#powershell}
 
-      [Установите](../../cli/operations/install-cli.md) интерфейс командной строки Yandex Cloud, чтобы использовать команды CLI в PowerShell. 
+      [Установите](../../cli/operations/install-cli.md) интерфейс командной строки Yandex Cloud, чтобы использовать команды CLI в PowerShell.
 
       ```
       yc vpc network create --name ya-network
@@ -87,9 +87,9 @@
 
     {% endlist %}
 
-1. Создайте подсети, в которых будут размещаться виртуальные машины и сетевой балансировщик: 
+1. Создайте подсети, в которых будут размещаться виртуальные машины и сетевой балансировщик:
 
-   * Три подсети для размещения ВМ SQLServer: `ya-sqlserver-rc1a`, `ya-sqlserver-rc1b` и `ya-sqlserver-rc1d`. К каждой подсети будет привязана таблица маршрутизации `mssql`.
+   * Три подсети для размещения ВМ SQLServer: `ya-sqlserver-rc1a`, `ya-sqlserver-rc1d` и `ya-sqlserver-rc1f`. К каждой подсети будет привязана таблица маршрутизации `mssql`.
    * Подсеть `ya-ilb-rc1a` для сетевого балансировщика.
    * Подсеть `ya-ad-rc1a` для Active Directory.
 
@@ -98,16 +98,19 @@
 
     - Консоль управления {#console}
 
-      1. Откройте раздел **Virtual Private Cloud** в каталоге, где требуется создать подсети.
+      1. В [консоли управления](https://console.yandex.cloud) выберите каталог, в котором была создана сеть `ya-network`.
+      1. [Перейдите](https://console.yandex.cloud/link/vpc) в сервис **Virtual Private Cloud**.
       1. Выберите сеть `ya-network`.
-      1. Нажмите кнопку ![image](../../_assets/console-icons/plus.svg)**Добавить подсеть**.
-      1. Заполните форму: введите имя подсети `ya-sqlserver-rc1a`, выберите [зону доступности](../../overview/concepts/geo-scope.md) `ru-central1-a` из выпадающего списка.
-      1. Введите CIDR подсети: IP-адрес и маску подсети: `192.168.1.0/28`.
-      1. Нажмите кнопку **Создать подсеть**.
+      1. В блоке **Подсети** нажмите **Создать**.
+      1. Заполните форму: 
+         * **Имя** — `ya-sqlserver-rc1a`;
+         * **Зона доступности** — `ru-central1-a`;
+         * **CIDR** — `192.168.1.0/28`.
+      1. Нажмите **Создать подсеть**.
 
       Повторите шаги для подсетей со следующими именами и CIDR:
 
-      * `ya-sqlserver-rc1b` в зоне доступности `ru-central1-b` — `192.168.1.16/28`;
+      * `ya-sqlserver-rc1f` в зоне доступности `ru-central1-f` — `192.168.1.16/28`;
       * `ya-sqlserver-rc1d` в зоне доступности `ru-central1-d` — `192.168.1.32/28`;
       * `ya-ilb-rc1a` в зоне доступности `ru-central1-a` — `192.168.1.48/28`;
       * `ya-ad-rc1a` в зоне доступности `ru-central1-a` — `10.0.0.0/28`.
@@ -124,8 +127,8 @@
 
       ```
       yc vpc subnet create \
-        --name ya-sqlserver-rc1b \
-        --zone ru-central1-b \
+        --name ya-sqlserver-rc1f \
+        --zone ru-central1-f \
         --range 192.168.1.16/28 \
         --network-name ya-network
       ```
@@ -166,8 +169,8 @@
 
       ```
       yc vpc subnet create `
-         --name ya-sqlserver-rc1b `
-         --zone ru-central1-b `
+         --name ya-sqlserver-rc1f `
+         --zone ru-central1-f `
          --range 192.168.1.16/28 `
          --network-name ya-network
       ```
@@ -211,7 +214,7 @@
   ```
 
 - PowerShell {#powershell}
-  
+
   ```
   yc load-balancer network-load-balancer create `
      --name ya-loadbalancer `
@@ -225,13 +228,13 @@
 {% list tabs group=programming_language %}
 
 - Bash {#bash}
-  
+
   Получите идентификатор подсети:
 
   ```
   yc vpc subnet get --name ya-ilb-rc1a
   ```
-  
+
   Создайте обработчик, указав идентификатор подсети:
 
   ```
@@ -267,10 +270,10 @@
   yc load-balancer target-group create \
      --name ya-tg \
      --target address=192.168.1.3,subnet-name=ya-sqlserver-rc1a \
-     --target address=192.168.1.19,subnet-name=ya-sqlserver-rc1b \
+     --target address=192.168.1.19,subnet-name=ya-sqlserver-rc1f \
      --target address=192.168.1.35,subnet-name=ya-sqlserver-rc1d
   ```
-  
+
   Скопируйте из ответа идентификатор целевой группы и выполните команду:
 
   ```
@@ -285,10 +288,10 @@
   yc load-balancer target-group create `
      --name ya-tg `
      --target address=192.168.1.3,subnet-name=ya-sqlserver-rc1a `
-     --target address=192.168.1.19,subnet-name=ya-sqlserver-rc1b `
+     --target address=192.168.1.19,subnet-name=ya-sqlserver-rc1f `
      --target address=192.168.1.35,subnet-name=ya-sqlserver-rc1d
   ```
-  
+
   ```
   $TargetGroup = yc load-balancer target-group get `
      --name ya-tg `
@@ -308,7 +311,7 @@
 
 ### Подготовьте образы Windows Server {#prepare-images}
 
-Перед созданием ВМ подготовьте свой образ Windows Server, чтобы использовать его в Yandex Cloud со своей собственной лицензией.
+Перед созданием ВМ подготовьте свой образ Windows Server, чтобы использовать его в Yandex Cloud с собственной лицензией. Импортируйте образ по [инструкции](../../microsoft/byol.md).
 
 
 ### Создайте файл с учетными данными администратора {#prepare-admin-credentials}
@@ -328,11 +331,11 @@
   ```
   touch ~/setpass
   ```
-  
+
   ```
   echo '#ps1' >> ~/setpass
   ```
-  
+
   ```
   echo 'Get-LocalUser | Where-Object SID -like *-500 | Set-LocalUser -Password (ConvertTo-SecureString "YaQWErty123" -AsPlainText -Force)' >> ~/setpass
   cd
@@ -343,11 +346,11 @@
   ```
   ni ~/setpass
   ```
-  
+
   ```
   echo '#ps1' >> ~/setpass
   ```
-  
+
   ```
   echo 'Get-LocalUser | Where-Object SID -like *-500 | Set-LocalUser -Password (ConvertTo-SecureString "YaQWErty123" -AsPlainText -Force)' >> ~/setpass
   ```
@@ -505,7 +508,7 @@
   yc compute instance create \
      --name ya-mssql2 \
      --hostname ya-mssql2 \
-     --zone ru-central1-b \
+     --zone ru-central1-f \
      --memory 16 \
      --cores 4 \
      --metadata-from-file user-data=setpass \
@@ -514,7 +517,7 @@
      --create-disk \
        type=network-ssd,size=200 \
      --network-interface \
-       subnet-name=ya-sqlserver-rc1b,ipv4-address=192.168.1.19 \
+       subnet-name=ya-sqlserver-rc1f,ipv4-address=192.168.1.19 \
      --host-id <идентификатор_выделенного_хоста> \
      --async
   ```
@@ -561,7 +564,7 @@
   yc compute instance create `
      --name ya-mssql2 `
      --hostname ya-mssql2 `
-     --zone ru-central1-b `
+     --zone ru-central1-f `
      --memory 16 `
      --cores 4 `
      --metadata-from-file user-data=setpass `
@@ -570,7 +573,7 @@
      --create-disk `
        type=network-ssd,size=200 `
      --network-interface `
-       subnet-name=ya-sqlserver-rc1b,ipv4-address=192.168.1.19 `
+       subnet-name=ya-sqlserver-rc1f,ipv4-address=192.168.1.19 `
      --host-id <идентификатор_выделенного_хоста> `
      --async
   ```
@@ -602,7 +605,7 @@
 
 ### Установите и настройте Active Directory {#install-ad}
 
-1. Подключитесь к ВМ `ya-jump1` [с помощью RDP](../../compute/operations/vm-connect/rdp.md). Используйте логин `Administrator` и ваш пароль. 
+1. Подключитесь к ВМ `ya-jump1` [с помощью RDP](../../compute/operations/vm-connect/rdp.md). Используйте логин `Administrator` и ваш пароль.
 1. С ВМ `ya-jump1` подключитесь к ВМ `ya-ad` с помощью RDP и той же учетной записи.
 1. На ВМ `ya-ad` запустите PowerShell и установите необходимые роли сервера:
 
@@ -629,10 +632,10 @@
          -SafeModeAdministratorPassword `
            ('YaP@ssw0rd!11' | ConvertTo-SecureString -AsPlainText -Force)
        ```
-       
+
     {% endlist %}
 
-   После этого ВМ перезапустится. 
+    После этого ВМ перезапустится.
 
 1. Снова подключитесь к ВМ `ya-ad`.
 
@@ -711,7 +714,7 @@
        New-AdGroup mssql-backups-grp -GroupScope:Global
        ```
 
-    {% endlist %} 
+    {% endlist %}
 
 1. Добавьте учетную запись `Administrator` во все группы. В группу `mssql-backups-grp` добавьте сервисную учетную запись `mssql-svc`:
 
@@ -774,7 +777,7 @@
 
 1. Запустите RDP и подключитесь к ВМ `ya-mssql1` с учетной записью `Administrator` и вашим паролем. Для подключения используйте публичный IP-адрес ВМ.
 
-1. Запустите PowerShell и установите роль: 
+1. Запустите PowerShell и установите роль:
 
     {% list tabs group=programming_language %}
 
@@ -811,8 +814,8 @@
 
     {% endlist %}
 
-    Появится запрос подтверждения форматирования диска. Нажмите кнопку **Format disk**. Нажмите кнопку **Start**. После завершения форматирования нажмите кнопку **OK**. 
-    
+    В появившемся окне подтвердите форматирование диска: нажмите **Format disk** и **Start**. После завершения форматирования нажмите **OK**.
+
 1. Подготовьте папки для дистрибутива, резервного копирования, хранения баз данных, логов и временных файлов:
 
     {% list tabs group=programming_language %}
@@ -841,7 +844,7 @@
        ```
        Install-Module -Name SqlServer
        ```
-       
+
     {% endlist %}
 
 1. При запросе подтверждения установки введите `Y`.
@@ -856,7 +859,7 @@
        Import-Module SQLServer
        ```
 
-    {% endlist %} 
+    {% endlist %}
 
 1. Укажите адрес DNS-сервера:
 
@@ -870,7 +873,7 @@
 
     {% endlist %}
 
-   Подготовьте данные для доступа к домену:
+1. Подготовьте данные для доступа к домену:
 
     {% list tabs group=programming_language %}
 
@@ -882,10 +885,10 @@
              'yantoso\Administrator', `
              ('YaQWErty123' | ConvertTo-SecureString -AsPlainText -Force))
        ```
-       
+
     {% endlist %}
 
-   Добавьте сервер БД в домен:
+1. Добавьте сервер БД в домен:
 
     {% list tabs group=programming_language %}
 
@@ -896,12 +899,12 @@
        ```
 
     {% endlist %}
-   
-   ВМ автоматически перезапустится. 
+
+    ВМ автоматически перезапустится.
 
 1. После перезапуска снова подключитесь к ВМ с логином `yantoso\Administrator`, откройте PowerShell.
 
-1. Настройте необходимые права служебной учетной записи: 
+1. Настройте необходимые права сервисной учетной записи:
 
     {% list tabs group=programming_language %}
 
@@ -947,8 +950,8 @@
 
     {% endlist %}
 
-1. Настройте файрвол: 
-   
+1. Настройте файрвол:
+
     {% list tabs group=programming_language %}
 
     - PowerShell {#powershell}
@@ -1009,12 +1012,12 @@
       ```
 
       ```
-      Dismount-DiskImage -ImagePath C:\dist\<имя_образа_MSSQL_Server>.iso
+      Dismount-DiskImage -ImagePath C:\dist\<имя_образа_SQL_Server>.iso
       ```
 
    {% endlist %}
 
-1. Повторите шаги 2-16 для ВМ `ya-mssql2` и `ya-mssql3`. 
+1. Повторите шаги 2-18 для ВМ `ya-mssql2` и `ya-mssql3`.
 
 1. Отключите у ВМ доступ в интернет:
 
@@ -1049,9 +1052,9 @@
    netsh interface ip set address $InterfaceName static $IPAddress 255.255.255.192 $Gateway
    ```
 
-1. Повторите шаги 19-20 для ВМ `ya-mssql2` и `ya-mssql3`.
+1. Повторите шаг 22 для ВМ `ya-mssql2` и `ya-mssql3`.
 
-1. Для работы группы доступности Always On требуется настроенный Windows Server Failover Cluster. Для его создания необходимо протестировать серверы БД. На любой из ВМ кластера выполните:
+1. Для работы группы доступности Always On требуется настроенный Windows Server Failover Cluster. Перед созданием кластера протестируйте серверы БД. На любой из ВМ кластера выполните:
 
     {% list tabs group=programming_language %}
 
@@ -1110,7 +1113,7 @@
        ```
        [reflection.assembly]::LoadWithPartialName("Microsoft.SqlServer.Smo")
        [reflection.assembly]::LoadWithPartialName("Microsoft.SqlServer.SqlWmiManagement")
-       
+
        $nodes = @('ya-mssql1.yantoso.net','ya-mssql2.yantoso.net','ya-mssql3.yantoso.net')
 
        foreach ($node in $nodes) {
@@ -1119,7 +1122,7 @@
          $tcp = $smo.GetSmoObject("ManagedComputer[@Name=`'$node`']/ServerInstance[@Name='MSSQLSERVER']/ServerProtocol[@Name='Tcp']")
          $ipall = $smo.GetSmoObject("ManagedComputer[@Name=`'$node`']/ServerInstance[@Name='MSSQLSERVER']/ServerProtocol[@Name='Tcp']/IPAddress[@Name='IPAll']")
 
-         if (-not $ipall.IPAddressProperties['TcpPort'].Value -ne '1433,14333') {
+         if ($ipall.IPAddressProperties['TcpPort'].Value -ne '1433,14333') {
            $ipall.IPAddressProperties['TcpPort'].Value = '1433,14333'
            $tcp.Alter()
            $altered = $true
@@ -1142,10 +1145,10 @@
          }
        }
        ```
-    
+
     {% endlist %}
 
-1. Назначьте служебному пользователю `mssql-svc` разрешения на управление серверами:
+1. Назначьте сервисной учетной записи `mssql-svc` разрешения на управление серверами:
 
     {% list tabs group=programming_language %}
 
@@ -1226,7 +1229,7 @@
 
     {% endlist %}
 
-1. Создайте переменные с параметрами реплик. Основной репликой будет выступать `ya-mssql1`, второй и третьей — `ya-mssql2` и `ya-mssql3`. 
+1. Создайте переменные с параметрами реплик. Основной репликой будет `ya-mssql1`, второй и третьей — `ya-mssql2` и `ya-mssql3`.
 
     {% list tabs group=programming_language %}
 
@@ -1238,21 +1241,21 @@
         -EndpointUrl "TCP://ya-mssql1.yantoso.net:5022" `
         -FailoverMode "Automatic" `
         -AvailabilityMode "SynchronousCommit" `
-        -AsTemplate -Version 13
+        -AsTemplate -Version 16
 
        $SecondaryReplica = New-SqlAvailabilityReplica `
          -Name ya-mssql2 `
          -EndpointUrl "TCP://ya-mssql2.yantoso.net:5022" `
          -FailoverMode "Automatic" `
          -AvailabilityMode "SynchronousCommit" `
-         -AsTemplate -Version 13
+         -AsTemplate -Version 16
 
        $ThirdReplica = New-SqlAvailabilityReplica `
          -Name ya-mssql3 `
          -EndpointUrl "TCP://ya-mssql3.yantoso.net:5022" `
          -FailoverMode "Automatic" `
          -AvailabilityMode "SynchronousCommit" `
-         -AsTemplate -Version 13
+         -AsTemplate -Version 16
        ```
 
     {% endlist %}
@@ -1359,7 +1362,7 @@
         $np = $smo.GetSmoObject("ManagedComputer[@Name=`'$node`']/ServerInstance[@Name='MSSQLSERVER']/ServerProtocol[@Name='NP']")
         $ipall = $smo.GetSmoObject("ManagedComputer[@Name=`'$node`']/ServerInstance[@Name='MSSQLSERVER']/ServerProtocol[@Name='Tcp']/IPAddress[@Name='IPAll']")
 
-        if (-not $ipall.IPAddressProperties['TcpPort'].Value -ne '1433,14333') {
+        if ($ipall.IPAddressProperties['TcpPort'].Value -ne '1433,14333') {
           $ipall.IPAddressProperties['TcpPort'].Value = '1433,14333'
           $tcp.Alter()
           $altered = $true
@@ -1438,7 +1441,7 @@
 
     {% endlist %}
 
-1. Восстановите базу данных на сервере `ya-mssql2` из резервной копии: 
+1. Восстановите базу данных на сервере `ya-mssql2` из резервной копии:
 
     {% list tabs group=programming_language %}
 
@@ -1461,7 +1464,7 @@
 
     {% endlist %}
 
-1. Восстановите базу данных на сервере `ya-mssql3` из резервной копии: 
+1. Восстановите базу данных на сервере `ya-mssql3` из резервной копии:
 
     {% list tabs group=programming_language %}
 
@@ -1508,7 +1511,7 @@
 
 ## Протестируйте группу доступности {#test}
 
-Тестирование работы базы данных можно провести на любой из доменных ВМ. Для входа используйте учетную запись `yantoso\Administrator`.
+Протестировать работу базы данных можно на любой из доменных ВМ. Для входа используйте учетную запись `yantoso\Administrator`.
 
 1. Создайте таблицу в реплицируемой БД `MyDatabase`:
 
@@ -1535,7 +1538,7 @@
 
        ```
        Invoke-Sqlcmd -ServerInstance 'MyAGlistener.yantoso.net' -Query @"
-       INSERT INTO MyDatabase.dbo.test (test_name) 
+       INSERT INTO MyDatabase.dbo.test (test_name)
        VALUES ('one')
        "@
        ```
@@ -1623,7 +1626,7 @@
 
        ```
        Invoke-Sqlcmd -ServerInstance 'MyAGlistener.yantoso.net' -Query @"
-       INSERT INTO MyDatabase.dbo.test (test_name) 
+       INSERT INTO MyDatabase.dbo.test (test_name)
        VALUES ('two')
        "@
        ```
@@ -1652,11 +1655,11 @@
 
 ## Как удалить созданные ресурсы {#clear-out}
 
-Чтобы перестать платить за созданные ресурсы, [удалите](../../compute/operations/vm-control/vm-delete.md) созданные виртуальные машины и балансировщик: 
+Чтобы перестать платить за созданные ресурсы, [удалите](../../compute/operations/vm-control/vm-delete.md) виртуальные машины и балансировщик:
 
-* `ya-jump1`; 
+* `ya-jump1`;
 * `ya-ad`;
 * `ya-mssql1`;
 * `ya-mssql2`;
-* `ya-mssql3`; 
+* `ya-mssql3`;
 * `ya-loadbalancer`.

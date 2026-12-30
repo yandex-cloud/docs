@@ -99,9 +99,15 @@ Adds a small tooltip to a text or other markup function results. The `placement`
 
 ## [URL](URL.md)
 
-**Syntax:**`URL( address, text )`
+**Syntax:**<br/>`URL( address, text )`<br/>or<br/>`URL( address, text, target )`
 
-Wraps `text` into a hyperlink to URL `address`. When you click on the link, the page opens in a new browser tab.
+Turns `text` into a link to `address`. The optional `target` argument controls where the link opens.
+
+- `"_blank"` (`NEW_TAB`) opens the link in a new tab.
+- `"_self"` (`THIS_TAB`) opens the link in the current tab.
+- `"_auto"` (`AUTO_TAB`, the default) always opens links from embedded dashboards and charts in a new tab. Elsewhere, relative links and links to the same host open in the current tab. Links to other hosts open in a new tab.
+
+You can use a string field or expression to set `target` for each row. An invalid string literal causes a formula validation error. If a field or expression returns an invalid value, the link is hidden for that row.
 
 
 

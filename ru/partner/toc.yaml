@@ -24,6 +24,8 @@ items:
     items:
       - name: Обзор
         href: portal.md
+      - name: MCP-сервер Партнерского портала
+        href: mcp-partner.md
       - name: Пошаговые инструкции
         items:
           - name: Управление аккаунтами клиентов

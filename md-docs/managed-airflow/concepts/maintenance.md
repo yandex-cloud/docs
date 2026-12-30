@@ -7,6 +7,11 @@
 * автоматическая установка обновлений и исправлений Apache Airflow™ для [компонентов](index.md#components) кластера (в т. ч. для выключенных кластеров);
 * другие сервисные работы.
 
+
+
+<iframe width="640" height="360" src="https://runtime.strm.yandex.ru/player/video/vplvc7wxsl4ol5n6wjuw?autoplay=0&mute=0" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" frameborder="0" scrolling="no"></iframe>
+
+
 ## Окно обслуживания {#maintenance-window}
 
 Предпочтительное время технического обслуживания можно задать при [создании кластера](../operations/cluster-create.md) или [изменении его настроек](../operations/cluster-update.md):

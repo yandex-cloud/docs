@@ -54,6 +54,8 @@
 
  - [Деактивировать пользователя](operations/user-pools/deactivate-user.md)
 
+ - [Посмотреть и снять блокировку входа](operations/user-pools/user-block.md)
+
  - [Посмотреть логи пользователя](operations/user-pools/user-get-logs.md)
 
  - [Управлять сессиями пользователя](operations/manage-sessions.md)

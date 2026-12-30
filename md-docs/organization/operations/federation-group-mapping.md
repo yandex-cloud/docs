@@ -139,4 +139,15 @@
 
           Terraform создаст все требуемые ресурсы. Проверить появление ресурсов можно в [интерфейсе Cloud Center](https://center.yandex.cloud/organization).
 
+    - API {#api}
+
+        1. Если сопоставление групп еще не настроено, воспользуйтесь методом REST API [create](../api-ref/GroupMapping/create.md) для ресурса [GroupMapping](../api-ref/GroupMapping/index.md) или вызовом gRPC API [GroupMappingService/Create](../api-ref/grpc/GroupMapping/create.md). Передайте идентификатор федерации в поле `federationId` (`federation_id` в gRPC API) и значение `true` в поле `enabled`.
+
+           Если сопоставление уже настроено, но отключено, включите его с помощью метода REST API [update](../api-ref/GroupMapping/update.md) или вызова gRPC API [GroupMappingService/Update](../api-ref/grpc/GroupMapping/update.md). Укажите `enabled` в поле `updateMask` (`update_mask` в gRPC API) и передайте `enabled: true`.
+        1. Чтобы добавить сопоставления, воспользуйтесь методом REST API [updateItems](../api-ref/GroupMapping/updateItems.md) для ресурса [GroupMapping](../api-ref/GroupMapping/index.md) или вызовом gRPC API [GroupMappingService/UpdateItems](../api-ref/grpc/GroupMapping/updateItems.md). Укажите идентификатор федерации. Для каждой пары групп добавьте в массив `groupMappingItemDeltas` (`group_mapping_item_deltas` в gRPC API) элемент с полями:
+
+           * `action` — `ADD` для добавления сопоставления или `REMOVE` для удаления.
+           * `item.externalGroupId` (`item.external_group_id` в gRPC API) — идентификатор группы, который передает поставщик удостоверений.
+           * `item.internalGroupId` (`item.internal_group_id` в gRPC API) — идентификатор группы в Yandex Identity Hub.
+
     {% endlist %}

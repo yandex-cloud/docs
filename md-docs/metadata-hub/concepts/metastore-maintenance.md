@@ -4,6 +4,10 @@
 
 Техническое обслуживание — это сервисные работы, которые поддерживают работоспособность кластера. Техническое обслуживание включает установку обновлений и исправлений компонента Apache Hive™ Metastore, а также другие сервисные работы. Операции по техническому обслуживанию проводятся для включенных и выключенных кластеров.
 
+
+<iframe width="640" height="360" src="https://runtime.strm.yandex.ru/player/video/vplvc7wxsl4ol5n6wjuw?autoplay=0&mute=0" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" frameborder="0" scrolling="no"></iframe>
+
+
 Изменение мажорной версии кластера в рамках технического обслуживания не выполняется.
 
 

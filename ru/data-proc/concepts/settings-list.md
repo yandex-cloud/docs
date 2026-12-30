@@ -71,6 +71,15 @@ spark:spark.driver.cores : 1
 
 * `dataproc:spark_driver_memory_fraction` — доля памяти вычислительного хоста, резервируемая для драйвера при выполнении [заданий Spark](./spark-sql.md). Значение по умолчанию — `0.25`.
 
+
+## Настройки логирования {#logging}
+
+Отправка логов в {{ monium-logs-name }} доступна в образах 2.1.x с версии [2.1.27](../release-notes/images.md#2-1-27) и в образах 2.2.x с версии [2.2.15 (бета)](../release-notes/images.md#2-2-15). Свойства логирования задаются на уровне кластера при его [создании](../operations/cluster-create.md) или [изменении](../operations/cluster-update.md).
+
+* `dataproc:logging_min_level` — минимальный уровень логирования. Допустимые значения в порядке возрастания — `TRACE` (по умолчанию), `DEBUG`, `INFO`, `WARN`, `ERROR` и `FATAL`. Например, при значении `WARN` кластер отправляет только сообщения уровней `WARN`, `ERROR` и `FATAL`.
+* `dataproc:disable_logging` — при значении `true` кластер не отправляет логи. Если свойство не задано, {{ dataproc-name }} использует значение `dataproc:disable_cloud_logging`.
+
+
 ## Настройки JVM для приложений Spark, выставляемые в {{ dataproc-name }} по умолчанию {#jvm-settings-for-spark}
 
 Для улучшения производительности работы JVM в общем случае на кластерах {{ dataproc-name }} выставляются следующие настройки по умолчанию:

@@ -95,6 +95,8 @@
 
 Созданная политика авторизации будет применяться к ресурсам внутри всех каталогов в пределах заданного облака.
 
+О том, как создать политику авторизации на основе шаблона [с параметрами](../../../iam/concepts/access-control/access-policies.md#customizable), читайте в разделе [Примеры](../../../iam/operations/access-policies/assign.md#examples).
+
 ## Посмотреть список политик авторизации облака {#view-assigned}
 
 Для просмотра политик авторизации достаточно роли [resource-manager.auditor](../../security/index.md#resource-manager-auditor) на облако.
@@ -130,6 +132,65 @@
   Воспользуйтесь методом REST API [listAccessPolicyBindings](../../api-ref/Cloud/listAccessPolicyBindings.md) для ресурса [Cloud](../../api-ref/Cloud/index.md) или вызовом gRPC API [CloudService/ListAccessPolicyBindings](../../api-ref/grpc/Cloud/listAccessPolicyBindings.md).
 
 {% endlist %}
+
+
+## Изменить параметры политики авторизации облака {#update-parameters}
+
+Чтобы изменить политику, созданную на основе [шаблона с параметрами](../../../iam/concepts/access-control/access-policies.md#customizable):
+
+{% list tabs group=instructions %}
+
+- Terraform {#tf}
+
+  1. В конфигурации существующего [ресурса](../../../terraform/resources/resource_manager_cloud_iam_policy_binding.md) `yandex_resource_manager_cloud_iam_policy_binding` измените значения в атрибуте `parameters`. Сохраните параметры, которые должны остаться без изменений.
+
+      ```hcl
+      parameters = {
+        "<имя_параметра>" = "<новое_значение>"
+      }
+      ```
+
+  1. Проверьте план изменений. Убедитесь, что Terraform обновит параметры политики без удаления ресурса, и примените изменения:
+
+      1. В терминале перейдите в директорию с конфигурационным файлом.
+      1. Проверьте корректность конфигурации с помощью команды:
+      
+         ```bash
+         terraform validate
+         ```
+      
+         Если конфигурация является корректной, появится сообщение:
+      
+         ```bash
+         Success! The configuration is valid.
+         ```
+      
+      1. Выполните команду:
+      
+         ```bash
+         terraform plan
+         ```
+      
+         В терминале будет выведен список планируемых изменений: ресурсы и/или выходные переменные. На этом этапе изменения не будут внесены. Если в конфигурации есть ошибки, Terraform на них укажет.
+      1. Примените изменения конфигурации:
+      
+         ```bash
+         terraform apply
+         ```
+      
+      1. Подтвердите изменения: введите в терминале слово `yes` и нажмите **Enter**.
+
+- API {#api}
+
+    Воспользуйтесь методом REST API [updateAccessPolicyBindingParameters](../../api-ref/Cloud/updateAccessPolicyBindingParameters.md) для ресурса [Cloud](../../api-ref/Cloud/index.md) или вызовом gRPC API [CloudService/UpdateAccessPolicyBindingParameters](../../api-ref/grpc/Cloud/updateAccessPolicyBindingParameters.md).
+
+    В параметре пути `resourceId` (`resource_id` в gRPC API) укажите идентификатор ресурса, для которого создана политика. В объекте `accessPolicyBinding` (`access_policy_binding` в gRPC API) передайте:
+    
+    * `accessPolicyTemplateId` (`access_policy_template_id` в gRPC API) — идентификатор [шаблона политики с параметрами](../../../iam/concepts/access-control/access-policies.md#customizable).
+    * `parameters` — новые значения параметров в виде пар «имя — значение». Имена параметров зависят от шаблона.
+
+{% endlist %}
+
 
 ## Удалить политику авторизации, созданную для облака {#revoke}
 
@@ -201,7 +262,7 @@
       
       1. Подтвердите изменения: введите в терминале слово `yes` и нажмите **Enter**.
 
-      Убедитесь, что план удаляет только нужную привязку политики. Эти инструкции применимы к привязке, которой управляет текущая конфигурация { TF }.
+      Убедитесь, что план удаляет только нужную привязку политики. Эти инструкции применимы к привязке, которой управляет текущая конфигурация Terraform.
 
 - API {#api}
 

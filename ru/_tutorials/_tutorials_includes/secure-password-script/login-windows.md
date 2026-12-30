@@ -6,7 +6,7 @@
 1. Перейдите на вкладку **{{ ui-key.yacloud.compute.instance.switch_console }}**.
 1. В блоке **{{ ui-key.yacloud.compute.instance.switch_console }}** выберите `COM2` и нажмите кнопку **{{ ui-key.yacloud.compute.instance.console.connect }}**. В командной строке отобразится приглашение ввода команд:
 
-    ```bash
+    ```text
     Computer is booting, SAC started and initialized.                               
                                                                                     
     Use the "ch -?" command for information about using channels.                   
@@ -19,8 +19,13 @@
 
 1. Просмотрите список открытых каналов:
 
-    ```bash
-    SAC>ch
+    ```text
+    ch
+    ```
+
+    Результат:
+
+    ```text
     Channel List
 
     (Use "ch -?" for information on using channels)
@@ -31,8 +36,13 @@
 
 1. При необходимости создайте новый канал с экземпляром командной оболочки:
 
-    ```bash
-    SAC>cmd
+    ```text
+    cmd
+    ```
+
+    Результат:
+
+    ```text
     The Command Prompt session was successfully launched.
     SAC>
     EVENT:   A new channel has been created.  Use "ch -?" for channel help.
@@ -41,8 +51,13 @@
 
 1. Чтобы перейти на канал, нажмите сочетание клавиш **ESC** + **TAB** или выполните команду:
 
-    ```bash
-    SAC>ch -sn Cmd0001
+    ```text
+    ch -sn Cmd0001
+    ```
+
+    Результат:
+
+    ```text
     Name:                  Cmd0001
     Description:           Command
     Type:                  VT-UTF8
@@ -60,16 +75,18 @@
     * Домен, если вход выполняется под доменной учетной записью. Иначе введите имя хоста либо оставьте пустым.
     * Пароль.
 
-    ```bash
+    Пример:
+
+    ```text
     Please enter login credentials.
     Username: Administrator
     Domain  :
     Password: ***************
     ```
 
-1. Если авторизация прошла успешно, запустится экземпляр интерпретатора командной строки:
+    Если авторизация прошла успешно, запустится экземпляр интерпретатора командной строки:
 
-    ```bash
+    ```text
     C:\Windows\system32>
     ```
 

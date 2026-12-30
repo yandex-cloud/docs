@@ -1,0 +1,1 @@
+![image](../../_assets/console-icons/pause.svg) **{{ ui-key.yacloud_org.security.subscriptions.SubscriptionsTable.action_deactivate_W8t4L }}**, чтобы приостановить рассылку уведомлений, или ![image](../../_assets/console-icons/arrows-rotate-right.svg) **{{ ui-key.yacloud_org.security.subscriptions.hooks.action_activate }}**, чтобы активировать неактивную подписку.

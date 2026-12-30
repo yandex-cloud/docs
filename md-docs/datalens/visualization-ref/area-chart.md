@@ -12,7 +12,7 @@
 
 - Представление
 
-  ![area-chart-groupped](../../_assets/datalens/visualization-ref/area-chart/area-chart-groupped.png =800x)
+  ![area-chart-groupped](../../_assets/datalens/visualization-ref/area-chart/area-chart-groupped.png)
 
 - Исходная таблица
 
@@ -42,7 +42,7 @@
 ----- | ----
 X | Измерение. Может быть указано только одно поле. Обычно это измерение бывает датой. В этом случае проверьте, что в датасете для этого поля указан тип данных `Дата`. Это необходимо для корректной сортировки, отображения подписей. Для более наглядной визуализации дату можно группировать в недели, месяцы, годы (подробнее в разделе [Настройки полей](../concepts/chart/settings.md#field-settings)).
 Y | Показатель. Может быть указано несколько показателей. При добавлении в секцию более одного показателя в секции **Цвета** появится измерение [Measure Names](../concepts/chart/measure-values.md).
-Цвета | Измерение или поле [Measure Names](../concepts/chart/measure-values.md). Влияет на цвет линий. [Measure Names](../concepts/chart/measure-values.md) удаляется путем удаления показателей с оси Y.
+Цвета | Измерение или поле [Measure Names](../concepts/chart/measure-values.md). Влияет на цвет линий. [Measure Names](../concepts/chart/measure-values.md) удаляется путем удаления показателей с оси Y. Также вы можете настроить [заливку областей](#fill-settings): выбрать сплошную или градиентную заливку и задать ее непрозрачность.
 Сортировка | Измерение или показатель. Может использоваться измерение из секций **Х** и **Цвета** или показатель с оси Y. Влияет на сортировку оси X или областей по оси Y. Направление сортировки отмечено значком рядом с полем: по возрастанию ![image](../../_assets/console-icons/bars-ascending-align-left.svg) или по убыванию ![image](../../_assets/console-icons/bars-descending-align-left.svg). Чтобы изменить направление сортировки, нажмите значок.
 Подписи | Показатель. Отображает значения показателя на диаграмме. Если в секцию **Y** добавлено несколько показателей, перетащите в эту секцию показатель [Measure Values](../concepts/chart/measure-values.md). Поддерживается использование [функций разметки](../function-ref/markup-functions.md). Для полей с типом `Строка` можно настроить использование базового синтаксиса [Markdown в Yandex DataLens](../dashboard/markdown.md): нажмите на значок перед названием поля и включите опцию **Markdown**.
 Сплит | Измерение. Разбивает чарт по горизонтали по значениям выбранного измерения. Максимальное количество сплитов в одном чарте — 25.
@@ -106,7 +106,36 @@ Y | Показатель. Может быть указано несколько 
 
   {% cut "Пример" %}
 
-  ![area-chart-no-stack](../../_assets/datalens/visualization-ref/area-chart/area-chart-no-stack.png =800x)
+  ![area-chart-no-stack](../../_assets/datalens/visualization-ref/area-chart/area-chart-no-stack.png)
+
+  {% endcut %}
+
+### Настройка заливки {#fill-settings}
+
+Чтобы настроить заливку областей:
+
+1. В правом верхнем углу секции **Цвета** нажмите значок ![image](../../_assets/console-icons/gear.svg) (значок появляется при наведении указателя на секцию).
+1. Перейдите на вкладку **Заливка области**.
+1. Укажите параметры заливки:
+
+   * **Тип заливки** — выберите тип заливки областей:
+
+     * **Сплошная** — области заливаются сплошным цветом.
+     * **Градиентная** — области заливаются градиентом.
+
+   * **Непрозрачность** — задайте непрозрачность заливки в процентах от `0` до `100`. Значение по умолчанию — `75%`. Чем больше значение, тем менее прозрачна заливка: при 100% она полностью непрозрачная, при 0% — полностью прозрачная.
+
+1. Нажмите кнопку **Применить**.
+
+  {% cut "Сплошная заливка, непрозрачность — 75% " %}
+  
+  ![image](../../_assets/datalens/visualization-ref/area-chart/area-chart-fill-solid.png)
+
+  {% endcut %}
+  
+  {% cut "Градиентная заливка, непрозрачность — 75%" %}
+  
+  ![image](../../_assets/datalens/visualization-ref/area-chart/area-chart-fill-gradient.png)
 
   {% endcut %}
 
@@ -122,7 +151,7 @@ Y | Показатель. Может быть указано несколько 
   
   {% cut "Пример диаграммы" %}
   
-  ![area-chart-sort](../../_assets/datalens/visualization-ref/area-chart/area-chart-sort.png =800x)
+  ![area-chart-sort](../../_assets/datalens/visualization-ref/area-chart/area-chart-sort.png)
 
   {% endcut %}
 
@@ -130,7 +159,7 @@ Y | Показатель. Может быть указано несколько 
 
   {% cut "Пример чарта" %}
 
-  ![area-chart-split](../../_assets/datalens/visualization-ref/area-chart/area-chart-split.png =800x)
+  ![area-chart-split](../../_assets/datalens/visualization-ref/area-chart/area-chart-split.png)
 
   {% endcut %}
 

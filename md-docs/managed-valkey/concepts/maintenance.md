@@ -8,6 +8,10 @@
 * плановое [автоматическое увеличение размера хранилища](storage.md#auto-rescale);
 * другие сервисные работы.
 
+
+<iframe width="640" height="360" src="https://runtime.strm.yandex.ru/player/video/vplvc7wxsl4ol5n6wjuw?autoplay=0&mute=0" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" frameborder="0" scrolling="no"></iframe>
+
+
 Изменение мажорной версии СУБД не включено в техническое обслуживание. Подробнее о переходе между мажорными версиями см. в разделе [Обновление версии Valkey™](../operations/cluster-version-update.md).
 
 ## Окно обслуживания {#maintenance-window}

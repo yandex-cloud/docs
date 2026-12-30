@@ -45,7 +45,15 @@ HTML-страницу можно загрузить одним из способ
 
 ## Поделиться ссылкой на HTML-страницу {#link-on-html}
 
-Чтобы скопировать ссылку на HTML-страницу, вверху нажмите ![icon](../../_assets/console-icons/link.svg) или нажмите ![icon](../../_assets/console-icons/ellipsis.svg) и выберите ![icon](../../_assets/console-icons/link.svg) **Копировать ссылку**. Эту ссылку можно отправить пользователям с [доступом](../security/index.md) к HTML-странице. 
+Чтобы скопировать ссылку на HTML-страницу, вверху нажмите ![icon](../../_assets/console-icons/link.svg) или нажмите ![icon](../../_assets/console-icons/ellipsis.svg) и выберите ![icon](../../_assets/console-icons/link.svg) **Копировать ссылку**. Эту ссылку можно отправить пользователям с [доступом](../security/index.md) к HTML-странице.
+
+
+## Изменить режим просмотра {#html-view-mode}
+
+Чтобы включить полноэкранный режим просмотра HTML-страницы, в правом верхнем углу нажмите кнопку ![image](../../_assets/console-icons/chevrons-expand-up-right.svg). В полноэкранном режиме не отображаются панель навигации слева и элементы управления вверху.
+
+Чтобы выйти из полноэкранного режима, нажмите кнопку ![image](../../_assets/console-icons/chevrons-collapse-up-right.svg) или `Escape` на клавиатуре.
+
 
 ## Ограничения и особенности использования {#restrictions}
 

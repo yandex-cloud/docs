@@ -3270,6 +3270,8 @@ default:
         alerts-base:
           action_create-exception_kyUtB: Создать исключение
         alerts:
+          AlertsPageLayout:
+            action_subscribe-to-notifications_iBCFo: Подписаться на уведомления
           AlertTagsControl:
             action_add-tag_bu4cy: Добавить тег
           comment_form:
@@ -3518,10 +3520,29 @@ default:
           template_type_local_77J2t: Инстанс
           title_ap766: Сохранить запрос как шаблон
         subscriptions:
+          hooks:
+            action_activate: Активировать
+            action_configure_channels: Настроить каналы
+            action_unsubscribe: Отписаться
           SubscriptionForm:
+            action_create_12B0I: Создать
             sections:
+              EventsSection:
+                event_alert_any_vaam7: Алерт
+                event_comment_created_GRr0Q: Комментарии к алерту
               FiltersSection:
                 filters_title_ytSAH: Фильтры алертов
+              GeneralSection:
+                field_enabled_QI5Qd: Активировать подписку
+                field_name_OrLjl: Название
+              RecipientsSection:
+                recipients_title_xxKml: Получатели
+              SinksSection:
+                field_sinks_yPWre: Приёмник
+          SubscriptionRecipientAddControl:
+            add_recipient_gdkDP: Добавить получателя
+          SubscriptionsTable:
+            action_deactivate_W8t4L: Деактивировать
         vm:
           EndpointScanForm:
             action_advanced_modules: Продвинутая настройка модулей
@@ -6449,6 +6470,11 @@ default:
         cluster:
           field_fqdn: FQDN
           section_cluster-endpoint: Эндпоинт кластера
+        ConnectorForm:
+          field_connector-s3-auth: Аутентификация в Object Storage
+          label_connector-placement-dedicated_uWgSq: На выделенных хостах
+          label_connector-s3-auth-service-account: Сервисный аккаунт
+          label_connector-s3-auth-static-keys: Статические ключи
         field_connector-access-key-id: Идентификатор ключа доступа
         field_connector-alias: Псевдоним
         field_connector-bootstrap-servers: Бутстрап-серверы
@@ -6485,6 +6511,9 @@ default:
         field_connector-table-routing: Маршрутизация таблиц
         field_connector-table-routing-dynamic: Динамическая
         field_connector-table-routing-static: Статическая
+        field_connector-tasks-max-v2: Лимит задач
+        field_connector-topics-list: Список топиков
+        field_connector-topics-regex: Regex топиков
         field_connector-topics-source: Источник топиков
         field_connector-transactional-prefix: Транзакционный префикс
         field_connector-warehouse: Warehouse

@@ -53,6 +53,8 @@ items:
             href: operations/user-pools/activate-user.md
           - name: Деактивировать пользователя
             href: operations/user-pools/deactivate-user.md
+          - name: Посмотреть и снять блокировку входа
+            href: operations/user-pools/user-block.md
           - name: Посмотреть логи пользователя
             href: operations/user-pools/user-get-logs.md
           - name: Управлять сессиями пользователя

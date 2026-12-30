@@ -53,10 +53,10 @@
 
 - API {#api}
 
-  Чтобы создать сервисный аккаунт, воспользуйтесь вызовом gRPC API [ServiceAccountService/Create](../../iam/api-ref/grpc/ServiceAccount/create.md) или методом [create](../../iam/api-ref/ServiceAccount/create.md) для ресурса `ServiceAccount` REST API.
+  Воспользуйтесь вызовом gRPC API [ServiceAccountService/Create](../../iam/api-ref/grpc/ServiceAccount/create.md) или методом [create](../../iam/api-ref/ServiceAccount/create.md) для ресурса `ServiceAccount` REST API.
 
 {% endlist %}
-  
+
 ## Создайте ключ {{ kms-short-name }} {#create-key}
 
 1. Создайте [ключ шифрования](../../kms/concepts/key.md):
@@ -97,7 +97,7 @@
 
    {% endlist %}
 
-1. Назначьте сервисному аккаунту `win-secret-sa` [роль](../../iam/concepts/access-control/roles.md) `kms.keys.encrypterDecrypter`:
+1. Назначьте сервисному аккаунту `win-secret-sa` [роль](../../iam/roles-reference.md#kms-keys-encrypterDecrypter) `kms.keys.encrypterDecrypter`:
 
    {% list tabs group=instructions %}
 
@@ -119,58 +119,59 @@
 
    - API {#api}
 
-     Чтобы назначить сервисному аккаунту роль на каталог, воспользуйтесь методом REST API [setAccessBindings](../../iam/api-ref/ServiceAccount/setAccessBindings.md) для ресурса [ServiceAccount](../../iam/api-ref/ServiceAccount/index.md) или вызовом gRPC API [ServiceAccountService/SetAccessBindings](../../iam/api-ref/grpc/ServiceAccount/setAccessBindings.md).
+     Воспользуйтесь методом REST API [setAccessBindings](../../iam/api-ref/ServiceAccount/setAccessBindings.md) для ресурса [ServiceAccount](../../iam/api-ref/ServiceAccount/index.md) или вызовом gRPC API [ServiceAccountService/SetAccessBindings](../../iam/api-ref/grpc/ServiceAccount/setAccessBindings.md).
 
    {% endlist %}
 
 ## Создайте секрет {#create-secret}
 
-Создайте секрет в сервисе {{ lockbox-name }} и сохраните в нем логины и пароли пользователей, для которых будут созданы учетные записи в ОС Windows.
-
 {% include [userpass-warn](../../_tutorials/_tutorials_includes/secure-password-script/userpass-warn.md) %}
 
-{% list tabs group=instructions %}
+1. Создайте секрет в сервисе {{ lockbox-name }} и сохраните в нем логины и пароли пользователей, для которых будут созданы учетные записи в ОС Windows:
 
-- Консоль управления {#console}
+   {% list tabs group=instructions %}
 
-  1. [Перейдите]({{ link-console-main }}/link/lockbox) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_lockbox }}**.
-  1. Нажмите кнопку **{{ ui-key.yacloud.lockbox.SecretsPage.button_create-secret }}**.
-  1. В поле **{{ ui-key.yacloud.common.name }}** введите имя секрета: `win-secret`.
-  1. В поле **{{ ui-key.yacloud.lockbox.EncryptionInfoSection.title_kms-key }}** укажите ключ `win-secret-key`.
-  1. В поле **{{ ui-key.yacloud.lockbox.SecretVersionsList.label_key }}** введите логин администратора `Administrator`.
-  1. В поле **{{ ui-key.yacloud.lockbox.SecretVersionsList.label_value }}** введите пароль для администратора.
-  1. При желании добавьте еще пользователей. Для этого нажмите кнопку **{{ ui-key.yacloud.lockbox.SecretVersionsList.button_add-pair }}** и введите логин и пароль для следующего пользователя.
-  1. Нажмите кнопку **{{ ui-key.yacloud.common.create }}**.
+   - Консоль управления {#console}
 
-- CLI {#cli}
+     1. [Перейдите]({{ link-console-main }}/link/lockbox) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_lockbox }}**.
+     1. Нажмите кнопку **{{ ui-key.yacloud.lockbox.SecretsPage.button_create-secret }}**.
+     1. В поле **{{ ui-key.yacloud.common.name }}** введите имя секрета: `win-secret`.
+     1. В поле **{{ ui-key.yacloud.lockbox.SecretInfoSection.title_secret-type }}** выберите **{{ ui-key.yacloud.lockbox.FormFields.title_secret-type-custom }}**.
+     1. В поле **{{ ui-key.yacloud.lockbox.SecretVersionsList.label_key }}** введите логин администратора `Administrator`.
+     1. В поле **{{ ui-key.yacloud.lockbox.SecretVersionsList.label_value }}** введите пароль для администратора.
+     1. В поле **{{ ui-key.yacloud.lockbox.EncryptionInfoSection.title_kms-key }}** укажите ключ `win-secret-key`.
+     1. (Опционально) Добавьте других пользователей. Для этого нажмите кнопку **{{ ui-key.yacloud.lockbox.SecretVersionsList.button_add-pair }}** и введите логин и пароль для следующего пользователя.
+     1. Нажмите кнопку **{{ ui-key.yacloud.common.create }}**.
 
-  1. Выполните команду:
+   - CLI {#cli}
 
-      ```bash
-      yc lockbox secret create \
-        --name win-secret \
-        --kms-key-id <идентификатор_ключа> \
-        --payload "[{'key': 'Administrator', 'text_value': '<пароль_администратора>'},{'key': 'user1', 'text_value': '<пароль_пользователя>'}]" \
-        --cloud-id <идентификатор_облака> \
-        --folder-id <идентификатор_каталога>
-      ```
+     1. Выполните команду:
 
-      Где:
+         ```bash
+         yc lockbox secret create \
+           --name win-secret \
+           --kms-key-id <идентификатор_ключа> \
+           --payload "[{'key': 'Administrator', 'text_value': '<пароль_администратора>'},{'key': 'user1', 'text_value': '<пароль_пользователя>'}]" \
+           --cloud-id <идентификатор_облака> \
+           --folder-id <идентификатор_каталога>
+         ```
 
-      * `--name` — имя секрета. Обязательный параметр.
-      * `--kms-key-id` — идентификатор ключа {{ kms-short-name }}.
-      * `--description` — описание секрета. Необязательный параметр.
-      * `--payload` — содержимое секрета в виде массива формата YAML или JSON.
-      * `--cloud-id` — [идентификатор облака](../../resource-manager/operations/cloud/get-id.md), в котором будет создан секрет.
-      * `--folder-id` — [идентификатор каталога](../../resource-manager/operations/folder/get-id.md), в котором будет создан секрет.
+         Где:
 
-- API {#api}
+         * `--name` — имя секрета. Обязательный параметр.
+         * `--kms-key-id` — идентификатор ключа {{ kms-short-name }}.
+         * `--description` — описание секрета. Необязательный параметр.
+         * `--payload` — содержимое секрета в виде массива формата YAML или JSON.
+         * `--cloud-id` — [идентификатор облака](../../resource-manager/operations/cloud/get-id.md), в котором будет создан секрет.
+         * `--folder-id` — [идентификатор каталога](../../resource-manager/operations/folder/get-id.md), в котором будет создан секрет.
 
-  Чтобы создать секрет, воспользуйтесь методом REST API [create](../../lockbox/api-ref/Secret/create.md) для ресурса [Secret](../../lockbox/api-ref/Secret/index.md) или вызовом gRPC API [SecretService/Create](../../lockbox/api-ref/grpc/Secret/create.md).
+   - API {#api}
 
-{% endlist %}
+     Воспользуйтесь методом REST API [create](../../lockbox/api-ref/Secret/create.md) для ресурса [Secret](../../lockbox/api-ref/Secret/index.md) или вызовом gRPC API [SecretService/Create](../../lockbox/api-ref/grpc/Secret/create.md).
 
-1. Назначьте сервисному аккаунту `win-secret-sa` [роль](../../iam/concepts/access-control/roles.md) `lockbox.payloadViewer`:
+   {% endlist %}
+
+1. Назначьте сервисному аккаунту `win-secret-sa` [роль](../../iam/roles-reference.md#lockbox-payloadViewer) `lockbox.payloadViewer`:
 
    {% list tabs group=instructions %}
 
@@ -192,7 +193,7 @@
 
    - API {#api}
 
-   Чтобы назначить сервисному аккаунту роль на каталог, воспользуйтесь методом REST API [setAccessBindings](../../iam/api-ref/ServiceAccount/setAccessBindings.md) для ресурса [ServiceAccount](../../iam/api-ref/ServiceAccount/index.md) или вызовом gRPC API [ServiceAccountService/SetAccessBindings](../../iam/api-ref/grpc/ServiceAccount/setAccessBindings.md).
+   Воспользуйтесь методом REST API [setAccessBindings](../../iam/api-ref/ServiceAccount/setAccessBindings.md) для ресурса [ServiceAccount](../../iam/api-ref/ServiceAccount/index.md) или вызовом gRPC API [ServiceAccountService/SetAccessBindings](../../iam/api-ref/grpc/ServiceAccount/setAccessBindings.md).
 
    {% endlist %}
 
@@ -269,11 +270,12 @@
 
    - Консоль управления {#console}
 
-     1. В [консоли управления]({{ link-console-main }}) откройте [каталог](../../resource-manager/concepts/resources-hierarchy.md#folder), в котором будет создана ВМ.
-     1. Справа сверху нажмите кнопку **{{ ui-key.yacloud.iam.folder.dashboard.button_add }}** и выберите `{{ ui-key.yacloud.iam.folder.dashboard.value_compute }}`.
+     1. [Перейдите]({{ link-console-main }}/link/compute) в сервис **{{ ui-key.yacloud.iam.folder.dashboard.label_compute }}**.
+     1. Нажмите кнопку **{{ ui-key.yacloud.compute.instances.button_create }}**.
+     1. В блоке **{{ ui-key.yacloud.compute.instances.create.section_base }}** задайте имя ВМ, например, `win-test`.
      1. В блоке **{{ ui-key.yacloud.compute.instances.create.section_image }}** выберите [образ](../../compute/concepts/image.md) с ОС Windows.
      1. В блоке **{{ ui-key.yacloud.k8s.node-groups.create.section_allocation-policy }}** выберите [зону доступности](../../overview/concepts/geo-scope.md), в которой будет находиться ВМ.
-     1. В блоке **{{ ui-key.yacloud.compute.instances.create.section_base }}** задайте имя ВМ, например, `win-test`.
+     1. В блоке **{{ ui-key.yacloud.compute.instances.create.section_network }}** в поле **{{ ui-key.yacloud.component.compute.network-select.field_subnetwork }}** выберите [облачную сеть](../../vpc/concepts/network.md#network) и [подсеть](../../vpc/concepts/network.md#subnet), в которой будет создана ВМ.
      1. В блоке **{{ ui-key.yacloud.compute.instances.create.field_access-advanced }}** укажите данные для доступа на ВМ:
          * Выберите [сервисный аккаунт](../../iam/concepts/users/service-accounts.md) `win-secret-sa`.
          * Разрешите доступ к [серийной консоли](../../compute/concepts/serial-console.md).
@@ -290,11 +292,12 @@
      yc compute instance create \
        --name win-test \
        --hostname windows10 \
-       --zone {{ region-id }}-a \
+       --zone <зона_доступности> \
        --create-boot-disk image-id=<идентификатор_образа> \
        --cores 2 \
        --core-fraction 100 \
        --memory 4 \
+       --metadata serial-port-enable=1 \
        --metadata-from-file user-data=init.ps1  \
        --network-interface subnet-name=<имя_подсети>,nat-ip-version=ipv4 \
        --service-account-name win-secret-sa \
@@ -303,10 +306,15 @@
 
      Где:
 
+     * `--zone` — [зона доступности](../../overview/concepts/geo-scope.md).
      * `image_id` — идентификатор образа с ОС Windows.
      * `subnet_name` — имя подсети, в которой вы хотите разместить ВМ.
 
      {% include [cli-metadata-variables-substitution-notice](../../_includes/compute/create/cli-metadata-variables-substitution-notice.md) %}
+
+   - API {#api}
+
+     Воспользуйтесь методом REST API [create](../../compute/api-ref/Instance/create.md) для ресурса [Instance](../../compute/api-ref/Instance/index.md) или вызовом gRPC API [InstanceService/Create](../../compute/api-ref/grpc/Instance/create.md).
 
    {% endlist %}
 

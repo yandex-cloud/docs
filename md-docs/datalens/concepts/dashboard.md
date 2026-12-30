@@ -7,6 +7,13 @@ _Дашборд_ — страница или набор страниц, на к�
 
 <iframe width="560" height="315" src="https://runtime.strm.yandex.ru/player/video/vplvdps23mkon2snyjou?autoplay=0&mute=0" allow="autoplay; fullscreen; accelerometer; gyroscope; picture-in-picture; encrypted-media" frameborder="0" scrolling="no"></iframe>
 
+
+Вы можете изменить режим просмотра дашборда:
+
+* Чтобы включить полноэкранный режим просмотра дашборда, в правом верхнем углу нажмите кнопку ![image](../../_assets/console-icons/chevrons-expand-up-right.svg). В полноэкранном режиме не отображаются панель навигации слева и элементы управления вверху. Внизу справа можно посмотреть информацию о дашборде, вызвать чат с Нейроаналитиком и выйти из полноэкранного режима.
+* Чтобы выйти из полноэкранного режима, внизу справа нажмите кнопку ![image](../../_assets/console-icons/chevrons-collapse-up-right.svg) или `Escape` на клавиатуре.
+
+
 Ознакомьтесь с подробной информацией о дашборде в разделах:
 
 * [Виджеты](../dashboard/widget.md)
