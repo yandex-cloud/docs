@@ -140,6 +140,7 @@ alternate:
 * [{#T}](./sqoop-mmy.md)
 * [{#T}](./sqoop-mpg.md)
 * [{#T}](./data-from-yandex-query-visualization.md)
+* [{#T}](./object-storage-trino-iceberg-lakehouse.md)
 
 
 
