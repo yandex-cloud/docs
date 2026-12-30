@@ -43,6 +43,7 @@ alternate:
 * [Передача логов через HTTP-вход {{ unified-agent-short-name }} в {{ cloud-logging-full-name }}](../infrastructure-management/ua-http-logging.md)
 * [SLO-мониторинг веб-сервиса в {{ monium-name }} с blackbox_exporter и {{ unified-agent-short-name }}](../infrastructure-management/slo-blackbox-exporter.md)
 * [{#T}](gpu-cluster-deepseek.md)
+* [{#T}](../infrastructure-management/prometheus-to-monium-cns-migration.md)
 
 ## Сеть {#routing}
 
