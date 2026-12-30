@@ -20,6 +20,7 @@ alternate:
 * [Резервное копирование в {{ objstorage-full-name }} с помощью Bacula](backup-with-bacula.md)
 * [Резервное копирование в {{ objstorage-full-name }} с помощью Veritas Backup Exec](object-storage-veritas.md)
 * [Резервное копирование кластера {{ managed-k8s-name }} в {{ objstorage-full-name }}](kubernetes-backup.md)
+* [Защита резервных копий от удаления и перезаписи с помощью блокировок версий объектов](storage-backup-object-lock.md)
 
 ## Другие руководства {#other}
 
