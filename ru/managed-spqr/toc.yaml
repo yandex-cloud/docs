@@ -37,6 +37,10 @@ items:
         href: operations/cluster-delete.md
       - name: Обновление цепочки TLS-сертификатов
         href: operations/update-tls-certificates.md
+  - name: Практические руководства
+    items:
+      - name: Отказоустойчивая ячеистая архитектура на {{ mspqr-name }}
+        href: tutorials/spqr-fault-tolerant-cell-architecture.md
   - name: Концепции
     items:
       - name: Взаимосвязь ресурсов сервиса
