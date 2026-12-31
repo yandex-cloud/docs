@@ -171,10 +171,10 @@ alternate:
             primary_v4_address_spec: {}
             security_group_ids:
               - enps0ar5s3ti********
-         scheduling_policy:
-           preemptible: false
-         placement_policy:
-           placement_group_id: fdvte50kv3nc********
+        scheduling_policy:
+          preemptible: false
+        placement_policy:
+          placement_group_id: fdvte50kv3nc********
       deploy_policy:
         max_unavailable: 1
         max_expansion: 0
