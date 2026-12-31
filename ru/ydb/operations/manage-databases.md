@@ -102,10 +102,10 @@ alternate:
         deletion_protection = "<защита_от_удаления>"
 
         serverless_database {
-          enable_throttling_rcu_limit = <ограничение_пропускной_способности>
-          provisioned_rcu_limit       = <пропускная_способность>
+          enable_throttling_rcu_limit = <true_или_false>
+          provisioned_rcu_limit       = <выделенная_пропускная_способность>
           storage_size_limit          = <объем_данных>
-          throttling_rcu_limit        = <выделенная_пропускная_способность>
+          throttling_rcu_limit        = <лимит_потребления_RU_в_секунду>
         }
       }
       ```
@@ -115,9 +115,9 @@ alternate:
      * `name` — имя БД. Обязательный параметр.
      * `deletion_protection` — защита БД от удаления: `true` или `false`. Пока опция включена, удалить БД  невозможно. Включенная защита от удаления не защищает содержимое БД. Значение по умолчанию `false`.
      * `enable_throttling_rcu_limit` — включить ограничение пропускной способности: `true` или `false`. Необязательный параметр. Значение по умолчанию `false`.
-     * `provisioned_rcu_limit` — ограничение потребления Request Units в секунду. Необязательный параметр. Значение по умолчанию `0`.
+     * `provisioned_rcu_limit` — выделенная пропускная способность, RU/с. Оплачивается почасово независимо от фактической нагрузки. Значение `0` отключает оплату выделенной мощности. Необязательный параметр. Значение по умолчанию `0`.
      * `storage_size_limit` — ограничение на объем данных, байт. Необязательный параметр. Значение по умолчанию `50` ГБ.
-     * `throttling_rcu_limit` — установленное значение показывает, какое потребление Request Units в секунду оплачивается по часам по тарифу. Ноль выключает почасовую оплату. Необязательный параметр. Значение по умолчанию `0`.
+     * `throttling_rcu_limit` — предел потребления RU/с при включенном `enable_throttling_rcu_limit`. При отключенном ограничении используются квоты облака. Значение `0` при включенном ограничении блокирует запросы. Необязательный параметр. Значение по умолчанию `0`.
 
   1. Примените изменения:
 
@@ -139,10 +139,10 @@ alternate:
     >   deletion_protection = "true"
     >
     >   serverless_database {
-    >     enable_throttling_rcu_limit = false
-    >     provisioned_rcu_limit       = 10
+    >     enable_throttling_rcu_limit = true
+    >     provisioned_rcu_limit       = 0
     >     storage_size_limit          = 50
-    >     throttling_rcu_limit        = 0
+    >     throttling_rcu_limit        = 10
     >   }
     > }
     > ```
@@ -215,10 +215,10 @@ alternate:
         deletion_protection = "<защита_от_удаления>"
 
         serverless_database {
-          enable_throttling_rcu_limit = <ограничение_пропускной_способности>
-          provisioned_rcu_limit       = <пропускная_способность>
+          enable_throttling_rcu_limit = <true_или_false>
+          provisioned_rcu_limit       = <выделенная_пропускная_способность>
           storage_size_limit          = <объем_данных>
-          throttling_rcu_limit        = <выделенная_пропускная_способность>
+          throttling_rcu_limit        = <лимит_потребления_RU_в_секунду>
         }
       }
       ```
@@ -228,9 +228,9 @@ alternate:
      * `name` — имя БД. Обязательный параметр.
      * `deletion_protection` — защита БД от удаления: `true` или `false`. Пока опция включена, удалить БД невозможно. Включенная защита от удаления не защищает содержимое БД. Значение по умолчанию `false`.
      * `enable_throttling_rcu_limit` — включить ограничение пропускной способности: `true` или `false`. Необязательный параметр. Значение по умолчанию `false`.
-     * `provisioned_rcu_limit` — ограничение потребления Request Units в секунду. Необязательный параметр. Значение по умолчанию `0`.
+     * `provisioned_rcu_limit` — выделенная пропускная способность, RU/с. Оплачивается почасово независимо от фактической нагрузки. Значение `0` отключает оплату выделенной мощности. Необязательный параметр. Значение по умолчанию `0`.
      * `storage_size_limit` — объем данных, ГБ. Необязательный параметр. Значение по умолчанию `50`.
-     * `throttling_rcu_limit` — установленное значение показывает, какое потребление Request Units в секунду оплачивается по часам по тарифу. Ноль выключает почасовую оплату. Необязательный параметр. Значение по умолчанию `0`.
+     * `throttling_rcu_limit` — предел потребления RU/с при включенном `enable_throttling_rcu_limit`. При отключенном ограничении используются квоты облака. Значение `0` при включенном ограничении блокирует запросы. Необязательный параметр. Значение по умолчанию `0`.
 
   1. Примените изменения:
 
@@ -253,9 +253,9 @@ alternate:
     >
     >   serverless_database {
     >     enable_throttling_rcu_limit = false
-    >     provisioned_rcu_limit       = 10
+    >     provisioned_rcu_limit       = 100
     >     storage_size_limit          = 80
-    >     throttling_rcu_limit        = 100
+    >     throttling_rcu_limit        = 0
     >   }
     > }
     > ```
