@@ -283,7 +283,7 @@ Client certificate management is currently supported via the API and CLI.
         yc alb load-balancer update-listener mysite-alb \
           --listener-name listener-https \
           --enable-tls \
-          --certificate-name mysite-cert \
+          --certificate-id <certificate_ID> \
           --require-client-certificate \
           --client-certificates-trusted-ca-file <path_to_root_certificate_PEM_file> \
           --http-router-name mysite-router
@@ -292,7 +292,7 @@ Client certificate management is currently supported via the API and CLI.
         Where:
 
         * `--listener-name`: Name of the L7 load balancer's listener [created earlier](#create-l7-balancer).
-        * `--certificate-name`: Name of the website TLS certificate [imported earlier](#import-certificate).
+        * `--certificate-id`: ID of the website TLS certificate [imported earlier](#import-certificate). You can get it using the `yc certificate-manager certificate list` command.
         * `--require-client-certificate`: Parameter activating client certificate verification.
         * `--client-certificates-trusted-ca-file`: Path to the root certificate PEM file for client certificate verification.
         * `--http-router-name`: Name of the HTTP router [created earlier](#create-http-router).

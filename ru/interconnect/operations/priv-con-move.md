@@ -33,11 +33,11 @@ alternate:
       yc cic private-connection move --help
       ```
 
-  1. Переместите приватное соединение в другой каталог, указав идентификатор соединения и имя нового каталога:
+  1. Переместите приватное соединение в другой каталог, указав идентификаторы соединения и нового каталога:
 
       ```bash
       yc cic private-connection move cf3dcodot14p******** \
-        --destination-folder-name new-folder \
+        --destination-folder-id b1g6ci08ma55******** \
         --async
       ```
 

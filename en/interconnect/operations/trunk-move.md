@@ -33,11 +33,11 @@ You need the [cic.editor](../security/index.md#cic-editor) role in the current a
       yc cic trunk-connection move --help
       ```
 
-  1. Move a trunk to another folder by specifying the trunk ID and the new folder name:
+  1. Move a trunk to another folder by specifying the trunk ID and the new folder ID:
 
       ```bash
       yc cic trunk-connection move cf3dcodot14p******** \
-        --destination-folder-name new-folder \
+        --destination-folder-id b1g6ci08ma55******** \
         --async
       ```
 

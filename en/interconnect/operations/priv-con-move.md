@@ -33,11 +33,11 @@ You need the [cic.editor](../security/index.md#cic-editor) role for the current 
       yc cic private-connection move --help
       ```
 
-  1. Move a private connection to another folder by specifying the connection ID and the new folder name:
+  1. Move a private connection to another folder by specifying the connection ID and the new folder ID:
 
       ```bash
       yc cic private-connection move cf3dcodot14p******** \
-        --destination-folder-name new-folder \
+        --destination-folder-id b1g6ci08ma55******** \
         --async
       ```
 
